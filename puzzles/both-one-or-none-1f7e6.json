@@ -604,7 +604,8 @@
  },
  "source": {
   "published": "Perplexing Chimera 35: both one or none",
-  "url": "https://perplexingchimera.com/"
+  "url": "https://perplexingchimera.com/",
+  "changed": "begins in the opponent's end step, printed as beginning in your upkeep; nothing can be done in between"
  },
  "position": {
   "names": [

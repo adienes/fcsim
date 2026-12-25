@@ -1,5 +1,5 @@
 {
- "id": "caged-66829",
+ "id": "caged-b525e",
  "scored": "won if the game is won before an opponent takes a turn, or by its draw from an empty library",
  "to_move": "Lazav",
  "commander": [
@@ -14,8 +14,8 @@
   "turn": 1,
   "round": 6,
   "phase": "END_OF_TURN",
-  "active_player": "Sisay",
-  "priority_player": "Sisay",
+  "active_player": "Urza",
+  "priority_player": "Urza",
   "viewer": "Lazav",
   "is_your_turn": false,
   "players": [
@@ -153,7 +153,7 @@
     ]
    },
    {
-    "name": "Sisay",
+    "name": "Urza",
     "life": 10,
     "alive": true,
     "hand_count": 0,
@@ -163,13 +163,13 @@
     "command_zone": [
      {
       "id": 36,
-      "name": "Sisay, Weatherlight Captain",
-      "mana_cost": "{2}{W}",
-      "mana_value": 3,
-      "types": "Legendary Creature - Human Soldier",
+      "name": "Urza, Lord High Artificer",
+      "mana_cost": "{2}{U}{U}",
+      "mana_value": 4,
+      "types": "Legendary Creature - Human Artificer",
       "is_commander": true,
       "times_cast": 4,
-      "text": "Sisay, Weatherlight Captain gets +1/+1 for each color among other legendary permanents you control.\\n{W}{U}{B}{R}{G}: Search your library for a legendary permanent card with mana value less than Sisay's power, put that card onto the battlefield, then shuffle."
+      "text": "When Urza, Lord High Artificer enters, create a 0/0 colorless Construct artifact creature token with \"This token gets +1/+1 for each artifact you control.\"\\nTap an untapped artifact you control: Add {U}.\\n{5}: Shuffle your library, then exile the top card. Until end of turn, you may play that card without paying its mana cost."
      }
     ],
     "battlefield": [
@@ -178,7 +178,10 @@
       "name": "Vorstclaw",
       "types": "Creature - Elemental Horror",
       "power": 7,
-      "toughness": 7
+      "toughness": 7,
+      "keywords": [
+       "Reach"
+      ]
      },
      {
       "id": 33,
@@ -188,7 +191,8 @@
       "power": 3,
       "toughness": 5,
       "keywords": [
-       "Soulbond"
+       "Soulbond",
+       "Reach"
       ]
      },
      {
@@ -254,7 +258,7 @@
  "kind": {
   "opponents": 1,
   "their_life": {
-   "Sisay": 10
+   "Urza": 10
   },
   "won_by": [
    "combat damage"
@@ -274,7 +278,7 @@
     "ask": [
      "choose_action",
      "",
-     "You have priority on Sisay's turn: choose a play or pass",
+     "You have priority on Urza's turn: choose a play or pass",
      "END_OF_TURN"
     ],
     "say": "Activate Dark Impostor: {4}{B}{B}: Exile target creature and put a +1/+1 counter on CARDNAME.",
@@ -288,7 +292,7 @@
      "Choose targets",
      "END_OF_TURN"
     ],
-    "say": "Vorstclaw 7/7 (Sisay's, Battlefield)",
+    "say": "Vorstclaw 7/7 (Urza's, Battlefield)",
     "of": 6,
     "then": 2
    },
@@ -365,7 +369,7 @@
      "Choose targets",
      "MAIN1"
     ],
-    "say": "Gloomwidow 3/3 (Sisay's, Battlefield)",
+    "say": "Gloomwidow 3/3 (Urza's, Battlefield)",
     "of": 4,
     "then": 9
    },
@@ -376,7 +380,7 @@
      "Declare attackers: one choice for each creature that can attack",
      "COMBAT_DECLARE_ATTACKERS"
     ],
-    "say": "Dark Impostor 5/5: Attack Sisay, 10 life, 0 untapped creature(s) / Fettergeist 3/4 [Flying]: Attack Sisay, 10 life, 0 untapped creature(s) / Soulcage Fiend 5/3: Attack Sisay, 10 life, 0 untapped creature(s)",
+    "say": "Dark Impostor 5/5: Attack Urza, 10 life, 0 untapped creature(s) / Fettergeist 3/4 [Flying]: Attack Urza, 10 life, 0 untapped creature(s) / Soulcage Fiend 5/3: Attack Urza, 10 life, 0 untapped creature(s)",
     "of": 8,
     "then": -1
    }
@@ -393,13 +397,12 @@
  },
  "source": {
   "published": "Star City Games 30: Caged",
-  "url": "https://articles.starcitygames.com/articles/mind-twists-1/",
-  "changed": "the soulbond creatures begin unpaired"
+  "url": "https://articles.starcitygames.com/articles/mind-twists-1/"
  },
  "position": {
   "names": [
    "Lazav",
-   "Sisay"
+   "Urza"
   ],
   "round": 6,
   "board": [
@@ -412,13 +415,13 @@
    "p0library=Swamp",
    "p0exile=",
    "p1life=10",
-   "p1battlefield=Vorstclaw;Geist Trappers;Gloomwidow",
+   "p1battlefield=Vorstclaw|Id:3|PairedWith:4;Geist Trappers|Id:4|PairedWith:3;Gloomwidow",
    "p1hand=",
    "p1graveyard=",
    "p1library=Plains;Island;Swamp;Mountain;Forest;Plains;Island;Swamp;Mountain;Forest",
    "p1exile=Stern Mentor|ExiledWith:1",
    "p0command=Lazav, Dimir Mastermind|IsCommander",
-   "p1command=Sisay, Weatherlight Captain|IsCommander"
+   "p1command=Urza, Lord High Artificer|IsCommander"
   ],
   "copies": [],
   "commander_damage": [],
@@ -430,7 +433,7 @@
    },
    {
     "owner": 1,
-    "commander": "Sisay, Weatherlight Captain",
+    "commander": "Urza, Lord High Artificer",
     "n": 4
    }
   ],

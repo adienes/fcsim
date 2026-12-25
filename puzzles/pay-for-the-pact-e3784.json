@@ -1383,7 +1383,951 @@
   "library": "shown",
   "runs": 24,
   "opponents_questions": 5,
-  "whole": true
+  "whole": true,
+  "other_draws": {
+   "2": [
+    {
+     "ask": [
+      "choose_action",
+      "",
+      "You have priority on Talrand's turn: choose a play or pass",
+      "END_OF_TURN"
+     ],
+     "say": "Pass priority",
+     "of": 7,
+     "then": 1
+    },
+    {
+     "ask": [
+      "choose_action",
+      "",
+      "You have priority on your turn: choose a play or pass",
+      "END_OF_TURN"
+     ],
+     "if": {
+      "Cast Force of Will with AltCost {0}, Pay 1 life, Exile a Card.Blue+Other card from your hand": 2,
+      "Pass priority": 50
+     }
+    },
+    {
+     "ask": [
+      "choose_targets",
+      "Force of Will",
+      "Choose targets",
+      "END_OF_TURN"
+     ],
+     "if": {
+      "Saskia the Unyielding's Pact of the Titan (a copy) on the stack": 3,
+      "Talrand's Pact of the Titan on the stack": 37
+     }
+    },
+    {
+     "ask": [
+      "choose_action",
+      "",
+      "You have priority on Talrand's turn: choose a play or pass",
+      "END_OF_TURN"
+     ],
+     "say": "Pass priority",
+     "of": 7,
+     "then": 4
+    },
+    {
+     "ask": [
+      "choose_targets",
+      "Force of Will",
+      "Choose the targets (you may keep the current ones)",
+      "END_OF_TURN"
+     ],
+     "say": "Talrand's Force of Will on the stack",
+     "of": 3,
+     "then": 5
+    },
+    {
+     "ask": [
+      "choose_action",
+      "",
+      "You have priority on Talrand's turn: choose a play or pass",
+      "END_OF_TURN"
+     ],
+     "say": "Pass priority",
+     "of": 7,
+     "then": 6
+    },
+    {
+     "ask": [
+      "choose_action",
+      "",
+      "You have priority on Talrand's turn: choose a play or pass",
+      "END_OF_TURN"
+     ],
+     "say": "Pass priority",
+     "of": 7,
+     "then": 7
+    },
+    {
+     "ask": [
+      "choose_action",
+      "",
+      "You have priority on Talrand's turn: choose a play or pass",
+      "END_OF_TURN"
+     ],
+     "say": "Pass priority",
+     "of": 7,
+     "then": 8
+    },
+    {
+     "ask": [
+      "choose_action",
+      "",
+      "You have priority on Talrand's turn: choose a play or pass",
+      "END_OF_TURN"
+     ],
+     "say": "Activate Fauna Shaman: {G}, {T}, Discard a creature card: Search your library for a Creature card and put it into your hand. Then shuffle.",
+     "of": 7,
+     "then": 9
+    },
+    {
+     "ask": [
+      "choose_action",
+      "",
+      "You have priority on Talrand's turn: choose a play or pass",
+      "END_OF_TURN"
+     ],
+     "say": "Pass priority",
+     "of": 3,
+     "then": 10
+    },
+    {
+     "ask": [
+      "choose_cards",
+      "Fauna Shaman",
+      "Select a card from your library",
+      "END_OF_TURN"
+     ],
+     "say": "Anger {3}{R} — Creature - Incarnation",
+     "of": 10,
+     "then": 11
+    },
+    {
+     "ask": [
+      "choose_action",
+      "",
+      "You have priority on Talrand's turn: choose a play or pass",
+      "END_OF_TURN"
+     ],
+     "say": "Activate Knight of the Reliquary: {T}, Sacrifice a Forest or Plains: Search your library for a land card, put it onto the battlefield, then shuffle.",
+     "of": 3,
+     "then": 12
+    },
+    {
+     "ask": [
+      "choose_cards",
+      "Knight of the Reliquary",
+      "Sacrifice 1 to pay: Sacrifice a Forest or Plains",
+      "END_OF_TURN"
+     ],
+     "say": "Savannah — Land - Forest Plains",
+     "of": 2,
+     "then": 13
+    },
+    {
+     "ask": [
+      "choose_action",
+      "",
+      "You have priority on Talrand's turn: choose a play or pass",
+      "END_OF_TURN"
+     ],
+     "say": "Pass priority",
+     "of": 2,
+     "then": 14
+    },
+    {
+     "ask": [
+      "choose_cards",
+      "Knight of the Reliquary",
+      "Select a card from your library",
+      "END_OF_TURN"
+     ],
+     "say": "Tinder Farm — Land",
+     "of": 11,
+     "then": 15
+    },
+    {
+     "ask": [
+      "choose_action",
+      "",
+      "You have priority on Talrand's turn: choose a play or pass",
+      "END_OF_TURN"
+     ],
+     "say": "Pass priority",
+     "of": 2,
+     "then": 16
+    },
+    {
+     "ask": [
+      "choose_action",
+      "",
+      "You have priority on your turn: choose a play or pass",
+      "UPKEEP"
+     ],
+     "say": "Activate Tinder Farm: {T}, Sacrifice CARDNAME: Add {R}{W}.",
+     "of": 10,
+     "then": 17
+    },
+    {
+     "ask": [
+      "choose_action",
+      "",
+      "You have priority on your turn: choose a play or pass",
+      "UPKEEP"
+     ],
+     "say": "Activate Bayou: {T}: Add {G}.",
+     "of": 8,
+     "then": 18
+    },
+    {
+     "ask": [
+      "choose_action",
+      "",
+      "You have priority on your turn: choose a play or pass",
+      "UPKEEP"
+     ],
+     "say": "Activate Knight of the Reliquary: {T}, Sacrifice a Forest or Plains: Search your library for a land card, put it onto the battlefield, then shuffle.",
+     "of": 6,
+     "then": 19
+    },
+    {
+     "ask": [
+      "choose_action",
+      "",
+      "You have priority on your turn: choose a play or pass",
+      "UPKEEP"
+     ],
+     "say": "Pass priority",
+     "of": 5,
+     "then": 20
+    },
+    {
+     "ask": [
+      "choose_cards",
+      "Knight of the Reliquary",
+      "Select a card from your library",
+      "UPKEEP"
+     ],
+     "say": "Urborg, Tomb of Yawgmoth — Legendary Land",
+     "of": 10,
+     "then": 21
+    },
+    {
+     "ask": [
+      "choose_action",
+      "",
+      "You have priority on your turn: choose a play or pass",
+      "UPKEEP"
+     ],
+     "say": "Activate Urborg, Tomb of Yawgmoth: {T}: Add {B}.",
+     "of": 7,
+     "then": 22
+    },
+    {
+     "ask": [
+      "choose_action",
+      "",
+      "You have priority on your turn: choose a play or pass",
+      "UPKEEP"
+     ],
+     "say": "Activate Dark Depths: {T}: Add {B}.",
+     "of": 6,
+     "then": 23
+    },
+    {
+     "ask": [
+      "choose_action",
+      "",
+      "You have priority on your turn: choose a play or pass",
+      "UPKEEP"
+     ],
+     "say": "Pass priority",
+     "of": 5,
+     "then": 24
+    },
+    {
+     "ask": [
+      "confirm",
+      "Pact of the Titan",
+      "Pay to prevent an effect",
+      "UPKEEP"
+     ],
+     "say": "Pay {4}{R}",
+     "of": 2,
+     "then": 25
+    },
+    {
+     "ask": [
+      "choose_action",
+      "",
+      "Your main phase, the stack is empty: choose a play or pass",
+      "MAIN1"
+     ],
+     "say": "Play Windswept Heath from graveyard",
+     "of": 9,
+     "then": 26
+    },
+    {
+     "ask": [
+      "choose_action",
+      "",
+      "Your main phase, the stack is empty: choose a play or pass",
+      "MAIN1"
+     ],
+     "say": "Activate Windswept Heath: {T}, Pay 1 life, Sacrifice CARDNAME: Search your library for a Forest or Plains card, put it onto the battlefield, then shuffle.",
+     "of": 4,
+     "then": 27
+    },
+    {
+     "ask": [
+      "choose_action",
+      "",
+      "You have priority on your turn: choose a play or pass",
+      "MAIN1"
+     ],
+     "say": "Pass priority",
+     "of": 2,
+     "then": 28
+    },
+    {
+     "ask": [
+      "choose_cards",
+      "Windswept Heath",
+      "Select a card from your library",
+      "MAIN1"
+     ],
+     "say": "Taiga — Land - Mountain Forest",
+     "of": 5,
+     "then": 29
+    },
+    {
+     "ask": [
+      "choose_action",
+      "",
+      "Your main phase, the stack is empty: choose a play or pass",
+      "MAIN1"
+     ],
+     "say": "Activate Fauna Shaman: {G}, {T}, Discard a creature card: Search your library for a Creature card and put it into your hand. Then shuffle.",
+     "of": 6,
+     "then": 30
+    },
+    {
+     "ask": [
+      "choose_cards",
+      "Fauna Shaman",
+      "Discard 1 to pay: Discard a creature card",
+      "MAIN1"
+     ],
+     "say": "Anger {3}{R} — Creature - Incarnation",
+     "of": 2,
+     "then": 31
+    },
+    {
+     "ask": [
+      "choose_action",
+      "",
+      "You have priority on your turn: choose a play or pass",
+      "MAIN1"
+     ],
+     "say": "Pass priority",
+     "of": 2,
+     "then": 32
+    },
+    {
+     "ask": [
+      "choose_cards",
+      "Fauna Shaman",
+      "Select a card from your library",
+      "MAIN1"
+     ],
+     "say": "Birds of Paradise {G} — Creature - Bird (4 copies)",
+     "of": 9,
+     "then": 33
+    },
+    {
+     "ask": [
+      "choose_action",
+      "",
+      "Your main phase, the stack is empty: choose a play or pass",
+      "MAIN1"
+     ],
+     "say": "Activate Vampire Hexmage: Sacrifice CARDNAME: Remove all counters from target permanent.",
+     "of": 2,
+     "then": 34
+    },
+    {
+     "ask": [
+      "choose_targets",
+      "Vampire Hexmage",
+      "Choose targets",
+      "MAIN1"
+     ],
+     "say": "Dark Depths (yours, Battlefield)",
+     "of": 10,
+     "then": 35
+    },
+    {
+     "ask": [
+      "declare_attackers",
+      "",
+      "Declare attackers: one choice for each creature that can attack",
+      "COMBAT_DECLARE_ATTACKERS"
+     ],
+     "say": "Giant Token 4/4 [Haste]: Attack Talrand, 19 life, 1 untapped creature(s) / Marit Lage 20/20 [Flying, Haste, Indestructible]: Attack Talrand, 19 life, 1 untapped creature(s)",
+     "of": 4,
+     "then": 36
+    },
+    {
+     "ask": [
+      "declare_blockers",
+      "",
+      "Declare blockers: one choice for each creature that can block",
+      "COMBAT_DECLARE_BLOCKERS"
+     ],
+     "if": {
+      "Giant Token 4/4: Block Saskia the Unyielding's Giant Token 4/4 [Haste] (attacking you)": -1,
+      "Giant Token 4/4: Don't block": -1
+     }
+    },
+    {
+     "ask": [
+      "choose_action",
+      "",
+      "You have priority on Talrand's turn: choose a play or pass",
+      "END_OF_TURN"
+     ],
+     "say": "Pass priority",
+     "of": 7,
+     "then": 38
+    },
+    {
+     "ask": [
+      "choose_targets",
+      "Force of Will",
+      "Choose the targets (you may keep the current ones)",
+      "END_OF_TURN"
+     ],
+     "say": "Talrand's Force of Will on the stack",
+     "of": 3,
+     "then": 39
+    },
+    {
+     "ask": [
+      "choose_action",
+      "",
+      "You have priority on Talrand's turn: choose a play or pass",
+      "END_OF_TURN"
+     ],
+     "say": "Pass priority",
+     "of": 7,
+     "then": 40
+    },
+    {
+     "ask": [
+      "choose_action",
+      "",
+      "You have priority on Talrand's turn: choose a play or pass",
+      "END_OF_TURN"
+     ],
+     "say": "Pass priority",
+     "of": 7,
+     "then": 41
+    },
+    {
+     "ask": [
+      "choose_action",
+      "",
+      "You have priority on Talrand's turn: choose a play or pass",
+      "END_OF_TURN"
+     ],
+     "say": "Pass priority",
+     "of": 7,
+     "then": 42
+    },
+    {
+     "ask": [
+      "choose_action",
+      "",
+      "You have priority on Talrand's turn: choose a play or pass",
+      "END_OF_TURN"
+     ],
+     "say": "Activate Fauna Shaman: {G}, {T}, Discard a creature card: Search your library for a Creature card and put it into your hand. Then shuffle.",
+     "of": 7,
+     "then": 43
+    },
+    {
+     "ask": [
+      "choose_action",
+      "",
+      "You have priority on Talrand's turn: choose a play or pass",
+      "END_OF_TURN"
+     ],
+     "say": "Pass priority",
+     "of": 3,
+     "then": 44
+    },
+    {
+     "ask": [
+      "choose_cards",
+      "Fauna Shaman",
+      "Select a card from your library",
+      "END_OF_TURN"
+     ],
+     "say": "Anger {3}{R} — Creature - Incarnation",
+     "of": 10,
+     "then": 45
+    },
+    {
+     "ask": [
+      "choose_action",
+      "",
+      "You have priority on Talrand's turn: choose a play or pass",
+      "END_OF_TURN"
+     ],
+     "say": "Activate Knight of the Reliquary: {T}, Sacrifice a Forest or Plains: Search your library for a land card, put it onto the battlefield, then shuffle.",
+     "of": 3,
+     "then": 46
+    },
+    {
+     "ask": [
+      "choose_cards",
+      "Knight of the Reliquary",
+      "Sacrifice 1 to pay: Sacrifice a Forest or Plains",
+      "END_OF_TURN"
+     ],
+     "say": "Savannah — Land - Forest Plains",
+     "of": 2,
+     "then": 47
+    },
+    {
+     "ask": [
+      "choose_action",
+      "",
+      "You have priority on Talrand's turn: choose a play or pass",
+      "END_OF_TURN"
+     ],
+     "say": "Pass priority",
+     "of": 2,
+     "then": 48
+    },
+    {
+     "ask": [
+      "choose_cards",
+      "Knight of the Reliquary",
+      "Select a card from your library",
+      "END_OF_TURN"
+     ],
+     "say": "Tinder Farm — Land",
+     "of": 11,
+     "then": 49
+    },
+    {
+     "ask": [
+      "choose_action",
+      "",
+      "You have priority on Talrand's turn: choose a play or pass",
+      "END_OF_TURN"
+     ],
+     "say": "Pass priority",
+     "of": 2,
+     "then": 16
+    },
+    {
+     "ask": [
+      "choose_action",
+      "",
+      "You have priority on Talrand's turn: choose a play or pass",
+      "END_OF_TURN"
+     ],
+     "say": "Pass priority",
+     "of": 7,
+     "then": 51
+    },
+    {
+     "ask": [
+      "choose_action",
+      "",
+      "You have priority on your turn: choose a play or pass",
+      "END_OF_TURN"
+     ],
+     "if": {
+      "Cast Force of Will with AltCost {0}, Pay 1 life, Exile a Card.Blue+Other card from your hand": 52,
+      "Pass priority": 55
+     }
+    },
+    {
+     "ask": [
+      "choose_action",
+      "",
+      "You have priority on Talrand's turn: choose a play or pass",
+      "END_OF_TURN"
+     ],
+     "say": "Pass priority",
+     "of": 7,
+     "then": 53
+    },
+    {
+     "ask": [
+      "choose_targets",
+      "Force of Will",
+      "Choose the targets (you may keep the current ones)",
+      "END_OF_TURN"
+     ],
+     "say": "Talrand's Force of Will on the stack",
+     "of": 2,
+     "then": 54
+    },
+    {
+     "ask": [
+      "choose_action",
+      "",
+      "You have priority on Talrand's turn: choose a play or pass",
+      "END_OF_TURN"
+     ],
+     "say": "Pass priority",
+     "of": 7,
+     "then": 41
+    },
+    {
+     "ask": [
+      "choose_action",
+      "",
+      "You have priority on Talrand's turn: choose a play or pass",
+      "END_OF_TURN"
+     ],
+     "say": "Pass priority",
+     "of": 7,
+     "then": 56
+    },
+    {
+     "ask": [
+      "choose_action",
+      "",
+      "You have priority on Talrand's turn: choose a play or pass",
+      "END_OF_TURN"
+     ],
+     "say": "Activate Fauna Shaman: {G}, {T}, Discard a creature card: Search your library for a Creature card and put it into your hand. Then shuffle.",
+     "of": 7,
+     "then": 57
+    },
+    {
+     "ask": [
+      "choose_action",
+      "",
+      "You have priority on Talrand's turn: choose a play or pass",
+      "END_OF_TURN"
+     ],
+     "say": "Pass priority",
+     "of": 3,
+     "then": 58
+    },
+    {
+     "ask": [
+      "choose_cards",
+      "Fauna Shaman",
+      "Select a card from your library",
+      "END_OF_TURN"
+     ],
+     "say": "Anger {3}{R} — Creature - Incarnation",
+     "of": 10,
+     "then": 59
+    },
+    {
+     "ask": [
+      "choose_action",
+      "",
+      "You have priority on Talrand's turn: choose a play or pass",
+      "END_OF_TURN"
+     ],
+     "say": "Activate Knight of the Reliquary: {T}, Sacrifice a Forest or Plains: Search your library for a land card, put it onto the battlefield, then shuffle.",
+     "of": 3,
+     "then": 60
+    },
+    {
+     "ask": [
+      "choose_cards",
+      "Knight of the Reliquary",
+      "Sacrifice 1 to pay: Sacrifice a Forest or Plains",
+      "END_OF_TURN"
+     ],
+     "say": "Savannah — Land - Forest Plains",
+     "of": 2,
+     "then": 61
+    },
+    {
+     "ask": [
+      "choose_action",
+      "",
+      "You have priority on Talrand's turn: choose a play or pass",
+      "END_OF_TURN"
+     ],
+     "say": "Pass priority",
+     "of": 2,
+     "then": 62
+    },
+    {
+     "ask": [
+      "choose_cards",
+      "Knight of the Reliquary",
+      "Select a card from your library",
+      "END_OF_TURN"
+     ],
+     "say": "Tinder Farm — Land",
+     "of": 11,
+     "then": 63
+    },
+    {
+     "ask": [
+      "choose_action",
+      "",
+      "You have priority on Talrand's turn: choose a play or pass",
+      "END_OF_TURN"
+     ],
+     "say": "Pass priority",
+     "of": 2,
+     "then": 64
+    },
+    {
+     "ask": [
+      "choose_action",
+      "",
+      "You have priority on your turn: choose a play or pass",
+      "UPKEEP"
+     ],
+     "say": "Activate Tinder Farm: {T}, Sacrifice CARDNAME: Add {R}{W}.",
+     "of": 10,
+     "then": 65
+    },
+    {
+     "ask": [
+      "choose_action",
+      "",
+      "You have priority on your turn: choose a play or pass",
+      "UPKEEP"
+     ],
+     "say": "Activate Bayou: {T}: Add {G}.",
+     "of": 8,
+     "then": 66
+    },
+    {
+     "ask": [
+      "choose_action",
+      "",
+      "You have priority on your turn: choose a play or pass",
+      "UPKEEP"
+     ],
+     "say": "Activate Knight of the Reliquary: {T}, Sacrifice a Forest or Plains: Search your library for a land card, put it onto the battlefield, then shuffle.",
+     "of": 6,
+     "then": 67
+    },
+    {
+     "ask": [
+      "choose_action",
+      "",
+      "You have priority on your turn: choose a play or pass",
+      "UPKEEP"
+     ],
+     "say": "Pass priority",
+     "of": 5,
+     "then": 68
+    },
+    {
+     "ask": [
+      "choose_cards",
+      "Knight of the Reliquary",
+      "Select a card from your library",
+      "UPKEEP"
+     ],
+     "say": "Urborg, Tomb of Yawgmoth — Legendary Land",
+     "of": 10,
+     "then": 69
+    },
+    {
+     "ask": [
+      "choose_action",
+      "",
+      "You have priority on your turn: choose a play or pass",
+      "UPKEEP"
+     ],
+     "say": "Activate Urborg, Tomb of Yawgmoth: {T}: Add {B}.",
+     "of": 7,
+     "then": 70
+    },
+    {
+     "ask": [
+      "choose_action",
+      "",
+      "You have priority on your turn: choose a play or pass",
+      "UPKEEP"
+     ],
+     "say": "Activate Dark Depths: {T}: Add {B}.",
+     "of": 6,
+     "then": 71
+    },
+    {
+     "ask": [
+      "choose_action",
+      "",
+      "You have priority on your turn: choose a play or pass",
+      "UPKEEP"
+     ],
+     "say": "Pass priority",
+     "of": 5,
+     "then": 72
+    },
+    {
+     "ask": [
+      "confirm",
+      "Pact of the Titan",
+      "Pay to prevent an effect",
+      "UPKEEP"
+     ],
+     "say": "Pay {4}{R}",
+     "of": 2,
+     "then": 73
+    },
+    {
+     "ask": [
+      "choose_action",
+      "",
+      "Your main phase, the stack is empty: choose a play or pass",
+      "MAIN1"
+     ],
+     "say": "Play Windswept Heath from graveyard",
+     "of": 9,
+     "then": 74
+    },
+    {
+     "ask": [
+      "choose_action",
+      "",
+      "Your main phase, the stack is empty: choose a play or pass",
+      "MAIN1"
+     ],
+     "say": "Activate Windswept Heath: {T}, Pay 1 life, Sacrifice CARDNAME: Search your library for a Forest or Plains card, put it onto the battlefield, then shuffle.",
+     "of": 4,
+     "then": 75
+    },
+    {
+     "ask": [
+      "choose_action",
+      "",
+      "You have priority on your turn: choose a play or pass",
+      "MAIN1"
+     ],
+     "say": "Pass priority",
+     "of": 2,
+     "then": 76
+    },
+    {
+     "ask": [
+      "choose_cards",
+      "Windswept Heath",
+      "Select a card from your library",
+      "MAIN1"
+     ],
+     "say": "Taiga — Land - Mountain Forest",
+     "of": 5,
+     "then": 77
+    },
+    {
+     "ask": [
+      "choose_action",
+      "",
+      "Your main phase, the stack is empty: choose a play or pass",
+      "MAIN1"
+     ],
+     "say": "Activate Fauna Shaman: {G}, {T}, Discard a creature card: Search your library for a Creature card and put it into your hand. Then shuffle.",
+     "of": 6,
+     "then": 78
+    },
+    {
+     "ask": [
+      "choose_cards",
+      "Fauna Shaman",
+      "Discard 1 to pay: Discard a creature card",
+      "MAIN1"
+     ],
+     "say": "Anger {3}{R} — Creature - Incarnation",
+     "of": 2,
+     "then": 79
+    },
+    {
+     "ask": [
+      "choose_action",
+      "",
+      "You have priority on your turn: choose a play or pass",
+      "MAIN1"
+     ],
+     "say": "Pass priority",
+     "of": 2,
+     "then": 80
+    },
+    {
+     "ask": [
+      "choose_cards",
+      "Fauna Shaman",
+      "Select a card from your library",
+      "MAIN1"
+     ],
+     "say": "Birds of Paradise {G} — Creature - Bird (4 copies)",
+     "of": 9,
+     "then": 81
+    },
+    {
+     "ask": [
+      "choose_action",
+      "",
+      "Your main phase, the stack is empty: choose a play or pass",
+      "MAIN1"
+     ],
+     "say": "Activate Vampire Hexmage: Sacrifice CARDNAME: Remove all counters from target permanent.",
+     "of": 2,
+     "then": 82
+    },
+    {
+     "ask": [
+      "choose_targets",
+      "Vampire Hexmage",
+      "Choose targets",
+      "MAIN1"
+     ],
+     "say": "Dark Depths (yours, Battlefield)",
+     "of": 10,
+     "then": 83
+    },
+    {
+     "ask": [
+      "declare_attackers",
+      "",
+      "Declare attackers: one choice for each creature that can attack",
+      "COMBAT_DECLARE_ATTACKERS"
+     ],
+     "say": "Giant Token 4/4 [Haste]: Attack Talrand, 20 life, 1 untapped creature(s) / Marit Lage 20/20 [Flying, Haste, Indestructible]: Attack Talrand, 20 life, 1 untapped creature(s)",
+     "of": 4,
+     "then": 84
+    },
+    {
+     "ask": [
+      "declare_blockers",
+      "",
+      "Declare blockers: one choice for each creature that can block",
+      "COMBAT_DECLARE_BLOCKERS"
+     ],
+     "if": {
+      "Giant Token 4/4: Block Saskia the Unyielding's Giant Token 4/4 [Haste] (attacking you)": -1,
+      "Giant Token 4/4: Don't block": -1
+     }
+    }
+   ]
+  }
  },
  "source": {
   "published": "Star City Games 39: Pay for the Pact",

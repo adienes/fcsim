@@ -472,7 +472,7 @@
  "measure": {
   "score": 0.0,
   "bits": 0.0,
-  "decisions": 32,
+  "decisions": 31,
   "losing": 0,
   "trapped": 0,
   "plays": 14,
@@ -481,7 +481,7 @@
    18,
    18
   ],
-  "pages": 32
+  "pages": 31
  },
  "proof": {
   "book": [

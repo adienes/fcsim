@@ -1,0 +1,969 @@
+{
+ "id": "scrapheap-samba-df83d",
+ "scored": "won if the game is won before an opponent takes a turn, or by its draw from an empty library",
+ "to_move": "Kess",
+ "commander": [
+  "Kess, Dissident Mage"
+ ],
+ "theme": "scrapheap samba",
+ "shown": {
+  "hands": true,
+  "library": true
+ },
+ "view": {
+  "turn": 1,
+  "round": 6,
+  "phase": "MAIN1",
+  "active_player": "Kess",
+  "priority_player": "Kess",
+  "viewer": "Kess",
+  "is_your_turn": true,
+  "players": [
+   {
+    "name": "Kess",
+    "life": 1,
+    "alive": true,
+    "hand_count": 5,
+    "library_count": 3,
+    "lands_played_this_turn": 0,
+    "max_land_plays": 1,
+    "command_zone": [
+     {
+      "id": 14,
+      "name": "Kess, Dissident Mage",
+      "mana_cost": "{1}{U}{B}{R}",
+      "mana_value": 4,
+      "types": "Legendary Creature - Human Wizard",
+      "is_commander": true,
+      "times_cast": 4,
+      "text": "Flying\\nDuring each of your turns, you may cast an instant or sorcery spell from your graveyard. If a spell cast this way would be put into your graveyard, exile it instead."
+     }
+    ],
+    "battlefield": [
+     {
+      "id": 9,
+      "name": "Vault of Whispers",
+      "types": "Artifact Land",
+      "text": "(Vault of Whispers isn't a spell.)\\n{T}: Add {B}."
+     },
+     {
+      "id": 10,
+      "name": "Great Furnace",
+      "types": "Artifact Land",
+      "text": "{T}: Add {R}."
+     },
+     {
+      "id": 11,
+      "name": "Embraal Gear-Smasher",
+      "types": "Creature - Human Warrior",
+      "text": "{T}, Sacrifice an artifact: Embraal Gear-Smasher deals 2 damage to each opponent.",
+      "power": 2,
+      "toughness": 3
+     },
+     {
+      "id": 12,
+      "name": "Mobile Garrison",
+      "types": "Artifact - Vehicle",
+      "text": "Whenever Mobile Garrison attacks, untap another target artifact or creature you control.\\nCrew 2 (Tap any number of creatures you control with total power 2 or more: This Vehicle becomes an artifact creature until end of turn.)",
+      "keywords": [
+       "Crew:2"
+      ]
+     },
+     {
+      "id": 13,
+      "name": "Lotus Petal",
+      "types": "Artifact",
+      "text": "{T}, Sacrifice Lotus Petal: Add one mana of any color."
+     }
+    ],
+    "lands_total": 2,
+    "lands_untapped": 2,
+    "mana_available": 3,
+    "mana_sources": [
+     "Vault of Whispers: {T}: Add {B}.",
+     "Great Furnace: {T}: Add {R}.",
+     "Lotus Petal: {T}, Sacrifice Lotus Petal: Add one mana of any color."
+    ],
+    "graveyard": [],
+    "graveyard_count": 0,
+    "known_library": [
+     {
+      "name": "Seat of the Synod",
+      "from_top": 1
+     },
+     {
+      "name": "Fling",
+      "from_bottom": 1
+     },
+     {
+      "name": "Galvanic Blast",
+      "from_top": 2
+     }
+    ]
+   },
+   {
+    "name": "Lathril",
+    "life": 11,
+    "alive": true,
+    "hand_count": 0,
+    "library_count": 10,
+    "lands_played_this_turn": 0,
+    "max_land_plays": 1,
+    "command_zone": [
+     {
+      "id": 28,
+      "name": "Lathril, Blade of the Elves",
+      "mana_cost": "{2}{B}{G}",
+      "mana_value": 4,
+      "types": "Legendary Creature - Elf Noble",
+      "is_commander": true,
+      "times_cast": 4,
+      "text": "Menace\\nWhenever Lathril, Blade of the Elves deals combat damage to a player, create that many 1/1 green Elf Warrior creature tokens.\\n{T}, Tap ten untapped Elves you control: Each opponent loses 10 life and you gain 10 life."
+     }
+    ],
+    "battlefield": [
+     {
+      "id": 27,
+      "name": "Dinrova Horror",
+      "types": "Creature - Horror",
+      "text": "When Dinrova Horror enters, return target permanent to its owner's hand, then that player discards a card.",
+      "power": 4,
+      "toughness": 4
+     }
+    ],
+    "lands_total": 0,
+    "lands_untapped": 0,
+    "mana_available": 0,
+    "graveyard": [],
+    "graveyard_count": 0
+   }
+  ],
+  "hand": [
+   {
+    "id": 1,
+    "name": "Thoughtcast",
+    "mana_cost": "{4}{U}",
+    "mana_value": 5,
+    "types": "Sorcery",
+    "oracle_text": "Affinity for artifacts (This spell costs {1} less to cast for each artifact you control.)\\nDraw two cards."
+   },
+   {
+    "id": 2,
+    "name": "Disciple of the Vault",
+    "mana_cost": "{B}",
+    "mana_value": 1,
+    "types": "Creature - Human Cleric",
+    "oracle_text": "Whenever an artifact is put into a graveyard from the battlefield, you may have target opponent lose 1 life.",
+    "power": 1,
+    "toughness": 1
+   },
+   {
+    "id": 3,
+    "name": "Atog",
+    "mana_cost": "{1}{R}",
+    "mana_value": 2,
+    "types": "Creature - Atog",
+    "oracle_text": "Sacrifice an artifact: Atog gets +2/+2 until end of turn.",
+    "power": 1,
+    "toughness": 2
+   },
+   {
+    "id": 4,
+    "name": "Aether Spellbomb",
+    "mana_cost": "{1}",
+    "mana_value": 1,
+    "types": "Artifact",
+    "oracle_text": "{U}, Sacrifice Aether Spellbomb: Return target creature to its owner's hand.\\n{1}, Sacrifice Aether Spellbomb: Draw a card."
+   },
+   {
+    "id": 5,
+    "name": "Myr Enforcer",
+    "mana_cost": "{7}",
+    "mana_value": 7,
+    "types": "Artifact Creature - Myr",
+    "oracle_text": "Affinity for artifacts (This spell costs {1} less to cast for each artifact you control.)",
+    "power": 4,
+    "toughness": 4
+   }
+  ],
+  "stack": [],
+  "recent_log": [],
+  "log_size": 3,
+  "known_texts": {
+   "Seat of the Synod": "[Artifact Land] (Seat of the Synod isn't a spell.)\\n{T}: Add {U}.",
+   "Galvanic Blast": "{R} [Instant] Galvanic Blast deals 2 damage to any target.\\nMetalcraft — Galvanic Blast deals 4 damage instead if you control three or more artifacts.",
+   "Fling": "{1}{R} [Instant] As an additional cost to cast this spell, sacrifice a creature.\\nFling deals damage equal to the sacrificed creature's power to any target."
+  }
+ },
+ "kind": {
+  "opponents": 1,
+  "their_life": {
+   "Lathril": 11
+  },
+  "won_by": [
+   "damage from spells and abilities"
+  ],
+  "plays": 10,
+  "questions": 26,
+  "extra_turns": 0,
+  "shuffles": 0,
+  "attack_wins": "no",
+  "forge_ai_wins_unopposed": false,
+  "random_wins_unopposed": "0/20"
+ },
+ "measure": {},
+ "proof": {
+  "book": [
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Disciple of the Vault {B}",
+    "of": 9,
+    "then": 1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 4,
+    "then": 2
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Thoughtcast {4}{U}",
+    "of": 7,
+    "then": 3
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 4
+   },
+   {
+    "ask": [
+     "confirm",
+     "Disciple of the Vault",
+     "Use this optional triggered ability",
+     "MAIN1"
+    ],
+    "say": "Yes: put it on the stack",
+    "of": 2,
+    "then": 5
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 6
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Play Seat of the Synod",
+    "of": 6,
+    "then": 7
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Atog {1}{R}",
+    "of": 6,
+    "then": 8
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 9
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Activate Mobile Garrison: Crew 2 (Tap any number of creatures you control with total power 2 or more: CARDNAME becomes an artifact creature until end of turn.)",
+    "of": 4,
+    "then": 10
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "Mobile Garrison",
+     "Tap creatures to pay: Crew 2",
+     "MAIN1"
+    ],
+    "say": "Atog {1}{R} — Creature - Atog, power 1 / Disciple of the Vault {B} — Creature - Human Cleric, power 1",
+    "of": 3,
+    "then": 11
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 4,
+    "then": 12
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority (go on to the next step)",
+    "of": 4,
+    "then": 13
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_BEGIN"
+    ],
+    "say": "Pass priority",
+    "of": 4,
+    "then": 14
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Embraal Gear-Smasher 2/3: Attack Lathril, 10 life, 1 untapped creature(s) / Mobile Garrison 3/4 [Crew:2]: Attack Lathril, 10 life, 1 untapped creature(s)",
+    "of": 4,
+    "then": 15
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Mobile Garrison",
+     "Choose targets",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Great Furnace (yours, Battlefield)",
+    "of": 6,
+    "then": 16
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 17
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 18
+   },
+   {
+    "ask": [
+     "declare_blockers",
+     "",
+     "Declare blockers: one choice for each creature that can block",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Dinrova Horror 4/4: Block Kess's Embraal Gear-Smasher 2/3 (attacking you)": 19,
+     "Dinrova Horror 4/4: Block Kess's Mobile Garrison 3/4 [Crew:2] (attacking you)": 37,
+     "Dinrova Horror 4/4: Don't block": 55
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 20
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Cast Galvanic Blast {R}",
+    "of": 4,
+    "then": 21
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Galvanic Blast",
+     "Choose targets",
+     "MAIN2"
+    ],
+    "say": "Lathril, 7 life",
+    "of": 6,
+    "then": 22
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 23
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Activate Atog: Sacrifice an artifact: CARDNAME gets +2/+2 until end of turn.",
+    "of": 2,
+    "then": 24
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "Atog",
+     "Sacrifice 1 to pay: Sacrifice an artifact",
+     "MAIN2"
+    ],
+    "say": "Vault of Whispers — Artifact Land",
+    "of": 4,
+    "then": 25
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 26
+   },
+   {
+    "ask": [
+     "confirm",
+     "Disciple of the Vault",
+     "Use this optional triggered ability",
+     "MAIN2"
+    ],
+    "say": "Yes: put it on the stack",
+    "of": 2,
+    "then": 27
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 28
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Activate Atog: Sacrifice an artifact: CARDNAME gets +2/+2 until end of turn.",
+    "of": 2,
+    "then": 29
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "Atog",
+     "Sacrifice 1 to pay: Sacrifice an artifact",
+     "MAIN2"
+    ],
+    "say": "Great Furnace — Artifact Land",
+    "of": 3,
+    "then": 30
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 31
+   },
+   {
+    "ask": [
+     "confirm",
+     "Disciple of the Vault",
+     "Use this optional triggered ability",
+     "MAIN2"
+    ],
+    "say": "Yes: put it on the stack",
+    "of": 2,
+    "then": 32
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 33
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Activate Atog: Sacrifice an artifact: CARDNAME gets +2/+2 until end of turn.",
+    "of": 2,
+    "then": 34
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "Atog",
+     "Sacrifice 1 to pay: Sacrifice an artifact",
+     "MAIN2"
+    ],
+    "say": "Seat of the Synod — Artifact Land",
+    "of": 2,
+    "then": 35
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Pass priority",
+    "of": 1,
+    "then": 36
+   },
+   {
+    "ask": [
+     "confirm",
+     "Disciple of the Vault",
+     "Use this optional triggered ability",
+     "MAIN2"
+    ],
+    "say": "Yes: put it on the stack",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 38
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 39
+   },
+   {
+    "ask": [
+     "confirm",
+     "Disciple of the Vault",
+     "Use this optional triggered ability",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "Yes: put it on the stack",
+    "of": 2,
+    "then": 40
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Cast Galvanic Blast {R}",
+    "of": 4,
+    "then": 41
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Galvanic Blast",
+     "Choose targets",
+     "MAIN2"
+    ],
+    "say": "Lathril, 7 life",
+    "of": 6,
+    "then": 42
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 43
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Activate Atog: Sacrifice an artifact: CARDNAME gets +2/+2 until end of turn.",
+    "of": 2,
+    "then": 44
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "Atog",
+     "Sacrifice 1 to pay: Sacrifice an artifact",
+     "MAIN2"
+    ],
+    "say": "Vault of Whispers — Artifact Land",
+    "of": 3,
+    "then": 45
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 46
+   },
+   {
+    "ask": [
+     "confirm",
+     "Disciple of the Vault",
+     "Use this optional triggered ability",
+     "MAIN2"
+    ],
+    "say": "Yes: put it on the stack",
+    "of": 2,
+    "then": 47
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 48
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Activate Atog: Sacrifice an artifact: CARDNAME gets +2/+2 until end of turn.",
+    "of": 2,
+    "then": 49
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "Atog",
+     "Sacrifice 1 to pay: Sacrifice an artifact",
+     "MAIN2"
+    ],
+    "say": "Great Furnace — Artifact Land",
+    "of": 2,
+    "then": 50
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 51
+   },
+   {
+    "ask": [
+     "confirm",
+     "Disciple of the Vault",
+     "Use this optional triggered ability",
+     "MAIN2"
+    ],
+    "say": "Yes: put it on the stack",
+    "of": 2,
+    "then": 52
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 53
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Activate Atog: Sacrifice an artifact: CARDNAME gets +2/+2 until end of turn.",
+    "of": 2,
+    "then": 54
+   },
+   {
+    "ask": [
+     "confirm",
+     "Disciple of the Vault",
+     "Use this optional triggered ability",
+     "MAIN2"
+    ],
+    "say": "Yes: put it on the stack",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 56
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Cast Galvanic Blast {R}",
+    "of": 4,
+    "then": 57
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Galvanic Blast",
+     "Choose targets",
+     "MAIN2"
+    ],
+    "say": "Lathril, 5 life",
+    "of": 7,
+    "then": 58
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 59
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Activate Atog: Sacrifice an artifact: CARDNAME gets +2/+2 until end of turn.",
+    "of": 2,
+    "then": 60
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "Atog",
+     "Sacrifice 1 to pay: Sacrifice an artifact",
+     "MAIN2"
+    ],
+    "say": "Vault of Whispers — Artifact Land",
+    "of": 4,
+    "then": 61
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 62
+   },
+   {
+    "ask": [
+     "confirm",
+     "Disciple of the Vault",
+     "Use this optional triggered ability",
+     "MAIN2"
+    ],
+    "say": "Yes: put it on the stack",
+    "of": 2,
+    "then": -1
+   }
+  ],
+  "cards": [
+   "Atog",
+   "Disciple of the Vault",
+   "Galvanic Blast",
+   "Mobile Garrison",
+   "Seat of the Synod",
+   "Thoughtcast"
+  ],
+  "library": "shown",
+  "runs": 9,
+  "opponents_questions": 1,
+  "whole": true
+ },
+ "source": {
+  "published": "Pauper Puzzles 23: scrapheap samba",
+  "url": "https://pauperpuzzles.wordpress.com/"
+ },
+ "position": {
+  "names": [
+   "Kess",
+   "Lathril"
+  ],
+  "round": 6,
+  "board": [
+   "activeplayer=p0",
+   "activephase=MAIN1",
+   "p0life=1",
+   "p0battlefield=Vault of Whispers;Great Furnace;Embraal Gear-Smasher;Mobile Garrison;Lotus Petal",
+   "p0hand=Thoughtcast;Disciple of the Vault;Atog;Aether Spellbomb;Myr Enforcer",
+   "p0graveyard=",
+   "p0library=Seat of the Synod;Galvanic Blast;Fling",
+   "p0exile=",
+   "p1life=11",
+   "p1battlefield=Dinrova Horror",
+   "p1hand=",
+   "p1graveyard=",
+   "p1library=Plains;Island;Swamp;Mountain;Forest;Plains;Island;Swamp;Mountain;Forest",
+   "p1exile=",
+   "p0command=Kess, Dissident Mage|IsCommander",
+   "p1command=Lathril, Blade of the Elves|IsCommander"
+  ],
+  "copies": [],
+  "commander_damage": [],
+  "commander_casts": [
+   {
+    "owner": 0,
+    "commander": "Kess, Dissident Mage",
+    "n": 4
+   },
+   {
+    "owner": 1,
+    "commander": "Lathril, Blade of the Elves",
+    "n": 4
+   }
+  ]
+ }
+}

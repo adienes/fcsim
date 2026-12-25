@@ -1,0 +1,4400 @@
+{
+ "id": "who-dares-wins-38b74",
+ "scored": "won if the game is won before an opponent takes a turn, or by its draw from an empty library",
+ "to_move": "Brago",
+ "commander": [
+  "Brago, King Eternal"
+ ],
+ "theme": "who dares wins",
+ "shown": {
+  "hands": true,
+  "library": true
+ },
+ "view": {
+  "turn": 2,
+  "round": 6,
+  "phase": "UPKEEP",
+  "active_player": "Brago",
+  "priority_player": "Brago",
+  "viewer": "Brago",
+  "is_your_turn": true,
+  "players": [
+   {
+    "name": "Brago",
+    "life": 15,
+    "alive": true,
+    "hand_count": 5,
+    "library_count": 0,
+    "lands_played_this_turn": 0,
+    "max_land_plays": 1,
+    "command_zone": [
+     {
+      "id": 15,
+      "name": "Brago, King Eternal",
+      "mana_cost": "{2}{W}{U}",
+      "mana_value": 4,
+      "types": "Legendary Creature - Spirit Noble",
+      "is_commander": true,
+      "times_cast": 4,
+      "text": "Flying\\nWhenever Brago, King Eternal deals combat damage to a player, exile any number of target nonland permanents you control, then return those cards to the battlefield under their owner's control."
+     }
+    ],
+    "battlefield": [
+     {
+      "id": 6,
+      "name": "Intrepid Hero",
+      "types": "Creature - Human Soldier",
+      "text": "{T}: Destroy target creature with power 4 or greater.",
+      "power": 1,
+      "toughness": 1
+     },
+     {
+      "id": 7,
+      "name": "Aura Thief",
+      "types": "Creature - Illusion",
+      "text": "Flying\\nWhen Aura Thief dies, you gain control of all enchantments. (You don't get to move Auras.)",
+      "power": 2,
+      "toughness": 2,
+      "keywords": [
+       "Flying"
+      ]
+     },
+     {
+      "id": 8,
+      "name": "Surrakar Banisher",
+      "types": "Creature - Surrakar",
+      "text": "When Surrakar Banisher enters, you may return target tapped creature to its owner's hand.",
+      "power": 3,
+      "toughness": 3
+     },
+     {
+      "id": 9,
+      "name": "Jinxed Choker",
+      "types": "Artifact",
+      "text": "At the beginning of your end step, target opponent gains control of Jinxed Choker and puts a charge counter on it.\\nAt the beginning of your upkeep, Jinxed Choker deals damage to you equal to the number of charge counters on it.\\n{3}: Put a charge counter on Jinxed Choker or remove one from it.",
+      "counters": {
+       "Charge": 2
+      }
+     },
+     {
+      "id": 10,
+      "name": "Plains",
+      "types": "Basic Land - Plains",
+      "text": "({T}: Add {W}.)"
+     },
+     {
+      "id": 11,
+      "name": "Plains",
+      "types": "Basic Land - Plains",
+      "text": "({T}: Add {W}.)"
+     },
+     {
+      "id": 12,
+      "name": "Island",
+      "types": "Basic Land - Island",
+      "text": "({T}: Add {U}.)"
+     },
+     {
+      "id": 13,
+      "name": "Island",
+      "types": "Basic Land - Island",
+      "text": "({T}: Add {U}.)"
+     },
+     {
+      "id": 14,
+      "name": "Forbidding Watchtower",
+      "types": "Land",
+      "text": "Forbidding Watchtower enters tapped.\\n{T}: Add {W}.\\n{1}{W}: Forbidding Watchtower becomes a 1/5 white Soldier creature until end of turn. It's still a land."
+     }
+    ],
+    "lands_total": 5,
+    "lands_untapped": 5,
+    "mana_available": 5,
+    "mana_sources": [
+     "Plains: {T}: Add {W}.",
+     "Plains: {T}: Add {W}.",
+     "Island: {T}: Add {U}.",
+     "Island: {T}: Add {U}.",
+     "Forbidding Watchtower: {T}: Add {W}."
+    ],
+    "graveyard": [],
+    "graveyard_count": 0
+   },
+   {
+    "name": "Azusa",
+    "life": 1,
+    "alive": true,
+    "hand_count": 0,
+    "library_count": 10,
+    "lands_played_this_turn": 0,
+    "max_land_plays": 1,
+    "command_zone": [
+     {
+      "id": 42,
+      "name": "Azusa, Lost but Seeking",
+      "mana_cost": "{2}{G}",
+      "mana_value": 3,
+      "types": "Legendary Creature - Human Monk",
+      "is_commander": true,
+      "times_cast": 4,
+      "text": "You may play two additional lands on each of your turns."
+     }
+    ],
+    "battlefield": [
+     {
+      "id": 28,
+      "name": "Angelic Wall",
+      "types": "Creature - Wall",
+      "text": "Defender (This creature can't attack.)\\nFlying",
+      "power": 0,
+      "toughness": 4,
+      "keywords": [
+       "Flying",
+       "Defender"
+      ]
+     },
+     {
+      "id": 29,
+      "name": "Auriok Replica",
+      "types": "Artifact Creature - Cleric",
+      "text": "{W}, Sacrifice Auriok Replica: Prevent all damage a source of your choice would deal to you this turn.",
+      "power": 2,
+      "toughness": 2
+     },
+     {
+      "id": 30,
+      "name": "Platinum Angel",
+      "types": "Artifact Creature - Zombie",
+      "text": "Flying\\nYou can't lose the game and your opponents can't win the game.",
+      "power": 6,
+      "toughness": 6,
+      "equipped_by": [
+       "Nim Deathmantle"
+      ],
+      "keywords": [
+       "Flying",
+       "Intimidate"
+      ]
+     },
+     {
+      "id": 31,
+      "name": "Nim Deathmantle",
+      "types": "Artifact - Equipment",
+      "text": "Equipped creature gets +2/+2, has intimidate, and is a black Zombie. (A creature with intimidate can't be blocked except by artifact creatures and/or creatures that share a color with it.)\\nWhenever a nontoken creature is put into your graveyard from the battlefield, you may pay {4}. If you do, return that card to the battlefield and attach Nim Deathmantle to it.\\nEquip {4}",
+      "attached_to": "Platinum Angel",
+      "attached_to_id": 30,
+      "keywords": [
+       "Equip:4"
+      ]
+     },
+     {
+      "id": 32,
+      "name": "Blind Obedience",
+      "types": "Enchantment",
+      "text": "Extort (Whenever you cast a spell, you may pay {W/B}. If you do, each opponent loses 1 life and you gain that much life.)\\nArtifacts and creatures your opponents control enter tapped.",
+      "keywords": [
+       "Extort"
+      ]
+     },
+     {
+      "id": 33,
+      "name": "Plains",
+      "types": "Basic Land - Plains",
+      "text": "({T}: Add {W}.)"
+     },
+     {
+      "id": 34,
+      "name": "Plains",
+      "types": "Basic Land - Plains",
+      "text": "({T}: Add {W}.)"
+     },
+     {
+      "id": 35,
+      "name": "Plains",
+      "types": "Basic Land - Plains",
+      "text": "({T}: Add {W}.)"
+     },
+     {
+      "id": 36,
+      "name": "Plains",
+      "types": "Basic Land - Plains",
+      "text": "({T}: Add {W}.)"
+     },
+     {
+      "id": 37,
+      "name": "Plains",
+      "types": "Basic Land - Plains",
+      "text": "({T}: Add {W}.)"
+     },
+     {
+      "id": 38,
+      "name": "Plains",
+      "types": "Basic Land - Plains",
+      "text": "({T}: Add {W}.)"
+     },
+     {
+      "id": 39,
+      "name": "Plains",
+      "types": "Basic Land - Plains",
+      "text": "({T}: Add {W}.)"
+     },
+     {
+      "id": 40,
+      "name": "Plains",
+      "types": "Basic Land - Plains",
+      "text": "({T}: Add {W}.)"
+     },
+     {
+      "id": 41,
+      "name": "Plains",
+      "types": "Basic Land - Plains",
+      "text": "({T}: Add {W}.)"
+     }
+    ],
+    "lands_total": 9,
+    "lands_untapped": 9,
+    "mana_available": 9,
+    "graveyard": [],
+    "graveyard_count": 0
+   }
+  ],
+  "hand": [
+   {
+    "id": 1,
+    "name": "Intervention Pact",
+    "mana_cost": "{0}",
+    "mana_value": 0,
+    "types": "Instant",
+    "oracle_text": "The next time a source of your choice would deal damage to you this turn, prevent that damage. You gain life equal to the damage prevented this way.\\nAt the beginning of your next upkeep, pay {1}{W}{W}. If you don't, you lose the game."
+   },
+   {
+    "id": 2,
+    "name": "Cloudshift",
+    "mana_cost": "{W}",
+    "mana_value": 1,
+    "types": "Instant",
+    "oracle_text": "Exile target creature you control, then return that card to the battlefield under your control."
+   },
+   {
+    "id": 3,
+    "name": "Harm's Way",
+    "mana_cost": "{W}",
+    "mana_value": 1,
+    "types": "Instant",
+    "oracle_text": "The next 2 damage that a source of your choice would deal to you and/or permanents you control this turn is dealt to any target instead."
+   },
+   {
+    "id": 4,
+    "name": "Silence",
+    "mana_cost": "{W}",
+    "mana_value": 1,
+    "types": "Instant",
+    "oracle_text": "Your opponents can't cast spells this turn."
+   },
+   {
+    "id": 5,
+    "name": "Repeal",
+    "mana_cost": "{X}{U}",
+    "mana_value": 1,
+    "types": "Instant",
+    "oracle_text": "Return target nonland permanent with mana value X to its owner's hand.\\nDraw a card."
+   }
+  ],
+  "stack": [
+   {
+    "id": 403087,
+    "source": "Jinxed Choker",
+    "controller": "Brago",
+    "is_spell": false,
+    "is_trigger": true,
+    "description": "At the beginning of your upkeep, Jinxed Choker deals damage to you equal to the number of charge counters on it. [Phase: Brago]"
+   }
+  ],
+  "recent_log": [],
+  "log_size": 6
+ },
+ "kind": {
+  "opponents": 1,
+  "their_life": {
+   "Azusa": 1
+  },
+  "won_by": [
+   "life loss"
+  ],
+  "plays": 3,
+  "questions": 15,
+  "extra_turns": 0,
+  "shuffles": 0,
+  "attack_wins": "no",
+  "forge_ai_wins_unopposed": false,
+  "random_wins_unopposed": "0/20"
+ },
+ "measure": {},
+ "proof": {
+  "book": [
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "UPKEEP"
+    ],
+    "say": "Cast Harm's Way {W}",
+    "of": 10,
+    "then": 1
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Harm's Way",
+     "Choose targets",
+     "UPKEEP"
+    ],
+    "say": "Aura Thief 2/2 (yours, Battlefield)",
+    "of": 8,
+    "then": 2
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "UPKEEP"
+    ],
+    "say": "Pass priority",
+    "of": 9,
+    "then": 3
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Brago's turn: choose a play or pass",
+     "UPKEEP"
+    ],
+    "if": {
+     "Activate Auriok Replica: {W}, Sacrifice CARDNAME: Prevent all damage a source of your choice would deal to you this turn.": 4,
+     "Pass priority": 126
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "UPKEEP"
+    ],
+    "say": "Pass priority",
+    "of": 9,
+    "then": 5
+   },
+   {
+    "ask": [
+     "confirm",
+     "Nim Deathmantle",
+     "Use this optional triggered ability",
+     "UPKEEP"
+    ],
+    "if": {
+     "Yes: put it on the stack": 6,
+     "No: skip it": 113
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "UPKEEP"
+    ],
+    "say": "Pass priority",
+    "of": 9,
+    "then": 7
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Brago's turn: choose a play or pass",
+     "UPKEEP"
+    ],
+    "if": {
+     "Activate Auriok Replica: {W}, Sacrifice CARDNAME: Prevent all damage a source of your choice would deal to you this turn.": 8,
+     "Pass priority": 25
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "UPKEEP"
+    ],
+    "say": "Pass priority",
+    "of": 9,
+    "then": 9
+   },
+   {
+    "ask": [
+     "confirm",
+     "Nim Deathmantle",
+     "Use this optional triggered ability",
+     "UPKEEP"
+    ],
+    "if": {
+     "Yes: put it on the stack": 10,
+     "No: skip it": 10
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "UPKEEP"
+    ],
+    "say": "Pass priority",
+    "of": 9,
+    "then": 11
+   },
+   {
+    "ask": [
+     "choose_entity",
+     "Auriok Replica",
+     "Choose a source ",
+     "UPKEEP"
+    ],
+    "if": {
+     "Angelic Wall 0/4 (yours, Battlefield)": 12,
+     "Platinum Angel 4/4 (yours, Battlefield)": 12,
+     "Nim Deathmantle (yours, Battlefield)": 12,
+     "Blind Obedience (yours, Battlefield)": 12,
+     "Plains (yours, Battlefield) [tapped]": 12,
+     "Plains (yours, Battlefield)": 12,
+     "Auriok Replica 2/2 (yours, Graveyard)": 12,
+     "Azusa, Lost but Seeking 1/2 (yours, Command)": 12,
+     "Intrepid Hero 1/1 (Brago's, Battlefield)": 12,
+     "Aura Thief 2/2 (Brago's, Battlefield)": 12,
+     "Surrakar Banisher 3/3 (Brago's, Battlefield)": 12,
+     "Jinxed Choker (Brago's, Battlefield)": 12,
+     "Plains (Brago's, Battlefield) [tapped]": 12,
+     "Plains (Brago's, Battlefield)": 12,
+     "Island (Brago's, Battlefield)": 12,
+     "Forbidding Watchtower (Brago's, Battlefield)": 12,
+     "Harm's Way (Brago's, Stack)": 12,
+     "Brago, King Eternal 2/4 (Brago's, Command)": 12
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "UPKEEP"
+    ],
+    "say": "Pass priority",
+    "of": 9,
+    "then": 13
+   },
+   {
+    "ask": [
+     "choose_entity",
+     "Auriok Replica",
+     "Choose a source ",
+     "UPKEEP"
+    ],
+    "if": {
+     "Angelic Wall 0/4 (yours, Battlefield)": 14,
+     "Platinum Angel 4/4 (yours, Battlefield)": 14,
+     "Nim Deathmantle (yours, Battlefield)": 14,
+     "Blind Obedience (yours, Battlefield)": 14,
+     "Plains (yours, Battlefield) [tapped]": 14,
+     "Plains (yours, Battlefield)": 14,
+     "Auriok Replica 2/2 (yours, Graveyard)": 14,
+     "Azusa, Lost but Seeking 1/2 (yours, Command)": 14,
+     "Intrepid Hero 1/1 (Brago's, Battlefield)": 14,
+     "Aura Thief 2/2 (Brago's, Battlefield)": 14,
+     "Surrakar Banisher 3/3 (Brago's, Battlefield)": 14,
+     "Jinxed Choker (Brago's, Battlefield)": 14,
+     "Plains (Brago's, Battlefield) [tapped]": 14,
+     "Plains (Brago's, Battlefield)": 14,
+     "Island (Brago's, Battlefield)": 14,
+     "Forbidding Watchtower (Brago's, Battlefield)": 14,
+     "Harm's Way (Brago's, Stack)": 14,
+     "Brago, King Eternal 2/4 (Brago's, Command)": 14
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "UPKEEP"
+    ],
+    "say": "Pass priority",
+    "of": 9,
+    "then": 15
+   },
+   {
+    "ask": [
+     "choose_entity",
+     "Harm's Way",
+     "Choose a source ",
+     "UPKEEP"
+    ],
+    "say": "Jinxed Choker (yours, Battlefield)",
+    "of": 17,
+    "then": 16
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "UPKEEP"
+    ],
+    "say": "Pass priority",
+    "of": 9,
+    "then": 17
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "UPKEEP"
+    ],
+    "say": "Pass priority",
+    "of": 9,
+    "then": 18
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "UPKEEP"
+    ],
+    "say": "Activate Intrepid Hero: {T}: Destroy target creature with power 4 or greater.",
+    "of": 9,
+    "then": 19
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "UPKEEP"
+    ],
+    "say": "Cast Intervention Pact {0}",
+    "of": 8,
+    "then": 20
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "UPKEEP"
+    ],
+    "say": "Pass priority",
+    "of": 7,
+    "then": 21
+   },
+   {
+    "ask": [
+     "confirm",
+     "Blind Obedience",
+     "Use this optional triggered ability",
+     "UPKEEP"
+    ],
+    "say": "Yes: put it on the stack",
+    "of": 2,
+    "then": 22
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "UPKEEP"
+    ],
+    "say": "Pass priority",
+    "of": 6,
+    "then": 23
+   },
+   {
+    "ask": [
+     "choose_entity",
+     "Intervention Pact",
+     "Choose a source ",
+     "UPKEEP"
+    ],
+    "say": "Intrepid Hero 1/1 (yours, Battlefield)",
+    "of": 15,
+    "then": 24
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "UPKEEP"
+    ],
+    "say": "Pass priority",
+    "of": 6,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_entity",
+     "Auriok Replica",
+     "Choose a source ",
+     "UPKEEP"
+    ],
+    "if": {
+     "Angelic Wall 0/4 (yours, Battlefield)": 26,
+     "Platinum Angel 4/4 (yours, Battlefield)": 26,
+     "Nim Deathmantle (yours, Battlefield)": 26,
+     "Blind Obedience (yours, Battlefield)": 26,
+     "Plains (yours, Battlefield) [tapped]": 26,
+     "Plains (yours, Battlefield)": 26,
+     "Auriok Replica 4/4 (yours, Battlefield)": 26,
+     "Azusa, Lost but Seeking 1/2 (yours, Command)": 26,
+     "Intrepid Hero 1/1 (Brago's, Battlefield)": 26,
+     "Aura Thief 2/2 (Brago's, Battlefield)": 26,
+     "Surrakar Banisher 3/3 (Brago's, Battlefield)": 26,
+     "Jinxed Choker (Brago's, Battlefield)": 26,
+     "Plains (Brago's, Battlefield) [tapped]": 26,
+     "Plains (Brago's, Battlefield)": 26,
+     "Island (Brago's, Battlefield)": 26,
+     "Forbidding Watchtower (Brago's, Battlefield)": 26,
+     "Harm's Way (Brago's, Stack)": 26,
+     "Brago, King Eternal 2/4 (Brago's, Command)": 26
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "UPKEEP"
+    ],
+    "say": "Pass priority",
+    "of": 9,
+    "then": 27
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Brago's turn: choose a play or pass",
+     "UPKEEP"
+    ],
+    "if": {
+     "Activate Auriok Replica: {W}, Sacrifice CARDNAME: Prevent all damage a source of your choice would deal to you this turn.": 28,
+     "Pass priority": 32
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "UPKEEP"
+    ],
+    "say": "Pass priority",
+    "of": 9,
+    "then": 29
+   },
+   {
+    "ask": [
+     "confirm",
+     "Nim Deathmantle",
+     "Use this optional triggered ability",
+     "UPKEEP"
+    ],
+    "if": {
+     "Yes: put it on the stack": 30,
+     "No: skip it": 30
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "UPKEEP"
+    ],
+    "say": "Pass priority",
+    "of": 9,
+    "then": 31
+   },
+   {
+    "ask": [
+     "choose_entity",
+     "Auriok Replica",
+     "Choose a source ",
+     "UPKEEP"
+    ],
+    "if": {
+     "Angelic Wall 0/4 (yours, Battlefield)": 14,
+     "Platinum Angel 4/4 (yours, Battlefield)": 14,
+     "Nim Deathmantle (yours, Battlefield)": 14,
+     "Blind Obedience (yours, Battlefield)": 14,
+     "Plains (yours, Battlefield) [tapped]": 14,
+     "Plains (yours, Battlefield)": 14,
+     "Auriok Replica 2/2 (yours, Graveyard)": 14,
+     "Azusa, Lost but Seeking 1/2 (yours, Command)": 14,
+     "Intrepid Hero 1/1 (Brago's, Battlefield)": 14,
+     "Aura Thief 2/2 (Brago's, Battlefield)": 14,
+     "Surrakar Banisher 3/3 (Brago's, Battlefield)": 14,
+     "Jinxed Choker (Brago's, Battlefield)": 14,
+     "Plains (Brago's, Battlefield) [tapped]": 14,
+     "Plains (Brago's, Battlefield)": 14,
+     "Island (Brago's, Battlefield)": 14,
+     "Forbidding Watchtower (Brago's, Battlefield)": 14,
+     "Harm's Way (Brago's, Stack)": 14,
+     "Brago, King Eternal 2/4 (Brago's, Command)": 14
+    }
+   },
+   {
+    "ask": [
+     "choose_entity",
+     "Harm's Way",
+     "Choose a source ",
+     "UPKEEP"
+    ],
+    "say": "Jinxed Choker (yours, Battlefield)",
+    "of": 18,
+    "then": 33
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "UPKEEP"
+    ],
+    "say": "Pass priority",
+    "of": 9,
+    "then": 34
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Brago's turn: choose a play or pass",
+     "UPKEEP"
+    ],
+    "if": {
+     "Activate Auriok Replica: {W}, Sacrifice CARDNAME: Prevent all damage a source of your choice would deal to you this turn.": 35,
+     "Pass priority": 39
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "UPKEEP"
+    ],
+    "say": "Pass priority",
+    "of": 9,
+    "then": 36
+   },
+   {
+    "ask": [
+     "confirm",
+     "Nim Deathmantle",
+     "Use this optional triggered ability",
+     "UPKEEP"
+    ],
+    "if": {
+     "Yes: put it on the stack": 37,
+     "No: skip it": 37
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "UPKEEP"
+    ],
+    "say": "Pass priority",
+    "of": 9,
+    "then": 38
+   },
+   {
+    "ask": [
+     "choose_entity",
+     "Auriok Replica",
+     "Choose a source ",
+     "UPKEEP"
+    ],
+    "if": {
+     "Angelic Wall 0/4 (yours, Battlefield)": 16,
+     "Platinum Angel 4/4 (yours, Battlefield)": 16,
+     "Nim Deathmantle (yours, Battlefield)": 16,
+     "Blind Obedience (yours, Battlefield)": 16,
+     "Plains (yours, Battlefield) [tapped]": 16,
+     "Plains (yours, Battlefield)": 16,
+     "Auriok Replica 2/2 (yours, Graveyard)": 16,
+     "Azusa, Lost but Seeking 1/2 (yours, Command)": 16,
+     "Intrepid Hero 1/1 (Brago's, Battlefield)": 16,
+     "Aura Thief 2/2 (Brago's, Battlefield)": 16,
+     "Surrakar Banisher 3/3 (Brago's, Battlefield)": 16,
+     "Jinxed Choker (Brago's, Battlefield)": 16,
+     "Plains (Brago's, Battlefield) [tapped]": 16,
+     "Plains (Brago's, Battlefield)": 16,
+     "Island (Brago's, Battlefield)": 16,
+     "Forbidding Watchtower (Brago's, Battlefield)": 16,
+     "Brago, King Eternal 2/4 (Brago's, Command)": 16
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "UPKEEP"
+    ],
+    "say": "Pass priority",
+    "of": 9,
+    "then": 40
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Brago's turn: choose a play or pass",
+     "UPKEEP"
+    ],
+    "if": {
+     "Activate Auriok Replica: {W}, Sacrifice CARDNAME: Prevent all damage a source of your choice would deal to you this turn.": 41,
+     "Pass priority": 45
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "UPKEEP"
+    ],
+    "say": "Pass priority",
+    "of": 9,
+    "then": 42
+   },
+   {
+    "ask": [
+     "confirm",
+     "Nim Deathmantle",
+     "Use this optional triggered ability",
+     "UPKEEP"
+    ],
+    "if": {
+     "Yes: put it on the stack": 43,
+     "No: skip it": 43
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "UPKEEP"
+    ],
+    "say": "Pass priority",
+    "of": 9,
+    "then": 44
+   },
+   {
+    "ask": [
+     "choose_entity",
+     "Auriok Replica",
+     "Choose a source ",
+     "UPKEEP"
+    ],
+    "if": {
+     "Angelic Wall 0/4 (yours, Battlefield)": 17,
+     "Platinum Angel 4/4 (yours, Battlefield)": 17,
+     "Nim Deathmantle (yours, Battlefield)": 17,
+     "Blind Obedience (yours, Battlefield)": 17,
+     "Plains (yours, Battlefield) [tapped]": 17,
+     "Plains (yours, Battlefield)": 17,
+     "Auriok Replica 2/2 (yours, Graveyard)": 17,
+     "Azusa, Lost but Seeking 1/2 (yours, Command)": 17,
+     "Intrepid Hero 1/1 (Brago's, Battlefield)": 17,
+     "Surrakar Banisher 3/3 (Brago's, Battlefield)": 17,
+     "Jinxed Choker (Brago's, Battlefield)": 17,
+     "Plains (Brago's, Battlefield) [tapped]": 17,
+     "Plains (Brago's, Battlefield)": 17,
+     "Island (Brago's, Battlefield)": 17,
+     "Forbidding Watchtower (Brago's, Battlefield)": 17,
+     "Aura Thief 2/2 (Brago's, Battlefield)": 17,
+     "Brago, King Eternal 2/4 (Brago's, Command)": 17
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "UPKEEP"
+    ],
+    "say": "Activate Intrepid Hero: {T}: Destroy target creature with power 4 or greater.",
+    "of": 9,
+    "then": 46
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Intrepid Hero",
+     "Choose targets",
+     "UPKEEP"
+    ],
+    "say": "Platinum Angel 4/4 (Azusa's, Battlefield)",
+    "of": 2,
+    "then": 47
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "UPKEEP"
+    ],
+    "say": "Pass priority",
+    "of": 8,
+    "then": 48
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Brago's turn: choose a play or pass",
+     "UPKEEP"
+    ],
+    "if": {
+     "Activate Auriok Replica: {W}, Sacrifice CARDNAME: Prevent all damage a source of your choice would deal to you this turn.": 49,
+     "Pass priority": 53
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "UPKEEP"
+    ],
+    "say": "Pass priority",
+    "of": 8,
+    "then": 50
+   },
+   {
+    "ask": [
+     "confirm",
+     "Nim Deathmantle",
+     "Use this optional triggered ability",
+     "UPKEEP"
+    ],
+    "if": {
+     "Yes: put it on the stack": 51,
+     "No: skip it": 51
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "UPKEEP"
+    ],
+    "say": "Pass priority",
+    "of": 8,
+    "then": 52
+   },
+   {
+    "ask": [
+     "choose_entity",
+     "Auriok Replica",
+     "Choose a source ",
+     "UPKEEP"
+    ],
+    "if": {
+     "Angelic Wall 0/4 (yours, Battlefield)": 19,
+     "Platinum Angel 4/4 (yours, Battlefield)": 19,
+     "Nim Deathmantle (yours, Battlefield)": 19,
+     "Plains (yours, Battlefield) [tapped]": 19,
+     "Plains (yours, Battlefield)": 19,
+     "Auriok Replica 2/2 (yours, Graveyard)": 19,
+     "Azusa, Lost but Seeking 1/2 (yours, Command)": 19,
+     "Intrepid Hero 1/1 (Brago's, Battlefield)": 19,
+     "Surrakar Banisher 3/3 (Brago's, Battlefield)": 19,
+     "Jinxed Choker (Brago's, Battlefield)": 19,
+     "Plains (Brago's, Battlefield) [tapped]": 19,
+     "Plains (Brago's, Battlefield)": 19,
+     "Island (Brago's, Battlefield)": 19,
+     "Forbidding Watchtower (Brago's, Battlefield)": 19,
+     "Blind Obedience (Brago's, Battlefield)": 19,
+     "Brago, King Eternal 2/4 (Brago's, Command)": 19
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "UPKEEP"
+    ],
+    "say": "Pass priority",
+    "of": 8,
+    "then": 54
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Brago's turn: choose a play or pass",
+     "UPKEEP"
+    ],
+    "if": {
+     "Activate Auriok Replica: {W}, Sacrifice CARDNAME: Prevent all damage a source of your choice would deal to you this turn.": 55,
+     "Pass priority": 60
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "UPKEEP"
+    ],
+    "say": "Pass priority",
+    "of": 8,
+    "then": 56
+   },
+   {
+    "ask": [
+     "confirm",
+     "Nim Deathmantle",
+     "Use this optional triggered ability",
+     "UPKEEP"
+    ],
+    "if": {
+     "Yes: put it on the stack": 57,
+     "No: skip it": 57
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "UPKEEP"
+    ],
+    "say": "Cast Intervention Pact {0}",
+    "of": 8,
+    "then": 58
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "UPKEEP"
+    ],
+    "say": "Pass priority",
+    "of": 7,
+    "then": 59
+   },
+   {
+    "ask": [
+     "confirm",
+     "Blind Obedience",
+     "Use this optional triggered ability",
+     "UPKEEP"
+    ],
+    "say": "Yes: put it on the stack",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "confirm",
+     "Nim Deathmantle",
+     "Use this optional triggered ability",
+     "UPKEEP"
+    ],
+    "if": {
+     "Yes: put it on the stack": 61,
+     "No: skip it": 72
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "UPKEEP"
+    ],
+    "say": "Cast Cloudshift {W}",
+    "of": 8,
+    "then": 62
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Cloudshift",
+     "Choose targets",
+     "UPKEEP"
+    ],
+    "say": "Surrakar Banisher 3/3 (yours, Battlefield)",
+    "of": 2,
+    "then": 63
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "UPKEEP"
+    ],
+    "say": "Pass priority",
+    "of": 6,
+    "then": 64
+   },
+   {
+    "ask": [
+     "confirm",
+     "Blind Obedience",
+     "Use this optional triggered ability",
+     "UPKEEP"
+    ],
+    "say": "No: skip it",
+    "of": 2,
+    "then": 65
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "UPKEEP"
+    ],
+    "say": "Pass priority",
+    "of": 6,
+    "then": 66
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Surrakar Banisher",
+     "Choose targets",
+     "UPKEEP"
+    ],
+    "say": "Platinum Angel 6/6 (Azusa's, Battlefield)",
+    "of": 2,
+    "then": 67
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "UPKEEP"
+    ],
+    "say": "Pass priority",
+    "of": 6,
+    "then": 68
+   },
+   {
+    "ask": [
+     "confirm",
+     "Surrakar Banisher",
+     "Use this optional triggered ability",
+     "UPKEEP"
+    ],
+    "say": "Yes: put it on the stack",
+    "of": 2,
+    "then": 69
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "UPKEEP"
+    ],
+    "say": "Cast Intervention Pact {0}",
+    "of": 6,
+    "then": 70
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "UPKEEP"
+    ],
+    "say": "Pass priority",
+    "of": 1,
+    "then": 71
+   },
+   {
+    "ask": [
+     "confirm",
+     "Blind Obedience",
+     "Use this optional triggered ability",
+     "UPKEEP"
+    ],
+    "say": "Yes: put it on the stack",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "UPKEEP"
+    ],
+    "say": "Cast Cloudshift {W}",
+    "of": 8,
+    "then": 73
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Cloudshift",
+     "Choose targets",
+     "UPKEEP"
+    ],
+    "say": "Surrakar Banisher 3/3 (yours, Battlefield)",
+    "of": 2,
+    "then": 74
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "UPKEEP"
+    ],
+    "say": "Pass priority",
+    "of": 6,
+    "then": 75
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Brago's turn: choose a play or pass",
+     "UPKEEP"
+    ],
+    "if": {
+     "Activate Auriok Replica: {W}, Sacrifice CARDNAME: Prevent all damage a source of your choice would deal to you this turn.": 76,
+     "Pass priority": 87
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "UPKEEP"
+    ],
+    "say": "Pass priority",
+    "of": 6,
+    "then": 77
+   },
+   {
+    "ask": [
+     "confirm",
+     "Nim Deathmantle",
+     "Use this optional triggered ability",
+     "UPKEEP"
+    ],
+    "if": {
+     "Yes: put it on the stack": 78,
+     "No: skip it": 78
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "UPKEEP"
+    ],
+    "say": "Pass priority",
+    "of": 6,
+    "then": 79
+   },
+   {
+    "ask": [
+     "choose_entity",
+     "Auriok Replica",
+     "Choose a source ",
+     "UPKEEP"
+    ],
+    "if": {
+     "Angelic Wall 0/4 (yours, Battlefield)": 80,
+     "Nim Deathmantle (yours, Battlefield)": 80,
+     "Plains (yours, Battlefield) [tapped]": 80,
+     "Plains (yours, Battlefield)": 80,
+     "Auriok Replica 2/2 (yours, Graveyard)": 80,
+     "Azusa, Lost but Seeking 1/2 (yours, Command)": 80,
+     "Intrepid Hero 1/1 (Brago's, Battlefield)": 80,
+     "Surrakar Banisher 3/3 (Brago's, Battlefield)": 80,
+     "Jinxed Choker (Brago's, Battlefield)": 80,
+     "Plains (Brago's, Battlefield)": 80,
+     "Island (Brago's, Battlefield)": 80,
+     "Forbidding Watchtower (Brago's, Battlefield)": 80,
+     "Blind Obedience (Brago's, Battlefield)": 80,
+     "Cloudshift (Brago's, Stack)": 80,
+     "Brago, King Eternal 2/4 (Brago's, Command)": 80
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "UPKEEP"
+    ],
+    "say": "Cast Intervention Pact {0}",
+    "of": 6,
+    "then": 81
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "UPKEEP"
+    ],
+    "say": "Pass priority",
+    "of": 1,
+    "then": 82
+   },
+   {
+    "ask": [
+     "confirm",
+     "Blind Obedience",
+     "Use this optional triggered ability",
+     "UPKEEP"
+    ],
+    "say": "No: skip it",
+    "of": 2,
+    "then": 83
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "UPKEEP"
+    ],
+    "say": "Pass priority",
+    "of": 1,
+    "then": 84
+   },
+   {
+    "ask": [
+     "choose_entity",
+     "Intervention Pact",
+     "Choose a source ",
+     "UPKEEP"
+    ],
+    "say": "Intrepid Hero 1/1 (yours, Battlefield)",
+    "of": 15,
+    "then": 85
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "UPKEEP"
+    ],
+    "say": "Pass priority",
+    "of": 1,
+    "then": 86
+   },
+   {
+    "ask": [
+     "confirm",
+     "Blind Obedience",
+     "Use this optional triggered ability",
+     "UPKEEP"
+    ],
+    "say": "Yes: put it on the stack",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "confirm",
+     "Blind Obedience",
+     "Use this optional triggered ability",
+     "UPKEEP"
+    ],
+    "say": "No: skip it",
+    "of": 2,
+    "then": 88
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "UPKEEP"
+    ],
+    "say": "Pass priority",
+    "of": 6,
+    "then": 89
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Brago's turn: choose a play or pass",
+     "UPKEEP"
+    ],
+    "if": {
+     "Activate Auriok Replica: {W}, Sacrifice CARDNAME: Prevent all damage a source of your choice would deal to you this turn.": 90,
+     "Pass priority": 95
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "UPKEEP"
+    ],
+    "say": "Pass priority",
+    "of": 6,
+    "then": 91
+   },
+   {
+    "ask": [
+     "confirm",
+     "Nim Deathmantle",
+     "Use this optional triggered ability",
+     "UPKEEP"
+    ],
+    "if": {
+     "Yes: put it on the stack": 92,
+     "No: skip it": 92
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "UPKEEP"
+    ],
+    "say": "Cast Intervention Pact {0}",
+    "of": 6,
+    "then": 93
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "UPKEEP"
+    ],
+    "say": "Pass priority",
+    "of": 1,
+    "then": 94
+   },
+   {
+    "ask": [
+     "confirm",
+     "Blind Obedience",
+     "Use this optional triggered ability",
+     "UPKEEP"
+    ],
+    "say": "Yes: put it on the stack",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "UPKEEP"
+    ],
+    "say": "Pass priority",
+    "of": 6,
+    "then": 96
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Brago's turn: choose a play or pass",
+     "UPKEEP"
+    ],
+    "if": {
+     "Activate Auriok Replica: {W}, Sacrifice CARDNAME: Prevent all damage a source of your choice would deal to you this turn.": 97,
+     "Pass priority": 102
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "UPKEEP"
+    ],
+    "say": "Pass priority",
+    "of": 6,
+    "then": 98
+   },
+   {
+    "ask": [
+     "confirm",
+     "Nim Deathmantle",
+     "Use this optional triggered ability",
+     "UPKEEP"
+    ],
+    "if": {
+     "Yes: put it on the stack": 99,
+     "No: skip it": 99
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "UPKEEP"
+    ],
+    "say": "Cast Intervention Pact {0}",
+    "of": 6,
+    "then": 100
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "UPKEEP"
+    ],
+    "say": "Pass priority",
+    "of": 1,
+    "then": 101
+   },
+   {
+    "ask": [
+     "confirm",
+     "Blind Obedience",
+     "Use this optional triggered ability",
+     "UPKEEP"
+    ],
+    "say": "Yes: put it on the stack",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "confirm",
+     "Surrakar Banisher",
+     "Use this optional triggered ability",
+     "UPKEEP"
+    ],
+    "say": "Yes: put it on the stack",
+    "of": 2,
+    "then": 103
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "UPKEEP"
+    ],
+    "say": "Cast Intervention Pact {0}",
+    "of": 6,
+    "then": 104
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "UPKEEP"
+    ],
+    "say": "Pass priority",
+    "of": 1,
+    "then": 105
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Brago's turn: choose a play or pass",
+     "UPKEEP"
+    ],
+    "if": {
+     "Activate Auriok Replica: {W}, Sacrifice CARDNAME: Prevent all damage a source of your choice would deal to you this turn.": 106,
+     "Pass priority": 112
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "UPKEEP"
+    ],
+    "say": "Pass priority",
+    "of": 1,
+    "then": 107
+   },
+   {
+    "ask": [
+     "confirm",
+     "Nim Deathmantle",
+     "Use this optional triggered ability",
+     "UPKEEP"
+    ],
+    "if": {
+     "Yes: put it on the stack": 108,
+     "No: skip it": 108
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "UPKEEP"
+    ],
+    "say": "Pass priority",
+    "of": 1,
+    "then": 109
+   },
+   {
+    "ask": [
+     "choose_entity",
+     "Auriok Replica",
+     "Choose a source ",
+     "UPKEEP"
+    ],
+    "if": {
+     "Angelic Wall 0/4 (yours, Battlefield)": 110,
+     "Nim Deathmantle (yours, Battlefield)": 110,
+     "Plains (yours, Battlefield) [tapped]": 110,
+     "Plains (yours, Battlefield)": 110,
+     "Auriok Replica 2/2 (yours, Graveyard)": 110,
+     "Azusa, Lost but Seeking 1/2 (yours, Command)": 110,
+     "Jinxed Choker (Brago's, Battlefield)": 110,
+     "Plains (Brago's, Battlefield)": 110,
+     "Island (Brago's, Battlefield)": 110,
+     "Forbidding Watchtower (Brago's, Battlefield)": 110,
+     "Blind Obedience (Brago's, Battlefield)": 110,
+     "Surrakar Banisher 3/3 (Brago's, Battlefield)": 110,
+     "Intervention Pact (Brago's, Stack)": 110,
+     "Brago, King Eternal 2/4 (Brago's, Command)": 110
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "UPKEEP"
+    ],
+    "say": "Pass priority",
+    "of": 1,
+    "then": 111
+   },
+   {
+    "ask": [
+     "confirm",
+     "Blind Obedience",
+     "Use this optional triggered ability",
+     "UPKEEP"
+    ],
+    "say": "Yes: put it on the stack",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "confirm",
+     "Blind Obedience",
+     "Use this optional triggered ability",
+     "UPKEEP"
+    ],
+    "say": "Yes: put it on the stack",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "UPKEEP"
+    ],
+    "say": "Pass priority",
+    "of": 9,
+    "then": 114
+   },
+   {
+    "ask": [
+     "choose_entity",
+     "Auriok Replica",
+     "Choose a source ",
+     "UPKEEP"
+    ],
+    "if": {
+     "Angelic Wall 0/4 (yours, Battlefield)": 115,
+     "Platinum Angel 6/6 (yours, Battlefield)": 115,
+     "Nim Deathmantle (yours, Battlefield)": 115,
+     "Blind Obedience (yours, Battlefield)": 115,
+     "Plains (yours, Battlefield) [tapped]": 115,
+     "Plains (yours, Battlefield)": 115,
+     "Auriok Replica 2/2 (yours, Graveyard)": 115,
+     "Azusa, Lost but Seeking 1/2 (yours, Command)": 115,
+     "Intrepid Hero 1/1 (Brago's, Battlefield)": 115,
+     "Aura Thief 2/2 (Brago's, Battlefield)": 115,
+     "Surrakar Banisher 3/3 (Brago's, Battlefield)": 115,
+     "Jinxed Choker (Brago's, Battlefield)": 115,
+     "Plains (Brago's, Battlefield) [tapped]": 115,
+     "Plains (Brago's, Battlefield)": 115,
+     "Island (Brago's, Battlefield)": 115,
+     "Forbidding Watchtower (Brago's, Battlefield)": 115,
+     "Harm's Way (Brago's, Stack)": 115,
+     "Brago, King Eternal 2/4 (Brago's, Command)": 115
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "UPKEEP"
+    ],
+    "say": "Pass priority",
+    "of": 9,
+    "then": 116
+   },
+   {
+    "ask": [
+     "choose_entity",
+     "Harm's Way",
+     "Choose a source ",
+     "UPKEEP"
+    ],
+    "say": "Jinxed Choker (yours, Battlefield)",
+    "of": 17,
+    "then": 117
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "UPKEEP"
+    ],
+    "say": "Pass priority",
+    "of": 9,
+    "then": 118
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "UPKEEP"
+    ],
+    "say": "Pass priority",
+    "of": 9,
+    "then": 119
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "UPKEEP"
+    ],
+    "say": "Activate Intrepid Hero: {T}: Destroy target creature with power 4 or greater.",
+    "of": 9,
+    "then": 120
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "UPKEEP"
+    ],
+    "say": "Cast Intervention Pact {0}",
+    "of": 8,
+    "then": 121
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "UPKEEP"
+    ],
+    "say": "Pass priority",
+    "of": 7,
+    "then": 122
+   },
+   {
+    "ask": [
+     "confirm",
+     "Blind Obedience",
+     "Use this optional triggered ability",
+     "UPKEEP"
+    ],
+    "say": "Yes: put it on the stack",
+    "of": 2,
+    "then": 123
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "UPKEEP"
+    ],
+    "say": "Pass priority",
+    "of": 6,
+    "then": 124
+   },
+   {
+    "ask": [
+     "choose_entity",
+     "Intervention Pact",
+     "Choose a source ",
+     "UPKEEP"
+    ],
+    "say": "Intrepid Hero 1/1 (yours, Battlefield)",
+    "of": 15,
+    "then": 125
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "UPKEEP"
+    ],
+    "say": "Pass priority",
+    "of": 6,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_entity",
+     "Harm's Way",
+     "Choose a source ",
+     "UPKEEP"
+    ],
+    "say": "Jinxed Choker (yours, Battlefield)",
+    "of": 17,
+    "then": 127
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "UPKEEP"
+    ],
+    "say": "Pass priority",
+    "of": 9,
+    "then": 128
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Brago's turn: choose a play or pass",
+     "UPKEEP"
+    ],
+    "if": {
+     "Activate Auriok Replica: {W}, Sacrifice CARDNAME: Prevent all damage a source of your choice would deal to you this turn.": 129,
+     "Pass priority": 142
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "UPKEEP"
+    ],
+    "say": "Pass priority",
+    "of": 9,
+    "then": 130
+   },
+   {
+    "ask": [
+     "confirm",
+     "Nim Deathmantle",
+     "Use this optional triggered ability",
+     "UPKEEP"
+    ],
+    "if": {
+     "Yes: put it on the stack": 131,
+     "No: skip it": 140
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "UPKEEP"
+    ],
+    "say": "Pass priority",
+    "of": 9,
+    "then": 132
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Brago's turn: choose a play or pass",
+     "UPKEEP"
+    ],
+    "if": {
+     "Activate Auriok Replica: {W}, Sacrifice CARDNAME: Prevent all damage a source of your choice would deal to you this turn.": 133,
+     "Pass priority": 139
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "UPKEEP"
+    ],
+    "say": "Pass priority",
+    "of": 9,
+    "then": 134
+   },
+   {
+    "ask": [
+     "confirm",
+     "Nim Deathmantle",
+     "Use this optional triggered ability",
+     "UPKEEP"
+    ],
+    "if": {
+     "Yes: put it on the stack": 135,
+     "No: skip it": 135
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "UPKEEP"
+    ],
+    "say": "Pass priority",
+    "of": 9,
+    "then": 136
+   },
+   {
+    "ask": [
+     "choose_entity",
+     "Auriok Replica",
+     "Choose a source ",
+     "UPKEEP"
+    ],
+    "if": {
+     "Angelic Wall 0/4 (yours, Battlefield)": 137,
+     "Platinum Angel 4/4 (yours, Battlefield)": 137,
+     "Nim Deathmantle (yours, Battlefield)": 137,
+     "Blind Obedience (yours, Battlefield)": 137,
+     "Plains (yours, Battlefield) [tapped]": 137,
+     "Plains (yours, Battlefield)": 137,
+     "Auriok Replica 2/2 (yours, Graveyard)": 137,
+     "Azusa, Lost but Seeking 1/2 (yours, Command)": 137,
+     "Intrepid Hero 1/1 (Brago's, Battlefield)": 137,
+     "Aura Thief 2/2 (Brago's, Battlefield)": 137,
+     "Surrakar Banisher 3/3 (Brago's, Battlefield)": 137,
+     "Jinxed Choker (Brago's, Battlefield)": 137,
+     "Plains (Brago's, Battlefield) [tapped]": 137,
+     "Plains (Brago's, Battlefield)": 137,
+     "Island (Brago's, Battlefield)": 137,
+     "Forbidding Watchtower (Brago's, Battlefield)": 137,
+     "Brago, King Eternal 2/4 (Brago's, Command)": 137
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "UPKEEP"
+    ],
+    "say": "Pass priority",
+    "of": 9,
+    "then": 138
+   },
+   {
+    "ask": [
+     "choose_entity",
+     "Auriok Replica",
+     "Choose a source ",
+     "UPKEEP"
+    ],
+    "if": {
+     "Angelic Wall 0/4 (yours, Battlefield)": 16,
+     "Platinum Angel 4/4 (yours, Battlefield)": 16,
+     "Nim Deathmantle (yours, Battlefield)": 16,
+     "Blind Obedience (yours, Battlefield)": 16,
+     "Plains (yours, Battlefield) [tapped]": 16,
+     "Plains (yours, Battlefield)": 16,
+     "Auriok Replica 2/2 (yours, Graveyard)": 16,
+     "Azusa, Lost but Seeking 1/2 (yours, Command)": 16,
+     "Intrepid Hero 1/1 (Brago's, Battlefield)": 16,
+     "Aura Thief 2/2 (Brago's, Battlefield)": 16,
+     "Surrakar Banisher 3/3 (Brago's, Battlefield)": 16,
+     "Jinxed Choker (Brago's, Battlefield)": 16,
+     "Plains (Brago's, Battlefield) [tapped]": 16,
+     "Plains (Brago's, Battlefield)": 16,
+     "Island (Brago's, Battlefield)": 16,
+     "Forbidding Watchtower (Brago's, Battlefield)": 16,
+     "Brago, King Eternal 2/4 (Brago's, Command)": 16
+    }
+   },
+   {
+    "ask": [
+     "choose_entity",
+     "Auriok Replica",
+     "Choose a source ",
+     "UPKEEP"
+    ],
+    "if": {
+     "Angelic Wall 0/4 (yours, Battlefield)": 33,
+     "Platinum Angel 4/4 (yours, Battlefield)": 33,
+     "Nim Deathmantle (yours, Battlefield)": 33,
+     "Blind Obedience (yours, Battlefield)": 33,
+     "Plains (yours, Battlefield) [tapped]": 33,
+     "Plains (yours, Battlefield)": 33,
+     "Auriok Replica 4/4 (yours, Battlefield)": 33,
+     "Azusa, Lost but Seeking 1/2 (yours, Command)": 33,
+     "Intrepid Hero 1/1 (Brago's, Battlefield)": 33,
+     "Aura Thief 2/2 (Brago's, Battlefield)": 33,
+     "Surrakar Banisher 3/3 (Brago's, Battlefield)": 33,
+     "Jinxed Choker (Brago's, Battlefield)": 33,
+     "Plains (Brago's, Battlefield) [tapped]": 33,
+     "Plains (Brago's, Battlefield)": 33,
+     "Island (Brago's, Battlefield)": 33,
+     "Forbidding Watchtower (Brago's, Battlefield)": 33,
+     "Brago, King Eternal 2/4 (Brago's, Command)": 33
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "UPKEEP"
+    ],
+    "say": "Pass priority",
+    "of": 9,
+    "then": 141
+   },
+   {
+    "ask": [
+     "choose_entity",
+     "Auriok Replica",
+     "Choose a source ",
+     "UPKEEP"
+    ],
+    "if": {
+     "Angelic Wall 0/4 (yours, Battlefield)": 117,
+     "Platinum Angel 6/6 (yours, Battlefield)": 117,
+     "Nim Deathmantle (yours, Battlefield)": 117,
+     "Blind Obedience (yours, Battlefield)": 117,
+     "Plains (yours, Battlefield) [tapped]": 117,
+     "Plains (yours, Battlefield)": 117,
+     "Auriok Replica 2/2 (yours, Graveyard)": 117,
+     "Azusa, Lost but Seeking 1/2 (yours, Command)": 117,
+     "Intrepid Hero 1/1 (Brago's, Battlefield)": 117,
+     "Aura Thief 2/2 (Brago's, Battlefield)": 117,
+     "Surrakar Banisher 3/3 (Brago's, Battlefield)": 117,
+     "Jinxed Choker (Brago's, Battlefield)": 117,
+     "Plains (Brago's, Battlefield) [tapped]": 117,
+     "Plains (Brago's, Battlefield)": 117,
+     "Island (Brago's, Battlefield)": 117,
+     "Forbidding Watchtower (Brago's, Battlefield)": 117,
+     "Brago, King Eternal 2/4 (Brago's, Command)": 117
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "UPKEEP"
+    ],
+    "say": "Pass priority",
+    "of": 9,
+    "then": 143
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Brago's turn: choose a play or pass",
+     "UPKEEP"
+    ],
+    "if": {
+     "Activate Auriok Replica: {W}, Sacrifice CARDNAME: Prevent all damage a source of your choice would deal to you this turn.": 144,
+     "Pass priority": 157
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "UPKEEP"
+    ],
+    "say": "Pass priority",
+    "of": 9,
+    "then": 145
+   },
+   {
+    "ask": [
+     "confirm",
+     "Nim Deathmantle",
+     "Use this optional triggered ability",
+     "UPKEEP"
+    ],
+    "if": {
+     "Yes: put it on the stack": 146,
+     "No: skip it": 155
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "UPKEEP"
+    ],
+    "say": "Pass priority",
+    "of": 9,
+    "then": 147
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Brago's turn: choose a play or pass",
+     "UPKEEP"
+    ],
+    "if": {
+     "Activate Auriok Replica: {W}, Sacrifice CARDNAME: Prevent all damage a source of your choice would deal to you this turn.": 148,
+     "Pass priority": 154
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "UPKEEP"
+    ],
+    "say": "Pass priority",
+    "of": 9,
+    "then": 149
+   },
+   {
+    "ask": [
+     "confirm",
+     "Nim Deathmantle",
+     "Use this optional triggered ability",
+     "UPKEEP"
+    ],
+    "if": {
+     "Yes: put it on the stack": 150,
+     "No: skip it": 150
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "UPKEEP"
+    ],
+    "say": "Pass priority",
+    "of": 9,
+    "then": 151
+   },
+   {
+    "ask": [
+     "choose_entity",
+     "Auriok Replica",
+     "Choose a source ",
+     "UPKEEP"
+    ],
+    "if": {
+     "Angelic Wall 0/4 (yours, Battlefield)": 152,
+     "Platinum Angel 4/4 (yours, Battlefield)": 152,
+     "Nim Deathmantle (yours, Battlefield)": 152,
+     "Blind Obedience (yours, Battlefield)": 152,
+     "Plains (yours, Battlefield) [tapped]": 152,
+     "Plains (yours, Battlefield)": 152,
+     "Auriok Replica 2/2 (yours, Graveyard)": 152,
+     "Azusa, Lost but Seeking 1/2 (yours, Command)": 152,
+     "Intrepid Hero 1/1 (Brago's, Battlefield)": 152,
+     "Surrakar Banisher 3/3 (Brago's, Battlefield)": 152,
+     "Jinxed Choker (Brago's, Battlefield)": 152,
+     "Plains (Brago's, Battlefield) [tapped]": 152,
+     "Plains (Brago's, Battlefield)": 152,
+     "Island (Brago's, Battlefield)": 152,
+     "Forbidding Watchtower (Brago's, Battlefield)": 152,
+     "Aura Thief 2/2 (Brago's, Battlefield)": 152,
+     "Brago, King Eternal 2/4 (Brago's, Command)": 152
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "UPKEEP"
+    ],
+    "say": "Pass priority",
+    "of": 9,
+    "then": 153
+   },
+   {
+    "ask": [
+     "choose_entity",
+     "Auriok Replica",
+     "Choose a source ",
+     "UPKEEP"
+    ],
+    "if": {
+     "Angelic Wall 0/4 (yours, Battlefield)": 17,
+     "Platinum Angel 4/4 (yours, Battlefield)": 17,
+     "Nim Deathmantle (yours, Battlefield)": 17,
+     "Blind Obedience (yours, Battlefield)": 17,
+     "Plains (yours, Battlefield) [tapped]": 17,
+     "Plains (yours, Battlefield)": 17,
+     "Auriok Replica 2/2 (yours, Graveyard)": 17,
+     "Azusa, Lost but Seeking 1/2 (yours, Command)": 17,
+     "Intrepid Hero 1/1 (Brago's, Battlefield)": 17,
+     "Surrakar Banisher 3/3 (Brago's, Battlefield)": 17,
+     "Jinxed Choker (Brago's, Battlefield)": 17,
+     "Plains (Brago's, Battlefield) [tapped]": 17,
+     "Plains (Brago's, Battlefield)": 17,
+     "Island (Brago's, Battlefield)": 17,
+     "Forbidding Watchtower (Brago's, Battlefield)": 17,
+     "Aura Thief 2/2 (Brago's, Battlefield)": 17,
+     "Brago, King Eternal 2/4 (Brago's, Command)": 17
+    }
+   },
+   {
+    "ask": [
+     "choose_entity",
+     "Auriok Replica",
+     "Choose a source ",
+     "UPKEEP"
+    ],
+    "if": {
+     "Angelic Wall 0/4 (yours, Battlefield)": 39,
+     "Platinum Angel 4/4 (yours, Battlefield)": 39,
+     "Nim Deathmantle (yours, Battlefield)": 39,
+     "Blind Obedience (yours, Battlefield)": 39,
+     "Plains (yours, Battlefield) [tapped]": 39,
+     "Plains (yours, Battlefield)": 39,
+     "Auriok Replica 4/4 (yours, Battlefield)": 39,
+     "Azusa, Lost but Seeking 1/2 (yours, Command)": 39,
+     "Intrepid Hero 1/1 (Brago's, Battlefield)": 39,
+     "Surrakar Banisher 3/3 (Brago's, Battlefield)": 39,
+     "Jinxed Choker (Brago's, Battlefield)": 39,
+     "Plains (Brago's, Battlefield) [tapped]": 39,
+     "Plains (Brago's, Battlefield)": 39,
+     "Island (Brago's, Battlefield)": 39,
+     "Forbidding Watchtower (Brago's, Battlefield)": 39,
+     "Aura Thief 2/2 (Brago's, Battlefield)": 39,
+     "Brago, King Eternal 2/4 (Brago's, Command)": 39
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "UPKEEP"
+    ],
+    "say": "Pass priority",
+    "of": 9,
+    "then": 156
+   },
+   {
+    "ask": [
+     "choose_entity",
+     "Auriok Replica",
+     "Choose a source ",
+     "UPKEEP"
+    ],
+    "if": {
+     "Angelic Wall 0/4 (yours, Battlefield)": 118,
+     "Platinum Angel 6/6 (yours, Battlefield)": 118,
+     "Nim Deathmantle (yours, Battlefield)": 118,
+     "Blind Obedience (yours, Battlefield)": 118,
+     "Plains (yours, Battlefield) [tapped]": 118,
+     "Plains (yours, Battlefield)": 118,
+     "Auriok Replica 2/2 (yours, Graveyard)": 118,
+     "Azusa, Lost but Seeking 1/2 (yours, Command)": 118,
+     "Intrepid Hero 1/1 (Brago's, Battlefield)": 118,
+     "Surrakar Banisher 3/3 (Brago's, Battlefield)": 118,
+     "Jinxed Choker (Brago's, Battlefield)": 118,
+     "Plains (Brago's, Battlefield) [tapped]": 118,
+     "Plains (Brago's, Battlefield)": 118,
+     "Island (Brago's, Battlefield)": 118,
+     "Forbidding Watchtower (Brago's, Battlefield)": 118,
+     "Aura Thief 2/2 (Brago's, Battlefield)": 118,
+     "Brago, King Eternal 2/4 (Brago's, Command)": 118
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "UPKEEP"
+    ],
+    "say": "Activate Intrepid Hero: {T}: Destroy target creature with power 4 or greater.",
+    "of": 9,
+    "then": 158
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "UPKEEP"
+    ],
+    "say": "Pass priority",
+    "of": 8,
+    "then": 159
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Brago's turn: choose a play or pass",
+     "UPKEEP"
+    ],
+    "if": {
+     "Activate Auriok Replica: {W}, Sacrifice CARDNAME: Prevent all damage a source of your choice would deal to you this turn.": 160,
+     "Pass priority": 208
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "UPKEEP"
+    ],
+    "say": "Pass priority",
+    "of": 8,
+    "then": 161
+   },
+   {
+    "ask": [
+     "confirm",
+     "Nim Deathmantle",
+     "Use this optional triggered ability",
+     "UPKEEP"
+    ],
+    "if": {
+     "Yes: put it on the stack": 162,
+     "No: skip it": 206
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "UPKEEP"
+    ],
+    "say": "Pass priority",
+    "of": 8,
+    "then": 163
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Brago's turn: choose a play or pass",
+     "UPKEEP"
+    ],
+    "if": {
+     "Activate Auriok Replica: {W}, Sacrifice CARDNAME: Prevent all damage a source of your choice would deal to you this turn.": 164,
+     "Pass priority": 170
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "UPKEEP"
+    ],
+    "say": "Pass priority",
+    "of": 8,
+    "then": 165
+   },
+   {
+    "ask": [
+     "confirm",
+     "Nim Deathmantle",
+     "Use this optional triggered ability",
+     "UPKEEP"
+    ],
+    "if": {
+     "Yes: put it on the stack": 166,
+     "No: skip it": 166
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "UPKEEP"
+    ],
+    "say": "Pass priority",
+    "of": 8,
+    "then": 167
+   },
+   {
+    "ask": [
+     "choose_entity",
+     "Auriok Replica",
+     "Choose a source ",
+     "UPKEEP"
+    ],
+    "if": {
+     "Angelic Wall 0/4 (yours, Battlefield)": 168,
+     "Platinum Angel 4/4 (yours, Battlefield)": 168,
+     "Nim Deathmantle (yours, Battlefield)": 168,
+     "Plains (yours, Battlefield) [tapped]": 168,
+     "Plains (yours, Battlefield)": 168,
+     "Auriok Replica 2/2 (yours, Graveyard)": 168,
+     "Azusa, Lost but Seeking 1/2 (yours, Command)": 168,
+     "Intrepid Hero 1/1 (Brago's, Battlefield)": 168,
+     "Surrakar Banisher 3/3 (Brago's, Battlefield)": 168,
+     "Jinxed Choker (Brago's, Battlefield)": 168,
+     "Plains (Brago's, Battlefield) [tapped]": 168,
+     "Plains (Brago's, Battlefield)": 168,
+     "Island (Brago's, Battlefield)": 168,
+     "Forbidding Watchtower (Brago's, Battlefield)": 168,
+     "Blind Obedience (Brago's, Battlefield)": 168,
+     "Brago, King Eternal 2/4 (Brago's, Command)": 168
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "UPKEEP"
+    ],
+    "say": "Pass priority",
+    "of": 8,
+    "then": 169
+   },
+   {
+    "ask": [
+     "choose_entity",
+     "Auriok Replica",
+     "Choose a source ",
+     "UPKEEP"
+    ],
+    "if": {
+     "Angelic Wall 0/4 (yours, Battlefield)": 19,
+     "Platinum Angel 4/4 (yours, Battlefield)": 19,
+     "Nim Deathmantle (yours, Battlefield)": 19,
+     "Plains (yours, Battlefield) [tapped]": 19,
+     "Plains (yours, Battlefield)": 19,
+     "Auriok Replica 2/2 (yours, Graveyard)": 19,
+     "Azusa, Lost but Seeking 1/2 (yours, Command)": 19,
+     "Intrepid Hero 1/1 (Brago's, Battlefield)": 19,
+     "Surrakar Banisher 3/3 (Brago's, Battlefield)": 19,
+     "Jinxed Choker (Brago's, Battlefield)": 19,
+     "Plains (Brago's, Battlefield) [tapped]": 19,
+     "Plains (Brago's, Battlefield)": 19,
+     "Island (Brago's, Battlefield)": 19,
+     "Forbidding Watchtower (Brago's, Battlefield)": 19,
+     "Blind Obedience (Brago's, Battlefield)": 19,
+     "Brago, King Eternal 2/4 (Brago's, Command)": 19
+    }
+   },
+   {
+    "ask": [
+     "choose_entity",
+     "Auriok Replica",
+     "Choose a source ",
+     "UPKEEP"
+    ],
+    "if": {
+     "Angelic Wall 0/4 (yours, Battlefield)": 171,
+     "Platinum Angel 4/4 (yours, Battlefield)": 171,
+     "Nim Deathmantle (yours, Battlefield)": 171,
+     "Plains (yours, Battlefield) [tapped]": 171,
+     "Plains (yours, Battlefield)": 171,
+     "Auriok Replica 4/4 (yours, Battlefield)": 171,
+     "Azusa, Lost but Seeking 1/2 (yours, Command)": 171,
+     "Intrepid Hero 1/1 (Brago's, Battlefield)": 171,
+     "Surrakar Banisher 3/3 (Brago's, Battlefield)": 171,
+     "Jinxed Choker (Brago's, Battlefield)": 171,
+     "Plains (Brago's, Battlefield) [tapped]": 171,
+     "Plains (Brago's, Battlefield)": 171,
+     "Island (Brago's, Battlefield)": 171,
+     "Forbidding Watchtower (Brago's, Battlefield)": 171,
+     "Blind Obedience (Brago's, Battlefield)": 171,
+     "Brago, King Eternal 2/4 (Brago's, Command)": 171
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "UPKEEP"
+    ],
+    "say": "Pass priority",
+    "of": 8,
+    "then": 172
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Brago's turn: choose a play or pass",
+     "UPKEEP"
+    ],
+    "if": {
+     "Activate Auriok Replica: {W}, Sacrifice CARDNAME: Prevent all damage a source of your choice would deal to you this turn.": 173,
+     "Pass priority": 177
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "UPKEEP"
+    ],
+    "say": "Pass priority",
+    "of": 8,
+    "then": 174
+   },
+   {
+    "ask": [
+     "confirm",
+     "Nim Deathmantle",
+     "Use this optional triggered ability",
+     "UPKEEP"
+    ],
+    "if": {
+     "Yes: put it on the stack": 175,
+     "No: skip it": 175
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "UPKEEP"
+    ],
+    "say": "Pass priority",
+    "of": 8,
+    "then": 176
+   },
+   {
+    "ask": [
+     "choose_entity",
+     "Auriok Replica",
+     "Choose a source ",
+     "UPKEEP"
+    ],
+    "if": {
+     "Angelic Wall 0/4 (yours, Battlefield)": 19,
+     "Platinum Angel 4/4 (yours, Battlefield)": 19,
+     "Nim Deathmantle (yours, Battlefield)": 19,
+     "Plains (yours, Battlefield) [tapped]": 19,
+     "Plains (yours, Battlefield)": 19,
+     "Auriok Replica 2/2 (yours, Graveyard)": 19,
+     "Azusa, Lost but Seeking 1/2 (yours, Command)": 19,
+     "Intrepid Hero 1/1 (Brago's, Battlefield)": 19,
+     "Surrakar Banisher 3/3 (Brago's, Battlefield)": 19,
+     "Jinxed Choker (Brago's, Battlefield)": 19,
+     "Plains (Brago's, Battlefield) [tapped]": 19,
+     "Plains (Brago's, Battlefield)": 19,
+     "Island (Brago's, Battlefield)": 19,
+     "Forbidding Watchtower (Brago's, Battlefield)": 19,
+     "Blind Obedience (Brago's, Battlefield)": 19,
+     "Brago, King Eternal 2/4 (Brago's, Command)": 19
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "UPKEEP"
+    ],
+    "say": "Pass priority",
+    "of": 8,
+    "then": 178
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Brago's turn: choose a play or pass",
+     "UPKEEP"
+    ],
+    "if": {
+     "Activate Auriok Replica: {W}, Sacrifice CARDNAME: Prevent all damage a source of your choice would deal to you this turn.": 179,
+     "Pass priority": 184
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "UPKEEP"
+    ],
+    "say": "Pass priority",
+    "of": 8,
+    "then": 180
+   },
+   {
+    "ask": [
+     "confirm",
+     "Nim Deathmantle",
+     "Use this optional triggered ability",
+     "UPKEEP"
+    ],
+    "if": {
+     "Yes: put it on the stack": 181,
+     "No: skip it": 181
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "UPKEEP"
+    ],
+    "say": "Cast Intervention Pact {0}",
+    "of": 8,
+    "then": 182
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "UPKEEP"
+    ],
+    "say": "Pass priority",
+    "of": 7,
+    "then": 183
+   },
+   {
+    "ask": [
+     "confirm",
+     "Blind Obedience",
+     "Use this optional triggered ability",
+     "UPKEEP"
+    ],
+    "say": "Yes: put it on the stack",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "confirm",
+     "Nim Deathmantle",
+     "Use this optional triggered ability",
+     "UPKEEP"
+    ],
+    "if": {
+     "Yes: put it on the stack": 185,
+     "No: skip it": 196
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "UPKEEP"
+    ],
+    "say": "Cast Cloudshift {W}",
+    "of": 8,
+    "then": 186
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Cloudshift",
+     "Choose targets",
+     "UPKEEP"
+    ],
+    "say": "Surrakar Banisher 3/3 (yours, Battlefield)",
+    "of": 2,
+    "then": 187
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "UPKEEP"
+    ],
+    "say": "Pass priority",
+    "of": 6,
+    "then": 188
+   },
+   {
+    "ask": [
+     "confirm",
+     "Blind Obedience",
+     "Use this optional triggered ability",
+     "UPKEEP"
+    ],
+    "say": "No: skip it",
+    "of": 2,
+    "then": 189
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "UPKEEP"
+    ],
+    "say": "Pass priority",
+    "of": 6,
+    "then": 190
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Surrakar Banisher",
+     "Choose targets",
+     "UPKEEP"
+    ],
+    "say": "Platinum Angel 6/6 (Azusa's, Battlefield)",
+    "of": 3,
+    "then": 191
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "UPKEEP"
+    ],
+    "say": "Pass priority",
+    "of": 6,
+    "then": 192
+   },
+   {
+    "ask": [
+     "confirm",
+     "Surrakar Banisher",
+     "Use this optional triggered ability",
+     "UPKEEP"
+    ],
+    "say": "Yes: put it on the stack",
+    "of": 2,
+    "then": 193
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "UPKEEP"
+    ],
+    "say": "Cast Intervention Pact {0}",
+    "of": 6,
+    "then": 194
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "UPKEEP"
+    ],
+    "say": "Pass priority",
+    "of": 1,
+    "then": 195
+   },
+   {
+    "ask": [
+     "confirm",
+     "Blind Obedience",
+     "Use this optional triggered ability",
+     "UPKEEP"
+    ],
+    "say": "Yes: put it on the stack",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "UPKEEP"
+    ],
+    "say": "Cast Intervention Pact {0}",
+    "of": 8,
+    "then": 197
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "UPKEEP"
+    ],
+    "say": "Pass priority",
+    "of": 7,
+    "then": 198
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Brago's turn: choose a play or pass",
+     "UPKEEP"
+    ],
+    "if": {
+     "Activate Auriok Replica: {W}, Sacrifice CARDNAME: Prevent all damage a source of your choice would deal to you this turn.": 199,
+     "Pass priority": 205
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "UPKEEP"
+    ],
+    "say": "Pass priority",
+    "of": 7,
+    "then": 200
+   },
+   {
+    "ask": [
+     "confirm",
+     "Nim Deathmantle",
+     "Use this optional triggered ability",
+     "UPKEEP"
+    ],
+    "if": {
+     "Yes: put it on the stack": 201,
+     "No: skip it": 201
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "UPKEEP"
+    ],
+    "say": "Cast Cloudshift {W}",
+    "of": 7,
+    "then": 202
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Cloudshift",
+     "Choose targets",
+     "UPKEEP"
+    ],
+    "say": "Intrepid Hero 1/1 (yours, Battlefield)",
+    "of": 2,
+    "then": 203
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "UPKEEP"
+    ],
+    "say": "Pass priority",
+    "of": 1,
+    "then": 204
+   },
+   {
+    "ask": [
+     "confirm",
+     "Blind Obedience",
+     "Use this optional triggered ability",
+     "UPKEEP"
+    ],
+    "say": "Yes: put it on the stack",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "confirm",
+     "Blind Obedience",
+     "Use this optional triggered ability",
+     "UPKEEP"
+    ],
+    "say": "Yes: put it on the stack",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "UPKEEP"
+    ],
+    "say": "Pass priority",
+    "of": 8,
+    "then": 207
+   },
+   {
+    "ask": [
+     "choose_entity",
+     "Auriok Replica",
+     "Choose a source ",
+     "UPKEEP"
+    ],
+    "if": {
+     "Angelic Wall 0/4 (yours, Battlefield)": 120,
+     "Platinum Angel 6/6 (yours, Battlefield)": 120,
+     "Nim Deathmantle (yours, Battlefield)": 120,
+     "Plains (yours, Battlefield) [tapped]": 120,
+     "Plains (yours, Battlefield)": 120,
+     "Auriok Replica 2/2 (yours, Graveyard)": 120,
+     "Azusa, Lost but Seeking 1/2 (yours, Command)": 120,
+     "Intrepid Hero 1/1 (Brago's, Battlefield)": 120,
+     "Surrakar Banisher 3/3 (Brago's, Battlefield)": 120,
+     "Jinxed Choker (Brago's, Battlefield)": 120,
+     "Plains (Brago's, Battlefield) [tapped]": 120,
+     "Plains (Brago's, Battlefield)": 120,
+     "Island (Brago's, Battlefield)": 120,
+     "Forbidding Watchtower (Brago's, Battlefield)": 120,
+     "Blind Obedience (Brago's, Battlefield)": 120,
+     "Brago, King Eternal 2/4 (Brago's, Command)": 120
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "UPKEEP"
+    ],
+    "say": "Pass priority",
+    "of": 8,
+    "then": 209
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Brago's turn: choose a play or pass",
+     "UPKEEP"
+    ],
+    "if": {
+     "Activate Auriok Replica: {W}, Sacrifice CARDNAME: Prevent all damage a source of your choice would deal to you this turn.": 210,
+     "Pass priority": 233
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "UPKEEP"
+    ],
+    "say": "Pass priority",
+    "of": 8,
+    "then": 211
+   },
+   {
+    "ask": [
+     "confirm",
+     "Nim Deathmantle",
+     "Use this optional triggered ability",
+     "UPKEEP"
+    ],
+    "if": {
+     "Yes: put it on the stack": 212,
+     "No: skip it": 228
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "UPKEEP"
+    ],
+    "say": "Pass priority",
+    "of": 8,
+    "then": 213
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Brago's turn: choose a play or pass",
+     "UPKEEP"
+    ],
+    "if": {
+     "Activate Auriok Replica: {W}, Sacrifice CARDNAME: Prevent all damage a source of your choice would deal to you this turn.": 214,
+     "Pass priority": 219
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "UPKEEP"
+    ],
+    "say": "Pass priority",
+    "of": 8,
+    "then": 215
+   },
+   {
+    "ask": [
+     "confirm",
+     "Nim Deathmantle",
+     "Use this optional triggered ability",
+     "UPKEEP"
+    ],
+    "if": {
+     "Yes: put it on the stack": 216,
+     "No: skip it": 216
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "UPKEEP"
+    ],
+    "say": "Cast Intervention Pact {0}",
+    "of": 8,
+    "then": 217
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "UPKEEP"
+    ],
+    "say": "Pass priority",
+    "of": 7,
+    "then": 218
+   },
+   {
+    "ask": [
+     "confirm",
+     "Blind Obedience",
+     "Use this optional triggered ability",
+     "UPKEEP"
+    ],
+    "say": "Yes: put it on the stack",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_entity",
+     "Auriok Replica",
+     "Choose a source ",
+     "UPKEEP"
+    ],
+    "if": {
+     "Angelic Wall 0/4 (yours, Battlefield)": 220,
+     "Nim Deathmantle (yours, Battlefield)": 220,
+     "Plains (yours, Battlefield) [tapped]": 220,
+     "Plains (yours, Battlefield)": 220,
+     "Auriok Replica 4/4 (yours, Battlefield)": 220,
+     "Platinum Angel 6/6 (yours, Battlefield)": 220,
+     "Azusa, Lost but Seeking 1/2 (yours, Command)": 220,
+     "Intrepid Hero 1/1 (Brago's, Battlefield)": 220,
+     "Surrakar Banisher 3/3 (Brago's, Battlefield)": 220,
+     "Jinxed Choker (Brago's, Battlefield)": 220,
+     "Plains (Brago's, Battlefield) [tapped]": 220,
+     "Plains (Brago's, Battlefield)": 220,
+     "Island (Brago's, Battlefield)": 220,
+     "Forbidding Watchtower (Brago's, Battlefield)": 220,
+     "Blind Obedience (Brago's, Battlefield)": 220,
+     "Brago, King Eternal 2/4 (Brago's, Command)": 220
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "UPKEEP"
+    ],
+    "say": "Pass priority",
+    "of": 8,
+    "then": 221
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Brago's turn: choose a play or pass",
+     "UPKEEP"
+    ],
+    "if": {
+     "Activate Auriok Replica: {W}, Sacrifice CARDNAME: Prevent all damage a source of your choice would deal to you this turn.": 222,
+     "Pass priority": 227
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "UPKEEP"
+    ],
+    "say": "Pass priority",
+    "of": 8,
+    "then": 223
+   },
+   {
+    "ask": [
+     "confirm",
+     "Nim Deathmantle",
+     "Use this optional triggered ability",
+     "UPKEEP"
+    ],
+    "if": {
+     "Yes: put it on the stack": 224,
+     "No: skip it": 224
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "UPKEEP"
+    ],
+    "say": "Cast Intervention Pact {0}",
+    "of": 8,
+    "then": 225
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "UPKEEP"
+    ],
+    "say": "Pass priority",
+    "of": 7,
+    "then": 226
+   },
+   {
+    "ask": [
+     "confirm",
+     "Blind Obedience",
+     "Use this optional triggered ability",
+     "UPKEEP"
+    ],
+    "say": "Yes: put it on the stack",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "confirm",
+     "Nim Deathmantle",
+     "Use this optional triggered ability",
+     "UPKEEP"
+    ],
+    "if": {
+     "Yes: put it on the stack": 185,
+     "No: skip it": 196
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "UPKEEP"
+    ],
+    "say": "Pass priority",
+    "of": 8,
+    "then": 229
+   },
+   {
+    "ask": [
+     "choose_entity",
+     "Auriok Replica",
+     "Choose a source ",
+     "UPKEEP"
+    ],
+    "if": {
+     "Angelic Wall 0/4 (yours, Battlefield)": 230,
+     "Nim Deathmantle (yours, Battlefield)": 230,
+     "Plains (yours, Battlefield) [tapped]": 230,
+     "Plains (yours, Battlefield)": 230,
+     "Auriok Replica 2/2 (yours, Graveyard)": 230,
+     "Platinum Angel 6/6 (yours, Battlefield)": 230,
+     "Azusa, Lost but Seeking 1/2 (yours, Command)": 230,
+     "Intrepid Hero 1/1 (Brago's, Battlefield)": 230,
+     "Surrakar Banisher 3/3 (Brago's, Battlefield)": 230,
+     "Jinxed Choker (Brago's, Battlefield)": 230,
+     "Plains (Brago's, Battlefield) [tapped]": 230,
+     "Plains (Brago's, Battlefield)": 230,
+     "Island (Brago's, Battlefield)": 230,
+     "Forbidding Watchtower (Brago's, Battlefield)": 230,
+     "Blind Obedience (Brago's, Battlefield)": 230,
+     "Brago, King Eternal 2/4 (Brago's, Command)": 230
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "UPKEEP"
+    ],
+    "say": "Cast Intervention Pact {0}",
+    "of": 8,
+    "then": 231
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "UPKEEP"
+    ],
+    "say": "Pass priority",
+    "of": 7,
+    "then": 232
+   },
+   {
+    "ask": [
+     "confirm",
+     "Blind Obedience",
+     "Use this optional triggered ability",
+     "UPKEEP"
+    ],
+    "say": "Yes: put it on the stack",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "confirm",
+     "Nim Deathmantle",
+     "Use this optional triggered ability",
+     "UPKEEP"
+    ],
+    "if": {
+     "Yes: put it on the stack": 234,
+     "No: skip it": 291
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "UPKEEP"
+    ],
+    "say": "Cast Cloudshift {W}",
+    "of": 8,
+    "then": 235
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Cloudshift",
+     "Choose targets",
+     "UPKEEP"
+    ],
+    "say": "Surrakar Banisher 3/3 (yours, Battlefield)",
+    "of": 2,
+    "then": 236
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "UPKEEP"
+    ],
+    "say": "Pass priority",
+    "of": 6,
+    "then": 237
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Brago's turn: choose a play or pass",
+     "UPKEEP"
+    ],
+    "if": {
+     "Activate Auriok Replica: {W}, Sacrifice CARDNAME: Prevent all damage a source of your choice would deal to you this turn.": 238,
+     "Pass priority": 262
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "UPKEEP"
+    ],
+    "say": "Pass priority",
+    "of": 6,
+    "then": 239
+   },
+   {
+    "ask": [
+     "confirm",
+     "Nim Deathmantle",
+     "Use this optional triggered ability",
+     "UPKEEP"
+    ],
+    "if": {
+     "Yes: put it on the stack": 240,
+     "No: skip it": 251
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "UPKEEP"
+    ],
+    "say": "Pass priority",
+    "of": 6,
+    "then": 241
+   },
+   {
+    "ask": [
+     "choose_entity",
+     "Auriok Replica",
+     "Choose a source ",
+     "UPKEEP"
+    ],
+    "if": {
+     "Angelic Wall 0/4 (yours, Battlefield)": 242,
+     "Nim Deathmantle (yours, Battlefield)": 242,
+     "Plains (yours, Battlefield)": 242,
+     "Platinum Angel 4/4 (yours, Battlefield)": 242,
+     "Auriok Replica 4/4 (yours, Battlefield)": 242,
+     "Azusa, Lost but Seeking 1/2 (yours, Command)": 242,
+     "Intrepid Hero 1/1 (Brago's, Battlefield)": 242,
+     "Surrakar Banisher 3/3 (Brago's, Battlefield)": 242,
+     "Jinxed Choker (Brago's, Battlefield)": 242,
+     "Plains (Brago's, Battlefield)": 242,
+     "Island (Brago's, Battlefield)": 242,
+     "Forbidding Watchtower (Brago's, Battlefield)": 242,
+     "Blind Obedience (Brago's, Battlefield)": 242,
+     "Cloudshift (Brago's, Stack)": 242,
+     "Brago, King Eternal 2/4 (Brago's, Command)": 242
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "UPKEEP"
+    ],
+    "say": "Pass priority",
+    "of": 6,
+    "then": 243
+   },
+   {
+    "ask": [
+     "confirm",
+     "Blind Obedience",
+     "Use this optional triggered ability",
+     "UPKEEP"
+    ],
+    "say": "No: skip it",
+    "of": 2,
+    "then": 244
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "UPKEEP"
+    ],
+    "say": "Pass priority",
+    "of": 6,
+    "then": 245
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Surrakar Banisher",
+     "Choose targets",
+     "UPKEEP"
+    ],
+    "say": "Platinum Angel 4/4 (Azusa's, Battlefield)",
+    "of": 3,
+    "then": 246
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "UPKEEP"
+    ],
+    "say": "Pass priority",
+    "of": 6,
+    "then": 247
+   },
+   {
+    "ask": [
+     "confirm",
+     "Surrakar Banisher",
+     "Use this optional triggered ability",
+     "UPKEEP"
+    ],
+    "say": "Yes: put it on the stack",
+    "of": 2,
+    "then": 248
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "UPKEEP"
+    ],
+    "say": "Cast Intervention Pact {0}",
+    "of": 6,
+    "then": 249
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "UPKEEP"
+    ],
+    "say": "Pass priority",
+    "of": 1,
+    "then": 250
+   },
+   {
+    "ask": [
+     "confirm",
+     "Blind Obedience",
+     "Use this optional triggered ability",
+     "UPKEEP"
+    ],
+    "say": "Yes: put it on the stack",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "UPKEEP"
+    ],
+    "say": "Pass priority",
+    "of": 6,
+    "then": 252
+   },
+   {
+    "ask": [
+     "choose_entity",
+     "Auriok Replica",
+     "Choose a source ",
+     "UPKEEP"
+    ],
+    "if": {
+     "Angelic Wall 0/4 (yours, Battlefield)": 253,
+     "Nim Deathmantle (yours, Battlefield)": 253,
+     "Plains (yours, Battlefield) [tapped]": 253,
+     "Plains (yours, Battlefield)": 253,
+     "Platinum Angel 6/6 (yours, Battlefield)": 253,
+     "Auriok Replica 2/2 (yours, Graveyard)": 253,
+     "Azusa, Lost but Seeking 1/2 (yours, Command)": 253,
+     "Intrepid Hero 1/1 (Brago's, Battlefield)": 253,
+     "Surrakar Banisher 3/3 (Brago's, Battlefield)": 253,
+     "Jinxed Choker (Brago's, Battlefield)": 253,
+     "Plains (Brago's, Battlefield)": 253,
+     "Island (Brago's, Battlefield)": 253,
+     "Forbidding Watchtower (Brago's, Battlefield)": 253,
+     "Blind Obedience (Brago's, Battlefield)": 253,
+     "Cloudshift (Brago's, Stack)": 253,
+     "Brago, King Eternal 2/4 (Brago's, Command)": 253
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "UPKEEP"
+    ],
+    "say": "Pass priority",
+    "of": 6,
+    "then": 254
+   },
+   {
+    "ask": [
+     "confirm",
+     "Blind Obedience",
+     "Use this optional triggered ability",
+     "UPKEEP"
+    ],
+    "say": "No: skip it",
+    "of": 2,
+    "then": 255
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "UPKEEP"
+    ],
+    "say": "Pass priority",
+    "of": 6,
+    "then": 256
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Surrakar Banisher",
+     "Choose targets",
+     "UPKEEP"
+    ],
+    "say": "Platinum Angel 6/6 (Azusa's, Battlefield)",
+    "of": 2,
+    "then": 257
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "UPKEEP"
+    ],
+    "say": "Pass priority",
+    "of": 6,
+    "then": 258
+   },
+   {
+    "ask": [
+     "confirm",
+     "Surrakar Banisher",
+     "Use this optional triggered ability",
+     "UPKEEP"
+    ],
+    "say": "Yes: put it on the stack",
+    "of": 2,
+    "then": 259
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "UPKEEP"
+    ],
+    "say": "Cast Intervention Pact {0}",
+    "of": 6,
+    "then": 260
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "UPKEEP"
+    ],
+    "say": "Pass priority",
+    "of": 1,
+    "then": 261
+   },
+   {
+    "ask": [
+     "confirm",
+     "Blind Obedience",
+     "Use this optional triggered ability",
+     "UPKEEP"
+    ],
+    "say": "Yes: put it on the stack",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "confirm",
+     "Blind Obedience",
+     "Use this optional triggered ability",
+     "UPKEEP"
+    ],
+    "say": "No: skip it",
+    "of": 2,
+    "then": 263
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "UPKEEP"
+    ],
+    "say": "Pass priority",
+    "of": 6,
+    "then": 264
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Brago's turn: choose a play or pass",
+     "UPKEEP"
+    ],
+    "if": {
+     "Activate Auriok Replica: {W}, Sacrifice CARDNAME: Prevent all damage a source of your choice would deal to you this turn.": 265,
+     "Pass priority": 271
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "UPKEEP"
+    ],
+    "say": "Pass priority",
+    "of": 6,
+    "then": 266
+   },
+   {
+    "ask": [
+     "confirm",
+     "Nim Deathmantle",
+     "Use this optional triggered ability",
+     "UPKEEP"
+    ],
+    "if": {
+     "Yes: put it on the stack": 267,
+     "No: skip it": 269
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "UPKEEP"
+    ],
+    "say": "Pass priority",
+    "of": 6,
+    "then": 268
+   },
+   {
+    "ask": [
+     "choose_entity",
+     "Auriok Replica",
+     "Choose a source ",
+     "UPKEEP"
+    ],
+    "if": {
+     "Angelic Wall 0/4 (yours, Battlefield)": 244,
+     "Nim Deathmantle (yours, Battlefield)": 244,
+     "Plains (yours, Battlefield)": 244,
+     "Platinum Angel 4/4 (yours, Battlefield)": 244,
+     "Auriok Replica 4/4 (yours, Battlefield)": 244,
+     "Azusa, Lost but Seeking 1/2 (yours, Command)": 244,
+     "Intrepid Hero 1/1 (Brago's, Battlefield)": 244,
+     "Surrakar Banisher 3/3 (Brago's, Battlefield)": 244,
+     "Jinxed Choker (Brago's, Battlefield)": 244,
+     "Plains (Brago's, Battlefield)": 244,
+     "Island (Brago's, Battlefield)": 244,
+     "Forbidding Watchtower (Brago's, Battlefield)": 244,
+     "Blind Obedience (Brago's, Battlefield)": 244,
+     "Cloudshift (Brago's, Stack)": 244,
+     "Brago, King Eternal 2/4 (Brago's, Command)": 244
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "UPKEEP"
+    ],
+    "say": "Pass priority",
+    "of": 6,
+    "then": 270
+   },
+   {
+    "ask": [
+     "choose_entity",
+     "Auriok Replica",
+     "Choose a source ",
+     "UPKEEP"
+    ],
+    "if": {
+     "Angelic Wall 0/4 (yours, Battlefield)": 255,
+     "Nim Deathmantle (yours, Battlefield)": 255,
+     "Plains (yours, Battlefield) [tapped]": 255,
+     "Plains (yours, Battlefield)": 255,
+     "Platinum Angel 6/6 (yours, Battlefield)": 255,
+     "Auriok Replica 2/2 (yours, Graveyard)": 255,
+     "Azusa, Lost but Seeking 1/2 (yours, Command)": 255,
+     "Intrepid Hero 1/1 (Brago's, Battlefield)": 255,
+     "Surrakar Banisher 3/3 (Brago's, Battlefield)": 255,
+     "Jinxed Choker (Brago's, Battlefield)": 255,
+     "Plains (Brago's, Battlefield)": 255,
+     "Island (Brago's, Battlefield)": 255,
+     "Forbidding Watchtower (Brago's, Battlefield)": 255,
+     "Blind Obedience (Brago's, Battlefield)": 255,
+     "Cloudshift (Brago's, Stack)": 255,
+     "Brago, King Eternal 2/4 (Brago's, Command)": 255
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Surrakar Banisher",
+     "Choose targets",
+     "UPKEEP"
+    ],
+    "say": "Platinum Angel 6/6 (Azusa's, Battlefield)",
+    "of": 2,
+    "then": 272
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "UPKEEP"
+    ],
+    "say": "Pass priority",
+    "of": 6,
+    "then": 273
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Brago's turn: choose a play or pass",
+     "UPKEEP"
+    ],
+    "if": {
+     "Activate Auriok Replica: {W}, Sacrifice CARDNAME: Prevent all damage a source of your choice would deal to you this turn.": 274,
+     "Pass priority": 280
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "UPKEEP"
+    ],
+    "say": "Pass priority",
+    "of": 6,
+    "then": 275
+   },
+   {
+    "ask": [
+     "confirm",
+     "Nim Deathmantle",
+     "Use this optional triggered ability",
+     "UPKEEP"
+    ],
+    "if": {
+     "Yes: put it on the stack": 276,
+     "No: skip it": 278
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "UPKEEP"
+    ],
+    "say": "Pass priority",
+    "of": 6,
+    "then": 277
+   },
+   {
+    "ask": [
+     "choose_entity",
+     "Auriok Replica",
+     "Choose a source ",
+     "UPKEEP"
+    ],
+    "if": {
+     "Angelic Wall 0/4 (yours, Battlefield)": 246,
+     "Nim Deathmantle (yours, Battlefield)": 246,
+     "Plains (yours, Battlefield)": 246,
+     "Platinum Angel 4/4 (yours, Battlefield)": 246,
+     "Auriok Replica 4/4 (yours, Battlefield)": 246,
+     "Azusa, Lost but Seeking 1/2 (yours, Command)": 246,
+     "Intrepid Hero 1/1 (Brago's, Battlefield)": 246,
+     "Jinxed Choker (Brago's, Battlefield)": 246,
+     "Plains (Brago's, Battlefield)": 246,
+     "Island (Brago's, Battlefield)": 246,
+     "Forbidding Watchtower (Brago's, Battlefield)": 246,
+     "Blind Obedience (Brago's, Battlefield)": 246,
+     "Surrakar Banisher 3/3 (Brago's, Battlefield)": 246,
+     "Brago, King Eternal 2/4 (Brago's, Command)": 246
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "UPKEEP"
+    ],
+    "say": "Pass priority",
+    "of": 6,
+    "then": 279
+   },
+   {
+    "ask": [
+     "choose_entity",
+     "Auriok Replica",
+     "Choose a source ",
+     "UPKEEP"
+    ],
+    "if": {
+     "Angelic Wall 0/4 (yours, Battlefield)": 257,
+     "Nim Deathmantle (yours, Battlefield)": 257,
+     "Plains (yours, Battlefield) [tapped]": 257,
+     "Plains (yours, Battlefield)": 257,
+     "Platinum Angel 6/6 (yours, Battlefield)": 257,
+     "Auriok Replica 2/2 (yours, Graveyard)": 257,
+     "Azusa, Lost but Seeking 1/2 (yours, Command)": 257,
+     "Intrepid Hero 1/1 (Brago's, Battlefield)": 257,
+     "Jinxed Choker (Brago's, Battlefield)": 257,
+     "Plains (Brago's, Battlefield)": 257,
+     "Island (Brago's, Battlefield)": 257,
+     "Forbidding Watchtower (Brago's, Battlefield)": 257,
+     "Blind Obedience (Brago's, Battlefield)": 257,
+     "Surrakar Banisher 3/3 (Brago's, Battlefield)": 257,
+     "Brago, King Eternal 2/4 (Brago's, Command)": 257
+    }
+   },
+   {
+    "ask": [
+     "confirm",
+     "Surrakar Banisher",
+     "Use this optional triggered ability",
+     "UPKEEP"
+    ],
+    "say": "Yes: put it on the stack",
+    "of": 2,
+    "then": 281
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "UPKEEP"
+    ],
+    "say": "Cast Intervention Pact {0}",
+    "of": 6,
+    "then": 282
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "UPKEEP"
+    ],
+    "say": "Pass priority",
+    "of": 1,
+    "then": 283
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Brago's turn: choose a play or pass",
+     "UPKEEP"
+    ],
+    "if": {
+     "Activate Auriok Replica: {W}, Sacrifice CARDNAME: Prevent all damage a source of your choice would deal to you this turn.": 284,
+     "Pass priority": 290
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "UPKEEP"
+    ],
+    "say": "Pass priority",
+    "of": 1,
+    "then": 285
+   },
+   {
+    "ask": [
+     "confirm",
+     "Nim Deathmantle",
+     "Use this optional triggered ability",
+     "UPKEEP"
+    ],
+    "if": {
+     "Yes: put it on the stack": 286,
+     "No: skip it": 288
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "UPKEEP"
+    ],
+    "say": "Pass priority",
+    "of": 1,
+    "then": 287
+   },
+   {
+    "ask": [
+     "choose_entity",
+     "Auriok Replica",
+     "Choose a source ",
+     "UPKEEP"
+    ],
+    "if": {
+     "Angelic Wall 0/4 (yours, Battlefield)": 249,
+     "Nim Deathmantle (yours, Battlefield)": 249,
+     "Plains (yours, Battlefield)": 249,
+     "Auriok Replica 4/4 (yours, Battlefield)": 249,
+     "Azusa, Lost but Seeking 1/2 (yours, Command)": 249,
+     "Intrepid Hero 1/1 (Brago's, Battlefield)": 249,
+     "Jinxed Choker (Brago's, Battlefield)": 249,
+     "Plains (Brago's, Battlefield)": 249,
+     "Island (Brago's, Battlefield)": 249,
+     "Forbidding Watchtower (Brago's, Battlefield)": 249,
+     "Blind Obedience (Brago's, Battlefield)": 249,
+     "Surrakar Banisher 3/3 (Brago's, Battlefield)": 249,
+     "Intervention Pact (Brago's, Stack)": 249,
+     "Brago, King Eternal 2/4 (Brago's, Command)": 249
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "UPKEEP"
+    ],
+    "say": "Pass priority",
+    "of": 1,
+    "then": 289
+   },
+   {
+    "ask": [
+     "choose_entity",
+     "Auriok Replica",
+     "Choose a source ",
+     "UPKEEP"
+    ],
+    "if": {
+     "Angelic Wall 0/4 (yours, Battlefield)": 260,
+     "Nim Deathmantle (yours, Battlefield)": 260,
+     "Plains (yours, Battlefield) [tapped]": 260,
+     "Plains (yours, Battlefield)": 260,
+     "Auriok Replica 2/2 (yours, Graveyard)": 260,
+     "Azusa, Lost but Seeking 1/2 (yours, Command)": 260,
+     "Intrepid Hero 1/1 (Brago's, Battlefield)": 260,
+     "Jinxed Choker (Brago's, Battlefield)": 260,
+     "Plains (Brago's, Battlefield)": 260,
+     "Island (Brago's, Battlefield)": 260,
+     "Forbidding Watchtower (Brago's, Battlefield)": 260,
+     "Blind Obedience (Brago's, Battlefield)": 260,
+     "Surrakar Banisher 3/3 (Brago's, Battlefield)": 260,
+     "Intervention Pact (Brago's, Stack)": 260,
+     "Brago, King Eternal 2/4 (Brago's, Command)": 260
+    }
+   },
+   {
+    "ask": [
+     "confirm",
+     "Blind Obedience",
+     "Use this optional triggered ability",
+     "UPKEEP"
+    ],
+    "say": "Yes: put it on the stack",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "UPKEEP"
+    ],
+    "say": "Cast Intervention Pact {0}",
+    "of": 8,
+    "then": 292
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "UPKEEP"
+    ],
+    "say": "Pass priority",
+    "of": 7,
+    "then": 293
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Brago's turn: choose a play or pass",
+     "UPKEEP"
+    ],
+    "if": {
+     "Activate Auriok Replica: {W}, Sacrifice CARDNAME: Prevent all damage a source of your choice would deal to you this turn.": 294,
+     "Pass priority": 309
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "UPKEEP"
+    ],
+    "say": "Pass priority",
+    "of": 7,
+    "then": 295
+   },
+   {
+    "ask": [
+     "confirm",
+     "Nim Deathmantle",
+     "Use this optional triggered ability",
+     "UPKEEP"
+    ],
+    "if": {
+     "Yes: put it on the stack": 296,
+     "No: skip it": 305
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "UPKEEP"
+    ],
+    "say": "Pass priority",
+    "of": 7,
+    "then": 297
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Brago's turn: choose a play or pass",
+     "UPKEEP"
+    ],
+    "if": {
+     "Activate Auriok Replica: {W}, Sacrifice CARDNAME: Prevent all damage a source of your choice would deal to you this turn.": 298,
+     "Pass priority": 304
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "UPKEEP"
+    ],
+    "say": "Pass priority",
+    "of": 7,
+    "then": 299
+   },
+   {
+    "ask": [
+     "confirm",
+     "Nim Deathmantle",
+     "Use this optional triggered ability",
+     "UPKEEP"
+    ],
+    "if": {
+     "Yes: put it on the stack": 300,
+     "No: skip it": 300
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "UPKEEP"
+    ],
+    "say": "Cast Cloudshift {W}",
+    "of": 7,
+    "then": 301
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Cloudshift",
+     "Choose targets",
+     "UPKEEP"
+    ],
+    "say": "Intrepid Hero 1/1 (yours, Battlefield)",
+    "of": 2,
+    "then": 302
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "UPKEEP"
+    ],
+    "say": "Pass priority",
+    "of": 1,
+    "then": 303
+   },
+   {
+    "ask": [
+     "confirm",
+     "Blind Obedience",
+     "Use this optional triggered ability",
+     "UPKEEP"
+    ],
+    "say": "Yes: put it on the stack",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_entity",
+     "Auriok Replica",
+     "Choose a source ",
+     "UPKEEP"
+    ],
+    "if": {
+     "Angelic Wall 0/4 (yours, Battlefield)": 197,
+     "Nim Deathmantle (yours, Battlefield)": 197,
+     "Plains (yours, Battlefield) [tapped]": 197,
+     "Plains (yours, Battlefield)": 197,
+     "Auriok Replica 4/4 (yours, Battlefield)": 197,
+     "Azusa, Lost but Seeking 1/2 (yours, Command)": 197,
+     "Intrepid Hero 1/1 (Brago's, Battlefield)": 197,
+     "Surrakar Banisher 3/3 (Brago's, Battlefield)": 197,
+     "Jinxed Choker (Brago's, Battlefield)": 197,
+     "Plains (Brago's, Battlefield) [tapped]": 197,
+     "Plains (Brago's, Battlefield)": 197,
+     "Island (Brago's, Battlefield)": 197,
+     "Forbidding Watchtower (Brago's, Battlefield)": 197,
+     "Blind Obedience (Brago's, Battlefield)": 197,
+     "Intervention Pact (Brago's, Stack)": 197,
+     "Brago, King Eternal 2/4 (Brago's, Command)": 197
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "UPKEEP"
+    ],
+    "say": "Pass priority",
+    "of": 7,
+    "then": 306
+   },
+   {
+    "ask": [
+     "choose_entity",
+     "Auriok Replica",
+     "Choose a source ",
+     "UPKEEP"
+    ],
+    "if": {
+     "Angelic Wall 0/4 (yours, Battlefield)": 307,
+     "Nim Deathmantle (yours, Battlefield)": 307,
+     "Plains (yours, Battlefield) [tapped]": 307,
+     "Plains (yours, Battlefield)": 307,
+     "Auriok Replica 2/2 (yours, Graveyard)": 307,
+     "Azusa, Lost but Seeking 1/2 (yours, Command)": 307,
+     "Intrepid Hero 1/1 (Brago's, Battlefield)": 307,
+     "Surrakar Banisher 3/3 (Brago's, Battlefield)": 307,
+     "Jinxed Choker (Brago's, Battlefield)": 307,
+     "Plains (Brago's, Battlefield) [tapped]": 307,
+     "Plains (Brago's, Battlefield)": 307,
+     "Island (Brago's, Battlefield)": 307,
+     "Forbidding Watchtower (Brago's, Battlefield)": 307,
+     "Blind Obedience (Brago's, Battlefield)": 307,
+     "Intervention Pact (Brago's, Stack)": 307,
+     "Brago, King Eternal 2/4 (Brago's, Command)": 307
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "UPKEEP"
+    ],
+    "say": "Pass priority",
+    "of": 7,
+    "then": 308
+   },
+   {
+    "ask": [
+     "confirm",
+     "Blind Obedience",
+     "Use this optional triggered ability",
+     "UPKEEP"
+    ],
+    "say": "Yes: put it on the stack",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "confirm",
+     "Blind Obedience",
+     "Use this optional triggered ability",
+     "UPKEEP"
+    ],
+    "say": "Yes: put it on the stack",
+    "of": 2,
+    "then": -1
+   }
+  ],
+  "cards": [
+   "Auriok Replica",
+   "Cloudshift",
+   "Harm's Way",
+   "Intervention Pact",
+   "Intrepid Hero"
+  ],
+  "library": "shown",
+  "runs": 1660,
+  "opponents_questions": 97,
+  "whole": false
+ },
+ "source": {
+  "published": "Perplexing Chimera 31: who dares wins",
+  "url": "https://perplexingchimera.com/",
+  "changed": "without Sands of Delirium, which is no part of either printed solution"
+ },
+ "position": {
+  "names": [
+   "Brago",
+   "Azusa"
+  ],
+  "round": 6,
+  "board": [
+   "activeplayer=p0",
+   "turn=2",
+   "activephase=UNTAP",
+   "activephaseadvance=UPKEEP",
+   "p0life=15",
+   "p0battlefield=Intrepid Hero;Aura Thief;Surrakar Banisher;Jinxed Choker|Counters:CHARGE=2;Plains;Plains;Island;Island;Forbidding Watchtower",
+   "p0hand=Intervention Pact;Cloudshift;Harm's Way;Silence;Repeal",
+   "p0graveyard=",
+   "p0library=",
+   "p0exile=",
+   "p1life=1",
+   "p1battlefield=Angelic Wall;Auriok Replica;Platinum Angel|Id:1;Nim Deathmantle|AttachedTo:1;Blind Obedience;Plains;Plains;Plains;Plains;Plains;Plains;Plains;Plains;Plains",
+   "p1hand=",
+   "p1graveyard=",
+   "p1library=Plains;Island;Swamp;Mountain;Forest;Plains;Island;Swamp;Mountain;Forest",
+   "p1exile=",
+   "p0command=Brago, King Eternal|IsCommander",
+   "p1command=Azusa, Lost but Seeking|IsCommander"
+  ],
+  "copies": [],
+  "commander_damage": [],
+  "commander_casts": [
+   {
+    "owner": 0,
+    "commander": "Brago, King Eternal",
+    "n": 4
+   },
+   {
+    "owner": 1,
+    "commander": "Azusa, Lost but Seeking",
+    "n": 4
+   }
+  ]
+ }
+}

@@ -1,0 +1,1083 @@
+{
+ "id": "vigilante-injustice-5c848",
+ "scored": "won if the game is won before an opponent takes a turn, or by its draw from an empty library",
+ "to_move": "Kenrith",
+ "commander": [
+  "Kenrith, the Returned King"
+ ],
+ "theme": "Vigilante Injustice",
+ "shown": {
+  "hands": true,
+  "library": true
+ },
+ "view": {
+  "turn": 1,
+  "round": 6,
+  "phase": "MAIN1",
+  "active_player": "Kenrith",
+  "priority_player": "Kenrith",
+  "viewer": "Kenrith",
+  "is_your_turn": true,
+  "players": [
+   {
+    "name": "Kenrith",
+    "life": 1,
+    "alive": true,
+    "hand_count": 7,
+    "library_count": 3,
+    "lands_played_this_turn": 0,
+    "max_land_plays": 1,
+    "command_zone": [
+     {
+      "id": 30,
+      "name": "Kenrith, the Returned King",
+      "mana_cost": "{4}{W}",
+      "mana_value": 5,
+      "types": "Legendary Creature - Human Noble",
+      "is_commander": true,
+      "times_cast": 4,
+      "text": "{R}: All creatures gain trample and haste until end of turn.\\n{1}{G}: Put a +1/+1 counter on target creature.\\n{2}{W}: Target player gains 5 life.\\n{3}{U}: Target player draws a card.\\n{4}{B}: Put target creature card from a graveyard onto the battlefield under its owner's control."
+     }
+    ],
+    "battlefield": [
+     {
+      "id": 16,
+      "name": "Soulcage Fiend",
+      "types": "Creature - Demon",
+      "text": "When Soulcage Fiend dies, each player loses 3 life.",
+      "power": 3,
+      "toughness": 2
+     },
+     {
+      "id": 17,
+      "name": "Stonewright",
+      "types": "Creature - Human Shaman",
+      "text": "Soulbond (You may pair this creature with another unpaired creature when either enters. They remain paired for as long as you control both of them.)\\nAs long as Stonewright is paired with another creature, each of those creatures has \"{R}: This creature gets +1/+0 until end of turn.\"",
+      "power": 1,
+      "toughness": 1,
+      "keywords": [
+       "Soulbond"
+      ]
+     },
+     {
+      "id": 18,
+      "name": "Driver of the Dead",
+      "types": "Creature - Vampire",
+      "text": "When Driver of the Dead dies, return target creature card with mana value 2 or less from your graveyard to the battlefield.",
+      "power": 4,
+      "toughness": 3,
+      "counters": {
+       "+1/+1": 1
+      }
+     },
+     {
+      "id": 19,
+      "name": "Unhallowed Pact",
+      "types": "Enchantment - Aura",
+      "text": "Enchant creature\\nWhen enchanted creature dies, return that card to the battlefield under your control.",
+      "attached_to": "Driver of the Dead",
+      "attached_to_id": 18,
+      "keywords": [
+       "Enchant:Creature"
+      ]
+     },
+     {
+      "id": 20,
+      "name": "Vigilante Justice",
+      "types": "Enchantment",
+      "text": "Whenever a Human you control enters, Vigilante Justice deals 1 damage to any target."
+     },
+     {
+      "id": 21,
+      "name": "Mountain",
+      "types": "Basic Land - Mountain",
+      "text": "({T}: Add {R}.)"
+     },
+     {
+      "id": 22,
+      "name": "Swamp",
+      "types": "Basic Land - Swamp",
+      "text": "({T}: Add {B}.)"
+     },
+     {
+      "id": 23,
+      "name": "Swamp",
+      "types": "Basic Land - Swamp",
+      "text": "({T}: Add {B}.)"
+     },
+     {
+      "id": 24,
+      "name": "Forest",
+      "types": "Basic Land - Forest",
+      "text": "({T}: Add {G}.)"
+     },
+     {
+      "id": 25,
+      "name": "Forest",
+      "types": "Basic Land - Forest",
+      "text": "({T}: Add {G}.)"
+     },
+     {
+      "id": 26,
+      "name": "Forest",
+      "types": "Basic Land - Forest",
+      "text": "({T}: Add {G}.)"
+     },
+     {
+      "id": 27,
+      "name": "Plains",
+      "types": "Basic Land - Plains",
+      "text": "({T}: Add {W}.)"
+     },
+     {
+      "id": 28,
+      "name": "Plains",
+      "types": "Basic Land - Plains",
+      "text": "({T}: Add {W}.)"
+     },
+     {
+      "id": 29,
+      "name": "Island",
+      "types": "Basic Land - Island",
+      "text": "({T}: Add {U}.)"
+     }
+    ],
+    "lands_total": 9,
+    "lands_untapped": 9,
+    "mana_available": 9,
+    "mana_sources": [
+     "Mountain: {T}: Add {R}.",
+     "Swamp: {T}: Add {B}.",
+     "Swamp: {T}: Add {B}.",
+     "Forest: {T}: Add {G}.",
+     "Forest: {T}: Add {G}.",
+     "Forest: {T}: Add {G}.",
+     "Plains: {T}: Add {W}.",
+     "Plains: {T}: Add {W}.",
+     "Island: {T}: Add {U}."
+    ],
+    "graveyard": [
+     "Crypt Creeper",
+     "Timberland Guide",
+     "Lightning Mauler",
+     "Appetite for Brains",
+     "Amass the Components"
+    ],
+    "graveyard_details": [
+     {
+      "name": "Crypt Creeper",
+      "types": "Creature - Zombie",
+      "mana_value": 2
+     },
+     {
+      "name": "Timberland Guide",
+      "types": "Creature - Human Scout",
+      "mana_value": 2
+     },
+     {
+      "name": "Lightning Mauler",
+      "types": "Creature - Human Berserker",
+      "mana_value": 2
+     },
+     {
+      "name": "Appetite for Brains",
+      "types": "Sorcery",
+      "mana_value": 1
+     },
+     {
+      "name": "Amass the Components",
+      "types": "Sorcery",
+      "mana_value": 4
+     }
+    ],
+    "graveyard_count": 5,
+    "known_library": [
+     {
+      "name": "Thatcher Revolt",
+      "from_top": 1
+     },
+     {
+      "name": "Blood Artist",
+      "from_bottom": 1
+     },
+     {
+      "name": "Marrow Bats",
+      "from_top": 2
+     }
+    ]
+   },
+   {
+    "name": "Urza",
+    "life": 11,
+    "alive": true,
+    "hand_count": 1,
+    "library_count": 10,
+    "lands_played_this_turn": 0,
+    "max_land_plays": 1,
+    "command_zone": [
+     {
+      "id": 65,
+      "name": "Urza, Lord High Artificer",
+      "mana_cost": "{2}{U}{U}",
+      "mana_value": 4,
+      "types": "Legendary Creature - Human Artificer",
+      "is_commander": true,
+      "times_cast": 4,
+      "text": "When Urza, Lord High Artificer enters, create a 0/0 colorless Construct artifact creature token with \"This token gets +1/+1 for each artifact you control.\"\\nTap an untapped artifact you control: Add {U}.\\n{5}: Shuffle your library, then exile the top card. Until end of turn, you may play that card without paying its mana cost."
+     }
+    ],
+    "battlefield": [
+     {
+      "id": 50,
+      "name": "Angelic Wall",
+      "types": "Creature - Wall",
+      "text": "Defender (This creature can't attack.)\\nFlying",
+      "power": 0,
+      "toughness": 4,
+      "keywords": [
+       "Flying",
+       "Defender"
+      ]
+     },
+     {
+      "id": 51,
+      "name": "Emancipation Angel",
+      "types": "Creature - Angel",
+      "text": "Flying\\nWhen Emancipation Angel enters, return a permanent you control to its owner's hand.",
+      "power": 3,
+      "toughness": 3,
+      "keywords": [
+       "Flying",
+       "Vigilance"
+      ]
+     },
+     {
+      "id": 52,
+      "name": "Seraph of Dawn",
+      "types": "Creature - Angel",
+      "text": "Flying, lifelink",
+      "power": 3,
+      "toughness": 5,
+      "equipped_by": [
+       "Bladed Bracers"
+      ],
+      "keywords": [
+       "Flying",
+       "Lifelink",
+       "Vigilance"
+      ]
+     },
+     {
+      "id": 53,
+      "name": "Bladed Bracers",
+      "types": "Artifact - Equipment",
+      "text": "Equipped creature gets +1/+1.\\nAs long as equipped creature is a Human or an Angel, it has vigilance.\\nEquip {2} ({2}: Attach to target creature you control. Equip only as a sorcery.)",
+      "attached_to": "Seraph of Dawn",
+      "attached_to_id": 52,
+      "keywords": [
+       "Equip:2"
+      ]
+     },
+     {
+      "id": 54,
+      "name": "Spectral Gateguards",
+      "types": "Creature - Spirit Soldier",
+      "text": "Soulbond (You may pair this creature with another unpaired creature when either enters. They remain paired for as long as you control both of them.)\\nAs long as Spectral Gateguards is paired with another creature, both creatures have vigilance.",
+      "power": 2,
+      "toughness": 5,
+      "keywords": [
+       "Soulbond",
+       "Vigilance"
+      ]
+     },
+     {
+      "id": 55,
+      "name": "Butcher Ghoul",
+      "types": "Creature - Zombie",
+      "text": "Undying (When this creature dies, if it had no +1/+1 counters on it, return it to the battlefield under its owner's control with a +1/+1 counter on it.)",
+      "power": 1,
+      "toughness": 1,
+      "keywords": [
+       "Undying"
+      ]
+     },
+     {
+      "id": 56,
+      "name": "Gisela, Blade of Goldnight",
+      "types": "Legendary Creature - Angel",
+      "text": "Flying, first strike\\nIf a source would deal damage to an opponent or a permanent an opponent controls, that source deals double that damage to that player or permanent instead.\\nIf a source would deal damage to you or a permanent you control, prevent half that damage, rounded up.",
+      "power": 5,
+      "toughness": 5,
+      "keywords": [
+       "Flying",
+       "First Strike"
+      ]
+     },
+     {
+      "id": 57,
+      "name": "Plains",
+      "types": "Basic Land - Plains",
+      "text": "({T}: Add {W}.)",
+      "tapped": true
+     },
+     {
+      "id": 58,
+      "name": "Plains",
+      "types": "Basic Land - Plains",
+      "text": "({T}: Add {W}.)",
+      "tapped": true
+     },
+     {
+      "id": 59,
+      "name": "Plains",
+      "types": "Basic Land - Plains",
+      "text": "({T}: Add {W}.)",
+      "tapped": true
+     },
+     {
+      "id": 60,
+      "name": "Island",
+      "types": "Basic Land - Island",
+      "text": "({T}: Add {U}.)",
+      "tapped": true
+     },
+     {
+      "id": 61,
+      "name": "Island",
+      "types": "Basic Land - Island",
+      "text": "({T}: Add {U}.)",
+      "tapped": true
+     },
+     {
+      "id": 62,
+      "name": "Mountain",
+      "types": "Basic Land - Mountain",
+      "text": "({T}: Add {R}.)",
+      "tapped": true
+     },
+     {
+      "id": 63,
+      "name": "Vessel of Endless Rest",
+      "types": "Artifact",
+      "text": "When Vessel of Endless Rest enters, put target card from a graveyard on the bottom of its owner's library.\\n{T}: Add one mana of any color.",
+      "tapped": true
+     }
+    ],
+    "lands_total": 6,
+    "lands_untapped": 0,
+    "mana_available": 0,
+    "graveyard": [
+     "Stolen Goods",
+     "Spectral Prison",
+     "Thraben Valiant",
+     "Crippling Chill",
+     "Gryff Vanguard"
+    ],
+    "graveyard_details": [
+     {
+      "name": "Stolen Goods",
+      "types": "Sorcery",
+      "mana_value": 4
+     },
+     {
+      "name": "Spectral Prison",
+      "types": "Enchantment - Aura",
+      "mana_value": 2
+     },
+     {
+      "name": "Thraben Valiant",
+      "types": "Creature - Human Soldier",
+      "mana_value": 2
+     },
+     {
+      "name": "Crippling Chill",
+      "types": "Instant",
+      "mana_value": 3
+     },
+     {
+      "name": "Gryff Vanguard",
+      "types": "Creature - Human Knight",
+      "mana_value": 5
+     }
+    ],
+    "graveyard_count": 5,
+    "exile": [
+     "Goldnight Redeemer"
+    ],
+    "known_hand": [
+     "Defy Death"
+    ]
+   }
+  ],
+  "hand": [
+   {
+    "id": 1,
+    "name": "Cathedral Sanctifier",
+    "mana_cost": "{W}",
+    "mana_value": 1,
+    "types": "Creature - Human Cleric",
+    "oracle_text": "When Cathedral Sanctifier enters, you gain 3 life.",
+    "power": 1,
+    "toughness": 1
+   },
+   {
+    "id": 2,
+    "name": "Cloudshift",
+    "mana_cost": "{W}",
+    "mana_value": 1,
+    "types": "Instant",
+    "oracle_text": "Exile target creature you control, then return that card to the battlefield under your control."
+   },
+   {
+    "id": 3,
+    "name": "Alchemist's Apprentice",
+    "mana_cost": "{1}{U}",
+    "mana_value": 2,
+    "types": "Creature - Human Wizard",
+    "oracle_text": "Sacrifice Alchemist's Apprentice: Draw a card.",
+    "power": 1,
+    "toughness": 1
+   },
+   {
+    "id": 4,
+    "name": "Bone Splinters",
+    "mana_cost": "{B}",
+    "mana_value": 1,
+    "types": "Sorcery",
+    "oracle_text": "As an additional cost to cast this spell, sacrifice a creature.\\nDestroy target creature."
+   },
+   {
+    "id": 5,
+    "name": "Predator's Gambit",
+    "mana_cost": "{B}",
+    "mana_value": 1,
+    "types": "Enchantment - Aura",
+    "oracle_text": "Enchant creature\\nEnchanted creature gets +2/+1.\\nEnchanted creature has intimidate as long as its controller controls no other creatures. (It can't be blocked except by artifact creatures and/or creatures that share a color with it.)"
+   },
+   {
+    "id": 6,
+    "name": "Battle Hymn",
+    "mana_cost": "{1}{R}",
+    "mana_value": 2,
+    "types": "Instant",
+    "oracle_text": "Add {R} for each creature you control."
+   },
+   {
+    "id": 7,
+    "name": "Rush of Blood",
+    "mana_cost": "{2}{R}",
+    "mana_value": 3,
+    "types": "Instant",
+    "oracle_text": "Target creature gets +X/+0 until end of turn, where X is its power."
+   }
+  ],
+  "stack": [],
+  "recent_log": [],
+  "log_size": 3,
+  "known_texts": {
+   "Thatcher Revolt": "{2}{R} [Sorcery] Create three 1/1 red Human creature tokens with haste. Sacrifice those tokens at the beginning of the next end step.",
+   "Marrow Bats": "{4}{B} [Creature - Bat Skeleton 4/1] Flying\\nPay 4 life: Regenerate Marrow Bats.",
+   "Blood Artist": "{1}{B} [Creature - Vampire 0/1] Whenever Blood Artist or another creature dies, target player loses 1 life and you gain 1 life.",
+   "Crypt Creeper": "{1}{B} [Creature - Zombie 2/1] Sacrifice Crypt Creeper: Exile target card from a graveyard.",
+   "Timberland Guide": "{1}{G} [Creature - Human Scout 1/1] When Timberland Guide enters, put a +1/+1 counter on target creature.",
+   "Lightning Mauler": "{1}{R} [Creature - Human Berserker 2/1] Soulbond (You may pair this creature with another unpaired creature when either enters. They remain paired for as long as you control both of them.)\\nAs long as Lightning Mauler is paired with another creature, both creatures have haste.",
+   "Appetite for Brains": "{B} [Sorcery] Target opponent reveals their hand. You choose a card from it with mana value 4 or greater and exile that card.",
+   "Amass the Components": "{3}{U} [Sorcery] Draw three cards, then put a card from your hand on the bottom of your library.",
+   "Defy Death": "{3}{W}{W} [Sorcery] Return target creature card from your graveyard to the battlefield. If it's an Angel, put two +1/+1 counters on it.",
+   "Stolen Goods": "{3}{U} [Sorcery] Target opponent exiles cards from the top of their library until they exile a nonland card. Until end of turn, you may cast that card without paying its mana cost.",
+   "Spectral Prison": "{1}{U} [Enchantment - Aura] Enchant creature\\nEnchanted creature doesn't untap during its controller's untap step.\\nWhen enchanted creature becomes the target of a spell, sacrifice Spectral Prison.",
+   "Thraben Valiant": "{1}{W} [Creature - Human Soldier 2/1] Vigilance",
+   "Crippling Chill": "{2}{U} [Instant] Tap target creature. It doesn't untap during its controller's next untap step.\\nDraw a card.",
+   "Gryff Vanguard": "{4}{U} [Creature - Human Knight 3/2] Flying\\nWhen Gryff Vanguard enters, draw a card."
+  }
+ },
+ "kind": {
+  "opponents": 1,
+  "their_life": {
+   "Urza": 11
+  },
+  "won_by": [
+   "combat damage"
+  ],
+  "plays": 15,
+  "questions": 32,
+  "extra_turns": 0,
+  "shuffles": 0,
+  "attack_wins": "no",
+  "forge_ai_wins_unopposed": false,
+  "random_wins_unopposed": "0/20"
+ },
+ "measure": {},
+ "proof": {
+  "book": [
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Activate Mountain: {T}: Add {R}.",
+    "of": 15,
+    "then": 1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Activate Forest: {T}: Add {G}.",
+    "of": 14,
+    "then": 2
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Battle Hymn {1}{R}",
+    "of": 14,
+    "then": 3
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 6,
+    "then": 4
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Activate Stonewright: {R}: CARDNAME gets +1/+0 until end of turn.",
+    "of": 13,
+    "then": 5
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 9,
+    "then": 6
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Activate Plains: {T}: Add {W}.",
+    "of": 13,
+    "then": 7
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Cathedral Sanctifier {W}",
+    "of": 13,
+    "then": 8
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 9,
+    "then": 9
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "",
+     "Order your simultaneous triggers: list all of them, the first to resolve first",
+     "MAIN1"
+    ],
+    "say": "Cathedral Sanctifier (trigger) / Vigilante Justice (trigger)",
+    "of": 2,
+    "then": 10
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Vigilante Justice",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Soulcage Fiend 3/2 (yours, Battlefield)",
+    "of": 12,
+    "then": 11
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 9,
+    "then": 12
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 9,
+    "then": 13
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 7,
+    "then": 14
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Activate Island: {T}: Add {U}.",
+    "of": 10,
+    "then": 15
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Alchemist's Apprentice {1}{U}",
+    "of": 9,
+    "then": 16
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 6,
+    "then": 17
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "",
+     "Order your simultaneous triggers: list all of them, the first to resolve first",
+     "MAIN1"
+    ],
+    "say": "Stonewright (trigger) / Vigilante Justice (trigger)",
+    "of": 1,
+    "then": 18
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Vigilante Justice",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Cathedral Sanctifier 1/1 (yours, Battlefield)",
+    "of": 12,
+    "then": 19
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 7,
+    "then": 20
+   },
+   {
+    "ask": [
+     "choose_entity",
+     "Stonewright",
+     "Select a card to pair with",
+     "MAIN1"
+    ],
+    "say": "Stonewright 2/1 (yours, Battlefield)",
+    "of": 2,
+    "then": 21
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 9,
+    "then": 22
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Cloudshift {W}",
+    "of": 11,
+    "then": 23
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Cloudshift",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Driver of the Dead 4/3 (yours, Battlefield)",
+    "of": 3,
+    "then": 24
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 7,
+    "then": 25
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Activate Alchemist's Apprentice: Sacrifice CARDNAME: Draw a card.",
+    "of": 9,
+    "then": 26
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 4,
+    "then": 27
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Bone Splinters {B}, Sacrifice a creature",
+    "of": 7,
+    "then": 28
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Bone Splinters",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Gisela, Blade of Goldnight 5/5 (Urza's, Battlefield)",
+    "of": 8,
+    "then": 29
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "Bone Splinters",
+     "Sacrifice 1 to pay: Sacrifice a creature",
+     "MAIN1"
+    ],
+    "say": "Driver of the Dead {3}{B} — Creature - Vampire",
+    "of": 2,
+    "then": 30
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Driver of the Dead",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Alchemist's Apprentice 1/1 (yours, Graveyard)",
+    "of": 5,
+    "then": 31
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 4,
+    "then": 32
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "",
+     "Order your simultaneous triggers: list all of them, the first to resolve first",
+     "MAIN1"
+    ],
+    "say": "Stonewright (trigger) / Vigilante Justice (trigger)",
+    "of": 1,
+    "then": 33
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Vigilante Justice",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Urza, 8 life",
+    "of": 10,
+    "then": 34
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 5,
+    "then": 35
+   },
+   {
+    "ask": [
+     "choose_entity",
+     "Stonewright",
+     "Select a card to pair with",
+     "MAIN1"
+    ],
+    "say": "Stonewright 2/1 (yours, Battlefield)",
+    "of": 2,
+    "then": 36
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 7,
+    "then": 37
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 7,
+    "then": 38
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Activate Alchemist's Apprentice: Sacrifice CARDNAME: Draw a card.",
+    "of": 9,
+    "then": 39
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 4,
+    "then": 40
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Predator's Gambit {B}",
+    "of": 6,
+    "then": 41
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Predator's Gambit",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Stonewright 2/1 (yours, Battlefield)",
+    "of": 6,
+    "then": 42
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 43
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Rush of Blood {2}{R}",
+    "of": 4,
+    "then": 44
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Rush of Blood",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Stonewright 4/2 (yours, Battlefield)",
+    "of": 6,
+    "then": 45
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Stonewright 8/2 [Intimidate, Soulbond]: Attack Urza, 8 life, 5 untapped creature(s)",
+    "of": 2,
+    "then": -1
+   }
+  ],
+  "cards": [
+   "Alchemist's Apprentice",
+   "Battle Hymn",
+   "Bone Splinters",
+   "Cathedral Sanctifier",
+   "Cloudshift",
+   "Forest",
+   "Island",
+   "Mountain",
+   "Plains",
+   "Predator's Gambit",
+   "Rush of Blood",
+   "Stonewright"
+  ],
+  "library": "shown",
+  "runs": 3,
+  "opponents_questions": 0,
+  "whole": true
+ },
+ "source": {
+  "published": "Star City Games 41: Vigilante Injustice",
+  "url": "https://articles.starcitygames.com/articles/mind-twists-4/"
+ },
+ "position": {
+  "names": [
+   "Kenrith",
+   "Urza"
+  ],
+  "round": 6,
+  "board": [
+   "activeplayer=p0",
+   "activephase=MAIN1",
+   "p0life=1",
+   "p0battlefield=Soulcage Fiend|Id:1|PairedWith:2;Stonewright|Id:2|PairedWith:1;Driver of the Dead|Id:3|Counters:P1P1=1;Unhallowed Pact|AttachedTo:3;Vigilante Justice;Mountain;Swamp;Swamp;Forest;Forest;Forest;Plains;Plains;Island",
+   "p0hand=Cathedral Sanctifier;Cloudshift;Alchemist's Apprentice;Bone Splinters;Predator's Gambit;Battle Hymn;Rush of Blood",
+   "p0graveyard=Crypt Creeper;Timberland Guide;Lightning Mauler;Appetite for Brains;Amass the Components",
+   "p0library=Thatcher Revolt;Marrow Bats;Blood Artist",
+   "p0exile=",
+   "p1life=11",
+   "p1battlefield=Angelic Wall;Emancipation Angel|Id:4|PairedWith:5;Seraph of Dawn|Id:6;Bladed Bracers|AttachedTo:6;Spectral Gateguards|Id:5|PairedWith:4;Butcher Ghoul|Owner:P0;Gisela, Blade of Goldnight;Plains|Tapped;Plains|Tapped;Plains|Tapped;Island|Tapped;Island|Tapped;Mountain|Tapped;Vessel of Endless Rest|Tapped",
+   "p1hand=Defy Death",
+   "p1graveyard=Stolen Goods;Spectral Prison;Thraben Valiant;Crippling Chill;Gryff Vanguard",
+   "p1library=Plains;Island;Swamp;Mountain;Forest;Plains;Island;Swamp;Mountain;Forest",
+   "p1exile=Goldnight Redeemer",
+   "p0command=Kenrith, the Returned King|IsCommander",
+   "p1command=Urza, Lord High Artificer|IsCommander"
+  ],
+  "copies": [],
+  "commander_damage": [],
+  "commander_casts": [
+   {
+    "owner": 0,
+    "commander": "Kenrith, the Returned King",
+    "n": 4
+   },
+   {
+    "owner": 1,
+    "commander": "Urza, Lord High Artificer",
+    "n": 4
+   }
+  ],
+  "tap_by_hand": true
+ }
+}

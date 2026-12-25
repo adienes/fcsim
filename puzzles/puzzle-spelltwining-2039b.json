@@ -546,20 +546,7 @@
   "forge_ai_wins_unopposed": false,
   "random_wins_unopposed": "0/20"
  },
- "measure": {
-  "score": 0.0,
-  "bits": 0.0,
-  "decisions": 62,
-  "losing": 0,
-  "trapped": 0,
-  "plays": 9,
-  "forks": 1,
-  "first": [
-   2,
-   2
-  ],
-  "pages": 63
- },
+ "measure": {},
  "proof": {
   "book": [
    {
@@ -1275,7 +1262,8 @@
  },
  "source": {
   "published": "Star City Games 43: Puzzle #2: Spelltwining",
-  "url": "https://articles.starcitygames.com/articles/mind-twists-5/"
+  "url": "https://articles.starcitygames.com/articles/mind-twists-5/",
+  "changed": "begins in the opponent's end step just before Forbidden Alchemy is cast from the graveyard, printed as already on the stack; the opponent's lands were not named"
  },
  "position": {
   "names": [

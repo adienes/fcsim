@@ -387,7 +387,7 @@
   "shuffles": 0,
   "attack_wins": "unopposed",
   "forge_ai_wins_unopposed": false,
-  "random_wins_unopposed": "1/20"
+  "random_wins_unopposed": "2/20"
  },
  "measure": {
   "score": 0.0,

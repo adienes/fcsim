@@ -375,7 +375,7 @@
    "an empty library"
   ],
   "plays": 15,
-  "questions": 52,
+  "questions": 53,
   "extra_turns": 0,
   "shuffles": 0,
   "attack_wins": "no",
@@ -6752,7 +6752,7 @@
    "Workhorse"
   ],
   "library": "shown",
-  "runs": 329,
+  "runs": 438,
   "opponents_questions": 31,
   "whole": true
  },

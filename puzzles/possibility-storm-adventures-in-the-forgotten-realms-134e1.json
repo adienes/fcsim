@@ -1,5 +1,5 @@
 {
- "id": "possibility-storm-adventures-in-the-forgotten-realms-9e327",
+ "id": "possibility-storm-adventures-in-the-forgotten-realms-134e1",
  "scored": "won if the game is won before an opponent takes a turn, or by its draw from an empty library",
  "to_move": "Lazav",
  "commander": [
@@ -22,6 +22,7 @@
    {
     "name": "Lazav",
     "life": 20,
+    "starting_life": 20,
     "alive": true,
     "hand_count": 1,
     "library_count": 5,
@@ -148,6 +149,7 @@
    {
     "name": "Olivia Voldaren",
     "life": 3,
+    "starting_life": 20,
     "alive": true,
     "hand_count": 3,
     "library_count": 10,
@@ -218,7 +220,7 @@
   ],
   "stack": [
    {
-    "id": 660984,
+    "id": 871863,
     "source": "Elspeth's Nightmare",
     "controller": "Lazav",
     "is_spell": false,
@@ -251,20 +253,7 @@
   "forge_ai_wins_unopposed": false,
   "random_wins_unopposed": "1/20"
  },
- "measure": {
-  "score": 4.2,
-  "bits": 3.0,
-  "decisions": 6,
-  "losing": 3,
-  "trapped": 0,
-  "plays": 3,
-  "forks": 0,
-  "first": [
-   4,
-   4
-  ],
-  "pages": 6
- },
+ "measure": {},
  "proof": {
   "book": [
    {
@@ -384,6 +373,7 @@
     "commander": "Olivia Voldaren",
     "n": 4
    }
-  ]
+  ],
+  "starting_life": 20
  }
 }

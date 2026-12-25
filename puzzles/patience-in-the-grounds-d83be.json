@@ -249,18 +249,18 @@
   "random_wins_unopposed": "4/20"
  },
  "measure": {
-  "score": 12.6,
-  "bits": 3.4,
+  "score": 38.0,
+  "bits": 8.0,
   "decisions": 10,
-  "losing": 4,
-  "trapped": 0,
+  "losing": 8,
+  "trapped": 3,
   "plays": 2,
-  "forks": 97,
+  "forks": 95,
   "first": [
-   2,
+   1,
    2
   ],
-  "pages": 403
+  "pages": 514
  },
  "proof": {
   "book": [

@@ -1,0 +1,2594 @@
+{
+ "id": "possibility-storm-rivals-of-ixalan-ebd13",
+ "scored": "won if the game is won before an opponent takes a turn, or by its draw from an empty library",
+ "to_move": "Winota",
+ "commander": [
+  "Winota, Joiner of Forces"
+ ],
+ "theme": "Possibility Storm - Rivals of Ixalan #07",
+ "shown": {
+  "hands": true,
+  "library": true
+ },
+ "view": {
+  "turn": 1,
+  "round": 6,
+  "phase": "MAIN1",
+  "active_player": "Winota",
+  "priority_player": "Winota",
+  "viewer": "Winota",
+  "is_your_turn": true,
+  "players": [
+   {
+    "name": "Winota",
+    "life": 20,
+    "alive": true,
+    "hand_count": 4,
+    "library_count": 5,
+    "lands_played_this_turn": 0,
+    "max_land_plays": 1,
+    "command_zone": [
+     {
+      "id": 19,
+      "name": "Winota, Joiner of Forces",
+      "mana_cost": "{2}{R}{W}",
+      "mana_value": 4,
+      "types": "Legendary Creature - Human Warrior",
+      "is_commander": true,
+      "times_cast": 4,
+      "text": "Whenever a non-Human creature you control attacks, look at the top six cards of your library. You may put a Human creature card from among them onto the battlefield tapped and attacking. It gains indestructible until end of turn. Put the rest of the cards on the bottom of your library in a random order."
+     }
+    ],
+    "battlefield": [
+     {
+      "id": 10,
+      "name": "Path of Mettle",
+      "types": "Legendary Enchantment",
+      "text": "When Path of Mettle enters, it deals 1 damage to each creature that doesn't have first strike, double strike, vigilance, or haste.\\nWhenever you attack with at least two creatures that have first strike, double strike, vigilance, and/or haste, transform Path of Mettle."
+     },
+     {
+      "id": 11,
+      "name": "Tah-Crop Elite",
+      "types": "Creature - Bird Warrior",
+      "text": "Flying\\nYou may exert Tah-Crop Elite as it attacks. When you do, creatures you control get +1/+1 until end of turn. (An exerted creature won't untap during your next untap step.)",
+      "power": 2,
+      "toughness": 2,
+      "keywords": [
+       "Flying"
+      ]
+     },
+     {
+      "id": 12,
+      "name": "Rowdy Crew",
+      "types": "Creature - Human Pirate",
+      "text": "Trample\\nWhen Rowdy Crew enters, draw three cards, then discard two cards at random. If two cards that share a card type are discarded this way, put two +1/+1 counters on Rowdy Crew.",
+      "power": 5,
+      "toughness": 5,
+      "keywords": [
+       "Trample"
+      ],
+      "counters": {
+       "+1/+1": 2
+      }
+     },
+     {
+      "id": 13,
+      "name": "Needletooth Raptor",
+      "types": "Creature - Dinosaur",
+      "text": "Enrage — Whenever Needletooth Raptor is dealt damage, it deals 5 damage to target creature an opponent controls.",
+      "power": 2,
+      "toughness": 2
+     },
+     {
+      "id": 14,
+      "name": "Tilonalli's Skinshifter",
+      "types": "Creature - Human Shaman",
+      "text": "Haste\\nWhenever Tilonalli's Skinshifter attacks, it becomes a copy of another target nonlegendary attacking creature until end of turn.",
+      "power": 0,
+      "toughness": 1,
+      "keywords": [
+       "Haste"
+      ]
+     },
+     {
+      "id": 15,
+      "name": "Mountain",
+      "types": "Basic Land - Mountain",
+      "text": "({T}: Add {R}.)"
+     },
+     {
+      "id": 16,
+      "name": "Mountain",
+      "types": "Basic Land - Mountain",
+      "text": "({T}: Add {R}.)"
+     },
+     {
+      "id": 17,
+      "name": "Plains",
+      "types": "Basic Land - Plains",
+      "text": "({T}: Add {W}.)"
+     },
+     {
+      "id": 18,
+      "name": "Plains",
+      "types": "Basic Land - Plains",
+      "text": "({T}: Add {W}.)"
+     }
+    ],
+    "lands_total": 4,
+    "lands_untapped": 4,
+    "mana_available": 4,
+    "mana_sources": [
+     "Mountain: {T}: Add {R}.",
+     "Mountain: {T}: Add {R}.",
+     "Plains: {T}: Add {W}.",
+     "Plains: {T}: Add {W}."
+    ],
+    "graveyard": [],
+    "graveyard_count": 0,
+    "known_library": [
+     {
+      "name": "Plains",
+      "from_top": 1
+     },
+     {
+      "name": "Forest",
+      "from_bottom": 1
+     },
+     {
+      "name": "Island",
+      "from_top": 2
+     },
+     {
+      "name": "Mountain",
+      "from_bottom": 2
+     },
+     {
+      "name": "Swamp",
+      "from_top": 3
+     }
+    ]
+   },
+   {
+    "name": "Olivia Voldaren",
+    "life": 7,
+    "alive": true,
+    "hand_count": 0,
+    "library_count": 10,
+    "lands_played_this_turn": 0,
+    "max_land_plays": 1,
+    "command_zone": [
+     {
+      "id": 36,
+      "name": "Olivia Voldaren",
+      "mana_cost": "{2}{B}{R}",
+      "mana_value": 4,
+      "types": "Legendary Creature - Vampire",
+      "is_commander": true,
+      "times_cast": 4,
+      "text": "Flying\\n{1}{R}: Olivia Voldaren deals 1 damage to another target creature. That creature becomes a Vampire in addition to its other types. Put a +1/+1 counter on Olivia Voldaren.\\n{3}{B}{B}: Gain control of target Vampire for as long as you control Olivia Voldaren."
+     }
+    ],
+    "battlefield": [
+     {
+      "id": 32,
+      "name": "Aerial Responder",
+      "types": "Creature - Dwarf Soldier",
+      "text": "Flying, vigilance, lifelink",
+      "power": 2,
+      "toughness": 3,
+      "keywords": [
+       "Flying",
+       "Vigilance",
+       "Lifelink"
+      ]
+     },
+     {
+      "id": 33,
+      "name": "Bellowing Aegisaur",
+      "types": "Creature - Dinosaur",
+      "text": "Enrage — Whenever Bellowing Aegisaur is dealt damage, put a +1/+1 counter on each other creature you control.",
+      "power": 3,
+      "toughness": 5
+     },
+     {
+      "id": 34,
+      "name": "Bellowing Aegisaur",
+      "types": "Creature - Dinosaur",
+      "text": "Enrage — Whenever Bellowing Aegisaur is dealt damage, put a +1/+1 counter on each other creature you control.",
+      "power": 3,
+      "toughness": 5
+     },
+     {
+      "id": 35,
+      "name": "Spires of Orazca",
+      "types": "Land",
+      "text": "(Transforms from Thaumatic Compass.)\\n{T}: Add {C}.\\n{T}: Untap target attacking creature an opponent controls and remove it from combat."
+     }
+    ],
+    "lands_total": 1,
+    "lands_untapped": 1,
+    "mana_available": 1,
+    "graveyard": [],
+    "graveyard_count": 0
+   }
+  ],
+  "hand": [
+   {
+    "id": 1,
+    "name": "Radiant Destiny",
+    "mana_cost": "{2}{W}",
+    "mana_value": 3,
+    "types": "Enchantment",
+    "oracle_text": "Ascend (If you control ten or more permanents, you get the city's blessing for the rest of the game.)\\nAs Radiant Destiny enters, choose a creature type.\\nCreatures you control of the chosen type get +1/+1. As long as you have the city's blessing, they also have vigilance."
+   },
+   {
+    "id": 2,
+    "name": "Sure Strike",
+    "mana_cost": "{1}{R}",
+    "mana_value": 2,
+    "types": "Instant",
+    "oracle_text": "Target creature gets +3/+0 and gains first strike until end of turn. (It deals combat damage before creatures without first strike.)"
+   },
+   {
+    "id": 3,
+    "name": "Hazoret's Favor",
+    "mana_cost": "{2}{R}",
+    "mana_value": 3,
+    "types": "Enchantment",
+    "oracle_text": "At the beginning of combat on your turn, you may have target creature you control get +2/+0 and gain haste until end of turn. If you do, sacrifice it at the beginning of the next end step."
+   },
+   {
+    "id": 4,
+    "name": "Fanatical Firebrand",
+    "mana_cost": "{R}",
+    "mana_value": 1,
+    "types": "Creature - Goblin Pirate",
+    "oracle_text": "Haste\\n{T}, Sacrifice Fanatical Firebrand: It deals 1 damage to any target.",
+    "power": 1,
+    "toughness": 1
+   }
+  ],
+  "stack": [],
+  "recent_log": [],
+  "log_size": 3
+ },
+ "kind": {
+  "opponents": 1,
+  "their_life": {
+   "Olivia Voldaren": 7
+  },
+  "won_by": [
+   "combat damage"
+  ],
+  "plays": 4,
+  "questions": 13,
+  "extra_turns": 0,
+  "shuffles": 0,
+  "attack_wins": "unopposed",
+  "forge_ai_wins_unopposed": false,
+  "random_wins_unopposed": "9/20"
+ },
+ "measure": {},
+ "proof": {
+  "book": [
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Fanatical Firebrand {R}",
+    "of": 5,
+    "then": 1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 2
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Activate Fanatical Firebrand: {T}, Sacrifice CARDNAME: It deals 1 damage to any target.",
+    "of": 5,
+    "then": 3
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Fanatical Firebrand",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Needletooth Raptor 2/2 (yours, Battlefield)",
+    "of": 9,
+    "then": 4
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 5
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Needletooth Raptor",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Aerial Responder 2/3 (Olivia Voldaren's, Battlefield)",
+    "of": 2,
+    "then": 6
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 7
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority (go on to the next step)",
+    "of": 4,
+    "then": 8
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Needletooth Raptor 2/2: Attack Olivia Voldaren, 7 life, 2 untapped creature(s) / Rowdy Crew 5/5 [Trample]: Attack Olivia Voldaren, 7 life, 2 untapped creature(s) / Tah-Crop Elite 2/2 [Flying]: Attack Olivia Voldaren, 7 life, 2 untapped creature(s) / Tilonalli's Skinshifter 0/1 [Haste]: Attack Olivia Voldaren, 7 life, 2 untapped creature(s)",
+    "of": 16,
+    "then": 9
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "",
+     "Choose the attackers to exert, if any",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Tah-Crop Elite {3}{W} — Creature - Bird Warrior",
+    "of": 2,
+    "then": 10
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "",
+     "Order your simultaneous triggers: list all of them, the first to resolve first",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Tilonalli's Skinshifter (trigger) / Tah-Crop Elite (trigger)",
+    "of": 2,
+    "then": 11
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Tilonalli's Skinshifter",
+     "Choose targets",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Tah-Crop Elite 2/2 (yours, Battlefield)",
+    "of": 3,
+    "then": 12
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 13
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Winota's turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "if": {
+     "Activate Spires of Orazca: {T}: Untap target attacking creature an opponent controls and remove it from combat.": 14,
+     "Pass priority": 93
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Spires of Orazca",
+     "Choose targets",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "if": {
+     "Tah-Crop Elite 2/2 (Winota's, Battlefield)": 15,
+     "Rowdy Crew 5/5 (Winota's, Battlefield)": 46,
+     "Needletooth Raptor 2/2 (Winota's, Battlefield)": 58,
+     "Tilonalli's Skinshifter 0/1 (Winota's, Battlefield)": 71
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 16
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 17
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 18
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 19
+   },
+   {
+    "ask": [
+     "declare_blockers",
+     "",
+     "Declare blockers: one choice for each creature that can block",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Bellowing Aegisaur 3/5: Block Winota's Rowdy Crew 6/6 [Trample] (attacking you) / Bellowing Aegisaur 3/5: Block Winota's Rowdy Crew 6/6 [Trample] (attacking you)": 20,
+     "Bellowing Aegisaur 3/5: Block Winota's Needletooth Raptor 3/3 (attacking you) / Bellowing Aegisaur 3/5: Block Winota's Rowdy Crew 6/6 [Trample] (attacking you)": 23,
+     "Bellowing Aegisaur 3/5: Block Winota's Rowdy Crew 6/6 [Trample] (attacking you) / Bellowing Aegisaur 3/5: Block Winota's Tilonalli's Skinshifter 1/2 [Haste] (attacking you)": 26,
+     "Bellowing Aegisaur 3/5: Block Winota's Rowdy Crew 6/6 [Trample] (attacking you) / Bellowing Aegisaur 3/5: Don't block": 29,
+     "Bellowing Aegisaur 3/5: Block Winota's Needletooth Raptor 3/3 (attacking you) / Bellowing Aegisaur 3/5: Block Winota's Needletooth Raptor 3/3 (attacking you)": 32,
+     "Bellowing Aegisaur 3/5: Block Winota's Needletooth Raptor 3/3 (attacking you) / Bellowing Aegisaur 3/5: Block Winota's Tilonalli's Skinshifter 1/2 [Haste] (attacking you)": 35,
+     "Bellowing Aegisaur 3/5: Block Winota's Needletooth Raptor 3/3 (attacking you) / Bellowing Aegisaur 3/5: Don't block": 37,
+     "Bellowing Aegisaur 3/5: Block Winota's Tilonalli's Skinshifter 1/2 [Haste] (attacking you) / Bellowing Aegisaur 3/5: Block Winota's Tilonalli's Skinshifter 1/2 [Haste] (attacking you)": 40,
+     "Bellowing Aegisaur 3/5: Block Winota's Tilonalli's Skinshifter 1/2 [Haste] (attacking you) / Bellowing Aegisaur 3/5: Don't block": 42,
+     "Bellowing Aegisaur 3/5: Don't block / Bellowing Aegisaur 3/5: Don't block": 44
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Cast Sure Strike {1}{R}",
+    "of": 2,
+    "then": 21
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Sure Strike",
+     "Choose targets",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Needletooth Raptor 3/3 (yours, Battlefield)",
+    "of": 5,
+    "then": 22
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Rowdy Crew",
+     "Combat damage: 6 to divide among the blockers. How much to Bellowing Aegisaur 3/5 (Olivia Voldaren's, Battlefield) (lethal is 5)?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "0",
+    "of": 7,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Cast Sure Strike {1}{R}",
+    "of": 2,
+    "then": 24
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Sure Strike",
+     "Choose targets",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Bellowing Aegisaur 3/5 (Olivia Voldaren's, Battlefield) [blocking Needletooth Raptor]",
+    "of": 6,
+    "then": 25
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Needletooth Raptor",
+     "Choose targets",
+     "COMBAT_FIRST_STRIKE_DAMAGE"
+    ],
+    "say": "Bellowing Aegisaur 3/5 (Olivia Voldaren's, Battlefield)",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Cast Sure Strike {1}{R}",
+    "of": 2,
+    "then": 27
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Sure Strike",
+     "Choose targets",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Needletooth Raptor 3/3 (yours, Battlefield)",
+    "of": 6,
+    "then": 28
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Rowdy Crew",
+     "Combat damage: 6 to divide. How much tramples over to Olivia Voldaren, 1 life?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "1",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Cast Sure Strike {1}{R}",
+    "of": 2,
+    "then": 30
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Sure Strike",
+     "Choose targets",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Needletooth Raptor 3/3 (yours, Battlefield)",
+    "of": 6,
+    "then": 31
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Rowdy Crew",
+     "Combat damage: 6 to divide. How much tramples over to Olivia Voldaren, 1 life?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "1",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Cast Sure Strike {1}{R}",
+    "of": 2,
+    "then": 33
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Sure Strike",
+     "Choose targets",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Bellowing Aegisaur 3/5 (Olivia Voldaren's, Battlefield) (2 copies)",
+    "of": 5,
+    "then": 34
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Needletooth Raptor",
+     "Choose targets",
+     "COMBAT_FIRST_STRIKE_DAMAGE"
+    ],
+    "say": "Bellowing Aegisaur 3/5 (Olivia Voldaren's, Battlefield)",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Cast Sure Strike {1}{R}",
+    "of": 2,
+    "then": 36
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Sure Strike",
+     "Choose targets",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Rowdy Crew 6/6 (yours, Battlefield)",
+    "of": 6,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Cast Sure Strike {1}{R}",
+    "of": 2,
+    "then": 38
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Sure Strike",
+     "Choose targets",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Bellowing Aegisaur 3/5 (Olivia Voldaren's, Battlefield) [blocking Needletooth Raptor]",
+    "of": 6,
+    "then": 39
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Needletooth Raptor",
+     "Choose targets",
+     "COMBAT_FIRST_STRIKE_DAMAGE"
+    ],
+    "say": "Bellowing Aegisaur 3/5 (Olivia Voldaren's, Battlefield)",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Cast Sure Strike {1}{R}",
+    "of": 2,
+    "then": 41
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Sure Strike",
+     "Choose targets",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Bellowing Aegisaur 3/5 (Olivia Voldaren's, Battlefield) (2 copies)",
+    "of": 5,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Cast Sure Strike {1}{R}",
+    "of": 2,
+    "then": 43
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Sure Strike",
+     "Choose targets",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Bellowing Aegisaur 3/5 (Olivia Voldaren's, Battlefield) [blocking Tilonalli's Skinshifter]",
+    "of": 6,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Cast Sure Strike {1}{R}",
+    "of": 2,
+    "then": 45
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Sure Strike",
+     "Choose targets",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Bellowing Aegisaur 3/5 (Olivia Voldaren's, Battlefield) (2 copies)",
+    "of": 5,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 47
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 48
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 49
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 50
+   },
+   {
+    "ask": [
+     "declare_blockers",
+     "",
+     "Declare blockers: one choice for each creature that can block",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Bellowing Aegisaur 3/5: Block Winota's Needletooth Raptor 3/3 (attacking you) / Bellowing Aegisaur 3/5: Block Winota's Needletooth Raptor 3/3 (attacking you)": 51,
+     "Bellowing Aegisaur 3/5: Block Winota's Needletooth Raptor 3/3 (attacking you) / Bellowing Aegisaur 3/5: Don't block": 54,
+     "Bellowing Aegisaur 3/5: Don't block / Bellowing Aegisaur 3/5: Don't block": 56
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Cast Sure Strike {1}{R}",
+    "of": 2,
+    "then": 52
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Sure Strike",
+     "Choose targets",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Tah-Crop Elite 3/3 (yours, Battlefield)",
+    "of": 5,
+    "then": 53
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Needletooth Raptor",
+     "Combat damage: 3 to divide among the blockers. How much to Bellowing Aegisaur 3/5 (Olivia Voldaren's, Battlefield) (lethal is 5)?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "0",
+    "of": 4,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Cast Sure Strike {1}{R}",
+    "of": 2,
+    "then": 55
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Sure Strike",
+     "Choose targets",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Tah-Crop Elite 3/3 (yours, Battlefield)",
+    "of": 6,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Cast Sure Strike {1}{R}",
+    "of": 2,
+    "then": 57
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Sure Strike",
+     "Choose targets",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Tah-Crop Elite 3/3 (yours, Battlefield)",
+    "of": 5,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 59
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 60
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 61
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 62
+   },
+   {
+    "ask": [
+     "declare_blockers",
+     "",
+     "Declare blockers: one choice for each creature that can block",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Bellowing Aegisaur 3/5: Block Winota's Rowdy Crew 6/6 [Trample] (attacking you) / Bellowing Aegisaur 3/5: Block Winota's Rowdy Crew 6/6 [Trample] (attacking you)": 63,
+     "Bellowing Aegisaur 3/5: Block Winota's Rowdy Crew 6/6 [Trample] (attacking you) / Bellowing Aegisaur 3/5: Don't block": 66,
+     "Bellowing Aegisaur 3/5: Don't block / Bellowing Aegisaur 3/5: Don't block": 69
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Cast Sure Strike {1}{R}",
+    "of": 2,
+    "then": 64
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Sure Strike",
+     "Choose targets",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Tah-Crop Elite 3/3 (yours, Battlefield)",
+    "of": 5,
+    "then": 65
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Rowdy Crew",
+     "Combat damage: 6 to divide among the blockers. How much to Bellowing Aegisaur 3/5 (Olivia Voldaren's, Battlefield) (lethal is 5)?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "0",
+    "of": 7,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Cast Sure Strike {1}{R}",
+    "of": 2,
+    "then": 67
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Sure Strike",
+     "Choose targets",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Tah-Crop Elite 3/3 (yours, Battlefield)",
+    "of": 6,
+    "then": 68
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Rowdy Crew",
+     "Combat damage: 6 to divide. How much tramples over to Olivia Voldaren, 1 life?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "0",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Cast Sure Strike {1}{R}",
+    "of": 2,
+    "then": 70
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Sure Strike",
+     "Choose targets",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Bellowing Aegisaur 3/5 (Olivia Voldaren's, Battlefield) (2 copies)",
+    "of": 5,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 72
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 73
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 74
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 75
+   },
+   {
+    "ask": [
+     "declare_blockers",
+     "",
+     "Declare blockers: one choice for each creature that can block",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Bellowing Aegisaur 3/5: Block Winota's Rowdy Crew 6/6 [Trample] (attacking you) / Bellowing Aegisaur 3/5: Block Winota's Rowdy Crew 6/6 [Trample] (attacking you)": 76,
+     "Bellowing Aegisaur 3/5: Block Winota's Needletooth Raptor 3/3 (attacking you) / Bellowing Aegisaur 3/5: Block Winota's Rowdy Crew 6/6 [Trample] (attacking you)": 79,
+     "Bellowing Aegisaur 3/5: Block Winota's Rowdy Crew 6/6 [Trample] (attacking you) / Bellowing Aegisaur 3/5: Don't block": 82,
+     "Bellowing Aegisaur 3/5: Block Winota's Needletooth Raptor 3/3 (attacking you) / Bellowing Aegisaur 3/5: Block Winota's Needletooth Raptor 3/3 (attacking you)": 85,
+     "Bellowing Aegisaur 3/5: Block Winota's Needletooth Raptor 3/3 (attacking you) / Bellowing Aegisaur 3/5: Don't block": 88,
+     "Bellowing Aegisaur 3/5: Don't block / Bellowing Aegisaur 3/5: Don't block": 91
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Cast Sure Strike {1}{R}",
+    "of": 2,
+    "then": 77
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Sure Strike",
+     "Choose targets",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Needletooth Raptor 3/3 (yours, Battlefield)",
+    "of": 5,
+    "then": 78
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Rowdy Crew",
+     "Combat damage: 6 to divide among the blockers. How much to Bellowing Aegisaur 3/5 (Olivia Voldaren's, Battlefield) (lethal is 5)?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "0",
+    "of": 7,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Cast Sure Strike {1}{R}",
+    "of": 2,
+    "then": 80
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Sure Strike",
+     "Choose targets",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Tah-Crop Elite 3/3 (yours, Battlefield) [attacking Olivia Voldaren, tapped, unblocked]",
+    "of": 6,
+    "then": 81
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Rowdy Crew",
+     "Combat damage: 6 to divide. How much tramples over to Olivia Voldaren, 1 life?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "1",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Cast Sure Strike {1}{R}",
+    "of": 2,
+    "then": 83
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Sure Strike",
+     "Choose targets",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Tah-Crop Elite 3/3 (yours, Battlefield) [attacking Olivia Voldaren, tapped, unblocked]",
+    "of": 6,
+    "then": 84
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Rowdy Crew",
+     "Combat damage: 6 to divide. How much tramples over to Olivia Voldaren, 1 life?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "1",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Cast Sure Strike {1}{R}",
+    "of": 2,
+    "then": 86
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Sure Strike",
+     "Choose targets",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Bellowing Aegisaur 3/5 (Olivia Voldaren's, Battlefield) (2 copies)",
+    "of": 5,
+    "then": 87
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Needletooth Raptor",
+     "Choose targets",
+     "COMBAT_FIRST_STRIKE_DAMAGE"
+    ],
+    "say": "Bellowing Aegisaur 3/5 (Olivia Voldaren's, Battlefield)",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Cast Sure Strike {1}{R}",
+    "of": 2,
+    "then": 89
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Sure Strike",
+     "Choose targets",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Bellowing Aegisaur 3/5 (Olivia Voldaren's, Battlefield) [blocking Needletooth Raptor]",
+    "of": 6,
+    "then": 90
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Needletooth Raptor",
+     "Choose targets",
+     "COMBAT_FIRST_STRIKE_DAMAGE"
+    ],
+    "say": "Bellowing Aegisaur 3/5 (Olivia Voldaren's, Battlefield)",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Cast Sure Strike {1}{R}",
+    "of": 2,
+    "then": 92
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Sure Strike",
+     "Choose targets",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Bellowing Aegisaur 3/5 (Olivia Voldaren's, Battlefield) (2 copies)",
+    "of": 5,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 94
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Winota's turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "if": {
+     "Activate Spires of Orazca: {T}: Untap target attacking creature an opponent controls and remove it from combat.": 95,
+     "Pass priority": 120
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Spires of Orazca",
+     "Choose targets",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "if": {
+     "Tah-Crop Elite 2/2 (Winota's, Battlefield)": 96,
+     "Rowdy Crew 5/5 (Winota's, Battlefield)": 117,
+     "Needletooth Raptor 2/2 (Winota's, Battlefield)": 118,
+     "Tah-Crop Elite 2/2 (Winota's, Battlefield) #2": 119
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 97
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 98
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 99
+   },
+   {
+    "ask": [
+     "declare_blockers",
+     "",
+     "Declare blockers: one choice for each creature that can block",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Bellowing Aegisaur 3/5: Block Winota's Rowdy Crew 6/6 [Trample] (attacking you) / Bellowing Aegisaur 3/5: Block Winota's Rowdy Crew 6/6 [Trample] (attacking you)": 100,
+     "Bellowing Aegisaur 3/5: Block Winota's Needletooth Raptor 3/3 (attacking you) / Bellowing Aegisaur 3/5: Block Winota's Rowdy Crew 6/6 [Trample] (attacking you)": 103,
+     "Bellowing Aegisaur 3/5: Block Winota's Rowdy Crew 6/6 [Trample] (attacking you) / Bellowing Aegisaur 3/5: Don't block": 106,
+     "Bellowing Aegisaur 3/5: Block Winota's Needletooth Raptor 3/3 (attacking you) / Bellowing Aegisaur 3/5: Block Winota's Needletooth Raptor 3/3 (attacking you)": 109,
+     "Bellowing Aegisaur 3/5: Block Winota's Needletooth Raptor 3/3 (attacking you) / Bellowing Aegisaur 3/5: Don't block": 112,
+     "Bellowing Aegisaur 3/5: Don't block / Bellowing Aegisaur 3/5: Don't block": 115
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Cast Sure Strike {1}{R}",
+    "of": 2,
+    "then": 101
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Sure Strike",
+     "Choose targets",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Needletooth Raptor 3/3 (yours, Battlefield)",
+    "of": 5,
+    "then": 102
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Rowdy Crew",
+     "Combat damage: 6 to divide among the blockers. How much to Bellowing Aegisaur 3/5 (Olivia Voldaren's, Battlefield) (lethal is 5)?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "0",
+    "of": 7,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Cast Sure Strike {1}{R}",
+    "of": 2,
+    "then": 104
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Sure Strike",
+     "Choose targets",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Tah-Crop Elite 3/3 (yours, Battlefield) [attacking Olivia Voldaren, tapped, unblocked]",
+    "of": 6,
+    "then": 105
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Rowdy Crew",
+     "Combat damage: 6 to divide. How much tramples over to Olivia Voldaren, 1 life?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "1",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Cast Sure Strike {1}{R}",
+    "of": 2,
+    "then": 107
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Sure Strike",
+     "Choose targets",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Needletooth Raptor 3/3 (yours, Battlefield)",
+    "of": 6,
+    "then": 108
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Rowdy Crew",
+     "Combat damage: 6 to divide. How much tramples over to Olivia Voldaren, 1 life?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "1",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Cast Sure Strike {1}{R}",
+    "of": 2,
+    "then": 110
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Sure Strike",
+     "Choose targets",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Bellowing Aegisaur 3/5 (Olivia Voldaren's, Battlefield) (2 copies)",
+    "of": 5,
+    "then": 111
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Needletooth Raptor",
+     "Choose targets",
+     "COMBAT_FIRST_STRIKE_DAMAGE"
+    ],
+    "say": "Bellowing Aegisaur 3/5 (Olivia Voldaren's, Battlefield)",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Cast Sure Strike {1}{R}",
+    "of": 2,
+    "then": 113
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Sure Strike",
+     "Choose targets",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Bellowing Aegisaur 3/5 (Olivia Voldaren's, Battlefield) [blocking Needletooth Raptor]",
+    "of": 6,
+    "then": 114
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Needletooth Raptor",
+     "Choose targets",
+     "COMBAT_FIRST_STRIKE_DAMAGE"
+    ],
+    "say": "Bellowing Aegisaur 3/5 (Olivia Voldaren's, Battlefield)",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Cast Sure Strike {1}{R}",
+    "of": 2,
+    "then": 116
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Sure Strike",
+     "Choose targets",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Bellowing Aegisaur 3/5 (Olivia Voldaren's, Battlefield) (2 copies)",
+    "of": 5,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 48
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 60
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 73
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 121
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Winota's turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "if": {
+     "Activate Spires of Orazca: {T}: Untap target attacking creature an opponent controls and remove it from combat.": 122,
+     "Pass priority": 127
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Spires of Orazca",
+     "Choose targets",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "if": {
+     "Tah-Crop Elite 3/3 (Winota's, Battlefield)": 123,
+     "Rowdy Crew 6/6 (Winota's, Battlefield)": 124,
+     "Needletooth Raptor 3/3 (Winota's, Battlefield)": 125,
+     "Tah-Crop Elite 3/3 (Winota's, Battlefield) #2": 126
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 98
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 49
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 61
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 74
+   },
+   {
+    "ask": [
+     "declare_blockers",
+     "",
+     "Declare blockers: one choice for each creature that can block",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Bellowing Aegisaur 3/5: Block Winota's Rowdy Crew 6/6 [Trample] (attacking you) / Bellowing Aegisaur 3/5: Block Winota's Rowdy Crew 6/6 [Trample] (attacking you)": 128,
+     "Bellowing Aegisaur 3/5: Block Winota's Needletooth Raptor 3/3 (attacking you) / Bellowing Aegisaur 3/5: Block Winota's Rowdy Crew 6/6 [Trample] (attacking you)": 140,
+     "Bellowing Aegisaur 3/5: Block Winota's Rowdy Crew 6/6 [Trample] (attacking you) / Bellowing Aegisaur 3/5: Don't block": 155,
+     "Bellowing Aegisaur 3/5: Block Winota's Needletooth Raptor 3/3 (attacking you) / Bellowing Aegisaur 3/5: Block Winota's Needletooth Raptor 3/3 (attacking you)": 165,
+     "Bellowing Aegisaur 3/5: Block Winota's Needletooth Raptor 3/3 (attacking you) / Bellowing Aegisaur 3/5: Don't block": 179,
+     "Bellowing Aegisaur 3/5: Don't block / Bellowing Aegisaur 3/5: Don't block": 187
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 129
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Winota's turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Activate Spires of Orazca: {T}: Untap target attacking creature an opponent controls and remove it from combat.": 130,
+     "Pass priority": 139
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Spires of Orazca",
+     "Choose targets",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Tah-Crop Elite 3/3 (Winota's, Battlefield)": 131,
+     "Rowdy Crew 6/6 (Winota's, Battlefield)": 133,
+     "Needletooth Raptor 3/3 (Winota's, Battlefield)": 135,
+     "Tah-Crop Elite 3/3 (Winota's, Battlefield) #2": 137
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Cast Sure Strike {1}{R}",
+    "of": 2,
+    "then": 132
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Sure Strike",
+     "Choose targets",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Needletooth Raptor 3/3 (yours, Battlefield)",
+    "of": 5,
+    "then": 102
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Cast Sure Strike {1}{R}",
+    "of": 2,
+    "then": 134
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Sure Strike",
+     "Choose targets",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Tah-Crop Elite 3/3 (yours, Battlefield)",
+    "of": 5,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Cast Sure Strike {1}{R}",
+    "of": 2,
+    "then": 136
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Sure Strike",
+     "Choose targets",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Tah-Crop Elite 3/3 (yours, Battlefield)",
+    "of": 5,
+    "then": 65
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Cast Sure Strike {1}{R}",
+    "of": 2,
+    "then": 138
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Sure Strike",
+     "Choose targets",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Needletooth Raptor 3/3 (yours, Battlefield)",
+    "of": 5,
+    "then": 78
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Rowdy Crew",
+     "Combat damage: 6 to divide among the blockers. How much to Bellowing Aegisaur 3/5 (Olivia Voldaren's, Battlefield) (lethal is 5)?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "0",
+    "of": 7,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 141
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Winota's turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Activate Spires of Orazca: {T}: Untap target attacking creature an opponent controls and remove it from combat.": 142,
+     "Pass priority": 154
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Spires of Orazca",
+     "Choose targets",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Tah-Crop Elite 3/3 (Winota's, Battlefield)": 143,
+     "Rowdy Crew 6/6 (Winota's, Battlefield)": 146,
+     "Needletooth Raptor 3/3 (Winota's, Battlefield)": 148,
+     "Tah-Crop Elite 3/3 (Winota's, Battlefield) #2": 151
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Cast Sure Strike {1}{R}",
+    "of": 2,
+    "then": 144
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Sure Strike",
+     "Choose targets",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Tah-Crop Elite 3/3 (yours, Battlefield)",
+    "of": 6,
+    "then": 145
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Rowdy Crew",
+     "Combat damage: 6 to divide. How much tramples over to Olivia Voldaren, 1 life?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "1",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Cast Sure Strike {1}{R}",
+    "of": 2,
+    "then": 147
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Sure Strike",
+     "Choose targets",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Tah-Crop Elite 3/3 (yours, Battlefield)",
+    "of": 6,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 149
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 150
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Rowdy Crew",
+     "Combat damage: 6 to divide. How much tramples over to Olivia Voldaren, 7 life?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "1",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Cast Sure Strike {1}{R}",
+    "of": 2,
+    "then": 152
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Sure Strike",
+     "Choose targets",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Tah-Crop Elite 3/3 (yours, Battlefield)",
+    "of": 6,
+    "then": 153
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Rowdy Crew",
+     "Combat damage: 6 to divide. How much tramples over to Olivia Voldaren, 1 life?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "1",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Rowdy Crew",
+     "Combat damage: 6 to divide. How much tramples over to Olivia Voldaren, 7 life?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "1",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Cast Sure Strike {1}{R}",
+    "of": 2,
+    "then": 156
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Sure Strike",
+     "Choose targets",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Bellowing Aegisaur 3/5 (Olivia Voldaren's, Battlefield)",
+    "of": 6,
+    "then": 157
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Winota's turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Activate Spires of Orazca: {T}: Untap target attacking creature an opponent controls and remove it from combat.": 158,
+     "Pass priority": 162
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Spires of Orazca",
+     "Choose targets",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Tah-Crop Elite 3/3 (Winota's, Battlefield)": 159,
+     "Rowdy Crew 6/6 (Winota's, Battlefield)": -1,
+     "Needletooth Raptor 3/3 (Winota's, Battlefield)": 160,
+     "Tah-Crop Elite 3/3 (Winota's, Battlefield) #2": 161
+    }
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Rowdy Crew",
+     "Combat damage: 6 to divide. How much tramples over to Olivia Voldaren, 7 life?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "1",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Rowdy Crew",
+     "Combat damage: 6 to divide. How much tramples over to Olivia Voldaren, 7 life?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "1",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Rowdy Crew",
+     "Combat damage: 6 to divide. How much tramples over to Olivia Voldaren, 7 life?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "1",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Winota's turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Activate Spires of Orazca: {T}: Untap target attacking creature an opponent controls and remove it from combat.": 163,
+     "Pass priority": 164
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Spires of Orazca",
+     "Choose targets",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Tah-Crop Elite 3/3 (Winota's, Battlefield)": 159,
+     "Rowdy Crew 6/6 (Winota's, Battlefield)": -1,
+     "Needletooth Raptor 3/3 (Winota's, Battlefield)": 160,
+     "Tah-Crop Elite 3/3 (Winota's, Battlefield) #2": 161
+    }
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Rowdy Crew",
+     "Combat damage: 6 to divide. How much tramples over to Olivia Voldaren, 7 life?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "0",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Cast Sure Strike {1}{R}",
+    "of": 2,
+    "then": 166
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Sure Strike",
+     "Choose targets",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Tah-Crop Elite 3/3 (yours, Battlefield) #2",
+    "of": 5,
+    "then": 167
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Winota's turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Activate Spires of Orazca: {T}: Untap target attacking creature an opponent controls and remove it from combat.": 168,
+     "Pass priority": 172
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Spires of Orazca",
+     "Choose targets",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Tah-Crop Elite 3/3 (Winota's, Battlefield)": 169,
+     "Rowdy Crew 6/6 (Winota's, Battlefield)": 170,
+     "Needletooth Raptor 3/3 (Winota's, Battlefield)": -1,
+     "Tah-Crop Elite 3/3 (Winota's, Battlefield) [targeted by Sure Strike]": 171
+    }
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Needletooth Raptor",
+     "Combat damage: 3 to divide among the blockers. How much to Bellowing Aegisaur 3/5 (Olivia Voldaren's, Battlefield) (lethal is 5)?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "0",
+    "of": 4,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Needletooth Raptor",
+     "Combat damage: 3 to divide among the blockers. How much to Bellowing Aegisaur 3/5 (Olivia Voldaren's, Battlefield) (lethal is 5)?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "0",
+    "of": 4,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Needletooth Raptor",
+     "Combat damage: 3 to divide among the blockers. How much to Bellowing Aegisaur 3/5 (Olivia Voldaren's, Battlefield) (lethal is 5)?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "0",
+    "of": 4,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Winota's turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Activate Spires of Orazca: {T}: Untap target attacking creature an opponent controls and remove it from combat.": 173,
+     "Pass priority": 175
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Spires of Orazca",
+     "Choose targets",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Tah-Crop Elite 3/3 (Winota's, Battlefield)": 169,
+     "Rowdy Crew 6/6 (Winota's, Battlefield)": 170,
+     "Needletooth Raptor 3/3 (Winota's, Battlefield)": -1,
+     "Tah-Crop Elite 6/3 (Winota's, Battlefield)": 174
+    }
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Needletooth Raptor",
+     "Combat damage: 3 to divide among the blockers. How much to Bellowing Aegisaur 3/5 (Olivia Voldaren's, Battlefield) (lethal is 5)?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "0",
+    "of": 4,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Winota's turn: choose a play or pass",
+     "COMBAT_FIRST_STRIKE_DAMAGE"
+    ],
+    "if": {
+     "Activate Spires of Orazca: {T}: Untap target attacking creature an opponent controls and remove it from combat.": 176,
+     "Pass priority": 178
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Spires of Orazca",
+     "Choose targets",
+     "COMBAT_FIRST_STRIKE_DAMAGE"
+    ],
+    "if": {
+     "Tah-Crop Elite 3/3 (Winota's, Battlefield)": 169,
+     "Rowdy Crew 6/6 (Winota's, Battlefield)": 170,
+     "Needletooth Raptor 3/3 (Winota's, Battlefield)": -1,
+     "Tah-Crop Elite 6/3 (Winota's, Battlefield)": 177
+    }
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Needletooth Raptor",
+     "Combat damage: 3 to divide among the blockers. How much to Bellowing Aegisaur 3/5 (Olivia Voldaren's, Battlefield) (lethal is 5)?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "0",
+    "of": 4,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Needletooth Raptor",
+     "Combat damage: 3 to divide among the blockers. How much to Bellowing Aegisaur 3/5 (Olivia Voldaren's, Battlefield) (lethal is 5)?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "1",
+    "of": 4,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Cast Sure Strike {1}{R}",
+    "of": 2,
+    "then": 180
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Sure Strike",
+     "Choose targets",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Tah-Crop Elite 3/3 (yours, Battlefield) #2",
+    "of": 6,
+    "then": 181
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Winota's turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Activate Spires of Orazca: {T}: Untap target attacking creature an opponent controls and remove it from combat.": 182,
+     "Pass priority": 183
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Spires of Orazca",
+     "Choose targets",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Tah-Crop Elite 3/3 (Winota's, Battlefield)": -1,
+     "Rowdy Crew 6/6 (Winota's, Battlefield)": -1,
+     "Needletooth Raptor 3/3 (Winota's, Battlefield)": -1,
+     "Tah-Crop Elite 3/3 (Winota's, Battlefield) [targeted by Sure Strike]": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Winota's turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Activate Spires of Orazca: {T}: Untap target attacking creature an opponent controls and remove it from combat.": 184,
+     "Pass priority": 185
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Spires of Orazca",
+     "Choose targets",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Tah-Crop Elite 3/3 (Winota's, Battlefield)": -1,
+     "Rowdy Crew 6/6 (Winota's, Battlefield)": -1,
+     "Needletooth Raptor 3/3 (Winota's, Battlefield)": -1,
+     "Tah-Crop Elite 6/3 (Winota's, Battlefield)": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Winota's turn: choose a play or pass",
+     "COMBAT_FIRST_STRIKE_DAMAGE"
+    ],
+    "if": {
+     "Activate Spires of Orazca: {T}: Untap target attacking creature an opponent controls and remove it from combat.": 186,
+     "Pass priority": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Spires of Orazca",
+     "Choose targets",
+     "COMBAT_FIRST_STRIKE_DAMAGE"
+    ],
+    "if": {
+     "Tah-Crop Elite 3/3 (Winota's, Battlefield)": -1,
+     "Rowdy Crew 6/6 (Winota's, Battlefield)": -1,
+     "Needletooth Raptor 3/3 (Winota's, Battlefield)": -1,
+     "Tah-Crop Elite 6/3 (Winota's, Battlefield)": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 188
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Winota's turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Activate Spires of Orazca: {T}: Untap target attacking creature an opponent controls and remove it from combat.": 189,
+     "Pass priority": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Spires of Orazca",
+     "Choose targets",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Tah-Crop Elite 3/3 (Winota's, Battlefield)": 190,
+     "Rowdy Crew 6/6 (Winota's, Battlefield)": 192,
+     "Needletooth Raptor 3/3 (Winota's, Battlefield)": 194,
+     "Tah-Crop Elite 3/3 (Winota's, Battlefield) #2": 196
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Cast Sure Strike {1}{R}",
+    "of": 2,
+    "then": 191
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Sure Strike",
+     "Choose targets",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Bellowing Aegisaur 3/5 (Olivia Voldaren's, Battlefield) (2 copies)",
+    "of": 5,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Cast Sure Strike {1}{R}",
+    "of": 2,
+    "then": 193
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Sure Strike",
+     "Choose targets",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Tah-Crop Elite 3/3 (yours, Battlefield)",
+    "of": 5,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Cast Sure Strike {1}{R}",
+    "of": 2,
+    "then": 195
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Sure Strike",
+     "Choose targets",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Bellowing Aegisaur 3/5 (Olivia Voldaren's, Battlefield) (2 copies)",
+    "of": 5,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Cast Sure Strike {1}{R}",
+    "of": 2,
+    "then": 197
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Sure Strike",
+     "Choose targets",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Bellowing Aegisaur 3/5 (Olivia Voldaren's, Battlefield) (2 copies)",
+    "of": 5,
+    "then": -1
+   }
+  ],
+  "cards": [
+   "Fanatical Firebrand",
+   "Spires of Orazca",
+   "Sure Strike"
+  ],
+  "library": "shown",
+  "runs": 268,
+  "opponents_questions": 34,
+  "whole": true
+ },
+ "source": {
+  "published": "Possibility Storm - Rivals of Ixalan #07",
+  "url": "http://www.possibilitystorm.com/wp-content/uploads/2018/03/RIX7-Mar-5.jpg"
+ },
+ "position": {
+  "names": [
+   "Winota",
+   "Olivia Voldaren"
+  ],
+  "round": 6,
+  "board": [
+   "p0life=20",
+   "p1life=7",
+   "turn=1",
+   "activeplayer=p0",
+   "activephase=MAIN1",
+   "p0hand=Radiant Destiny;Sure Strike;Hazoret's Favor;Fanatical Firebrand",
+   "p0graveyard=",
+   "p0battlefield=Path of Mettle;Tah-Crop Elite;Rowdy Crew|Counters:P1P1=2;Needletooth Raptor;Tilonalli's Skinshifter;Mountain|Set:XLN;Mountain|Set:XLN;Plains|Set:XLN;Plains|Set:XLN",
+   "p0exile=",
+   "p0command=",
+   "p1hand=",
+   "p1graveyard=",
+   "p1battlefield=Aerial Responder;Bellowing Aegisaur;Bellowing Aegisaur;Thaumatic Compass|Transformed",
+   "p1exile=",
+   "p1command=",
+   "p0library=Plains;Island;Swamp;Mountain;Forest",
+   "p1library=Plains;Island;Swamp;Mountain;Forest;Plains;Island;Swamp;Mountain;Forest",
+   "p0command=Winota, Joiner of Forces|IsCommander",
+   "p1command=Olivia Voldaren|IsCommander"
+  ],
+  "copies": [],
+  "commander_damage": [],
+  "commander_casts": [
+   {
+    "owner": 0,
+    "commander": "Winota, Joiner of Forces",
+    "n": 4
+   },
+   {
+    "owner": 1,
+    "commander": "Olivia Voldaren",
+    "n": 4
+   }
+  ]
+ }
+}

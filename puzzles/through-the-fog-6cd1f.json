@@ -1,0 +1,855 @@
+{
+ "id": "through-the-fog-6cd1f",
+ "scored": "won if the game is won before an opponent takes a turn, or by its draw from an empty library",
+ "to_move": "Child of Alara",
+ "commander": [
+  "Child of Alara"
+ ],
+ "theme": "Through the Fog",
+ "shown": {
+  "hands": true,
+  "library": true
+ },
+ "view": {
+  "turn": 1,
+  "round": 6,
+  "phase": "MAIN1",
+  "active_player": "Child of Alara",
+  "priority_player": "Child of Alara",
+  "viewer": "Child of Alara",
+  "is_your_turn": true,
+  "players": [
+   {
+    "name": "Child of Alara",
+    "life": 20,
+    "alive": true,
+    "hand_count": 8,
+    "library_count": 1,
+    "lands_played_this_turn": 0,
+    "max_land_plays": 1,
+    "command_zone": [
+     {
+      "id": 23,
+      "name": "Child of Alara",
+      "mana_cost": "{W}{U}{B}{R}{G}",
+      "mana_value": 5,
+      "types": "Legendary Creature - Avatar",
+      "is_commander": true,
+      "times_cast": 4,
+      "text": "Trample\\nWhen Child of Alara dies, destroy all nonland permanents. They can't be regenerated."
+     }
+    ],
+    "battlefield": [
+     {
+      "id": 12,
+      "name": "Mountain",
+      "types": "Basic Land - Mountain",
+      "text": "({T}: Add {R}.)"
+     },
+     {
+      "id": 13,
+      "name": "Mountain",
+      "types": "Basic Land - Mountain",
+      "text": "({T}: Add {R}.)"
+     },
+     {
+      "id": 14,
+      "name": "Mountain",
+      "types": "Basic Land - Mountain",
+      "text": "({T}: Add {R}.)"
+     },
+     {
+      "id": 15,
+      "name": "Mountain",
+      "types": "Basic Land - Mountain",
+      "text": "({T}: Add {R}.)"
+     },
+     {
+      "id": 16,
+      "name": "Mountain",
+      "types": "Basic Land - Mountain",
+      "text": "({T}: Add {R}.)"
+     },
+     {
+      "id": 17,
+      "name": "Swamp",
+      "types": "Basic Land - Swamp",
+      "text": "({T}: Add {B}.)"
+     },
+     {
+      "id": 18,
+      "name": "Swamp",
+      "types": "Basic Land - Swamp",
+      "text": "({T}: Add {B}.)"
+     },
+     {
+      "id": 19,
+      "name": "Forest",
+      "types": "Basic Land - Forest",
+      "text": "({T}: Add {G}.)"
+     },
+     {
+      "id": 20,
+      "name": "Staff of Nin",
+      "types": "Artifact",
+      "text": "At the beginning of your upkeep, draw a card.\\n{T}: Staff of Nin deals 1 damage to any target."
+     },
+     {
+      "id": 21,
+      "name": "Liliana of the Dark Realms",
+      "types": "Legendary Planeswalker - Liliana",
+      "text": "[+1]: Search your library for a Swamp card, reveal it, put it into your hand, then shuffle.\\n[-3]: Target creature gets +X/+X or -X/-X until end of turn, where X is the number of Swamps you control.\\n[-6]: You get an emblem with \"Swamps you control have '{T}: Add {B}{B}{B}{B}.'\"",
+      "counters": {
+       "Loyalty": 6
+      }
+     },
+     {
+      "id": 22,
+      "name": "Duty-Bound Dead",
+      "types": "Creature - Skeleton",
+      "text": "Exalted (Whenever a creature you control attacks alone, that creature gets +1/+1 until end of turn.)\\n{3}{B}: Regenerate Duty-Bound Dead. (The next time this creature would be destroyed this turn, instead tap it, remove it from combat, and heal all damage on it.)",
+      "power": 0,
+      "toughness": 2,
+      "keywords": [
+       "Exalted"
+      ]
+     }
+    ],
+    "lands_total": 8,
+    "lands_untapped": 8,
+    "mana_available": 8,
+    "mana_sources": [
+     "Mountain: {T}: Add {R}.",
+     "Mountain: {T}: Add {R}.",
+     "Mountain: {T}: Add {R}.",
+     "Mountain: {T}: Add {R}.",
+     "Mountain: {T}: Add {R}.",
+     "Swamp: {T}: Add {B}.",
+     "Swamp: {T}: Add {B}.",
+     "Forest: {T}: Add {G}."
+    ],
+    "graveyard": [
+     "Firewing Phoenix",
+     "Veilborn Ghoul"
+    ],
+    "graveyard_details": [
+     {
+      "name": "Firewing Phoenix",
+      "types": "Creature - Phoenix",
+      "mana_value": 4
+     },
+     {
+      "name": "Veilborn Ghoul",
+      "types": "Creature - Zombie",
+      "mana_value": 5
+     }
+    ],
+    "graveyard_count": 2,
+    "known_library": [
+     {
+      "name": "Swamp",
+      "from_top": 1
+     }
+    ]
+   },
+   {
+    "name": "Tatyova",
+    "life": 11,
+    "alive": true,
+    "hand_count": 0,
+    "library_count": 1,
+    "lands_played_this_turn": 0,
+    "max_land_plays": 1,
+    "command_zone": [
+     {
+      "id": 34,
+      "name": "Tatyova, Benthic Druid",
+      "mana_cost": "{3}{G}{U}",
+      "mana_value": 5,
+      "types": "Legendary Creature - Merfolk Druid",
+      "is_commander": true,
+      "times_cast": 4,
+      "text": "Landfall — Whenever a land you control enters, you gain 1 life and draw a card."
+     }
+    ],
+    "battlefield": [
+     {
+      "id": 27,
+      "name": "Island",
+      "types": "Basic Land - Island",
+      "text": "({T}: Add {U}.)",
+      "tapped": true
+     },
+     {
+      "id": 28,
+      "name": "Island",
+      "types": "Basic Land - Island",
+      "text": "({T}: Add {U}.)",
+      "tapped": true
+     },
+     {
+      "id": 29,
+      "name": "Island",
+      "types": "Basic Land - Island",
+      "text": "({T}: Add {U}.)",
+      "tapped": true
+     },
+     {
+      "id": 30,
+      "name": "Forest",
+      "types": "Basic Land - Forest",
+      "text": "({T}: Add {G}.)",
+      "tapped": true
+     },
+     {
+      "id": 31,
+      "name": "Forest",
+      "types": "Basic Land - Forest",
+      "text": "({T}: Add {G}.)",
+      "tapped": true
+     },
+     {
+      "id": 32,
+      "name": "Jace, Memory Adept",
+      "types": "Legendary Planeswalker - Jace",
+      "text": "[+1]: Draw a card. Target player mills a card.\\n[0]: Target player mills ten cards.\\n[-7]: Any number of target players each draw twenty cards.",
+      "counters": {
+       "Loyalty": 4
+      }
+     },
+     {
+      "id": 33,
+      "name": "Fog Bank",
+      "types": "Creature - Wall",
+      "text": "Defender, flying\\nPrevent all combat damage that would be dealt to and dealt by Fog Bank.",
+      "power": 0,
+      "toughness": 2,
+      "keywords": [
+       "Defender",
+       "Flying"
+      ]
+     }
+    ],
+    "lands_total": 5,
+    "lands_untapped": 0,
+    "mana_available": 0,
+    "graveyard": [],
+    "graveyard_count": 0
+   }
+  ],
+  "hand": [
+   {
+    "id": 1,
+    "name": "Fervor",
+    "mana_cost": "{2}{R}",
+    "mana_value": 3,
+    "types": "Enchantment",
+    "oracle_text": "Creatures you control have haste. (They can attack and {T} as soon as they come under your control.)"
+   },
+   {
+    "id": 2,
+    "name": "Spiked Baloth",
+    "mana_cost": "{3}{G}",
+    "mana_value": 4,
+    "types": "Creature - Beast",
+    "oracle_text": "Trample (This creature can deal excess combat damage to the player or planeswalker it's attacking.)",
+    "power": 4,
+    "toughness": 2
+   },
+   {
+    "id": 3,
+    "name": "Prey Upon",
+    "mana_cost": "{G}",
+    "mana_value": 1,
+    "types": "Sorcery",
+    "oracle_text": "Target creature you control fights target creature you don't control. (Each deals damage equal to its power to the other.)"
+   },
+   {
+    "id": 4,
+    "name": "Bloodhunter Bat",
+    "mana_cost": "{3}{B}",
+    "mana_value": 4,
+    "types": "Creature - Bat",
+    "oracle_text": "Flying\\nWhen Bloodhunter Bat enters, target player loses 2 life and you gain 2 life.",
+    "power": 2,
+    "toughness": 2
+   },
+   {
+    "id": 5,
+    "name": "Titanic Growth",
+    "mana_cost": "{1}{G}",
+    "mana_value": 2,
+    "types": "Instant",
+    "oracle_text": "Target creature gets +4/+4 until end of turn."
+   },
+   {
+    "id": 6,
+    "name": "Mogg Flunkies",
+    "mana_cost": "{1}{R}",
+    "mana_value": 2,
+    "types": "Creature - Goblin",
+    "oracle_text": "Mogg Flunkies can't attack or block alone.",
+    "power": 3,
+    "toughness": 3
+   },
+   {
+    "id": 7,
+    "name": "Rummaging Goblin",
+    "mana_cost": "{2}{R}",
+    "mana_value": 3,
+    "types": "Creature - Goblin Rogue",
+    "oracle_text": "{T}, Discard a card: Draw a card.",
+    "power": 1,
+    "toughness": 1
+   },
+   {
+    "id": 8,
+    "name": "Public Execution",
+    "mana_cost": "{5}{B}",
+    "mana_value": 6,
+    "types": "Instant",
+    "oracle_text": "Destroy target creature an opponent controls. Each other creature that player controls gets -2/-0 until end of turn."
+   }
+  ],
+  "stack": [],
+  "recent_log": [],
+  "log_size": 5,
+  "known_texts": {
+   "Firewing Phoenix": "{3}{R} [Creature - Phoenix 4/2] Flying\\n{1}{R}{R}{R}: Return Firewing Phoenix from your graveyard to your hand.",
+   "Veilborn Ghoul": "{4}{B} [Creature - Zombie 4/1] Veilborn Ghoul can't block.\\nWhenever a Swamp you control enters, you may return Veilborn Ghoul from your graveyard to your hand."
+  }
+ },
+ "kind": {
+  "opponents": 1,
+  "their_life": {
+   "Tatyova": 11
+  },
+  "won_by": [
+   "combat damage"
+  ],
+  "plays": 19,
+  "questions": 32,
+  "extra_turns": 0,
+  "shuffles": 0,
+  "attack_wins": "no",
+  "forge_ai_wins_unopposed": false,
+  "random_wins_unopposed": "0/20"
+ },
+ "measure": {},
+ "proof": {
+  "book": [
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Activate Liliana of the Dark Realms: -6: You get an emblem with \"Swamps you control have '{T}: Add {B}{B}{B}{B}.'\"",
+    "of": 18,
+    "then": 1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 9,
+    "then": 2
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Activate Mountain: {T}: Add {R}.",
+    "of": 16,
+    "then": 3
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Activate Mountain: {T}: Add {R}.",
+    "of": 16,
+    "then": 4
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Activate Mountain: {T}: Add {R}.",
+    "of": 16,
+    "then": 5
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Activate Mountain: {T}: Add {R}.",
+    "of": 16,
+    "then": 6
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Activate Mountain: {T}: Add {R}.",
+    "of": 16,
+    "then": 7
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Activate Emblem — Liliana Of The Dark Realms (Swamp): {T}: Add {B}{B}{B}{B}.",
+    "of": 15,
+    "then": 8
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Activate Emblem — Liliana Of The Dark Realms (Swamp): {T}: Add {B}{B}{B}{B}.",
+    "of": 15,
+    "then": 9
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Activate Forest: {T}: Add {G}.",
+    "of": 13,
+    "then": 10
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Fervor {2}{R}",
+    "of": 12,
+    "then": 11
+   },
+   {
+    "ask": [
+     "choose_modes",
+     "Fervor",
+     "Which of your floating mana pays {2}{R}",
+     "MAIN1"
+    ],
+    "say": "Pay with {B}{B}{R}, keep {B}{B}{B}{B}{B}{B}{R}{R}{R}{R}{G}",
+    "of": 5,
+    "then": 12
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 6,
+    "then": 13
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Rummaging Goblin {2}{R}",
+    "of": 11,
+    "then": 14
+   },
+   {
+    "ask": [
+     "choose_modes",
+     "Rummaging Goblin",
+     "Which of your floating mana pays {2}{R}",
+     "MAIN1"
+    ],
+    "say": "Pay with {B}{B}{R}, keep {B}{B}{B}{B}{R}{R}{R}{G}",
+    "of": 5,
+    "then": 15
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 6,
+    "then": 16
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Activate Rummaging Goblin: {T}, Discard a card: Draw a card.",
+    "of": 11,
+    "then": 17
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "Rummaging Goblin",
+     "Discard 1 to pay: Discard a card",
+     "MAIN1"
+    ],
+    "say": "Spiked Baloth {3}{G} — Creature - Beast",
+    "of": 6,
+    "then": 18
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 6,
+    "then": 19
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Play Swamp",
+    "of": 10,
+    "then": 20
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 8,
+    "then": 21
+   },
+   {
+    "ask": [
+     "confirm",
+     "Veilborn Ghoul",
+     "Use this optional triggered ability",
+     "MAIN1"
+    ],
+    "say": "Yes: put it on the stack",
+    "of": 2,
+    "then": 22
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Activate Emblem — Liliana Of The Dark Realms (Swamp): {T}: Add {B}{B}{B}{B}.",
+    "of": 12,
+    "then": 23
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Mogg Flunkies {1}{R}",
+    "of": 10,
+    "then": 24
+   },
+   {
+    "ask": [
+     "choose_modes",
+     "Mogg Flunkies",
+     "Which of your floating mana pays {1}{R}",
+     "MAIN1"
+    ],
+    "say": "Pay with {R}{R}, keep {B}{B}{B}{B}{B}{B}{B}{B}{R}{G}",
+    "of": 3,
+    "then": 25
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 5,
+    "then": 26
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Veilborn Ghoul {4}{B}",
+    "of": 8,
+    "then": 27
+   },
+   {
+    "ask": [
+     "choose_modes",
+     "Veilborn Ghoul",
+     "Which of your floating mana pays {4}{B}",
+     "MAIN1"
+    ],
+    "say": "Pay with {B}{B}{B}{B}{R}, keep {B}{B}{B}{B}{G}",
+    "of": 4,
+    "then": 28
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 4,
+    "then": 29
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Bloodhunter Bat {3}{B}",
+    "of": 6,
+    "then": 30
+   },
+   {
+    "ask": [
+     "choose_modes",
+     "Bloodhunter Bat",
+     "Which of your floating mana pays {3}{B}",
+     "MAIN1"
+    ],
+    "say": "Pay with {B}{B}{B}{B}, keep {G}",
+    "of": 2,
+    "then": 31
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 32
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Bloodhunter Bat",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Tatyova, 11 life",
+    "of": 2,
+    "then": 33
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 34
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Prey Upon {G}",
+    "of": 3,
+    "then": 35
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Prey Upon",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Bloodhunter Bat 2/2 (yours, Battlefield)",
+    "of": 5,
+    "then": 36
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 1,
+    "then": 37
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority (go on to the next step)",
+    "of": 1,
+    "then": 38
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Bloodhunter Bat 2/2 [Flying, Haste]: Attack Tatyova, 9 life, 0 untapped creature(s) / Duty-Bound Dead 0/2 [Exalted, Haste]: Attack Tatyova, 9 life, 0 untapped creature(s) / Mogg Flunkies 3/3 [Haste]: Attack Tatyova, 9 life, 0 untapped creature(s) / Veilborn Ghoul 4/1 [Haste]: Attack Tatyova, 9 life, 0 untapped creature(s)",
+    "of": 60,
+    "then": 39
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Pass priority",
+    "of": 1,
+    "then": 40
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pass priority",
+    "of": 1,
+    "then": -1
+   }
+  ],
+  "cards": [
+   "Bloodhunter Bat",
+   "Emblem — Liliana Of The Dark Realms",
+   "Fervor",
+   "Forest",
+   "Liliana of the Dark Realms",
+   "Mogg Flunkies",
+   "Mountain",
+   "Prey Upon",
+   "Rummaging Goblin",
+   "Swamp",
+   "Veilborn Ghoul"
+  ],
+  "library": "shown",
+  "runs": 3,
+  "opponents_questions": 0,
+  "whole": true
+ },
+ "source": {
+  "published": "Star City Games 50: Through the Fog",
+  "url": "https://articles.starcitygames.com/articles/mind-twists-9/"
+ },
+ "position": {
+  "names": [
+   "Child of Alara",
+   "Tatyova"
+  ],
+  "round": 6,
+  "board": [
+   "activeplayer=p0",
+   "activephase=MAIN1",
+   "p0life=20",
+   "p0battlefield=Mountain;Mountain;Mountain;Mountain;Mountain;Swamp;Swamp;Forest;Staff of Nin;Liliana of the Dark Realms|Counters:LOYALTY=6;Duty-Bound Dead",
+   "p0hand=Fervor;Spiked Baloth;Prey Upon;Bloodhunter Bat;Titanic Growth;Mogg Flunkies;Rummaging Goblin;Public Execution",
+   "p0graveyard=Firewing Phoenix;Veilborn Ghoul",
+   "p0library=Swamp",
+   "p0exile=",
+   "p1life=11",
+   "p1battlefield=Island|Tapped;Island|Tapped;Island|Tapped;Forest|Tapped;Forest|Tapped;Jace, Memory Adept|Counters:LOYALTY=4;Fog Bank",
+   "p1hand=",
+   "p1graveyard=",
+   "p1library=Mind Sculpt",
+   "p1exile=",
+   "p0command=Child of Alara|IsCommander",
+   "p1command=Tatyova, Benthic Druid|IsCommander"
+  ],
+  "copies": [],
+  "commander_damage": [],
+  "commander_casts": [
+   {
+    "owner": 0,
+    "commander": "Child of Alara",
+    "n": 4
+   },
+   {
+    "owner": 1,
+    "commander": "Tatyova, Benthic Druid",
+    "n": 4
+   }
+  ],
+  "tap_by_hand": true
+ }
+}

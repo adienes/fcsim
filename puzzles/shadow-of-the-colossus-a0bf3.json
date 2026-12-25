@@ -1,0 +1,8232 @@
+{
+ "id": "shadow-of-the-colossus-a0bf3",
+ "scored": "won if the player to move is alive when its next turn begins",
+ "to_move": "Kess",
+ "commander": [
+  "Kess, Dissident Mage"
+ ],
+ "theme": "shadow of the colossus",
+ "shown": {
+  "hands": true,
+  "library": true
+ },
+ "view": {
+  "turn": 1,
+  "round": 6,
+  "phase": "COMBAT_DECLARE_ATTACKERS",
+  "active_player": "Urza",
+  "priority_player": "Urza",
+  "viewer": "Kess",
+  "is_your_turn": false,
+  "players": [
+   {
+    "name": "Kess",
+    "life": 1,
+    "alive": true,
+    "hand_count": 2,
+    "library_count": 5,
+    "lands_played_this_turn": 0,
+    "max_land_plays": 1,
+    "command_zone": [
+     {
+      "id": 17,
+      "name": "Kess, Dissident Mage",
+      "mana_cost": "{1}{U}{B}{R}",
+      "mana_value": 4,
+      "types": "Legendary Creature - Human Wizard",
+      "is_commander": true,
+      "times_cast": 4,
+      "text": "Flying\\nDuring each of your turns, you may cast an instant or sorcery spell from your graveyard. If a spell cast this way would be put into your graveyard, exile it instead."
+     }
+    ],
+    "battlefield": [
+     {
+      "id": 8,
+      "name": "Black Oak of Odunos",
+      "types": "Creature - Zombie Treefolk",
+      "text": "Defender\\n{B}, Tap another untapped creature you control: Black Oak of Odunos gets +1/+1 until end of turn.",
+      "tapped": true,
+      "power": 0,
+      "toughness": 5,
+      "keywords": [
+       "Defender"
+      ]
+     },
+     {
+      "id": 9,
+      "name": "Doomwake Giant",
+      "types": "Enchantment Creature - Giant",
+      "text": "Constellation — Whenever Doomwake Giant or another enchantment you control enters, creatures your opponents control get -1/-1 until end of turn.",
+      "power": 4,
+      "toughness": 6
+     },
+     {
+      "id": 10,
+      "name": "Felhide Spiritbinder",
+      "types": "Creature - Minotaur Shaman",
+      "text": "Inspired — Whenever Felhide Spiritbinder becomes untapped, you may pay {1}{R}. If you do, create a token that's a copy of another target creature, except it's an enchantment in addition to its other types. It gains haste. Exile it at the beginning of the next end step.",
+      "power": 3,
+      "toughness": 4
+     },
+     {
+      "id": 11,
+      "name": "Island",
+      "types": "Basic Land - Island",
+      "text": "({T}: Add {U}.)"
+     },
+     {
+      "id": 12,
+      "name": "Island",
+      "types": "Basic Land - Island",
+      "text": "({T}: Add {U}.)"
+     },
+     {
+      "id": 13,
+      "name": "Swamp",
+      "types": "Basic Land - Swamp",
+      "text": "({T}: Add {B}.)"
+     },
+     {
+      "id": 14,
+      "name": "Swamp",
+      "types": "Basic Land - Swamp",
+      "text": "({T}: Add {B}.)"
+     },
+     {
+      "id": 15,
+      "name": "Mountain",
+      "types": "Basic Land - Mountain",
+      "text": "({T}: Add {R}.)"
+     },
+     {
+      "id": 16,
+      "name": "Mountain",
+      "types": "Basic Land - Mountain",
+      "text": "({T}: Add {R}.)"
+     }
+    ],
+    "lands_total": 6,
+    "lands_untapped": 6,
+    "mana_available": 6,
+    "mana_sources": [
+     "Island: {T}: Add {U}.",
+     "Island: {T}: Add {U}.",
+     "Swamp: {T}: Add {B}.",
+     "Swamp: {T}: Add {B}.",
+     "Mountain: {T}: Add {R}.",
+     "Mountain: {T}: Add {R}."
+    ],
+    "graveyard": [],
+    "graveyard_count": 0,
+    "known_library": [
+     {
+      "name": "Plains",
+      "from_top": 1
+     },
+     {
+      "name": "Forest",
+      "from_bottom": 1
+     },
+     {
+      "name": "Island",
+      "from_top": 2
+     },
+     {
+      "name": "Mountain",
+      "from_bottom": 2
+     },
+     {
+      "name": "Swamp",
+      "from_top": 3
+     }
+    ]
+   },
+   {
+    "name": "Urza",
+    "life": 11,
+    "alive": true,
+    "hand_count": 0,
+    "library_count": 10,
+    "lands_played_this_turn": 0,
+    "max_land_plays": 1,
+    "command_zone": [
+     {
+      "id": 45,
+      "name": "Urza, Lord High Artificer",
+      "mana_cost": "{2}{U}{U}",
+      "mana_value": 4,
+      "types": "Legendary Creature - Human Artificer",
+      "is_commander": true,
+      "times_cast": 4,
+      "text": "When Urza, Lord High Artificer enters, create a 0/0 colorless Construct artifact creature token with \"This token gets +1/+1 for each artifact you control.\"\\nTap an untapped artifact you control: Add {U}.\\n{5}: Shuffle your library, then exile the top card. Until end of turn, you may play that card without paying its mana cost."
+     }
+    ],
+    "battlefield": [
+     {
+      "id": 30,
+      "name": "Archetype of Courage",
+      "types": "Enchantment Creature - Human Soldier",
+      "text": "Creatures you control have first strike.\\nCreatures your opponents control lose first strike and can't have or gain first strike.",
+      "tapped": true,
+      "power": 2,
+      "toughness": 2,
+      "keywords": [
+       "First Strike",
+       "Hexproof"
+      ]
+     },
+     {
+      "id": 31,
+      "name": "Lagonna-Band Elder",
+      "types": "Creature - Centaur Advisor",
+      "text": "When Lagonna-Band Elder enters, if you control an enchantment, you gain 3 life.",
+      "tapped": true,
+      "power": 3,
+      "toughness": 2,
+      "keywords": [
+       "First Strike",
+       "Hexproof"
+      ]
+     },
+     {
+      "id": 32,
+      "name": "Archetype of Endurance",
+      "types": "Enchantment Creature - Boar",
+      "text": "Creatures you control have hexproof.\\nCreatures your opponents control lose hexproof and can't have or gain hexproof.",
+      "tapped": true,
+      "power": 8,
+      "toughness": 7,
+      "keywords": [
+       "First Strike",
+       "Hexproof"
+      ],
+      "counters": {
+       "+1/+1": 2
+      }
+     },
+     {
+      "id": 33,
+      "name": "Colossus of Akros",
+      "types": "Artifact Creature - Golem",
+      "text": "Defender, indestructible\\n{10}: Monstrosity 10. (If this creature isn't monstrous, put ten +1/+1 counters on it and it becomes monstrous.)\\nAs long as Colossus of Akros is monstrous, it has trample and can attack as though it didn't have defender.",
+      "tapped": true,
+      "power": 23,
+      "toughness": 23,
+      "keywords": [
+       "Defender",
+       "Indestructible",
+       "First Strike",
+       "Hexproof",
+       "Trample"
+      ],
+      "counters": {
+       "+1/+1": 10
+      }
+     },
+     {
+      "id": 34,
+      "name": "Heliod's Emissary",
+      "types": "Enchantment - Aura",
+      "text": "Bestow {6}{W} (If you cast this card for its bestow cost, it's an Aura spell with enchant creature. It becomes a creature again if it's not attached.)\\nWhenever Heliod's Emissary or enchanted creature attacks, tap target creature an opponent controls.\\nEnchanted creature gets +3/+3.",
+      "attached_to": "Colossus of Akros",
+      "attached_to_id": 33,
+      "keywords": [
+       "Bestow:6 W",
+       "Enchant:Creature"
+      ]
+     },
+     {
+      "id": 35,
+      "name": "Forest",
+      "types": "Basic Land - Forest",
+      "text": "({T}: Add {G}.)",
+      "tapped": true
+     },
+     {
+      "id": 36,
+      "name": "Forest",
+      "types": "Basic Land - Forest",
+      "text": "({T}: Add {G}.)",
+      "tapped": true
+     },
+     {
+      "id": 37,
+      "name": "Forest",
+      "types": "Basic Land - Forest",
+      "text": "({T}: Add {G}.)",
+      "tapped": true
+     },
+     {
+      "id": 38,
+      "name": "Forest",
+      "types": "Basic Land - Forest",
+      "text": "({T}: Add {G}.)",
+      "tapped": true
+     },
+     {
+      "id": 39,
+      "name": "Forest",
+      "types": "Basic Land - Forest",
+      "text": "({T}: Add {G}.)",
+      "tapped": true
+     },
+     {
+      "id": 40,
+      "name": "Plains",
+      "types": "Basic Land - Plains",
+      "text": "({T}: Add {W}.)",
+      "tapped": true
+     },
+     {
+      "id": 41,
+      "name": "Plains",
+      "types": "Basic Land - Plains",
+      "text": "({T}: Add {W}.)",
+      "tapped": true
+     },
+     {
+      "id": 42,
+      "name": "Plains",
+      "types": "Basic Land - Plains",
+      "text": "({T}: Add {W}.)",
+      "tapped": true
+     },
+     {
+      "id": 43,
+      "name": "Plains",
+      "types": "Basic Land - Plains",
+      "text": "({T}: Add {W}.)",
+      "tapped": true
+     },
+     {
+      "id": 44,
+      "name": "Plains",
+      "types": "Basic Land - Plains",
+      "text": "({T}: Add {W}.)",
+      "tapped": true
+     }
+    ],
+    "lands_total": 10,
+    "lands_untapped": 0,
+    "mana_available": 0,
+    "graveyard": [],
+    "graveyard_count": 0
+   }
+  ],
+  "hand": [
+   {
+    "id": 1,
+    "name": "Breaching Hippocamp",
+    "mana_cost": "{3}{U}",
+    "mana_value": 4,
+    "types": "Creature - Horse Fish",
+    "oracle_text": "Flash (You may cast this spell any time you could cast an instant.)\\nWhen Breaching Hippocamp enters, untap another target creature you control.",
+    "power": 3,
+    "toughness": 2
+   },
+   {
+    "id": 2,
+    "name": "Triton Tactics",
+    "mana_cost": "{U}",
+    "mana_value": 1,
+    "types": "Instant",
+    "oracle_text": "Up to two target creatures each get +0/+3 until end of turn. Untap those creatures. At this turn's next end of combat, tap each creature that was blocked by one of those creatures this turn and it doesn't untap during its controller's next untap step."
+   }
+  ],
+  "stack": [],
+  "combat": [
+   {
+    "attacker_id": 32,
+    "attacker": "Archetype of Endurance",
+    "controller": "Urza",
+    "power": 8,
+    "toughness": 7,
+    "defender": "Kess",
+    "blockers": [],
+    "blocked": false
+   },
+   {
+    "attacker_id": 33,
+    "attacker": "Colossus of Akros",
+    "controller": "Urza",
+    "power": 23,
+    "toughness": 23,
+    "defender": "Kess",
+    "blockers": [],
+    "blocked": false
+   },
+   {
+    "attacker_id": 30,
+    "attacker": "Archetype of Courage",
+    "controller": "Urza",
+    "power": 2,
+    "toughness": 2,
+    "defender": "Kess",
+    "blockers": [],
+    "blocked": false
+   },
+   {
+    "attacker_id": 31,
+    "attacker": "Lagonna-Band Elder",
+    "controller": "Urza",
+    "power": 3,
+    "toughness": 2,
+    "defender": "Kess",
+    "blockers": [],
+    "blocked": false
+   }
+  ],
+  "recent_log": [],
+  "log_size": 5
+ },
+ "kind": {
+  "opponents": 1,
+  "their_life": {
+   "Urza": 11
+  },
+  "won_by": [
+   "living through their turn"
+  ],
+  "plays": 2,
+  "questions": 15,
+  "extra_turns": 0,
+  "shuffles": 0,
+  "attack_wins": "no",
+  "forge_ai_wins_unopposed": true,
+  "random_wins_unopposed": "0/20"
+ },
+ "measure": {},
+ "proof": {
+  "book": [
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Urza's turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Activate Black Oak of Odunos: {B}, Tap another untapped creature you control: CARDNAME gets +1/+1 until end of turn.",
+    "of": 4,
+    "then": 1
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "Black Oak of Odunos",
+     "Tap 1 to pay: Tap another untapped creature you control",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Felhide Spiritbinder {3}{R} — Creature - Minotaur Shaman",
+    "of": 2,
+    "then": 2
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Urza's turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Pass priority",
+    "of": 4,
+    "then": 3
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Urza's turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Cast Triton Tactics {U}",
+    "of": 4,
+    "then": 4
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Triton Tactics",
+     "Choose targets",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Black Oak of Odunos 1/6 (yours, Battlefield) / Felhide Spiritbinder 3/4 (yours, Battlefield)",
+    "of": 7,
+    "then": 5
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Urza's turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Pass priority",
+    "of": 1,
+    "then": 6
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Felhide Spiritbinder",
+     "Choose targets",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Doomwake Giant 4/6 (yours, Battlefield)",
+    "of": 2,
+    "then": 7
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Urza's turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Pass priority",
+    "of": 1,
+    "then": 8
+   },
+   {
+    "ask": [
+     "confirm",
+     "Felhide Spiritbinder",
+     "Use this optional triggered ability",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Yes: put it on the stack",
+    "of": 2,
+    "then": 9
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Urza's turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Pass priority",
+    "of": 1,
+    "then": 10
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Urza's turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Pass priority",
+    "of": 1,
+    "then": 11
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Urza's turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Pass priority",
+    "of": 1,
+    "then": 12
+   },
+   {
+    "ask": [
+     "declare_blockers",
+     "",
+     "Declare blockers: one choice for each creature that can block",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Black Oak of Odunos 1/9 [Defender]: Block Urza's Colossus of Akros 21/21 [Defender, Hexproof, Indestructible, Trample] (attacking you) / Doomwake Giant 4/6 [Haste]: Block Urza's Colossus of Akros 21/21 [Defender, Hexproof, Indestructible, Trample] (attacking you) / Doomwake Giant 4/6: Block Urza's Archetype of Endurance 6/5 [Hexproof] (attacking you) / Felhide Spiritbinder 3/7: Block Urza's Colossus of Akros 21/21 [Defender, Hexproof, Indestructible, Trample] (attacking you)",
+    "of": 60,
+    "then": 13
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Urza's turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pass priority",
+    "of": 1,
+    "then": 14
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Colossus of Akros",
+     "Combat damage: 21 to divide among the blockers. How much to Black Oak of Odunos 1/9 (Kess's, Battlefield) (lethal is 9)?",
+     "COMBAT_DAMAGE"
+    ],
+    "if": {
+     "0": 15,
+     "1": 88,
+     "2": 161,
+     "3": 234,
+     "4": 307,
+     "5": 380,
+     "6": 453,
+     "7": 526,
+     "8": 599,
+     "9": 672,
+     "10": 673,
+     "11": 674,
+     "12": 675,
+     "13": 676,
+     "14": 677,
+     "15": 678,
+     "16": 679,
+     "17": 680,
+     "18": 681,
+     "19": 682,
+     "20": 683,
+     "21": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Colossus of Akros",
+     "Combat damage: 21 to divide among the blockers. How much to Felhide Spiritbinder 3/7 (Kess's, Battlefield) (lethal is 7)?",
+     "COMBAT_DAMAGE"
+    ],
+    "if": {
+     "0": 16,
+     "1": 22,
+     "2": 28,
+     "3": 34,
+     "4": 40,
+     "5": 46,
+     "6": 52,
+     "7": -1,
+     "8": -1,
+     "9": -1,
+     "10": -1,
+     "11": -1,
+     "12": -1,
+     "13": -1,
+     "14": -1,
+     "15": -1,
+     "16": 58,
+     "17": 63,
+     "18": 68,
+     "19": 73,
+     "20": 78,
+     "21": 83
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Urza's turn: choose a play or pass",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "Pass priority",
+    "of": 1,
+    "then": 17
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Urza's turn: choose a play or pass",
+     "COMBAT_END"
+    ],
+    "say": "Pass priority",
+    "of": 1,
+    "then": 18
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Urza's turn: choose a play or pass",
+     "COMBAT_END"
+    ],
+    "say": "Pass priority",
+    "of": 1,
+    "then": 19
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Urza's turn: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Pass priority",
+    "of": 1,
+    "then": 20
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Urza's turn: choose a play or pass",
+     "END_OF_TURN"
+    ],
+    "say": "Pass priority",
+    "of": 1,
+    "then": 21
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Urza's turn: choose a play or pass",
+     "END_OF_TURN"
+    ],
+    "say": "Pass priority",
+    "of": 1,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Urza's turn: choose a play or pass",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "Pass priority",
+    "of": 1,
+    "then": 23
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Urza's turn: choose a play or pass",
+     "COMBAT_END"
+    ],
+    "say": "Pass priority",
+    "of": 1,
+    "then": 24
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Urza's turn: choose a play or pass",
+     "COMBAT_END"
+    ],
+    "say": "Pass priority",
+    "of": 1,
+    "then": 25
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Urza's turn: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Pass priority",
+    "of": 1,
+    "then": 26
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Urza's turn: choose a play or pass",
+     "END_OF_TURN"
+    ],
+    "say": "Pass priority",
+    "of": 1,
+    "then": 27
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Urza's turn: choose a play or pass",
+     "END_OF_TURN"
+    ],
+    "say": "Pass priority",
+    "of": 1,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Urza's turn: choose a play or pass",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "Pass priority",
+    "of": 1,
+    "then": 29
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Urza's turn: choose a play or pass",
+     "COMBAT_END"
+    ],
+    "say": "Pass priority",
+    "of": 1,
+    "then": 30
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Urza's turn: choose a play or pass",
+     "COMBAT_END"
+    ],
+    "say": "Pass priority",
+    "of": 1,
+    "then": 31
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Urza's turn: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Pass priority",
+    "of": 1,
+    "then": 32
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Urza's turn: choose a play or pass",
+     "END_OF_TURN"
+    ],
+    "say": "Pass priority",
+    "of": 1,
+    "then": 33
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Urza's turn: choose a play or pass",
+     "END_OF_TURN"
+    ],
+    "say": "Pass priority",
+    "of": 1,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Urza's turn: choose a play or pass",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "Pass priority",
+    "of": 1,
+    "then": 35
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Urza's turn: choose a play or pass",
+     "COMBAT_END"
+    ],
+    "say": "Pass priority",
+    "of": 1,
+    "then": 36
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Urza's turn: choose a play or pass",
+     "COMBAT_END"
+    ],
+    "say": "Pass priority",
+    "of": 1,
+    "then": 37
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Urza's turn: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Pass priority",
+    "of": 1,
+    "then": 38
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Urza's turn: choose a play or pass",
+     "END_OF_TURN"
+    ],
+    "say": "Pass priority",
+    "of": 1,
+    "then": 39
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Urza's turn: choose a play or pass",
+     "END_OF_TURN"
+    ],
+    "say": "Pass priority",
+    "of": 1,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Urza's turn: choose a play or pass",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "Pass priority",
+    "of": 1,
+    "then": 41
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Urza's turn: choose a play or pass",
+     "COMBAT_END"
+    ],
+    "say": "Pass priority",
+    "of": 1,
+    "then": 42
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Urza's turn: choose a play or pass",
+     "COMBAT_END"
+    ],
+    "say": "Pass priority",
+    "of": 1,
+    "then": 43
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Urza's turn: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Pass priority",
+    "of": 1,
+    "then": 44
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Urza's turn: choose a play or pass",
+     "END_OF_TURN"
+    ],
+    "say": "Pass priority",
+    "of": 1,
+    "then": 45
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Urza's turn: choose a play or pass",
+     "END_OF_TURN"
+    ],
+    "say": "Pass priority",
+    "of": 1,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Urza's turn: choose a play or pass",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "Pass priority",
+    "of": 1,
+    "then": 47
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Urza's turn: choose a play or pass",
+     "COMBAT_END"
+    ],
+    "say": "Pass priority",
+    "of": 1,
+    "then": 48
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Urza's turn: choose a play or pass",
+     "COMBAT_END"
+    ],
+    "say": "Pass priority",
+    "of": 1,
+    "then": 49
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Urza's turn: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Pass priority",
+    "of": 1,
+    "then": 50
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Urza's turn: choose a play or pass",
+     "END_OF_TURN"
+    ],
+    "say": "Pass priority",
+    "of": 1,
+    "then": 51
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Urza's turn: choose a play or pass",
+     "END_OF_TURN"
+    ],
+    "say": "Pass priority",
+    "of": 1,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Urza's turn: choose a play or pass",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "Pass priority",
+    "of": 1,
+    "then": 53
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Urza's turn: choose a play or pass",
+     "COMBAT_END"
+    ],
+    "say": "Pass priority",
+    "of": 1,
+    "then": 54
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Urza's turn: choose a play or pass",
+     "COMBAT_END"
+    ],
+    "say": "Pass priority",
+    "of": 1,
+    "then": 55
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Urza's turn: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Pass priority",
+    "of": 1,
+    "then": 56
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Urza's turn: choose a play or pass",
+     "END_OF_TURN"
+    ],
+    "say": "Pass priority",
+    "of": 1,
+    "then": 57
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Urza's turn: choose a play or pass",
+     "END_OF_TURN"
+    ],
+    "say": "Pass priority",
+    "of": 1,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Urza's turn: choose a play or pass",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "Pass priority",
+    "of": 1,
+    "then": 59
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Urza's turn: choose a play or pass",
+     "COMBAT_END"
+    ],
+    "say": "Pass priority",
+    "of": 1,
+    "then": 60
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Urza's turn: choose a play or pass",
+     "COMBAT_END"
+    ],
+    "say": "Pass priority",
+    "of": 1,
+    "then": 61
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Urza's turn: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Pass priority",
+    "of": 1,
+    "then": 62
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Urza's turn: choose a play or pass",
+     "END_OF_TURN"
+    ],
+    "say": "Pass priority",
+    "of": 1,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Urza's turn: choose a play or pass",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "Pass priority",
+    "of": 1,
+    "then": 64
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Urza's turn: choose a play or pass",
+     "COMBAT_END"
+    ],
+    "say": "Pass priority",
+    "of": 1,
+    "then": 65
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Urza's turn: choose a play or pass",
+     "COMBAT_END"
+    ],
+    "say": "Pass priority",
+    "of": 1,
+    "then": 66
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Urza's turn: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Pass priority",
+    "of": 1,
+    "then": 67
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Urza's turn: choose a play or pass",
+     "END_OF_TURN"
+    ],
+    "say": "Pass priority",
+    "of": 1,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Urza's turn: choose a play or pass",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "Pass priority",
+    "of": 1,
+    "then": 69
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Urza's turn: choose a play or pass",
+     "COMBAT_END"
+    ],
+    "say": "Pass priority",
+    "of": 1,
+    "then": 70
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Urza's turn: choose a play or pass",
+     "COMBAT_END"
+    ],
+    "say": "Pass priority",
+    "of": 1,
+    "then": 71
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Urza's turn: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Pass priority",
+    "of": 1,
+    "then": 72
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Urza's turn: choose a play or pass",
+     "END_OF_TURN"
+    ],
+    "say": "Pass priority",
+    "of": 1,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Urza's turn: choose a play or pass",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "Pass priority",
+    "of": 1,
+    "then": 74
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Urza's turn: choose a play or pass",
+     "COMBAT_END"
+    ],
+    "say": "Pass priority",
+    "of": 1,
+    "then": 75
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Urza's turn: choose a play or pass",
+     "COMBAT_END"
+    ],
+    "say": "Pass priority",
+    "of": 1,
+    "then": 76
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Urza's turn: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Pass priority",
+    "of": 1,
+    "then": 77
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Urza's turn: choose a play or pass",
+     "END_OF_TURN"
+    ],
+    "say": "Pass priority",
+    "of": 1,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Urza's turn: choose a play or pass",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "Pass priority",
+    "of": 1,
+    "then": 79
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Urza's turn: choose a play or pass",
+     "COMBAT_END"
+    ],
+    "say": "Pass priority",
+    "of": 1,
+    "then": 80
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Urza's turn: choose a play or pass",
+     "COMBAT_END"
+    ],
+    "say": "Pass priority",
+    "of": 1,
+    "then": 81
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Urza's turn: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Pass priority",
+    "of": 1,
+    "then": 82
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Urza's turn: choose a play or pass",
+     "END_OF_TURN"
+    ],
+    "say": "Pass priority",
+    "of": 1,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Urza's turn: choose a play or pass",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "Pass priority",
+    "of": 1,
+    "then": 84
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Urza's turn: choose a play or pass",
+     "COMBAT_END"
+    ],
+    "say": "Pass priority",
+    "of": 1,
+    "then": 85
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Urza's turn: choose a play or pass",
+     "COMBAT_END"
+    ],
+    "say": "Pass priority",
+    "of": 1,
+    "then": 86
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Urza's turn: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Pass priority",
+    "of": 1,
+    "then": 87
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Urza's turn: choose a play or pass",
+     "END_OF_TURN"
+    ],
+    "say": "Pass priority",
+    "of": 1,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Colossus of Akros",
+     "Combat damage: 21 to divide among the blockers. How much to Felhide Spiritbinder 3/7 (Kess's, Battlefield) (lethal is 7)?",
+     "COMBAT_DAMAGE"
+    ],
+    "if": {
+     "0": 89,
+     "1": 95,
+     "2": 101,
+     "3": 107,
+     "4": 113,
+     "5": 119,
+     "6": 125,
+     "7": -1,
+     "8": -1,
+     "9": -1,
+     "10": -1,
+     "11": -1,
+     "12": -1,
+     "13": -1,
+     "14": -1,
+     "15": 131,
+     "16": 136,
+     "17": 141,
+     "18": 146,
+     "19": 151,
+     "20": 156
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Urza's turn: choose a play or pass",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "Pass priority",
+    "of": 1,
+    "then": 90
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Urza's turn: choose a play or pass",
+     "COMBAT_END"
+    ],
+    "say": "Pass priority",
+    "of": 1,
+    "then": 91
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Urza's turn: choose a play or pass",
+     "COMBAT_END"
+    ],
+    "say": "Pass priority",
+    "of": 1,
+    "then": 92
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Urza's turn: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Pass priority",
+    "of": 1,
+    "then": 93
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Urza's turn: choose a play or pass",
+     "END_OF_TURN"
+    ],
+    "say": "Pass priority",
+    "of": 1,
+    "then": 94
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Urza's turn: choose a play or pass",
+     "END_OF_TURN"
+    ],
+    "say": "Pass priority",
+    "of": 1,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Urza's turn: choose a play or pass",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "Pass priority",
+    "of": 1,
+    "then": 96
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Urza's turn: choose a play or pass",
+     "COMBAT_END"
+    ],
+    "say": "Pass priority",
+    "of": 1,
+    "then": 97
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Urza's turn: choose a play or pass",
+     "COMBAT_END"
+    ],
+    "say": "Pass priority",
+    "of": 1,
+    "then": 98
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Urza's turn: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Pass priority",
+    "of": 1,
+    "then": 99
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Urza's turn: choose a play or pass",
+     "END_OF_TURN"
+    ],
+    "say": "Pass priority",
+    "of": 1,
+    "then": 100
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Urza's turn: choose a play or pass",
+     "END_OF_TURN"
+    ],
+    "say": "Pass priority",
+    "of": 1,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Urza's turn: choose a play or pass",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "Pass priority",
+    "of": 1,
+    "then": 102
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Urza's turn: choose a play or pass",
+     "COMBAT_END"
+    ],
+    "say": "Pass priority",
+    "of": 1,
+    "then": 103
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Urza's turn: choose a play or pass",
+     "COMBAT_END"
+    ],
+    "say": "Pass priority",
+    "of": 1,
+    "then": 104
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Urza's turn: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Pass priority",
+    "of": 1,
+    "then": 105
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Urza's turn: choose a play or pass",
+     "END_OF_TURN"
+    ],
+    "say": "Pass priority",
+    "of": 1,
+    "then": 106
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Urza's turn: choose a play or pass",
+     "END_OF_TURN"
+    ],
+    "say": "Pass priority",
+    "of": 1,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Urza's turn: choose a play or pass",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "Pass priority",
+    "of": 1,
+    "then": 108
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Urza's turn: choose a play or pass",
+     "COMBAT_END"
+    ],
+    "say": "Pass priority",
+    "of": 1,
+    "then": 109
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Urza's turn: choose a play or pass",
+     "COMBAT_END"
+    ],
+    "say": "Pass priority",
+    "of": 1,
+    "then": 110
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Urza's turn: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Pass priority",
+    "of": 1,
+    "then": 111
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Urza's turn: choose a play or pass",
+     "END_OF_TURN"
+    ],
+    "say": "Pass priority",
+    "of": 1,
+    "then": 112
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Urza's turn: choose a play or pass",
+     "END_OF_TURN"
+    ],
+    "say": "Pass priority",
+    "of": 1,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Urza's turn: choose a play or pass",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "Pass priority",
+    "of": 1,
+    "then": 114
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Urza's turn: choose a play or pass",
+     "COMBAT_END"
+    ],
+    "say": "Pass priority",
+    "of": 1,
+    "then": 115
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Urza's turn: choose a play or pass",
+     "COMBAT_END"
+    ],
+    "say": "Pass priority",
+    "of": 1,
+    "then": 116
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Urza's turn: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Pass priority",
+    "of": 1,
+    "then": 117
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Urza's turn: choose a play or pass",
+     "END_OF_TURN"
+    ],
+    "say": "Pass priority",
+    "of": 1,
+    "then": 118
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Urza's turn: choose a play or pass",
+     "END_OF_TURN"
+    ],
+    "say": "Pass priority",
+    "of": 1,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Urza's turn: choose a play or pass",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "Pass priority",
+    "of": 1,
+    "then": 120
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Urza's turn: choose a play or pass",
+     "COMBAT_END"
+    ],
+    "say": "Pass priority",
+    "of": 1,
+    "then": 121
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Urza's turn: choose a play or pass",
+     "COMBAT_END"
+    ],
+    "say": "Pass priority",
+    "of": 1,
+    "then": 122
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Urza's turn: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Pass priority",
+    "of": 1,
+    "then": 123
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Urza's turn: choose a play or pass",
+     "END_OF_TURN"
+    ],
+    "say": "Pass priority",
+    "of": 1,
+    "then": 124
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Urza's turn: choose a play or pass",
+     "END_OF_TURN"
+    ],
+    "say": "Pass priority",
+    "of": 1,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Urza's turn: choose a play or pass",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "Pass priority",
+    "of": 1,
+    "then": 126
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Urza's turn: choose a play or pass",
+     "COMBAT_END"
+    ],
+    "say": "Pass priority",
+    "of": 1,
+    "then": 127
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Urza's turn: choose a play or pass",
+     "COMBAT_END"
+    ],
+    "say": "Pass priority",
+    "of": 1,
+    "then": 128
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Urza's turn: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Pass priority",
+    "of": 1,
+    "then": 129
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Urza's turn: choose a play or pass",
+     "END_OF_TURN"
+    ],
+    "say": "Pass priority",
+    "of": 1,
+    "then": 130
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Urza's turn: choose a play or pass",
+     "END_OF_TURN"
+    ],
+    "say": "Pass priority",
+    "of": 1,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Urza's turn: choose a play or pass",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "Pass priority",
+    "of": 1,
+    "then": 132
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Urza's turn: choose a play or pass",
+     "COMBAT_END"
+    ],
+    "say": "Pass priority",
+    "of": 1,
+    "then": 133
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Urza's turn: choose a play or pass",
+     "COMBAT_END"
+    ],
+    "say": "Pass priority",
+    "of": 1,
+    "then": 134
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Urza's turn: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Pass priority",
+    "of": 1,
+    "then": 135
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Urza's turn: choose a play or pass",
+     "END_OF_TURN"
+    ],
+    "say": "Pass priority",
+    "of": 1,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Urza's turn: choose a play or pass",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "Pass priority",
+    "of": 1,
+    "then": 137
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Urza's turn: choose a play or pass",
+     "COMBAT_END"
+    ],
+    "say": "Pass priority",
+    "of": 1,
+    "then": 138
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Urza's turn: choose a play or pass",
+     "COMBAT_END"
+    ],
+    "say": "Pass priority",
+    "of": 1,
+    "then": 139
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Urza's turn: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Pass priority",
+    "of": 1,
+    "then": 140
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Urza's turn: choose a play or pass",
+     "END_OF_TURN"
+    ],
+    "say": "Pass priority",
+    "of": 1,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Urza's turn: choose a play or pass",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "Pass priority",
+    "of": 1,
+    "then": 142
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Urza's turn: choose a play or pass",
+     "COMBAT_END"
+    ],
+    "say": "Pass priority",
+    "of": 1,
+    "then": 143
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Urza's turn: choose a play or pass",
+     "COMBAT_END"
+    ],
+    "say": "Pass priority",
+    "of": 1,
+    "then": 144
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Urza's turn: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Pass priority",
+    "of": 1,
+    "then": 145
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Urza's turn: choose a play or pass",
+     "END_OF_TURN"
+    ],
+    "say": "Pass priority",
+    "of": 1,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Urza's turn: choose a play or pass",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "Pass priority",
+    "of": 1,
+    "then": 147
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Urza's turn: choose a play or pass",
+     "COMBAT_END"
+    ],
+    "say": "Pass priority",
+    "of": 1,
+    "then": 148
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Urza's turn: choose a play or pass",
+     "COMBAT_END"
+    ],
+    "say": "Pass priority",
+    "of": 1,
+    "then": 149
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Urza's turn: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Pass priority",
+    "of": 1,
+    "then": 150
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Urza's turn: choose a play or pass",
+     "END_OF_TURN"
+    ],
+    "say": "Pass priority",
+    "of": 1,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Urza's turn: choose a play or pass",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "Pass priority",
+    "of": 1,
+    "then": 152
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Urza's turn: choose a play or pass",
+     "COMBAT_END"
+    ],
+    "say": "Pass priority",
+    "of": 1,
+    "then": 153
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Urza's turn: choose a play or pass",
+     "COMBAT_END"
+    ],
+    "say": "Pass priority",
+    "of": 1,
+    "then": 154
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Urza's turn: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Pass priority",
+    "of": 1,
+    "then": 155
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Urza's turn: choose a play or pass",
+     "END_OF_TURN"
+    ],
+    "say": "Pass priority",
+    "of": 1,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Urza's turn: choose a play or pass",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "Pass priority",
+    "of": 1,
+    "then": 157
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Urza's turn: choose a play or pass",
+     "COMBAT_END"
+    ],
+    "say": "Pass priority",
+    "of": 1,
+    "then": 158
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Urza's turn: choose a play or pass",
+     "COMBAT_END"
+    ],
+    "say": "Pass priority",
+    "of": 1,
+    "then": 159
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Urza's turn: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Pass priority",
+    "of": 1,
+    "then": 160
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Urza's turn: choose a play or pass",
+     "END_OF_TURN"
+    ],
+    "say": "Pass priority",
+    "of": 1,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Colossus of Akros",
+     "Combat damage: 21 to divide among the blockers. How much to Felhide Spiritbinder 3/7 (Kess's, Battlefield) (lethal is 7)?",
+     "COMBAT_DAMAGE"
+    ],
+    "if": {
+     "0": 162,
+     "1": 168,
+     "2": 174,
+     "3": 180,
+     "4": 186,
+     "5": 192,
+     "6": 198,
+     "7": -1,
+     "8": -1,
+     "9": -1,
+     "10": -1,
+     "11": -1,
+     "12": -1,
+     "13": -1,
+     "14": 204,
+     "15": 209,
+     "16": 214,
+     "17": 219,
+     "18": 224,
+     "19": 229
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Urza's turn: choose a play or pass",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "Pass priority",
+    "of": 1,
+    "then": 163
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Urza's turn: choose a play or pass",
+     "COMBAT_END"
+    ],
+    "say": "Pass priority",
+    "of": 1,
+    "then": 164
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Urza's turn: choose a play or pass",
+     "COMBAT_END"
+    ],
+    "say": "Pass priority",
+    "of": 1,
+    "then": 165
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Urza's turn: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Pass priority",
+    "of": 1,
+    "then": 166
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Urza's turn: choose a play or pass",
+     "END_OF_TURN"
+    ],
+    "say": "Pass priority",
+    "of": 1,
+    "then": 167
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Urza's turn: choose a play or pass",
+     "END_OF_TURN"
+    ],
+    "say": "Pass priority",
+    "of": 1,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Urza's turn: choose a play or pass",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "Pass priority",
+    "of": 1,
+    "then": 169
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Urza's turn: choose a play or pass",
+     "COMBAT_END"
+    ],
+    "say": "Pass priority",
+    "of": 1,
+    "then": 170
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Urza's turn: choose a play or pass",
+     "COMBAT_END"
+    ],
+    "say": "Pass priority",
+    "of": 1,
+    "then": 171
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Urza's turn: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Pass priority",
+    "of": 1,
+    "then": 172
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Urza's turn: choose a play or pass",
+     "END_OF_TURN"
+    ],
+    "say": "Pass priority",
+    "of": 1,
+    "then": 173
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Urza's turn: choose a play or pass",
+     "END_OF_TURN"
+    ],
+    "say": "Pass priority",
+    "of": 1,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Urza's turn: choose a play or pass",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "Pass priority",
+    "of": 1,
+    "then": 175
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Urza's turn: choose a play or pass",
+     "COMBAT_END"
+    ],
+    "say": "Pass priority",
+    "of": 1,
+    "then": 176
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Urza's turn: choose a play or pass",
+     "COMBAT_END"
+    ],
+    "say": "Pass priority",
+    "of": 1,
+    "then": 177
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Urza's turn: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Pass priority",
+    "of": 1,
+    "then": 178
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Urza's turn: choose a play or pass",
+     "END_OF_TURN"
+    ],
+    "say": "Pass priority",
+    "of": 1,
+    "then": 179
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Urza's turn: choose a play or pass",
+     "END_OF_TURN"
+    ],
+    "say": "Pass priority",
+    "of": 1,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Urza's turn: choose a play or pass",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "Pass priority",
+    "of": 1,
+    "then": 181
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Urza's turn: choose a play or pass",
+     "COMBAT_END"
+    ],
+    "say": "Pass priority",
+    "of": 1,
+    "then": 182
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Urza's turn: choose a play or pass",
+     "COMBAT_END"
+    ],
+    "say": "Pass priority",
+    "of": 1,
+    "then": 183
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Urza's turn: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Pass priority",
+    "of": 1,
+    "then": 184
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Urza's turn: choose a play or pass",
+     "END_OF_TURN"
+    ],
+    "say": "Pass priority",
+    "of": 1,
+    "then": 185
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Urza's turn: choose a play or pass",
+     "END_OF_TURN"
+    ],
+    "say": "Pass priority",
+    "of": 1,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Urza's turn: choose a play or pass",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "Pass priority",
+    "of": 1,
+    "then": 187
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Urza's turn: choose a play or pass",
+     "COMBAT_END"
+    ],
+    "say": "Pass priority",
+    "of": 1,
+    "then": 188
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Urza's turn: choose a play or pass",
+     "COMBAT_END"
+    ],
+    "say": "Pass priority",
+    "of": 1,
+    "then": 189
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Urza's turn: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Pass priority",
+    "of": 1,
+    "then": 190
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Urza's turn: choose a play or pass",
+     "END_OF_TURN"
+    ],
+    "say": "Pass priority",
+    "of": 1,
+    "then": 191
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Urza's turn: choose a play or pass",
+     "END_OF_TURN"
+    ],
+    "say": "Pass priority",
+    "of": 1,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Urza's turn: choose a play or pass",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "Pass priority",
+    "of": 1,
+    "then": 193
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Urza's turn: choose a play or pass",
+     "COMBAT_END"
+    ],
+    "say": "Pass priority",
+    "of": 1,
+    "then": 194
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Urza's turn: choose a play or pass",
+     "COMBAT_END"
+    ],
+    "say": "Pass priority",
+    "of": 1,
+    "then": 195
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Urza's turn: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Pass priority",
+    "of": 1,
+    "then": 196
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Urza's turn: choose a play or pass",
+     "END_OF_TURN"
+    ],
+    "say": "Pass priority",
+    "of": 1,
+    "then": 197
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Urza's turn: choose a play or pass",
+     "END_OF_TURN"
+    ],
+    "say": "Pass priority",
+    "of": 1,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Urza's turn: choose a play or pass",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "Pass priority",
+    "of": 1,
+    "then": 199
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Urza's turn: choose a play or pass",
+     "COMBAT_END"
+    ],
+    "say": "Pass priority",
+    "of": 1,
+    "then": 200
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Urza's turn: choose a play or pass",
+     "COMBAT_END"
+    ],
+    "say": "Pass priority",
+    "of": 1,
+    "then": 201
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Urza's turn: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Pass priority",
+    "of": 1,
+    "then": 202
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Urza's turn: choose a play or pass",
+     "END_OF_TURN"
+    ],
+    "say": "Pass priority",
+    "of": 1,
+    "then": 203
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Urza's turn: choose a play or pass",
+     "END_OF_TURN"
+    ],
+    "say": "Pass priority",
+    "of": 1,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Urza's turn: choose a play or pass",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "Pass priority",
+    "of": 1,
+    "then": 205
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Urza's turn: choose a play or pass",
+     "COMBAT_END"
+    ],
+    "say": "Pass priority",
+    "of": 1,
+    "then": 206
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Urza's turn: choose a play or pass",
+     "COMBAT_END"
+    ],
+    "say": "Pass priority",
+    "of": 1,
+    "then": 207
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Urza's turn: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Pass priority",
+    "of": 1,
+    "then": 208
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Urza's turn: choose a play or pass",
+     "END_OF_TURN"
+    ],
+    "say": "Pass priority",
+    "of": 1,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Urza's turn: choose a play or pass",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "Pass priority",
+    "of": 1,
+    "then": 210
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Urza's turn: choose a play or pass",
+     "COMBAT_END"
+    ],
+    "say": "Pass priority",
+    "of": 1,
+    "then": 211
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Urza's turn: choose a play or pass",
+     "COMBAT_END"
+    ],
+    "say": "Pass priority",
+    "of": 1,
+    "then": 212
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Urza's turn: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Pass priority",
+    "of": 1,
+    "then": 213
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Urza's turn: choose a play or pass",
+     "END_OF_TURN"
+    ],
+    "say": "Pass priority",
+    "of": 1,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Urza's turn: choose a play or pass",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "Pass priority",
+    "of": 1,
+    "then": 215
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Urza's turn: choose a play or pass",
+     "COMBAT_END"
+    ],
+    "say": "Pass priority",
+    "of": 1,
+    "then": 216
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Urza's turn: choose a play or pass",
+     "COMBAT_END"
+    ],
+    "say": "Pass priority",
+    "of": 1,
+    "then": 217
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Urza's turn: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Pass priority",
+    "of": 1,
+    "then": 218
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Urza's turn: choose a play or pass",
+     "END_OF_TURN"
+    ],
+    "say": "Pass priority",
+    "of": 1,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Urza's turn: choose a play or pass",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "Pass priority",
+    "of": 1,
+    "then": 220
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Urza's turn: choose a play or pass",
+     "COMBAT_END"
+    ],
+    "say": "Pass priority",
+    "of": 1,
+    "then": 221
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Urza's turn: choose a play or pass",
+     "COMBAT_END"
+    ],
+    "say": "Pass priority",
+    "of": 1,
+    "then": 222
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Urza's turn: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Pass priority",
+    "of": 1,
+    "then": 223
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Urza's turn: choose a play or pass",
+     "END_OF_TURN"
+    ],
+    "say": "Pass priority",
+    "of": 1,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Urza's turn: choose a play or pass",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "Pass priority",
+    "of": 1,
+    "then": 225
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Urza's turn: choose a play or pass",
+     "COMBAT_END"
+    ],
+    "say": "Pass priority",
+    "of": 1,
+    "then": 226
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Urza's turn: choose a play or pass",
+     "COMBAT_END"
+    ],
+    "say": "Pass priority",
+    "of": 1,
+    "then": 227
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Urza's turn: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Pass priority",
+    "of": 1,
+    "then": 228
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Urza's turn: choose a play or pass",
+     "END_OF_TURN"
+    ],
+    "say": "Pass priority",
+    "of": 1,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Urza's turn: choose a play or pass",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "Pass priority",
+    "of": 1,
+    "then": 230
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Urza's turn: choose a play or pass",
+     "COMBAT_END"
+    ],
+    "say": "Pass priority",
+    "of": 1,
+    "then": 231
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Urza's turn: choose a play or pass",
+     "COMBAT_END"
+    ],
+    "say": "Pass priority",
+    "of": 1,
+    "then": 232
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Urza's turn: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Pass priority",
+    "of": 1,
+    "then": 233
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Urza's turn: choose a play or pass",
+     "END_OF_TURN"
+    ],
+    "say": "Pass priority",
+    "of": 1,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Colossus of Akros",
+     "Combat damage: 21 to divide among the blockers. How much to Felhide Spiritbinder 3/7 (Kess's, Battlefield) (lethal is 7)?",
+     "COMBAT_DAMAGE"
+    ],
+    "if": {
+     "0": 235,
+     "1": 241,
+     "2": 247,
+     "3": 253,
+     "4": 259,
+     "5": 265,
+     "6": 271,
+     "7": -1,
+     "8": -1,
+     "9": -1,
+     "10": -1,
+     "11": -1,
+     "12": -1,
+     "13": 277,
+     "14": 282,
+     "15": 287,
+     "16": 292,
+     "17": 297,
+     "18": 302
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Urza's turn: choose a play or pass",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "Pass priority",
+    "of": 1,
+    "then": 236
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Urza's turn: choose a play or pass",
+     "COMBAT_END"
+    ],
+    "say": "Pass priority",
+    "of": 1,
+    "then": 237
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Urza's turn: choose a play or pass",
+     "COMBAT_END"
+    ],
+    "say": "Pass priority",
+    "of": 1,
+    "then": 238
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Urza's turn: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Pass priority",
+    "of": 1,
+    "then": 239
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Urza's turn: choose a play or pass",
+     "END_OF_TURN"
+    ],
+    "say": "Pass priority",
+    "of": 1,
+    "then": 240
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Urza's turn: choose a play or pass",
+     "END_OF_TURN"
+    ],
+    "say": "Pass priority",
+    "of": 1,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Urza's turn: choose a play or pass",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "Pass priority",
+    "of": 1,
+    "then": 242
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Urza's turn: choose a play or pass",
+     "COMBAT_END"
+    ],
+    "say": "Pass priority",
+    "of": 1,
+    "then": 243
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Urza's turn: choose a play or pass",
+     "COMBAT_END"
+    ],
+    "say": "Pass priority",
+    "of": 1,
+    "then": 244
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Urza's turn: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Pass priority",
+    "of": 1,
+    "then": 245
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Urza's turn: choose a play or pass",
+     "END_OF_TURN"
+    ],
+    "say": "Pass priority",
+    "of": 1,
+    "then": 246
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Urza's turn: choose a play or pass",
+     "END_OF_TURN"
+    ],
+    "say": "Pass priority",
+    "of": 1,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Urza's turn: choose a play or pass",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "Pass priority",
+    "of": 1,
+    "then": 248
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Urza's turn: choose a play or pass",
+     "COMBAT_END"
+    ],
+    "say": "Pass priority",
+    "of": 1,
+    "then": 249
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Urza's turn: choose a play or pass",
+     "COMBAT_END"
+    ],
+    "say": "Pass priority",
+    "of": 1,
+    "then": 250
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Urza's turn: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Pass priority",
+    "of": 1,
+    "then": 251
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Urza's turn: choose a play or pass",
+     "END_OF_TURN"
+    ],
+    "say": "Pass priority",
+    "of": 1,
+    "then": 252
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Urza's turn: choose a play or pass",
+     "END_OF_TURN"
+    ],
+    "say": "Pass priority",
+    "of": 1,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Urza's turn: choose a play or pass",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "Pass priority",
+    "of": 1,
+    "then": 254
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Urza's turn: choose a play or pass",
+     "COMBAT_END"
+    ],
+    "say": "Pass priority",
+    "of": 1,
+    "then": 255
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Urza's turn: choose a play or pass",
+     "COMBAT_END"
+    ],
+    "say": "Pass priority",
+    "of": 1,
+    "then": 256
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Urza's turn: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Pass priority",
+    "of": 1,
+    "then": 257
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Urza's turn: choose a play or pass",
+     "END_OF_TURN"
+    ],
+    "say": "Pass priority",
+    "of": 1,
+    "then": 258
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Urza's turn: choose a play or pass",
+     "END_OF_TURN"
+    ],
+    "say": "Pass priority",
+    "of": 1,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Urza's turn: choose a play or pass",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "Pass priority",
+    "of": 1,
+    "then": 260
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Urza's turn: choose a play or pass",
+     "COMBAT_END"
+    ],
+    "say": "Pass priority",
+    "of": 1,
+    "then": 261
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Urza's turn: choose a play or pass",
+     "COMBAT_END"
+    ],
+    "say": "Pass priority",
+    "of": 1,
+    "then": 262
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Urza's turn: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Pass priority",
+    "of": 1,
+    "then": 263
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Urza's turn: choose a play or pass",
+     "END_OF_TURN"
+    ],
+    "say": "Pass priority",
+    "of": 1,
+    "then": 264
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Urza's turn: choose a play or pass",
+     "END_OF_TURN"
+    ],
+    "say": "Pass priority",
+    "of": 1,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Urza's turn: choose a play or pass",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "Pass priority",
+    "of": 1,
+    "then": 266
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Urza's turn: choose a play or pass",
+     "COMBAT_END"
+    ],
+    "say": "Pass priority",
+    "of": 1,
+    "then": 267
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Urza's turn: choose a play or pass",
+     "COMBAT_END"
+    ],
+    "say": "Pass priority",
+    "of": 1,
+    "then": 268
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Urza's turn: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Pass priority",
+    "of": 1,
+    "then": 269
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Urza's turn: choose a play or pass",
+     "END_OF_TURN"
+    ],
+    "say": "Pass priority",
+    "of": 1,
+    "then": 270
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Urza's turn: choose a play or pass",
+     "END_OF_TURN"
+    ],
+    "say": "Pass priority",
+    "of": 1,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Urza's turn: choose a play or pass",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "Pass priority",
+    "of": 1,
+    "then": 272
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Urza's turn: choose a play or pass",
+     "COMBAT_END"
+    ],
+    "say": "Pass priority",
+    "of": 1,
+    "then": 273
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Urza's turn: choose a play or pass",
+     "COMBAT_END"
+    ],
+    "say": "Pass priority",
+    "of": 1,
+    "then": 274
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Urza's turn: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Pass priority",
+    "of": 1,
+    "then": 275
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Urza's turn: choose a play or pass",
+     "END_OF_TURN"
+    ],
+    "say": "Pass priority",
+    "of": 1,
+    "then": 276
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Urza's turn: choose a play or pass",
+     "END_OF_TURN"
+    ],
+    "say": "Pass priority",
+    "of": 1,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Urza's turn: choose a play or pass",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "Pass priority",
+    "of": 1,
+    "then": 278
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Urza's turn: choose a play or pass",
+     "COMBAT_END"
+    ],
+    "say": "Pass priority",
+    "of": 1,
+    "then": 279
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Urza's turn: choose a play or pass",
+     "COMBAT_END"
+    ],
+    "say": "Pass priority",
+    "of": 1,
+    "then": 280
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Urza's turn: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Pass priority",
+    "of": 1,
+    "then": 281
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Urza's turn: choose a play or pass",
+     "END_OF_TURN"
+    ],
+    "say": "Pass priority",
+    "of": 1,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Urza's turn: choose a play or pass",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "Pass priority",
+    "of": 1,
+    "then": 283
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Urza's turn: choose a play or pass",
+     "COMBAT_END"
+    ],
+    "say": "Pass priority",
+    "of": 1,
+    "then": 284
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Urza's turn: choose a play or pass",
+     "COMBAT_END"
+    ],
+    "say": "Pass priority",
+    "of": 1,
+    "then": 285
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Urza's turn: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Pass priority",
+    "of": 1,
+    "then": 286
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Urza's turn: choose a play or pass",
+     "END_OF_TURN"
+    ],
+    "say": "Pass priority",
+    "of": 1,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Urza's turn: choose a play or pass",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "Pass priority",
+    "of": 1,
+    "then": 288
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Urza's turn: choose a play or pass",
+     "COMBAT_END"
+    ],
+    "say": "Pass priority",
+    "of": 1,
+    "then": 289
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Urza's turn: choose a play or pass",
+     "COMBAT_END"
+    ],
+    "say": "Pass priority",
+    "of": 1,
+    "then": 290
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Urza's turn: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Pass priority",
+    "of": 1,
+    "then": 291
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Urza's turn: choose a play or pass",
+     "END_OF_TURN"
+    ],
+    "say": "Pass priority",
+    "of": 1,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Urza's turn: choose a play or pass",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "Pass priority",
+    "of": 1,
+    "then": 293
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Urza's turn: choose a play or pass",
+     "COMBAT_END"
+    ],
+    "say": "Pass priority",
+    "of": 1,
+    "then": 294
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Urza's turn: choose a play or pass",
+     "COMBAT_END"
+    ],
+    "say": "Pass priority",
+    "of": 1,
+    "then": 295
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Urza's turn: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Pass priority",
+    "of": 1,
+    "then": 296
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Urza's turn: choose a play or pass",
+     "END_OF_TURN"
+    ],
+    "say": "Pass priority",
+    "of": 1,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Urza's turn: choose a play or pass",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "Pass priority",
+    "of": 1,
+    "then": 298
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Urza's turn: choose a play or pass",
+     "COMBAT_END"
+    ],
+    "say": "Pass priority",
+    "of": 1,
+    "then": 299
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Urza's turn: choose a play or pass",
+     "COMBAT_END"
+    ],
+    "say": "Pass priority",
+    "of": 1,
+    "then": 300
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Urza's turn: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Pass priority",
+    "of": 1,
+    "then": 301
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Urza's turn: choose a play or pass",
+     "END_OF_TURN"
+    ],
+    "say": "Pass priority",
+    "of": 1,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Urza's turn: choose a play or pass",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "Pass priority",
+    "of": 1,
+    "then": 303
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Urza's turn: choose a play or pass",
+     "COMBAT_END"
+    ],
+    "say": "Pass priority",
+    "of": 1,
+    "then": 304
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Urza's turn: choose a play or pass",
+     "COMBAT_END"
+    ],
+    "say": "Pass priority",
+    "of": 1,
+    "then": 305
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Urza's turn: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Pass priority",
+    "of": 1,
+    "then": 306
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Urza's turn: choose a play or pass",
+     "END_OF_TURN"
+    ],
+    "say": "Pass priority",
+    "of": 1,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Colossus of Akros",
+     "Combat damage: 21 to divide among the blockers. How much to Felhide Spiritbinder 3/7 (Kess's, Battlefield) (lethal is 7)?",
+     "COMBAT_DAMAGE"
+    ],
+    "if": {
+     "0": 308,
+     "1": 314,
+     "2": 320,
+     "3": 326,
+     "4": 332,
+     "5": 338,
+     "6": 344,
+     "7": -1,
+     "8": -1,
+     "9": -1,
+     "10": -1,
+     "11": -1,
+     "12": 350,
+     "13": 355,
+     "14": 360,
+     "15": 365,
+     "16": 370,
+     "17": 375
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Urza's turn: choose a play or pass",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "Pass priority",
+    "of": 1,
+    "then": 309
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Urza's turn: choose a play or pass",
+     "COMBAT_END"
+    ],
+    "say": "Pass priority",
+    "of": 1,
+    "then": 310
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Urza's turn: choose a play or pass",
+     "COMBAT_END"
+    ],
+    "say": "Pass priority",
+    "of": 1,
+    "then": 311
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Urza's turn: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Pass priority",
+    "of": 1,
+    "then": 312
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Urza's turn: choose a play or pass",
+     "END_OF_TURN"
+    ],
+    "say": "Pass priority",
+    "of": 1,
+    "then": 313
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Urza's turn: choose a play or pass",
+     "END_OF_TURN"
+    ],
+    "say": "Pass priority",
+    "of": 1,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Urza's turn: choose a play or pass",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "Pass priority",
+    "of": 1,
+    "then": 315
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Urza's turn: choose a play or pass",
+     "COMBAT_END"
+    ],
+    "say": "Pass priority",
+    "of": 1,
+    "then": 316
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Urza's turn: choose a play or pass",
+     "COMBAT_END"
+    ],
+    "say": "Pass priority",
+    "of": 1,
+    "then": 317
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Urza's turn: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Pass priority",
+    "of": 1,
+    "then": 318
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Urza's turn: choose a play or pass",
+     "END_OF_TURN"
+    ],
+    "say": "Pass priority",
+    "of": 1,
+    "then": 319
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Urza's turn: choose a play or pass",
+     "END_OF_TURN"
+    ],
+    "say": "Pass priority",
+    "of": 1,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Urza's turn: choose a play or pass",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "Pass priority",
+    "of": 1,
+    "then": 321
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Urza's turn: choose a play or pass",
+     "COMBAT_END"
+    ],
+    "say": "Pass priority",
+    "of": 1,
+    "then": 322
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Urza's turn: choose a play or pass",
+     "COMBAT_END"
+    ],
+    "say": "Pass priority",
+    "of": 1,
+    "then": 323
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Urza's turn: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Pass priority",
+    "of": 1,
+    "then": 324
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Urza's turn: choose a play or pass",
+     "END_OF_TURN"
+    ],
+    "say": "Pass priority",
+    "of": 1,
+    "then": 325
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Urza's turn: choose a play or pass",
+     "END_OF_TURN"
+    ],
+    "say": "Pass priority",
+    "of": 1,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Urza's turn: choose a play or pass",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "Pass priority",
+    "of": 1,
+    "then": 327
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Urza's turn: choose a play or pass",
+     "COMBAT_END"
+    ],
+    "say": "Pass priority",
+    "of": 1,
+    "then": 328
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Urza's turn: choose a play or pass",
+     "COMBAT_END"
+    ],
+    "say": "Pass priority",
+    "of": 1,
+    "then": 329
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Urza's turn: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Pass priority",
+    "of": 1,
+    "then": 330
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Urza's turn: choose a play or pass",
+     "END_OF_TURN"
+    ],
+    "say": "Pass priority",
+    "of": 1,
+    "then": 331
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Urza's turn: choose a play or pass",
+     "END_OF_TURN"
+    ],
+    "say": "Pass priority",
+    "of": 1,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Urza's turn: choose a play or pass",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "Pass priority",
+    "of": 1,
+    "then": 333
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Urza's turn: choose a play or pass",
+     "COMBAT_END"
+    ],
+    "say": "Pass priority",
+    "of": 1,
+    "then": 334
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Urza's turn: choose a play or pass",
+     "COMBAT_END"
+    ],
+    "say": "Pass priority",
+    "of": 1,
+    "then": 335
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Urza's turn: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Pass priority",
+    "of": 1,
+    "then": 336
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Urza's turn: choose a play or pass",
+     "END_OF_TURN"
+    ],
+    "say": "Pass priority",
+    "of": 1,
+    "then": 337
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Urza's turn: choose a play or pass",
+     "END_OF_TURN"
+    ],
+    "say": "Pass priority",
+    "of": 1,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Urza's turn: choose a play or pass",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "Pass priority",
+    "of": 1,
+    "then": 339
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Urza's turn: choose a play or pass",
+     "COMBAT_END"
+    ],
+    "say": "Pass priority",
+    "of": 1,
+    "then": 340
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Urza's turn: choose a play or pass",
+     "COMBAT_END"
+    ],
+    "say": "Pass priority",
+    "of": 1,
+    "then": 341
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Urza's turn: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Pass priority",
+    "of": 1,
+    "then": 342
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Urza's turn: choose a play or pass",
+     "END_OF_TURN"
+    ],
+    "say": "Pass priority",
+    "of": 1,
+    "then": 343
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Urza's turn: choose a play or pass",
+     "END_OF_TURN"
+    ],
+    "say": "Pass priority",
+    "of": 1,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Urza's turn: choose a play or pass",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "Pass priority",
+    "of": 1,
+    "then": 345
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Urza's turn: choose a play or pass",
+     "COMBAT_END"
+    ],
+    "say": "Pass priority",
+    "of": 1,
+    "then": 346
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Urza's turn: choose a play or pass",
+     "COMBAT_END"
+    ],
+    "say": "Pass priority",
+    "of": 1,
+    "then": 347
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Urza's turn: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Pass priority",
+    "of": 1,
+    "then": 348
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Urza's turn: choose a play or pass",
+     "END_OF_TURN"
+    ],
+    "say": "Pass priority",
+    "of": 1,
+    "then": 349
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Urza's turn: choose a play or pass",
+     "END_OF_TURN"
+    ],
+    "say": "Pass priority",
+    "of": 1,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Urza's turn: choose a play or pass",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "Pass priority",
+    "of": 1,
+    "then": 351
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Urza's turn: choose a play or pass",
+     "COMBAT_END"
+    ],
+    "say": "Pass priority",
+    "of": 1,
+    "then": 352
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Urza's turn: choose a play or pass",
+     "COMBAT_END"
+    ],
+    "say": "Pass priority",
+    "of": 1,
+    "then": 353
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Urza's turn: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Pass priority",
+    "of": 1,
+    "then": 354
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Urza's turn: choose a play or pass",
+     "END_OF_TURN"
+    ],
+    "say": "Pass priority",
+    "of": 1,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Urza's turn: choose a play or pass",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "Pass priority",
+    "of": 1,
+    "then": 356
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Urza's turn: choose a play or pass",
+     "COMBAT_END"
+    ],
+    "say": "Pass priority",
+    "of": 1,
+    "then": 357
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Urza's turn: choose a play or pass",
+     "COMBAT_END"
+    ],
+    "say": "Pass priority",
+    "of": 1,
+    "then": 358
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Urza's turn: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Pass priority",
+    "of": 1,
+    "then": 359
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Urza's turn: choose a play or pass",
+     "END_OF_TURN"
+    ],
+    "say": "Pass priority",
+    "of": 1,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Urza's turn: choose a play or pass",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "Pass priority",
+    "of": 1,
+    "then": 361
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Urza's turn: choose a play or pass",
+     "COMBAT_END"
+    ],
+    "say": "Pass priority",
+    "of": 1,
+    "then": 362
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Urza's turn: choose a play or pass",
+     "COMBAT_END"
+    ],
+    "say": "Pass priority",
+    "of": 1,
+    "then": 363
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Urza's turn: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Pass priority",
+    "of": 1,
+    "then": 364
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Urza's turn: choose a play or pass",
+     "END_OF_TURN"
+    ],
+    "say": "Pass priority",
+    "of": 1,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Urza's turn: choose a play or pass",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "Pass priority",
+    "of": 1,
+    "then": 366
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Urza's turn: choose a play or pass",
+     "COMBAT_END"
+    ],
+    "say": "Pass priority",
+    "of": 1,
+    "then": 367
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Urza's turn: choose a play or pass",
+     "COMBAT_END"
+    ],
+    "say": "Pass priority",
+    "of": 1,
+    "then": 368
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Urza's turn: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Pass priority",
+    "of": 1,
+    "then": 369
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Urza's turn: choose a play or pass",
+     "END_OF_TURN"
+    ],
+    "say": "Pass priority",
+    "of": 1,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Urza's turn: choose a play or pass",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "Pass priority",
+    "of": 1,
+    "then": 371
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Urza's turn: choose a play or pass",
+     "COMBAT_END"
+    ],
+    "say": "Pass priority",
+    "of": 1,
+    "then": 372
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Urza's turn: choose a play or pass",
+     "COMBAT_END"
+    ],
+    "say": "Pass priority",
+    "of": 1,
+    "then": 373
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Urza's turn: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Pass priority",
+    "of": 1,
+    "then": 374
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Urza's turn: choose a play or pass",
+     "END_OF_TURN"
+    ],
+    "say": "Pass priority",
+    "of": 1,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Urza's turn: choose a play or pass",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "Pass priority",
+    "of": 1,
+    "then": 376
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Urza's turn: choose a play or pass",
+     "COMBAT_END"
+    ],
+    "say": "Pass priority",
+    "of": 1,
+    "then": 377
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Urza's turn: choose a play or pass",
+     "COMBAT_END"
+    ],
+    "say": "Pass priority",
+    "of": 1,
+    "then": 378
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Urza's turn: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Pass priority",
+    "of": 1,
+    "then": 379
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Urza's turn: choose a play or pass",
+     "END_OF_TURN"
+    ],
+    "say": "Pass priority",
+    "of": 1,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Colossus of Akros",
+     "Combat damage: 21 to divide among the blockers. How much to Felhide Spiritbinder 3/7 (Kess's, Battlefield) (lethal is 7)?",
+     "COMBAT_DAMAGE"
+    ],
+    "if": {
+     "0": 381,
+     "1": 387,
+     "2": 393,
+     "3": 399,
+     "4": 405,
+     "5": 411,
+     "6": 417,
+     "7": -1,
+     "8": -1,
+     "9": -1,
+     "10": -1,
+     "11": 423,
+     "12": 428,
+     "13": 433,
+     "14": 438,
+     "15": 443,
+     "16": 448
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Urza's turn: choose a play or pass",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "Pass priority",
+    "of": 1,
+    "then": 382
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Urza's turn: choose a play or pass",
+     "COMBAT_END"
+    ],
+    "say": "Pass priority",
+    "of": 1,
+    "then": 383
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Urza's turn: choose a play or pass",
+     "COMBAT_END"
+    ],
+    "say": "Pass priority",
+    "of": 1,
+    "then": 384
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Urza's turn: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Pass priority",
+    "of": 1,
+    "then": 385
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Urza's turn: choose a play or pass",
+     "END_OF_TURN"
+    ],
+    "say": "Pass priority",
+    "of": 1,
+    "then": 386
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Urza's turn: choose a play or pass",
+     "END_OF_TURN"
+    ],
+    "say": "Pass priority",
+    "of": 1,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Urza's turn: choose a play or pass",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "Pass priority",
+    "of": 1,
+    "then": 388
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Urza's turn: choose a play or pass",
+     "COMBAT_END"
+    ],
+    "say": "Pass priority",
+    "of": 1,
+    "then": 389
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Urza's turn: choose a play or pass",
+     "COMBAT_END"
+    ],
+    "say": "Pass priority",
+    "of": 1,
+    "then": 390
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Urza's turn: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Pass priority",
+    "of": 1,
+    "then": 391
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Urza's turn: choose a play or pass",
+     "END_OF_TURN"
+    ],
+    "say": "Pass priority",
+    "of": 1,
+    "then": 392
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Urza's turn: choose a play or pass",
+     "END_OF_TURN"
+    ],
+    "say": "Pass priority",
+    "of": 1,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Urza's turn: choose a play or pass",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "Pass priority",
+    "of": 1,
+    "then": 394
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Urza's turn: choose a play or pass",
+     "COMBAT_END"
+    ],
+    "say": "Pass priority",
+    "of": 1,
+    "then": 395
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Urza's turn: choose a play or pass",
+     "COMBAT_END"
+    ],
+    "say": "Pass priority",
+    "of": 1,
+    "then": 396
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Urza's turn: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Pass priority",
+    "of": 1,
+    "then": 397
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Urza's turn: choose a play or pass",
+     "END_OF_TURN"
+    ],
+    "say": "Pass priority",
+    "of": 1,
+    "then": 398
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Urza's turn: choose a play or pass",
+     "END_OF_TURN"
+    ],
+    "say": "Pass priority",
+    "of": 1,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Urza's turn: choose a play or pass",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "Pass priority",
+    "of": 1,
+    "then": 400
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Urza's turn: choose a play or pass",
+     "COMBAT_END"
+    ],
+    "say": "Pass priority",
+    "of": 1,
+    "then": 401
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Urza's turn: choose a play or pass",
+     "COMBAT_END"
+    ],
+    "say": "Pass priority",
+    "of": 1,
+    "then": 402
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Urza's turn: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Pass priority",
+    "of": 1,
+    "then": 403
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Urza's turn: choose a play or pass",
+     "END_OF_TURN"
+    ],
+    "say": "Pass priority",
+    "of": 1,
+    "then": 404
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Urza's turn: choose a play or pass",
+     "END_OF_TURN"
+    ],
+    "say": "Pass priority",
+    "of": 1,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Urza's turn: choose a play or pass",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "Pass priority",
+    "of": 1,
+    "then": 406
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Urza's turn: choose a play or pass",
+     "COMBAT_END"
+    ],
+    "say": "Pass priority",
+    "of": 1,
+    "then": 407
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Urza's turn: choose a play or pass",
+     "COMBAT_END"
+    ],
+    "say": "Pass priority",
+    "of": 1,
+    "then": 408
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Urza's turn: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Pass priority",
+    "of": 1,
+    "then": 409
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Urza's turn: choose a play or pass",
+     "END_OF_TURN"
+    ],
+    "say": "Pass priority",
+    "of": 1,
+    "then": 410
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Urza's turn: choose a play or pass",
+     "END_OF_TURN"
+    ],
+    "say": "Pass priority",
+    "of": 1,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Urza's turn: choose a play or pass",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "Pass priority",
+    "of": 1,
+    "then": 412
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Urza's turn: choose a play or pass",
+     "COMBAT_END"
+    ],
+    "say": "Pass priority",
+    "of": 1,
+    "then": 413
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Urza's turn: choose a play or pass",
+     "COMBAT_END"
+    ],
+    "say": "Pass priority",
+    "of": 1,
+    "then": 414
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Urza's turn: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Pass priority",
+    "of": 1,
+    "then": 415
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Urza's turn: choose a play or pass",
+     "END_OF_TURN"
+    ],
+    "say": "Pass priority",
+    "of": 1,
+    "then": 416
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Urza's turn: choose a play or pass",
+     "END_OF_TURN"
+    ],
+    "say": "Pass priority",
+    "of": 1,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Urza's turn: choose a play or pass",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "Pass priority",
+    "of": 1,
+    "then": 418
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Urza's turn: choose a play or pass",
+     "COMBAT_END"
+    ],
+    "say": "Pass priority",
+    "of": 1,
+    "then": 419
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Urza's turn: choose a play or pass",
+     "COMBAT_END"
+    ],
+    "say": "Pass priority",
+    "of": 1,
+    "then": 420
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Urza's turn: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Pass priority",
+    "of": 1,
+    "then": 421
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Urza's turn: choose a play or pass",
+     "END_OF_TURN"
+    ],
+    "say": "Pass priority",
+    "of": 1,
+    "then": 422
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Urza's turn: choose a play or pass",
+     "END_OF_TURN"
+    ],
+    "say": "Pass priority",
+    "of": 1,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Urza's turn: choose a play or pass",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "Pass priority",
+    "of": 1,
+    "then": 424
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Urza's turn: choose a play or pass",
+     "COMBAT_END"
+    ],
+    "say": "Pass priority",
+    "of": 1,
+    "then": 425
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Urza's turn: choose a play or pass",
+     "COMBAT_END"
+    ],
+    "say": "Pass priority",
+    "of": 1,
+    "then": 426
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Urza's turn: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Pass priority",
+    "of": 1,
+    "then": 427
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Urza's turn: choose a play or pass",
+     "END_OF_TURN"
+    ],
+    "say": "Pass priority",
+    "of": 1,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Urza's turn: choose a play or pass",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "Pass priority",
+    "of": 1,
+    "then": 429
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Urza's turn: choose a play or pass",
+     "COMBAT_END"
+    ],
+    "say": "Pass priority",
+    "of": 1,
+    "then": 430
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Urza's turn: choose a play or pass",
+     "COMBAT_END"
+    ],
+    "say": "Pass priority",
+    "of": 1,
+    "then": 431
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Urza's turn: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Pass priority",
+    "of": 1,
+    "then": 432
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Urza's turn: choose a play or pass",
+     "END_OF_TURN"
+    ],
+    "say": "Pass priority",
+    "of": 1,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Urza's turn: choose a play or pass",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "Pass priority",
+    "of": 1,
+    "then": 434
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Urza's turn: choose a play or pass",
+     "COMBAT_END"
+    ],
+    "say": "Pass priority",
+    "of": 1,
+    "then": 435
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Urza's turn: choose a play or pass",
+     "COMBAT_END"
+    ],
+    "say": "Pass priority",
+    "of": 1,
+    "then": 436
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Urza's turn: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Pass priority",
+    "of": 1,
+    "then": 437
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Urza's turn: choose a play or pass",
+     "END_OF_TURN"
+    ],
+    "say": "Pass priority",
+    "of": 1,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Urza's turn: choose a play or pass",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "Pass priority",
+    "of": 1,
+    "then": 439
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Urza's turn: choose a play or pass",
+     "COMBAT_END"
+    ],
+    "say": "Pass priority",
+    "of": 1,
+    "then": 440
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Urza's turn: choose a play or pass",
+     "COMBAT_END"
+    ],
+    "say": "Pass priority",
+    "of": 1,
+    "then": 441
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Urza's turn: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Pass priority",
+    "of": 1,
+    "then": 442
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Urza's turn: choose a play or pass",
+     "END_OF_TURN"
+    ],
+    "say": "Pass priority",
+    "of": 1,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Urza's turn: choose a play or pass",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "Pass priority",
+    "of": 1,
+    "then": 444
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Urza's turn: choose a play or pass",
+     "COMBAT_END"
+    ],
+    "say": "Pass priority",
+    "of": 1,
+    "then": 445
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Urza's turn: choose a play or pass",
+     "COMBAT_END"
+    ],
+    "say": "Pass priority",
+    "of": 1,
+    "then": 446
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Urza's turn: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Pass priority",
+    "of": 1,
+    "then": 447
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Urza's turn: choose a play or pass",
+     "END_OF_TURN"
+    ],
+    "say": "Pass priority",
+    "of": 1,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Urza's turn: choose a play or pass",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "Pass priority",
+    "of": 1,
+    "then": 449
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Urza's turn: choose a play or pass",
+     "COMBAT_END"
+    ],
+    "say": "Pass priority",
+    "of": 1,
+    "then": 450
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Urza's turn: choose a play or pass",
+     "COMBAT_END"
+    ],
+    "say": "Pass priority",
+    "of": 1,
+    "then": 451
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Urza's turn: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Pass priority",
+    "of": 1,
+    "then": 452
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Urza's turn: choose a play or pass",
+     "END_OF_TURN"
+    ],
+    "say": "Pass priority",
+    "of": 1,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Colossus of Akros",
+     "Combat damage: 21 to divide among the blockers. How much to Felhide Spiritbinder 3/7 (Kess's, Battlefield) (lethal is 7)?",
+     "COMBAT_DAMAGE"
+    ],
+    "if": {
+     "0": 454,
+     "1": 460,
+     "2": 466,
+     "3": 472,
+     "4": 478,
+     "5": 484,
+     "6": 490,
+     "7": -1,
+     "8": -1,
+     "9": -1,
+     "10": 496,
+     "11": 501,
+     "12": 506,
+     "13": 511,
+     "14": 516,
+     "15": 521
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Urza's turn: choose a play or pass",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "Pass priority",
+    "of": 1,
+    "then": 455
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Urza's turn: choose a play or pass",
+     "COMBAT_END"
+    ],
+    "say": "Pass priority",
+    "of": 1,
+    "then": 456
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Urza's turn: choose a play or pass",
+     "COMBAT_END"
+    ],
+    "say": "Pass priority",
+    "of": 1,
+    "then": 457
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Urza's turn: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Pass priority",
+    "of": 1,
+    "then": 458
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Urza's turn: choose a play or pass",
+     "END_OF_TURN"
+    ],
+    "say": "Pass priority",
+    "of": 1,
+    "then": 459
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Urza's turn: choose a play or pass",
+     "END_OF_TURN"
+    ],
+    "say": "Pass priority",
+    "of": 1,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Urza's turn: choose a play or pass",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "Pass priority",
+    "of": 1,
+    "then": 461
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Urza's turn: choose a play or pass",
+     "COMBAT_END"
+    ],
+    "say": "Pass priority",
+    "of": 1,
+    "then": 462
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Urza's turn: choose a play or pass",
+     "COMBAT_END"
+    ],
+    "say": "Pass priority",
+    "of": 1,
+    "then": 463
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Urza's turn: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Pass priority",
+    "of": 1,
+    "then": 464
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Urza's turn: choose a play or pass",
+     "END_OF_TURN"
+    ],
+    "say": "Pass priority",
+    "of": 1,
+    "then": 465
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Urza's turn: choose a play or pass",
+     "END_OF_TURN"
+    ],
+    "say": "Pass priority",
+    "of": 1,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Urza's turn: choose a play or pass",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "Pass priority",
+    "of": 1,
+    "then": 467
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Urza's turn: choose a play or pass",
+     "COMBAT_END"
+    ],
+    "say": "Pass priority",
+    "of": 1,
+    "then": 468
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Urza's turn: choose a play or pass",
+     "COMBAT_END"
+    ],
+    "say": "Pass priority",
+    "of": 1,
+    "then": 469
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Urza's turn: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Pass priority",
+    "of": 1,
+    "then": 470
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Urza's turn: choose a play or pass",
+     "END_OF_TURN"
+    ],
+    "say": "Pass priority",
+    "of": 1,
+    "then": 471
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Urza's turn: choose a play or pass",
+     "END_OF_TURN"
+    ],
+    "say": "Pass priority",
+    "of": 1,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Urza's turn: choose a play or pass",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "Pass priority",
+    "of": 1,
+    "then": 473
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Urza's turn: choose a play or pass",
+     "COMBAT_END"
+    ],
+    "say": "Pass priority",
+    "of": 1,
+    "then": 474
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Urza's turn: choose a play or pass",
+     "COMBAT_END"
+    ],
+    "say": "Pass priority",
+    "of": 1,
+    "then": 475
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Urza's turn: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Pass priority",
+    "of": 1,
+    "then": 476
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Urza's turn: choose a play or pass",
+     "END_OF_TURN"
+    ],
+    "say": "Pass priority",
+    "of": 1,
+    "then": 477
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Urza's turn: choose a play or pass",
+     "END_OF_TURN"
+    ],
+    "say": "Pass priority",
+    "of": 1,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Urza's turn: choose a play or pass",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "Pass priority",
+    "of": 1,
+    "then": 479
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Urza's turn: choose a play or pass",
+     "COMBAT_END"
+    ],
+    "say": "Pass priority",
+    "of": 1,
+    "then": 480
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Urza's turn: choose a play or pass",
+     "COMBAT_END"
+    ],
+    "say": "Pass priority",
+    "of": 1,
+    "then": 481
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Urza's turn: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Pass priority",
+    "of": 1,
+    "then": 482
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Urza's turn: choose a play or pass",
+     "END_OF_TURN"
+    ],
+    "say": "Pass priority",
+    "of": 1,
+    "then": 483
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Urza's turn: choose a play or pass",
+     "END_OF_TURN"
+    ],
+    "say": "Pass priority",
+    "of": 1,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Urza's turn: choose a play or pass",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "Pass priority",
+    "of": 1,
+    "then": 485
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Urza's turn: choose a play or pass",
+     "COMBAT_END"
+    ],
+    "say": "Pass priority",
+    "of": 1,
+    "then": 486
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Urza's turn: choose a play or pass",
+     "COMBAT_END"
+    ],
+    "say": "Pass priority",
+    "of": 1,
+    "then": 487
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Urza's turn: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Pass priority",
+    "of": 1,
+    "then": 488
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Urza's turn: choose a play or pass",
+     "END_OF_TURN"
+    ],
+    "say": "Pass priority",
+    "of": 1,
+    "then": 489
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Urza's turn: choose a play or pass",
+     "END_OF_TURN"
+    ],
+    "say": "Pass priority",
+    "of": 1,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Urza's turn: choose a play or pass",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "Pass priority",
+    "of": 1,
+    "then": 491
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Urza's turn: choose a play or pass",
+     "COMBAT_END"
+    ],
+    "say": "Pass priority",
+    "of": 1,
+    "then": 492
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Urza's turn: choose a play or pass",
+     "COMBAT_END"
+    ],
+    "say": "Pass priority",
+    "of": 1,
+    "then": 493
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Urza's turn: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Pass priority",
+    "of": 1,
+    "then": 494
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Urza's turn: choose a play or pass",
+     "END_OF_TURN"
+    ],
+    "say": "Pass priority",
+    "of": 1,
+    "then": 495
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Urza's turn: choose a play or pass",
+     "END_OF_TURN"
+    ],
+    "say": "Pass priority",
+    "of": 1,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Urza's turn: choose a play or pass",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "Pass priority",
+    "of": 1,
+    "then": 497
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Urza's turn: choose a play or pass",
+     "COMBAT_END"
+    ],
+    "say": "Pass priority",
+    "of": 1,
+    "then": 498
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Urza's turn: choose a play or pass",
+     "COMBAT_END"
+    ],
+    "say": "Pass priority",
+    "of": 1,
+    "then": 499
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Urza's turn: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Pass priority",
+    "of": 1,
+    "then": 500
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Urza's turn: choose a play or pass",
+     "END_OF_TURN"
+    ],
+    "say": "Pass priority",
+    "of": 1,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Urza's turn: choose a play or pass",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "Pass priority",
+    "of": 1,
+    "then": 502
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Urza's turn: choose a play or pass",
+     "COMBAT_END"
+    ],
+    "say": "Pass priority",
+    "of": 1,
+    "then": 503
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Urza's turn: choose a play or pass",
+     "COMBAT_END"
+    ],
+    "say": "Pass priority",
+    "of": 1,
+    "then": 504
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Urza's turn: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Pass priority",
+    "of": 1,
+    "then": 505
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Urza's turn: choose a play or pass",
+     "END_OF_TURN"
+    ],
+    "say": "Pass priority",
+    "of": 1,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Urza's turn: choose a play or pass",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "Pass priority",
+    "of": 1,
+    "then": 507
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Urza's turn: choose a play or pass",
+     "COMBAT_END"
+    ],
+    "say": "Pass priority",
+    "of": 1,
+    "then": 508
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Urza's turn: choose a play or pass",
+     "COMBAT_END"
+    ],
+    "say": "Pass priority",
+    "of": 1,
+    "then": 509
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Urza's turn: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Pass priority",
+    "of": 1,
+    "then": 510
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Urza's turn: choose a play or pass",
+     "END_OF_TURN"
+    ],
+    "say": "Pass priority",
+    "of": 1,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Urza's turn: choose a play or pass",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "Pass priority",
+    "of": 1,
+    "then": 512
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Urza's turn: choose a play or pass",
+     "COMBAT_END"
+    ],
+    "say": "Pass priority",
+    "of": 1,
+    "then": 513
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Urza's turn: choose a play or pass",
+     "COMBAT_END"
+    ],
+    "say": "Pass priority",
+    "of": 1,
+    "then": 514
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Urza's turn: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Pass priority",
+    "of": 1,
+    "then": 515
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Urza's turn: choose a play or pass",
+     "END_OF_TURN"
+    ],
+    "say": "Pass priority",
+    "of": 1,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Urza's turn: choose a play or pass",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "Pass priority",
+    "of": 1,
+    "then": 517
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Urza's turn: choose a play or pass",
+     "COMBAT_END"
+    ],
+    "say": "Pass priority",
+    "of": 1,
+    "then": 518
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Urza's turn: choose a play or pass",
+     "COMBAT_END"
+    ],
+    "say": "Pass priority",
+    "of": 1,
+    "then": 519
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Urza's turn: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Pass priority",
+    "of": 1,
+    "then": 520
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Urza's turn: choose a play or pass",
+     "END_OF_TURN"
+    ],
+    "say": "Pass priority",
+    "of": 1,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Urza's turn: choose a play or pass",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "Pass priority",
+    "of": 1,
+    "then": 522
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Urza's turn: choose a play or pass",
+     "COMBAT_END"
+    ],
+    "say": "Pass priority",
+    "of": 1,
+    "then": 523
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Urza's turn: choose a play or pass",
+     "COMBAT_END"
+    ],
+    "say": "Pass priority",
+    "of": 1,
+    "then": 524
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Urza's turn: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Pass priority",
+    "of": 1,
+    "then": 525
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Urza's turn: choose a play or pass",
+     "END_OF_TURN"
+    ],
+    "say": "Pass priority",
+    "of": 1,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Colossus of Akros",
+     "Combat damage: 21 to divide among the blockers. How much to Felhide Spiritbinder 3/7 (Kess's, Battlefield) (lethal is 7)?",
+     "COMBAT_DAMAGE"
+    ],
+    "if": {
+     "0": 527,
+     "1": 533,
+     "2": 539,
+     "3": 545,
+     "4": 551,
+     "5": 557,
+     "6": 563,
+     "7": -1,
+     "8": -1,
+     "9": 569,
+     "10": 574,
+     "11": 579,
+     "12": 584,
+     "13": 589,
+     "14": 594
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Urza's turn: choose a play or pass",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "Pass priority",
+    "of": 1,
+    "then": 528
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Urza's turn: choose a play or pass",
+     "COMBAT_END"
+    ],
+    "say": "Pass priority",
+    "of": 1,
+    "then": 529
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Urza's turn: choose a play or pass",
+     "COMBAT_END"
+    ],
+    "say": "Pass priority",
+    "of": 1,
+    "then": 530
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Urza's turn: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Pass priority",
+    "of": 1,
+    "then": 531
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Urza's turn: choose a play or pass",
+     "END_OF_TURN"
+    ],
+    "say": "Pass priority",
+    "of": 1,
+    "then": 532
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Urza's turn: choose a play or pass",
+     "END_OF_TURN"
+    ],
+    "say": "Pass priority",
+    "of": 1,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Urza's turn: choose a play or pass",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "Pass priority",
+    "of": 1,
+    "then": 534
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Urza's turn: choose a play or pass",
+     "COMBAT_END"
+    ],
+    "say": "Pass priority",
+    "of": 1,
+    "then": 535
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Urza's turn: choose a play or pass",
+     "COMBAT_END"
+    ],
+    "say": "Pass priority",
+    "of": 1,
+    "then": 536
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Urza's turn: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Pass priority",
+    "of": 1,
+    "then": 537
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Urza's turn: choose a play or pass",
+     "END_OF_TURN"
+    ],
+    "say": "Pass priority",
+    "of": 1,
+    "then": 538
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Urza's turn: choose a play or pass",
+     "END_OF_TURN"
+    ],
+    "say": "Pass priority",
+    "of": 1,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Urza's turn: choose a play or pass",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "Pass priority",
+    "of": 1,
+    "then": 540
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Urza's turn: choose a play or pass",
+     "COMBAT_END"
+    ],
+    "say": "Pass priority",
+    "of": 1,
+    "then": 541
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Urza's turn: choose a play or pass",
+     "COMBAT_END"
+    ],
+    "say": "Pass priority",
+    "of": 1,
+    "then": 542
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Urza's turn: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Pass priority",
+    "of": 1,
+    "then": 543
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Urza's turn: choose a play or pass",
+     "END_OF_TURN"
+    ],
+    "say": "Pass priority",
+    "of": 1,
+    "then": 544
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Urza's turn: choose a play or pass",
+     "END_OF_TURN"
+    ],
+    "say": "Pass priority",
+    "of": 1,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Urza's turn: choose a play or pass",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "Pass priority",
+    "of": 1,
+    "then": 546
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Urza's turn: choose a play or pass",
+     "COMBAT_END"
+    ],
+    "say": "Pass priority",
+    "of": 1,
+    "then": 547
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Urza's turn: choose a play or pass",
+     "COMBAT_END"
+    ],
+    "say": "Pass priority",
+    "of": 1,
+    "then": 548
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Urza's turn: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Pass priority",
+    "of": 1,
+    "then": 549
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Urza's turn: choose a play or pass",
+     "END_OF_TURN"
+    ],
+    "say": "Pass priority",
+    "of": 1,
+    "then": 550
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Urza's turn: choose a play or pass",
+     "END_OF_TURN"
+    ],
+    "say": "Pass priority",
+    "of": 1,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Urza's turn: choose a play or pass",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "Pass priority",
+    "of": 1,
+    "then": 552
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Urza's turn: choose a play or pass",
+     "COMBAT_END"
+    ],
+    "say": "Pass priority",
+    "of": 1,
+    "then": 553
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Urza's turn: choose a play or pass",
+     "COMBAT_END"
+    ],
+    "say": "Pass priority",
+    "of": 1,
+    "then": 554
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Urza's turn: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Pass priority",
+    "of": 1,
+    "then": 555
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Urza's turn: choose a play or pass",
+     "END_OF_TURN"
+    ],
+    "say": "Pass priority",
+    "of": 1,
+    "then": 556
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Urza's turn: choose a play or pass",
+     "END_OF_TURN"
+    ],
+    "say": "Pass priority",
+    "of": 1,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Urza's turn: choose a play or pass",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "Pass priority",
+    "of": 1,
+    "then": 558
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Urza's turn: choose a play or pass",
+     "COMBAT_END"
+    ],
+    "say": "Pass priority",
+    "of": 1,
+    "then": 559
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Urza's turn: choose a play or pass",
+     "COMBAT_END"
+    ],
+    "say": "Pass priority",
+    "of": 1,
+    "then": 560
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Urza's turn: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Pass priority",
+    "of": 1,
+    "then": 561
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Urza's turn: choose a play or pass",
+     "END_OF_TURN"
+    ],
+    "say": "Pass priority",
+    "of": 1,
+    "then": 562
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Urza's turn: choose a play or pass",
+     "END_OF_TURN"
+    ],
+    "say": "Pass priority",
+    "of": 1,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Urza's turn: choose a play or pass",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "Pass priority",
+    "of": 1,
+    "then": 564
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Urza's turn: choose a play or pass",
+     "COMBAT_END"
+    ],
+    "say": "Pass priority",
+    "of": 1,
+    "then": 565
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Urza's turn: choose a play or pass",
+     "COMBAT_END"
+    ],
+    "say": "Pass priority",
+    "of": 1,
+    "then": 566
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Urza's turn: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Pass priority",
+    "of": 1,
+    "then": 567
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Urza's turn: choose a play or pass",
+     "END_OF_TURN"
+    ],
+    "say": "Pass priority",
+    "of": 1,
+    "then": 568
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Urza's turn: choose a play or pass",
+     "END_OF_TURN"
+    ],
+    "say": "Pass priority",
+    "of": 1,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Urza's turn: choose a play or pass",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "Pass priority",
+    "of": 1,
+    "then": 570
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Urza's turn: choose a play or pass",
+     "COMBAT_END"
+    ],
+    "say": "Pass priority",
+    "of": 1,
+    "then": 571
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Urza's turn: choose a play or pass",
+     "COMBAT_END"
+    ],
+    "say": "Pass priority",
+    "of": 1,
+    "then": 572
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Urza's turn: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Pass priority",
+    "of": 1,
+    "then": 573
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Urza's turn: choose a play or pass",
+     "END_OF_TURN"
+    ],
+    "say": "Pass priority",
+    "of": 1,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Urza's turn: choose a play or pass",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "Pass priority",
+    "of": 1,
+    "then": 575
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Urza's turn: choose a play or pass",
+     "COMBAT_END"
+    ],
+    "say": "Pass priority",
+    "of": 1,
+    "then": 576
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Urza's turn: choose a play or pass",
+     "COMBAT_END"
+    ],
+    "say": "Pass priority",
+    "of": 1,
+    "then": 577
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Urza's turn: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Pass priority",
+    "of": 1,
+    "then": 578
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Urza's turn: choose a play or pass",
+     "END_OF_TURN"
+    ],
+    "say": "Pass priority",
+    "of": 1,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Urza's turn: choose a play or pass",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "Pass priority",
+    "of": 1,
+    "then": 580
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Urza's turn: choose a play or pass",
+     "COMBAT_END"
+    ],
+    "say": "Pass priority",
+    "of": 1,
+    "then": 581
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Urza's turn: choose a play or pass",
+     "COMBAT_END"
+    ],
+    "say": "Pass priority",
+    "of": 1,
+    "then": 582
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Urza's turn: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Pass priority",
+    "of": 1,
+    "then": 583
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Urza's turn: choose a play or pass",
+     "END_OF_TURN"
+    ],
+    "say": "Pass priority",
+    "of": 1,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Urza's turn: choose a play or pass",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "Pass priority",
+    "of": 1,
+    "then": 585
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Urza's turn: choose a play or pass",
+     "COMBAT_END"
+    ],
+    "say": "Pass priority",
+    "of": 1,
+    "then": 586
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Urza's turn: choose a play or pass",
+     "COMBAT_END"
+    ],
+    "say": "Pass priority",
+    "of": 1,
+    "then": 587
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Urza's turn: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Pass priority",
+    "of": 1,
+    "then": 588
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Urza's turn: choose a play or pass",
+     "END_OF_TURN"
+    ],
+    "say": "Pass priority",
+    "of": 1,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Urza's turn: choose a play or pass",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "Pass priority",
+    "of": 1,
+    "then": 590
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Urza's turn: choose a play or pass",
+     "COMBAT_END"
+    ],
+    "say": "Pass priority",
+    "of": 1,
+    "then": 591
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Urza's turn: choose a play or pass",
+     "COMBAT_END"
+    ],
+    "say": "Pass priority",
+    "of": 1,
+    "then": 592
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Urza's turn: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Pass priority",
+    "of": 1,
+    "then": 593
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Urza's turn: choose a play or pass",
+     "END_OF_TURN"
+    ],
+    "say": "Pass priority",
+    "of": 1,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Urza's turn: choose a play or pass",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "Pass priority",
+    "of": 1,
+    "then": 595
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Urza's turn: choose a play or pass",
+     "COMBAT_END"
+    ],
+    "say": "Pass priority",
+    "of": 1,
+    "then": 596
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Urza's turn: choose a play or pass",
+     "COMBAT_END"
+    ],
+    "say": "Pass priority",
+    "of": 1,
+    "then": 597
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Urza's turn: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Pass priority",
+    "of": 1,
+    "then": 598
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Urza's turn: choose a play or pass",
+     "END_OF_TURN"
+    ],
+    "say": "Pass priority",
+    "of": 1,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Colossus of Akros",
+     "Combat damage: 21 to divide among the blockers. How much to Felhide Spiritbinder 3/7 (Kess's, Battlefield) (lethal is 7)?",
+     "COMBAT_DAMAGE"
+    ],
+    "if": {
+     "0": 600,
+     "1": 606,
+     "2": 612,
+     "3": 618,
+     "4": 624,
+     "5": 630,
+     "6": 636,
+     "7": -1,
+     "8": 642,
+     "9": 647,
+     "10": 652,
+     "11": 657,
+     "12": 662,
+     "13": 667
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Urza's turn: choose a play or pass",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "Pass priority",
+    "of": 1,
+    "then": 601
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Urza's turn: choose a play or pass",
+     "COMBAT_END"
+    ],
+    "say": "Pass priority",
+    "of": 1,
+    "then": 602
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Urza's turn: choose a play or pass",
+     "COMBAT_END"
+    ],
+    "say": "Pass priority",
+    "of": 1,
+    "then": 603
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Urza's turn: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Pass priority",
+    "of": 1,
+    "then": 604
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Urza's turn: choose a play or pass",
+     "END_OF_TURN"
+    ],
+    "say": "Pass priority",
+    "of": 1,
+    "then": 605
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Urza's turn: choose a play or pass",
+     "END_OF_TURN"
+    ],
+    "say": "Pass priority",
+    "of": 1,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Urza's turn: choose a play or pass",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "Pass priority",
+    "of": 1,
+    "then": 607
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Urza's turn: choose a play or pass",
+     "COMBAT_END"
+    ],
+    "say": "Pass priority",
+    "of": 1,
+    "then": 608
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Urza's turn: choose a play or pass",
+     "COMBAT_END"
+    ],
+    "say": "Pass priority",
+    "of": 1,
+    "then": 609
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Urza's turn: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Pass priority",
+    "of": 1,
+    "then": 610
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Urza's turn: choose a play or pass",
+     "END_OF_TURN"
+    ],
+    "say": "Pass priority",
+    "of": 1,
+    "then": 611
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Urza's turn: choose a play or pass",
+     "END_OF_TURN"
+    ],
+    "say": "Pass priority",
+    "of": 1,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Urza's turn: choose a play or pass",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "Pass priority",
+    "of": 1,
+    "then": 613
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Urza's turn: choose a play or pass",
+     "COMBAT_END"
+    ],
+    "say": "Pass priority",
+    "of": 1,
+    "then": 614
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Urza's turn: choose a play or pass",
+     "COMBAT_END"
+    ],
+    "say": "Pass priority",
+    "of": 1,
+    "then": 615
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Urza's turn: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Pass priority",
+    "of": 1,
+    "then": 616
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Urza's turn: choose a play or pass",
+     "END_OF_TURN"
+    ],
+    "say": "Pass priority",
+    "of": 1,
+    "then": 617
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Urza's turn: choose a play or pass",
+     "END_OF_TURN"
+    ],
+    "say": "Pass priority",
+    "of": 1,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Urza's turn: choose a play or pass",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "Pass priority",
+    "of": 1,
+    "then": 619
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Urza's turn: choose a play or pass",
+     "COMBAT_END"
+    ],
+    "say": "Pass priority",
+    "of": 1,
+    "then": 620
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Urza's turn: choose a play or pass",
+     "COMBAT_END"
+    ],
+    "say": "Pass priority",
+    "of": 1,
+    "then": 621
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Urza's turn: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Pass priority",
+    "of": 1,
+    "then": 622
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Urza's turn: choose a play or pass",
+     "END_OF_TURN"
+    ],
+    "say": "Pass priority",
+    "of": 1,
+    "then": 623
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Urza's turn: choose a play or pass",
+     "END_OF_TURN"
+    ],
+    "say": "Pass priority",
+    "of": 1,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Urza's turn: choose a play or pass",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "Pass priority",
+    "of": 1,
+    "then": 625
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Urza's turn: choose a play or pass",
+     "COMBAT_END"
+    ],
+    "say": "Pass priority",
+    "of": 1,
+    "then": 626
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Urza's turn: choose a play or pass",
+     "COMBAT_END"
+    ],
+    "say": "Pass priority",
+    "of": 1,
+    "then": 627
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Urza's turn: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Pass priority",
+    "of": 1,
+    "then": 628
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Urza's turn: choose a play or pass",
+     "END_OF_TURN"
+    ],
+    "say": "Pass priority",
+    "of": 1,
+    "then": 629
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Urza's turn: choose a play or pass",
+     "END_OF_TURN"
+    ],
+    "say": "Pass priority",
+    "of": 1,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Urza's turn: choose a play or pass",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "Pass priority",
+    "of": 1,
+    "then": 631
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Urza's turn: choose a play or pass",
+     "COMBAT_END"
+    ],
+    "say": "Pass priority",
+    "of": 1,
+    "then": 632
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Urza's turn: choose a play or pass",
+     "COMBAT_END"
+    ],
+    "say": "Pass priority",
+    "of": 1,
+    "then": 633
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Urza's turn: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Pass priority",
+    "of": 1,
+    "then": 634
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Urza's turn: choose a play or pass",
+     "END_OF_TURN"
+    ],
+    "say": "Pass priority",
+    "of": 1,
+    "then": 635
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Urza's turn: choose a play or pass",
+     "END_OF_TURN"
+    ],
+    "say": "Pass priority",
+    "of": 1,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Urza's turn: choose a play or pass",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "Pass priority",
+    "of": 1,
+    "then": 637
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Urza's turn: choose a play or pass",
+     "COMBAT_END"
+    ],
+    "say": "Pass priority",
+    "of": 1,
+    "then": 638
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Urza's turn: choose a play or pass",
+     "COMBAT_END"
+    ],
+    "say": "Pass priority",
+    "of": 1,
+    "then": 639
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Urza's turn: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Pass priority",
+    "of": 1,
+    "then": 640
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Urza's turn: choose a play or pass",
+     "END_OF_TURN"
+    ],
+    "say": "Pass priority",
+    "of": 1,
+    "then": 641
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Urza's turn: choose a play or pass",
+     "END_OF_TURN"
+    ],
+    "say": "Pass priority",
+    "of": 1,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Urza's turn: choose a play or pass",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "Pass priority",
+    "of": 1,
+    "then": 643
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Urza's turn: choose a play or pass",
+     "COMBAT_END"
+    ],
+    "say": "Pass priority",
+    "of": 1,
+    "then": 644
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Urza's turn: choose a play or pass",
+     "COMBAT_END"
+    ],
+    "say": "Pass priority",
+    "of": 1,
+    "then": 645
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Urza's turn: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Pass priority",
+    "of": 1,
+    "then": 646
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Urza's turn: choose a play or pass",
+     "END_OF_TURN"
+    ],
+    "say": "Pass priority",
+    "of": 1,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Urza's turn: choose a play or pass",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "Pass priority",
+    "of": 1,
+    "then": 648
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Urza's turn: choose a play or pass",
+     "COMBAT_END"
+    ],
+    "say": "Pass priority",
+    "of": 1,
+    "then": 649
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Urza's turn: choose a play or pass",
+     "COMBAT_END"
+    ],
+    "say": "Pass priority",
+    "of": 1,
+    "then": 650
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Urza's turn: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Pass priority",
+    "of": 1,
+    "then": 651
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Urza's turn: choose a play or pass",
+     "END_OF_TURN"
+    ],
+    "say": "Pass priority",
+    "of": 1,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Urza's turn: choose a play or pass",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "Pass priority",
+    "of": 1,
+    "then": 653
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Urza's turn: choose a play or pass",
+     "COMBAT_END"
+    ],
+    "say": "Pass priority",
+    "of": 1,
+    "then": 654
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Urza's turn: choose a play or pass",
+     "COMBAT_END"
+    ],
+    "say": "Pass priority",
+    "of": 1,
+    "then": 655
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Urza's turn: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Pass priority",
+    "of": 1,
+    "then": 656
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Urza's turn: choose a play or pass",
+     "END_OF_TURN"
+    ],
+    "say": "Pass priority",
+    "of": 1,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Urza's turn: choose a play or pass",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "Pass priority",
+    "of": 1,
+    "then": 658
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Urza's turn: choose a play or pass",
+     "COMBAT_END"
+    ],
+    "say": "Pass priority",
+    "of": 1,
+    "then": 659
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Urza's turn: choose a play or pass",
+     "COMBAT_END"
+    ],
+    "say": "Pass priority",
+    "of": 1,
+    "then": 660
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Urza's turn: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Pass priority",
+    "of": 1,
+    "then": 661
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Urza's turn: choose a play or pass",
+     "END_OF_TURN"
+    ],
+    "say": "Pass priority",
+    "of": 1,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Urza's turn: choose a play or pass",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "Pass priority",
+    "of": 1,
+    "then": 663
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Urza's turn: choose a play or pass",
+     "COMBAT_END"
+    ],
+    "say": "Pass priority",
+    "of": 1,
+    "then": 664
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Urza's turn: choose a play or pass",
+     "COMBAT_END"
+    ],
+    "say": "Pass priority",
+    "of": 1,
+    "then": 665
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Urza's turn: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Pass priority",
+    "of": 1,
+    "then": 666
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Urza's turn: choose a play or pass",
+     "END_OF_TURN"
+    ],
+    "say": "Pass priority",
+    "of": 1,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Urza's turn: choose a play or pass",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "Pass priority",
+    "of": 1,
+    "then": 668
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Urza's turn: choose a play or pass",
+     "COMBAT_END"
+    ],
+    "say": "Pass priority",
+    "of": 1,
+    "then": 669
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Urza's turn: choose a play or pass",
+     "COMBAT_END"
+    ],
+    "say": "Pass priority",
+    "of": 1,
+    "then": 670
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Urza's turn: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Pass priority",
+    "of": 1,
+    "then": 671
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Urza's turn: choose a play or pass",
+     "END_OF_TURN"
+    ],
+    "say": "Pass priority",
+    "of": 1,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Colossus of Akros",
+     "Combat damage: 21 to divide among the blockers. How much to Felhide Spiritbinder 3/7 (Kess's, Battlefield) (lethal is 7)?",
+     "COMBAT_DAMAGE"
+    ],
+    "if": {
+     "0": -1,
+     "1": -1,
+     "2": -1,
+     "3": -1,
+     "4": -1,
+     "5": -1,
+     "6": -1,
+     "7": -1,
+     "8": -1,
+     "9": -1,
+     "10": -1,
+     "11": -1,
+     "12": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Colossus of Akros",
+     "Combat damage: 21 to divide among the blockers. How much to Felhide Spiritbinder 3/7 (Kess's, Battlefield) (lethal is 7)?",
+     "COMBAT_DAMAGE"
+    ],
+    "if": {
+     "0": -1,
+     "1": -1,
+     "2": -1,
+     "3": -1,
+     "4": -1,
+     "5": -1,
+     "6": -1,
+     "7": -1,
+     "8": -1,
+     "9": -1,
+     "10": -1,
+     "11": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Colossus of Akros",
+     "Combat damage: 21 to divide among the blockers. How much to Felhide Spiritbinder 3/7 (Kess's, Battlefield) (lethal is 7)?",
+     "COMBAT_DAMAGE"
+    ],
+    "if": {
+     "0": -1,
+     "1": -1,
+     "2": -1,
+     "3": -1,
+     "4": -1,
+     "5": -1,
+     "6": -1,
+     "7": -1,
+     "8": -1,
+     "9": -1,
+     "10": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Colossus of Akros",
+     "Combat damage: 21 to divide among the blockers. How much to Felhide Spiritbinder 3/7 (Kess's, Battlefield) (lethal is 7)?",
+     "COMBAT_DAMAGE"
+    ],
+    "if": {
+     "0": -1,
+     "1": -1,
+     "2": -1,
+     "3": -1,
+     "4": -1,
+     "5": -1,
+     "6": -1,
+     "7": -1,
+     "8": -1,
+     "9": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Colossus of Akros",
+     "Combat damage: 21 to divide among the blockers. How much to Felhide Spiritbinder 3/7 (Kess's, Battlefield) (lethal is 7)?",
+     "COMBAT_DAMAGE"
+    ],
+    "if": {
+     "0": -1,
+     "1": -1,
+     "2": -1,
+     "3": -1,
+     "4": -1,
+     "5": -1,
+     "6": -1,
+     "7": -1,
+     "8": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Colossus of Akros",
+     "Combat damage: 21 to divide among the blockers. How much to Felhide Spiritbinder 3/7 (Kess's, Battlefield) (lethal is 7)?",
+     "COMBAT_DAMAGE"
+    ],
+    "if": {
+     "0": -1,
+     "1": -1,
+     "2": -1,
+     "3": -1,
+     "4": -1,
+     "5": -1,
+     "6": -1,
+     "7": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Colossus of Akros",
+     "Combat damage: 21 to divide among the blockers. How much to Felhide Spiritbinder 3/7 (Kess's, Battlefield) (lethal is 7)?",
+     "COMBAT_DAMAGE"
+    ],
+    "if": {
+     "0": -1,
+     "1": -1,
+     "2": -1,
+     "3": -1,
+     "4": -1,
+     "5": -1,
+     "6": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Colossus of Akros",
+     "Combat damage: 21 to divide among the blockers. How much to Felhide Spiritbinder 3/7 (Kess's, Battlefield) (lethal is 7)?",
+     "COMBAT_DAMAGE"
+    ],
+    "if": {
+     "0": -1,
+     "1": -1,
+     "2": -1,
+     "3": -1,
+     "4": -1,
+     "5": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Colossus of Akros",
+     "Combat damage: 21 to divide among the blockers. How much to Felhide Spiritbinder 3/7 (Kess's, Battlefield) (lethal is 7)?",
+     "COMBAT_DAMAGE"
+    ],
+    "if": {
+     "0": -1,
+     "1": -1,
+     "2": -1,
+     "3": -1,
+     "4": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Colossus of Akros",
+     "Combat damage: 21 to divide among the blockers. How much to Felhide Spiritbinder 3/7 (Kess's, Battlefield) (lethal is 7)?",
+     "COMBAT_DAMAGE"
+    ],
+    "if": {
+     "0": -1,
+     "1": -1,
+     "2": -1,
+     "3": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Colossus of Akros",
+     "Combat damage: 21 to divide among the blockers. How much to Felhide Spiritbinder 3/7 (Kess's, Battlefield) (lethal is 7)?",
+     "COMBAT_DAMAGE"
+    ],
+    "if": {
+     "0": -1,
+     "1": -1,
+     "2": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Colossus of Akros",
+     "Combat damage: 21 to divide among the blockers. How much to Felhide Spiritbinder 3/7 (Kess's, Battlefield) (lethal is 7)?",
+     "COMBAT_DAMAGE"
+    ],
+    "if": {
+     "0": -1,
+     "1": -1
+    }
+   }
+  ],
+  "cards": [
+   "Black Oak of Odunos",
+   "Triton Tactics"
+  ],
+  "library": "shown",
+  "runs": 413,
+  "opponents_questions": 22,
+  "whole": true
+ },
+ "source": {
+  "published": "Perplexing Chimera 17: shadow of the colossus",
+  "url": "https://perplexingchimera.com/"
+ },
+ "position": {
+  "names": [
+   "Kess",
+   "Urza"
+  ],
+  "round": 6,
+  "board": [
+   "activeplayer=p1",
+   "activephase=COMBAT_DECLARE_ATTACKERS",
+   "p0life=1",
+   "p0battlefield=Black Oak of Odunos|Tapped;Doomwake Giant;Felhide Spiritbinder;Island;Island;Swamp;Swamp;Mountain;Mountain",
+   "p0hand=Breaching Hippocamp;Triton Tactics",
+   "p0graveyard=",
+   "p0library=Plains;Island;Swamp;Mountain;Forest",
+   "p0exile=",
+   "p1life=11",
+   "p1battlefield=Archetype of Courage|Tapped|Attacking;Lagonna-Band Elder|Tapped|Attacking;Archetype of Endurance|Tapped|Counters:P1P1=2|Attacking;Colossus of Akros|Id:1|Tapped|Monstrous|Counters:P1P1=10|Attacking;Heliod's Emissary|AttachedTo:1;Forest|Tapped;Forest|Tapped;Forest|Tapped;Forest|Tapped;Forest|Tapped;Plains|Tapped;Plains|Tapped;Plains|Tapped;Plains|Tapped;Plains|Tapped",
+   "p1hand=",
+   "p1graveyard=",
+   "p1library=Plains;Island;Swamp;Mountain;Forest;Plains;Island;Swamp;Mountain;Forest",
+   "p1exile=",
+   "p0command=Kess, Dissident Mage|IsCommander",
+   "p1command=Urza, Lord High Artificer|IsCommander"
+  ],
+  "copies": [],
+  "commander_damage": [],
+  "commander_casts": [
+   {
+    "owner": 0,
+    "commander": "Kess, Dissident Mage",
+    "n": 4
+   },
+   {
+    "owner": 1,
+    "commander": "Urza, Lord High Artificer",
+    "n": 4
+   }
+  ],
+  "goal": "survive",
+  "opening": []
+ }
+}

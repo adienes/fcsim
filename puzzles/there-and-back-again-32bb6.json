@@ -1,0 +1,2686 @@
+{
+ "id": "there-and-back-again-32bb6",
+ "scored": "won if the game is won within 2 turns of the player to move",
+ "to_move": "Saskia the Unyielding",
+ "commander": [
+  "Saskia the Unyielding"
+ ],
+ "theme": "there and back again",
+ "shown": {
+  "hands": true,
+  "library": true
+ },
+ "view": {
+  "turn": 1,
+  "round": 6,
+  "phase": "MAIN1",
+  "active_player": "Saskia the Unyielding",
+  "priority_player": "Saskia the Unyielding",
+  "viewer": "Saskia the Unyielding",
+  "is_your_turn": true,
+  "players": [
+   {
+    "name": "Saskia the Unyielding",
+    "life": 5,
+    "alive": true,
+    "hand_count": 5,
+    "library_count": 4,
+    "lands_played_this_turn": 0,
+    "max_land_plays": 1,
+    "command_zone": [
+     {
+      "id": 18,
+      "name": "Saskia the Unyielding",
+      "mana_cost": "{B}{R}{G}{W}",
+      "mana_value": 4,
+      "types": "Legendary Creature - Human Soldier",
+      "is_commander": true,
+      "times_cast": 4,
+      "text": "Vigilance, haste\\nAs Saskia the Unyielding enters, choose a player.\\nWhenever a creature you control deals combat damage to a player, it deals that much damage to the chosen player."
+     }
+    ],
+    "battlefield": [
+     {
+      "id": 10,
+      "name": "Secluded Steppe",
+      "types": "Land",
+      "text": "Secluded Steppe enters tapped.\\n{T}: Add {W}.\\nCycling {W} ({W}, Discard this card: Draw a card.)",
+      "keywords": [
+       "Cycling:W"
+      ]
+     },
+     {
+      "id": 11,
+      "name": "Forgotten Cave",
+      "types": "Land",
+      "text": "Forgotten Cave enters tapped.\\n{T}: Add {R}.\\nCycling {R} ({R}, Discard this card: Draw a card.)",
+      "keywords": [
+       "Cycling:R"
+      ]
+     },
+     {
+      "id": 12,
+      "name": "Boros Garrison",
+      "types": "Land",
+      "text": "Boros Garrison enters tapped.\\nWhen Boros Garrison enters, return a land you control to its owner's hand.\\n{T}: Add {R}{W}."
+     },
+     {
+      "id": 13,
+      "name": "Mountain",
+      "types": "Basic Land - Mountain",
+      "text": "({T}: Add {R}.)"
+     },
+     {
+      "id": 14,
+      "name": "Mountain",
+      "types": "Basic Land - Mountain",
+      "text": "({T}: Add {R}.)"
+     },
+     {
+      "id": 15,
+      "name": "Mountain",
+      "types": "Basic Land - Mountain",
+      "text": "({T}: Add {R}.)"
+     },
+     {
+      "id": 16,
+      "name": "Foundry Street Denizen",
+      "types": "Creature - Goblin Warrior",
+      "text": "Whenever another red creature you control enters, Foundry Street Denizen gets +1/+0 until end of turn.",
+      "power": 1,
+      "toughness": 1
+     },
+     {
+      "id": 17,
+      "name": "Cerodon Yearling",
+      "types": "Creature - Beast",
+      "text": "Vigilance, haste",
+      "power": -1,
+      "toughness": 2,
+      "keywords": [
+       "Vigilance",
+       "Haste"
+      ]
+     }
+    ],
+    "lands_total": 6,
+    "lands_untapped": 6,
+    "mana_available": 7,
+    "mana_sources": [
+     "Secluded Steppe: {T}: Add {W}.",
+     "Forgotten Cave: {T}: Add {R}.",
+     "Boros Garrison: {T}: Add {R}{W}.",
+     "Mountain: {T}: Add {R}.",
+     "Mountain: {T}: Add {R}.",
+     "Mountain: {T}: Add {R}."
+    ],
+    "graveyard": [],
+    "graveyard_count": 0,
+    "known_library": [
+     {
+      "name": "Jund Hackblade",
+      "from_top": 1
+     },
+     {
+      "name": "Firebolt",
+      "from_bottom": 1
+     },
+     {
+      "name": "Otherworldly Journey",
+      "from_top": 2
+     },
+     {
+      "name": "Kor Skyfisher",
+      "from_bottom": 2
+     }
+    ]
+   },
+   {
+    "name": "Sisay",
+    "life": 10,
+    "alive": true,
+    "hand_count": 6,
+    "library_count": 2,
+    "lands_played_this_turn": 0,
+    "max_land_plays": 1,
+    "command_zone": [
+     {
+      "id": 35,
+      "name": "Sisay, Weatherlight Captain",
+      "mana_cost": "{2}{W}",
+      "mana_value": 3,
+      "types": "Legendary Creature - Human Soldier",
+      "is_commander": true,
+      "times_cast": 4,
+      "text": "Sisay, Weatherlight Captain gets +1/+1 for each color among other legendary permanents you control.\\n{W}{U}{B}{R}{G}: Search your library for a legendary permanent card with mana value less than Sisay's power, put that card onto the battlefield, then shuffle."
+     }
+    ],
+    "battlefield": [
+     {
+      "id": 29,
+      "name": "Greel's Caress",
+      "types": "Enchantment - Aura",
+      "text": "Flash\\nEnchant creature\\nEnchanted creature gets -3/-0.",
+      "attached_to": "Cerodon Yearling",
+      "attached_to_id": 17,
+      "keywords": [
+       "Flash",
+       "Enchant:Creature"
+      ]
+     },
+     {
+      "id": 30,
+      "name": "Mountain",
+      "types": "Basic Land - Mountain",
+      "text": "({T}: Add {R}.)",
+      "tapped": true
+     },
+     {
+      "id": 31,
+      "name": "Mountain",
+      "types": "Basic Land - Mountain",
+      "text": "({T}: Add {R}.)",
+      "tapped": true
+     },
+     {
+      "id": 32,
+      "name": "Swamp",
+      "types": "Basic Land - Swamp",
+      "text": "({T}: Add {B}.)",
+      "tapped": true
+     },
+     {
+      "id": 33,
+      "name": "Swamp",
+      "types": "Basic Land - Swamp",
+      "text": "({T}: Add {B}.)",
+      "tapped": true
+     },
+     {
+      "id": 34,
+      "name": "Chittering Rats",
+      "types": "Creature - Rat",
+      "text": "When Chittering Rats enters, target opponent puts a card from their hand on top of their library.",
+      "power": 2,
+      "toughness": 2
+     }
+    ],
+    "lands_total": 4,
+    "lands_untapped": 0,
+    "mana_available": 0,
+    "graveyard": [],
+    "graveyard_count": 0,
+    "known_library": [
+     {
+      "name": "Thunderous Wrath",
+      "from_top": 1
+     },
+     {
+      "name": "Mountain",
+      "from_bottom": 1
+     }
+    ],
+    "known_hand": [
+     "Goblin Bushwhacker",
+     "Burning-Tree Emissary",
+     "Burning-Tree Emissary",
+     "Burning-Tree Emissary",
+     "Burning-Tree Emissary",
+     "Manamorphose"
+    ]
+   }
+  ],
+  "hand": [
+   {
+    "id": 1,
+    "name": "Boros Garrison",
+    "mana_cost": "no cost",
+    "mana_value": 0,
+    "types": "Land",
+    "oracle_text": "Boros Garrison enters tapped.\\nWhen Boros Garrison enters, return a land you control to its owner's hand.\\n{T}: Add {R}{W}."
+   },
+   {
+    "id": 2,
+    "name": "Burning-Tree Emissary",
+    "mana_cost": "{R/G}{R/G}",
+    "mana_value": 2,
+    "types": "Creature - Human Shaman",
+    "oracle_text": "When Burning-Tree Emissary enters, add {R}{G}.",
+    "power": 2,
+    "toughness": 2
+   },
+   {
+    "id": 3,
+    "name": "Needle Drop",
+    "mana_cost": "{R}",
+    "mana_value": 1,
+    "types": "Instant",
+    "oracle_text": "Needle Drop deals 1 damage to any target that was dealt damage this turn.\\nDraw a card."
+   },
+   {
+    "id": 4,
+    "name": "Magma Jet",
+    "mana_cost": "{1}{R}",
+    "mana_value": 2,
+    "types": "Instant",
+    "oracle_text": "Magma Jet deals 2 damage to any target. Scry 2."
+   },
+   {
+    "id": 5,
+    "name": "Thunderous Wrath",
+    "mana_cost": "{4}{R}{R}",
+    "mana_value": 6,
+    "types": "Instant",
+    "oracle_text": "Thunderous Wrath deals 5 damage to any target.\\nMiracle {R} (You may cast this card for its miracle cost when you draw it if it's the first card you drew this turn.)"
+   }
+  ],
+  "stack": [],
+  "recent_log": [],
+  "log_size": 6,
+  "known_texts": {
+   "Jund Hackblade": "{B/G}{R} [Creature - Goblin Berserker 2/1] As long as you control another multicolored permanent, Jund Hackblade gets +1/+1 and has haste.",
+   "Otherworldly Journey": "{1}{W} [Instant - Arcane] Exile target creature. At the beginning of the next end step, return that card to the battlefield under its owner's control with a +1/+1 counter on it.",
+   "Kor Skyfisher": "{1}{W} [Creature - Kor Soldier 2/3] Flying\\nWhen Kor Skyfisher enters, return a permanent you control to its owner's hand.",
+   "Firebolt": "{R} [Sorcery] Firebolt deals 2 damage to any target.\\nFlashback {4}{R} (You may cast this card from your graveyard for its flashback cost. Then exile it.)",
+   "Thunderous Wrath": "{4}{R}{R} [Instant] Thunderous Wrath deals 5 damage to any target.\\nMiracle {R} (You may cast this card for its miracle cost when you draw it if it's the first card you drew this turn.)",
+   "Goblin Bushwhacker": "{R} [Creature - Goblin Warrior 1/1] Kicker {R} (You may pay an additional {R} as you cast this spell.)\\nWhen Goblin Bushwhacker enters, if it was kicked, creatures you control get +1/+0 and gain haste until end of turn.",
+   "Burning-Tree Emissary": "{R/G}{R/G} [Creature - Human Shaman 2/2] When Burning-Tree Emissary enters, add {R}{G}.",
+   "Manamorphose": "{1}{R/G} [Instant] Add two mana in any combination of colors.\\nDraw a card."
+  }
+ },
+ "kind": {
+  "opponents": 1,
+  "their_life": {
+   "Sisay": 10
+  },
+  "won_by": [
+   "damage from spells and abilities"
+  ],
+  "plays": 12,
+  "questions": 21,
+  "extra_turns": 0,
+  "shuffles": 0,
+  "attack_wins": "no",
+  "forge_ai_wins_unopposed": true,
+  "random_wins_unopposed": "4/20"
+ },
+ "measure": {},
+ "proof": {
+  "book": [
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Activate Mountain: {T}: Add {R}.",
+    "of": 9,
+    "then": 1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Activate Mountain: {T}: Add {R}.",
+    "of": 9,
+    "then": 2
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Burning-Tree Emissary {R/G}{R/G}",
+    "of": 9,
+    "then": 3
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 6,
+    "then": 4
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "",
+     "Order your simultaneous triggers: list all of them, the first to resolve first",
+     "MAIN1"
+    ],
+    "say": "Foundry Street Denizen (trigger) / Burning-Tree Emissary (trigger)",
+    "of": 1,
+    "then": 5
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 6,
+    "then": 6
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 6,
+    "then": 7
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Magma Jet {1}{R}",
+    "of": 8,
+    "then": 8
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Magma Jet",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Sisay, 10 life",
+    "of": 6,
+    "then": 9
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "",
+     "Scry 2: choose the cards to keep on top of your library, in order from the top; the rest go on the bottom of your library",
+     "MAIN1"
+    ],
+    "say": "Otherworldly Journey {1}{W} — Instant - Arcane",
+    "of": 5,
+    "then": 10
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Activate Mountain: {T}: Add {R}.",
+    "of": 7,
+    "then": 11
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Needle Drop {R}",
+    "of": 6,
+    "then": 12
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Activate Secluded Steppe: {T}: Add {W}.",
+    "of": 6,
+    "then": 13
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Activate Forgotten Cave: {T}: Add {R}.",
+    "of": 5,
+    "then": 14
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Otherworldly Journey {1}{W}",
+    "of": 4,
+    "then": 15
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Otherworldly Journey",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Chittering Rats 2/2 (Sisay's, Battlefield)",
+    "of": 4,
+    "then": 16
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority (go on to the next step)",
+    "of": 3,
+    "then": 17
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Cerodon Yearling -1/2 [Haste, Vigilance]: Don't attack / Foundry Street Denizen 2/1: Attack Sisay, 7 life, 0 untapped creature(s)",
+    "of": 4,
+    "then": 18
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Play Boros Garrison",
+    "of": 3,
+    "then": 19
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "Boros Garrison",
+     "Select a card from your battlefield",
+     "MAIN2"
+    ],
+    "say": "Secluded Steppe — Land",
+    "of": 5,
+    "then": 20
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Pass priority (go on to the next step)",
+    "of": 3,
+    "then": 21
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "END_OF_TURN"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 22
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "END_OF_TURN"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 23
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "Chittering Rats",
+     "Select a card from your hand",
+     "END_OF_TURN"
+    ],
+    "say": "Thunderous Wrath {4}{R}{R} — Instant",
+    "of": 2,
+    "then": 24
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "END_OF_TURN"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 25
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Sisay's turn: choose a play or pass",
+     "UPKEEP"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 26
+   },
+   {
+    "ask": [
+     "confirm",
+     "Thunderous Wrath",
+     "Use this optional triggered ability",
+     "DRAW"
+    ],
+    "if": {
+     "Yes: put it on the stack": 27,
+     "No: skip it": 117
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "DRAW"
+    ],
+    "if": {
+     "Cast Manamorphose {1}{R/G}": 28,
+     "Pass priority": 32
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Sisay's turn: choose a play or pass",
+     "DRAW"
+    ],
+    "say": "Activate Secluded Steppe: Cycling {W} ({W}, Discard this card: Draw a card.)",
+    "of": 2,
+    "then": 29
+   },
+   {
+    "ask": [
+     "confirm",
+     "Thunderous Wrath",
+     "Use this optional triggered ability",
+     "DRAW"
+    ],
+    "say": "Yes: put it on the stack",
+    "of": 2,
+    "then": 30
+   },
+   {
+    "ask": [
+     "confirm",
+     "Thunderous Wrath",
+     "Cast the card this effect offers, or decline",
+     "DRAW"
+    ],
+    "say": "Cast Thunderous Wrath, paying R",
+    "of": 2,
+    "then": 31
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Thunderous Wrath",
+     "Choose targets",
+     "DRAW"
+    ],
+    "say": "Sisay, 5 life",
+    "of": 6,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Sisay's turn: choose a play or pass",
+     "DRAW"
+    ],
+    "say": "Activate Secluded Steppe: Cycling {W} ({W}, Discard this card: Draw a card.)",
+    "of": 2,
+    "then": 33
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "DRAW"
+    ],
+    "if": {
+     "Cast Manamorphose {1}{R/G}": 34,
+     "Pass priority": 80
+    }
+   },
+   {
+    "ask": [
+     "choose_entity",
+     "Manamorphose",
+     "Choose the colors of 2 mana",
+     "DRAW"
+    ],
+    "if": {
+     "white / white": 35,
+     "blue / white": 38,
+     "black / white": 41,
+     "red / white": 44,
+     "green / white": 47,
+     "blue / blue": 50,
+     "black / blue": 53,
+     "blue / red": 56,
+     "blue / green": 59,
+     "black / black": 62,
+     "black / red": 65,
+     "black / green": 68,
+     "red / red": 71,
+     "green / red": 74,
+     "green / green": 77
+    }
+   },
+   {
+    "ask": [
+     "confirm",
+     "Thunderous Wrath",
+     "Use this optional triggered ability",
+     "DRAW"
+    ],
+    "say": "Yes: put it on the stack",
+    "of": 2,
+    "then": 36
+   },
+   {
+    "ask": [
+     "confirm",
+     "Thunderous Wrath",
+     "Cast the card this effect offers, or decline",
+     "DRAW"
+    ],
+    "say": "Cast Thunderous Wrath, paying R",
+    "of": 2,
+    "then": 37
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Thunderous Wrath",
+     "Choose targets",
+     "DRAW"
+    ],
+    "say": "Sisay, 5 life",
+    "of": 6,
+    "then": -1
+   },
+   {
+    "ask": [
+     "confirm",
+     "Thunderous Wrath",
+     "Use this optional triggered ability",
+     "DRAW"
+    ],
+    "say": "Yes: put it on the stack",
+    "of": 2,
+    "then": 39
+   },
+   {
+    "ask": [
+     "confirm",
+     "Thunderous Wrath",
+     "Cast the card this effect offers, or decline",
+     "DRAW"
+    ],
+    "say": "Cast Thunderous Wrath, paying R",
+    "of": 2,
+    "then": 40
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Thunderous Wrath",
+     "Choose targets",
+     "DRAW"
+    ],
+    "say": "Sisay, 5 life",
+    "of": 6,
+    "then": -1
+   },
+   {
+    "ask": [
+     "confirm",
+     "Thunderous Wrath",
+     "Use this optional triggered ability",
+     "DRAW"
+    ],
+    "say": "Yes: put it on the stack",
+    "of": 2,
+    "then": 42
+   },
+   {
+    "ask": [
+     "confirm",
+     "Thunderous Wrath",
+     "Cast the card this effect offers, or decline",
+     "DRAW"
+    ],
+    "say": "Cast Thunderous Wrath, paying R",
+    "of": 2,
+    "then": 43
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Thunderous Wrath",
+     "Choose targets",
+     "DRAW"
+    ],
+    "say": "Sisay, 5 life",
+    "of": 6,
+    "then": -1
+   },
+   {
+    "ask": [
+     "confirm",
+     "Thunderous Wrath",
+     "Use this optional triggered ability",
+     "DRAW"
+    ],
+    "say": "Yes: put it on the stack",
+    "of": 2,
+    "then": 45
+   },
+   {
+    "ask": [
+     "confirm",
+     "Thunderous Wrath",
+     "Cast the card this effect offers, or decline",
+     "DRAW"
+    ],
+    "say": "Cast Thunderous Wrath, paying R",
+    "of": 2,
+    "then": 46
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Thunderous Wrath",
+     "Choose targets",
+     "DRAW"
+    ],
+    "say": "Sisay, 5 life",
+    "of": 6,
+    "then": -1
+   },
+   {
+    "ask": [
+     "confirm",
+     "Thunderous Wrath",
+     "Use this optional triggered ability",
+     "DRAW"
+    ],
+    "say": "Yes: put it on the stack",
+    "of": 2,
+    "then": 48
+   },
+   {
+    "ask": [
+     "confirm",
+     "Thunderous Wrath",
+     "Cast the card this effect offers, or decline",
+     "DRAW"
+    ],
+    "say": "Cast Thunderous Wrath, paying R",
+    "of": 2,
+    "then": 49
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Thunderous Wrath",
+     "Choose targets",
+     "DRAW"
+    ],
+    "say": "Sisay, 5 life",
+    "of": 6,
+    "then": -1
+   },
+   {
+    "ask": [
+     "confirm",
+     "Thunderous Wrath",
+     "Use this optional triggered ability",
+     "DRAW"
+    ],
+    "say": "Yes: put it on the stack",
+    "of": 2,
+    "then": 51
+   },
+   {
+    "ask": [
+     "confirm",
+     "Thunderous Wrath",
+     "Cast the card this effect offers, or decline",
+     "DRAW"
+    ],
+    "say": "Cast Thunderous Wrath, paying R",
+    "of": 2,
+    "then": 52
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Thunderous Wrath",
+     "Choose targets",
+     "DRAW"
+    ],
+    "say": "Sisay, 5 life",
+    "of": 6,
+    "then": -1
+   },
+   {
+    "ask": [
+     "confirm",
+     "Thunderous Wrath",
+     "Use this optional triggered ability",
+     "DRAW"
+    ],
+    "say": "Yes: put it on the stack",
+    "of": 2,
+    "then": 54
+   },
+   {
+    "ask": [
+     "confirm",
+     "Thunderous Wrath",
+     "Cast the card this effect offers, or decline",
+     "DRAW"
+    ],
+    "say": "Cast Thunderous Wrath, paying R",
+    "of": 2,
+    "then": 55
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Thunderous Wrath",
+     "Choose targets",
+     "DRAW"
+    ],
+    "say": "Sisay, 5 life",
+    "of": 6,
+    "then": -1
+   },
+   {
+    "ask": [
+     "confirm",
+     "Thunderous Wrath",
+     "Use this optional triggered ability",
+     "DRAW"
+    ],
+    "say": "Yes: put it on the stack",
+    "of": 2,
+    "then": 57
+   },
+   {
+    "ask": [
+     "confirm",
+     "Thunderous Wrath",
+     "Cast the card this effect offers, or decline",
+     "DRAW"
+    ],
+    "say": "Cast Thunderous Wrath, paying R",
+    "of": 2,
+    "then": 58
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Thunderous Wrath",
+     "Choose targets",
+     "DRAW"
+    ],
+    "say": "Sisay, 5 life",
+    "of": 6,
+    "then": -1
+   },
+   {
+    "ask": [
+     "confirm",
+     "Thunderous Wrath",
+     "Use this optional triggered ability",
+     "DRAW"
+    ],
+    "say": "Yes: put it on the stack",
+    "of": 2,
+    "then": 60
+   },
+   {
+    "ask": [
+     "confirm",
+     "Thunderous Wrath",
+     "Cast the card this effect offers, or decline",
+     "DRAW"
+    ],
+    "say": "Cast Thunderous Wrath, paying R",
+    "of": 2,
+    "then": 61
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Thunderous Wrath",
+     "Choose targets",
+     "DRAW"
+    ],
+    "say": "Sisay, 5 life",
+    "of": 6,
+    "then": -1
+   },
+   {
+    "ask": [
+     "confirm",
+     "Thunderous Wrath",
+     "Use this optional triggered ability",
+     "DRAW"
+    ],
+    "say": "Yes: put it on the stack",
+    "of": 2,
+    "then": 63
+   },
+   {
+    "ask": [
+     "confirm",
+     "Thunderous Wrath",
+     "Cast the card this effect offers, or decline",
+     "DRAW"
+    ],
+    "say": "Cast Thunderous Wrath, paying R",
+    "of": 2,
+    "then": 64
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Thunderous Wrath",
+     "Choose targets",
+     "DRAW"
+    ],
+    "say": "Sisay, 5 life",
+    "of": 6,
+    "then": -1
+   },
+   {
+    "ask": [
+     "confirm",
+     "Thunderous Wrath",
+     "Use this optional triggered ability",
+     "DRAW"
+    ],
+    "say": "Yes: put it on the stack",
+    "of": 2,
+    "then": 66
+   },
+   {
+    "ask": [
+     "confirm",
+     "Thunderous Wrath",
+     "Cast the card this effect offers, or decline",
+     "DRAW"
+    ],
+    "say": "Cast Thunderous Wrath, paying R",
+    "of": 2,
+    "then": 67
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Thunderous Wrath",
+     "Choose targets",
+     "DRAW"
+    ],
+    "say": "Sisay, 5 life",
+    "of": 6,
+    "then": -1
+   },
+   {
+    "ask": [
+     "confirm",
+     "Thunderous Wrath",
+     "Use this optional triggered ability",
+     "DRAW"
+    ],
+    "say": "Yes: put it on the stack",
+    "of": 2,
+    "then": 69
+   },
+   {
+    "ask": [
+     "confirm",
+     "Thunderous Wrath",
+     "Cast the card this effect offers, or decline",
+     "DRAW"
+    ],
+    "say": "Cast Thunderous Wrath, paying R",
+    "of": 2,
+    "then": 70
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Thunderous Wrath",
+     "Choose targets",
+     "DRAW"
+    ],
+    "say": "Sisay, 5 life",
+    "of": 6,
+    "then": -1
+   },
+   {
+    "ask": [
+     "confirm",
+     "Thunderous Wrath",
+     "Use this optional triggered ability",
+     "DRAW"
+    ],
+    "say": "Yes: put it on the stack",
+    "of": 2,
+    "then": 72
+   },
+   {
+    "ask": [
+     "confirm",
+     "Thunderous Wrath",
+     "Cast the card this effect offers, or decline",
+     "DRAW"
+    ],
+    "say": "Cast Thunderous Wrath, paying R",
+    "of": 2,
+    "then": 73
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Thunderous Wrath",
+     "Choose targets",
+     "DRAW"
+    ],
+    "say": "Sisay, 5 life",
+    "of": 6,
+    "then": -1
+   },
+   {
+    "ask": [
+     "confirm",
+     "Thunderous Wrath",
+     "Use this optional triggered ability",
+     "DRAW"
+    ],
+    "say": "Yes: put it on the stack",
+    "of": 2,
+    "then": 75
+   },
+   {
+    "ask": [
+     "confirm",
+     "Thunderous Wrath",
+     "Cast the card this effect offers, or decline",
+     "DRAW"
+    ],
+    "say": "Cast Thunderous Wrath, paying R",
+    "of": 2,
+    "then": 76
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Thunderous Wrath",
+     "Choose targets",
+     "DRAW"
+    ],
+    "say": "Sisay, 5 life",
+    "of": 6,
+    "then": -1
+   },
+   {
+    "ask": [
+     "confirm",
+     "Thunderous Wrath",
+     "Use this optional triggered ability",
+     "DRAW"
+    ],
+    "say": "Yes: put it on the stack",
+    "of": 2,
+    "then": 78
+   },
+   {
+    "ask": [
+     "confirm",
+     "Thunderous Wrath",
+     "Cast the card this effect offers, or decline",
+     "DRAW"
+    ],
+    "say": "Cast Thunderous Wrath, paying R",
+    "of": 2,
+    "then": 79
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Thunderous Wrath",
+     "Choose targets",
+     "DRAW"
+    ],
+    "say": "Sisay, 5 life",
+    "of": 6,
+    "then": -1
+   },
+   {
+    "ask": [
+     "confirm",
+     "Thunderous Wrath",
+     "Use this optional triggered ability",
+     "DRAW"
+    ],
+    "say": "Yes: put it on the stack",
+    "of": 2,
+    "then": 81
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "DRAW"
+    ],
+    "if": {
+     "Cast Manamorphose {1}{R/G}": 82,
+     "Pass priority": 113
+    }
+   },
+   {
+    "ask": [
+     "choose_entity",
+     "Manamorphose",
+     "Choose the colors of 2 mana",
+     "DRAW"
+    ],
+    "if": {
+     "white / white": 83,
+     "blue / white": 85,
+     "black / white": 87,
+     "red / white": 89,
+     "green / white": 91,
+     "blue / blue": 93,
+     "black / blue": 95,
+     "blue / red": 97,
+     "blue / green": 99,
+     "black / black": 101,
+     "black / red": 103,
+     "black / green": 105,
+     "red / red": 107,
+     "green / red": 109,
+     "green / green": 111
+    }
+   },
+   {
+    "ask": [
+     "confirm",
+     "Thunderous Wrath",
+     "Cast the card this effect offers, or decline",
+     "DRAW"
+    ],
+    "say": "Cast Thunderous Wrath, paying R",
+    "of": 2,
+    "then": 84
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Thunderous Wrath",
+     "Choose targets",
+     "DRAW"
+    ],
+    "say": "Sisay, 5 life",
+    "of": 6,
+    "then": -1
+   },
+   {
+    "ask": [
+     "confirm",
+     "Thunderous Wrath",
+     "Cast the card this effect offers, or decline",
+     "DRAW"
+    ],
+    "say": "Cast Thunderous Wrath, paying R",
+    "of": 2,
+    "then": 86
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Thunderous Wrath",
+     "Choose targets",
+     "DRAW"
+    ],
+    "say": "Sisay, 5 life",
+    "of": 6,
+    "then": -1
+   },
+   {
+    "ask": [
+     "confirm",
+     "Thunderous Wrath",
+     "Cast the card this effect offers, or decline",
+     "DRAW"
+    ],
+    "say": "Cast Thunderous Wrath, paying R",
+    "of": 2,
+    "then": 88
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Thunderous Wrath",
+     "Choose targets",
+     "DRAW"
+    ],
+    "say": "Sisay, 5 life",
+    "of": 6,
+    "then": -1
+   },
+   {
+    "ask": [
+     "confirm",
+     "Thunderous Wrath",
+     "Cast the card this effect offers, or decline",
+     "DRAW"
+    ],
+    "say": "Cast Thunderous Wrath, paying R",
+    "of": 2,
+    "then": 90
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Thunderous Wrath",
+     "Choose targets",
+     "DRAW"
+    ],
+    "say": "Sisay, 5 life",
+    "of": 6,
+    "then": -1
+   },
+   {
+    "ask": [
+     "confirm",
+     "Thunderous Wrath",
+     "Cast the card this effect offers, or decline",
+     "DRAW"
+    ],
+    "say": "Cast Thunderous Wrath, paying R",
+    "of": 2,
+    "then": 92
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Thunderous Wrath",
+     "Choose targets",
+     "DRAW"
+    ],
+    "say": "Sisay, 5 life",
+    "of": 6,
+    "then": -1
+   },
+   {
+    "ask": [
+     "confirm",
+     "Thunderous Wrath",
+     "Cast the card this effect offers, or decline",
+     "DRAW"
+    ],
+    "say": "Cast Thunderous Wrath, paying R",
+    "of": 2,
+    "then": 94
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Thunderous Wrath",
+     "Choose targets",
+     "DRAW"
+    ],
+    "say": "Sisay, 5 life",
+    "of": 6,
+    "then": -1
+   },
+   {
+    "ask": [
+     "confirm",
+     "Thunderous Wrath",
+     "Cast the card this effect offers, or decline",
+     "DRAW"
+    ],
+    "say": "Cast Thunderous Wrath, paying R",
+    "of": 2,
+    "then": 96
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Thunderous Wrath",
+     "Choose targets",
+     "DRAW"
+    ],
+    "say": "Sisay, 5 life",
+    "of": 6,
+    "then": -1
+   },
+   {
+    "ask": [
+     "confirm",
+     "Thunderous Wrath",
+     "Cast the card this effect offers, or decline",
+     "DRAW"
+    ],
+    "say": "Cast Thunderous Wrath, paying R",
+    "of": 2,
+    "then": 98
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Thunderous Wrath",
+     "Choose targets",
+     "DRAW"
+    ],
+    "say": "Sisay, 5 life",
+    "of": 6,
+    "then": -1
+   },
+   {
+    "ask": [
+     "confirm",
+     "Thunderous Wrath",
+     "Cast the card this effect offers, or decline",
+     "DRAW"
+    ],
+    "say": "Cast Thunderous Wrath, paying R",
+    "of": 2,
+    "then": 100
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Thunderous Wrath",
+     "Choose targets",
+     "DRAW"
+    ],
+    "say": "Sisay, 5 life",
+    "of": 6,
+    "then": -1
+   },
+   {
+    "ask": [
+     "confirm",
+     "Thunderous Wrath",
+     "Cast the card this effect offers, or decline",
+     "DRAW"
+    ],
+    "say": "Cast Thunderous Wrath, paying R",
+    "of": 2,
+    "then": 102
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Thunderous Wrath",
+     "Choose targets",
+     "DRAW"
+    ],
+    "say": "Sisay, 5 life",
+    "of": 6,
+    "then": -1
+   },
+   {
+    "ask": [
+     "confirm",
+     "Thunderous Wrath",
+     "Cast the card this effect offers, or decline",
+     "DRAW"
+    ],
+    "say": "Cast Thunderous Wrath, paying R",
+    "of": 2,
+    "then": 104
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Thunderous Wrath",
+     "Choose targets",
+     "DRAW"
+    ],
+    "say": "Sisay, 5 life",
+    "of": 6,
+    "then": -1
+   },
+   {
+    "ask": [
+     "confirm",
+     "Thunderous Wrath",
+     "Cast the card this effect offers, or decline",
+     "DRAW"
+    ],
+    "say": "Cast Thunderous Wrath, paying R",
+    "of": 2,
+    "then": 106
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Thunderous Wrath",
+     "Choose targets",
+     "DRAW"
+    ],
+    "say": "Sisay, 5 life",
+    "of": 6,
+    "then": -1
+   },
+   {
+    "ask": [
+     "confirm",
+     "Thunderous Wrath",
+     "Cast the card this effect offers, or decline",
+     "DRAW"
+    ],
+    "say": "Cast Thunderous Wrath, paying R",
+    "of": 2,
+    "then": 108
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Thunderous Wrath",
+     "Choose targets",
+     "DRAW"
+    ],
+    "say": "Sisay, 5 life",
+    "of": 6,
+    "then": -1
+   },
+   {
+    "ask": [
+     "confirm",
+     "Thunderous Wrath",
+     "Cast the card this effect offers, or decline",
+     "DRAW"
+    ],
+    "say": "Cast Thunderous Wrath, paying R",
+    "of": 2,
+    "then": 110
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Thunderous Wrath",
+     "Choose targets",
+     "DRAW"
+    ],
+    "say": "Sisay, 5 life",
+    "of": 6,
+    "then": -1
+   },
+   {
+    "ask": [
+     "confirm",
+     "Thunderous Wrath",
+     "Cast the card this effect offers, or decline",
+     "DRAW"
+    ],
+    "say": "Cast Thunderous Wrath, paying R",
+    "of": 2,
+    "then": 112
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Thunderous Wrath",
+     "Choose targets",
+     "DRAW"
+    ],
+    "say": "Sisay, 5 life",
+    "of": 6,
+    "then": -1
+   },
+   {
+    "ask": [
+     "confirm",
+     "Thunderous Wrath",
+     "Cast the card this effect offers, or decline",
+     "DRAW"
+    ],
+    "say": "Cast Thunderous Wrath, paying R",
+    "of": 2,
+    "then": 114
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Thunderous Wrath",
+     "Choose targets",
+     "DRAW"
+    ],
+    "say": "Sisay, 5 life",
+    "of": 6,
+    "then": 115
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "DRAW"
+    ],
+    "if": {
+     "Cast Manamorphose {1}{R/G}": 116,
+     "Pass priority": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_entity",
+     "Manamorphose",
+     "Choose the colors of 2 mana",
+     "DRAW"
+    ],
+    "if": {
+     "white / white": -1,
+     "blue / white": -1,
+     "black / white": -1,
+     "red / white": -1,
+     "green / white": -1,
+     "blue / blue": -1,
+     "black / blue": -1,
+     "blue / red": -1,
+     "blue / green": -1,
+     "black / black": -1,
+     "black / red": -1,
+     "black / green": -1,
+     "red / red": -1,
+     "green / red": -1,
+     "green / green": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Sisay's turn: choose a play or pass",
+     "DRAW"
+    ],
+    "say": "Activate Secluded Steppe: Cycling {W} ({W}, Discard this card: Draw a card.)",
+    "of": 2,
+    "then": 118
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "DRAW"
+    ],
+    "if": {
+     "Cast Manamorphose {1}{R/G}": 119,
+     "Pass priority": 165
+    }
+   },
+   {
+    "ask": [
+     "choose_entity",
+     "Manamorphose",
+     "Choose the colors of 2 mana",
+     "DRAW"
+    ],
+    "if": {
+     "white / white": 120,
+     "blue / white": 123,
+     "black / white": 126,
+     "red / white": 129,
+     "green / white": 132,
+     "blue / blue": 135,
+     "black / blue": 138,
+     "blue / red": 141,
+     "blue / green": 144,
+     "black / black": 147,
+     "black / red": 150,
+     "black / green": 153,
+     "red / red": 156,
+     "green / red": 159,
+     "green / green": 162
+    }
+   },
+   {
+    "ask": [
+     "confirm",
+     "Thunderous Wrath",
+     "Use this optional triggered ability",
+     "DRAW"
+    ],
+    "say": "Yes: put it on the stack",
+    "of": 2,
+    "then": 121
+   },
+   {
+    "ask": [
+     "confirm",
+     "Thunderous Wrath",
+     "Cast the card this effect offers, or decline",
+     "DRAW"
+    ],
+    "say": "Cast Thunderous Wrath, paying R",
+    "of": 2,
+    "then": 122
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Thunderous Wrath",
+     "Choose targets",
+     "DRAW"
+    ],
+    "say": "Sisay, 5 life",
+    "of": 6,
+    "then": -1
+   },
+   {
+    "ask": [
+     "confirm",
+     "Thunderous Wrath",
+     "Use this optional triggered ability",
+     "DRAW"
+    ],
+    "say": "Yes: put it on the stack",
+    "of": 2,
+    "then": 124
+   },
+   {
+    "ask": [
+     "confirm",
+     "Thunderous Wrath",
+     "Cast the card this effect offers, or decline",
+     "DRAW"
+    ],
+    "say": "Cast Thunderous Wrath, paying R",
+    "of": 2,
+    "then": 125
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Thunderous Wrath",
+     "Choose targets",
+     "DRAW"
+    ],
+    "say": "Sisay, 5 life",
+    "of": 6,
+    "then": -1
+   },
+   {
+    "ask": [
+     "confirm",
+     "Thunderous Wrath",
+     "Use this optional triggered ability",
+     "DRAW"
+    ],
+    "say": "Yes: put it on the stack",
+    "of": 2,
+    "then": 127
+   },
+   {
+    "ask": [
+     "confirm",
+     "Thunderous Wrath",
+     "Cast the card this effect offers, or decline",
+     "DRAW"
+    ],
+    "say": "Cast Thunderous Wrath, paying R",
+    "of": 2,
+    "then": 128
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Thunderous Wrath",
+     "Choose targets",
+     "DRAW"
+    ],
+    "say": "Sisay, 5 life",
+    "of": 6,
+    "then": -1
+   },
+   {
+    "ask": [
+     "confirm",
+     "Thunderous Wrath",
+     "Use this optional triggered ability",
+     "DRAW"
+    ],
+    "say": "Yes: put it on the stack",
+    "of": 2,
+    "then": 130
+   },
+   {
+    "ask": [
+     "confirm",
+     "Thunderous Wrath",
+     "Cast the card this effect offers, or decline",
+     "DRAW"
+    ],
+    "say": "Cast Thunderous Wrath, paying R",
+    "of": 2,
+    "then": 131
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Thunderous Wrath",
+     "Choose targets",
+     "DRAW"
+    ],
+    "say": "Sisay, 5 life",
+    "of": 6,
+    "then": -1
+   },
+   {
+    "ask": [
+     "confirm",
+     "Thunderous Wrath",
+     "Use this optional triggered ability",
+     "DRAW"
+    ],
+    "say": "Yes: put it on the stack",
+    "of": 2,
+    "then": 133
+   },
+   {
+    "ask": [
+     "confirm",
+     "Thunderous Wrath",
+     "Cast the card this effect offers, or decline",
+     "DRAW"
+    ],
+    "say": "Cast Thunderous Wrath, paying R",
+    "of": 2,
+    "then": 134
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Thunderous Wrath",
+     "Choose targets",
+     "DRAW"
+    ],
+    "say": "Sisay, 5 life",
+    "of": 6,
+    "then": -1
+   },
+   {
+    "ask": [
+     "confirm",
+     "Thunderous Wrath",
+     "Use this optional triggered ability",
+     "DRAW"
+    ],
+    "say": "Yes: put it on the stack",
+    "of": 2,
+    "then": 136
+   },
+   {
+    "ask": [
+     "confirm",
+     "Thunderous Wrath",
+     "Cast the card this effect offers, or decline",
+     "DRAW"
+    ],
+    "say": "Cast Thunderous Wrath, paying R",
+    "of": 2,
+    "then": 137
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Thunderous Wrath",
+     "Choose targets",
+     "DRAW"
+    ],
+    "say": "Sisay, 5 life",
+    "of": 6,
+    "then": -1
+   },
+   {
+    "ask": [
+     "confirm",
+     "Thunderous Wrath",
+     "Use this optional triggered ability",
+     "DRAW"
+    ],
+    "say": "Yes: put it on the stack",
+    "of": 2,
+    "then": 139
+   },
+   {
+    "ask": [
+     "confirm",
+     "Thunderous Wrath",
+     "Cast the card this effect offers, or decline",
+     "DRAW"
+    ],
+    "say": "Cast Thunderous Wrath, paying R",
+    "of": 2,
+    "then": 140
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Thunderous Wrath",
+     "Choose targets",
+     "DRAW"
+    ],
+    "say": "Sisay, 5 life",
+    "of": 6,
+    "then": -1
+   },
+   {
+    "ask": [
+     "confirm",
+     "Thunderous Wrath",
+     "Use this optional triggered ability",
+     "DRAW"
+    ],
+    "say": "Yes: put it on the stack",
+    "of": 2,
+    "then": 142
+   },
+   {
+    "ask": [
+     "confirm",
+     "Thunderous Wrath",
+     "Cast the card this effect offers, or decline",
+     "DRAW"
+    ],
+    "say": "Cast Thunderous Wrath, paying R",
+    "of": 2,
+    "then": 143
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Thunderous Wrath",
+     "Choose targets",
+     "DRAW"
+    ],
+    "say": "Sisay, 5 life",
+    "of": 6,
+    "then": -1
+   },
+   {
+    "ask": [
+     "confirm",
+     "Thunderous Wrath",
+     "Use this optional triggered ability",
+     "DRAW"
+    ],
+    "say": "Yes: put it on the stack",
+    "of": 2,
+    "then": 145
+   },
+   {
+    "ask": [
+     "confirm",
+     "Thunderous Wrath",
+     "Cast the card this effect offers, or decline",
+     "DRAW"
+    ],
+    "say": "Cast Thunderous Wrath, paying R",
+    "of": 2,
+    "then": 146
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Thunderous Wrath",
+     "Choose targets",
+     "DRAW"
+    ],
+    "say": "Sisay, 5 life",
+    "of": 6,
+    "then": -1
+   },
+   {
+    "ask": [
+     "confirm",
+     "Thunderous Wrath",
+     "Use this optional triggered ability",
+     "DRAW"
+    ],
+    "say": "Yes: put it on the stack",
+    "of": 2,
+    "then": 148
+   },
+   {
+    "ask": [
+     "confirm",
+     "Thunderous Wrath",
+     "Cast the card this effect offers, or decline",
+     "DRAW"
+    ],
+    "say": "Cast Thunderous Wrath, paying R",
+    "of": 2,
+    "then": 149
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Thunderous Wrath",
+     "Choose targets",
+     "DRAW"
+    ],
+    "say": "Sisay, 5 life",
+    "of": 6,
+    "then": -1
+   },
+   {
+    "ask": [
+     "confirm",
+     "Thunderous Wrath",
+     "Use this optional triggered ability",
+     "DRAW"
+    ],
+    "say": "Yes: put it on the stack",
+    "of": 2,
+    "then": 151
+   },
+   {
+    "ask": [
+     "confirm",
+     "Thunderous Wrath",
+     "Cast the card this effect offers, or decline",
+     "DRAW"
+    ],
+    "say": "Cast Thunderous Wrath, paying R",
+    "of": 2,
+    "then": 152
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Thunderous Wrath",
+     "Choose targets",
+     "DRAW"
+    ],
+    "say": "Sisay, 5 life",
+    "of": 6,
+    "then": -1
+   },
+   {
+    "ask": [
+     "confirm",
+     "Thunderous Wrath",
+     "Use this optional triggered ability",
+     "DRAW"
+    ],
+    "say": "Yes: put it on the stack",
+    "of": 2,
+    "then": 154
+   },
+   {
+    "ask": [
+     "confirm",
+     "Thunderous Wrath",
+     "Cast the card this effect offers, or decline",
+     "DRAW"
+    ],
+    "say": "Cast Thunderous Wrath, paying R",
+    "of": 2,
+    "then": 155
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Thunderous Wrath",
+     "Choose targets",
+     "DRAW"
+    ],
+    "say": "Sisay, 5 life",
+    "of": 6,
+    "then": -1
+   },
+   {
+    "ask": [
+     "confirm",
+     "Thunderous Wrath",
+     "Use this optional triggered ability",
+     "DRAW"
+    ],
+    "say": "Yes: put it on the stack",
+    "of": 2,
+    "then": 157
+   },
+   {
+    "ask": [
+     "confirm",
+     "Thunderous Wrath",
+     "Cast the card this effect offers, or decline",
+     "DRAW"
+    ],
+    "say": "Cast Thunderous Wrath, paying R",
+    "of": 2,
+    "then": 158
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Thunderous Wrath",
+     "Choose targets",
+     "DRAW"
+    ],
+    "say": "Sisay, 5 life",
+    "of": 6,
+    "then": -1
+   },
+   {
+    "ask": [
+     "confirm",
+     "Thunderous Wrath",
+     "Use this optional triggered ability",
+     "DRAW"
+    ],
+    "say": "Yes: put it on the stack",
+    "of": 2,
+    "then": 160
+   },
+   {
+    "ask": [
+     "confirm",
+     "Thunderous Wrath",
+     "Cast the card this effect offers, or decline",
+     "DRAW"
+    ],
+    "say": "Cast Thunderous Wrath, paying R",
+    "of": 2,
+    "then": 161
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Thunderous Wrath",
+     "Choose targets",
+     "DRAW"
+    ],
+    "say": "Sisay, 5 life",
+    "of": 6,
+    "then": -1
+   },
+   {
+    "ask": [
+     "confirm",
+     "Thunderous Wrath",
+     "Use this optional triggered ability",
+     "DRAW"
+    ],
+    "say": "Yes: put it on the stack",
+    "of": 2,
+    "then": 163
+   },
+   {
+    "ask": [
+     "confirm",
+     "Thunderous Wrath",
+     "Cast the card this effect offers, or decline",
+     "DRAW"
+    ],
+    "say": "Cast Thunderous Wrath, paying R",
+    "of": 2,
+    "then": 164
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Thunderous Wrath",
+     "Choose targets",
+     "DRAW"
+    ],
+    "say": "Sisay, 5 life",
+    "of": 6,
+    "then": -1
+   },
+   {
+    "ask": [
+     "confirm",
+     "Thunderous Wrath",
+     "Use this optional triggered ability",
+     "DRAW"
+    ],
+    "say": "Yes: put it on the stack",
+    "of": 2,
+    "then": 166
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "DRAW"
+    ],
+    "if": {
+     "Cast Manamorphose {1}{R/G}": 167,
+     "Pass priority": 198
+    }
+   },
+   {
+    "ask": [
+     "choose_entity",
+     "Manamorphose",
+     "Choose the colors of 2 mana",
+     "DRAW"
+    ],
+    "if": {
+     "white / white": 168,
+     "blue / white": 170,
+     "black / white": 172,
+     "red / white": 174,
+     "green / white": 176,
+     "blue / blue": 178,
+     "black / blue": 180,
+     "blue / red": 182,
+     "blue / green": 184,
+     "black / black": 186,
+     "black / red": 188,
+     "black / green": 190,
+     "red / red": 192,
+     "green / red": 194,
+     "green / green": 196
+    }
+   },
+   {
+    "ask": [
+     "confirm",
+     "Thunderous Wrath",
+     "Cast the card this effect offers, or decline",
+     "DRAW"
+    ],
+    "say": "Cast Thunderous Wrath, paying R",
+    "of": 2,
+    "then": 169
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Thunderous Wrath",
+     "Choose targets",
+     "DRAW"
+    ],
+    "say": "Sisay, 5 life",
+    "of": 6,
+    "then": -1
+   },
+   {
+    "ask": [
+     "confirm",
+     "Thunderous Wrath",
+     "Cast the card this effect offers, or decline",
+     "DRAW"
+    ],
+    "say": "Cast Thunderous Wrath, paying R",
+    "of": 2,
+    "then": 171
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Thunderous Wrath",
+     "Choose targets",
+     "DRAW"
+    ],
+    "say": "Sisay, 5 life",
+    "of": 6,
+    "then": -1
+   },
+   {
+    "ask": [
+     "confirm",
+     "Thunderous Wrath",
+     "Cast the card this effect offers, or decline",
+     "DRAW"
+    ],
+    "say": "Cast Thunderous Wrath, paying R",
+    "of": 2,
+    "then": 173
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Thunderous Wrath",
+     "Choose targets",
+     "DRAW"
+    ],
+    "say": "Sisay, 5 life",
+    "of": 6,
+    "then": -1
+   },
+   {
+    "ask": [
+     "confirm",
+     "Thunderous Wrath",
+     "Cast the card this effect offers, or decline",
+     "DRAW"
+    ],
+    "say": "Cast Thunderous Wrath, paying R",
+    "of": 2,
+    "then": 175
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Thunderous Wrath",
+     "Choose targets",
+     "DRAW"
+    ],
+    "say": "Sisay, 5 life",
+    "of": 6,
+    "then": -1
+   },
+   {
+    "ask": [
+     "confirm",
+     "Thunderous Wrath",
+     "Cast the card this effect offers, or decline",
+     "DRAW"
+    ],
+    "say": "Cast Thunderous Wrath, paying R",
+    "of": 2,
+    "then": 177
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Thunderous Wrath",
+     "Choose targets",
+     "DRAW"
+    ],
+    "say": "Sisay, 5 life",
+    "of": 6,
+    "then": -1
+   },
+   {
+    "ask": [
+     "confirm",
+     "Thunderous Wrath",
+     "Cast the card this effect offers, or decline",
+     "DRAW"
+    ],
+    "say": "Cast Thunderous Wrath, paying R",
+    "of": 2,
+    "then": 179
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Thunderous Wrath",
+     "Choose targets",
+     "DRAW"
+    ],
+    "say": "Sisay, 5 life",
+    "of": 6,
+    "then": -1
+   },
+   {
+    "ask": [
+     "confirm",
+     "Thunderous Wrath",
+     "Cast the card this effect offers, or decline",
+     "DRAW"
+    ],
+    "say": "Cast Thunderous Wrath, paying R",
+    "of": 2,
+    "then": 181
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Thunderous Wrath",
+     "Choose targets",
+     "DRAW"
+    ],
+    "say": "Sisay, 5 life",
+    "of": 6,
+    "then": -1
+   },
+   {
+    "ask": [
+     "confirm",
+     "Thunderous Wrath",
+     "Cast the card this effect offers, or decline",
+     "DRAW"
+    ],
+    "say": "Cast Thunderous Wrath, paying R",
+    "of": 2,
+    "then": 183
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Thunderous Wrath",
+     "Choose targets",
+     "DRAW"
+    ],
+    "say": "Sisay, 5 life",
+    "of": 6,
+    "then": -1
+   },
+   {
+    "ask": [
+     "confirm",
+     "Thunderous Wrath",
+     "Cast the card this effect offers, or decline",
+     "DRAW"
+    ],
+    "say": "Cast Thunderous Wrath, paying R",
+    "of": 2,
+    "then": 185
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Thunderous Wrath",
+     "Choose targets",
+     "DRAW"
+    ],
+    "say": "Sisay, 5 life",
+    "of": 6,
+    "then": -1
+   },
+   {
+    "ask": [
+     "confirm",
+     "Thunderous Wrath",
+     "Cast the card this effect offers, or decline",
+     "DRAW"
+    ],
+    "say": "Cast Thunderous Wrath, paying R",
+    "of": 2,
+    "then": 187
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Thunderous Wrath",
+     "Choose targets",
+     "DRAW"
+    ],
+    "say": "Sisay, 5 life",
+    "of": 6,
+    "then": -1
+   },
+   {
+    "ask": [
+     "confirm",
+     "Thunderous Wrath",
+     "Cast the card this effect offers, or decline",
+     "DRAW"
+    ],
+    "say": "Cast Thunderous Wrath, paying R",
+    "of": 2,
+    "then": 189
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Thunderous Wrath",
+     "Choose targets",
+     "DRAW"
+    ],
+    "say": "Sisay, 5 life",
+    "of": 6,
+    "then": -1
+   },
+   {
+    "ask": [
+     "confirm",
+     "Thunderous Wrath",
+     "Cast the card this effect offers, or decline",
+     "DRAW"
+    ],
+    "say": "Cast Thunderous Wrath, paying R",
+    "of": 2,
+    "then": 191
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Thunderous Wrath",
+     "Choose targets",
+     "DRAW"
+    ],
+    "say": "Sisay, 5 life",
+    "of": 6,
+    "then": -1
+   },
+   {
+    "ask": [
+     "confirm",
+     "Thunderous Wrath",
+     "Cast the card this effect offers, or decline",
+     "DRAW"
+    ],
+    "say": "Cast Thunderous Wrath, paying R",
+    "of": 2,
+    "then": 193
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Thunderous Wrath",
+     "Choose targets",
+     "DRAW"
+    ],
+    "say": "Sisay, 5 life",
+    "of": 6,
+    "then": -1
+   },
+   {
+    "ask": [
+     "confirm",
+     "Thunderous Wrath",
+     "Cast the card this effect offers, or decline",
+     "DRAW"
+    ],
+    "say": "Cast Thunderous Wrath, paying R",
+    "of": 2,
+    "then": 195
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Thunderous Wrath",
+     "Choose targets",
+     "DRAW"
+    ],
+    "say": "Sisay, 5 life",
+    "of": 6,
+    "then": -1
+   },
+   {
+    "ask": [
+     "confirm",
+     "Thunderous Wrath",
+     "Cast the card this effect offers, or decline",
+     "DRAW"
+    ],
+    "say": "Cast Thunderous Wrath, paying R",
+    "of": 2,
+    "then": 197
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Thunderous Wrath",
+     "Choose targets",
+     "DRAW"
+    ],
+    "say": "Sisay, 5 life",
+    "of": 6,
+    "then": -1
+   },
+   {
+    "ask": [
+     "confirm",
+     "Thunderous Wrath",
+     "Cast the card this effect offers, or decline",
+     "DRAW"
+    ],
+    "say": "Cast Thunderous Wrath, paying R",
+    "of": 2,
+    "then": 199
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Thunderous Wrath",
+     "Choose targets",
+     "DRAW"
+    ],
+    "say": "Sisay, 5 life",
+    "of": 6,
+    "then": 200
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "DRAW"
+    ],
+    "if": {
+     "Cast Manamorphose {1}{R/G}": 201,
+     "Pass priority": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_entity",
+     "Manamorphose",
+     "Choose the colors of 2 mana",
+     "DRAW"
+    ],
+    "if": {
+     "white / white": -1,
+     "blue / white": -1,
+     "black / white": -1,
+     "red / white": -1,
+     "green / white": -1,
+     "blue / blue": -1,
+     "black / blue": -1,
+     "blue / red": -1,
+     "blue / green": -1,
+     "black / black": -1,
+     "black / red": -1,
+     "black / green": -1,
+     "red / red": -1,
+     "green / red": -1,
+     "green / green": -1
+    }
+   }
+  ],
+  "cards": [
+   "Boros Garrison",
+   "Burning-Tree Emissary",
+   "Forgotten Cave",
+   "Magma Jet",
+   "Manamorphose",
+   "Mountain",
+   "Needle Drop",
+   "Otherworldly Journey",
+   "Secluded Steppe"
+  ],
+  "library": "shown",
+  "runs": 253,
+  "opponents_questions": 14,
+  "whole": true
+ },
+ "source": {
+  "published": "Pauper Puzzles 17: there and back again",
+  "url": "https://pauperpuzzles.wordpress.com/"
+ },
+ "position": {
+  "names": [
+   "Saskia the Unyielding",
+   "Sisay"
+  ],
+  "round": 6,
+  "board": [
+   "activeplayer=p0",
+   "activephase=MAIN1",
+   "p0life=5",
+   "p0battlefield=Secluded Steppe;Forgotten Cave;Boros Garrison;Mountain;Mountain;Mountain;Foundry Street Denizen;Cerodon Yearling|Id:17",
+   "p0hand=Boros Garrison;Burning-Tree Emissary;Needle Drop;Magma Jet;Thunderous Wrath",
+   "p0graveyard=",
+   "p0library=Jund Hackblade;Otherworldly Journey;Kor Skyfisher;Firebolt",
+   "p0exile=",
+   "p1life=10",
+   "p1battlefield=Greel's Caress|AttachedTo:17;Mountain|Tapped;Mountain|Tapped;Swamp|Tapped;Swamp|Tapped;Chittering Rats",
+   "p1hand=Goblin Bushwhacker;Burning-Tree Emissary;Burning-Tree Emissary;Burning-Tree Emissary;Burning-Tree Emissary;Manamorphose",
+   "p1graveyard=",
+   "p1library=Thunderous Wrath;Mountain",
+   "p1exile=",
+   "p0command=Saskia the Unyielding|IsCommander",
+   "p1command=Sisay, Weatherlight Captain|IsCommander"
+  ],
+  "copies": [],
+  "commander_damage": [],
+  "commander_casts": [
+   {
+    "owner": 0,
+    "commander": "Saskia the Unyielding",
+    "n": 4
+   },
+   {
+    "owner": 1,
+    "commander": "Sisay, Weatherlight Captain",
+    "n": 4
+   }
+  ],
+  "tap_by_hand": true,
+  "turns": 2
+ }
+}

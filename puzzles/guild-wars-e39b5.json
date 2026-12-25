@@ -1,0 +1,978 @@
+{
+ "id": "guild-wars-e39b5",
+ "scored": "won if the game is won before an opponent takes a turn, or by its draw from an empty library",
+ "to_move": "Meren of Clan Nel Toth",
+ "commander": [
+  "Meren of Clan Nel Toth"
+ ],
+ "theme": "Guild Wars",
+ "shown": {
+  "hands": true,
+  "library": true
+ },
+ "view": {
+  "turn": 2,
+  "round": 6,
+  "phase": "UPKEEP",
+  "active_player": "Meren of Clan Nel Toth",
+  "priority_player": "Meren of Clan Nel Toth",
+  "viewer": "Meren of Clan Nel Toth",
+  "is_your_turn": true,
+  "players": [
+   {
+    "name": "Meren of Clan Nel Toth",
+    "life": 2,
+    "alive": true,
+    "hand_count": 5,
+    "library_count": 5,
+    "lands_played_this_turn": 0,
+    "max_land_plays": 1,
+    "command_zone": [
+     {
+      "id": 30,
+      "name": "Meren of Clan Nel Toth",
+      "mana_cost": "{2}{B}{G}",
+      "mana_value": 4,
+      "types": "Legendary Creature - Human Shaman",
+      "is_commander": true,
+      "times_cast": 4,
+      "text": "Whenever another creature you control dies, you get an experience counter.\\nAt the beginning of your end step, choose target creature card in your graveyard. If that card's mana value is less than or equal to the number of experience counters you have, return it to the battlefield. Otherwise, put it into your hand."
+     }
+    ],
+    "battlefield": [
+     {
+      "id": 19,
+      "name": "Pendelhaven",
+      "types": "Legendary Land",
+      "text": "{T}: Add {G}.\\n{T}: Target 1/1 creature gets +1/+2 until end of turn."
+     },
+     {
+      "id": 20,
+      "name": "Forest",
+      "types": "Basic Land - Forest",
+      "text": "({T}: Add {G}.)"
+     },
+     {
+      "id": 21,
+      "name": "Forest",
+      "types": "Basic Land - Forest",
+      "text": "({T}: Add {G}.)"
+     },
+     {
+      "id": 22,
+      "name": "Forest",
+      "types": "Basic Land - Forest",
+      "text": "({T}: Add {G}.)"
+     },
+     {
+      "id": 23,
+      "name": "Blood Artist",
+      "types": "Creature - Vampire",
+      "text": "Whenever Blood Artist or another creature dies, target player loses 1 life and you gain 1 life.",
+      "power": 0,
+      "toughness": 1
+     },
+     {
+      "id": 24,
+      "name": "Cadaver Imp",
+      "types": "Creature - Imp",
+      "text": "Flying\\nWhen Cadaver Imp enters, you may return target creature card from your graveyard to your hand.",
+      "power": 1,
+      "toughness": 1,
+      "keywords": [
+       "Flying"
+      ]
+     },
+     {
+      "id": 25,
+      "name": "Creakwood Ghoul",
+      "types": "Creature - Plant Zombie",
+      "text": "{B/G}{B/G}: Exile target card from a graveyard. You gain 1 life.",
+      "power": 3,
+      "toughness": 3
+     },
+     {
+      "id": 26,
+      "name": "Greater Mossdog",
+      "types": "Creature - Plant Dog",
+      "text": "Dredge 3 (If you would draw a card, you may mill three cards instead. If you do, return this card from your graveyard to your hand.)",
+      "power": 3,
+      "toughness": 3,
+      "keywords": [
+       "Dredge:3"
+      ]
+     },
+     {
+      "id": 27,
+      "name": "Hungry Spriggan",
+      "types": "Creature - Goblin Warrior",
+      "text": "Trample\\nWhenever Hungry Spriggan attacks, it gets +3/+3 until end of turn.",
+      "power": 1,
+      "toughness": 1,
+      "keywords": [
+       "Trample"
+      ]
+     },
+     {
+      "id": 28,
+      "name": "Liege of the Pit",
+      "types": "Creature - Demon",
+      "text": "Flying, trample\\nAt the beginning of your upkeep, sacrifice a creature other than Liege of the Pit. If you can't, Liege of the Pit deals 7 damage to you.\\nMorph {B}{B}{B}{B} (You may cast this card face down as a 2/2 creature for {3}. Turn it face up any time for its morph cost.)",
+      "power": 7,
+      "toughness": 7,
+      "keywords": [
+       "Flying",
+       "Trample",
+       "Morph:B B B B"
+      ]
+     },
+     {
+      "id": 29,
+      "name": "Yavimaya Elder",
+      "types": "Creature - Human Druid",
+      "text": "When Yavimaya Elder dies, you may search your library for up to two basic land cards, reveal them, put them into your hand, then shuffle.\\n{2}, Sacrifice Yavimaya Elder: Draw a card.",
+      "power": 2,
+      "toughness": 1
+     }
+    ],
+    "lands_total": 4,
+    "lands_untapped": 4,
+    "mana_available": 4,
+    "mana_sources": [
+     "Pendelhaven: {T}: Add {G}.",
+     "Forest: {T}: Add {G}.",
+     "Forest: {T}: Add {G}.",
+     "Forest: {T}: Add {G}."
+    ],
+    "graveyard": [
+     "Blood Pet",
+     "Dark Ritual",
+     "Dismember",
+     "Golgari Rot Farm",
+     "Nantuko Calmer",
+     "Overgrown Tomb",
+     "Reverent Silence",
+     "Yeva's Forcemage"
+    ],
+    "graveyard_details": [
+     {
+      "name": "Blood Pet",
+      "types": "Creature - Thrull",
+      "mana_value": 1
+     },
+     {
+      "name": "Dark Ritual",
+      "types": "Instant",
+      "mana_value": 1
+     },
+     {
+      "name": "Dismember",
+      "types": "Instant",
+      "mana_value": 3
+     },
+     {
+      "name": "Golgari Rot Farm",
+      "types": "Land",
+      "mana_value": 0
+     },
+     {
+      "name": "Nantuko Calmer",
+      "types": "Creature - Insect Druid",
+      "mana_value": 4
+     },
+     {
+      "name": "Overgrown Tomb",
+      "types": "Land - Swamp Forest",
+      "mana_value": 0
+     },
+     {
+      "name": "Reverent Silence",
+      "types": "Sorcery",
+      "mana_value": 4
+     },
+     {
+      "name": "Yeva's Forcemage",
+      "types": "Creature - Elf Shaman",
+      "mana_value": 3
+     }
+    ],
+    "graveyard_count": 8,
+    "known_library": [
+     {
+      "name": "Bone Splinters",
+      "from_top": 1
+     },
+     {
+      "name": "Swamp",
+      "from_bottom": 1
+     },
+     {
+      "name": "Forest",
+      "from_top": 2
+     },
+     {
+      "name": "Swamp",
+      "from_bottom": 2
+     },
+     {
+      "name": "Forest",
+      "from_top": 3
+     }
+    ]
+   },
+   {
+    "name": "Azusa",
+    "life": 13,
+    "alive": true,
+    "hand_count": 7,
+    "library_count": 1,
+    "lands_played_this_turn": 0,
+    "max_land_plays": 1,
+    "command_zone": [
+     {
+      "id": 60,
+      "name": "Azusa, Lost but Seeking",
+      "mana_cost": "{2}{G}",
+      "mana_value": 3,
+      "types": "Legendary Creature - Human Monk",
+      "is_commander": true,
+      "times_cast": 4,
+      "text": "You may play two additional lands on each of your turns."
+     }
+    ],
+    "battlefield": [
+     {
+      "id": 47,
+      "name": "Island",
+      "types": "Basic Land - Island",
+      "text": "({T}: Add {U}.)",
+      "tapped": true
+     },
+     {
+      "id": 48,
+      "name": "Island",
+      "types": "Basic Land - Island",
+      "text": "({T}: Add {U}.)",
+      "tapped": true
+     },
+     {
+      "id": 49,
+      "name": "Island",
+      "types": "Basic Land - Island",
+      "text": "({T}: Add {U}.)",
+      "tapped": true
+     },
+     {
+      "id": 50,
+      "name": "Mountain",
+      "types": "Basic Land - Mountain",
+      "text": "({T}: Add {R}.)",
+      "tapped": true
+     },
+     {
+      "id": 51,
+      "name": "Mountain",
+      "types": "Basic Land - Mountain",
+      "text": "({T}: Add {R}.)",
+      "tapped": true
+     },
+     {
+      "id": 52,
+      "name": "Mountain",
+      "types": "Basic Land - Mountain",
+      "text": "({T}: Add {R}.)",
+      "tapped": true
+     },
+     {
+      "id": 53,
+      "name": "Field of Dreams",
+      "types": "World Enchantment",
+      "text": "Players play with the top card of their libraries revealed."
+     },
+     {
+      "id": 54,
+      "name": "Propaganda",
+      "types": "Enchantment",
+      "text": "Creatures can't attack you unless their controller pays {2} for each creature they control that's attacking you."
+     },
+     {
+      "id": 55,
+      "name": "Mnemonic Wall",
+      "types": "Creature - Wall",
+      "text": "Defender\\nWhen Mnemonic Wall enters, you may return target instant or sorcery card from your graveyard to your hand.",
+      "power": 0,
+      "toughness": 4,
+      "keywords": [
+       "Defender"
+      ]
+     },
+     {
+      "id": 56,
+      "name": "Sturmgeist",
+      "types": "Creature - Spirit",
+      "text": "Flying\\nSturmgeist's power and toughness are each equal to the number of cards in your hand.\\nWhenever Sturmgeist deals combat damage to a player, draw a card.",
+      "power": 7,
+      "toughness": 7,
+      "keywords": [
+       "Flying"
+      ]
+     },
+     {
+      "id": 57,
+      "name": "Niv-Mizzet, the Firemind",
+      "types": "Legendary Creature - Dragon Wizard",
+      "text": "Flying\\nWhenever you draw a card, Niv-Mizzet, the Firemind deals 1 damage to any target.\\n{T}: Draw a card.",
+      "tapped": true,
+      "power": 4,
+      "toughness": 4,
+      "keywords": [
+       "Flying"
+      ]
+     },
+     {
+      "id": 58,
+      "name": "Pemmin's Aura",
+      "types": "Enchantment - Aura",
+      "text": "Enchant creature\\n{U}: Untap enchanted creature.\\n{U}: Enchanted creature gains flying until end of turn.\\n{U}: Enchanted creature gains shroud until end of turn. (It can't be the target of spells or abilities.)\\n{1}: Enchanted creature gets +1/-1 or -1/+1 until end of turn.",
+      "attached_to": "Niv-Mizzet, the Firemind",
+      "attached_to_id": 57,
+      "keywords": [
+       "Enchant:Creature"
+      ]
+     },
+     {
+      "id": 59,
+      "name": "Curiosity",
+      "types": "Enchantment - Aura",
+      "text": "Enchant creature\\nWhenever enchanted creature deals damage to an opponent, you may draw a card.",
+      "attached_to": "Niv-Mizzet, the Firemind",
+      "attached_to_id": 57,
+      "keywords": [
+       "Enchant:Creature"
+      ]
+     }
+    ],
+    "lands_total": 6,
+    "lands_untapped": 0,
+    "mana_available": 0,
+    "graveyard": [
+     "Island",
+     "Island",
+     "Island",
+     "Island",
+     "Island",
+     "Island"
+    ],
+    "graveyard_details": [
+     {
+      "name": "Island",
+      "types": "Basic Land - Island",
+      "mana_value": 0
+     },
+     {
+      "name": "Island",
+      "types": "Basic Land - Island",
+      "mana_value": 0
+     },
+     {
+      "name": "Island",
+      "types": "Basic Land - Island",
+      "mana_value": 0
+     },
+     {
+      "name": "Island",
+      "types": "Basic Land - Island",
+      "mana_value": 0
+     },
+     {
+      "name": "Island",
+      "types": "Basic Land - Island",
+      "mana_value": 0
+     },
+     {
+      "name": "Island",
+      "types": "Basic Land - Island",
+      "mana_value": 0
+     }
+    ],
+    "graveyard_count": 6,
+    "known_hand": [
+     "Island",
+     "Island",
+     "Island",
+     "Island",
+     "Island",
+     "Island",
+     "Island"
+    ]
+   }
+  ],
+  "hand": [
+   {
+    "id": 1,
+    "name": "Recollect",
+    "mana_cost": "{2}{G}",
+    "mana_value": 3,
+    "types": "Sorcery",
+    "oracle_text": "Return target card from your graveyard to your hand."
+   },
+   {
+    "id": 2,
+    "name": "Flesh Allergy",
+    "mana_cost": "{2}{B}{B}",
+    "mana_value": 4,
+    "types": "Sorcery",
+    "oracle_text": "As an additional cost to cast this spell, sacrifice a creature.\\nDestroy target creature. Its controller loses life equal to the number of creatures that died this turn."
+   },
+   {
+    "id": 3,
+    "name": "Overrun",
+    "mana_cost": "{2}{G}{G}{G}",
+    "mana_value": 5,
+    "types": "Sorcery",
+    "oracle_text": "Creatures you control get +3/+3 and gain trample until end of turn."
+   },
+   {
+    "id": 4,
+    "name": "Postmortem Lunge",
+    "mana_cost": "{X}{B/P}",
+    "mana_value": 1,
+    "types": "Sorcery",
+    "oracle_text": "({B/P} can be paid with either {B} or 2 life.)\\nReturn target creature card with mana value X from your graveyard to the battlefield. It gains haste. Exile it at the beginning of the next end step."
+   },
+   {
+    "id": 5,
+    "name": "Tainted Strike",
+    "mana_cost": "{B}",
+    "mana_value": 1,
+    "types": "Instant",
+    "oracle_text": "Target creature gets +1/+0 and gains infect until end of turn. (It deals damage to creatures in the form of -1/-1 counters and to players in the form of poison counters.)"
+   }
+  ],
+  "stack": [
+   {
+    "id": 594086,
+    "source": "Liege of the Pit",
+    "controller": "Meren of Clan Nel Toth",
+    "is_spell": false,
+    "is_trigger": true,
+    "description": "At the beginning of your upkeep, sacrifice a creature other than Liege of the Pit. If you can't, Liege of the Pit deals 7 damage to you. [Phase: Meren of Clan Nel Toth]"
+   }
+  ],
+  "recent_log": [],
+  "log_size": 5,
+  "known_texts": {
+   "Bone Splinters": "{B} [Sorcery] As an additional cost to cast this spell, sacrifice a creature.\\nDestroy target creature.",
+   "Blood Pet": "{B} [Creature - Thrull 1/1] Sacrifice Blood Pet: Add {B}.",
+   "Dark Ritual": "{B} [Instant] Add {B}{B}{B}.",
+   "Dismember": "{1}{B/P}{B/P} [Instant] ({B/P} can be paid with either {B} or 2 life.)\\nTarget creature gets -5/-5 until end of turn.",
+   "Golgari Rot Farm": "[Land] Golgari Rot Farm enters tapped.\\nWhen Golgari Rot Farm enters, return a land you control to its owner's hand.\\n{T}: Add {B}{G}.",
+   "Nantuko Calmer": "{2}{G}{G} [Creature - Insect Druid 2/3] {G}, {T}, Sacrifice Nantuko Calmer: Destroy target enchantment.\\nThreshold — Nantuko Calmer gets +1/+1 as long as there are seven or more cards in your graveyard.",
+   "Overgrown Tomb": "[Land - Swamp Forest] ({T}: Add {B} or {G}.)\\nAs Overgrown Tomb enters, you may pay 2 life. If you don't, it enters tapped.",
+   "Reverent Silence": "{3}{G} [Sorcery] If you control a Forest, rather than pay this spell's mana cost, you may have each other player gain 6 life.\\nDestroy all enchantments.",
+   "Yeva's Forcemage": "{2}{G} [Creature - Elf Shaman 2/2] When Yeva's Forcemage enters, target creature gets +2/+2 until end of turn."
+  }
+ },
+ "kind": {
+  "opponents": 1,
+  "their_life": {
+   "Azusa": 13
+  },
+  "won_by": [
+   "combat damage"
+  ],
+  "plays": 11,
+  "questions": 22,
+  "extra_turns": 0,
+  "shuffles": 1,
+  "attack_wins": "no",
+  "forge_ai_wins_unopposed": false,
+  "random_wins_unopposed": "0/20"
+ },
+ "measure": {},
+ "proof": {
+  "book": [
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "UPKEEP"
+    ],
+    "say": "Pass priority",
+    "of": 6,
+    "then": 1
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "Liege of the Pit",
+     "Sacrifice 1 other creature",
+     "UPKEEP"
+    ],
+    "say": "Cadaver Imp {1}{B}{B} — Creature - Imp",
+    "of": 6,
+    "then": 2
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Blood Artist",
+     "Choose targets",
+     "UPKEEP"
+    ],
+    "say": "Azusa, 13 life",
+    "of": 2,
+    "then": 3
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "UPKEEP"
+    ],
+    "say": "Pass priority",
+    "of": 6,
+    "then": 4
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "UPKEEP"
+    ],
+    "say": "Pass priority",
+    "of": 6,
+    "then": 5
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Postmortem Lunge {X}{B/P}",
+    "of": 8,
+    "then": 6
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Postmortem Lunge",
+     "Choose X",
+     "MAIN1"
+    ],
+    "say": "1",
+    "of": 4,
+    "then": 7
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 6,
+    "then": 8
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Activate Blood Pet: Sacrifice CARDNAME: Add {B}.",
+    "of": 10,
+    "then": 9
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Blood Artist",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Azusa, 12 life",
+    "of": 2,
+    "then": 10
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 7,
+    "then": 11
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Bone Splinters {B}, Sacrifice a creature",
+    "of": 9,
+    "then": 12
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Bone Splinters",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Sturmgeist 7/7 (Azusa's, Battlefield)",
+    "of": 9,
+    "then": 13
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "Bone Splinters",
+     "Sacrifice 1 to pay: Sacrifice a creature",
+     "MAIN1"
+    ],
+    "say": "Yavimaya Elder {1}{G}{G} — Creature - Human Druid",
+    "of": 6,
+    "then": 14
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "",
+     "Order your simultaneous triggers: list all of them, the first to resolve first",
+     "MAIN1"
+    ],
+    "say": "Blood Artist (trigger) / Yavimaya Elder (trigger)",
+    "of": 1,
+    "then": 15
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Blood Artist",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Azusa, 11 life",
+    "of": 2,
+    "then": 16
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 5,
+    "then": 17
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 5,
+    "then": 18
+   },
+   {
+    "ask": [
+     "confirm",
+     "Yavimaya Elder",
+     "Use this optional triggered ability",
+     "MAIN1"
+    ],
+    "say": "Yes: put it on the stack",
+    "of": 2,
+    "then": 19
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "Yavimaya Elder",
+     "Select a card from your library (1 / 2)",
+     "MAIN1"
+    ],
+    "say": "Forest — Basic Land - Forest (2 copies)",
+    "of": 3,
+    "then": 20
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "Yavimaya Elder",
+     "Select a card from your library (2 / 2)",
+     "MAIN1"
+    ],
+    "say": "Forest — Basic Land - Forest",
+    "of": 3,
+    "then": 21
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 5,
+    "then": 22
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Blood Artist",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Azusa, 10 life",
+    "of": 2,
+    "then": 23
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 5,
+    "then": 24
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Play Forest",
+    "of": 8,
+    "then": 25
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Activate Forest: {T}: Add {G}.",
+    "of": 6,
+    "then": 26
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Activate Forest: {T}: Add {G}.",
+    "of": 6,
+    "then": 27
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Activate Forest: {T}: Add {G}.",
+    "of": 6,
+    "then": 28
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Recollect {2}{G}",
+    "of": 5,
+    "then": 29
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Recollect",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Reverent Silence (yours, Graveyard)",
+    "of": 12,
+    "then": 30
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 31
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Reverent Silence with AltCost {0}, Have an opponent gain 6 life",
+    "of": 4,
+    "then": 32
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 33
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Activate Pendelhaven: {T}: Target 1/1 creature gets +1/+2 until end of turn.",
+    "of": 3,
+    "then": 34
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Blood Artist 0/1: Attack Azusa, 15 life, 1 untapped creature(s) / Creakwood Ghoul 3/3: Attack Azusa, 15 life, 1 untapped creature(s) / Greater Mossdog 3/3 [Dredge:3]: Attack Azusa, 15 life, 1 untapped creature(s) / Hungry Spriggan 2/3 [Trample]: Attack Azusa, 15 life, 1 untapped creature(s) / Liege of the Pit 7/7 [Flying, Morph:B B B B, Trample]: Attack Azusa, 15 life, 1 untapped creature(s)",
+    "of": 32,
+    "then": 35
+   },
+   {
+    "ask": [
+     "declare_blockers",
+     "",
+     "Declare blockers: one choice for each creature that can block",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Mnemonic Wall 0/4 [Defender]: Block Meren of Clan Nel Toth's Blood Artist 0/1 (attacking you)": -1,
+     "Mnemonic Wall 0/4 [Defender]: Block Meren of Clan Nel Toth's Creakwood Ghoul 3/3 (attacking you)": -1,
+     "Mnemonic Wall 0/4 [Defender]: Block Meren of Clan Nel Toth's Greater Mossdog 3/3 [Dredge:3] (attacking you)": -1,
+     "Mnemonic Wall 0/4 [Defender]: Block Meren of Clan Nel Toth's Hungry Spriggan 5/6 [Trample] (attacking you)": 36,
+     "Mnemonic Wall 0/4 [Defender]: Don't block": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Hungry Spriggan",
+     "Combat damage: 5 to divide. How much tramples over to Azusa, 15 life?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "1",
+    "of": 2,
+    "then": 37
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Blood Artist",
+     "Choose targets",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "Azusa, 1 life",
+    "of": 2,
+    "then": -1
+   }
+  ],
+  "cards": [
+   "Blood Pet",
+   "Bone Splinters",
+   "Forest",
+   "Pendelhaven",
+   "Postmortem Lunge",
+   "Recollect",
+   "Reverent Silence"
+  ],
+  "library": "shown",
+  "runs": 15,
+  "opponents_questions": 1,
+  "whole": true
+ },
+ "source": {
+  "published": "Star City Games 49: Guild Wars",
+  "url": "https://articles.starcitygames.com/articles/mind-twists-8/"
+ },
+ "position": {
+  "names": [
+   "Meren of Clan Nel Toth",
+   "Azusa"
+  ],
+  "round": 6,
+  "board": [
+   "activeplayer=p0",
+   "turn=2",
+   "activephase=UNTAP",
+   "activephaseadvance=UPKEEP",
+   "p0life=2",
+   "p0battlefield=Pendelhaven;Forest;Forest;Forest;Blood Artist;Cadaver Imp;Creakwood Ghoul;Greater Mossdog;Hungry Spriggan;Liege of the Pit;Yavimaya Elder",
+   "p0hand=Recollect;Flesh Allergy;Overrun;Postmortem Lunge;Tainted Strike",
+   "p0graveyard=Blood Pet;Dark Ritual;Dismember;Golgari Rot Farm;Nantuko Calmer;Overgrown Tomb;Reverent Silence;Yeva's Forcemage",
+   "p0library=Bone Splinters;Forest;Forest;Swamp;Swamp",
+   "p0exile=",
+   "p1life=13",
+   "p1battlefield=Island|Tapped;Island|Tapped;Island|Tapped;Mountain|Tapped;Mountain|Tapped;Mountain|Tapped;Field of Dreams;Propaganda;Mnemonic Wall;Sturmgeist;Niv-Mizzet, the Firemind|Tapped|Id:1;Pemmin's Aura|AttachedTo:1;Curiosity|AttachedTo:1",
+   "p1hand=Island;Island;Island;Island;Island;Island;Island",
+   "p1graveyard=Island;Island;Island;Island;Island;Island",
+   "p1library=Invoke the Firemind",
+   "p1exile=",
+   "p0command=Meren of Clan Nel Toth|IsCommander",
+   "p1command=Azusa, Lost but Seeking|IsCommander"
+  ],
+  "copies": [],
+  "commander_damage": [],
+  "commander_casts": [
+   {
+    "owner": 0,
+    "commander": "Meren of Clan Nel Toth",
+    "n": 4
+   },
+   {
+    "owner": 1,
+    "commander": "Azusa, Lost but Seeking",
+    "n": 4
+   }
+  ],
+  "tap_by_hand": true
+ }
+}

@@ -1,0 +1,808 @@
+{
+ "id": "a-bird-in-the-hand-7cbc2",
+ "scored": "won if the game is won before an opponent takes a turn, or by its draw from an empty library",
+ "to_move": "Kenrith",
+ "commander": [
+  "Kenrith, the Returned King"
+ ],
+ "theme": "a bird in the hand",
+ "shown": {
+  "hands": true,
+  "library": true
+ },
+ "view": {
+  "turn": 1,
+  "round": 6,
+  "phase": "COMBAT_DECLARE_ATTACKERS",
+  "active_player": "Chulane",
+  "priority_player": "Chulane",
+  "viewer": "Kenrith",
+  "is_your_turn": false,
+  "players": [
+   {
+    "name": "Kenrith",
+    "life": 1,
+    "alive": true,
+    "hand_count": 3,
+    "library_count": 4,
+    "lands_played_this_turn": 0,
+    "max_land_plays": 1,
+    "command_zone": [
+     {
+      "id": 19,
+      "name": "Kenrith, the Returned King",
+      "mana_cost": "{4}{W}",
+      "mana_value": 5,
+      "types": "Legendary Creature - Human Noble",
+      "is_commander": true,
+      "times_cast": 4,
+      "text": "{R}: All creatures gain trample and haste until end of turn.\\n{1}{G}: Put a +1/+1 counter on target creature.\\n{2}{W}: Target player gains 5 life.\\n{3}{U}: Target player draws a card.\\n{4}{B}: Put target creature card from a graveyard onto the battlefield under its owner's control."
+     }
+    ],
+    "battlefield": [
+     {
+      "id": 8,
+      "name": "Forest",
+      "types": "Basic Land - Forest",
+      "text": "({T}: Add {G}.)",
+      "tapped": true
+     },
+     {
+      "id": 9,
+      "name": "Plains",
+      "types": "Basic Land - Plains",
+      "text": "({T}: Add {W}.)",
+      "tapped": true
+     },
+     {
+      "id": 10,
+      "name": "Mountain",
+      "types": "Basic Land - Mountain",
+      "text": "({T}: Add {R}.)"
+     },
+     {
+      "id": 11,
+      "name": "Mountain",
+      "types": "Basic Land - Mountain",
+      "text": "({T}: Add {R}.)"
+     },
+     {
+      "id": 12,
+      "name": "Mountain",
+      "types": "Basic Land - Mountain",
+      "text": "({T}: Add {R}.)"
+     },
+     {
+      "id": 13,
+      "name": "Unbridled Growth",
+      "types": "Enchantment - Aura",
+      "text": "Enchant land\\nEnchanted land has \"{T}: Add one mana of any color.\"\\nSacrifice Unbridled Growth: Draw a card.",
+      "attached_to": "Mountain",
+      "attached_to_id": 12,
+      "keywords": [
+       "Enchant:Land"
+      ]
+     },
+     {
+      "id": 14,
+      "name": "Auramancer",
+      "types": "Creature - Human Wizard",
+      "text": "When Auramancer enters, you may return target enchantment card from your graveyard to your hand.",
+      "power": 2,
+      "toughness": 2
+     },
+     {
+      "id": 15,
+      "name": "Shambling Shell",
+      "types": "Creature - Plant Zombie",
+      "text": "Sacrifice Shambling Shell: Put a +1/+1 counter on target creature.\\nDredge 3 (If you would draw a card, you may mill three cards instead. If you do, return this card from your graveyard to your hand.)",
+      "power": 3,
+      "toughness": 1,
+      "keywords": [
+       "Dredge:3"
+      ]
+     },
+     {
+      "id": 16,
+      "name": "Aerie Ouphes",
+      "types": "Creature - Ouphe",
+      "text": "Sacrifice Aerie Ouphes: It deals damage equal to its power to target creature with flying.\\nPersist (When this creature dies, if it had no -1/-1 counters on it, return it to the battlefield under its owner's control with a -1/-1 counter on it.)",
+      "power": 3,
+      "toughness": 3,
+      "keywords": [
+       "Persist"
+      ]
+     },
+     {
+      "id": 17,
+      "name": "Stupefying Touch",
+      "types": "Enchantment - Aura",
+      "text": "Enchant creature\\nWhen Stupefying Touch enters, draw a card.\\nEnchanted creature's activated abilities can't be activated.",
+      "attached_to": "Aerie Ouphes",
+      "attached_to_id": 16,
+      "keywords": [
+       "Enchant:Creature"
+      ]
+     },
+     {
+      "id": 18,
+      "name": "Angelic Renewal",
+      "types": "Enchantment",
+      "text": "Whenever a creature is put into your graveyard from the battlefield, you may sacrifice Angelic Renewal. If you do, return that card to the battlefield."
+     }
+    ],
+    "lands_total": 5,
+    "lands_untapped": 3,
+    "mana_available": 3,
+    "mana_sources": [
+     "Mountain: {T}: Add {R}.",
+     "Mountain: {T}: Add {R}.",
+     "Mountain: {T}: Add {R}. / {T}: Add one mana of any color."
+    ],
+    "graveyard": [],
+    "graveyard_count": 0,
+    "known_library": [
+     {
+      "name": "Aerial Volley",
+      "from_top": 1
+     },
+     {
+      "name": "Vithian Stinger",
+      "from_bottom": 1
+     },
+     {
+      "name": "Death Spark",
+      "from_top": 2
+     },
+     {
+      "name": "Lightning Bolt",
+      "from_bottom": 2
+     }
+    ]
+   },
+   {
+    "name": "Chulane",
+    "life": 8,
+    "alive": true,
+    "hand_count": 0,
+    "library_count": 10,
+    "lands_played_this_turn": 0,
+    "max_land_plays": 1,
+    "command_zone": [
+     {
+      "id": 41,
+      "name": "Chulane, Teller of Tales",
+      "mana_cost": "{2}{G}{W}{U}",
+      "mana_value": 5,
+      "types": "Legendary Creature - Human Druid",
+      "is_commander": true,
+      "times_cast": 4,
+      "text": "Vigilance\\nWhenever you cast a creature spell, draw a card, then you may put a land card from your hand onto the battlefield.\\n{3}, {T}: Return target creature you control to its owner's hand."
+     }
+    ],
+    "battlefield": [
+     {
+      "id": 34,
+      "name": "Dawnfeather Eagle",
+      "types": "Creature - Bird",
+      "text": "Flying\\nWhen Dawnfeather Eagle enters, creatures you control get +1/+1 and gain vigilance until end of turn.",
+      "tapped": true,
+      "power": 3,
+      "toughness": 3,
+      "keywords": [
+       "Flying"
+      ]
+     },
+     {
+      "id": 35,
+      "name": "War Falcon",
+      "types": "Creature - Bird",
+      "text": "Flying\\nWar Falcon can't attack unless you control a Knight or a Soldier.",
+      "tapped": true,
+      "power": 2,
+      "toughness": 1,
+      "keywords": [
+       "Flying"
+      ]
+     },
+     {
+      "id": 36,
+      "name": "War Falcon",
+      "types": "Creature - Bird",
+      "text": "Flying\\nWar Falcon can't attack unless you control a Knight or a Soldier.",
+      "tapped": true,
+      "power": 2,
+      "toughness": 1,
+      "keywords": [
+       "Flying"
+      ]
+     },
+     {
+      "id": 37,
+      "name": "Daru Cavalier",
+      "types": "Creature - Human Soldier",
+      "text": "First strike\\nWhen Daru Cavalier enters, you may search your library for a card named Daru Cavalier, reveal it, put it into your hand, then shuffle.",
+      "tapped": true,
+      "power": 2,
+      "toughness": 2,
+      "keywords": [
+       "First Strike"
+      ]
+     },
+     {
+      "id": 38,
+      "name": "Veteran Cathar",
+      "types": "Creature - Human Soldier",
+      "text": "{3}{W}: Target Human gains double strike until end of turn.",
+      "power": 4,
+      "toughness": 2,
+      "equipped_by": [
+       "Bonesplitter"
+      ],
+      "keywords": [
+       "Lifelink"
+      ]
+     },
+     {
+      "id": 39,
+      "name": "Bonesplitter",
+      "types": "Artifact - Equipment",
+      "text": "Equipped creature gets +2/+0.\\nEquip {1}",
+      "attached_to": "Veteran Cathar",
+      "attached_to_id": 38,
+      "keywords": [
+       "Equip:1"
+      ]
+     },
+     {
+      "id": 40,
+      "name": "Lifelink",
+      "types": "Enchantment - Aura",
+      "text": "Enchant creature\\nEnchanted creature has lifelink. (Damage dealt by the creature also causes its controller to gain that much life.)",
+      "attached_to": "Veteran Cathar",
+      "attached_to_id": 38,
+      "keywords": [
+       "Enchant:Creature"
+      ]
+     }
+    ],
+    "lands_total": 0,
+    "lands_untapped": 0,
+    "mana_available": 0,
+    "graveyard": [],
+    "graveyard_count": 0
+   }
+  ],
+  "hand": [
+   {
+    "id": 1,
+    "name": "Rites of Initiation",
+    "mana_cost": "{R}",
+    "mana_value": 1,
+    "types": "Instant",
+    "oracle_text": "Discard any number of cards at random. Creatures you control get +1/+0 until end of turn for each card discarded this way."
+   },
+   {
+    "id": 2,
+    "name": "Smash to Smithereens",
+    "mana_cost": "{1}{R}",
+    "mana_value": 2,
+    "types": "Instant",
+    "oracle_text": "Destroy target artifact. Smash to Smithereens deals 3 damage to that artifact's controller."
+   },
+   {
+    "id": 3,
+    "name": "Pulse of Murasa",
+    "mana_cost": "{2}{G}",
+    "mana_value": 3,
+    "types": "Instant",
+    "oracle_text": "Return target creature or land card from a graveyard to its owner's hand. You gain 6 life."
+   }
+  ],
+  "stack": [],
+  "combat": [
+   {
+    "attacker_id": 34,
+    "attacker": "Dawnfeather Eagle",
+    "controller": "Chulane",
+    "power": 3,
+    "toughness": 3,
+    "defender": "Kenrith",
+    "blockers": [],
+    "blocked": false
+   },
+   {
+    "attacker_id": 35,
+    "attacker": "War Falcon",
+    "controller": "Chulane",
+    "power": 2,
+    "toughness": 1,
+    "defender": "Kenrith",
+    "blockers": [],
+    "blocked": false
+   },
+   {
+    "attacker_id": 36,
+    "attacker": "War Falcon",
+    "controller": "Chulane",
+    "power": 2,
+    "toughness": 1,
+    "defender": "Kenrith",
+    "blockers": [],
+    "blocked": false
+   },
+   {
+    "attacker_id": 37,
+    "attacker": "Daru Cavalier",
+    "controller": "Chulane",
+    "power": 2,
+    "toughness": 2,
+    "defender": "Kenrith",
+    "blockers": [],
+    "blocked": false
+   },
+   {
+    "attacker_id": 38,
+    "attacker": "Veteran Cathar",
+    "controller": "Chulane",
+    "power": 4,
+    "toughness": 2,
+    "defender": "Kenrith",
+    "blockers": [],
+    "blocked": false
+   }
+  ],
+  "recent_log": [],
+  "log_size": 5,
+  "known_texts": {
+   "Aerial Volley": "{G} [Instant] Aerial Volley deals 3 damage divided as you choose among one, two, or three target creatures with flying.",
+   "Death Spark": "{R} [Instant] Death Spark deals 1 damage to any target.\\nAt the beginning of your upkeep, if Death Spark is in your graveyard with a creature card directly above it, you may pay {1}. If you do, return Death Spark to your hand.",
+   "Lightning Bolt": "{R} [Instant] Lightning Bolt deals 3 damage to any target.",
+   "Vithian Stinger": "{2}{R} [Creature - Human Shaman 0/1] {T}: Vithian Stinger deals 1 damage to any target.\\nUnearth {1}{R} ({1}{R}: Return this card from your graveyard to the battlefield. It gains haste. Exile it at the beginning of the next end step or if it would leave the battlefield. Unearth only as a sorcery.)"
+  }
+ },
+ "kind": {
+  "opponents": 1,
+  "their_life": {
+   "Chulane": 8
+  },
+  "won_by": [
+   "combat damage"
+  ],
+  "plays": 14,
+  "questions": 23,
+  "extra_turns": 0,
+  "shuffles": 0,
+  "attack_wins": "no",
+  "forge_ai_wins_unopposed": false,
+  "random_wins_unopposed": "0/20"
+ },
+ "measure": {},
+ "proof": {
+  "book": [
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Chulane's turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Activate Unbridled Growth (Mountain): {T}: Add one mana of any color.",
+    "of": 8,
+    "then": 1
+   },
+   {
+    "ask": [
+     "choose_entity",
+     "Mountain",
+     "Select Mana to Produce",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "green",
+    "of": 5,
+    "then": 2
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Chulane's turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Activate Unbridled Growth: Sacrifice CARDNAME: Draw a card.",
+    "of": 6,
+    "then": 3
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Chulane's turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Pass priority",
+    "of": 5,
+    "then": 4
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Chulane's turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Cast Aerial Volley {G}",
+    "of": 6,
+    "then": 5
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Aerial Volley",
+     "Choose targets",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Dawnfeather Eagle 3/3 (Chulane's, Battlefield) / War Falcon 2/1 (Chulane's, Battlefield) (2 copies) / War Falcon 2/1 (Chulane's, Battlefield) (2 copies)",
+    "of": 5,
+    "then": 6
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Chulane's turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Pass priority",
+    "of": 5,
+    "then": 7
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Chulane's turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Activate Mountain: {T}: Add {R}.",
+    "of": 5,
+    "then": 8
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Chulane's turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Activate Mountain: {T}: Add {R}.",
+    "of": 5,
+    "then": 9
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Chulane's turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Cast Smash to Smithereens {1}{R}",
+    "of": 4,
+    "then": 10
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Chulane's turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 11
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Chulane's turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 12
+   },
+   {
+    "ask": [
+     "declare_blockers",
+     "",
+     "Declare blockers: one choice for each creature that can block",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Aerie Ouphes 3/3 [Persist]: Block Chulane's Daru Cavalier 2/2 [First Strike] (attacking you) / Auramancer 2/2: Block Chulane's Veteran Cathar 2/2 [Lifelink] (attacking you) / Shambling Shell 3/1 [Dredge:3]: Don't block",
+    "of": 27,
+    "then": 13
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Chulane's turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Activate Shambling Shell: Sacrifice CARDNAME: Put a +1/+1 counter on target creature.",
+    "of": 2,
+    "then": 14
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Shambling Shell",
+     "Choose targets",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Daru Cavalier 2/2 (Chulane's, Battlefield)",
+    "of": 6,
+    "then": 15
+   },
+   {
+    "ask": [
+     "confirm",
+     "Angelic Renewal",
+     "Use this optional triggered ability",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "No: skip it",
+    "of": 2,
+    "then": 16
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "",
+     "Order your simultaneous triggers: list all of them, the first to resolve first",
+     "COMBAT_FIRST_STRIKE_DAMAGE"
+    ],
+    "say": "Aerie Ouphes (trigger) / Angelic Renewal (trigger)",
+    "of": 2,
+    "then": 17
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Chulane's turn: choose a play or pass",
+     "COMBAT_FIRST_STRIKE_DAMAGE"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 18
+   },
+   {
+    "ask": [
+     "confirm",
+     "Angelic Renewal",
+     "Use this optional triggered ability",
+     "COMBAT_FIRST_STRIKE_DAMAGE"
+    ],
+    "say": "No: skip it",
+    "of": 2,
+    "then": 19
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Chulane's turn: choose a play or pass",
+     "COMBAT_FIRST_STRIKE_DAMAGE"
+    ],
+    "say": "Activate Aerie Ouphes: Sacrifice CARDNAME: It deals damage equal to its power to target creature with flying.",
+    "of": 2,
+    "then": 20
+   },
+   {
+    "ask": [
+     "confirm",
+     "Angelic Renewal",
+     "Use this optional triggered ability",
+     "COMBAT_FIRST_STRIKE_DAMAGE"
+    ],
+    "say": "Yes: put it on the stack",
+    "of": 2,
+    "then": 21
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Chulane's turn: choose a play or pass",
+     "COMBAT_FIRST_STRIKE_DAMAGE"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 22
+   },
+   {
+    "ask": [
+     "confirm",
+     "Shambling Shell",
+     "Apply this replacement effect?",
+     "DRAW"
+    ],
+    "say": "Yes",
+    "of": 2,
+    "then": 23
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Activate Mountain: {T}: Add {R}.",
+    "of": 7,
+    "then": 24
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Activate Plains: {T}: Add {W}.",
+    "of": 7,
+    "then": 25
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Activate Vithian Stinger from graveyard: Unearth {1}{R} ({1}{R}: Return this card from your graveyard to the battlefield. It gains haste. Exile it at the beginning of the next end step or if it would leave the battlefield. Unearth only as a sorcery.)",
+    "of": 6,
+    "then": 26
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 5,
+    "then": 27
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Activate Mountain: {T}: Add {R}.",
+    "of": 6,
+    "then": 28
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Rites of Initiation {R}",
+    "of": 6,
+    "then": 29
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 1,
+    "then": 30
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Rites of Initiation",
+     "Discard how many cards?",
+     "MAIN1"
+    ],
+    "say": "2",
+    "of": 3,
+    "then": 31
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority (go on to the next step)",
+    "of": 1,
+    "then": 32
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Aerie Ouphes 5/3 [Persist]: Attack Chulane, 7 life, 0 untapped creature(s) / Vithian Stinger 2/1 [Haste, Unearth:1 R]: Attack Chulane, 7 life, 0 untapped creature(s)",
+    "of": 4,
+    "then": -1
+   }
+  ],
+  "cards": [
+   "Aerial Volley",
+   "Aerie Ouphes",
+   "Mountain",
+   "Plains",
+   "Rites of Initiation",
+   "Shambling Shell",
+   "Smash to Smithereens",
+   "Unbridled Growth",
+   "Vithian Stinger"
+  ],
+  "library": "shown",
+  "runs": 3,
+  "opponents_questions": 0,
+  "whole": true
+ },
+ "source": {
+  "published": "Pauper Puzzles 14: a bird in the hand",
+  "url": "https://pauperpuzzles.wordpress.com/"
+ },
+ "position": {
+  "names": [
+   "Kenrith",
+   "Chulane"
+  ],
+  "round": 6,
+  "board": [
+   "activeplayer=p1",
+   "activephase=COMBAT_DECLARE_ATTACKERS",
+   "p0life=1",
+   "p0battlefield=Forest|Tapped;Plains|Tapped;Mountain;Mountain;Mountain|Id:12;Unbridled Growth|AttachedTo:12;Auramancer;Shambling Shell;Aerie Ouphes|Id:16;Stupefying Touch|AttachedTo:16;Angelic Renewal",
+   "p0hand=Rites of Initiation;Smash to Smithereens;Pulse of Murasa",
+   "p0graveyard=",
+   "p0library=Aerial Volley;Death Spark;Lightning Bolt;Vithian Stinger",
+   "p0exile=",
+   "p1life=8",
+   "p1battlefield=Dawnfeather Eagle|Tapped|Attacking;War Falcon|Tapped|Attacking;War Falcon|Tapped|Attacking;Daru Cavalier|Tapped|Attacking;Veteran Cathar|Id:22|Attacking;Bonesplitter|AttachedTo:22;Lifelink|AttachedTo:22",
+   "p1hand=",
+   "p1graveyard=",
+   "p1library=Plains;Island;Swamp;Mountain;Forest;Plains;Island;Swamp;Mountain;Forest",
+   "p1exile=",
+   "p0command=Kenrith, the Returned King|IsCommander",
+   "p1command=Chulane, Teller of Tales|IsCommander"
+  ],
+  "copies": [],
+  "commander_damage": [],
+  "commander_casts": [
+   {
+    "owner": 0,
+    "commander": "Kenrith, the Returned King",
+    "n": 4
+   },
+   {
+    "owner": 1,
+    "commander": "Chulane, Teller of Tales",
+    "n": 4
+   }
+  ],
+  "tap_by_hand": true,
+  "opening": []
+ }
+}

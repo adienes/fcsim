@@ -1,0 +1,1495 @@
+{
+ "id": "that-s-a-pretty-big-fireball-18d6c",
+ "scored": "won if the game is won before an opponent takes a turn, or by its draw from an empty library",
+ "to_move": "Child of Alara",
+ "commander": [
+  "Child of Alara"
+ ],
+ "theme": "That’s a Pretty Big Fireball",
+ "shown": {
+  "hands": true,
+  "library": true
+ },
+ "view": {
+  "turn": 1,
+  "round": 6,
+  "phase": "MAIN1",
+  "active_player": "Child of Alara",
+  "priority_player": "Child of Alara",
+  "viewer": "Child of Alara",
+  "is_your_turn": true,
+  "players": [
+   {
+    "name": "Child of Alara",
+    "life": 39,
+    "alive": true,
+    "hand_count": 5,
+    "library_count": 12,
+    "lands_played_this_turn": 0,
+    "max_land_plays": 1,
+    "command_zone": [
+     {
+      "id": 25,
+      "name": "Child of Alara",
+      "mana_cost": "{W}{U}{B}{R}{G}",
+      "mana_value": 5,
+      "types": "Legendary Creature - Avatar",
+      "is_commander": true,
+      "times_cast": 4,
+      "text": "Trample\\nWhen Child of Alara dies, destroy all nonland permanents. They can't be regenerated."
+     }
+    ],
+    "battlefield": [
+     {
+      "id": 19,
+      "name": "Forest",
+      "types": "Basic Land - Forest",
+      "text": "({T}: Add {G}.)"
+     },
+     {
+      "id": 20,
+      "name": "Forest",
+      "types": "Basic Land - Forest",
+      "text": "({T}: Add {G}.)"
+     },
+     {
+      "id": 21,
+      "name": "Forest",
+      "types": "Basic Land - Forest",
+      "text": "({T}: Add {G}.)"
+     },
+     {
+      "id": 22,
+      "name": "Forest",
+      "types": "Basic Land - Forest",
+      "text": "({T}: Add {G}.)"
+     },
+     {
+      "id": 23,
+      "name": "Yavimaya Coast",
+      "types": "Land",
+      "text": "{T}: Add {C}.\\n{T}: Add {G} or {U}. Yavimaya Coast deals 1 damage to you."
+     },
+     {
+      "id": 24,
+      "name": "Riku of Two Reflections",
+      "types": "Legendary Creature - Human Wizard",
+      "text": "Whenever you cast an instant or sorcery spell, you may pay {U}{R}. If you do, copy that spell. You may choose new targets for the copy.\\nWhenever another nontoken creature you control enters, you may pay {G}{U}. If you do, create a token that's a copy of that creature.",
+      "power": 2,
+      "toughness": 2
+     }
+    ],
+    "lands_total": 5,
+    "lands_untapped": 5,
+    "mana_available": 5,
+    "mana_sources": [
+     "Forest: {T}: Add {G}.",
+     "Forest: {T}: Add {G}.",
+     "Forest: {T}: Add {G}.",
+     "Forest: {T}: Add {G}.",
+     "Yavimaya Coast: {T}: Add {C}. / {T}: Add {G} or {U}. Yavimaya Coast deals 1 damage to you."
+    ],
+    "graveyard": [
+     "Vivid Grove"
+    ],
+    "graveyard_details": [
+     {
+      "name": "Vivid Grove",
+      "types": "Land",
+      "mana_value": 0
+     }
+    ],
+    "graveyard_count": 1,
+    "known_library": [
+     {
+      "name": "Forest",
+      "from_top": 1
+     },
+     {
+      "name": "Island",
+      "from_bottom": 1
+     },
+     {
+      "name": "Forest",
+      "from_top": 2
+     },
+     {
+      "name": "Island",
+      "from_bottom": 2
+     },
+     {
+      "name": "Forest",
+      "from_top": 3
+     },
+     {
+      "name": "Mountain",
+      "from_bottom": 3
+     },
+     {
+      "name": "Forest",
+      "from_top": 4
+     },
+     {
+      "name": "Mountain",
+      "from_bottom": 4
+     },
+     {
+      "name": "Forest",
+      "from_top": 5
+     },
+     {
+      "name": "Forest",
+      "from_bottom": 5
+     },
+     {
+      "name": "Forest",
+      "from_top": 6
+     },
+     {
+      "name": "Forest",
+      "from_bottom": 6
+     }
+    ]
+   },
+   {
+    "name": "Progenitus",
+    "life": 140,
+    "alive": true,
+    "hand_count": 0,
+    "library_count": 10,
+    "lands_played_this_turn": 0,
+    "max_land_plays": 1,
+    "command_zone": [
+     {
+      "id": 39,
+      "name": "Progenitus",
+      "mana_cost": "{W}{W}{U}{U}{B}{B}{R}{R}{G}{G}",
+      "mana_value": 10,
+      "types": "Legendary Creature - Hydra Avatar",
+      "is_commander": true,
+      "times_cast": 4,
+      "text": "Protection from everything\\nIf Progenitus would be put into a graveyard from anywhere, reveal Progenitus and shuffle it into its owner's library instead."
+     }
+    ],
+    "battlefield": [
+     {
+      "id": 38,
+      "name": "Barren Glory",
+      "types": "Enchantment",
+      "text": "At the beginning of your upkeep, if you control no permanents other than Barren Glory and have no cards in hand, you win the game."
+     }
+    ],
+    "lands_total": 0,
+    "lands_untapped": 0,
+    "mana_available": 0,
+    "graveyard": [],
+    "graveyard_count": 0
+   }
+  ],
+  "hand": [
+   {
+    "id": 1,
+    "name": "Praetor's Counsel",
+    "mana_cost": "{5}{G}{G}{G}",
+    "mana_value": 8,
+    "types": "Sorcery",
+    "oracle_text": "Return all cards from your graveyard to your hand. Exile Praetor's Counsel. You have no maximum hand size for the rest of the game."
+   },
+   {
+    "id": 2,
+    "name": "Heartbeat of Spring",
+    "mana_cost": "{2}{G}",
+    "mana_value": 3,
+    "types": "Enchantment",
+    "oracle_text": "Whenever a player taps a land for mana, that player adds one mana of any type that land produced."
+   },
+   {
+    "id": 3,
+    "name": "Harrow",
+    "mana_cost": "{2}{G}",
+    "mana_value": 3,
+    "types": "Instant",
+    "oracle_text": "As an additional cost to cast this spell, sacrifice a land.\\nSearch your library for up to two basic land cards, put them onto the battlefield, then shuffle."
+   },
+   {
+    "id": 4,
+    "name": "Early Harvest",
+    "mana_cost": "{1}{G}{G}",
+    "mana_value": 3,
+    "types": "Instant",
+    "oracle_text": "Target player untaps all basic lands they control."
+   },
+   {
+    "id": 5,
+    "name": "Fireball",
+    "mana_cost": "{X}{R}",
+    "mana_value": 1,
+    "types": "Sorcery",
+    "oracle_text": "This spell costs {1} more to cast for each target beyond the first.\\nFireball deals X damage divided evenly, rounded down, among any number of targets."
+   }
+  ],
+  "stack": [],
+  "recent_log": [],
+  "log_size": 3,
+  "known_texts": {
+   "Vivid Grove": "[Land] Vivid Grove enters tapped with two charge counters on it.\\n{T}: Add {G}.\\n{T}, Remove a charge counter from Vivid Grove: Add one mana of any color."
+  }
+ },
+ "kind": {
+  "opponents": 1,
+  "their_life": {
+   "Progenitus": 140
+  },
+  "won_by": [
+   "damage from spells and abilities"
+  ],
+  "plays": 67,
+  "questions": 71,
+  "extra_turns": 0,
+  "shuffles": 4,
+  "attack_wins": "no",
+  "forge_ai_wins_unopposed": false,
+  "random_wins_unopposed": "0/20"
+ },
+ "measure": {},
+ "proof": {
+  "book": [
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Activate Forest: {T}: Add {G}.",
+    "of": 7,
+    "then": 1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Activate Forest: {T}: Add {G}.",
+    "of": 7,
+    "then": 2
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Activate Forest: {T}: Add {G}.",
+    "of": 7,
+    "then": 3
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Heartbeat of Spring {2}{G}",
+    "of": 7,
+    "then": 4
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 5
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Activate Forest: {T}: Add {G}.",
+    "of": 6,
+    "then": 6
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Activate Yavimaya Coast: {T}: Add {G} or {U}. CARDNAME deals 1 damage to you.",
+    "of": 5,
+    "then": 7
+   },
+   {
+    "ask": [
+     "choose_entity",
+     "Yavimaya Coast",
+     "Select Mana to Produce",
+     "MAIN1"
+    ],
+    "say": "blue",
+    "of": 2,
+    "then": 8
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Harrow {2}{G}, Sacrifice a land",
+    "of": 3,
+    "then": 9
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "Harrow",
+     "Sacrifice 1 to pay: Sacrifice a land",
+     "MAIN1"
+    ],
+    "say": "Yavimaya Coast — Land",
+    "of": 2,
+    "then": 10
+   },
+   {
+    "ask": [
+     "choose_modes",
+     "Harrow",
+     "Which of your floating mana pays {2}{G}",
+     "MAIN1"
+    ],
+    "say": "Pay with {U}{G}{G}, keep {U}",
+    "of": 2,
+    "then": 11
+   },
+   {
+    "ask": [
+     "confirm",
+     "Riku of Two Reflections",
+     "Use this optional triggered ability",
+     "MAIN1"
+    ],
+    "say": "No: skip it",
+    "of": 2,
+    "then": 12
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "Harrow",
+     "Select a card from your library (1 / 2)",
+     "MAIN1"
+    ],
+    "say": "Forest — Basic Land - Forest (8 copies)",
+    "of": 4,
+    "then": 13
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "Harrow",
+     "Select a card from your library (2 / 2)",
+     "MAIN1"
+    ],
+    "say": "Mountain — Basic Land - Mountain (2 copies)",
+    "of": 4,
+    "then": 14
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Activate Forest: {T}: Add {G}.",
+    "of": 5,
+    "then": 15
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Activate Mountain: {T}: Add {R}.",
+    "of": 4,
+    "then": 16
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Early Harvest {1}{G}{G}",
+    "of": 3,
+    "then": 17
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Early Harvest",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Child of Alara (you), 38 life",
+    "of": 2,
+    "then": 18
+   },
+   {
+    "ask": [
+     "choose_modes",
+     "Early Harvest",
+     "Which of your floating mana pays {1}{G}{G}",
+     "MAIN1"
+    ],
+    "say": "Pay with {R}{G}{G}, keep {U}{R}",
+    "of": 2,
+    "then": 19
+   },
+   {
+    "ask": [
+     "confirm",
+     "Riku of Two Reflections",
+     "Use this optional triggered ability",
+     "MAIN1"
+    ],
+    "say": "No: skip it",
+    "of": 2,
+    "then": 20
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Activate Forest: {T}: Add {G}.",
+    "of": 5,
+    "then": 21
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Activate Forest: {T}: Add {G}.",
+    "of": 5,
+    "then": 22
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Activate Forest: {T}: Add {G}.",
+    "of": 5,
+    "then": 23
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Activate Forest: {T}: Add {G}.",
+    "of": 5,
+    "then": 24
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Activate Forest: {T}: Add {G}.",
+    "of": 5,
+    "then": 25
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Activate Mountain: {T}: Add {R}.",
+    "of": 4,
+    "then": 26
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Praetor's Counsel {5}{G}{G}{G}",
+    "of": 3,
+    "then": 27
+   },
+   {
+    "ask": [
+     "choose_modes",
+     "Praetor's Counsel",
+     "Which of your floating mana pays {5}{G}{G}{G}",
+     "MAIN1"
+    ],
+    "say": "Pay with {G}{G}{G}{G}{G}{G}{G}{G}, keep {U}{R}{R}{R}{G}{G}",
+    "of": 8,
+    "then": 28
+   },
+   {
+    "ask": [
+     "confirm",
+     "Riku of Two Reflections",
+     "Use this optional triggered ability",
+     "MAIN1"
+    ],
+    "say": "Yes: put it on the stack",
+    "of": 2,
+    "then": 29
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Harrow {2}{G}, Sacrifice a land",
+    "of": 3,
+    "then": 30
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "Harrow",
+     "Sacrifice 1 to pay: Sacrifice a land",
+     "MAIN1"
+    ],
+    "say": "Forest — Basic Land - Forest (5 copies)",
+    "of": 2,
+    "then": 31
+   },
+   {
+    "ask": [
+     "choose_modes",
+     "Harrow",
+     "Which of your floating mana pays {2}{G}",
+     "MAIN1"
+    ],
+    "say": "Pay with {R}{G}{G}, keep {R}",
+    "of": 2,
+    "then": 32
+   },
+   {
+    "ask": [
+     "confirm",
+     "Riku of Two Reflections",
+     "Use this optional triggered ability",
+     "MAIN1"
+    ],
+    "say": "No: skip it",
+    "of": 2,
+    "then": 33
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "Harrow",
+     "Select a card from your library (1 / 2)",
+     "MAIN1"
+    ],
+    "say": "Forest — Basic Land - Forest (7 copies)",
+    "of": 4,
+    "then": 34
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "Harrow",
+     "Select a card from your library (2 / 2)",
+     "MAIN1"
+    ],
+    "say": "Island — Basic Land - Island (2 copies)",
+    "of": 4,
+    "then": 35
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Activate Forest: {T}: Add {G}.",
+    "of": 4,
+    "then": 36
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Activate Island: {T}: Add {U}.",
+    "of": 3,
+    "then": 37
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Early Harvest {1}{G}{G}",
+    "of": 2,
+    "then": 38
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Early Harvest",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Child of Alara (you), 38 life",
+    "of": 2,
+    "then": 39
+   },
+   {
+    "ask": [
+     "choose_modes",
+     "Early Harvest",
+     "Which of your floating mana pays {1}{G}{G}",
+     "MAIN1"
+    ],
+    "say": "Pay with {U}{G}{G}, keep {U}{R}",
+    "of": 2,
+    "then": 40
+   },
+   {
+    "ask": [
+     "confirm",
+     "Riku of Two Reflections",
+     "Use this optional triggered ability",
+     "MAIN1"
+    ],
+    "say": "Yes: put it on the stack",
+    "of": 2,
+    "then": 41
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Early Harvest",
+     "Choose the targets (you may keep the current ones)",
+     "MAIN1"
+    ],
+    "say": "Child of Alara (you), 38 life",
+    "of": 2,
+    "then": 42
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Activate Forest: {T}: Add {G}.",
+    "of": 4,
+    "then": 43
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Activate Forest: {T}: Add {G}.",
+    "of": 4,
+    "then": 44
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Activate Forest: {T}: Add {G}.",
+    "of": 4,
+    "then": 45
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Activate Forest: {T}: Add {G}.",
+    "of": 4,
+    "then": 46
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Activate Forest: {T}: Add {G}.",
+    "of": 4,
+    "then": 47
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Activate Island: {T}: Add {U}.",
+    "of": 3,
+    "then": 48
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Activate Mountain: {T}: Add {R}.",
+    "of": 2,
+    "then": 49
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Activate Forest: {T}: Add {G}.",
+    "of": 10,
+    "then": 50
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Activate Forest: {T}: Add {G}.",
+    "of": 10,
+    "then": 51
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Activate Forest: {T}: Add {G}.",
+    "of": 10,
+    "then": 52
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Activate Forest: {T}: Add {G}.",
+    "of": 10,
+    "then": 53
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Activate Forest: {T}: Add {G}.",
+    "of": 10,
+    "then": 54
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Activate Island: {T}: Add {U}.",
+    "of": 9,
+    "then": 55
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Activate Mountain: {T}: Add {R}.",
+    "of": 8,
+    "then": 56
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Play Forest",
+    "of": 7,
+    "then": 57
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Activate Forest: {T}: Add {G}.",
+    "of": 5,
+    "then": 58
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Harrow {2}{G}, Sacrifice a land",
+    "of": 4,
+    "then": 59
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "Harrow",
+     "Sacrifice 1 to pay: Sacrifice a land",
+     "MAIN1"
+    ],
+    "say": "Forest — Basic Land - Forest (6 copies)",
+    "of": 3,
+    "then": 60
+   },
+   {
+    "ask": [
+     "choose_modes",
+     "Harrow",
+     "Which of your floating mana pays {2}{G}",
+     "MAIN1"
+    ],
+    "say": "Pay with {G}{G}{G}, keep {U}{U}{U}{U}{R}{R}{R}{R}{G}{G}{G}{G}{G}{G}{G}{G}{G}{G}{G}{G}{G}{G}{G}{G}{G}{G}{G}",
+    "of": 6,
+    "then": 61
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 62
+   },
+   {
+    "ask": [
+     "confirm",
+     "Riku of Two Reflections",
+     "Use this optional triggered ability",
+     "MAIN1"
+    ],
+    "say": "Yes: put it on the stack",
+    "of": 2,
+    "then": 63
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 64
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "Harrow",
+     "Select a card from your library (1 / 2)",
+     "MAIN1"
+    ],
+    "say": "Forest — Basic Land - Forest (6 copies)",
+    "of": 4,
+    "then": 65
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "Harrow",
+     "Select a card from your library (2 / 2)",
+     "MAIN1"
+    ],
+    "say": "Forest — Basic Land - Forest (5 copies)",
+    "of": 4,
+    "then": 66
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 67
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "Harrow",
+     "Select a card from your library (1 / 2)",
+     "MAIN1"
+    ],
+    "say": "Forest — Basic Land - Forest (4 copies)",
+    "of": 4,
+    "then": 68
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "Harrow",
+     "Select a card from your library (2 / 2)",
+     "MAIN1"
+    ],
+    "say": "Forest — Basic Land - Forest (3 copies)",
+    "of": 4,
+    "then": 69
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Activate Forest: {T}: Add {G}.",
+    "of": 4,
+    "then": 70
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Activate Forest: {T}: Add {G}.",
+    "of": 4,
+    "then": 71
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Activate Forest: {T}: Add {G}.",
+    "of": 4,
+    "then": 72
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Activate Forest: {T}: Add {G}.",
+    "of": 4,
+    "then": 73
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Early Harvest {1}{G}{G}",
+    "of": 3,
+    "then": 74
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Early Harvest",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Child of Alara (you), 38 life",
+    "of": 2,
+    "then": 75
+   },
+   {
+    "ask": [
+     "choose_modes",
+     "Early Harvest",
+     "Which of your floating mana pays {1}{G}{G}",
+     "MAIN1"
+    ],
+    "say": "Pay with {G}{G}{G}, keep {U}{U}{U}{R}{R}{R}{G}{G}{G}{G}{G}{G}{G}{G}{G}{G}{G}{G}{G}{G}{G}{G}{G}{G}{G}{G}{G}{G}{G}{G}",
+    "of": 3,
+    "then": 76
+   },
+   {
+    "ask": [
+     "confirm",
+     "Riku of Two Reflections",
+     "Use this optional triggered ability",
+     "MAIN1"
+    ],
+    "say": "Yes: put it on the stack",
+    "of": 2,
+    "then": 77
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Early Harvest",
+     "Choose the targets (you may keep the current ones)",
+     "MAIN1"
+    ],
+    "say": "Child of Alara (you), 38 life",
+    "of": 2,
+    "then": 78
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Activate Forest: {T}: Add {G}.",
+    "of": 4,
+    "then": 79
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Activate Forest: {T}: Add {G}.",
+    "of": 4,
+    "then": 80
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Activate Forest: {T}: Add {G}.",
+    "of": 4,
+    "then": 81
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Activate Forest: {T}: Add {G}.",
+    "of": 4,
+    "then": 82
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Activate Forest: {T}: Add {G}.",
+    "of": 4,
+    "then": 83
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Activate Forest: {T}: Add {G}.",
+    "of": 4,
+    "then": 84
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Activate Forest: {T}: Add {G}.",
+    "of": 4,
+    "then": 85
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Activate Forest: {T}: Add {G}.",
+    "of": 4,
+    "then": 86
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Activate Forest: {T}: Add {G}.",
+    "of": 4,
+    "then": 87
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Activate Island: {T}: Add {U}.",
+    "of": 3,
+    "then": 88
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Activate Mountain: {T}: Add {R}.",
+    "of": 2,
+    "then": 89
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Activate Forest: {T}: Add {G}.",
+    "of": 5,
+    "then": 90
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Activate Forest: {T}: Add {G}.",
+    "of": 5,
+    "then": 91
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Activate Forest: {T}: Add {G}.",
+    "of": 5,
+    "then": 92
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Activate Forest: {T}: Add {G}.",
+    "of": 5,
+    "then": 93
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Activate Forest: {T}: Add {G}.",
+    "of": 5,
+    "then": 94
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Activate Forest: {T}: Add {G}.",
+    "of": 5,
+    "then": 95
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Activate Forest: {T}: Add {G}.",
+    "of": 5,
+    "then": 96
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Activate Forest: {T}: Add {G}.",
+    "of": 5,
+    "then": 97
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Activate Forest: {T}: Add {G}.",
+    "of": 5,
+    "then": 98
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Activate Island: {T}: Add {U}.",
+    "of": 4,
+    "then": 99
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Activate Mountain: {T}: Add {R}.",
+    "of": 3,
+    "then": 100
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Fireball {X}{R}",
+    "of": 2,
+    "then": 101
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Fireball",
+     "Choose X",
+     "MAIN1"
+    ],
+    "say": "69",
+    "of": 60,
+    "then": 102
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Fireball",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Progenitus, 140 life",
+    "of": 8,
+    "then": 103
+   },
+   {
+    "ask": [
+     "choose_modes",
+     "Fireball",
+     "Which of your floating mana pays {X}{R}",
+     "MAIN1"
+    ],
+    "say": "Pay with {U}{U}{U}{U}{U}{R}{R}{R}{R}{R}{G}{G}{G}{G}{G}{G}{G}{G}{G}{G}{G}{G}{G}{G}{G}{G}{G}{G}{G}{G}{G}{G}{G}{G}{G}{G}{G}{G}{G}{G}{G}{G}{G}{G}{G}{G}{G}{G}{G}{G}{G}{G}{G}{G}{G}{G}{G}{G}{G}{G}{G}{G}{G}{G}{G}{G}{G}{G}{G}{G}, keep {U}{R}",
+    "of": 6,
+    "then": 104
+   },
+   {
+    "ask": [
+     "confirm",
+     "Riku of Two Reflections",
+     "Use this optional triggered ability",
+     "MAIN1"
+    ],
+    "say": "Yes: put it on the stack",
+    "of": 2,
+    "then": 105
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Fireball",
+     "Choose the targets (you may keep the current ones)",
+     "MAIN1"
+    ],
+    "say": "Progenitus, 140 life",
+    "of": 3,
+    "then": 106
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Riku of Two Reflections 2/2: Attack Progenitus, 2 life, 0 untapped creature(s)",
+    "of": 2,
+    "then": -1
+   }
+  ],
+  "cards": [
+   "Early Harvest",
+   "Fireball",
+   "Forest",
+   "Harrow",
+   "Heartbeat of Spring",
+   "Island",
+   "Mountain",
+   "Praetor's Counsel",
+   "Yavimaya Coast"
+  ],
+  "library": "shown",
+  "runs": 3,
+  "opponents_questions": 0,
+  "whole": true
+ },
+ "source": {
+  "published": "Star City Games 31: That’s a Pretty Big Fireball",
+  "url": "https://articles.starcitygames.com/articles/mind-twists-1/"
+ },
+ "position": {
+  "names": [
+   "Child of Alara",
+   "Progenitus"
+  ],
+  "round": 6,
+  "board": [
+   "activeplayer=p0",
+   "activephase=MAIN1",
+   "p0life=39",
+   "p0battlefield=Forest;Forest;Forest;Forest;Yavimaya Coast;Riku of Two Reflections",
+   "p0hand=Praetor's Counsel;Heartbeat of Spring;Harrow;Early Harvest;Fireball",
+   "p0graveyard=Vivid Grove",
+   "p0library=Forest;Forest;Forest;Forest;Forest;Forest;Forest;Forest;Mountain;Mountain;Island;Island",
+   "p0exile=",
+   "p1life=140",
+   "p1battlefield=Barren Glory",
+   "p1hand=",
+   "p1graveyard=",
+   "p1library=Plains;Island;Swamp;Mountain;Forest;Plains;Island;Swamp;Mountain;Forest",
+   "p1exile=",
+   "p0command=Child of Alara|IsCommander",
+   "p1command=Progenitus|IsCommander"
+  ],
+  "copies": [],
+  "commander_damage": [],
+  "commander_casts": [
+   {
+    "owner": 0,
+    "commander": "Child of Alara",
+    "n": 4
+   },
+   {
+    "owner": 1,
+    "commander": "Progenitus",
+    "n": 4
+   }
+  ],
+  "tap_by_hand": true
+ }
+}

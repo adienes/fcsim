@@ -1,5 +1,5 @@
 {
- "id": "immortal-engines-832a0",
+ "id": "immortal-engines-973f0",
  "scored": "won if the game is won before an opponent takes a turn, or by its draw from an empty library",
  "to_move": "Rafiq of the Many",
  "commander": [
@@ -78,7 +78,8 @@
       "power": 4,
       "toughness": 4,
       "keywords": [
-       "etbCounter:M1M1:1"
+       "etbCounter:M1M1:1",
+       "Flying"
       ]
      },
      {
@@ -89,7 +90,8 @@
       "power": 1,
       "toughness": 1,
       "keywords": [
-       "Soulbond"
+       "Soulbond",
+       "Flying"
       ]
      },
      {
@@ -160,7 +162,7 @@
     ]
    },
    {
-    "name": "Sisay",
+    "name": "Tymna the Weaver",
     "life": 8,
     "alive": true,
     "hand_count": 0,
@@ -170,13 +172,13 @@
     "command_zone": [
      {
       "id": 54,
-      "name": "Sisay, Weatherlight Captain",
-      "mana_cost": "{2}{W}",
+      "name": "Tymna the Weaver",
+      "mana_cost": "{1}{W}{B}",
       "mana_value": 3,
-      "types": "Legendary Creature - Human Soldier",
+      "types": "Legendary Creature - Human Cleric",
       "is_commander": true,
       "times_cast": 4,
-      "text": "Sisay, Weatherlight Captain gets +1/+1 for each color among other legendary permanents you control.\\n{W}{U}{B}{R}{G}: Search your library for a legendary permanent card with mana value less than Sisay's power, put that card onto the battlefield, then shuffle."
+      "text": "Lifelink\\nAt the beginning of each of your postcombat main phases, you may pay X life, where X is the number of opponents that were dealt combat damage this turn. If you do, draw X cards.\\nPartner (You can have two commanders if both have partner.)"
      }
     ],
     "battlefield": [
@@ -370,7 +372,7 @@
  "kind": {
   "opponents": 1,
   "their_life": {
-   "Sisay": 8
+   "Tymna the Weaver": 8
   },
   "won_by": [
    "an effect"
@@ -394,7 +396,7 @@
      "MAIN1"
     ],
     "say": "Cast False Demise {2}{U}",
-    "of": 6,
+    "of": 5,
     "then": 1
    },
    {
@@ -481,7 +483,7 @@
      "Declare attackers: one choice for each creature that can attack",
      "COMBAT_DECLARE_ATTACKERS"
     ],
-    "say": "Noble Hierarch 0/1 [Exalted]: Don't attack / Ulvenwald Tracker 1/1: Don't attack / Wickerbough Elder 4/4 [etbCounter:M1M1:1]: Don't attack / Wingcrafter 3/3 [Soulbond]: Attack Sisay, 8 life, 2 untapped creature(s)",
+    "say": "Noble Hierarch 0/1 [Exalted]: Don't attack / Ulvenwald Tracker 1/1: Don't attack / Wickerbough Elder 4/4 [Flying, etbCounter:M1M1:1]: Don't attack / Wingcrafter 3/3 [Flying, Soulbond]: Attack Tymna the Weaver, 8 life, 2 untapped creature(s)",
     "of": 16,
     "then": 9
    },
@@ -547,7 +549,7 @@
      "Choose targets",
      "COMBAT_DECLARE_ATTACKERS"
     ],
-    "say": "Nefarious Lich (Sisay's, Battlefield)",
+    "say": "Nefarious Lich (Tymna the Weaver's, Battlefield)",
     "of": 3,
     "then": 15
    },
@@ -577,20 +579,19 @@
  },
  "source": {
   "published": "Perplexing Chimera 16: immortal engines",
-  "url": "https://perplexingchimera.com/",
-  "changed": "the soulbond creatures begin unpaired"
+  "url": "https://perplexingchimera.com/"
  },
  "position": {
   "names": [
    "Rafiq of the Many",
-   "Sisay"
+   "Tymna the Weaver"
   ],
   "round": 6,
   "board": [
    "activeplayer=p0",
    "activephase=MAIN1",
    "p0life=5",
-   "p0battlefield=Hornet Nest;Noble Hierarch;Ulvenwald Tracker;Wickerbough Elder;Wingcrafter;Forest;Forest;Forest;Island;Island",
+   "p0battlefield=Hornet Nest;Noble Hierarch;Ulvenwald Tracker;Wickerbough Elder|Id:1|PairedWith:2;Wingcrafter|Id:2|PairedWith:1;Forest;Forest;Forest;Island;Island",
    "p0hand=False Demise;Frost Breath;Gather Courage",
    "p0graveyard=",
    "p0library=Plains;Island;Swamp;Mountain;Forest",
@@ -602,7 +603,7 @@
    "p1library=Plains;Island;Swamp;Mountain;Forest;Plains;Island;Swamp;Mountain;Forest",
    "p1exile=",
    "p0command=Rafiq of the Many|IsCommander",
-   "p1command=Sisay, Weatherlight Captain|IsCommander"
+   "p1command=Tymna the Weaver|IsCommander"
   ],
   "copies": [],
   "commander_damage": [],
@@ -614,7 +615,7 @@
    },
    {
     "owner": 1,
-    "commander": "Sisay, Weatherlight Captain",
+    "commander": "Tymna the Weaver",
     "n": 4
    }
   ]

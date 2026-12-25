@@ -1,5 +1,5 @@
 {
- "id": "possibility-storm-zendikar-rising-3aa77",
+ "id": "possibility-storm-zendikar-rising-cdf4e",
  "scored": "won if the game is won before an opponent takes a turn, or by its draw from an empty library",
  "to_move": "Teysa Karlov",
  "commander": [
@@ -22,6 +22,7 @@
    {
     "name": "Teysa Karlov",
     "life": 15,
+    "starting_life": 20,
     "alive": true,
     "hand_count": 4,
     "library_count": 5,
@@ -157,6 +158,7 @@
    {
     "name": "Lathril",
     "life": 11,
+    "starting_life": 20,
     "alive": true,
     "hand_count": 0,
     "library_count": 10,
@@ -272,20 +274,7 @@
   "forge_ai_wins_unopposed": false,
   "random_wins_unopposed": "0/20"
  },
- "measure": {
-  "score": 0.0,
-  "bits": 0.0,
-  "decisions": 20,
-  "losing": 0,
-  "trapped": 0,
-  "plays": 5,
-  "forks": 0,
-  "first": [
-   6,
-   6
-  ],
-  "pages": 95
- },
+ "measure": {},
  "proof": {
   "book": [
    {
@@ -462,19 +451,19 @@
     ],
     "if": {
      "Expedition Diviner 3/2 [Flying]: Block Teysa Karlov's Scourge of the Skyclaves 10/10 [Kicker:4 B, Lifelink, Trample] (attacking you) / Loch Dragon 3/2 [Flying]: Block Teysa Karlov's Scourge of the Skyclaves 10/10 [Kicker:4 B, Lifelink, Trample] (attacking you) / Loch Dragon 3/2 [Flying]: Block Teysa Karlov's Scourge of the Skyclaves 10/10 [Kicker:4 B, Lifelink, Trample] (attacking you)": 16,
-     "Expedition Diviner 3/2 [Flying]: Block Teysa Karlov's Scourge of the Skyclaves 10/10 [Kicker:4 B, Lifelink, Trample] (attacking you) / Loch Dragon 3/2 [Flying]: Block Teysa Karlov's Scourge of the Skyclaves 10/10 [Kicker:4 B, Lifelink, Trample] (attacking you) / Loch Dragon 3/2 [Flying]: Block Teysa Karlov's Thundering Chariot 3/3 [Crew:1, First Strike, Haste, Trample] (attacking you)": 20,
-     "Expedition Diviner 3/2 [Flying]: Block Teysa Karlov's Scourge of the Skyclaves 10/10 [Kicker:4 B, Lifelink, Trample] (attacking you) / Loch Dragon 3/2 [Flying]: Block Teysa Karlov's Scourge of the Skyclaves 10/10 [Kicker:4 B, Lifelink, Trample] (attacking you) / Loch Dragon 3/2 [Flying]: Don't block": 25,
-     "Expedition Diviner 3/2 [Flying]: Block Teysa Karlov's Thundering Chariot 3/3 [Crew:1, First Strike, Haste, Trample] (attacking you) / Loch Dragon 3/2 [Flying]: Block Teysa Karlov's Scourge of the Skyclaves 10/10 [Kicker:4 B, Lifelink, Trample] (attacking you) / Loch Dragon 3/2 [Flying]: Block Teysa Karlov's Scourge of the Skyclaves 10/10 [Kicker:4 B, Lifelink, Trample] (attacking you)": 29,
+     "Expedition Diviner 3/2 [Flying]: Block Teysa Karlov's Thundering Chariot 3/3 [Crew:1, First Strike, Haste, Trample] (attacking you) / Loch Dragon 3/2 [Flying]: Block Teysa Karlov's Scourge of the Skyclaves 10/10 [Kicker:4 B, Lifelink, Trample] (attacking you) / Loch Dragon 3/2 [Flying]: Block Teysa Karlov's Scourge of the Skyclaves 10/10 [Kicker:4 B, Lifelink, Trample] (attacking you)": 20,
+     "Expedition Diviner 3/2 [Flying]: Don't block / Loch Dragon 3/2 [Flying]: Block Teysa Karlov's Scourge of the Skyclaves 10/10 [Kicker:4 B, Lifelink, Trample] (attacking you) / Loch Dragon 3/2 [Flying]: Block Teysa Karlov's Scourge of the Skyclaves 10/10 [Kicker:4 B, Lifelink, Trample] (attacking you)": 25,
+     "Expedition Diviner 3/2 [Flying]: Block Teysa Karlov's Scourge of the Skyclaves 10/10 [Kicker:4 B, Lifelink, Trample] (attacking you) / Loch Dragon 3/2 [Flying]: Block Teysa Karlov's Scourge of the Skyclaves 10/10 [Kicker:4 B, Lifelink, Trample] (attacking you) / Loch Dragon 3/2 [Flying]: Block Teysa Karlov's Thundering Chariot 3/3 [Crew:1, First Strike, Haste, Trample] (attacking you)": 29,
      "Expedition Diviner 3/2 [Flying]: Block Teysa Karlov's Thundering Chariot 3/3 [Crew:1, First Strike, Haste, Trample] (attacking you) / Loch Dragon 3/2 [Flying]: Block Teysa Karlov's Scourge of the Skyclaves 10/10 [Kicker:4 B, Lifelink, Trample] (attacking you) / Loch Dragon 3/2 [Flying]: Block Teysa Karlov's Thundering Chariot 3/3 [Crew:1, First Strike, Haste, Trample] (attacking you)": 34,
-     "Expedition Diviner 3/2 [Flying]: Block Teysa Karlov's Thundering Chariot 3/3 [Crew:1, First Strike, Haste, Trample] (attacking you) / Loch Dragon 3/2 [Flying]: Block Teysa Karlov's Scourge of the Skyclaves 10/10 [Kicker:4 B, Lifelink, Trample] (attacking you) / Loch Dragon 3/2 [Flying]: Don't block": 39,
-     "Expedition Diviner 3/2 [Flying]: Don't block / Loch Dragon 3/2 [Flying]: Block Teysa Karlov's Scourge of the Skyclaves 10/10 [Kicker:4 B, Lifelink, Trample] (attacking you) / Loch Dragon 3/2 [Flying]: Block Teysa Karlov's Scourge of the Skyclaves 10/10 [Kicker:4 B, Lifelink, Trample] (attacking you)": 44,
-     "Expedition Diviner 3/2 [Flying]: Don't block / Loch Dragon 3/2 [Flying]: Block Teysa Karlov's Scourge of the Skyclaves 10/10 [Kicker:4 B, Lifelink, Trample] (attacking you) / Loch Dragon 3/2 [Flying]: Block Teysa Karlov's Thundering Chariot 3/3 [Crew:1, First Strike, Haste, Trample] (attacking you)": 48,
+     "Expedition Diviner 3/2 [Flying]: Don't block / Loch Dragon 3/2 [Flying]: Block Teysa Karlov's Scourge of the Skyclaves 10/10 [Kicker:4 B, Lifelink, Trample] (attacking you) / Loch Dragon 3/2 [Flying]: Block Teysa Karlov's Thundering Chariot 3/3 [Crew:1, First Strike, Haste, Trample] (attacking you)": 39,
+     "Expedition Diviner 3/2 [Flying]: Block Teysa Karlov's Scourge of the Skyclaves 10/10 [Kicker:4 B, Lifelink, Trample] (attacking you) / Loch Dragon 3/2 [Flying]: Block Teysa Karlov's Scourge of the Skyclaves 10/10 [Kicker:4 B, Lifelink, Trample] (attacking you) / Loch Dragon 3/2 [Flying]: Don't block": 44,
+     "Expedition Diviner 3/2 [Flying]: Block Teysa Karlov's Thundering Chariot 3/3 [Crew:1, First Strike, Haste, Trample] (attacking you) / Loch Dragon 3/2 [Flying]: Block Teysa Karlov's Scourge of the Skyclaves 10/10 [Kicker:4 B, Lifelink, Trample] (attacking you) / Loch Dragon 3/2 [Flying]: Don't block": 48,
      "Expedition Diviner 3/2 [Flying]: Don't block / Loch Dragon 3/2 [Flying]: Block Teysa Karlov's Scourge of the Skyclaves 10/10 [Kicker:4 B, Lifelink, Trample] (attacking you) / Loch Dragon 3/2 [Flying]: Don't block": 53,
      "Expedition Diviner 3/2 [Flying]: Block Teysa Karlov's Scourge of the Skyclaves 10/10 [Kicker:4 B, Lifelink, Trample] (attacking you) / Loch Dragon 3/2 [Flying]: Block Teysa Karlov's Thundering Chariot 3/3 [Crew:1, First Strike, Haste, Trample] (attacking you) / Loch Dragon 3/2 [Flying]: Block Teysa Karlov's Thundering Chariot 3/3 [Crew:1, First Strike, Haste, Trample] (attacking you)": 57,
-     "Expedition Diviner 3/2 [Flying]: Block Teysa Karlov's Scourge of the Skyclaves 10/10 [Kicker:4 B, Lifelink, Trample] (attacking you) / Loch Dragon 3/2 [Flying]: Block Teysa Karlov's Thundering Chariot 3/3 [Crew:1, First Strike, Haste, Trample] (attacking you) / Loch Dragon 3/2 [Flying]: Don't block": 62,
-     "Expedition Diviner 3/2 [Flying]: Block Teysa Karlov's Thundering Chariot 3/3 [Crew:1, First Strike, Haste, Trample] (attacking you) / Loch Dragon 3/2 [Flying]: Block Teysa Karlov's Thundering Chariot 3/3 [Crew:1, First Strike, Haste, Trample] (attacking you) / Loch Dragon 3/2 [Flying]: Block Teysa Karlov's Thundering Chariot 3/3 [Crew:1, First Strike, Haste, Trample] (attacking you)": 67,
-     "Expedition Diviner 3/2 [Flying]: Block Teysa Karlov's Thundering Chariot 3/3 [Crew:1, First Strike, Haste, Trample] (attacking you) / Loch Dragon 3/2 [Flying]: Block Teysa Karlov's Thundering Chariot 3/3 [Crew:1, First Strike, Haste, Trample] (attacking you) / Loch Dragon 3/2 [Flying]: Don't block": 72,
-     "Expedition Diviner 3/2 [Flying]: Don't block / Loch Dragon 3/2 [Flying]: Block Teysa Karlov's Thundering Chariot 3/3 [Crew:1, First Strike, Haste, Trample] (attacking you) / Loch Dragon 3/2 [Flying]: Block Teysa Karlov's Thundering Chariot 3/3 [Crew:1, First Strike, Haste, Trample] (attacking you)": 76,
+     "Expedition Diviner 3/2 [Flying]: Block Teysa Karlov's Thundering Chariot 3/3 [Crew:1, First Strike, Haste, Trample] (attacking you) / Loch Dragon 3/2 [Flying]: Block Teysa Karlov's Thundering Chariot 3/3 [Crew:1, First Strike, Haste, Trample] (attacking you) / Loch Dragon 3/2 [Flying]: Block Teysa Karlov's Thundering Chariot 3/3 [Crew:1, First Strike, Haste, Trample] (attacking you)": 62,
+     "Expedition Diviner 3/2 [Flying]: Don't block / Loch Dragon 3/2 [Flying]: Block Teysa Karlov's Thundering Chariot 3/3 [Crew:1, First Strike, Haste, Trample] (attacking you) / Loch Dragon 3/2 [Flying]: Block Teysa Karlov's Thundering Chariot 3/3 [Crew:1, First Strike, Haste, Trample] (attacking you)": 67,
+     "Expedition Diviner 3/2 [Flying]: Block Teysa Karlov's Scourge of the Skyclaves 10/10 [Kicker:4 B, Lifelink, Trample] (attacking you) / Loch Dragon 3/2 [Flying]: Block Teysa Karlov's Thundering Chariot 3/3 [Crew:1, First Strike, Haste, Trample] (attacking you) / Loch Dragon 3/2 [Flying]: Don't block": 71,
+     "Expedition Diviner 3/2 [Flying]: Block Teysa Karlov's Thundering Chariot 3/3 [Crew:1, First Strike, Haste, Trample] (attacking you) / Loch Dragon 3/2 [Flying]: Block Teysa Karlov's Thundering Chariot 3/3 [Crew:1, First Strike, Haste, Trample] (attacking you) / Loch Dragon 3/2 [Flying]: Don't block": 76,
      "Expedition Diviner 3/2 [Flying]: Don't block / Loch Dragon 3/2 [Flying]: Block Teysa Karlov's Thundering Chariot 3/3 [Crew:1, First Strike, Haste, Trample] (attacking you) / Loch Dragon 3/2 [Flying]: Don't block": 80,
      "Expedition Diviner 3/2 [Flying]: Block Teysa Karlov's Scourge of the Skyclaves 10/10 [Kicker:4 B, Lifelink, Trample] (attacking you) / Loch Dragon 3/2 [Flying]: Don't block / Loch Dragon 3/2 [Flying]: Don't block": 84,
      "Expedition Diviner 3/2 [Flying]: Block Teysa Karlov's Thundering Chariot 3/3 [Crew:1, First Strike, Haste, Trample] (attacking you) / Loch Dragon 3/2 [Flying]: Don't block / Loch Dragon 3/2 [Flying]: Don't block": 88,
@@ -555,7 +544,7 @@
      "COMBAT_DECLARE_BLOCKERS"
     ],
     "say": "Thundering Chariot 3/3 (yours, Battlefield)",
-    "of": 5,
+    "of": 4,
     "then": 23
    },
    {
@@ -610,7 +599,7 @@
      "COMBAT_DECLARE_BLOCKERS"
     ],
     "say": "Thundering Chariot 3/3 (yours, Battlefield)",
-    "of": 5,
+    "of": 4,
     "then": 28
    },
    {
@@ -654,7 +643,7 @@
      "COMBAT_DECLARE_BLOCKERS"
     ],
     "say": "Thundering Chariot 3/3 (yours, Battlefield)",
-    "of": 4,
+    "of": 5,
     "then": 32
    },
    {
@@ -819,7 +808,7 @@
      "COMBAT_DECLARE_BLOCKERS"
     ],
     "say": "Thundering Chariot 3/3 (yours, Battlefield)",
-    "of": 4,
+    "of": 5,
     "then": 47
    },
    {
@@ -862,7 +851,7 @@
      "Choose targets",
      "COMBAT_DECLARE_BLOCKERS"
     ],
-    "say": "Scourge of the Skyclaves 10/10 (yours, Battlefield)",
+    "say": "Thundering Chariot 3/3 (yours, Battlefield)",
     "of": 5,
     "then": 51
    },
@@ -870,22 +859,22 @@
     "ask": [
      "choose_number",
      "Thundering Chariot",
-     "Combat damage: 3 to divide. How much tramples over to Lathril, 11 life?",
+     "Combat damage: 4 to divide. How much tramples over to Lathril, 11 life?",
      "COMBAT_FIRST_STRIKE_DAMAGE"
     ],
     "say": "1",
-    "of": 2,
+    "of": 3,
     "then": 52
    },
    {
     "ask": [
      "choose_number",
      "Scourge of the Skyclaves",
-     "Combat damage: 12 to divide. How much tramples over to Lathril, 10 life?",
+     "Combat damage: 11 to divide. How much tramples over to Lathril, 10 life?",
      "COMBAT_DAMAGE"
     ],
     "say": "9",
-    "of": 11,
+    "of": 10,
     "then": -1
    },
    {
@@ -1017,29 +1006,29 @@
      "COMBAT_DECLARE_BLOCKERS"
     ],
     "say": "Scourge of the Skyclaves 10/10 (yours, Battlefield)",
-    "of": 5,
+    "of": 4,
     "then": 65
    },
    {
     "ask": [
      "choose_number",
      "Thundering Chariot",
-     "Combat damage: 3 to divide. How much tramples over to Lathril, 11 life?",
+     "Combat damage: 3 to divide among the blockers. How much to Loch Dragon 3/2 (Lathril's, Battlefield) (lethal is 2)?",
      "COMBAT_FIRST_STRIKE_DAMAGE"
     ],
-    "say": "1",
-    "of": 2,
+    "say": "0",
+    "of": 4,
     "then": 66
    },
    {
     "ask": [
      "choose_number",
-     "Scourge of the Skyclaves",
-     "Combat damage: 12 to divide. How much tramples over to Lathril, 10 life?",
-     "COMBAT_DAMAGE"
+     "Thundering Chariot",
+     "Combat damage: 3 to divide among the blockers. How much to Expedition Diviner 3/2 (Lathril's, Battlefield) (lethal is 2)?",
+     "COMBAT_FIRST_STRIKE_DAMAGE"
     ],
-    "say": "9",
-    "of": 11,
+    "say": "0",
+    "of": 4,
     "then": -1
    },
    {
@@ -1084,17 +1073,6 @@
     ],
     "say": "0",
     "of": 4,
-    "then": 71
-   },
-   {
-    "ask": [
-     "choose_number",
-     "Thundering Chariot",
-     "Combat damage: 3 to divide among the blockers. How much to Expedition Diviner 3/2 (Lathril's, Battlefield) (lethal is 2)?",
-     "COMBAT_FIRST_STRIKE_DAMAGE"
-    ],
-    "say": "0",
-    "of": 4,
     "then": -1
    },
    {
@@ -1106,7 +1084,7 @@
     ],
     "say": "Cast Light of Hope {W}",
     "of": 3,
-    "then": 73
+    "then": 72
    },
    {
     "ask": [
@@ -1117,7 +1095,7 @@
     ],
     "say": "Put a +1/+1 counter on target creature.",
     "of": 3,
-    "then": 74
+    "then": 73
    },
    {
     "ask": [
@@ -1126,19 +1104,30 @@
      "Choose targets",
      "COMBAT_DECLARE_BLOCKERS"
     ],
-    "say": "Scourge of the Skyclaves 10/10 (yours, Battlefield)",
+    "say": "Thundering Chariot 3/3 (yours, Battlefield)",
     "of": 5,
-    "then": 75
+    "then": 74
    },
    {
     "ask": [
      "choose_number",
      "Thundering Chariot",
-     "Combat damage: 3 to divide among the blockers. How much to Loch Dragon 3/2 (Lathril's, Battlefield) (lethal is 2)?",
+     "Combat damage: 4 to divide. How much tramples over to Lathril, 11 life?",
      "COMBAT_FIRST_STRIKE_DAMAGE"
     ],
-    "say": "0",
-    "of": 4,
+    "say": "1",
+    "of": 3,
+    "then": 75
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Scourge of the Skyclaves",
+     "Combat damage: 11 to divide. How much tramples over to Lathril, 10 life?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "9",
+    "of": 10,
     "then": -1
    },
    {
@@ -1171,7 +1160,7 @@
      "COMBAT_DECLARE_BLOCKERS"
     ],
     "say": "Scourge of the Skyclaves 10/10 (yours, Battlefield)",
-    "of": 4,
+    "of": 5,
     "then": 79
    },
    {
@@ -1214,7 +1203,7 @@
      "Choose targets",
      "COMBAT_DECLARE_BLOCKERS"
     ],
-    "say": "Scourge of the Skyclaves 10/10 (yours, Battlefield)",
+    "say": "Thundering Chariot 3/3 (yours, Battlefield)",
     "of": 5,
     "then": 83
    },
@@ -1222,11 +1211,11 @@
     "ask": [
      "choose_number",
      "Thundering Chariot",
-     "Combat damage: 3 to divide. How much tramples over to Lathril, 11 life?",
+     "Combat damage: 4 to divide. How much tramples over to Lathril, 11 life?",
      "COMBAT_FIRST_STRIKE_DAMAGE"
     ],
-    "say": "0",
-    "of": 2,
+    "say": "1",
+    "of": 3,
     "then": -1
    },
    {
@@ -1373,16 +1362,20 @@
   ],
   "round": 6,
   "board": [
-   "p0life=15",
-   "p1life=11",
-   "turn=1",
    "activeplayer=p0",
    "activephase=MAIN1",
-   "p0hand=Dire Tactics;Malakir Blood-Priest;Shadowspear;Light of Hope",
+   "p0life=15",
    "p0battlefield=Angel of Destiny;Scourge of the Skyclaves;Thundering Chariot;Bastion of Remembrance;Plains;Plains;Plains;Swamp;Swamp;Swamp",
-   "p1battlefield=Loch Dragon;Expedition Diviner;Loch Dragon",
+   "p0hand=Dire Tactics;Malakir Blood-Priest;Shadowspear;Light of Hope",
+   "p0graveyard=",
    "p0library=Plains;Island;Swamp;Mountain;Forest",
+   "p0exile=",
+   "p1life=11",
+   "p1battlefield=Loch Dragon;Expedition Diviner;Loch Dragon",
+   "p1hand=",
+   "p1graveyard=",
    "p1library=Plains;Island;Swamp;Mountain;Forest;Plains;Island;Swamp;Mountain;Forest",
+   "p1exile=",
    "p0command=Teysa Karlov|IsCommander",
    "p1command=Lathril, Blade of the Elves|IsCommander"
   ],
@@ -1399,6 +1392,7 @@
     "commander": "Lathril, Blade of the Elves",
     "n": 4
    }
-  ]
+  ],
+  "starting_life": 20
  }
 }

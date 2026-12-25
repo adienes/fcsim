@@ -1,0 +1,1067 @@
+{
+ "id": "cephalid-nightmare-6723c",
+ "scored": "won if the game is won before an opponent takes a turn, or by its draw from an empty library",
+ "to_move": "Chromium",
+ "commander": [
+  "Chromium"
+ ],
+ "theme": "Cephalid Nightmare",
+ "shown": {
+  "hands": true,
+  "library": true
+ },
+ "view": {
+  "turn": 1,
+  "round": 6,
+  "phase": "MAIN1",
+  "active_player": "Chromium",
+  "priority_player": "Chromium",
+  "viewer": "Chromium",
+  "is_your_turn": true,
+  "players": [
+   {
+    "name": "Chromium",
+    "life": 40,
+    "alive": true,
+    "hand_count": 0,
+    "library_count": 0,
+    "lands_played_this_turn": 0,
+    "max_land_plays": 1,
+    "command_zone": [
+     {
+      "id": 40,
+      "name": "Chromium",
+      "mana_cost": "{2}{W}{W}{U}{U}{B}{B}",
+      "mana_value": 8,
+      "types": "Legendary Creature - Elder Dragon",
+      "is_commander": true,
+      "times_cast": 4,
+      "text": "Flying\\nRampage 2 (Whenever this creature becomes blocked, it gets +2/+2 until end of turn for each creature blocking it beyond the first.)\\nAt the beginning of your upkeep, sacrifice Chromium unless you pay {W}{U}{B}."
+     }
+    ],
+    "battlefield": [
+     {
+      "id": 35,
+      "name": "Nomads en-Kor",
+      "types": "Creature - Kor Nomad Soldier",
+      "text": "{0}: The next 1 damage that would be dealt to Nomads en-Kor this turn is dealt to target creature you control instead.",
+      "power": 1,
+      "toughness": 1,
+      "keywords": [
+       "Haste"
+      ]
+     },
+     {
+      "id": 36,
+      "name": "Cephalid Illusionist",
+      "types": "Creature - Octopus Wizard",
+      "text": "Whenever Cephalid Illusionist becomes the target of a spell or ability, mill three cards.\\n{2}{U}, {T}: Prevent all combat damage that would be dealt to and dealt by target creature you control this turn.",
+      "power": 1,
+      "toughness": 1,
+      "keywords": [
+       "Haste"
+      ]
+     },
+     {
+      "id": 37,
+      "name": "Narcomoeba",
+      "types": "Creature - Illusion",
+      "text": "Flying\\nWhen Narcomoeba is put into your graveyard from your library, you may put it onto the battlefield.",
+      "power": 1,
+      "toughness": 1,
+      "keywords": [
+       "Flying",
+       "Haste"
+      ]
+     },
+     {
+      "id": 38,
+      "name": "Plains",
+      "types": "Basic Land - Plains",
+      "text": "({T}: Add {W}.)",
+      "tapped": true
+     },
+     {
+      "id": 39,
+      "name": "Island",
+      "types": "Basic Land - Island",
+      "text": "({T}: Add {U}.)",
+      "tapped": true
+     }
+    ],
+    "lands_total": 2,
+    "lands_untapped": 0,
+    "mana_available": 0,
+    "graveyard": [
+     "Snapcaster Mage",
+     "Shaman en-Kor",
+     "Warrior en-Kor",
+     "Sculpting Steel",
+     "Essence Harvest",
+     "Runic Repetition",
+     "Auramancer",
+     "Solitary Confinement",
+     "Words of Wind",
+     "Dread Return",
+     "Faith's Reward",
+     "Archaeomancer",
+     "Grasp of Phantoms",
+     "Sever the Bloodline",
+     "Phyrexian Metamorph",
+     "Time Warp",
+     "Dralnu, Lich Lord",
+     "Karmic Guide",
+     "Sun Titan",
+     "Sutured Ghoul",
+     "Vish Kal, Blood Arbiter",
+     "Army of the Damned",
+     "Increasing Confusion",
+     "Plains",
+     "Island"
+    ],
+    "graveyard_details": [
+     {
+      "name": "Snapcaster Mage",
+      "types": "Creature - Human Wizard",
+      "mana_value": 2
+     },
+     {
+      "name": "Shaman en-Kor",
+      "types": "Creature - Kor Cleric Shaman",
+      "mana_value": 2
+     },
+     {
+      "name": "Warrior en-Kor",
+      "types": "Creature - Kor Warrior Knight",
+      "mana_value": 2
+     },
+     {
+      "name": "Sculpting Steel",
+      "types": "Artifact",
+      "mana_value": 3
+     },
+     {
+      "name": "Essence Harvest",
+      "types": "Sorcery",
+      "mana_value": 3
+     },
+     {
+      "name": "Runic Repetition",
+      "types": "Sorcery",
+      "mana_value": 3
+     },
+     {
+      "name": "Auramancer",
+      "types": "Creature - Human Wizard",
+      "mana_value": 3
+     },
+     {
+      "name": "Solitary Confinement",
+      "types": "Enchantment",
+      "mana_value": 3
+     },
+     {
+      "name": "Words of Wind",
+      "types": "Enchantment",
+      "mana_value": 3
+     },
+     {
+      "name": "Dread Return",
+      "types": "Sorcery",
+      "mana_value": 4
+     },
+     {
+      "name": "Faith's Reward",
+      "types": "Instant",
+      "mana_value": 4
+     },
+     {
+      "name": "Archaeomancer",
+      "types": "Creature - Human Wizard",
+      "mana_value": 4
+     },
+     {
+      "name": "Grasp of Phantoms",
+      "types": "Sorcery",
+      "mana_value": 4
+     },
+     {
+      "name": "Sever the Bloodline",
+      "types": "Sorcery",
+      "mana_value": 4
+     },
+     {
+      "name": "Phyrexian Metamorph",
+      "types": "Artifact Creature - Phyrexian Shapeshifter",
+      "mana_value": 4
+     },
+     {
+      "name": "Time Warp",
+      "types": "Sorcery",
+      "mana_value": 5
+     },
+     {
+      "name": "Dralnu, Lich Lord",
+      "types": "Legendary Creature - Zombie Wizard",
+      "mana_value": 5
+     },
+     {
+      "name": "Karmic Guide",
+      "types": "Creature - Angel Spirit",
+      "mana_value": 5
+     },
+     {
+      "name": "Sun Titan",
+      "types": "Creature - Giant",
+      "mana_value": 6
+     },
+     {
+      "name": "Sutured Ghoul",
+      "types": "Creature - Zombie",
+      "mana_value": 7
+     },
+     {
+      "name": "Vish Kal, Blood Arbiter",
+      "types": "Legendary Creature - Vampire",
+      "mana_value": 7
+     },
+     {
+      "name": "Army of the Damned",
+      "types": "Sorcery",
+      "mana_value": 8
+     },
+     {
+      "name": "Increasing Confusion",
+      "types": "Sorcery",
+      "mana_value": 1
+     },
+     {
+      "name": "Plains",
+      "types": "Basic Land - Plains",
+      "mana_value": 0
+     },
+     {
+      "name": "Island",
+      "types": "Basic Land - Island",
+      "mana_value": 0
+     }
+    ],
+    "graveyard_count": 34
+   },
+   {
+    "name": "Progenitus",
+    "life": 40,
+    "alive": true,
+    "hand_count": 0,
+    "library_count": 10,
+    "lands_played_this_turn": 0,
+    "max_land_plays": 1,
+    "command_zone": [
+     {
+      "id": 55,
+      "name": "Progenitus",
+      "mana_cost": "{W}{W}{U}{U}{B}{B}{R}{R}{G}{G}",
+      "mana_value": 10,
+      "types": "Legendary Creature - Hydra Avatar",
+      "is_commander": true,
+      "times_cast": 4,
+      "text": "Protection from everything\\nIf Progenitus would be put into a graveyard from anywhere, reveal Progenitus and shuffle it into its owner's library instead."
+     }
+    ],
+    "battlefield": [
+     {
+      "id": 53,
+      "name": "Forest",
+      "types": "Basic Land - Forest",
+      "text": "({T}: Add {G}.)",
+      "tapped": true
+     },
+     {
+      "id": 54,
+      "name": "Concordant Crossroads",
+      "types": "World Enchantment",
+      "text": "All creatures have haste."
+     }
+    ],
+    "lands_total": 1,
+    "lands_untapped": 0,
+    "mana_available": 0,
+    "graveyard": [],
+    "graveyard_count": 0
+   }
+  ],
+  "hand": [],
+  "stack": [],
+  "recent_log": [],
+  "log_size": 3,
+  "known_texts": {
+   "Lotus Bloom": "[Artifact] Suspend 3—{0} (Rather than cast this card from your hand, pay {0} and exile it with three time counters on it. At the beginning of your upkeep, remove a time counter. When the last is removed, you may cast it without paying its mana cost.)\\n{T}, Sacrifice Lotus Bloom: Add three mana of any one color.",
+   "Cabal Therapy": "{B} [Sorcery] Choose a nonland card name. Target player reveals their hand and discards all cards with that name.\\nFlashback—Sacrifice a creature. (You may cast this card from your graveyard for its flashback cost. Then exile it.)",
+   "Silent Departure": "{U} [Sorcery] Return target creature to its owner's hand.\\nFlashback {4}{U} (You may cast this card from your graveyard for its flashback cost. Then exile it.)",
+   "Vampiric Tutor": "{B} [Instant] Search your library for a card, then shuffle and put that card on top. You lose 2 life.",
+   "Sol Ring": "{1} [Artifact] {T}: Add {C}{C}.",
+   "Demonic Tutor": "{1}{B} [Sorcery] Search your library for a card, put that card into your hand, then shuffle.",
+   "Chainer's Edict": "{1}{B} [Sorcery] Target player sacrifices a creature.\\nFlashback {5}{B}{B} (You may cast this card from your graveyard for its flashback cost. Then exile it.)",
+   "Momentary Blink": "{1}{W} [Instant] Exile target creature you control, then return it to the battlefield under its owner's control.\\nFlashback {3}{U} (You may cast this card from your graveyard for its flashback cost. Then exile it.)",
+   "Phantasmal Image": "{1}{U} [Creature - Illusion 0/0] You may have Phantasmal Image enter as a copy of any creature on the battlefield, except it's an Illusion in addition to its other types and it has \"When this creature becomes the target of a spell or ability, sacrifice it.\"",
+   "Snapcaster Mage": "{1}{U} [Creature - Human Wizard 2/1] Flash\\nWhen Snapcaster Mage enters, target instant or sorcery card in your graveyard gains flashback until end of turn. The flashback cost is equal to its mana cost. (You may cast that card from your graveyard for its flashback cost. Then exile it.)",
+   "Shaman en-Kor": "{1}{W} [Creature - Kor Cleric Shaman 1/2] {0}: The next 1 damage that would be dealt to Shaman en-Kor this turn is dealt to target creature you control instead.\\n{1}{W}: The next time a source of your choice would deal damage to target creature this turn, that damage is dealt to Shaman en-Kor instead.",
+   "Warrior en-Kor": "{W}{W} [Creature - Kor Warrior Knight 2/2] {0}: The next 1 damage that would be dealt to Warrior en-Kor this turn is dealt to target creature you control instead.",
+   "Sculpting Steel": "{3} [Artifact] You may have Sculpting Steel enter as a copy of any artifact on the battlefield.",
+   "Essence Harvest": "{2}{B} [Sorcery] Target player loses X life and you gain X life, where X is the greatest power among creatures you control.",
+   "Runic Repetition": "{2}{U} [Sorcery] Return target exiled card with flashback you own to your hand.",
+   "Auramancer": "{2}{W} [Creature - Human Wizard 2/2] When Auramancer enters, you may return target enchantment card from your graveyard to your hand.",
+   "Solitary Confinement": "{2}{W} [Enchantment] At the beginning of your upkeep, sacrifice Solitary Confinement unless you discard a card.\\nSkip your draw step.\\nYou have shroud. (You can't be the target of spells or abilities.)\\nPrevent all damage that would be dealt to you.",
+   "Words of Wind": "{2}{U} [Enchantment] {1}: The next time you would draw a card this turn, each player returns a permanent they control to its owner's hand instead.",
+   "Dread Return": "{2}{B}{B} [Sorcery] Return target creature card from your graveyard to the battlefield.\\nFlashback—Sacrifice three creatures. (You may cast this card from your graveyard for its flashback cost. Then exile it.)",
+   "Faith's Reward": "{3}{W} [Instant] Return to the battlefield all permanent cards in your graveyard that were put there from the battlefield this turn.",
+   "Archaeomancer": "{2}{U}{U} [Creature - Human Wizard 1/2] When Archaeomancer enters, return target instant or sorcery card from your graveyard to your hand.",
+   "Grasp of Phantoms": "{3}{U} [Sorcery] Put target creature on top of its owner's library.\\nFlashback {7}{U} (You may cast this card from your graveyard for its flashback cost. Then exile it.)",
+   "Sever the Bloodline": "{3}{B} [Sorcery] Exile target creature and all other creatures with the same name as that creature.\\nFlashback {5}{B}{B} (You may cast this card from your graveyard for its flashback cost. Then exile it.)",
+   "Phyrexian Metamorph": "{3}{U/P} [Artifact Creature - Phyrexian Shapeshifter 0/0] ({U/P} can be paid with either {U} or 2 life.)\\nYou may have Phyrexian Metamorph enter as a copy of any artifact or creature on the battlefield, except it's an artifact in addition to its other types.",
+   "Time Warp": "{3}{U}{U} [Sorcery] Target player takes an extra turn after this one.",
+   "Dralnu, Lich Lord": "{3}{U}{B} [Legendary Creature - Zombie Wizard 3/3] If damage would be dealt to Dralnu, Lich Lord, sacrifice that many permanents instead.\\n{T}: Target instant or sorcery card in your graveyard gains flashback until end of turn. The flashback cost is equal to its mana cost. (You may cast that card from your graveyard for its flashback cost. Then exile it.)",
+   "Karmic Guide": "{3}{W}{W} [Creature - Angel Spirit 2/2] Flying, protection from black\\nEcho {3}{W}{W} (At the beginning of your upkeep, if this came under your control since the beginning of your last upkeep, sacrifice it unless you pay its echo cost.)\\nWhen Karmic Guide enters, return target creature card from your graveyard to the battlefield.",
+   "Sun Titan": "{4}{W}{W} [Creature - Giant 6/6] Vigilance\\nWhenever Sun Titan enters or attacks, you may return target permanent card with mana value 3 or less from your graveyard to the battlefield.",
+   "Sutured Ghoul": "{4}{B}{B}{B} [Creature - Zombie 0/0] Trample\\nAs Sutured Ghoul enters, exile any number of creature cards from your graveyard.\\nSutured Ghoul's power is equal to the total power of the exiled cards and its toughness is equal to their total toughness.",
+   "Vish Kal, Blood Arbiter": "{4}{W}{B}{B} [Legendary Creature - Vampire 5/5] Flying, lifelink\\nSacrifice a creature: Put X +1/+1 counters on Vish Kal, Blood Arbiter, where X is the sacrificed creature's power.\\nRemove all +1/+1 counters from Vish Kal: Target creature gets -1/-1 until end of turn for each +1/+1 counter removed this way.",
+   "Army of the Damned": "{5}{B}{B}{B} [Sorcery] Create thirteen tapped 2/2 black Zombie creature tokens.\\nFlashback {7}{B}{B}{B} (You may cast this card from your graveyard for its flashback cost. Then exile it.)",
+   "Increasing Confusion": "{X}{U} [Sorcery] Target player mills X cards. If this spell was cast from a graveyard, that player mills twice that many cards instead.\\nFlashback {X}{U} (You may cast this card from your graveyard for its flashback cost. Then exile it.)"
+  }
+ },
+ "kind": {
+  "opponents": 1,
+  "their_life": {
+   "Progenitus": 40
+  },
+  "won_by": [
+   "combat damage"
+  ],
+  "plays": 10,
+  "questions": 26,
+  "extra_turns": 0,
+  "shuffles": 0,
+  "attack_wins": "no",
+  "forge_ai_wins_unopposed": false,
+  "random_wins_unopposed": "0/20"
+ },
+ "measure": {},
+ "proof": {
+  "book": [
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Dread Return {0}, Sacrifice three creatures from graveyard",
+    "of": 4,
+    "then": 1
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Dread Return",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Karmic Guide 2/2 (yours, Graveyard)",
+    "of": 12,
+    "then": 2
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Karmic Guide",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Sun Titan 6/6 (yours, Graveyard)",
+    "of": 14,
+    "then": 3
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Sun Titan",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Phantasmal Image 0/0 (yours, Graveyard)",
+    "of": 15,
+    "then": 4
+   },
+   {
+    "ask": [
+     "confirm",
+     "Sun Titan",
+     "Use this optional triggered ability",
+     "MAIN1"
+    ],
+    "say": "Yes: put it on the stack",
+    "of": 2,
+    "then": 5
+   },
+   {
+    "ask": [
+     "confirm",
+     "Phantasmal Image",
+     "Apply this replacement effect?",
+     "MAIN1"
+    ],
+    "say": "Yes",
+    "of": 2,
+    "then": 6
+   },
+   {
+    "ask": [
+     "choose_entity",
+     "Phantasmal Image",
+     "Choose a card ",
+     "MAIN1"
+    ],
+    "say": "Karmic Guide 2/2 (yours, Battlefield)",
+    "of": 2,
+    "then": 7
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Karmic Guide",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Phyrexian Metamorph 0/0 (yours, Graveyard)",
+    "of": 12,
+    "then": 8
+   },
+   {
+    "ask": [
+     "confirm",
+     "Phyrexian Metamorph",
+     "Apply this replacement effect?",
+     "MAIN1"
+    ],
+    "say": "Yes",
+    "of": 2,
+    "then": 9
+   },
+   {
+    "ask": [
+     "choose_entity",
+     "Phyrexian Metamorph",
+     "Choose a card ",
+     "MAIN1"
+    ],
+    "say": "Sun Titan 6/6 (yours, Battlefield)",
+    "of": 3,
+    "then": 10
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Sun Titan",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Sculpting Steel (yours, Graveyard)",
+    "of": 14,
+    "then": 11
+   },
+   {
+    "ask": [
+     "confirm",
+     "Sun Titan",
+     "Use this optional triggered ability",
+     "MAIN1"
+    ],
+    "say": "Yes: put it on the stack",
+    "of": 2,
+    "then": 12
+   },
+   {
+    "ask": [
+     "confirm",
+     "Sculpting Steel",
+     "Apply this replacement effect?",
+     "MAIN1"
+    ],
+    "say": "Yes",
+    "of": 2,
+    "then": 13
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Sun Titan",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Lotus Bloom (yours, Graveyard)",
+    "of": 13,
+    "then": 14
+   },
+   {
+    "ask": [
+     "confirm",
+     "Sun Titan",
+     "Use this optional triggered ability",
+     "MAIN1"
+    ],
+    "say": "Yes: put it on the stack",
+    "of": 2,
+    "then": 15
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Cabal Therapy {0}, Sacrifice a creature from graveyard",
+    "of": 3,
+    "then": 16
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Cabal Therapy",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Progenitus, 40 life",
+    "of": 2,
+    "then": 17
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "Cabal Therapy",
+     "Sacrifice 1 to pay: Sacrifice a creature",
+     "MAIN1"
+    ],
+    "say": "Karmic Guide {3}{W}{W} — Creature - Angel Spirit Illusion",
+    "of": 4,
+    "then": 18
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 19
+   },
+   {
+    "ask": [
+     "choose_entity",
+     "Cabal Therapy",
+     "Choose a nonland card name.",
+     "MAIN1"
+    ],
+    "say": "Archaeomancer",
+    "of": 38,
+    "then": 20
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority (go on to the next step)",
+    "of": 2,
+    "then": 21
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Karmic Guide 2/2 [Echo:3 W W, Flying, Haste, Protection from black]: Attack Progenitus, 40 life, 0 untapped creature(s) / Sun Titan 6/6 [Haste, Vigilance] [Artifact Creature - Giant]: Attack Progenitus, 40 life, 0 untapped creature(s) / Sun Titan 6/6 [Haste, Vigilance] [Artifact Creature - Giant]: Attack Progenitus, 40 life, 0 untapped creature(s) / Sun Titan 6/6 [Haste, Vigilance] [Creature - Giant]: Attack Progenitus, 40 life, 0 untapped creature(s)",
+    "of": 12,
+    "then": 22
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Sun Titan",
+     "Choose targets",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Snapcaster Mage 2/1 (yours, Graveyard)",
+    "of": 13,
+    "then": 23
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Sun Titan",
+     "Choose targets",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Phantasmal Image 0/0 (yours, Graveyard)",
+    "of": 13,
+    "then": 24
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Sun Titan",
+     "Choose targets",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Sol Ring (yours, Graveyard)",
+    "of": 13,
+    "then": 25
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 26
+   },
+   {
+    "ask": [
+     "confirm",
+     "Sun Titan",
+     "Use this optional triggered ability",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Yes: put it on the stack",
+    "of": 2,
+    "then": 27
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 28
+   },
+   {
+    "ask": [
+     "confirm",
+     "Sun Titan",
+     "Use this optional triggered ability",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Yes: put it on the stack",
+    "of": 2,
+    "then": 29
+   },
+   {
+    "ask": [
+     "confirm",
+     "Phantasmal Image",
+     "Apply this replacement effect?",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Yes",
+    "of": 2,
+    "then": 30
+   },
+   {
+    "ask": [
+     "choose_entity",
+     "Phantasmal Image",
+     "Choose a card ",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Karmic Guide 2/2 (yours, Battlefield)",
+    "of": 3,
+    "then": 31
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Karmic Guide",
+     "Choose targets",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Vish Kal, Blood Arbiter 5/5 (yours, Graveyard)",
+    "of": 11,
+    "then": 32
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 33
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Pass priority",
+    "of": 5,
+    "then": 34
+   },
+   {
+    "ask": [
+     "confirm",
+     "Sun Titan",
+     "Use this optional triggered ability",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Yes: put it on the stack",
+    "of": 2,
+    "then": 35
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Snapcaster Mage",
+     "Choose targets",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Essence Harvest (yours, Graveyard)",
+    "of": 13,
+    "then": 36
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Pass priority",
+    "of": 5,
+    "then": 37
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Pass priority",
+    "of": 5,
+    "then": 38
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pass priority",
+    "of": 5,
+    "then": 39
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Activate Vish Kal, Blood Arbiter: Sacrifice a creature: Put X +1/+1 counters on CARDNAME, where X is the sacrificed creature's power.",
+    "of": 7,
+    "then": 40
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "Vish Kal, Blood Arbiter",
+     "Sacrifice 1 to pay: Sacrifice a creature",
+     "MAIN2"
+    ],
+    "say": "Sun Titan {4}{W}{W} — Creature - Giant",
+    "of": 6,
+    "then": 41
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Pass priority",
+    "of": 5,
+    "then": 42
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Activate Vish Kal, Blood Arbiter: Sacrifice a creature: Put X +1/+1 counters on CARDNAME, where X is the sacrificed creature's power.",
+    "of": 7,
+    "then": 43
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "Vish Kal, Blood Arbiter",
+     "Sacrifice 1 to pay: Sacrifice a creature",
+     "MAIN2"
+    ],
+    "say": "Sun Titan {4}{W}{W} — Artifact Creature - Giant (2 copies)",
+    "of": 5,
+    "then": 44
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Pass priority",
+    "of": 5,
+    "then": 45
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Activate Vish Kal, Blood Arbiter: Sacrifice a creature: Put X +1/+1 counters on CARDNAME, where X is the sacrificed creature's power.",
+    "of": 7,
+    "then": 46
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "Vish Kal, Blood Arbiter",
+     "Sacrifice 1 to pay: Sacrifice a creature",
+     "MAIN2"
+    ],
+    "say": "Sun Titan {4}{W}{W} — Artifact Creature - Giant",
+    "of": 5,
+    "then": 47
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Pass priority",
+    "of": 5,
+    "then": 48
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Activate Vish Kal, Blood Arbiter: Sacrifice a creature: Put X +1/+1 counters on CARDNAME, where X is the sacrificed creature's power.",
+    "of": 7,
+    "then": 49
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "Vish Kal, Blood Arbiter",
+     "Sacrifice 1 to pay: Sacrifice a creature",
+     "MAIN2"
+    ],
+    "say": "Karmic Guide {3}{W}{W} — Creature - Angel Spirit",
+    "of": 4,
+    "then": 50
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Pass priority",
+    "of": 5,
+    "then": 51
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Activate Vish Kal, Blood Arbiter: Sacrifice a creature: Put X +1/+1 counters on CARDNAME, where X is the sacrificed creature's power.",
+    "of": 7,
+    "then": 52
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "Vish Kal, Blood Arbiter",
+     "Sacrifice 1 to pay: Sacrifice a creature",
+     "MAIN2"
+    ],
+    "say": "Karmic Guide {3}{W}{W} — Creature - Angel Spirit Illusion",
+    "of": 3,
+    "then": 53
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Pass priority",
+    "of": 5,
+    "then": 54
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Activate Vish Kal, Blood Arbiter: Sacrifice a creature: Put X +1/+1 counters on CARDNAME, where X is the sacrificed creature's power.",
+    "of": 7,
+    "then": 55
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "Vish Kal, Blood Arbiter",
+     "Sacrifice 1 to pay: Sacrifice a creature",
+     "MAIN2"
+    ],
+    "say": "Snapcaster Mage {1}{U} — Creature - Human Wizard",
+    "of": 2,
+    "then": 56
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Pass priority",
+    "of": 5,
+    "then": 57
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Cast Essence Harvest {2}{B} from graveyard",
+    "of": 7,
+    "then": 58
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Essence Harvest",
+     "Choose targets",
+     "MAIN2"
+    ],
+    "say": "Progenitus, 20 life",
+    "of": 2,
+    "then": 59
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Pass priority",
+    "of": 1,
+    "then": -1
+   }
+  ],
+  "cards": [
+   "Cabal Therapy",
+   "Dread Return",
+   "Essence Harvest",
+   "Vish Kal, Blood Arbiter"
+  ],
+  "library": "shown",
+  "runs": 3,
+  "opponents_questions": 0,
+  "whole": true
+ },
+ "source": {
+  "published": "Star City Games 47: Cephalid Nightmare",
+  "url": "https://articles.starcitygames.com/articles/mind-twists-7/",
+  "changed": "the opponent's commander, which was not named, is Progenitus"
+ },
+ "position": {
+  "names": [
+   "Chromium",
+   "Progenitus"
+  ],
+  "round": 6,
+  "board": [
+   "activeplayer=p0",
+   "activephase=MAIN1",
+   "p0life=40",
+   "p0battlefield=Nomads en-Kor;Cephalid Illusionist;Narcomoeba;Plains|Tapped;Island|Tapped",
+   "p0hand=",
+   "p0graveyard=Lotus Bloom;Cabal Therapy;Silent Departure;Vampiric Tutor;Sol Ring;Demonic Tutor;Chainer's Edict;Momentary Blink;Phantasmal Image;Snapcaster Mage;Shaman en-Kor;Warrior en-Kor;Sculpting Steel;Essence Harvest;Runic Repetition;Auramancer;Solitary Confinement;Words of Wind;Dread Return;Faith's Reward;Archaeomancer;Grasp of Phantoms;Sever the Bloodline;Phyrexian Metamorph;Time Warp;Dralnu, Lich Lord;Karmic Guide;Sun Titan;Sutured Ghoul;Vish Kal, Blood Arbiter;Army of the Damned;Increasing Confusion;Plains;Island",
+   "p0library=",
+   "p0exile=",
+   "p1life=40",
+   "p1battlefield=Forest|Tapped;Concordant Crossroads",
+   "p1hand=",
+   "p1graveyard=",
+   "p1library=Plains;Island;Swamp;Mountain;Forest;Plains;Island;Swamp;Mountain;Forest",
+   "p1exile=",
+   "p0command=Chromium|IsCommander",
+   "p1command=Progenitus|IsCommander"
+  ],
+  "copies": [],
+  "commander_damage": [],
+  "commander_casts": [
+   {
+    "owner": 0,
+    "commander": "Chromium",
+    "n": 4
+   },
+   {
+    "owner": 1,
+    "commander": "Progenitus",
+    "n": 4
+   }
+  ]
+ }
+}

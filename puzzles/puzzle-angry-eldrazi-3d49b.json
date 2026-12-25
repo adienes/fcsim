@@ -1,0 +1,724 @@
+{
+ "id": "puzzle-angry-eldrazi-3d49b",
+ "scored": "won if the game is won before an opponent takes a turn, or by its draw from an empty library",
+ "to_move": "Yidris",
+ "commander": [
+  "Yidris, Maelstrom Wielder"
+ ],
+ "theme": "Puzzle #1: Angry Eldrazi",
+ "shown": {
+  "hands": true,
+  "library": true
+ },
+ "view": {
+  "turn": 1,
+  "round": 6,
+  "phase": "MAIN1",
+  "active_player": "Yidris",
+  "priority_player": "Yidris",
+  "viewer": "Yidris",
+  "is_your_turn": true,
+  "players": [
+   {
+    "name": "Yidris",
+    "life": 20,
+    "alive": true,
+    "hand_count": 3,
+    "library_count": 1,
+    "lands_played_this_turn": 0,
+    "max_land_plays": 1,
+    "command_zone": [
+     {
+      "id": 17,
+      "name": "Yidris, Maelstrom Wielder",
+      "mana_cost": "{U}{B}{R}{G}",
+      "mana_value": 4,
+      "types": "Legendary Creature - Ogre Wizard",
+      "is_commander": true,
+      "times_cast": 4,
+      "text": "Trample\\nWhenever Yidris, Maelstrom Wielder deals combat damage to a player, as you cast spells from your hand this turn, they gain cascade. (When you cast the spell, exile cards from the top of your library until you exile a nonland card that costs less. You may cast it without paying its mana cost. Put the exiled cards on the bottom in a random order.)"
+     }
+    ],
+    "battlefield": [
+     {
+      "id": 7,
+      "name": "Overtaker",
+      "types": "Creature - Merfolk Spellshaper",
+      "text": "{3}{U}, {T}, Discard a card: Untap target creature and gain control of it until end of turn. That creature gains haste until end of turn.",
+      "power": 1,
+      "toughness": 1
+     },
+     {
+      "id": 8,
+      "name": "Heartbeat of Spring",
+      "types": "Enchantment",
+      "text": "Whenever a player taps a land for mana, that player adds one mana of any type that land produced."
+     },
+     {
+      "id": 9,
+      "name": "Greenseeker",
+      "types": "Creature - Elf Spellshaper",
+      "text": "{G}, {T}, Discard a card: Search your library for a basic land card, reveal it, put it into your hand, then shuffle.",
+      "power": 1,
+      "toughness": 1
+     },
+     {
+      "id": 10,
+      "name": "Bog Witch",
+      "types": "Creature - Human Spellshaper",
+      "text": "{B}, {T}, Discard a card: Add {B}{B}{B}.",
+      "power": 1,
+      "toughness": 1
+     },
+     {
+      "id": 11,
+      "name": "Pitchstone Wall",
+      "types": "Creature - Wall",
+      "text": "Defender (This creature can't attack.)\\nWhenever you discard a card, you may sacrifice Pitchstone Wall. If you do, return the discarded card from your graveyard to your hand.",
+      "power": 2,
+      "toughness": 5,
+      "keywords": [
+       "Defender"
+      ]
+     },
+     {
+      "id": 12,
+      "name": "Mountain",
+      "types": "Basic Land - Mountain",
+      "text": "({T}: Add {R}.)"
+     },
+     {
+      "id": 13,
+      "name": "Mountain",
+      "types": "Basic Land - Mountain",
+      "text": "({T}: Add {R}.)"
+     },
+     {
+      "id": 14,
+      "name": "Forest",
+      "types": "Basic Land - Forest",
+      "text": "({T}: Add {G}.)"
+     },
+     {
+      "id": 15,
+      "name": "Forest",
+      "types": "Basic Land - Forest",
+      "text": "({T}: Add {G}.)"
+     },
+     {
+      "id": 16,
+      "name": "Simic Growth Chamber",
+      "types": "Land",
+      "text": "Simic Growth Chamber enters tapped.\\nWhen Simic Growth Chamber enters, return a land you control to its owner's hand.\\n{T}: Add {G}{U}."
+     }
+    ],
+    "lands_total": 5,
+    "lands_untapped": 5,
+    "mana_available": 8,
+    "mana_sources": [
+     "Bog Witch: {B}, {T}, Discard a card: Add {B}{B}{B}.",
+     "Mountain: {T}: Add {R}.",
+     "Mountain: {T}: Add {R}.",
+     "Forest: {T}: Add {G}.",
+     "Forest: {T}: Add {G}.",
+     "Simic Growth Chamber: {T}: Add {G}{U}."
+    ],
+    "graveyard": [
+     "Island",
+     "Forest"
+    ],
+    "graveyard_details": [
+     {
+      "name": "Island",
+      "types": "Basic Land - Island",
+      "mana_value": 0
+     },
+     {
+      "name": "Forest",
+      "types": "Basic Land - Forest",
+      "mana_value": 0
+     }
+    ],
+    "graveyard_count": 2,
+    "known_library": [
+     {
+      "name": "Swamp",
+      "from_top": 1
+     }
+    ]
+   },
+   {
+    "name": "Urza",
+    "life": 20,
+    "alive": true,
+    "hand_count": 0,
+    "library_count": 10,
+    "lands_played_this_turn": 0,
+    "max_land_plays": 1,
+    "command_zone": [
+     {
+      "id": 39,
+      "name": "Urza, Lord High Artificer",
+      "mana_cost": "{2}{U}{U}",
+      "mana_value": 4,
+      "types": "Legendary Creature - Human Artificer",
+      "is_commander": true,
+      "times_cast": 4,
+      "text": "When Urza, Lord High Artificer enters, create a 0/0 colorless Construct artifact creature token with \"This token gets +1/+1 for each artifact you control.\"\\nTap an untapped artifact you control: Add {U}.\\n{5}: Shuffle your library, then exile the top card. Until end of turn, you may play that card without paying its mana cost."
+     }
+    ],
+    "battlefield": [
+     {
+      "id": 30,
+      "name": "Ulamog, the Infinite Gyre",
+      "types": "Legendary Creature - Eldrazi",
+      "text": "When you cast this spell, destroy target permanent.\\nIndestructible\\nAnnihilator 4 (Whenever this creature attacks, defending player sacrifices four permanents.)\\nWhen Ulamog, the Infinite Gyre is put into a graveyard from anywhere, its owner shuffles their graveyard into their library.",
+      "power": 10,
+      "toughness": 10,
+      "keywords": [
+       "Indestructible",
+       "Annihilator:4"
+      ]
+     },
+     {
+      "id": 31,
+      "name": "Artisan of Kozilek",
+      "types": "Creature - Eldrazi",
+      "text": "When you cast this spell, you may return target creature card from your graveyard to the battlefield.\\nAnnihilator 2 (Whenever this creature attacks, defending player sacrifices two permanents.)",
+      "power": 10,
+      "toughness": 9,
+      "keywords": [
+       "Annihilator:2"
+      ]
+     },
+     {
+      "id": 32,
+      "name": "Ulamog's Crusher",
+      "types": "Creature - Eldrazi",
+      "text": "Annihilator 2 (Whenever this creature attacks, defending player sacrifices two permanents.)\\nUlamog's Crusher attacks each combat if able.",
+      "power": 8,
+      "toughness": 8,
+      "keywords": [
+       "Annihilator:2"
+      ]
+     },
+     {
+      "id": 33,
+      "name": "Pathrazer of Ulamog",
+      "types": "Creature - Eldrazi",
+      "text": "Annihilator 3 (Whenever this creature attacks, defending player sacrifices three permanents.)\\nPathrazer of Ulamog can't be blocked except by three or more creatures.",
+      "power": 9,
+      "toughness": 9,
+      "keywords": [
+       "Annihilator:3"
+      ]
+     },
+     {
+      "id": 34,
+      "name": "Spawnsire of Ulamog",
+      "types": "Creature - Eldrazi",
+      "text": "Annihilator 1 (Whenever this creature attacks, defending player sacrifices a permanent.)\\n{4}: Create two 0/1 colorless Eldrazi Spawn creature tokens. They have \"Sacrifice this creature: Add {C}.\"\\n{20}: Cast any number of Eldrazi spells from among cards you own outside the game without paying their mana costs.",
+      "power": 7,
+      "toughness": 11,
+      "keywords": [
+       "Annihilator:1"
+      ]
+     },
+     {
+      "id": 35,
+      "name": "Eye of Ugin",
+      "types": "Legendary Land",
+      "text": "Colorless Eldrazi spells you cast cost {2} less to cast.\\n{7}, {T}: Search your library for a colorless creature card, reveal it, put it into your hand, then shuffle."
+     },
+     {
+      "id": 36,
+      "name": "Eldrazi Temple",
+      "types": "Land",
+      "text": "{T}: Add {C}.\\n{T}: Add {C}{C}. Spend this mana only to cast colorless Eldrazi spells or activate abilities of colorless Eldrazi.",
+      "tapped": true
+     },
+     {
+      "id": 37,
+      "name": "Eldrazi Temple",
+      "types": "Land",
+      "text": "{T}: Add {C}.\\n{T}: Add {C}{C}. Spend this mana only to cast colorless Eldrazi spells or activate abilities of colorless Eldrazi.",
+      "tapped": true
+     },
+     {
+      "id": 38,
+      "name": "Eldrazi Temple",
+      "types": "Land",
+      "text": "{T}: Add {C}.\\n{T}: Add {C}{C}. Spend this mana only to cast colorless Eldrazi spells or activate abilities of colorless Eldrazi.",
+      "tapped": true
+     }
+    ],
+    "lands_total": 4,
+    "lands_untapped": 1,
+    "mana_available": 0,
+    "graveyard": [],
+    "graveyard_count": 0
+   }
+  ],
+  "hand": [
+   {
+    "id": 1,
+    "name": "Kozilek, Butcher of Truth",
+    "mana_cost": "{10}",
+    "mana_value": 10,
+    "types": "Legendary Creature - Eldrazi",
+    "oracle_text": "When you cast this spell, draw four cards.\\nAnnihilator 4 (Whenever this creature attacks, defending player sacrifices four permanents.)\\nWhen Kozilek, Butcher of Truth is put into a graveyard from anywhere, its owner shuffles their graveyard into their library.",
+    "power": 12,
+    "toughness": 12
+   },
+   {
+    "id": 2,
+    "name": "Anger",
+    "mana_cost": "{3}{R}",
+    "mana_value": 4,
+    "types": "Creature - Incarnation",
+    "oracle_text": "Haste\\nAs long as Anger is in your graveyard and you control a Mountain, creatures you control have haste.",
+    "power": 2,
+    "toughness": 2
+   },
+   {
+    "id": 3,
+    "name": "Lightning Greaves",
+    "mana_cost": "{2}",
+    "mana_value": 2,
+    "types": "Artifact - Equipment",
+    "oracle_text": "Equipped creature has haste and shroud. (It can't be the target of spells or abilities.)\\nEquip {0}"
+   }
+  ],
+  "stack": [],
+  "recent_log": [],
+  "log_size": 4
+ },
+ "kind": {
+  "opponents": 1,
+  "their_life": {
+   "Urza": 20
+  },
+  "won_by": [
+   "combat damage"
+  ],
+  "plays": 12,
+  "questions": 18,
+  "extra_turns": 0,
+  "shuffles": 2,
+  "attack_wins": "no",
+  "forge_ai_wins_unopposed": false,
+  "random_wins_unopposed": "0/20"
+ },
+ "measure": {},
+ "proof": {
+  "book": [
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Activate Forest: {T}: Add {G}.",
+    "of": 9,
+    "then": 1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Activate Greenseeker: {G}, {T}, Discard a card: Search your library for a basic land card, reveal it, put it into your hand, then shuffle.",
+    "of": 9,
+    "then": 2
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "Greenseeker",
+     "Discard 1 to pay: Discard a card",
+     "MAIN1"
+    ],
+    "say": "Lightning Greaves {2} — Artifact - Equipment",
+    "of": 3,
+    "then": 3
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 5,
+    "then": 4
+   },
+   {
+    "ask": [
+     "confirm",
+     "Pitchstone Wall",
+     "Use this optional triggered ability",
+     "MAIN1"
+    ],
+    "say": "No: skip it",
+    "of": 2,
+    "then": 5
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 5,
+    "then": 6
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "Greenseeker",
+     "Select a card from your library",
+     "MAIN1"
+    ],
+    "say": "Swamp — Basic Land - Swamp",
+    "of": 2,
+    "then": 7
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Play Swamp",
+    "of": 8,
+    "then": 8
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Activate Swamp: {T}: Add {B}.",
+    "of": 10,
+    "then": 9
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Activate Bog Witch: {B}, {T}, Discard a card: Add {B}{B}{B}.",
+    "of": 9,
+    "then": 10
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "Bog Witch",
+     "Discard 1 to pay: Discard a card",
+     "MAIN1"
+    ],
+    "say": "Kozilek, Butcher of Truth {10} — Legendary Creature - Eldrazi",
+    "of": 2,
+    "then": 11
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "",
+     "Order your simultaneous triggers: list all of them, the first to resolve first",
+     "MAIN1"
+    ],
+    "say": "Pitchstone Wall (trigger) / Kozilek, Butcher of Truth (trigger)",
+    "of": 2,
+    "then": 12
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 5,
+    "then": 13
+   },
+   {
+    "ask": [
+     "confirm",
+     "Pitchstone Wall",
+     "Use this optional triggered ability",
+     "MAIN1"
+    ],
+    "say": "Yes: put it on the stack",
+    "of": 2,
+    "then": 14
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 5,
+    "then": 15
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Activate Mountain: {T}: Add {R}.",
+    "of": 8,
+    "then": 16
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Activate Mountain: {T}: Add {R}.",
+    "of": 8,
+    "then": 17
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Activate Forest: {T}: Add {G}.",
+    "of": 7,
+    "then": 18
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Kozilek, Butcher of Truth {10}",
+    "of": 6,
+    "then": 19
+   },
+   {
+    "ask": [
+     "choose_modes",
+     "Kozilek, Butcher of Truth",
+     "Which of your floating mana pays {10}",
+     "MAIN1"
+    ],
+    "say": "Pay with {B}{B}{B}{B}{R}{R}{R}{R}{G}{G}, keep {G}",
+    "of": 3,
+    "then": 20
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 21
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 22
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Activate Simic Growth Chamber: {T}: Add {G}{U}.",
+    "of": 4,
+    "then": 23
+   },
+   {
+    "ask": [
+     "choose_entity",
+     "Heartbeat of Spring",
+     "Select Mana to Produce",
+     "MAIN1"
+    ],
+    "say": "green",
+    "of": 2,
+    "then": 24
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Activate Overtaker: {3}{U}, {T}, Discard a card: Untap target creature and gain control of it until end of turn. That creature gains haste until end of turn.",
+    "of": 3,
+    "then": 25
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Overtaker",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Ulamog, the Infinite Gyre 10/10 (Urza's, Battlefield)",
+    "of": 9,
+    "then": 26
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "Overtaker",
+     "Discard 1 to pay: Discard a card",
+     "MAIN1"
+    ],
+    "say": "Anger {3}{R} — Creature - Incarnation",
+    "of": 5,
+    "then": 27
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Kozilek, Butcher of Truth 12/12 [Annihilator:4, Haste]: Attack Urza, 20 life, 4 untapped creature(s) / Ulamog, the Infinite Gyre 10/10 [Annihilator:4, Haste, Indestructible]: Attack Urza, 20 life, 4 untapped creature(s)",
+    "of": 4,
+    "then": 28
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "Ulamog, the Infinite Gyre",
+     "Sacrifice 4 permanent",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "if": {
+     "Artisan of Kozilek {9} — Creature - Eldrazi / Pathrazer of Ulamog {11} — Creature - Eldrazi / Spawnsire of Ulamog {10} — Creature - Eldrazi / Ulamog's Crusher {8} — Creature - Eldrazi": -1,
+     "Artisan of Kozilek {9} — Creature - Eldrazi / Eye of Ugin — Legendary Land / Pathrazer of Ulamog {11} — Creature - Eldrazi / Ulamog's Crusher {8} — Creature - Eldrazi": -1,
+     "Artisan of Kozilek {9} — Creature - Eldrazi / Eldrazi Temple — Land (3 copies) / Pathrazer of Ulamog {11} — Creature - Eldrazi / Ulamog's Crusher {8} — Creature - Eldrazi": -1,
+     "Artisan of Kozilek {9} — Creature - Eldrazi / Eye of Ugin — Legendary Land / Spawnsire of Ulamog {10} — Creature - Eldrazi / Ulamog's Crusher {8} — Creature - Eldrazi": -1,
+     "Artisan of Kozilek {9} — Creature - Eldrazi / Eldrazi Temple — Land (3 copies) / Spawnsire of Ulamog {10} — Creature - Eldrazi / Ulamog's Crusher {8} — Creature - Eldrazi": -1,
+     "Artisan of Kozilek {9} — Creature - Eldrazi / Eldrazi Temple — Land (3 copies) / Eye of Ugin — Legendary Land / Ulamog's Crusher {8} — Creature - Eldrazi": -1,
+     "Artisan of Kozilek {9} — Creature - Eldrazi / Eldrazi Temple — Land (3 copies) / Eldrazi Temple — Land (3 copies) / Ulamog's Crusher {8} — Creature - Eldrazi": -1,
+     "Artisan of Kozilek {9} — Creature - Eldrazi / Eye of Ugin — Legendary Land / Pathrazer of Ulamog {11} — Creature - Eldrazi / Spawnsire of Ulamog {10} — Creature - Eldrazi": -1,
+     "Artisan of Kozilek {9} — Creature - Eldrazi / Eldrazi Temple — Land (3 copies) / Pathrazer of Ulamog {11} — Creature - Eldrazi / Spawnsire of Ulamog {10} — Creature - Eldrazi": -1,
+     "Artisan of Kozilek {9} — Creature - Eldrazi / Eldrazi Temple — Land (3 copies) / Eye of Ugin — Legendary Land / Pathrazer of Ulamog {11} — Creature - Eldrazi": -1,
+     "Artisan of Kozilek {9} — Creature - Eldrazi / Eldrazi Temple — Land (3 copies) / Eldrazi Temple — Land (3 copies) / Pathrazer of Ulamog {11} — Creature - Eldrazi": -1,
+     "Artisan of Kozilek {9} — Creature - Eldrazi / Eldrazi Temple — Land (3 copies) / Eye of Ugin — Legendary Land / Spawnsire of Ulamog {10} — Creature - Eldrazi": -1,
+     "Artisan of Kozilek {9} — Creature - Eldrazi / Eldrazi Temple — Land (3 copies) / Eldrazi Temple — Land (3 copies) / Spawnsire of Ulamog {10} — Creature - Eldrazi": -1,
+     "Artisan of Kozilek {9} — Creature - Eldrazi / Eldrazi Temple — Land (3 copies) / Eldrazi Temple — Land (3 copies) / Eye of Ugin — Legendary Land": -1,
+     "Artisan of Kozilek {9} — Creature - Eldrazi / Eldrazi Temple — Land (3 copies) / Eldrazi Temple — Land (3 copies) / Eldrazi Temple — Land (3 copies)": -1,
+     "Eye of Ugin — Legendary Land / Pathrazer of Ulamog {11} — Creature - Eldrazi / Spawnsire of Ulamog {10} — Creature - Eldrazi / Ulamog's Crusher {8} — Creature - Eldrazi": -1,
+     "Eldrazi Temple — Land (3 copies) / Pathrazer of Ulamog {11} — Creature - Eldrazi / Spawnsire of Ulamog {10} — Creature - Eldrazi / Ulamog's Crusher {8} — Creature - Eldrazi": -1,
+     "Eldrazi Temple — Land (3 copies) / Eye of Ugin — Legendary Land / Pathrazer of Ulamog {11} — Creature - Eldrazi / Ulamog's Crusher {8} — Creature - Eldrazi": -1,
+     "Eldrazi Temple — Land (3 copies) / Eldrazi Temple — Land (3 copies) / Pathrazer of Ulamog {11} — Creature - Eldrazi / Ulamog's Crusher {8} — Creature - Eldrazi": -1,
+     "Eldrazi Temple — Land (3 copies) / Eye of Ugin — Legendary Land / Spawnsire of Ulamog {10} — Creature - Eldrazi / Ulamog's Crusher {8} — Creature - Eldrazi": -1,
+     "Eldrazi Temple — Land (3 copies) / Eldrazi Temple — Land (3 copies) / Spawnsire of Ulamog {10} — Creature - Eldrazi / Ulamog's Crusher {8} — Creature - Eldrazi": -1,
+     "Eldrazi Temple — Land (3 copies) / Eldrazi Temple — Land (3 copies) / Eye of Ugin — Legendary Land / Ulamog's Crusher {8} — Creature - Eldrazi": -1,
+     "Eldrazi Temple — Land (3 copies) / Eldrazi Temple — Land (3 copies) / Eldrazi Temple — Land (3 copies) / Ulamog's Crusher {8} — Creature - Eldrazi": -1,
+     "Eldrazi Temple — Land (3 copies) / Eye of Ugin — Legendary Land / Pathrazer of Ulamog {11} — Creature - Eldrazi / Spawnsire of Ulamog {10} — Creature - Eldrazi": -1,
+     "Eldrazi Temple — Land (3 copies) / Eldrazi Temple — Land (3 copies) / Pathrazer of Ulamog {11} — Creature - Eldrazi / Spawnsire of Ulamog {10} — Creature - Eldrazi": -1,
+     "Eldrazi Temple — Land (3 copies) / Eldrazi Temple — Land (3 copies) / Eye of Ugin — Legendary Land / Pathrazer of Ulamog {11} — Creature - Eldrazi": -1,
+     "Eldrazi Temple — Land (3 copies) / Eldrazi Temple — Land (3 copies) / Eldrazi Temple — Land (3 copies) / Pathrazer of Ulamog {11} — Creature - Eldrazi": -1,
+     "Eldrazi Temple — Land (3 copies) / Eldrazi Temple — Land (3 copies) / Eye of Ugin — Legendary Land / Spawnsire of Ulamog {10} — Creature - Eldrazi": -1,
+     "Eldrazi Temple — Land (3 copies) / Eldrazi Temple — Land (3 copies) / Eldrazi Temple — Land (3 copies) / Spawnsire of Ulamog {10} — Creature - Eldrazi": -1,
+     "Eldrazi Temple — Land (3 copies) / Eldrazi Temple — Land (3 copies) / Eldrazi Temple — Land (3 copies) / Eye of Ugin — Legendary Land": -1
+    }
+   }
+  ],
+  "cards": [
+   "Bog Witch",
+   "Forest",
+   "Greenseeker",
+   "Kozilek, Butcher of Truth",
+   "Mountain",
+   "Overtaker",
+   "Simic Growth Chamber",
+   "Swamp"
+  ],
+  "library": "shown",
+  "runs": 90,
+  "opponents_questions": 1,
+  "whole": true
+ },
+ "source": {
+  "published": "Star City Games 44: Puzzle #1: Angry Eldrazi",
+  "url": "https://articles.starcitygames.com/articles/mind-twists-6/",
+  "changed": "Emrakul is left out, which is banned in Commander: Ulamog is the one that is stolen; an Eldrazi Temple less; Spawnsire of Ulamog for It That Betrays, as the author's correction has it"
+ },
+ "position": {
+  "names": [
+   "Yidris",
+   "Urza"
+  ],
+  "round": 6,
+  "board": [
+   "activeplayer=p0",
+   "activephase=MAIN1",
+   "p0life=20",
+   "p0battlefield=Overtaker;Heartbeat of Spring;Greenseeker;Bog Witch;Pitchstone Wall;Mountain;Mountain;Forest;Forest;Simic Growth Chamber",
+   "p0hand=Kozilek, Butcher of Truth;Anger;Lightning Greaves",
+   "p0graveyard=Island;Forest",
+   "p0library=Swamp",
+   "p0exile=",
+   "p1life=20",
+   "p1battlefield=Ulamog, the Infinite Gyre;Artisan of Kozilek;Ulamog's Crusher;Pathrazer of Ulamog;Spawnsire of Ulamog;Eye of Ugin;Eldrazi Temple|Tapped;Eldrazi Temple|Tapped;Eldrazi Temple|Tapped",
+   "p1hand=",
+   "p1graveyard=",
+   "p1library=Plains;Island;Swamp;Mountain;Forest;Plains;Island;Swamp;Mountain;Forest",
+   "p1exile=",
+   "p0command=Yidris, Maelstrom Wielder|IsCommander",
+   "p1command=Urza, Lord High Artificer|IsCommander"
+  ],
+  "copies": [],
+  "commander_damage": [],
+  "commander_casts": [
+   {
+    "owner": 0,
+    "commander": "Yidris, Maelstrom Wielder",
+    "n": 4
+   },
+   {
+    "owner": 1,
+    "commander": "Urza, Lord High Artificer",
+    "n": 4
+   }
+  ],
+  "tap_by_hand": true
+ }
+}

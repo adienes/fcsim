@@ -1,0 +1,853 @@
+{
+ "id": "kibbles-and-bits-cfc54",
+ "scored": "won if the game is won before an opponent takes a turn, or by its draw from an empty library",
+ "to_move": "Winota",
+ "commander": [
+  "Winota, Joiner of Forces"
+ ],
+ "theme": "kibbles and bits",
+ "shown": {
+  "hands": true,
+  "library": true
+ },
+ "view": {
+  "turn": 1,
+  "round": 6,
+  "phase": "MAIN1",
+  "active_player": "Winota",
+  "priority_player": "Winota",
+  "viewer": "Winota",
+  "is_your_turn": true,
+  "players": [
+   {
+    "name": "Winota",
+    "life": 7,
+    "alive": true,
+    "hand_count": 5,
+    "library_count": 5,
+    "lands_played_this_turn": 0,
+    "max_land_plays": 1,
+    "command_zone": [
+     {
+      "id": 27,
+      "name": "Winota, Joiner of Forces",
+      "mana_cost": "{2}{R}{W}",
+      "mana_value": 4,
+      "types": "Legendary Creature - Human Warrior",
+      "is_commander": true,
+      "times_cast": 4,
+      "text": "Whenever a non-Human creature you control attacks, look at the top six cards of your library. You may put a Human creature card from among them onto the battlefield tapped and attacking. It gains indestructible until end of turn. Put the rest of the cards on the bottom of your library in a random order."
+     }
+    ],
+    "battlefield": [
+     {
+      "id": 11,
+      "name": "Blood Hound",
+      "types": "Creature - Dog",
+      "text": "Whenever you're dealt damage, you may put that many +1/+1 counters on Blood Hound.\\nAt the beginning of your end step, remove all +1/+1 counters from Blood Hound.",
+      "power": 1,
+      "toughness": 1
+     },
+     {
+      "id": 12,
+      "name": "Akroan Mastiff",
+      "types": "Creature - Dog",
+      "text": "{W}, {T}: Tap target creature.",
+      "power": 2,
+      "toughness": 2
+     },
+     {
+      "id": 13,
+      "name": "Lava Hounds",
+      "types": "Creature - Dog",
+      "text": "Haste\\nWhen Lava Hounds enters, it deals 4 damage to you.",
+      "power": 4,
+      "toughness": 4,
+      "keywords": [
+       "Haste"
+      ]
+     },
+     {
+      "id": 14,
+      "name": "Thraben Purebloods",
+      "types": "Creature - Dog",
+      "power": 3,
+      "toughness": 5
+     },
+     {
+      "id": 15,
+      "name": "Angelic Renewal",
+      "types": "Enchantment",
+      "text": "Whenever a creature is put into your graveyard from the battlefield, you may sacrifice Angelic Renewal. If you do, return that card to the battlefield."
+     },
+     {
+      "id": 16,
+      "name": "Erratic Portal",
+      "types": "Artifact",
+      "text": "{1}, {T}: Return target creature to its owner's hand unless its controller pays {1}."
+     },
+     {
+      "id": 17,
+      "name": "Belbe's Portal",
+      "types": "Artifact",
+      "text": "As Belbe's Portal enters, choose a creature type.\\n{3}, {T}: You may put a creature card of the chosen type from your hand onto the battlefield.",
+      "keywords": [
+       "ETBReplacement:Other:ChooseCT"
+      ],
+      "chosen_type": "Dog"
+     },
+     {
+      "id": 18,
+      "name": "Mountain",
+      "types": "Basic Land - Mountain",
+      "text": "({T}: Add {R}.)"
+     },
+     {
+      "id": 19,
+      "name": "Mountain",
+      "types": "Basic Land - Mountain",
+      "text": "({T}: Add {R}.)"
+     },
+     {
+      "id": 20,
+      "name": "Mountain",
+      "types": "Basic Land - Mountain",
+      "text": "({T}: Add {R}.)"
+     },
+     {
+      "id": 21,
+      "name": "Plains",
+      "types": "Basic Land - Plains",
+      "text": "({T}: Add {W}.)"
+     },
+     {
+      "id": 22,
+      "name": "Plains",
+      "types": "Basic Land - Plains",
+      "text": "({T}: Add {W}.)"
+     },
+     {
+      "id": 23,
+      "name": "Plains",
+      "types": "Basic Land - Plains",
+      "text": "({T}: Add {W}.)"
+     },
+     {
+      "id": 24,
+      "name": "Plains",
+      "types": "Basic Land - Plains",
+      "text": "({T}: Add {W}.)"
+     },
+     {
+      "id": 25,
+      "name": "Slayers' Stronghold",
+      "types": "Land",
+      "text": "{T}: Add {C}.\\n{R}{W}, {T}: Target creature gets +2/+0 and gains vigilance and haste until end of turn."
+     }
+    ],
+    "lands_total": 8,
+    "lands_untapped": 8,
+    "mana_available": 8,
+    "mana_sources": [
+     "Mountain: {T}: Add {R}.",
+     "Mountain: {T}: Add {R}.",
+     "Mountain: {T}: Add {R}.",
+     "Plains: {T}: Add {W}.",
+     "Plains: {T}: Add {W}.",
+     "Plains: {T}: Add {W}.",
+     "Plains: {T}: Add {W}.",
+     "Slayers' Stronghold: {T}: Add {C}."
+    ],
+    "graveyard": [],
+    "graveyard_count": 0,
+    "exile": [
+     "Words of Worship"
+    ],
+    "known_library": [
+     {
+      "name": "Plains",
+      "from_top": 1
+     },
+     {
+      "name": "Forest",
+      "from_bottom": 1
+     },
+     {
+      "name": "Island",
+      "from_top": 2
+     },
+     {
+      "name": "Mountain",
+      "from_bottom": 2
+     },
+     {
+      "name": "Swamp",
+      "from_top": 3
+     }
+    ]
+   },
+   {
+    "name": "Sisay",
+    "life": 20,
+    "alive": true,
+    "hand_count": 0,
+    "library_count": 10,
+    "lands_played_this_turn": 0,
+    "max_land_plays": 1,
+    "command_zone": [
+     {
+      "id": 53,
+      "name": "Sisay, Weatherlight Captain",
+      "mana_cost": "{2}{W}",
+      "mana_value": 3,
+      "types": "Legendary Creature - Human Soldier",
+      "is_commander": true,
+      "times_cast": 4,
+      "text": "Sisay, Weatherlight Captain gets +1/+1 for each color among other legendary permanents you control.\\n{W}{U}{B}{R}{G}: Search your library for a legendary permanent card with mana value less than Sisay's power, put that card onto the battlefield, then shuffle."
+     }
+    ],
+    "battlefield": [
+     {
+      "id": 40,
+      "name": "Jungle Lion",
+      "types": "Creature - Cat",
+      "text": "Jungle Lion can't block.",
+      "power": 2,
+      "toughness": 1
+     },
+     {
+      "id": 41,
+      "name": "Leonin Relic-Warder",
+      "types": "Creature - Cat Cleric",
+      "text": "When Leonin Relic-Warder enters, you may exile target artifact or enchantment.\\nWhen Leonin Relic-Warder leaves the battlefield, return the exiled card to the battlefield under its owner's control.",
+      "power": 2,
+      "toughness": 2
+     },
+     {
+      "id": 42,
+      "name": "Cat Warriors",
+      "types": "Creature - Cat Warrior",
+      "text": "Forestwalk (This creature can't be blocked as long as defending player controls a Forest.)",
+      "power": 2,
+      "toughness": 2,
+      "keywords": [
+       "Landwalk:Forest"
+      ]
+     },
+     {
+      "id": 43,
+      "name": "Qasali Ambusher",
+      "types": "Creature - Cat Warrior",
+      "text": "Reach\\nIf a creature is attacking you and you control a Forest and a Plains, you may cast Qasali Ambusher without paying its mana cost and as though it had flash.",
+      "power": 2,
+      "toughness": 3,
+      "keywords": [
+       "Reach"
+      ]
+     },
+     {
+      "id": 44,
+      "name": "Spirit of the Hearth",
+      "types": "Creature - Cat Spirit",
+      "text": "Flying\\nYou have hexproof. (You can't be the target of spells or abilities your opponents control.)",
+      "power": 4,
+      "toughness": 5,
+      "keywords": [
+       "Flying"
+      ]
+     },
+     {
+      "id": 45,
+      "name": "Phantom Nishoba",
+      "types": "Creature - Cat Beast Spirit",
+      "text": "Trample\\nPhantom Nishoba enters with seven +1/+1 counters on it.\\nWhenever Phantom Nishoba deals damage, you gain that much life.\\nIf damage would be dealt to Phantom Nishoba, prevent that damage. Remove a +1/+1 counter from Phantom Nishoba.",
+      "tapped": true,
+      "power": 7,
+      "toughness": 7,
+      "keywords": [
+       "etbCounter:P1P1:7",
+       "Trample"
+      ],
+      "counters": {
+       "+1/+1": 7
+      }
+     },
+     {
+      "id": 46,
+      "name": "Forest",
+      "types": "Basic Land - Forest",
+      "text": "({T}: Add {G}.)",
+      "tapped": true
+     },
+     {
+      "id": 47,
+      "name": "Forest",
+      "types": "Basic Land - Forest",
+      "text": "({T}: Add {G}.)",
+      "tapped": true
+     },
+     {
+      "id": 48,
+      "name": "Plains",
+      "types": "Basic Land - Plains",
+      "text": "({T}: Add {W}.)",
+      "tapped": true
+     },
+     {
+      "id": 49,
+      "name": "Plains",
+      "types": "Basic Land - Plains",
+      "text": "({T}: Add {W}.)",
+      "tapped": true
+     },
+     {
+      "id": 50,
+      "name": "Plains",
+      "types": "Basic Land - Plains",
+      "text": "({T}: Add {W}.)",
+      "tapped": true
+     },
+     {
+      "id": 51,
+      "name": "Cathedral of War",
+      "types": "Land",
+      "text": "Cathedral of War enters tapped.\\nExalted (Whenever a creature you control attacks alone, that creature gets +1/+1 until end of turn.)\\n{T}: Add {C}.",
+      "tapped": true,
+      "keywords": [
+       "Exalted"
+      ]
+     },
+     {
+      "id": 52,
+      "name": "Razorverge Thicket",
+      "types": "Land",
+      "text": "Razorverge Thicket enters tapped unless you control two or fewer other lands.\\n{T}: Add {G} or {W}."
+     }
+    ],
+    "lands_total": 7,
+    "lands_untapped": 1,
+    "mana_available": 1,
+    "graveyard": [],
+    "graveyard_count": 0
+   }
+  ],
+  "hand": [
+   {
+    "id": 1,
+    "name": "Swords to Plowshares",
+    "mana_cost": "{W}",
+    "mana_value": 1,
+    "types": "Instant",
+    "oracle_text": "Exile target creature. Its controller gains life equal to its power."
+   },
+   {
+    "id": 2,
+    "name": "Needle Drop",
+    "mana_cost": "{R}",
+    "mana_value": 1,
+    "types": "Instant",
+    "oracle_text": "Needle Drop deals 1 damage to any target that was dealt damage this turn.\\nDraw a card."
+   },
+   {
+    "id": 3,
+    "name": "Harm's Way",
+    "mana_cost": "{W}",
+    "mana_value": 1,
+    "types": "Instant",
+    "oracle_text": "The next 2 damage that a source of your choice would deal to you and/or permanents you control this turn is dealt to any target instead."
+   },
+   {
+    "id": 4,
+    "name": "Pillar of Flame",
+    "mana_cost": "{R}",
+    "mana_value": 1,
+    "types": "Sorcery",
+    "oracle_text": "Pillar of Flame deals 2 damage to any target. If a creature dealt damage this way would die this turn, exile it instead."
+   },
+   {
+    "id": 5,
+    "name": "Cave-In",
+    "mana_cost": "{3}{R}{R}",
+    "mana_value": 5,
+    "types": "Sorcery",
+    "oracle_text": "You may exile a red card from your hand rather than pay this spell's mana cost.\\nCave-In deals 2 damage to each creature and each player."
+   }
+  ],
+  "stack": [],
+  "recent_log": [],
+  "log_size": 7
+ },
+ "kind": {
+  "opponents": 1,
+  "their_life": {
+   "Sisay": 20
+  },
+  "won_by": [
+   "combat damage"
+  ],
+  "plays": 8,
+  "questions": 20,
+  "extra_turns": 0,
+  "shuffles": 0,
+  "attack_wins": "no",
+  "forge_ai_wins_unopposed": false,
+  "random_wins_unopposed": "0/20"
+ },
+ "measure": {},
+ "proof": {
+  "book": [
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Activate Akroan Mastiff: {W}, {T}: Tap target creature.",
+    "of": 10,
+    "then": 1
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Akroan Mastiff",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Spirit of the Hearth 4/5 (Sisay's, Battlefield)",
+    "of": 10,
+    "then": 2
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 6,
+    "then": 3
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Cave-In with AltCost {0}, Exile a Card.Red+Other card from your hand",
+    "of": 9,
+    "then": 4
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "Cave-In",
+     "Exile 1 to pay: Exile a Card.Red+Other card from your hand",
+     "MAIN1"
+    ],
+    "say": "Pillar of Flame {R} — Sorcery",
+    "of": 2,
+    "then": 5
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Harm's Way {W}",
+    "of": 6,
+    "then": 6
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Harm's Way",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Lava Hounds 4/4 (yours, Battlefield)",
+    "of": 11,
+    "then": 7
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 5,
+    "then": 8
+   },
+   {
+    "ask": [
+     "choose_entity",
+     "Harm's Way",
+     "Choose a source ",
+     "MAIN1"
+    ],
+    "say": "Cave-In (yours, Stack)",
+    "of": 25,
+    "then": 9
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 5,
+    "then": 10
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Harm's Way (3)'s Effect",
+     "It takes 2 of the damage. How much of the 2 to Winota (you), 7 life?",
+     "MAIN1"
+    ],
+    "say": "0",
+    "of": 3,
+    "then": 11
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Harm's Way (3)'s Effect",
+     "It takes 2 of the damage. How much of the 2 to Blood Hound 1/1 (yours, Battlefield)?",
+     "MAIN1"
+    ],
+    "say": "2",
+    "of": 3,
+    "then": 12
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "",
+     "Order your simultaneous triggers: list all of them, the first to resolve first",
+     "MAIN1"
+    ],
+    "say": "Blood Hound (trigger) / Angelic Renewal (trigger) (2 copies) / Angelic Renewal (trigger) (2 copies)",
+    "of": 3,
+    "then": 13
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 6,
+    "then": 14
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 7,
+    "then": 15
+   },
+   {
+    "ask": [
+     "confirm",
+     "Blood Hound",
+     "Use this optional triggered ability",
+     "MAIN1"
+    ],
+    "say": "Yes: put it on the stack",
+    "of": 2,
+    "then": 16
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 7,
+    "then": 17
+   },
+   {
+    "ask": [
+     "confirm",
+     "Angelic Renewal",
+     "Use this optional triggered ability",
+     "MAIN1"
+    ],
+    "say": "No: skip it",
+    "of": 2,
+    "then": 18
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 7,
+    "then": 19
+   },
+   {
+    "ask": [
+     "confirm",
+     "Angelic Renewal",
+     "Use this optional triggered ability",
+     "MAIN1"
+    ],
+    "say": "Yes: put it on the stack",
+    "of": 2,
+    "then": 20
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 7,
+    "then": 21
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 7,
+    "then": 22
+   },
+   {
+    "ask": [
+     "confirm",
+     "Blood Hound",
+     "Use this optional triggered ability",
+     "MAIN1"
+    ],
+    "say": "Yes: put it on the stack",
+    "of": 2,
+    "then": 23
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Activate Words of Worship: {1}: The next time you would draw a card this turn, you gain 5 life instead.",
+    "of": 7,
+    "then": 24
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 7,
+    "then": 25
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Needle Drop {R}",
+    "of": 7,
+    "then": 26
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Needle Drop",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Qasali Ambusher 2/3 (Sisay's, Battlefield)",
+    "of": 4,
+    "then": 27
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 6,
+    "then": 28
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Activate Erratic Portal: {1}, {T}: Return target creature to its owner's hand unless its controller pays {1}.",
+    "of": 6,
+    "then": 29
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Erratic Portal",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Lava Hounds 4/4 (yours, Battlefield)",
+    "of": 5,
+    "then": 30
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 5,
+    "then": 31
+   },
+   {
+    "ask": [
+     "confirm",
+     "Erratic Portal",
+     "Pay to prevent an effect",
+     "MAIN1"
+    ],
+    "say": "Don't pay",
+    "of": 2,
+    "then": 32
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Activate Belbe's Portal: {3}, {T}: You may put a creature card of the chosen type from your hand onto the battlefield.",
+    "of": 5,
+    "then": 33
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "Belbe's Portal",
+     "Select a card from your hand",
+     "MAIN1"
+    ],
+    "say": "Lava Hounds {2}{R}{R} — Creature - Dog",
+    "of": 2,
+    "then": 34
+   },
+   {
+    "ask": [
+     "confirm",
+     "Blood Hound",
+     "Use this optional triggered ability",
+     "MAIN1"
+    ],
+    "say": "Yes: put it on the stack",
+    "of": 2,
+    "then": 35
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Blood Hound 11/11: Attack Sisay, 18 life, 0 untapped creature(s) / Lava Hounds 4/4 [Haste]: Attack Sisay, 18 life, 0 untapped creature(s) / Thraben Purebloods 3/5: Attack Sisay, 18 life, 0 untapped creature(s)",
+    "of": 8,
+    "then": -1
+   }
+  ],
+  "cards": [
+   "Akroan Mastiff",
+   "Belbe's Portal",
+   "Cave-In",
+   "Erratic Portal",
+   "Harm's Way",
+   "Needle Drop",
+   "Words of Worship"
+  ],
+  "library": "shown",
+  "runs": 3,
+  "opponents_questions": 0,
+  "whole": true
+ },
+ "source": {
+  "published": "Perplexing Chimera 46: kibbles and bits",
+  "url": "https://perplexingchimera.com/"
+ },
+ "position": {
+  "names": [
+   "Winota",
+   "Sisay"
+  ],
+  "round": 6,
+  "board": [
+   "activeplayer=p0",
+   "activephase=MAIN1",
+   "p0life=7",
+   "p0battlefield=Blood Hound;Akroan Mastiff;Lava Hounds;Thraben Purebloods;Angelic Renewal;Erratic Portal;Belbe's Portal|ChosenType:Dog;Mountain;Mountain;Mountain;Plains;Plains;Plains;Plains;Slayers' Stronghold",
+   "p0hand=Swords to Plowshares;Needle Drop;Harm's Way;Pillar of Flame;Cave-In",
+   "p0graveyard=",
+   "p0library=Plains;Island;Swamp;Mountain;Forest",
+   "p0exile=Words of Worship|ExiledWith:1",
+   "p1life=20",
+   "p1battlefield=Jungle Lion;Leonin Relic-Warder|Id:1;Cat Warriors;Qasali Ambusher;Spirit of the Hearth;Phantom Nishoba|Tapped|Counters:P1P1=7;Forest|Tapped;Forest|Tapped;Plains|Tapped;Plains|Tapped;Plains|Tapped;Cathedral of War|Tapped;Razorverge Thicket",
+   "p1hand=",
+   "p1graveyard=",
+   "p1library=Plains;Island;Swamp;Mountain;Forest;Plains;Island;Swamp;Mountain;Forest",
+   "p1exile=",
+   "p0command=Winota, Joiner of Forces|IsCommander",
+   "p1command=Sisay, Weatherlight Captain|IsCommander"
+  ],
+  "copies": [],
+  "commander_damage": [],
+  "commander_casts": [
+   {
+    "owner": 0,
+    "commander": "Winota, Joiner of Forces",
+    "n": 4
+   },
+   {
+    "owner": 1,
+    "commander": "Sisay, Weatherlight Captain",
+    "n": 4
+   }
+  ]
+ }
+}

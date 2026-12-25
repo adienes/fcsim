@@ -1,0 +1,474 @@
+{
+ "id": "possibility-storm-war-of-the-spark-4a37b",
+ "scored": "won if the game is won before an opponent takes a turn, or by its draw from an empty library",
+ "to_move": "Kess",
+ "commander": [
+  "Kess, Dissident Mage"
+ ],
+ "theme": "Possibility Storm - War of the Spark #02",
+ "shown": {
+  "hands": true,
+  "library": true
+ },
+ "view": {
+  "turn": 1,
+  "round": 6,
+  "phase": "MAIN1",
+  "active_player": "Kess",
+  "priority_player": "Kess",
+  "viewer": "Kess",
+  "is_your_turn": true,
+  "players": [
+   {
+    "name": "Kess",
+    "life": 20,
+    "alive": true,
+    "hand_count": 4,
+    "library_count": 5,
+    "lands_played_this_turn": 0,
+    "max_land_plays": 1,
+    "command_zone": [
+     {
+      "id": 21,
+      "name": "Kess, Dissident Mage",
+      "mana_cost": "{1}{U}{B}{R}",
+      "mana_value": 4,
+      "types": "Legendary Creature - Human Wizard",
+      "is_commander": true,
+      "times_cast": 4,
+      "text": "Flying\\nDuring each of your turns, you may cast an instant or sorcery spell from your graveyard. If a spell cast this way would be put into your graveyard, exile it instead."
+     }
+    ],
+    "battlefield": [
+     {
+      "id": 10,
+      "name": "Flux Channeler",
+      "types": "Creature - Human Wizard",
+      "text": "Whenever you cast a noncreature spell, proliferate. (Choose any number of permanents and/or players, then give each another counter of each kind already there.)",
+      "power": 4,
+      "toughness": 4,
+      "counters": {
+       "+1/+1": 2
+      }
+     },
+     {
+      "id": 11,
+      "name": "Rigging Runner",
+      "types": "Creature - Goblin Pirate",
+      "text": "First strike\\nRaid — Rigging Runner enters with a +1/+1 counter on it if you attacked this turn.",
+      "power": 4,
+      "toughness": 4,
+      "keywords": [
+       "First Strike"
+      ],
+      "counters": {
+       "+1/+1": 3
+      }
+     },
+     {
+      "id": 12,
+      "name": "Spellgorger Weird",
+      "types": "Creature - Weird",
+      "text": "Whenever you cast a noncreature spell, put a +1/+1 counter on Spellgorger Weird.",
+      "power": 3,
+      "toughness": 3,
+      "counters": {
+       "+1/+1": 1
+      }
+     },
+     {
+      "id": 13,
+      "name": "Steam Vents",
+      "types": "Land - Island Mountain",
+      "text": "({T}: Add {U} or {R}.)\\nAs Steam Vents enters, you may pay 2 life. If you don't, it enters tapped."
+     },
+     {
+      "id": 14,
+      "name": "Steam Vents",
+      "types": "Land - Island Mountain",
+      "text": "({T}: Add {U} or {R}.)\\nAs Steam Vents enters, you may pay 2 life. If you don't, it enters tapped."
+     },
+     {
+      "id": 15,
+      "name": "Steam Vents",
+      "types": "Land - Island Mountain",
+      "text": "({T}: Add {U} or {R}.)\\nAs Steam Vents enters, you may pay 2 life. If you don't, it enters tapped."
+     },
+     {
+      "id": 16,
+      "name": "Steam Vents",
+      "types": "Land - Island Mountain",
+      "text": "({T}: Add {U} or {R}.)\\nAs Steam Vents enters, you may pay 2 life. If you don't, it enters tapped."
+     },
+     {
+      "id": 17,
+      "name": "Blood Crypt",
+      "types": "Land - Swamp Mountain",
+      "text": "({T}: Add {B} or {R}.)\\nAs Blood Crypt enters, you may pay 2 life. If you don't, it enters tapped."
+     },
+     {
+      "id": 18,
+      "name": "Blood Crypt",
+      "types": "Land - Swamp Mountain",
+      "text": "({T}: Add {B} or {R}.)\\nAs Blood Crypt enters, you may pay 2 life. If you don't, it enters tapped."
+     },
+     {
+      "id": 19,
+      "name": "Blood Crypt",
+      "types": "Land - Swamp Mountain",
+      "text": "({T}: Add {B} or {R}.)\\nAs Blood Crypt enters, you may pay 2 life. If you don't, it enters tapped."
+     },
+     {
+      "id": 20,
+      "name": "Blood Crypt",
+      "types": "Land - Swamp Mountain",
+      "text": "({T}: Add {B} or {R}.)\\nAs Blood Crypt enters, you may pay 2 life. If you don't, it enters tapped."
+     }
+    ],
+    "lands_total": 8,
+    "lands_untapped": 8,
+    "mana_available": 8,
+    "mana_sources": [
+     "Steam Vents: {T}: Add {U}. / {T}: Add {R}.",
+     "Steam Vents: {T}: Add {U}. / {T}: Add {R}.",
+     "Steam Vents: {T}: Add {U}. / {T}: Add {R}.",
+     "Steam Vents: {T}: Add {U}. / {T}: Add {R}.",
+     "Blood Crypt: {T}: Add {B}. / {T}: Add {R}.",
+     "Blood Crypt: {T}: Add {B}. / {T}: Add {R}.",
+     "Blood Crypt: {T}: Add {B}. / {T}: Add {R}.",
+     "Blood Crypt: {T}: Add {B}. / {T}: Add {R}."
+    ],
+    "graveyard": [],
+    "graveyard_count": 0,
+    "known_library": [
+     {
+      "name": "Plains",
+      "from_top": 1
+     },
+     {
+      "name": "Forest",
+      "from_bottom": 1
+     },
+     {
+      "name": "Island",
+      "from_top": 2
+     },
+     {
+      "name": "Mountain",
+      "from_bottom": 2
+     },
+     {
+      "name": "Swamp",
+      "from_top": 3
+     }
+    ]
+   },
+   {
+    "name": "Tymna the Weaver",
+    "life": 4,
+    "alive": true,
+    "hand_count": 0,
+    "library_count": 4,
+    "lands_played_this_turn": 0,
+    "max_land_plays": 1,
+    "command_zone": [
+     {
+      "id": 32,
+      "name": "Tymna the Weaver",
+      "mana_cost": "{1}{W}{B}",
+      "mana_value": 3,
+      "types": "Legendary Creature - Human Cleric",
+      "is_commander": true,
+      "times_cast": 4,
+      "text": "Lifelink\\nAt the beginning of each of your postcombat main phases, you may pay X life, where X is the number of opponents that were dealt combat damage this turn. If you do, draw X cards.\\nPartner (You can have two commanders if both have partner.)"
+     }
+    ],
+    "battlefield": [
+     {
+      "id": 28,
+      "name": "Midnight Reaper",
+      "types": "Creature - Zombie Knight",
+      "text": "Whenever a nontoken creature you control dies, Midnight Reaper deals 1 damage to you and you draw a card.",
+      "power": 3,
+      "toughness": 2
+     },
+     {
+      "id": 29,
+      "name": "Drover of the Mighty",
+      "types": "Creature - Human Druid",
+      "text": "Drover of the Mighty gets +2/+2 as long as you control a Dinosaur.\\n{T}: Add one mana of any color.",
+      "power": 3,
+      "toughness": 3
+     },
+     {
+      "id": 30,
+      "name": "Zetalpa, Primal Dawn",
+      "types": "Legendary Creature - Elder Dinosaur",
+      "text": "Flying, double strike, vigilance, trample, indestructible",
+      "power": 4,
+      "toughness": 8,
+      "keywords": [
+       "Flying",
+       "Double Strike",
+       "Vigilance",
+       "Trample",
+       "Indestructible"
+      ]
+     },
+     {
+      "id": 31,
+      "name": "God-Eternal Rhonas",
+      "types": "Legendary Creature - Zombie God",
+      "text": "Deathtouch\\nWhen God-Eternal Rhonas enters, double the power of each other creature you control until end of turn. Those creatures gain vigilance until end of turn.\\nWhen God-Eternal Rhonas dies or is put into exile from the battlefield, you may put it into its owner's library third from the top.",
+      "power": 5,
+      "toughness": 5,
+      "keywords": [
+       "Deathtouch"
+      ]
+     }
+    ],
+    "lands_total": 0,
+    "lands_untapped": 0,
+    "mana_available": 1,
+    "graveyard": [],
+    "graveyard_count": 0
+   }
+  ],
+  "hand": [
+   {
+    "id": 1,
+    "name": "Kaya's Ghostform",
+    "mana_cost": "{B}",
+    "mana_value": 1,
+    "types": "Enchantment - Aura",
+    "oracle_text": "Enchant creature or planeswalker you control\\nWhen enchanted permanent dies or is put into exile, return that card to the battlefield under your control."
+   },
+   {
+    "id": 2,
+    "name": "Dreadhorde Butcher",
+    "mana_cost": "{B}{R}",
+    "mana_value": 2,
+    "types": "Creature - Zombie Warrior",
+    "oracle_text": "Haste\\nWhenever Dreadhorde Butcher deals combat damage to a player or planeswalker, put a +1/+1 counter on Dreadhorde Butcher.\\nWhen Dreadhorde Butcher dies, it deals damage equal to its power to any target.",
+    "power": 1,
+    "toughness": 1
+   },
+   {
+    "id": 3,
+    "name": "Merfolk Trickster",
+    "mana_cost": "{U}{U}",
+    "mana_value": 2,
+    "types": "Creature - Merfolk Wizard",
+    "oracle_text": "Flash\\nWhen Merfolk Trickster enters, tap target creature an opponent controls. It loses all abilities until end of turn.",
+    "power": 2,
+    "toughness": 2
+   },
+   {
+    "id": 4,
+    "name": "Massacre Girl",
+    "mana_cost": "{3}{B}{B}",
+    "mana_value": 5,
+    "types": "Legendary Creature - Human Assassin",
+    "oracle_text": "Menace\\nWhen Massacre Girl enters, each other creature gets -1/-1 until end of turn. Whenever a creature dies this turn, each creature other than Massacre Girl gets -1/-1 until end of turn.",
+    "power": 4,
+    "toughness": 4
+   }
+  ],
+  "stack": [],
+  "recent_log": [],
+  "log_size": 3
+ },
+ "kind": {
+  "opponents": 1,
+  "their_life": {
+   "Tymna the Weaver": 4
+  },
+  "won_by": [
+   "combat damage"
+  ],
+  "plays": 4,
+  "questions": 4,
+  "extra_turns": 0,
+  "shuffles": 0,
+  "attack_wins": "unopposed",
+  "forge_ai_wins_unopposed": true,
+  "random_wins_unopposed": "16/20"
+ },
+ "measure": {},
+ "proof": {
+  "book": [
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Merfolk Trickster {U}{U}",
+    "of": 5,
+    "then": 1
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Merfolk Trickster",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Drover of the Mighty 3/3 (Tymna the Weaver's, Battlefield)",
+    "of": 4,
+    "then": 2
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Kaya's Ghostform {B}",
+    "of": 4,
+    "then": 3
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Kaya's Ghostform",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Merfolk Trickster 2/2 (yours, Battlefield)",
+    "of": 4,
+    "then": 4
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "",
+     "Order your simultaneous triggers: list all of them, the first to resolve first",
+     "MAIN1"
+    ],
+    "say": "Flux Channeler (trigger) / Spellgorger Weird (trigger)",
+    "of": 1,
+    "then": 5
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "Flux Channeler",
+     "Choose any number of permanents and/or players for proliferate",
+     "MAIN1"
+    ],
+    "say": "Flux Channeler {2}{U} — Creature - Human Wizard / Rigging Runner {R} — Creature - Goblin Pirate / Spellgorger Weird {2}{R} — Creature - Weird",
+    "of": 8,
+    "then": 6
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Massacre Girl {3}{B}{B}",
+    "of": 3,
+    "then": 7
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "",
+     "Order your simultaneous triggers: list all of them, the first to resolve first",
+     "MAIN1"
+    ],
+    "say": "Massacre Girl (4)'s Effect (trigger) (2 copies) / Kaya's Ghostform (trigger) / Massacre Girl (4)'s Effect (trigger) (2 copies)",
+    "of": 3,
+    "then": 8
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Merfolk Trickster",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "God-Eternal Rhonas 2/2 (Tymna the Weaver's, Battlefield)",
+    "of": 2,
+    "then": 9
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Flux Channeler 1/1: Attack Tymna the Weaver, 2 life, 1 untapped creature(s) / Rigging Runner 1/1 [First Strike]: Attack Tymna the Weaver, 2 life, 1 untapped creature(s) / Spellgorger Weird 1/1: Attack Tymna the Weaver, 2 life, 1 untapped creature(s)",
+    "of": 8,
+    "then": 10
+   },
+   {
+    "ask": [
+     "declare_blockers",
+     "",
+     "Declare blockers: one choice for each creature that can block",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Zetalpa, Primal Dawn 0/4 [Double Strike, Flying, Indestructible, Trample, Vigilance]: Block Kess's Flux Channeler 1/1 (attacking you)": -1,
+     "Zetalpa, Primal Dawn 0/4 [Double Strike, Flying, Indestructible, Trample, Vigilance]: Block Kess's Rigging Runner 1/1 [First Strike] (attacking you)": -1,
+     "Zetalpa, Primal Dawn 0/4 [Double Strike, Flying, Indestructible, Trample, Vigilance]: Block Kess's Spellgorger Weird 1/1 (attacking you)": -1,
+     "Zetalpa, Primal Dawn 0/4 [Double Strike, Flying, Indestructible, Trample, Vigilance]: Don't block": -1
+    }
+   }
+  ],
+  "cards": [
+   "Kaya's Ghostform",
+   "Massacre Girl",
+   "Merfolk Trickster"
+  ],
+  "library": "shown",
+  "runs": 12,
+  "opponents_questions": 1,
+  "whole": true
+ },
+ "source": {
+  "published": "Possibility Storm - War of the Spark #02",
+  "url": "http://www.possibilitystorm.com/wp-content/uploads/2019/05/112.-WAR2.jpg"
+ },
+ "position": {
+  "names": [
+   "Kess",
+   "Tymna the Weaver"
+  ],
+  "round": 6,
+  "board": [
+   "p0life=20",
+   "p1life=4",
+   "turn=1",
+   "activeplayer=p0",
+   "activephase=MAIN1",
+   "p0hand=Kaya's Ghostform;Dreadhorde Butcher;Merfolk Trickster;Massacre Girl",
+   "p0battlefield=Flux Channeler|Counters:P1P1=2;Rigging Runner|Counters:P1P1=3;Spellgorger Weird|Counters:P1P1=1;Steam Vents|NoETBTrigs;Steam Vents|NoETBTrigs;Steam Vents|NoETBTrigs;Steam Vents|NoETBTrigs;Blood Crypt|NoETBTrigs;Blood Crypt|NoETBTrigs;Blood Crypt|NoETBTrigs;Blood Crypt|NoETBTrigs",
+   "p1library=Blood Crypt;Blood Crypt;Blood Crypt;Blood Crypt",
+   "p1battlefield=Midnight Reaper;Drover of the Mighty;Zetalpa, Primal Dawn;God-Eternal Rhonas",
+   "p0library=Plains;Island;Swamp;Mountain;Forest",
+   "p0command=Kess, Dissident Mage|IsCommander",
+   "p1command=Tymna the Weaver|IsCommander"
+  ],
+  "copies": [],
+  "commander_damage": [],
+  "commander_casts": [
+   {
+    "owner": 0,
+    "commander": "Kess, Dissident Mage",
+    "n": 4
+   },
+   {
+    "owner": 1,
+    "commander": "Tymna the Weaver",
+    "n": 4
+   }
+  ]
+ }
+}

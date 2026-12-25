@@ -1,0 +1,2032 @@
+{
+ "id": "puzzle-a192c",
+ "scored": "won if the game is won before an opponent takes a turn, or by its draw from an empty library",
+ "to_move": "Narset",
+ "commander": [
+  "Narset, Enlightened Master"
+ ],
+ "theme": "Puzzle 15",
+ "shown": {
+  "hands": true,
+  "library": true
+ },
+ "view": {
+  "turn": 1,
+  "round": 6,
+  "phase": "MAIN1",
+  "active_player": "Narset",
+  "priority_player": "Narset",
+  "viewer": "Narset",
+  "is_your_turn": true,
+  "players": [
+   {
+    "name": "Narset",
+    "life": 10,
+    "alive": true,
+    "hand_count": 3,
+    "library_count": 23,
+    "lands_played_this_turn": 0,
+    "max_land_plays": 1,
+    "command_zone": [
+     {
+      "id": 39,
+      "name": "Narset, Enlightened Master",
+      "mana_cost": "{3}{U}{R}{W}",
+      "mana_value": 6,
+      "types": "Legendary Creature - Human Monk",
+      "is_commander": true,
+      "times_cast": 4,
+      "text": "First strike, hexproof\\nWhenever Narset, Enlightened Master attacks, exile the top four cards of your library. Until end of turn, you may cast noncreature spells from among those cards without paying their mana costs."
+     }
+    ],
+    "battlefield": [
+     {
+      "id": 27,
+      "name": "Innocence Kami",
+      "types": "Creature - Spirit",
+      "text": "{W}, {T}: Tap target creature.\\nWhenever you cast a Spirit or Arcane spell, untap Innocence Kami.",
+      "power": 2,
+      "toughness": 3
+     },
+     {
+      "id": 28,
+      "name": "Kami of the Palace Fields",
+      "types": "Creature - Spirit",
+      "text": "Flying, first strike\\nSoulshift 5 (When this creature dies, you may return target Spirit card with mana value 5 or less from your graveyard to your hand.)",
+      "power": 3,
+      "toughness": 2,
+      "keywords": [
+       "Flying",
+       "First Strike",
+       "Soulshift:5"
+      ]
+     },
+     {
+      "id": 29,
+      "name": "Kabuto Moth",
+      "types": "Creature - Spirit",
+      "text": "Flying\\n{T}: Target creature gets +1/+2 until end of turn.",
+      "power": 1,
+      "toughness": 2,
+      "keywords": [
+       "Flying"
+      ]
+     },
+     {
+      "id": 30,
+      "name": "Plains",
+      "types": "Basic Land - Plains",
+      "text": "({T}: Add {W}.)"
+     },
+     {
+      "id": 31,
+      "name": "Plains",
+      "types": "Basic Land - Plains",
+      "text": "({T}: Add {W}.)"
+     },
+     {
+      "id": 32,
+      "name": "Plains",
+      "types": "Basic Land - Plains",
+      "text": "({T}: Add {W}.)"
+     },
+     {
+      "id": 33,
+      "name": "Island",
+      "types": "Basic Land - Island",
+      "text": "({T}: Add {U}.)"
+     },
+     {
+      "id": 34,
+      "name": "Island",
+      "types": "Basic Land - Island",
+      "text": "({T}: Add {U}.)"
+     },
+     {
+      "id": 35,
+      "name": "Island",
+      "types": "Basic Land - Island",
+      "text": "({T}: Add {U}.)"
+     },
+     {
+      "id": 36,
+      "name": "Island",
+      "types": "Basic Land - Island",
+      "text": "({T}: Add {U}.)"
+     },
+     {
+      "id": 37,
+      "name": "Mountain",
+      "types": "Basic Land - Mountain",
+      "text": "({T}: Add {R}.)"
+     },
+     {
+      "id": 38,
+      "name": "Boseiju, Who Shelters All",
+      "types": "Legendary Land",
+      "text": "Boseiju, Who Shelters All enters tapped.\\n{T}, Pay 2 life: Add {C}. If that mana is spent on an instant or sorcery spell, that spell can't be countered."
+     }
+    ],
+    "lands_total": 9,
+    "lands_untapped": 9,
+    "mana_available": 9,
+    "mana_sources": [
+     "Plains: {T}: Add {W}.",
+     "Plains: {T}: Add {W}.",
+     "Plains: {T}: Add {W}.",
+     "Island: {T}: Add {U}.",
+     "Island: {T}: Add {U}.",
+     "Island: {T}: Add {U}.",
+     "Island: {T}: Add {U}.",
+     "Mountain: {T}: Add {R}.",
+     "Boseiju, Who Shelters All: {T}, Pay 2 life: Add {C}. If that mana is spent on an instant or sorcery spell, that spell can't be countered."
+    ],
+    "graveyard": [],
+    "graveyard_count": 0,
+    "known_library": [
+     {
+      "name": "Blessed Breath",
+      "from_top": 1
+     },
+     {
+      "name": "Wandering Ones",
+      "from_bottom": 1
+     },
+     {
+      "name": "Cage of Hands",
+      "from_top": 2
+     },
+     {
+      "name": "Silent-Chant Zubera",
+      "from_bottom": 2
+     },
+     {
+      "name": "Call to Glory",
+      "from_top": 3
+     },
+     {
+      "name": "Psychic Puppetry",
+      "from_bottom": 3
+     },
+     {
+      "name": "Consuming Vortex",
+      "from_top": 4
+     },
+     {
+      "name": "Plains",
+      "from_bottom": 4
+     },
+     {
+      "name": "Eight-and-a-Half-Tails",
+      "from_top": 5
+     },
+     {
+      "name": "Plains",
+      "from_bottom": 5
+     },
+     {
+      "name": "Floating-Dream Zubera",
+      "from_top": 6
+     },
+     {
+      "name": "Plains",
+      "from_bottom": 6
+     },
+     {
+      "name": "Frostwielder",
+      "from_top": 7
+     },
+     {
+      "name": "Plains",
+      "from_bottom": 7
+     },
+     {
+      "name": "Island",
+      "from_top": 8
+     },
+     {
+      "name": "Lifted by Clouds",
+      "from_bottom": 8
+     },
+     {
+      "name": "Island",
+      "from_top": 9
+     },
+     {
+      "name": "Lava Spike",
+      "from_bottom": 9
+     },
+     {
+      "name": "Island",
+      "from_top": 10
+     },
+     {
+      "name": "Lantern Kami",
+      "from_bottom": 10
+     },
+     {
+      "name": "Kami of Ancient Law",
+      "from_top": 11
+     },
+     {
+      "name": "Kitsune Blademaster",
+      "from_bottom": 11
+     },
+     {
+      "name": "Kitsune Blademaster",
+      "from_top": 12
+     }
+    ]
+   },
+   {
+    "name": "Krenko",
+    "life": 8,
+    "alive": true,
+    "hand_count": 0,
+    "library_count": 10,
+    "lands_played_this_turn": 0,
+    "max_land_plays": 1,
+    "command_zone": [
+     {
+      "id": 63,
+      "name": "Krenko, Mob Boss",
+      "mana_cost": "{2}{R}{R}",
+      "mana_value": 4,
+      "types": "Legendary Creature - Goblin Warrior",
+      "is_commander": true,
+      "times_cast": 4,
+      "text": "{T}: Create X 1/1 red Goblin creature tokens, where X is the number of Goblins you control."
+     }
+    ],
+    "battlefield": [
+     {
+      "id": 52,
+      "name": "Cursed Ronin",
+      "types": "Creature - Human Samurai",
+      "text": "Bushido 1 (Whenever this creature blocks or becomes blocked, it gets +1/+1 until end of turn.)\\n{B}: Cursed Ronin gets +1/+1 until end of turn.",
+      "power": 1,
+      "toughness": 1,
+      "keywords": [
+       "Bushido:1"
+      ]
+     },
+     {
+      "id": 53,
+      "name": "Cursed Ronin",
+      "types": "Creature - Human Samurai",
+      "text": "Bushido 1 (Whenever this creature blocks or becomes blocked, it gets +1/+1 until end of turn.)\\n{B}: Cursed Ronin gets +1/+1 until end of turn.",
+      "power": 1,
+      "toughness": 1,
+      "keywords": [
+       "Bushido:1"
+      ]
+     },
+     {
+      "id": 54,
+      "name": "Kokusho, the Evening Star",
+      "types": "Legendary Creature - Dragon Spirit",
+      "text": "Flying\\nWhen Kokusho, the Evening Star dies, each opponent loses 5 life. You gain life equal to the life lost this way.",
+      "power": 5,
+      "toughness": 5,
+      "keywords": [
+       "Flying"
+      ]
+     },
+     {
+      "id": 55,
+      "name": "Kami of Lunacy",
+      "types": "Creature - Spirit",
+      "text": "Flying\\nSoulshift 5 (When this creature dies, you may return target Spirit card with mana value 5 or less from your graveyard to your hand.)",
+      "power": 4,
+      "toughness": 1,
+      "keywords": [
+       "Flying",
+       "Soulshift:5"
+      ]
+     },
+     {
+      "id": 56,
+      "name": "Swamp",
+      "types": "Basic Land - Swamp",
+      "text": "({T}: Add {B}.)",
+      "tapped": true
+     },
+     {
+      "id": 57,
+      "name": "Swamp",
+      "types": "Basic Land - Swamp",
+      "text": "({T}: Add {B}.)",
+      "tapped": true
+     },
+     {
+      "id": 58,
+      "name": "Swamp",
+      "types": "Basic Land - Swamp",
+      "text": "({T}: Add {B}.)",
+      "tapped": true
+     },
+     {
+      "id": 59,
+      "name": "Swamp",
+      "types": "Basic Land - Swamp",
+      "text": "({T}: Add {B}.)",
+      "tapped": true
+     },
+     {
+      "id": 60,
+      "name": "Swamp",
+      "types": "Basic Land - Swamp",
+      "text": "({T}: Add {B}.)",
+      "tapped": true
+     },
+     {
+      "id": 61,
+      "name": "Swamp",
+      "types": "Basic Land - Swamp",
+      "text": "({T}: Add {B}.)",
+      "tapped": true
+     },
+     {
+      "id": 62,
+      "name": "Swamp",
+      "types": "Basic Land - Swamp",
+      "text": "({T}: Add {B}.)",
+      "tapped": true
+     }
+    ],
+    "lands_total": 7,
+    "lands_untapped": 0,
+    "mana_available": 0,
+    "graveyard": [],
+    "graveyard_count": 0
+   }
+  ],
+  "hand": [
+   {
+    "id": 1,
+    "name": "Gifts Ungiven",
+    "mana_cost": "{3}{U}",
+    "mana_value": 4,
+    "types": "Instant",
+    "oracle_text": "Search your library for up to four cards with different names and reveal them. Target opponent chooses two of those cards. Put the chosen cards into your graveyard and the rest into your hand. Then shuffle."
+   },
+   {
+    "id": 2,
+    "name": "Glacial Ray",
+    "mana_cost": "{1}{R}",
+    "mana_value": 2,
+    "types": "Instant - Arcane",
+    "oracle_text": "Glacial Ray deals 2 damage to any target.\\nSplice onto Arcane {1}{R} (As you cast an Arcane spell, you may reveal this card from your hand and pay its splice cost. If you do, add this card's effects to that spell.)"
+   },
+   {
+    "id": 3,
+    "name": "Vigilance",
+    "mana_cost": "{W}",
+    "mana_value": 1,
+    "types": "Enchantment - Aura",
+    "oracle_text": "Enchant creature\\nEnchanted creature has vigilance. (Attacking doesn't cause it to tap.)"
+   }
+  ],
+  "stack": [],
+  "recent_log": [],
+  "log_size": 4,
+  "known_texts": {
+   "Blessed Breath": "{W} [Instant - Arcane] Target creature you control gains protection from the color of your choice until end of turn.\\nSplice onto Arcane {W} (As you cast an Arcane spell, you may reveal this card from your hand and pay its splice cost. If you do, add this card's effects to that spell.)",
+   "Cage of Hands": "{2}{W} [Enchantment - Aura] Enchant creature\\nEnchanted creature can't attack or block.\\n{1}{W}: Return Cage of Hands to its owner's hand.",
+   "Call to Glory": "{1}{W} [Instant] Untap all creatures you control. Samurai creatures you control get +1/+1 until end of turn.",
+   "Consuming Vortex": "{1}{U} [Instant - Arcane] Return target creature to its owner's hand.\\nSplice onto Arcane {3}{U} (As you cast an Arcane spell, you may reveal this card from your hand and pay its splice cost. If you do, add this card's effects to that spell.)",
+   "Eight-and-a-Half-Tails": "{W}{W} [Legendary Creature - Fox Cleric 2/2] {1}{W}: Target permanent you control gains protection from white until end of turn.\\n{1}: Target spell or permanent becomes white until end of turn.",
+   "Floating-Dream Zubera": "{1}{U} [Creature - Zubera Spirit 1/2] When Floating-Dream Zubera dies, draw a card for each Zubera that died this turn.",
+   "Frostwielder": "{2}{R}{R} [Creature - Human Shaman 1/2] If a creature dealt damage by Frostwielder this turn would die, exile it instead.\\n{T}: Frostwielder deals 1 damage to any target.",
+   "Kami of Ancient Law": "{1}{W} [Creature - Spirit 2/2] Sacrifice Kami of Ancient Law: Destroy target enchantment.",
+   "Kitsune Blademaster": "{2}{W} [Creature - Fox Samurai 2/2] First strike\\nBushido 1 (Whenever this creature blocks or becomes blocked, it gets +1/+1 until end of turn.)",
+   "Lantern Kami": "{W} [Creature - Spirit 1/1] Flying",
+   "Lava Spike": "{R} [Sorcery - Arcane] Lava Spike deals 3 damage to target player or planeswalker.",
+   "Lifted by Clouds": "{2}{U} [Instant - Arcane] Target creature gains flying until end of turn.\\nSplice onto Arcane {1}{U} (As you cast an Arcane spell, you may reveal this card from your hand and pay its splice cost. If you do, add this card's effects to that spell.)",
+   "Psychic Puppetry": "{1}{U} [Instant - Arcane] You may tap or untap target permanent.\\nSplice onto Arcane {U} (As you cast an Arcane spell, you may reveal this card from your hand and pay its splice cost. If you do, add this card's effects to that spell.)",
+   "Silent-Chant Zubera": "{1}{W} [Creature - Zubera Spirit 1/2] When Silent-Chant Zubera dies, you gain 2 life for each Zubera that died this turn.",
+   "Wandering Ones": "{U} [Creature - Spirit 1/1] "
+  }
+ },
+ "kind": {
+  "opponents": 1,
+  "their_life": {
+   "Krenko": 8
+  },
+  "won_by": [
+   "combat damage"
+  ],
+  "plays": 11,
+  "questions": 18,
+  "extra_turns": 0,
+  "shuffles": 2,
+  "attack_wins": "no",
+  "forge_ai_wins_unopposed": false,
+  "random_wins_unopposed": "0/20"
+ },
+ "measure": {},
+ "proof": {
+  "book": [
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Activate Island: {T}: Add {U}.",
+    "of": 10,
+    "then": 1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Activate Island: {T}: Add {U}.",
+    "of": 10,
+    "then": 2
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Activate Island: {T}: Add {U}.",
+    "of": 10,
+    "then": 3
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Activate Boseiju, Who Shelters All: {T}, Pay 2 life: Add {C}. If that mana is spent on an instant or sorcery spell, that spell can't be countered.",
+    "of": 10,
+    "then": 4
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Gifts Ungiven {3}{U}",
+    "of": 9,
+    "then": 5
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 7,
+    "then": 6
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "Gifts Ungiven",
+     "Select a card from your library (1 / 4)",
+     "MAIN1"
+    ],
+    "say": "Blessed Breath {W} — Instant - Arcane",
+    "of": 18,
+    "then": 7
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "Gifts Ungiven",
+     "Select a card from your library (2 / 4)",
+     "MAIN1"
+    ],
+    "say": "Lava Spike {R} — Sorcery - Arcane",
+    "of": 17,
+    "then": 8
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "Gifts Ungiven",
+     "Select a card from your library (3 / 4)",
+     "MAIN1"
+    ],
+    "say": "Psychic Puppetry {1}{U} — Instant - Arcane",
+    "of": 16,
+    "then": 9
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "Gifts Ungiven",
+     "Select a card from your library (4 / 4)",
+     "MAIN1"
+    ],
+    "say": "Island — Basic Land - Island (3 copies)",
+    "of": 15,
+    "then": 10
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "Gifts Ungiven",
+     "Select two cards for the graveyard (1 / 2)",
+     "MAIN1"
+    ],
+    "if": {
+     "Blessed Breath {W} — Instant - Arcane": 11,
+     "Island — Basic Land - Island": 76,
+     "Lava Spike {R} — Sorcery - Arcane": 117,
+     "Psychic Puppetry {1}{U} — Instant - Arcane": 138
+    }
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "Gifts Ungiven",
+     "Select two cards for the graveyard (2 / 2)",
+     "MAIN1"
+    ],
+    "if": {
+     "Island — Basic Land - Island": 12,
+     "Lava Spike {R} — Sorcery - Arcane": 32,
+     "Psychic Puppetry {1}{U} — Instant - Arcane": 59
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Activate Innocence Kami: {W}, {T}: Tap target creature.",
+    "of": 10,
+    "then": 13
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Innocence Kami",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Kokusho, the Evening Star 5/5 (Krenko's, Battlefield)",
+    "of": 6,
+    "then": 14
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 7,
+    "then": 15
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Lava Spike {R}",
+    "of": 9,
+    "then": 16
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "Lava Spike",
+     "Splice: reveal any number of these cards, pay their splice costs too and add their effects to the spell; they stay in your hand",
+     "MAIN1"
+    ],
+    "say": "Psychic Puppetry {1}{U} — Instant - Arcane",
+    "of": 2,
+    "then": 17
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Lava Spike",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Krenko, 8 life",
+    "of": 2,
+    "then": 18
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Lava Spike",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Innocence Kami 2/3 (yours, Battlefield)",
+    "of": 13,
+    "then": 19
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 20
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 4,
+    "then": 21
+   },
+   {
+    "ask": [
+     "confirm",
+     "Lava Spike",
+     "Tap or untap Innocence Kami?",
+     "MAIN1"
+    ],
+    "say": "Untap",
+    "of": 2,
+    "then": 22
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Activate Innocence Kami: {W}, {T}: Tap target creature.",
+    "of": 5,
+    "then": 23
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Innocence Kami",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Kami of Lunacy 4/1 (Krenko's, Battlefield)",
+    "of": 6,
+    "then": 24
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 25
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Vigilance {W}",
+    "of": 4,
+    "then": 26
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Vigilance",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Kabuto Moth 1/2 (yours, Battlefield)",
+    "of": 6,
+    "then": 27
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 28
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority (go on to the next step)",
+    "of": 2,
+    "then": 29
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Kabuto Moth 1/2 [Flying, Vigilance]: Attack Krenko, 5 life, 2 untapped creature(s) / Kami of the Palace Fields 3/2 [First Strike, Flying, Soulshift:5]: Attack Krenko, 5 life, 2 untapped creature(s)",
+    "of": 4,
+    "then": 30
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Activate Kabuto Moth: {T}: Target creature gets +1/+2 until end of turn.",
+    "of": 2,
+    "then": 31
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Kabuto Moth",
+     "Choose targets",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Kabuto Moth 1/2 (yours, Battlefield)",
+    "of": 6,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Play Island",
+    "of": 10,
+    "then": 33
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Activate Innocence Kami: {W}, {T}: Tap target creature.",
+    "of": 9,
+    "then": 34
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Innocence Kami",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Kokusho, the Evening Star 5/5 (Krenko's, Battlefield)",
+    "of": 6,
+    "then": 35
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 7,
+    "then": 36
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Activate Kabuto Moth: {T}: Target creature gets +1/+2 until end of turn.",
+    "of": 8,
+    "then": 37
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Kabuto Moth",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Kabuto Moth 1/2 (yours, Battlefield)",
+    "of": 6,
+    "then": 38
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 6,
+    "then": 39
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Activate Mountain: {T}: Add {R}.",
+    "of": 7,
+    "then": 40
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Activate Island: {T}: Add {U}.",
+    "of": 6,
+    "then": 41
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Activate Island: {T}: Add {U}.",
+    "of": 6,
+    "then": 42
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Glacial Ray {1}{R}",
+    "of": 5,
+    "then": 43
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "Glacial Ray",
+     "Splice: reveal any number of these cards, pay their splice costs too and add their effects to the spell; they stay in your hand",
+     "MAIN1"
+    ],
+    "say": "Psychic Puppetry {1}{U} — Instant - Arcane",
+    "of": 2,
+    "then": 44
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Glacial Ray",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Krenko, 8 life",
+    "of": 8,
+    "then": 45
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Glacial Ray",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Kabuto Moth 2/4 (yours, Battlefield)",
+    "of": 12,
+    "then": 46
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 47
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 48
+   },
+   {
+    "ask": [
+     "confirm",
+     "Glacial Ray",
+     "Tap or untap Kabuto Moth?",
+     "MAIN1"
+    ],
+    "say": "Untap",
+    "of": 2,
+    "then": 49
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Activate Innocence Kami: {W}, {T}: Tap target creature.",
+    "of": 5,
+    "then": 50
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Innocence Kami",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Kami of Lunacy 4/1 (Krenko's, Battlefield)",
+    "of": 6,
+    "then": 51
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 52
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Vigilance {W}",
+    "of": 4,
+    "then": 53
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Vigilance",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Kabuto Moth 2/4 (yours, Battlefield)",
+    "of": 6,
+    "then": 54
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 55
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority (go on to the next step)",
+    "of": 2,
+    "then": 56
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Kabuto Moth 2/4 [Flying, Vigilance]: Attack Krenko, 6 life, 2 untapped creature(s) / Kami of the Palace Fields 3/2 [First Strike, Flying, Soulshift:5]: Attack Krenko, 6 life, 2 untapped creature(s)",
+    "of": 4,
+    "then": 57
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Activate Kabuto Moth: {T}: Target creature gets +1/+2 until end of turn.",
+    "of": 2,
+    "then": 58
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Kabuto Moth",
+     "Choose targets",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Kabuto Moth 2/4 (yours, Battlefield)",
+    "of": 6,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Activate Innocence Kami: {W}, {T}: Tap target creature.",
+    "of": 10,
+    "then": 60
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Innocence Kami",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Kokusho, the Evening Star 5/5 (Krenko's, Battlefield)",
+    "of": 6,
+    "then": 61
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 6,
+    "then": 62
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Lava Spike {R}",
+    "of": 9,
+    "then": 63
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Lava Spike",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Krenko, 8 life",
+    "of": 2,
+    "then": 64
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 4,
+    "then": 65
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 5,
+    "then": 66
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Activate Innocence Kami: {W}, {T}: Tap target creature.",
+    "of": 7,
+    "then": 67
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Innocence Kami",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Kami of Lunacy 4/1 (Krenko's, Battlefield)",
+    "of": 6,
+    "then": 68
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 4,
+    "then": 69
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Vigilance {W}",
+    "of": 6,
+    "then": 70
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Vigilance",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Kabuto Moth 1/2 (yours, Battlefield)",
+    "of": 6,
+    "then": 71
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 72
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority (go on to the next step)",
+    "of": 4,
+    "then": 73
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Kabuto Moth 1/2 [Flying, Vigilance]: Attack Krenko, 5 life, 2 untapped creature(s) / Kami of the Palace Fields 3/2 [First Strike, Flying, Soulshift:5]: Attack Krenko, 5 life, 2 untapped creature(s)",
+    "of": 4,
+    "then": 74
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Activate Kabuto Moth: {T}: Target creature gets +1/+2 until end of turn.",
+    "of": 3,
+    "then": 75
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Kabuto Moth",
+     "Choose targets",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Kabuto Moth 1/2 (yours, Battlefield)",
+    "of": 6,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "Gifts Ungiven",
+     "Select two cards for the graveyard (2 / 2)",
+     "MAIN1"
+    ],
+    "if": {
+     "Blessed Breath {W} — Instant - Arcane": 12,
+     "Lava Spike {R} — Sorcery - Arcane": 77,
+     "Psychic Puppetry {1}{U} — Instant - Arcane": 97
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Activate Innocence Kami: {W}, {T}: Tap target creature.",
+    "of": 10,
+    "then": 78
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Innocence Kami",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Kokusho, the Evening Star 5/5 (Krenko's, Battlefield)",
+    "of": 6,
+    "then": 79
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 8,
+    "then": 80
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Activate Mountain: {T}: Add {R}.",
+    "of": 9,
+    "then": 81
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Activate Island: {T}: Add {U}.",
+    "of": 8,
+    "then": 82
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Glacial Ray {1}{R}",
+    "of": 7,
+    "then": 83
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "Glacial Ray",
+     "Splice: reveal any number of these cards, pay their splice costs too and add their effects to the spell; they stay in your hand",
+     "MAIN1"
+    ],
+    "say": "",
+    "of": 4,
+    "then": 84
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Glacial Ray",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Krenko, 8 life",
+    "of": 8,
+    "then": 85
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 4,
+    "then": 86
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 5,
+    "then": 87
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Activate Innocence Kami: {W}, {T}: Tap target creature.",
+    "of": 6,
+    "then": 88
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Innocence Kami",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Kami of Lunacy 4/1 (Krenko's, Battlefield)",
+    "of": 6,
+    "then": 89
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 4,
+    "then": 90
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Blessed Breath {W}",
+    "of": 5,
+    "then": 91
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Blessed Breath",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Innocence Kami 2/3 (yours, Battlefield)",
+    "of": 3,
+    "then": 92
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 93
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 94
+   },
+   {
+    "ask": [
+     "choose_entity",
+     "Blessed Breath",
+     "Choose protection from",
+     "MAIN1"
+    ],
+    "say": "black",
+    "of": 5,
+    "then": 95
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority (go on to the next step)",
+    "of": 2,
+    "then": 96
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Innocence Kami 2/3 [Protection from black]: Attack Krenko, 6 life, 2 untapped creature(s) / Kabuto Moth 1/2 [Flying]: Attack Krenko, 6 life, 2 untapped creature(s) / Kami of the Palace Fields 3/2 [First Strike, Flying, Soulshift:5]: Attack Krenko, 6 life, 2 untapped creature(s)",
+    "of": 8,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Activate Innocence Kami: {W}, {T}: Tap target creature.",
+    "of": 10,
+    "then": 98
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Innocence Kami",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Kokusho, the Evening Star 5/5 (Krenko's, Battlefield)",
+    "of": 6,
+    "then": 99
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 7,
+    "then": 100
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Activate Mountain: {T}: Add {R}.",
+    "of": 9,
+    "then": 101
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Activate Island: {T}: Add {U}.",
+    "of": 8,
+    "then": 102
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Glacial Ray {1}{R}",
+    "of": 7,
+    "then": 103
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "Glacial Ray",
+     "Splice: reveal any number of these cards, pay their splice costs too and add their effects to the spell; they stay in your hand",
+     "MAIN1"
+    ],
+    "say": "",
+    "of": 2,
+    "then": 104
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Glacial Ray",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Krenko, 8 life",
+    "of": 8,
+    "then": 105
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 4,
+    "then": 106
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 5,
+    "then": 107
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Activate Innocence Kami: {W}, {T}: Tap target creature.",
+    "of": 6,
+    "then": 108
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Innocence Kami",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Kami of Lunacy 4/1 (Krenko's, Battlefield)",
+    "of": 6,
+    "then": 109
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 4,
+    "then": 110
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Blessed Breath {W}",
+    "of": 5,
+    "then": 111
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Blessed Breath",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Innocence Kami 2/3 (yours, Battlefield)",
+    "of": 3,
+    "then": 112
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 113
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 114
+   },
+   {
+    "ask": [
+     "choose_entity",
+     "Blessed Breath",
+     "Choose protection from",
+     "MAIN1"
+    ],
+    "say": "black",
+    "of": 5,
+    "then": 115
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority (go on to the next step)",
+    "of": 2,
+    "then": 116
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Innocence Kami 2/3 [Protection from black]: Attack Krenko, 6 life, 2 untapped creature(s) / Kabuto Moth 1/2 [Flying]: Attack Krenko, 6 life, 2 untapped creature(s) / Kami of the Palace Fields 3/2 [First Strike, Flying, Soulshift:5]: Attack Krenko, 6 life, 2 untapped creature(s)",
+    "of": 8,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "Gifts Ungiven",
+     "Select two cards for the graveyard (2 / 2)",
+     "MAIN1"
+    ],
+    "if": {
+     "Blessed Breath {W} — Instant - Arcane": 32,
+     "Island — Basic Land - Island": 77,
+     "Psychic Puppetry {1}{U} — Instant - Arcane": 118
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Activate Innocence Kami: {W}, {T}: Tap target creature.",
+    "of": 10,
+    "then": 119
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Innocence Kami",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Kokusho, the Evening Star 5/5 (Krenko's, Battlefield)",
+    "of": 6,
+    "then": 120
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 7,
+    "then": 121
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Activate Mountain: {T}: Add {R}.",
+    "of": 9,
+    "then": 122
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Activate Island: {T}: Add {U}.",
+    "of": 8,
+    "then": 123
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Glacial Ray {1}{R}",
+    "of": 7,
+    "then": 124
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "Glacial Ray",
+     "Splice: reveal any number of these cards, pay their splice costs too and add their effects to the spell; they stay in your hand",
+     "MAIN1"
+    ],
+    "say": "",
+    "of": 2,
+    "then": 125
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Glacial Ray",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Krenko, 8 life",
+    "of": 8,
+    "then": 126
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 4,
+    "then": 127
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 5,
+    "then": 128
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Activate Innocence Kami: {W}, {T}: Tap target creature.",
+    "of": 7,
+    "then": 129
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Innocence Kami",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Kami of Lunacy 4/1 (Krenko's, Battlefield)",
+    "of": 6,
+    "then": 130
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 4,
+    "then": 131
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Blessed Breath {W}",
+    "of": 6,
+    "then": 132
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Blessed Breath",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Innocence Kami 2/3 (yours, Battlefield)",
+    "of": 3,
+    "then": 133
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 134
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 135
+   },
+   {
+    "ask": [
+     "choose_entity",
+     "Blessed Breath",
+     "Choose protection from",
+     "MAIN1"
+    ],
+    "say": "black",
+    "of": 5,
+    "then": 136
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority (go on to the next step)",
+    "of": 3,
+    "then": 137
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Innocence Kami 2/3 [Protection from black]: Attack Krenko, 6 life, 2 untapped creature(s) / Kabuto Moth 1/2 [Flying]: Attack Krenko, 6 life, 2 untapped creature(s) / Kami of the Palace Fields 3/2 [First Strike, Flying, Soulshift:5]: Attack Krenko, 6 life, 2 untapped creature(s)",
+    "of": 8,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "Gifts Ungiven",
+     "Select two cards for the graveyard (2 / 2)",
+     "MAIN1"
+    ],
+    "if": {
+     "Blessed Breath {W} — Instant - Arcane": 59,
+     "Island — Basic Land - Island": 97,
+     "Lava Spike {R} — Sorcery - Arcane": 118
+    }
+   }
+  ],
+  "cards": [
+   "Blessed Breath",
+   "Boseiju, Who Shelters All",
+   "Gifts Ungiven",
+   "Glacial Ray",
+   "Innocence Kami",
+   "Island",
+   "Kabuto Moth",
+   "Lava Spike",
+   "Mountain",
+   "Vigilance"
+  ],
+  "library": "shown",
+  "runs": 36,
+  "opponents_questions": 5,
+  "whole": true
+ },
+ "source": {
+  "published": "Star City Games 13: Puzzle 15",
+  "url": "https://articles.starcitygames.com/articles/magic-puzzles-in-play-vol-5-2/"
+ },
+ "position": {
+  "names": [
+   "Narset",
+   "Krenko"
+  ],
+  "round": 6,
+  "board": [
+   "activeplayer=p0",
+   "activephase=MAIN1",
+   "p0life=10",
+   "p0battlefield=Innocence Kami;Kami of the Palace Fields;Kabuto Moth;Plains;Plains;Plains;Island;Island;Island;Island;Mountain;Boseiju, Who Shelters All",
+   "p0hand=Gifts Ungiven;Glacial Ray;Vigilance",
+   "p0graveyard=",
+   "p0library=Blessed Breath;Cage of Hands;Call to Glory;Consuming Vortex;Eight-and-a-Half-Tails;Floating-Dream Zubera;Frostwielder;Island;Island;Island;Kami of Ancient Law;Kitsune Blademaster;Kitsune Blademaster;Lantern Kami;Lava Spike;Lifted by Clouds;Plains;Plains;Plains;Plains;Psychic Puppetry;Silent-Chant Zubera;Wandering Ones",
+   "p0exile=",
+   "p1life=8",
+   "p1battlefield=Cursed Ronin;Cursed Ronin;Kokusho, the Evening Star;Kami of Lunacy;Swamp|Tapped;Swamp|Tapped;Swamp|Tapped;Swamp|Tapped;Swamp|Tapped;Swamp|Tapped;Swamp|Tapped",
+   "p1hand=",
+   "p1graveyard=",
+   "p1library=Plains;Island;Swamp;Mountain;Forest;Plains;Island;Swamp;Mountain;Forest",
+   "p1exile=",
+   "p0command=Narset, Enlightened Master|IsCommander",
+   "p1command=Krenko, Mob Boss|IsCommander"
+  ],
+  "copies": [],
+  "commander_damage": [],
+  "commander_casts": [
+   {
+    "owner": 0,
+    "commander": "Narset, Enlightened Master",
+    "n": 4
+   },
+   {
+    "owner": 1,
+    "commander": "Krenko, Mob Boss",
+    "n": 4
+   }
+  ],
+  "tap_by_hand": true
+ }
+}

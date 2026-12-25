@@ -758,7 +758,389 @@
   "library": "shown",
   "runs": 15,
   "opponents_questions": 1,
-  "whole": true
+  "whole": true,
+  "other_draws": {
+   "3": [
+    {
+     "ask": [
+      "choose_action",
+      "",
+      "Your main phase, the stack is empty: choose a play or pass",
+      "MAIN1"
+     ],
+     "say": "Activate Oswald Fiddlebender: Magical Tinkering — {W}, {T}, Sacrifice an artifact: Search your library for an artifact card with mana value equal to 1 plus the sacrificed artifact's mana value, put it onto the battlefield, then shuffle. Activate only as a sorcery.",
+     "of": 10,
+     "then": 1
+    },
+    {
+     "ask": [
+      "choose_cards",
+      "Oswald Fiddlebender",
+      "Sacrifice 1 to pay: Sacrifice an artifact",
+      "MAIN1"
+     ],
+     "say": "Mechtitan Core {2} — Artifact - Vehicle",
+     "of": 2,
+     "then": 2
+    },
+    {
+     "ask": [
+      "choose_action",
+      "",
+      "You have priority on your turn: choose a play or pass",
+      "MAIN1"
+     ],
+     "say": "Pass priority",
+     "of": 3,
+     "then": 3
+    },
+    {
+     "ask": [
+      "choose_cards",
+      "Oswald Fiddlebender",
+      "Select a card from your library",
+      "MAIN1"
+     ],
+     "say": "Getaway Car {3} — Artifact - Vehicle",
+     "of": 2,
+     "then": 4
+    },
+    {
+     "ask": [
+      "choose_action",
+      "",
+      "Your main phase, the stack is empty: choose a play or pass",
+      "MAIN1"
+     ],
+     "say": "Cast Iron Apprentice {1}",
+     "of": 8,
+     "then": 5
+    },
+    {
+     "ask": [
+      "choose_action",
+      "",
+      "You have priority on your turn: choose a play or pass",
+      "MAIN1"
+     ],
+     "say": "Pass priority",
+     "of": 4,
+     "then": 6
+    },
+    {
+     "ask": [
+      "choose_action",
+      "",
+      "Your main phase, the stack is empty: choose a play or pass",
+      "MAIN1"
+     ],
+     "say": "Cast High-Speed Hoverbike {2}",
+     "of": 7,
+     "then": 7
+    },
+    {
+     "ask": [
+      "choose_action",
+      "",
+      "You have priority on your turn: choose a play or pass",
+      "MAIN1"
+     ],
+     "say": "Pass priority",
+     "of": 2,
+     "then": 8
+    },
+    {
+     "ask": [
+      "choose_targets",
+      "High-Speed Hoverbike",
+      "Choose targets",
+      "MAIN1"
+     ],
+     "say": "Master of Winds 1/4 (Urza's, Battlefield)",
+     "of": 7,
+     "then": 9
+    },
+    {
+     "ask": [
+      "choose_action",
+      "",
+      "You have priority on your turn: choose a play or pass",
+      "MAIN1"
+     ],
+     "say": "Pass priority",
+     "of": 3,
+     "then": 10
+    },
+    {
+     "ask": [
+      "choose_action",
+      "",
+      "Your main phase, the stack is empty: choose a play or pass",
+      "MAIN1"
+     ],
+     "say": "Activate High-Speed Hoverbike: Crew 1 (Tap any number of creatures you control with total power 1 or more: CARDNAME becomes an artifact creature until end of turn.)",
+     "of": 5,
+     "then": 11
+    },
+    {
+     "ask": [
+      "choose_cards",
+      "High-Speed Hoverbike",
+      "Tap creatures to pay: Crew 1",
+      "MAIN1"
+     ],
+     "say": "Iron Apprentice {1} — Artifact Creature - Construct, power 1",
+     "of": 3,
+     "then": 12
+    },
+    {
+     "ask": [
+      "choose_action",
+      "",
+      "You have priority on your turn: choose a play or pass",
+      "MAIN1"
+     ],
+     "say": "Pass priority",
+     "of": 3,
+     "then": 13
+    },
+    {
+     "ask": [
+      "choose_action",
+      "",
+      "Your main phase, the stack is empty: choose a play or pass",
+      "MAIN1"
+     ],
+     "say": "Activate Getaway Car: Crew 1 (Tap any number of creatures you control with total power 1 or more: CARDNAME becomes an artifact creature until end of turn.)",
+     "of": 6,
+     "then": 14
+    },
+    {
+     "ask": [
+      "choose_cards",
+      "Getaway Car",
+      "Tap creatures to pay: Crew 1",
+      "MAIN1"
+     ],
+     "say": "High-Speed Hoverbike {2} — Artifact Creature - Vehicle, power 2",
+     "of": 3,
+     "then": 15
+    },
+    {
+     "ask": [
+      "choose_action",
+      "",
+      "You have priority on your turn: choose a play or pass",
+      "MAIN1"
+     ],
+     "say": "Pass priority",
+     "of": 3,
+     "then": 16
+    },
+    {
+     "ask": [
+      "choose_action",
+      "",
+      "Your main phase, the stack is empty: choose a play or pass",
+      "MAIN1"
+     ],
+     "say": "Activate Surgehacker Mech: Crew 4 (Tap any number of creatures you control with total power 4 or more: CARDNAME becomes an artifact creature until end of turn.)",
+     "of": 6,
+     "then": 17
+    },
+    {
+     "ask": [
+      "choose_cards",
+      "Surgehacker Mech",
+      "Tap creatures to pay: Crew 4",
+      "MAIN1"
+     ],
+     "say": "Getaway Car {3} — Artifact Creature - Vehicle, power 4",
+     "of": 2,
+     "then": 18
+    },
+    {
+     "ask": [
+      "choose_action",
+      "",
+      "You have priority on your turn: choose a play or pass",
+      "MAIN1"
+     ],
+     "say": "Pass priority",
+     "of": 3,
+     "then": 19
+    },
+    {
+     "ask": [
+      "choose_action",
+      "",
+      "Your main phase, the stack is empty: choose a play or pass",
+      "MAIN1"
+     ],
+     "say": "Activate Teferi, Who Slows the Sunset: +1: Choose up to one target artifact, up to one target creature, and up to one target land. Untap the chosen permanents you control. Tap the chosen permanents you don't control. You gain 2 life.",
+     "of": 5,
+     "then": 20
+    },
+    {
+     "ask": [
+      "choose_targets",
+      "Teferi, Who Slows the Sunset",
+      "Choose targets",
+      "MAIN1"
+     ],
+     "say": "Getaway Car 4/3 (yours, Battlefield)",
+     "of": 5,
+     "then": 21
+    },
+    {
+     "ask": [
+      "choose_targets",
+      "Teferi, Who Slows the Sunset",
+      "Choose targets",
+      "MAIN1"
+     ],
+     "say": "Oswald Fiddlebender 3/3 (yours, Battlefield)",
+     "of": 10,
+     "then": 22
+    },
+    {
+     "ask": [
+      "choose_targets",
+      "Teferi, Who Slows the Sunset",
+      "Choose targets",
+      "MAIN1"
+     ],
+     "say": "Deserted Beach (yours, Battlefield) [tapped] (2 copies)",
+     "of": 5,
+     "then": 23
+    },
+    {
+     "ask": [
+      "choose_action",
+      "",
+      "You have priority on your turn: choose a play or pass",
+      "MAIN1"
+     ],
+     "say": "Pass priority",
+     "of": 3,
+     "then": 24
+    },
+    {
+     "ask": [
+      "choose_action",
+      "",
+      "Your main phase, the stack is empty: choose a play or pass",
+      "MAIN1"
+     ],
+     "say": "Pass priority (go on to the next step)",
+     "of": 7,
+     "then": 25
+    },
+    {
+     "ask": [
+      "choose_action",
+      "",
+      "You have priority on your turn: choose a play or pass",
+      "COMBAT_BEGIN"
+     ],
+     "say": "Pass priority",
+     "of": 4,
+     "then": 26
+    },
+    {
+     "ask": [
+      "declare_attackers",
+      "",
+      "Declare attackers: one choice for each creature that can attack",
+      "COMBAT_DECLARE_ATTACKERS"
+     ],
+     "say": "Getaway Car 4/3 [Crew:1, Haste]: Attack Urza, 14 life, 2 untapped creature(s) / Oswald Fiddlebender 3/3: Attack Urza, 14 life, 2 untapped creature(s) / Raffine, Scheming Seer 2/5 [Flying, Ward:1]: Attack Urza, 14 life, 2 untapped creature(s) / Surgehacker Mech 5/5 [Crew:4, Menace]: Attack Urza, 14 life, 2 untapped creature(s)",
+     "of": 16,
+     "then": 27
+    },
+    {
+     "ask": [
+      "choose_cards",
+      "",
+      "Order your simultaneous triggers: list all of them, the first to resolve first",
+      "COMBAT_DECLARE_ATTACKERS"
+     ],
+     "say": "Raffine, Scheming Seer (trigger) / Getaway Car (trigger)",
+     "of": 2,
+     "then": 28
+    },
+    {
+     "ask": [
+      "choose_targets",
+      "Getaway Car",
+      "Choose targets",
+      "COMBAT_DECLARE_ATTACKERS"
+     ],
+     "say": "High-Speed Hoverbike 2/2 (yours, Battlefield)",
+     "of": 2,
+     "then": 29
+    },
+    {
+     "ask": [
+      "choose_targets",
+      "Raffine, Scheming Seer",
+      "Choose targets",
+      "COMBAT_DECLARE_ATTACKERS"
+     ],
+     "say": "Surgehacker Mech 5/5 (yours, Battlefield)",
+     "of": 4,
+     "then": 30
+    },
+    {
+     "ask": [
+      "choose_cards",
+      "Raffine, Scheming Seer",
+      "Choose 4 card(s) to discard",
+      "COMBAT_DECLARE_ATTACKERS"
+     ],
+     "say": "Getaway Car {3} — Artifact - Vehicle / Iron Apprentice {1} — Artifact Creature - Construct / Murder {1}{B}{B} — Instant / Vampire's Kiss {1}{B} — Sorcery",
+     "of": 35,
+     "then": 31
+    },
+    {
+     "ask": [
+      "choose_action",
+      "",
+      "You have priority on your turn: choose a play or pass",
+      "COMBAT_DECLARE_ATTACKERS"
+     ],
+     "say": "Cast High-Speed Hoverbike {2}",
+     "of": 2,
+     "then": 32
+    },
+    {
+     "ask": [
+      "choose_targets",
+      "High-Speed Hoverbike",
+      "Choose targets",
+      "COMBAT_DECLARE_ATTACKERS"
+     ],
+     "say": "Needlethorn Drake 1/1 (Urza's, Battlefield)",
+     "of": 10,
+     "then": 33
+    },
+    {
+     "ask": [
+      "declare_blockers",
+      "",
+      "Declare blockers: one choice for each creature that can block",
+      "COMBAT_DECLARE_BLOCKERS"
+     ],
+     "if": {
+      "Iymrith, Desert Doom 5/5 [Flying, Ward:4]: Block Alela's Raffine, Scheming Seer 2/5 [Flying, Ward:1] (attacking you)": -1,
+      "Iymrith, Desert Doom 5/5 [Flying, Ward:4]: Block Alela's Oswald Fiddlebender 3/3 (attacking you)": -1,
+      "Iymrith, Desert Doom 5/5 [Flying, Ward:4]: Block Alela's Surgehacker Mech 9/9 [Crew:4, Menace] (attacking you)": -1,
+      "Iymrith, Desert Doom 5/5 [Flying, Ward:4]: Block Alela's Getaway Car 4/3 [Crew:1, Haste] (attacking you)": -1,
+      "Iymrith, Desert Doom 5/5 [Flying, Ward:4]: Don't block": -1
+     }
+    }
+   ]
+  }
  },
  "source": {
   "published": "Possibility Storm - Streets of New Capenna #05",

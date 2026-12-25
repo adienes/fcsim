@@ -27,16 +27,18 @@ def test_everything_in_view_is_drawn_and_nothing_else(path):
     view = puzzle["view"]
     page = draw.Board(puzzle, NoPictures(), 1600).page()
     said = re.sub(r"<style>.*?</style>", "", page, flags=re.S)
+    shown = []
     for player in view["players"]:
         assert f'<div class="life">{player["life"]}<small>' in said
         if not player.get("alive", True):
             continue
-        for name in [c["name"] for c in player["battlefield"] + (player.get("command_zone") or [])] + (player.get("known_hand") or []) + (player.get("exile") or []):
+        shown += (names := [c["name"] for c in player["battlefield"] + (player.get("command_zone") or [])] + (player.get("known_hand") or []) + (player.get("exile") or []))
+        for name in names:
             assert draw.html.escape(name) in said
     # each pile counts for as many as it says, and none is lost
     assert sum(int(n) for n in re.findall(r'data-permanents="(\d+)"', said)) == sum(len(p["battlefield"]) for p in view["players"] if p.get("alive", True))
     for secret in (puzzle["scored"], puzzle.get("theme"), path.stem):
-        assert not secret or secret not in said
+        assert not secret or secret in shown or secret not in said  # "Bludgeon Brawl" is a puzzle's name and a card in it
 
 
 def test_alike_permanents_are_one_pile_and_others_are_not():

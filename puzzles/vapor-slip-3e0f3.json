@@ -1,0 +1,565 @@
+{
+ "id": "vapor-slip-3e0f3",
+ "scored": "won if the game is won before an opponent takes a turn, or by its draw from an empty library",
+ "to_move": "Lazav",
+ "commander": [
+  "Lazav, Dimir Mastermind"
+ ],
+ "theme": "Vapor Slip",
+ "shown": {
+  "hands": true,
+  "library": true
+ },
+ "view": {
+  "turn": 1,
+  "round": 6,
+  "phase": "COMBAT_DECLARE_ATTACKERS",
+  "active_player": "Wrexial",
+  "priority_player": "Wrexial",
+  "viewer": "Lazav",
+  "is_your_turn": false,
+  "players": [
+   {
+    "name": "Lazav",
+    "life": 8,
+    "alive": true,
+    "hand_count": 3,
+    "library_count": 1,
+    "lands_played_this_turn": 0,
+    "max_land_plays": 1,
+    "command_zone": [
+     {
+      "id": 10,
+      "name": "Lazav, Dimir Mastermind",
+      "mana_cost": "{U}{U}{B}{B}",
+      "mana_value": 4,
+      "types": "Legendary Creature - Shapeshifter",
+      "is_commander": true,
+      "times_cast": 4,
+      "text": "Hexproof\\nWhenever a creature card is put into an opponent's graveyard from anywhere, you may have Lazav, Dimir Mastermind become a copy of that card, except its name is Lazav, Dimir Mastermind, it's legendary in addition to its other types, and it has hexproof and this ability."
+     }
+    ],
+    "battlefield": [
+     {
+      "id": 5,
+      "name": "Geralf's Messenger",
+      "types": "Creature - Zombie Illusion",
+      "text": "Geralf's Messenger enters tapped.\\nWhen Geralf's Messenger enters, target opponent loses 2 life.\\nUndying (When this creature dies, if it had no +1/+1 counters on it, return it to the battlefield under its owner's control with a +1/+1 counter on it.)",
+      "gained": [
+       "When this creature becomes the target of a spell or ability, sacrifice it."
+      ],
+      "tapped": true,
+      "power": 3,
+      "toughness": 2,
+      "keywords": [
+       "Undying"
+      ]
+     },
+     {
+      "id": 6,
+      "name": "Geralf's Messenger",
+      "types": "Creature - Zombie",
+      "text": "Geralf's Messenger enters tapped.\\nWhen Geralf's Messenger enters, target opponent loses 2 life.\\nUndying (When this creature dies, if it had no +1/+1 counters on it, return it to the battlefield under its owner's control with a +1/+1 counter on it.)",
+      "tapped": true,
+      "power": 3,
+      "toughness": 2,
+      "keywords": [
+       "Undying"
+      ]
+     },
+     {
+      "id": 7,
+      "name": "Darkslick Shores",
+      "types": "Land",
+      "text": "Darkslick Shores enters tapped unless you control two or fewer other lands.\\n{T}: Add {U} or {B}."
+     },
+     {
+      "id": 8,
+      "name": "Darkslick Shores",
+      "types": "Land",
+      "text": "Darkslick Shores enters tapped unless you control two or fewer other lands.\\n{T}: Add {U} or {B}."
+     },
+     {
+      "id": 9,
+      "name": "Swamp",
+      "types": "Basic Land - Swamp",
+      "text": "({T}: Add {B}.)"
+     }
+    ],
+    "lands_total": 3,
+    "lands_untapped": 3,
+    "mana_available": 3,
+    "mana_sources": [
+     "Darkslick Shores: {T}: Add {U} or {B}.",
+     "Darkslick Shores: {T}: Add {U} or {B}.",
+     "Swamp: {T}: Add {B}."
+    ],
+    "graveyard": [],
+    "graveyard_count": 0,
+    "known_library": [
+     {
+      "name": "Fume Spitter",
+      "from_top": 1
+     }
+    ]
+   },
+   {
+    "name": "Wrexial",
+    "life": 12,
+    "alive": true,
+    "hand_count": 0,
+    "library_count": 10,
+    "lands_played_this_turn": 0,
+    "max_land_plays": 1,
+    "command_zone": [
+     {
+      "id": 29,
+      "name": "Wrexial, the Risen Deep",
+      "mana_cost": "{3}{U}{U}{B}",
+      "mana_value": 6,
+      "types": "Legendary Creature - Kraken",
+      "is_commander": true,
+      "times_cast": 4,
+      "text": "Islandwalk, swampwalk (This creature can't be blocked as long as defending player controls an Island or a Swamp.)\\nWhenever Wrexial, the Risen Deep deals combat damage to a player, you may cast target instant or sorcery card from that player's graveyard without paying its mana cost. If that spell would be put into a graveyard this turn, exile it instead."
+     }
+    ],
+    "battlefield": [
+     {
+      "id": 24,
+      "name": "Angel Token",
+      "types": "Creature - Angel",
+      "text": "Flying",
+      "tapped": true,
+      "power": 4,
+      "toughness": 4,
+      "keywords": [
+       "Flying"
+      ]
+     },
+     {
+      "id": 23,
+      "name": "Geist of Saint Traft",
+      "types": "Legendary Creature - Spirit Cleric",
+      "text": "Hexproof (This creature can't be the target of spells or abilities your opponents control.)\\nWhenever Geist of Saint Traft attacks, create a 4/4 white Angel creature token with flying that's tapped and attacking. Exile that token at end of combat.",
+      "tapped": true,
+      "power": 2,
+      "toughness": 2,
+      "keywords": [
+       "Hexproof"
+      ]
+     },
+     {
+      "id": 25,
+      "name": "Geralf's Messenger",
+      "types": "Creature - Zombie Illusion",
+      "text": "Geralf's Messenger enters tapped.\\nWhen Geralf's Messenger enters, target opponent loses 2 life.\\nUndying (When this creature dies, if it had no +1/+1 counters on it, return it to the battlefield under its owner's control with a +1/+1 counter on it.)",
+      "gained": [
+       "When this creature becomes the target of a spell or ability, sacrifice it."
+      ],
+      "tapped": true,
+      "power": 3,
+      "toughness": 2,
+      "keywords": [
+       "Undying"
+      ]
+     },
+     {
+      "id": 26,
+      "name": "Seachrome Coast",
+      "types": "Land",
+      "text": "Seachrome Coast enters tapped unless you control two or fewer other lands.\\n{T}: Add {W} or {U}.",
+      "tapped": true
+     },
+     {
+      "id": 27,
+      "name": "Seachrome Coast",
+      "types": "Land",
+      "text": "Seachrome Coast enters tapped unless you control two or fewer other lands.\\n{T}: Add {W} or {U}.",
+      "tapped": true
+     },
+     {
+      "id": 28,
+      "name": "Island",
+      "types": "Basic Land - Island",
+      "text": "({T}: Add {U}.)"
+     }
+    ],
+    "lands_total": 3,
+    "lands_untapped": 1,
+    "mana_available": 1,
+    "graveyard": [],
+    "graveyard_count": 0
+   }
+  ],
+  "hand": [
+   {
+    "id": 1,
+    "name": "Vapor Snag",
+    "mana_cost": "{U}",
+    "mana_value": 1,
+    "types": "Instant",
+    "oracle_text": "Return target creature to its owner's hand. Its controller loses 1 life."
+   },
+   {
+    "id": 2,
+    "name": "Vapor Snag",
+    "mana_cost": "{U}",
+    "mana_value": 1,
+    "types": "Instant",
+    "oracle_text": "Return target creature to its owner's hand. Its controller loses 1 life."
+   },
+   {
+    "id": 3,
+    "name": "Tragic Slip",
+    "mana_cost": "{B}",
+    "mana_value": 1,
+    "types": "Instant",
+    "oracle_text": "Target creature gets -1/-1 until end of turn.\\nMorbid — That creature gets -13/-13 until end of turn instead if a creature died this turn."
+   }
+  ],
+  "stack": [],
+  "combat": [
+   {
+    "attacker_id": 23,
+    "attacker": "Geist of Saint Traft",
+    "controller": "Wrexial",
+    "power": 2,
+    "toughness": 2,
+    "defender": "Lazav",
+    "blockers": [],
+    "blocked": false
+   },
+   {
+    "attacker_id": 24,
+    "attacker": "Angel Token",
+    "controller": "Wrexial",
+    "power": 4,
+    "toughness": 4,
+    "defender": "Lazav",
+    "blockers": [],
+    "blocked": false
+   },
+   {
+    "attacker_id": 25,
+    "attacker": "Geralf's Messenger",
+    "controller": "Wrexial",
+    "power": 3,
+    "toughness": 2,
+    "defender": "Lazav",
+    "blockers": [],
+    "blocked": false
+   }
+  ],
+  "recent_log": [],
+  "log_size": 11,
+  "known_texts": {
+   "Fume Spitter": "{B} [Creature - Phyrexian Horror 1/1] Sacrifice Fume Spitter: Put a -1/-1 counter on target creature."
+  }
+ },
+ "kind": {
+  "opponents": 1,
+  "their_life": {
+   "Wrexial": 12
+  },
+  "won_by": [
+   "combat damage"
+  ],
+  "plays": 4,
+  "questions": 15,
+  "extra_turns": 0,
+  "shuffles": 0,
+  "attack_wins": "no",
+  "forge_ai_wins_unopposed": false,
+  "random_wins_unopposed": "1/20"
+ },
+ "measure": {},
+ "proof": {
+  "book": [
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Wrexial's turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Cast Vapor Snag {U}",
+    "of": 4,
+    "then": 1
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Vapor Snag",
+     "Choose targets",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Angel Token 4/4 (Wrexial's, Battlefield)",
+    "of": 4,
+    "then": 2
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Wrexial's turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 3
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Wrexial's turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 4
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Wrexial's turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 5
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Wrexial's turn: choose a play or pass",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 6
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Wrexial's turn: choose a play or pass",
+     "COMBAT_END"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 7
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Wrexial's turn: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 8
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Wrexial's turn: choose a play or pass",
+     "END_OF_TURN"
+    ],
+    "say": "Cast Vapor Snag {U}",
+    "of": 3,
+    "then": 9
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Vapor Snag",
+     "Choose targets",
+     "END_OF_TURN"
+    ],
+    "say": "Geralf's Messenger 3/2 (yours, Battlefield) [Creature - Zombie Illusion]",
+    "of": 3,
+    "then": 10
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Wrexial's turn: choose a play or pass",
+     "END_OF_TURN"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 11
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Wrexial's turn: choose a play or pass",
+     "END_OF_TURN"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 12
+   },
+   {
+    "ask": [
+     "confirm",
+     "Phantasmal Image",
+     "Apply this replacement effect?",
+     "END_OF_TURN"
+    ],
+    "say": "Yes",
+    "of": 2,
+    "then": 13
+   },
+   {
+    "ask": [
+     "choose_entity",
+     "Phantasmal Image",
+     "Choose a card ",
+     "END_OF_TURN"
+    ],
+    "say": "Geralf's Messenger 3/2 (yours, Battlefield)",
+    "of": 3,
+    "then": 14
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Wrexial's turn: choose a play or pass",
+     "END_OF_TURN"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 15
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Wrexial's turn: choose a play or pass",
+     "END_OF_TURN"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 16
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Wrexial's turn: choose a play or pass",
+     "END_OF_TURN"
+    ],
+    "say": "Cast Tragic Slip {B}",
+    "of": 2,
+    "then": 17
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Tragic Slip",
+     "Choose targets",
+     "END_OF_TURN"
+    ],
+    "say": "Geralf's Messenger 3/2 (yours, Battlefield)",
+    "of": 3,
+    "then": 18
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority (go on to the next step)",
+    "of": 1,
+    "then": 19
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Geralf's Messenger 4/3 [Undying] [Creature - Zombie Illusion]: Attack Wrexial, 7 life, 0 untapped creature(s) / Geralf's Messenger 4/3 [Undying] [Creature - Zombie]: Attack Wrexial, 7 life, 0 untapped creature(s)",
+    "of": 4,
+    "then": -1
+   }
+  ],
+  "cards": [
+   "Tragic Slip",
+   "Vapor Snag"
+  ],
+  "library": "shown",
+  "runs": 3,
+  "opponents_questions": 0,
+  "whole": true
+ },
+ "source": {
+  "published": "Star City Games 36: Vapor Slip",
+  "url": "https://articles.starcitygames.com/articles/mind-twists-2/"
+ },
+ "position": {
+  "names": [
+   "Lazav",
+   "Wrexial"
+  ],
+  "round": 6,
+  "board": [
+   "activeplayer=p1",
+   "activephase=COMBAT_DECLARE_ATTACKERS",
+   "p0life=8",
+   "p0battlefield=Phantasmal Image|Tapped;Geralf's Messenger|Tapped;Darkslick Shores;Darkslick Shores;Swamp",
+   "p0hand=Vapor Snag;Vapor Snag;Tragic Slip",
+   "p0graveyard=",
+   "p0library=Fume Spitter",
+   "p0exile=",
+   "p1life=12",
+   "p1battlefield=Geist of Saint Traft|Tapped|Attacking;T:w_4_4_angel_flying|Tapped|Attacking;Phantasmal Image|Tapped|Attacking;Seachrome Coast|Tapped;Seachrome Coast|Tapped;Island",
+   "p1hand=",
+   "p1graveyard=",
+   "p1library=Plains;Island;Swamp;Mountain;Forest;Plains;Island;Swamp;Mountain;Forest",
+   "p1exile=",
+   "p0command=Lazav, Dimir Mastermind|IsCommander",
+   "p1command=Wrexial, the Risen Deep|IsCommander"
+  ],
+  "copies": [
+   {
+    "player": 0,
+    "token": false,
+    "place": 0,
+    "of": "Geralf's Messenger"
+   },
+   {
+    "player": 1,
+    "token": false,
+    "place": 1,
+    "of": "Geralf's Messenger"
+   }
+  ],
+  "commander_damage": [],
+  "commander_casts": [
+   {
+    "owner": 0,
+    "commander": "Lazav, Dimir Mastermind",
+    "n": 4
+   },
+   {
+    "owner": 1,
+    "commander": "Wrexial, the Risen Deep",
+    "n": 4
+   }
+  ],
+  "opening": []
+ }
+}

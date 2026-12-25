@@ -1,0 +1,1020 @@
+{
+ "id": "four-legs-in-the-morning-26a62",
+ "scored": "won if the game is won before an opponent takes a turn, or by its draw from an empty library",
+ "to_move": "Alela",
+ "commander": [
+  "Alela, Artful Provocateur"
+ ],
+ "theme": "four legs in the morning",
+ "shown": {
+  "hands": true,
+  "library": true
+ },
+ "view": {
+  "turn": 1,
+  "round": 6,
+  "phase": "END_OF_TURN",
+  "active_player": "Olivia Voldaren",
+  "priority_player": "Olivia Voldaren",
+  "viewer": "Alela",
+  "is_your_turn": false,
+  "players": [
+   {
+    "name": "Alela",
+    "life": 3,
+    "alive": true,
+    "hand_count": 3,
+    "library_count": 4,
+    "lands_played_this_turn": 0,
+    "max_land_plays": 1,
+    "command_zone": [
+     {
+      "id": 20,
+      "name": "Alela, Artful Provocateur",
+      "mana_cost": "{1}{W}{U}{B}",
+      "mana_value": 4,
+      "types": "Legendary Creature - Faerie Warlock",
+      "is_commander": true,
+      "times_cast": 4,
+      "text": "Flying, deathtouch, lifelink\\nOther creatures you control with flying get +1/+0.\\nWhenever you cast an artifact or enchantment spell, create a 1/1 blue Faerie creature token with flying."
+     }
+    ],
+    "battlefield": [
+     {
+      "id": 8,
+      "name": "Belltower Sphinx",
+      "types": "Creature - Sphinx",
+      "text": "Flying\\nWhenever a source deals damage to Belltower Sphinx, that source's controller mills that many cards.",
+      "power": 2,
+      "toughness": 5,
+      "keywords": [
+       "Flying"
+      ]
+     },
+     {
+      "id": 9,
+      "name": "Arbiter of the Ideal",
+      "types": "Creature - Sphinx",
+      "text": "Flying\\nInspired — Whenever Arbiter of the Ideal becomes untapped, reveal the top card of your library. If it's an artifact, creature, or land card, you may put it onto the battlefield with a manifestation counter on it. That permanent is an enchantment in addition to its other types.",
+      "power": 2,
+      "toughness": 3,
+      "keywords": [
+       "Flying"
+      ]
+     },
+     {
+      "id": 10,
+      "name": "Cerulean Sphinx",
+      "types": "Creature - Sphinx",
+      "text": "Flying\\n{U}: Cerulean Sphinx's owner shuffles it into their library.",
+      "power": 5,
+      "toughness": 5,
+      "keywords": [
+       "Flying"
+      ]
+     },
+     {
+      "id": 11,
+      "name": "Revelsong Horn",
+      "types": "Artifact",
+      "text": "{1}, {T}, Tap an untapped creature you control: Target creature gets +1/+1 until end of turn."
+     },
+     {
+      "id": 12,
+      "name": "Eye of Ramos",
+      "types": "Artifact",
+      "text": "{T}: Add {U}.\\nSacrifice Eye of Ramos: Add {U}."
+     },
+     {
+      "id": 13,
+      "name": "Skybind",
+      "types": "Enchantment",
+      "text": "Constellation — Whenever Skybind or another enchantment you control enters, exile target nonenchantment permanent. Return that card to the battlefield under its owner's control at the beginning of the next end step."
+     },
+     {
+      "id": 14,
+      "name": "Plains",
+      "types": "Basic Land - Plains",
+      "text": "({T}: Add {W}.)"
+     },
+     {
+      "id": 15,
+      "name": "Plains",
+      "types": "Basic Land - Plains",
+      "text": "({T}: Add {W}.)"
+     },
+     {
+      "id": 16,
+      "name": "Island",
+      "types": "Basic Land - Island",
+      "text": "({T}: Add {U}.)"
+     },
+     {
+      "id": 17,
+      "name": "Island",
+      "types": "Basic Land - Island",
+      "text": "({T}: Add {U}.)"
+     },
+     {
+      "id": 18,
+      "name": "Swamp",
+      "types": "Basic Land - Swamp",
+      "text": "({T}: Add {B}.)"
+     },
+     {
+      "id": 19,
+      "name": "Ancient Spring",
+      "types": "Land",
+      "text": "Ancient Spring enters tapped.\\n{T}: Add {U}.\\n{T}, Sacrifice Ancient Spring: Add {W}{B}."
+     }
+    ],
+    "lands_total": 6,
+    "lands_untapped": 6,
+    "mana_available": 8,
+    "mana_sources": [
+     "Eye of Ramos: {T}: Add {U}. / Sacrifice Eye of Ramos: Add {U}.",
+     "Plains: {T}: Add {W}.",
+     "Plains: {T}: Add {W}.",
+     "Island: {T}: Add {U}.",
+     "Island: {T}: Add {U}.",
+     "Swamp: {T}: Add {B}.",
+     "Ancient Spring: {T}: Add {U}. / {T}, Sacrifice Ancient Spring: Add {W}{B}."
+    ],
+    "graveyard": [],
+    "graveyard_count": 0,
+    "known_library": [
+     {
+      "name": "Defang",
+      "from_top": 1
+     },
+     {
+      "name": "Elixir of Immortality",
+      "from_bottom": 1
+     },
+     {
+      "name": "Vengeance",
+      "from_top": 2
+     },
+     {
+      "name": "Plains",
+      "from_bottom": 2
+     }
+    ]
+   },
+   {
+    "name": "Olivia Voldaren",
+    "life": 19,
+    "alive": true,
+    "hand_count": 0,
+    "library_count": 10,
+    "lands_played_this_turn": 0,
+    "max_land_plays": 1,
+    "command_zone": [
+     {
+      "id": 47,
+      "name": "Olivia Voldaren",
+      "mana_cost": "{2}{B}{R}",
+      "mana_value": 4,
+      "types": "Legendary Creature - Vampire",
+      "is_commander": true,
+      "times_cast": 4,
+      "text": "Flying\\n{1}{R}: Olivia Voldaren deals 1 damage to another target creature. That creature becomes a Vampire in addition to its other types. Put a +1/+1 counter on Olivia Voldaren.\\n{3}{B}{B}: Gain control of target Vampire for as long as you control Olivia Voldaren."
+     }
+    ],
+    "battlefield": [
+     {
+      "id": 33,
+      "name": "Hover Barrier",
+      "types": "Creature - Illusion Wall",
+      "text": "Defender, flying",
+      "power": 0,
+      "toughness": 6,
+      "keywords": [
+       "Flying",
+       "Defender"
+      ]
+     },
+     {
+      "id": 34,
+      "name": "Undercity Informer",
+      "types": "Creature - Human Rogue",
+      "text": "{1}, Sacrifice a creature: Target player reveals cards from the top of their library until they reveal a land card, then puts those cards into their graveyard.",
+      "power": 2,
+      "toughness": 3
+     },
+     {
+      "id": 35,
+      "name": "Phyrexian Delver",
+      "types": "Creature - Phyrexian Zombie",
+      "text": "When Phyrexian Delver enters, return target creature card from your graveyard to the battlefield. You lose life equal to that card's mana value.",
+      "power": 3,
+      "toughness": 2
+     },
+     {
+      "id": 36,
+      "name": "Killer Whale",
+      "types": "Creature - Whale",
+      "text": "{U}: Killer Whale gains flying until end of turn.",
+      "tapped": true,
+      "power": 3,
+      "toughness": 5,
+      "keywords": [
+       "Shroud"
+      ]
+     },
+     {
+      "id": 37,
+      "name": "Diplomatic Immunity",
+      "types": "Enchantment - Aura",
+      "text": "Enchant creature\\nShroud (A permanent with shroud can't be the target of spells or abilities.)\\nEnchanted creature has shroud.",
+      "attached_to": "Killer Whale",
+      "attached_to_id": 36,
+      "keywords": [
+       "Enchant:Creature",
+       "Shroud"
+      ]
+     },
+     {
+      "id": 38,
+      "name": "Thundercloud Elemental",
+      "types": "Creature - Elemental",
+      "text": "Flying\\n{3}{U}: Tap all creatures with toughness 2 or less.\\n{3}{U}: All other creatures lose flying until end of turn.",
+      "power": 3,
+      "toughness": 4,
+      "keywords": [
+       "Flying"
+      ]
+     },
+     {
+      "id": 39,
+      "name": "Island",
+      "types": "Basic Land - Island",
+      "text": "({T}: Add {U}.)",
+      "tapped": true
+     },
+     {
+      "id": 40,
+      "name": "Island",
+      "types": "Basic Land - Island",
+      "text": "({T}: Add {U}.)",
+      "tapped": true
+     },
+     {
+      "id": 41,
+      "name": "Island",
+      "types": "Basic Land - Island",
+      "text": "({T}: Add {U}.)",
+      "tapped": true
+     },
+     {
+      "id": 42,
+      "name": "Swamp",
+      "types": "Basic Land - Swamp",
+      "text": "({T}: Add {B}.)",
+      "tapped": true
+     },
+     {
+      "id": 43,
+      "name": "Swamp",
+      "types": "Basic Land - Swamp",
+      "text": "({T}: Add {B}.)",
+      "tapped": true
+     },
+     {
+      "id": 44,
+      "name": "Swamp",
+      "types": "Basic Land - Swamp",
+      "text": "({T}: Add {B}.)",
+      "tapped": true
+     },
+     {
+      "id": 45,
+      "name": "Waterveil Cavern",
+      "types": "Land",
+      "text": "{T}: Add {C}.\\n{T}: Add {U} or {B}. Waterveil Cavern doesn't untap during your next untap step.",
+      "tapped": true
+     },
+     {
+      "id": 46,
+      "name": "Dead Weight",
+      "types": "Enchantment - Aura",
+      "text": "Enchant creature\\nEnchanted creature gets -2/-2.",
+      "attached_to": "Arbiter of the Ideal",
+      "attached_to_id": 9,
+      "keywords": [
+       "Enchant:Creature"
+      ]
+     }
+    ],
+    "lands_total": 7,
+    "lands_untapped": 0,
+    "mana_available": 0,
+    "graveyard": [],
+    "graveyard_count": 0
+   }
+  ],
+  "hand": [
+   {
+    "id": 1,
+    "name": "Reprisal",
+    "mana_cost": "{1}{W}",
+    "mana_value": 2,
+    "types": "Instant",
+    "oracle_text": "Destroy target creature with power 4 or greater. It can't be regenerated."
+   },
+   {
+    "id": 2,
+    "name": "Psionic Blast",
+    "mana_cost": "{2}{U}",
+    "mana_value": 3,
+    "types": "Instant",
+    "oracle_text": "Psionic Blast deals 4 damage to any target and 2 damage to you."
+   },
+   {
+    "id": 3,
+    "name": "Magister Sphinx",
+    "mana_cost": "{4}{W}{U}{B}",
+    "mana_value": 7,
+    "types": "Artifact Creature - Sphinx",
+    "oracle_text": "Flying\\nWhen Magister Sphinx enters, target player's life total becomes 10.",
+    "power": 5,
+    "toughness": 5
+   }
+  ],
+  "stack": [],
+  "recent_log": [],
+  "log_size": 4,
+  "known_texts": {
+   "Defang": "{1}{W} [Enchantment - Aura] Enchant creature\\nPrevent all damage that would be dealt by enchanted creature.",
+   "Vengeance": "{3}{W} [Sorcery] Destroy target tapped creature.",
+   "Elixir of Immortality": "{1} [Artifact] {2}, {T}: You gain 5 life. Shuffle Elixir of Immortality and your graveyard into their owner's library."
+  }
+ },
+ "kind": {
+  "opponents": 1,
+  "their_life": {
+   "Olivia Voldaren": 19
+  },
+  "won_by": [
+   "combat damage"
+  ],
+  "plays": 23,
+  "questions": 36,
+  "extra_turns": 0,
+  "shuffles": 2,
+  "attack_wins": "no",
+  "forge_ai_wins_unopposed": false,
+  "random_wins_unopposed": "0/20"
+ },
+ "measure": {},
+ "proof": {
+  "book": [
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Olivia Voldaren's turn: choose a play or pass",
+     "END_OF_TURN"
+    ],
+    "say": "Activate Plains: {T}: Add {W}.",
+    "of": 12,
+    "then": 1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Olivia Voldaren's turn: choose a play or pass",
+     "END_OF_TURN"
+    ],
+    "say": "Activate Plains: {T}: Add {W}.",
+    "of": 12,
+    "then": 2
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Olivia Voldaren's turn: choose a play or pass",
+     "END_OF_TURN"
+    ],
+    "say": "Activate Island: {T}: Add {U}.",
+    "of": 11,
+    "then": 3
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Olivia Voldaren's turn: choose a play or pass",
+     "END_OF_TURN"
+    ],
+    "say": "Activate Island: {T}: Add {U}.",
+    "of": 11,
+    "then": 4
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Olivia Voldaren's turn: choose a play or pass",
+     "END_OF_TURN"
+    ],
+    "say": "Activate Swamp: {T}: Add {B}.",
+    "of": 10,
+    "then": 5
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Olivia Voldaren's turn: choose a play or pass",
+     "END_OF_TURN"
+    ],
+    "say": "Activate Ancient Spring: {T}: Add {U}.",
+    "of": 9,
+    "then": 6
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Olivia Voldaren's turn: choose a play or pass",
+     "END_OF_TURN"
+    ],
+    "say": "Activate Eye of Ramos: {T}: Add {U}.",
+    "of": 7,
+    "then": 7
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Olivia Voldaren's turn: choose a play or pass",
+     "END_OF_TURN"
+    ],
+    "say": "Cast Psionic Blast {2}{U}",
+    "of": 6,
+    "then": 8
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Psionic Blast",
+     "Choose targets",
+     "END_OF_TURN"
+    ],
+    "say": "Belltower Sphinx 2/5 (yours, Battlefield)",
+    "of": 9,
+    "then": 9
+   },
+   {
+    "ask": [
+     "choose_modes",
+     "Psionic Blast",
+     "Which of your floating mana pays {2}{U}",
+     "END_OF_TURN"
+    ],
+    "say": "Pay with {W}{U}{U}, keep {W}{U}{U}{B}",
+    "of": 5,
+    "then": 10
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Olivia Voldaren's turn: choose a play or pass",
+     "END_OF_TURN"
+    ],
+    "say": "Pass priority",
+    "of": 5,
+    "then": 11
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Olivia Voldaren's turn: choose a play or pass",
+     "END_OF_TURN"
+    ],
+    "say": "Pass priority",
+    "of": 5,
+    "then": 12
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Olivia Voldaren's turn: choose a play or pass",
+     "END_OF_TURN"
+    ],
+    "say": "Activate Revelsong Horn: {1}, {T}, Tap an untapped creature you control: Target creature gets +1/+1 until end of turn.",
+    "of": 5,
+    "then": 13
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Revelsong Horn",
+     "Choose targets",
+     "END_OF_TURN"
+    ],
+    "say": "Thundercloud Elemental 3/4 (Olivia Voldaren's, Battlefield)",
+    "of": 7,
+    "then": 14
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "Revelsong Horn",
+     "Tap 1 to pay: Tap an untapped creature you control",
+     "END_OF_TURN"
+    ],
+    "say": "Arbiter of the Ideal {4}{U}{U} — Creature - Sphinx",
+    "of": 3,
+    "then": 15
+   },
+   {
+    "ask": [
+     "choose_modes",
+     "Revelsong Horn",
+     "Which of your floating mana pays {1}",
+     "END_OF_TURN"
+    ],
+    "say": "Pay with {B}, keep {W}{U}{U}",
+    "of": 3,
+    "then": 16
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Olivia Voldaren's turn: choose a play or pass",
+     "END_OF_TURN"
+    ],
+    "say": "Pass priority",
+    "of": 4,
+    "then": 17
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Olivia Voldaren's turn: choose a play or pass",
+     "END_OF_TURN"
+    ],
+    "say": "Cast Reprisal {1}{W}",
+    "of": 4,
+    "then": 18
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Reprisal",
+     "Choose targets",
+     "END_OF_TURN"
+    ],
+    "say": "Thundercloud Elemental 4/5 (Olivia Voldaren's, Battlefield)",
+    "of": 2,
+    "then": 19
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Olivia Voldaren's turn: choose a play or pass",
+     "END_OF_TURN"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 20
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Olivia Voldaren's turn: choose a play or pass",
+     "END_OF_TURN"
+    ],
+    "say": "Activate Cerulean Sphinx: {U}: CARDNAME's owner shuffles it into their library.",
+    "of": 3,
+    "then": 21
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Olivia Voldaren's turn: choose a play or pass",
+     "END_OF_TURN"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 22
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Olivia Voldaren's turn: choose a play or pass",
+     "END_OF_TURN"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 23
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "UPKEEP"
+    ],
+    "say": "Pass priority",
+    "of": 9,
+    "then": 24
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "Arbiter of the Ideal",
+     "Choose card(s) to put into battlefield",
+     "UPKEEP"
+    ],
+    "say": "Cerulean Sphinx {4}{U}{U} — Creature - Sphinx",
+    "of": 2,
+    "then": 25
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Skybind",
+     "Choose targets",
+     "UPKEEP"
+    ],
+    "say": "Phyrexian Delver 3/2 (Olivia Voldaren's, Battlefield)",
+    "of": 14,
+    "then": 26
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "UPKEEP"
+    ],
+    "say": "Pass priority",
+    "of": 10,
+    "then": 27
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "UPKEEP"
+    ],
+    "say": "Activate Island: {T}: Add {U}.",
+    "of": 10,
+    "then": 28
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "UPKEEP"
+    ],
+    "say": "Activate Cerulean Sphinx: {U}: CARDNAME's owner shuffles it into their library.",
+    "of": 10,
+    "then": 29
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "UPKEEP"
+    ],
+    "say": "Pass priority",
+    "of": 10,
+    "then": 30
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Activate Ancient Spring: {T}, Sacrifice CARDNAME: Add {W}{B}.",
+    "of": 11,
+    "then": 31
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Activate Eye of Ramos: {T}: Add {U}.",
+    "of": 9,
+    "then": 32
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Activate Plains: {T}: Add {W}.",
+    "of": 8,
+    "then": 33
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Activate Plains: {T}: Add {W}.",
+    "of": 8,
+    "then": 34
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Activate Island: {T}: Add {U}.",
+    "of": 7,
+    "then": 35
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Activate Swamp: {T}: Add {B}.",
+    "of": 6,
+    "then": 36
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Magister Sphinx {4}{W}{U}{B}",
+    "of": 5,
+    "then": 37
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 38
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Magister Sphinx",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Olivia Voldaren, 19 life",
+    "of": 2,
+    "then": 39
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 40
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority (go on to the next step)",
+    "of": 3,
+    "then": 41
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Arbiter of the Ideal 2/3 [Flying]: Attack Olivia Voldaren, 10 life, 2 untapped creature(s) / Belltower Sphinx 2/5 [Flying]: Attack Olivia Voldaren, 10 life, 2 untapped creature(s)",
+    "of": 4,
+    "then": 42
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 43
+   },
+   {
+    "ask": [
+     "declare_blockers",
+     "",
+     "Declare blockers: one choice for each creature that can block",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Hover Barrier 0/6 [Defender, Flying]: Block Alela's Belltower Sphinx 2/5 [Flying] (attacking you)": 44,
+     "Hover Barrier 0/6 [Defender, Flying]: Block Alela's Arbiter of the Ideal 2/3 [Flying] (attacking you)": 47,
+     "Hover Barrier 0/6 [Defender, Flying]: Don't block": 50
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Activate Eye of Ramos: Sacrifice CARDNAME: Add {U}.",
+    "of": 3,
+    "then": 45
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Activate Revelsong Horn: {1}, {T}, Tap an untapped creature you control: Target creature gets +1/+1 until end of turn.",
+    "of": 2,
+    "then": 46
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Revelsong Horn",
+     "Choose targets",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Arbiter of the Ideal 2/3 (yours, Battlefield)",
+    "of": 5,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Activate Eye of Ramos: Sacrifice CARDNAME: Add {U}.",
+    "of": 3,
+    "then": 48
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Activate Revelsong Horn: {1}, {T}, Tap an untapped creature you control: Target creature gets +1/+1 until end of turn.",
+    "of": 2,
+    "then": 49
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Revelsong Horn",
+     "Choose targets",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Belltower Sphinx 2/5 (yours, Battlefield)",
+    "of": 5,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Activate Eye of Ramos: Sacrifice CARDNAME: Add {U}.",
+    "of": 3,
+    "then": 51
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Activate Revelsong Horn: {1}, {T}, Tap an untapped creature you control: Target creature gets +1/+1 until end of turn.",
+    "of": 2,
+    "then": 52
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Revelsong Horn",
+     "Choose targets",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Belltower Sphinx 2/5 (yours, Battlefield)",
+    "of": 5,
+    "then": -1
+   }
+  ],
+  "cards": [
+   "Ancient Spring",
+   "Cerulean Sphinx",
+   "Eye of Ramos",
+   "Island",
+   "Magister Sphinx",
+   "Plains",
+   "Psionic Blast",
+   "Reprisal",
+   "Revelsong Horn",
+   "Swamp"
+  ],
+  "library": "shown",
+  "runs": 9,
+  "opponents_questions": 1,
+  "whole": true
+ },
+ "source": {
+  "published": "Perplexing Chimera 38: four legs in the morning",
+  "url": "https://perplexingchimera.com/"
+ },
+ "position": {
+  "names": [
+   "Alela",
+   "Olivia Voldaren"
+  ],
+  "round": 6,
+  "board": [
+   "activeplayer=p1",
+   "activephase=END_OF_TURN",
+   "p0life=3",
+   "p0battlefield=Belltower Sphinx;Arbiter of the Ideal|Id:1;Cerulean Sphinx;Revelsong Horn;Eye of Ramos;Skybind;Plains;Plains;Island;Island;Swamp;Ancient Spring",
+   "p0hand=Reprisal;Psionic Blast;Magister Sphinx",
+   "p0graveyard=",
+   "p0library=Defang;Vengeance;Plains;Elixir of Immortality",
+   "p0exile=",
+   "p1life=19",
+   "p1battlefield=Hover Barrier;Undercity Informer;Phyrexian Delver;Killer Whale|Tapped|Id:2;Diplomatic Immunity|AttachedTo:2;Thundercloud Elemental;Island|Tapped;Island|Tapped;Island|Tapped;Swamp|Tapped;Swamp|Tapped;Swamp|Tapped;Waterveil Cavern|Tapped;Dead Weight|AttachedTo:1",
+   "p1hand=",
+   "p1graveyard=",
+   "p1library=Plains;Island;Swamp;Mountain;Forest;Plains;Island;Swamp;Mountain;Forest",
+   "p1exile=",
+   "p0command=Alela, Artful Provocateur|IsCommander",
+   "p1command=Olivia Voldaren|IsCommander"
+  ],
+  "copies": [],
+  "commander_damage": [],
+  "commander_casts": [
+   {
+    "owner": 0,
+    "commander": "Alela, Artful Provocateur",
+    "n": 4
+   },
+   {
+    "owner": 1,
+    "commander": "Olivia Voldaren",
+    "n": 4
+   }
+  ],
+  "tap_by_hand": true,
+  "opening": []
+ }
+}

@@ -360,20 +360,7 @@
   "forge_ai_wins_unopposed": false,
   "random_wins_unopposed": "0/20"
  },
- "measure": {
-  "score": 0.0,
-  "bits": 0.0,
-  "decisions": 31,
-  "losing": 0,
-  "trapped": 0,
-  "plays": 7,
-  "forks": 8,
-  "first": [
-   3,
-   3
-  ],
-  "pages": 769
- },
+ "measure": {},
  "proof": {
   "book": [
    {
@@ -694,7 +681,7 @@
      "COMBAT_DECLARE_ATTACKERS"
     ],
     "say": "Breeches, Eager Pillager 3/3 [First Strike, Haste]: Attack Lathril, 16 life, 2 untapped creature(s) / Enterprising Scallywag 2/2 [Haste]: Attack Lathril, 16 life, 2 untapped creature(s) / Goblin Token 1/1 [Haste] #2: Attack Lathril, 16 life, 2 untapped creature(s) / Goblin Token 1/1 [Haste] #2: Attack Lathril, 16 life, 2 untapped creature(s) / Goblin Token 1/1 [Haste] #2: Attack Lathril, 16 life, 2 untapped creature(s) / Goblin Token 1/1 [Haste] #2: Attack Lathril, 16 life, 2 untapped creature(s) / Goblin Token 1/1 [Haste] #2: Attack Lathril, 16 life, 2 untapped creature(s) / Goblin Token 1/1 [Haste] #2: Attack Lathril, 16 life, 2 untapped creature(s) / Goblin Token 1/1 [Haste] #2: Attack Lathril, 16 life, 2 untapped creature(s) / Goblin Token 1/1 [Haste]: Attack Lathril, 16 life, 2 untapped creature(s) / Prowcatcher Specialist 4/3 [Haste]: Attack Lathril, 16 life, 2 untapped creature(s)",
-    "of": 47,
+    "of": 60,
     "then": 27
    },
    {
@@ -732,7 +719,7 @@
      "COMBAT_DECLARE_ATTACKERS"
     ],
     "say": "Breeches, Eager Pillager 3/3 [First Strike, Haste]: Attack Lathril, 2 life, 2 untapped creature(s) / Enterprising Scallywag 2/2 [Haste]: Attack Lathril, 2 life, 2 untapped creature(s) / Goblin Token 1/1 [Haste] #2: Attack Lathril, 2 life, 2 untapped creature(s) / Goblin Token 1/1 [Haste] #2: Attack Lathril, 2 life, 2 untapped creature(s) / Goblin Token 1/1 [Haste] #2: Attack Lathril, 2 life, 2 untapped creature(s) / Goblin Token 1/1 [Haste] #2: Attack Lathril, 2 life, 2 untapped creature(s) / Goblin Token 1/1 [Haste] #2: Attack Lathril, 2 life, 2 untapped creature(s) / Goblin Token 1/1 [Haste] #2: Attack Lathril, 2 life, 2 untapped creature(s) / Goblin Token 1/1 [Haste] #2: Attack Lathril, 2 life, 2 untapped creature(s) / Goblin Token 1/1 [Haste] #3: Attack Lathril, 2 life, 2 untapped creature(s) / Goblin Token 1/1 [Haste]: Attack Lathril, 2 life, 2 untapped creature(s) / Prowcatcher Specialist 4/3 [Haste]: Attack Lathril, 2 life, 2 untapped creature(s)",
-    "of": 29,
+    "of": 60,
     "then": 30
    },
    {
@@ -769,7 +756,7 @@
      "COMBAT_DECLARE_ATTACKERS"
     ],
     "say": "Breeches, Eager Pillager 3/3 [First Strike, Haste]: Attack Lathril, 3 life, 2 untapped creature(s) / Enterprising Scallywag 2/2 [Haste]: Attack Lathril, 3 life, 2 untapped creature(s) / Goblin Token 1/1 [Haste] #2: Attack Lathril, 3 life, 2 untapped creature(s) / Goblin Token 1/1 [Haste] #2: Attack Lathril, 3 life, 2 untapped creature(s) / Goblin Token 1/1 [Haste] #2: Attack Lathril, 3 life, 2 untapped creature(s) / Goblin Token 1/1 [Haste] #2: Attack Lathril, 3 life, 2 untapped creature(s) / Goblin Token 1/1 [Haste] #2: Attack Lathril, 3 life, 2 untapped creature(s) / Goblin Token 1/1 [Haste] #2: Attack Lathril, 3 life, 2 untapped creature(s) / Goblin Token 1/1 [Haste] #2: Attack Lathril, 3 life, 2 untapped creature(s) / Goblin Token 1/1 [Haste] #3: Attack Lathril, 3 life, 2 untapped creature(s) / Goblin Token 1/1 [Haste]: Attack Lathril, 3 life, 2 untapped creature(s) / Prowcatcher Specialist 4/3 [Haste]: Attack Lathril, 3 life, 2 untapped creature(s)",
-    "of": 29,
+    "of": 60,
     "then": 33
    },
    {
@@ -806,7 +793,7 @@
      "COMBAT_DECLARE_ATTACKERS"
     ],
     "say": "Breeches, Eager Pillager 3/3 [First Strike, Haste]: Attack Lathril, 1 life, 2 untapped creature(s) / Enterprising Scallywag 2/2 [Haste]: Attack Lathril, 1 life, 2 untapped creature(s) / Goblin Token 1/1 [Haste] #2: Attack Lathril, 1 life, 2 untapped creature(s) / Goblin Token 1/1 [Haste] #2: Attack Lathril, 1 life, 2 untapped creature(s) / Goblin Token 1/1 [Haste] #2: Attack Lathril, 1 life, 2 untapped creature(s) / Goblin Token 1/1 [Haste] #2: Attack Lathril, 1 life, 2 untapped creature(s) / Goblin Token 1/1 [Haste] #2: Attack Lathril, 1 life, 2 untapped creature(s) / Goblin Token 1/1 [Haste] #2: Attack Lathril, 1 life, 2 untapped creature(s) / Goblin Token 1/1 [Haste] #2: Attack Lathril, 1 life, 2 untapped creature(s) / Goblin Token 1/1 [Haste] #3: Attack Lathril, 1 life, 2 untapped creature(s) / Goblin Token 1/1 [Haste]: Attack Lathril, 1 life, 2 untapped creature(s) / Prowcatcher Specialist 4/3 [Haste]: Attack Lathril, 1 life, 2 untapped creature(s)",
-    "of": 29,
+    "of": 60,
     "then": 36
    },
    {
@@ -1056,7 +1043,7 @@
      "COMBAT_DECLARE_ATTACKERS"
     ],
     "say": "Breeches, Eager Pillager 3/3 [First Strike, Haste]: Attack Lathril, 11 life, 2 untapped creature(s) / Enterprising Scallywag 3/3 [Haste]: Attack Lathril, 11 life, 2 untapped creature(s) / Goblin Token 1/1 [Haste] #2: Attack Lathril, 11 life, 2 untapped creature(s) / Goblin Token 1/1 [Haste] #2: Attack Lathril, 11 life, 2 untapped creature(s) / Goblin Token 1/1 [Haste] #2: Attack Lathril, 11 life, 2 untapped creature(s) / Goblin Token 1/1 [Haste] #2: Attack Lathril, 11 life, 2 untapped creature(s) / Goblin Token 1/1 [Haste] #2: Attack Lathril, 11 life, 2 untapped creature(s) / Goblin Token 1/1 [Haste] #2: Attack Lathril, 11 life, 2 untapped creature(s) / Goblin Token 1/1 [Haste] #3: Attack Lathril, 11 life, 2 untapped creature(s) / Goblin Token 1/1 [Haste]: Attack Lathril, 11 life, 2 untapped creature(s)",
-    "of": 47,
+    "of": 56,
     "then": 58
    },
    {
@@ -1092,7 +1079,7 @@
      "COMBAT_DECLARE_ATTACKERS"
     ],
     "say": "Breeches, Eager Pillager 3/3 [First Strike, Haste]: Attack Lathril, 11 life, 2 untapped creature(s) / Enterprising Scallywag 3/3 [Haste]: Attack Lathril, 11 life, 2 untapped creature(s) / Goblin Token 1/1 [Haste] #2: Attack Lathril, 11 life, 2 untapped creature(s) / Goblin Token 1/1 [Haste] #2: Attack Lathril, 11 life, 2 untapped creature(s) / Goblin Token 1/1 [Haste] #2: Attack Lathril, 11 life, 2 untapped creature(s) / Goblin Token 1/1 [Haste] #2: Attack Lathril, 11 life, 2 untapped creature(s) / Goblin Token 1/1 [Haste] #2: Attack Lathril, 11 life, 2 untapped creature(s) / Goblin Token 1/1 [Haste] #2: Attack Lathril, 11 life, 2 untapped creature(s) / Goblin Token 1/1 [Haste] #3: Attack Lathril, 11 life, 2 untapped creature(s) / Goblin Token 1/1 [Haste]: Attack Lathril, 11 life, 2 untapped creature(s)",
-    "of": 47,
+    "of": 56,
     "then": 61
    },
    {
@@ -1128,7 +1115,7 @@
      "COMBAT_DECLARE_ATTACKERS"
     ],
     "say": "Breeches, Eager Pillager 3/3 [First Strike, Haste]: Attack Lathril, 9 life, 2 untapped creature(s) / Enterprising Scallywag 3/3 [Haste]: Attack Lathril, 9 life, 2 untapped creature(s) / Goblin Token 1/1 [Haste] #2: Attack Lathril, 9 life, 2 untapped creature(s) / Goblin Token 1/1 [Haste] #2: Attack Lathril, 9 life, 2 untapped creature(s) / Goblin Token 1/1 [Haste] #2: Attack Lathril, 9 life, 2 untapped creature(s) / Goblin Token 1/1 [Haste] #2: Attack Lathril, 9 life, 2 untapped creature(s) / Goblin Token 1/1 [Haste] #2: Attack Lathril, 9 life, 2 untapped creature(s) / Goblin Token 1/1 [Haste] #2: Attack Lathril, 9 life, 2 untapped creature(s) / Goblin Token 1/1 [Haste] #3: Attack Lathril, 9 life, 2 untapped creature(s) / Goblin Token 1/1 [Haste]: Attack Lathril, 9 life, 2 untapped creature(s)",
-    "of": 47,
+    "of": 56,
     "then": 64
    },
    {
@@ -1204,7 +1191,7 @@
      "COMBAT_DECLARE_ATTACKERS"
     ],
     "say": "Breeches, Eager Pillager 3/3 [First Strike, Haste]: Attack Lathril, 8 life, 2 untapped creature(s) / Enterprising Scallywag 3/3 [Haste]: Attack Lathril, 8 life, 2 untapped creature(s) / Goblin Token 1/1 [Haste] #2: Attack Lathril, 8 life, 2 untapped creature(s) / Goblin Token 1/1 [Haste] #2: Attack Lathril, 8 life, 2 untapped creature(s) / Goblin Token 1/1 [Haste] #2: Attack Lathril, 8 life, 2 untapped creature(s) / Goblin Token 1/1 [Haste] #2: Attack Lathril, 8 life, 2 untapped creature(s) / Goblin Token 1/1 [Haste] #2: Attack Lathril, 8 life, 2 untapped creature(s) / Goblin Token 1/1 [Haste] #2: Attack Lathril, 8 life, 2 untapped creature(s) / Goblin Token 1/1 [Haste] #3: Attack Lathril, 8 life, 2 untapped creature(s) / Goblin Token 1/1 [Haste]: Attack Lathril, 8 life, 2 untapped creature(s)",
-    "of": 47,
+    "of": 56,
     "then": 70
    },
    {
@@ -1453,7 +1440,7 @@
      "COMBAT_DECLARE_ATTACKERS"
     ],
     "say": "Breeches, Eager Pillager 3/3 [First Strike, Haste]: Attack Lathril, 11 life, 2 untapped creature(s) / Goblin Token 1/1 [Haste] #2: Attack Lathril, 11 life, 2 untapped creature(s) / Goblin Token 1/1 [Haste] #2: Attack Lathril, 11 life, 2 untapped creature(s) / Goblin Token 1/1 [Haste] #2: Attack Lathril, 11 life, 2 untapped creature(s) / Goblin Token 1/1 [Haste] #2: Attack Lathril, 11 life, 2 untapped creature(s) / Goblin Token 1/1 [Haste] #2: Attack Lathril, 11 life, 2 untapped creature(s) / Goblin Token 1/1 [Haste] #2: Attack Lathril, 11 life, 2 untapped creature(s) / Goblin Token 1/1 [Haste] #3: Attack Lathril, 11 life, 2 untapped creature(s) / Goblin Token 1/1 [Haste]: Attack Lathril, 11 life, 2 untapped creature(s) / Prowcatcher Specialist 3/2 [Haste]: Attack Lathril, 11 life, 2 untapped creature(s)",
-    "of": 47,
+    "of": 56,
     "then": 92
    },
    {
@@ -1489,7 +1476,7 @@
      "COMBAT_DECLARE_ATTACKERS"
     ],
     "say": "Breeches, Eager Pillager 3/3 [First Strike, Haste]: Attack Lathril, 11 life, 2 untapped creature(s) / Goblin Token 1/1 [Haste] #2: Attack Lathril, 11 life, 2 untapped creature(s) / Goblin Token 1/1 [Haste] #2: Attack Lathril, 11 life, 2 untapped creature(s) / Goblin Token 1/1 [Haste] #2: Attack Lathril, 11 life, 2 untapped creature(s) / Goblin Token 1/1 [Haste] #2: Attack Lathril, 11 life, 2 untapped creature(s) / Goblin Token 1/1 [Haste] #2: Attack Lathril, 11 life, 2 untapped creature(s) / Goblin Token 1/1 [Haste] #2: Attack Lathril, 11 life, 2 untapped creature(s) / Goblin Token 1/1 [Haste] #3: Attack Lathril, 11 life, 2 untapped creature(s) / Goblin Token 1/1 [Haste]: Attack Lathril, 11 life, 2 untapped creature(s) / Prowcatcher Specialist 3/2 [Haste]: Attack Lathril, 11 life, 2 untapped creature(s)",
-    "of": 47,
+    "of": 56,
     "then": 95
    },
    {
@@ -1525,7 +1512,7 @@
      "COMBAT_DECLARE_ATTACKERS"
     ],
     "say": "Breeches, Eager Pillager 3/3 [First Strike, Haste]: Attack Lathril, 9 life, 2 untapped creature(s) / Goblin Token 1/1 [Haste] #2: Attack Lathril, 9 life, 2 untapped creature(s) / Goblin Token 1/1 [Haste] #2: Attack Lathril, 9 life, 2 untapped creature(s) / Goblin Token 1/1 [Haste] #2: Attack Lathril, 9 life, 2 untapped creature(s) / Goblin Token 1/1 [Haste] #2: Attack Lathril, 9 life, 2 untapped creature(s) / Goblin Token 1/1 [Haste] #2: Attack Lathril, 9 life, 2 untapped creature(s) / Goblin Token 1/1 [Haste] #2: Attack Lathril, 9 life, 2 untapped creature(s) / Goblin Token 1/1 [Haste] #3: Attack Lathril, 9 life, 2 untapped creature(s) / Goblin Token 1/1 [Haste]: Attack Lathril, 9 life, 2 untapped creature(s) / Prowcatcher Specialist 3/2 [Haste]: Attack Lathril, 9 life, 2 untapped creature(s)",
-    "of": 47,
+    "of": 56,
     "then": 98
    },
    {
@@ -1601,7 +1588,7 @@
      "COMBAT_DECLARE_ATTACKERS"
     ],
     "say": "Breeches, Eager Pillager 3/3 [First Strike, Haste]: Attack Lathril, 8 life, 2 untapped creature(s) / Goblin Token 1/1 [Haste] #2: Attack Lathril, 8 life, 2 untapped creature(s) / Goblin Token 1/1 [Haste] #2: Attack Lathril, 8 life, 2 untapped creature(s) / Goblin Token 1/1 [Haste] #2: Attack Lathril, 8 life, 2 untapped creature(s) / Goblin Token 1/1 [Haste] #2: Attack Lathril, 8 life, 2 untapped creature(s) / Goblin Token 1/1 [Haste] #2: Attack Lathril, 8 life, 2 untapped creature(s) / Goblin Token 1/1 [Haste] #2: Attack Lathril, 8 life, 2 untapped creature(s) / Goblin Token 1/1 [Haste] #3: Attack Lathril, 8 life, 2 untapped creature(s) / Goblin Token 1/1 [Haste]: Attack Lathril, 8 life, 2 untapped creature(s) / Prowcatcher Specialist 3/2 [Haste]: Attack Lathril, 8 life, 2 untapped creature(s)",
-    "of": 47,
+    "of": 56,
     "then": 104
    },
    {
@@ -1850,7 +1837,7 @@
      "COMBAT_DECLARE_ATTACKERS"
     ],
     "say": "Breeches, Eager Pillager 3/3 [First Strike, Haste]: Attack Lathril, 9 life, 2 untapped creature(s) / Enterprising Scallywag 2/2 [Haste]: Don't attack / Goblin Token 1/1 [Haste] #2: Attack Lathril, 9 life, 2 untapped creature(s) / Goblin Token 1/1 [Haste]: Attack Lathril, 9 life, 2 untapped creature(s) / Goblin Token 1/1 [Haste]: Attack Lathril, 9 life, 2 untapped creature(s) / Goblin Token 1/1 [Haste]: Attack Lathril, 9 life, 2 untapped creature(s) / Goblin Token 1/1 [Haste]: Attack Lathril, 9 life, 2 untapped creature(s) / Goblin Token 1/1 [Haste]: Attack Lathril, 9 life, 2 untapped creature(s) / Goblin Token 1/1 [Haste]: Attack Lathril, 9 life, 2 untapped creature(s) / Prowcatcher Specialist 3/2 [Haste]: Attack Lathril, 9 life, 2 untapped creature(s)",
-    "of": 47,
+    "of": 56,
     "then": 126
    },
    {
@@ -1886,7 +1873,7 @@
      "COMBAT_DECLARE_ATTACKERS"
     ],
     "say": "Breeches, Eager Pillager 3/3 [First Strike, Haste]: Attack Lathril, 9 life, 2 untapped creature(s) / Enterprising Scallywag 2/2 [Haste]: Don't attack / Goblin Token 1/1 [Haste] #2: Attack Lathril, 9 life, 2 untapped creature(s) / Goblin Token 1/1 [Haste]: Attack Lathril, 9 life, 2 untapped creature(s) / Goblin Token 1/1 [Haste]: Attack Lathril, 9 life, 2 untapped creature(s) / Goblin Token 1/1 [Haste]: Attack Lathril, 9 life, 2 untapped creature(s) / Goblin Token 1/1 [Haste]: Attack Lathril, 9 life, 2 untapped creature(s) / Goblin Token 1/1 [Haste]: Attack Lathril, 9 life, 2 untapped creature(s) / Goblin Token 1/1 [Haste]: Attack Lathril, 9 life, 2 untapped creature(s) / Prowcatcher Specialist 3/2 [Haste]: Attack Lathril, 9 life, 2 untapped creature(s)",
-    "of": 47,
+    "of": 56,
     "then": 129
    },
    {
@@ -1922,7 +1909,7 @@
      "COMBAT_DECLARE_ATTACKERS"
     ],
     "say": "Breeches, Eager Pillager 3/3 [First Strike, Haste]: Attack Lathril, 8 life, 2 untapped creature(s) / Enterprising Scallywag 2/2 [Haste]: Don't attack / Goblin Token 1/1 [Haste] #2: Attack Lathril, 8 life, 2 untapped creature(s) / Goblin Token 1/1 [Haste]: Attack Lathril, 8 life, 2 untapped creature(s) / Goblin Token 1/1 [Haste]: Attack Lathril, 8 life, 2 untapped creature(s) / Goblin Token 1/1 [Haste]: Attack Lathril, 8 life, 2 untapped creature(s) / Goblin Token 1/1 [Haste]: Attack Lathril, 8 life, 2 untapped creature(s) / Goblin Token 1/1 [Haste]: Attack Lathril, 8 life, 2 untapped creature(s) / Goblin Token 1/1 [Haste]: Attack Lathril, 8 life, 2 untapped creature(s) / Prowcatcher Specialist 3/2 [Haste]: Attack Lathril, 8 life, 2 untapped creature(s)",
-    "of": 47,
+    "of": 56,
     "then": 132
    },
    {
@@ -1997,7 +1984,7 @@
      "COMBAT_DECLARE_ATTACKERS"
     ],
     "say": "Breeches, Eager Pillager 3/3 [First Strike, Haste]: Attack Lathril, 6 life, 2 untapped creature(s) / Enterprising Scallywag 2/2 [Haste]: Don't attack / Goblin Token 1/1 [Haste] #2: Attack Lathril, 6 life, 2 untapped creature(s) / Goblin Token 1/1 [Haste]: Attack Lathril, 6 life, 2 untapped creature(s) / Goblin Token 1/1 [Haste]: Attack Lathril, 6 life, 2 untapped creature(s) / Goblin Token 1/1 [Haste]: Attack Lathril, 6 life, 2 untapped creature(s) / Goblin Token 1/1 [Haste]: Attack Lathril, 6 life, 2 untapped creature(s) / Goblin Token 1/1 [Haste]: Attack Lathril, 6 life, 2 untapped creature(s) / Goblin Token 1/1 [Haste]: Attack Lathril, 6 life, 2 untapped creature(s) / Prowcatcher Specialist 3/2 [Haste]: Attack Lathril, 6 life, 2 untapped creature(s)",
-    "of": 47,
+    "of": 56,
     "then": 138
    },
    {
@@ -2176,7 +2163,7 @@
      "COMBAT_DECLARE_ATTACKERS"
     ],
     "say": "Breeches, Eager Pillager 3/3 [First Strike, Haste]: Attack Lathril, 18 life, 2 untapped creature(s) / Enterprising Scallywag 2/2 [Haste]: Don't attack / Goblin Token 1/1 [Haste] #2: Attack Lathril, 18 life, 2 untapped creature(s) / Goblin Token 1/1 [Haste] #2: Attack Lathril, 18 life, 2 untapped creature(s) / Goblin Token 1/1 [Haste] #2: Attack Lathril, 18 life, 2 untapped creature(s) / Goblin Token 1/1 [Haste] #2: Attack Lathril, 18 life, 2 untapped creature(s) / Goblin Token 1/1 [Haste] #2: Attack Lathril, 18 life, 2 untapped creature(s) / Goblin Token 1/1 [Haste] #2: Attack Lathril, 18 life, 2 untapped creature(s) / Goblin Token 1/1 [Haste] #2: Attack Lathril, 18 life, 2 untapped creature(s) / Goblin Token 1/1 [Haste]: Don't attack / Prowcatcher Specialist 4/3 [Haste]: Attack Lathril, 18 life, 2 untapped creature(s)",
-    "of": 47,
+    "of": 60,
     "then": 154
    },
    {
@@ -2212,7 +2199,7 @@
      "COMBAT_DECLARE_ATTACKERS"
     ],
     "say": "Breeches, Eager Pillager 3/3 [First Strike, Haste]: Attack Lathril, 7 life, 2 untapped creature(s) / Enterprising Scallywag 2/2 [Haste]: Don't attack / Goblin Token 1/1 [Haste] #2: Attack Lathril, 7 life, 2 untapped creature(s) / Goblin Token 1/1 [Haste]: Attack Lathril, 7 life, 2 untapped creature(s) / Goblin Token 1/1 [Haste]: Attack Lathril, 7 life, 2 untapped creature(s) / Goblin Token 1/1 [Haste]: Attack Lathril, 7 life, 2 untapped creature(s) / Goblin Token 1/1 [Haste]: Attack Lathril, 7 life, 2 untapped creature(s) / Goblin Token 1/1 [Haste]: Attack Lathril, 7 life, 2 untapped creature(s) / Goblin Token 1/1 [Haste]: Attack Lathril, 7 life, 2 untapped creature(s) / Goblin Token 1/1 [Haste]: Attack Lathril, 7 life, 2 untapped creature(s) / Goblin Token 1/1 [Haste]: Don't attack / Prowcatcher Specialist 4/3 [Haste]: Attack Lathril, 7 life, 2 untapped creature(s)",
-    "of": 17,
+    "of": 60,
     "then": 157
    },
    {
@@ -2248,7 +2235,7 @@
      "COMBAT_DECLARE_ATTACKERS"
     ],
     "say": "Breeches, Eager Pillager 3/3 [First Strike, Haste]: Attack Lathril, 8 life, 2 untapped creature(s) / Enterprising Scallywag 2/2 [Haste]: Don't attack / Goblin Token 1/1 [Haste] #2: Attack Lathril, 8 life, 2 untapped creature(s) / Goblin Token 1/1 [Haste]: Attack Lathril, 8 life, 2 untapped creature(s) / Goblin Token 1/1 [Haste]: Attack Lathril, 8 life, 2 untapped creature(s) / Goblin Token 1/1 [Haste]: Attack Lathril, 8 life, 2 untapped creature(s) / Goblin Token 1/1 [Haste]: Attack Lathril, 8 life, 2 untapped creature(s) / Goblin Token 1/1 [Haste]: Attack Lathril, 8 life, 2 untapped creature(s) / Goblin Token 1/1 [Haste]: Attack Lathril, 8 life, 2 untapped creature(s) / Goblin Token 1/1 [Haste]: Attack Lathril, 8 life, 2 untapped creature(s) / Goblin Token 1/1 [Haste]: Don't attack / Prowcatcher Specialist 4/3 [Haste]: Attack Lathril, 8 life, 2 untapped creature(s)",
-    "of": 17,
+    "of": 60,
     "then": 160
    },
    {
@@ -2284,7 +2271,7 @@
      "COMBAT_DECLARE_ATTACKERS"
     ],
     "say": "Breeches, Eager Pillager 3/3 [First Strike, Haste]: Attack Lathril, 5 life, 2 untapped creature(s) / Enterprising Scallywag 2/2 [Haste]: Attack Lathril, 5 life, 2 untapped creature(s) / Goblin Token 1/1 [Haste] #1: Attack Lathril, 5 life, 2 untapped creature(s) / Goblin Token 1/1 [Haste] #1: Attack Lathril, 5 life, 2 untapped creature(s) / Goblin Token 1/1 [Haste] #1: Attack Lathril, 5 life, 2 untapped creature(s) / Goblin Token 1/1 [Haste] #1: Attack Lathril, 5 life, 2 untapped creature(s) / Goblin Token 1/1 [Haste] #1: Attack Lathril, 5 life, 2 untapped creature(s) / Goblin Token 1/1 [Haste] #1: Attack Lathril, 5 life, 2 untapped creature(s) / Goblin Token 1/1 [Haste] #2: Attack Lathril, 5 life, 2 untapped creature(s) / Goblin Token 1/1 [Haste] #3: Attack Lathril, 5 life, 2 untapped creature(s) / Goblin Token 1/1 [Haste]: Attack Lathril, 5 life, 2 untapped creature(s) / Prowcatcher Specialist 4/3 [Haste]: Attack Lathril, 5 life, 2 untapped creature(s)",
-    "of": 47,
+    "of": 60,
     "then": 163
    },
    {
@@ -2323,7 +2310,7 @@
      "COMBAT_DECLARE_ATTACKERS"
     ],
     "say": "Breeches, Eager Pillager 3/3 [First Strike, Haste]: Attack Lathril, 4 life, 2 untapped creature(s) / Enterprising Scallywag 2/2 [Haste]: Don't attack / Goblin Token 1/1 [Haste] #2: Attack Lathril, 4 life, 2 untapped creature(s) / Goblin Token 1/1 [Haste]: Attack Lathril, 4 life, 2 untapped creature(s) / Goblin Token 1/1 [Haste]: Attack Lathril, 4 life, 2 untapped creature(s) / Goblin Token 1/1 [Haste]: Attack Lathril, 4 life, 2 untapped creature(s) / Goblin Token 1/1 [Haste]: Attack Lathril, 4 life, 2 untapped creature(s) / Goblin Token 1/1 [Haste]: Attack Lathril, 4 life, 2 untapped creature(s) / Goblin Token 1/1 [Haste]: Attack Lathril, 4 life, 2 untapped creature(s) / Goblin Token 1/1 [Haste]: Attack Lathril, 4 life, 2 untapped creature(s) / Goblin Token 1/1 [Haste]: Don't attack / Prowcatcher Specialist 4/3 [Haste]: Attack Lathril, 4 life, 2 untapped creature(s)",
-    "of": 17,
+    "of": 60,
     "then": 166
    },
    {
@@ -2502,7 +2489,7 @@
      "COMBAT_DECLARE_ATTACKERS"
     ],
     "say": "Breeches, Eager Pillager 3/3 [First Strike, Haste]: Attack Lathril, 18 life, 2 untapped creature(s) / Enterprising Scallywag 2/2 [Haste]: Don't attack / Goblin Token 1/1 [Haste] #2: Attack Lathril, 18 life, 2 untapped creature(s) / Goblin Token 1/1 [Haste] #2: Attack Lathril, 18 life, 2 untapped creature(s) / Goblin Token 1/1 [Haste] #2: Attack Lathril, 18 life, 2 untapped creature(s) / Goblin Token 1/1 [Haste] #2: Attack Lathril, 18 life, 2 untapped creature(s) / Goblin Token 1/1 [Haste] #2: Attack Lathril, 18 life, 2 untapped creature(s) / Goblin Token 1/1 [Haste] #2: Attack Lathril, 18 life, 2 untapped creature(s) / Goblin Token 1/1 [Haste] #2: Attack Lathril, 18 life, 2 untapped creature(s) / Goblin Token 1/1 [Haste]: Don't attack / Prowcatcher Specialist 4/3 [Haste]: Attack Lathril, 18 life, 2 untapped creature(s)",
-    "of": 47,
+    "of": 60,
     "then": 182
    },
    {
@@ -2538,7 +2525,7 @@
      "COMBAT_DECLARE_ATTACKERS"
     ],
     "say": "Breeches, Eager Pillager 3/3 [First Strike, Haste]: Attack Lathril, 7 life, 2 untapped creature(s) / Enterprising Scallywag 2/2 [Haste]: Don't attack / Goblin Token 1/1 [Haste] #2: Attack Lathril, 7 life, 2 untapped creature(s) / Goblin Token 1/1 [Haste]: Attack Lathril, 7 life, 2 untapped creature(s) / Goblin Token 1/1 [Haste]: Attack Lathril, 7 life, 2 untapped creature(s) / Goblin Token 1/1 [Haste]: Attack Lathril, 7 life, 2 untapped creature(s) / Goblin Token 1/1 [Haste]: Attack Lathril, 7 life, 2 untapped creature(s) / Goblin Token 1/1 [Haste]: Attack Lathril, 7 life, 2 untapped creature(s) / Goblin Token 1/1 [Haste]: Attack Lathril, 7 life, 2 untapped creature(s) / Goblin Token 1/1 [Haste]: Attack Lathril, 7 life, 2 untapped creature(s) / Goblin Token 1/1 [Haste]: Don't attack / Prowcatcher Specialist 4/3 [Haste]: Attack Lathril, 7 life, 2 untapped creature(s)",
-    "of": 17,
+    "of": 60,
     "then": 185
    },
    {
@@ -2574,7 +2561,7 @@
      "COMBAT_DECLARE_ATTACKERS"
     ],
     "say": "Breeches, Eager Pillager 3/3 [First Strike, Haste]: Attack Lathril, 8 life, 2 untapped creature(s) / Enterprising Scallywag 2/2 [Haste]: Don't attack / Goblin Token 1/1 [Haste] #2: Attack Lathril, 8 life, 2 untapped creature(s) / Goblin Token 1/1 [Haste]: Attack Lathril, 8 life, 2 untapped creature(s) / Goblin Token 1/1 [Haste]: Attack Lathril, 8 life, 2 untapped creature(s) / Goblin Token 1/1 [Haste]: Attack Lathril, 8 life, 2 untapped creature(s) / Goblin Token 1/1 [Haste]: Attack Lathril, 8 life, 2 untapped creature(s) / Goblin Token 1/1 [Haste]: Attack Lathril, 8 life, 2 untapped creature(s) / Goblin Token 1/1 [Haste]: Attack Lathril, 8 life, 2 untapped creature(s) / Goblin Token 1/1 [Haste]: Attack Lathril, 8 life, 2 untapped creature(s) / Goblin Token 1/1 [Haste]: Don't attack / Prowcatcher Specialist 4/3 [Haste]: Attack Lathril, 8 life, 2 untapped creature(s)",
-    "of": 17,
+    "of": 60,
     "then": 188
    },
    {
@@ -2610,7 +2597,7 @@
      "COMBAT_DECLARE_ATTACKERS"
     ],
     "say": "Breeches, Eager Pillager 3/3 [First Strike, Haste]: Attack Lathril, 5 life, 2 untapped creature(s) / Enterprising Scallywag 2/2 [Haste]: Attack Lathril, 5 life, 2 untapped creature(s) / Goblin Token 1/1 [Haste] #1: Attack Lathril, 5 life, 2 untapped creature(s) / Goblin Token 1/1 [Haste] #1: Attack Lathril, 5 life, 2 untapped creature(s) / Goblin Token 1/1 [Haste] #1: Attack Lathril, 5 life, 2 untapped creature(s) / Goblin Token 1/1 [Haste] #1: Attack Lathril, 5 life, 2 untapped creature(s) / Goblin Token 1/1 [Haste] #1: Attack Lathril, 5 life, 2 untapped creature(s) / Goblin Token 1/1 [Haste] #1: Attack Lathril, 5 life, 2 untapped creature(s) / Goblin Token 1/1 [Haste] #2: Attack Lathril, 5 life, 2 untapped creature(s) / Goblin Token 1/1 [Haste] #3: Attack Lathril, 5 life, 2 untapped creature(s) / Goblin Token 1/1 [Haste]: Attack Lathril, 5 life, 2 untapped creature(s) / Prowcatcher Specialist 4/3 [Haste]: Attack Lathril, 5 life, 2 untapped creature(s)",
-    "of": 47,
+    "of": 60,
     "then": 191
    },
    {
@@ -2649,7 +2636,7 @@
      "COMBAT_DECLARE_ATTACKERS"
     ],
     "say": "Breeches, Eager Pillager 3/3 [First Strike, Haste]: Attack Lathril, 4 life, 2 untapped creature(s) / Enterprising Scallywag 2/2 [Haste]: Don't attack / Goblin Token 1/1 [Haste] #2: Attack Lathril, 4 life, 2 untapped creature(s) / Goblin Token 1/1 [Haste]: Attack Lathril, 4 life, 2 untapped creature(s) / Goblin Token 1/1 [Haste]: Attack Lathril, 4 life, 2 untapped creature(s) / Goblin Token 1/1 [Haste]: Attack Lathril, 4 life, 2 untapped creature(s) / Goblin Token 1/1 [Haste]: Attack Lathril, 4 life, 2 untapped creature(s) / Goblin Token 1/1 [Haste]: Attack Lathril, 4 life, 2 untapped creature(s) / Goblin Token 1/1 [Haste]: Attack Lathril, 4 life, 2 untapped creature(s) / Goblin Token 1/1 [Haste]: Attack Lathril, 4 life, 2 untapped creature(s) / Goblin Token 1/1 [Haste]: Don't attack / Prowcatcher Specialist 4/3 [Haste]: Attack Lathril, 4 life, 2 untapped creature(s)",
-    "of": 17,
+    "of": 60,
     "then": 194
    },
    {
@@ -2908,7 +2895,7 @@
      "COMBAT_DECLARE_ATTACKERS"
     ],
     "say": "Breeches, Eager Pillager 3/3 [First Strike, Haste]: Attack Lathril, 9 life, 2 untapped creature(s) / Enterprising Scallywag 3/3 [Haste]: Attack Lathril, 9 life, 2 untapped creature(s) / Goblin Token 1/1 [Haste] #2: Attack Lathril, 9 life, 2 untapped creature(s) / Goblin Token 1/1 [Haste]: Attack Lathril, 9 life, 2 untapped creature(s) / Goblin Token 1/1 [Haste]: Attack Lathril, 9 life, 2 untapped creature(s) / Goblin Token 1/1 [Haste]: Attack Lathril, 9 life, 2 untapped creature(s) / Goblin Token 1/1 [Haste]: Attack Lathril, 9 life, 2 untapped creature(s) / Goblin Token 1/1 [Haste]: Attack Lathril, 9 life, 2 untapped creature(s) / Goblin Token 1/1 [Haste]: Attack Lathril, 9 life, 2 untapped creature(s) / Goblin Token 1/1 [Haste]: Don't attack",
-    "of": 29,
+    "of": 32,
     "then": 217
    },
    {
@@ -2944,7 +2931,7 @@
      "COMBAT_DECLARE_ATTACKERS"
     ],
     "say": "Breeches, Eager Pillager 3/3 [First Strike, Haste]: Attack Lathril, 9 life, 2 untapped creature(s) / Enterprising Scallywag 3/3 [Haste]: Attack Lathril, 9 life, 2 untapped creature(s) / Goblin Token 1/1 [Haste] #2: Attack Lathril, 9 life, 2 untapped creature(s) / Goblin Token 1/1 [Haste]: Attack Lathril, 9 life, 2 untapped creature(s) / Goblin Token 1/1 [Haste]: Attack Lathril, 9 life, 2 untapped creature(s) / Goblin Token 1/1 [Haste]: Attack Lathril, 9 life, 2 untapped creature(s) / Goblin Token 1/1 [Haste]: Attack Lathril, 9 life, 2 untapped creature(s) / Goblin Token 1/1 [Haste]: Attack Lathril, 9 life, 2 untapped creature(s) / Goblin Token 1/1 [Haste]: Attack Lathril, 9 life, 2 untapped creature(s) / Goblin Token 1/1 [Haste]: Don't attack",
-    "of": 29,
+    "of": 32,
     "then": 220
    },
    {
@@ -3018,7 +3005,7 @@
      "COMBAT_DECLARE_ATTACKERS"
     ],
     "say": "Breeches, Eager Pillager 3/3 [First Strike, Haste]: Attack Lathril, 6 life, 2 untapped creature(s) / Enterprising Scallywag 3/3 [Haste]: Attack Lathril, 6 life, 2 untapped creature(s) / Goblin Token 1/1 [Haste] #2: Attack Lathril, 6 life, 2 untapped creature(s) / Goblin Token 1/1 [Haste]: Attack Lathril, 6 life, 2 untapped creature(s) / Goblin Token 1/1 [Haste]: Attack Lathril, 6 life, 2 untapped creature(s) / Goblin Token 1/1 [Haste]: Attack Lathril, 6 life, 2 untapped creature(s) / Goblin Token 1/1 [Haste]: Attack Lathril, 6 life, 2 untapped creature(s) / Goblin Token 1/1 [Haste]: Attack Lathril, 6 life, 2 untapped creature(s) / Goblin Token 1/1 [Haste]: Attack Lathril, 6 life, 2 untapped creature(s) / Goblin Token 1/1 [Haste]: Don't attack",
-    "of": 29,
+    "of": 32,
     "then": 226
    },
    {
@@ -3266,7 +3253,7 @@
      "COMBAT_DECLARE_ATTACKERS"
     ],
     "say": "Breeches, Eager Pillager 3/3 [First Strike, Haste]: Attack Lathril, 11 life, 2 untapped creature(s) / Goblin Token 1/1 [Haste] #2: Attack Lathril, 11 life, 2 untapped creature(s) / Goblin Token 1/1 [Haste]: Attack Lathril, 11 life, 2 untapped creature(s) / Goblin Token 1/1 [Haste]: Attack Lathril, 11 life, 2 untapped creature(s) / Goblin Token 1/1 [Haste]: Attack Lathril, 11 life, 2 untapped creature(s) / Goblin Token 1/1 [Haste]: Attack Lathril, 11 life, 2 untapped creature(s) / Goblin Token 1/1 [Haste]: Attack Lathril, 11 life, 2 untapped creature(s) / Goblin Token 1/1 [Haste]: Attack Lathril, 11 life, 2 untapped creature(s) / Goblin Token 1/1 [Haste]: Attack Lathril, 11 life, 2 untapped creature(s) / Prowcatcher Specialist 3/2 [Haste]: Attack Lathril, 11 life, 2 untapped creature(s)",
-    "of": 29,
+    "of": 32,
     "then": 248
    },
    {
@@ -3302,7 +3289,7 @@
      "COMBAT_DECLARE_ATTACKERS"
     ],
     "say": "Breeches, Eager Pillager 3/3 [First Strike, Haste]: Attack Lathril, 11 life, 2 untapped creature(s) / Goblin Token 1/1 [Haste] #2: Attack Lathril, 11 life, 2 untapped creature(s) / Goblin Token 1/1 [Haste]: Attack Lathril, 11 life, 2 untapped creature(s) / Goblin Token 1/1 [Haste]: Attack Lathril, 11 life, 2 untapped creature(s) / Goblin Token 1/1 [Haste]: Attack Lathril, 11 life, 2 untapped creature(s) / Goblin Token 1/1 [Haste]: Attack Lathril, 11 life, 2 untapped creature(s) / Goblin Token 1/1 [Haste]: Attack Lathril, 11 life, 2 untapped creature(s) / Goblin Token 1/1 [Haste]: Attack Lathril, 11 life, 2 untapped creature(s) / Goblin Token 1/1 [Haste]: Attack Lathril, 11 life, 2 untapped creature(s) / Prowcatcher Specialist 3/2 [Haste]: Attack Lathril, 11 life, 2 untapped creature(s)",
-    "of": 29,
+    "of": 32,
     "then": 251
    },
    {
@@ -3376,7 +3363,7 @@
      "COMBAT_DECLARE_ATTACKERS"
     ],
     "say": "Breeches, Eager Pillager 3/3 [First Strike, Haste]: Attack Lathril, 8 life, 2 untapped creature(s) / Goblin Token 1/1 [Haste] #2: Attack Lathril, 8 life, 2 untapped creature(s) / Goblin Token 1/1 [Haste]: Attack Lathril, 8 life, 2 untapped creature(s) / Goblin Token 1/1 [Haste]: Attack Lathril, 8 life, 2 untapped creature(s) / Goblin Token 1/1 [Haste]: Attack Lathril, 8 life, 2 untapped creature(s) / Goblin Token 1/1 [Haste]: Attack Lathril, 8 life, 2 untapped creature(s) / Goblin Token 1/1 [Haste]: Attack Lathril, 8 life, 2 untapped creature(s) / Goblin Token 1/1 [Haste]: Attack Lathril, 8 life, 2 untapped creature(s) / Goblin Token 1/1 [Haste]: Attack Lathril, 8 life, 2 untapped creature(s) / Prowcatcher Specialist 3/2 [Haste]: Attack Lathril, 8 life, 2 untapped creature(s)",
-    "of": 29,
+    "of": 32,
     "then": 257
    },
    {
@@ -3624,7 +3611,7 @@
      "COMBAT_DECLARE_ATTACKERS"
     ],
     "say": "Breeches, Eager Pillager 3/3 [First Strike, Haste]: Attack Lathril, 10 life, 2 untapped creature(s) / Enterprising Scallywag 2/2 [Haste]: Don't attack / Goblin Token 1/1 [Haste] #2: Attack Lathril, 10 life, 2 untapped creature(s) / Goblin Token 1/1 [Haste]: Attack Lathril, 10 life, 2 untapped creature(s) / Goblin Token 1/1 [Haste]: Attack Lathril, 10 life, 2 untapped creature(s) / Goblin Token 1/1 [Haste]: Attack Lathril, 10 life, 2 untapped creature(s) / Goblin Token 1/1 [Haste]: Attack Lathril, 10 life, 2 untapped creature(s) / Goblin Token 1/1 [Haste]: Attack Lathril, 10 life, 2 untapped creature(s) / Goblin Token 1/1 [Haste]: Attack Lathril, 10 life, 2 untapped creature(s) / Prowcatcher Specialist 3/2 [Haste]: Attack Lathril, 10 life, 2 untapped creature(s)",
-    "of": 47,
+    "of": 56,
     "then": 279
    },
    {
@@ -3660,7 +3647,7 @@
      "COMBAT_DECLARE_ATTACKERS"
     ],
     "say": "Breeches, Eager Pillager 3/3 [First Strike, Haste]: Attack Lathril, 10 life, 2 untapped creature(s) / Enterprising Scallywag 2/2 [Haste]: Don't attack / Goblin Token 1/1 [Haste] #2: Attack Lathril, 10 life, 2 untapped creature(s) / Goblin Token 1/1 [Haste]: Attack Lathril, 10 life, 2 untapped creature(s) / Goblin Token 1/1 [Haste]: Attack Lathril, 10 life, 2 untapped creature(s) / Goblin Token 1/1 [Haste]: Attack Lathril, 10 life, 2 untapped creature(s) / Goblin Token 1/1 [Haste]: Attack Lathril, 10 life, 2 untapped creature(s) / Goblin Token 1/1 [Haste]: Attack Lathril, 10 life, 2 untapped creature(s) / Goblin Token 1/1 [Haste]: Attack Lathril, 10 life, 2 untapped creature(s) / Prowcatcher Specialist 3/2 [Haste]: Attack Lathril, 10 life, 2 untapped creature(s)",
-    "of": 47,
+    "of": 56,
     "then": 282
    },
    {
@@ -3735,7 +3722,7 @@
      "COMBAT_DECLARE_ATTACKERS"
     ],
     "say": "Breeches, Eager Pillager 3/3 [First Strike, Haste]: Attack Lathril, 7 life, 2 untapped creature(s) / Enterprising Scallywag 2/2 [Haste]: Don't attack / Goblin Token 1/1 [Haste] #2: Attack Lathril, 7 life, 2 untapped creature(s) / Goblin Token 1/1 [Haste]: Attack Lathril, 7 life, 2 untapped creature(s) / Goblin Token 1/1 [Haste]: Attack Lathril, 7 life, 2 untapped creature(s) / Goblin Token 1/1 [Haste]: Attack Lathril, 7 life, 2 untapped creature(s) / Goblin Token 1/1 [Haste]: Attack Lathril, 7 life, 2 untapped creature(s) / Goblin Token 1/1 [Haste]: Attack Lathril, 7 life, 2 untapped creature(s) / Goblin Token 1/1 [Haste]: Attack Lathril, 7 life, 2 untapped creature(s) / Prowcatcher Specialist 3/2 [Haste]: Attack Lathril, 7 life, 2 untapped creature(s)",
-    "of": 47,
+    "of": 56,
     "then": 288
    },
    {
@@ -3914,7 +3901,7 @@
      "COMBAT_DECLARE_ATTACKERS"
     ],
     "say": "Breeches, Eager Pillager 3/3 [First Strike, Haste]: Attack Lathril, 17 life, 2 untapped creature(s) / Enterprising Scallywag 2/2 [Haste]: Attack Lathril, 17 life, 2 untapped creature(s) / Goblin Token 1/1 [Haste] #2: Attack Lathril, 17 life, 2 untapped creature(s) / Goblin Token 1/1 [Haste] #2: Attack Lathril, 17 life, 2 untapped creature(s) / Goblin Token 1/1 [Haste] #2: Attack Lathril, 17 life, 2 untapped creature(s) / Goblin Token 1/1 [Haste] #2: Attack Lathril, 17 life, 2 untapped creature(s) / Goblin Token 1/1 [Haste] #2: Attack Lathril, 17 life, 2 untapped creature(s) / Goblin Token 1/1 [Haste] #2: Attack Lathril, 17 life, 2 untapped creature(s) / Goblin Token 1/1 [Haste] #2: Attack Lathril, 17 life, 2 untapped creature(s) / Goblin Token 1/1 [Haste]: Attack Lathril, 17 life, 2 untapped creature(s) / Prowcatcher Specialist 4/3 [Haste]: Attack Lathril, 17 life, 2 untapped creature(s)",
-    "of": 47,
+    "of": 60,
     "then": 304
    },
    {
@@ -3952,7 +3939,7 @@
      "COMBAT_DECLARE_ATTACKERS"
     ],
     "say": "Breeches, Eager Pillager 3/3 [First Strike, Haste]: Attack Lathril, 3 life, 2 untapped creature(s) / Enterprising Scallywag 2/2 [Haste]: Attack Lathril, 3 life, 2 untapped creature(s) / Goblin Token 1/1 [Haste] #2: Attack Lathril, 3 life, 2 untapped creature(s) / Goblin Token 1/1 [Haste] #2: Attack Lathril, 3 life, 2 untapped creature(s) / Goblin Token 1/1 [Haste] #2: Attack Lathril, 3 life, 2 untapped creature(s) / Goblin Token 1/1 [Haste] #2: Attack Lathril, 3 life, 2 untapped creature(s) / Goblin Token 1/1 [Haste] #2: Attack Lathril, 3 life, 2 untapped creature(s) / Goblin Token 1/1 [Haste] #2: Attack Lathril, 3 life, 2 untapped creature(s) / Goblin Token 1/1 [Haste] #2: Attack Lathril, 3 life, 2 untapped creature(s) / Goblin Token 1/1 [Haste] #3: Attack Lathril, 3 life, 2 untapped creature(s) / Goblin Token 1/1 [Haste]: Attack Lathril, 3 life, 2 untapped creature(s) / Prowcatcher Specialist 4/3 [Haste]: Attack Lathril, 3 life, 2 untapped creature(s)",
-    "of": 29,
+    "of": 60,
     "then": 307
    },
    {
@@ -3989,7 +3976,7 @@
      "COMBAT_DECLARE_ATTACKERS"
     ],
     "say": "Breeches, Eager Pillager 3/3 [First Strike, Haste]: Attack Lathril, 4 life, 2 untapped creature(s) / Enterprising Scallywag 2/2 [Haste]: Attack Lathril, 4 life, 2 untapped creature(s) / Goblin Token 1/1 [Haste] #2: Attack Lathril, 4 life, 2 untapped creature(s) / Goblin Token 1/1 [Haste] #2: Attack Lathril, 4 life, 2 untapped creature(s) / Goblin Token 1/1 [Haste] #2: Attack Lathril, 4 life, 2 untapped creature(s) / Goblin Token 1/1 [Haste] #2: Attack Lathril, 4 life, 2 untapped creature(s) / Goblin Token 1/1 [Haste] #2: Attack Lathril, 4 life, 2 untapped creature(s) / Goblin Token 1/1 [Haste] #2: Attack Lathril, 4 life, 2 untapped creature(s) / Goblin Token 1/1 [Haste] #2: Attack Lathril, 4 life, 2 untapped creature(s) / Goblin Token 1/1 [Haste] #3: Attack Lathril, 4 life, 2 untapped creature(s) / Goblin Token 1/1 [Haste]: Attack Lathril, 4 life, 2 untapped creature(s) / Prowcatcher Specialist 4/3 [Haste]: Attack Lathril, 4 life, 2 untapped creature(s)",
-    "of": 29,
+    "of": 60,
     "then": 310
    },
    {
@@ -4026,7 +4013,7 @@
      "COMBAT_DECLARE_ATTACKERS"
     ],
     "say": "Breeches, Eager Pillager 3/3 [First Strike, Haste]: Attack Lathril, 2 life, 2 untapped creature(s) / Enterprising Scallywag 2/2 [Haste]: Attack Lathril, 2 life, 2 untapped creature(s) / Goblin Token 1/1 [Haste] #2: Attack Lathril, 2 life, 2 untapped creature(s) / Goblin Token 1/1 [Haste] #2: Attack Lathril, 2 life, 2 untapped creature(s) / Goblin Token 1/1 [Haste] #2: Attack Lathril, 2 life, 2 untapped creature(s) / Goblin Token 1/1 [Haste] #2: Attack Lathril, 2 life, 2 untapped creature(s) / Goblin Token 1/1 [Haste] #2: Attack Lathril, 2 life, 2 untapped creature(s) / Goblin Token 1/1 [Haste] #2: Attack Lathril, 2 life, 2 untapped creature(s) / Goblin Token 1/1 [Haste] #2: Attack Lathril, 2 life, 2 untapped creature(s) / Goblin Token 1/1 [Haste] #3: Attack Lathril, 2 life, 2 untapped creature(s) / Goblin Token 1/1 [Haste]: Attack Lathril, 2 life, 2 untapped creature(s) / Prowcatcher Specialist 4/3 [Haste]: Attack Lathril, 2 life, 2 untapped creature(s)",
-    "of": 29,
+    "of": 60,
     "then": 313
    },
    {
@@ -4063,7 +4050,7 @@
      "COMBAT_DECLARE_ATTACKERS"
     ],
     "say": "Breeches, Eager Pillager 3/3 [First Strike, Haste]: Attack Lathril, 1 life, 2 untapped creature(s) / Enterprising Scallywag 2/2 [Haste]: Attack Lathril, 1 life, 2 untapped creature(s) / Goblin Token 1/1 [Haste] #2: Attack Lathril, 1 life, 2 untapped creature(s) / Goblin Token 1/1 [Haste] #2: Attack Lathril, 1 life, 2 untapped creature(s) / Goblin Token 1/1 [Haste] #2: Attack Lathril, 1 life, 2 untapped creature(s) / Goblin Token 1/1 [Haste] #2: Attack Lathril, 1 life, 2 untapped creature(s) / Goblin Token 1/1 [Haste] #2: Attack Lathril, 1 life, 2 untapped creature(s) / Goblin Token 1/1 [Haste] #2: Attack Lathril, 1 life, 2 untapped creature(s) / Goblin Token 1/1 [Haste] #2: Attack Lathril, 1 life, 2 untapped creature(s) / Goblin Token 1/1 [Haste] #3: Attack Lathril, 1 life, 2 untapped creature(s) / Goblin Token 1/1 [Haste]: Attack Lathril, 1 life, 2 untapped creature(s) / Prowcatcher Specialist 4/3 [Haste]: Attack Lathril, 1 life, 2 untapped creature(s)",
-    "of": 29,
+    "of": 60,
     "then": 316
    },
    {
@@ -4102,7 +4089,7 @@
      "COMBAT_DECLARE_ATTACKERS"
     ],
     "say": "Breeches, Eager Pillager 3/3 [First Strike, Haste]: Attack Lathril, 1 life, 2 untapped creature(s) / Enterprising Scallywag 2/2 [Haste]: Attack Lathril, 1 life, 2 untapped creature(s) / Goblin Token 1/1 [Haste] #2: Attack Lathril, 1 life, 2 untapped creature(s) / Goblin Token 1/1 [Haste] #3: Attack Lathril, 1 life, 2 untapped creature(s) / Goblin Token 1/1 [Haste] #3: Attack Lathril, 1 life, 2 untapped creature(s) / Goblin Token 1/1 [Haste] #3: Attack Lathril, 1 life, 2 untapped creature(s) / Goblin Token 1/1 [Haste] #3: Attack Lathril, 1 life, 2 untapped creature(s) / Goblin Token 1/1 [Haste] #3: Attack Lathril, 1 life, 2 untapped creature(s) / Goblin Token 1/1 [Haste] #3: Attack Lathril, 1 life, 2 untapped creature(s) / Goblin Token 1/1 [Haste] #4: Attack Lathril, 1 life, 2 untapped creature(s) / Goblin Token 1/1 [Haste]: Attack Lathril, 1 life, 2 untapped creature(s) / Prowcatcher Specialist 4/3 [Haste]: Attack Lathril, 1 life, 2 untapped creature(s)",
-    "of": 47,
+    "of": 60,
     "then": 319
    },
    {
@@ -4284,7 +4271,7 @@
      "COMBAT_DECLARE_ATTACKERS"
     ],
     "say": "Breeches, Eager Pillager 3/3 [First Strike, Haste]: Attack Lathril, 18 life, 2 untapped creature(s) / Enterprising Scallywag 2/2 [Haste]: Don't attack / Goblin Token 1/1 [Haste] #2: Attack Lathril, 18 life, 2 untapped creature(s) / Goblin Token 1/1 [Haste] #2: Attack Lathril, 18 life, 2 untapped creature(s) / Goblin Token 1/1 [Haste] #2: Attack Lathril, 18 life, 2 untapped creature(s) / Goblin Token 1/1 [Haste] #2: Attack Lathril, 18 life, 2 untapped creature(s) / Goblin Token 1/1 [Haste] #2: Attack Lathril, 18 life, 2 untapped creature(s) / Goblin Token 1/1 [Haste] #2: Attack Lathril, 18 life, 2 untapped creature(s) / Goblin Token 1/1 [Haste] #2: Attack Lathril, 18 life, 2 untapped creature(s) / Goblin Token 1/1 [Haste]: Don't attack / Prowcatcher Specialist 4/3 [Haste]: Attack Lathril, 18 life, 2 untapped creature(s)",
-    "of": 47,
+    "of": 60,
     "then": 335
    },
    {
@@ -4320,7 +4307,7 @@
      "COMBAT_DECLARE_ATTACKERS"
     ],
     "say": "Breeches, Eager Pillager 3/3 [First Strike, Haste]: Attack Lathril, 7 life, 2 untapped creature(s) / Enterprising Scallywag 2/2 [Haste]: Don't attack / Goblin Token 1/1 [Haste] #2: Attack Lathril, 7 life, 2 untapped creature(s) / Goblin Token 1/1 [Haste]: Attack Lathril, 7 life, 2 untapped creature(s) / Goblin Token 1/1 [Haste]: Attack Lathril, 7 life, 2 untapped creature(s) / Goblin Token 1/1 [Haste]: Attack Lathril, 7 life, 2 untapped creature(s) / Goblin Token 1/1 [Haste]: Attack Lathril, 7 life, 2 untapped creature(s) / Goblin Token 1/1 [Haste]: Attack Lathril, 7 life, 2 untapped creature(s) / Goblin Token 1/1 [Haste]: Attack Lathril, 7 life, 2 untapped creature(s) / Goblin Token 1/1 [Haste]: Attack Lathril, 7 life, 2 untapped creature(s) / Goblin Token 1/1 [Haste]: Don't attack / Prowcatcher Specialist 4/3 [Haste]: Attack Lathril, 7 life, 2 untapped creature(s)",
-    "of": 17,
+    "of": 60,
     "then": 338
    },
    {
@@ -4356,7 +4343,7 @@
      "COMBAT_DECLARE_ATTACKERS"
     ],
     "say": "Breeches, Eager Pillager 3/3 [First Strike, Haste]: Attack Lathril, 8 life, 2 untapped creature(s) / Enterprising Scallywag 2/2 [Haste]: Don't attack / Goblin Token 1/1 [Haste] #2: Attack Lathril, 8 life, 2 untapped creature(s) / Goblin Token 1/1 [Haste]: Attack Lathril, 8 life, 2 untapped creature(s) / Goblin Token 1/1 [Haste]: Attack Lathril, 8 life, 2 untapped creature(s) / Goblin Token 1/1 [Haste]: Attack Lathril, 8 life, 2 untapped creature(s) / Goblin Token 1/1 [Haste]: Attack Lathril, 8 life, 2 untapped creature(s) / Goblin Token 1/1 [Haste]: Attack Lathril, 8 life, 2 untapped creature(s) / Goblin Token 1/1 [Haste]: Attack Lathril, 8 life, 2 untapped creature(s) / Goblin Token 1/1 [Haste]: Attack Lathril, 8 life, 2 untapped creature(s) / Goblin Token 1/1 [Haste]: Don't attack / Prowcatcher Specialist 4/3 [Haste]: Attack Lathril, 8 life, 2 untapped creature(s)",
-    "of": 17,
+    "of": 60,
     "then": 341
    },
    {
@@ -4392,7 +4379,7 @@
      "COMBAT_DECLARE_ATTACKERS"
     ],
     "say": "Breeches, Eager Pillager 3/3 [First Strike, Haste]: Attack Lathril, 5 life, 2 untapped creature(s) / Enterprising Scallywag 2/2 [Haste]: Attack Lathril, 5 life, 2 untapped creature(s) / Goblin Token 1/1 [Haste] #1: Attack Lathril, 5 life, 2 untapped creature(s) / Goblin Token 1/1 [Haste] #1: Attack Lathril, 5 life, 2 untapped creature(s) / Goblin Token 1/1 [Haste] #1: Attack Lathril, 5 life, 2 untapped creature(s) / Goblin Token 1/1 [Haste] #1: Attack Lathril, 5 life, 2 untapped creature(s) / Goblin Token 1/1 [Haste] #1: Attack Lathril, 5 life, 2 untapped creature(s) / Goblin Token 1/1 [Haste] #1: Attack Lathril, 5 life, 2 untapped creature(s) / Goblin Token 1/1 [Haste] #2: Attack Lathril, 5 life, 2 untapped creature(s) / Goblin Token 1/1 [Haste] #3: Attack Lathril, 5 life, 2 untapped creature(s) / Goblin Token 1/1 [Haste]: Attack Lathril, 5 life, 2 untapped creature(s) / Prowcatcher Specialist 4/3 [Haste]: Attack Lathril, 5 life, 2 untapped creature(s)",
-    "of": 47,
+    "of": 60,
     "then": 344
    },
    {
@@ -4431,7 +4418,7 @@
      "COMBAT_DECLARE_ATTACKERS"
     ],
     "say": "Breeches, Eager Pillager 3/3 [First Strike, Haste]: Attack Lathril, 4 life, 2 untapped creature(s) / Enterprising Scallywag 2/2 [Haste]: Don't attack / Goblin Token 1/1 [Haste] #2: Attack Lathril, 4 life, 2 untapped creature(s) / Goblin Token 1/1 [Haste]: Attack Lathril, 4 life, 2 untapped creature(s) / Goblin Token 1/1 [Haste]: Attack Lathril, 4 life, 2 untapped creature(s) / Goblin Token 1/1 [Haste]: Attack Lathril, 4 life, 2 untapped creature(s) / Goblin Token 1/1 [Haste]: Attack Lathril, 4 life, 2 untapped creature(s) / Goblin Token 1/1 [Haste]: Attack Lathril, 4 life, 2 untapped creature(s) / Goblin Token 1/1 [Haste]: Attack Lathril, 4 life, 2 untapped creature(s) / Goblin Token 1/1 [Haste]: Attack Lathril, 4 life, 2 untapped creature(s) / Goblin Token 1/1 [Haste]: Don't attack / Prowcatcher Specialist 4/3 [Haste]: Attack Lathril, 4 life, 2 untapped creature(s)",
-    "of": 17,
+    "of": 60,
     "then": 347
    },
    {
@@ -4679,7 +4666,7 @@
      "COMBAT_DECLARE_ATTACKERS"
     ],
     "say": "Breeches, Eager Pillager 3/3 [First Strike, Haste]: Attack Lathril, 11 life, 2 untapped creature(s) / Enterprising Scallywag 3/3 [Haste]: Attack Lathril, 11 life, 2 untapped creature(s) / Goblin Token 1/1 [Haste] #2: Attack Lathril, 11 life, 2 untapped creature(s) / Goblin Token 1/1 [Haste]: Attack Lathril, 11 life, 2 untapped creature(s) / Goblin Token 1/1 [Haste]: Attack Lathril, 11 life, 2 untapped creature(s) / Goblin Token 1/1 [Haste]: Attack Lathril, 11 life, 2 untapped creature(s) / Goblin Token 1/1 [Haste]: Attack Lathril, 11 life, 2 untapped creature(s) / Goblin Token 1/1 [Haste]: Attack Lathril, 11 life, 2 untapped creature(s) / Goblin Token 1/1 [Haste]: Attack Lathril, 11 life, 2 untapped creature(s) / Goblin Token 1/1 [Haste]: Attack Lathril, 11 life, 2 untapped creature(s)",
-    "of": 29,
+    "of": 32,
     "then": 369
    },
    {
@@ -4715,7 +4702,7 @@
      "COMBAT_DECLARE_ATTACKERS"
     ],
     "say": "Breeches, Eager Pillager 3/3 [First Strike, Haste]: Attack Lathril, 11 life, 2 untapped creature(s) / Enterprising Scallywag 3/3 [Haste]: Attack Lathril, 11 life, 2 untapped creature(s) / Goblin Token 1/1 [Haste] #2: Attack Lathril, 11 life, 2 untapped creature(s) / Goblin Token 1/1 [Haste]: Attack Lathril, 11 life, 2 untapped creature(s) / Goblin Token 1/1 [Haste]: Attack Lathril, 11 life, 2 untapped creature(s) / Goblin Token 1/1 [Haste]: Attack Lathril, 11 life, 2 untapped creature(s) / Goblin Token 1/1 [Haste]: Attack Lathril, 11 life, 2 untapped creature(s) / Goblin Token 1/1 [Haste]: Attack Lathril, 11 life, 2 untapped creature(s) / Goblin Token 1/1 [Haste]: Attack Lathril, 11 life, 2 untapped creature(s) / Goblin Token 1/1 [Haste]: Attack Lathril, 11 life, 2 untapped creature(s)",
-    "of": 29,
+    "of": 32,
     "then": 372
    },
    {
@@ -4789,7 +4776,7 @@
      "COMBAT_DECLARE_ATTACKERS"
     ],
     "say": "Breeches, Eager Pillager 3/3 [First Strike, Haste]: Attack Lathril, 8 life, 2 untapped creature(s) / Enterprising Scallywag 3/3 [Haste]: Attack Lathril, 8 life, 2 untapped creature(s) / Goblin Token 1/1 [Haste] #2: Attack Lathril, 8 life, 2 untapped creature(s) / Goblin Token 1/1 [Haste]: Attack Lathril, 8 life, 2 untapped creature(s) / Goblin Token 1/1 [Haste]: Attack Lathril, 8 life, 2 untapped creature(s) / Goblin Token 1/1 [Haste]: Attack Lathril, 8 life, 2 untapped creature(s) / Goblin Token 1/1 [Haste]: Attack Lathril, 8 life, 2 untapped creature(s) / Goblin Token 1/1 [Haste]: Attack Lathril, 8 life, 2 untapped creature(s) / Goblin Token 1/1 [Haste]: Attack Lathril, 8 life, 2 untapped creature(s) / Goblin Token 1/1 [Haste]: Attack Lathril, 8 life, 2 untapped creature(s)",
-    "of": 29,
+    "of": 32,
     "then": 378
    },
    {
@@ -5048,7 +5035,7 @@
      "COMBAT_DECLARE_ATTACKERS"
     ],
     "say": "Breeches, Eager Pillager 3/3 [First Strike, Haste]: Attack Lathril, 9 life, 2 untapped creature(s) / Goblin Token 1/1 [Haste] #2: Attack Lathril, 9 life, 2 untapped creature(s) / Goblin Token 1/1 [Haste]: Attack Lathril, 9 life, 2 untapped creature(s) / Goblin Token 1/1 [Haste]: Attack Lathril, 9 life, 2 untapped creature(s) / Goblin Token 1/1 [Haste]: Attack Lathril, 9 life, 2 untapped creature(s) / Goblin Token 1/1 [Haste]: Attack Lathril, 9 life, 2 untapped creature(s) / Goblin Token 1/1 [Haste]: Attack Lathril, 9 life, 2 untapped creature(s) / Goblin Token 1/1 [Haste]: Attack Lathril, 9 life, 2 untapped creature(s) / Goblin Token 1/1 [Haste]: Don't attack / Prowcatcher Specialist 3/2 [Haste]: Attack Lathril, 9 life, 2 untapped creature(s)",
-    "of": 29,
+    "of": 32,
     "then": 401
    },
    {
@@ -5084,7 +5071,7 @@
      "COMBAT_DECLARE_ATTACKERS"
     ],
     "say": "Breeches, Eager Pillager 3/3 [First Strike, Haste]: Attack Lathril, 9 life, 2 untapped creature(s) / Goblin Token 1/1 [Haste] #2: Attack Lathril, 9 life, 2 untapped creature(s) / Goblin Token 1/1 [Haste]: Attack Lathril, 9 life, 2 untapped creature(s) / Goblin Token 1/1 [Haste]: Attack Lathril, 9 life, 2 untapped creature(s) / Goblin Token 1/1 [Haste]: Attack Lathril, 9 life, 2 untapped creature(s) / Goblin Token 1/1 [Haste]: Attack Lathril, 9 life, 2 untapped creature(s) / Goblin Token 1/1 [Haste]: Attack Lathril, 9 life, 2 untapped creature(s) / Goblin Token 1/1 [Haste]: Attack Lathril, 9 life, 2 untapped creature(s) / Goblin Token 1/1 [Haste]: Don't attack / Prowcatcher Specialist 3/2 [Haste]: Attack Lathril, 9 life, 2 untapped creature(s)",
-    "of": 29,
+    "of": 32,
     "then": 404
    },
    {
@@ -5158,7 +5145,7 @@
      "COMBAT_DECLARE_ATTACKERS"
     ],
     "say": "Breeches, Eager Pillager 3/3 [First Strike, Haste]: Attack Lathril, 6 life, 2 untapped creature(s) / Goblin Token 1/1 [Haste] #2: Attack Lathril, 6 life, 2 untapped creature(s) / Goblin Token 1/1 [Haste]: Attack Lathril, 6 life, 2 untapped creature(s) / Goblin Token 1/1 [Haste]: Attack Lathril, 6 life, 2 untapped creature(s) / Goblin Token 1/1 [Haste]: Attack Lathril, 6 life, 2 untapped creature(s) / Goblin Token 1/1 [Haste]: Attack Lathril, 6 life, 2 untapped creature(s) / Goblin Token 1/1 [Haste]: Attack Lathril, 6 life, 2 untapped creature(s) / Goblin Token 1/1 [Haste]: Attack Lathril, 6 life, 2 untapped creature(s) / Goblin Token 1/1 [Haste]: Don't attack / Prowcatcher Specialist 3/2 [Haste]: Attack Lathril, 6 life, 2 untapped creature(s)",
-    "of": 29,
+    "of": 32,
     "then": 410
    },
    {
@@ -5406,7 +5393,7 @@
      "COMBAT_DECLARE_ATTACKERS"
     ],
     "say": "Breeches, Eager Pillager 3/3 [First Strike, Haste]: Attack Lathril, 10 life, 2 untapped creature(s) / Enterprising Scallywag 2/2 [Haste]: Don't attack / Goblin Token 1/1 [Haste] #2: Attack Lathril, 10 life, 2 untapped creature(s) / Goblin Token 1/1 [Haste]: Attack Lathril, 10 life, 2 untapped creature(s) / Goblin Token 1/1 [Haste]: Attack Lathril, 10 life, 2 untapped creature(s) / Goblin Token 1/1 [Haste]: Attack Lathril, 10 life, 2 untapped creature(s) / Goblin Token 1/1 [Haste]: Attack Lathril, 10 life, 2 untapped creature(s) / Goblin Token 1/1 [Haste]: Attack Lathril, 10 life, 2 untapped creature(s) / Goblin Token 1/1 [Haste]: Attack Lathril, 10 life, 2 untapped creature(s) / Prowcatcher Specialist 3/2 [Haste]: Attack Lathril, 10 life, 2 untapped creature(s)",
-    "of": 47,
+    "of": 56,
     "then": 432
    },
    {
@@ -5442,7 +5429,7 @@
      "COMBAT_DECLARE_ATTACKERS"
     ],
     "say": "Breeches, Eager Pillager 3/3 [First Strike, Haste]: Attack Lathril, 10 life, 2 untapped creature(s) / Enterprising Scallywag 2/2 [Haste]: Don't attack / Goblin Token 1/1 [Haste] #2: Attack Lathril, 10 life, 2 untapped creature(s) / Goblin Token 1/1 [Haste]: Attack Lathril, 10 life, 2 untapped creature(s) / Goblin Token 1/1 [Haste]: Attack Lathril, 10 life, 2 untapped creature(s) / Goblin Token 1/1 [Haste]: Attack Lathril, 10 life, 2 untapped creature(s) / Goblin Token 1/1 [Haste]: Attack Lathril, 10 life, 2 untapped creature(s) / Goblin Token 1/1 [Haste]: Attack Lathril, 10 life, 2 untapped creature(s) / Goblin Token 1/1 [Haste]: Attack Lathril, 10 life, 2 untapped creature(s) / Prowcatcher Specialist 3/2 [Haste]: Attack Lathril, 10 life, 2 untapped creature(s)",
-    "of": 47,
+    "of": 56,
     "then": 435
    },
    {
@@ -5517,7 +5504,7 @@
      "COMBAT_DECLARE_ATTACKERS"
     ],
     "say": "Breeches, Eager Pillager 3/3 [First Strike, Haste]: Attack Lathril, 7 life, 2 untapped creature(s) / Enterprising Scallywag 2/2 [Haste]: Don't attack / Goblin Token 1/1 [Haste] #2: Attack Lathril, 7 life, 2 untapped creature(s) / Goblin Token 1/1 [Haste]: Attack Lathril, 7 life, 2 untapped creature(s) / Goblin Token 1/1 [Haste]: Attack Lathril, 7 life, 2 untapped creature(s) / Goblin Token 1/1 [Haste]: Attack Lathril, 7 life, 2 untapped creature(s) / Goblin Token 1/1 [Haste]: Attack Lathril, 7 life, 2 untapped creature(s) / Goblin Token 1/1 [Haste]: Attack Lathril, 7 life, 2 untapped creature(s) / Goblin Token 1/1 [Haste]: Attack Lathril, 7 life, 2 untapped creature(s) / Prowcatcher Specialist 3/2 [Haste]: Attack Lathril, 7 life, 2 untapped creature(s)",
-    "of": 47,
+    "of": 56,
     "then": 441
    },
    {
@@ -5696,7 +5683,7 @@
      "COMBAT_DECLARE_ATTACKERS"
     ],
     "say": "Breeches, Eager Pillager 3/3 [First Strike, Haste]: Attack Lathril, 17 life, 2 untapped creature(s) / Enterprising Scallywag 2/2 [Haste]: Attack Lathril, 17 life, 2 untapped creature(s) / Goblin Token 1/1 [Haste] #2: Attack Lathril, 17 life, 2 untapped creature(s) / Goblin Token 1/1 [Haste] #2: Attack Lathril, 17 life, 2 untapped creature(s) / Goblin Token 1/1 [Haste] #2: Attack Lathril, 17 life, 2 untapped creature(s) / Goblin Token 1/1 [Haste] #2: Attack Lathril, 17 life, 2 untapped creature(s) / Goblin Token 1/1 [Haste] #2: Attack Lathril, 17 life, 2 untapped creature(s) / Goblin Token 1/1 [Haste] #2: Attack Lathril, 17 life, 2 untapped creature(s) / Goblin Token 1/1 [Haste] #2: Attack Lathril, 17 life, 2 untapped creature(s) / Goblin Token 1/1 [Haste]: Attack Lathril, 17 life, 2 untapped creature(s) / Prowcatcher Specialist 4/3 [Haste]: Attack Lathril, 17 life, 2 untapped creature(s)",
-    "of": 47,
+    "of": 60,
     "then": 457
    },
    {
@@ -5734,7 +5721,7 @@
      "COMBAT_DECLARE_ATTACKERS"
     ],
     "say": "Breeches, Eager Pillager 3/3 [First Strike, Haste]: Attack Lathril, 3 life, 2 untapped creature(s) / Enterprising Scallywag 2/2 [Haste]: Attack Lathril, 3 life, 2 untapped creature(s) / Goblin Token 1/1 [Haste] #2: Attack Lathril, 3 life, 2 untapped creature(s) / Goblin Token 1/1 [Haste] #2: Attack Lathril, 3 life, 2 untapped creature(s) / Goblin Token 1/1 [Haste] #2: Attack Lathril, 3 life, 2 untapped creature(s) / Goblin Token 1/1 [Haste] #2: Attack Lathril, 3 life, 2 untapped creature(s) / Goblin Token 1/1 [Haste] #2: Attack Lathril, 3 life, 2 untapped creature(s) / Goblin Token 1/1 [Haste] #2: Attack Lathril, 3 life, 2 untapped creature(s) / Goblin Token 1/1 [Haste] #2: Attack Lathril, 3 life, 2 untapped creature(s) / Goblin Token 1/1 [Haste] #3: Attack Lathril, 3 life, 2 untapped creature(s) / Goblin Token 1/1 [Haste]: Attack Lathril, 3 life, 2 untapped creature(s) / Prowcatcher Specialist 4/3 [Haste]: Attack Lathril, 3 life, 2 untapped creature(s)",
-    "of": 29,
+    "of": 60,
     "then": 460
    },
    {
@@ -5771,7 +5758,7 @@
      "COMBAT_DECLARE_ATTACKERS"
     ],
     "say": "Breeches, Eager Pillager 3/3 [First Strike, Haste]: Attack Lathril, 4 life, 2 untapped creature(s) / Enterprising Scallywag 2/2 [Haste]: Attack Lathril, 4 life, 2 untapped creature(s) / Goblin Token 1/1 [Haste] #2: Attack Lathril, 4 life, 2 untapped creature(s) / Goblin Token 1/1 [Haste] #2: Attack Lathril, 4 life, 2 untapped creature(s) / Goblin Token 1/1 [Haste] #2: Attack Lathril, 4 life, 2 untapped creature(s) / Goblin Token 1/1 [Haste] #2: Attack Lathril, 4 life, 2 untapped creature(s) / Goblin Token 1/1 [Haste] #2: Attack Lathril, 4 life, 2 untapped creature(s) / Goblin Token 1/1 [Haste] #2: Attack Lathril, 4 life, 2 untapped creature(s) / Goblin Token 1/1 [Haste] #2: Attack Lathril, 4 life, 2 untapped creature(s) / Goblin Token 1/1 [Haste] #3: Attack Lathril, 4 life, 2 untapped creature(s) / Goblin Token 1/1 [Haste]: Attack Lathril, 4 life, 2 untapped creature(s) / Prowcatcher Specialist 4/3 [Haste]: Attack Lathril, 4 life, 2 untapped creature(s)",
-    "of": 29,
+    "of": 60,
     "then": 463
    },
    {
@@ -5808,7 +5795,7 @@
      "COMBAT_DECLARE_ATTACKERS"
     ],
     "say": "Breeches, Eager Pillager 3/3 [First Strike, Haste]: Attack Lathril, 2 life, 2 untapped creature(s) / Enterprising Scallywag 2/2 [Haste]: Attack Lathril, 2 life, 2 untapped creature(s) / Goblin Token 1/1 [Haste] #2: Attack Lathril, 2 life, 2 untapped creature(s) / Goblin Token 1/1 [Haste] #2: Attack Lathril, 2 life, 2 untapped creature(s) / Goblin Token 1/1 [Haste] #2: Attack Lathril, 2 life, 2 untapped creature(s) / Goblin Token 1/1 [Haste] #2: Attack Lathril, 2 life, 2 untapped creature(s) / Goblin Token 1/1 [Haste] #2: Attack Lathril, 2 life, 2 untapped creature(s) / Goblin Token 1/1 [Haste] #2: Attack Lathril, 2 life, 2 untapped creature(s) / Goblin Token 1/1 [Haste] #2: Attack Lathril, 2 life, 2 untapped creature(s) / Goblin Token 1/1 [Haste] #3: Attack Lathril, 2 life, 2 untapped creature(s) / Goblin Token 1/1 [Haste]: Attack Lathril, 2 life, 2 untapped creature(s) / Prowcatcher Specialist 4/3 [Haste]: Attack Lathril, 2 life, 2 untapped creature(s)",
-    "of": 29,
+    "of": 60,
     "then": 466
    },
    {
@@ -5845,7 +5832,7 @@
      "COMBAT_DECLARE_ATTACKERS"
     ],
     "say": "Breeches, Eager Pillager 3/3 [First Strike, Haste]: Attack Lathril, 1 life, 2 untapped creature(s) / Enterprising Scallywag 2/2 [Haste]: Attack Lathril, 1 life, 2 untapped creature(s) / Goblin Token 1/1 [Haste] #2: Attack Lathril, 1 life, 2 untapped creature(s) / Goblin Token 1/1 [Haste] #2: Attack Lathril, 1 life, 2 untapped creature(s) / Goblin Token 1/1 [Haste] #2: Attack Lathril, 1 life, 2 untapped creature(s) / Goblin Token 1/1 [Haste] #2: Attack Lathril, 1 life, 2 untapped creature(s) / Goblin Token 1/1 [Haste] #2: Attack Lathril, 1 life, 2 untapped creature(s) / Goblin Token 1/1 [Haste] #2: Attack Lathril, 1 life, 2 untapped creature(s) / Goblin Token 1/1 [Haste] #2: Attack Lathril, 1 life, 2 untapped creature(s) / Goblin Token 1/1 [Haste] #3: Attack Lathril, 1 life, 2 untapped creature(s) / Goblin Token 1/1 [Haste]: Attack Lathril, 1 life, 2 untapped creature(s) / Prowcatcher Specialist 4/3 [Haste]: Attack Lathril, 1 life, 2 untapped creature(s)",
-    "of": 29,
+    "of": 60,
     "then": 469
    },
    {
@@ -5884,7 +5871,7 @@
      "COMBAT_DECLARE_ATTACKERS"
     ],
     "say": "Breeches, Eager Pillager 3/3 [First Strike, Haste]: Attack Lathril, 1 life, 2 untapped creature(s) / Enterprising Scallywag 2/2 [Haste]: Attack Lathril, 1 life, 2 untapped creature(s) / Goblin Token 1/1 [Haste] #2: Attack Lathril, 1 life, 2 untapped creature(s) / Goblin Token 1/1 [Haste] #3: Attack Lathril, 1 life, 2 untapped creature(s) / Goblin Token 1/1 [Haste] #3: Attack Lathril, 1 life, 2 untapped creature(s) / Goblin Token 1/1 [Haste] #3: Attack Lathril, 1 life, 2 untapped creature(s) / Goblin Token 1/1 [Haste] #3: Attack Lathril, 1 life, 2 untapped creature(s) / Goblin Token 1/1 [Haste] #3: Attack Lathril, 1 life, 2 untapped creature(s) / Goblin Token 1/1 [Haste] #3: Attack Lathril, 1 life, 2 untapped creature(s) / Goblin Token 1/1 [Haste] #4: Attack Lathril, 1 life, 2 untapped creature(s) / Goblin Token 1/1 [Haste]: Attack Lathril, 1 life, 2 untapped creature(s) / Prowcatcher Specialist 4/3 [Haste]: Attack Lathril, 1 life, 2 untapped creature(s)",
-    "of": 47,
+    "of": 60,
     "then": 472
    },
    {
@@ -6066,7 +6053,7 @@
      "COMBAT_DECLARE_ATTACKERS"
     ],
     "say": "Breeches, Eager Pillager 3/3 [First Strike, Haste]: Attack Lathril, 17 life, 2 untapped creature(s) / Enterprising Scallywag 2/2 [Haste]: Attack Lathril, 17 life, 2 untapped creature(s) / Goblin Token 1/1 [Haste] #2: Attack Lathril, 17 life, 2 untapped creature(s) / Goblin Token 1/1 [Haste] #2: Attack Lathril, 17 life, 2 untapped creature(s) / Goblin Token 1/1 [Haste] #2: Attack Lathril, 17 life, 2 untapped creature(s) / Goblin Token 1/1 [Haste] #2: Attack Lathril, 17 life, 2 untapped creature(s) / Goblin Token 1/1 [Haste] #2: Attack Lathril, 17 life, 2 untapped creature(s) / Goblin Token 1/1 [Haste] #2: Attack Lathril, 17 life, 2 untapped creature(s) / Goblin Token 1/1 [Haste] #2: Attack Lathril, 17 life, 2 untapped creature(s) / Goblin Token 1/1 [Haste]: Attack Lathril, 17 life, 2 untapped creature(s) / Prowcatcher Specialist 4/3 [Haste]: Attack Lathril, 17 life, 2 untapped creature(s)",
-    "of": 47,
+    "of": 60,
     "then": 488
    },
    {
@@ -6104,7 +6091,7 @@
      "COMBAT_DECLARE_ATTACKERS"
     ],
     "say": "Breeches, Eager Pillager 3/3 [First Strike, Haste]: Attack Lathril, 3 life, 2 untapped creature(s) / Enterprising Scallywag 2/2 [Haste]: Attack Lathril, 3 life, 2 untapped creature(s) / Goblin Token 1/1 [Haste] #2: Attack Lathril, 3 life, 2 untapped creature(s) / Goblin Token 1/1 [Haste] #2: Attack Lathril, 3 life, 2 untapped creature(s) / Goblin Token 1/1 [Haste] #2: Attack Lathril, 3 life, 2 untapped creature(s) / Goblin Token 1/1 [Haste] #2: Attack Lathril, 3 life, 2 untapped creature(s) / Goblin Token 1/1 [Haste] #2: Attack Lathril, 3 life, 2 untapped creature(s) / Goblin Token 1/1 [Haste] #2: Attack Lathril, 3 life, 2 untapped creature(s) / Goblin Token 1/1 [Haste] #2: Attack Lathril, 3 life, 2 untapped creature(s) / Goblin Token 1/1 [Haste] #3: Attack Lathril, 3 life, 2 untapped creature(s) / Goblin Token 1/1 [Haste]: Attack Lathril, 3 life, 2 untapped creature(s) / Prowcatcher Specialist 4/3 [Haste]: Attack Lathril, 3 life, 2 untapped creature(s)",
-    "of": 29,
+    "of": 60,
     "then": 491
    },
    {
@@ -6143,7 +6130,7 @@
      "COMBAT_DECLARE_ATTACKERS"
     ],
     "say": "Breeches, Eager Pillager 3/3 [First Strike, Haste]: Attack Lathril, 4 life, 2 untapped creature(s) / Enterprising Scallywag 2/2 [Haste]: Attack Lathril, 4 life, 2 untapped creature(s) / Goblin Token 1/1 [Haste] #2: Attack Lathril, 4 life, 2 untapped creature(s) / Goblin Token 1/1 [Haste] #2: Attack Lathril, 4 life, 2 untapped creature(s) / Goblin Token 1/1 [Haste] #2: Attack Lathril, 4 life, 2 untapped creature(s) / Goblin Token 1/1 [Haste] #2: Attack Lathril, 4 life, 2 untapped creature(s) / Goblin Token 1/1 [Haste] #2: Attack Lathril, 4 life, 2 untapped creature(s) / Goblin Token 1/1 [Haste] #2: Attack Lathril, 4 life, 2 untapped creature(s) / Goblin Token 1/1 [Haste] #2: Attack Lathril, 4 life, 2 untapped creature(s) / Goblin Token 1/1 [Haste] #3: Attack Lathril, 4 life, 2 untapped creature(s) / Goblin Token 1/1 [Haste]: Attack Lathril, 4 life, 2 untapped creature(s) / Prowcatcher Specialist 4/3 [Haste]: Attack Lathril, 4 life, 2 untapped creature(s)",
-    "of": 29,
+    "of": 60,
     "then": 494
    },
    {
@@ -6182,7 +6169,7 @@
      "COMBAT_DECLARE_ATTACKERS"
     ],
     "say": "Breeches, Eager Pillager 3/3 [First Strike, Haste]: Attack Lathril, 2 life, 2 untapped creature(s) / Enterprising Scallywag 2/2 [Haste]: Attack Lathril, 2 life, 2 untapped creature(s) / Goblin Token 1/1 [Haste] #2: Attack Lathril, 2 life, 2 untapped creature(s) / Goblin Token 1/1 [Haste] #2: Attack Lathril, 2 life, 2 untapped creature(s) / Goblin Token 1/1 [Haste] #2: Attack Lathril, 2 life, 2 untapped creature(s) / Goblin Token 1/1 [Haste] #2: Attack Lathril, 2 life, 2 untapped creature(s) / Goblin Token 1/1 [Haste] #2: Attack Lathril, 2 life, 2 untapped creature(s) / Goblin Token 1/1 [Haste] #2: Attack Lathril, 2 life, 2 untapped creature(s) / Goblin Token 1/1 [Haste] #2: Attack Lathril, 2 life, 2 untapped creature(s) / Goblin Token 1/1 [Haste] #3: Attack Lathril, 2 life, 2 untapped creature(s) / Goblin Token 1/1 [Haste]: Attack Lathril, 2 life, 2 untapped creature(s) / Prowcatcher Specialist 4/3 [Haste]: Attack Lathril, 2 life, 2 untapped creature(s)",
-    "of": 29,
+    "of": 60,
     "then": 497
    },
    {
@@ -6221,7 +6208,7 @@
      "COMBAT_DECLARE_ATTACKERS"
     ],
     "say": "Breeches, Eager Pillager 3/3 [First Strike, Haste]: Attack Lathril, 1 life, 2 untapped creature(s) / Enterprising Scallywag 2/2 [Haste]: Attack Lathril, 1 life, 2 untapped creature(s) / Goblin Token 1/1 [Haste] #2: Attack Lathril, 1 life, 2 untapped creature(s) / Goblin Token 1/1 [Haste] #2: Attack Lathril, 1 life, 2 untapped creature(s) / Goblin Token 1/1 [Haste] #2: Attack Lathril, 1 life, 2 untapped creature(s) / Goblin Token 1/1 [Haste] #2: Attack Lathril, 1 life, 2 untapped creature(s) / Goblin Token 1/1 [Haste] #2: Attack Lathril, 1 life, 2 untapped creature(s) / Goblin Token 1/1 [Haste] #2: Attack Lathril, 1 life, 2 untapped creature(s) / Goblin Token 1/1 [Haste] #2: Attack Lathril, 1 life, 2 untapped creature(s) / Goblin Token 1/1 [Haste] #3: Attack Lathril, 1 life, 2 untapped creature(s) / Goblin Token 1/1 [Haste]: Attack Lathril, 1 life, 2 untapped creature(s) / Prowcatcher Specialist 4/3 [Haste]: Attack Lathril, 1 life, 2 untapped creature(s)",
-    "of": 29,
+    "of": 60,
     "then": 500
    },
    {
@@ -6260,7 +6247,7 @@
      "COMBAT_DECLARE_ATTACKERS"
     ],
     "say": "Breeches, Eager Pillager 3/3 [First Strike, Haste]: Attack Lathril, 1 life, 2 untapped creature(s) / Enterprising Scallywag 2/2 [Haste]: Attack Lathril, 1 life, 2 untapped creature(s) / Goblin Token 1/1 [Haste] #2: Attack Lathril, 1 life, 2 untapped creature(s) / Goblin Token 1/1 [Haste] #3: Attack Lathril, 1 life, 2 untapped creature(s) / Goblin Token 1/1 [Haste] #3: Attack Lathril, 1 life, 2 untapped creature(s) / Goblin Token 1/1 [Haste] #3: Attack Lathril, 1 life, 2 untapped creature(s) / Goblin Token 1/1 [Haste] #3: Attack Lathril, 1 life, 2 untapped creature(s) / Goblin Token 1/1 [Haste] #3: Attack Lathril, 1 life, 2 untapped creature(s) / Goblin Token 1/1 [Haste] #3: Attack Lathril, 1 life, 2 untapped creature(s) / Goblin Token 1/1 [Haste] #4: Attack Lathril, 1 life, 2 untapped creature(s) / Goblin Token 1/1 [Haste]: Attack Lathril, 1 life, 2 untapped creature(s) / Prowcatcher Specialist 4/3 [Haste]: Attack Lathril, 1 life, 2 untapped creature(s)",
-    "of": 47,
+    "of": 60,
     "then": 503
    },
    {
@@ -6512,7 +6499,7 @@
      "COMBAT_DECLARE_ATTACKERS"
     ],
     "say": "Breeches, Eager Pillager 3/3 [First Strike, Haste]: Attack Lathril, 9 life, 2 untapped creature(s) / Enterprising Scallywag 3/3 [Haste]: Attack Lathril, 9 life, 2 untapped creature(s) / Goblin Token 1/1 [Haste] #2: Attack Lathril, 9 life, 2 untapped creature(s) / Goblin Token 1/1 [Haste] #2: Attack Lathril, 9 life, 2 untapped creature(s) / Goblin Token 1/1 [Haste] #2: Attack Lathril, 9 life, 2 untapped creature(s) / Goblin Token 1/1 [Haste] #2: Attack Lathril, 9 life, 2 untapped creature(s) / Goblin Token 1/1 [Haste] #2: Attack Lathril, 9 life, 2 untapped creature(s) / Goblin Token 1/1 [Haste] #2: Attack Lathril, 9 life, 2 untapped creature(s) / Goblin Token 1/1 [Haste] #3: Attack Lathril, 9 life, 2 untapped creature(s) / Goblin Token 1/1 [Haste]: Attack Lathril, 9 life, 2 untapped creature(s)",
-    "of": 47,
+    "of": 56,
     "then": 525
    },
    {
@@ -6550,7 +6537,7 @@
      "COMBAT_DECLARE_ATTACKERS"
     ],
     "say": "Breeches, Eager Pillager 3/3 [First Strike, Haste]: Attack Lathril, 9 life, 2 untapped creature(s) / Enterprising Scallywag 3/3 [Haste]: Attack Lathril, 9 life, 2 untapped creature(s) / Goblin Token 1/1 [Haste] #2: Attack Lathril, 9 life, 2 untapped creature(s) / Goblin Token 1/1 [Haste] #2: Attack Lathril, 9 life, 2 untapped creature(s) / Goblin Token 1/1 [Haste] #2: Attack Lathril, 9 life, 2 untapped creature(s) / Goblin Token 1/1 [Haste] #2: Attack Lathril, 9 life, 2 untapped creature(s) / Goblin Token 1/1 [Haste] #2: Attack Lathril, 9 life, 2 untapped creature(s) / Goblin Token 1/1 [Haste] #2: Attack Lathril, 9 life, 2 untapped creature(s) / Goblin Token 1/1 [Haste] #3: Attack Lathril, 9 life, 2 untapped creature(s) / Goblin Token 1/1 [Haste]: Attack Lathril, 9 life, 2 untapped creature(s)",
-    "of": 47,
+    "of": 56,
     "then": 528
    },
    {
@@ -6588,7 +6575,7 @@
      "COMBAT_DECLARE_ATTACKERS"
     ],
     "say": "Breeches, Eager Pillager 3/3 [First Strike, Haste]: Attack Lathril, 7 life, 2 untapped creature(s) / Enterprising Scallywag 3/3 [Haste]: Attack Lathril, 7 life, 2 untapped creature(s) / Goblin Token 1/1 [Haste] #2: Attack Lathril, 7 life, 2 untapped creature(s) / Goblin Token 1/1 [Haste] #2: Attack Lathril, 7 life, 2 untapped creature(s) / Goblin Token 1/1 [Haste] #2: Attack Lathril, 7 life, 2 untapped creature(s) / Goblin Token 1/1 [Haste] #2: Attack Lathril, 7 life, 2 untapped creature(s) / Goblin Token 1/1 [Haste] #2: Attack Lathril, 7 life, 2 untapped creature(s) / Goblin Token 1/1 [Haste] #2: Attack Lathril, 7 life, 2 untapped creature(s) / Goblin Token 1/1 [Haste] #3: Attack Lathril, 7 life, 2 untapped creature(s) / Goblin Token 1/1 [Haste]: Attack Lathril, 7 life, 2 untapped creature(s)",
-    "of": 47,
+    "of": 56,
     "then": 531
    },
    {
@@ -6664,7 +6651,7 @@
      "COMBAT_DECLARE_ATTACKERS"
     ],
     "say": "Breeches, Eager Pillager 3/3 [First Strike, Haste]: Attack Lathril, 6 life, 2 untapped creature(s) / Enterprising Scallywag 3/3 [Haste]: Attack Lathril, 6 life, 2 untapped creature(s) / Goblin Token 1/1 [Haste] #2: Attack Lathril, 6 life, 2 untapped creature(s) / Goblin Token 1/1 [Haste] #2: Attack Lathril, 6 life, 2 untapped creature(s) / Goblin Token 1/1 [Haste] #2: Attack Lathril, 6 life, 2 untapped creature(s) / Goblin Token 1/1 [Haste] #2: Attack Lathril, 6 life, 2 untapped creature(s) / Goblin Token 1/1 [Haste] #2: Attack Lathril, 6 life, 2 untapped creature(s) / Goblin Token 1/1 [Haste] #2: Attack Lathril, 6 life, 2 untapped creature(s) / Goblin Token 1/1 [Haste] #3: Attack Lathril, 6 life, 2 untapped creature(s) / Goblin Token 1/1 [Haste]: Attack Lathril, 6 life, 2 untapped creature(s)",
-    "of": 47,
+    "of": 56,
     "then": 537
    },
    {
@@ -6915,7 +6902,7 @@
      "COMBAT_DECLARE_ATTACKERS"
     ],
     "say": "Breeches, Eager Pillager 3/3 [First Strike, Haste]: Attack Lathril, 9 life, 2 untapped creature(s) / Goblin Token 1/1 [Haste] #2: Attack Lathril, 9 life, 2 untapped creature(s) / Goblin Token 1/1 [Haste] #2: Attack Lathril, 9 life, 2 untapped creature(s) / Goblin Token 1/1 [Haste] #2: Attack Lathril, 9 life, 2 untapped creature(s) / Goblin Token 1/1 [Haste] #2: Attack Lathril, 9 life, 2 untapped creature(s) / Goblin Token 1/1 [Haste] #2: Attack Lathril, 9 life, 2 untapped creature(s) / Goblin Token 1/1 [Haste] #2: Attack Lathril, 9 life, 2 untapped creature(s) / Goblin Token 1/1 [Haste] #3: Attack Lathril, 9 life, 2 untapped creature(s) / Goblin Token 1/1 [Haste]: Attack Lathril, 9 life, 2 untapped creature(s) / Prowcatcher Specialist 3/2 [Haste]: Attack Lathril, 9 life, 2 untapped creature(s)",
-    "of": 47,
+    "of": 56,
     "then": 559
    },
    {
@@ -6953,7 +6940,7 @@
      "COMBAT_DECLARE_ATTACKERS"
     ],
     "say": "Breeches, Eager Pillager 3/3 [First Strike, Haste]: Attack Lathril, 9 life, 2 untapped creature(s) / Goblin Token 1/1 [Haste] #2: Attack Lathril, 9 life, 2 untapped creature(s) / Goblin Token 1/1 [Haste] #2: Attack Lathril, 9 life, 2 untapped creature(s) / Goblin Token 1/1 [Haste] #2: Attack Lathril, 9 life, 2 untapped creature(s) / Goblin Token 1/1 [Haste] #2: Attack Lathril, 9 life, 2 untapped creature(s) / Goblin Token 1/1 [Haste] #2: Attack Lathril, 9 life, 2 untapped creature(s) / Goblin Token 1/1 [Haste] #2: Attack Lathril, 9 life, 2 untapped creature(s) / Goblin Token 1/1 [Haste] #3: Attack Lathril, 9 life, 2 untapped creature(s) / Goblin Token 1/1 [Haste]: Attack Lathril, 9 life, 2 untapped creature(s) / Prowcatcher Specialist 3/2 [Haste]: Attack Lathril, 9 life, 2 untapped creature(s)",
-    "of": 47,
+    "of": 56,
     "then": 562
    },
    {
@@ -6991,7 +6978,7 @@
      "COMBAT_DECLARE_ATTACKERS"
     ],
     "say": "Breeches, Eager Pillager 3/3 [First Strike, Haste]: Attack Lathril, 7 life, 2 untapped creature(s) / Goblin Token 1/1 [Haste] #2: Attack Lathril, 7 life, 2 untapped creature(s) / Goblin Token 1/1 [Haste] #2: Attack Lathril, 7 life, 2 untapped creature(s) / Goblin Token 1/1 [Haste] #2: Attack Lathril, 7 life, 2 untapped creature(s) / Goblin Token 1/1 [Haste] #2: Attack Lathril, 7 life, 2 untapped creature(s) / Goblin Token 1/1 [Haste] #2: Attack Lathril, 7 life, 2 untapped creature(s) / Goblin Token 1/1 [Haste] #2: Attack Lathril, 7 life, 2 untapped creature(s) / Goblin Token 1/1 [Haste] #3: Attack Lathril, 7 life, 2 untapped creature(s) / Goblin Token 1/1 [Haste]: Attack Lathril, 7 life, 2 untapped creature(s) / Prowcatcher Specialist 3/2 [Haste]: Attack Lathril, 7 life, 2 untapped creature(s)",
-    "of": 47,
+    "of": 56,
     "then": 565
    },
    {
@@ -7067,7 +7054,7 @@
      "COMBAT_DECLARE_ATTACKERS"
     ],
     "say": "Breeches, Eager Pillager 3/3 [First Strike, Haste]: Attack Lathril, 6 life, 2 untapped creature(s) / Goblin Token 1/1 [Haste] #2: Attack Lathril, 6 life, 2 untapped creature(s) / Goblin Token 1/1 [Haste] #2: Attack Lathril, 6 life, 2 untapped creature(s) / Goblin Token 1/1 [Haste] #2: Attack Lathril, 6 life, 2 untapped creature(s) / Goblin Token 1/1 [Haste] #2: Attack Lathril, 6 life, 2 untapped creature(s) / Goblin Token 1/1 [Haste] #2: Attack Lathril, 6 life, 2 untapped creature(s) / Goblin Token 1/1 [Haste] #2: Attack Lathril, 6 life, 2 untapped creature(s) / Goblin Token 1/1 [Haste] #3: Attack Lathril, 6 life, 2 untapped creature(s) / Goblin Token 1/1 [Haste]: Attack Lathril, 6 life, 2 untapped creature(s) / Prowcatcher Specialist 3/2 [Haste]: Attack Lathril, 6 life, 2 untapped creature(s)",
-    "of": 47,
+    "of": 56,
     "then": 571
    },
    {
@@ -7328,7 +7315,7 @@
      "COMBAT_DECLARE_ATTACKERS"
     ],
     "say": "Breeches, Eager Pillager 3/3 [First Strike, Haste]: Attack Lathril, 8 life, 2 untapped creature(s) / Enterprising Scallywag 2/2 [Haste]: Don't attack / Goblin Token 1/1 [Haste] #2: Attack Lathril, 8 life, 2 untapped creature(s) / Goblin Token 1/1 [Haste]: Attack Lathril, 8 life, 2 untapped creature(s) / Goblin Token 1/1 [Haste]: Attack Lathril, 8 life, 2 untapped creature(s) / Goblin Token 1/1 [Haste]: Attack Lathril, 8 life, 2 untapped creature(s) / Goblin Token 1/1 [Haste]: Attack Lathril, 8 life, 2 untapped creature(s) / Goblin Token 1/1 [Haste]: Attack Lathril, 8 life, 2 untapped creature(s) / Goblin Token 1/1 [Haste]: Attack Lathril, 8 life, 2 untapped creature(s) / Prowcatcher Specialist 3/2 [Haste]: Attack Lathril, 8 life, 2 untapped creature(s)",
-    "of": 47,
+    "of": 56,
     "then": 594
    },
    {
@@ -7364,7 +7351,7 @@
      "COMBAT_DECLARE_ATTACKERS"
     ],
     "say": "Breeches, Eager Pillager 3/3 [First Strike, Haste]: Attack Lathril, 8 life, 2 untapped creature(s) / Enterprising Scallywag 2/2 [Haste]: Don't attack / Goblin Token 1/1 [Haste] #2: Attack Lathril, 8 life, 2 untapped creature(s) / Goblin Token 1/1 [Haste]: Attack Lathril, 8 life, 2 untapped creature(s) / Goblin Token 1/1 [Haste]: Attack Lathril, 8 life, 2 untapped creature(s) / Goblin Token 1/1 [Haste]: Attack Lathril, 8 life, 2 untapped creature(s) / Goblin Token 1/1 [Haste]: Attack Lathril, 8 life, 2 untapped creature(s) / Goblin Token 1/1 [Haste]: Attack Lathril, 8 life, 2 untapped creature(s) / Goblin Token 1/1 [Haste]: Attack Lathril, 8 life, 2 untapped creature(s) / Prowcatcher Specialist 3/2 [Haste]: Attack Lathril, 8 life, 2 untapped creature(s)",
-    "of": 47,
+    "of": 56,
     "then": 597
    },
    {
@@ -7439,7 +7426,7 @@
      "COMBAT_DECLARE_ATTACKERS"
     ],
     "say": "Breeches, Eager Pillager 3/3 [First Strike, Haste]: Attack Lathril, 5 life, 2 untapped creature(s) / Enterprising Scallywag 2/2 [Haste]: Don't attack / Goblin Token 1/1 [Haste] #2: Attack Lathril, 5 life, 2 untapped creature(s) / Goblin Token 1/1 [Haste]: Attack Lathril, 5 life, 2 untapped creature(s) / Goblin Token 1/1 [Haste]: Attack Lathril, 5 life, 2 untapped creature(s) / Goblin Token 1/1 [Haste]: Attack Lathril, 5 life, 2 untapped creature(s) / Goblin Token 1/1 [Haste]: Attack Lathril, 5 life, 2 untapped creature(s) / Goblin Token 1/1 [Haste]: Attack Lathril, 5 life, 2 untapped creature(s) / Goblin Token 1/1 [Haste]: Attack Lathril, 5 life, 2 untapped creature(s) / Prowcatcher Specialist 3/2 [Haste]: Attack Lathril, 5 life, 2 untapped creature(s)",
-    "of": 47,
+    "of": 56,
     "then": 603
    },
    {
@@ -7618,7 +7605,7 @@
      "COMBAT_DECLARE_ATTACKERS"
     ],
     "say": "Breeches, Eager Pillager 3/3 [First Strike, Haste]: Attack Lathril, 16 life, 2 untapped creature(s) / Enterprising Scallywag 2/2 [Haste]: Attack Lathril, 16 life, 2 untapped creature(s) / Goblin Token 1/1 [Haste] #2: Attack Lathril, 16 life, 2 untapped creature(s) / Goblin Token 1/1 [Haste] #2: Attack Lathril, 16 life, 2 untapped creature(s) / Goblin Token 1/1 [Haste] #2: Attack Lathril, 16 life, 2 untapped creature(s) / Goblin Token 1/1 [Haste] #2: Attack Lathril, 16 life, 2 untapped creature(s) / Goblin Token 1/1 [Haste] #2: Attack Lathril, 16 life, 2 untapped creature(s) / Goblin Token 1/1 [Haste] #2: Attack Lathril, 16 life, 2 untapped creature(s) / Goblin Token 1/1 [Haste] #2: Attack Lathril, 16 life, 2 untapped creature(s) / Goblin Token 1/1 [Haste]: Attack Lathril, 16 life, 2 untapped creature(s) / Prowcatcher Specialist 4/3 [Haste]: Attack Lathril, 16 life, 2 untapped creature(s)",
-    "of": 47,
+    "of": 60,
     "then": 619
    },
    {
@@ -7656,7 +7643,7 @@
      "COMBAT_DECLARE_ATTACKERS"
     ],
     "say": "Breeches, Eager Pillager 3/3 [First Strike, Haste]: Attack Lathril, 2 life, 2 untapped creature(s) / Enterprising Scallywag 2/2 [Haste]: Attack Lathril, 2 life, 2 untapped creature(s) / Goblin Token 1/1 [Haste] #2: Attack Lathril, 2 life, 2 untapped creature(s) / Goblin Token 1/1 [Haste] #2: Attack Lathril, 2 life, 2 untapped creature(s) / Goblin Token 1/1 [Haste] #2: Attack Lathril, 2 life, 2 untapped creature(s) / Goblin Token 1/1 [Haste] #2: Attack Lathril, 2 life, 2 untapped creature(s) / Goblin Token 1/1 [Haste] #2: Attack Lathril, 2 life, 2 untapped creature(s) / Goblin Token 1/1 [Haste] #2: Attack Lathril, 2 life, 2 untapped creature(s) / Goblin Token 1/1 [Haste] #2: Attack Lathril, 2 life, 2 untapped creature(s) / Goblin Token 1/1 [Haste] #3: Attack Lathril, 2 life, 2 untapped creature(s) / Goblin Token 1/1 [Haste]: Attack Lathril, 2 life, 2 untapped creature(s) / Prowcatcher Specialist 4/3 [Haste]: Attack Lathril, 2 life, 2 untapped creature(s)",
-    "of": 29,
+    "of": 60,
     "then": 622
    },
    {
@@ -7695,7 +7682,7 @@
      "COMBAT_DECLARE_ATTACKERS"
     ],
     "say": "Breeches, Eager Pillager 3/3 [First Strike, Haste]: Attack Lathril, 3 life, 2 untapped creature(s) / Enterprising Scallywag 2/2 [Haste]: Attack Lathril, 3 life, 2 untapped creature(s) / Goblin Token 1/1 [Haste] #2: Attack Lathril, 3 life, 2 untapped creature(s) / Goblin Token 1/1 [Haste] #2: Attack Lathril, 3 life, 2 untapped creature(s) / Goblin Token 1/1 [Haste] #2: Attack Lathril, 3 life, 2 untapped creature(s) / Goblin Token 1/1 [Haste] #2: Attack Lathril, 3 life, 2 untapped creature(s) / Goblin Token 1/1 [Haste] #2: Attack Lathril, 3 life, 2 untapped creature(s) / Goblin Token 1/1 [Haste] #2: Attack Lathril, 3 life, 2 untapped creature(s) / Goblin Token 1/1 [Haste] #2: Attack Lathril, 3 life, 2 untapped creature(s) / Goblin Token 1/1 [Haste] #3: Attack Lathril, 3 life, 2 untapped creature(s) / Goblin Token 1/1 [Haste]: Attack Lathril, 3 life, 2 untapped creature(s) / Prowcatcher Specialist 4/3 [Haste]: Attack Lathril, 3 life, 2 untapped creature(s)",
-    "of": 29,
+    "of": 60,
     "then": 625
    },
    {
@@ -7734,7 +7721,7 @@
      "COMBAT_DECLARE_ATTACKERS"
     ],
     "say": "Breeches, Eager Pillager 3/3 [First Strike, Haste]: Attack Lathril, 1 life, 2 untapped creature(s) / Enterprising Scallywag 2/2 [Haste]: Attack Lathril, 1 life, 2 untapped creature(s) / Goblin Token 1/1 [Haste] #2: Attack Lathril, 1 life, 2 untapped creature(s) / Goblin Token 1/1 [Haste] #2: Attack Lathril, 1 life, 2 untapped creature(s) / Goblin Token 1/1 [Haste] #2: Attack Lathril, 1 life, 2 untapped creature(s) / Goblin Token 1/1 [Haste] #2: Attack Lathril, 1 life, 2 untapped creature(s) / Goblin Token 1/1 [Haste] #2: Attack Lathril, 1 life, 2 untapped creature(s) / Goblin Token 1/1 [Haste] #2: Attack Lathril, 1 life, 2 untapped creature(s) / Goblin Token 1/1 [Haste] #2: Attack Lathril, 1 life, 2 untapped creature(s) / Goblin Token 1/1 [Haste] #3: Attack Lathril, 1 life, 2 untapped creature(s) / Goblin Token 1/1 [Haste]: Attack Lathril, 1 life, 2 untapped creature(s) / Prowcatcher Specialist 4/3 [Haste]: Attack Lathril, 1 life, 2 untapped creature(s)",
-    "of": 29,
+    "of": 60,
     "then": 628
    },
    {
@@ -7916,7 +7903,7 @@
      "COMBAT_DECLARE_ATTACKERS"
     ],
     "say": "Breeches, Eager Pillager 3/3 [First Strike, Haste]: Attack Lathril, 16 life, 2 untapped creature(s) / Enterprising Scallywag 2/2 [Haste]: Attack Lathril, 16 life, 2 untapped creature(s) / Goblin Token 1/1 [Haste] #2: Attack Lathril, 16 life, 2 untapped creature(s) / Goblin Token 1/1 [Haste] #2: Attack Lathril, 16 life, 2 untapped creature(s) / Goblin Token 1/1 [Haste] #2: Attack Lathril, 16 life, 2 untapped creature(s) / Goblin Token 1/1 [Haste] #2: Attack Lathril, 16 life, 2 untapped creature(s) / Goblin Token 1/1 [Haste] #2: Attack Lathril, 16 life, 2 untapped creature(s) / Goblin Token 1/1 [Haste] #2: Attack Lathril, 16 life, 2 untapped creature(s) / Goblin Token 1/1 [Haste] #2: Attack Lathril, 16 life, 2 untapped creature(s) / Goblin Token 1/1 [Haste]: Attack Lathril, 16 life, 2 untapped creature(s) / Prowcatcher Specialist 4/3 [Haste]: Attack Lathril, 16 life, 2 untapped creature(s)",
-    "of": 47,
+    "of": 60,
     "then": 644
    },
    {
@@ -7954,7 +7941,7 @@
      "COMBAT_DECLARE_ATTACKERS"
     ],
     "say": "Breeches, Eager Pillager 3/3 [First Strike, Haste]: Attack Lathril, 2 life, 2 untapped creature(s) / Enterprising Scallywag 2/2 [Haste]: Attack Lathril, 2 life, 2 untapped creature(s) / Goblin Token 1/1 [Haste] #2: Attack Lathril, 2 life, 2 untapped creature(s) / Goblin Token 1/1 [Haste] #2: Attack Lathril, 2 life, 2 untapped creature(s) / Goblin Token 1/1 [Haste] #2: Attack Lathril, 2 life, 2 untapped creature(s) / Goblin Token 1/1 [Haste] #2: Attack Lathril, 2 life, 2 untapped creature(s) / Goblin Token 1/1 [Haste] #2: Attack Lathril, 2 life, 2 untapped creature(s) / Goblin Token 1/1 [Haste] #2: Attack Lathril, 2 life, 2 untapped creature(s) / Goblin Token 1/1 [Haste] #2: Attack Lathril, 2 life, 2 untapped creature(s) / Goblin Token 1/1 [Haste] #3: Attack Lathril, 2 life, 2 untapped creature(s) / Goblin Token 1/1 [Haste]: Attack Lathril, 2 life, 2 untapped creature(s) / Prowcatcher Specialist 4/3 [Haste]: Attack Lathril, 2 life, 2 untapped creature(s)",
-    "of": 29,
+    "of": 60,
     "then": 647
    },
    {
@@ -7991,7 +7978,7 @@
      "COMBAT_DECLARE_ATTACKERS"
     ],
     "say": "Breeches, Eager Pillager 3/3 [First Strike, Haste]: Attack Lathril, 3 life, 2 untapped creature(s) / Enterprising Scallywag 2/2 [Haste]: Attack Lathril, 3 life, 2 untapped creature(s) / Goblin Token 1/1 [Haste] #2: Attack Lathril, 3 life, 2 untapped creature(s) / Goblin Token 1/1 [Haste] #2: Attack Lathril, 3 life, 2 untapped creature(s) / Goblin Token 1/1 [Haste] #2: Attack Lathril, 3 life, 2 untapped creature(s) / Goblin Token 1/1 [Haste] #2: Attack Lathril, 3 life, 2 untapped creature(s) / Goblin Token 1/1 [Haste] #2: Attack Lathril, 3 life, 2 untapped creature(s) / Goblin Token 1/1 [Haste] #2: Attack Lathril, 3 life, 2 untapped creature(s) / Goblin Token 1/1 [Haste] #2: Attack Lathril, 3 life, 2 untapped creature(s) / Goblin Token 1/1 [Haste] #3: Attack Lathril, 3 life, 2 untapped creature(s) / Goblin Token 1/1 [Haste]: Attack Lathril, 3 life, 2 untapped creature(s) / Prowcatcher Specialist 4/3 [Haste]: Attack Lathril, 3 life, 2 untapped creature(s)",
-    "of": 29,
+    "of": 60,
     "then": 650
    },
    {
@@ -8028,7 +8015,7 @@
      "COMBAT_DECLARE_ATTACKERS"
     ],
     "say": "Breeches, Eager Pillager 3/3 [First Strike, Haste]: Attack Lathril, 1 life, 2 untapped creature(s) / Enterprising Scallywag 2/2 [Haste]: Attack Lathril, 1 life, 2 untapped creature(s) / Goblin Token 1/1 [Haste] #2: Attack Lathril, 1 life, 2 untapped creature(s) / Goblin Token 1/1 [Haste] #2: Attack Lathril, 1 life, 2 untapped creature(s) / Goblin Token 1/1 [Haste] #2: Attack Lathril, 1 life, 2 untapped creature(s) / Goblin Token 1/1 [Haste] #2: Attack Lathril, 1 life, 2 untapped creature(s) / Goblin Token 1/1 [Haste] #2: Attack Lathril, 1 life, 2 untapped creature(s) / Goblin Token 1/1 [Haste] #2: Attack Lathril, 1 life, 2 untapped creature(s) / Goblin Token 1/1 [Haste] #2: Attack Lathril, 1 life, 2 untapped creature(s) / Goblin Token 1/1 [Haste] #3: Attack Lathril, 1 life, 2 untapped creature(s) / Goblin Token 1/1 [Haste]: Attack Lathril, 1 life, 2 untapped creature(s) / Prowcatcher Specialist 4/3 [Haste]: Attack Lathril, 1 life, 2 untapped creature(s)",
-    "of": 29,
+    "of": 60,
     "then": 653
    },
    {
@@ -8277,7 +8264,7 @@
      "COMBAT_DECLARE_ATTACKERS"
     ],
     "say": "Breeches, Eager Pillager 3/3 [First Strike, Haste]: Attack Lathril, 9 life, 2 untapped creature(s) / Enterprising Scallywag 3/3 [Haste]: Attack Lathril, 9 life, 2 untapped creature(s) / Goblin Token 1/1 [Haste] #2: Attack Lathril, 9 life, 2 untapped creature(s) / Goblin Token 1/1 [Haste]: Attack Lathril, 9 life, 2 untapped creature(s) / Goblin Token 1/1 [Haste]: Attack Lathril, 9 life, 2 untapped creature(s) / Goblin Token 1/1 [Haste]: Attack Lathril, 9 life, 2 untapped creature(s) / Goblin Token 1/1 [Haste]: Attack Lathril, 9 life, 2 untapped creature(s) / Goblin Token 1/1 [Haste]: Attack Lathril, 9 life, 2 untapped creature(s) / Goblin Token 1/1 [Haste]: Attack Lathril, 9 life, 2 untapped creature(s) / Goblin Token 1/1 [Haste]: Don't attack",
-    "of": 29,
+    "of": 32,
     "then": 675
    },
    {
@@ -8313,7 +8300,7 @@
      "COMBAT_DECLARE_ATTACKERS"
     ],
     "say": "Breeches, Eager Pillager 3/3 [First Strike, Haste]: Attack Lathril, 9 life, 2 untapped creature(s) / Enterprising Scallywag 3/3 [Haste]: Attack Lathril, 9 life, 2 untapped creature(s) / Goblin Token 1/1 [Haste] #2: Attack Lathril, 9 life, 2 untapped creature(s) / Goblin Token 1/1 [Haste]: Attack Lathril, 9 life, 2 untapped creature(s) / Goblin Token 1/1 [Haste]: Attack Lathril, 9 life, 2 untapped creature(s) / Goblin Token 1/1 [Haste]: Attack Lathril, 9 life, 2 untapped creature(s) / Goblin Token 1/1 [Haste]: Attack Lathril, 9 life, 2 untapped creature(s) / Goblin Token 1/1 [Haste]: Attack Lathril, 9 life, 2 untapped creature(s) / Goblin Token 1/1 [Haste]: Attack Lathril, 9 life, 2 untapped creature(s) / Goblin Token 1/1 [Haste]: Don't attack",
-    "of": 29,
+    "of": 32,
     "then": 678
    },
    {
@@ -8387,7 +8374,7 @@
      "COMBAT_DECLARE_ATTACKERS"
     ],
     "say": "Breeches, Eager Pillager 3/3 [First Strike, Haste]: Attack Lathril, 6 life, 2 untapped creature(s) / Enterprising Scallywag 3/3 [Haste]: Attack Lathril, 6 life, 2 untapped creature(s) / Goblin Token 1/1 [Haste] #2: Attack Lathril, 6 life, 2 untapped creature(s) / Goblin Token 1/1 [Haste]: Attack Lathril, 6 life, 2 untapped creature(s) / Goblin Token 1/1 [Haste]: Attack Lathril, 6 life, 2 untapped creature(s) / Goblin Token 1/1 [Haste]: Attack Lathril, 6 life, 2 untapped creature(s) / Goblin Token 1/1 [Haste]: Attack Lathril, 6 life, 2 untapped creature(s) / Goblin Token 1/1 [Haste]: Attack Lathril, 6 life, 2 untapped creature(s) / Goblin Token 1/1 [Haste]: Attack Lathril, 6 life, 2 untapped creature(s) / Goblin Token 1/1 [Haste]: Don't attack",
-    "of": 29,
+    "of": 32,
     "then": 684
    },
    {
@@ -8635,7 +8622,7 @@
      "COMBAT_DECLARE_ATTACKERS"
     ],
     "say": "Breeches, Eager Pillager 3/3 [First Strike, Haste]: Attack Lathril, 9 life, 2 untapped creature(s) / Goblin Token 1/1 [Haste] #2: Attack Lathril, 9 life, 2 untapped creature(s) / Goblin Token 1/1 [Haste]: Attack Lathril, 9 life, 2 untapped creature(s) / Goblin Token 1/1 [Haste]: Attack Lathril, 9 life, 2 untapped creature(s) / Goblin Token 1/1 [Haste]: Attack Lathril, 9 life, 2 untapped creature(s) / Goblin Token 1/1 [Haste]: Attack Lathril, 9 life, 2 untapped creature(s) / Goblin Token 1/1 [Haste]: Attack Lathril, 9 life, 2 untapped creature(s) / Goblin Token 1/1 [Haste]: Attack Lathril, 9 life, 2 untapped creature(s) / Goblin Token 1/1 [Haste]: Don't attack / Prowcatcher Specialist 3/2 [Haste]: Attack Lathril, 9 life, 2 untapped creature(s)",
-    "of": 29,
+    "of": 32,
     "then": 706
    },
    {
@@ -8671,7 +8658,7 @@
      "COMBAT_DECLARE_ATTACKERS"
     ],
     "say": "Breeches, Eager Pillager 3/3 [First Strike, Haste]: Attack Lathril, 9 life, 2 untapped creature(s) / Goblin Token 1/1 [Haste] #2: Attack Lathril, 9 life, 2 untapped creature(s) / Goblin Token 1/1 [Haste]: Attack Lathril, 9 life, 2 untapped creature(s) / Goblin Token 1/1 [Haste]: Attack Lathril, 9 life, 2 untapped creature(s) / Goblin Token 1/1 [Haste]: Attack Lathril, 9 life, 2 untapped creature(s) / Goblin Token 1/1 [Haste]: Attack Lathril, 9 life, 2 untapped creature(s) / Goblin Token 1/1 [Haste]: Attack Lathril, 9 life, 2 untapped creature(s) / Goblin Token 1/1 [Haste]: Attack Lathril, 9 life, 2 untapped creature(s) / Goblin Token 1/1 [Haste]: Don't attack / Prowcatcher Specialist 3/2 [Haste]: Attack Lathril, 9 life, 2 untapped creature(s)",
-    "of": 29,
+    "of": 32,
     "then": 709
    },
    {
@@ -8745,7 +8732,7 @@
      "COMBAT_DECLARE_ATTACKERS"
     ],
     "say": "Breeches, Eager Pillager 3/3 [First Strike, Haste]: Attack Lathril, 6 life, 2 untapped creature(s) / Goblin Token 1/1 [Haste] #2: Attack Lathril, 6 life, 2 untapped creature(s) / Goblin Token 1/1 [Haste]: Attack Lathril, 6 life, 2 untapped creature(s) / Goblin Token 1/1 [Haste]: Attack Lathril, 6 life, 2 untapped creature(s) / Goblin Token 1/1 [Haste]: Attack Lathril, 6 life, 2 untapped creature(s) / Goblin Token 1/1 [Haste]: Attack Lathril, 6 life, 2 untapped creature(s) / Goblin Token 1/1 [Haste]: Attack Lathril, 6 life, 2 untapped creature(s) / Goblin Token 1/1 [Haste]: Attack Lathril, 6 life, 2 untapped creature(s) / Goblin Token 1/1 [Haste]: Don't attack / Prowcatcher Specialist 3/2 [Haste]: Attack Lathril, 6 life, 2 untapped creature(s)",
-    "of": 29,
+    "of": 32,
     "then": 715
    },
    {
@@ -8993,7 +8980,7 @@
      "COMBAT_DECLARE_ATTACKERS"
     ],
     "say": "Breeches, Eager Pillager 3/3 [First Strike, Haste]: Attack Lathril, 8 life, 2 untapped creature(s) / Enterprising Scallywag 2/2 [Haste]: Don't attack / Goblin Token 1/1 [Haste] #2: Attack Lathril, 8 life, 2 untapped creature(s) / Goblin Token 1/1 [Haste]: Attack Lathril, 8 life, 2 untapped creature(s) / Goblin Token 1/1 [Haste]: Attack Lathril, 8 life, 2 untapped creature(s) / Goblin Token 1/1 [Haste]: Attack Lathril, 8 life, 2 untapped creature(s) / Goblin Token 1/1 [Haste]: Attack Lathril, 8 life, 2 untapped creature(s) / Goblin Token 1/1 [Haste]: Attack Lathril, 8 life, 2 untapped creature(s) / Goblin Token 1/1 [Haste]: Attack Lathril, 8 life, 2 untapped creature(s) / Prowcatcher Specialist 3/2 [Haste]: Attack Lathril, 8 life, 2 untapped creature(s)",
-    "of": 47,
+    "of": 56,
     "then": 737
    },
    {
@@ -9029,7 +9016,7 @@
      "COMBAT_DECLARE_ATTACKERS"
     ],
     "say": "Breeches, Eager Pillager 3/3 [First Strike, Haste]: Attack Lathril, 8 life, 2 untapped creature(s) / Enterprising Scallywag 2/2 [Haste]: Don't attack / Goblin Token 1/1 [Haste] #2: Attack Lathril, 8 life, 2 untapped creature(s) / Goblin Token 1/1 [Haste]: Attack Lathril, 8 life, 2 untapped creature(s) / Goblin Token 1/1 [Haste]: Attack Lathril, 8 life, 2 untapped creature(s) / Goblin Token 1/1 [Haste]: Attack Lathril, 8 life, 2 untapped creature(s) / Goblin Token 1/1 [Haste]: Attack Lathril, 8 life, 2 untapped creature(s) / Goblin Token 1/1 [Haste]: Attack Lathril, 8 life, 2 untapped creature(s) / Goblin Token 1/1 [Haste]: Attack Lathril, 8 life, 2 untapped creature(s) / Prowcatcher Specialist 3/2 [Haste]: Attack Lathril, 8 life, 2 untapped creature(s)",
-    "of": 47,
+    "of": 56,
     "then": 740
    },
    {
@@ -9104,7 +9091,7 @@
      "COMBAT_DECLARE_ATTACKERS"
     ],
     "say": "Breeches, Eager Pillager 3/3 [First Strike, Haste]: Attack Lathril, 5 life, 2 untapped creature(s) / Enterprising Scallywag 2/2 [Haste]: Don't attack / Goblin Token 1/1 [Haste] #2: Attack Lathril, 5 life, 2 untapped creature(s) / Goblin Token 1/1 [Haste]: Attack Lathril, 5 life, 2 untapped creature(s) / Goblin Token 1/1 [Haste]: Attack Lathril, 5 life, 2 untapped creature(s) / Goblin Token 1/1 [Haste]: Attack Lathril, 5 life, 2 untapped creature(s) / Goblin Token 1/1 [Haste]: Attack Lathril, 5 life, 2 untapped creature(s) / Goblin Token 1/1 [Haste]: Attack Lathril, 5 life, 2 untapped creature(s) / Goblin Token 1/1 [Haste]: Attack Lathril, 5 life, 2 untapped creature(s) / Prowcatcher Specialist 3/2 [Haste]: Attack Lathril, 5 life, 2 untapped creature(s)",
-    "of": 47,
+    "of": 56,
     "then": 746
    },
    {
@@ -9283,7 +9270,7 @@
      "COMBAT_DECLARE_ATTACKERS"
     ],
     "say": "Breeches, Eager Pillager 3/3 [First Strike, Haste]: Attack Lathril, 15 life, 2 untapped creature(s) / Enterprising Scallywag 2/2 [Haste]: Attack Lathril, 15 life, 2 untapped creature(s) / Goblin Token 1/1 [Haste] #2: Attack Lathril, 15 life, 2 untapped creature(s) / Goblin Token 1/1 [Haste] #2: Attack Lathril, 15 life, 2 untapped creature(s) / Goblin Token 1/1 [Haste] #2: Attack Lathril, 15 life, 2 untapped creature(s) / Goblin Token 1/1 [Haste] #2: Attack Lathril, 15 life, 2 untapped creature(s) / Goblin Token 1/1 [Haste] #2: Attack Lathril, 15 life, 2 untapped creature(s) / Goblin Token 1/1 [Haste] #2: Attack Lathril, 15 life, 2 untapped creature(s) / Goblin Token 1/1 [Haste] #2: Attack Lathril, 15 life, 2 untapped creature(s) / Goblin Token 1/1 [Haste]: Attack Lathril, 15 life, 2 untapped creature(s) / Prowcatcher Specialist 4/3 [Haste]: Attack Lathril, 15 life, 2 untapped creature(s)",
-    "of": 47,
+    "of": 60,
     "then": 762
    },
    {
@@ -9321,7 +9308,7 @@
      "COMBAT_DECLARE_ATTACKERS"
     ],
     "say": "Breeches, Eager Pillager 3/3 [First Strike, Haste]: Attack Lathril, 1 life, 2 untapped creature(s) / Enterprising Scallywag 2/2 [Haste]: Attack Lathril, 1 life, 2 untapped creature(s) / Goblin Token 1/1 [Haste] #2: Attack Lathril, 1 life, 2 untapped creature(s) / Goblin Token 1/1 [Haste] #2: Attack Lathril, 1 life, 2 untapped creature(s) / Goblin Token 1/1 [Haste] #2: Attack Lathril, 1 life, 2 untapped creature(s) / Goblin Token 1/1 [Haste] #2: Attack Lathril, 1 life, 2 untapped creature(s) / Goblin Token 1/1 [Haste] #2: Attack Lathril, 1 life, 2 untapped creature(s) / Goblin Token 1/1 [Haste] #2: Attack Lathril, 1 life, 2 untapped creature(s) / Goblin Token 1/1 [Haste] #2: Attack Lathril, 1 life, 2 untapped creature(s) / Goblin Token 1/1 [Haste] #3: Attack Lathril, 1 life, 2 untapped creature(s) / Goblin Token 1/1 [Haste]: Attack Lathril, 1 life, 2 untapped creature(s) / Prowcatcher Specialist 4/3 [Haste]: Attack Lathril, 1 life, 2 untapped creature(s)",
-    "of": 29,
+    "of": 60,
     "then": 765
    },
    {
@@ -9358,7 +9345,7 @@
      "COMBAT_DECLARE_ATTACKERS"
     ],
     "say": "Breeches, Eager Pillager 3/3 [First Strike, Haste]: Attack Lathril, 2 life, 2 untapped creature(s) / Enterprising Scallywag 2/2 [Haste]: Attack Lathril, 2 life, 2 untapped creature(s) / Goblin Token 1/1 [Haste] #2: Attack Lathril, 2 life, 2 untapped creature(s) / Goblin Token 1/1 [Haste] #2: Attack Lathril, 2 life, 2 untapped creature(s) / Goblin Token 1/1 [Haste] #2: Attack Lathril, 2 life, 2 untapped creature(s) / Goblin Token 1/1 [Haste] #2: Attack Lathril, 2 life, 2 untapped creature(s) / Goblin Token 1/1 [Haste] #2: Attack Lathril, 2 life, 2 untapped creature(s) / Goblin Token 1/1 [Haste] #2: Attack Lathril, 2 life, 2 untapped creature(s) / Goblin Token 1/1 [Haste] #2: Attack Lathril, 2 life, 2 untapped creature(s) / Goblin Token 1/1 [Haste] #3: Attack Lathril, 2 life, 2 untapped creature(s) / Goblin Token 1/1 [Haste]: Attack Lathril, 2 life, 2 untapped creature(s) / Prowcatcher Specialist 4/3 [Haste]: Attack Lathril, 2 life, 2 untapped creature(s)",
-    "of": 29,
+    "of": 60,
     "then": 768
    },
    {

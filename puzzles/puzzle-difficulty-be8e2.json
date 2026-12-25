@@ -1,0 +1,705 @@
+{
+ "id": "puzzle-difficulty-be8e2",
+ "scored": "won if the game is won before an opponent takes a turn, or by its draw from an empty library",
+ "to_move": "Mizzix of the Izmagnus",
+ "commander": [
+  "Mizzix of the Izmagnus"
+ ],
+ "theme": "Puzzle 1 (difficulty: 2/10)",
+ "shown": {
+  "hands": true,
+  "library": true
+ },
+ "view": {
+  "turn": 1,
+  "round": 6,
+  "phase": "MAIN1",
+  "active_player": "Mizzix of the Izmagnus",
+  "priority_player": "Mizzix of the Izmagnus",
+  "viewer": "Mizzix of the Izmagnus",
+  "is_your_turn": true,
+  "players": [
+   {
+    "name": "Mizzix of the Izmagnus",
+    "life": 8,
+    "alive": true,
+    "hand_count": 3,
+    "library_count": 5,
+    "lands_played_this_turn": 0,
+    "max_land_plays": 1,
+    "command_zone": [
+     {
+      "id": 16,
+      "name": "Mizzix of the Izmagnus",
+      "mana_cost": "{2}{U}{R}",
+      "mana_value": 4,
+      "types": "Legendary Creature - Goblin Wizard",
+      "is_commander": true,
+      "times_cast": 4,
+      "text": "Whenever you cast an instant or sorcery spell with mana value greater than the number of experience counters you have, you get an experience counter.\\nInstant and sorcery spells you cast cost {1} less to cast for each experience counter you have."
+     }
+    ],
+    "battlefield": [
+     {
+      "id": 9,
+      "name": "Goblin Piledriver",
+      "types": "Creature - Goblin Warrior",
+      "text": "Protection from blue (This creature can't be blocked, targeted, dealt damage, or enchanted by anything blue.)\\nWhenever Goblin Piledriver attacks, it gets +2/+0 until end of turn for each other attacking Goblin.",
+      "power": 1,
+      "toughness": 2,
+      "keywords": [
+       "Protection from blue",
+       "Haste"
+      ]
+     },
+     {
+      "id": 10,
+      "name": "Goblin Warchief",
+      "types": "Creature - Goblin Warrior",
+      "text": "Goblin spells you cast cost {1} less to cast.\\nGoblins you control have haste.",
+      "power": 2,
+      "toughness": 2,
+      "keywords": [
+       "Haste"
+      ]
+     },
+     {
+      "id": 11,
+      "name": "Sparksmith",
+      "types": "Creature - Goblin",
+      "text": "{T}: Sparksmith deals X damage to target creature and X damage to you, where X is the number of Goblins on the battlefield.",
+      "power": 1,
+      "toughness": 1,
+      "keywords": [
+       "Haste"
+      ]
+     },
+     {
+      "id": 12,
+      "name": "Skirk Prospector",
+      "types": "Creature - Goblin",
+      "text": "Sacrifice a Goblin: Add {R}.",
+      "power": 1,
+      "toughness": 1,
+      "keywords": [
+       "Haste"
+      ]
+     },
+     {
+      "id": 13,
+      "name": "Mountain",
+      "types": "Basic Land - Mountain",
+      "text": "({T}: Add {R}.)"
+     },
+     {
+      "id": 14,
+      "name": "Mountain",
+      "types": "Basic Land - Mountain",
+      "text": "({T}: Add {R}.)"
+     },
+     {
+      "id": 15,
+      "name": "City of Brass",
+      "types": "Land",
+      "text": "Whenever City of Brass becomes tapped, it deals 1 damage to you.\\n{T}: Add one mana of any color."
+     }
+    ],
+    "lands_total": 3,
+    "lands_untapped": 3,
+    "mana_available": 3,
+    "mana_sources": [
+     "Skirk Prospector: Sacrifice a Goblin: Add {R}.",
+     "Mountain: {T}: Add {R}.",
+     "Mountain: {T}: Add {R}.",
+     "City of Brass: {T}: Add one mana of any color."
+    ],
+    "graveyard": [],
+    "graveyard_count": 0,
+    "known_library": [
+     {
+      "name": "Plains",
+      "from_top": 1
+     },
+     {
+      "name": "Forest",
+      "from_bottom": 1
+     },
+     {
+      "name": "Island",
+      "from_top": 2
+     },
+     {
+      "name": "Mountain",
+      "from_bottom": 2
+     },
+     {
+      "name": "Swamp",
+      "from_top": 3
+     }
+    ]
+   },
+   {
+    "name": "Tymna the Weaver",
+    "life": 13,
+    "alive": true,
+    "hand_count": 0,
+    "library_count": 10,
+    "lands_played_this_turn": 0,
+    "max_land_plays": 1,
+    "command_zone": [
+     {
+      "id": 38,
+      "name": "Tymna the Weaver",
+      "mana_cost": "{1}{W}{B}",
+      "mana_value": 3,
+      "types": "Legendary Creature - Human Cleric",
+      "is_commander": true,
+      "times_cast": 4,
+      "text": "Lifelink\\nAt the beginning of each of your postcombat main phases, you may pay X life, where X is the number of opponents that were dealt combat damage this turn. If you do, draw X cards.\\nPartner (You can have two commanders if both have partner.)"
+     }
+    ],
+    "battlefield": [
+     {
+      "id": 29,
+      "name": "Myr Enforcer",
+      "types": "Artifact Creature - Myr",
+      "text": "Affinity for artifacts (This spell costs {1} less to cast for each artifact you control.)",
+      "power": 4,
+      "toughness": 5,
+      "keywords": [
+       "Affinity:Artifact"
+      ],
+      "counters": {
+       "+0/+1": 1
+      }
+     },
+     {
+      "id": 30,
+      "name": "Myr Enforcer",
+      "types": "Artifact Creature - Myr",
+      "text": "Affinity for artifacts (This spell costs {1} less to cast for each artifact you control.)",
+      "power": 4,
+      "toughness": 4,
+      "keywords": [
+       "Affinity:Artifact"
+      ]
+     },
+     {
+      "id": 31,
+      "name": "Ornithopter",
+      "types": "Artifact Creature - Thopter",
+      "text": "Flying",
+      "power": 0,
+      "toughness": 2,
+      "keywords": [
+       "Flying"
+      ]
+     },
+     {
+      "id": 32,
+      "name": "Scale of Chiss-Goria",
+      "types": "Artifact",
+      "text": "Flash\\nAffinity for artifacts (This spell costs {1} less to cast for each artifact you control.)\\n{T}: Target creature gets +0/+1 until end of turn.",
+      "tapped": true,
+      "keywords": [
+       "Flash",
+       "Affinity:Artifact"
+      ]
+     },
+     {
+      "id": 33,
+      "name": "Broodstar",
+      "types": "Creature - Beast",
+      "text": "Affinity for artifacts (This spell costs {1} less to cast for each artifact you control.)\\nFlying\\nBroodstar's power and toughness are each equal to the number of artifacts you control.",
+      "power": 8,
+      "toughness": 8,
+      "keywords": [
+       "Affinity:Artifact",
+       "Flying"
+      ]
+     },
+     {
+      "id": 34,
+      "name": "Seat of the Synod",
+      "types": "Artifact Land",
+      "text": "(Seat of the Synod isn't a spell.)\\n{T}: Add {U}.",
+      "tapped": true
+     },
+     {
+      "id": 35,
+      "name": "Seat of the Synod",
+      "types": "Artifact Land",
+      "text": "(Seat of the Synod isn't a spell.)\\n{T}: Add {U}.",
+      "tapped": true
+     },
+     {
+      "id": 36,
+      "name": "Great Furnace",
+      "types": "Artifact Land",
+      "text": "{T}: Add {R}.",
+      "tapped": true
+     },
+     {
+      "id": 37,
+      "name": "Great Furnace",
+      "types": "Artifact Land",
+      "text": "{T}: Add {R}.",
+      "tapped": true
+     }
+    ],
+    "lands_total": 4,
+    "lands_untapped": 0,
+    "mana_available": 0,
+    "graveyard": [],
+    "graveyard_count": 0
+   }
+  ],
+  "hand": [
+   {
+    "id": 1,
+    "name": "Siege-Gang Commander",
+    "mana_cost": "{3}{R}{R}",
+    "mana_value": 5,
+    "types": "Creature - Goblin",
+    "oracle_text": "When Siege-Gang Commander enters, create three 1/1 red Goblin creature tokens.\\n{1}{R}, Sacrifice a Goblin: Siege-Gang Commander deals 2 damage to any target.",
+    "power": 2,
+    "toughness": 2
+   },
+   {
+    "id": 2,
+    "name": "Detonate",
+    "mana_cost": "{X}{R}",
+    "mana_value": 1,
+    "types": "Sorcery",
+    "oracle_text": "Destroy target artifact with mana value X. It can't be regenerated. Detonate deals X damage to that artifact's controller."
+   },
+   {
+    "id": 3,
+    "name": "City of Brass",
+    "mana_cost": "no cost",
+    "mana_value": 0,
+    "types": "Land",
+    "oracle_text": "Whenever City of Brass becomes tapped, it deals 1 damage to you.\\n{T}: Add one mana of any color."
+   }
+  ],
+  "stack": [],
+  "recent_log": [],
+  "log_size": 3
+ },
+ "kind": {
+  "opponents": 1,
+  "their_life": {
+   "Tymna the Weaver": 13
+  },
+  "won_by": [
+   "combat damage"
+  ],
+  "plays": 12,
+  "questions": 20,
+  "extra_turns": 0,
+  "shuffles": 0,
+  "attack_wins": "no",
+  "forge_ai_wins_unopposed": false,
+  "random_wins_unopposed": "0/20"
+ },
+ "measure": {},
+ "proof": {
+  "book": [
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Play City of Brass",
+    "of": 6,
+    "then": 1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Siege-Gang Commander {3}{R}{R}",
+    "of": 6,
+    "then": 2
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 3
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 4
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 5
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Activate Sparksmith: {T}: CARDNAME deals X damage to target creature and X damage to you, where X is the number of Goblins on the battlefield.",
+    "of": 3,
+    "then": 6
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Sparksmith",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Myr Enforcer 4/5 (Tymna the Weaver's, Battlefield)",
+    "of": 9,
+    "then": 7
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 8
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 9
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Activate Skirk Prospector: Sacrifice a Goblin: Add {R}.",
+    "of": 2,
+    "then": 10
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "Skirk Prospector",
+     "Sacrifice 1 to pay: Sacrifice a Goblin",
+     "MAIN1"
+    ],
+    "say": "Sparksmith {1}{R} — Creature - Goblin",
+    "of": 6,
+    "then": 11
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Detonate {X}{R}",
+    "of": 3,
+    "then": 12
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Detonate",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Ornithopter 0/2 (Tymna the Weaver's, Battlefield)",
+    "of": 3,
+    "then": 13
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 14
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority (go on to the next step)",
+    "of": 2,
+    "then": 15
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Goblin Piledriver 1/2 [Haste, Protection from blue]: Attack Tymna the Weaver, 13 life, 2 untapped creature(s) / Goblin Token 1/1 [Haste]: Attack Tymna the Weaver, 13 life, 2 untapped creature(s) / Goblin Token 1/1 [Haste]: Attack Tymna the Weaver, 13 life, 2 untapped creature(s) / Goblin Token 1/1 [Haste]: Attack Tymna the Weaver, 13 life, 2 untapped creature(s) / Goblin Warchief 2/2 [Haste]: Attack Tymna the Weaver, 13 life, 2 untapped creature(s) / Siege-Gang Commander 2/2 [Haste]: Attack Tymna the Weaver, 13 life, 2 untapped creature(s) / Skirk Prospector 1/1 [Haste]: Attack Tymna the Weaver, 13 life, 2 untapped creature(s)",
+    "of": 60,
+    "then": 16
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 17
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Activate Skirk Prospector: Sacrifice a Goblin: Add {R}.",
+    "of": 2,
+    "then": 18
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "Skirk Prospector",
+     "Sacrifice 1 to pay: Sacrifice a Goblin",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Goblin Token — Creature - Goblin (3 copies)",
+    "of": 5,
+    "then": 19
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Activate Skirk Prospector: Sacrifice a Goblin: Add {R}.",
+    "of": 2,
+    "then": 20
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "Skirk Prospector",
+     "Sacrifice 1 to pay: Sacrifice a Goblin",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Goblin Token — Creature - Goblin (2 copies)",
+    "of": 5,
+    "then": 21
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Activate Skirk Prospector: Sacrifice a Goblin: Add {R}.",
+    "of": 3,
+    "then": 22
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "Skirk Prospector",
+     "Sacrifice 1 to pay: Sacrifice a Goblin",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Goblin Token — Creature - Goblin",
+    "of": 5,
+    "then": 23
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Activate Skirk Prospector: Sacrifice a Goblin: Add {R}.",
+    "of": 3,
+    "then": 24
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "Skirk Prospector",
+     "Sacrifice 1 to pay: Sacrifice a Goblin",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Goblin Warchief {1}{R}{R} — Creature - Goblin Warrior",
+    "of": 4,
+    "then": 25
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Activate Siege-Gang Commander: {1}{R}, Sacrifice a Goblin: CARDNAME deals 2 damage to any target.",
+    "of": 3,
+    "then": 26
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Siege-Gang Commander",
+     "Choose targets",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Myr Enforcer 4/4 (Tymna the Weaver's, Battlefield)",
+    "of": 7,
+    "then": 27
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "Siege-Gang Commander",
+     "Sacrifice 1 to pay: Sacrifice a Goblin",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Skirk Prospector {R} — Creature - Goblin",
+    "of": 3,
+    "then": 28
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Activate Siege-Gang Commander: {1}{R}, Sacrifice a Goblin: CARDNAME deals 2 damage to any target.",
+    "of": 2,
+    "then": 29
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Siege-Gang Commander",
+     "Choose targets",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Myr Enforcer 4/4 (Tymna the Weaver's, Battlefield)",
+    "of": 6,
+    "then": 30
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "Siege-Gang Commander",
+     "Sacrifice 1 to pay: Sacrifice a Goblin",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Siege-Gang Commander {3}{R}{R} — Creature - Goblin",
+    "of": 2,
+    "then": -1
+   }
+  ],
+  "cards": [
+   "City of Brass",
+   "Detonate",
+   "Siege-Gang Commander",
+   "Skirk Prospector",
+   "Sparksmith"
+  ],
+  "library": "shown",
+  "runs": 3,
+  "opponents_questions": 0,
+  "whole": true
+ },
+ "source": {
+  "published": "Star City Games 14: Puzzle 1 (difficulty: 2/10)",
+  "url": "https://articles.starcitygames.com/articles/magic-puzzles-in-play/"
+ },
+ "position": {
+  "names": [
+   "Mizzix of the Izmagnus",
+   "Tymna the Weaver"
+  ],
+  "round": 6,
+  "board": [
+   "activeplayer=p0",
+   "activephase=MAIN1",
+   "p0life=8",
+   "p0battlefield=Goblin Piledriver;Goblin Warchief;Sparksmith;Skirk Prospector;Mountain;Mountain;City of Brass",
+   "p0hand=Siege-Gang Commander;Detonate;City of Brass",
+   "p0graveyard=",
+   "p0library=Plains;Island;Swamp;Mountain;Forest",
+   "p0exile=",
+   "p1life=13",
+   "p1battlefield=Myr Enforcer|Counters:P0P1=1;Myr Enforcer;Ornithopter;Scale of Chiss-Goria|Tapped;Broodstar;Seat of the Synod|Tapped;Seat of the Synod|Tapped;Great Furnace|Tapped;Great Furnace|Tapped",
+   "p1hand=",
+   "p1graveyard=",
+   "p1library=Plains;Island;Swamp;Mountain;Forest;Plains;Island;Swamp;Mountain;Forest",
+   "p1exile=",
+   "p0command=Mizzix of the Izmagnus|IsCommander",
+   "p1command=Tymna the Weaver|IsCommander"
+  ],
+  "copies": [],
+  "commander_damage": [],
+  "commander_casts": [
+   {
+    "owner": 0,
+    "commander": "Mizzix of the Izmagnus",
+    "n": 4
+   },
+   {
+    "owner": 1,
+    "commander": "Tymna the Weaver",
+    "n": 4
+   }
+  ]
+ }
+}

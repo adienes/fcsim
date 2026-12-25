@@ -1,0 +1,988 @@
+{
+ "id": "faces-in-the-clouds-0f97d",
+ "scored": "won if the game is won before an opponent takes a turn, or by its draw from an empty library",
+ "to_move": "Narset",
+ "commander": [
+  "Narset, Enlightened Master"
+ ],
+ "theme": "faces in the clouds",
+ "shown": {
+  "hands": true,
+  "library": true
+ },
+ "view": {
+  "turn": 1,
+  "round": 6,
+  "phase": "MAIN1",
+  "active_player": "Narset",
+  "priority_player": "Narset",
+  "viewer": "Narset",
+  "is_your_turn": true,
+  "players": [
+   {
+    "name": "Narset",
+    "life": 5,
+    "alive": true,
+    "hand_count": 3,
+    "library_count": 4,
+    "lands_played_this_turn": 0,
+    "max_land_plays": 1,
+    "command_zone": [
+     {
+      "id": 23,
+      "name": "Narset, Enlightened Master",
+      "mana_cost": "{3}{U}{R}{W}",
+      "mana_value": 6,
+      "types": "Legendary Creature - Human Monk",
+      "is_commander": true,
+      "times_cast": 4,
+      "text": "First strike, hexproof\\nWhenever Narset, Enlightened Master attacks, exile the top four cards of your library. Until end of turn, you may cast noncreature spells from among those cards without paying their mana costs."
+     }
+    ],
+    "battlefield": [
+     {
+      "id": 10,
+      "name": "Humble Defector",
+      "types": "Creature - Human Rogue",
+      "text": "{T}: Draw two cards. Target opponent gains control of Humble Defector. Activate only during your turn.",
+      "power": 2,
+      "toughness": 1
+     },
+     {
+      "id": 11,
+      "name": "Mardu Scout",
+      "types": "Creature - Goblin Scout",
+      "text": "Dash {1}{R} (You may cast this spell for its dash cost. If you do, it gains haste, and it's returned from the battlefield to its owner's hand at the beginning of the next end step.)",
+      "power": 3,
+      "toughness": 1,
+      "keywords": [
+       "Dash:1 R"
+      ]
+     },
+     {
+      "id": 12,
+      "name": "Arashin Cleric",
+      "types": "Creature - Human Cleric",
+      "text": "When Arashin Cleric enters, you gain 3 life.",
+      "power": 3,
+      "toughness": 5,
+      "keywords": [
+       "Flying"
+      ]
+     },
+     {
+      "id": 13,
+      "name": "Jeskai Runemark",
+      "types": "Enchantment - Aura",
+      "text": "Enchant creature\\nEnchanted creature gets +2/+2.\\nEnchanted creature has flying as long as you control a red or white permanent.",
+      "attached_to": "Arashin Cleric",
+      "attached_to_id": 12,
+      "keywords": [
+       "Enchant:Creature"
+      ]
+     },
+     {
+      "id": 14,
+      "name": "Plains",
+      "types": "Basic Land - Plains",
+      "text": "({T}: Add {W}.)"
+     },
+     {
+      "id": 15,
+      "name": "Plains",
+      "types": "Basic Land - Plains",
+      "text": "({T}: Add {W}.)"
+     },
+     {
+      "id": 16,
+      "name": "Plains",
+      "types": "Basic Land - Plains",
+      "text": "({T}: Add {W}.)"
+     },
+     {
+      "id": 17,
+      "name": "Plains",
+      "types": "Basic Land - Plains",
+      "text": "({T}: Add {W}.)"
+     },
+     {
+      "id": 18,
+      "name": "Island",
+      "types": "Basic Land - Island",
+      "text": "({T}: Add {U}.)"
+     },
+     {
+      "id": 19,
+      "name": "Island",
+      "types": "Basic Land - Island",
+      "text": "({T}: Add {U}.)"
+     },
+     {
+      "id": 20,
+      "name": "Mountain",
+      "types": "Basic Land - Mountain",
+      "text": "({T}: Add {R}.)"
+     },
+     {
+      "id": 21,
+      "name": "Mountain",
+      "types": "Basic Land - Mountain",
+      "text": "({T}: Add {R}.)"
+     },
+     {
+      "id": 22,
+      "name": "Mountain",
+      "types": "Basic Land - Mountain",
+      "text": "({T}: Add {R}.)"
+     }
+    ],
+    "lands_total": 9,
+    "lands_untapped": 9,
+    "mana_available": 9,
+    "mana_sources": [
+     "Plains: {T}: Add {W}.",
+     "Plains: {T}: Add {W}.",
+     "Plains: {T}: Add {W}.",
+     "Plains: {T}: Add {W}.",
+     "Island: {T}: Add {U}.",
+     "Island: {T}: Add {U}.",
+     "Mountain: {T}: Add {R}.",
+     "Mountain: {T}: Add {R}.",
+     "Mountain: {T}: Add {R}."
+    ],
+    "graveyard": [
+     "Flamewake Phoenix",
+     "Frost Walker"
+    ],
+    "graveyard_details": [
+     {
+      "name": "Flamewake Phoenix",
+      "types": "Creature - Phoenix",
+      "mana_value": 3
+     },
+     {
+      "name": "Frost Walker",
+      "types": "Creature - Elemental",
+      "mana_value": 2
+     }
+    ],
+    "graveyard_count": 2,
+    "known_library": [
+     {
+      "name": "Plains",
+      "from_top": 1
+     },
+     {
+      "name": "Plains",
+      "from_bottom": 1
+     },
+     {
+      "name": "Plains",
+      "from_top": 2
+     },
+     {
+      "name": "Plains",
+      "from_bottom": 2
+     }
+    ]
+   },
+   {
+    "name": "Azusa",
+    "life": 8,
+    "alive": true,
+    "hand_count": 0,
+    "library_count": 10,
+    "lands_played_this_turn": 0,
+    "max_land_plays": 1,
+    "command_zone": [
+     {
+      "id": 48,
+      "name": "Azusa, Lost but Seeking",
+      "mana_cost": "{2}{G}",
+      "mana_value": 3,
+      "types": "Legendary Creature - Human Monk",
+      "is_commander": true,
+      "times_cast": 4,
+      "text": "You may play two additional lands on each of your turns."
+     }
+    ],
+    "battlefield": [
+     {
+      "id": 37,
+      "name": "Palace Siege",
+      "types": "Enchantment",
+      "text": "As Palace Siege enters, choose Khans or Dragons.\\n• Khans — At the beginning of your upkeep, return target creature card from your graveyard to your hand.\\n• Dragons — At the beginning of your upkeep, each opponent loses 2 life and you gain 2 life.",
+      "keywords": [
+       "ETBReplacement:Other:SiegeChoice"
+      ]
+     },
+     {
+      "id": 38,
+      "name": "a face-down card",
+      "types": "Creature",
+      "tapped": true,
+      "power": 4,
+      "toughness": 4,
+      "keywords": [
+       "Flying",
+       "Hexproof",
+       "Deathtouch"
+      ]
+     },
+     {
+      "id": 39,
+      "name": "Cloudform",
+      "types": "Enchantment - Aura",
+      "text": "When Cloudform enters, it becomes an Aura with enchant creature. Manifest the top card of your library and attach Cloudform to it. (To manifest a card, put it onto the battlefield face down as a 2/2 creature. Turn it face up any time for its mana cost if it's a creature card.)\\nEnchanted creature has flying and hexproof.",
+      "attached_to": "",
+      "attached_to_id": 38,
+      "keywords": [
+       "Enchant:Creature"
+      ]
+     },
+     {
+      "id": 40,
+      "name": "Sultai Runemark",
+      "types": "Enchantment - Aura",
+      "text": "Enchant creature\\nEnchanted creature gets +2/+2.\\nEnchanted creature has deathtouch as long as you control a green or blue permanent. (Any amount of damage it deals to a creature is enough to destroy it.)",
+      "attached_to": "",
+      "attached_to_id": 38,
+      "keywords": [
+       "Enchant:Creature"
+      ]
+     },
+     {
+      "id": 41,
+      "name": "Silumgar, the Drifting Death",
+      "types": "Legendary Creature - Dragon",
+      "text": "Flying, hexproof\\nWhenever a Dragon you control attacks, creatures defending player controls get -1/-1 until end of turn.",
+      "power": 3,
+      "toughness": 7,
+      "keywords": [
+       "Flying",
+       "Hexproof"
+      ]
+     },
+     {
+      "id": 42,
+      "name": "Island",
+      "types": "Basic Land - Island",
+      "text": "({T}: Add {U}.)",
+      "tapped": true
+     },
+     {
+      "id": 43,
+      "name": "Swamp",
+      "types": "Basic Land - Swamp",
+      "text": "({T}: Add {B}.)",
+      "tapped": true
+     },
+     {
+      "id": 44,
+      "name": "Swamp",
+      "types": "Basic Land - Swamp",
+      "text": "({T}: Add {B}.)",
+      "tapped": true
+     },
+     {
+      "id": 45,
+      "name": "Forest",
+      "types": "Basic Land - Forest",
+      "text": "({T}: Add {G}.)",
+      "tapped": true
+     },
+     {
+      "id": 46,
+      "name": "Dismal Backwater",
+      "types": "Land",
+      "text": "Dismal Backwater enters tapped.\\nWhen Dismal Backwater enters, you gain 1 life.\\n{T}: Add {U} or {B}.",
+      "tapped": true
+     },
+     {
+      "id": 47,
+      "name": "Thornwood Falls",
+      "types": "Land",
+      "text": "Thornwood Falls enters tapped.\\nWhen Thornwood Falls enters, you gain 1 life.\\n{T}: Add {G} or {U}.",
+      "tapped": true
+     }
+    ],
+    "lands_total": 6,
+    "lands_untapped": 0,
+    "mana_available": 0,
+    "graveyard": [],
+    "graveyard_count": 0
+   }
+  ],
+  "hand": [
+   {
+    "id": 1,
+    "name": "Abzan Advantage",
+    "mana_cost": "{1}{W}",
+    "mana_value": 2,
+    "types": "Instant",
+    "oracle_text": "Target player sacrifices an enchantment. Bolster 1. (Choose a creature with the least toughness among creatures you control and put a +1/+1 counter on it.)"
+   },
+   {
+    "id": 2,
+    "name": "Friendly Fire",
+    "mana_cost": "{3}{R}",
+    "mana_value": 4,
+    "types": "Instant",
+    "oracle_text": "Target creature's controller reveals a card at random from their hand. Friendly Fire deals damage to that creature and that player equal to the revealed card's mana value."
+   },
+   {
+    "id": 3,
+    "name": "Rite of Undoing",
+    "mana_cost": "{4}{U}",
+    "mana_value": 5,
+    "types": "Instant",
+    "oracle_text": "Delve (Each card you exile from your graveyard while casting this spell pays for {1}.)\\nReturn target nonland permanent you control and target nonland permanent you don't control to their owners' hands."
+   }
+  ],
+  "stack": [],
+  "recent_log": [],
+  "log_size": 7,
+  "known_texts": {
+   "Flamewake Phoenix": "{1}{R}{R} [Creature - Phoenix 2/2] Flying, haste\\nFlamewake Phoenix attacks each combat if able.\\nFerocious — At the beginning of combat on your turn, if you control a creature with power 4 or greater, you may pay {R}. If you do, return Flamewake Phoenix from your graveyard to the battlefield.",
+   "Frost Walker": "{1}{U} [Creature - Elemental 4/1] When Frost Walker becomes the target of a spell or ability, sacrifice it."
+  }
+ },
+ "kind": {
+  "opponents": 1,
+  "their_life": {
+   "Azusa": 8
+  },
+  "won_by": [
+   "damage from spells and abilities"
+  ],
+  "plays": 5,
+  "questions": 13,
+  "extra_turns": 0,
+  "shuffles": 0,
+  "attack_wins": "unopposed",
+  "forge_ai_wins_unopposed": true,
+  "random_wins_unopposed": "0/20"
+ },
+ "measure": {},
+ "proof": {
+  "book": [
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Abzan Advantage {1}{W}",
+    "of": 5,
+    "then": 1
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Abzan Advantage",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Narset (you), 5 life",
+    "of": 2,
+    "then": 2
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 4,
+    "then": 3
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "Abzan Advantage",
+     "Choose a creature with the least toughness (+1/+1)",
+     "MAIN1"
+    ],
+    "say": "Mardu Scout {R}{R} — Creature - Goblin Scout",
+    "of": 2,
+    "then": 4
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority (go on to the next step)",
+    "of": 4,
+    "then": 5
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_BEGIN"
+    ],
+    "say": "Pass priority",
+    "of": 4,
+    "then": 6
+   },
+   {
+    "ask": [
+     "confirm",
+     "Flamewake Phoenix",
+     "Use this optional triggered ability",
+     "COMBAT_BEGIN"
+    ],
+    "say": "Yes: put it on the stack",
+    "of": 2,
+    "then": 7
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_BEGIN"
+    ],
+    "say": "Pass priority",
+    "of": 4,
+    "then": 8
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Arashin Cleric 1/3: Attack Azusa, 8 life, 1 untapped creature(s) / Flamewake Phoenix 2/2 [Flying, Haste]: Attack Azusa, 8 life, 1 untapped creature(s) / Humble Defector 2/1: Don't attack / Mardu Scout 4/2 [Dash:1 R]: Attack Azusa, 8 life, 1 untapped creature(s)",
+    "of": 8,
+    "then": 9
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Pass priority",
+    "of": 4,
+    "then": 10
+   },
+   {
+    "ask": [
+     "declare_blockers",
+     "",
+     "Declare blockers: one choice for each creature that can block",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Silumgar, the Drifting Death 3/7 [Flying, Hexproof]: Block Narset's Mardu Scout 4/2 [Dash:1 R] (attacking you)": 11,
+     "Silumgar, the Drifting Death 3/7 [Flying, Hexproof]: Block Narset's Arashin Cleric 1/3 (attacking you)": 21,
+     "Silumgar, the Drifting Death 3/7 [Flying, Hexproof]: Block Narset's Flamewake Phoenix 2/2 [Flying, Haste] (attacking you)": 31,
+     "Silumgar, the Drifting Death 3/7 [Flying, Hexproof]: Don't block": 41
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pass priority",
+    "of": 4,
+    "then": 12
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Cast Rite of Undoing {4}{U}",
+    "of": 4,
+    "then": 13
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Rite of Undoing",
+     "Choose targets",
+     "MAIN2"
+    ],
+    "say": "Arashin Cleric 1/3 (yours, Battlefield)",
+    "of": 3,
+    "then": 14
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Rite of Undoing",
+     "Choose targets",
+     "MAIN2"
+    ],
+    "say": "Palace Siege (Azusa's, Battlefield)",
+    "of": 3,
+    "then": 15
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "Rite of Undoing",
+     "Delve: exile up to 4 card(s) from your graveyard, each paying {1}",
+     "MAIN2"
+    ],
+    "say": "Abzan Advantage {1}{W} — Instant / Frost Walker {1}{U} — Creature - Elemental / Jeskai Runemark {2}{U} — Enchantment - Aura / Mardu Scout {R}{R} — Creature - Goblin Scout",
+    "of": 16,
+    "then": 16
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 17
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Activate Humble Defector: {T}: Draw two cards. Target opponent gains control of CARDNAME. Activate only during your turn.",
+    "of": 4,
+    "then": 18
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 19
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Cast Friendly Fire {3}{R}",
+    "of": 5,
+    "then": 20
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Friendly Fire",
+     "Choose targets",
+     "MAIN2"
+    ],
+    "say": "Humble Defector 2/1 (Azusa's, Battlefield)",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pass priority",
+    "of": 4,
+    "then": 22
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Cast Rite of Undoing {4}{U}",
+    "of": 4,
+    "then": 23
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Rite of Undoing",
+     "Choose targets",
+     "MAIN2"
+    ],
+    "say": "Mardu Scout 4/2 (yours, Battlefield)",
+    "of": 3,
+    "then": 24
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Rite of Undoing",
+     "Choose targets",
+     "MAIN2"
+    ],
+    "say": "Palace Siege (Azusa's, Battlefield)",
+    "of": 3,
+    "then": 25
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "Rite of Undoing",
+     "Delve: exile up to 4 card(s) from your graveyard, each paying {1}",
+     "MAIN2"
+    ],
+    "say": "Abzan Advantage {1}{W} — Instant / Arashin Cleric {1}{W} — Creature - Human Cleric / Frost Walker {1}{U} — Creature - Elemental / Jeskai Runemark {2}{U} — Enchantment - Aura",
+    "of": 16,
+    "then": 26
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 27
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Activate Humble Defector: {T}: Draw two cards. Target opponent gains control of CARDNAME. Activate only during your turn.",
+    "of": 5,
+    "then": 28
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 29
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Cast Friendly Fire {3}{R}",
+    "of": 6,
+    "then": 30
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Friendly Fire",
+     "Choose targets",
+     "MAIN2"
+    ],
+    "say": "Humble Defector 2/1 (Azusa's, Battlefield)",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pass priority",
+    "of": 4,
+    "then": 32
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Cast Rite of Undoing {4}{U}",
+    "of": 4,
+    "then": 33
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Rite of Undoing",
+     "Choose targets",
+     "MAIN2"
+    ],
+    "say": "Arashin Cleric 1/3 (yours, Battlefield)",
+    "of": 3,
+    "then": 34
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Rite of Undoing",
+     "Choose targets",
+     "MAIN2"
+    ],
+    "say": "Palace Siege (Azusa's, Battlefield)",
+    "of": 3,
+    "then": 35
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "Rite of Undoing",
+     "Delve: exile up to 4 card(s) from your graveyard, each paying {1}",
+     "MAIN2"
+    ],
+    "say": "Abzan Advantage {1}{W} — Instant / Flamewake Phoenix {1}{R}{R} — Creature - Phoenix / Frost Walker {1}{U} — Creature - Elemental / Jeskai Runemark {2}{U} — Enchantment - Aura",
+    "of": 16,
+    "then": 36
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 37
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Activate Humble Defector: {T}: Draw two cards. Target opponent gains control of CARDNAME. Activate only during your turn.",
+    "of": 4,
+    "then": 38
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 39
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Cast Friendly Fire {3}{R}",
+    "of": 5,
+    "then": 40
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Friendly Fire",
+     "Choose targets",
+     "MAIN2"
+    ],
+    "say": "Humble Defector 2/1 (Azusa's, Battlefield)",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pass priority",
+    "of": 4,
+    "then": 42
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Cast Rite of Undoing {4}{U}",
+    "of": 4,
+    "then": 43
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Rite of Undoing",
+     "Choose targets",
+     "MAIN2"
+    ],
+    "say": "Arashin Cleric 1/3 (yours, Battlefield)",
+    "of": 4,
+    "then": 44
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Rite of Undoing",
+     "Choose targets",
+     "MAIN2"
+    ],
+    "say": "Palace Siege (Azusa's, Battlefield)",
+    "of": 3,
+    "then": 45
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "Rite of Undoing",
+     "Delve: exile up to 3 card(s) from your graveyard, each paying {1}",
+     "MAIN2"
+    ],
+    "say": "Abzan Advantage {1}{W} — Instant / Frost Walker {1}{U} — Creature - Elemental / Jeskai Runemark {2}{U} — Enchantment - Aura",
+    "of": 8,
+    "then": 46
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 47
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Activate Humble Defector: {T}: Draw two cards. Target opponent gains control of CARDNAME. Activate only during your turn.",
+    "of": 4,
+    "then": 48
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 49
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Cast Friendly Fire {3}{R}",
+    "of": 5,
+    "then": 50
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Friendly Fire",
+     "Choose targets",
+     "MAIN2"
+    ],
+    "say": "Humble Defector 2/1 (Azusa's, Battlefield)",
+    "of": 3,
+    "then": -1
+   }
+  ],
+  "cards": [
+   "Abzan Advantage",
+   "Friendly Fire",
+   "Humble Defector",
+   "Rite of Undoing"
+  ],
+  "library": "shown",
+  "runs": 12,
+  "opponents_questions": 1,
+  "whole": true
+ },
+ "source": {
+  "published": "Perplexing Chimera 20: faces in the clouds",
+  "url": "https://perplexingchimera.com/"
+ },
+ "position": {
+  "names": [
+   "Narset",
+   "Azusa"
+  ],
+  "round": 6,
+  "board": [
+   "activeplayer=p0",
+   "activephase=MAIN1",
+   "p0life=5",
+   "p0battlefield=Humble Defector;Mardu Scout;Arashin Cleric|Id:2;Jeskai Runemark|AttachedTo:2;Plains;Plains;Plains;Plains;Island;Island;Mountain;Mountain;Mountain",
+   "p0hand=Abzan Advantage;Friendly Fire;Rite of Undoing",
+   "p0graveyard=Flamewake Phoenix;Frost Walker",
+   "p0library=Plains;Plains;Plains;Plains",
+   "p0exile=",
+   "p1life=8",
+   "p1battlefield=Palace Siege;Swamp|Tapped|FaceDown|Id:1;Cloudform|AttachedTo:1;Sultai Runemark|AttachedTo:1;Silumgar, the Drifting Death;Island|Tapped;Swamp|Tapped;Swamp|Tapped;Forest|Tapped;Dismal Backwater|Tapped;Thornwood Falls|Tapped",
+   "p1hand=",
+   "p1graveyard=",
+   "p1library=Plains;Island;Swamp;Mountain;Forest;Plains;Island;Swamp;Mountain;Forest",
+   "p1exile=",
+   "p0command=Narset, Enlightened Master|IsCommander",
+   "p1command=Azusa, Lost but Seeking|IsCommander"
+  ],
+  "copies": [],
+  "commander_damage": [],
+  "commander_casts": [
+   {
+    "owner": 0,
+    "commander": "Narset, Enlightened Master",
+    "n": 4
+   },
+   {
+    "owner": 1,
+    "commander": "Azusa, Lost but Seeking",
+    "n": 4
+   }
+  ]
+ }
+}

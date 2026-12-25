@@ -1,0 +1,3143 @@
+{
+ "id": "puzzle-af7ec",
+ "scored": "won if the game is won before an opponent takes a turn, or by its draw from an empty library",
+ "to_move": "Kenrith",
+ "commander": [
+  "Kenrith, the Returned King"
+ ],
+ "theme": "Puzzle 7",
+ "shown": {
+  "hands": true,
+  "library": true
+ },
+ "view": {
+  "turn": 1,
+  "round": 6,
+  "phase": "MAIN1",
+  "active_player": "Kenrith",
+  "priority_player": "Kenrith",
+  "viewer": "Kenrith",
+  "is_your_turn": true,
+  "players": [
+   {
+    "name": "Kenrith",
+    "life": 4,
+    "alive": true,
+    "hand_count": 7,
+    "library_count": 23,
+    "lands_played_this_turn": 0,
+    "max_land_plays": 1,
+    "command_zone": [
+     {
+      "id": 42,
+      "name": "Kenrith, the Returned King",
+      "mana_cost": "{4}{W}",
+      "mana_value": 5,
+      "types": "Legendary Creature - Human Noble",
+      "is_commander": true,
+      "times_cast": 4,
+      "text": "{R}: All creatures gain trample and haste until end of turn.\\n{1}{G}: Put a +1/+1 counter on target creature.\\n{2}{W}: Target player gains 5 life.\\n{3}{U}: Target player draws a card.\\n{4}{B}: Put target creature card from a graveyard onto the battlefield under its owner's control."
+     }
+    ],
+    "battlefield": [
+     {
+      "id": 31,
+      "name": "Seat of the Synod",
+      "types": "Artifact Land",
+      "text": "(Seat of the Synod isn't a spell.)\\n{T}: Add {U}."
+     },
+     {
+      "id": 32,
+      "name": "Temple of the False God",
+      "types": "Land",
+      "text": "{T}: Add {C}{C}. Activate only if you control five or more lands."
+     },
+     {
+      "id": 33,
+      "name": "Temple of the False God",
+      "types": "Land",
+      "text": "{T}: Add {C}{C}. Activate only if you control five or more lands."
+     },
+     {
+      "id": 34,
+      "name": "Temple of the False God",
+      "types": "Land",
+      "text": "{T}: Add {C}{C}. Activate only if you control five or more lands."
+     },
+     {
+      "id": 35,
+      "name": "Temple of the False God",
+      "types": "Land",
+      "text": "{T}: Add {C}{C}. Activate only if you control five or more lands."
+     },
+     {
+      "id": 36,
+      "name": "Composite Golem",
+      "types": "Artifact Creature - Golem",
+      "text": "Sacrifice Composite Golem: Add {W}{U}{B}{R}{G}.",
+      "power": 4,
+      "toughness": 4
+     },
+     {
+      "id": 37,
+      "name": "Chrome Mox",
+      "types": "Artifact",
+      "text": "Imprint — When Chrome Mox enters, you may exile a nonartifact, nonland card from your hand.\\n{T}: Add one mana of any of the exiled card's colors.",
+      "imprinted": [
+       "Pyroclasm"
+      ]
+     },
+     {
+      "id": 38,
+      "name": "Ur-Golem's Eye",
+      "types": "Artifact",
+      "text": "{T}: Add {C}{C}."
+     },
+     {
+      "id": 39,
+      "name": "Ur-Golem's Eye",
+      "types": "Artifact",
+      "text": "{T}: Add {C}{C}."
+     },
+     {
+      "id": 40,
+      "name": "Ur-Golem's Eye",
+      "types": "Artifact",
+      "text": "{T}: Add {C}{C}."
+     }
+    ],
+    "lands_total": 5,
+    "lands_untapped": 5,
+    "mana_available": 21,
+    "mana_sources": [
+     "Seat of the Synod: {T}: Add {U}.",
+     "Temple of the False God: {T}: Add {C}{C}. Activate only if you control five or more lands.",
+     "Temple of the False God: {T}: Add {C}{C}. Activate only if you control five or more lands.",
+     "Temple of the False God: {T}: Add {C}{C}. Activate only if you control five or more lands.",
+     "Temple of the False God: {T}: Add {C}{C}. Activate only if you control five or more lands.",
+     "Composite Golem: Sacrifice Composite Golem: Add {W}{U}{B}{R}{G}.",
+     "Chrome Mox: {T}: Add one mana of any of the exiled card's colors.",
+     "Ur-Golem's Eye: {T}: Add {C}{C}.",
+     "Ur-Golem's Eye: {T}: Add {C}{C}.",
+     "Ur-Golem's Eye: {T}: Add {C}{C}."
+    ],
+    "graveyard": [],
+    "graveyard_count": 0,
+    "exile": [
+     "Pyroclasm"
+    ],
+    "known_library": [
+     {
+      "name": "Forest",
+      "from_top": 1
+     },
+     {
+      "name": "Tendrils of Agony",
+      "from_bottom": 1
+     },
+     {
+      "name": "Forest",
+      "from_top": 2
+     },
+     {
+      "name": "Forest",
+      "from_bottom": 2
+     },
+     {
+      "name": "Forest",
+      "from_top": 3
+     },
+     {
+      "name": "Forest",
+      "from_bottom": 3
+     },
+     {
+      "name": "Forest",
+      "from_top": 4
+     },
+     {
+      "name": "Forest",
+      "from_bottom": 4
+     },
+     {
+      "name": "Forest",
+      "from_top": 5
+     },
+     {
+      "name": "Forest",
+      "from_bottom": 5
+     },
+     {
+      "name": "Forest",
+      "from_top": 6
+     },
+     {
+      "name": "Forest",
+      "from_bottom": 6
+     },
+     {
+      "name": "Forest",
+      "from_top": 7
+     },
+     {
+      "name": "Forest",
+      "from_bottom": 7
+     },
+     {
+      "name": "Forest",
+      "from_top": 8
+     },
+     {
+      "name": "Forest",
+      "from_bottom": 8
+     },
+     {
+      "name": "Forest",
+      "from_top": 9
+     },
+     {
+      "name": "Forest",
+      "from_bottom": 9
+     },
+     {
+      "name": "Forest",
+      "from_top": 10
+     },
+     {
+      "name": "Forest",
+      "from_bottom": 10
+     },
+     {
+      "name": "Forest",
+      "from_top": 11
+     },
+     {
+      "name": "Forest",
+      "from_bottom": 11
+     },
+     {
+      "name": "Forest",
+      "from_top": 12
+     }
+    ]
+   },
+   {
+    "name": "Chulane",
+    "life": 28,
+    "alive": true,
+    "hand_count": 0,
+    "library_count": 10,
+    "lands_played_this_turn": 0,
+    "max_land_plays": 1,
+    "command_zone": [
+     {
+      "id": 71,
+      "name": "Chulane, Teller of Tales",
+      "mana_cost": "{2}{G}{W}{U}",
+      "mana_value": 5,
+      "types": "Legendary Creature - Human Druid",
+      "is_commander": true,
+      "times_cast": 4,
+      "text": "Vigilance\\nWhenever you cast a creature spell, draw a card, then you may put a land card from your hand onto the battlefield.\\n{3}, {T}: Return target creature you control to its owner's hand."
+     }
+    ],
+    "battlefield": [
+     {
+      "id": 67,
+      "name": "Angel Token",
+      "types": "Creature - Angel",
+      "text": "Flying",
+      "tapped": true,
+      "power": 4,
+      "toughness": 4,
+      "keywords": [
+       "Flying"
+      ]
+     },
+     {
+      "id": 68,
+      "name": "Angel Token",
+      "types": "Creature - Angel",
+      "text": "Flying",
+      "tapped": true,
+      "power": 4,
+      "toughness": 4,
+      "keywords": [
+       "Flying"
+      ]
+     },
+     {
+      "id": 69,
+      "name": "Angel Token",
+      "types": "Creature - Angel",
+      "text": "Flying",
+      "tapped": true,
+      "power": 4,
+      "toughness": 4,
+      "keywords": [
+       "Flying"
+      ]
+     },
+     {
+      "id": 70,
+      "name": "Angel Token",
+      "types": "Creature - Angel",
+      "text": "Flying",
+      "tapped": true,
+      "power": 4,
+      "toughness": 4,
+      "keywords": [
+       "Flying"
+      ]
+     },
+     {
+      "id": 55,
+      "name": "Plains",
+      "types": "Basic Land - Plains",
+      "text": "({T}: Add {W}.)"
+     },
+     {
+      "id": 56,
+      "name": "Plains",
+      "types": "Basic Land - Plains",
+      "text": "({T}: Add {W}.)"
+     },
+     {
+      "id": 57,
+      "name": "Plains",
+      "types": "Basic Land - Plains",
+      "text": "({T}: Add {W}.)"
+     },
+     {
+      "id": 58,
+      "name": "Plains",
+      "types": "Basic Land - Plains",
+      "text": "({T}: Add {W}.)"
+     },
+     {
+      "id": 59,
+      "name": "Plains",
+      "types": "Basic Land - Plains",
+      "text": "({T}: Add {W}.)"
+     },
+     {
+      "id": 60,
+      "name": "Plains",
+      "types": "Basic Land - Plains",
+      "text": "({T}: Add {W}.)"
+     },
+     {
+      "id": 61,
+      "name": "Plains",
+      "types": "Basic Land - Plains",
+      "text": "({T}: Add {W}.)"
+     },
+     {
+      "id": 62,
+      "name": "Plains",
+      "types": "Basic Land - Plains",
+      "text": "({T}: Add {W}.)"
+     },
+     {
+      "id": 63,
+      "name": "Plains",
+      "types": "Basic Land - Plains",
+      "text": "({T}: Add {W}.)"
+     },
+     {
+      "id": 64,
+      "name": "Plains",
+      "types": "Basic Land - Plains",
+      "text": "({T}: Add {W}.)"
+     },
+     {
+      "id": 65,
+      "name": "Plains",
+      "types": "Basic Land - Plains",
+      "text": "({T}: Add {W}.)"
+     },
+     {
+      "id": 66,
+      "name": "Plains",
+      "types": "Basic Land - Plains",
+      "text": "({T}: Add {W}.)"
+     }
+    ],
+    "lands_total": 12,
+    "lands_untapped": 12,
+    "mana_available": 12,
+    "graveyard": [],
+    "graveyard_count": 0
+   }
+  ],
+  "hand": [
+   {
+    "id": 1,
+    "name": "Chromatic Sphere",
+    "mana_cost": "{1}",
+    "mana_value": 1,
+    "types": "Artifact",
+    "oracle_text": "{1}, {T}, Sacrifice Chromatic Sphere: Add one mana of any color. Draw a card."
+   },
+   {
+    "id": 2,
+    "name": "Chain of Vapor",
+    "mana_cost": "{U}",
+    "mana_value": 1,
+    "types": "Instant",
+    "oracle_text": "Return target nonland permanent to its owner's hand. Then that permanent's controller may sacrifice a land. If the player does, they may copy this spell and may choose a new target for that copy."
+   },
+   {
+    "id": 3,
+    "name": "Blinkmoth Infusion",
+    "mana_cost": "{12}{U}{U}",
+    "mana_value": 14,
+    "types": "Instant",
+    "oracle_text": "Affinity for artifacts (This spell costs {1} less to cast for each artifact you control.)\\nUntap all artifacts."
+   },
+   {
+    "id": 4,
+    "name": "Mind's Desire",
+    "mana_cost": "{4}{U}{U}",
+    "mana_value": 6,
+    "types": "Sorcery",
+    "oracle_text": "Shuffle your library. Then exile the top card of your library. Until end of turn, you may play that card without paying its mana cost.\\nStorm (When you cast this spell, copy it for each spell cast before it this turn.)"
+   },
+   {
+    "id": 5,
+    "name": "Sprouting Vines",
+    "mana_cost": "{2}{G}",
+    "mana_value": 3,
+    "types": "Instant",
+    "oracle_text": "Search your library for a basic land card, reveal that card, put it into your hand, then shuffle.\\nStorm (When you cast this spell, copy it for each spell cast before it this turn.)"
+   },
+   {
+    "id": 6,
+    "name": "Rampant Growth",
+    "mana_cost": "{1}{G}",
+    "mana_value": 2,
+    "types": "Sorcery",
+    "oracle_text": "Search your library for a basic land card, put that card onto the battlefield tapped, then shuffle."
+   },
+   {
+    "id": 7,
+    "name": "Serum Visions",
+    "mana_cost": "{U}",
+    "mana_value": 1,
+    "types": "Sorcery",
+    "oracle_text": "Draw a card. Scry 2."
+   }
+  ],
+  "stack": [],
+  "recent_log": [],
+  "log_size": 3,
+  "known_texts": {
+   "Tendrils of Agony": "{2}{B}{B} [Sorcery] Target player loses 2 life and you gain 2 life.\\nStorm (When you cast this spell, copy it for each spell cast before it this turn. You may choose new targets for the copies.)"
+  }
+ },
+ "kind": {
+  "opponents": 1,
+  "their_life": {
+   "Chulane": 28
+  },
+  "won_by": [
+   "combat damage"
+  ],
+  "plays": 34,
+  "questions": 74,
+  "extra_turns": 0,
+  "shuffles": 22,
+  "attack_wins": "no",
+  "forge_ai_wins_unopposed": false,
+  "random_wins_unopposed": "0/20"
+ },
+ "measure": {},
+ "proof": {
+  "book": [
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority (go on to the next step)",
+    "of": 14,
+    "then": 1
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Composite Golem 4/4: Attack Chulane, 28 life, 0 untapped creature(s)",
+    "of": 2,
+    "then": 2
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Pass priority",
+    "of": 7,
+    "then": 3
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pass priority",
+    "of": 9,
+    "then": 4
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Activate Chrome Mox: {T}: Add one mana of any of the exiled card's colors.",
+    "of": 14,
+    "then": 5
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Cast Chromatic Sphere {1}",
+    "of": 13,
+    "then": 6
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Pass priority",
+    "of": 8,
+    "then": 7
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Activate Seat of the Synod: {T}: Add {U}.",
+    "of": 13,
+    "then": 8
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Activate Temple of the False God: {T}: Add {C}{C}. Activate only if you control five or more lands.",
+    "of": 12,
+    "then": 9
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Activate Temple of the False God: {T}: Add {C}{C}. Activate only if you control five or more lands.",
+    "of": 12,
+    "then": 10
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Activate Temple of the False God: {T}: Add {C}{C}. Activate only if you control five or more lands.",
+    "of": 12,
+    "then": 11
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Activate Temple of the False God: {T}: Add {C}{C}. Activate only if you control five or more lands.",
+    "of": 12,
+    "then": 12
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Activate Ur-Golem's Eye: {T}: Add {C}{C}.",
+    "of": 11,
+    "then": 13
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Activate Ur-Golem's Eye: {T}: Add {C}{C}.",
+    "of": 11,
+    "then": 14
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Activate Ur-Golem's Eye: {T}: Add {C}{C}.",
+    "of": 11,
+    "then": 15
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Cast Chain of Vapor {U}",
+    "of": 10,
+    "then": 16
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Chain of Vapor",
+     "Choose targets",
+     "MAIN2"
+    ],
+    "say": "Chrome Mox (yours, Battlefield)",
+    "of": 5,
+    "then": 17
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Pass priority",
+    "of": 4,
+    "then": 18
+   },
+   {
+    "ask": [
+     "confirm",
+     "Chain of Vapor",
+     "Pay to prevent an effect",
+     "MAIN2"
+    ],
+    "say": "Sacrifice a land",
+    "of": 2,
+    "then": 19
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "Chain of Vapor",
+     "Sacrifice 1 to pay: Sacrifice a land",
+     "MAIN2"
+    ],
+    "say": "Temple of the False God — Land (4 copies)",
+    "of": 2,
+    "then": 20
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Chain of Vapor",
+     "Choose the targets (you may keep the current ones)",
+     "MAIN2"
+    ],
+    "say": "Ur-Golem's Eye (yours, Battlefield) (3 copies)",
+    "of": 4,
+    "then": 21
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Pass priority",
+    "of": 4,
+    "then": 22
+   },
+   {
+    "ask": [
+     "confirm",
+     "Chain of Vapor",
+     "Pay to prevent an effect",
+     "MAIN2"
+    ],
+    "say": "Sacrifice a land",
+    "of": 2,
+    "then": 23
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "Chain of Vapor",
+     "Sacrifice 1 to pay: Sacrifice a land",
+     "MAIN2"
+    ],
+    "say": "Temple of the False God — Land (3 copies)",
+    "of": 2,
+    "then": 24
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Chain of Vapor",
+     "Choose the targets (you may keep the current ones)",
+     "MAIN2"
+    ],
+    "say": "Ur-Golem's Eye (yours, Battlefield) (2 copies)",
+    "of": 4,
+    "then": 25
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Pass priority",
+    "of": 4,
+    "then": 26
+   },
+   {
+    "ask": [
+     "confirm",
+     "Chain of Vapor",
+     "Pay to prevent an effect",
+     "MAIN2"
+    ],
+    "say": "Sacrifice a land",
+    "of": 2,
+    "then": 27
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "Chain of Vapor",
+     "Sacrifice 1 to pay: Sacrifice a land",
+     "MAIN2"
+    ],
+    "say": "Temple of the False God — Land (2 copies)",
+    "of": 2,
+    "then": 28
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Chain of Vapor",
+     "Choose the targets (you may keep the current ones)",
+     "MAIN2"
+    ],
+    "say": "Ur-Golem's Eye (yours, Battlefield)",
+    "of": 4,
+    "then": 29
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Pass priority",
+    "of": 4,
+    "then": 30
+   },
+   {
+    "ask": [
+     "confirm",
+     "Chain of Vapor",
+     "Pay to prevent an effect",
+     "MAIN2"
+    ],
+    "say": "Sacrifice a land",
+    "of": 2,
+    "then": 31
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "Chain of Vapor",
+     "Sacrifice 1 to pay: Sacrifice a land",
+     "MAIN2"
+    ],
+    "say": "Temple of the False God — Land",
+    "of": 2,
+    "then": 32
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Chain of Vapor",
+     "Choose the targets (you may keep the current ones)",
+     "MAIN2"
+    ],
+    "say": "Chromatic Sphere (yours, Battlefield)",
+    "of": 3,
+    "then": 33
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Pass priority",
+    "of": 4,
+    "then": 34
+   },
+   {
+    "ask": [
+     "confirm",
+     "Chain of Vapor",
+     "Pay to prevent an effect",
+     "MAIN2"
+    ],
+    "say": "Don't pay",
+    "of": 2,
+    "then": 35
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Cast Ur-Golem's Eye {4}",
+    "of": 11,
+    "then": 36
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 37
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Cast Ur-Golem's Eye {4}",
+    "of": 11,
+    "then": 38
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Pass priority",
+    "of": 4,
+    "then": 39
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Cast Ur-Golem's Eye {4}",
+    "of": 10,
+    "then": 40
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Pass priority",
+    "of": 4,
+    "then": 41
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Cast Chromatic Sphere {1}",
+    "of": 9,
+    "then": 42
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Pass priority",
+    "of": 4,
+    "then": 43
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Activate Ur-Golem's Eye: {T}: Add {C}{C}.",
+    "of": 8,
+    "then": 44
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Activate Ur-Golem's Eye: {T}: Add {C}{C}.",
+    "of": 8,
+    "then": 45
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Activate Ur-Golem's Eye: {T}: Add {C}{C}.",
+    "of": 8,
+    "then": 46
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Cast Chrome Mox {0}",
+    "of": 7,
+    "then": 47
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Pass priority",
+    "of": 4,
+    "then": 48
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Pass priority",
+    "of": 5,
+    "then": 49
+   },
+   {
+    "ask": [
+     "confirm",
+     "Chrome Mox",
+     "Use this optional triggered ability",
+     "MAIN2"
+    ],
+    "say": "Yes: put it on the stack",
+    "of": 2,
+    "then": 50
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "Chrome Mox",
+     "Select a card from your hand",
+     "MAIN2"
+    ],
+    "say": "Serum Visions {U} — Sorcery",
+    "of": 6,
+    "then": 51
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Activate Chrome Mox: {T}: Add one mana of any of the exiled card's colors.",
+    "of": 9,
+    "then": 52
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Cast Blinkmoth Infusion {12}{U}{U}",
+    "of": 8,
+    "then": 53
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 54
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Activate Seat of the Synod: {T}: Add {U}.",
+    "of": 9,
+    "then": 55
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Activate Chrome Mox: {T}: Add one mana of any of the exiled card's colors.",
+    "of": 8,
+    "then": 56
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Activate Ur-Golem's Eye: {T}: Add {C}{C}.",
+    "of": 7,
+    "then": 57
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Activate Ur-Golem's Eye: {T}: Add {C}{C}.",
+    "of": 7,
+    "then": 58
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Activate Ur-Golem's Eye: {T}: Add {C}{C}.",
+    "of": 7,
+    "then": 59
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Cast Rampant Growth {1}{G}",
+    "of": 6,
+    "then": 60
+   },
+   {
+    "ask": [
+     "choose_modes",
+     "Rampant Growth",
+     "Which of your floating mana pays {1}{G}",
+     "MAIN2"
+    ],
+    "say": "Pay with {W}{G}, keep {U}{U}{B}{R}{C}{C}{C}{C}{C}{C}{C}{C}",
+    "of": 5,
+    "then": 61
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 62
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "Rampant Growth",
+     "Select a card from your library",
+     "MAIN2"
+    ],
+    "say": "Forest — Basic Land - Forest (22 copies)",
+    "of": 2,
+    "then": 63
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Cast Mind's Desire {4}{U}{U}",
+    "of": 3,
+    "then": 64
+   },
+   {
+    "ask": [
+     "choose_modes",
+     "Mind's Desire",
+     "Which of your floating mana pays {4}{U}{U}",
+     "MAIN2"
+    ],
+    "say": "Pay with {W}{U}{U}{B}{R}{C}, keep {C}{C}{C}{C}{C}{C}",
+    "of": 8,
+    "then": 65
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 66
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "",
+     "Order your simultaneous triggers: list all of them, the first to resolve first",
+     "MAIN2"
+    ],
+    "say": "Mind's Desire (a copy) / Mind's Desire (a copy) / Mind's Desire (a copy) / Mind's Desire (a copy) / Mind's Desire (a copy) / Mind's Desire (a copy) / Mind's Desire (a copy) / Mind's Desire (a copy) / Mind's Desire (a copy)",
+    "of": 1,
+    "then": 67
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 68
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 69
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 70
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 71
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 72
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 73
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 74
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 75
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 76
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 77
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Play Forest from exile",
+    "of": 12,
+    "then": 78
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Activate Forest: {T}: Add {G}.",
+    "of": 5,
+    "then": 79
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Cast Sprouting Vines {2}{G}",
+    "of": 4,
+    "then": 80
+   },
+   {
+    "ask": [
+     "choose_modes",
+     "Sprouting Vines",
+     "Which of your floating mana pays {2}{G}",
+     "MAIN2"
+    ],
+    "say": "Pay with {W}{B}{G}, keep {R}{C}{C}{C}",
+    "of": 7,
+    "then": 81
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 82
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "",
+     "Order your simultaneous triggers: list all of them, the first to resolve first",
+     "MAIN2"
+    ],
+    "say": "Sprouting Vines (a copy) / Sprouting Vines (a copy) / Sprouting Vines (a copy) / Sprouting Vines (a copy) / Sprouting Vines (a copy) / Sprouting Vines (a copy) / Sprouting Vines (a copy) / Sprouting Vines (a copy) / Sprouting Vines (a copy) / Sprouting Vines (a copy)",
+    "of": 1,
+    "then": 83
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 84
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "Sprouting Vines",
+     "Select a card from your library",
+     "MAIN2"
+    ],
+    "say": "Forest — Basic Land - Forest (12 copies)",
+    "of": 2,
+    "then": 85
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 86
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "Sprouting Vines",
+     "Select a card from your library",
+     "MAIN2"
+    ],
+    "say": "Forest — Basic Land - Forest (11 copies)",
+    "of": 2,
+    "then": 87
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 88
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "Sprouting Vines",
+     "Select a card from your library",
+     "MAIN2"
+    ],
+    "say": "Forest — Basic Land - Forest (10 copies)",
+    "of": 2,
+    "then": 89
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 90
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "Sprouting Vines",
+     "Select a card from your library",
+     "MAIN2"
+    ],
+    "say": "Forest — Basic Land - Forest (9 copies)",
+    "of": 2,
+    "then": 91
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 92
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "Sprouting Vines",
+     "Select a card from your library",
+     "MAIN2"
+    ],
+    "say": "Forest — Basic Land - Forest (8 copies)",
+    "of": 2,
+    "then": 93
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 94
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "Sprouting Vines",
+     "Select a card from your library",
+     "MAIN2"
+    ],
+    "say": "Forest — Basic Land - Forest (7 copies)",
+    "of": 2,
+    "then": 95
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 96
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "Sprouting Vines",
+     "Select a card from your library",
+     "MAIN2"
+    ],
+    "say": "Forest — Basic Land - Forest (6 copies)",
+    "of": 2,
+    "then": 97
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 98
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "Sprouting Vines",
+     "Select a card from your library",
+     "MAIN2"
+    ],
+    "say": "Forest — Basic Land - Forest (5 copies)",
+    "of": 2,
+    "then": 99
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 100
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "Sprouting Vines",
+     "Select a card from your library",
+     "MAIN2"
+    ],
+    "say": "Forest — Basic Land - Forest (4 copies)",
+    "of": 2,
+    "then": 101
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 102
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "Sprouting Vines",
+     "Select a card from your library",
+     "MAIN2"
+    ],
+    "say": "Forest — Basic Land - Forest (3 copies)",
+    "of": 2,
+    "then": 103
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 104
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "Sprouting Vines",
+     "Select a card from your library",
+     "MAIN2"
+    ],
+    "say": "Forest — Basic Land - Forest (2 copies)",
+    "of": 2,
+    "then": 105
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Activate Chromatic Sphere: {1}, {T}, Sacrifice CARDNAME: Add one mana of any color. Draw a card.",
+    "of": 3,
+    "then": 106
+   },
+   {
+    "ask": [
+     "choose_modes",
+     "Chromatic Sphere",
+     "Which of your floating mana pays {1}",
+     "MAIN2"
+    ],
+    "say": "Pay with {W}, keep {B}{R}{C}",
+    "of": 4,
+    "then": 107
+   },
+   {
+    "ask": [
+     "choose_entity",
+     "Chromatic Sphere",
+     "Select Mana to Produce",
+     "MAIN2"
+    ],
+    "say": "black",
+    "of": 5,
+    "then": 108
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Cast Tendrils of Agony {0} from exile",
+    "of": 2,
+    "then": 109
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Tendrils of Agony",
+     "Choose targets",
+     "MAIN2"
+    ],
+    "say": "Chulane, 24 life",
+    "of": 2,
+    "then": 110
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "",
+     "Order your simultaneous triggers: list all of them, the first to resolve first",
+     "MAIN2"
+    ],
+    "say": "Tendrils of Agony (a copy) / Tendrils of Agony (a copy) / Tendrils of Agony (a copy) / Tendrils of Agony (a copy) / Tendrils of Agony (a copy) / Tendrils of Agony (a copy) / Tendrils of Agony (a copy) / Tendrils of Agony (a copy) / Tendrils of Agony (a copy) / Tendrils of Agony (a copy) / Tendrils of Agony (a copy)",
+    "of": 1,
+    "then": 111
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Tendrils of Agony",
+     "Choose the targets (you may keep the current ones)",
+     "MAIN2"
+    ],
+    "say": "Chulane, 24 life",
+    "of": 2,
+    "then": 112
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Tendrils of Agony",
+     "Choose the targets (you may keep the current ones)",
+     "MAIN2"
+    ],
+    "say": "Chulane, 24 life",
+    "of": 2,
+    "then": 113
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Tendrils of Agony",
+     "Choose the targets (you may keep the current ones)",
+     "MAIN2"
+    ],
+    "say": "Chulane, 24 life",
+    "of": 2,
+    "then": 114
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Tendrils of Agony",
+     "Choose the targets (you may keep the current ones)",
+     "MAIN2"
+    ],
+    "say": "Chulane, 24 life",
+    "of": 2,
+    "then": 115
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Tendrils of Agony",
+     "Choose the targets (you may keep the current ones)",
+     "MAIN2"
+    ],
+    "say": "Chulane, 24 life",
+    "of": 2,
+    "then": 116
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Tendrils of Agony",
+     "Choose the targets (you may keep the current ones)",
+     "MAIN2"
+    ],
+    "say": "Chulane, 24 life",
+    "of": 2,
+    "then": 117
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Tendrils of Agony",
+     "Choose the targets (you may keep the current ones)",
+     "MAIN2"
+    ],
+    "say": "Chulane, 24 life",
+    "of": 2,
+    "then": 118
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Tendrils of Agony",
+     "Choose the targets (you may keep the current ones)",
+     "MAIN2"
+    ],
+    "say": "Chulane, 24 life",
+    "of": 2,
+    "then": 119
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Tendrils of Agony",
+     "Choose the targets (you may keep the current ones)",
+     "MAIN2"
+    ],
+    "say": "Chulane, 24 life",
+    "of": 2,
+    "then": 120
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Tendrils of Agony",
+     "Choose the targets (you may keep the current ones)",
+     "MAIN2"
+    ],
+    "say": "Chulane, 24 life",
+    "of": 2,
+    "then": 121
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Tendrils of Agony",
+     "Choose the targets (you may keep the current ones)",
+     "MAIN2"
+    ],
+    "say": "Chulane, 24 life",
+    "of": 2,
+    "then": -1
+   }
+  ],
+  "cards": [
+   "Blinkmoth Infusion",
+   "Chain of Vapor",
+   "Chromatic Sphere",
+   "Chrome Mox",
+   "Forest",
+   "Mind's Desire",
+   "Rampant Growth",
+   "Seat of the Synod",
+   "Sprouting Vines",
+   "Temple of the False God",
+   "Tendrils of Agony",
+   "Ur-Golem's Eye"
+  ],
+  "library": "shown",
+  "runs": 3,
+  "opponents_questions": 0,
+  "whole": true,
+  "other_draws": {
+   "3": [
+    {
+     "ask": [
+      "choose_action",
+      "",
+      "Your main phase, the stack is empty: choose a play or pass",
+      "MAIN1"
+     ],
+     "say": "Pass priority (go on to the next step)",
+     "of": 14,
+     "then": 1
+    },
+    {
+     "ask": [
+      "declare_attackers",
+      "",
+      "Declare attackers: one choice for each creature that can attack",
+      "COMBAT_DECLARE_ATTACKERS"
+     ],
+     "say": "Composite Golem 4/4: Attack Chulane, 28 life, 0 untapped creature(s)",
+     "of": 2,
+     "then": 2
+    },
+    {
+     "ask": [
+      "choose_action",
+      "",
+      "You have priority on your turn: choose a play or pass",
+      "COMBAT_DECLARE_ATTACKERS"
+     ],
+     "say": "Pass priority",
+     "of": 7,
+     "then": 3
+    },
+    {
+     "ask": [
+      "choose_action",
+      "",
+      "You have priority on your turn: choose a play or pass",
+      "COMBAT_DECLARE_BLOCKERS"
+     ],
+     "say": "Pass priority",
+     "of": 9,
+     "then": 4
+    },
+    {
+     "ask": [
+      "choose_action",
+      "",
+      "Your main phase, the stack is empty: choose a play or pass",
+      "MAIN2"
+     ],
+     "say": "Activate Chrome Mox: {T}: Add one mana of any of the exiled card's colors.",
+     "of": 14,
+     "then": 5
+    },
+    {
+     "ask": [
+      "choose_action",
+      "",
+      "Your main phase, the stack is empty: choose a play or pass",
+      "MAIN2"
+     ],
+     "say": "Cast Chromatic Sphere {1}",
+     "of": 13,
+     "then": 6
+    },
+    {
+     "ask": [
+      "choose_action",
+      "",
+      "You have priority on your turn: choose a play or pass",
+      "MAIN2"
+     ],
+     "say": "Pass priority",
+     "of": 8,
+     "then": 7
+    },
+    {
+     "ask": [
+      "choose_action",
+      "",
+      "Your main phase, the stack is empty: choose a play or pass",
+      "MAIN2"
+     ],
+     "say": "Activate Seat of the Synod: {T}: Add {U}.",
+     "of": 13,
+     "then": 8
+    },
+    {
+     "ask": [
+      "choose_action",
+      "",
+      "Your main phase, the stack is empty: choose a play or pass",
+      "MAIN2"
+     ],
+     "say": "Activate Temple of the False God: {T}: Add {C}{C}. Activate only if you control five or more lands.",
+     "of": 12,
+     "then": 9
+    },
+    {
+     "ask": [
+      "choose_action",
+      "",
+      "Your main phase, the stack is empty: choose a play or pass",
+      "MAIN2"
+     ],
+     "say": "Activate Temple of the False God: {T}: Add {C}{C}. Activate only if you control five or more lands.",
+     "of": 12,
+     "then": 10
+    },
+    {
+     "ask": [
+      "choose_action",
+      "",
+      "Your main phase, the stack is empty: choose a play or pass",
+      "MAIN2"
+     ],
+     "say": "Activate Temple of the False God: {T}: Add {C}{C}. Activate only if you control five or more lands.",
+     "of": 12,
+     "then": 11
+    },
+    {
+     "ask": [
+      "choose_action",
+      "",
+      "Your main phase, the stack is empty: choose a play or pass",
+      "MAIN2"
+     ],
+     "say": "Activate Temple of the False God: {T}: Add {C}{C}. Activate only if you control five or more lands.",
+     "of": 12,
+     "then": 12
+    },
+    {
+     "ask": [
+      "choose_action",
+      "",
+      "Your main phase, the stack is empty: choose a play or pass",
+      "MAIN2"
+     ],
+     "say": "Activate Ur-Golem's Eye: {T}: Add {C}{C}.",
+     "of": 11,
+     "then": 13
+    },
+    {
+     "ask": [
+      "choose_action",
+      "",
+      "Your main phase, the stack is empty: choose a play or pass",
+      "MAIN2"
+     ],
+     "say": "Activate Ur-Golem's Eye: {T}: Add {C}{C}.",
+     "of": 11,
+     "then": 14
+    },
+    {
+     "ask": [
+      "choose_action",
+      "",
+      "Your main phase, the stack is empty: choose a play or pass",
+      "MAIN2"
+     ],
+     "say": "Activate Ur-Golem's Eye: {T}: Add {C}{C}.",
+     "of": 11,
+     "then": 15
+    },
+    {
+     "ask": [
+      "choose_action",
+      "",
+      "Your main phase, the stack is empty: choose a play or pass",
+      "MAIN2"
+     ],
+     "say": "Cast Chain of Vapor {U}",
+     "of": 10,
+     "then": 16
+    },
+    {
+     "ask": [
+      "choose_targets",
+      "Chain of Vapor",
+      "Choose targets",
+      "MAIN2"
+     ],
+     "say": "Chrome Mox (yours, Battlefield)",
+     "of": 5,
+     "then": 17
+    },
+    {
+     "ask": [
+      "choose_action",
+      "",
+      "You have priority on your turn: choose a play or pass",
+      "MAIN2"
+     ],
+     "say": "Pass priority",
+     "of": 4,
+     "then": 18
+    },
+    {
+     "ask": [
+      "confirm",
+      "Chain of Vapor",
+      "Pay to prevent an effect",
+      "MAIN2"
+     ],
+     "say": "Sacrifice a land",
+     "of": 2,
+     "then": 19
+    },
+    {
+     "ask": [
+      "choose_cards",
+      "Chain of Vapor",
+      "Sacrifice 1 to pay: Sacrifice a land",
+      "MAIN2"
+     ],
+     "say": "Temple of the False God — Land (4 copies)",
+     "of": 2,
+     "then": 20
+    },
+    {
+     "ask": [
+      "choose_targets",
+      "Chain of Vapor",
+      "Choose the targets (you may keep the current ones)",
+      "MAIN2"
+     ],
+     "say": "Ur-Golem's Eye (yours, Battlefield) (3 copies)",
+     "of": 4,
+     "then": 21
+    },
+    {
+     "ask": [
+      "choose_action",
+      "",
+      "You have priority on your turn: choose a play or pass",
+      "MAIN2"
+     ],
+     "say": "Pass priority",
+     "of": 4,
+     "then": 22
+    },
+    {
+     "ask": [
+      "confirm",
+      "Chain of Vapor",
+      "Pay to prevent an effect",
+      "MAIN2"
+     ],
+     "say": "Sacrifice a land",
+     "of": 2,
+     "then": 23
+    },
+    {
+     "ask": [
+      "choose_cards",
+      "Chain of Vapor",
+      "Sacrifice 1 to pay: Sacrifice a land",
+      "MAIN2"
+     ],
+     "say": "Temple of the False God — Land (3 copies)",
+     "of": 2,
+     "then": 24
+    },
+    {
+     "ask": [
+      "choose_targets",
+      "Chain of Vapor",
+      "Choose the targets (you may keep the current ones)",
+      "MAIN2"
+     ],
+     "say": "Ur-Golem's Eye (yours, Battlefield) (2 copies)",
+     "of": 4,
+     "then": 25
+    },
+    {
+     "ask": [
+      "choose_action",
+      "",
+      "You have priority on your turn: choose a play or pass",
+      "MAIN2"
+     ],
+     "say": "Pass priority",
+     "of": 4,
+     "then": 26
+    },
+    {
+     "ask": [
+      "confirm",
+      "Chain of Vapor",
+      "Pay to prevent an effect",
+      "MAIN2"
+     ],
+     "say": "Sacrifice a land",
+     "of": 2,
+     "then": 27
+    },
+    {
+     "ask": [
+      "choose_cards",
+      "Chain of Vapor",
+      "Sacrifice 1 to pay: Sacrifice a land",
+      "MAIN2"
+     ],
+     "say": "Temple of the False God — Land (2 copies)",
+     "of": 2,
+     "then": 28
+    },
+    {
+     "ask": [
+      "choose_targets",
+      "Chain of Vapor",
+      "Choose the targets (you may keep the current ones)",
+      "MAIN2"
+     ],
+     "say": "Ur-Golem's Eye (yours, Battlefield)",
+     "of": 4,
+     "then": 29
+    },
+    {
+     "ask": [
+      "choose_action",
+      "",
+      "You have priority on your turn: choose a play or pass",
+      "MAIN2"
+     ],
+     "say": "Pass priority",
+     "of": 4,
+     "then": 30
+    },
+    {
+     "ask": [
+      "confirm",
+      "Chain of Vapor",
+      "Pay to prevent an effect",
+      "MAIN2"
+     ],
+     "say": "Sacrifice a land",
+     "of": 2,
+     "then": 31
+    },
+    {
+     "ask": [
+      "choose_cards",
+      "Chain of Vapor",
+      "Sacrifice 1 to pay: Sacrifice a land",
+      "MAIN2"
+     ],
+     "say": "Temple of the False God — Land",
+     "of": 2,
+     "then": 32
+    },
+    {
+     "ask": [
+      "choose_targets",
+      "Chain of Vapor",
+      "Choose the targets (you may keep the current ones)",
+      "MAIN2"
+     ],
+     "say": "Chromatic Sphere (yours, Battlefield)",
+     "of": 3,
+     "then": 33
+    },
+    {
+     "ask": [
+      "choose_action",
+      "",
+      "You have priority on your turn: choose a play or pass",
+      "MAIN2"
+     ],
+     "say": "Pass priority",
+     "of": 4,
+     "then": 34
+    },
+    {
+     "ask": [
+      "confirm",
+      "Chain of Vapor",
+      "Pay to prevent an effect",
+      "MAIN2"
+     ],
+     "say": "Don't pay",
+     "of": 2,
+     "then": 35
+    },
+    {
+     "ask": [
+      "choose_action",
+      "",
+      "Your main phase, the stack is empty: choose a play or pass",
+      "MAIN2"
+     ],
+     "say": "Cast Ur-Golem's Eye {4}",
+     "of": 11,
+     "then": 36
+    },
+    {
+     "ask": [
+      "choose_action",
+      "",
+      "You have priority on your turn: choose a play or pass",
+      "MAIN2"
+     ],
+     "say": "Pass priority",
+     "of": 3,
+     "then": 37
+    },
+    {
+     "ask": [
+      "choose_action",
+      "",
+      "Your main phase, the stack is empty: choose a play or pass",
+      "MAIN2"
+     ],
+     "say": "Cast Ur-Golem's Eye {4}",
+     "of": 11,
+     "then": 38
+    },
+    {
+     "ask": [
+      "choose_action",
+      "",
+      "You have priority on your turn: choose a play or pass",
+      "MAIN2"
+     ],
+     "say": "Pass priority",
+     "of": 4,
+     "then": 39
+    },
+    {
+     "ask": [
+      "choose_action",
+      "",
+      "Your main phase, the stack is empty: choose a play or pass",
+      "MAIN2"
+     ],
+     "say": "Cast Ur-Golem's Eye {4}",
+     "of": 10,
+     "then": 40
+    },
+    {
+     "ask": [
+      "choose_action",
+      "",
+      "You have priority on your turn: choose a play or pass",
+      "MAIN2"
+     ],
+     "say": "Pass priority",
+     "of": 4,
+     "then": 41
+    },
+    {
+     "ask": [
+      "choose_action",
+      "",
+      "Your main phase, the stack is empty: choose a play or pass",
+      "MAIN2"
+     ],
+     "say": "Cast Chromatic Sphere {1}",
+     "of": 9,
+     "then": 42
+    },
+    {
+     "ask": [
+      "choose_action",
+      "",
+      "You have priority on your turn: choose a play or pass",
+      "MAIN2"
+     ],
+     "say": "Pass priority",
+     "of": 4,
+     "then": 43
+    },
+    {
+     "ask": [
+      "choose_action",
+      "",
+      "Your main phase, the stack is empty: choose a play or pass",
+      "MAIN2"
+     ],
+     "say": "Activate Ur-Golem's Eye: {T}: Add {C}{C}.",
+     "of": 8,
+     "then": 44
+    },
+    {
+     "ask": [
+      "choose_action",
+      "",
+      "Your main phase, the stack is empty: choose a play or pass",
+      "MAIN2"
+     ],
+     "say": "Activate Ur-Golem's Eye: {T}: Add {C}{C}.",
+     "of": 8,
+     "then": 45
+    },
+    {
+     "ask": [
+      "choose_action",
+      "",
+      "Your main phase, the stack is empty: choose a play or pass",
+      "MAIN2"
+     ],
+     "say": "Activate Ur-Golem's Eye: {T}: Add {C}{C}.",
+     "of": 8,
+     "then": 46
+    },
+    {
+     "ask": [
+      "choose_action",
+      "",
+      "Your main phase, the stack is empty: choose a play or pass",
+      "MAIN2"
+     ],
+     "say": "Cast Chrome Mox {0}",
+     "of": 7,
+     "then": 47
+    },
+    {
+     "ask": [
+      "choose_action",
+      "",
+      "You have priority on your turn: choose a play or pass",
+      "MAIN2"
+     ],
+     "say": "Pass priority",
+     "of": 4,
+     "then": 48
+    },
+    {
+     "ask": [
+      "choose_action",
+      "",
+      "You have priority on your turn: choose a play or pass",
+      "MAIN2"
+     ],
+     "say": "Pass priority",
+     "of": 5,
+     "then": 49
+    },
+    {
+     "ask": [
+      "confirm",
+      "Chrome Mox",
+      "Use this optional triggered ability",
+      "MAIN2"
+     ],
+     "say": "Yes: put it on the stack",
+     "of": 2,
+     "then": 50
+    },
+    {
+     "ask": [
+      "choose_cards",
+      "Chrome Mox",
+      "Select a card from your hand",
+      "MAIN2"
+     ],
+     "say": "Serum Visions {U} — Sorcery",
+     "of": 6,
+     "then": 51
+    },
+    {
+     "ask": [
+      "choose_action",
+      "",
+      "Your main phase, the stack is empty: choose a play or pass",
+      "MAIN2"
+     ],
+     "say": "Activate Chrome Mox: {T}: Add one mana of any of the exiled card's colors.",
+     "of": 9,
+     "then": 52
+    },
+    {
+     "ask": [
+      "choose_action",
+      "",
+      "Your main phase, the stack is empty: choose a play or pass",
+      "MAIN2"
+     ],
+     "say": "Cast Blinkmoth Infusion {12}{U}{U}",
+     "of": 8,
+     "then": 53
+    },
+    {
+     "ask": [
+      "choose_action",
+      "",
+      "You have priority on your turn: choose a play or pass",
+      "MAIN2"
+     ],
+     "say": "Pass priority",
+     "of": 3,
+     "then": 54
+    },
+    {
+     "ask": [
+      "choose_action",
+      "",
+      "Your main phase, the stack is empty: choose a play or pass",
+      "MAIN2"
+     ],
+     "say": "Activate Seat of the Synod: {T}: Add {U}.",
+     "of": 9,
+     "then": 55
+    },
+    {
+     "ask": [
+      "choose_action",
+      "",
+      "Your main phase, the stack is empty: choose a play or pass",
+      "MAIN2"
+     ],
+     "say": "Activate Chrome Mox: {T}: Add one mana of any of the exiled card's colors.",
+     "of": 8,
+     "then": 56
+    },
+    {
+     "ask": [
+      "choose_action",
+      "",
+      "Your main phase, the stack is empty: choose a play or pass",
+      "MAIN2"
+     ],
+     "say": "Activate Ur-Golem's Eye: {T}: Add {C}{C}.",
+     "of": 7,
+     "then": 57
+    },
+    {
+     "ask": [
+      "choose_action",
+      "",
+      "Your main phase, the stack is empty: choose a play or pass",
+      "MAIN2"
+     ],
+     "say": "Activate Ur-Golem's Eye: {T}: Add {C}{C}.",
+     "of": 7,
+     "then": 58
+    },
+    {
+     "ask": [
+      "choose_action",
+      "",
+      "Your main phase, the stack is empty: choose a play or pass",
+      "MAIN2"
+     ],
+     "say": "Activate Ur-Golem's Eye: {T}: Add {C}{C}.",
+     "of": 7,
+     "then": 59
+    },
+    {
+     "ask": [
+      "choose_action",
+      "",
+      "Your main phase, the stack is empty: choose a play or pass",
+      "MAIN2"
+     ],
+     "say": "Cast Rampant Growth {1}{G}",
+     "of": 6,
+     "then": 60
+    },
+    {
+     "ask": [
+      "choose_modes",
+      "Rampant Growth",
+      "Which of your floating mana pays {1}{G}",
+      "MAIN2"
+     ],
+     "say": "Pay with {W}{G}, keep {U}{U}{B}{R}{C}{C}{C}{C}{C}{C}{C}{C}",
+     "of": 5,
+     "then": 61
+    },
+    {
+     "ask": [
+      "choose_action",
+      "",
+      "You have priority on your turn: choose a play or pass",
+      "MAIN2"
+     ],
+     "say": "Pass priority",
+     "of": 2,
+     "then": 62
+    },
+    {
+     "ask": [
+      "choose_cards",
+      "Rampant Growth",
+      "Select a card from your library",
+      "MAIN2"
+     ],
+     "say": "Forest — Basic Land - Forest (22 copies)",
+     "of": 2,
+     "then": 63
+    },
+    {
+     "ask": [
+      "choose_action",
+      "",
+      "Your main phase, the stack is empty: choose a play or pass",
+      "MAIN2"
+     ],
+     "say": "Cast Mind's Desire {4}{U}{U}",
+     "of": 3,
+     "then": 64
+    },
+    {
+     "ask": [
+      "choose_modes",
+      "Mind's Desire",
+      "Which of your floating mana pays {4}{U}{U}",
+      "MAIN2"
+     ],
+     "say": "Pay with {W}{U}{U}{B}{R}{C}, keep {C}{C}{C}{C}{C}{C}",
+     "of": 8,
+     "then": 65
+    },
+    {
+     "ask": [
+      "choose_action",
+      "",
+      "You have priority on your turn: choose a play or pass",
+      "MAIN2"
+     ],
+     "say": "Pass priority",
+     "of": 2,
+     "then": 66
+    },
+    {
+     "ask": [
+      "choose_cards",
+      "",
+      "Order your simultaneous triggers: list all of them, the first to resolve first",
+      "MAIN2"
+     ],
+     "say": "Mind's Desire (a copy) / Mind's Desire (a copy) / Mind's Desire (a copy) / Mind's Desire (a copy) / Mind's Desire (a copy) / Mind's Desire (a copy) / Mind's Desire (a copy) / Mind's Desire (a copy) / Mind's Desire (a copy)",
+     "of": 1,
+     "then": 67
+    },
+    {
+     "ask": [
+      "choose_action",
+      "",
+      "You have priority on your turn: choose a play or pass",
+      "MAIN2"
+     ],
+     "say": "Pass priority",
+     "of": 2,
+     "then": 68
+    },
+    {
+     "ask": [
+      "choose_action",
+      "",
+      "You have priority on your turn: choose a play or pass",
+      "MAIN2"
+     ],
+     "say": "Pass priority",
+     "of": 2,
+     "then": 69
+    },
+    {
+     "ask": [
+      "choose_action",
+      "",
+      "You have priority on your turn: choose a play or pass",
+      "MAIN2"
+     ],
+     "say": "Pass priority",
+     "of": 2,
+     "then": 70
+    },
+    {
+     "ask": [
+      "choose_action",
+      "",
+      "You have priority on your turn: choose a play or pass",
+      "MAIN2"
+     ],
+     "say": "Pass priority",
+     "of": 2,
+     "then": 71
+    },
+    {
+     "ask": [
+      "choose_action",
+      "",
+      "You have priority on your turn: choose a play or pass",
+      "MAIN2"
+     ],
+     "say": "Pass priority",
+     "of": 2,
+     "then": 72
+    },
+    {
+     "ask": [
+      "choose_action",
+      "",
+      "You have priority on your turn: choose a play or pass",
+      "MAIN2"
+     ],
+     "say": "Pass priority",
+     "of": 2,
+     "then": 73
+    },
+    {
+     "ask": [
+      "choose_action",
+      "",
+      "You have priority on your turn: choose a play or pass",
+      "MAIN2"
+     ],
+     "say": "Pass priority",
+     "of": 2,
+     "then": 74
+    },
+    {
+     "ask": [
+      "choose_action",
+      "",
+      "You have priority on your turn: choose a play or pass",
+      "MAIN2"
+     ],
+     "say": "Pass priority",
+     "of": 2,
+     "then": 75
+    },
+    {
+     "ask": [
+      "choose_action",
+      "",
+      "You have priority on your turn: choose a play or pass",
+      "MAIN2"
+     ],
+     "say": "Pass priority",
+     "of": 2,
+     "then": 76
+    },
+    {
+     "ask": [
+      "choose_action",
+      "",
+      "You have priority on your turn: choose a play or pass",
+      "MAIN2"
+     ],
+     "say": "Pass priority",
+     "of": 2,
+     "then": 77
+    },
+    {
+     "ask": [
+      "choose_action",
+      "",
+      "Your main phase, the stack is empty: choose a play or pass",
+      "MAIN2"
+     ],
+     "say": "Play Forest from exile",
+     "of": 12,
+     "then": 78
+    },
+    {
+     "ask": [
+      "choose_action",
+      "",
+      "Your main phase, the stack is empty: choose a play or pass",
+      "MAIN2"
+     ],
+     "say": "Activate Forest: {T}: Add {G}.",
+     "of": 4,
+     "then": 79
+    },
+    {
+     "ask": [
+      "choose_action",
+      "",
+      "Your main phase, the stack is empty: choose a play or pass",
+      "MAIN2"
+     ],
+     "say": "Cast Sprouting Vines {2}{G}",
+     "of": 3,
+     "then": 80
+    },
+    {
+     "ask": [
+      "choose_modes",
+      "Sprouting Vines",
+      "Which of your floating mana pays {2}{G}",
+      "MAIN2"
+     ],
+     "say": "Pay with {W}{B}{G}, keep {R}{C}{C}{C}",
+     "of": 7,
+     "then": 81
+    },
+    {
+     "ask": [
+      "choose_action",
+      "",
+      "You have priority on your turn: choose a play or pass",
+      "MAIN2"
+     ],
+     "say": "Pass priority",
+     "of": 2,
+     "then": 82
+    },
+    {
+     "ask": [
+      "choose_cards",
+      "",
+      "Order your simultaneous triggers: list all of them, the first to resolve first",
+      "MAIN2"
+     ],
+     "say": "Sprouting Vines (a copy) / Sprouting Vines (a copy) / Sprouting Vines (a copy) / Sprouting Vines (a copy) / Sprouting Vines (a copy) / Sprouting Vines (a copy) / Sprouting Vines (a copy) / Sprouting Vines (a copy) / Sprouting Vines (a copy) / Sprouting Vines (a copy)",
+     "of": 1,
+     "then": 83
+    },
+    {
+     "ask": [
+      "choose_action",
+      "",
+      "You have priority on your turn: choose a play or pass",
+      "MAIN2"
+     ],
+     "say": "Pass priority",
+     "of": 2,
+     "then": 84
+    },
+    {
+     "ask": [
+      "choose_cards",
+      "Sprouting Vines",
+      "Select a card from your library",
+      "MAIN2"
+     ],
+     "say": "Forest — Basic Land - Forest (11 copies)",
+     "of": 2,
+     "then": 85
+    },
+    {
+     "ask": [
+      "choose_action",
+      "",
+      "You have priority on your turn: choose a play or pass",
+      "MAIN2"
+     ],
+     "say": "Pass priority",
+     "of": 2,
+     "then": 86
+    },
+    {
+     "ask": [
+      "choose_cards",
+      "Sprouting Vines",
+      "Select a card from your library",
+      "MAIN2"
+     ],
+     "say": "Forest — Basic Land - Forest (10 copies)",
+     "of": 2,
+     "then": 87
+    },
+    {
+     "ask": [
+      "choose_action",
+      "",
+      "You have priority on your turn: choose a play or pass",
+      "MAIN2"
+     ],
+     "say": "Pass priority",
+     "of": 2,
+     "then": 88
+    },
+    {
+     "ask": [
+      "choose_cards",
+      "Sprouting Vines",
+      "Select a card from your library",
+      "MAIN2"
+     ],
+     "say": "Forest — Basic Land - Forest (9 copies)",
+     "of": 2,
+     "then": 89
+    },
+    {
+     "ask": [
+      "choose_action",
+      "",
+      "You have priority on your turn: choose a play or pass",
+      "MAIN2"
+     ],
+     "say": "Pass priority",
+     "of": 2,
+     "then": 90
+    },
+    {
+     "ask": [
+      "choose_cards",
+      "Sprouting Vines",
+      "Select a card from your library",
+      "MAIN2"
+     ],
+     "say": "Forest — Basic Land - Forest (8 copies)",
+     "of": 2,
+     "then": 91
+    },
+    {
+     "ask": [
+      "choose_action",
+      "",
+      "You have priority on your turn: choose a play or pass",
+      "MAIN2"
+     ],
+     "say": "Pass priority",
+     "of": 2,
+     "then": 92
+    },
+    {
+     "ask": [
+      "choose_cards",
+      "Sprouting Vines",
+      "Select a card from your library",
+      "MAIN2"
+     ],
+     "say": "Forest — Basic Land - Forest (7 copies)",
+     "of": 2,
+     "then": 93
+    },
+    {
+     "ask": [
+      "choose_action",
+      "",
+      "You have priority on your turn: choose a play or pass",
+      "MAIN2"
+     ],
+     "say": "Activate Chromatic Sphere: {1}, {T}, Sacrifice CARDNAME: Add one mana of any color. Draw a card.",
+     "of": 2,
+     "then": 94
+    },
+    {
+     "ask": [
+      "choose_modes",
+      "Chromatic Sphere",
+      "Which of your floating mana pays {1}",
+      "MAIN2"
+     ],
+     "say": "Pay with {W}, keep {B}{R}{C}",
+     "of": 4,
+     "then": 95
+    },
+    {
+     "ask": [
+      "choose_entity",
+      "Chromatic Sphere",
+      "Select Mana to Produce",
+      "MAIN2"
+     ],
+     "say": "black",
+     "of": 5,
+     "then": 96
+    },
+    {
+     "ask": [
+      "choose_cards",
+      "Sprouting Vines",
+      "Select a card from your library",
+      "MAIN2"
+     ],
+     "say": "Forest — Basic Land - Forest (6 copies)",
+     "of": 2,
+     "then": 97
+    },
+    {
+     "ask": [
+      "choose_cards",
+      "Sprouting Vines",
+      "Select a card from your library",
+      "MAIN2"
+     ],
+     "say": "Forest — Basic Land - Forest (5 copies)",
+     "of": 2,
+     "then": 98
+    },
+    {
+     "ask": [
+      "choose_cards",
+      "Sprouting Vines",
+      "Select a card from your library",
+      "MAIN2"
+     ],
+     "say": "Forest — Basic Land - Forest (4 copies)",
+     "of": 2,
+     "then": 99
+    },
+    {
+     "ask": [
+      "choose_cards",
+      "Sprouting Vines",
+      "Select a card from your library",
+      "MAIN2"
+     ],
+     "say": "Forest — Basic Land - Forest (3 copies)",
+     "of": 2,
+     "then": 100
+    },
+    {
+     "ask": [
+      "choose_cards",
+      "Sprouting Vines",
+      "Select a card from your library",
+      "MAIN2"
+     ],
+     "say": "Forest — Basic Land - Forest (2 copies)",
+     "of": 2,
+     "then": 101
+    },
+    {
+     "ask": [
+      "choose_cards",
+      "Sprouting Vines",
+      "Select a card from your library",
+      "MAIN2"
+     ],
+     "say": "",
+     "of": 2,
+     "then": 102
+    },
+    {
+     "ask": [
+      "choose_action",
+      "",
+      "Your main phase, the stack is empty: choose a play or pass",
+      "MAIN2"
+     ],
+     "say": "Cast Tendrils of Agony {2}{B}{B}",
+     "of": 2,
+     "then": 103
+    },
+    {
+     "ask": [
+      "choose_targets",
+      "Tendrils of Agony",
+      "Choose targets",
+      "MAIN2"
+     ],
+     "say": "Chulane, 24 life",
+     "of": 2,
+     "then": 104
+    },
+    {
+     "ask": [
+      "choose_cards",
+      "",
+      "Order your simultaneous triggers: list all of them, the first to resolve first",
+      "MAIN2"
+     ],
+     "say": "Tendrils of Agony (a copy) / Tendrils of Agony (a copy) / Tendrils of Agony (a copy) / Tendrils of Agony (a copy) / Tendrils of Agony (a copy) / Tendrils of Agony (a copy) / Tendrils of Agony (a copy) / Tendrils of Agony (a copy) / Tendrils of Agony (a copy) / Tendrils of Agony (a copy) / Tendrils of Agony (a copy)",
+     "of": 1,
+     "then": 105
+    },
+    {
+     "ask": [
+      "choose_targets",
+      "Tendrils of Agony",
+      "Choose the targets (you may keep the current ones)",
+      "MAIN2"
+     ],
+     "say": "Chulane, 24 life",
+     "of": 2,
+     "then": 106
+    },
+    {
+     "ask": [
+      "choose_targets",
+      "Tendrils of Agony",
+      "Choose the targets (you may keep the current ones)",
+      "MAIN2"
+     ],
+     "say": "Chulane, 24 life",
+     "of": 2,
+     "then": 107
+    },
+    {
+     "ask": [
+      "choose_targets",
+      "Tendrils of Agony",
+      "Choose the targets (you may keep the current ones)",
+      "MAIN2"
+     ],
+     "say": "Chulane, 24 life",
+     "of": 2,
+     "then": 108
+    },
+    {
+     "ask": [
+      "choose_targets",
+      "Tendrils of Agony",
+      "Choose the targets (you may keep the current ones)",
+      "MAIN2"
+     ],
+     "say": "Chulane, 24 life",
+     "of": 2,
+     "then": 109
+    },
+    {
+     "ask": [
+      "choose_targets",
+      "Tendrils of Agony",
+      "Choose the targets (you may keep the current ones)",
+      "MAIN2"
+     ],
+     "say": "Chulane, 24 life",
+     "of": 2,
+     "then": 110
+    },
+    {
+     "ask": [
+      "choose_targets",
+      "Tendrils of Agony",
+      "Choose the targets (you may keep the current ones)",
+      "MAIN2"
+     ],
+     "say": "Chulane, 24 life",
+     "of": 2,
+     "then": 111
+    },
+    {
+     "ask": [
+      "choose_targets",
+      "Tendrils of Agony",
+      "Choose the targets (you may keep the current ones)",
+      "MAIN2"
+     ],
+     "say": "Chulane, 24 life",
+     "of": 2,
+     "then": 112
+    },
+    {
+     "ask": [
+      "choose_targets",
+      "Tendrils of Agony",
+      "Choose the targets (you may keep the current ones)",
+      "MAIN2"
+     ],
+     "say": "Chulane, 24 life",
+     "of": 2,
+     "then": 113
+    },
+    {
+     "ask": [
+      "choose_targets",
+      "Tendrils of Agony",
+      "Choose the targets (you may keep the current ones)",
+      "MAIN2"
+     ],
+     "say": "Chulane, 24 life",
+     "of": 2,
+     "then": 114
+    },
+    {
+     "ask": [
+      "choose_targets",
+      "Tendrils of Agony",
+      "Choose the targets (you may keep the current ones)",
+      "MAIN2"
+     ],
+     "say": "Chulane, 24 life",
+     "of": 2,
+     "then": 115
+    },
+    {
+     "ask": [
+      "choose_targets",
+      "Tendrils of Agony",
+      "Choose the targets (you may keep the current ones)",
+      "MAIN2"
+     ],
+     "say": "Chulane, 24 life",
+     "of": 2,
+     "then": -1
+    }
+   ]
+  }
+ },
+ "source": {
+  "published": "Star City Games 5: Puzzle 7",
+  "url": "https://articles.starcitygames.com/articles/magic-puzzles-in-play-vol-3-knowing-your-outs/"
+ },
+ "position": {
+  "names": [
+   "Kenrith",
+   "Chulane"
+  ],
+  "round": 6,
+  "board": [
+   "activeplayer=p0",
+   "activephase=MAIN1",
+   "p0life=4",
+   "p0battlefield=Seat of the Synod;Temple of the False God;Temple of the False God;Temple of the False God;Temple of the False God;Composite Golem;Chrome Mox|Id:1|Imprinting:2;Ur-Golem's Eye;Ur-Golem's Eye;Ur-Golem's Eye",
+   "p0hand=Chromatic Sphere;Chain of Vapor;Blinkmoth Infusion;Mind's Desire;Sprouting Vines;Rampant Growth;Serum Visions",
+   "p0graveyard=",
+   "p0library=Forest;Forest;Forest;Forest;Forest;Forest;Forest;Forest;Forest;Forest;Forest;Forest;Forest;Forest;Forest;Forest;Forest;Forest;Forest;Forest;Forest;Forest;Tendrils of Agony",
+   "p0exile=Pyroclasm|Id:2|ExiledWith:1",
+   "p1life=28",
+   "p1battlefield=Plains;Plains;Plains;Plains;Plains;Plains;Plains;Plains;Plains;Plains;Plains;Plains;T:w_4_4_angel_flying|Tapped;T:w_4_4_angel_flying|Tapped;T:w_4_4_angel_flying|Tapped;T:w_4_4_angel_flying|Tapped",
+   "p1hand=",
+   "p1graveyard=",
+   "p1library=Plains;Island;Swamp;Mountain;Forest;Plains;Island;Swamp;Mountain;Forest",
+   "p1exile=",
+   "p0command=Kenrith, the Returned King|IsCommander",
+   "p1command=Chulane, Teller of Tales|IsCommander"
+  ],
+  "copies": [],
+  "commander_damage": [],
+  "commander_casts": [
+   {
+    "owner": 0,
+    "commander": "Kenrith, the Returned King",
+    "n": 4
+   },
+   {
+    "owner": 1,
+    "commander": "Chulane, Teller of Tales",
+    "n": 4
+   }
+  ],
+  "tap_by_hand": true
+ }
+}
