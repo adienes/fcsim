@@ -163,6 +163,21 @@ def test_a_model_plays_on_where_a_defence_breaks_its_line(worker):
     assert row["solved"] is False and row["won_unopposed"] and "Cast Counterspell" in row["why"]
 
 
+def test_a_model_has_the_turns_a_position_leaves(worker):
+    """A win at the opponent's upkeep was stopped at the beginning of that turn, and scored as a miss (2026-12-24)."""
+    class Waits:
+        model, effort = "fake", None
+
+        def ask(self, system: str, prompt: str, schema=None):
+            options = re.findall(r"^  \[(\d+)\] (.*)$", prompt.split("OPTIONS:")[1], re.M)
+            return Reply(text="", data={"choices": [next((int(i) for i, label in options if label.startswith("Pass priority")), 0)], "why": ""}, seconds=0.0, cost_usd=0.01)
+
+    position = _position({"battlefield": "Forest"}, {"life": 1, "battlefield": "Juzám Djinn|Tapped"}) | {"round": 6}
+    puzzle = {"id": "djinn", "to_move": "Me", "commander": ["Krenko, Mob Boss"], "position": position, "shown": {"hands": True, "library": False}}
+    assert attempt(worker, puzzle, Waits)["solved"] is False
+    assert attempt(worker, puzzle | {"position": position | {"turns": 2}}, Waits)["solved"] is True
+
+
 def test_a_benchmark_set_is_spread_over_decks_and_tiers():
     def puzzle(n: int, deck: str, plays: int, random_wins: int) -> dict:
         kind = {"random_wins_unopposed": f"{random_wins}/20", "attack_wins": "no", "plays": plays, "opponents": 2, "won_by": ["combat damage"], "extra_turns": 0}
