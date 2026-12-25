@@ -13,7 +13,7 @@ from fcsim.forge import workshop
 COMPARED = """PS_LCI2 PS_HOU3 PS_HOU7 PS_RVR2 PS_ECL1 PS_WAR9 PS_M194 PS_DMU4 PS_SOS3 PS_MOM3 PS_GRN5 PS_KHM3 PS_MH31 PS_RNA1
 PS_DOM9 PS_XLN9 PS_UMA PS_AER1 PS_AFR1 PS_DOM8 PS_RNA2 PS_RNA9""".split()
 SURE = """The set-up was compared with the published picture and is right, and people have solved it: if it looks unwinnable, a card does
-something you have not thought of. An earlier attempt gave up saying that the numbers fall short."""
+something you have not thought of."""
 
 BRIEF = """Solve a published Magic: The Gathering puzzle, and prove the solution in a rules engine.
 
