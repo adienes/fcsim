@@ -14,6 +14,7 @@ import re
 import subprocess
 import threading
 import time
+from collections import Counter
 from collections.abc import Callable, Iterable, Mapping
 from dataclasses import replace
 from functools import partial
@@ -229,7 +230,7 @@ class Script:
     """The plays of one side in a line, one after the other: which of the things that can be said is the next of them."""
 
     heard = 0
-    WHEN = re.compile("^(then|after blocks|after combat|in answer|to theirs) ")
+    WHEN = re.compile("^(then|after blocks|after combat|in answer|to theirs|in their turn) ")
 
     def __init__(self, items: list[str], names: list[str]) -> None:
         items = [re.sub(r"\bopponent (\d)\b", lambda m: names[int(m[1])], item) for item in items]
@@ -251,16 +252,20 @@ class Script:
         when = self.todo[0][0] if self.todo else None
         busy = any(o["label"].startswith("Pass until the stack") for o in frame.get("options") or [])
         return {"": True, "then": not busy, "in answer": busy, "to theirs": theirs, "after blocks": frame.get("phase") == "COMBAT_DECLARE_BLOCKERS",
-                "after combat": not busy and frame.get("phase") == "MAIN2"}.get(when, False)
+                "after combat": not busy and frame.get("phase") == "MAIN2", "in their turn": bool(re.search(r"priority on (?!your turn)", frame.get("title") or ""))}.get(when, False)
 
     def fits(self, word: str) -> bool:
+        if self.todo[0][1] == ["none"]:
+            return not word
         if isinstance(self.todo[0][1], frozenset):
             only, each = tuple(self.todo[0][1]), [one.partition(": ") for one in self.plain(word).split(" / ")]
             if not any(does for _, _, does in each):
                 return len(each) == len(only) and all(who.startswith(only) for who, _, _ in each)
             return all(does.startswith(("attack", "don't attack")) and does.startswith("attack") == who.startswith(only) for who, _, does in each)
         life = re.search(r", -?\d+ life$", word)
-        return all(bool(life) and ("(you)" in word) == (part == "me") if part in ("me", "opponent") else self.has(word, part) for part in self.todo[0][1])
+        return all(bool(life) and ("(you)" in word) == (part == "me") if part in ("me", "opponent") else
+                   self.has(word, part) and (times == 1 or sum(self.has(one, part) for one in word.split(" / ")) >= times)  # "Pestermite + Pestermite" are two
+                   for part, times in Counter(self.todo[0][1]).items())
 
     def has(self, word: str, part: str) -> bool:
         """"untapped Angel Token" is one of several that is not "[tapped]"."""
@@ -315,11 +320,12 @@ class Line:
 def rehearsed(worker: ForgeWorker, design: Mapping, line: Mapping | None = None) -> Rehearsal:
     """Plays one line out: a design's "play" against an opponent who does nothing, or one of its "answers", {"they": [...],
     "play": [...]}, against one who does what "they" says. Each item is part of an option's text, "+" between the parts where
-    several things are chosen at once; "opponent" ("opponent 2" for the second) and "me" are the players as targets. Before an item, "then" waits until the
-    stack is empty, "in answer" until something is on it, "to theirs" until they have done all that "they" says, "after
-    blocks" and "after combat" for those moments. "only Bear Cub + Giant Spider attack": of the creatures that can attack, those; without
-    "attack", of the cards that can be chosen. "still a land. [Land" is the Mutavault that is no creature yet, as the option tells it
-    from the others, and "untapped Angel Token" one that is not tapped. What no item speaks of is passed, not paid, or answered with the first there is.
+    several things are chosen at once; "opponent" ("opponent 2" for the second) and "me" are the players as targets. Before an
+    item, "then" waits until the stack is empty, "in answer" until something is on it, "to theirs" until they have done all that
+    "they" says, "after blocks", "after combat" and "in their turn" for those moments. "only Bear Cub + Giant Spider attack": of the
+    creatures that can attack, those; without "attack", of the cards that can be chosen. "still a land. [Land" is the Mutavault that
+    is no creature yet, as the option tells it from the others, and "untapped Angel Token" one that is not tapped; "none" chooses
+    nothing where that can be. What no item speaks of is passed, not paid, or answered with the first there is.
 
     A designer mostly knows the line, and a search that has to stumble on seven plays in a row does not get there (2026-12-24)."""
     line = Line(line or design, design["position"]["names"])

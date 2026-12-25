@@ -1709,6 +1709,8 @@ public final class LlmPlayerController extends PlayerControllerAi {
         return results;
     }
 
+    private static final Set<ApiType> UNTAPS = Set.of(ApiType.Untap, ApiType.UntapAll, ApiType.TapOrUntap, ApiType.TapOrUntapAll);
+
     /** Whether to tap lands before something on the stack resolves may be worth it: it is not one's own, and may do anything to
      *  them, or it untaps permanents, also between two such (Early Harvest and its copy). For the rest of one's own they could
      *  be tapped before it was cast. */
@@ -1718,7 +1720,7 @@ public final class LlmPlayerController extends PlayerControllerAi {
                 return true;
             }
             for (SpellAbility part = si.getSpellAbility(); part != null; part = part.getSubAbility()) {
-                if (part.getApi() == ApiType.Untap || part.getApi() == ApiType.UntapAll) {
+                if (UNTAPS.contains(part.getApi())) {
                     return true;
                 }
             }
@@ -4029,6 +4031,13 @@ public final class LlmPlayerController extends PlayerControllerAi {
         chooseXValueIfNeeded(sa);
     }
 
+    /** Whether X in the cost is the player's to choose, as in Forge's PlaySpellAbility: of an artifact under Bludgeon Brawl the
+     *  equip cost {X} is its mana value (we asked until 2026-12-25). */
+    private static boolean choosesX(SpellAbility sa) {
+        String x = sa.getParamOrDefault("XAlternative", sa.getSVar("X"));
+        return sa.getPayCosts().hasXInAnyCostPart() && (x.isEmpty() || "Count$xPaid".equals(x));
+    }
+
     /** The least and the largest X that the play can be paid with and has targets for, null where there is none. */
     private int[] rangeOfX(SpellAbility sa) {
         Card host = sa.getHostCard();
@@ -4093,7 +4102,7 @@ public final class LlmPlayerController extends PlayerControllerAi {
      *  creature of mana value 0 in the graveyard, until 2026-12-25. */
     private <T> List<T> targetsWithSomeX(SpellAbility sa, int needed, Supplier<List<T>> targets) {
         List<T> found = targets.get();
-        if (found != null && found.size() >= needed || sa.getPayCosts() == null || !sa.getPayCosts().hasXInAnyCostPart() || sa.getXManaCostPaid() != null) {
+        if (found != null && found.size() >= needed || sa.getPayCosts() == null || !choosesX(sa) || sa.getXManaCostPaid() != null) {
             return found;
         }
         int[] range = rangeOfX(sa);
@@ -4112,7 +4121,7 @@ public final class LlmPlayerController extends PlayerControllerAi {
         if (bypassLlm() || sa == null || sa.getPayCosts() == null) {
             return;
         }
-        if (!sa.getPayCosts().hasXInAnyCostPart() || sa.getXManaCostPaid() != null) {
+        if (!choosesX(sa) || sa.getXManaCostPaid() != null) {
             return;
         }
         try {
@@ -4624,10 +4633,12 @@ public final class LlmPlayerController extends PlayerControllerAi {
         if (game.isGameOver()) {
             return false;
         }
+        // worked out once: that taps what convokes, and done for the question and again for the payment it tapped more (2026-12-25)
+        ManaCostBeingPaid due = ComputerUtilMana.calculateManaCost(new Cost(toPay, effect), sa, player, false, 0, effect);
         Map<Byte, Integer> before = stays;
-        stays = staysOf(toPay, sa, effect);
+        stays = staysOf(toPay, due, sa);
         try {
-            return super.payManaCost(toPay, costPartMana, sa, prompt, matrix, effect);
+            return ComputerUtilMana.payManaCost(due, sa, player, effect);
         } finally {
             stays = before;
         }
@@ -4658,7 +4669,7 @@ public final class LlmPlayerController extends PlayerControllerAi {
      * colours. Until 2026-12-24 a rule of thumb always decided, and with blue, green and red floating a generic mana took the
      * red one that Grapeshot was to be cast with.
      */
-    private Map<Byte, Integer> staysOf(ManaCost toPay, SpellAbility sa, boolean effect) {
+    private Map<Byte, Integer> staysOf(ManaCost toPay, ManaCostBeingPaid due, SpellAbility sa) {
         forge.game.mana.ManaPool pool = player.getManaPool();
         if (bypassLlm() || pool.totalMana() < 2) {
             return null;
@@ -4669,7 +4680,7 @@ public final class LlmPlayerController extends PlayerControllerAi {
             return null;
         }
         List<ManaCostShard> shards = new ArrayList<>();
-        ComputerUtilMana.calculateManaCost(new Cost(toPay, effect), sa, player, false, 0, effect).getUnpaidShards().forEach(s -> {
+        due.getUnpaidShards().forEach(s -> {
             if (s != ManaCostShard.X) {
                 shards.add(s);
             }

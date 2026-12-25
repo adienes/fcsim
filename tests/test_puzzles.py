@@ -811,6 +811,35 @@ def test_a_line_names_the_untapped_one_of_several():
         assert Script([line], ["Me", "You"]).says(frame, words, True) == at, line
 
 
+def test_a_line_that_names_two_alike_means_two():
+    """Ghostly Flicker went to a land and one Pestermite, which was both of "Pestermite + Pestermite" (Pauper Puzzles 13, 2026-12-25)."""
+    from fcsim.forge.workshop import Script
+
+    words = ["Island (yours, Battlefield) / Pestermite 2/1 (yours, Battlefield)", "Pestermite 2/1 (yours, Battlefield) / Pestermite 2/1 (yours, Battlefield) [summoning sick]"]
+    words = ["Pestermite 2/1 (yours, Battlefield)", *words]
+    frame = {"decision": "choose_targets", "options": [{"label": word} for word in words]}
+    for line, at in (("Pestermite + Pestermite", 2), ("Pestermite", 0), ("Pestermite + Island", 1)):
+        assert Script([line], ["Me", "You"]).says(frame, words, True) == at, line
+
+
+def test_a_line_may_choose_nothing():
+    from fcsim.forge.workshop import Script
+
+    words = ["Blessed Breath {W}", "Blessed Breath {W} / Psychic Puppetry {1}{U}", ""]
+    frame = {"decision": "choose_cards", "options": [{"label": word} for word in words[:2]]}
+    for line, at in (("none", 2), ("Blessed Breath", 0)):
+        assert Script([line], ["Me", "You"]).says(frame, words, True) == at, line
+
+
+def test_a_line_waits_for_the_opponents_turn():
+    from fcsim.forge.workshop import Script
+
+    words = ["Activate Island: {T}: Add {U}.", "Pass priority"]
+    for title, at in (("Your main phase, the stack is empty", 1), ("You have priority on your turn", 1), ("You have priority on Urza's turn", 0)):
+        frame = {"decision": "choose_action", "title": title, "options": [{"label": word} for word in words]}
+        assert Script(["in their turn Activate Island"], ["Me", "Urza"]).says(frame, words, True) == at, title
+
+
 def test_a_design_says_what_wins_against_each_defence(worker, tmp_path):
     """The line against a passive opponent, and the answer to one who does something; the search begins with both games (2026-12-24)."""
     from fcsim.forge import workshop
@@ -1747,3 +1776,65 @@ def test_a_design_may_begin_after_attackers_were_declared(worker, tmp_path, hand
     path.write_text(json.dumps([{"name": "Attacked", "idea": "", "turn": "theirs", "phase": "COMBAT_DECLARE_ATTACKERS", "goal": "survive",
                                  "me": {"life": 3, "battlefield": ["Forest"], "hand": hand}, "them": {"battlefield": ["Hill Giant|Attacking|Tapped"]}}]))
     assert Search(worker, read_designs(path)[0]["position"], 0, max_seconds=30).solve() is lives
+
+
+def test_a_spell_is_convoked_once(worker):
+    """With mana of two colours floating the cost was worked out twice, and what convokes was tapped both times (Pauper Puzzles 13, 2026-12-25)."""
+    asked = []
+
+    def answer(frame):
+        labels = [o["label"] for o in frame["options"]]
+        asked.append(frame.get("title") or "")
+        if frame["decision"] == "choose_action" and "Cast Sundering Vitae" not in " ".join(labels) and len(asked) > 3:
+            return {"end_game": True}
+        if asked[-1].startswith("Convoke"):
+            return {"choices": [labels.index(x) for x in labels if x.startswith(("Llanowar", "Hill Giant", "Bear Cub"))]}
+        return {"choices": [next((i for want in ("Activate Island", "Activate Mountain", "Cast Sundering") for i, x in enumerate(labels) if x.startswith(want)), 0)]}
+
+    position = _position({"battlefield": "Island;Mountain;Llanowar Tribe|SummonSick;Hill Giant;Bear Cub;Serra Angel", "hand": "Sundering Vitae"}, {"battlefield": "Sol Ring"}) | {"round": 6}
+    worker.run_puzzle({"state": position, "solver": 0, "seed": 1, "tap_by_hand": True}, answer)
+    assert [t for t in asked if t.startswith("Convoke")] == ["Convoke: tap up to 3 of your creatures, each paying {1} or one mana of its color"], asked
+
+
+def test_a_position_does_not_depend_on_the_number_of_an_effect(worker):
+    """Forge calls what makes a zombie of a returned creature by its ability's number, another in every game, so nothing came to a
+    position known before, and the proof of Perplexing Chimera 38 never ended (2026-12-25)."""
+    position = _position({"battlefield": "Swamp;Swamp;Swamp;Swamp;Swamp;Mountain", "hand": "Rise from the Grave;Shock", "graveyard": "Hill Giant"}, {}) | {"round": 6}
+
+    def key() -> str:
+        after = []
+
+        def answer(frame):
+            labels = [o["label"] for o in frame["options"]]
+            if frame["decision"] == "choose_action" and not frame["stack_size"] and not any(x.startswith("Cast Rise") for x in labels):
+                after.append(frame["key"])
+                return {"end_game": True}
+            return {"choices": [next((i for want in ("Cast Rise", "Pass priority") for i, x in enumerate(labels) if x.startswith(want)), 0)]}
+
+        worker.run_puzzle({"state": position, "solver": 0, "seed": 1, "lean": True}, answer)
+        return after[0]
+
+    assert key() == key()
+
+
+def test_an_equip_cost_that_is_a_mana_value_is_not_asked_for(worker):
+    """Bludgeon Brawl makes an Equipment of each artifact with "Equip {X}, where X is its mana value"; X was asked, as if it were
+    free to choose (Star City Games 38, 2026-12-25)."""
+    asked = []
+    position = _position({"battlefield": "Bludgeon Brawl;Mind Stone;Bear Cub;Mountain;Mountain;Mountain"}, {"battlefield": "Wall of Air"}) | {"round": 6}
+
+    def answer(frame):
+        asked.append(frame.get("title") or "")
+        return {"choices": [next((i for i, o in enumerate(frame["options"]) if "Equip" in o["label"] or o["label"] == "Pass priority"), 0)]} if len(asked) < 3 else {"end_game": True}
+
+    worker.run_puzzle({"state": position, "solver": 0, "seed": 1}, answer)
+    assert asked[1].startswith("You have priority"), asked
+
+
+def test_lands_are_tapped_between_two_triggers_that_untap_them(worker):
+    """Two Pestermites that come back at once untap the same land, which is tapped again in between (Pauper Puzzles 13, 2026-12-25)."""
+    from fcsim.forge.solve import Search
+
+    # one mana stays when Ghostly Flicker is paid for, and Lava Axe takes four more
+    position = _position({"battlefield": "Pestermite;Pestermite;Azorius Chancery;Mountain;Mountain", "hand": "Ghostly Flicker;Lava Axe"}, {"life": 5, "battlefield": "Wall of Air"}) | {"round": 6}
+    assert Search(worker, position | {"tap_by_hand": True}, 0, max_seconds=30).solve()

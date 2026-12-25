@@ -412,8 +412,12 @@ final class PositionKey {
         return say(c.getRemembered());
     }
 
-    /** A card's name, also face down: until 2026-12-24 any two face-down creatures were the same one. */
+    /** A card's name, also face down: until 2026-12-24 any two face-down creatures were the same one. An effect may be called by
+     *  its ability's number ("Static Effect #44783", of Arbiter of the Ideal), which is another in every game; whose it is, is not. */
     private static String name(Card c) {
+        if (c.isImmutable()) {
+            return c.getName().replaceAll("#\\d+", "") + (c.getEffectSource() == null ? "" : " of " + c.getEffectSource().getName());
+        }
         return c.isFaceDown() ? "?" + c.getName(c.getState(forge.card.CardStateName.Original)) : c.getName();
     }
 
