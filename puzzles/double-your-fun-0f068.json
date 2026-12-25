@@ -1,0 +1,932 @@
+{
+ "id": "double-your-fun-0f068",
+ "scored": "won if the game is won before an opponent takes a turn, or by its draw from an empty library",
+ "to_move": "Mizzix of the Izmagnus",
+ "commander": [
+  "Mizzix of the Izmagnus"
+ ],
+ "theme": "double your fun",
+ "shown": {
+  "hands": true,
+  "library": true
+ },
+ "view": {
+  "turn": 1,
+  "round": 6,
+  "phase": "MAIN1",
+  "active_player": "Mizzix of the Izmagnus",
+  "priority_player": "Mizzix of the Izmagnus",
+  "viewer": "Mizzix of the Izmagnus",
+  "is_your_turn": true,
+  "players": [
+   {
+    "name": "Mizzix of the Izmagnus",
+    "life": 11,
+    "alive": true,
+    "hand_count": 1,
+    "library_count": 4,
+    "lands_played_this_turn": 0,
+    "max_land_plays": 1,
+    "command_zone": [
+     {
+      "id": 18,
+      "name": "Mizzix of the Izmagnus",
+      "mana_cost": "{2}{U}{R}",
+      "mana_value": 4,
+      "types": "Legendary Creature - Goblin Wizard",
+      "is_commander": true,
+      "times_cast": 4,
+      "text": "Whenever you cast an instant or sorcery spell with mana value greater than the number of experience counters you have, you get an experience counter.\\nInstant and sorcery spells you cast cost {1} less to cast for each experience counter you have."
+     }
+    ],
+    "battlefield": [
+     {
+      "id": 7,
+      "name": "Clock of Omens",
+      "types": "Artifact",
+      "text": "Tap two untapped artifacts you control: Untap target artifact."
+     },
+     {
+      "id": 8,
+      "name": "Doubling Cube",
+      "types": "Artifact",
+      "text": "{3}, {T}: Double the amount of each type of unspent mana you have."
+     },
+     {
+      "id": 9,
+      "name": "Dragon-Style Twins",
+      "types": "Creature - Human Monk",
+      "text": "Double strike\\nProwess (Whenever you cast a noncreature spell, this creature gets +1/+1 until end of turn.)",
+      "power": 3,
+      "toughness": 3,
+      "keywords": [
+       "Double Strike",
+       "Prowess"
+      ]
+     },
+     {
+      "id": 10,
+      "name": "Duplicant",
+      "types": "Artifact Creature - Shapeshifter Beast",
+      "text": "Imprint — When Duplicant enters, you may exile target nontoken creature.\\nAs long as a card exiled with Duplicant is a creature card, Duplicant has the power, toughness, and creature types of the last creature card exiled with Duplicant. It's still a Shapeshifter.",
+      "power": 5,
+      "toughness": 5,
+      "imprinted": [
+       "Spellbreaker Behemoth"
+      ]
+     },
+     {
+      "id": 11,
+      "name": "Forest",
+      "types": "Basic Land - Forest",
+      "text": "({T}: Add {G}.)"
+     },
+     {
+      "id": 12,
+      "name": "Forest",
+      "types": "Basic Land - Forest",
+      "text": "({T}: Add {G}.)"
+     },
+     {
+      "id": 13,
+      "name": "Forest",
+      "types": "Basic Land - Forest",
+      "text": "({T}: Add {G}.)"
+     },
+     {
+      "id": 14,
+      "name": "Forest",
+      "types": "Basic Land - Forest",
+      "text": "({T}: Add {G}.)"
+     },
+     {
+      "id": 15,
+      "name": "Forest",
+      "types": "Basic Land - Forest",
+      "text": "({T}: Add {G}.)"
+     },
+     {
+      "id": 16,
+      "name": "Island",
+      "types": "Basic Land - Island",
+      "text": "({T}: Add {U}.)"
+     },
+     {
+      "id": 17,
+      "name": "Mountain",
+      "types": "Basic Land - Mountain",
+      "text": "({T}: Add {R}.)"
+     }
+    ],
+    "lands_total": 7,
+    "lands_untapped": 7,
+    "mana_available": 10,
+    "mana_sources": [
+     "Doubling Cube: {3}, {T}: Double the amount of each type of unspent mana you have.",
+     "Forest: {T}: Add {G}.",
+     "Forest: {T}: Add {G}.",
+     "Forest: {T}: Add {G}.",
+     "Forest: {T}: Add {G}.",
+     "Forest: {T}: Add {G}.",
+     "Island: {T}: Add {U}.",
+     "Mountain: {T}: Add {R}."
+    ],
+    "graveyard": [
+     "Deep Analysis"
+    ],
+    "graveyard_details": [
+     {
+      "name": "Deep Analysis",
+      "types": "Sorcery",
+      "mana_value": 4
+     }
+    ],
+    "graveyard_count": 1,
+    "mana_pool": "3G (total 3)",
+    "known_library": [
+     {
+      "name": "Goblin War Drums",
+      "from_top": 1
+     },
+     {
+      "name": "Twinflame",
+      "from_bottom": 1
+     },
+     {
+      "name": "Chronostutter",
+      "from_top": 2
+     },
+     {
+      "name": "Hidetsugu's Second Rite",
+      "from_bottom": 2
+     }
+    ]
+   },
+   {
+    "name": "Lathril",
+    "life": 41,
+    "alive": true,
+    "hand_count": 0,
+    "library_count": 10,
+    "lands_played_this_turn": 0,
+    "max_land_plays": 1,
+    "command_zone": [
+     {
+      "id": 46,
+      "name": "Lathril, Blade of the Elves",
+      "mana_cost": "{2}{B}{G}",
+      "mana_value": 4,
+      "types": "Legendary Creature - Elf Noble",
+      "is_commander": true,
+      "times_cast": 4,
+      "text": "Menace\\nWhenever Lathril, Blade of the Elves deals combat damage to a player, create that many 1/1 green Elf Warrior creature tokens.\\n{T}, Tap ten untapped Elves you control: Each opponent loses 10 life and you gain 10 life."
+     }
+    ],
+    "battlefield": [
+     {
+      "id": 31,
+      "name": "Upwelling",
+      "types": "Enchantment",
+      "text": "Players don't lose unspent mana as steps and phases end."
+     },
+     {
+      "id": 32,
+      "name": "Braid of Fire",
+      "types": "Enchantment",
+      "text": "Cumulative upkeep—Add {R}. (At the beginning of your upkeep, put an age counter on this permanent, then sacrifice it unless you pay its upkeep cost for each age counter on it.)",
+      "counters": {
+       "Age": 5
+      }
+     },
+     {
+      "id": 33,
+      "name": "Thran Turbine",
+      "types": "Artifact",
+      "text": "At the beginning of your upkeep, you may add {C}{C}. This mana can't be spent to cast spells."
+     },
+     {
+      "id": 34,
+      "name": "Shizuko, Caller of Autumn",
+      "types": "Legendary Creature - Snake Shaman",
+      "text": "At the beginning of each player's upkeep, that player adds {G}{G}{G}. Until end of turn, they don't lose this mana as steps and phases end.",
+      "power": 2,
+      "toughness": 3
+     },
+     {
+      "id": 35,
+      "name": "Primordial Hydra",
+      "types": "Creature - Hydra",
+      "text": "Primordial Hydra enters with X +1/+1 counters on it.\\nAt the beginning of your upkeep, double the number of +1/+1 counters on Primordial Hydra.\\nPrimordial Hydra has trample as long as it has ten or more +1/+1 counters on it.",
+      "power": 15,
+      "toughness": 15,
+      "keywords": [
+       "etbCounter:P1P1:X",
+       "Trample"
+      ],
+      "counters": {
+       "+1/+1": 15
+      }
+     },
+     {
+      "id": 36,
+      "name": "Engulfing Slagwurm",
+      "types": "Creature - Wurm",
+      "text": "Whenever Engulfing Slagwurm blocks or becomes blocked by a creature, destroy that creature. You gain life equal to that creature's toughness.",
+      "tapped": true,
+      "power": 7,
+      "toughness": 7
+     },
+     {
+      "id": 37,
+      "name": "Mountain",
+      "types": "Basic Land - Mountain",
+      "text": "({T}: Add {R}.)",
+      "tapped": true
+     },
+     {
+      "id": 38,
+      "name": "Mountain",
+      "types": "Basic Land - Mountain",
+      "text": "({T}: Add {R}.)",
+      "tapped": true
+     },
+     {
+      "id": 39,
+      "name": "Mountain",
+      "types": "Basic Land - Mountain",
+      "text": "({T}: Add {R}.)",
+      "tapped": true
+     },
+     {
+      "id": 40,
+      "name": "Forest",
+      "types": "Basic Land - Forest",
+      "text": "({T}: Add {G}.)",
+      "tapped": true
+     },
+     {
+      "id": 41,
+      "name": "Forest",
+      "types": "Basic Land - Forest",
+      "text": "({T}: Add {G}.)",
+      "tapped": true
+     },
+     {
+      "id": 42,
+      "name": "Forest",
+      "types": "Basic Land - Forest",
+      "text": "({T}: Add {G}.)",
+      "tapped": true
+     },
+     {
+      "id": 43,
+      "name": "Rootbound Crag",
+      "types": "Land",
+      "text": "Rootbound Crag enters tapped unless you control a Mountain or a Forest.\\n{T}: Add {R} or {G}.",
+      "tapped": true
+     },
+     {
+      "id": 44,
+      "name": "Gruul Turf",
+      "types": "Land",
+      "text": "Gruul Turf enters tapped.\\nWhen Gruul Turf enters, return a land you control to its owner's hand.\\n{T}: Add {R}{G}.",
+      "tapped": true
+     }
+    ],
+    "lands_total": 8,
+    "lands_untapped": 0,
+    "mana_available": 0,
+    "graveyard": [],
+    "graveyard_count": 0,
+    "exile": [
+     "Spellbreaker Behemoth"
+    ]
+   }
+  ],
+  "hand": [
+   {
+    "id": 1,
+    "name": "Twincast",
+    "mana_cost": "{U}{U}",
+    "mana_value": 2,
+    "types": "Instant",
+    "oracle_text": "Copy target instant or sorcery spell. You may choose new targets for the copy."
+   }
+  ],
+  "stack": [],
+  "recent_log": [],
+  "log_size": 6,
+  "known_texts": {
+   "Goblin War Drums": "{2}{R} [Enchantment] Creatures you control have menace. (They can't be blocked except by two or more creatures.)",
+   "Chronostutter": "{5}{U} [Instant] Put target creature into its owner's library second from the top.",
+   "Hidetsugu's Second Rite": "{3}{R} [Instant] If target player has exactly 10 life, Hidetsugu's Second Rite deals 10 damage to that player.",
+   "Twinflame": "{1}{R} [Sorcery] Strive — This spell costs {2}{R} more to cast for each target beyond the first.\\nChoose any number of target creatures you control. For each of them, create a token that's a copy of that creature, except it has haste. Exile those tokens at the beginning of the next end step.",
+   "Deep Analysis": "{3}{U} [Sorcery] Target player draws two cards.\\nFlashback—{1}{U}, Pay 3 life. (You may cast this card from your graveyard for its flashback cost. Then exile it.)"
+  }
+ },
+ "kind": {
+  "opponents": 1,
+  "their_life": {
+   "Lathril": 41
+  },
+  "won_by": [
+   "combat damage"
+  ],
+  "plays": 17,
+  "questions": 31,
+  "extra_turns": 0,
+  "shuffles": 0,
+  "attack_wins": "no",
+  "forge_ai_wins_unopposed": false,
+  "random_wins_unopposed": "0/20"
+ },
+ "measure": {
+  "score": 0.0,
+  "bits": 0.0,
+  "decisions": 45,
+  "losing": 0,
+  "trapped": 0,
+  "plays": 16,
+  "forks": 1,
+  "first": [
+   6,
+   6
+  ],
+  "pages": 46
+ },
+ "proof": {
+  "book": [
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Activate Forest: {T}: Add {G}.",
+    "of": 6,
+    "then": 1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Activate Forest: {T}: Add {G}.",
+    "of": 6,
+    "then": 2
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Activate Forest: {T}: Add {G}.",
+    "of": 6,
+    "then": 3
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Activate Forest: {T}: Add {G}.",
+    "of": 6,
+    "then": 4
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Activate Forest: {T}: Add {G}.",
+    "of": 6,
+    "then": 5
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Activate Island: {T}: Add {U}.",
+    "of": 5,
+    "then": 6
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Activate Mountain: {T}: Add {R}.",
+    "of": 4,
+    "then": 7
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Activate Doubling Cube: {3}, {T}: Double the amount of each type of unspent mana you have.",
+    "of": 3,
+    "then": 8
+   },
+   {
+    "ask": [
+     "choose_modes",
+     "Doubling Cube",
+     "Which of your floating mana pays {3}",
+     "MAIN1"
+    ],
+    "say": "Pay with {G}{G}{G}, keep {U}{R}{G}{G}{G}{G}{G}",
+    "of": 4,
+    "then": 9
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Activate Clock of Omens: Tap two untapped artifacts you control: Untap target artifact.",
+    "of": 4,
+    "then": 10
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Clock of Omens",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Doubling Cube (yours, Battlefield)",
+    "of": 4,
+    "then": 11
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Activate Doubling Cube: {3}, {T}: Double the amount of each type of unspent mana you have.",
+    "of": 4,
+    "then": 12
+   },
+   {
+    "ask": [
+     "choose_modes",
+     "Doubling Cube",
+     "Which of your floating mana pays {3}",
+     "MAIN1"
+    ],
+    "say": "Pay with {G}{G}{G}, keep {U}{U}{R}{R}{G}{G}{G}{G}{G}{G}{G}",
+    "of": 8,
+    "then": 13
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Deep Analysis {1}{U}, Pay 3 life from graveyard",
+    "of": 3,
+    "then": 14
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Deep Analysis",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Mizzix of the Izmagnus (you), 11 life",
+    "of": 2,
+    "then": 15
+   },
+   {
+    "ask": [
+     "choose_modes",
+     "Deep Analysis",
+     "Which of your floating mana pays {1}{U}",
+     "MAIN1"
+    ],
+    "say": "Pay with {U}{G}, keep {U}{U}{U}{R}{R}{R}{R}{G}{G}{G}{G}{G}{G}{G}{G}{G}{G}{G}{G}{G}",
+    "of": 3,
+    "then": 16
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Twincast {U}{U}",
+    "of": 2,
+    "then": 17
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Deep Analysis",
+     "Choose the targets (you may keep the current ones)",
+     "MAIN1"
+    ],
+    "say": "Mizzix of the Izmagnus (you), 8 life",
+    "of": 2,
+    "then": 18
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 19
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 20
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Goblin War Drums {2}{R}",
+    "of": 6,
+    "then": 21
+   },
+   {
+    "ask": [
+     "choose_modes",
+     "Goblin War Drums",
+     "Which of your floating mana pays {2}{R}",
+     "MAIN1"
+    ],
+    "say": "Pay with {R}{G}{G}, keep {U}{R}{R}{R}{G}{G}{G}{G}{G}{G}{G}{G}{G}{G}{G}",
+    "of": 5,
+    "then": 22
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 23
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 24
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Twinflame {1}{R}",
+    "of": 5,
+    "then": 25
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Twinflame",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Dragon-Style Twins 6/6 (yours, Battlefield) / Duplicant 5/5 (yours, Battlefield)",
+    "of": 4,
+    "then": 26
+   },
+   {
+    "ask": [
+     "choose_modes",
+     "Twinflame",
+     "Which of your floating mana pays {3}{R}{R}",
+     "MAIN1"
+    ],
+    "say": "Pay with {R}{R}{G}{G}{G}, keep {U}{R}{G}{G}{G}{G}{G}{G}{G}{G}",
+    "of": 4,
+    "then": 27
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 28
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 29
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Duplicant",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Engulfing Slagwurm 7/7 (Lathril's, Battlefield)",
+    "of": 5,
+    "then": 30
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 31
+   },
+   {
+    "ask": [
+     "confirm",
+     "Duplicant",
+     "Use this optional triggered ability",
+     "MAIN1"
+    ],
+    "say": "Yes: put it on the stack",
+    "of": 2,
+    "then": 32
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Chronostutter {5}{U}",
+    "of": 3,
+    "then": 33
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Chronostutter",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Primordial Hydra 15/15 (Lathril's, Battlefield)",
+    "of": 6,
+    "then": 34
+   },
+   {
+    "ask": [
+     "choose_modes",
+     "Chronostutter",
+     "Which of your floating mana pays {5}{U}",
+     "MAIN1"
+    ],
+    "say": "Pay with {U}{G}{G}{G}{G}{G}, keep {R}{G}{G}{G}",
+    "of": 2,
+    "then": 35
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 36
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 37
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 38
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority (go on to the next step)",
+    "of": 2,
+    "then": 39
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Dragon-Style Twins 4/4 [Double Strike, Haste, Menace, Prowess]: Attack Lathril, 41 life, 1 untapped creature(s) / Dragon-Style Twins 8/8 [Double Strike, Menace, Prowess]: Attack Lathril, 41 life, 1 untapped creature(s) / Duplicant 7/7 [Haste, Menace]: Attack Lathril, 41 life, 1 untapped creature(s)",
+    "of": 8,
+    "then": 40
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 41
+   },
+   {
+    "ask": [
+     "declare_blockers",
+     "",
+     "Declare blockers: one choice for each creature that can block",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Shizuko, Caller of Autumn 2/3: Block Mizzix of the Izmagnus's Dragon-Style Twins 8/8 [Double Strike, Menace, Prowess] (attacking you)": -1,
+     "Shizuko, Caller of Autumn 2/3: Block Mizzix of the Izmagnus's Dragon-Style Twins 4/4 [Double Strike, Haste, Menace, Prowess] (attacking you)": -1,
+     "Shizuko, Caller of Autumn 2/3: Block Mizzix of the Izmagnus's Duplicant 7/7 [Haste, Menace] (attacking you)": -1,
+     "Shizuko, Caller of Autumn 2/3: Don't block": 42
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 43
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_FIRST_STRIKE_DAMAGE"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 44
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Cast Hidetsugu's Second Rite {3}{R}",
+    "of": 2,
+    "then": 45
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Hidetsugu's Second Rite",
+     "Choose targets",
+     "MAIN2"
+    ],
+    "say": "Lathril, 10 life",
+    "of": 2,
+    "then": -1
+   }
+  ],
+  "cards": [
+   "Chronostutter",
+   "Clock of Omens",
+   "Deep Analysis",
+   "Doubling Cube",
+   "Forest",
+   "Goblin War Drums",
+   "Hidetsugu's Second Rite",
+   "Island",
+   "Mountain",
+   "Twincast",
+   "Twinflame"
+  ],
+  "library": "shown",
+  "runs": 12,
+  "opponents_questions": 1,
+  "whole": true
+ },
+ "source": {
+  "published": "Perplexing Chimera 12: double your fun",
+  "url": "https://perplexingchimera.com/"
+ },
+ "position": {
+  "names": [
+   "Mizzix of the Izmagnus",
+   "Lathril"
+  ],
+  "round": 6,
+  "board": [
+   "activeplayer=p0",
+   "activephase=MAIN1",
+   "p0life=11",
+   "p0manapool=G G G",
+   "p0battlefield=Clock of Omens;Doubling Cube;Dragon-Style Twins;Duplicant|Id:1|Imprinting:2;Forest;Forest;Forest;Forest;Forest;Island;Mountain",
+   "p0hand=Twincast",
+   "p0graveyard=Deep Analysis",
+   "p0library=Goblin War Drums;Chronostutter;Hidetsugu's Second Rite;Twinflame",
+   "p0exile=",
+   "p1life=41",
+   "p1battlefield=Upwelling;Braid of Fire|Counters:AGE=5;Thran Turbine;Shizuko, Caller of Autumn;Primordial Hydra|Counters:P1P1=15;Engulfing Slagwurm|Tapped;Mountain|Tapped;Mountain|Tapped;Mountain|Tapped;Forest|Tapped;Forest|Tapped;Forest|Tapped;Rootbound Crag|Tapped;Gruul Turf|Tapped",
+   "p1hand=",
+   "p1graveyard=",
+   "p1library=Plains;Island;Swamp;Mountain;Forest;Plains;Island;Swamp;Mountain;Forest",
+   "p1exile=Spellbreaker Behemoth|Id:2|ExiledWith:1",
+   "p0command=Mizzix of the Izmagnus|IsCommander",
+   "p1command=Lathril, Blade of the Elves|IsCommander"
+  ],
+  "copies": [],
+  "commander_damage": [],
+  "commander_casts": [
+   {
+    "owner": 0,
+    "commander": "Mizzix of the Izmagnus",
+    "n": 4
+   },
+   {
+    "owner": 1,
+    "commander": "Lathril, Blade of the Elves",
+    "n": 4
+   }
+  ],
+  "tap_by_hand": true
+ }
+}

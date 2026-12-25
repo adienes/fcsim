@@ -1,0 +1,576 @@
+{
+ "id": "possibility-storm-rivals-of-ixalan-c39a2",
+ "scored": "won if the game is won before an opponent takes a turn, or by its draw from an empty library",
+ "to_move": "Kenrith",
+ "commander": [
+  "Kenrith, the Returned King"
+ ],
+ "theme": "Possibility Storm - Rivals of Ixalan #09",
+ "shown": {
+  "hands": true,
+  "library": true
+ },
+ "view": {
+  "turn": 1,
+  "round": 6,
+  "phase": "MAIN1",
+  "active_player": "Kenrith",
+  "priority_player": "Kenrith",
+  "viewer": "Kenrith",
+  "is_your_turn": true,
+  "players": [
+   {
+    "name": "Kenrith",
+    "life": 1,
+    "alive": true,
+    "hand_count": 4,
+    "library_count": 6,
+    "lands_played_this_turn": 0,
+    "max_land_plays": 1,
+    "command_zone": [
+     {
+      "id": 25,
+      "name": "Kenrith, the Returned King",
+      "mana_cost": "{4}{W}",
+      "mana_value": 5,
+      "types": "Legendary Creature - Human Noble",
+      "is_commander": true,
+      "times_cast": 4,
+      "text": "{R}: All creatures gain trample and haste until end of turn.\\n{1}{G}: Put a +1/+1 counter on target creature.\\n{2}{W}: Target player gains 5 life.\\n{3}{U}: Target player draws a card.\\n{4}{B}: Put target creature card from a graveyard onto the battlefield under its owner's control."
+     }
+    ],
+    "battlefield": [
+     {
+      "id": 11,
+      "name": "Kefnet the Mindful",
+      "types": "Legendary Creature - God",
+      "text": "Flying, indestructible\\nKefnet the Mindful can't attack or block unless you have seven or more cards in hand.\\n{3}{U}: Draw a card, then you may return a land you control to its owner's hand.",
+      "power": 5,
+      "toughness": 5,
+      "keywords": [
+       "Flying",
+       "Indestructible"
+      ]
+     },
+     {
+      "id": 12,
+      "name": "Ravenous Chupacabra",
+      "types": "Creature - Beast Horror",
+      "text": "When Ravenous Chupacabra enters, destroy target creature an opponent controls.",
+      "power": 2,
+      "toughness": 2
+     },
+     {
+      "id": 13,
+      "name": "Rashmi, Eternities Crafter",
+      "types": "Legendary Creature - Elf Druid",
+      "text": "Whenever you cast your first spell each turn, reveal the top card of your library. You may cast it without paying its mana cost if it's a spell with lesser mana value. If you don't cast it, put it into your hand.",
+      "power": 2,
+      "toughness": 3
+     },
+     {
+      "id": 14,
+      "name": "Nicol Bolas, the Deceiver",
+      "types": "Legendary Planeswalker - Bolas",
+      "text": "[+3]: Each opponent loses 3 life unless that player sacrifices a nonland permanent or discards a card.\\n[-3]: Destroy target creature. Draw a card.\\n[-11]: Nicol Bolas, the Deceiver deals 7 damage to each opponent. You draw seven cards.",
+      "counters": {
+       "Loyalty": 11
+      }
+     },
+     {
+      "id": 15,
+      "name": "Irrigated Farmland",
+      "types": "Land - Plains Island",
+      "text": "({T}: Add {W} or {U}.)\\nIrrigated Farmland enters tapped.\\nCycling {2} ({2}, Discard this card: Draw a card.)",
+      "keywords": [
+       "Cycling:2"
+      ]
+     },
+     {
+      "id": 16,
+      "name": "Irrigated Farmland",
+      "types": "Land - Plains Island",
+      "text": "({T}: Add {W} or {U}.)\\nIrrigated Farmland enters tapped.\\nCycling {2} ({2}, Discard this card: Draw a card.)",
+      "keywords": [
+       "Cycling:2"
+      ]
+     },
+     {
+      "id": 17,
+      "name": "Irrigated Farmland",
+      "types": "Land - Plains Island",
+      "text": "({T}: Add {W} or {U}.)\\nIrrigated Farmland enters tapped.\\nCycling {2} ({2}, Discard this card: Draw a card.)",
+      "keywords": [
+       "Cycling:2"
+      ]
+     },
+     {
+      "id": 18,
+      "name": "Irrigated Farmland",
+      "types": "Land - Plains Island",
+      "text": "({T}: Add {W} or {U}.)\\nIrrigated Farmland enters tapped.\\nCycling {2} ({2}, Discard this card: Draw a card.)",
+      "keywords": [
+       "Cycling:2"
+      ]
+     },
+     {
+      "id": 19,
+      "name": "Canyon Slough",
+      "types": "Land - Swamp Mountain",
+      "text": "({T}: Add {B} or {R}.)\\nCanyon Slough enters tapped.\\nCycling {2} ({2}, Discard this card: Draw a card.)",
+      "keywords": [
+       "Cycling:2"
+      ]
+     },
+     {
+      "id": 20,
+      "name": "Canyon Slough",
+      "types": "Land - Swamp Mountain",
+      "text": "({T}: Add {B} or {R}.)\\nCanyon Slough enters tapped.\\nCycling {2} ({2}, Discard this card: Draw a card.)",
+      "keywords": [
+       "Cycling:2"
+      ]
+     },
+     {
+      "id": 21,
+      "name": "Canyon Slough",
+      "types": "Land - Swamp Mountain",
+      "text": "({T}: Add {B} or {R}.)\\nCanyon Slough enters tapped.\\nCycling {2} ({2}, Discard this card: Draw a card.)",
+      "keywords": [
+       "Cycling:2"
+      ]
+     },
+     {
+      "id": 22,
+      "name": "Canyon Slough",
+      "types": "Land - Swamp Mountain",
+      "text": "({T}: Add {B} or {R}.)\\nCanyon Slough enters tapped.\\nCycling {2} ({2}, Discard this card: Draw a card.)",
+      "keywords": [
+       "Cycling:2"
+      ]
+     },
+     {
+      "id": 23,
+      "name": "Hashep Oasis",
+      "types": "Land - Desert",
+      "text": "{T}: Add {C}.\\n{T}, Pay 1 life: Add {G}.\\n{1}{G}{G}, {T}, Sacrifice a Desert: Target creature gets +3/+3 until end of turn. Activate only as a sorcery."
+     },
+     {
+      "id": 24,
+      "name": "Hashep Oasis",
+      "types": "Land - Desert",
+      "text": "{T}: Add {C}.\\n{T}, Pay 1 life: Add {G}.\\n{1}{G}{G}, {T}, Sacrifice a Desert: Target creature gets +3/+3 until end of turn. Activate only as a sorcery."
+     }
+    ],
+    "lands_total": 10,
+    "lands_untapped": 10,
+    "mana_available": 10,
+    "mana_sources": [
+     "Irrigated Farmland: {T}: Add {W}. / {T}: Add {U}.",
+     "Irrigated Farmland: {T}: Add {W}. / {T}: Add {U}.",
+     "Irrigated Farmland: {T}: Add {W}. / {T}: Add {U}.",
+     "Irrigated Farmland: {T}: Add {W}. / {T}: Add {U}.",
+     "Canyon Slough: {T}: Add {B}. / {T}: Add {R}.",
+     "Canyon Slough: {T}: Add {B}. / {T}: Add {R}.",
+     "Canyon Slough: {T}: Add {B}. / {T}: Add {R}.",
+     "Canyon Slough: {T}: Add {B}. / {T}: Add {R}.",
+     "Hashep Oasis: {T}: Add {C}. / {T}, Pay 1 life: Add {G}.",
+     "Hashep Oasis: {T}: Add {C}. / {T}, Pay 1 life: Add {G}."
+    ],
+    "graveyard": [],
+    "graveyard_count": 0,
+    "known_library": [
+     {
+      "name": "Mountain",
+      "from_top": 1
+     },
+     {
+      "name": "Forest",
+      "from_bottom": 1
+     },
+     {
+      "name": "Island",
+      "from_top": 2
+     },
+     {
+      "name": "Swamp",
+      "from_bottom": 2
+     },
+     {
+      "name": "Plains",
+      "from_top": 3
+     },
+     {
+      "name": "Vraska, Scheming Gorgon",
+      "from_bottom": 3
+     }
+    ]
+   },
+   {
+    "name": "Zur the Enchanter",
+    "life": 14,
+    "alive": true,
+    "hand_count": 0,
+    "library_count": 10,
+    "lands_played_this_turn": 0,
+    "max_land_plays": 1,
+    "command_zone": [
+     {
+      "id": 43,
+      "name": "Zur the Enchanter",
+      "mana_cost": "{1}{W}{U}{B}",
+      "mana_value": 4,
+      "types": "Legendary Creature - Human Wizard",
+      "is_commander": true,
+      "times_cast": 4,
+      "text": "Flying\\nWhenever Zur the Enchanter attacks, you may search your library for an enchantment card with mana value 3 or less, put it onto the battlefield, then shuffle."
+     }
+    ],
+    "battlefield": [
+     {
+      "id": 38,
+      "name": "Twilight Prophet",
+      "types": "Creature - Vampire Cleric",
+      "text": "Flying\\nAscend (If you control ten or more permanents, you get the city's blessing for the rest of the game.)\\nAt the beginning of your upkeep, if you have the city's blessing, reveal the top card of your library and put it into your hand. Each opponent loses X life and you gain X life, where X is that card's mana value.",
+      "power": 2,
+      "toughness": 4,
+      "keywords": [
+       "Flying",
+       "Ascend"
+      ]
+     },
+     {
+      "id": 39,
+      "name": "Grasping Scoundrel",
+      "types": "Creature - Human Pirate",
+      "text": "Grasping Scoundrel gets +1/+0 as long as it's attacking.",
+      "power": 1,
+      "toughness": 1
+     },
+     {
+      "id": 40,
+      "name": "Grasping Scoundrel",
+      "types": "Creature - Human Pirate",
+      "text": "Grasping Scoundrel gets +1/+0 as long as it's attacking.",
+      "power": 1,
+      "toughness": 1
+     },
+     {
+      "id": 41,
+      "name": "Grasping Scoundrel",
+      "types": "Creature - Human Pirate",
+      "text": "Grasping Scoundrel gets +1/+0 as long as it's attacking.",
+      "power": 1,
+      "toughness": 1
+     },
+     {
+      "id": 42,
+      "name": "Grasping Scoundrel",
+      "types": "Creature - Human Pirate",
+      "text": "Grasping Scoundrel gets +1/+0 as long as it's attacking.",
+      "power": 1,
+      "toughness": 1
+     }
+    ],
+    "lands_total": 0,
+    "lands_untapped": 0,
+    "mana_available": 0,
+    "graveyard": [],
+    "graveyard_count": 0
+   }
+  ],
+  "hand": [
+   {
+    "id": 1,
+    "name": "Approach of the Second Sun",
+    "mana_cost": "{6}{W}",
+    "mana_value": 7,
+    "types": "Sorcery",
+    "oracle_text": "If this spell was cast from your hand and you've cast another spell named Approach of the Second Sun this game, you win the game. Otherwise, put Approach of the Second Sun into its owner's library seventh from the top and you gain 7 life."
+   },
+   {
+    "id": 2,
+    "name": "Expel from Orazca",
+    "mana_cost": "{1}{U}",
+    "mana_value": 2,
+    "types": "Instant",
+    "oracle_text": "Ascend (If you control ten or more permanents, you get the city's blessing for the rest of the game.)\\nReturn target nonland permanent to its owner's hand. If you have the city's blessing, you may put that permanent on top of its owner's library instead."
+   },
+   {
+    "id": 3,
+    "name": "Blossoming Defense",
+    "mana_cost": "{G}",
+    "mana_value": 1,
+    "types": "Instant",
+    "oracle_text": "Target creature you control gets +2/+2 and gains hexproof until end of turn."
+   },
+   {
+    "id": 4,
+    "name": "River's Rebuke",
+    "mana_cost": "{4}{U}{U}",
+    "mana_value": 6,
+    "types": "Sorcery",
+    "oracle_text": "Return all nonland permanents target player controls to their owner's hand."
+   }
+  ],
+  "stack": [],
+  "recent_log": [],
+  "log_size": 12,
+  "known_texts": {
+   "Vraska, Scheming Gorgon": "{4}{B}{B} [Legendary Planeswalker - Vraska] [+2]: Creatures you control get +1/+0 until end of turn.\\n[-3]: Destroy target creature.\\n[-10]: Until end of turn, creatures you control gain deathtouch and \"Whenever this creature deals damage to an opponent, that player loses the game.\""
+  }
+ },
+ "kind": {
+  "opponents": 1,
+  "their_life": {
+   "Zur the Enchanter": 14
+  },
+  "won_by": [
+   "combat damage"
+  ],
+  "plays": 5,
+  "questions": 11,
+  "extra_turns": 0,
+  "shuffles": 0,
+  "attack_wins": "no",
+  "forge_ai_wins_unopposed": false,
+  "random_wins_unopposed": "0/20"
+ },
+ "measure": {},
+ "proof": {
+  "book": [
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Approach of the Second Sun {6}{W}",
+    "of": 9,
+    "then": 1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Expel from Orazca {1}{U}",
+    "of": 3,
+    "then": 2
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Expel from Orazca",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Ravenous Chupacabra 2/2 (yours, Battlefield)",
+    "of": 6,
+    "then": 3
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 4
+   },
+   {
+    "ask": [
+     "choose_modes",
+     "Expel from Orazca",
+     "Choose",
+     "MAIN1"
+    ],
+    "say": "Expel from Orazca: Top of library",
+    "of": 2,
+    "then": 5
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 6
+   },
+   {
+    "ask": [
+     "confirm",
+     "Rashmi, Eternities Crafter",
+     "Cast the card this effect offers, or decline",
+     "MAIN1"
+    ],
+    "say": "Cast Ravenous Chupacabra without paying its mana cost",
+    "of": 2,
+    "then": 7
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 8
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Ravenous Chupacabra",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Twilight Prophet 2/4 (Zur the Enchanter's, Battlefield)",
+    "of": 2,
+    "then": 9
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 10
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 11
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Blossoming Defense {G}",
+    "of": 5,
+    "then": 12
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Blossoming Defense",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Kefnet the Mindful 5/5 (yours, Battlefield)",
+    "of": 3,
+    "then": 13
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Activate Nicol Bolas, the Deceiver: -11: CARDNAME deals 7 damage to each opponent. You draw seven cards.",
+    "of": 4,
+    "then": 14
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority (go on to the next step)",
+    "of": 6,
+    "then": 15
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Kefnet the Mindful 7/7 [Flying, Hexproof, Indestructible]: Attack Zur the Enchanter, 7 life, 4 untapped creature(s) / Rashmi, Eternities Crafter 2/3: Don't attack",
+    "of": 4,
+    "then": -1
+   }
+  ],
+  "cards": [
+   "Approach of the Second Sun",
+   "Blossoming Defense",
+   "Expel",
+   "Nicol Bolas, the Deceiver"
+  ],
+  "library": "shown",
+  "runs": 3,
+  "opponents_questions": 0,
+  "whole": true
+ },
+ "source": {
+  "published": "Possibility Storm - Rivals of Ixalan #09",
+  "url": "http://www.possibilitystorm.com/wp-content/uploads/2018/03/RIX9-Mar-19.jpg"
+ },
+ "position": {
+  "names": [
+   "Kenrith",
+   "Zur the Enchanter"
+  ],
+  "round": 6,
+  "board": [
+   "p0life=1",
+   "p1life=14",
+   "turn=1",
+   "activeplayer=p0",
+   "activephase=MAIN1",
+   "p0hand=Approach of the Second Sun;Expel from Orazca;Blossoming Defense;River's Rebuke",
+   "p0library=Mountain;Island;Plains;Vraska, Scheming Gorgon;Swamp;Forest",
+   "p0graveyard=",
+   "p0battlefield=Kefnet the Mindful;Ravenous Chupacabra;Rashmi, Eternities Crafter;Nicol Bolas, the Deceiver|Counters:LOYALTY=11;Irrigated Farmland;Irrigated Farmland;Irrigated Farmland;Irrigated Farmland;Canyon Slough;Canyon Slough;Canyon Slough;Canyon Slough;Hashep Oasis;Hashep Oasis",
+   "p0exile=",
+   "p0command=",
+   "p1hand=",
+   "p1graveyard=",
+   "p1battlefield=Twilight Prophet;Grasping Scoundrel;Grasping Scoundrel;Grasping Scoundrel;Grasping Scoundrel",
+   "p1exile=",
+   "p1command=",
+   "p1library=Plains;Island;Swamp;Mountain;Forest;Plains;Island;Swamp;Mountain;Forest",
+   "p0command=Kenrith, the Returned King|IsCommander",
+   "p1command=Zur the Enchanter|IsCommander"
+  ],
+  "copies": [],
+  "commander_damage": [],
+  "commander_casts": [
+   {
+    "owner": 0,
+    "commander": "Kenrith, the Returned King",
+    "n": 4
+   },
+   {
+    "owner": 1,
+    "commander": "Zur the Enchanter",
+    "n": 4
+   }
+  ]
+ }
+}

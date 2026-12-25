@@ -1,0 +1,717 @@
+{
+ "id": "demons-and-dragons-2b7dc",
+ "scored": "won if the game is won before an opponent takes a turn, or by its draw from an empty library",
+ "to_move": "Lazav",
+ "commander": [
+  "Lazav, Dimir Mastermind"
+ ],
+ "theme": "demons and dragons",
+ "shown": {
+  "hands": true,
+  "library": true
+ },
+ "view": {
+  "turn": 1,
+  "round": 6,
+  "phase": "MAIN1",
+  "active_player": "Lazav",
+  "priority_player": "Lazav",
+  "viewer": "Lazav",
+  "is_your_turn": true,
+  "players": [
+   {
+    "name": "Lazav",
+    "life": 4,
+    "alive": true,
+    "hand_count": 0,
+    "library_count": 5,
+    "lands_played_this_turn": 0,
+    "max_land_plays": 1,
+    "command_zone": [
+     {
+      "id": 22,
+      "name": "Lazav, Dimir Mastermind",
+      "mana_cost": "{U}{U}{B}{B}",
+      "mana_value": 4,
+      "types": "Legendary Creature - Shapeshifter",
+      "is_commander": true,
+      "times_cast": 4,
+      "text": "Hexproof\\nWhenever a creature card is put into an opponent's graveyard from anywhere, you may have Lazav, Dimir Mastermind become a copy of that card, except its name is Lazav, Dimir Mastermind, it's legendary in addition to its other types, and it has hexproof and this ability."
+     }
+    ],
+    "battlefield": [
+     {
+      "id": 11,
+      "name": "Bottle Gnomes",
+      "types": "Artifact Creature - Gnome",
+      "text": "Sacrifice Bottle Gnomes: You gain 3 life.",
+      "power": 1,
+      "toughness": 3
+     },
+     {
+      "id": 12,
+      "name": "Coretapper",
+      "types": "Artifact Creature - Myr",
+      "text": "{T}: Put a charge counter on target artifact.\\nSacrifice Coretapper: Put two charge counters on target artifact.",
+      "power": 1,
+      "toughness": 1
+     },
+     {
+      "id": 13,
+      "name": "Dimir Doppelganger",
+      "types": "Creature - Shapeshifter",
+      "text": "{1}{U}{B}: Exile target creature card from a graveyard. Dimir Doppelganger becomes a copy of that card, except it has this ability.",
+      "power": 0,
+      "toughness": 2
+     },
+     {
+      "id": 14,
+      "name": "Everflowing Chalice",
+      "types": "Artifact",
+      "text": "Multikicker {2}\\nEverflowing Chalice enters with a charge counter on it for each time it was kicked.\\n{T}: Add {C} for each charge counter on Everflowing Chalice.",
+      "keywords": [
+       "Multikicker:2"
+      ],
+      "counters": {
+       "Charge": 3
+      }
+     },
+     {
+      "id": 15,
+      "name": "Power Conduit",
+      "types": "Artifact",
+      "text": "{T}, Remove a counter from a permanent you control: Choose one —\\n• Put a charge counter on target artifact.\\n• Put a +1/+1 counter on target creature."
+     },
+     {
+      "id": 16,
+      "name": "Island",
+      "types": "Basic Land - Island",
+      "text": "({T}: Add {U}.)"
+     },
+     {
+      "id": 17,
+      "name": "Island",
+      "types": "Basic Land - Island",
+      "text": "({T}: Add {U}.)"
+     },
+     {
+      "id": 18,
+      "name": "Island",
+      "types": "Basic Land - Island",
+      "text": "({T}: Add {U}.)"
+     },
+     {
+      "id": 19,
+      "name": "Swamp",
+      "types": "Basic Land - Swamp",
+      "text": "({T}: Add {B}.)"
+     },
+     {
+      "id": 20,
+      "name": "Swamp",
+      "types": "Basic Land - Swamp",
+      "text": "({T}: Add {B}.)"
+     },
+     {
+      "id": 21,
+      "name": "Swamp",
+      "types": "Basic Land - Swamp",
+      "text": "({T}: Add {B}.)"
+     }
+    ],
+    "lands_total": 6,
+    "lands_untapped": 6,
+    "mana_available": 9,
+    "mana_sources": [
+     "Everflowing Chalice: {T}: Add {C} for each charge counter on Everflowing Chalice.",
+     "Island: {T}: Add {U}.",
+     "Island: {T}: Add {U}.",
+     "Island: {T}: Add {U}.",
+     "Swamp: {T}: Add {B}.",
+     "Swamp: {T}: Add {B}.",
+     "Swamp: {T}: Add {B}."
+    ],
+    "graveyard": [
+     "Serra Sphinx",
+     "Rootwater Diver",
+     "Spawning Pit",
+     "Go for the Throat",
+     "Riddlesmith"
+    ],
+    "graveyard_details": [
+     {
+      "name": "Serra Sphinx",
+      "types": "Creature - Sphinx",
+      "mana_value": 5
+     },
+     {
+      "name": "Rootwater Diver",
+      "types": "Creature - Merfolk",
+      "mana_value": 1
+     },
+     {
+      "name": "Spawning Pit",
+      "types": "Artifact",
+      "mana_value": 2
+     },
+     {
+      "name": "Go for the Throat",
+      "types": "Instant",
+      "mana_value": 2
+     },
+     {
+      "name": "Riddlesmith",
+      "types": "Creature - Human Artificer",
+      "mana_value": 2
+     }
+    ],
+    "graveyard_count": 5,
+    "known_library": [
+     {
+      "name": "Plains",
+      "from_top": 1
+     },
+     {
+      "name": "Forest",
+      "from_bottom": 1
+     },
+     {
+      "name": "Island",
+      "from_top": 2
+     },
+     {
+      "name": "Mountain",
+      "from_bottom": 2
+     },
+     {
+      "name": "Swamp",
+      "from_top": 3
+     }
+    ]
+   },
+   {
+    "name": "Urza",
+    "life": 5,
+    "alive": true,
+    "hand_count": 0,
+    "library_count": 10,
+    "lands_played_this_turn": 0,
+    "max_land_plays": 1,
+    "command_zone": [
+     {
+      "id": 52,
+      "name": "Urza, Lord High Artificer",
+      "mana_cost": "{2}{U}{U}",
+      "mana_value": 4,
+      "types": "Legendary Creature - Human Artificer",
+      "is_commander": true,
+      "times_cast": 4,
+      "text": "When Urza, Lord High Artificer enters, create a 0/0 colorless Construct artifact creature token with \"This token gets +1/+1 for each artifact you control.\"\\nTap an untapped artifact you control: Add {U}.\\n{5}: Shuffle your library, then exile the top card. Until end of turn, you may play that card without paying its mana cost."
+     }
+    ],
+    "battlefield": [
+     {
+      "id": 42,
+      "name": "Grim Haruspex",
+      "types": "Creature - Human Wizard",
+      "text": "Morph {B} (You may cast this card face down as a 2/2 creature for {3}. Turn it face up any time for its morph cost.)\\nWhenever another nontoken creature you control dies, draw a card.",
+      "power": 3,
+      "toughness": 2,
+      "keywords": [
+       "Morph:B"
+      ]
+     },
+     {
+      "id": 43,
+      "name": "Ember Swallower",
+      "types": "Creature - Elemental",
+      "text": "{5}{R}{R}: Monstrosity 3. (If this creature isn't monstrous, put three +1/+1 counters on it and it becomes monstrous.)\\nWhen Ember Swallower becomes monstrous, each player sacrifices three lands.",
+      "power": 4,
+      "toughness": 5
+     },
+     {
+      "id": 44,
+      "name": "Bloodgift Demon",
+      "types": "Creature - Demon",
+      "text": "Flying\\nAt the beginning of your upkeep, target player draws a card and loses 1 life.",
+      "power": 5,
+      "toughness": 4,
+      "keywords": [
+       "Flying"
+      ]
+     },
+     {
+      "id": 45,
+      "name": "Malfegor",
+      "types": "Legendary Creature - Demon Dragon",
+      "text": "Flying\\nWhen Malfegor enters, discard your hand. Each opponent sacrifices a creature for each card discarded this way.",
+      "power": 6,
+      "toughness": 6,
+      "keywords": [
+       "Flying"
+      ]
+     },
+     {
+      "id": 46,
+      "name": "Swamp",
+      "types": "Basic Land - Swamp",
+      "text": "({T}: Add {B}.)",
+      "tapped": true
+     },
+     {
+      "id": 47,
+      "name": "Swamp",
+      "types": "Basic Land - Swamp",
+      "text": "({T}: Add {B}.)",
+      "tapped": true
+     },
+     {
+      "id": 48,
+      "name": "Swamp",
+      "types": "Basic Land - Swamp",
+      "text": "({T}: Add {B}.)",
+      "tapped": true
+     },
+     {
+      "id": 49,
+      "name": "Swamp",
+      "types": "Basic Land - Swamp",
+      "text": "({T}: Add {B}.)",
+      "tapped": true
+     },
+     {
+      "id": 50,
+      "name": "Mountain",
+      "types": "Basic Land - Mountain",
+      "text": "({T}: Add {R}.)",
+      "tapped": true
+     },
+     {
+      "id": 51,
+      "name": "Mountain",
+      "types": "Basic Land - Mountain",
+      "text": "({T}: Add {R}.)",
+      "tapped": true
+     }
+    ],
+    "lands_total": 6,
+    "lands_untapped": 0,
+    "mana_available": 0,
+    "graveyard": [
+     "Scorched Rusalka",
+     "Lightning Reaver",
+     "Bone Shredder",
+     "Smash",
+     "Incinerate",
+     "Hellspark Elemental",
+     "Goblin Arsonist"
+    ],
+    "graveyard_details": [
+     {
+      "name": "Scorched Rusalka",
+      "types": "Creature - Spirit",
+      "mana_value": 1
+     },
+     {
+      "name": "Lightning Reaver",
+      "types": "Creature - Zombie Beast",
+      "mana_value": 5
+     },
+     {
+      "name": "Bone Shredder",
+      "types": "Creature - Phyrexian Minion",
+      "mana_value": 3
+     },
+     {
+      "name": "Smash",
+      "types": "Instant",
+      "mana_value": 3
+     },
+     {
+      "name": "Incinerate",
+      "types": "Instant",
+      "mana_value": 2
+     },
+     {
+      "name": "Hellspark Elemental",
+      "types": "Creature - Elemental",
+      "mana_value": 2
+     },
+     {
+      "name": "Goblin Arsonist",
+      "types": "Creature - Goblin Shaman",
+      "mana_value": 1
+     }
+    ],
+    "graveyard_count": 7
+   }
+  ],
+  "hand": [],
+  "stack": [],
+  "recent_log": [],
+  "log_size": 4,
+  "known_texts": {
+   "Serra Sphinx": "{3}{U}{U} [Creature - Sphinx 4/4] Flying, vigilance",
+   "Rootwater Diver": "{U} [Creature - Merfolk 1/1] {T}, Sacrifice Rootwater Diver: Return target artifact card from your graveyard to your hand.",
+   "Spawning Pit": "{2} [Artifact] Sacrifice a creature: Put a charge counter on Spawning Pit.\\n{1}, Remove two charge counters from Spawning Pit: Create a 2/2 colorless Spawn artifact creature token.",
+   "Go for the Throat": "{1}{B} [Instant] Destroy target nonartifact creature.",
+   "Riddlesmith": "{1}{U} [Creature - Human Artificer 2/1] Whenever you cast an artifact spell, you may draw a card. If you do, discard a card.",
+   "Scorched Rusalka": "{R} [Creature - Spirit 1/1] {R}, Sacrifice a creature: Scorched Rusalka deals 1 damage to target player or planeswalker.",
+   "Lightning Reaver": "{3}{B}{R} [Creature - Zombie Beast 3/3] Haste; fear (This creature can't be blocked except by artifact creatures and/or black creatures.)\\nWhenever Lightning Reaver deals combat damage to a player, put a charge counter on it.\\nAt the beginning of your end step, Lightning Reaver deals damage equal to the number of charge counters on it to each opponent.",
+   "Bone Shredder": "{2}{B} [Creature - Phyrexian Minion 1/1] Flying\\nEcho {2}{B} (At the beginning of your upkeep, if this came under your control since the beginning of your last upkeep, sacrifice it unless you pay its echo cost.)\\nWhen Bone Shredder enters, destroy target nonartifact, nonblack creature.",
+   "Smash": "{2}{R} [Instant] Destroy target artifact.\\nDraw a card.",
+   "Incinerate": "{1}{R} [Instant] Incinerate deals 3 damage to any target. A creature dealt damage this way can't be regenerated this turn.",
+   "Hellspark Elemental": "{1}{R} [Creature - Elemental 3/1] Trample, haste\\nAt the beginning of the end step, sacrifice Hellspark Elemental.\\nUnearth {1}{R} ({1}{R}: Return this card from your graveyard to the battlefield. It gains haste. Exile it at the beginning of the next end step or if it would leave the battlefield. Unearth only as a sorcery.)",
+   "Goblin Arsonist": "{R} [Creature - Goblin Shaman 1/1] When Goblin Arsonist dies, you may have it deal 1 damage to any target."
+  }
+ },
+ "kind": {
+  "opponents": 1,
+  "their_life": {
+   "Urza": 5
+  },
+  "won_by": [
+   "damage from spells and abilities"
+  ],
+  "plays": 8,
+  "questions": 16,
+  "extra_turns": 0,
+  "shuffles": 0,
+  "attack_wins": "no",
+  "forge_ai_wins_unopposed": false,
+  "random_wins_unopposed": "1/20"
+ },
+ "measure": {},
+ "proof": {
+  "book": [
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Activate Bottle Gnomes: Sacrifice CARDNAME: You gain 3 life.",
+    "of": 6,
+    "then": 1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 5,
+    "then": 2
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Activate Dimir Doppelganger: {1}{U}{B}: Exile target creature card from a graveyard. CARDNAME becomes a copy of that card, except it has this ability.",
+    "of": 5,
+    "then": 3
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Dimir Doppelganger",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Bottle Gnomes 1/3 (yours, Graveyard)",
+    "of": 9,
+    "then": 4
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 5,
+    "then": 5
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Activate Coretapper: {T}: Put a charge counter on target artifact.",
+    "of": 6,
+    "then": 6
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Coretapper",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Bottle Gnomes 1/3 (yours, Battlefield)",
+    "of": 4,
+    "then": 7
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 5,
+    "then": 8
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Activate Coretapper: Sacrifice CARDNAME: Put two charge counters on target artifact.",
+    "of": 5,
+    "then": 9
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Coretapper",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Bottle Gnomes 1/3 (yours, Battlefield)",
+    "of": 4,
+    "then": 10
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 4,
+    "then": 11
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Activate Power Conduit: {T}, Remove a counter from a permanent you control: Choose one —\n• Put a charge counter on target artifact.\n• Put a +1/+1 counter on target creature.",
+    "of": 4,
+    "then": 12
+   },
+   {
+    "ask": [
+     "choose_modes",
+     "Power Conduit",
+     "Choose modes",
+     "MAIN1"
+    ],
+    "say": "Put a charge counter on target artifact.",
+    "of": 2,
+    "then": 13
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Power Conduit",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Bottle Gnomes 1/3 (yours, Battlefield)",
+    "of": 3,
+    "then": 14
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "Power Conduit",
+     "Remove 1 counter(s) to pay: Remove a counter from a permanent you control",
+     "MAIN1"
+    ],
+    "say": "Charge counter of Everflowing Chalice (it has 3)",
+    "of": 2,
+    "then": 15
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 16
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Activate Dimir Doppelganger (Bottle Gnomes): {1}{U}{B}: Exile target creature card from a graveyard. CARDNAME becomes a copy of that card, except it has this ability.",
+    "of": 3,
+    "then": 17
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Bottle Gnomes",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Coretapper 1/1 (yours, Graveyard)",
+    "of": 9,
+    "then": 18
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 19
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Activate Coretapper: {T}: Put a charge counter on target artifact.",
+    "of": 4,
+    "then": 20
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Coretapper",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Coretapper 1/1 (yours, Battlefield)",
+    "of": 3,
+    "then": 21
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 22
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Activate Dimir Doppelganger (Coretapper): {1}{U}{B}: Exile target creature card from a graveyard. CARDNAME becomes a copy of that card, except it has this ability.",
+    "of": 3,
+    "then": 23
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Coretapper",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Lightning Reaver 3/3 (Urza's, Graveyard)",
+    "of": 8,
+    "then": 24
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 1,
+    "then": -1
+   }
+  ],
+  "cards": [
+   "Bottle Gnomes",
+   "Coretapper",
+   "Dimir Doppelganger",
+   "Power Conduit"
+  ],
+  "library": "shown",
+  "runs": 3,
+  "opponents_questions": 0,
+  "whole": true
+ },
+ "source": {
+  "published": "Perplexing Chimera 19: demons and dragons",
+  "url": "https://perplexingchimera.com/"
+ },
+ "position": {
+  "names": [
+   "Lazav",
+   "Urza"
+  ],
+  "round": 6,
+  "board": [
+   "activeplayer=p0",
+   "activephase=MAIN1",
+   "p0life=4",
+   "p0battlefield=Bottle Gnomes;Coretapper;Dimir Doppelganger;Everflowing Chalice|Counters:CHARGE=3;Power Conduit;Island;Island;Island;Swamp;Swamp;Swamp",
+   "p0hand=",
+   "p0graveyard=Serra Sphinx;Rootwater Diver;Spawning Pit;Go for the Throat;Riddlesmith",
+   "p0library=Plains;Island;Swamp;Mountain;Forest",
+   "p0exile=",
+   "p1life=5",
+   "p1battlefield=Grim Haruspex;Ember Swallower;Bloodgift Demon;Malfegor;Swamp|Tapped;Swamp|Tapped;Swamp|Tapped;Swamp|Tapped;Mountain|Tapped;Mountain|Tapped",
+   "p1hand=",
+   "p1graveyard=Scorched Rusalka;Lightning Reaver;Bone Shredder;Smash;Incinerate;Hellspark Elemental;Goblin Arsonist",
+   "p1library=Plains;Island;Swamp;Mountain;Forest;Plains;Island;Swamp;Mountain;Forest",
+   "p1exile=",
+   "p0command=Lazav, Dimir Mastermind|IsCommander",
+   "p1command=Urza, Lord High Artificer|IsCommander"
+  ],
+  "copies": [],
+  "commander_damage": [],
+  "commander_casts": [
+   {
+    "owner": 0,
+    "commander": "Lazav, Dimir Mastermind",
+    "n": 4
+   },
+   {
+    "owner": 1,
+    "commander": "Urza, Lord High Artificer",
+    "n": 4
+   }
+  ]
+ }
+}

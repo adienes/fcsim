@@ -1,0 +1,1142 @@
+{
+ "id": "puzzle-8c395",
+ "scored": "won if the game is won before an opponent takes a turn, or by its draw from an empty library",
+ "to_move": "Kenrith",
+ "commander": [
+  "Kenrith, the Returned King"
+ ],
+ "theme": "PUZZLE 5",
+ "shown": {
+  "hands": true,
+  "library": true
+ },
+ "view": {
+  "turn": 1,
+  "round": 6,
+  "phase": "MAIN1",
+  "active_player": "Kenrith",
+  "priority_player": "Kenrith",
+  "viewer": "Kenrith",
+  "is_your_turn": true,
+  "players": [
+   {
+    "name": "Kenrith",
+    "life": 20,
+    "alive": true,
+    "hand_count": 7,
+    "library_count": 5,
+    "lands_played_this_turn": 0,
+    "max_land_plays": 1,
+    "command_zone": [
+     {
+      "id": 41,
+      "name": "Kenrith, the Returned King",
+      "mana_cost": "{4}{W}",
+      "mana_value": 5,
+      "types": "Legendary Creature - Human Noble",
+      "is_commander": true,
+      "times_cast": 4,
+      "text": "{R}: All creatures gain trample and haste until end of turn.\\n{1}{G}: Put a +1/+1 counter on target creature.\\n{2}{W}: Target player gains 5 life.\\n{3}{U}: Target player draws a card.\\n{4}{B}: Put target creature card from a graveyard onto the battlefield under its owner's control."
+     }
+    ],
+    "battlefield": [
+     {
+      "id": 13,
+      "name": "Birds of Paradise",
+      "types": "Creature - Bird",
+      "text": "Flying\\n{T}: Add one mana of any color.",
+      "power": 0,
+      "toughness": 1,
+      "keywords": [
+       "Flying"
+      ]
+     },
+     {
+      "id": 14,
+      "name": "Neurok Transmuter",
+      "types": "Creature - Human Wizard",
+      "text": "{U}: Target creature becomes an artifact in addition to its other types until end of turn.\\n{U}: Until end of turn, target artifact creature becomes blue and isn't an artifact.",
+      "power": 2,
+      "toughness": 2
+     },
+     {
+      "id": 15,
+      "name": "Myr Landshaper",
+      "types": "Artifact Creature - Myr",
+      "text": "{T}: Target land becomes an artifact in addition to its other types until end of turn.",
+      "power": 1,
+      "toughness": 1
+     },
+     {
+      "id": 16,
+      "name": "Cloudpost",
+      "types": "Land - Locus",
+      "text": "Cloudpost enters tapped.\\n{T}: Add {C} for each Locus on the battlefield."
+     },
+     {
+      "id": 17,
+      "name": "Mountain",
+      "types": "Basic Land - Mountain",
+      "text": "({T}: Add {R}.)"
+     },
+     {
+      "id": 18,
+      "name": "Mountain",
+      "types": "Basic Land - Mountain",
+      "text": "({T}: Add {R}.)"
+     },
+     {
+      "id": 19,
+      "name": "Mountain",
+      "types": "Basic Land - Mountain",
+      "text": "({T}: Add {R}.)"
+     },
+     {
+      "id": 20,
+      "name": "Mountain",
+      "types": "Basic Land - Mountain",
+      "text": "({T}: Add {R}.)"
+     },
+     {
+      "id": 21,
+      "name": "Mountain",
+      "types": "Basic Land - Mountain",
+      "text": "({T}: Add {R}.)"
+     },
+     {
+      "id": 22,
+      "name": "Mountain",
+      "types": "Basic Land - Mountain",
+      "text": "({T}: Add {R}.)"
+     },
+     {
+      "id": 23,
+      "name": "Mountain",
+      "types": "Basic Land - Mountain",
+      "text": "({T}: Add {R}.)"
+     },
+     {
+      "id": 24,
+      "name": "Mountain",
+      "types": "Basic Land - Mountain",
+      "text": "({T}: Add {R}.)"
+     },
+     {
+      "id": 25,
+      "name": "Island",
+      "types": "Basic Land - Island",
+      "text": "({T}: Add {U}.)"
+     },
+     {
+      "id": 26,
+      "name": "Island",
+      "types": "Basic Land - Island",
+      "text": "({T}: Add {U}.)"
+     },
+     {
+      "id": 27,
+      "name": "Island",
+      "types": "Basic Land - Island",
+      "text": "({T}: Add {U}.)"
+     },
+     {
+      "id": 28,
+      "name": "Island",
+      "types": "Basic Land - Island",
+      "text": "({T}: Add {U}.)"
+     },
+     {
+      "id": 29,
+      "name": "Island",
+      "types": "Basic Land - Island",
+      "text": "({T}: Add {U}.)"
+     },
+     {
+      "id": 30,
+      "name": "Island",
+      "types": "Basic Land - Island",
+      "text": "({T}: Add {U}.)"
+     },
+     {
+      "id": 31,
+      "name": "Plains",
+      "types": "Basic Land - Plains",
+      "text": "({T}: Add {W}.)"
+     },
+     {
+      "id": 32,
+      "name": "Plains",
+      "types": "Basic Land - Plains",
+      "text": "({T}: Add {W}.)"
+     },
+     {
+      "id": 33,
+      "name": "Plains",
+      "types": "Basic Land - Plains",
+      "text": "({T}: Add {W}.)"
+     },
+     {
+      "id": 34,
+      "name": "Plains",
+      "types": "Basic Land - Plains",
+      "text": "({T}: Add {W}.)"
+     },
+     {
+      "id": 35,
+      "name": "Plains",
+      "types": "Basic Land - Plains",
+      "text": "({T}: Add {W}.)"
+     },
+     {
+      "id": 36,
+      "name": "Forest",
+      "types": "Basic Land - Forest",
+      "text": "({T}: Add {G}.)"
+     },
+     {
+      "id": 37,
+      "name": "Forest",
+      "types": "Basic Land - Forest",
+      "text": "({T}: Add {G}.)"
+     },
+     {
+      "id": 38,
+      "name": "Forest",
+      "types": "Basic Land - Forest",
+      "text": "({T}: Add {G}.)"
+     },
+     {
+      "id": 39,
+      "name": "Forest",
+      "types": "Basic Land - Forest",
+      "text": "({T}: Add {G}.)"
+     },
+     {
+      "id": 40,
+      "name": "Forest",
+      "types": "Basic Land - Forest",
+      "text": "({T}: Add {G}.)"
+     }
+    ],
+    "lands_total": 25,
+    "lands_untapped": 25,
+    "mana_available": 34,
+    "mana_sources": [
+     "Birds of Paradise: {T}: Add one mana of any color.",
+     "Cloudpost: {T}: Add {C} for each Locus on the battlefield.",
+     "Mountain: {T}: Add {R}.",
+     "Mountain: {T}: Add {R}.",
+     "Mountain: {T}: Add {R}.",
+     "Mountain: {T}: Add {R}.",
+     "Mountain: {T}: Add {R}.",
+     "Mountain: {T}: Add {R}.",
+     "Mountain: {T}: Add {R}.",
+     "Mountain: {T}: Add {R}.",
+     "Island: {T}: Add {U}.",
+     "Island: {T}: Add {U}.",
+     "Island: {T}: Add {U}.",
+     "Island: {T}: Add {U}.",
+     "Island: {T}: Add {U}.",
+     "Island: {T}: Add {U}.",
+     "Plains: {T}: Add {W}.",
+     "Plains: {T}: Add {W}.",
+     "Plains: {T}: Add {W}.",
+     "Plains: {T}: Add {W}.",
+     "Plains: {T}: Add {W}.",
+     "Forest: {T}: Add {G}.",
+     "Forest: {T}: Add {G}.",
+     "Forest: {T}: Add {G}.",
+     "Forest: {T}: Add {G}.",
+     "Forest: {T}: Add {G}."
+    ],
+    "graveyard": [],
+    "graveyard_count": 0,
+    "known_library": [
+     {
+      "name": "Plains",
+      "from_top": 1
+     },
+     {
+      "name": "Forest",
+      "from_bottom": 1
+     },
+     {
+      "name": "Island",
+      "from_top": 2
+     },
+     {
+      "name": "Mountain",
+      "from_bottom": 2
+     },
+     {
+      "name": "Swamp",
+      "from_top": 3
+     }
+    ]
+   },
+   {
+    "name": "Urza",
+    "life": 20,
+    "alive": true,
+    "hand_count": 0,
+    "library_count": 10,
+    "lands_played_this_turn": 0,
+    "max_land_plays": 1,
+    "command_zone": [
+     {
+      "id": 58,
+      "name": "Urza, Lord High Artificer",
+      "mana_cost": "{2}{U}{U}",
+      "mana_value": 4,
+      "types": "Legendary Creature - Human Artificer",
+      "is_commander": true,
+      "times_cast": 4,
+      "text": "When Urza, Lord High Artificer enters, create a 0/0 colorless Construct artifact creature token with \"This token gets +1/+1 for each artifact you control.\"\\nTap an untapped artifact you control: Add {U}.\\n{5}: Shuffle your library, then exile the top card. Until end of turn, you may play that card without paying its mana cost."
+     }
+    ],
+    "battlefield": [
+     {
+      "id": 54,
+      "name": "Cloudpost",
+      "types": "Land - Locus",
+      "text": "Cloudpost enters tapped.\\n{T}: Add {C} for each Locus on the battlefield.",
+      "tapped": true
+     },
+     {
+      "id": 55,
+      "name": "Cloudpost",
+      "types": "Land - Locus",
+      "text": "Cloudpost enters tapped.\\n{T}: Add {C} for each Locus on the battlefield.",
+      "tapped": true
+     },
+     {
+      "id": 56,
+      "name": "Cloudpost",
+      "types": "Land - Locus",
+      "text": "Cloudpost enters tapped.\\n{T}: Add {C} for each Locus on the battlefield.",
+      "tapped": true
+     },
+     {
+      "id": 57,
+      "name": "Cloudpost",
+      "types": "Land - Locus",
+      "text": "Cloudpost enters tapped.\\n{T}: Add {C} for each Locus on the battlefield.",
+      "tapped": true
+     }
+    ],
+    "lands_total": 4,
+    "lands_untapped": 0,
+    "mana_available": 0,
+    "graveyard": [],
+    "graveyard_count": 0
+   },
+   {
+    "name": "Wrexial",
+    "life": 20,
+    "alive": true,
+    "hand_count": 0,
+    "library_count": 15,
+    "lands_played_this_turn": 0,
+    "max_land_plays": 1,
+    "command_zone": [
+     {
+      "id": 80,
+      "name": "Wrexial, the Risen Deep",
+      "mana_cost": "{3}{U}{U}{B}",
+      "mana_value": 6,
+      "types": "Legendary Creature - Kraken",
+      "is_commander": true,
+      "times_cast": 4,
+      "text": "Islandwalk, swampwalk (This creature can't be blocked as long as defending player controls an Island or a Swamp.)\\nWhenever Wrexial, the Risen Deep deals combat damage to a player, you may cast target instant or sorcery card from that player's graveyard without paying its mana cost. If that spell would be put into a graveyard this turn, exile it instead."
+     }
+    ],
+    "battlefield": [
+     {
+      "id": 76,
+      "name": "Cloudpost",
+      "types": "Land - Locus",
+      "text": "Cloudpost enters tapped.\\n{T}: Add {C} for each Locus on the battlefield.",
+      "tapped": true
+     },
+     {
+      "id": 77,
+      "name": "Cloudpost",
+      "types": "Land - Locus",
+      "text": "Cloudpost enters tapped.\\n{T}: Add {C} for each Locus on the battlefield.",
+      "tapped": true
+     },
+     {
+      "id": 78,
+      "name": "Cloudpost",
+      "types": "Land - Locus",
+      "text": "Cloudpost enters tapped.\\n{T}: Add {C} for each Locus on the battlefield.",
+      "tapped": true
+     },
+     {
+      "id": 79,
+      "name": "Cloudpost",
+      "types": "Land - Locus",
+      "text": "Cloudpost enters tapped.\\n{T}: Add {C} for each Locus on the battlefield.",
+      "tapped": true
+     }
+    ],
+    "lands_total": 4,
+    "lands_untapped": 0,
+    "mana_available": 0,
+    "graveyard": [],
+    "graveyard_count": 0
+   }
+  ],
+  "hand": [
+   {
+    "id": 1,
+    "name": "Clock of Omens",
+    "mana_cost": "{4}",
+    "mana_value": 4,
+    "types": "Artifact",
+    "oracle_text": "Tap two untapped artifacts you control: Untap target artifact."
+   },
+   {
+    "id": 2,
+    "name": "Door to Nothingness",
+    "mana_cost": "{5}",
+    "mana_value": 5,
+    "types": "Artifact",
+    "oracle_text": "Door to Nothingness enters tapped.\\n{W}{W}{U}{U}{B}{B}{R}{R}{G}{G}, {T}, Sacrifice Door to Nothingness: Target player loses the game."
+   },
+   {
+    "id": 3,
+    "name": "Door to Nothingness",
+    "mana_cost": "{5}",
+    "mana_value": 5,
+    "types": "Artifact",
+    "oracle_text": "Door to Nothingness enters tapped.\\n{W}{W}{U}{U}{B}{B}{R}{R}{G}{G}, {T}, Sacrifice Door to Nothingness: Target player loses the game."
+   },
+   {
+    "id": 4,
+    "name": "Fist of Suns",
+    "mana_cost": "{3}",
+    "mana_value": 3,
+    "types": "Artifact",
+    "oracle_text": "You may pay {W}{U}{B}{R}{G} rather than pay the mana cost for spells that you cast."
+   },
+   {
+    "id": 5,
+    "name": "Pentad Prism",
+    "mana_cost": "{2}",
+    "mana_value": 2,
+    "types": "Artifact",
+    "oracle_text": "Sunburst (This enters with a charge counter on it for each color of mana spent to cast it.)\\nRemove a charge counter from Pentad Prism: Add one mana of any color."
+   },
+   {
+    "id": 6,
+    "name": "Bringer of the White Dawn",
+    "mana_cost": "{7}{W}{W}",
+    "mana_value": 9,
+    "types": "Creature - Bringer",
+    "oracle_text": "You may pay {W}{U}{B}{R}{G} rather than pay this spell's mana cost.\\nTrample\\nAt the beginning of your upkeep, you may return target artifact card from your graveyard to the battlefield.",
+    "power": 5,
+    "toughness": 5
+   },
+   {
+    "id": 7,
+    "name": "Aether Spellbomb",
+    "mana_cost": "{1}",
+    "mana_value": 1,
+    "types": "Artifact",
+    "oracle_text": "{U}, Sacrifice Aether Spellbomb: Return target creature to its owner's hand.\\n{1}, Sacrifice Aether Spellbomb: Draw a card."
+   }
+  ],
+  "stack": [],
+  "recent_log": [],
+  "log_size": 12
+ },
+ "kind": {
+  "opponents": 2,
+  "their_life": {
+   "Urza": 20,
+   "Wrexial": 20
+  },
+  "won_by": [
+   "an effect"
+  ],
+  "plays": 25,
+  "questions": 39,
+  "extra_turns": 0,
+  "shuffles": 0,
+  "attack_wins": "no",
+  "forge_ai_wins_unopposed": false,
+  "random_wins_unopposed": "0/20"
+ },
+ "measure": {},
+ "proof": {
+  "book": [
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Activate Cloudpost: {T}: Add {C} for each Locus on the battlefield.",
+    "of": 19,
+    "then": 1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Clock of Omens {4}",
+    "of": 18,
+    "then": 2
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 9,
+    "then": 3
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Fist of Suns {3}",
+    "of": 17,
+    "then": 4
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 9,
+    "then": 5
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Aether Spellbomb {1}",
+    "of": 22,
+    "then": 6
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 9,
+    "then": 7
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Pentad Prism {W}{U}{B}{R}{G}",
+    "of": 22,
+    "then": 8
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 10,
+    "then": 9
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Activate Myr Landshaper: {T}: Target land becomes an artifact in addition to its other types until end of turn.",
+    "of": 20,
+    "then": 10
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Myr Landshaper",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Cloudpost (yours, Battlefield)",
+    "of": 11,
+    "then": 11
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 11,
+    "then": 12
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Activate Neurok Transmuter: {U}: Target creature becomes an artifact in addition to its other types until end of turn.",
+    "of": 20,
+    "then": 13
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Neurok Transmuter",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Neurok Transmuter 2/2 (yours, Battlefield)",
+    "of": 3,
+    "then": 14
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 11,
+    "then": 15
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Activate Clock of Omens: Tap two untapped artifacts you control: Untap target artifact.",
+    "of": 20,
+    "then": 16
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Clock of Omens",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Cloudpost (yours, Battlefield)",
+    "of": 7,
+    "then": 17
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "Clock of Omens",
+     "Tap 2 to pay: Tap two untapped artifacts you control",
+     "MAIN1"
+    ],
+    "say": "Aether Spellbomb {1} — Artifact / Neurok Transmuter {2}{U} — Artifact Creature - Human Wizard",
+    "of": 10,
+    "then": 18
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 11,
+    "then": 19
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Activate Cloudpost: {T}: Add {C} for each Locus on the battlefield.",
+    "of": 21,
+    "then": 20
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Activate Aether Spellbomb: {U}, Sacrifice CARDNAME: Return target creature to its owner's hand.",
+    "of": 20,
+    "then": 21
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Aether Spellbomb",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Myr Landshaper 1/1 (yours, Battlefield)",
+    "of": 3,
+    "then": 22
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 9,
+    "then": 23
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Myr Landshaper {3}",
+    "of": 20,
+    "then": 24
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 9,
+    "then": 25
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Door to Nothingness {5}",
+    "of": 18,
+    "then": 26
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 9,
+    "then": 27
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Activate Clock of Omens: Tap two untapped artifacts you control: Untap target artifact.",
+    "of": 16,
+    "then": 28
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Clock of Omens",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Door to Nothingness (yours, Battlefield)",
+    "of": 7,
+    "then": 29
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "Clock of Omens",
+     "Tap 2 to pay: Tap two untapped artifacts you control",
+     "MAIN1"
+    ],
+    "say": "Myr Landshaper {3} — Artifact Creature - Myr / Pentad Prism {2} — Artifact",
+    "of": 6,
+    "then": 30
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 9,
+    "then": 31
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Activate Pentad Prism: Remove a charge counter from CARDNAME: Add one mana of any color.",
+    "of": 16,
+    "then": 32
+   },
+   {
+    "ask": [
+     "choose_entity",
+     "Pentad Prism",
+     "Select Mana to Produce",
+     "MAIN1"
+    ],
+    "say": "black",
+    "of": 5,
+    "then": 33
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Activate Pentad Prism: Remove a charge counter from CARDNAME: Add one mana of any color.",
+    "of": 17,
+    "then": 34
+   },
+   {
+    "ask": [
+     "choose_entity",
+     "Pentad Prism",
+     "Select Mana to Produce",
+     "MAIN1"
+    ],
+    "say": "black",
+    "of": 5,
+    "then": 35
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Activate Door to Nothingness: {W}{W}{U}{U}{B}{B}{R}{R}{G}{G}, {T}, Sacrifice CARDNAME: Target player loses the game.",
+    "of": 17,
+    "then": 36
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Door to Nothingness",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Urza, 20 life",
+    "of": 3,
+    "then": 37
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 9,
+    "then": 38
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Activate Mountain: {T}: Add {R}.",
+    "of": 16,
+    "then": 39
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Activate Mountain: {T}: Add {R}.",
+    "of": 16,
+    "then": 40
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Activate Mountain: {T}: Add {R}.",
+    "of": 16,
+    "then": 41
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Door to Nothingness {5}",
+    "of": 16,
+    "then": 42
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 9,
+    "then": 43
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Activate Clock of Omens: Tap two untapped artifacts you control: Untap target artifact.",
+    "of": 11,
+    "then": 44
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Clock of Omens",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Door to Nothingness (yours, Battlefield)",
+    "of": 7,
+    "then": 45
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 8,
+    "then": 46
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Activate Pentad Prism: Remove a charge counter from CARDNAME: Add one mana of any color.",
+    "of": 10,
+    "then": 47
+   },
+   {
+    "ask": [
+     "choose_entity",
+     "Pentad Prism",
+     "Select Mana to Produce",
+     "MAIN1"
+    ],
+    "say": "black",
+    "of": 5,
+    "then": 48
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Activate Pentad Prism: Remove a charge counter from CARDNAME: Add one mana of any color.",
+    "of": 11,
+    "then": 49
+   },
+   {
+    "ask": [
+     "choose_entity",
+     "Pentad Prism",
+     "Select Mana to Produce",
+     "MAIN1"
+    ],
+    "say": "black",
+    "of": 5,
+    "then": 50
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Activate Pentad Prism: Remove a charge counter from CARDNAME: Add one mana of any color.",
+    "of": 12,
+    "then": 51
+   },
+   {
+    "ask": [
+     "choose_entity",
+     "Pentad Prism",
+     "Select Mana to Produce",
+     "MAIN1"
+    ],
+    "say": "blue",
+    "of": 5,
+    "then": 52
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Activate Door to Nothingness: {W}{W}{U}{U}{B}{B}{R}{R}{G}{G}, {T}, Sacrifice CARDNAME: Target player loses the game.",
+    "of": 11,
+    "then": 53
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Door to Nothingness",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Wrexial, 20 life",
+    "of": 2,
+    "then": -1
+   }
+  ],
+  "cards": [
+   "Aether Spellbomb",
+   "Clock of Omens",
+   "Cloudpost",
+   "Door to Nothingness",
+   "Fist of Suns",
+   "Mountain",
+   "Myr Landshaper",
+   "Neurok Transmuter",
+   "Pentad Prism"
+  ],
+  "library": "shown",
+  "runs": 3,
+  "opponents_questions": 0,
+  "whole": true
+ },
+ "source": {
+  "published": "Star City Games 3: PUZZLE 5",
+  "url": "https://articles.starcitygames.com/articles/magic-puzzles-in-play-vol-2/"
+ },
+ "position": {
+  "names": [
+   "Kenrith",
+   "Urza",
+   "Wrexial"
+  ],
+  "round": 6,
+  "board": [
+   "activeplayer=p0",
+   "activephase=MAIN1",
+   "p0life=20",
+   "p0battlefield=Birds of Paradise;Neurok Transmuter;Myr Landshaper;Cloudpost;Mountain;Mountain;Mountain;Mountain;Mountain;Mountain;Mountain;Mountain;Island;Island;Island;Island;Island;Island;Plains;Plains;Plains;Plains;Plains;Forest;Forest;Forest;Forest;Forest",
+   "p0hand=Clock of Omens;Door to Nothingness;Door to Nothingness;Fist of Suns;Pentad Prism;Bringer of the White Dawn;Aether Spellbomb",
+   "p0graveyard=",
+   "p0library=Plains;Island;Swamp;Mountain;Forest",
+   "p0exile=",
+   "p1life=20",
+   "p1battlefield=Cloudpost|Tapped;Cloudpost|Tapped;Cloudpost|Tapped;Cloudpost|Tapped",
+   "p1hand=",
+   "p1graveyard=",
+   "p1library=Plains;Island;Swamp;Mountain;Forest;Plains;Island;Swamp;Mountain;Forest",
+   "p1exile=",
+   "p2life=20",
+   "p2battlefield=Cloudpost|Tapped;Cloudpost|Tapped;Cloudpost|Tapped;Cloudpost|Tapped",
+   "p2hand=",
+   "p2graveyard=",
+   "p2library=Plains;Island;Swamp;Mountain;Forest;Plains;Island;Swamp;Mountain;Forest;Plains;Island;Swamp;Mountain;Forest",
+   "p2exile=",
+   "p0command=Kenrith, the Returned King|IsCommander",
+   "p1command=Urza, Lord High Artificer|IsCommander",
+   "p2command=Wrexial, the Risen Deep|IsCommander"
+  ],
+  "copies": [],
+  "commander_damage": [],
+  "commander_casts": [
+   {
+    "owner": 0,
+    "commander": "Kenrith, the Returned King",
+    "n": 4
+   },
+   {
+    "owner": 1,
+    "commander": "Urza, Lord High Artificer",
+    "n": 4
+   },
+   {
+    "owner": 2,
+    "commander": "Wrexial, the Risen Deep",
+    "n": 4
+   }
+  ],
+  "tap_by_hand": true
+ }
+}

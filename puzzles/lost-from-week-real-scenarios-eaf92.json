@@ -1,0 +1,481 @@
+{
+ "id": "lost-from-week-real-scenarios-eaf92",
+ "scored": "won if the game is won before an opponent takes a turn, or by its draw from an empty library",
+ "to_move": "Rakdos",
+ "commander": [
+  "Rakdos, Lord of Riots"
+ ],
+ "theme": "Lost from week 4: Real Scenarios",
+ "shown": {
+  "hands": true,
+  "library": true
+ },
+ "view": {
+  "turn": 1,
+  "round": 6,
+  "phase": "MAIN1",
+  "active_player": "Rakdos",
+  "priority_player": "Rakdos",
+  "viewer": "Rakdos",
+  "is_your_turn": true,
+  "players": [
+   {
+    "name": "Rakdos",
+    "life": 3,
+    "alive": true,
+    "hand_count": 3,
+    "library_count": 5,
+    "lands_played_this_turn": 0,
+    "max_land_plays": 1,
+    "command_zone": [
+     {
+      "id": 19,
+      "name": "Rakdos, Lord of Riots",
+      "mana_cost": "{B}{B}{R}{R}",
+      "mana_value": 4,
+      "types": "Legendary Creature - Demon",
+      "is_commander": true,
+      "times_cast": 4,
+      "text": "You can't cast this spell unless an opponent lost life this turn.\\nFlying, trample\\nCreature spells you cast cost {1} less to cast for each 1 life your opponents have lost this turn."
+     }
+    ],
+    "battlefield": [
+     {
+      "id": 9,
+      "name": "Mountain",
+      "types": "Basic Land - Mountain",
+      "text": "({T}: Add {R}.)"
+     },
+     {
+      "id": 10,
+      "name": "Mountain",
+      "types": "Basic Land - Mountain",
+      "text": "({T}: Add {R}.)"
+     },
+     {
+      "id": 11,
+      "name": "Swamp",
+      "types": "Basic Land - Swamp",
+      "text": "({T}: Add {B}.)"
+     },
+     {
+      "id": 12,
+      "name": "Swamp",
+      "types": "Basic Land - Swamp",
+      "text": "({T}: Add {B}.)"
+     },
+     {
+      "id": 13,
+      "name": "Swamp",
+      "types": "Basic Land - Swamp",
+      "text": "({T}: Add {B}.)"
+     },
+     {
+      "id": 14,
+      "name": "Swamp",
+      "types": "Basic Land - Swamp",
+      "text": "({T}: Add {B}.)"
+     },
+     {
+      "id": 15,
+      "name": "Prismatic Lens",
+      "types": "Artifact",
+      "text": "{T}: Add {C}.\\n{1}, {T}: Add one mana of any color."
+     },
+     {
+      "id": 16,
+      "name": "Prodigal Pyromancer",
+      "types": "Creature - Human Wizard",
+      "text": "{T}: Prodigal Pyromancer deals 1 damage to any target.",
+      "power": 1,
+      "toughness": 1
+     },
+     {
+      "id": 17,
+      "name": "Prodigal Pyromancer",
+      "types": "Creature - Human Wizard",
+      "text": "{T}: Prodigal Pyromancer deals 1 damage to any target.",
+      "tapped": true,
+      "power": 1,
+      "toughness": 1
+     },
+     {
+      "id": 18,
+      "name": "Skulking Knight",
+      "types": "Creature - Zombie Knight",
+      "text": "Flanking (Whenever a creature without flanking blocks this creature, the blocking creature gets -1/-1 until end of turn.)\\nWhen Skulking Knight becomes the target of a spell or ability, sacrifice it.",
+      "power": 3,
+      "toughness": 3,
+      "keywords": [
+       "Flanking"
+      ]
+     }
+    ],
+    "lands_total": 6,
+    "lands_untapped": 6,
+    "mana_available": 7,
+    "mana_sources": [
+     "Mountain: {T}: Add {R}.",
+     "Mountain: {T}: Add {R}.",
+     "Swamp: {T}: Add {B}.",
+     "Swamp: {T}: Add {B}.",
+     "Swamp: {T}: Add {B}.",
+     "Swamp: {T}: Add {B}.",
+     "Prismatic Lens: {T}: Add {C}. / {1}, {T}: Add one mana of any color."
+    ],
+    "graveyard": [],
+    "graveyard_count": 0,
+    "known_library": [
+     {
+      "name": "Plains",
+      "from_top": 1
+     },
+     {
+      "name": "Forest",
+      "from_bottom": 1
+     },
+     {
+      "name": "Island",
+      "from_top": 2
+     },
+     {
+      "name": "Mountain",
+      "from_bottom": 2
+     },
+     {
+      "name": "Swamp",
+      "from_top": 3
+     }
+    ]
+   },
+   {
+    "name": "Heliod",
+    "life": 6,
+    "alive": true,
+    "hand_count": 0,
+    "library_count": 10,
+    "lands_played_this_turn": 0,
+    "max_land_plays": 1,
+    "command_zone": [
+     {
+      "id": 43,
+      "name": "Heliod, Sun-Crowned",
+      "mana_cost": "{2}{W}",
+      "mana_value": 3,
+      "types": "Legendary Enchantment Creature - God",
+      "is_commander": true,
+      "times_cast": 4,
+      "text": "Indestructible\\nAs long as your devotion to white is less than five, Heliod isn't a creature.\\nWhenever you gain life, put a +1/+1 counter on target creature or enchantment you control.\\n{1}{W}: Another target creature gains lifelink until end of turn."
+     }
+    ],
+    "battlefield": [
+     {
+      "id": 32,
+      "name": "Forest",
+      "types": "Basic Land - Forest",
+      "text": "({T}: Add {G}.)",
+      "tapped": true
+     },
+     {
+      "id": 33,
+      "name": "Forest",
+      "types": "Basic Land - Forest",
+      "text": "({T}: Add {G}.)",
+      "tapped": true
+     },
+     {
+      "id": 34,
+      "name": "Forest",
+      "types": "Basic Land - Forest",
+      "text": "({T}: Add {G}.)",
+      "tapped": true
+     },
+     {
+      "id": 35,
+      "name": "Island",
+      "types": "Basic Land - Island",
+      "text": "({T}: Add {U}.)",
+      "tapped": true
+     },
+     {
+      "id": 36,
+      "name": "Island",
+      "types": "Basic Land - Island",
+      "text": "({T}: Add {U}.)",
+      "tapped": true
+     },
+     {
+      "id": 37,
+      "name": "Island",
+      "types": "Basic Land - Island",
+      "text": "({T}: Add {U}.)",
+      "tapped": true
+     },
+     {
+      "id": 38,
+      "name": "Island",
+      "types": "Basic Land - Island",
+      "text": "({T}: Add {U}.)",
+      "tapped": true
+     },
+     {
+      "id": 39,
+      "name": "Nantuko Shaman",
+      "types": "Creature - Insect Shaman",
+      "text": "When Nantuko Shaman enters, if you control no tapped lands, draw a card.\\nSuspend 1—{2}{G}{G} (Rather than cast this card from your hand, you may pay {2}{G}{G} and exile it with a time counter on it. At the beginning of your upkeep, remove a time counter. When the last is removed, you may cast it without paying its mana cost. It has haste.)",
+      "power": 3,
+      "toughness": 2,
+      "keywords": [
+       "Suspend:1:2 G G"
+      ]
+     },
+     {
+      "id": 40,
+      "name": "Giant Dustwasp",
+      "types": "Creature - Insect",
+      "text": "Flying\\nSuspend 4—{1}{G} (Rather than cast this card from your hand, you may pay {1}{G} and exile it with four time counters on it. At the beginning of your upkeep, remove a time counter. When the last is removed, you may cast it without paying its mana cost. It has haste.)",
+      "tapped": true,
+      "power": 3,
+      "toughness": 3,
+      "keywords": [
+       "Flying",
+       "Suspend:4:1 G"
+      ]
+     },
+     {
+      "id": 41,
+      "name": "Giant Dustwasp",
+      "types": "Creature - Insect",
+      "text": "Flying\\nSuspend 4—{1}{G} (Rather than cast this card from your hand, you may pay {1}{G} and exile it with four time counters on it. At the beginning of your upkeep, remove a time counter. When the last is removed, you may cast it without paying its mana cost. It has haste.)",
+      "tapped": true,
+      "power": 3,
+      "toughness": 3,
+      "keywords": [
+       "Flying",
+       "Suspend:4:1 G"
+      ]
+     },
+     {
+      "id": 42,
+      "name": "Eternity Snare",
+      "types": "Enchantment - Aura",
+      "text": "Enchant creature\\nWhen Eternity Snare enters, draw a card.\\nEnchanted creature doesn't untap during its controller's untap step.",
+      "attached_to": "Prodigal Pyromancer",
+      "attached_to_id": 17,
+      "keywords": [
+       "Enchant:Creature"
+      ]
+     }
+    ],
+    "lands_total": 7,
+    "lands_untapped": 0,
+    "mana_available": 0,
+    "graveyard": [],
+    "graveyard_count": 0
+   }
+  ],
+  "hand": [
+   {
+    "id": 1,
+    "name": "Pyrohemia",
+    "mana_cost": "{2}{R}{R}",
+    "mana_value": 4,
+    "types": "Enchantment",
+    "oracle_text": "At the beginning of the end step, if no creatures are on the battlefield, sacrifice Pyrohemia.\\n{R}: Pyrohemia deals 1 damage to each creature and each player."
+   },
+   {
+    "id": 2,
+    "name": "Undying Rage",
+    "mana_cost": "{2}{R}",
+    "mana_value": 3,
+    "types": "Enchantment - Aura",
+    "oracle_text": "Enchant creature\\nEnchanted creature gets +2/+2 and can't block.\\nWhen Undying Rage is put into a graveyard from the battlefield, return Undying Rage to its owner's hand."
+   },
+   {
+    "id": 3,
+    "name": "Mountain",
+    "mana_cost": "no cost",
+    "mana_value": 0,
+    "types": "Basic Land - Mountain",
+    "oracle_text": "({T}: Add {R}.)"
+   }
+  ],
+  "stack": [],
+  "recent_log": [],
+  "log_size": 3
+ },
+ "kind": {
+  "opponents": 1,
+  "their_life": {
+   "Heliod": 6
+  },
+  "won_by": [
+   "combat damage"
+  ],
+  "plays": 6,
+  "questions": 7,
+  "extra_turns": 0,
+  "shuffles": 0,
+  "attack_wins": "no",
+  "forge_ai_wins_unopposed": false,
+  "random_wins_unopposed": "0/20"
+ },
+ "measure": {
+  "score": 13.0,
+  "bits": 6.0,
+  "decisions": 8,
+  "losing": 4,
+  "trapped": 1,
+  "plays": 5,
+  "forks": 0,
+  "first": [
+   5,
+   5
+  ],
+  "pages": 8
+ },
+ "proof": {
+  "book": [
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Play Mountain",
+    "of": 5,
+    "then": 1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Activate Prodigal Pyromancer: {T}: CARDNAME deals 1 damage to any target.",
+    "of": 4,
+    "then": 2
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Prodigal Pyromancer",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Heliod, 6 life",
+    "of": 7,
+    "then": 3
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Pyrohemia {2}{R}{R}",
+    "of": 3,
+    "then": 4
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Activate Pyrohemia: {R}: CARDNAME deals 1 damage to each creature and each player.",
+    "of": 3,
+    "then": 5
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 6
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Activate Pyrohemia: {R}: CARDNAME deals 1 damage to each creature and each player.",
+    "of": 2,
+    "then": 7
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Skulking Knight 3/3 [Flanking]: Attack Heliod, 3 life, 0 untapped creature(s)",
+    "of": 2,
+    "then": -1
+   }
+  ],
+  "cards": [
+   "Mountain",
+   "Prodigal Pyromancer",
+   "Pyrohemia"
+  ],
+  "library": "shown",
+  "runs": 3,
+  "opponents_questions": 0,
+  "whole": true
+ },
+ "source": {
+  "published": "Star City Games 27: Lost from week 4: Real Scenarios",
+  "url": "https://articles.starcitygames.com/articles/magic-puzzles-the-lost-questions/"
+ },
+ "position": {
+  "names": [
+   "Rakdos",
+   "Heliod"
+  ],
+  "round": 6,
+  "board": [
+   "activeplayer=p0",
+   "activephase=MAIN1",
+   "p0life=3",
+   "p0battlefield=Mountain;Mountain;Swamp;Swamp;Swamp;Swamp;Prismatic Lens;Prodigal Pyromancer;Prodigal Pyromancer|Tapped|Id:1;Skulking Knight",
+   "p0hand=Pyrohemia;Undying Rage;Mountain",
+   "p0graveyard=",
+   "p0library=Plains;Island;Swamp;Mountain;Forest",
+   "p0exile=",
+   "p1life=6",
+   "p1battlefield=Forest|Tapped;Forest|Tapped;Forest|Tapped;Island|Tapped;Island|Tapped;Island|Tapped;Island|Tapped;Nantuko Shaman;Giant Dustwasp|Tapped;Giant Dustwasp|Tapped;Eternity Snare|AttachedTo:1",
+   "p1hand=",
+   "p1graveyard=",
+   "p1library=Plains;Island;Swamp;Mountain;Forest;Plains;Island;Swamp;Mountain;Forest",
+   "p1exile=",
+   "p0command=Rakdos, Lord of Riots|IsCommander",
+   "p1command=Heliod, Sun-Crowned|IsCommander"
+  ],
+  "copies": [],
+  "commander_damage": [],
+  "commander_casts": [
+   {
+    "owner": 0,
+    "commander": "Rakdos, Lord of Riots",
+    "n": 4
+   },
+   {
+    "owner": 1,
+    "commander": "Heliod, Sun-Crowned",
+    "n": 4
+   }
+  ]
+ }
+}

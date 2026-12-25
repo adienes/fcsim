@@ -1,0 +1,4978 @@
+{
+ "id": "patience-in-the-grounds-d83be",
+ "scored": "won if the game is won before an opponent takes a turn, or by its draw from an empty library",
+ "to_move": "Brago",
+ "commander": [
+  "Brago, King Eternal"
+ ],
+ "theme": "Patience in the Grounds",
+ "shown": {
+  "hands": true,
+  "library": true
+ },
+ "view": {
+  "turn": 1,
+  "round": 6,
+  "phase": "MAIN1",
+  "active_player": "Brago",
+  "priority_player": "Brago",
+  "viewer": "Brago",
+  "is_your_turn": true,
+  "players": [
+   {
+    "name": "Brago",
+    "life": 5,
+    "alive": true,
+    "hand_count": 2,
+    "library_count": 5,
+    "lands_played_this_turn": 0,
+    "max_land_plays": 1,
+    "command_zone": [
+     {
+      "id": 13,
+      "name": "Brago, King Eternal",
+      "mana_cost": "{2}{W}{U}",
+      "mana_value": 4,
+      "types": "Legendary Creature - Spirit Noble",
+      "is_commander": true,
+      "times_cast": 4,
+      "text": "Flying\\nWhenever Brago, King Eternal deals combat damage to a player, exile any number of target nonland permanents you control, then return those cards to the battlefield under their owner's control."
+     }
+    ],
+    "battlefield": [
+     {
+      "id": 8,
+      "name": "Plains",
+      "types": "Basic Land - Plains",
+      "text": "({T}: Add {W}.)"
+     },
+     {
+      "id": 9,
+      "name": "Plains",
+      "types": "Basic Land - Plains",
+      "text": "({T}: Add {W}.)"
+     },
+     {
+      "id": 10,
+      "name": "Plains",
+      "types": "Basic Land - Plains",
+      "text": "({T}: Add {W}.)"
+     },
+     {
+      "id": 11,
+      "name": "Geist of Saint Traft",
+      "types": "Legendary Creature - Spirit Cleric",
+      "text": "Hexproof (This creature can't be the target of spells or abilities your opponents control.)\\nWhenever Geist of Saint Traft attacks, create a 4/4 white Angel creature token with flying that's tapped and attacking. Exile that token at end of combat.",
+      "power": 4,
+      "toughness": 4,
+      "keywords": [
+       "Hexproof"
+      ],
+      "counters": {
+       "+1/+1": 2
+      }
+     },
+     {
+      "id": 12,
+      "name": "Savannah Lions",
+      "types": "Creature - Cat",
+      "power": 2,
+      "toughness": 1
+     }
+    ],
+    "lands_total": 3,
+    "lands_untapped": 3,
+    "mana_available": 3,
+    "mana_sources": [
+     "Plains: {T}: Add {W}.",
+     "Plains: {T}: Add {W}.",
+     "Plains: {T}: Add {W}."
+    ],
+    "graveyard": [],
+    "graveyard_count": 0,
+    "known_library": [
+     {
+      "name": "Plains",
+      "from_top": 1
+     },
+     {
+      "name": "Forest",
+      "from_bottom": 1
+     },
+     {
+      "name": "Island",
+      "from_top": 2
+     },
+     {
+      "name": "Mountain",
+      "from_bottom": 2
+     },
+     {
+      "name": "Swamp",
+      "from_top": 3
+     }
+    ]
+   },
+   {
+    "name": "Zur the Enchanter",
+    "life": 6,
+    "alive": true,
+    "hand_count": 2,
+    "library_count": 10,
+    "lands_played_this_turn": 0,
+    "max_land_plays": 1,
+    "command_zone": [
+     {
+      "id": 36,
+      "name": "Zur the Enchanter",
+      "mana_cost": "{1}{W}{U}{B}",
+      "mana_value": 4,
+      "types": "Legendary Creature - Human Wizard",
+      "is_commander": true,
+      "times_cast": 4,
+      "text": "Flying\\nWhenever Zur the Enchanter attacks, you may search your library for an enchantment card with mana value 3 or less, put it onto the battlefield, then shuffle."
+     }
+    ],
+    "battlefield": [
+     {
+      "id": 28,
+      "name": "Island",
+      "types": "Basic Land - Island",
+      "text": "({T}: Add {U}.)"
+     },
+     {
+      "id": 29,
+      "name": "Island",
+      "types": "Basic Land - Island",
+      "text": "({T}: Add {U}.)"
+     },
+     {
+      "id": 30,
+      "name": "Island",
+      "types": "Basic Land - Island",
+      "text": "({T}: Add {U}.)"
+     },
+     {
+      "id": 31,
+      "name": "Dueling Grounds",
+      "types": "Enchantment",
+      "text": "No more than one creature can attack each combat.\\nNo more than one creature can block each combat."
+     },
+     {
+      "id": 32,
+      "name": "Solitary Confinement",
+      "types": "Enchantment",
+      "text": "At the beginning of your upkeep, sacrifice Solitary Confinement unless you discard a card.\\nSkip your draw step.\\nYou have shroud. (You can't be the target of spells or abilities.)\\nPrevent all damage that would be dealt to you."
+     },
+     {
+      "id": 33,
+      "name": "Wall of Air",
+      "types": "Creature - Wall",
+      "text": "Defender, flying (This creature can't attack, and it can block creatures with flying.)",
+      "power": 1,
+      "toughness": 5,
+      "keywords": [
+       "Flying",
+       "Defender"
+      ]
+     },
+     {
+      "id": 34,
+      "name": "Wall of Omens",
+      "types": "Creature - Wall",
+      "text": "Defender\\nWhen Wall of Omens enters, draw a card.",
+      "power": 0,
+      "toughness": 4,
+      "keywords": [
+       "Defender"
+      ]
+     },
+     {
+      "id": 35,
+      "name": "Silvercoat Lion",
+      "types": "Creature - Cat",
+      "power": 2,
+      "toughness": 2
+     }
+    ],
+    "lands_total": 3,
+    "lands_untapped": 3,
+    "mana_available": 3,
+    "graveyard": [],
+    "graveyard_count": 0,
+    "known_hand": [
+     "Force Spike",
+     "Censor"
+    ]
+   }
+  ],
+  "hand": [
+   {
+    "id": 1,
+    "name": "Moment of Triumph",
+    "mana_cost": "{W}",
+    "mana_value": 1,
+    "types": "Instant",
+    "oracle_text": "Target creature gets +2/+2 until end of turn. You gain 2 life."
+   },
+   {
+    "id": 2,
+    "name": "Patrician's Scorn",
+    "mana_cost": "{3}{W}",
+    "mana_value": 4,
+    "types": "Instant",
+    "oracle_text": "If you've cast another white spell this turn, you may cast this spell without paying its mana cost.\\nDestroy all enchantments."
+   }
+  ],
+  "stack": [],
+  "recent_log": [],
+  "log_size": 3,
+  "known_texts": {
+   "Force Spike": "{U} [Instant] Counter target spell unless its controller pays {1}.",
+   "Censor": "{1}{U} [Instant] Counter target spell unless its controller pays {1}.\\nCycling {U} ({U}, Discard this card: Draw a card.)"
+  }
+ },
+ "kind": {
+  "opponents": 1,
+  "their_life": {
+   "Zur the Enchanter": 6
+  },
+  "won_by": [
+   "combat damage"
+  ],
+  "plays": 3,
+  "questions": 8,
+  "extra_turns": 0,
+  "shuffles": 0,
+  "attack_wins": "no",
+  "forge_ai_wins_unopposed": false,
+  "random_wins_unopposed": "4/20"
+ },
+ "measure": {
+  "score": 12.6,
+  "bits": 3.4,
+  "decisions": 10,
+  "losing": 4,
+  "trapped": 0,
+  "plays": 2,
+  "forks": 97,
+  "first": [
+   2,
+   2
+  ],
+  "pages": 403
+ },
+ "proof": {
+  "book": [
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority (go on to the next step)",
+    "of": 2,
+    "then": 1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Brago's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Activate Censor: Cycling {U} ({U}, Discard this card: Draw a card.)": 2,
+     "Pass priority": 53
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 3
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority (go on to the next step)",
+    "of": 2,
+    "then": 4
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Geist of Saint Traft 4/4 [Hexproof]: Attack Zur the Enchanter, 6 life, 3 untapped creature(s) / Savannah Lions 2/1: Don't attack",
+    "of": 4,
+    "then": 5
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 6
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 7
+   },
+   {
+    "ask": [
+     "declare_blockers",
+     "",
+     "Declare blockers: one choice for each creature that can block",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Silvercoat Lion 2/2: Block Brago's Geist of Saint Traft 4/4 [Hexproof] (attacking you) / Wall of Air 1/5 [Defender, Flying]: Block Brago's Geist of Saint Traft 4/4 [Hexproof] (attacking you) / Wall of Omens 0/4 [Defender]: Block Brago's Geist of Saint Traft 4/4 [Hexproof] (attacking you)": -1,
+     "Silvercoat Lion 2/2: Don't block / Wall of Air 1/5 [Defender, Flying]: Block Brago's Geist of Saint Traft 4/4 [Hexproof] (attacking you) / Wall of Omens 0/4 [Defender]: Block Brago's Geist of Saint Traft 4/4 [Hexproof] (attacking you)": -1,
+     "Silvercoat Lion 2/2: Block Brago's Geist of Saint Traft 4/4 [Hexproof] (attacking you) / Wall of Air 1/5 [Defender, Flying]: Block Brago's Geist of Saint Traft 4/4 [Hexproof] (attacking you) / Wall of Omens 0/4 [Defender]: Don't block": -1,
+     "Silvercoat Lion 2/2: Don't block / Wall of Air 1/5 [Defender, Flying]: Block Brago's Geist of Saint Traft 4/4 [Hexproof] (attacking you) / Wall of Omens 0/4 [Defender]: Don't block": 8,
+     "Silvercoat Lion 2/2: Block Brago's Geist of Saint Traft 4/4 [Hexproof] (attacking you) / Wall of Air 1/5 [Defender, Flying]: Block Brago's Angel Token 4/4 [Flying] (attacking you) / Wall of Omens 0/4 [Defender]: Block Brago's Geist of Saint Traft 4/4 [Hexproof] (attacking you)": -1,
+     "Silvercoat Lion 2/2: Don't block / Wall of Air 1/5 [Defender, Flying]: Block Brago's Angel Token 4/4 [Flying] (attacking you) / Wall of Omens 0/4 [Defender]: Block Brago's Geist of Saint Traft 4/4 [Hexproof] (attacking you)": -1,
+     "Silvercoat Lion 2/2: Block Brago's Geist of Saint Traft 4/4 [Hexproof] (attacking you) / Wall of Air 1/5 [Defender, Flying]: Block Brago's Angel Token 4/4 [Flying] (attacking you) / Wall of Omens 0/4 [Defender]: Don't block": -1,
+     "Silvercoat Lion 2/2: Don't block / Wall of Air 1/5 [Defender, Flying]: Block Brago's Angel Token 4/4 [Flying] (attacking you) / Wall of Omens 0/4 [Defender]: Don't block": 17,
+     "Silvercoat Lion 2/2: Block Brago's Geist of Saint Traft 4/4 [Hexproof] (attacking you) / Wall of Air 1/5 [Defender, Flying]: Don't block / Wall of Omens 0/4 [Defender]: Block Brago's Geist of Saint Traft 4/4 [Hexproof] (attacking you)": -1,
+     "Silvercoat Lion 2/2: Don't block / Wall of Air 1/5 [Defender, Flying]: Don't block / Wall of Omens 0/4 [Defender]: Block Brago's Geist of Saint Traft 4/4 [Hexproof] (attacking you)": 26,
+     "Silvercoat Lion 2/2: Block Brago's Geist of Saint Traft 4/4 [Hexproof] (attacking you) / Wall of Air 1/5 [Defender, Flying]: Don't block / Wall of Omens 0/4 [Defender]: Don't block": 35,
+     "Silvercoat Lion 2/2: Don't block / Wall of Air 1/5 [Defender, Flying]: Don't block / Wall of Omens 0/4 [Defender]: Don't block": 44
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Cast Moment of Triumph {W}",
+    "of": 2,
+    "then": 9
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Moment of Triumph",
+     "Choose targets",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Angel Token 4/4 (yours, Battlefield)",
+    "of": 6,
+    "then": 10
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Cast Patrician's Scorn with AltCost {0}",
+    "of": 2,
+    "then": 11
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Brago's turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Cast Force Spike {U}": 12,
+     "Pass priority": 15
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Force Spike",
+     "Choose targets",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Brago's Patrician's Scorn on the stack": 13,
+     "Brago's Moment of Triumph on the stack": 14
+    }
+   },
+   {
+    "ask": [
+     "confirm",
+     "Force Spike",
+     "Pay to prevent an effect",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pay {1}",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "confirm",
+     "Force Spike",
+     "Pay to prevent an effect",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pay {1}",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Brago's turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Cast Force Spike {U}": 16,
+     "Pass priority": -1
+    }
+   },
+   {
+    "ask": [
+     "confirm",
+     "Force Spike",
+     "Pay to prevent an effect",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pay {1}",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Cast Moment of Triumph {W}",
+    "of": 2,
+    "then": 18
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Moment of Triumph",
+     "Choose targets",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Geist of Saint Traft 4/4 (yours, Battlefield)",
+    "of": 6,
+    "then": 19
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Cast Patrician's Scorn with AltCost {0}",
+    "of": 2,
+    "then": 20
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Brago's turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Cast Force Spike {U}": 21,
+     "Pass priority": 24
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Force Spike",
+     "Choose targets",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Brago's Patrician's Scorn on the stack": 22,
+     "Brago's Moment of Triumph on the stack": 23
+    }
+   },
+   {
+    "ask": [
+     "confirm",
+     "Force Spike",
+     "Pay to prevent an effect",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pay {1}",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "confirm",
+     "Force Spike",
+     "Pay to prevent an effect",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pay {1}",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Brago's turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Cast Force Spike {U}": 25,
+     "Pass priority": -1
+    }
+   },
+   {
+    "ask": [
+     "confirm",
+     "Force Spike",
+     "Pay to prevent an effect",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pay {1}",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Cast Moment of Triumph {W}",
+    "of": 2,
+    "then": 27
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Moment of Triumph",
+     "Choose targets",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Angel Token 4/4 (yours, Battlefield)",
+    "of": 6,
+    "then": 28
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Cast Patrician's Scorn with AltCost {0}",
+    "of": 2,
+    "then": 29
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Brago's turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Cast Force Spike {U}": 30,
+     "Pass priority": 33
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Force Spike",
+     "Choose targets",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Brago's Patrician's Scorn on the stack": 31,
+     "Brago's Moment of Triumph on the stack": 32
+    }
+   },
+   {
+    "ask": [
+     "confirm",
+     "Force Spike",
+     "Pay to prevent an effect",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pay {1}",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "confirm",
+     "Force Spike",
+     "Pay to prevent an effect",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pay {1}",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Brago's turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Cast Force Spike {U}": 34,
+     "Pass priority": -1
+    }
+   },
+   {
+    "ask": [
+     "confirm",
+     "Force Spike",
+     "Pay to prevent an effect",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pay {1}",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Cast Moment of Triumph {W}",
+    "of": 2,
+    "then": 36
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Moment of Triumph",
+     "Choose targets",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Angel Token 4/4 (yours, Battlefield)",
+    "of": 6,
+    "then": 37
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Cast Patrician's Scorn with AltCost {0}",
+    "of": 2,
+    "then": 38
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Brago's turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Cast Force Spike {U}": 39,
+     "Pass priority": 42
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Force Spike",
+     "Choose targets",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Brago's Patrician's Scorn on the stack": 40,
+     "Brago's Moment of Triumph on the stack": 41
+    }
+   },
+   {
+    "ask": [
+     "confirm",
+     "Force Spike",
+     "Pay to prevent an effect",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pay {1}",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "confirm",
+     "Force Spike",
+     "Pay to prevent an effect",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pay {1}",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Brago's turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Cast Force Spike {U}": 43,
+     "Pass priority": -1
+    }
+   },
+   {
+    "ask": [
+     "confirm",
+     "Force Spike",
+     "Pay to prevent an effect",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pay {1}",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Cast Moment of Triumph {W}",
+    "of": 2,
+    "then": 45
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Moment of Triumph",
+     "Choose targets",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Angel Token 4/4 (yours, Battlefield)",
+    "of": 6,
+    "then": 46
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Cast Patrician's Scorn with AltCost {0}",
+    "of": 2,
+    "then": 47
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Brago's turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Cast Force Spike {U}": 48,
+     "Pass priority": 51
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Force Spike",
+     "Choose targets",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Brago's Patrician's Scorn on the stack": 49,
+     "Brago's Moment of Triumph on the stack": 50
+    }
+   },
+   {
+    "ask": [
+     "confirm",
+     "Force Spike",
+     "Pay to prevent an effect",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pay {1}",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "confirm",
+     "Force Spike",
+     "Pay to prevent an effect",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pay {1}",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Brago's turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Cast Force Spike {U}": 52,
+     "Pass priority": -1
+    }
+   },
+   {
+    "ask": [
+     "confirm",
+     "Force Spike",
+     "Pay to prevent an effect",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pay {1}",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Brago's turn: choose a play or pass",
+     "COMBAT_BEGIN"
+    ],
+    "if": {
+     "Activate Censor: Cycling {U} ({U}, Discard this card: Draw a card.)": 54,
+     "Pass priority": 57
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_BEGIN"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 55
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_BEGIN"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 56
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Geist of Saint Traft 4/4 [Hexproof]: Attack Zur the Enchanter, 6 life, 3 untapped creature(s) / Savannah Lions 2/1: Don't attack",
+    "of": 4,
+    "then": 5
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Geist of Saint Traft 4/4 [Hexproof]: Attack Zur the Enchanter, 6 life, 3 untapped creature(s) / Savannah Lions 2/1: Don't attack",
+    "of": 4,
+    "then": 58
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 59
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Brago's turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "if": {
+     "Activate Censor: Cycling {U} ({U}, Discard this card: Draw a card.)": 60,
+     "Pass priority": 61
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 5
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 62
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Brago's turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "if": {
+     "Activate Censor: Cycling {U} ({U}, Discard this card: Draw a card.)": 63,
+     "Pass priority": 64
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 6
+   },
+   {
+    "ask": [
+     "declare_blockers",
+     "",
+     "Declare blockers: one choice for each creature that can block",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Silvercoat Lion 2/2: Block Brago's Geist of Saint Traft 4/4 [Hexproof] (attacking you) / Wall of Air 1/5 [Defender, Flying]: Block Brago's Geist of Saint Traft 4/4 [Hexproof] (attacking you) / Wall of Omens 0/4 [Defender]: Block Brago's Geist of Saint Traft 4/4 [Hexproof] (attacking you)": -1,
+     "Silvercoat Lion 2/2: Don't block / Wall of Air 1/5 [Defender, Flying]: Block Brago's Geist of Saint Traft 4/4 [Hexproof] (attacking you) / Wall of Omens 0/4 [Defender]: Block Brago's Geist of Saint Traft 4/4 [Hexproof] (attacking you)": -1,
+     "Silvercoat Lion 2/2: Block Brago's Geist of Saint Traft 4/4 [Hexproof] (attacking you) / Wall of Air 1/5 [Defender, Flying]: Block Brago's Geist of Saint Traft 4/4 [Hexproof] (attacking you) / Wall of Omens 0/4 [Defender]: Don't block": -1,
+     "Silvercoat Lion 2/2: Don't block / Wall of Air 1/5 [Defender, Flying]: Block Brago's Geist of Saint Traft 4/4 [Hexproof] (attacking you) / Wall of Omens 0/4 [Defender]: Don't block": 65,
+     "Silvercoat Lion 2/2: Block Brago's Geist of Saint Traft 4/4 [Hexproof] (attacking you) / Wall of Air 1/5 [Defender, Flying]: Block Brago's Angel Token 4/4 [Flying] (attacking you) / Wall of Omens 0/4 [Defender]: Block Brago's Geist of Saint Traft 4/4 [Hexproof] (attacking you)": -1,
+     "Silvercoat Lion 2/2: Don't block / Wall of Air 1/5 [Defender, Flying]: Block Brago's Angel Token 4/4 [Flying] (attacking you) / Wall of Omens 0/4 [Defender]: Block Brago's Geist of Saint Traft 4/4 [Hexproof] (attacking you)": -1,
+     "Silvercoat Lion 2/2: Block Brago's Geist of Saint Traft 4/4 [Hexproof] (attacking you) / Wall of Air 1/5 [Defender, Flying]: Block Brago's Angel Token 4/4 [Flying] (attacking you) / Wall of Omens 0/4 [Defender]: Don't block": -1,
+     "Silvercoat Lion 2/2: Don't block / Wall of Air 1/5 [Defender, Flying]: Block Brago's Angel Token 4/4 [Flying] (attacking you) / Wall of Omens 0/4 [Defender]: Don't block": 134,
+     "Silvercoat Lion 2/2: Block Brago's Geist of Saint Traft 4/4 [Hexproof] (attacking you) / Wall of Air 1/5 [Defender, Flying]: Don't block / Wall of Omens 0/4 [Defender]: Block Brago's Geist of Saint Traft 4/4 [Hexproof] (attacking you)": -1,
+     "Silvercoat Lion 2/2: Don't block / Wall of Air 1/5 [Defender, Flying]: Don't block / Wall of Omens 0/4 [Defender]: Block Brago's Geist of Saint Traft 4/4 [Hexproof] (attacking you)": 202,
+     "Silvercoat Lion 2/2: Block Brago's Geist of Saint Traft 4/4 [Hexproof] (attacking you) / Wall of Air 1/5 [Defender, Flying]: Don't block / Wall of Omens 0/4 [Defender]: Don't block": 265,
+     "Silvercoat Lion 2/2: Don't block / Wall of Air 1/5 [Defender, Flying]: Don't block / Wall of Omens 0/4 [Defender]: Don't block": 333
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Cast Moment of Triumph {W}",
+    "of": 2,
+    "then": 66
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Moment of Triumph",
+     "Choose targets",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Angel Token 4/4 (yours, Battlefield)",
+    "of": 6,
+    "then": 67
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 68
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Brago's turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Cast Force Spike {U}": 69,
+     "Cast Censor {1}{U}": 87,
+     "Activate Censor: Cycling {U} ({U}, Discard this card: Draw a card.)": 102,
+     "Pass priority": 112
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Brago's turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Cast Censor {1}{U}": 70,
+     "Activate Censor: Cycling {U} ({U}, Discard this card: Draw a card.)": 75,
+     "Pass priority": 77
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Censor",
+     "Choose targets",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Zur the Enchanter's Force Spike on the stack": 71,
+     "Brago's Moment of Triumph on the stack": 72
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Cast Patrician's Scorn with AltCost {0}",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Cast Patrician's Scorn with AltCost {0}",
+    "of": 2,
+    "then": 73
+   },
+   {
+    "ask": [
+     "confirm",
+     "Censor",
+     "Pay to prevent an effect",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pay {1}",
+    "of": 2,
+    "then": 74
+   },
+   {
+    "ask": [
+     "confirm",
+     "Force Spike",
+     "Pay to prevent an effect",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pay {1}",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Cast Patrician's Scorn with AltCost {0}",
+    "of": 2,
+    "then": 76
+   },
+   {
+    "ask": [
+     "confirm",
+     "Force Spike",
+     "Pay to prevent an effect",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pay {1}",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 78
+   },
+   {
+    "ask": [
+     "confirm",
+     "Force Spike",
+     "Pay to prevent an effect",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pay {1}",
+    "of": 2,
+    "then": 79
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Cast Patrician's Scorn with AltCost {0}",
+    "of": 2,
+    "then": 80
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Brago's turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Cast Censor {1}{U}": 81,
+     "Activate Censor: Cycling {U} ({U}, Discard this card: Draw a card.)": -1,
+     "Pass priority": 84
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Censor",
+     "Choose targets",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Brago's Patrician's Scorn on the stack": 82,
+     "Brago's Moment of Triumph on the stack": 83
+    }
+   },
+   {
+    "ask": [
+     "confirm",
+     "Censor",
+     "Pay to prevent an effect",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pay {1}",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "confirm",
+     "Censor",
+     "Pay to prevent an effect",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pay {1}",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Brago's turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Cast Censor {1}{U}": 85,
+     "Activate Censor: Cycling {U} ({U}, Discard this card: Draw a card.)": -1,
+     "Pass priority": 86
+    }
+   },
+   {
+    "ask": [
+     "confirm",
+     "Censor",
+     "Pay to prevent an effect",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pay {1}",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Brago's turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Activate Censor: Cycling {U} ({U}, Discard this card: Draw a card.)": -1,
+     "Pass priority": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Brago's turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Cast Force Spike {U}": 88,
+     "Pass priority": 93
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Force Spike",
+     "Choose targets",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Zur the Enchanter's Censor on the stack": 89,
+     "Brago's Moment of Triumph on the stack": 90
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Cast Patrician's Scorn with AltCost {0}",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Cast Patrician's Scorn with AltCost {0}",
+    "of": 2,
+    "then": 91
+   },
+   {
+    "ask": [
+     "confirm",
+     "Force Spike",
+     "Pay to prevent an effect",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pay {1}",
+    "of": 2,
+    "then": 92
+   },
+   {
+    "ask": [
+     "confirm",
+     "Censor",
+     "Pay to prevent an effect",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pay {1}",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 94
+   },
+   {
+    "ask": [
+     "confirm",
+     "Censor",
+     "Pay to prevent an effect",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pay {1}",
+    "of": 2,
+    "then": 95
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Cast Patrician's Scorn with AltCost {0}",
+    "of": 2,
+    "then": 96
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Brago's turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Cast Force Spike {U}": 97,
+     "Pass priority": 100
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Force Spike",
+     "Choose targets",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Brago's Patrician's Scorn on the stack": 98,
+     "Brago's Moment of Triumph on the stack": 99
+    }
+   },
+   {
+    "ask": [
+     "confirm",
+     "Force Spike",
+     "Pay to prevent an effect",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pay {1}",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "confirm",
+     "Force Spike",
+     "Pay to prevent an effect",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pay {1}",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Brago's turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Cast Force Spike {U}": 101,
+     "Pass priority": -1
+    }
+   },
+   {
+    "ask": [
+     "confirm",
+     "Force Spike",
+     "Pay to prevent an effect",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pay {1}",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Brago's turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Cast Force Spike {U}": 103,
+     "Pass priority": 105
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Cast Patrician's Scorn with AltCost {0}",
+    "of": 2,
+    "then": 104
+   },
+   {
+    "ask": [
+     "confirm",
+     "Force Spike",
+     "Pay to prevent an effect",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pay {1}",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Cast Patrician's Scorn with AltCost {0}",
+    "of": 2,
+    "then": 106
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Brago's turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Cast Force Spike {U}": 107,
+     "Pass priority": 110
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Force Spike",
+     "Choose targets",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Brago's Patrician's Scorn on the stack": 108,
+     "Brago's Moment of Triumph on the stack": 109
+    }
+   },
+   {
+    "ask": [
+     "confirm",
+     "Force Spike",
+     "Pay to prevent an effect",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pay {1}",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "confirm",
+     "Force Spike",
+     "Pay to prevent an effect",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pay {1}",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Brago's turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Cast Force Spike {U}": 111,
+     "Pass priority": 15
+    }
+   },
+   {
+    "ask": [
+     "confirm",
+     "Force Spike",
+     "Pay to prevent an effect",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pay {1}",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Cast Patrician's Scorn with AltCost {0}",
+    "of": 2,
+    "then": 113
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Brago's turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Cast Force Spike {U}": 114,
+     "Cast Censor {1}{U}": 122,
+     "Activate Censor: Cycling {U} ({U}, Discard this card: Draw a card.)": 129,
+     "Pass priority": 133
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Brago's turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Cast Censor {1}{U}": 115,
+     "Activate Censor: Cycling {U} ({U}, Discard this card: Draw a card.)": 118,
+     "Pass priority": 119
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Censor",
+     "Choose targets",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Zur the Enchanter's Force Spike on the stack": -1,
+     "Brago's Patrician's Scorn on the stack": 116
+    }
+   },
+   {
+    "ask": [
+     "confirm",
+     "Censor",
+     "Pay to prevent an effect",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pay {1}",
+    "of": 2,
+    "then": 117
+   },
+   {
+    "ask": [
+     "confirm",
+     "Force Spike",
+     "Pay to prevent an effect",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pay {1}",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "confirm",
+     "Force Spike",
+     "Pay to prevent an effect",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pay {1}",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "confirm",
+     "Force Spike",
+     "Pay to prevent an effect",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pay {1}",
+    "of": 2,
+    "then": 120
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Brago's turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Cast Censor {1}{U}": 121,
+     "Activate Censor: Cycling {U} ({U}, Discard this card: Draw a card.)": -1,
+     "Pass priority": 86
+    }
+   },
+   {
+    "ask": [
+     "confirm",
+     "Censor",
+     "Pay to prevent an effect",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pay {1}",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Brago's turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Cast Force Spike {U}": 123,
+     "Pass priority": 126
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Force Spike",
+     "Choose targets",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Zur the Enchanter's Censor on the stack": -1,
+     "Brago's Patrician's Scorn on the stack": 124
+    }
+   },
+   {
+    "ask": [
+     "confirm",
+     "Force Spike",
+     "Pay to prevent an effect",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pay {1}",
+    "of": 2,
+    "then": 125
+   },
+   {
+    "ask": [
+     "confirm",
+     "Censor",
+     "Pay to prevent an effect",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pay {1}",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "confirm",
+     "Censor",
+     "Pay to prevent an effect",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pay {1}",
+    "of": 2,
+    "then": 127
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Brago's turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Cast Force Spike {U}": 128,
+     "Pass priority": -1
+    }
+   },
+   {
+    "ask": [
+     "confirm",
+     "Force Spike",
+     "Pay to prevent an effect",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pay {1}",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Brago's turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Cast Force Spike {U}": 130,
+     "Pass priority": 131
+    }
+   },
+   {
+    "ask": [
+     "confirm",
+     "Force Spike",
+     "Pay to prevent an effect",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pay {1}",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Brago's turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Cast Force Spike {U}": 132,
+     "Pass priority": -1
+    }
+   },
+   {
+    "ask": [
+     "confirm",
+     "Force Spike",
+     "Pay to prevent an effect",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pay {1}",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Brago's turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Activate Censor: Cycling {U} ({U}, Discard this card: Draw a card.)": -1,
+     "Pass priority": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Cast Moment of Triumph {W}",
+    "of": 2,
+    "then": 135
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Moment of Triumph",
+     "Choose targets",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Geist of Saint Traft 4/4 (yours, Battlefield)",
+    "of": 6,
+    "then": 136
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Cast Patrician's Scorn with AltCost {0}",
+    "of": 2,
+    "then": 137
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Brago's turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Cast Force Spike {U}": 138,
+     "Cast Censor {1}{U}": 162,
+     "Activate Censor: Cycling {U} ({U}, Discard this card: Draw a card.)": 183,
+     "Pass priority": 187
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Force Spike",
+     "Choose targets",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Brago's Patrician's Scorn on the stack": 139,
+     "Brago's Moment of Triumph on the stack": 154
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Brago's turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Cast Censor {1}{U}": 140,
+     "Activate Censor: Cycling {U} ({U}, Discard this card: Draw a card.)": 145,
+     "Pass priority": 146
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Censor",
+     "Choose targets",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Zur the Enchanter's Force Spike on the stack": -1,
+     "Brago's Patrician's Scorn on the stack": 141,
+     "Brago's Moment of Triumph on the stack": 143
+    }
+   },
+   {
+    "ask": [
+     "confirm",
+     "Censor",
+     "Pay to prevent an effect",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pay {1}",
+    "of": 2,
+    "then": 142
+   },
+   {
+    "ask": [
+     "confirm",
+     "Force Spike",
+     "Pay to prevent an effect",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pay {1}",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "confirm",
+     "Censor",
+     "Pay to prevent an effect",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pay {1}",
+    "of": 2,
+    "then": 144
+   },
+   {
+    "ask": [
+     "confirm",
+     "Force Spike",
+     "Pay to prevent an effect",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pay {1}",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "confirm",
+     "Force Spike",
+     "Pay to prevent an effect",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pay {1}",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "confirm",
+     "Force Spike",
+     "Pay to prevent an effect",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pay {1}",
+    "of": 2,
+    "then": 147
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Brago's turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Cast Censor {1}{U}": 148,
+     "Activate Censor: Cycling {U} ({U}, Discard this card: Draw a card.)": -1,
+     "Pass priority": 151
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Censor",
+     "Choose targets",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Brago's Patrician's Scorn on the stack": 149,
+     "Brago's Moment of Triumph on the stack": 150
+    }
+   },
+   {
+    "ask": [
+     "confirm",
+     "Censor",
+     "Pay to prevent an effect",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pay {1}",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "confirm",
+     "Censor",
+     "Pay to prevent an effect",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pay {1}",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Brago's turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Cast Censor {1}{U}": 152,
+     "Activate Censor: Cycling {U} ({U}, Discard this card: Draw a card.)": -1,
+     "Pass priority": 153
+    }
+   },
+   {
+    "ask": [
+     "confirm",
+     "Censor",
+     "Pay to prevent an effect",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pay {1}",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Brago's turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Activate Censor: Cycling {U} ({U}, Discard this card: Draw a card.)": -1,
+     "Pass priority": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Brago's turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Cast Censor {1}{U}": 155,
+     "Activate Censor: Cycling {U} ({U}, Discard this card: Draw a card.)": 160,
+     "Pass priority": 161
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Censor",
+     "Choose targets",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Zur the Enchanter's Force Spike on the stack": -1,
+     "Brago's Patrician's Scorn on the stack": 156,
+     "Brago's Moment of Triumph on the stack": 158
+    }
+   },
+   {
+    "ask": [
+     "confirm",
+     "Censor",
+     "Pay to prevent an effect",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pay {1}",
+    "of": 2,
+    "then": 157
+   },
+   {
+    "ask": [
+     "confirm",
+     "Force Spike",
+     "Pay to prevent an effect",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pay {1}",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "confirm",
+     "Censor",
+     "Pay to prevent an effect",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pay {1}",
+    "of": 2,
+    "then": 159
+   },
+   {
+    "ask": [
+     "confirm",
+     "Force Spike",
+     "Pay to prevent an effect",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pay {1}",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "confirm",
+     "Force Spike",
+     "Pay to prevent an effect",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pay {1}",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "confirm",
+     "Force Spike",
+     "Pay to prevent an effect",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pay {1}",
+    "of": 2,
+    "then": 147
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Censor",
+     "Choose targets",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Brago's Patrician's Scorn on the stack": 163,
+     "Brago's Moment of Triumph on the stack": 176
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Brago's turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Cast Force Spike {U}": 164,
+     "Pass priority": 169
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Force Spike",
+     "Choose targets",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Zur the Enchanter's Censor on the stack": -1,
+     "Brago's Patrician's Scorn on the stack": 165,
+     "Brago's Moment of Triumph on the stack": 167
+    }
+   },
+   {
+    "ask": [
+     "confirm",
+     "Force Spike",
+     "Pay to prevent an effect",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pay {1}",
+    "of": 2,
+    "then": 166
+   },
+   {
+    "ask": [
+     "confirm",
+     "Censor",
+     "Pay to prevent an effect",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pay {1}",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "confirm",
+     "Force Spike",
+     "Pay to prevent an effect",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pay {1}",
+    "of": 2,
+    "then": 168
+   },
+   {
+    "ask": [
+     "confirm",
+     "Censor",
+     "Pay to prevent an effect",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pay {1}",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "confirm",
+     "Censor",
+     "Pay to prevent an effect",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pay {1}",
+    "of": 2,
+    "then": 170
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Brago's turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Cast Force Spike {U}": 171,
+     "Pass priority": 174
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Force Spike",
+     "Choose targets",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Brago's Patrician's Scorn on the stack": 172,
+     "Brago's Moment of Triumph on the stack": 173
+    }
+   },
+   {
+    "ask": [
+     "confirm",
+     "Force Spike",
+     "Pay to prevent an effect",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pay {1}",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "confirm",
+     "Force Spike",
+     "Pay to prevent an effect",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pay {1}",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Brago's turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Cast Force Spike {U}": 175,
+     "Pass priority": -1
+    }
+   },
+   {
+    "ask": [
+     "confirm",
+     "Force Spike",
+     "Pay to prevent an effect",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pay {1}",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Brago's turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Cast Force Spike {U}": 177,
+     "Pass priority": 182
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Force Spike",
+     "Choose targets",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Zur the Enchanter's Censor on the stack": -1,
+     "Brago's Patrician's Scorn on the stack": 178,
+     "Brago's Moment of Triumph on the stack": 180
+    }
+   },
+   {
+    "ask": [
+     "confirm",
+     "Force Spike",
+     "Pay to prevent an effect",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pay {1}",
+    "of": 2,
+    "then": 179
+   },
+   {
+    "ask": [
+     "confirm",
+     "Censor",
+     "Pay to prevent an effect",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pay {1}",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "confirm",
+     "Force Spike",
+     "Pay to prevent an effect",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pay {1}",
+    "of": 2,
+    "then": 181
+   },
+   {
+    "ask": [
+     "confirm",
+     "Censor",
+     "Pay to prevent an effect",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pay {1}",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "confirm",
+     "Censor",
+     "Pay to prevent an effect",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pay {1}",
+    "of": 2,
+    "then": 170
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Brago's turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Cast Force Spike {U}": 184,
+     "Pass priority": 20
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Force Spike",
+     "Choose targets",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Brago's Patrician's Scorn on the stack": 185,
+     "Brago's Moment of Triumph on the stack": 186
+    }
+   },
+   {
+    "ask": [
+     "confirm",
+     "Force Spike",
+     "Pay to prevent an effect",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pay {1}",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "confirm",
+     "Force Spike",
+     "Pay to prevent an effect",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pay {1}",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Brago's turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Cast Force Spike {U}": 188,
+     "Cast Censor {1}{U}": 194,
+     "Activate Censor: Cycling {U} ({U}, Discard this card: Draw a card.)": 199,
+     "Pass priority": 201
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Brago's turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Cast Censor {1}{U}": 189,
+     "Activate Censor: Cycling {U} ({U}, Discard this card: Draw a card.)": 192,
+     "Pass priority": 193
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Censor",
+     "Choose targets",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Zur the Enchanter's Force Spike on the stack": -1,
+     "Brago's Moment of Triumph on the stack": 190
+    }
+   },
+   {
+    "ask": [
+     "confirm",
+     "Censor",
+     "Pay to prevent an effect",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pay {1}",
+    "of": 2,
+    "then": 191
+   },
+   {
+    "ask": [
+     "confirm",
+     "Force Spike",
+     "Pay to prevent an effect",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pay {1}",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "confirm",
+     "Force Spike",
+     "Pay to prevent an effect",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pay {1}",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "confirm",
+     "Force Spike",
+     "Pay to prevent an effect",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pay {1}",
+    "of": 2,
+    "then": 151
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Brago's turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Cast Force Spike {U}": 195,
+     "Pass priority": 198
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Force Spike",
+     "Choose targets",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Zur the Enchanter's Censor on the stack": -1,
+     "Brago's Moment of Triumph on the stack": 196
+    }
+   },
+   {
+    "ask": [
+     "confirm",
+     "Force Spike",
+     "Pay to prevent an effect",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pay {1}",
+    "of": 2,
+    "then": 197
+   },
+   {
+    "ask": [
+     "confirm",
+     "Censor",
+     "Pay to prevent an effect",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pay {1}",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "confirm",
+     "Censor",
+     "Pay to prevent an effect",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pay {1}",
+    "of": 2,
+    "then": 174
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Brago's turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Cast Force Spike {U}": 200,
+     "Pass priority": 24
+    }
+   },
+   {
+    "ask": [
+     "confirm",
+     "Force Spike",
+     "Pay to prevent an effect",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pay {1}",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Brago's turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Activate Censor: Cycling {U} ({U}, Discard this card: Draw a card.)": -1,
+     "Pass priority": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Cast Moment of Triumph {W}",
+    "of": 2,
+    "then": 203
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Moment of Triumph",
+     "Choose targets",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Angel Token 4/4 (yours, Battlefield)",
+    "of": 6,
+    "then": 204
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 205
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Brago's turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Cast Force Spike {U}": 206,
+     "Cast Censor {1}{U}": 224,
+     "Activate Censor: Cycling {U} ({U}, Discard this card: Draw a card.)": 239,
+     "Pass priority": 243
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Brago's turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Cast Censor {1}{U}": 207,
+     "Activate Censor: Cycling {U} ({U}, Discard this card: Draw a card.)": 212,
+     "Pass priority": 214
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Censor",
+     "Choose targets",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Zur the Enchanter's Force Spike on the stack": 208,
+     "Brago's Moment of Triumph on the stack": 209
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Cast Patrician's Scorn with AltCost {0}",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Cast Patrician's Scorn with AltCost {0}",
+    "of": 2,
+    "then": 210
+   },
+   {
+    "ask": [
+     "confirm",
+     "Censor",
+     "Pay to prevent an effect",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pay {1}",
+    "of": 2,
+    "then": 211
+   },
+   {
+    "ask": [
+     "confirm",
+     "Force Spike",
+     "Pay to prevent an effect",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pay {1}",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Cast Patrician's Scorn with AltCost {0}",
+    "of": 2,
+    "then": 213
+   },
+   {
+    "ask": [
+     "confirm",
+     "Force Spike",
+     "Pay to prevent an effect",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pay {1}",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 215
+   },
+   {
+    "ask": [
+     "confirm",
+     "Force Spike",
+     "Pay to prevent an effect",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pay {1}",
+    "of": 2,
+    "then": 216
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Cast Patrician's Scorn with AltCost {0}",
+    "of": 2,
+    "then": 217
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Brago's turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Cast Censor {1}{U}": 218,
+     "Activate Censor: Cycling {U} ({U}, Discard this card: Draw a card.)": -1,
+     "Pass priority": 221
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Censor",
+     "Choose targets",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Brago's Patrician's Scorn on the stack": 219,
+     "Brago's Moment of Triumph on the stack": 220
+    }
+   },
+   {
+    "ask": [
+     "confirm",
+     "Censor",
+     "Pay to prevent an effect",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pay {1}",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "confirm",
+     "Censor",
+     "Pay to prevent an effect",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pay {1}",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Brago's turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Cast Censor {1}{U}": 222,
+     "Activate Censor: Cycling {U} ({U}, Discard this card: Draw a card.)": -1,
+     "Pass priority": 223
+    }
+   },
+   {
+    "ask": [
+     "confirm",
+     "Censor",
+     "Pay to prevent an effect",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pay {1}",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Brago's turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Activate Censor: Cycling {U} ({U}, Discard this card: Draw a card.)": -1,
+     "Pass priority": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Brago's turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Cast Force Spike {U}": 225,
+     "Pass priority": 230
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Force Spike",
+     "Choose targets",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Zur the Enchanter's Censor on the stack": 226,
+     "Brago's Moment of Triumph on the stack": 227
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Cast Patrician's Scorn with AltCost {0}",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Cast Patrician's Scorn with AltCost {0}",
+    "of": 2,
+    "then": 228
+   },
+   {
+    "ask": [
+     "confirm",
+     "Force Spike",
+     "Pay to prevent an effect",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pay {1}",
+    "of": 2,
+    "then": 229
+   },
+   {
+    "ask": [
+     "confirm",
+     "Censor",
+     "Pay to prevent an effect",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pay {1}",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 231
+   },
+   {
+    "ask": [
+     "confirm",
+     "Censor",
+     "Pay to prevent an effect",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pay {1}",
+    "of": 2,
+    "then": 232
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Cast Patrician's Scorn with AltCost {0}",
+    "of": 2,
+    "then": 233
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Brago's turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Cast Force Spike {U}": 234,
+     "Pass priority": 237
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Force Spike",
+     "Choose targets",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Brago's Patrician's Scorn on the stack": 235,
+     "Brago's Moment of Triumph on the stack": 236
+    }
+   },
+   {
+    "ask": [
+     "confirm",
+     "Force Spike",
+     "Pay to prevent an effect",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pay {1}",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "confirm",
+     "Force Spike",
+     "Pay to prevent an effect",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pay {1}",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Brago's turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Cast Force Spike {U}": 238,
+     "Pass priority": -1
+    }
+   },
+   {
+    "ask": [
+     "confirm",
+     "Force Spike",
+     "Pay to prevent an effect",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pay {1}",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Brago's turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Cast Force Spike {U}": 240,
+     "Pass priority": 242
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Cast Patrician's Scorn with AltCost {0}",
+    "of": 2,
+    "then": 241
+   },
+   {
+    "ask": [
+     "confirm",
+     "Force Spike",
+     "Pay to prevent an effect",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pay {1}",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 28
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Cast Patrician's Scorn with AltCost {0}",
+    "of": 2,
+    "then": 244
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Brago's turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Cast Force Spike {U}": 245,
+     "Cast Censor {1}{U}": 253,
+     "Activate Censor: Cycling {U} ({U}, Discard this card: Draw a card.)": 260,
+     "Pass priority": 264
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Brago's turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Cast Censor {1}{U}": 246,
+     "Activate Censor: Cycling {U} ({U}, Discard this card: Draw a card.)": 249,
+     "Pass priority": 250
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Censor",
+     "Choose targets",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Zur the Enchanter's Force Spike on the stack": -1,
+     "Brago's Patrician's Scorn on the stack": 247
+    }
+   },
+   {
+    "ask": [
+     "confirm",
+     "Censor",
+     "Pay to prevent an effect",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pay {1}",
+    "of": 2,
+    "then": 248
+   },
+   {
+    "ask": [
+     "confirm",
+     "Force Spike",
+     "Pay to prevent an effect",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pay {1}",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "confirm",
+     "Force Spike",
+     "Pay to prevent an effect",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pay {1}",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "confirm",
+     "Force Spike",
+     "Pay to prevent an effect",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pay {1}",
+    "of": 2,
+    "then": 251
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Brago's turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Cast Censor {1}{U}": 252,
+     "Activate Censor: Cycling {U} ({U}, Discard this card: Draw a card.)": -1,
+     "Pass priority": 223
+    }
+   },
+   {
+    "ask": [
+     "confirm",
+     "Censor",
+     "Pay to prevent an effect",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pay {1}",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Brago's turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Cast Force Spike {U}": 254,
+     "Pass priority": 257
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Force Spike",
+     "Choose targets",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Zur the Enchanter's Censor on the stack": -1,
+     "Brago's Patrician's Scorn on the stack": 255
+    }
+   },
+   {
+    "ask": [
+     "confirm",
+     "Force Spike",
+     "Pay to prevent an effect",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pay {1}",
+    "of": 2,
+    "then": 256
+   },
+   {
+    "ask": [
+     "confirm",
+     "Censor",
+     "Pay to prevent an effect",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pay {1}",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "confirm",
+     "Censor",
+     "Pay to prevent an effect",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pay {1}",
+    "of": 2,
+    "then": 258
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Brago's turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Cast Force Spike {U}": 259,
+     "Pass priority": -1
+    }
+   },
+   {
+    "ask": [
+     "confirm",
+     "Force Spike",
+     "Pay to prevent an effect",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pay {1}",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Brago's turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Cast Force Spike {U}": 261,
+     "Pass priority": 262
+    }
+   },
+   {
+    "ask": [
+     "confirm",
+     "Force Spike",
+     "Pay to prevent an effect",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pay {1}",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Brago's turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Cast Force Spike {U}": 263,
+     "Pass priority": -1
+    }
+   },
+   {
+    "ask": [
+     "confirm",
+     "Force Spike",
+     "Pay to prevent an effect",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pay {1}",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Brago's turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Activate Censor: Cycling {U} ({U}, Discard this card: Draw a card.)": -1,
+     "Pass priority": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Cast Moment of Triumph {W}",
+    "of": 2,
+    "then": 266
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Moment of Triumph",
+     "Choose targets",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Angel Token 4/4 (yours, Battlefield)",
+    "of": 6,
+    "then": 267
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Cast Patrician's Scorn with AltCost {0}",
+    "of": 2,
+    "then": 268
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Brago's turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Cast Force Spike {U}": 269,
+     "Cast Censor {1}{U}": 293,
+     "Activate Censor: Cycling {U} ({U}, Discard this card: Draw a card.)": 314,
+     "Pass priority": 318
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Force Spike",
+     "Choose targets",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Brago's Patrician's Scorn on the stack": 270,
+     "Brago's Moment of Triumph on the stack": 285
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Brago's turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Cast Censor {1}{U}": 271,
+     "Activate Censor: Cycling {U} ({U}, Discard this card: Draw a card.)": 276,
+     "Pass priority": 277
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Censor",
+     "Choose targets",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Zur the Enchanter's Force Spike on the stack": -1,
+     "Brago's Patrician's Scorn on the stack": 272,
+     "Brago's Moment of Triumph on the stack": 274
+    }
+   },
+   {
+    "ask": [
+     "confirm",
+     "Censor",
+     "Pay to prevent an effect",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pay {1}",
+    "of": 2,
+    "then": 273
+   },
+   {
+    "ask": [
+     "confirm",
+     "Force Spike",
+     "Pay to prevent an effect",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pay {1}",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "confirm",
+     "Censor",
+     "Pay to prevent an effect",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pay {1}",
+    "of": 2,
+    "then": 275
+   },
+   {
+    "ask": [
+     "confirm",
+     "Force Spike",
+     "Pay to prevent an effect",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pay {1}",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "confirm",
+     "Force Spike",
+     "Pay to prevent an effect",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pay {1}",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "confirm",
+     "Force Spike",
+     "Pay to prevent an effect",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pay {1}",
+    "of": 2,
+    "then": 278
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Brago's turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Cast Censor {1}{U}": 279,
+     "Activate Censor: Cycling {U} ({U}, Discard this card: Draw a card.)": -1,
+     "Pass priority": 282
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Censor",
+     "Choose targets",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Brago's Patrician's Scorn on the stack": 280,
+     "Brago's Moment of Triumph on the stack": 281
+    }
+   },
+   {
+    "ask": [
+     "confirm",
+     "Censor",
+     "Pay to prevent an effect",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pay {1}",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "confirm",
+     "Censor",
+     "Pay to prevent an effect",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pay {1}",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Brago's turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Cast Censor {1}{U}": 283,
+     "Activate Censor: Cycling {U} ({U}, Discard this card: Draw a card.)": -1,
+     "Pass priority": 284
+    }
+   },
+   {
+    "ask": [
+     "confirm",
+     "Censor",
+     "Pay to prevent an effect",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pay {1}",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Brago's turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Activate Censor: Cycling {U} ({U}, Discard this card: Draw a card.)": -1,
+     "Pass priority": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Brago's turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Cast Censor {1}{U}": 286,
+     "Activate Censor: Cycling {U} ({U}, Discard this card: Draw a card.)": 291,
+     "Pass priority": 292
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Censor",
+     "Choose targets",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Zur the Enchanter's Force Spike on the stack": -1,
+     "Brago's Patrician's Scorn on the stack": 287,
+     "Brago's Moment of Triumph on the stack": 289
+    }
+   },
+   {
+    "ask": [
+     "confirm",
+     "Censor",
+     "Pay to prevent an effect",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pay {1}",
+    "of": 2,
+    "then": 288
+   },
+   {
+    "ask": [
+     "confirm",
+     "Force Spike",
+     "Pay to prevent an effect",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pay {1}",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "confirm",
+     "Censor",
+     "Pay to prevent an effect",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pay {1}",
+    "of": 2,
+    "then": 290
+   },
+   {
+    "ask": [
+     "confirm",
+     "Force Spike",
+     "Pay to prevent an effect",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pay {1}",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "confirm",
+     "Force Spike",
+     "Pay to prevent an effect",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pay {1}",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "confirm",
+     "Force Spike",
+     "Pay to prevent an effect",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pay {1}",
+    "of": 2,
+    "then": 278
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Censor",
+     "Choose targets",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Brago's Patrician's Scorn on the stack": 294,
+     "Brago's Moment of Triumph on the stack": 307
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Brago's turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Cast Force Spike {U}": 295,
+     "Pass priority": 300
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Force Spike",
+     "Choose targets",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Zur the Enchanter's Censor on the stack": -1,
+     "Brago's Patrician's Scorn on the stack": 296,
+     "Brago's Moment of Triumph on the stack": 298
+    }
+   },
+   {
+    "ask": [
+     "confirm",
+     "Force Spike",
+     "Pay to prevent an effect",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pay {1}",
+    "of": 2,
+    "then": 297
+   },
+   {
+    "ask": [
+     "confirm",
+     "Censor",
+     "Pay to prevent an effect",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pay {1}",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "confirm",
+     "Force Spike",
+     "Pay to prevent an effect",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pay {1}",
+    "of": 2,
+    "then": 299
+   },
+   {
+    "ask": [
+     "confirm",
+     "Censor",
+     "Pay to prevent an effect",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pay {1}",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "confirm",
+     "Censor",
+     "Pay to prevent an effect",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pay {1}",
+    "of": 2,
+    "then": 301
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Brago's turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Cast Force Spike {U}": 302,
+     "Pass priority": 305
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Force Spike",
+     "Choose targets",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Brago's Patrician's Scorn on the stack": 303,
+     "Brago's Moment of Triumph on the stack": 304
+    }
+   },
+   {
+    "ask": [
+     "confirm",
+     "Force Spike",
+     "Pay to prevent an effect",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pay {1}",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "confirm",
+     "Force Spike",
+     "Pay to prevent an effect",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pay {1}",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Brago's turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Cast Force Spike {U}": 306,
+     "Pass priority": -1
+    }
+   },
+   {
+    "ask": [
+     "confirm",
+     "Force Spike",
+     "Pay to prevent an effect",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pay {1}",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Brago's turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Cast Force Spike {U}": 308,
+     "Pass priority": 313
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Force Spike",
+     "Choose targets",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Zur the Enchanter's Censor on the stack": -1,
+     "Brago's Patrician's Scorn on the stack": 309,
+     "Brago's Moment of Triumph on the stack": 311
+    }
+   },
+   {
+    "ask": [
+     "confirm",
+     "Force Spike",
+     "Pay to prevent an effect",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pay {1}",
+    "of": 2,
+    "then": 310
+   },
+   {
+    "ask": [
+     "confirm",
+     "Censor",
+     "Pay to prevent an effect",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pay {1}",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "confirm",
+     "Force Spike",
+     "Pay to prevent an effect",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pay {1}",
+    "of": 2,
+    "then": 312
+   },
+   {
+    "ask": [
+     "confirm",
+     "Censor",
+     "Pay to prevent an effect",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pay {1}",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "confirm",
+     "Censor",
+     "Pay to prevent an effect",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pay {1}",
+    "of": 2,
+    "then": 301
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Brago's turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Cast Force Spike {U}": 315,
+     "Pass priority": 38
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Force Spike",
+     "Choose targets",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Brago's Patrician's Scorn on the stack": 316,
+     "Brago's Moment of Triumph on the stack": 317
+    }
+   },
+   {
+    "ask": [
+     "confirm",
+     "Force Spike",
+     "Pay to prevent an effect",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pay {1}",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "confirm",
+     "Force Spike",
+     "Pay to prevent an effect",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pay {1}",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Brago's turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Cast Force Spike {U}": 319,
+     "Cast Censor {1}{U}": 325,
+     "Activate Censor: Cycling {U} ({U}, Discard this card: Draw a card.)": 330,
+     "Pass priority": 332
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Brago's turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Cast Censor {1}{U}": 320,
+     "Activate Censor: Cycling {U} ({U}, Discard this card: Draw a card.)": 323,
+     "Pass priority": 324
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Censor",
+     "Choose targets",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Zur the Enchanter's Force Spike on the stack": -1,
+     "Brago's Moment of Triumph on the stack": 321
+    }
+   },
+   {
+    "ask": [
+     "confirm",
+     "Censor",
+     "Pay to prevent an effect",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pay {1}",
+    "of": 2,
+    "then": 322
+   },
+   {
+    "ask": [
+     "confirm",
+     "Force Spike",
+     "Pay to prevent an effect",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pay {1}",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "confirm",
+     "Force Spike",
+     "Pay to prevent an effect",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pay {1}",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "confirm",
+     "Force Spike",
+     "Pay to prevent an effect",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pay {1}",
+    "of": 2,
+    "then": 282
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Brago's turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Cast Force Spike {U}": 326,
+     "Pass priority": 329
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Force Spike",
+     "Choose targets",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Zur the Enchanter's Censor on the stack": -1,
+     "Brago's Moment of Triumph on the stack": 327
+    }
+   },
+   {
+    "ask": [
+     "confirm",
+     "Force Spike",
+     "Pay to prevent an effect",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pay {1}",
+    "of": 2,
+    "then": 328
+   },
+   {
+    "ask": [
+     "confirm",
+     "Censor",
+     "Pay to prevent an effect",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pay {1}",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "confirm",
+     "Censor",
+     "Pay to prevent an effect",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pay {1}",
+    "of": 2,
+    "then": 305
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Brago's turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Cast Force Spike {U}": 331,
+     "Pass priority": 42
+    }
+   },
+   {
+    "ask": [
+     "confirm",
+     "Force Spike",
+     "Pay to prevent an effect",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pay {1}",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Brago's turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Activate Censor: Cycling {U} ({U}, Discard this card: Draw a card.)": -1,
+     "Pass priority": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Cast Moment of Triumph {W}",
+    "of": 2,
+    "then": 334
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Moment of Triumph",
+     "Choose targets",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Silvercoat Lion 2/2 (Zur the Enchanter's, Battlefield)",
+    "of": 6,
+    "then": 335
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 336
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Brago's turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Cast Force Spike {U}": 337,
+     "Cast Censor {1}{U}": 355,
+     "Activate Censor: Cycling {U} ({U}, Discard this card: Draw a card.)": 370,
+     "Pass priority": 381
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Brago's turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Cast Censor {1}{U}": 338,
+     "Activate Censor: Cycling {U} ({U}, Discard this card: Draw a card.)": 343,
+     "Pass priority": 345
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Censor",
+     "Choose targets",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Zur the Enchanter's Force Spike on the stack": 339,
+     "Brago's Moment of Triumph on the stack": 340
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Cast Patrician's Scorn with AltCost {0}",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Cast Patrician's Scorn with AltCost {0}",
+    "of": 2,
+    "then": 341
+   },
+   {
+    "ask": [
+     "confirm",
+     "Censor",
+     "Pay to prevent an effect",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pay {1}",
+    "of": 2,
+    "then": 342
+   },
+   {
+    "ask": [
+     "confirm",
+     "Force Spike",
+     "Pay to prevent an effect",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pay {1}",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Cast Patrician's Scorn with AltCost {0}",
+    "of": 2,
+    "then": 344
+   },
+   {
+    "ask": [
+     "confirm",
+     "Force Spike",
+     "Pay to prevent an effect",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pay {1}",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 346
+   },
+   {
+    "ask": [
+     "confirm",
+     "Force Spike",
+     "Pay to prevent an effect",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pay {1}",
+    "of": 2,
+    "then": 347
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Cast Patrician's Scorn with AltCost {0}",
+    "of": 2,
+    "then": 348
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Brago's turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Cast Censor {1}{U}": 349,
+     "Activate Censor: Cycling {U} ({U}, Discard this card: Draw a card.)": -1,
+     "Pass priority": 352
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Censor",
+     "Choose targets",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Brago's Patrician's Scorn on the stack": 350,
+     "Brago's Moment of Triumph on the stack": 351
+    }
+   },
+   {
+    "ask": [
+     "confirm",
+     "Censor",
+     "Pay to prevent an effect",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pay {1}",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "confirm",
+     "Censor",
+     "Pay to prevent an effect",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pay {1}",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Brago's turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Cast Censor {1}{U}": 353,
+     "Activate Censor: Cycling {U} ({U}, Discard this card: Draw a card.)": -1,
+     "Pass priority": 354
+    }
+   },
+   {
+    "ask": [
+     "confirm",
+     "Censor",
+     "Pay to prevent an effect",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pay {1}",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Brago's turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Activate Censor: Cycling {U} ({U}, Discard this card: Draw a card.)": -1,
+     "Pass priority": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Brago's turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Cast Force Spike {U}": 356,
+     "Pass priority": 361
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Force Spike",
+     "Choose targets",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Zur the Enchanter's Censor on the stack": 357,
+     "Brago's Moment of Triumph on the stack": 358
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Cast Patrician's Scorn with AltCost {0}",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Cast Patrician's Scorn with AltCost {0}",
+    "of": 2,
+    "then": 359
+   },
+   {
+    "ask": [
+     "confirm",
+     "Force Spike",
+     "Pay to prevent an effect",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pay {1}",
+    "of": 2,
+    "then": 360
+   },
+   {
+    "ask": [
+     "confirm",
+     "Censor",
+     "Pay to prevent an effect",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pay {1}",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 362
+   },
+   {
+    "ask": [
+     "confirm",
+     "Censor",
+     "Pay to prevent an effect",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pay {1}",
+    "of": 2,
+    "then": 363
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Cast Patrician's Scorn with AltCost {0}",
+    "of": 2,
+    "then": 364
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Brago's turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Cast Force Spike {U}": 365,
+     "Pass priority": 368
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Force Spike",
+     "Choose targets",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Brago's Patrician's Scorn on the stack": 366,
+     "Brago's Moment of Triumph on the stack": 367
+    }
+   },
+   {
+    "ask": [
+     "confirm",
+     "Force Spike",
+     "Pay to prevent an effect",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pay {1}",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "confirm",
+     "Force Spike",
+     "Pay to prevent an effect",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pay {1}",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Brago's turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Cast Force Spike {U}": 369,
+     "Pass priority": -1
+    }
+   },
+   {
+    "ask": [
+     "confirm",
+     "Force Spike",
+     "Pay to prevent an effect",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pay {1}",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Brago's turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Cast Force Spike {U}": 371,
+     "Pass priority": 373
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Cast Patrician's Scorn with AltCost {0}",
+    "of": 2,
+    "then": 372
+   },
+   {
+    "ask": [
+     "confirm",
+     "Force Spike",
+     "Pay to prevent an effect",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pay {1}",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 374
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Cast Patrician's Scorn with AltCost {0}",
+    "of": 2,
+    "then": 375
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Brago's turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Cast Force Spike {U}": 376,
+     "Pass priority": 379
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Force Spike",
+     "Choose targets",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Brago's Patrician's Scorn on the stack": 377,
+     "Brago's Moment of Triumph on the stack": 378
+    }
+   },
+   {
+    "ask": [
+     "confirm",
+     "Force Spike",
+     "Pay to prevent an effect",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pay {1}",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "confirm",
+     "Force Spike",
+     "Pay to prevent an effect",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pay {1}",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Brago's turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Cast Force Spike {U}": 380,
+     "Pass priority": -1
+    }
+   },
+   {
+    "ask": [
+     "confirm",
+     "Force Spike",
+     "Pay to prevent an effect",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pay {1}",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Cast Patrician's Scorn with AltCost {0}",
+    "of": 2,
+    "then": 382
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Brago's turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Cast Force Spike {U}": 383,
+     "Cast Censor {1}{U}": 391,
+     "Activate Censor: Cycling {U} ({U}, Discard this card: Draw a card.)": 398,
+     "Pass priority": 402
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Brago's turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Cast Censor {1}{U}": 384,
+     "Activate Censor: Cycling {U} ({U}, Discard this card: Draw a card.)": 387,
+     "Pass priority": 388
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Censor",
+     "Choose targets",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Zur the Enchanter's Force Spike on the stack": -1,
+     "Brago's Patrician's Scorn on the stack": 385
+    }
+   },
+   {
+    "ask": [
+     "confirm",
+     "Censor",
+     "Pay to prevent an effect",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pay {1}",
+    "of": 2,
+    "then": 386
+   },
+   {
+    "ask": [
+     "confirm",
+     "Force Spike",
+     "Pay to prevent an effect",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pay {1}",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "confirm",
+     "Force Spike",
+     "Pay to prevent an effect",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pay {1}",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "confirm",
+     "Force Spike",
+     "Pay to prevent an effect",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pay {1}",
+    "of": 2,
+    "then": 389
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Brago's turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Cast Censor {1}{U}": 390,
+     "Activate Censor: Cycling {U} ({U}, Discard this card: Draw a card.)": -1,
+     "Pass priority": 354
+    }
+   },
+   {
+    "ask": [
+     "confirm",
+     "Censor",
+     "Pay to prevent an effect",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pay {1}",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Brago's turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Cast Force Spike {U}": 392,
+     "Pass priority": 395
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Force Spike",
+     "Choose targets",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Zur the Enchanter's Censor on the stack": -1,
+     "Brago's Patrician's Scorn on the stack": 393
+    }
+   },
+   {
+    "ask": [
+     "confirm",
+     "Force Spike",
+     "Pay to prevent an effect",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pay {1}",
+    "of": 2,
+    "then": 394
+   },
+   {
+    "ask": [
+     "confirm",
+     "Censor",
+     "Pay to prevent an effect",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pay {1}",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "confirm",
+     "Censor",
+     "Pay to prevent an effect",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pay {1}",
+    "of": 2,
+    "then": 396
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Brago's turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Cast Force Spike {U}": 397,
+     "Pass priority": -1
+    }
+   },
+   {
+    "ask": [
+     "confirm",
+     "Force Spike",
+     "Pay to prevent an effect",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pay {1}",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Brago's turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Cast Force Spike {U}": 399,
+     "Pass priority": 400
+    }
+   },
+   {
+    "ask": [
+     "confirm",
+     "Force Spike",
+     "Pay to prevent an effect",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pay {1}",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Brago's turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Cast Force Spike {U}": 401,
+     "Pass priority": -1
+    }
+   },
+   {
+    "ask": [
+     "confirm",
+     "Force Spike",
+     "Pay to prevent an effect",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pay {1}",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Brago's turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Activate Censor: Cycling {U} ({U}, Discard this card: Draw a card.)": -1,
+     "Pass priority": -1
+    }
+   }
+  ],
+  "cards": [
+   "Censor",
+   "Force Spike",
+   "Moment of Triumph",
+   "Patrician's Scorn"
+  ],
+  "library": "shown",
+  "runs": 503,
+  "opponents_questions": 150,
+  "whole": true
+ },
+ "source": {
+  "designed": "Patience in the Grounds",
+  "by": "neon-20"
+ },
+ "position": {
+  "names": [
+   "Brago",
+   "Zur the Enchanter"
+  ],
+  "round": 6,
+  "board": [
+   "activeplayer=p0",
+   "activephase=MAIN1",
+   "p0life=5",
+   "p0battlefield=Plains;Plains;Plains;Geist of Saint Traft|Counters:P1P1=2;Savannah Lions",
+   "p0hand=Moment of Triumph;Patrician's Scorn",
+   "p0graveyard=",
+   "p0library=Plains;Island;Swamp;Mountain;Forest",
+   "p0exile=",
+   "p1life=6",
+   "p1battlefield=Island;Island;Island;Dueling Grounds;Solitary Confinement;Wall of Air;Wall of Omens;Silvercoat Lion",
+   "p1hand=Force Spike;Censor",
+   "p1graveyard=",
+   "p1library=Plains;Island;Swamp;Mountain;Forest;Plains;Island;Swamp;Mountain;Forest",
+   "p1exile=",
+   "p0command=Brago, King Eternal|IsCommander",
+   "p1command=Zur the Enchanter|IsCommander"
+  ],
+  "copies": [],
+  "commander_damage": [],
+  "commander_casts": [
+   {
+    "owner": 0,
+    "commander": "Brago, King Eternal",
+    "n": 4
+   },
+   {
+    "owner": 1,
+    "commander": "Zur the Enchanter",
+    "n": 4
+   }
+  ]
+ }
+}

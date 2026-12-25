@@ -1,0 +1,375 @@
+{
+ "id": "possibility-storm-adventures-in-the-forgotten-realms-21b04",
+ "scored": "won if the game is won before an opponent takes a turn, or by its draw from an empty library",
+ "to_move": "Mizzix of the Izmagnus",
+ "commander": [
+  "Mizzix of the Izmagnus"
+ ],
+ "theme": "Possibility Storm - Adventures in the Forgotten Realms #04",
+ "shown": {
+  "hands": true,
+  "library": true
+ },
+ "view": {
+  "turn": 1,
+  "round": 6,
+  "phase": "MAIN1",
+  "active_player": "Mizzix of the Izmagnus",
+  "priority_player": "Mizzix of the Izmagnus",
+  "viewer": "Mizzix of the Izmagnus",
+  "is_your_turn": true,
+  "players": [
+   {
+    "name": "Mizzix of the Izmagnus",
+    "life": 20,
+    "alive": true,
+    "hand_count": 3,
+    "library_count": 5,
+    "lands_played_this_turn": 0,
+    "max_land_plays": 1,
+    "command_zone": [
+     {
+      "id": 16,
+      "name": "Mizzix of the Izmagnus",
+      "mana_cost": "{2}{U}{R}",
+      "mana_value": 4,
+      "types": "Legendary Creature - Goblin Wizard",
+      "is_commander": true,
+      "times_cast": 4,
+      "text": "Whenever you cast an instant or sorcery spell with mana value greater than the number of experience counters you have, you get an experience counter.\\nInstant and sorcery spells you cast cost {1} less to cast for each experience counter you have."
+     }
+    ],
+    "battlefield": [
+     {
+      "id": 9,
+      "name": "Hobgoblin Bandit Lord",
+      "types": "Creature - Goblin Rogue",
+      "text": "Other Goblins you control get +1/+1.\\n{R}, {T}: Hobgoblin Bandit Lord deals damage equal to the number of Goblins that entered the battlefield under your control this turn to any target.",
+      "power": 2,
+      "toughness": 3
+     },
+     {
+      "id": 10,
+      "name": "Battle Cry Goblin",
+      "types": "Creature - Goblin",
+      "text": "{1}{R}: Goblins you control get +1/+0 and gain haste until end of turn.\\nPack tactics — Whenever Battle Cry Goblin attacks, if you attacked with creatures with total power 6 or greater this combat, create a 1/1 red Goblin creature token that's tapped and attacking.",
+      "power": 3,
+      "toughness": 3
+     },
+     {
+      "id": 11,
+      "name": "Mountain",
+      "types": "Basic Land - Mountain",
+      "text": "({T}: Add {R}.)"
+     },
+     {
+      "id": 12,
+      "name": "Mountain",
+      "types": "Basic Land - Mountain",
+      "text": "({T}: Add {R}.)"
+     },
+     {
+      "id": 13,
+      "name": "Mountain",
+      "types": "Basic Land - Mountain",
+      "text": "({T}: Add {R}.)"
+     },
+     {
+      "id": 14,
+      "name": "Mountain",
+      "types": "Basic Land - Mountain",
+      "text": "({T}: Add {R}.)"
+     },
+     {
+      "id": 15,
+      "name": "Mountain",
+      "types": "Basic Land - Mountain",
+      "text": "({T}: Add {R}.)"
+     }
+    ],
+    "lands_total": 5,
+    "lands_untapped": 5,
+    "mana_available": 5,
+    "mana_sources": [
+     "Mountain: {T}: Add {R}.",
+     "Mountain: {T}: Add {R}.",
+     "Mountain: {T}: Add {R}.",
+     "Mountain: {T}: Add {R}.",
+     "Mountain: {T}: Add {R}."
+    ],
+    "graveyard": [],
+    "graveyard_count": 0,
+    "known_library": [
+     {
+      "name": "Plains",
+      "from_top": 1
+     },
+     {
+      "name": "Forest",
+      "from_bottom": 1
+     },
+     {
+      "name": "Island",
+      "from_top": 2
+     },
+     {
+      "name": "Mountain",
+      "from_bottom": 2
+     },
+     {
+      "name": "Swamp",
+      "from_top": 3
+     }
+    ]
+   },
+   {
+    "name": "Olivia Voldaren",
+    "life": 7,
+    "alive": true,
+    "hand_count": 0,
+    "library_count": 10,
+    "lands_played_this_turn": 0,
+    "max_land_plays": 1,
+    "command_zone": [
+     {
+      "id": 31,
+      "name": "Olivia Voldaren",
+      "mana_cost": "{2}{B}{R}",
+      "mana_value": 4,
+      "types": "Legendary Creature - Vampire",
+      "is_commander": true,
+      "times_cast": 4,
+      "text": "Flying\\n{1}{R}: Olivia Voldaren deals 1 damage to another target creature. That creature becomes a Vampire in addition to its other types. Put a +1/+1 counter on Olivia Voldaren.\\n{3}{B}{B}: Gain control of target Vampire for as long as you control Olivia Voldaren."
+     }
+    ],
+    "battlefield": [
+     {
+      "id": 29,
+      "name": "Vadrok, Apex of Thunder",
+      "types": "Legendary Creature - Elemental Dinosaur Cat",
+      "text": "Mutate {1}{W/U}{R}{R} (If you cast this spell for its mutate cost, put it over or under target non-Human creature you own. They mutate into the creature on top plus all abilities from under it.)\\nFlying, first strike\\nWhenever this creature mutates, you may cast target noncreature card with mana value 3 or less from your graveyard without paying its mana cost.",
+      "power": 3,
+      "toughness": 3,
+      "keywords": [
+       "Mutate:1 WU R R",
+       "Flying",
+       "First Strike"
+      ]
+     },
+     {
+      "id": 30,
+      "name": "Yorion, Sky Nomad",
+      "types": "Legendary Creature - Bird Serpent",
+      "text": "Companion — Your starting deck contains at least twenty cards more than the minimum deck size. (If this card is your chosen companion, you may put it into your hand from outside the game for {3} any time you could cast a sorcery.)\\nFlying\\nWhen Yorion enters, exile any number of other nonland permanents you own and control. Return those cards to the battlefield at the beginning of the next end step.",
+      "power": 4,
+      "toughness": 5,
+      "keywords": [
+       "Flying"
+      ]
+     }
+    ],
+    "lands_total": 0,
+    "lands_untapped": 0,
+    "mana_available": 0,
+    "graveyard": [],
+    "graveyard_count": 0
+   }
+  ],
+  "hand": [
+   {
+    "id": 1,
+    "name": "Goblin Javelineer",
+    "mana_cost": "{R}",
+    "mana_value": 1,
+    "types": "Creature - Goblin Warrior",
+    "oracle_text": "Haste\\nWhenever Goblin Javelineer becomes blocked, it deals 1 damage to target creature blocking it.",
+    "power": 1,
+    "toughness": 1
+   },
+   {
+    "id": 2,
+    "name": "Hulking Bugbear",
+    "mana_cost": "{1}{R}{R}",
+    "mana_value": 3,
+    "types": "Creature - Goblin",
+    "oracle_text": "Haste",
+    "power": 3,
+    "toughness": 3
+   },
+   {
+    "id": 3,
+    "name": "You See a Pair of Goblins",
+    "mana_cost": "{2}{R}",
+    "mana_value": 3,
+    "types": "Instant",
+    "oracle_text": "Choose one —\\n• Charge Them — Creatures you control get +2/+0 until end of turn.\\n• Befriend Them — Create two 1/1 red Goblin creature tokens."
+   }
+  ],
+  "stack": [],
+  "recent_log": [],
+  "log_size": 3
+ },
+ "kind": {
+  "opponents": 1,
+  "their_life": {
+   "Olivia Voldaren": 7
+  },
+  "won_by": [
+   "combat damage"
+  ],
+  "plays": 4,
+  "questions": 5,
+  "extra_turns": 0,
+  "shuffles": 0,
+  "attack_wins": "no",
+  "forge_ai_wins_unopposed": false,
+  "random_wins_unopposed": "3/20"
+ },
+ "measure": {
+  "score": 25.4,
+  "bits": 6.8,
+  "decisions": 6,
+  "losing": 4,
+  "trapped": 4,
+  "plays": 3,
+  "forks": 0,
+  "first": [
+   6,
+   6
+  ],
+  "pages": 7
+ },
+ "proof": {
+  "book": [
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Hulking Bugbear {1}{R}{R}",
+    "of": 6,
+    "then": 1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 2
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Goblin Javelineer {R}",
+    "of": 4,
+    "then": 3
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Activate Hobgoblin Bandit Lord: {R}, {T}: CARDNAME deals damage equal to the number of Goblins that entered the battlefield under your control this turn to any target.",
+    "of": 2,
+    "then": 4
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Hobgoblin Bandit Lord",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Vadrok, Apex of Thunder 3/3 (Olivia Voldaren's, Battlefield)",
+    "of": 7,
+    "then": 5
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Battle Cry Goblin 3/3: Attack Olivia Voldaren, 7 life, 1 untapped creature(s) / Goblin Javelineer 2/2 [Haste]: Attack Olivia Voldaren, 7 life, 1 untapped creature(s) / Hulking Bugbear 4/4 [Haste]: Attack Olivia Voldaren, 7 life, 1 untapped creature(s)",
+    "of": 8,
+    "then": 6
+   },
+   {
+    "ask": [
+     "declare_blockers",
+     "",
+     "Declare blockers: one choice for each creature that can block",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Yorion, Sky Nomad 4/5 [Flying]: Block Mizzix of the Izmagnus's Battle Cry Goblin 3/3 (attacking you)": -1,
+     "Yorion, Sky Nomad 4/5 [Flying]: Block Mizzix of the Izmagnus's Hulking Bugbear 4/4 [Haste] (attacking you)": -1,
+     "Yorion, Sky Nomad 4/5 [Flying]: Block Mizzix of the Izmagnus's Goblin Javelineer 2/2 [Haste] (attacking you)": -1,
+     "Yorion, Sky Nomad 4/5 [Flying]: Block Mizzix of the Izmagnus's Goblin Token 2/2 (attacking you)": -1,
+     "Yorion, Sky Nomad 4/5 [Flying]: Don't block": -1
+    }
+   }
+  ],
+  "cards": [
+   "Goblin Javelineer",
+   "Hobgoblin Bandit Lord",
+   "Hulking Bugbear"
+  ],
+  "library": "shown",
+  "runs": 15,
+  "opponents_questions": 1,
+  "whole": true
+ },
+ "source": {
+  "published": "Possibility Storm - Adventures in the Forgotten Realms #04",
+  "url": "https://i2.wp.com/www.possibilitystorm.com/wp-content/uploads/2021/08/182.-AFR4-scaled.jpg"
+ },
+ "position": {
+  "names": [
+   "Mizzix of the Izmagnus",
+   "Olivia Voldaren"
+  ],
+  "round": 6,
+  "board": [
+   "p0life=20",
+   "p1life=7",
+   "turn=1",
+   "activeplayer=p0",
+   "activephase=MAIN1",
+   "p0hand=Goblin Javelineer;Hulking Bugbear;You See a Pair of Goblins",
+   "p0battlefield=Hobgoblin Bandit Lord;Battle Cry Goblin;Mountain;Mountain;Mountain;Mountain;Mountain",
+   "p1battlefield=Vadrok, Apex of Thunder;Yorion, Sky Nomad",
+   "p0library=Plains;Island;Swamp;Mountain;Forest",
+   "p1library=Plains;Island;Swamp;Mountain;Forest;Plains;Island;Swamp;Mountain;Forest",
+   "p0command=Mizzix of the Izmagnus|IsCommander",
+   "p1command=Olivia Voldaren|IsCommander"
+  ],
+  "copies": [],
+  "commander_damage": [],
+  "commander_casts": [
+   {
+    "owner": 0,
+    "commander": "Mizzix of the Izmagnus",
+    "n": 4
+   },
+   {
+    "owner": 1,
+    "commander": "Olivia Voldaren",
+    "n": 4
+   }
+  ]
+ }
+}

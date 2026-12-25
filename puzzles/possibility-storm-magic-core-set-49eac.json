@@ -1,0 +1,392 @@
+{
+ "id": "possibility-storm-magic-core-set-49eac",
+ "scored": "won if the game is won before an opponent takes a turn, or by its draw from an empty library",
+ "to_move": "Mizzix of the Izmagnus",
+ "commander": [
+  "Mizzix of the Izmagnus"
+ ],
+ "theme": "Possibility Storm - Magic Core Set 2020 #03",
+ "shown": {
+  "hands": true,
+  "library": true
+ },
+ "view": {
+  "turn": 1,
+  "round": 6,
+  "phase": "MAIN1",
+  "active_player": "Mizzix of the Izmagnus",
+  "priority_player": "Mizzix of the Izmagnus",
+  "viewer": "Mizzix of the Izmagnus",
+  "is_your_turn": true,
+  "players": [
+   {
+    "name": "Mizzix of the Izmagnus",
+    "life": 20,
+    "alive": true,
+    "hand_count": 4,
+    "library_count": 5,
+    "lands_played_this_turn": 0,
+    "max_land_plays": 1,
+    "command_zone": [
+     {
+      "id": 18,
+      "name": "Mizzix of the Izmagnus",
+      "mana_cost": "{2}{U}{R}",
+      "mana_value": 4,
+      "types": "Legendary Creature - Goblin Wizard",
+      "is_commander": true,
+      "times_cast": 4,
+      "text": "Whenever you cast an instant or sorcery spell with mana value greater than the number of experience counters you have, you get an experience counter.\\nInstant and sorcery spells you cast cost {1} less to cast for each experience counter you have."
+     }
+    ],
+    "battlefield": [
+     {
+      "id": 10,
+      "name": "Viashino Pyromancer",
+      "types": "Creature - Lizard Wizard",
+      "text": "When Viashino Pyromancer enters, it deals 2 damage to target player or planeswalker.",
+      "power": 2,
+      "toughness": 1
+     },
+     {
+      "id": 11,
+      "name": "Retributive Wand",
+      "types": "Artifact",
+      "text": "{3}, {T}: Retributive Wand deals 1 damage to any target.\\nWhen Retributive Wand is put into a graveyard from the battlefield, it deals 5 damage to any target."
+     },
+     {
+      "id": 12,
+      "name": "Captain's Hook",
+      "types": "Artifact - Equipment",
+      "text": "Equipped creature gets +2/+0, has menace, and is a Pirate in addition to its other creature types.\\nWhenever Captain's Hook becomes unattached from a permanent, destroy that permanent.\\nEquip {1}",
+      "keywords": [
+       "Equip:1"
+      ]
+     },
+     {
+      "id": 13,
+      "name": "Saheeli, Sublime Artificer",
+      "types": "Legendary Planeswalker - Saheeli",
+      "text": "Whenever you cast a noncreature spell, create a 1/1 colorless Servo artifact creature token.\\n[-2]: Target artifact you control becomes a copy of another target artifact or creature you control until end of turn, except it's an artifact in addition to its other types.",
+      "counters": {
+       "Loyalty": 3
+      }
+     },
+     {
+      "id": 14,
+      "name": "Island",
+      "types": "Basic Land - Island",
+      "text": "({T}: Add {U}.)"
+     },
+     {
+      "id": 15,
+      "name": "Island",
+      "types": "Basic Land - Island",
+      "text": "({T}: Add {U}.)"
+     },
+     {
+      "id": 16,
+      "name": "Mountain",
+      "types": "Basic Land - Mountain",
+      "text": "({T}: Add {R}.)"
+     },
+     {
+      "id": 17,
+      "name": "Mountain",
+      "types": "Basic Land - Mountain",
+      "text": "({T}: Add {R}.)"
+     }
+    ],
+    "lands_total": 4,
+    "lands_untapped": 4,
+    "mana_available": 4,
+    "mana_sources": [
+     "Island: {T}: Add {U}.",
+     "Island: {T}: Add {U}.",
+     "Mountain: {T}: Add {R}.",
+     "Mountain: {T}: Add {R}."
+    ],
+    "graveyard": [],
+    "graveyard_count": 0,
+    "known_library": [
+     {
+      "name": "Plains",
+      "from_top": 1
+     },
+     {
+      "name": "Forest",
+      "from_bottom": 1
+     },
+     {
+      "name": "Island",
+      "from_top": 2
+     },
+     {
+      "name": "Mountain",
+      "from_bottom": 2
+     },
+     {
+      "name": "Swamp",
+      "from_top": 3
+     }
+    ]
+   },
+   {
+    "name": "Prosper",
+    "life": 12,
+    "alive": true,
+    "hand_count": 0,
+    "library_count": 10,
+    "lands_played_this_turn": 0,
+    "max_land_plays": 1,
+    "command_zone": [
+     {
+      "id": 32,
+      "name": "Prosper, Tome-Bound",
+      "mana_cost": "{2}{B}{R}",
+      "mana_value": 4,
+      "types": "Legendary Creature - Tiefling Warlock",
+      "is_commander": true,
+      "times_cast": 4,
+      "text": "Deathtouch\\nMystic Arcanum — At the beginning of your end step, exile the top card of your library. Until the end of your next turn, you may play that card.\\nPact Boon — Whenever you play a card from exile, create a Treasure token."
+     }
+    ],
+    "battlefield": [
+     {
+      "id": 31,
+      "name": "Pardic Wanderer",
+      "types": "Artifact Creature - Golem",
+      "text": "Trample",
+      "power": 5,
+      "toughness": 5,
+      "keywords": [
+       "Trample"
+      ]
+     }
+    ],
+    "lands_total": 0,
+    "lands_untapped": 0,
+    "mana_available": 0,
+    "graveyard": [],
+    "graveyard_count": 0
+   }
+  ],
+  "hand": [
+   {
+    "id": 1,
+    "name": "Shatter",
+    "mana_cost": "{1}{R}",
+    "mana_value": 2,
+    "types": "Instant",
+    "oracle_text": "Destroy target artifact."
+   },
+   {
+    "id": 2,
+    "name": "Teferi's Time Twist",
+    "mana_cost": "{1}{U}",
+    "mana_value": 2,
+    "types": "Instant",
+    "oracle_text": "Exile target permanent you control. Return that card to the battlefield under its owner's control at the beginning of the next end step. If it enters as a creature, it enters with an additional +1/+1 counter on it."
+   },
+   {
+    "id": 3,
+    "name": "Role Reversal",
+    "mana_cost": "{U}{U}{R}",
+    "mana_value": 3,
+    "types": "Sorcery",
+    "oracle_text": "Exchange control of two target permanents that share a permanent type."
+   },
+   {
+    "id": 4,
+    "name": "Trumpet Blast",
+    "mana_cost": "{2}{R}",
+    "mana_value": 3,
+    "types": "Instant",
+    "oracle_text": "Attacking creatures get +2/+0 until end of turn."
+   }
+  ],
+  "stack": [],
+  "recent_log": [],
+  "log_size": 4
+ },
+ "kind": {
+  "opponents": 1,
+  "their_life": {
+   "Prosper": 12
+  },
+  "won_by": [
+   "combat damage"
+  ],
+  "plays": 4,
+  "questions": 4,
+  "extra_turns": 0,
+  "shuffles": 0,
+  "attack_wins": "no",
+  "forge_ai_wins_unopposed": false,
+  "random_wins_unopposed": "0/20"
+ },
+ "measure": {},
+ "proof": {
+  "book": [
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Role Reversal {U}{U}{R}",
+    "of": 8,
+    "then": 1
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Role Reversal",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Pardic Wanderer 5/5 (Prosper's, Battlefield) / Viashino Pyromancer 2/1 (yours, Battlefield)",
+    "of": 23,
+    "then": 2
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Activate Saheeli, Sublime Artificer: -2: Target artifact you control becomes a copy of another target artifact or creature you control until end of turn, except it's an artifact in addition to its other types.",
+    "of": 3,
+    "then": 3
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Saheeli, Sublime Artificer",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Retributive Wand (yours, Battlefield)",
+    "of": 4,
+    "then": 4
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Saheeli, Sublime Artificer",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Pardic Wanderer 5/5 (yours, Battlefield)",
+    "of": 4,
+    "then": 5
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Activate Captain's Hook: Equip {1} ({1}: Attach to target creature you control. Equip only as a sorcery.)",
+    "of": 2,
+    "then": 6
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Captain's Hook",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Pardic Wanderer 5/5 (yours, Battlefield)",
+    "of": 3,
+    "then": 7
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Pardic Wanderer 7/5 [Menace, Trample]: Attack Prosper, 12 life, 1 untapped creature(s)",
+    "of": 2,
+    "then": 8
+   },
+   {
+    "ask": [
+     "declare_blockers",
+     "",
+     "Declare blockers: one choice for each creature that can block",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Viashino Pyromancer 2/1: Block Mizzix of the Izmagnus's Pardic Wanderer 7/5 [Menace, Trample] (attacking you)": -1,
+     "Viashino Pyromancer 2/1: Don't block": 9
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Retributive Wand",
+     "Choose targets",
+     "CLEANUP"
+    ],
+    "say": "Prosper, 5 life",
+    "of": 6,
+    "then": -1
+   }
+  ],
+  "cards": [
+   "Captain's Hook",
+   "Role Reversal",
+   "Saheeli, Sublime Artificer"
+  ],
+  "library": "shown",
+  "runs": 6,
+  "opponents_questions": 1,
+  "whole": true
+ },
+ "source": {
+  "published": "Possibility Storm - Magic Core Set 2020 #03",
+  "url": "http://www.possibilitystorm.com/wp-content/uploads/2019/07/122.m203.jpg"
+ },
+ "position": {
+  "names": [
+   "Mizzix of the Izmagnus",
+   "Prosper"
+  ],
+  "round": 6,
+  "board": [
+   "p0life=20",
+   "p1life=12",
+   "turn=1",
+   "activeplayer=p0",
+   "activephase=MAIN1",
+   "p0hand=Shatter;Teferi's Time Twist;Role Reversal;Trumpet Blast",
+   "p0battlefield=Viashino Pyromancer;Retributive Wand;Captain's Hook;Saheeli, Sublime Artificer|Counters:LOYALTY=3;Island;Island;Mountain;Mountain",
+   "p1battlefield=Pardic Wanderer",
+   "p0library=Plains;Island;Swamp;Mountain;Forest",
+   "p1library=Plains;Island;Swamp;Mountain;Forest;Plains;Island;Swamp;Mountain;Forest",
+   "p0command=Mizzix of the Izmagnus|IsCommander",
+   "p1command=Prosper, Tome-Bound|IsCommander"
+  ],
+  "copies": [],
+  "commander_damage": [],
+  "commander_casts": [
+   {
+    "owner": 0,
+    "commander": "Mizzix of the Izmagnus",
+    "n": 4
+   },
+   {
+    "owner": 1,
+    "commander": "Prosper, Tome-Bound",
+    "n": 4
+   }
+  ]
+ }
+}

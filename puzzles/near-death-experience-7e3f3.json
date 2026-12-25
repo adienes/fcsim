@@ -1,0 +1,527 @@
+{
+ "id": "near-death-experience-7e3f3",
+ "scored": "won if the game is won before an opponent takes a turn, or by its draw from an empty library",
+ "to_move": "Meren of Clan Nel Toth",
+ "commander": [
+  "Meren of Clan Nel Toth"
+ ],
+ "theme": "near death experience",
+ "shown": {
+  "hands": true,
+  "library": true
+ },
+ "view": {
+  "turn": 1,
+  "round": 6,
+  "phase": "MAIN1",
+  "active_player": "Meren of Clan Nel Toth",
+  "priority_player": "Meren of Clan Nel Toth",
+  "viewer": "Meren of Clan Nel Toth",
+  "is_your_turn": true,
+  "players": [
+   {
+    "name": "Meren of Clan Nel Toth",
+    "life": 1,
+    "alive": true,
+    "hand_count": 5,
+    "library_count": 1,
+    "lands_played_this_turn": 0,
+    "max_land_plays": 1,
+    "command_zone": [
+     {
+      "id": 16,
+      "name": "Meren of Clan Nel Toth",
+      "mana_cost": "{2}{B}{G}",
+      "mana_value": 4,
+      "types": "Legendary Creature - Human Shaman",
+      "is_commander": true,
+      "times_cast": 4,
+      "text": "Whenever another creature you control dies, you get an experience counter.\\nAt the beginning of your end step, choose target creature card in your graveyard. If that card's mana value is less than or equal to the number of experience counters you have, return it to the battlefield. Otherwise, put it into your hand."
+     }
+    ],
+    "battlefield": [
+     {
+      "id": 7,
+      "name": "Swamp",
+      "types": "Basic Land - Swamp",
+      "text": "({T}: Add {B}.)"
+     },
+     {
+      "id": 8,
+      "name": "Swamp",
+      "types": "Basic Land - Swamp",
+      "text": "({T}: Add {B}.)"
+     },
+     {
+      "id": 9,
+      "name": "Swamp",
+      "types": "Basic Land - Swamp",
+      "text": "({T}: Add {B}.)"
+     },
+     {
+      "id": 10,
+      "name": "Forest",
+      "types": "Basic Land - Forest",
+      "text": "({T}: Add {G}.)"
+     },
+     {
+      "id": 11,
+      "name": "Forest",
+      "types": "Basic Land - Forest",
+      "text": "({T}: Add {G}.)"
+     },
+     {
+      "id": 12,
+      "name": "Forest",
+      "types": "Basic Land - Forest",
+      "text": "({T}: Add {G}.)"
+     },
+     {
+      "id": 13,
+      "name": "Forest",
+      "types": "Basic Land - Forest",
+      "text": "({T}: Add {G}.)"
+     },
+     {
+      "id": 14,
+      "name": "Arrogant Wurm",
+      "types": "Creature - Wurm",
+      "text": "Trample\\nMadness {2}{G} (If you discard this card, discard it into exile. When you do, cast it for its madness cost or put it into your graveyard.)",
+      "power": 4,
+      "toughness": 4,
+      "keywords": [
+       "Trample",
+       "Madness:2 G"
+      ]
+     },
+     {
+      "id": 15,
+      "name": "Gorgon Recluse",
+      "types": "Creature - Gorgon",
+      "text": "Whenever Gorgon Recluse blocks or becomes blocked by a nonblack creature, destroy that creature at end of combat.\\nMadness {B}{B} (If you discard this card, discard it into exile. When you do, cast it for its madness cost or put it into your graveyard.)",
+      "power": 2,
+      "toughness": 4,
+      "keywords": [
+       "Madness:B B"
+      ]
+     }
+    ],
+    "lands_total": 7,
+    "lands_untapped": 7,
+    "mana_available": 7,
+    "mana_sources": [
+     "Swamp: {T}: Add {B}.",
+     "Swamp: {T}: Add {B}.",
+     "Swamp: {T}: Add {B}.",
+     "Forest: {T}: Add {G}.",
+     "Forest: {T}: Add {G}.",
+     "Forest: {T}: Add {G}.",
+     "Forest: {T}: Add {G}."
+    ],
+    "graveyard": [],
+    "graveyard_count": 0,
+    "known_library": [
+     {
+      "name": "Gurmag Angler",
+      "from_top": 1
+     }
+    ]
+   },
+   {
+    "name": "Tymna the Weaver",
+    "life": 6,
+    "alive": true,
+    "hand_count": 0,
+    "library_count": 10,
+    "lands_played_this_turn": 0,
+    "max_land_plays": 1,
+    "command_zone": [
+     {
+      "id": 31,
+      "name": "Tymna the Weaver",
+      "mana_cost": "{1}{W}{B}",
+      "mana_value": 3,
+      "types": "Legendary Creature - Human Cleric",
+      "is_commander": true,
+      "times_cast": 4,
+      "text": "Lifelink\\nAt the beginning of each of your postcombat main phases, you may pay X life, where X is the number of opponents that were dealt combat damage this turn. If you do, draw X cards.\\nPartner (You can have two commanders if both have partner.)"
+     }
+    ],
+    "battlefield": [
+     {
+      "id": 29,
+      "name": "Stinkweed Imp",
+      "types": "Creature - Imp",
+      "text": "Flying\\nWhenever Stinkweed Imp deals combat damage to a creature, destroy that creature.\\nDredge 5 (If you would draw a card, you may mill five cards instead. If you do, return this card from your graveyard to your hand.)",
+      "power": 4,
+      "toughness": 5,
+      "keywords": [
+       "Flying",
+       "Dredge:5"
+      ]
+     },
+     {
+      "id": 30,
+      "name": "Demonic Appetite",
+      "types": "Enchantment - Aura",
+      "text": "Enchant creature you control\\nEnchanted creature gets +3/+3.\\nAt the beginning of your upkeep, sacrifice a creature.",
+      "attached_to": "Stinkweed Imp",
+      "attached_to_id": 29
+     }
+    ],
+    "lands_total": 0,
+    "lands_untapped": 0,
+    "mana_available": 0,
+    "graveyard": [],
+    "graveyard_count": 0
+   }
+  ],
+  "hand": [
+   {
+    "id": 1,
+    "name": "Carrion Feeder",
+    "mana_cost": "{B}",
+    "mana_value": 1,
+    "types": "Creature - Zombie",
+    "oracle_text": "Carrion Feeder can't block.\\nSacrifice a creature: Put a +1/+1 counter on Carrion Feeder.",
+    "power": 1,
+    "toughness": 1
+   },
+   {
+    "id": 2,
+    "name": "Faerie Macabre",
+    "mana_cost": "{1}{B}{B}",
+    "mana_value": 3,
+    "types": "Creature - Faerie Rogue",
+    "oracle_text": "Flying\\nDiscard Faerie Macabre: Exile up to two target cards from graveyards.",
+    "power": 2,
+    "toughness": 2
+   },
+   {
+    "id": 3,
+    "name": "Doom Blade",
+    "mana_cost": "{1}{B}",
+    "mana_value": 2,
+    "types": "Instant",
+    "oracle_text": "Destroy target nonblack creature."
+   },
+   {
+    "id": 4,
+    "name": "Rite of Consumption",
+    "mana_cost": "{1}{B}",
+    "mana_value": 2,
+    "types": "Sorcery",
+    "oracle_text": "As an additional cost to cast this spell, sacrifice a creature.\\nRite of Consumption deals damage equal to the sacrificed creature's power to target player or planeswalker. You gain life equal to the damage dealt this way."
+   },
+   {
+    "id": 5,
+    "name": "Dark Dabbling",
+    "mana_cost": "{2}{B}",
+    "mana_value": 3,
+    "types": "Instant",
+    "oracle_text": "Regenerate target creature. Draw a card. (The next time the creature would be destroyed this turn, instead tap it, remove it from combat, and heal all damage on it.)\\nSpell mastery — If there are two or more instant and/or sorcery cards in your graveyard, also regenerate each other creature you control."
+   }
+  ],
+  "stack": [],
+  "recent_log": [],
+  "log_size": 3,
+  "known_texts": {
+   "Gurmag Angler": "{6}{B} [Creature - Zombie Fish 5/5] Delve (Each card you exile from your graveyard while casting this spell pays for {1}.)"
+  }
+ },
+ "kind": {
+  "opponents": 1,
+  "their_life": {
+   "Tymna the Weaver": 6
+  },
+  "won_by": [
+   "damage from spells and abilities"
+  ],
+  "plays": 4,
+  "questions": 10,
+  "extra_turns": 0,
+  "shuffles": 0,
+  "attack_wins": "unopposed",
+  "forge_ai_wins_unopposed": false,
+  "random_wins_unopposed": "2/20"
+ },
+ "measure": {},
+ "proof": {
+  "book": [
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority (go on to the next step)",
+    "of": 7,
+    "then": 1
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Arrogant Wurm 4/4 [Madness:2 G, Trample]: Attack Tymna the Weaver, 6 life, 1 untapped creature(s) / Gorgon Recluse 2/4 [Madness:B B]: Attack Tymna the Weaver, 6 life, 1 untapped creature(s)",
+    "of": 4,
+    "then": 2
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Pass priority",
+    "of": 4,
+    "then": 3
+   },
+   {
+    "ask": [
+     "declare_blockers",
+     "",
+     "Declare blockers: one choice for each creature that can block",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Stinkweed Imp 4/5 [Dredge:5, Flying]: Block Meren of Clan Nel Toth's Arrogant Wurm 4/4 [Madness:2 G, Trample] (attacking you)": 4,
+     "Stinkweed Imp 4/5 [Dredge:5, Flying]: Block Meren of Clan Nel Toth's Gorgon Recluse 2/4 [Madness:B B] (attacking you)": 14,
+     "Stinkweed Imp 4/5 [Dredge:5, Flying]: Don't block": 19
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Cast Dark Dabbling {2}{B}",
+    "of": 4,
+    "then": 5
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Dark Dabbling",
+     "Choose targets",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Arrogant Wurm 4/4 (yours, Battlefield)",
+    "of": 3,
+    "then": 6
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 7
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Cast Doom Blade {1}{B}",
+    "of": 3,
+    "then": 8
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 9
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 10
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Cast Rite of Consumption {1}{B}, Sacrifice a creature",
+    "of": 4,
+    "then": 11
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Rite of Consumption",
+     "Choose targets",
+     "MAIN2"
+    ],
+    "say": "Tymna the Weaver, 4 life",
+    "of": 2,
+    "then": 12
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "Rite of Consumption",
+     "Sacrifice 1 to pay: Sacrifice a creature",
+     "MAIN2"
+    ],
+    "say": "Arrogant Wurm {3}{G}{G} — Creature - Wurm",
+    "of": 2,
+    "then": 13
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Pass priority",
+    "of": 1,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pass priority",
+    "of": 4,
+    "then": 15
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "Pass priority",
+    "of": 4,
+    "then": 16
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Cast Rite of Consumption {1}{B}, Sacrifice a creature",
+    "of": 7,
+    "then": 17
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Rite of Consumption",
+     "Choose targets",
+     "MAIN2"
+    ],
+    "say": "Tymna the Weaver, 2 life",
+    "of": 2,
+    "then": 18
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pass priority",
+    "of": 4,
+    "then": -1
+   }
+  ],
+  "cards": [
+   "Dark Dabbling",
+   "Doom Blade",
+   "Rite of Consumption"
+  ],
+  "library": "shown",
+  "runs": 9,
+  "opponents_questions": 1,
+  "whole": true
+ },
+ "source": {
+  "published": "Pauper Puzzles 16: near death experience",
+  "url": "https://pauperpuzzles.wordpress.com/"
+ },
+ "position": {
+  "names": [
+   "Meren of Clan Nel Toth",
+   "Tymna the Weaver"
+  ],
+  "round": 6,
+  "board": [
+   "activeplayer=p0",
+   "activephase=MAIN1",
+   "p0life=1",
+   "p0battlefield=Swamp;Swamp;Swamp;Forest;Forest;Forest;Forest;Arrogant Wurm;Gorgon Recluse",
+   "p0hand=Carrion Feeder;Faerie Macabre;Doom Blade;Rite of Consumption;Dark Dabbling",
+   "p0graveyard=",
+   "p0library=Gurmag Angler",
+   "p0exile=",
+   "p1life=6",
+   "p1battlefield=Stinkweed Imp|Id:16;Demonic Appetite|AttachedTo:16",
+   "p1hand=",
+   "p1graveyard=",
+   "p1library=Plains;Island;Swamp;Mountain;Forest;Plains;Island;Swamp;Mountain;Forest",
+   "p1exile=",
+   "p0command=Meren of Clan Nel Toth|IsCommander",
+   "p1command=Tymna the Weaver|IsCommander"
+  ],
+  "copies": [],
+  "commander_damage": [],
+  "commander_casts": [
+   {
+    "owner": 0,
+    "commander": "Meren of Clan Nel Toth",
+    "n": 4
+   },
+   {
+    "owner": 1,
+    "commander": "Tymna the Weaver",
+    "n": 4
+   }
+  ]
+ }
+}

@@ -1,0 +1,1095 @@
+{
+ "id": "the-boys-in-blue-5d26b",
+ "scored": "won if the game is won before an opponent takes a turn, or by its draw from an empty library",
+ "to_move": "Kinnan",
+ "commander": [
+  "Kinnan, Bonder Prodigy"
+ ],
+ "theme": "the boys in blue",
+ "shown": {
+  "hands": true,
+  "library": true
+ },
+ "view": {
+  "turn": 1,
+  "round": 6,
+  "phase": "MAIN1",
+  "active_player": "Kinnan",
+  "priority_player": "Kinnan",
+  "viewer": "Kinnan",
+  "is_your_turn": true,
+  "players": [
+   {
+    "name": "Kinnan",
+    "life": 8,
+    "alive": true,
+    "hand_count": 1,
+    "library_count": 21,
+    "lands_played_this_turn": 0,
+    "max_land_plays": 1,
+    "command_zone": [
+     {
+      "id": 37,
+      "name": "Kinnan, Bonder Prodigy",
+      "mana_cost": "{G}{U}",
+      "mana_value": 2,
+      "types": "Legendary Creature - Human Druid",
+      "is_commander": true,
+      "times_cast": 4,
+      "text": "Whenever you tap a nonland permanent for mana, add one mana of any type that permanent produced.\\n{5}{G}{U}: Look at the top five cards of your library. You may put a non-Human creature card from among them onto the battlefield. Put the rest on the bottom of your library in a random order."
+     }
+    ],
+    "battlefield": [
+     {
+      "id": 23,
+      "name": "Arcbound Slith",
+      "types": "Artifact Creature - Slith",
+      "text": "Whenever Arcbound Slith deals combat damage to a player, put a +1/+1 counter on it.\\nModular 1 (This creature enters with a +1/+1 counter on it. When it dies, you may put its +1/+1 counters on target artifact creature.)",
+      "power": 1,
+      "toughness": 1,
+      "keywords": [
+       "Modular:1"
+      ],
+      "counters": {
+       "+1/+1": 1
+      }
+     },
+     {
+      "id": 24,
+      "name": "Mindshrieker",
+      "types": "Creature - Spirit Bird",
+      "text": "Flying\\n{2}: Target player mills a card. Mindshrieker gets +X/+X until end of turn, where X is the milled card's mana value.",
+      "power": 1,
+      "toughness": 1,
+      "keywords": [
+       "Flying"
+      ]
+     },
+     {
+      "id": 25,
+      "name": "Simic Manipulator",
+      "types": "Creature - Mutant Wizard",
+      "text": "Evolve (Whenever a creature you control enters, if that creature has greater power or toughness than this creature, put a +1/+1 counter on this creature.)\\n{T}, Remove one or more +1/+1 counters from Simic Manipulator: Gain control of target creature with power less than or equal to the number of +1/+1 counters removed this way.",
+      "power": 0,
+      "toughness": 1,
+      "keywords": [
+       "Evolve"
+      ]
+     },
+     {
+      "id": 26,
+      "name": "Neurok Transmuter",
+      "types": "Creature - Human Wizard",
+      "text": "{U}: Target creature becomes an artifact in addition to its other types until end of turn.\\n{U}: Until end of turn, target artifact creature becomes blue and isn't an artifact.",
+      "power": 2,
+      "toughness": 2
+     },
+     {
+      "id": 27,
+      "name": "One-Eyed Scarecrow",
+      "types": "Artifact Creature - Scarecrow",
+      "text": "Defender\\nCreatures with flying your opponents control get -1/-0.",
+      "power": 2,
+      "toughness": 3,
+      "keywords": [
+       "Defender"
+      ]
+     },
+     {
+      "id": 28,
+      "name": "Kukemssa Pirates",
+      "types": "Creature - Human Pirate",
+      "text": "Whenever Kukemssa Pirates attacks and isn't blocked, you may gain control of target artifact defending player controls. If you do, Kukemssa Pirates assigns no combat damage this turn.",
+      "power": 2,
+      "toughness": 2
+     },
+     {
+      "id": 29,
+      "name": "Crookclaw Elder",
+      "types": "Creature - Bird Wizard",
+      "text": "Flying\\nTap two untapped Birds you control: Draw a card.\\nTap two untapped Wizards you control: Target creature gains flying until end of turn.",
+      "power": 3,
+      "toughness": 2,
+      "keywords": [
+       "Flying"
+      ]
+     },
+     {
+      "id": 30,
+      "name": "City of Solitude",
+      "types": "Enchantment",
+      "text": "Players can cast spells and activate abilities only during their own turns."
+     },
+     {
+      "id": 31,
+      "name": "Island",
+      "types": "Basic Land - Island",
+      "text": "({T}: Add {U}.)"
+     },
+     {
+      "id": 32,
+      "name": "Island",
+      "types": "Basic Land - Island",
+      "text": "({T}: Add {U}.)"
+     },
+     {
+      "id": 33,
+      "name": "Island",
+      "types": "Basic Land - Island",
+      "text": "({T}: Add {U}.)"
+     },
+     {
+      "id": 34,
+      "name": "Island",
+      "types": "Basic Land - Island",
+      "text": "({T}: Add {U}.)"
+     },
+     {
+      "id": 35,
+      "name": "Island",
+      "types": "Basic Land - Island",
+      "text": "({T}: Add {U}.)"
+     },
+     {
+      "id": 36,
+      "name": "Halimar Depths",
+      "types": "Land",
+      "text": "Halimar Depths enters tapped.\\nWhen Halimar Depths enters, look at the top three cards of your library, then put them back in any order.\\n{T}: Add {U}."
+     }
+    ],
+    "lands_total": 6,
+    "lands_untapped": 6,
+    "mana_available": 6,
+    "mana_sources": [
+     "Island: {T}: Add {U}.",
+     "Island: {T}: Add {U}.",
+     "Island: {T}: Add {U}.",
+     "Island: {T}: Add {U}.",
+     "Island: {T}: Add {U}.",
+     "Halimar Depths: {T}: Add {U}."
+    ],
+    "graveyard": [],
+    "graveyard_count": 0,
+    "known_library": [
+     {
+      "name": "Artful Dodge",
+      "from_top": 1
+     },
+     {
+      "name": "Island",
+      "from_bottom": 1
+     },
+     {
+      "name": "Infiltrator il-Kor",
+      "from_top": 2
+     },
+     {
+      "name": "Island",
+      "from_bottom": 2
+     },
+     {
+      "name": "Island",
+      "from_top": 3
+     },
+     {
+      "name": "Island",
+      "from_bottom": 3
+     },
+     {
+      "name": "Island",
+      "from_top": 4
+     },
+     {
+      "name": "Island",
+      "from_bottom": 4
+     },
+     {
+      "name": "Island",
+      "from_top": 5
+     },
+     {
+      "name": "Island",
+      "from_bottom": 5
+     },
+     {
+      "name": "Island",
+      "from_top": 6
+     },
+     {
+      "name": "Island",
+      "from_bottom": 6
+     },
+     {
+      "name": "Island",
+      "from_top": 7
+     },
+     {
+      "name": "Island",
+      "from_bottom": 7
+     },
+     {
+      "name": "Island",
+      "from_top": 8
+     },
+     {
+      "name": "Island",
+      "from_bottom": 8
+     },
+     {
+      "name": "Island",
+      "from_top": 9
+     },
+     {
+      "name": "Island",
+      "from_bottom": 9
+     },
+     {
+      "name": "Island",
+      "from_top": 10
+     },
+     {
+      "name": "Island",
+      "from_bottom": 10
+     },
+     {
+      "name": "Island",
+      "from_top": 11
+     }
+    ]
+   },
+   {
+    "name": "Sisay",
+    "life": 12,
+    "alive": true,
+    "hand_count": 0,
+    "library_count": 1,
+    "lands_played_this_turn": 0,
+    "max_land_plays": 1,
+    "command_zone": [
+     {
+      "id": 59,
+      "name": "Sisay, Weatherlight Captain",
+      "mana_cost": "{2}{W}",
+      "mana_value": 3,
+      "types": "Legendary Creature - Human Soldier",
+      "is_commander": true,
+      "times_cast": 4,
+      "text": "Sisay, Weatherlight Captain gets +1/+1 for each color among other legendary permanents you control.\\n{W}{U}{B}{R}{G}: Search your library for a legendary permanent card with mana value less than Sisay's power, put that card onto the battlefield, then shuffle."
+     }
+    ],
+    "battlefield": [
+     {
+      "id": 43,
+      "name": "Waterfront Bouncer",
+      "types": "Creature - Merfolk Spellshaper",
+      "text": "{U}, {T}, Discard a card: Return target creature to its owner's hand.",
+      "power": 1,
+      "toughness": 1
+     },
+     {
+      "id": 44,
+      "name": "Laboratory Maniac",
+      "types": "Creature - Human Wizard",
+      "text": "If you would draw a card while your library has no cards in it, you win the game instead.",
+      "power": 2,
+      "toughness": 2
+     },
+     {
+      "id": 45,
+      "name": "Vampire Nighthawk",
+      "types": "Creature - Vampire Shaman",
+      "text": "Flying, deathtouch, lifelink",
+      "power": 1,
+      "toughness": 3,
+      "keywords": [
+       "Flying",
+       "Deathtouch",
+       "Lifelink"
+      ]
+     },
+     {
+      "id": 46,
+      "name": "Hover Barrier",
+      "types": "Creature - Illusion Wall",
+      "text": "Defender, flying",
+      "power": -1,
+      "toughness": 6,
+      "keywords": [
+       "Flying",
+       "Defender"
+      ]
+     },
+     {
+      "id": 47,
+      "name": "Nightveil Specter",
+      "types": "Creature - Specter",
+      "text": "Flying\\nWhenever Nightveil Specter deals combat damage to a player, that player exiles the top card of their library.\\nYou may play lands and cast spells from among cards exiled with Nightveil Specter.",
+      "power": 1,
+      "toughness": 3,
+      "keywords": [
+       "Flying"
+      ]
+     },
+     {
+      "id": 48,
+      "name": "Chancellor of the Dross",
+      "types": "Creature - Phyrexian Vampire",
+      "text": "You may reveal this card from your opening hand. If you do, at the beginning of the first upkeep, each opponent loses 3 life, then you gain life equal to the life lost this way.\\nFlying, lifelink",
+      "power": 5,
+      "toughness": 6,
+      "keywords": [
+       "Flying",
+       "Lifelink"
+      ]
+     },
+     {
+      "id": 49,
+      "name": "Feldon's Cane",
+      "types": "Artifact",
+      "text": "{T}, Exile Feldon's Cane: Shuffle your graveyard into your library."
+     },
+     {
+      "id": 50,
+      "name": "Altar of Dementia",
+      "types": "Artifact",
+      "text": "Sacrifice a creature: Target player mills cards equal to the sacrificed creature's power."
+     },
+     {
+      "id": 51,
+      "name": "Witchbane Orb",
+      "types": "Artifact",
+      "text": "When Witchbane Orb enters, destroy all Curses attached to you.\\nYou have hexproof. (You can't be the target of spells or abilities your opponents control, including Aura spells.)"
+     },
+     {
+      "id": 52,
+      "name": "Island",
+      "types": "Basic Land - Island",
+      "text": "({T}: Add {U}.)",
+      "tapped": true
+     },
+     {
+      "id": 53,
+      "name": "Island",
+      "types": "Basic Land - Island",
+      "text": "({T}: Add {U}.)",
+      "tapped": true
+     },
+     {
+      "id": 54,
+      "name": "Island",
+      "types": "Basic Land - Island",
+      "text": "({T}: Add {U}.)",
+      "tapped": true
+     },
+     {
+      "id": 55,
+      "name": "Island",
+      "types": "Basic Land - Island",
+      "text": "({T}: Add {U}.)",
+      "tapped": true
+     },
+     {
+      "id": 56,
+      "name": "Swamp",
+      "types": "Basic Land - Swamp",
+      "text": "({T}: Add {B}.)",
+      "tapped": true
+     },
+     {
+      "id": 57,
+      "name": "Swamp",
+      "types": "Basic Land - Swamp",
+      "text": "({T}: Add {B}.)",
+      "tapped": true
+     },
+     {
+      "id": 58,
+      "name": "Swamp",
+      "types": "Basic Land - Swamp",
+      "text": "({T}: Add {B}.)",
+      "tapped": true
+     }
+    ],
+    "lands_total": 7,
+    "lands_untapped": 0,
+    "mana_available": 0,
+    "graveyard": [
+     "Glimpse the Unthinkable",
+     "Twincast"
+    ],
+    "graveyard_details": [
+     {
+      "name": "Glimpse the Unthinkable",
+      "types": "Sorcery",
+      "mana_value": 2
+     },
+     {
+      "name": "Twincast",
+      "types": "Instant",
+      "mana_value": 2
+     }
+    ],
+    "graveyard_count": 2
+   }
+  ],
+  "hand": [
+   {
+    "id": 1,
+    "name": "Alchemist's Apprentice",
+    "mana_cost": "{1}{U}",
+    "mana_value": 2,
+    "types": "Creature - Human Wizard",
+    "oracle_text": "Sacrifice Alchemist's Apprentice: Draw a card.",
+    "power": 1,
+    "toughness": 1
+   }
+  ],
+  "stack": [],
+  "recent_log": [],
+  "log_size": 5,
+  "known_texts": {
+   "Artful Dodge": "{U} [Sorcery] Target creature can't be blocked this turn.\\nFlashback {U} (You may cast this card from your graveyard for its flashback cost. Then exile it.)",
+   "Infiltrator il-Kor": "{4}{U} [Creature - Kor Rogue 3/1] Shadow (This creature can block or be blocked by only creatures with shadow.)\\nSuspend 2—{1}{U} (Rather than cast this card from your hand, you may pay {1}{U} and exile it with two time counters on it. At the beginning of your upkeep, remove a time counter. When the last is removed, you may cast it without paying its mana cost. It has haste.)",
+   "Glimpse the Unthinkable": "{U}{B} [Sorcery] Target player mills ten cards.",
+   "Twincast": "{U}{U} [Instant] Copy target instant or sorcery spell. You may choose new targets for the copy."
+  }
+ },
+ "kind": {
+  "opponents": 1,
+  "their_life": {
+   "Sisay": 12
+  },
+  "won_by": [
+   "Laboratory Maniac wins the game"
+  ],
+  "plays": 15,
+  "questions": 36,
+  "extra_turns": 0,
+  "shuffles": 0,
+  "attack_wins": "no",
+  "forge_ai_wins_unopposed": false,
+  "random_wins_unopposed": "0/20"
+ },
+ "measure": {},
+ "proof": {
+  "book": [
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Alchemist's Apprentice {1}{U}",
+    "of": 8,
+    "then": 1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 7,
+    "then": 2
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 8,
+    "then": 3
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Activate Crookclaw Elder: Tap two untapped Wizards you control: Target creature gains flying until end of turn.",
+    "of": 8,
+    "then": 4
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Crookclaw Elder",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Laboratory Maniac 2/2 (Sisay's, Battlefield)",
+    "of": 14,
+    "then": 5
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "Crookclaw Elder",
+     "Tap 2 to pay: Tap two untapped Wizards you control",
+     "MAIN1"
+    ],
+    "say": "Alchemist's Apprentice {1}{U} — Creature - Human Wizard / Neurok Transmuter {2}{U} — Creature - Human Wizard",
+    "of": 6,
+    "then": 6
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 8,
+    "then": 7
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Activate Simic Manipulator: {0}, {T}, Remove any number of +1/+1 counters from CARDNAME: Gain control of target creature with power less than or equal to the number of +1/+1 counters removed this way.",
+    "of": 8,
+    "then": 8
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Simic Manipulator",
+     "Choose X",
+     "MAIN1"
+    ],
+    "say": "1",
+    "of": 2,
+    "then": 9
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Simic Manipulator",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Laboratory Maniac 1/2 (Sisay's, Battlefield)",
+    "of": 9,
+    "then": 10
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 6,
+    "then": 11
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Activate Alchemist's Apprentice: Sacrifice CARDNAME: Draw a card.",
+    "of": 7,
+    "then": 12
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 6,
+    "then": 13
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Artful Dodge {U}",
+    "of": 7,
+    "then": 14
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Artful Dodge",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Kukemssa Pirates 2/2 (yours, Battlefield)",
+    "of": 13,
+    "then": 15
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 6,
+    "then": 16
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Artful Dodge {U} from graveyard",
+    "of": 7,
+    "then": 17
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Artful Dodge",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Arcbound Slith 1/1 (yours, Battlefield)",
+    "of": 13,
+    "then": 18
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 6,
+    "then": 19
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority (go on to the next step)",
+    "of": 6,
+    "then": 20
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Arcbound Slith 1/1 [Modular:1]: Attack Sisay, 12 life, 5 untapped creature(s) / Crookclaw Elder 3/2 [Flying]: Don't attack / Kukemssa Pirates 2/2: Attack Sisay, 12 life, 5 untapped creature(s) / Mindshrieker 1/1 [Flying]: Don't attack",
+    "of": 16,
+    "then": 21
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Pass priority",
+    "of": 6,
+    "then": 22
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Kukemssa Pirates",
+     "Choose targets",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Altar of Dementia (Sisay's, Battlefield)",
+    "of": 3,
+    "then": 23
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pass priority",
+    "of": 6,
+    "then": 24
+   },
+   {
+    "ask": [
+     "confirm",
+     "Kukemssa Pirates",
+     "Use this optional triggered ability",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Yes: put it on the stack",
+    "of": 2,
+    "then": 25
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pass priority",
+    "of": 7,
+    "then": 26
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "Pass priority",
+    "of": 7,
+    "then": 27
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Activate Mindshrieker: {2}: Target player mills a card. CARDNAME gets +X/+X until end of turn, where X is the milled card's mana value.",
+    "of": 7,
+    "then": 28
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Pass priority",
+    "of": 4,
+    "then": 29
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Activate Altar of Dementia: Sacrifice a creature: Target player mills cards equal to the sacrificed creature's power.",
+    "of": 4,
+    "then": 30
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "Altar of Dementia",
+     "Sacrifice 1 to pay: Sacrifice a creature",
+     "MAIN2"
+    ],
+    "say": "Arcbound Slith {2} — Artifact Creature - Slith",
+    "of": 8,
+    "then": 31
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Pass priority",
+    "of": 4,
+    "then": 32
+   },
+   {
+    "ask": [
+     "confirm",
+     "Arcbound Slith",
+     "Use this optional triggered ability",
+     "MAIN2"
+    ],
+    "say": "Yes: put it on the stack",
+    "of": 2,
+    "then": 33
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Pass priority",
+    "of": 4,
+    "then": 34
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Activate Altar of Dementia: Sacrifice a creature: Target player mills cards equal to the sacrificed creature's power.",
+    "of": 4,
+    "then": 35
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "Altar of Dementia",
+     "Sacrifice 1 to pay: Sacrifice a creature",
+     "MAIN2"
+    ],
+    "say": "Neurok Transmuter {2}{U} — Creature - Human Wizard",
+    "of": 7,
+    "then": 36
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Pass priority",
+    "of": 4,
+    "then": 37
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Activate Altar of Dementia: Sacrifice a creature: Target player mills cards equal to the sacrificed creature's power.",
+    "of": 4,
+    "then": 38
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "Altar of Dementia",
+     "Sacrifice 1 to pay: Sacrifice a creature",
+     "MAIN2"
+    ],
+    "say": "One-Eyed Scarecrow {3} — Artifact Creature - Scarecrow",
+    "of": 6,
+    "then": 39
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Pass priority",
+    "of": 4,
+    "then": 40
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Activate Altar of Dementia: Sacrifice a creature: Target player mills cards equal to the sacrificed creature's power.",
+    "of": 4,
+    "then": 41
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "Altar of Dementia",
+     "Sacrifice 1 to pay: Sacrifice a creature",
+     "MAIN2"
+    ],
+    "say": "Kukemssa Pirates {3}{U} — Creature - Human Pirate",
+    "of": 5,
+    "then": 42
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Pass priority",
+    "of": 4,
+    "then": 43
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Activate Crookclaw Elder: Tap two untapped Birds you control: Draw a card.",
+    "of": 4,
+    "then": 44
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Activate Altar of Dementia: Sacrifice a creature: Target player mills cards equal to the sacrificed creature's power.",
+    "of": 2,
+    "then": 45
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "Altar of Dementia",
+     "Sacrifice 1 to pay: Sacrifice a creature",
+     "MAIN2"
+    ],
+    "say": "Mindshrieker {1}{U} — Creature - Spirit Bird",
+    "of": 4,
+    "then": 46
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Activate Altar of Dementia: Sacrifice a creature: Target player mills cards equal to the sacrificed creature's power.",
+    "of": 2,
+    "then": 47
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "Altar of Dementia",
+     "Sacrifice 1 to pay: Sacrifice a creature",
+     "MAIN2"
+    ],
+    "say": "Crookclaw Elder {5}{U} — Creature - Bird Wizard",
+    "of": 3,
+    "then": 48
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Pass priority",
+    "of": 1,
+    "then": 49
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Pass priority",
+    "of": 1,
+    "then": 50
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Pass priority",
+    "of": 1,
+    "then": -1
+   }
+  ],
+  "cards": [
+   "Alchemist's Apprentice",
+   "Altar of Dementia",
+   "Artful Dodge",
+   "Crookclaw Elder",
+   "Mindshrieker",
+   "Simic Manipulator"
+  ],
+  "library": "shown",
+  "runs": 3,
+  "opponents_questions": 0,
+  "whole": true
+ },
+ "source": {
+  "published": "Perplexing Chimera 49: the boys in blue",
+  "url": "https://perplexingchimera.com/",
+  "changed": "City of Solitude is added on your side, and an Island in the opponent's library: as printed, the opponent can answer by sacrificing the Laboratory Maniac"
+ },
+ "position": {
+  "names": [
+   "Kinnan",
+   "Sisay"
+  ],
+  "round": 6,
+  "board": [
+   "activeplayer=p0",
+   "activephase=MAIN1",
+   "p0life=8",
+   "p0battlefield=Arcbound Slith|Counters:P1P1=1;Mindshrieker;Simic Manipulator;Neurok Transmuter;One-Eyed Scarecrow;Kukemssa Pirates;Crookclaw Elder;City of Solitude;Island;Island;Island;Island;Island;Halimar Depths",
+   "p0hand=Alchemist's Apprentice",
+   "p0graveyard=",
+   "p0library=Artful Dodge;Infiltrator il-Kor;Island;Island;Island;Island;Island;Island;Island;Island;Island;Island;Island;Island;Island;Island;Island;Island;Island;Island;Island",
+   "p0exile=",
+   "p1life=12",
+   "p1battlefield=Waterfront Bouncer;Laboratory Maniac;Vampire Nighthawk;Hover Barrier;Nightveil Specter;Chancellor of the Dross;Feldon's Cane;Altar of Dementia;Witchbane Orb;Island|Tapped;Island|Tapped;Island|Tapped;Island|Tapped;Swamp|Tapped;Swamp|Tapped;Swamp|Tapped",
+   "p1hand=",
+   "p1graveyard=Glimpse the Unthinkable;Twincast",
+   "p1library=Island",
+   "p1exile=",
+   "p0command=Kinnan, Bonder Prodigy|IsCommander",
+   "p1command=Sisay, Weatherlight Captain|IsCommander"
+  ],
+  "copies": [],
+  "commander_damage": [],
+  "commander_casts": [
+   {
+    "owner": 0,
+    "commander": "Kinnan, Bonder Prodigy",
+    "n": 4
+   },
+   {
+    "owner": 1,
+    "commander": "Sisay, Weatherlight Captain",
+    "n": 4
+   }
+  ]
+ }
+}

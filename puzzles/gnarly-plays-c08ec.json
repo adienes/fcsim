@@ -1,0 +1,701 @@
+{
+ "id": "gnarly-plays-c08ec",
+ "scored": "won if the game is won before an opponent takes a turn, or by its draw from an empty library",
+ "to_move": "Karador",
+ "commander": [
+  "Karador, Ghost Chieftain"
+ ],
+ "theme": "gnarly plays",
+ "shown": {
+  "hands": true,
+  "library": true
+ },
+ "view": {
+  "turn": 1,
+  "round": 6,
+  "phase": "MAIN1",
+  "active_player": "Karador",
+  "priority_player": "Karador",
+  "viewer": "Karador",
+  "is_your_turn": true,
+  "players": [
+   {
+    "name": "Karador",
+    "life": 3,
+    "alive": true,
+    "hand_count": 3,
+    "library_count": 4,
+    "lands_played_this_turn": 0,
+    "max_land_plays": 1,
+    "command_zone": [
+     {
+      "id": 20,
+      "name": "Karador, Ghost Chieftain",
+      "mana_cost": "{5}{W}{B}{G}",
+      "mana_value": 8,
+      "types": "Legendary Creature - Centaur Spirit",
+      "is_commander": true,
+      "times_cast": 4,
+      "text": "This spell costs {1} less to cast for each creature card in your graveyard.\\nDuring each of your turns, you may cast a creature spell from your graveyard."
+     }
+    ],
+    "battlefield": [
+     {
+      "id": 10,
+      "name": "Aura Gnarlid",
+      "types": "Creature - Beast",
+      "text": "Creatures with power less than Aura Gnarlid's power can't block it.\\nAura Gnarlid gets +1/+1 for each Aura on the battlefield.",
+      "power": 2,
+      "toughness": 2
+     },
+     {
+      "id": 11,
+      "name": "Swamp",
+      "types": "Basic Land - Swamp",
+      "text": "({T}: Add {B}.)"
+     },
+     {
+      "id": 12,
+      "name": "Plains",
+      "types": "Basic Land - Plains",
+      "text": "({T}: Add {W}.)"
+     },
+     {
+      "id": 13,
+      "name": "Plains",
+      "types": "Basic Land - Plains",
+      "text": "({T}: Add {W}.)"
+     },
+     {
+      "id": 14,
+      "name": "Plains",
+      "types": "Basic Land - Plains",
+      "text": "({T}: Add {W}.)"
+     },
+     {
+      "id": 15,
+      "name": "Forest",
+      "types": "Basic Land - Forest",
+      "text": "({T}: Add {G}.)"
+     },
+     {
+      "id": 16,
+      "name": "Forest",
+      "types": "Basic Land - Forest",
+      "text": "({T}: Add {G}.)"
+     },
+     {
+      "id": 17,
+      "name": "Forest",
+      "types": "Basic Land - Forest",
+      "text": "({T}: Add {G}.)"
+     },
+     {
+      "id": 18,
+      "name": "Forest",
+      "types": "Basic Land - Forest",
+      "text": "({T}: Add {G}.)"
+     },
+     {
+      "id": 19,
+      "name": "Forest",
+      "types": "Basic Land - Forest",
+      "text": "({T}: Add {G}.)"
+     }
+    ],
+    "lands_total": 9,
+    "lands_untapped": 9,
+    "mana_available": 9,
+    "mana_sources": [
+     "Swamp: {T}: Add {B}.",
+     "Plains: {T}: Add {W}.",
+     "Plains: {T}: Add {W}.",
+     "Plains: {T}: Add {W}.",
+     "Forest: {T}: Add {G}.",
+     "Forest: {T}: Add {G}.",
+     "Forest: {T}: Add {G}.",
+     "Forest: {T}: Add {G}.",
+     "Forest: {T}: Add {G}."
+    ],
+    "graveyard": [
+     "Moldervine Cloak",
+     "Abundant Growth"
+    ],
+    "graveyard_details": [
+     {
+      "name": "Moldervine Cloak",
+      "types": "Enchantment - Aura",
+      "mana_value": 3
+     },
+     {
+      "name": "Abundant Growth",
+      "types": "Enchantment - Aura",
+      "mana_value": 1
+     }
+    ],
+    "graveyard_count": 2,
+    "known_library": [
+     {
+      "name": "Fists of Ironwood",
+      "from_top": 1
+     },
+     {
+      "name": "Lunarch Mantle",
+      "from_bottom": 1
+     },
+     {
+      "name": "Ancestral Mask",
+      "from_top": 2
+     },
+     {
+      "name": "Swamp",
+      "from_bottom": 2
+     }
+    ]
+   },
+   {
+    "name": "Tymna the Weaver",
+    "life": 9,
+    "alive": true,
+    "hand_count": 0,
+    "library_count": 10,
+    "lands_played_this_turn": 0,
+    "max_land_plays": 1,
+    "command_zone": [
+     {
+      "id": 35,
+      "name": "Tymna the Weaver",
+      "mana_cost": "{1}{W}{B}",
+      "mana_value": 3,
+      "types": "Legendary Creature - Human Cleric",
+      "is_commander": true,
+      "times_cast": 4,
+      "text": "Lifelink\\nAt the beginning of each of your postcombat main phases, you may pay X life, where X is the number of opponents that were dealt combat damage this turn. If you do, draw X cards.\\nPartner (You can have two commanders if both have partner.)"
+     }
+    ],
+    "battlefield": [
+     {
+      "id": 33,
+      "name": "Ulamog's Crusher",
+      "types": "Creature - Eldrazi",
+      "text": "Annihilator 2 (Whenever this creature attacks, defending player sacrifices two permanents.)\\nUlamog's Crusher attacks each combat if able.",
+      "power": 8,
+      "toughness": 8,
+      "keywords": [
+       "Annihilator:2"
+      ]
+     },
+     {
+      "id": 34,
+      "name": "Myr Enforcer",
+      "types": "Artifact Creature - Myr",
+      "text": "Affinity for artifacts (This spell costs {1} less to cast for each artifact you control.)",
+      "power": 4,
+      "toughness": 4,
+      "keywords": [
+       "Affinity:Artifact"
+      ]
+     }
+    ],
+    "lands_total": 0,
+    "lands_untapped": 0,
+    "mana_available": 0,
+    "graveyard": [],
+    "graveyard_count": 0
+   }
+  ],
+  "hand": [
+   {
+    "id": 1,
+    "name": "Auramancer",
+    "mana_cost": "{2}{W}",
+    "mana_value": 3,
+    "types": "Creature - Human Wizard",
+    "oracle_text": "When Auramancer enters, you may return target enchantment card from your graveyard to your hand.",
+    "power": 2,
+    "toughness": 2
+   },
+   {
+    "id": 2,
+    "name": "Sign in Blood",
+    "mana_cost": "{B}{B}",
+    "mana_value": 2,
+    "types": "Sorcery",
+    "oracle_text": "Target player draws two cards and loses 2 life."
+   },
+   {
+    "id": 3,
+    "name": "Hunger of the Howlpack",
+    "mana_cost": "{G}",
+    "mana_value": 1,
+    "types": "Instant",
+    "oracle_text": "Put a +1/+1 counter on target creature.\\nMorbid — Put three +1/+1 counters on that creature instead if a creature died this turn."
+   }
+  ],
+  "stack": [],
+  "recent_log": [],
+  "log_size": 3,
+  "known_texts": {
+   "Fists of Ironwood": "{1}{G} [Enchantment - Aura] Enchant creature\\nWhen Fists of Ironwood enters, create two 1/1 green Saproling creature tokens.\\nEnchanted creature has trample.",
+   "Ancestral Mask": "{2}{G} [Enchantment - Aura] Enchant creature\\nEnchanted creature gets +2/+2 for each other enchantment on the battlefield.",
+   "Lunarch Mantle": "{1}{W} [Enchantment - Aura] Enchant creature\\nEnchanted creature gets +2/+2 and has \"{1}, Sacrifice a permanent: This creature gains flying until end of turn.\"",
+   "Moldervine Cloak": "{2}{G} [Enchantment - Aura] Enchant creature\\nEnchanted creature gets +3/+3.\\nDredge 2 (If you would draw a card, you may mill two cards instead. If you do, return this card from your graveyard to your hand.)",
+   "Abundant Growth": "{G} [Enchantment - Aura] Enchant land\\nWhen Abundant Growth enters, draw a card.\\nEnchanted land has \"{T}: Add one mana of any color.\""
+  }
+ },
+ "kind": {
+  "opponents": 1,
+  "their_life": {
+   "Tymna the Weaver": 9
+  },
+  "won_by": [
+   "combat damage"
+  ],
+  "plays": 18,
+  "questions": 24,
+  "extra_turns": 0,
+  "shuffles": 0,
+  "attack_wins": "no",
+  "forge_ai_wins_unopposed": false,
+  "random_wins_unopposed": "0/20"
+ },
+ "measure": {
+  "score": 0.0,
+  "bits": 0.0,
+  "decisions": 33,
+  "losing": 0,
+  "trapped": 0,
+  "plays": 17,
+  "forks": 0,
+  "first": [
+   6,
+   6
+  ],
+  "pages": 33
+ },
+ "proof": {
+  "book": [
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Activate Plains: {T}: Add {W}.",
+    "of": 6,
+    "then": 1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Activate Forest: {T}: Add {G}.",
+    "of": 6,
+    "then": 2
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Activate Forest: {T}: Add {G}.",
+    "of": 6,
+    "then": 3
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Auramancer {2}{W}",
+    "of": 6,
+    "then": 4
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 5,
+    "then": 5
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Auramancer",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Abundant Growth (yours, Graveyard)",
+    "of": 2,
+    "then": 6
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 5,
+    "then": 7
+   },
+   {
+    "ask": [
+     "confirm",
+     "Auramancer",
+     "Use this optional triggered ability",
+     "MAIN1"
+    ],
+    "say": "Yes: put it on the stack",
+    "of": 2,
+    "then": 8
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Activate Forest: {T}: Add {G}.",
+    "of": 6,
+    "then": 9
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Abundant Growth {G}",
+    "of": 6,
+    "then": 10
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Abundant Growth",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Forest (yours, Battlefield) (2 copies)",
+    "of": 5,
+    "then": 11
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 6,
+    "then": 12
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 7,
+    "then": 13
+   },
+   {
+    "ask": [
+     "confirm",
+     "Moldervine Cloak",
+     "Apply this replacement effect?",
+     "MAIN1"
+    ],
+    "say": "Yes",
+    "of": 2,
+    "then": 14
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Activate Swamp: {T}: Add {B}.",
+    "of": 9,
+    "then": 15
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Activate Abundant Growth (Forest): {T}: Add one mana of any color.",
+    "of": 8,
+    "then": 16
+   },
+   {
+    "ask": [
+     "choose_entity",
+     "Forest",
+     "Select Mana to Produce",
+     "MAIN1"
+    ],
+    "say": "black",
+    "of": 5,
+    "then": 17
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Sign in Blood {B}{B}",
+    "of": 6,
+    "then": 18
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Sign in Blood",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Karador (you), 3 life",
+    "of": 2,
+    "then": 19
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 4,
+    "then": 20
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Play Swamp",
+    "of": 7,
+    "then": 21
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Activate Plains: {T}: Add {W}.",
+    "of": 7,
+    "then": 22
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Activate Swamp: {T}: Add {B}.",
+    "of": 7,
+    "then": 23
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Lunarch Mantle {1}{W}",
+    "of": 6,
+    "then": 24
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Lunarch Mantle",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Aura Gnarlid 3/3 (yours, Battlefield)",
+    "of": 4,
+    "then": 25
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Activate Plains: {T}: Add {W}.",
+    "of": 4,
+    "then": 26
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 27
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Activate Lunarch Mantle (Aura Gnarlid): {1}, Sacrifice a permanent: CARDNAME gains flying until end of turn.",
+    "of": 4,
+    "then": 28
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "Aura Gnarlid",
+     "Sacrifice 1 to pay: Sacrifice a permanent",
+     "MAIN1"
+    ],
+    "say": "Auramancer {2}{W} — Creature - Human Wizard",
+    "of": 9,
+    "then": 29
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Activate Forest: {T}: Add {G}.",
+    "of": 4,
+    "then": 30
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Hunger of the Howlpack {G}",
+    "of": 3,
+    "then": 31
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Hunger of the Howlpack",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Aura Gnarlid 6/6 (yours, Battlefield)",
+    "of": 3,
+    "then": 32
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Aura Gnarlid 9/9 [Flying]: Attack Tymna the Weaver, 9 life, 2 untapped creature(s)",
+    "of": 2,
+    "then": -1
+   }
+  ],
+  "cards": [
+   "Abundant Growth",
+   "Auramancer",
+   "Forest",
+   "Hunger of the Howlpack",
+   "Lunarch Mantle",
+   "Plains",
+   "Sign in Blood",
+   "Swamp"
+  ],
+  "library": "shown",
+  "runs": 3,
+  "opponents_questions": 0,
+  "whole": true
+ },
+ "source": {
+  "published": "Pauper Puzzles 3: gnarly plays",
+  "url": "https://pauperpuzzles.wordpress.com/"
+ },
+ "position": {
+  "names": [
+   "Karador",
+   "Tymna the Weaver"
+  ],
+  "round": 6,
+  "board": [
+   "activeplayer=p0",
+   "activephase=MAIN1",
+   "p0life=3",
+   "p0battlefield=Aura Gnarlid;Swamp;Plains;Plains;Plains;Forest;Forest;Forest;Forest;Forest",
+   "p0hand=Auramancer;Sign in Blood;Hunger of the Howlpack",
+   "p0graveyard=Moldervine Cloak;Abundant Growth",
+   "p0library=Fists of Ironwood;Ancestral Mask;Swamp;Lunarch Mantle",
+   "p0exile=",
+   "p1life=9",
+   "p1battlefield=Ulamog's Crusher;Myr Enforcer",
+   "p1hand=",
+   "p1graveyard=",
+   "p1library=Plains;Island;Swamp;Mountain;Forest;Plains;Island;Swamp;Mountain;Forest",
+   "p1exile=",
+   "p0command=Karador, Ghost Chieftain|IsCommander",
+   "p1command=Tymna the Weaver|IsCommander"
+  ],
+  "copies": [],
+  "commander_damage": [],
+  "commander_casts": [
+   {
+    "owner": 0,
+    "commander": "Karador, Ghost Chieftain",
+    "n": 4
+   },
+   {
+    "owner": 1,
+    "commander": "Tymna the Weaver",
+    "n": 4
+   }
+  ],
+  "tap_by_hand": true
+ }
+}

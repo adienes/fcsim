@@ -1,0 +1,736 @@
+{
+ "id": "old-school-68b53",
+ "scored": "won if the game is won before an opponent takes a turn, or by its draw from an empty library",
+ "to_move": "Lazav",
+ "commander": [
+  "Lazav, Dimir Mastermind"
+ ],
+ "theme": "old school",
+ "shown": {
+  "hands": true,
+  "library": true
+ },
+ "view": {
+  "turn": 1,
+  "round": 6,
+  "phase": "MAIN1",
+  "active_player": "Lazav",
+  "priority_player": "Lazav",
+  "viewer": "Lazav",
+  "is_your_turn": true,
+  "players": [
+   {
+    "name": "Lazav",
+    "life": 3,
+    "alive": true,
+    "hand_count": 3,
+    "library_count": 5,
+    "lands_played_this_turn": 0,
+    "max_land_plays": 1,
+    "command_zone": [
+     {
+      "id": 14,
+      "name": "Lazav, Dimir Mastermind",
+      "mana_cost": "{U}{U}{B}{B}",
+      "mana_value": 4,
+      "types": "Legendary Creature - Shapeshifter",
+      "is_commander": true,
+      "times_cast": 4,
+      "text": "Hexproof\\nWhenever a creature card is put into an opponent's graveyard from anywhere, you may have Lazav, Dimir Mastermind become a copy of that card, except its name is Lazav, Dimir Mastermind, it's legendary in addition to its other types, and it has hexproof and this ability."
+     }
+    ],
+    "battlefield": [
+     {
+      "id": 9,
+      "name": "Soldevi Adnate",
+      "types": "Creature - Human Cleric",
+      "text": "{T}, Sacrifice a black or artifact creature: Add an amount of {B} equal to the sacrificed creature's mana value.",
+      "power": 1,
+      "toughness": 2
+     },
+     {
+      "id": 10,
+      "name": "Skulking Ghost",
+      "types": "Creature - Spirit",
+      "text": "Flying\\nWhen Skulking Ghost becomes the target of a spell or ability, sacrifice it.",
+      "power": 2,
+      "toughness": 1,
+      "keywords": [
+       "Flying"
+      ]
+     },
+     {
+      "id": 11,
+      "name": "Black Knight",
+      "types": "Creature - Human Knight",
+      "text": "First strike (This creature deals combat damage before creatures without first strike.)\\nProtection from white (This creature can't be blocked, targeted, dealt damage, or enchanted by anything white.)",
+      "power": 2,
+      "toughness": 2,
+      "keywords": [
+       "First Strike",
+       "Protection from white"
+      ]
+     },
+     {
+      "id": 12,
+      "name": "Tar Pit Warrior",
+      "types": "Creature - Cyclops Warrior",
+      "text": "When Tar Pit Warrior becomes the target of a spell or ability, sacrifice it.",
+      "power": 3,
+      "toughness": 4
+     },
+     {
+      "id": 13,
+      "name": "Fallen Angel",
+      "types": "Creature - Angel",
+      "text": "Flying\\nSacrifice a creature: Fallen Angel gets +2/+1 until end of turn.",
+      "power": 3,
+      "toughness": 3,
+      "keywords": [
+       "Flying"
+      ]
+     }
+    ],
+    "lands_total": 0,
+    "lands_untapped": 0,
+    "mana_available": 0,
+    "mana_sources": [
+     "Soldevi Adnate: {T}, Sacrifice a black or artifact creature: Add an amount of black mana equal to the sacrificed creature's mana value."
+    ],
+    "graveyard": [],
+    "graveyard_count": 0,
+    "known_library": [
+     {
+      "name": "Plains",
+      "from_top": 1
+     },
+     {
+      "name": "Forest",
+      "from_bottom": 1
+     },
+     {
+      "name": "Island",
+      "from_top": 2
+     },
+     {
+      "name": "Mountain",
+      "from_bottom": 2
+     },
+     {
+      "name": "Swamp",
+      "from_top": 3
+     }
+    ]
+   },
+   {
+    "name": "Olivia Voldaren",
+    "life": 6,
+    "alive": true,
+    "hand_count": 2,
+    "library_count": 10,
+    "lands_played_this_turn": 0,
+    "max_land_plays": 1,
+    "command_zone": [
+     {
+      "id": 38,
+      "name": "Olivia Voldaren",
+      "mana_cost": "{2}{B}{R}",
+      "mana_value": 4,
+      "types": "Legendary Creature - Vampire",
+      "is_commander": true,
+      "times_cast": 4,
+      "text": "Flying\\n{1}{R}: Olivia Voldaren deals 1 damage to another target creature. That creature becomes a Vampire in addition to its other types. Put a +1/+1 counter on Olivia Voldaren.\\n{3}{B}{B}: Gain control of target Vampire for as long as you control Olivia Voldaren."
+     }
+    ],
+    "battlefield": [
+     {
+      "id": 29,
+      "name": "Land Tax",
+      "types": "Enchantment",
+      "text": "At the beginning of your upkeep, if an opponent controls more lands than you, you may search your library for up to three basic land cards, reveal them, put them into your hand, then shuffle."
+     },
+     {
+      "id": 30,
+      "name": "Enduring Renewal",
+      "types": "Enchantment",
+      "text": "Play with your hand revealed.\\nIf you would draw a card, reveal the top card of your library instead. If it's a creature card, put it into your graveyard. Otherwise, draw a card.\\nWhenever a creature is put into your graveyard from the battlefield, return it to your hand."
+     },
+     {
+      "id": 31,
+      "name": "Soul Warden",
+      "types": "Creature - Human Cleric",
+      "text": "Whenever another creature enters, you gain 1 life.",
+      "power": 1,
+      "toughness": 1
+     },
+     {
+      "id": 32,
+      "name": "Mogg Maniac",
+      "types": "Creature - Goblin",
+      "text": "Whenever Mogg Maniac is dealt damage, it deals that much damage to target opponent or planeswalker.",
+      "power": 1,
+      "toughness": 1
+     },
+     {
+      "id": 33,
+      "name": "Wall of Essence",
+      "types": "Creature - Wall",
+      "text": "Defender (This creature can't attack.)\\nWhenever Wall of Essence is dealt combat damage, you gain that much life.",
+      "power": 0,
+      "toughness": 4,
+      "keywords": [
+       "Defender"
+      ]
+     },
+     {
+      "id": 34,
+      "name": "Shield Sphere",
+      "types": "Artifact Creature - Wall",
+      "text": "Defender\\nWhenever Shield Sphere blocks, put a -0/-1 counter on it.",
+      "power": 0,
+      "toughness": 6,
+      "keywords": [
+       "Defender"
+      ]
+     },
+     {
+      "id": 35,
+      "name": "Shield Sphere",
+      "types": "Artifact Creature - Wall",
+      "text": "Defender\\nWhenever Shield Sphere blocks, put a -0/-1 counter on it.",
+      "power": 0,
+      "toughness": 6,
+      "keywords": [
+       "Defender"
+      ]
+     },
+     {
+      "id": 36,
+      "name": "Scabland",
+      "types": "Land",
+      "text": "Scabland enters tapped.\\n{T}: Add {C}.\\n{T}: Add {R} or {W}. Scabland deals 1 damage to you."
+     },
+     {
+      "id": 37,
+      "name": "Stalking Stones",
+      "types": "Land",
+      "text": "{T}: Add {C}.\\n{6}: Stalking Stones becomes a 3/3 Elemental artifact creature that's still a land. (This effect lasts indefinitely.)"
+     }
+    ],
+    "lands_total": 2,
+    "lands_untapped": 2,
+    "mana_available": 2,
+    "graveyard": [],
+    "graveyard_count": 0,
+    "known_hand": [
+     "Reprisal",
+     "Mountain"
+    ]
+   }
+  ],
+  "hand": [
+   {
+    "id": 1,
+    "name": "Drain Life",
+    "mana_cost": "{X}{1}{B}",
+    "mana_value": 2,
+    "types": "Sorcery",
+    "oracle_text": "Spend only black mana on X.\\nDrain Life deals X damage to any target. You gain life equal to the damage dealt, but not more life than the player's life total before the damage was dealt, the planeswalker's loyalty before the damage was dealt, or the creature's toughness."
+   },
+   {
+    "id": 2,
+    "name": "Wicked Reward",
+    "mana_cost": "{1}{B}",
+    "mana_value": 2,
+    "types": "Instant",
+    "oracle_text": "As an additional cost to cast this spell, sacrifice a creature.\\nTarget creature gets +4/+2 until end of turn."
+   },
+   {
+    "id": 3,
+    "name": "Songs of the Damned",
+    "mana_cost": "{B}",
+    "mana_value": 1,
+    "types": "Instant",
+    "oracle_text": "Add {B} for each creature card in your graveyard."
+   }
+  ],
+  "stack": [],
+  "recent_log": [],
+  "log_size": 4,
+  "known_texts": {
+   "Reprisal": "{1}{W} [Instant] Destroy target creature with power 4 or greater. It can't be regenerated."
+  }
+ },
+ "kind": {
+  "opponents": 1,
+  "their_life": {
+   "Olivia Voldaren": 6
+  },
+  "won_by": [
+   "combat damage"
+  ],
+  "plays": 1,
+  "questions": 5,
+  "extra_turns": 0,
+  "shuffles": 0,
+  "attack_wins": "unopposed",
+  "forge_ai_wins_unopposed": true,
+  "random_wins_unopposed": "6/20"
+ },
+ "measure": {},
+ "proof": {
+  "book": [
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority (go on to the next step)",
+    "of": 3,
+    "then": 1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Lazav's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Activate Scabland: {T}: Add {R} or {W}. CARDNAME deals 1 damage to you.": 2,
+     "Pass priority": 8
+    }
+   },
+   {
+    "ask": [
+     "choose_entity",
+     "Scabland",
+     "Select Mana to Produce",
+     "MAIN1"
+    ],
+    "if": {
+     "red": 3,
+     "white": 7
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority (go on to the next step)",
+    "of": 3,
+    "then": 4
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Black Knight 2/2 [First Strike, Protection from white]: Don't attack / Fallen Angel 3/3 [Flying]: Attack Olivia Voldaren, 5 life, 5 untapped creature(s) / Skulking Ghost 2/1 [Flying]: Attack Olivia Voldaren, 5 life, 5 untapped creature(s) / Soldevi Adnate 1/2: Don't attack / Tar Pit Warrior 3/4: Don't attack",
+    "of": 32,
+    "then": 5
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 6
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority (go on to the next step)",
+    "of": 3,
+    "then": 4
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Lazav's turn: choose a play or pass",
+     "COMBAT_BEGIN"
+    ],
+    "if": {
+     "Activate Scabland: {T}: Add {R} or {W}. CARDNAME deals 1 damage to you.": 9,
+     "Pass priority": 12
+    }
+   },
+   {
+    "ask": [
+     "choose_entity",
+     "Scabland",
+     "Select Mana to Produce",
+     "COMBAT_BEGIN"
+    ],
+    "if": {
+     "red": 10,
+     "white": 11
+    }
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Black Knight 2/2 [First Strike, Protection from white]: Don't attack / Fallen Angel 3/3 [Flying]: Attack Olivia Voldaren, 5 life, 5 untapped creature(s) / Skulking Ghost 2/1 [Flying]: Attack Olivia Voldaren, 5 life, 5 untapped creature(s) / Soldevi Adnate 1/2: Don't attack / Tar Pit Warrior 3/4: Don't attack",
+    "of": 32,
+    "then": 5
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Black Knight 2/2 [First Strike, Protection from white]: Don't attack / Fallen Angel 3/3 [Flying]: Attack Olivia Voldaren, 5 life, 5 untapped creature(s) / Skulking Ghost 2/1 [Flying]: Attack Olivia Voldaren, 5 life, 5 untapped creature(s) / Soldevi Adnate 1/2: Don't attack / Tar Pit Warrior 3/4: Don't attack",
+    "of": 32,
+    "then": 5
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Black Knight 2/2 [First Strike, Protection from white]: Don't attack / Fallen Angel 3/3 [Flying]: Attack Olivia Voldaren, 6 life, 5 untapped creature(s) / Skulking Ghost 2/1 [Flying]: Attack Olivia Voldaren, 6 life, 5 untapped creature(s) / Soldevi Adnate 1/2: Don't attack / Tar Pit Warrior 3/4: Don't attack",
+    "of": 32,
+    "then": 13
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 14
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Lazav's turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "if": {
+     "Activate Scabland: {T}: Add {R} or {W}. CARDNAME deals 1 damage to you.": 15,
+     "Pass priority": 18
+    }
+   },
+   {
+    "ask": [
+     "choose_entity",
+     "Scabland",
+     "Select Mana to Produce",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "if": {
+     "red": 16,
+     "white": 17
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 6
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 6
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 19
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Lazav's turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Activate Scabland: {T}: Add {R} or {W}. CARDNAME deals 1 damage to you.": 20,
+     "Pass priority": 23
+    }
+   },
+   {
+    "ask": [
+     "choose_entity",
+     "Scabland",
+     "Select Mana to Produce",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "red": 21,
+     "white": 22
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Lazav's turn: choose a play or pass",
+     "COMBAT_DAMAGE"
+    ],
+    "if": {
+     "Activate Scabland: {T}: Add {R} or {W}. CARDNAME deals 1 damage to you.": 24,
+     "Pass priority": 25
+    }
+   },
+   {
+    "ask": [
+     "choose_entity",
+     "Scabland",
+     "Select Mana to Produce",
+     "COMBAT_DAMAGE"
+    ],
+    "if": {
+     "red": -1,
+     "white": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Lazav's turn: choose a play or pass",
+     "COMBAT_END"
+    ],
+    "if": {
+     "Activate Scabland: {T}: Add {R} or {W}. CARDNAME deals 1 damage to you.": 26,
+     "Pass priority": 27
+    }
+   },
+   {
+    "ask": [
+     "choose_entity",
+     "Scabland",
+     "Select Mana to Produce",
+     "COMBAT_END"
+    ],
+    "if": {
+     "red": -1,
+     "white": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Activate Soldevi Adnate: {T}, Sacrifice a black or artifact creature: Add an amount of black mana equal to the sacrificed creature's mana value.",
+    "of": 3,
+    "then": 28
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "Soldevi Adnate",
+     "Sacrifice 1 to pay: Sacrifice a black or artifact creature",
+     "MAIN2"
+    ],
+    "say": "Tar Pit Warrior {2}{B} — Creature - Cyclops Warrior",
+    "of": 5,
+    "then": 29
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Cast Drain Life {X}{1}{B}",
+    "of": 5,
+    "then": 30
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Drain Life",
+     "Choose X",
+     "MAIN2"
+    ],
+    "say": "1",
+    "of": 2,
+    "then": 31
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Drain Life",
+     "Choose targets",
+     "MAIN2"
+    ],
+    "say": "Olivia Voldaren, 1 life",
+    "of": 10,
+    "then": 32
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Pass priority",
+    "of": 1,
+    "then": 33
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Lazav's turn: choose a play or pass",
+     "MAIN2"
+    ],
+    "if": {
+     "Activate Scabland: {T}: Add {R} or {W}. CARDNAME deals 1 damage to you.": 34,
+     "Pass priority": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_entity",
+     "Scabland",
+     "Select Mana to Produce",
+     "MAIN2"
+    ],
+    "if": {
+     "red": -1,
+     "white": -1
+    }
+   }
+  ],
+  "cards": [
+   "Drain Life",
+   "Scabland",
+   "Soldevi Adnate"
+  ],
+  "library": "shown",
+  "runs": 45,
+  "opponents_questions": 14,
+  "whole": true
+ },
+ "source": {
+  "published": "Perplexing Chimera 6: old school",
+  "url": "https://perplexingchimera.com/"
+ },
+ "position": {
+  "names": [
+   "Lazav",
+   "Olivia Voldaren"
+  ],
+  "round": 6,
+  "board": [
+   "activeplayer=p0",
+   "activephase=MAIN1",
+   "p0life=3",
+   "p0battlefield=Soldevi Adnate;Skulking Ghost;Black Knight;Tar Pit Warrior;Fallen Angel",
+   "p0hand=Drain Life;Wicked Reward;Songs of the Damned",
+   "p0graveyard=",
+   "p0library=Plains;Island;Swamp;Mountain;Forest",
+   "p0exile=",
+   "p1life=6",
+   "p1battlefield=Land Tax;Enduring Renewal;Soul Warden;Mogg Maniac;Wall of Essence;Shield Sphere;Shield Sphere;Scabland;Stalking Stones",
+   "p1hand=Reprisal;Mountain",
+   "p1graveyard=",
+   "p1library=Plains;Island;Swamp;Mountain;Forest;Plains;Island;Swamp;Mountain;Forest",
+   "p1exile=",
+   "p0command=Lazav, Dimir Mastermind|IsCommander",
+   "p1command=Olivia Voldaren|IsCommander"
+  ],
+  "copies": [],
+  "commander_damage": [],
+  "commander_casts": [
+   {
+    "owner": 0,
+    "commander": "Lazav, Dimir Mastermind",
+    "n": 4
+   },
+   {
+    "owner": 1,
+    "commander": "Olivia Voldaren",
+    "n": 4
+   }
+  ]
+ }
+}

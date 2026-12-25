@@ -1,0 +1,1974 @@
+{
+ "id": "reduce-reuse-recycle-34c96",
+ "scored": "won if the game is won before an opponent takes a turn, or by its draw from an empty library",
+ "to_move": "Yidris",
+ "commander": [
+  "Yidris, Maelstrom Wielder"
+ ],
+ "theme": "reduce reuse recycle",
+ "shown": {
+  "hands": true,
+  "library": true
+ },
+ "view": {
+  "turn": 1,
+  "round": 6,
+  "phase": "MAIN1",
+  "active_player": "Yidris",
+  "priority_player": "Yidris",
+  "viewer": "Yidris",
+  "is_your_turn": true,
+  "players": [
+   {
+    "name": "Yidris",
+    "life": 1,
+    "alive": true,
+    "hand_count": 4,
+    "library_count": 3,
+    "lands_played_this_turn": 0,
+    "max_land_plays": 1,
+    "command_zone": [
+     {
+      "id": 16,
+      "name": "Yidris, Maelstrom Wielder",
+      "mana_cost": "{U}{B}{R}{G}",
+      "mana_value": 4,
+      "types": "Legendary Creature - Ogre Wizard",
+      "is_commander": true,
+      "times_cast": 4,
+      "text": "Trample\\nWhenever Yidris, Maelstrom Wielder deals combat damage to a player, as you cast spells from your hand this turn, they gain cascade. (When you cast the spell, exile cards from the top of your library until you exile a nonland card that costs less. You may cast it without paying its mana cost. Put the exiled cards on the bottom in a random order.)"
+     }
+    ],
+    "battlefield": [
+     {
+      "id": 9,
+      "name": "Mountain",
+      "types": "Basic Land - Mountain",
+      "text": "({T}: Add {R}.)"
+     },
+     {
+      "id": 10,
+      "name": "Mountain",
+      "types": "Basic Land - Mountain",
+      "text": "({T}: Add {R}.)"
+     },
+     {
+      "id": 11,
+      "name": "Swamp",
+      "types": "Basic Land - Swamp",
+      "text": "({T}: Add {B}.)"
+     },
+     {
+      "id": 12,
+      "name": "Island",
+      "types": "Basic Land - Island",
+      "text": "({T}: Add {U}.)"
+     },
+     {
+      "id": 13,
+      "name": "Island",
+      "types": "Basic Land - Island",
+      "text": "({T}: Add {U}.)"
+     },
+     {
+      "id": 14,
+      "name": "Forest",
+      "types": "Basic Land - Forest",
+      "text": "({T}: Add {G}.)"
+     },
+     {
+      "id": 15,
+      "name": "Archaeomancer",
+      "types": "Creature - Human Wizard",
+      "text": "When Archaeomancer enters, return target instant or sorcery card from your graveyard to your hand.",
+      "power": 1,
+      "toughness": 2
+     }
+    ],
+    "lands_total": 6,
+    "lands_untapped": 6,
+    "mana_available": 6,
+    "mana_sources": [
+     "Mountain: {T}: Add {R}.",
+     "Mountain: {T}: Add {R}.",
+     "Swamp: {T}: Add {B}.",
+     "Island: {T}: Add {U}.",
+     "Island: {T}: Add {U}.",
+     "Forest: {T}: Add {G}."
+    ],
+    "graveyard": [
+     "Dragon Breath"
+    ],
+    "graveyard_details": [
+     {
+      "name": "Dragon Breath",
+      "types": "Enchantment - Aura",
+      "mana_value": 2
+     }
+    ],
+    "graveyard_count": 1,
+    "known_library": [
+     {
+      "name": "Dragon Fangs",
+      "from_top": 1
+     },
+     {
+      "name": "Lightning Bolt",
+      "from_bottom": 1
+     },
+     {
+      "name": "Swamp",
+      "from_top": 2
+     }
+    ]
+   },
+   {
+    "name": "Chulane",
+    "life": 6,
+    "alive": true,
+    "hand_count": 0,
+    "library_count": 10,
+    "lands_played_this_turn": 0,
+    "max_land_plays": 1,
+    "command_zone": [
+     {
+      "id": 31,
+      "name": "Chulane, Teller of Tales",
+      "mana_cost": "{2}{G}{W}{U}",
+      "mana_value": 5,
+      "types": "Legendary Creature - Human Druid",
+      "is_commander": true,
+      "times_cast": 4,
+      "text": "Vigilance\\nWhenever you cast a creature spell, draw a card, then you may put a land card from your hand onto the battlefield.\\n{3}, {T}: Return target creature you control to its owner's hand."
+     }
+    ],
+    "battlefield": [
+     {
+      "id": 29,
+      "name": "Fume Spitter",
+      "types": "Creature - Phyrexian Horror",
+      "text": "Sacrifice Fume Spitter: Put a -1/-1 counter on target creature.",
+      "power": 1,
+      "toughness": 1
+     },
+     {
+      "id": 30,
+      "name": "Auramancer",
+      "types": "Creature - Human Wizard",
+      "text": "When Auramancer enters, you may return target enchantment card from your graveyard to your hand.",
+      "power": 2,
+      "toughness": 2
+     }
+    ],
+    "lands_total": 0,
+    "lands_untapped": 0,
+    "mana_available": 0,
+    "graveyard": [],
+    "graveyard_count": 0
+   }
+  ],
+  "hand": [
+   {
+    "id": 1,
+    "name": "Swamp",
+    "mana_cost": "no cost",
+    "mana_value": 0,
+    "types": "Basic Land - Swamp",
+    "oracle_text": "({T}: Add {B}.)"
+   },
+   {
+    "id": 2,
+    "name": "Gurmag Angler",
+    "mana_cost": "{6}{B}",
+    "mana_value": 7,
+    "types": "Creature - Zombie Fish",
+    "oracle_text": "Delve (Each card you exile from your graveyard while casting this spell pays for {1}.)",
+    "power": 5,
+    "toughness": 5
+   },
+   {
+    "id": 3,
+    "name": "Disfigure",
+    "mana_cost": "{B}",
+    "mana_value": 1,
+    "types": "Instant",
+    "oracle_text": "Target creature gets -2/-2 until end of turn."
+   },
+   {
+    "id": 4,
+    "name": "Compulsive Research",
+    "mana_cost": "{2}{U}",
+    "mana_value": 3,
+    "types": "Sorcery",
+    "oracle_text": "Target player draws three cards. Then that player discards two cards unless they discard a land card."
+   }
+  ],
+  "stack": [],
+  "recent_log": [],
+  "log_size": 3,
+  "known_texts": {
+   "Dragon Fangs": "{1}{G} [Enchantment - Aura] Enchant creature\\nEnchanted creature gets +1/+1 and has trample.\\nWhen a creature with mana value 6 or greater enters, you may return Dragon Fangs from your graveyard to the battlefield attached to that creature.",
+   "Lightning Bolt": "{R} [Instant] Lightning Bolt deals 3 damage to any target.",
+   "Dragon Breath": "{1}{R} [Enchantment - Aura] Enchant creature\\nEnchanted creature has haste.\\n{R}: Enchanted creature gets +1/+0 until end of turn.\\nWhen a creature with mana value 6 or greater enters, you may return Dragon Breath from your graveyard to the battlefield attached to that creature."
+  }
+ },
+ "kind": {
+  "opponents": 1,
+  "their_life": {
+   "Chulane": 6
+  },
+  "won_by": [
+   "combat damage"
+  ],
+  "plays": 6,
+  "questions": 10,
+  "extra_turns": 0,
+  "shuffles": 0,
+  "attack_wins": "no",
+  "forge_ai_wins_unopposed": false,
+  "random_wins_unopposed": "0/20"
+ },
+ "measure": {},
+ "proof": {
+  "book": [
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Compulsive Research {2}{U}",
+    "of": 5,
+    "then": 1
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Compulsive Research",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Yidris (you), 1 life",
+    "of": 2,
+    "then": 2
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 3
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Yidris's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Activate Fume Spitter: Sacrifice CARDNAME: Put a -1/-1 counter on target creature.": 4,
+     "Pass priority": 56
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Fume Spitter",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "if": {
+     "Fume Spitter 1/1 (yours, Battlefield)": 5,
+     "Auramancer 2/2 (yours, Battlefield)": 22,
+     "Archaeomancer 1/2 (Yidris's, Battlefield)": 39
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 6
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 7
+   },
+   {
+    "ask": [
+     "confirm",
+     "Compulsive Research",
+     "Choose what to discard",
+     "MAIN1"
+    ],
+    "say": "Discard 2 cards",
+    "of": 2,
+    "then": 8
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "Compulsive Research",
+     "Choose 2 cards to discard",
+     "MAIN1"
+    ],
+    "say": "Dragon Fangs {1}{G} — Enchantment - Aura / Swamp — Basic Land - Swamp (2 copies)",
+    "of": 11,
+    "then": 9
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Play Swamp",
+    "of": 5,
+    "then": 10
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Disfigure {B}",
+    "of": 4,
+    "then": 11
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Disfigure",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Archaeomancer 1/2 (yours, Battlefield)",
+    "of": 2,
+    "then": 12
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 13
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Lightning Bolt {R}",
+    "of": 3,
+    "then": 14
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Lightning Bolt",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Chulane, 6 life",
+    "of": 3,
+    "then": 15
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Gurmag Angler {6}{B}",
+    "of": 2,
+    "then": 16
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "Gurmag Angler",
+     "Delve: exile up to 6 card(s) from your graveyard, each paying {1}",
+     "MAIN1"
+    ],
+    "say": "Archaeomancer {2}{U}{U} — Creature - Human Wizard / Compulsive Research {2}{U} — Sorcery / Disfigure {B} — Instant / Lightning Bolt {R} — Instant / Swamp — Basic Land - Swamp",
+    "of": 61,
+    "then": 17
+   },
+   {
+    "ask": [
+     "confirm",
+     "Dragon Fangs",
+     "Use this optional triggered ability",
+     "MAIN1"
+    ],
+    "say": "Yes: put it on the stack",
+    "of": 2,
+    "then": 18
+   },
+   {
+    "ask": [
+     "confirm",
+     "Dragon Breath",
+     "Use this optional triggered ability",
+     "MAIN1"
+    ],
+    "say": "Yes: put it on the stack",
+    "of": 2,
+    "then": 19
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Gurmag Angler 6/6 [Delve, Haste, Trample]: Attack Chulane, 3 life, 1 untapped creature(s)",
+    "of": 2,
+    "then": 20
+   },
+   {
+    "ask": [
+     "declare_blockers",
+     "",
+     "Declare blockers: one choice for each creature that can block",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Auramancer 2/2: Block Yidris's Gurmag Angler 6/6 [Delve, Haste, Trample] (attacking you)": 21,
+     "Auramancer 2/2: Don't block": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Gurmag Angler",
+     "Combat damage: 6 to divide. How much tramples over to Chulane, 3 life?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "3",
+    "of": 5,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 23
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 24
+   },
+   {
+    "ask": [
+     "confirm",
+     "Compulsive Research",
+     "Choose what to discard",
+     "MAIN1"
+    ],
+    "say": "Discard 2 cards",
+    "of": 2,
+    "then": 25
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "Compulsive Research",
+     "Choose 2 cards to discard",
+     "MAIN1"
+    ],
+    "say": "Dragon Fangs {1}{G} — Enchantment - Aura / Swamp — Basic Land - Swamp (2 copies)",
+    "of": 11,
+    "then": 26
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Play Swamp",
+    "of": 5,
+    "then": 27
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Disfigure {B}",
+    "of": 4,
+    "then": 28
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Disfigure",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Archaeomancer 1/2 (yours, Battlefield)",
+    "of": 2,
+    "then": 29
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 30
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Lightning Bolt {R}",
+    "of": 3,
+    "then": 31
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Lightning Bolt",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Chulane, 6 life",
+    "of": 3,
+    "then": 32
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Gurmag Angler {6}{B}",
+    "of": 2,
+    "then": 33
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "Gurmag Angler",
+     "Delve: exile up to 6 card(s) from your graveyard, each paying {1}",
+     "MAIN1"
+    ],
+    "say": "Archaeomancer {2}{U}{U} — Creature - Human Wizard / Compulsive Research {2}{U} — Sorcery / Disfigure {B} — Instant / Lightning Bolt {R} — Instant / Swamp — Basic Land - Swamp",
+    "of": 61,
+    "then": 34
+   },
+   {
+    "ask": [
+     "confirm",
+     "Dragon Fangs",
+     "Use this optional triggered ability",
+     "MAIN1"
+    ],
+    "say": "Yes: put it on the stack",
+    "of": 2,
+    "then": 35
+   },
+   {
+    "ask": [
+     "confirm",
+     "Dragon Breath",
+     "Use this optional triggered ability",
+     "MAIN1"
+    ],
+    "say": "Yes: put it on the stack",
+    "of": 2,
+    "then": 36
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Gurmag Angler 6/6 [Delve, Haste, Trample]: Attack Chulane, 3 life, 1 untapped creature(s)",
+    "of": 2,
+    "then": 37
+   },
+   {
+    "ask": [
+     "declare_blockers",
+     "",
+     "Declare blockers: one choice for each creature that can block",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Auramancer 1/1: Block Yidris's Gurmag Angler 6/6 [Delve, Haste, Trample] (attacking you)": 38,
+     "Auramancer 1/1: Don't block": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Gurmag Angler",
+     "Combat damage: 6 to divide. How much tramples over to Chulane, 3 life?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "3",
+    "of": 6,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 40
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 41
+   },
+   {
+    "ask": [
+     "confirm",
+     "Compulsive Research",
+     "Choose what to discard",
+     "MAIN1"
+    ],
+    "say": "Discard 2 cards",
+    "of": 2,
+    "then": 42
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "Compulsive Research",
+     "Choose 2 cards to discard",
+     "MAIN1"
+    ],
+    "say": "Dragon Fangs {1}{G} — Enchantment - Aura / Swamp — Basic Land - Swamp (2 copies)",
+    "of": 11,
+    "then": 43
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Play Swamp",
+    "of": 5,
+    "then": 44
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Disfigure {B}",
+    "of": 4,
+    "then": 45
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Disfigure",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Archaeomancer 0/1 (yours, Battlefield)",
+    "of": 2,
+    "then": 46
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 47
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Lightning Bolt {R}",
+    "of": 3,
+    "then": 48
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Lightning Bolt",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Chulane, 6 life",
+    "of": 3,
+    "then": 49
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Gurmag Angler {6}{B}",
+    "of": 2,
+    "then": 50
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "Gurmag Angler",
+     "Delve: exile up to 6 card(s) from your graveyard, each paying {1}",
+     "MAIN1"
+    ],
+    "say": "Archaeomancer {2}{U}{U} — Creature - Human Wizard / Compulsive Research {2}{U} — Sorcery / Disfigure {B} — Instant / Lightning Bolt {R} — Instant / Swamp — Basic Land - Swamp",
+    "of": 61,
+    "then": 51
+   },
+   {
+    "ask": [
+     "confirm",
+     "Dragon Fangs",
+     "Use this optional triggered ability",
+     "MAIN1"
+    ],
+    "say": "Yes: put it on the stack",
+    "of": 2,
+    "then": 52
+   },
+   {
+    "ask": [
+     "confirm",
+     "Dragon Breath",
+     "Use this optional triggered ability",
+     "MAIN1"
+    ],
+    "say": "Yes: put it on the stack",
+    "of": 2,
+    "then": 53
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Gurmag Angler 6/6 [Delve, Haste, Trample]: Attack Chulane, 3 life, 1 untapped creature(s)",
+    "of": 2,
+    "then": 54
+   },
+   {
+    "ask": [
+     "declare_blockers",
+     "",
+     "Declare blockers: one choice for each creature that can block",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Auramancer 2/2: Block Yidris's Gurmag Angler 6/6 [Delve, Haste, Trample] (attacking you)": 55,
+     "Auramancer 2/2: Don't block": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Gurmag Angler",
+     "Combat damage: 6 to divide. How much tramples over to Chulane, 3 life?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "3",
+    "of": 5,
+    "then": -1
+   },
+   {
+    "ask": [
+     "confirm",
+     "Compulsive Research",
+     "Choose what to discard",
+     "MAIN1"
+    ],
+    "say": "Discard 2 cards",
+    "of": 2,
+    "then": 57
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "Compulsive Research",
+     "Choose 2 cards to discard",
+     "MAIN1"
+    ],
+    "say": "Dragon Fangs {1}{G} — Enchantment - Aura / Swamp — Basic Land - Swamp (2 copies)",
+    "of": 11,
+    "then": 58
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Play Swamp",
+    "of": 5,
+    "then": 59
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Disfigure {B}",
+    "of": 4,
+    "then": 60
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Disfigure",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Archaeomancer 1/2 (yours, Battlefield)",
+    "of": 3,
+    "then": 61
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 62
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Yidris's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Activate Fume Spitter: Sacrifice CARDNAME: Put a -1/-1 counter on target creature.": 63,
+     "Pass priority": 67
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Fume Spitter",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "if": {
+     "Fume Spitter 1/1 (yours, Battlefield)": 64,
+     "Auramancer 2/2 (yours, Battlefield)": 65,
+     "Archaeomancer 1/2 (Yidris's, Battlefield)": 66
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 12
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 29
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 46
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Lightning Bolt {R}",
+    "of": 3,
+    "then": 68
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Lightning Bolt",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Chulane, 6 life",
+    "of": 4,
+    "then": 69
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Yidris's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Activate Fume Spitter: Sacrifice CARDNAME: Put a -1/-1 counter on target creature.": 70,
+     "Pass priority": 71
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Fume Spitter",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "if": {
+     "Fume Spitter 1/1 (yours, Battlefield)": 15,
+     "Auramancer 2/2 (yours, Battlefield)": 32
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Gurmag Angler {6}{B}",
+    "of": 2,
+    "then": 72
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "Gurmag Angler",
+     "Delve: exile up to 6 card(s) from your graveyard, each paying {1}",
+     "MAIN1"
+    ],
+    "say": "Archaeomancer {2}{U}{U} — Creature - Human Wizard / Compulsive Research {2}{U} — Sorcery / Disfigure {B} — Instant / Lightning Bolt {R} — Instant / Swamp — Basic Land - Swamp",
+    "of": 61,
+    "then": 73
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Yidris's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Activate Fume Spitter: Sacrifice CARDNAME: Put a -1/-1 counter on target creature.": 74,
+     "Pass priority": 85
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Fume Spitter",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "if": {
+     "Fume Spitter 1/1 (yours, Battlefield)": 75,
+     "Auramancer 2/2 (yours, Battlefield)": 80
+    }
+   },
+   {
+    "ask": [
+     "confirm",
+     "Dragon Fangs",
+     "Use this optional triggered ability",
+     "MAIN1"
+    ],
+    "say": "Yes: put it on the stack",
+    "of": 2,
+    "then": 76
+   },
+   {
+    "ask": [
+     "confirm",
+     "Dragon Breath",
+     "Use this optional triggered ability",
+     "MAIN1"
+    ],
+    "say": "Yes: put it on the stack",
+    "of": 2,
+    "then": 77
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Gurmag Angler 6/6 [Delve, Haste, Trample]: Attack Chulane, 3 life, 1 untapped creature(s)",
+    "of": 2,
+    "then": 78
+   },
+   {
+    "ask": [
+     "declare_blockers",
+     "",
+     "Declare blockers: one choice for each creature that can block",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Auramancer 2/2: Block Yidris's Gurmag Angler 6/6 [Delve, Haste, Trample] (attacking you)": 79,
+     "Auramancer 2/2: Don't block": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Gurmag Angler",
+     "Combat damage: 6 to divide. How much tramples over to Chulane, 3 life?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "3",
+    "of": 5,
+    "then": -1
+   },
+   {
+    "ask": [
+     "confirm",
+     "Dragon Fangs",
+     "Use this optional triggered ability",
+     "MAIN1"
+    ],
+    "say": "Yes: put it on the stack",
+    "of": 2,
+    "then": 81
+   },
+   {
+    "ask": [
+     "confirm",
+     "Dragon Breath",
+     "Use this optional triggered ability",
+     "MAIN1"
+    ],
+    "say": "Yes: put it on the stack",
+    "of": 2,
+    "then": 82
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Gurmag Angler 6/6 [Delve, Haste, Trample]: Attack Chulane, 3 life, 1 untapped creature(s)",
+    "of": 2,
+    "then": 83
+   },
+   {
+    "ask": [
+     "declare_blockers",
+     "",
+     "Declare blockers: one choice for each creature that can block",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Auramancer 1/1: Block Yidris's Gurmag Angler 6/6 [Delve, Haste, Trample] (attacking you)": 84,
+     "Auramancer 1/1: Don't block": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Gurmag Angler",
+     "Combat damage: 6 to divide. How much tramples over to Chulane, 3 life?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "3",
+    "of": 6,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Yidris's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Activate Fume Spitter: Sacrifice CARDNAME: Put a -1/-1 counter on target creature.": 86,
+     "Pass priority": 92
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Fume Spitter",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "if": {
+     "Fume Spitter 1/1 (yours, Battlefield)": 75,
+     "Auramancer 2/2 (yours, Battlefield)": 80,
+     "Gurmag Angler 5/5 (Yidris's, Battlefield)": 87
+    }
+   },
+   {
+    "ask": [
+     "confirm",
+     "Dragon Fangs",
+     "Use this optional triggered ability",
+     "MAIN1"
+    ],
+    "say": "Yes: put it on the stack",
+    "of": 2,
+    "then": 88
+   },
+   {
+    "ask": [
+     "confirm",
+     "Dragon Breath",
+     "Use this optional triggered ability",
+     "MAIN1"
+    ],
+    "say": "Yes: put it on the stack",
+    "of": 2,
+    "then": 89
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Gurmag Angler 5/5 [Delve, Haste, Trample]: Attack Chulane, 3 life, 1 untapped creature(s)",
+    "of": 2,
+    "then": 90
+   },
+   {
+    "ask": [
+     "declare_blockers",
+     "",
+     "Declare blockers: one choice for each creature that can block",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Auramancer 2/2: Block Yidris's Gurmag Angler 5/5 [Delve, Haste, Trample] (attacking you)": 91,
+     "Auramancer 2/2: Don't block": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Gurmag Angler",
+     "Combat damage: 5 to divide. How much tramples over to Chulane, 3 life?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "3",
+    "of": 4,
+    "then": -1
+   },
+   {
+    "ask": [
+     "confirm",
+     "Dragon Fangs",
+     "Use this optional triggered ability",
+     "MAIN1"
+    ],
+    "say": "Yes: put it on the stack",
+    "of": 2,
+    "then": 93
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Yidris's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Activate Fume Spitter: Sacrifice CARDNAME: Put a -1/-1 counter on target creature.": 94,
+     "Pass priority": 107
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Fume Spitter",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "if": {
+     "Fume Spitter 1/1 (yours, Battlefield)": 95,
+     "Auramancer 2/2 (yours, Battlefield)": 99,
+     "Gurmag Angler 6/6 (Yidris's, Battlefield)": 103
+    }
+   },
+   {
+    "ask": [
+     "confirm",
+     "Dragon Breath",
+     "Use this optional triggered ability",
+     "MAIN1"
+    ],
+    "say": "Yes: put it on the stack",
+    "of": 2,
+    "then": 96
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Gurmag Angler 6/6 [Delve, Haste, Trample]: Attack Chulane, 3 life, 1 untapped creature(s)",
+    "of": 2,
+    "then": 97
+   },
+   {
+    "ask": [
+     "declare_blockers",
+     "",
+     "Declare blockers: one choice for each creature that can block",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Auramancer 2/2: Block Yidris's Gurmag Angler 6/6 [Delve, Haste, Trample] (attacking you)": 98,
+     "Auramancer 2/2: Don't block": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Gurmag Angler",
+     "Combat damage: 6 to divide. How much tramples over to Chulane, 3 life?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "3",
+    "of": 5,
+    "then": -1
+   },
+   {
+    "ask": [
+     "confirm",
+     "Dragon Breath",
+     "Use this optional triggered ability",
+     "MAIN1"
+    ],
+    "say": "Yes: put it on the stack",
+    "of": 2,
+    "then": 100
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Gurmag Angler 6/6 [Delve, Haste, Trample]: Attack Chulane, 3 life, 1 untapped creature(s)",
+    "of": 2,
+    "then": 101
+   },
+   {
+    "ask": [
+     "declare_blockers",
+     "",
+     "Declare blockers: one choice for each creature that can block",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Auramancer 1/1: Block Yidris's Gurmag Angler 6/6 [Delve, Haste, Trample] (attacking you)": 102,
+     "Auramancer 1/1: Don't block": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Gurmag Angler",
+     "Combat damage: 6 to divide. How much tramples over to Chulane, 3 life?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "3",
+    "of": 6,
+    "then": -1
+   },
+   {
+    "ask": [
+     "confirm",
+     "Dragon Breath",
+     "Use this optional triggered ability",
+     "MAIN1"
+    ],
+    "say": "Yes: put it on the stack",
+    "of": 2,
+    "then": 104
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Gurmag Angler 5/5 [Delve, Haste, Trample]: Attack Chulane, 3 life, 1 untapped creature(s)",
+    "of": 2,
+    "then": 105
+   },
+   {
+    "ask": [
+     "declare_blockers",
+     "",
+     "Declare blockers: one choice for each creature that can block",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Auramancer 2/2: Block Yidris's Gurmag Angler 5/5 [Delve, Haste, Trample] (attacking you)": 106,
+     "Auramancer 2/2: Don't block": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Gurmag Angler",
+     "Combat damage: 5 to divide. How much tramples over to Chulane, 3 life?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "3",
+    "of": 4,
+    "then": -1
+   },
+   {
+    "ask": [
+     "confirm",
+     "Dragon Breath",
+     "Use this optional triggered ability",
+     "MAIN1"
+    ],
+    "say": "Yes: put it on the stack",
+    "of": 2,
+    "then": 108
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Yidris's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Activate Fume Spitter: Sacrifice CARDNAME: Put a -1/-1 counter on target creature.": 109,
+     "Pass priority": 119
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Fume Spitter",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "if": {
+     "Fume Spitter 1/1 (yours, Battlefield)": 110,
+     "Auramancer 2/2 (yours, Battlefield)": 113,
+     "Gurmag Angler 6/6 (Yidris's, Battlefield)": 116
+    }
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Gurmag Angler 6/6 [Delve, Haste, Trample]: Attack Chulane, 3 life, 1 untapped creature(s)",
+    "of": 2,
+    "then": 111
+   },
+   {
+    "ask": [
+     "declare_blockers",
+     "",
+     "Declare blockers: one choice for each creature that can block",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Auramancer 2/2: Block Yidris's Gurmag Angler 6/6 [Delve, Haste, Trample] (attacking you)": 112,
+     "Auramancer 2/2: Don't block": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Gurmag Angler",
+     "Combat damage: 6 to divide. How much tramples over to Chulane, 3 life?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "3",
+    "of": 5,
+    "then": -1
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Gurmag Angler 6/6 [Delve, Haste, Trample]: Attack Chulane, 3 life, 1 untapped creature(s)",
+    "of": 2,
+    "then": 114
+   },
+   {
+    "ask": [
+     "declare_blockers",
+     "",
+     "Declare blockers: one choice for each creature that can block",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Auramancer 1/1: Block Yidris's Gurmag Angler 6/6 [Delve, Haste, Trample] (attacking you)": 115,
+     "Auramancer 1/1: Don't block": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Gurmag Angler",
+     "Combat damage: 6 to divide. How much tramples over to Chulane, 3 life?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "3",
+    "of": 6,
+    "then": -1
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Gurmag Angler 5/5 [Delve, Haste, Trample]: Attack Chulane, 3 life, 1 untapped creature(s)",
+    "of": 2,
+    "then": 117
+   },
+   {
+    "ask": [
+     "declare_blockers",
+     "",
+     "Declare blockers: one choice for each creature that can block",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Auramancer 2/2: Block Yidris's Gurmag Angler 5/5 [Delve, Haste, Trample] (attacking you)": 118,
+     "Auramancer 2/2: Don't block": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Gurmag Angler",
+     "Combat damage: 5 to divide. How much tramples over to Chulane, 3 life?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "3",
+    "of": 4,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Yidris's turn: choose a play or pass",
+     "COMBAT_BEGIN"
+    ],
+    "if": {
+     "Activate Fume Spitter: Sacrifice CARDNAME: Put a -1/-1 counter on target creature.": 120,
+     "Pass priority": 121
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Fume Spitter",
+     "Choose targets",
+     "COMBAT_BEGIN"
+    ],
+    "if": {
+     "Fume Spitter 1/1 (yours, Battlefield)": 110,
+     "Auramancer 2/2 (yours, Battlefield)": 113,
+     "Gurmag Angler 6/6 (Yidris's, Battlefield)": 116
+    }
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Gurmag Angler 6/6 [Delve, Haste, Trample]: Attack Chulane, 3 life, 2 untapped creature(s)",
+    "of": 2,
+    "then": 122
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Yidris's turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "if": {
+     "Activate Fume Spitter: Sacrifice CARDNAME: Put a -1/-1 counter on target creature.": 123,
+     "Pass priority": 130
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Fume Spitter",
+     "Choose targets",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "if": {
+     "Fume Spitter 1/1 (yours, Battlefield)": 124,
+     "Auramancer 2/2 (yours, Battlefield)": 126,
+     "Gurmag Angler 6/6 (Yidris's, Battlefield)": 128
+    }
+   },
+   {
+    "ask": [
+     "declare_blockers",
+     "",
+     "Declare blockers: one choice for each creature that can block",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Auramancer 2/2: Block Yidris's Gurmag Angler 6/6 [Delve, Haste, Trample] (attacking you)": 125,
+     "Auramancer 2/2: Don't block": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Gurmag Angler",
+     "Combat damage: 6 to divide. How much tramples over to Chulane, 3 life?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "3",
+    "of": 5,
+    "then": -1
+   },
+   {
+    "ask": [
+     "declare_blockers",
+     "",
+     "Declare blockers: one choice for each creature that can block",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Auramancer 1/1: Block Yidris's Gurmag Angler 6/6 [Delve, Haste, Trample] (attacking you)": 127,
+     "Auramancer 1/1: Don't block": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Gurmag Angler",
+     "Combat damage: 6 to divide. How much tramples over to Chulane, 3 life?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "3",
+    "of": 6,
+    "then": -1
+   },
+   {
+    "ask": [
+     "declare_blockers",
+     "",
+     "Declare blockers: one choice for each creature that can block",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Auramancer 2/2: Block Yidris's Gurmag Angler 5/5 [Delve, Haste, Trample] (attacking you)": 129,
+     "Auramancer 2/2: Don't block": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Gurmag Angler",
+     "Combat damage: 5 to divide. How much tramples over to Chulane, 3 life?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "3",
+    "of": 4,
+    "then": -1
+   },
+   {
+    "ask": [
+     "declare_blockers",
+     "",
+     "Declare blockers: one choice for each creature that can block",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Auramancer 2/2: Block Yidris's Gurmag Angler 6/6 [Delve, Haste, Trample] (attacking you) / Fume Spitter 1/1: Block Yidris's Gurmag Angler 6/6 [Delve, Haste, Trample] (attacking you)": 131,
+     "Auramancer 2/2: Don't block / Fume Spitter 1/1: Block Yidris's Gurmag Angler 6/6 [Delve, Haste, Trample] (attacking you)": 137,
+     "Auramancer 2/2: Block Yidris's Gurmag Angler 6/6 [Delve, Haste, Trample] (attacking you) / Fume Spitter 1/1: Don't block": 140,
+     "Auramancer 2/2: Don't block / Fume Spitter 1/1: Don't block": 146
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Yidris's turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Activate Fume Spitter: Sacrifice CARDNAME: Put a -1/-1 counter on target creature.": 132,
+     "Pass priority": 136
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Fume Spitter",
+     "Choose targets",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Fume Spitter 1/1 (yours, Battlefield)": 133,
+     "Auramancer 2/2 (yours, Battlefield)": 134,
+     "Gurmag Angler 6/6 (Yidris's, Battlefield)": 135
+    }
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Gurmag Angler",
+     "Combat damage: 6 to divide. How much tramples over to Chulane, 3 life?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "3",
+    "of": 5,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Gurmag Angler",
+     "Combat damage: 6 to divide. How much tramples over to Chulane, 3 life?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "3",
+    "of": 6,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Gurmag Angler",
+     "Combat damage: 5 to divide. How much tramples over to Chulane, 3 life?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "3",
+    "of": 4,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Gurmag Angler",
+     "Combat damage: 6 to divide. How much tramples over to Chulane, 3 life?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "3",
+    "of": 4,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Yidris's turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Activate Fume Spitter: Sacrifice CARDNAME: Put a -1/-1 counter on target creature.": 138,
+     "Pass priority": 139
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Fume Spitter",
+     "Choose targets",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Fume Spitter 1/1 (yours, Battlefield)": -1,
+     "Auramancer 2/2 (yours, Battlefield)": -1,
+     "Gurmag Angler 6/6 (Yidris's, Battlefield)": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Gurmag Angler",
+     "Combat damage: 6 to divide. How much tramples over to Chulane, 3 life?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "3",
+    "of": 6,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Yidris's turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Activate Fume Spitter: Sacrifice CARDNAME: Put a -1/-1 counter on target creature.": 141,
+     "Pass priority": 145
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Fume Spitter",
+     "Choose targets",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Fume Spitter 1/1 (yours, Battlefield)": 142,
+     "Auramancer 2/2 (yours, Battlefield)": 143,
+     "Gurmag Angler 6/6 (Yidris's, Battlefield)": 144
+    }
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Gurmag Angler",
+     "Combat damage: 6 to divide. How much tramples over to Chulane, 3 life?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "3",
+    "of": 5,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Gurmag Angler",
+     "Combat damage: 6 to divide. How much tramples over to Chulane, 3 life?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "3",
+    "of": 6,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Gurmag Angler",
+     "Combat damage: 5 to divide. How much tramples over to Chulane, 3 life?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "3",
+    "of": 4,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Gurmag Angler",
+     "Combat damage: 6 to divide. How much tramples over to Chulane, 3 life?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "3",
+    "of": 5,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Yidris's turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Activate Fume Spitter: Sacrifice CARDNAME: Put a -1/-1 counter on target creature.": 147,
+     "Pass priority": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Fume Spitter",
+     "Choose targets",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Fume Spitter 1/1 (yours, Battlefield)": -1,
+     "Auramancer 2/2 (yours, Battlefield)": -1,
+     "Gurmag Angler 6/6 (Yidris's, Battlefield)": -1
+    }
+   }
+  ],
+  "cards": [
+   "Compulsive Research",
+   "Disfigure",
+   "Fume Spitter",
+   "Gurmag Angler",
+   "Lightning Bolt",
+   "Swamp"
+  ],
+  "library": "shown",
+  "runs": 198,
+  "opponents_questions": 42,
+  "whole": true
+ },
+ "source": {
+  "published": "Pauper Puzzles 7: reduce reuse recycle",
+  "url": "https://pauperpuzzles.wordpress.com/"
+ },
+ "position": {
+  "names": [
+   "Yidris",
+   "Chulane"
+  ],
+  "round": 6,
+  "board": [
+   "activeplayer=p0",
+   "activephase=MAIN1",
+   "p0life=1",
+   "p0battlefield=Mountain;Mountain;Swamp;Island;Island;Forest;Archaeomancer",
+   "p0hand=Swamp;Gurmag Angler;Disfigure;Compulsive Research",
+   "p0graveyard=Dragon Breath",
+   "p0library=Dragon Fangs;Swamp;Lightning Bolt",
+   "p0exile=",
+   "p1life=6",
+   "p1battlefield=Fume Spitter;Auramancer",
+   "p1hand=",
+   "p1graveyard=",
+   "p1library=Plains;Island;Swamp;Mountain;Forest;Plains;Island;Swamp;Mountain;Forest",
+   "p1exile=",
+   "p0command=Yidris, Maelstrom Wielder|IsCommander",
+   "p1command=Chulane, Teller of Tales|IsCommander"
+  ],
+  "copies": [],
+  "commander_damage": [],
+  "commander_casts": [
+   {
+    "owner": 0,
+    "commander": "Yidris, Maelstrom Wielder",
+    "n": 4
+   },
+   {
+    "owner": 1,
+    "commander": "Chulane, Teller of Tales",
+    "n": 4
+   }
+  ]
+ }
+}

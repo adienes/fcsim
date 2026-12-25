@@ -1,0 +1,389 @@
+{
+ "id": "possibility-storm-adventures-in-the-forgotten-realms-9e327",
+ "scored": "won if the game is won before an opponent takes a turn, or by its draw from an empty library",
+ "to_move": "Lazav",
+ "commander": [
+  "Lazav, Dimir Mastermind"
+ ],
+ "theme": "Possibility Storm - Adventures in the Forgotten Realms #03",
+ "shown": {
+  "hands": true,
+  "library": true
+ },
+ "view": {
+  "turn": 1,
+  "round": 6,
+  "phase": "MAIN1",
+  "active_player": "Lazav",
+  "priority_player": "Lazav",
+  "viewer": "Lazav",
+  "is_your_turn": true,
+  "players": [
+   {
+    "name": "Lazav",
+    "life": 20,
+    "alive": true,
+    "hand_count": 1,
+    "library_count": 5,
+    "lands_played_this_turn": 0,
+    "max_land_plays": 1,
+    "command_zone": [
+     {
+      "id": 17,
+      "name": "Lazav, Dimir Mastermind",
+      "mana_cost": "{U}{U}{B}{B}",
+      "mana_value": 4,
+      "types": "Legendary Creature - Shapeshifter",
+      "is_commander": true,
+      "times_cast": 4,
+      "text": "Hexproof\\nWhenever a creature card is put into an opponent's graveyard from anywhere, you may have Lazav, Dimir Mastermind become a copy of that card, except its name is Lazav, Dimir Mastermind, it's legendary in addition to its other types, and it has hexproof and this ability."
+     }
+    ],
+    "battlefield": [
+     {
+      "id": 7,
+      "name": "Spare Dagger",
+      "types": "Artifact - Equipment",
+      "text": "Equipped creature gets +1/+0 and has \"Whenever this creature attacks, you may sacrifice Spare Dagger. When you do, this creature deals 1 damage to any target.\"\\nEquip {1} ({1}: Attach to target creature you control. Equip only as a sorcery.)",
+      "keywords": [
+       "Equip:1"
+      ]
+     },
+     {
+      "id": 8,
+      "name": "Elspeth's Nightmare",
+      "types": "Enchantment - Saga",
+      "text": "(As this Saga enters and after your draw step, add a lore counter. Sacrifice after III.)\\nI — Destroy target creature an opponent controls with power 2 or less.\\nII — Target opponent reveals their hand. You choose a noncreature, nonland card from it. That player discards that card.\\nIII — Exile target opponent's graveyard.",
+      "counters": {
+       "Lore": 2
+      }
+     },
+     {
+      "id": 9,
+      "name": "Hive of the Eye Tyrant",
+      "types": "Land",
+      "text": "If you control two or more other lands, Hive of the Eye Tyrant enters tapped.\\n{T}: Add {B}.\\n{3}{B}: Until end of turn, Hive of the Eye Tyrant becomes a 3/3 black Beholder creature with menace and \"Whenever this creature attacks, exile target card from defending player's graveyard.\" It's still a land."
+     },
+     {
+      "id": 10,
+      "name": "Hive of the Eye Tyrant",
+      "types": "Land",
+      "text": "If you control two or more other lands, Hive of the Eye Tyrant enters tapped.\\n{T}: Add {B}.\\n{3}{B}: Until end of turn, Hive of the Eye Tyrant becomes a 3/3 black Beholder creature with menace and \"Whenever this creature attacks, exile target card from defending player's graveyard.\" It's still a land."
+     },
+     {
+      "id": 11,
+      "name": "Hive of the Eye Tyrant",
+      "types": "Land",
+      "text": "If you control two or more other lands, Hive of the Eye Tyrant enters tapped.\\n{T}: Add {B}.\\n{3}{B}: Until end of turn, Hive of the Eye Tyrant becomes a 3/3 black Beholder creature with menace and \"Whenever this creature attacks, exile target card from defending player's graveyard.\" It's still a land."
+     },
+     {
+      "id": 12,
+      "name": "Swamp",
+      "types": "Basic Land - Swamp",
+      "text": "({T}: Add {B}.)"
+     },
+     {
+      "id": 13,
+      "name": "Swamp",
+      "types": "Basic Land - Swamp",
+      "text": "({T}: Add {B}.)"
+     },
+     {
+      "id": 14,
+      "name": "Swamp",
+      "types": "Basic Land - Swamp",
+      "text": "({T}: Add {B}.)"
+     },
+     {
+      "id": 15,
+      "name": "Swamp",
+      "types": "Basic Land - Swamp",
+      "text": "({T}: Add {B}.)"
+     },
+     {
+      "id": 16,
+      "name": "Swamp",
+      "types": "Basic Land - Swamp",
+      "text": "({T}: Add {B}.)"
+     }
+    ],
+    "lands_total": 8,
+    "lands_untapped": 8,
+    "mana_available": 8,
+    "mana_sources": [
+     "Hive of the Eye Tyrant: {T}: Add {B}.",
+     "Hive of the Eye Tyrant: {T}: Add {B}.",
+     "Hive of the Eye Tyrant: {T}: Add {B}.",
+     "Swamp: {T}: Add {B}.",
+     "Swamp: {T}: Add {B}.",
+     "Swamp: {T}: Add {B}.",
+     "Swamp: {T}: Add {B}.",
+     "Swamp: {T}: Add {B}."
+    ],
+    "graveyard": [],
+    "graveyard_count": 0,
+    "known_library": [
+     {
+      "name": "Plains",
+      "from_top": 1
+     },
+     {
+      "name": "Forest",
+      "from_bottom": 1
+     },
+     {
+      "name": "Island",
+      "from_top": 2
+     },
+     {
+      "name": "Mountain",
+      "from_bottom": 2
+     },
+     {
+      "name": "Swamp",
+      "from_top": 3
+     }
+    ]
+   },
+   {
+    "name": "Olivia Voldaren",
+    "life": 3,
+    "alive": true,
+    "hand_count": 3,
+    "library_count": 10,
+    "lands_played_this_turn": 0,
+    "max_land_plays": 1,
+    "command_zone": [
+     {
+      "id": 35,
+      "name": "Olivia Voldaren",
+      "mana_cost": "{2}{B}{R}",
+      "mana_value": 4,
+      "types": "Legendary Creature - Vampire",
+      "is_commander": true,
+      "times_cast": 4,
+      "text": "Flying\\n{1}{R}: Olivia Voldaren deals 1 damage to another target creature. That creature becomes a Vampire in addition to its other types. Put a +1/+1 counter on Olivia Voldaren.\\n{3}{B}{B}: Gain control of target Vampire for as long as you control Olivia Voldaren."
+     }
+    ],
+    "effects": [
+     "Flamescroll Celebrant (38)'s Effect: Your opponents can't cast spells. Your opponents can't activate planeswalkers' loyalty abilities."
+    ],
+    "battlefield": [
+     {
+      "id": 33,
+      "name": "Nine Lives",
+      "types": "Enchantment",
+      "text": "Hexproof\\nIf a source would deal damage to you, prevent that damage and put an incarnation counter on Nine Lives.\\nWhen there are nine or more incarnation counters on Nine Lives, exile it.\\nWhen Nine Lives leaves the battlefield, you lose the game.",
+      "keywords": [
+       "Hexproof"
+      ],
+      "counters": {
+       "Incarnation": 6
+      }
+     },
+     {
+      "id": 34,
+      "name": "Speaker of the Heavens",
+      "types": "Creature - Human Cleric",
+      "text": "Vigilance, lifelink\\n{T}: Create a 4/4 white Angel creature token with flying. Activate only if you have at least 7 life more than your starting life total and only as a sorcery.",
+      "power": 1,
+      "toughness": 1,
+      "keywords": [
+       "Vigilance",
+       "Lifelink"
+      ]
+     }
+    ],
+    "lands_total": 0,
+    "lands_untapped": 0,
+    "mana_available": 0,
+    "graveyard": [],
+    "graveyard_count": 0,
+    "known_hand": [
+     "Indomitable Will",
+     "Indomitable Will",
+     "Indomitable Will"
+    ]
+   }
+  ],
+  "hand": [
+   {
+    "id": 1,
+    "name": "Pharika's Libation",
+    "mana_cost": "{2}{B}",
+    "mana_value": 3,
+    "types": "Instant",
+    "oracle_text": "Choose one —\\n• Target opponent sacrifices a creature.\\n• Target opponent sacrifices an enchantment."
+   }
+  ],
+  "stack": [
+   {
+    "id": 469022,
+    "source": "Elspeth's Nightmare",
+    "controller": "Lazav",
+    "is_spell": false,
+    "is_trigger": true,
+    "description": "II — Target opponent reveals their hand. You choose a noncreature, nonland card from it. That player discards that card. (Targeting: [[Olivia Voldaren]]) [Added once: Elspeth's Nightmare (8)]",
+    "targets": [
+     "Olivia Voldaren"
+    ]
+   }
+  ],
+  "recent_log": [],
+  "log_size": 9,
+  "known_texts": {
+   "Indomitable Will": "{1}{W} [Enchantment - Aura] Flash\\nEnchant creature\\nEnchanted creature gets +1/+2."
+  }
+ },
+ "kind": {
+  "opponents": 1,
+  "their_life": {
+   "Olivia Voldaren": 3
+  },
+  "won_by": [
+   "an effect"
+  ],
+  "plays": 4,
+  "questions": 5,
+  "extra_turns": 0,
+  "shuffles": 0,
+  "attack_wins": "no",
+  "forge_ai_wins_unopposed": false,
+  "random_wins_unopposed": "1/20"
+ },
+ "measure": {
+  "score": 4.2,
+  "bits": 3.0,
+  "decisions": 6,
+  "losing": 3,
+  "trapped": 0,
+  "plays": 3,
+  "forks": 0,
+  "first": [
+   4,
+   4
+  ],
+  "pages": 6
+ },
+ "proof": {
+  "book": [
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 4,
+    "then": 1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Activate Hive of the Eye Tyrant: {3}{B}: Until end of turn, CARDNAME becomes a 3/3 black Beholder creature with menace and \"Whenever this creature attacks, exile target card from defending player's graveyard.\" It's still a land.",
+    "of": 4,
+    "then": 2
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Activate Spare Dagger: Equip {1} ({1}: Attach to target creature you control. Equip only as a sorcery.)",
+    "of": 2,
+    "then": 3
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Hive of the Eye Tyrant 4/3 [Menace]: Don't attack",
+    "of": 2,
+    "then": 4
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "CLEANUP"
+    ],
+    "say": "Cast Pharika's Libation {2}{B}",
+    "of": 2,
+    "then": 5
+   },
+   {
+    "ask": [
+     "choose_modes",
+     "Pharika's Libation",
+     "Choose modes",
+     "CLEANUP"
+    ],
+    "say": "Target opponent sacrifices an enchantment.",
+    "of": 2,
+    "then": -1
+   }
+  ],
+  "cards": [
+   "Hive of the Eye Tyrant",
+   "Pharika's Libation",
+   "Spare Dagger"
+  ],
+  "library": "shown",
+  "runs": 3,
+  "opponents_questions": 0,
+  "whole": true
+ },
+ "source": {
+  "published": "Possibility Storm - Adventures in the Forgotten Realms #03",
+  "url": "https://i0.wp.com/www.possibilitystorm.com/wp-content/uploads/2021/08/181.-AFR3-scaled.jpg"
+ },
+ "position": {
+  "names": [
+   "Lazav",
+   "Olivia Voldaren"
+  ],
+  "round": 6,
+  "board": [
+   "p0life=20",
+   "p1life=3",
+   "turn=1",
+   "activeplayer=p0",
+   "activephase=DRAW",
+   "activephaseadvance=MAIN1",
+   "p0hand=Pharika's Libation",
+   "p0battlefield=Spare Dagger;Elspeth's Nightmare|Counters:LORE=1;Hive of the Eye Tyrant;Hive of the Eye Tyrant;Hive of the Eye Tyrant;Swamp;Swamp;Swamp;Swamp;Swamp",
+   "p1hand=Indomitable Will;Indomitable Will;Indomitable Will",
+   "p1battlefield=Nine Lives|Counters:INCARNATION=6;Speaker of the Heavens",
+   "p1precast=Revel in Silence",
+   "p0library=Plains;Island;Swamp;Mountain;Forest",
+   "p1library=Plains;Island;Swamp;Mountain;Forest;Plains;Island;Swamp;Mountain;Forest",
+   "p0command=Lazav, Dimir Mastermind|IsCommander",
+   "p1command=Olivia Voldaren|IsCommander"
+  ],
+  "copies": [],
+  "commander_damage": [],
+  "commander_casts": [
+   {
+    "owner": 0,
+    "commander": "Lazav, Dimir Mastermind",
+    "n": 4
+   },
+   {
+    "owner": 1,
+    "commander": "Olivia Voldaren",
+    "n": 4
+   }
+  ]
+ }
+}

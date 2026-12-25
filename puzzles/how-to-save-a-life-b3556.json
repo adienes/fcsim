@@ -1,0 +1,822 @@
+{
+ "id": "how-to-save-a-life-b3556",
+ "scored": "won if the game is won before an opponent takes a turn, or by its draw from an empty library",
+ "to_move": "Winota",
+ "commander": [
+  "Winota, Joiner of Forces"
+ ],
+ "theme": "how to save a life",
+ "shown": {
+  "hands": true,
+  "library": true
+ },
+ "view": {
+  "turn": 1,
+  "round": 6,
+  "phase": "END_OF_TURN",
+  "active_player": "Talrand",
+  "priority_player": "Talrand",
+  "viewer": "Winota",
+  "is_your_turn": false,
+  "players": [
+   {
+    "name": "Winota",
+    "life": 13,
+    "alive": true,
+    "hand_count": 2,
+    "library_count": 5,
+    "lands_played_this_turn": 0,
+    "max_land_plays": 1,
+    "command_zone": [
+     {
+      "id": 24,
+      "name": "Winota, Joiner of Forces",
+      "mana_cost": "{2}{R}{W}",
+      "mana_value": 4,
+      "types": "Legendary Creature - Human Warrior",
+      "is_commander": true,
+      "times_cast": 4,
+      "text": "Whenever a non-Human creature you control attacks, look at the top six cards of your library. You may put a Human creature card from among them onto the battlefield tapped and attacking. It gains indestructible until end of turn. Put the rest of the cards on the bottom of your library in a random order."
+     }
+    ],
+    "battlefield": [
+     {
+      "id": 8,
+      "name": "Near-Death Experience",
+      "types": "Enchantment",
+      "text": "At the beginning of your upkeep, if you have exactly 1 life, you win the game."
+     },
+     {
+      "id": 9,
+      "name": "Fireslinger",
+      "types": "Creature - Human Wizard",
+      "text": "{T}: Fireslinger deals 1 damage to any target and 1 damage to you.",
+      "power": 1,
+      "toughness": 1
+     },
+     {
+      "id": 10,
+      "name": "Bogardan Firefiend",
+      "types": "Creature - Elemental Spirit",
+      "text": "When Bogardan Firefiend dies, it deals 2 damage to target creature.",
+      "power": 2,
+      "toughness": 1
+     },
+     {
+      "id": 11,
+      "name": "Onulet",
+      "types": "Artifact Creature - Construct",
+      "text": "When Onulet dies, you gain 2 life.",
+      "power": 2,
+      "toughness": 2
+     },
+     {
+      "id": 12,
+      "name": "Reliquary Monk",
+      "types": "Creature - Human Monk Cleric",
+      "text": "When Reliquary Monk dies, destroy target artifact or enchantment.",
+      "power": 2,
+      "toughness": 2
+     },
+     {
+      "id": 13,
+      "name": "Goblin Artillery",
+      "types": "Creature - Goblin Warrior",
+      "text": "{T}: Goblin Artillery deals 2 damage to any target and 3 damage to you.",
+      "power": 1,
+      "toughness": 3
+     },
+     {
+      "id": 14,
+      "name": "Hissing Iguanar",
+      "types": "Creature - Lizard",
+      "text": "Whenever another creature dies, you may have Hissing Iguanar deal 1 damage to target player or planeswalker.",
+      "power": 3,
+      "toughness": 1
+     },
+     {
+      "id": 15,
+      "name": "Magma Phoenix",
+      "types": "Creature - Phoenix",
+      "text": "Flying\\nWhen Magma Phoenix dies, it deals 3 damage to each creature and each player.\\n{3}{R}{R}: Return Magma Phoenix from your graveyard to your hand.",
+      "power": 3,
+      "toughness": 3,
+      "keywords": [
+       "Flying"
+      ]
+     },
+     {
+      "id": 16,
+      "name": "Su-Chi",
+      "types": "Artifact Creature - Construct",
+      "text": "When Su-Chi dies, add {C}{C}{C}{C}.",
+      "power": 4,
+      "toughness": 4
+     },
+     {
+      "id": 17,
+      "name": "Plains",
+      "types": "Basic Land - Plains",
+      "text": "({T}: Add {W}.)"
+     },
+     {
+      "id": 18,
+      "name": "Plains",
+      "types": "Basic Land - Plains",
+      "text": "({T}: Add {W}.)",
+      "tapped": true
+     },
+     {
+      "id": 19,
+      "name": "Plains",
+      "types": "Basic Land - Plains",
+      "text": "({T}: Add {W}.)",
+      "tapped": true
+     },
+     {
+      "id": 20,
+      "name": "Mountain",
+      "types": "Basic Land - Mountain",
+      "text": "({T}: Add {R}.)"
+     },
+     {
+      "id": 21,
+      "name": "Mountain",
+      "types": "Basic Land - Mountain",
+      "text": "({T}: Add {R}.)",
+      "tapped": true
+     },
+     {
+      "id": 22,
+      "name": "New Benalia",
+      "types": "Land",
+      "text": "New Benalia enters tapped.\\nWhen New Benalia enters, scry 1. (Look at the top card of your library. You may put that card on the bottom.)\\n{T}: Add {W}.",
+      "tapped": true
+     },
+     {
+      "id": 23,
+      "name": "Smoldering Crater",
+      "types": "Land",
+      "text": "Smoldering Crater enters tapped.\\n{T}: Add {R}.\\nCycling {2} ({2}, Discard this card: Draw a card.)",
+      "tapped": true,
+      "keywords": [
+       "Cycling:2"
+      ]
+     }
+    ],
+    "lands_total": 7,
+    "lands_untapped": 2,
+    "mana_available": 2,
+    "mana_sources": [
+     "Plains: {T}: Add {W}.",
+     "Mountain: {T}: Add {R}."
+    ],
+    "graveyard": [],
+    "graveyard_count": 0,
+    "known_library": [
+     {
+      "name": "Plains",
+      "from_top": 1
+     },
+     {
+      "name": "Forest",
+      "from_bottom": 1
+     },
+     {
+      "name": "Island",
+      "from_top": 2
+     },
+     {
+      "name": "Mountain",
+      "from_bottom": 2
+     },
+     {
+      "name": "Swamp",
+      "from_top": 3
+     }
+    ]
+   },
+   {
+    "name": "Talrand",
+    "life": 41,
+    "alive": true,
+    "hand_count": 0,
+    "library_count": 10,
+    "lands_played_this_turn": 0,
+    "max_land_plays": 1,
+    "command_zone": [
+     {
+      "id": 50,
+      "name": "Talrand, Sky Summoner",
+      "mana_cost": "{2}{U}{U}",
+      "mana_value": 4,
+      "types": "Legendary Creature - Merfolk Wizard",
+      "is_commander": true,
+      "times_cast": 4,
+      "text": "Whenever you cast an instant or sorcery spell, create a 2/2 blue Drake creature token with flying."
+     }
+    ],
+    "battlefield": [
+     {
+      "id": 37,
+      "name": "Phelddagrif",
+      "types": "Legendary Creature - Phelddagrif",
+      "text": "{G}: Phelddagrif gains trample until end of turn. Target opponent creates a 1/1 green Hippo creature token.\\n{W}: Phelddagrif gains flying until end of turn. Target opponent gains 2 life.\\n{U}: Return Phelddagrif to its owner's hand. Target opponent may draw a card.",
+      "power": 4,
+      "toughness": 4
+     },
+     {
+      "id": 38,
+      "name": "Prime Speaker Zegana",
+      "types": "Legendary Creature - Merfolk Wizard",
+      "text": "Prime Speaker Zegana enters with X +1/+1 counters on it, where X is the greatest power among other creatures you control.\\nWhen Prime Speaker Zegana enters, draw cards equal to its power.",
+      "power": 7,
+      "toughness": 7,
+      "counters": {
+       "+1/+1": 6
+      }
+     },
+     {
+      "id": 39,
+      "name": "Wall of Denial",
+      "types": "Creature - Wall",
+      "text": "Defender, flying\\nShroud (This creature can't be the target of spells or abilities.)",
+      "power": 0,
+      "toughness": 8,
+      "keywords": [
+       "Defender",
+       "Flying",
+       "Shroud"
+      ]
+     },
+     {
+      "id": 40,
+      "name": "Sun Titan",
+      "types": "Creature - Giant",
+      "text": "Vigilance\\nWhenever Sun Titan enters or attacks, you may return target permanent card with mana value 3 or less from your graveyard to the battlefield.",
+      "power": 6,
+      "toughness": 6,
+      "keywords": [
+       "Vigilance"
+      ]
+     },
+     {
+      "id": 41,
+      "name": "Soltari Visionary",
+      "types": "Creature - Soltari Cleric",
+      "text": "Shadow (This creature can block or be blocked by only creatures with shadow.)\\nWhenever Soltari Visionary deals damage to a player, destroy target enchantment that player controls.",
+      "power": 2,
+      "toughness": 2,
+      "sick": true,
+      "keywords": [
+       "Shadow"
+      ]
+     },
+     {
+      "id": 42,
+      "name": "Plains",
+      "types": "Basic Land - Plains",
+      "text": "({T}: Add {W}.)",
+      "tapped": true
+     },
+     {
+      "id": 43,
+      "name": "Plains",
+      "types": "Basic Land - Plains",
+      "text": "({T}: Add {W}.)",
+      "tapped": true
+     },
+     {
+      "id": 44,
+      "name": "Plains",
+      "types": "Basic Land - Plains",
+      "text": "({T}: Add {W}.)",
+      "tapped": true
+     },
+     {
+      "id": 45,
+      "name": "Plains",
+      "types": "Basic Land - Plains",
+      "text": "({T}: Add {W}.)",
+      "tapped": true
+     },
+     {
+      "id": 46,
+      "name": "Azorius Chancery",
+      "types": "Land",
+      "text": "Azorius Chancery enters tapped.\\nWhen Azorius Chancery enters, return a land you control to its owner's hand.\\n{T}: Add {W}{U}.",
+      "tapped": true
+     },
+     {
+      "id": 47,
+      "name": "Seaside Citadel",
+      "types": "Land",
+      "text": "Seaside Citadel enters tapped.\\n{T}: Add {G}, {W}, or {U}.",
+      "tapped": true
+     },
+     {
+      "id": 48,
+      "name": "Blossoming Sands",
+      "types": "Land",
+      "text": "Blossoming Sands enters tapped.\\nWhen Blossoming Sands enters, you gain 1 life.\\n{T}: Add {G} or {W}.",
+      "tapped": true
+     },
+     {
+      "id": 49,
+      "name": "Reflecting Pool",
+      "types": "Land",
+      "text": "{T}: Add one mana of any type that a land you control could produce.",
+      "tapped": true
+     }
+    ],
+    "lands_total": 8,
+    "lands_untapped": 0,
+    "mana_available": 0,
+    "graveyard": [],
+    "graveyard_count": 0
+   }
+  ],
+  "hand": [
+   {
+    "id": 1,
+    "name": "Parapet",
+    "mana_cost": "{1}{W}",
+    "mana_value": 2,
+    "types": "Enchantment",
+    "oracle_text": "You may cast Parapet as though it had flash. If you cast it any time a sorcery couldn't have been cast, the controller of the permanent it becomes sacrifices it at the beginning of the next cleanup step.\\nCreatures you control get +0/+1."
+   },
+   {
+    "id": 2,
+    "name": "Lightning Blast",
+    "mana_cost": "{3}{R}",
+    "mana_value": 4,
+    "types": "Instant",
+    "oracle_text": "Lightning Blast deals 4 damage to any target."
+   }
+  ],
+  "stack": [],
+  "recent_log": [],
+  "log_size": 9
+ },
+ "kind": {
+  "opponents": 1,
+  "their_life": {
+   "Talrand": 41
+  },
+  "won_by": [
+   "Near-Death Experience wins the game"
+  ],
+  "plays": 4,
+  "questions": 12,
+  "extra_turns": 0,
+  "shuffles": 0,
+  "attack_wins": "no",
+  "forge_ai_wins_unopposed": false,
+  "random_wins_unopposed": "0/20"
+ },
+ "measure": {},
+ "proof": {
+  "book": [
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Talrand's turn: choose a play or pass",
+     "END_OF_TURN"
+    ],
+    "say": "Activate Fireslinger: {T}: CARDNAME deals 1 damage to any target and 1 damage to you.",
+    "of": 4,
+    "then": 1
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Fireslinger",
+     "Choose targets",
+     "END_OF_TURN"
+    ],
+    "say": "Bogardan Firefiend 2/1 (yours, Battlefield)",
+    "of": 14,
+    "then": 2
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Talrand's turn: choose a play or pass",
+     "END_OF_TURN"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 3
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "",
+     "Order your simultaneous triggers: list all of them, the first to resolve first",
+     "END_OF_TURN"
+    ],
+    "say": "Hissing Iguanar (trigger) / Bogardan Firefiend (trigger)",
+    "of": 1,
+    "then": 4
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Bogardan Firefiend",
+     "Choose targets",
+     "END_OF_TURN"
+    ],
+    "say": "Su-Chi 4/4 (yours, Battlefield)",
+    "of": 11,
+    "then": 5
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Hissing Iguanar",
+     "Choose targets",
+     "END_OF_TURN"
+    ],
+    "say": "Winota (you), 12 life",
+    "of": 2,
+    "then": 6
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Talrand's turn: choose a play or pass",
+     "END_OF_TURN"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 7
+   },
+   {
+    "ask": [
+     "confirm",
+     "Hissing Iguanar",
+     "Use this optional triggered ability",
+     "END_OF_TURN"
+    ],
+    "say": "Yes: put it on the stack",
+    "of": 2,
+    "then": 8
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Talrand's turn: choose a play or pass",
+     "END_OF_TURN"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 9
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Talrand's turn: choose a play or pass",
+     "END_OF_TURN"
+    ],
+    "say": "Activate Goblin Artillery: {T}: CARDNAME deals 2 damage to any target and 3 damage to you.",
+    "of": 3,
+    "then": 10
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Goblin Artillery",
+     "Choose targets",
+     "END_OF_TURN"
+    ],
+    "say": "Su-Chi 4/4 (yours, Battlefield)",
+    "of": 13,
+    "then": 11
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Talrand's turn: choose a play or pass",
+     "END_OF_TURN"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 12
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "",
+     "Order your simultaneous triggers: list all of them, the first to resolve first",
+     "END_OF_TURN"
+    ],
+    "say": "Hissing Iguanar (trigger) / Su-Chi (trigger)",
+    "of": 1,
+    "then": 13
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Hissing Iguanar",
+     "Choose targets",
+     "END_OF_TURN"
+    ],
+    "say": "Winota (you), 8 life",
+    "of": 2,
+    "then": 14
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Talrand's turn: choose a play or pass",
+     "END_OF_TURN"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 15
+   },
+   {
+    "ask": [
+     "confirm",
+     "Hissing Iguanar",
+     "Use this optional triggered ability",
+     "END_OF_TURN"
+    ],
+    "say": "Yes: put it on the stack",
+    "of": 2,
+    "then": 16
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Talrand's turn: choose a play or pass",
+     "END_OF_TURN"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 17
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Talrand's turn: choose a play or pass",
+     "END_OF_TURN"
+    ],
+    "say": "Cast Parapet {1}{W}",
+    "of": 3,
+    "then": 18
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Talrand's turn: choose a play or pass",
+     "END_OF_TURN"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 19
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Talrand's turn: choose a play or pass",
+     "END_OF_TURN"
+    ],
+    "say": "Cast Lightning Blast {3}{R}",
+    "of": 2,
+    "then": 20
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Lightning Blast",
+     "Choose targets",
+     "END_OF_TURN"
+    ],
+    "say": "Magma Phoenix 3/4 (yours, Battlefield)",
+    "of": 12,
+    "then": 21
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "",
+     "Order your simultaneous triggers: list all of them, the first to resolve first",
+     "END_OF_TURN"
+    ],
+    "say": "Hissing Iguanar (trigger) / Magma Phoenix (trigger)",
+    "of": 1,
+    "then": 22
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Hissing Iguanar",
+     "Choose targets",
+     "END_OF_TURN"
+    ],
+    "say": "Winota (you), 7 life",
+    "of": 2,
+    "then": 23
+   },
+   {
+    "ask": [
+     "confirm",
+     "Hissing Iguanar",
+     "Use this optional triggered ability",
+     "END_OF_TURN"
+    ],
+    "say": "Yes: put it on the stack",
+    "of": 2,
+    "then": 24
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "",
+     "Order your simultaneous triggers: list all of them, the first to resolve first",
+     "END_OF_TURN"
+    ],
+    "say": "Reliquary Monk (trigger) / Onulet (trigger) / Hissing Iguanar (trigger) (4 copies) / Hissing Iguanar (trigger) (4 copies) / Hissing Iguanar (trigger) (4 copies) / Hissing Iguanar (trigger) (4 copies)",
+    "of": 6,
+    "then": 25
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Hissing Iguanar",
+     "Choose targets",
+     "END_OF_TURN"
+    ],
+    "say": "Winota (you), 3 life",
+    "of": 2,
+    "then": 26
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Hissing Iguanar",
+     "Choose targets",
+     "END_OF_TURN"
+    ],
+    "say": "Winota (you), 3 life",
+    "of": 2,
+    "then": 27
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Hissing Iguanar",
+     "Choose targets",
+     "END_OF_TURN"
+    ],
+    "say": "Winota (you), 3 life",
+    "of": 2,
+    "then": 28
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Hissing Iguanar",
+     "Choose targets",
+     "END_OF_TURN"
+    ],
+    "say": "Winota (you), 3 life",
+    "of": 2,
+    "then": 29
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Reliquary Monk",
+     "Choose targets",
+     "END_OF_TURN"
+    ],
+    "say": "Parapet (yours, Battlefield)",
+    "of": 2,
+    "then": 30
+   },
+   {
+    "ask": [
+     "confirm",
+     "Hissing Iguanar",
+     "Use this optional triggered ability",
+     "END_OF_TURN"
+    ],
+    "say": "Yes: put it on the stack",
+    "of": 2,
+    "then": 31
+   },
+   {
+    "ask": [
+     "confirm",
+     "Hissing Iguanar",
+     "Use this optional triggered ability",
+     "END_OF_TURN"
+    ],
+    "say": "Yes: put it on the stack",
+    "of": 2,
+    "then": 32
+   },
+   {
+    "ask": [
+     "confirm",
+     "Hissing Iguanar",
+     "Use this optional triggered ability",
+     "END_OF_TURN"
+    ],
+    "say": "Yes: put it on the stack",
+    "of": 2,
+    "then": 33
+   },
+   {
+    "ask": [
+     "confirm",
+     "Hissing Iguanar",
+     "Use this optional triggered ability",
+     "END_OF_TURN"
+    ],
+    "say": "Yes: put it on the stack",
+    "of": 2,
+    "then": 34
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "UPKEEP"
+    ],
+    "say": "Pass priority",
+    "of": 1,
+    "then": -1
+   }
+  ],
+  "cards": [
+   "Fireslinger",
+   "Goblin Artillery",
+   "Lightning Blast",
+   "Parapet"
+  ],
+  "library": "shown",
+  "runs": 3,
+  "opponents_questions": 0,
+  "whole": true
+ },
+ "source": {
+  "published": "Perplexing Chimera 7: how to save a life",
+  "url": "https://perplexingchimera.com/",
+  "changed": "Phelddagrif does not have the flying it was given that turn, which ends before it matters"
+ },
+ "position": {
+  "names": [
+   "Winota",
+   "Talrand"
+  ],
+  "round": 6,
+  "board": [
+   "activeplayer=p1",
+   "activephase=END_OF_TURN",
+   "p0life=13",
+   "p0battlefield=Near-Death Experience;Fireslinger;Bogardan Firefiend;Onulet;Reliquary Monk;Goblin Artillery;Hissing Iguanar;Magma Phoenix;Su-Chi;Plains;Plains|Tapped;Plains|Tapped;Mountain;Mountain|Tapped;New Benalia|Tapped;Smoldering Crater|Tapped",
+   "p0hand=Parapet;Lightning Blast",
+   "p0graveyard=",
+   "p0library=Plains;Island;Swamp;Mountain;Forest",
+   "p0exile=",
+   "p1life=41",
+   "p1battlefield=Phelddagrif;Prime Speaker Zegana|Counters:P1P1=6;Wall of Denial;Sun Titan;Soltari Visionary|SummonSick;Plains|Tapped;Plains|Tapped;Plains|Tapped;Plains|Tapped;Azorius Chancery|Tapped;Seaside Citadel|Tapped;Blossoming Sands|Tapped;Reflecting Pool|Tapped",
+   "p1hand=",
+   "p1graveyard=",
+   "p1library=Plains;Island;Swamp;Mountain;Forest;Plains;Island;Swamp;Mountain;Forest",
+   "p1exile=",
+   "p0command=Winota, Joiner of Forces|IsCommander",
+   "p1command=Talrand, Sky Summoner|IsCommander"
+  ],
+  "copies": [],
+  "commander_damage": [],
+  "commander_casts": [
+   {
+    "owner": 0,
+    "commander": "Winota, Joiner of Forces",
+    "n": 4
+   },
+   {
+    "owner": 1,
+    "commander": "Talrand, Sky Summoner",
+    "n": 4
+   }
+  ],
+  "opening": []
+ }
+}

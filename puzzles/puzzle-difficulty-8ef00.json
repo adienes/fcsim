@@ -1,0 +1,967 @@
+{
+ "id": "puzzle-difficulty-8ef00",
+ "scored": "won if the game is won before an opponent takes a turn, or by its draw from an empty library",
+ "to_move": "Rakdos",
+ "commander": [
+  "Rakdos, Lord of Riots"
+ ],
+ "theme": "Puzzle 2 (difficulty: 5/10)",
+ "shown": {
+  "hands": true,
+  "library": true
+ },
+ "view": {
+  "turn": 1,
+  "round": 6,
+  "phase": "MAIN2",
+  "active_player": "Rakdos",
+  "priority_player": "Rakdos",
+  "viewer": "Rakdos",
+  "is_your_turn": true,
+  "players": [
+   {
+    "name": "Rakdos",
+    "life": 1,
+    "alive": true,
+    "hand_count": 4,
+    "library_count": 0,
+    "lands_played_this_turn": 0,
+    "max_land_plays": 1,
+    "command_zone": [
+     {
+      "id": 18,
+      "name": "Rakdos, Lord of Riots",
+      "mana_cost": "{B}{B}{R}{R}",
+      "mana_value": 4,
+      "types": "Legendary Creature - Demon",
+      "is_commander": true,
+      "times_cast": 4,
+      "text": "You can't cast this spell unless an opponent lost life this turn.\\nFlying, trample\\nCreature spells you cast cost {1} less to cast for each 1 life your opponents have lost this turn."
+     }
+    ],
+    "battlefield": [
+     {
+      "id": 6,
+      "name": "Mountain",
+      "types": "Basic Land - Mountain",
+      "text": "({T}: Add {R}.)"
+     },
+     {
+      "id": 7,
+      "name": "Mountain",
+      "types": "Basic Land - Mountain",
+      "text": "({T}: Add {R}.)"
+     },
+     {
+      "id": 8,
+      "name": "Mountain",
+      "types": "Basic Land - Mountain",
+      "text": "({T}: Add {R}.)"
+     },
+     {
+      "id": 9,
+      "name": "Blinkmoth Nexus",
+      "types": "Land",
+      "text": "{T}: Add {C}.\\n{1}: Blinkmoth Nexus becomes a 1/1 Blinkmoth artifact creature with flying until end of turn. It's still a land.\\n{1}, {T}: Target Blinkmoth creature gets +1/+1 until end of turn."
+     },
+     {
+      "id": 10,
+      "name": "Blinkmoth Nexus",
+      "types": "Land",
+      "text": "{T}: Add {C}.\\n{1}: Blinkmoth Nexus becomes a 1/1 Blinkmoth artifact creature with flying until end of turn. It's still a land.\\n{1}, {T}: Target Blinkmoth creature gets +1/+1 until end of turn."
+     },
+     {
+      "id": 11,
+      "name": "Talisman of Indulgence",
+      "types": "Artifact",
+      "text": "{T}: Add {C}.\\n{T}: Add {B} or {R}. Talisman of Indulgence deals 1 damage to you."
+     },
+     {
+      "id": 12,
+      "name": "Bottle Gnomes",
+      "types": "Artifact Creature - Gnome",
+      "text": "Sacrifice Bottle Gnomes: You gain 3 life.",
+      "power": 2,
+      "toughness": 2,
+      "equipped_by": [
+       "Skullclamp"
+      ]
+     },
+     {
+      "id": 13,
+      "name": "Skullclamp",
+      "types": "Artifact - Equipment",
+      "text": "Equipped creature gets +1/-1.\\nWhenever equipped creature dies, draw two cards.\\nEquip {1}",
+      "attached_to": "Bottle Gnomes",
+      "attached_to_id": 12,
+      "keywords": [
+       "Equip:1"
+      ]
+     },
+     {
+      "id": 14,
+      "name": "Myr Moonvessel",
+      "types": "Artifact Creature - Myr",
+      "text": "When Myr Moonvessel dies, add {C}.",
+      "power": 1,
+      "toughness": 1
+     },
+     {
+      "id": 15,
+      "name": "Pyrite Spellbomb",
+      "types": "Artifact",
+      "text": "{R}, Sacrifice Pyrite Spellbomb: It deals 2 damage to any target.\\n{1}, Sacrifice Pyrite Spellbomb: Draw a card."
+     },
+     {
+      "id": 16,
+      "name": "Disciple of the Vault",
+      "types": "Creature - Human Cleric",
+      "text": "Whenever an artifact is put into a graveyard from the battlefield, you may have target opponent lose 1 life.",
+      "power": 1,
+      "toughness": 1
+     },
+     {
+      "id": 17,
+      "name": "Myr Retriever",
+      "types": "Artifact Creature - Myr",
+      "text": "When Myr Retriever dies, return another target artifact card from your graveyard to your hand.",
+      "power": 1,
+      "toughness": 1
+     }
+    ],
+    "lands_total": 5,
+    "lands_untapped": 5,
+    "mana_available": 6,
+    "mana_sources": [
+     "Mountain: {T}: Add {R}.",
+     "Mountain: {T}: Add {R}.",
+     "Mountain: {T}: Add {R}.",
+     "Blinkmoth Nexus: {T}: Add {C}.",
+     "Blinkmoth Nexus: {T}: Add {C}.",
+     "Talisman of Indulgence: {T}: Add {C}. / {T}: Add {B} or {R}. Talisman of Indulgence deals 1 damage to you."
+    ],
+    "graveyard": [
+     "Frogmite"
+    ],
+    "graveyard_details": [
+     {
+      "name": "Frogmite",
+      "types": "Artifact Creature - Frog",
+      "mana_value": 4
+     }
+    ],
+    "graveyard_count": 1
+   },
+   {
+    "name": "Yuriko",
+    "life": 18,
+    "alive": true,
+    "hand_count": 0,
+    "library_count": 10,
+    "lands_played_this_turn": 0,
+    "max_land_plays": 1,
+    "command_zone": [
+     {
+      "id": 38,
+      "name": "Yuriko, the Tiger's Shadow",
+      "mana_cost": "{1}{U}{B}",
+      "mana_value": 3,
+      "types": "Legendary Creature - Human Ninja",
+      "is_commander": true,
+      "times_cast": 4,
+      "text": "Commander ninjutsu {U}{B} ({U}{B}, Return an unblocked attacker you control to hand: Put this card onto the battlefield from your hand or the command zone tapped and attacking.)\\nWhenever a Ninja you control deals combat damage to a player, reveal the top card of your library and put that card into your hand. Each opponent loses life equal to that card's mana value."
+     }
+    ],
+    "battlefield": [
+     {
+      "id": 31,
+      "name": "Furnace Dragon",
+      "types": "Creature - Dragon",
+      "text": "Affinity for artifacts (This spell costs {1} less to cast for each artifact you control.)\\nFlying\\nWhen Furnace Dragon enters, if you cast it from your hand, exile all artifacts.",
+      "tapped": true,
+      "power": 5,
+      "toughness": 5,
+      "keywords": [
+       "Affinity:Artifact",
+       "Flying"
+      ]
+     },
+     {
+      "id": 32,
+      "name": "Mountain",
+      "types": "Basic Land - Mountain",
+      "text": "({T}: Add {R}.)",
+      "tapped": true
+     },
+     {
+      "id": 33,
+      "name": "Mountain",
+      "types": "Basic Land - Mountain",
+      "text": "({T}: Add {R}.)",
+      "tapped": true
+     },
+     {
+      "id": 34,
+      "name": "Mountain",
+      "types": "Basic Land - Mountain",
+      "text": "({T}: Add {R}.)",
+      "tapped": true
+     },
+     {
+      "id": 35,
+      "name": "Mountain",
+      "types": "Basic Land - Mountain",
+      "text": "({T}: Add {R}.)",
+      "tapped": true
+     },
+     {
+      "id": 36,
+      "name": "Mountain",
+      "types": "Basic Land - Mountain",
+      "text": "({T}: Add {R}.)",
+      "tapped": true
+     },
+     {
+      "id": 37,
+      "name": "Mountain",
+      "types": "Basic Land - Mountain",
+      "text": "({T}: Add {R}.)",
+      "tapped": true
+     }
+    ],
+    "lands_total": 6,
+    "lands_untapped": 0,
+    "mana_available": 0,
+    "graveyard": [],
+    "graveyard_count": 0
+   }
+  ],
+  "hand": [
+   {
+    "id": 1,
+    "name": "Disciple of the Vault",
+    "mana_cost": "{B}",
+    "mana_value": 1,
+    "types": "Creature - Human Cleric",
+    "oracle_text": "Whenever an artifact is put into a graveyard from the battlefield, you may have target opponent lose 1 life.",
+    "power": 1,
+    "toughness": 1
+   },
+   {
+    "id": 2,
+    "name": "Scale of Chiss-Goria",
+    "mana_cost": "{3}",
+    "mana_value": 3,
+    "types": "Artifact",
+    "oracle_text": "Flash\\nAffinity for artifacts (This spell costs {1} less to cast for each artifact you control.)\\n{T}: Target creature gets +0/+1 until end of turn."
+   },
+   {
+    "id": 3,
+    "name": "Shrapnel Blast",
+    "mana_cost": "{1}{R}",
+    "mana_value": 2,
+    "types": "Instant",
+    "oracle_text": "As an additional cost to cast this spell, sacrifice an artifact.\\nShrapnel Blast deals 5 damage to any target."
+   },
+   {
+    "id": 4,
+    "name": "Shatter",
+    "mana_cost": "{1}{R}",
+    "mana_value": 2,
+    "types": "Instant",
+    "oracle_text": "Destroy target artifact."
+   }
+  ],
+  "stack": [],
+  "recent_log": [],
+  "log_size": 3,
+  "known_texts": {
+   "Frogmite": "{4} [Artifact Creature - Frog 2/2] Affinity for artifacts (This spell costs {1} less to cast for each artifact you control.)"
+  }
+ },
+ "kind": {
+  "opponents": 1,
+  "their_life": {
+   "Yuriko": 18
+  },
+  "won_by": [
+   "damage from spells and abilities"
+  ],
+  "plays": 15,
+  "questions": 34,
+  "extra_turns": 0,
+  "shuffles": 0,
+  "attack_wins": "no",
+  "forge_ai_wins_unopposed": false,
+  "random_wins_unopposed": "0/20"
+ },
+ "measure": {},
+ "proof": {
+  "book": [
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Cast Scale of Chiss-Goria {3}",
+    "of": 14,
+    "then": 1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Pass priority",
+    "of": 12,
+    "then": 2
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Activate Scale of Chiss-Goria: {T}: Target creature gets +0/+1 until end of turn.",
+    "of": 14,
+    "then": 3
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Scale of Chiss-Goria",
+     "Choose targets",
+     "MAIN2"
+    ],
+    "say": "Myr Moonvessel 1/1 (yours, Battlefield)",
+    "of": 5,
+    "then": 4
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Pass priority",
+    "of": 12,
+    "then": 5
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Activate Blinkmoth Nexus: {T}: Add {C}.",
+    "of": 13,
+    "then": 6
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Activate Skullclamp: Equip {1} ({1}: Attach to target creature you control. Equip only as a sorcery.)",
+    "of": 13,
+    "then": 7
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Skullclamp",
+     "Choose targets",
+     "MAIN2"
+    ],
+    "say": "Myr Moonvessel 1/2 (yours, Battlefield)",
+    "of": 4,
+    "then": 8
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Pass priority",
+    "of": 12,
+    "then": 9
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Activate Bottle Gnomes: Sacrifice CARDNAME: You gain 3 life.",
+    "of": 13,
+    "then": 10
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Pass priority",
+    "of": 11,
+    "then": 11
+   },
+   {
+    "ask": [
+     "confirm",
+     "Disciple of the Vault",
+     "Use this optional triggered ability",
+     "MAIN2"
+    ],
+    "say": "Yes: put it on the stack",
+    "of": 2,
+    "then": 12
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Pass priority",
+    "of": 11,
+    "then": 13
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Activate Talisman of Indulgence: {T}: Add {B} or {R}. CARDNAME deals 1 damage to you.",
+    "of": 12,
+    "then": 14
+   },
+   {
+    "ask": [
+     "choose_entity",
+     "Talisman of Indulgence",
+     "Select Mana to Produce",
+     "MAIN2"
+    ],
+    "say": "black",
+    "of": 2,
+    "then": 15
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Cast Disciple of the Vault {B}",
+    "of": 11,
+    "then": 16
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Pass priority",
+    "of": 9,
+    "then": 17
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Activate Mountain: {T}: Add {R}.",
+    "of": 10,
+    "then": 18
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Activate Pyrite Spellbomb: {R}, Sacrifice CARDNAME: It deals 2 damage to any target.",
+    "of": 10,
+    "then": 19
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Pyrite Spellbomb",
+     "Choose targets",
+     "MAIN2"
+    ],
+    "say": "Myr Retriever 1/1 (yours, Battlefield)",
+    "of": 7,
+    "then": 20
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Pass priority",
+    "of": 7,
+    "then": 21
+   },
+   {
+    "ask": [
+     "confirm",
+     "Disciple of the Vault",
+     "Use this optional triggered ability",
+     "MAIN2"
+    ],
+    "say": "Yes: put it on the stack",
+    "of": 2,
+    "then": 22
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Pass priority",
+    "of": 7,
+    "then": 23
+   },
+   {
+    "ask": [
+     "confirm",
+     "Disciple of the Vault",
+     "Use this optional triggered ability",
+     "MAIN2"
+    ],
+    "say": "Yes: put it on the stack",
+    "of": 2,
+    "then": 24
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Pass priority",
+    "of": 7,
+    "then": 25
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "",
+     "Order your simultaneous triggers: list all of them, the first to resolve first",
+     "MAIN2"
+    ],
+    "say": "Disciple of the Vault (trigger) (2 copies) / Disciple of the Vault (trigger) (2 copies) / Myr Retriever (trigger)",
+    "of": 3,
+    "then": 26
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Myr Retriever",
+     "Choose targets",
+     "MAIN2"
+    ],
+    "say": "Pyrite Spellbomb (yours, Graveyard)",
+    "of": 3,
+    "then": 27
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Pass priority",
+    "of": 7,
+    "then": 28
+   },
+   {
+    "ask": [
+     "confirm",
+     "Disciple of the Vault",
+     "Use this optional triggered ability",
+     "MAIN2"
+    ],
+    "say": "Yes: put it on the stack",
+    "of": 2,
+    "then": 29
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Pass priority",
+    "of": 7,
+    "then": 30
+   },
+   {
+    "ask": [
+     "confirm",
+     "Disciple of the Vault",
+     "Use this optional triggered ability",
+     "MAIN2"
+    ],
+    "say": "Yes: put it on the stack",
+    "of": 2,
+    "then": 31
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Pass priority",
+    "of": 7,
+    "then": 32
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Activate Blinkmoth Nexus: {T}: Add {C}.",
+    "of": 9,
+    "then": 33
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Cast Pyrite Spellbomb {1}",
+    "of": 8,
+    "then": 34
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Pass priority",
+    "of": 6,
+    "then": 35
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Activate Mountain: {T}: Add {R}.",
+    "of": 9,
+    "then": 36
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Activate Pyrite Spellbomb: {R}, Sacrifice CARDNAME: It deals 2 damage to any target.",
+    "of": 9,
+    "then": 37
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Pyrite Spellbomb",
+     "Choose targets",
+     "MAIN2"
+    ],
+    "say": "Yuriko, 13 life",
+    "of": 6,
+    "then": 38
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Pass priority",
+    "of": 4,
+    "then": 39
+   },
+   {
+    "ask": [
+     "confirm",
+     "Disciple of the Vault",
+     "Use this optional triggered ability",
+     "MAIN2"
+    ],
+    "say": "Yes: put it on the stack",
+    "of": 2,
+    "then": 40
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Pass priority",
+    "of": 4,
+    "then": 41
+   },
+   {
+    "ask": [
+     "confirm",
+     "Disciple of the Vault",
+     "Use this optional triggered ability",
+     "MAIN2"
+    ],
+    "say": "Yes: put it on the stack",
+    "of": 2,
+    "then": 42
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Pass priority",
+    "of": 4,
+    "then": 43
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Pass priority (go on to the next step)",
+    "of": 5,
+    "then": 44
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "END_OF_TURN"
+    ],
+    "say": "Pass priority",
+    "of": 4,
+    "then": 45
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "",
+     "Order your simultaneous triggers: list all of them, the first to resolve first",
+     "CLEANUP"
+    ],
+    "say": "Myr Moonvessel (trigger) / Disciple of the Vault (trigger) (2 copies) / Disciple of the Vault (trigger) (2 copies) / Skullclamp (trigger)",
+    "of": 6,
+    "then": 46
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "CLEANUP"
+    ],
+    "say": "Pass priority",
+    "of": 4,
+    "then": 47
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "CLEANUP"
+    ],
+    "say": "Activate Mountain: {T}: Add {R}.",
+    "of": 6,
+    "then": 48
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "CLEANUP"
+    ],
+    "say": "Cast Shrapnel Blast {1}{R}, Sacrifice an artifact",
+    "of": 5,
+    "then": 49
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Shrapnel Blast",
+     "Choose targets",
+     "CLEANUP"
+    ],
+    "say": "Yuriko, 9 life",
+    "of": 5,
+    "then": 50
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "Shrapnel Blast",
+     "Sacrifice 1 to pay: Sacrifice an artifact",
+     "CLEANUP"
+    ],
+    "say": "Skullclamp {1} — Artifact - Equipment",
+    "of": 3,
+    "then": 51
+   },
+   {
+    "ask": [
+     "confirm",
+     "Disciple of the Vault",
+     "Use this optional triggered ability",
+     "CLEANUP"
+    ],
+    "say": "Yes: put it on the stack",
+    "of": 2,
+    "then": 52
+   },
+   {
+    "ask": [
+     "confirm",
+     "Disciple of the Vault",
+     "Use this optional triggered ability",
+     "CLEANUP"
+    ],
+    "say": "Yes: put it on the stack",
+    "of": 2,
+    "then": 53
+   },
+   {
+    "ask": [
+     "confirm",
+     "Disciple of the Vault",
+     "Use this optional triggered ability",
+     "CLEANUP"
+    ],
+    "say": "Yes: put it on the stack",
+    "of": 2,
+    "then": 54
+   },
+   {
+    "ask": [
+     "confirm",
+     "Disciple of the Vault",
+     "Use this optional triggered ability",
+     "CLEANUP"
+    ],
+    "say": "Yes: put it on the stack",
+    "of": 2,
+    "then": -1
+   }
+  ],
+  "cards": [
+   "Blinkmoth Nexus",
+   "Bottle Gnomes",
+   "Disciple of the Vault",
+   "Mountain",
+   "Pyrite Spellbomb",
+   "Scale of Chiss-Goria",
+   "Shrapnel Blast",
+   "Skullclamp",
+   "Talisman of Indulgence"
+  ],
+  "library": "shown",
+  "runs": 3,
+  "opponents_questions": 0,
+  "whole": true
+ },
+ "source": {
+  "published": "Star City Games 15: Puzzle 2 (difficulty: 5/10)",
+  "url": "https://articles.starcitygames.com/articles/magic-puzzles-in-play/"
+ },
+ "position": {
+  "names": [
+   "Rakdos",
+   "Yuriko"
+  ],
+  "round": 6,
+  "board": [
+   "activeplayer=p0",
+   "activephase=MAIN2",
+   "p0life=1",
+   "p0battlefield=Mountain;Mountain;Mountain;Blinkmoth Nexus;Blinkmoth Nexus;Talisman of Indulgence;Bottle Gnomes|Id:1;Skullclamp|AttachedTo:1;Myr Moonvessel;Pyrite Spellbomb;Disciple of the Vault;Myr Retriever",
+   "p0hand=Disciple of the Vault;Scale of Chiss-Goria;Shrapnel Blast;Shatter",
+   "p0graveyard=Frogmite",
+   "p0library=",
+   "p0exile=",
+   "p1life=18",
+   "p1battlefield=Furnace Dragon|Tapped;Mountain|Tapped;Mountain|Tapped;Mountain|Tapped;Mountain|Tapped;Mountain|Tapped;Mountain|Tapped",
+   "p1hand=",
+   "p1graveyard=",
+   "p1library=Plains;Island;Swamp;Mountain;Forest;Plains;Island;Swamp;Mountain;Forest",
+   "p1exile=",
+   "p0command=Rakdos, Lord of Riots|IsCommander",
+   "p1command=Yuriko, the Tiger's Shadow|IsCommander"
+  ],
+  "copies": [],
+  "commander_damage": [],
+  "commander_casts": [
+   {
+    "owner": 0,
+    "commander": "Rakdos, Lord of Riots",
+    "n": 4
+   },
+   {
+    "owner": 1,
+    "commander": "Yuriko, the Tiger's Shadow",
+    "n": 4
+   }
+  ],
+  "tap_by_hand": true
+ }
+}

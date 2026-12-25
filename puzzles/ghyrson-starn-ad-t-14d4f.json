@@ -1,0 +1,1766 @@
+{
+ "id": "ghyrson-starn-ad-t-14d4f",
+ "scored": "won if the game is won before an opponent takes a turn, or by its draw from an empty library",
+ "to_move": "Ghyrson Starn",
+ "commander": [
+  "Ghyrson Starn, Kelermorph"
+ ],
+ "theme": "ghyrson-starn-ad225356-t31",
+ "shown": {
+  "hands": true,
+  "library": true
+ },
+ "view": {
+  "turn": 31,
+  "round": 8,
+  "phase": "MAIN1",
+  "active_player": "Ghyrson Starn",
+  "priority_player": "Ghyrson Starn",
+  "viewer": "Ghyrson Starn",
+  "is_your_turn": true,
+  "players": [
+   {
+    "name": "Ghyrson Starn",
+    "life": 37,
+    "alive": true,
+    "hand_count": 10,
+    "library_count": 68,
+    "lands_played_this_turn": 0,
+    "max_land_plays": 1,
+    "commander_damage_taken": {
+     "Ms. Bumbleflower": 3
+    },
+    "command_zone": [],
+    "battlefield": [
+     {
+      "id": 90,
+      "name": "Mountain",
+      "types": "Basic Land - Mountain",
+      "text": "({T}: Add {R}.)"
+     },
+     {
+      "id": 91,
+      "name": "Frostboil Snarl",
+      "types": "Land",
+      "text": "As Frostboil Snarl enters, you may reveal an Island or Mountain card from your hand. If you don't, Frostboil Snarl enters tapped.\\n{T}: Add {U} or {R}."
+     },
+     {
+      "id": 92,
+      "name": "Island",
+      "types": "Basic Land - Island",
+      "text": "({T}: Add {U}.)"
+     },
+     {
+      "id": 93,
+      "name": "Mountain",
+      "types": "Basic Land - Mountain",
+      "text": "({T}: Add {R}.)"
+     },
+     {
+      "id": 94,
+      "name": "Mountain",
+      "types": "Basic Land - Mountain",
+      "text": "({T}: Add {R}.)"
+     },
+     {
+      "id": 95,
+      "name": "Mountain",
+      "types": "Basic Land - Mountain",
+      "text": "({T}: Add {R}.)"
+     },
+     {
+      "id": 96,
+      "name": "Island",
+      "types": "Basic Land - Island",
+      "text": "({T}: Add {U}.)"
+     },
+     {
+      "id": 97,
+      "name": "Island",
+      "types": "Basic Land - Island",
+      "text": "({T}: Add {U}.)"
+     },
+     {
+      "id": 98,
+      "name": "Impact Tremors",
+      "types": "Enchantment",
+      "text": "Whenever a creature you control enters, Impact Tremors deals 1 damage to each opponent."
+     },
+     {
+      "id": 99,
+      "name": "Ghyrson Starn, Kelermorph",
+      "types": "Legendary Creature - Tyranid Human",
+      "text": "Ward {2} (Whenever this creature becomes the target of a spell or ability an opponent controls, counter it unless that player pays {2}.)\\nThree Autostubs — Whenever another source you control deals exactly 1 damage to a permanent or player, Ghyrson Starn, Kelermorph deals 2 damage to that permanent or player.",
+      "is_commander": true,
+      "power": 3,
+      "toughness": 2,
+      "keywords": [
+       "Ward:2"
+      ]
+     }
+    ],
+    "lands_total": 8,
+    "lands_untapped": 8,
+    "mana_available": 8,
+    "mana_sources": [
+     "Mountain: {T}: Add {R}.",
+     "Frostboil Snarl: {T}: Add {U} or {R}.",
+     "Island: {T}: Add {U}.",
+     "Mountain: {T}: Add {R}.",
+     "Mountain: {T}: Add {R}.",
+     "Mountain: {T}: Add {R}.",
+     "Island: {T}: Add {U}.",
+     "Island: {T}: Add {U}."
+    ],
+    "graveyard": [
+     "Electrolyze",
+     "Spikefield Hazard",
+     "Grapeshot",
+     "Mountain",
+     "Mountain",
+     "Shivan Gorge",
+     "Storm-Kiln Artist",
+     "Chandra's Incinerator",
+     "Curiosity",
+     "End the Festivities",
+     "Archmage Emeritus"
+    ],
+    "graveyard_details": [
+     {
+      "name": "Electrolyze",
+      "types": "Instant",
+      "mana_value": 3
+     },
+     {
+      "name": "Spikefield Hazard",
+      "types": "Instant",
+      "mana_value": 1
+     },
+     {
+      "name": "Grapeshot",
+      "types": "Sorcery",
+      "mana_value": 2
+     },
+     {
+      "name": "Mountain",
+      "types": "Basic Land - Mountain",
+      "mana_value": 0
+     },
+     {
+      "name": "Mountain",
+      "types": "Basic Land - Mountain",
+      "mana_value": 0
+     },
+     {
+      "name": "Shivan Gorge",
+      "types": "Legendary Land",
+      "mana_value": 0
+     },
+     {
+      "name": "Storm-Kiln Artist",
+      "types": "Creature - Dwarf Shaman",
+      "mana_value": 4
+     },
+     {
+      "name": "Chandra's Incinerator",
+      "types": "Creature - Elemental",
+      "mana_value": 6
+     },
+     {
+      "name": "Curiosity",
+      "types": "Enchantment - Aura",
+      "mana_value": 1
+     },
+     {
+      "name": "End the Festivities",
+      "types": "Sorcery",
+      "mana_value": 1
+     },
+     {
+      "name": "Archmage Emeritus",
+      "types": "Creature - Human Wizard",
+      "mana_value": 4
+     }
+    ],
+    "graveyard_count": 11,
+    "exile": [
+     "Thermo-Alchemist (time 1)"
+    ],
+    "known_library": [
+     {
+      "name": "Lava Dart",
+      "from_top": 1
+     },
+     {
+      "name": "Talisman of Creativity",
+      "from_bottom": 1
+     },
+     {
+      "name": "Izzet Boilerworks",
+      "from_top": 2
+     },
+     {
+      "name": "Electrostatic Field",
+      "from_bottom": 2
+     },
+     {
+      "name": "Sol Ring",
+      "from_top": 3
+     },
+     {
+      "name": "Scouring Sands",
+      "from_bottom": 3
+     },
+     {
+      "name": "Stormcarved Coast",
+      "from_top": 4
+     },
+     {
+      "name": "Island",
+      "from_bottom": 4
+     },
+     {
+      "name": "An Offer You Can't Refuse",
+      "from_top": 5
+     },
+     {
+      "name": "Opt",
+      "from_bottom": 5
+     },
+     {
+      "name": "Jeska's Will",
+      "from_top": 6
+     },
+     {
+      "name": "Kessig Flamebreather",
+      "from_bottom": 6
+     },
+     {
+      "name": "Vandalblast",
+      "from_top": 7
+     },
+     {
+      "name": "Gitaxian Probe",
+      "from_bottom": 7
+     },
+     {
+      "name": "Izzet Signet",
+      "from_top": 8
+     },
+     {
+      "name": "Swan Song",
+      "from_bottom": 8
+     },
+     {
+      "name": "Arcane Signet",
+      "from_top": 9
+     },
+     {
+      "name": "Razorkin Needlehead",
+      "from_bottom": 9
+     },
+     {
+      "name": "Scalding Viper",
+      "from_top": 10
+     },
+     {
+      "name": "Unruly Catapult",
+      "from_bottom": 10
+     },
+     {
+      "name": "Negate",
+      "from_top": 11
+     },
+     {
+      "name": "Mountain",
+      "from_bottom": 11
+     },
+     {
+      "name": "Training Center",
+      "from_top": 12
+     },
+     {
+      "name": "Tectonic Hazard",
+      "from_bottom": 12
+     },
+     {
+      "name": "Mountain",
+      "from_top": 13
+     },
+     {
+      "name": "Swiftfoot Boots",
+      "from_bottom": 13
+     },
+     {
+      "name": "Ophidian Eye",
+      "from_top": 14
+     },
+     {
+      "name": "Sulfur Falls",
+      "from_bottom": 14
+     },
+     {
+      "name": "Cascade Bluffs",
+      "from_top": 15
+     },
+     {
+      "name": "Manabarbs",
+      "from_bottom": 15
+     },
+     {
+      "name": "Reliquary Tower",
+      "from_top": 16
+     },
+     {
+      "name": "Needle Drop",
+      "from_bottom": 16
+     },
+     {
+      "name": "Scalding Tarn",
+      "from_top": 17
+     },
+     {
+      "name": "Riverglide Pathway",
+      "from_bottom": 17
+     },
+     {
+      "name": "Firebrand Archer",
+      "from_top": 18
+     },
+     {
+      "name": "Blazing Volley",
+      "from_bottom": 18
+     },
+     {
+      "name": "Electrickery",
+      "from_top": 19
+     },
+     {
+      "name": "Island",
+      "from_bottom": 19
+     },
+     {
+      "name": "Ponder",
+      "from_top": 20
+     },
+     {
+      "name": "Fellwar Stone",
+      "from_bottom": 20
+     },
+     {
+      "name": "Preordain",
+      "from_top": 21
+     },
+     {
+      "name": "Circle of Flame",
+      "from_bottom": 21
+     },
+     {
+      "name": "Cast into the Fire",
+      "from_top": 22
+     },
+     {
+      "name": "Gelectrode",
+      "from_bottom": 22
+     },
+     {
+      "name": "Brainstorm",
+      "from_top": 23
+     },
+     {
+      "name": "Mountain",
+      "from_bottom": 23
+     },
+     {
+      "name": "Exalted Flamer of Tzeentch",
+      "from_top": 24
+     },
+     {
+      "name": "Erebor Flamesmith",
+      "from_bottom": 24
+     },
+     {
+      "name": "Niv-Mizzet, the Firemind",
+      "from_top": 25
+     },
+     {
+      "name": "Tandem Lookout",
+      "from_bottom": 25
+     },
+     {
+      "name": "Gut Shot",
+      "from_top": 26
+     },
+     {
+      "name": "Counterspell",
+      "from_bottom": 26
+     },
+     {
+      "name": "Smash to Dust",
+      "from_top": 27
+     },
+     {
+      "name": "Mountain",
+      "from_bottom": 27
+     },
+     {
+      "name": "Sigil of Sleep",
+      "from_top": 28
+     },
+     {
+      "name": "Mountain",
+      "from_bottom": 28
+     },
+     {
+      "name": "Frantic Search",
+      "from_top": 29
+     },
+     {
+      "name": "Island",
+      "from_bottom": 29
+     },
+     {
+      "name": "Island",
+      "from_top": 30
+     },
+     {
+      "name": "Basilisk Collar",
+      "from_bottom": 30
+     },
+     {
+      "name": "Command Tower",
+      "from_top": 31
+     },
+     {
+      "name": "Lightning Greaves",
+      "from_bottom": 31
+     },
+     {
+      "name": "Caltrops",
+      "from_top": 32
+     },
+     {
+      "name": "Chaos Warp",
+      "from_bottom": 32
+     },
+     {
+      "name": "Island",
+      "from_top": 33
+     },
+     {
+      "name": "Eroded Canyon",
+      "from_bottom": 33
+     },
+     {
+      "name": "Coruscation Mage",
+      "from_top": 34
+     },
+     {
+      "name": "Ral, Storm Conduit",
+      "from_bottom": 34
+     }
+    ]
+   },
+   {
+    "name": "Kotis",
+    "life": 13,
+    "alive": true,
+    "hand_count": 8,
+    "library_count": 67,
+    "lands_played_this_turn": 0,
+    "max_land_plays": 1,
+    "commander_damage_taken": {
+     "Ghyrson Starn, Kelermorph": 6,
+     "Ms. Bumbleflower": 10
+    },
+    "command_zone": [],
+    "battlefield": [
+     {
+      "id": 189,
+      "name": "Rejuvenating Springs",
+      "types": "Land",
+      "text": "Rejuvenating Springs enters tapped unless you have two or more opponents.\\n{T}: Add {G} or {U}.",
+      "tapped": true
+     },
+     {
+      "id": 190,
+      "name": "Island",
+      "types": "Basic Land - Island",
+      "text": "({T}: Add {U}.)",
+      "tapped": true
+     },
+     {
+      "id": 191,
+      "name": "Forest",
+      "types": "Basic Land - Forest",
+      "text": "({T}: Add {G}.)",
+      "tapped": true
+     },
+     {
+      "id": 192,
+      "name": "Swamp",
+      "types": "Basic Land - Swamp",
+      "text": "({T}: Add {B}.)"
+     },
+     {
+      "id": 193,
+      "name": "Kotis, the Fangkeeper",
+      "types": "Legendary Creature - Zombie Warrior",
+      "text": "Indestructible\\nWhenever Kotis deals combat damage to a player, exile the top X cards of their library, where X is the amount of damage dealt. You may cast any number of spells with mana value X or less from among them without paying their mana costs.",
+      "tapped": true,
+      "is_commander": true,
+      "power": 8,
+      "toughness": 7,
+      "equipped_by": [
+       "Fireshrieker",
+       "Winged Boots"
+      ],
+      "keywords": [
+       "Indestructible",
+       "Double Strike",
+       "Flying",
+       "Ward:4"
+      ],
+      "counters": {
+       "+1/+1": 6
+      }
+     },
+     {
+      "id": 195,
+      "name": "Security Bypass",
+      "types": "Enchantment - Aura",
+      "text": "Enchant creature\\nAs long as enchanted creature is attacking alone, it can't be blocked.\\nEnchanted creature has \"Whenever this creature deals combat damage to a player, it connives.\" (Its controller draws a card, then discards a card. If they discarded a nonland card, they put a +1/+1 counter on this creature.)",
+      "attached_to": "Kotis, the Fangkeeper",
+      "attached_to_id": 193,
+      "keywords": [
+       "Enchant:Creature"
+      ]
+     },
+     {
+      "id": 196,
+      "name": "Island",
+      "types": "Basic Land - Island",
+      "text": "({T}: Add {U}.)",
+      "tapped": true
+     },
+     {
+      "id": 197,
+      "name": "Fireshrieker",
+      "types": "Artifact - Equipment",
+      "text": "Equipped creature has double strike. (It deals both first-strike and regular combat damage.)\\nEquip {2} ({2}: Attach to target creature you control. Equip only as a sorcery.)",
+      "attached_to": "Kotis, the Fangkeeper",
+      "attached_to_id": 193,
+      "keywords": [
+       "Equip:2"
+      ]
+     },
+     {
+      "id": 198,
+      "name": "Winged Boots",
+      "types": "Artifact - Equipment",
+      "text": "Equipped creature has flying and ward {4}. (Whenever equipped creature becomes the target of a spell or ability an opponent controls, counter it unless that player pays {4}.)\\nEquip {1}",
+      "attached_to": "Kotis, the Fangkeeper",
+      "attached_to_id": 193,
+      "keywords": [
+       "Equip:1"
+      ]
+     },
+     {
+      "id": 199,
+      "name": "Forest",
+      "types": "Basic Land - Forest",
+      "text": "({T}: Add {G}.)",
+      "tapped": true
+     },
+     {
+      "id": 200,
+      "name": "Toski, Bearer of Secrets",
+      "types": "Legendary Creature - Squirrel",
+      "text": "This spell can't be countered.\\nIndestructible\\nToski, Bearer of Secrets attacks each combat if able.\\nWhenever a creature you control deals combat damage to a player, draw a card.",
+      "tapped": true,
+      "power": 1,
+      "toughness": 1,
+      "keywords": [
+       "Indestructible"
+      ]
+     },
+     {
+      "id": 201,
+      "name": "Island",
+      "types": "Basic Land - Island",
+      "text": "({T}: Add {U}.)",
+      "tapped": true
+     },
+     {
+      "id": 202,
+      "name": "Birds of Paradise",
+      "types": "Creature - Bird",
+      "text": "Flying\\n{T}: Add one mana of any color.",
+      "power": 0,
+      "toughness": 1,
+      "sick": true,
+      "keywords": [
+       "Flying"
+      ]
+     },
+     {
+      "id": 203,
+      "name": "Swamp",
+      "types": "Basic Land - Swamp",
+      "text": "({T}: Add {B}.)",
+      "tapped": true
+     }
+    ],
+    "lands_total": 8,
+    "lands_untapped": 1,
+    "mana_available": 1,
+    "graveyard": [
+     "Rampant Growth",
+     "Blackblade Reforged",
+     "An Offer You Can't Refuse",
+     "Slip Out the Back",
+     "Assassin's Trophy",
+     "Brokkos, Apex of Forever",
+     "Inquisitor's Flail",
+     "Power Fist",
+     "Fellwar Stone",
+     "Cultivate",
+     "Counterspell"
+    ],
+    "graveyard_details": [
+     {
+      "name": "Rampant Growth",
+      "types": "Sorcery",
+      "mana_value": 2
+     },
+     {
+      "name": "Blackblade Reforged",
+      "types": "Legendary Artifact - Equipment",
+      "mana_value": 2
+     },
+     {
+      "name": "An Offer You Can't Refuse",
+      "types": "Instant",
+      "mana_value": 1
+     },
+     {
+      "name": "Slip Out the Back",
+      "types": "Instant",
+      "mana_value": 1
+     },
+     {
+      "name": "Assassin's Trophy",
+      "types": "Instant",
+      "mana_value": 2
+     },
+     {
+      "name": "Brokkos, Apex of Forever",
+      "types": "Legendary Creature - Nightmare Beast Elemental",
+      "mana_value": 5
+     },
+     {
+      "name": "Inquisitor's Flail",
+      "types": "Artifact - Equipment",
+      "mana_value": 2
+     },
+     {
+      "name": "Power Fist",
+      "types": "Artifact - Equipment",
+      "mana_value": 2
+     },
+     {
+      "name": "Fellwar Stone",
+      "types": "Artifact",
+      "mana_value": 2
+     },
+     {
+      "name": "Cultivate",
+      "types": "Sorcery",
+      "mana_value": 3
+     },
+     {
+      "name": "Counterspell",
+      "types": "Instant",
+      "mana_value": 2
+     }
+    ],
+    "graveyard_count": 11,
+    "known_hand": [
+     "Villainous Wealth",
+     "Kodama's Reach",
+     "Arcane Denial",
+     "Negate",
+     "Sakura-Tribe Elder",
+     "Forest",
+     "Island",
+     "Sol Ring"
+    ]
+   },
+   {
+    "name": "Ms. Bumbleflower",
+    "life": 32,
+    "alive": true,
+    "hand_count": 10,
+    "library_count": 75,
+    "lands_played_this_turn": 0,
+    "max_land_plays": 1,
+    "command_zone": [],
+    "battlefield": [
+     {
+      "id": 303,
+      "name": "Map Token",
+      "types": "Artifact - Map",
+      "text": "{1}, {T}, Sacrifice this token: Target creature you control explores. Activate only as a sorcery. (Reveal the top card of your library. Put that card into your hand if it's a land. Otherwise, put a +1/+1 counter on that creature, then put the card back or put it into your graveyard.)"
+     },
+     {
+      "id": 307,
+      "name": "Bird Token",
+      "types": "Creature - Bird",
+      "text": "Flying",
+      "power": 2,
+      "toughness": 2,
+      "sick": true,
+      "keywords": [
+       "Flying"
+      ]
+     },
+     {
+      "id": 308,
+      "name": "Bird Token",
+      "types": "Creature - Bird",
+      "text": "Flying",
+      "power": 2,
+      "toughness": 2,
+      "sick": true,
+      "keywords": [
+       "Flying"
+      ]
+     },
+     {
+      "id": 309,
+      "name": "Bird Token",
+      "types": "Creature - Bird",
+      "text": "Flying",
+      "power": 2,
+      "toughness": 2,
+      "sick": true,
+      "keywords": [
+       "Flying"
+      ]
+     },
+     {
+      "id": 310,
+      "name": "Bird Token",
+      "types": "Creature - Bird",
+      "text": "Flying",
+      "power": 2,
+      "toughness": 2,
+      "sick": true,
+      "keywords": [
+       "Flying"
+      ]
+     },
+     {
+      "id": 296,
+      "name": "Temple of Mystery",
+      "types": "Land",
+      "text": "Temple of Mystery enters tapped.\\nWhen Temple of Mystery enters, scry 1.\\n{T}: Add {G} or {U}.",
+      "tapped": true
+     },
+     {
+      "id": 297,
+      "name": "Razorverge Thicket",
+      "types": "Land",
+      "text": "Razorverge Thicket enters tapped unless you control two or fewer other lands.\\n{T}: Add {G} or {W}.",
+      "tapped": true
+     },
+     {
+      "id": 298,
+      "name": "Plains",
+      "types": "Basic Land - Plains",
+      "text": "({T}: Add {W}.)",
+      "tapped": true
+     },
+     {
+      "id": 299,
+      "name": "Reliquary Tower",
+      "types": "Land",
+      "text": "You have no maximum hand size.\\n{T}: Add {C}.",
+      "tapped": true
+     },
+     {
+      "id": 300,
+      "name": "Ms. Bumbleflower",
+      "types": "Legendary Creature - Rabbit Citizen",
+      "text": "Vigilance\\nWhenever you cast a spell, target opponent draws a card. Put a +1/+1 counter on target creature. It gains flying until end of turn. If this is the second time this ability has resolved this turn, you draw two cards.",
+      "is_commander": true,
+      "power": 6,
+      "toughness": 10,
+      "keywords": [
+       "Vigilance"
+      ],
+      "counters": {
+       "+1/+1": 5
+      }
+     },
+     {
+      "id": 302,
+      "name": "Skycloud Expanse",
+      "types": "Land",
+      "text": "{1}, {T}: Add {W}{U}.",
+      "tapped": true
+     },
+     {
+      "id": 304,
+      "name": "Island",
+      "types": "Basic Land - Island",
+      "text": "({T}: Add {U}.)",
+      "tapped": true
+     },
+     {
+      "id": 305,
+      "name": "Sunpetal Grove",
+      "types": "Land",
+      "text": "Sunpetal Grove enters tapped unless you control a Forest or a Plains.\\n{T}: Add {G} or {W}.",
+      "tapped": true
+     },
+     {
+      "id": 306,
+      "name": "Hallowed Fountain",
+      "types": "Land - Plains Island",
+      "text": "({T}: Add {W} or {U}.)\\nAs Hallowed Fountain enters, you may pay 2 life. If you don't, it enters tapped.",
+      "tapped": true
+     }
+    ],
+    "lands_total": 8,
+    "lands_untapped": 0,
+    "mana_available": 0,
+    "graveyard": [
+     "Kutzil, Malamet Exemplar",
+     "Kalonian Hydra",
+     "Counterspell",
+     "Tenuous Truce",
+     "Arcane Denial"
+    ],
+    "graveyard_details": [
+     {
+      "name": "Kutzil, Malamet Exemplar",
+      "types": "Legendary Creature - Cat Warrior",
+      "mana_value": 3
+     },
+     {
+      "name": "Kalonian Hydra",
+      "types": "Creature - Hydra",
+      "mana_value": 5
+     },
+     {
+      "name": "Counterspell",
+      "types": "Instant",
+      "mana_value": 2
+     },
+     {
+      "name": "Tenuous Truce",
+      "types": "Enchantment - Aura",
+      "mana_value": 2
+     },
+     {
+      "name": "Arcane Denial",
+      "types": "Instant",
+      "mana_value": 2
+     }
+    ],
+    "graveyard_count": 5,
+    "exile": [
+     "Perch Protection"
+    ],
+    "known_hand": [
+     "Dawn's Truce",
+     "Tempt with Bunnies",
+     "Chasm Skulker",
+     "Gleaming Splendor",
+     "Twenty-Toed Toad",
+     "Spore Frog",
+     "Thought Vessel",
+     "Adarkar Wastes",
+     "Kami of Whispered Hopes",
+     "Tataru Taru"
+    ]
+   }
+  ],
+  "hand": [
+   {
+    "id": 1,
+    "name": "Temple of Epiphany",
+    "mana_cost": "no cost",
+    "mana_value": 0,
+    "types": "Land",
+    "oracle_text": "Temple of Epiphany enters tapped.\\nWhen Temple of Epiphany enters, scry 1.\\n{T}: Add {U} or {R}."
+   },
+   {
+    "id": 2,
+    "name": "Urabrask",
+    "mana_cost": "{2}{R}{R}",
+    "mana_value": 4,
+    "types": "Legendary Creature - Phyrexian Praetor",
+    "oracle_text": "First strike\\nWhenever you cast an instant or sorcery spell, Urabrask deals 1 damage to target opponent. Add {R}.\\n{R}: Exile Urabrask, then return it to the battlefield transformed under its owner's control. Activate only as a sorcery and only if you've cast three or more instant and/or sorcery spells this turn.",
+    "faces": [
+     {
+      "name": "Urabrask",
+      "mana_cost": "{2}{R}{R}",
+      "types": "Legendary Creature - Phyrexian Praetor",
+      "oracle_text": "First strike\\nWhenever you cast an instant or sorcery spell, Urabrask deals 1 damage to target opponent. Add {R}.\\n{R}: Exile Urabrask, then return it to the battlefield transformed under its owner's control. Activate only as a sorcery and only if you've cast three or more instant and/or sorcery spells this turn."
+     },
+     {
+      "name": "The Great Work",
+      "mana_cost": "no cost",
+      "types": "Enchantment - Saga",
+      "oracle_text": "(As this Saga enters and after your draw step, add a lore counter.)\\nI — The Great Work deals 3 damage to target opponent and each creature they control.\\nII — Create three Treasure tokens.\\nIII — Until end of turn, you may cast instant and sorcery spells from any graveyard. If a spell cast this way would be put into a graveyard, exile it instead. Exile The Great Work, then return it to the battlefield (front face up)."
+     }
+    ],
+    "power": 4,
+    "toughness": 4
+   },
+   {
+    "id": 3,
+    "name": "Goblin Sharpshooter",
+    "mana_cost": "{2}{R}",
+    "mana_value": 3,
+    "types": "Creature - Goblin",
+    "oracle_text": "This creature doesn't untap during your untap step.\\nWhenever a creature dies, untap this creature.\\n{T}: This creature deals 1 damage to any target.",
+    "power": 1,
+    "toughness": 1
+   },
+   {
+    "id": 4,
+    "name": "Steam Vents",
+    "mana_cost": "no cost",
+    "mana_value": 0,
+    "types": "Land - Island Mountain",
+    "oracle_text": "({T}: Add {U} or {R}.)\\nAs Steam Vents enters, you may pay 2 life. If you don't, it enters tapped."
+   },
+   {
+    "id": 5,
+    "name": "Niv-Mizzet, Parun",
+    "mana_cost": "{U}{U}{U}{R}{R}{R}",
+    "mana_value": 6,
+    "types": "Legendary Creature - Dragon Wizard",
+    "oracle_text": "This spell can't be countered.\\nFlying\\nWhenever you draw a card, Niv-Mizzet, Parun deals 1 damage to any target.\\nWhenever a player casts an instant or sorcery spell, you draw a card.",
+    "power": 5,
+    "toughness": 5
+   },
+   {
+    "id": 6,
+    "name": "Expressive Iteration",
+    "mana_cost": "{U}{R}",
+    "mana_value": 2,
+    "types": "Sorcery",
+    "oracle_text": "Look at the top three cards of your library. Put one of them into your hand, put one of them on the bottom of your library, and exile one of them. You may play the exiled card this turn."
+   },
+   {
+    "id": 7,
+    "name": "Vivi Ornitier",
+    "mana_cost": "{1}{U}{R}",
+    "mana_value": 3,
+    "types": "Legendary Creature - Wizard",
+    "oracle_text": "{0}: Add X mana in any combination of {U} and/or {R}, where X is Vivi Ornitier's power. Activate only during your turn and only once each turn.\\nWhenever you cast a noncreature spell, put a +1/+1 counter on Vivi Ornitier and it deals 1 damage to each opponent.",
+    "power": 0,
+    "toughness": 3
+   },
+   {
+    "id": 8,
+    "name": "Island",
+    "mana_cost": "no cost",
+    "mana_value": 0,
+    "types": "Basic Land - Island",
+    "oracle_text": "({T}: Add {U}.)"
+   },
+   {
+    "id": 9,
+    "name": "Third Path Iconoclast",
+    "mana_cost": "{U}{R}",
+    "mana_value": 2,
+    "types": "Creature - Human Monk",
+    "oracle_text": "Whenever you cast a noncreature spell, create a 1/1 colorless Soldier artifact creature token.",
+    "power": 2,
+    "toughness": 1
+   },
+   {
+    "id": 10,
+    "name": "Arcane Denial",
+    "mana_cost": "{1}{U}",
+    "mana_value": 2,
+    "types": "Instant",
+    "oracle_text": "Counter target spell. Its controller may draw up to two cards at the beginning of the next turn's upkeep.\\nYou draw a card at the beginning of the next turn's upkeep."
+   }
+  ],
+  "stack": [],
+  "recent_log": [],
+  "log_size": 9,
+  "known_texts": {
+   "Lava Dart": "{R} [Instant] Lava Dart deals 1 damage to any target.\\nFlashback—Sacrifice a Mountain. (You may cast this card from your graveyard for its flashback cost. Then exile it.)",
+   "Izzet Boilerworks": "[Land] Izzet Boilerworks enters tapped.\\nWhen Izzet Boilerworks enters, return a land you control to its owner's hand.\\n{T}: Add {U}{R}.",
+   "Sol Ring": "{1} [Artifact] {T}: Add {C}{C}.",
+   "Stormcarved Coast": "[Land] Stormcarved Coast enters tapped unless you control two or more other lands.\\n{T}: Add {U} or {R}.",
+   "An Offer You Can't Refuse": "{U} [Instant] Counter target noncreature spell. Its controller creates two Treasure tokens. (They're artifacts with \"{T}, Sacrifice this token: Add one mana of any color.\")",
+   "Jeska's Will": "{2}{R} [Sorcery] Choose one. If you control a commander as you cast this spell, you may choose both.\\n• Add {R} for each card in target opponent's hand.\\n• Exile the top three cards of your library. You may play them this turn.",
+   "Vandalblast": "{R} [Sorcery] Destroy target artifact you don't control.\\nOverload {4}{R} (You may cast this spell for its overload cost. If you do, change \"target\" in its text to \"each.\")",
+   "Izzet Signet": "{2} [Artifact] {1}, {T}: Add {U}{R}.",
+   "Arcane Signet": "{2} [Artifact] {T}: Add one mana of any color in your commander's color identity.",
+   "Scalding Viper": "Scalding Viper {1}{R} [Creature - Elemental Snake] Whenever an opponent casts a spell with mana value 3 or less, Scalding Viper deals 1 damage to that player. // Steam Clean {1}{U} [Sorcery - Adventure] Return target nonland permanent to its owner's hand. (Then exile this card. You may cast the creature later from exile.)",
+   "Negate": "{1}{U} [Instant] Counter target noncreature spell.",
+   "Training Center": "[Land] Training Center enters tapped unless you have two or more opponents.\\n{T}: Add {U} or {R}.",
+   "Ophidian Eye": "{2}{U} [Enchantment - Aura] Flash (You may cast this spell any time you could cast an instant.)\\nEnchant creature\\nWhenever enchanted creature deals damage to an opponent, you may draw a card.",
+   "Cascade Bluffs": "[Land] {T}: Add {C}.\\n{U/R}, {T}: Add {U}{U}, {U}{R}, or {R}{R}.",
+   "Reliquary Tower": "[Land] You have no maximum hand size.\\n{T}: Add {C}.",
+   "Scalding Tarn": "[Land] {T}, Pay 1 life, Sacrifice Scalding Tarn: Search your library for an Island or Mountain card, put it onto the battlefield, then shuffle.",
+   "Firebrand Archer": "{1}{R} [Creature - Human Archer 2/1] Whenever you cast a noncreature spell, Firebrand Archer deals 1 damage to each opponent.",
+   "Electrickery": "{R} [Instant] Electrickery deals 1 damage to target creature you don't control.\\nOverload {1}{R} (You may cast this spell for its overload cost. If you do, change \"target\" in its text to \"each.\")",
+   "Ponder": "{U} [Sorcery] Look at the top three cards of your library, then put them back in any order. You may shuffle.\\nDraw a card.",
+   "Preordain": "{U} [Sorcery] Scry 2, then draw a card. (To scry 2, look at the top two cards of your library, then put any number of them on the bottom and the rest on top in any order.)",
+   "Cast into the Fire": "{1}{R} [Instant] Choose one —\\n• Cast into the Fire deals 1 damage to each of up to two target creatures.\\n• Exile target artifact.",
+   "Brainstorm": "{U} [Instant] Draw three cards, then put two cards from your hand on top of your library in any order.",
+   "Exalted Flamer of Tzeentch": "{2}{U}{R} [Creature - Demon 2/4] Sorcerous Inspiration — At the beginning of your upkeep, return an instant or sorcery card at random from your graveyard to your hand.\\nFire of Tzeentch — Whenever you cast an instant or sorcery spell, Exalted Flamer of Tzeentch deals 1 damage to each opponent.",
+   "Niv-Mizzet, the Firemind": "{2}{U}{U}{R}{R} [Legendary Creature - Dragon Wizard 4/4] Flying\\nWhenever you draw a card, Niv-Mizzet, the Firemind deals 1 damage to any target.\\n{T}: Draw a card.",
+   "Gut Shot": "{R/P} [Instant] ({R/P} can be paid with either {R} or 2 life.)\\nGut Shot deals 1 damage to any target.",
+   "Smash to Dust": "{1}{R} [Sorcery] Choose one —\\n• Destroy target artifact.\\n• Destroy target creature with defender.\\n• Smash to Dust deals 1 damage to each creature your opponents control.",
+   "Sigil of Sleep": "{U} [Enchantment - Aura] Enchant creature\\nWhenever enchanted creature deals damage to a player, return target creature that player controls to its owner's hand.",
+   "Frantic Search": "{2}{U} [Instant] Draw two cards, then discard two cards. Untap up to three lands.",
+   "Command Tower": "[Land] {T}: Add one mana of any color in your commander's color identity.",
+   "Caltrops": "{3} [Artifact] Whenever a creature attacks, Caltrops deals 1 damage to it.",
+   "Coruscation Mage": "{1}{R} [Creature - Otter Wizard 2/2] Offspring {2} (You may pay an additional {2} as you cast this spell. If you do, when this creature enters, create a 1/1 token copy of it.)\\nWhenever you cast a noncreature spell, this creature deals 1 damage to each opponent.",
+   "Ral, Storm Conduit": "{2}{U}{R} [Legendary Planeswalker - Ral] Whenever you cast or copy an instant or sorcery spell, Ral, Storm Conduit deals 1 damage to target opponent or planeswalker.\\n[+2]: Scry 1.\\n[-2]: When you cast your next instant or sorcery spell this turn, copy that spell. You may choose new targets for the copy.",
+   "Eroded Canyon": "[Land - Desert] Eroded Canyon enters tapped.\\nWhen Eroded Canyon enters, it deals 1 damage to target opponent.\\n{T}: Add {U} or {R}.",
+   "Chaos Warp": "{2}{R} [Instant] The owner of target permanent shuffles it into their library, then reveals the top card of their library. If it's a permanent card, they put it onto the battlefield.",
+   "Lightning Greaves": "{2} [Artifact - Equipment] Equipped creature has haste and shroud. (It can't be the target of spells or abilities.)\\nEquip {0}",
+   "Basilisk Collar": "{1} [Artifact - Equipment] Equipped creature has deathtouch and lifelink.\\nEquip {2}",
+   "Counterspell": "{U}{U} [Instant] Counter target spell.",
+   "Tandem Lookout": "{2}{U} [Creature - Human Scout 2/1] Soulbond (You may pair this creature with another unpaired creature when either enters. They remain paired for as long as you control both of them.)\\nAs long as Tandem Lookout is paired with another creature, each of those creatures has \"Whenever this creature deals damage to an opponent, draw a card.\"",
+   "Erebor Flamesmith": "{1}{R} [Creature - Dwarf Artificer 2/1] Whenever you cast an instant or sorcery spell, Erebor Flamesmith deals 1 damage to each opponent.",
+   "Gelectrode": "{1}{U}{R} [Creature - Weird 0/1] {T}: Gelectrode deals 1 damage to any target.\\nWhenever you cast an instant or sorcery spell, you may untap Gelectrode.",
+   "Circle of Flame": "{1}{R} [Enchantment] Whenever a creature without flying attacks you or a planeswalker you control, Circle of Flame deals 1 damage to that creature.",
+   "Fellwar Stone": "{2} [Artifact] {T}: Add one mana of any color that a land an opponent controls could produce.",
+   "Blazing Volley": "{R} [Sorcery] Blazing Volley deals 1 damage to each creature your opponents control.",
+   "Riverglide Pathway": "Riverglide Pathway [Land] {T}: Add {U}. // Lavaglide Pathway [Land] {T}: Add {R}.",
+   "Needle Drop": "{R} [Instant] Needle Drop deals 1 damage to any target that was dealt damage this turn.\\nDraw a card.",
+   "Manabarbs": "{3}{R} [Enchantment] Whenever a player taps a land for mana, Manabarbs deals 1 damage to that player.",
+   "Sulfur Falls": "[Land] Sulfur Falls enters tapped unless you control an Island or a Mountain.\\n{T}: Add {U} or {R}.",
+   "Swiftfoot Boots": "{2} [Artifact - Equipment] Equipped creature has hexproof and haste.\\nEquip {1}",
+   "Tectonic Hazard": "{R} [Sorcery] Tectonic Hazard deals 1 damage to each opponent and each creature they control.",
+   "Unruly Catapult": "{2}{R} [Artifact Creature - Construct 0/4] Defender\\n{T}: Unruly Catapult deals 1 damage to each opponent.\\nWhenever you cast an instant or sorcery spell, untap Unruly Catapult.",
+   "Razorkin Needlehead": "{R}{R} [Creature - Human Assassin 2/2] Razorkin Needlehead has first strike during your turn.\\nWhenever an opponent draws a card, Razorkin Needlehead deals 1 damage to them.",
+   "Swan Song": "{U} [Instant] Counter target enchantment, instant, or sorcery spell. Its controller creates a 2/2 blue Bird creature token with flying.",
+   "Gitaxian Probe": "{U/P} [Sorcery] ({U/P} can be paid with either {U} or 2 life.)\\nLook at target player's hand.\\nDraw a card.",
+   "Kessig Flamebreather": "{1}{R} [Creature - Human Shaman 1/3] Whenever you cast a noncreature spell, Kessig Flamebreather deals 1 damage to each opponent.",
+   "Opt": "{U} [Instant] Scry 1.\\nDraw a card.",
+   "Scouring Sands": "{1}{R} [Sorcery] Scouring Sands deals 1 damage to each creature your opponents control. Scry 1. (Look at the top card of your library. You may put that card on the bottom.)",
+   "Electrostatic Field": "{1}{R} [Creature - Wall 0/4] Defender\\nWhenever you cast an instant or sorcery spell, Electrostatic Field deals 1 damage to each opponent.",
+   "Talisman of Creativity": "{2} [Artifact] {T}: Add {C}.\\n{T}: Add {U} or {R}. Talisman of Creativity deals 1 damage to you.",
+   "Electrolyze": "{1}{U}{R} [Instant] Electrolyze deals 2 damage divided as you choose among one or two targets.\\nDraw a card.",
+   "Spikefield Hazard": "Spikefield Hazard {R} [Instant] Spikefield Hazard deals 1 damage to any target. If a permanent dealt damage this way would die this turn, exile it instead. // Spikefield Cave [Land] Spikefield Cave enters tapped.\\n{T}: Add {R}.",
+   "Grapeshot": "{1}{R} [Sorcery] Grapeshot deals 1 damage to any target.\\nStorm (When you cast this spell, copy it for each spell cast before it this turn. You may choose new targets for the copies.)",
+   "Shivan Gorge": "[Legendary Land] {T}: Add {C}.\\n{2}{R}, {T}: Shivan Gorge deals 1 damage to each opponent.",
+   "Storm-Kiln Artist": "{3}{R} [Creature - Dwarf Shaman 2/2] Storm-Kiln Artist gets +1/+0 for each artifact you control.\\nMagecraft — Whenever you cast or copy an instant or sorcery spell, create a Treasure token.",
+   "Chandra's Incinerator": "{5}{R} [Creature - Elemental 6/6] This spell costs {X} less to cast, where X is the total amount of noncombat damage dealt to your opponents this turn.\\nTrample\\nWhenever a source you control deals noncombat damage to an opponent, Chandra's Incinerator deals that much damage to target creature or planeswalker that player controls.",
+   "Curiosity": "{U} [Enchantment - Aura] Enchant creature\\nWhenever enchanted creature deals damage to an opponent, you may draw a card.",
+   "End the Festivities": "{R} [Sorcery] End the Festivities deals 1 damage to each opponent and each creature and planeswalker they control.",
+   "Archmage Emeritus": "{2}{U}{U} [Creature - Human Wizard 2/2] Magecraft — Whenever you cast or copy an instant or sorcery spell, draw a card.",
+   "Villainous Wealth": "{X}{B}{G}{U} [Sorcery] Target opponent exiles the top X cards of their library. You may cast any number of spells with mana value X or less from among them without paying their mana costs.",
+   "Kodama's Reach": "{2}{G} [Sorcery - Arcane] Search your library for up to two basic land cards, reveal those cards, put one onto the battlefield tapped and the other into your hand, then shuffle.",
+   "Arcane Denial": "{1}{U} [Instant] Counter target spell. Its controller may draw up to two cards at the beginning of the next turn's upkeep.\\nYou draw a card at the beginning of the next turn's upkeep.",
+   "Sakura-Tribe Elder": "{1}{G} [Creature - Snake Shaman 1/1] Sacrifice Sakura-Tribe Elder: Search your library for a basic land card, put that card onto the battlefield tapped, then shuffle.",
+   "Rampant Growth": "{1}{G} [Sorcery] Search your library for a basic land card, put that card onto the battlefield tapped, then shuffle.",
+   "Blackblade Reforged": "{2} [Legendary Artifact - Equipment] Equipped creature gets +1/+1 for each land you control.\\nEquip legendary creature {3}\\nEquip {7}",
+   "Slip Out the Back": "{U} [Instant] Put a +1/+1 counter on target creature. It phases out. (Treat it and anything attached to it as though they don't exist until your next turn.)",
+   "Assassin's Trophy": "{B}{G} [Instant] Destroy target permanent an opponent controls. Its controller may search their library for a basic land card, put it onto the battlefield, then shuffle.",
+   "Brokkos, Apex of Forever": "{2}{B}{G}{U} [Legendary Creature - Nightmare Beast Elemental 6/6] Mutate {2}{U/B}{G}{G} (If you cast this spell for its mutate cost, put it over or under target non-Human creature you own. They mutate into the creature on top plus all abilities from under it.)\\nTrample\\nYou may cast Brokkos, Apex of Forever from your graveyard using its mutate ability.",
+   "Inquisitor's Flail": "{2} [Artifact - Equipment] If equipped creature would deal combat damage, it deals double that damage instead.\\nIf another creature would deal combat damage to equipped creature, it deals double that damage to equipped creature instead.\\nEquip {2}",
+   "Power Fist": "{1}{G} [Artifact - Equipment] Equipped creature has trample and \"Whenever this creature deals combat damage to a player, put that many +1/+1 counters on it.\"\\nEquip {2}",
+   "Cultivate": "{2}{G} [Sorcery] Search your library for up to two basic land cards, reveal those cards, put one onto the battlefield tapped and the other into your hand, then shuffle.",
+   "Dawn's Truce": "{1}{W} [Instant] Gift a card (You may promise an opponent a gift as you cast this spell. If you do, they draw a card before its other effects.)\\nYou and permanents you control gain hexproof until end of turn. If the gift was promised, permanents you control also gain indestructible until end of turn.",
+   "Tempt with Bunnies": "{2}{W} [Sorcery] Tempting offer — Draw a card and create a 1/1 white Rabbit creature token. Then each opponent may draw a card and create a 1/1 white Rabbit creature token. For each opponent who does, you draw a card and you create a 1/1 white Rabbit creature token.",
+   "Chasm Skulker": "{2}{U} [Creature - Squid Horror 1/1] Whenever you draw a card, put a +1/+1 counter on Chasm Skulker.\\nWhen Chasm Skulker dies, create X 1/1 blue Squid creature tokens with islandwalk, where X is the number of +1/+1 counters on Chasm Skulker. (They can't be blocked as long as defending player controls an Island.)",
+   "Gleaming Splendor": "{1}{W} [Enchantment] Whenever an opponent draws their second card each turn, you create a Treasure token.\\n{2}{W}: Two target players each draw a card.",
+   "Twenty-Toed Toad": "{3}{U} [Creature - Frog Wizard 3/3] Your maximum hand size is twenty.\\nWhenever you attack with two or more creatures, put a +1/+1 counter on Twenty-Toed Toad and draw a card.\\nWhenever Twenty-Toed Toad attacks, you win the game if there are twenty or more counters on it or you have twenty or more cards in hand.",
+   "Spore Frog": "{G} [Creature - Frog 1/1] Sacrifice Spore Frog: Prevent all combat damage that would be dealt this turn.",
+   "Thought Vessel": "{2} [Artifact] You have no maximum hand size.\\n{T}: Add {C}.",
+   "Adarkar Wastes": "[Land] {T}: Add {C}.\\n{T}: Add {W} or {U}. Adarkar Wastes deals 1 damage to you.",
+   "Kami of Whispered Hopes": "{2}{G} [Creature - Spirit 1/1] If one or more +1/+1 counters would be put on a permanent you control, that many plus one +1/+1 counters are put on that permanent instead.\\n{T}: Add X mana of any one color, where X is Kami of Whispered Hopes's power.",
+   "Tataru Taru": "{1}{W} [Legendary Creature - Dwarf Advisor 0/3] When Tataru Taru enters, you draw a card and target opponent may draw a card.\\nScions' Secretary — Whenever an opponent draws a card, if it isn't that player's turn, create a tapped Treasure token. This ability triggers only once each turn.",
+   "Kutzil, Malamet Exemplar": "{1}{G}{W} [Legendary Creature - Cat Warrior 3/3] Your opponents can't cast spells during your turn.\\nWhenever one or more creatures you control each with power greater than its base power deals combat damage to a player, draw a card.",
+   "Kalonian Hydra": "{3}{G}{G} [Creature - Hydra 0/0] Trample\\nKalonian Hydra enters with four +1/+1 counters on it.\\nWhenever Kalonian Hydra attacks, double the number of +1/+1 counters on each creature you control.",
+   "Tenuous Truce": "{1}{W} [Enchantment - Aura] Enchant opponent\\nAt the beginning of enchanted opponent's end step, you and that player each draw a card.\\nWhen you attack enchanted opponent or a planeswalker they control or when they attack you or a planeswalker you control, sacrifice Tenuous Truce."
+  }
+ },
+ "kind": {
+  "opponents": 2,
+  "their_life": {
+   "Kotis": 13,
+   "Ms. Bumbleflower": 32
+  },
+  "won_by": [
+   "damage from spells and abilities"
+  ],
+  "plays": 7,
+  "questions": 42,
+  "extra_turns": 0,
+  "shuffles": 0,
+  "attack_wins": "no",
+  "forge_ai_wins_unopposed": false,
+  "random_wins_unopposed": "0/20"
+ },
+ "measure": {},
+ "proof": {
+  "book": [
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Play Island",
+    "of": 11,
+    "then": 1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Vivi Ornitier {1}{U}{R}",
+    "of": 8,
+    "then": 2
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 3
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 4
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 5
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 6
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Third Path Iconoclast {U}{R}",
+    "of": 8,
+    "then": 7
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 4,
+    "then": 8
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 9
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 10
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 11
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Expressive Iteration {U}{R}",
+    "of": 6,
+    "then": 12
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "",
+     "Order your simultaneous triggers: list all of them, the first to resolve first",
+     "MAIN1"
+    ],
+    "say": "Vivi Ornitier (trigger) / Third Path Iconoclast (trigger)",
+    "of": 3,
+    "then": 13
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 4,
+    "then": 14
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 4,
+    "then": 15
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 4,
+    "then": 16
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 4,
+    "then": 17
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 4,
+    "then": 18
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 4,
+    "then": 19
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 4,
+    "then": 20
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 4,
+    "then": 21
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "Expressive Iteration",
+     "Choose card(s) to put into hand",
+     "MAIN1"
+    ],
+    "say": "Lava Dart {R} — Instant",
+    "of": 4,
+    "then": 22
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "Expressive Iteration",
+     "Choose card(s) to put on the bottom of Ghyrson Starn library",
+     "MAIN1"
+    ],
+    "say": "Izzet Boilerworks — Land",
+    "of": 3,
+    "then": 23
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Lava Dart {R}",
+    "of": 5,
+    "then": 24
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Lava Dart",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Kotis, 1 life",
+    "of": 13,
+    "then": 25
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "",
+     "Order your simultaneous triggers: list all of them, the first to resolve first",
+     "MAIN1"
+    ],
+    "say": "Vivi Ornitier (trigger) / Third Path Iconoclast (trigger)",
+    "of": 3,
+    "then": 26
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 27
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 28
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 29
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 30
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 31
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 32
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 33
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Lava Dart {0}, Sacrifice a Mountain from graveyard",
+    "of": 5,
+    "then": 34
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Lava Dart",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Ms. Bumbleflower, 14 life",
+    "of": 9,
+    "then": 35
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "",
+     "Order your simultaneous triggers: list all of them, the first to resolve first",
+     "MAIN1"
+    ],
+    "say": "Vivi Ornitier (trigger) / Third Path Iconoclast (trigger)",
+    "of": 3,
+    "then": 36
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 37
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 38
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 39
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 40
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 41
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 42
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 43
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Sol Ring {1} from exile",
+    "of": 4,
+    "then": 44
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "",
+     "Order your simultaneous triggers: list all of them, the first to resolve first",
+     "MAIN1"
+    ],
+    "say": "Vivi Ornitier (trigger) / Third Path Iconoclast (trigger)",
+    "of": 3,
+    "then": 45
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 46
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 47
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 48
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 49
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": -1
+   }
+  ],
+  "cards": [
+   "Expressive Iteration",
+   "Island",
+   "Lava Dart",
+   "Sol Ring",
+   "Third Path Iconoclast",
+   "Vivi Ornitier"
+  ],
+  "library": "shown",
+  "runs": 3,
+  "opponents_questions": 0,
+  "whole": true
+ },
+ "source": {
+  "played": "2026-12-20_225449_forge-gandalf-kotis-ms-bumbleflower-ghyr_2426",
+  "turn": 31
+ },
+ "position": {
+  "round": 8,
+  "names": [
+   "Ghyrson Starn",
+   "Kotis",
+   "Ms. Bumbleflower"
+  ],
+  "board": [
+   "turn=31",
+   "activeplayer=p0",
+   "activephase=MAIN1",
+   "p2life=32",
+   "p2landsplayed=0",
+   "p2numringtemptedyou=0",
+   "p2speed=0",
+   "p2hand=Dawn's Truce|Set:BLB|Art:1;Tempt with Bunnies|Set:BLC|Art:1;Chasm Skulker|Set:FIC|Art:1;Gleaming Splendor|Set:HOB|Art:1;Twenty-Toed Toad|Set:BLC|Art:1;Spore Frog|Set:BLC|Art:1;Thought Vessel|Set:TRC|Art:1;Adarkar Wastes|Set:EOC|Art:1;Kami of Whispered Hopes|Set:SOC|Art:1;Tataru Taru|Set:FIC|Art:1",
+   "p2library=Farseek|Set:PF27|Art:1;Seachrome Coast|Set:BLC|Art:1;Path to Exile|Set:TRC|Art:1;Forest|Set:MDD|Art:1;Jolrael, Mwonvuli Recluse|Set:BLC|Art:1;Temple Garden|Set:TRK|Art:1;Propaganda|Set:MSC|Art:1;Forest|Set:MDD|Art:1;Kwain, Itinerant Meddler|Set:BLC|Art:1;Island|Set:MDD|Art:1;Sol Ring|Set:TRC|Art:1;Loran of the Third Path|Set:BLC|Art:1;Birds of Paradise|Set:SLZ|Art:1;Fellwar Stone|Set:MBC|Art:1;Exotic Orchard|Set:TRC|Art:1;Frantic Search|Set:TRC|Art:1;Prairie Stream|Set:TRC|Art:1;Overflowing Basin|Set:SOC|Art:1;Mind Stone|Set:TRC|Art:1;Plains|Set:MDD|Art:1;Incubation Druid|Set:FIC|Art:1;Heroic Intervention|Set:TRC|Art:1;Canopy Vista|Set:TRC|Art:1;Faeburrow Elder|Set:ECC|Art:1;An Offer You Can't Refuse|Set:SLZ|Art:1;Generous Gift|Set:SLZ|Art:1;Long River's Pull|Set:BLB|Art:1;Promise of Loyalty|Set:TRC|Art:1;Swords to Plowshares|Set:TRC|Art:1;Tamiyo, Field Researcher|Set:INR|Art:1;Plains|Set:MDD|Art:1;Evolution Witness|Set:MH3|Art:1;Riot Control|Set:BLC|Art:1;Forest|Set:MDD|Art:1;Cultivate|Set:TRC|Art:1;Managorger Hydra|Set:FDC|Art:1;Swiftfoot Boots|Set:TRC|Art:1;Wizard Class|Set:BLC|Art:1;Wedding Ring|Set:MAR|Art:1;Forest|Set:MDD|Art:1;Faerie Mastermind|Set:SOC|Art:1;Tempt with Discovery|Set:BLC|Art:1;Forest|Set:MDD|Art:1;Triskaidekaphile|Set:BLC|Art:1;Gluntch, the Bestower|Set:CLB|Art:1;Yavimaya Coast|Set:SOC|Art:1;Forgotten Ancient|Set:SOC|Art:1;Selvala, Explorer Returned|Set:BLC|Art:1;Island|Set:MDD|Art:1;Flooded Grove|Set:SOC|Art:1;Sungrass Prairie|Set:MSC|Art:1;Breeding Pool|Set:TRK|Art:1;Smothering Tithe|Set:WOT|Art:1;Arcane Signet|Set:TRC|Art:1;Psychosis Crawler|Set:FDC|Art:1;Communal Brewing|Set:BLC|Art:1;Brushland|Set:FIC|Art:1;Illusionist's Gambit|Set:BLC|Art:1;Hinterland Harbor|Set:TRC|Art:1;Body of Knowledge|Set:DSC|Art:1;Secret Rendezvous|Set:SOC|Art:1;Seaside Citadel|Set:TRC|Art:1;Perplexing Test|Set:SOC|Art:1;Rites of Flourishing|Set:TLE|Art:1;Peerless Recycling|Set:BLB|Art:1;Island|Set:MDD|Art:1;Command Tower|Set:TRC|Art:1;Mangara, the Diplomat|Set:SOC|Art:1;Glacial Fortress|Set:TRC|Art:1;Rishkar, Peema Renegade|Set:J25|Art:1;Hardened Scales|Set:SOC|Art:1;Simic Ascendancy|Set:BLC|Art:1;Wear Down|Set:BLB|Art:1;Plains|Set:MDD|Art:1;Sunscorch Regent|Set:FIC|Art:1",
+   "p2graveyard=Kutzil, Malamet Exemplar|Set:LCI|Art:1;Kalonian Hydra|Set:BLC|Art:1;Counterspell|Set:PF26|Art:1;Tenuous Truce|Set:BLC|Art:1;Arcane Denial|Set:MSC|Art:1",
+   "p2battlefield=Temple of Mystery|Set:TRC|Art:1|Tapped;Razorverge Thicket|Set:MSC|Art:1|Tapped;Plains|Set:MDD|Art:1|Tapped;Reliquary Tower|Set:TRC|Art:1|Tapped;Ms. Bumbleflower|Set:BLC|Art:1|IsCommander|Counters:P1P1=5;Skycloud Expanse|Set:TRC|Art:1|Tapped;T:c_a_map_sac_explore;Island|Set:MDD|Art:1|Tapped;Sunpetal Grove|Set:TRC|Art:1|Tapped;Hallowed Fountain|Set:TRK|Art:1|Tapped;T:u_2_2_bird_flying|SummonSick;T:u_2_2_bird_flying|SummonSick;T:u_2_2_bird_flying|SummonSick;T:u_2_2_bird_flying|SummonSick",
+   "p2exile=Perch Protection|Set:BLC|Art:1|Id:461|ExiledWith:461",
+   "p2command=",
+   "p2sideboard=",
+   "p0life=37",
+   "p0landsplayed=0",
+   "p0numringtemptedyou=0",
+   "p0speed=0",
+   "p0hand=Temple of Epiphany|Set:SOC|Art:1;Urabrask|Set:MOM|Art:1;Goblin Sharpshooter|Set:SPG|Art:1;Steam Vents|Set:TRK|Art:1;Niv-Mizzet, Parun|Set:OTC|Art:1;Expressive Iteration|Set:MSC|Art:1;Vivi Ornitier|Set:FIN|Art:1;Island|Set:MDD|Art:1;Third Path Iconoclast|Set:TDC|Art:1;Arcane Denial|Set:MSC|Art:1",
+   "p0library=Lava Dart|Set:PLST|Art:1;Izzet Boilerworks|Set:M3C|Art:1;Sol Ring|Set:TRC|Art:1;Stormcarved Coast|Set:SOS|Art:1;An Offer You Can't Refuse|Set:SLZ|Art:1;Jeska's Will|Set:SOA|Art:1;Vandalblast|Set:SLZ|Art:1;Izzet Signet|Set:FRC|Art:1;Arcane Signet|Set:TRC|Art:1;Scalding Viper|Set:WOE|Art:1;Negate|Set:TRC|Art:1;Training Center|Set:TRC|Art:1;Mountain|Set:MDD|Art:1;Ophidian Eye|Set:PLST|Art:1;Cascade Bluffs|Set:SOC|Art:1;Reliquary Tower|Set:TRC|Art:1;Scalding Tarn|Set:SPG|Art:1;Firebrand Archer|Set:FDN|Art:1;Electrickery|Set:PLST|Art:1;Ponder|Set:TRC|Art:1;Preordain|Set:SOA|Art:1;Cast into the Fire|Set:LTR|Art:1;Brainstorm|Set:TRC|Art:1;Exalted Flamer of Tzeentch|Set:40K|Art:1;Niv-Mizzet, the Firemind|Set:RVR|Art:1;Gut Shot|Set:SLZ|Art:1;Smash to Dust|Set:DMU|Art:1;Sigil of Sleep|Set:PLST|Art:1;Frantic Search|Set:TRC|Art:1;Island|Set:MDD|Art:1;Command Tower|Set:TRC|Art:1;Caltrops|Set:PLST|Art:1;Island|Set:MDD|Art:1;Coruscation Mage|Set:BLB|Art:1;Ral, Storm Conduit|Set:PLST|Art:1;Eroded Canyon|Set:OTJ|Art:1;Chaos Warp|Set:MBC|Art:1;Lightning Greaves|Set:TRC|Art:1;Basilisk Collar|Set:FDC|Art:1;Island|Set:MDD|Art:1;Mountain|Set:MDD|Art:1;Mountain|Set:MDD|Art:1;Counterspell|Set:PF26|Art:1;Tandem Lookout|Set:PLST|Art:1;Erebor Flamesmith|Set:LTR|Art:1;Mountain|Set:MDD|Art:1;Gelectrode|Set:PLST|Art:1;Circle of Flame|Set:M15|Art:1;Fellwar Stone|Set:MBC|Art:1;Island|Set:MDD|Art:1;Blazing Volley|Set:PLST|Art:1;Riverglide Pathway|Set:PLST|Art:1;Needle Drop|Set:PLST|Art:1;Manabarbs|Set:30A|Art:1;Sulfur Falls|Set:TRC|Art:1;Swiftfoot Boots|Set:TRC|Art:1;Tectonic Hazard|Set:LCI|Art:1;Mountain|Set:MDD|Art:1;Unruly Catapult|Set:WOE|Art:1;Razorkin Needlehead|Set:DSK|Art:1;Swan Song|Set:EOC|Art:1;Gitaxian Probe|Set:MB2|Art:1;Kessig Flamebreather|Set:DBL|Art:1;Opt|Set:TDC|Art:1;Island|Set:MDD|Art:1;Scouring Sands|Set:BNG|Art:1;Electrostatic Field|Set:OTC|Art:1;Talisman of Creativity|Set:TRC|Art:1",
+   "p0graveyard=Electrolyze|Set:STA|Art:1;Spikefield Hazard|Set:ZNR|Art:1;Grapeshot|Set:MSC|Art:1;Mountain|Set:MDD|Art:1;Mountain|Set:MDD|Art:1;Shivan Gorge|Set:DSC|Art:1;Storm-Kiln Artist|Set:SOC|Art:1;Chandra's Incinerator|Set:M21|Art:1;Curiosity|Set:WOT|Art:1;End the Festivities|Set:DBL|Art:1;Archmage Emeritus|Set:SOC|Art:1",
+   "p0battlefield=Mountain|Set:MDD|Art:1;Frostboil Snarl|Set:TRC|Art:1;Island|Set:MDD|Art:1;Mountain|Set:MDD|Art:1;Mountain|Set:MDD|Art:1;Mountain|Set:MDD|Art:1;Island|Set:MDD|Art:1;Island|Set:MDD|Art:1;Impact Tremors|Set:FDN|Art:1;Ghyrson Starn, Kelermorph|Set:40K|Art:1|IsCommander",
+   "p0exile=Thermo-Alchemist|Set:INR|Art:1|Counters:TIME=1",
+   "p0command=",
+   "p0sideboard=",
+   "p1life=13",
+   "p1landsplayed=0",
+   "p1numringtemptedyou=0",
+   "p1speed=0",
+   "p1hand=Villainous Wealth|Set:OTC|Art:1;Kodama's Reach|Set:ECC|Art:1;Arcane Denial|Set:MSC|Art:1;Negate|Set:TRC|Art:1;Sakura-Tribe Elder|Set:SOC|Art:1;Forest|Set:MDD|Art:1;Island|Set:MDD|Art:1;Sol Ring|Set:TRC|Art:1",
+   "p1library=Island|Set:MDD|Art:1;Island|Set:MDD|Art:1;Nature's Lore|Set:TRC|Art:1;Overgrown Tomb|Set:TRK|Art:1;Dragonfire Blade|Set:TDM|Art:1;Llanowar Wastes|Set:SOC|Art:1;Shadowspear|Set:PLST|Art:1;Undergrowth Stadium|Set:TMC|Art:1;Snakeskin Veil|Set:TDM|Art:1;Hollowmurk Siege|Set:TDM|Art:1;Aether Tunnel|Set:M19|Art:1;Gemrazer|Set:IKO|Art:1;Exotic Orchard|Set:TRC|Art:1;Audacity|Set:PIO|Art:1;Forest|Set:MDD|Art:1;Opulent Palace|Set:ECC|Art:1;Farseek|Set:PF27|Art:1;Talisman of Curiosity|Set:SOC|Art:1;Gonti, Night Minister|Set:DFT|Art:1;Strong Back|Set:PIP|Art:1;Rancor|Set:MAR|Art:1;Aqueous Form|Set:PIO|Art:1;Baleful Strix|Set:SLZ|Art:1;Woodland Cemetery|Set:SOC|Art:1;Forest|Set:MDD|Art:1;Propaganda|Set:MSC|Art:1;Sunken Hollow|Set:TRC|Art:1;Ancestral Mask|Set:WOC|Art:1;Heroic Intervention|Set:TRC|Art:1;Swamp|Set:MDD|Art:1;Invigorate|Set:SLZ|Art:1;Watery Grave|Set:TRK|Art:1;Zagoth Triome|Set:IKO|Art:1;Favor of the Overbeing|Set:EVE|Art:1;Drowned Catacomb|Set:TRC|Art:1;Damnation|Set:SPG|Art:1;Leyline Axe|Set:FDN|Art:1;Verdant Catacombs|Set:SPG|Art:1;The Thirteenth Doctor|Set:WHO|Art:1;Swiftfoot Boots|Set:TRC|Art:1;Bear Umbra|Set:WOC|Art:1;Growth Spiral|Set:TRC|Art:1;Elvish Mystic|Set:HOC|Art:1;Yavimaya Coast|Set:SOC|Art:1;Command Tower|Set:TRC|Art:1;Swamp|Set:MDD|Art:1;Three Visits|Set:MSC|Art:1;Forest|Set:MDD|Art:1;Dreamroot Cascade|Set:SOS|Art:1;Arcane Signet|Set:TRC|Art:1;Hinterland Harbor|Set:TRC|Art:1;Breeding Pool|Set:TRK|Art:1;Rogue's Passage|Set:TRC|Art:1;Indomitable Might|Set:WOC|Art:1;Forgotten Ancient|Set:SOC|Art:1;Swan Song|Set:EOC|Art:1;Overprotect|Set:BLB|Art:1;Beast Within|Set:TRC|Art:1;Felix Five-Boots|Set:OTC|Art:1;Guardian Augmenter|Set:SOC|Art:1;Brotherhood Regalia|Set:ACR|Art:1;Ancient Cellarspawn|Set:DSC|Art:1;Combat Research|Set:DMU|Art:1;Llanowar Elves|Set:SLZ|Art:1;Polluted Delta|Set:MH3|Art:1;Forest|Set:MDD|Art:1;Delighted Halfling|Set:HOC|Art:1",
+   "p1graveyard=Rampant Growth|Set:TRC|Art:1;Blackblade Reforged|Set:BRR|Art:1;An Offer You Can't Refuse|Set:SLZ|Art:1;Slip Out the Back|Set:CLU|Art:1;Assassin's Trophy|Set:SOC|Art:1;Brokkos, Apex of Forever|Set:IKO|Art:1;Inquisitor's Flail|Set:ISD|Art:1;Power Fist|Set:PIP|Art:1;Fellwar Stone|Set:MBC|Art:1;Cultivate|Set:TRC|Art:1;Counterspell|Set:PF26|Art:1",
+   "p1battlefield=Rejuvenating Springs|Set:MSC|Art:1|Tapped;Island|Set:MDD|Art:1|Tapped;Forest|Set:MDD|Art:1|Tapped;Swamp|Set:MDD|Art:1;Kotis, the Fangkeeper|Set:TDM|Art:1|IsCommander|Id:403|Tapped|Counters:P1P1=6;Security Bypass|Set:SNC|Art:1|AttachedTo:403;Island|Set:MDD|Art:1|Tapped;Fireshrieker|Set:J25|Art:1|AttachedTo:403;Winged Boots|Set:OTC|Art:1|AttachedTo:403;Forest|Set:MDD|Art:1|Tapped;Toski, Bearer of Secrets|Set:BLC|Art:1|Tapped;Island|Set:MDD|Art:1|Tapped;Birds of Paradise|Set:SLZ|Art:1|SummonSick;Swamp|Set:MDD|Art:1|Tapped",
+   "p1exile=",
+   "p1command=",
+   "p1sideboard="
+  ],
+  "copies": [],
+  "commander_damage": [
+   {
+    "owner": 2,
+    "commander": "Ms. Bumbleflower",
+    "n": 3,
+    "to": 0
+   },
+   {
+    "owner": 2,
+    "commander": "Ms. Bumbleflower",
+    "n": 10,
+    "to": 1
+   },
+   {
+    "owner": 0,
+    "commander": "Ghyrson Starn, Kelermorph",
+    "n": 6,
+    "to": 1
+   }
+  ],
+  "commander_casts": [
+   {
+    "owner": 2,
+    "commander": "Ms. Bumbleflower",
+    "n": 1
+   },
+   {
+    "owner": 0,
+    "commander": "Ghyrson Starn, Kelermorph",
+    "n": 2
+   },
+   {
+    "owner": 1,
+    "commander": "Kotis, the Fangkeeper",
+    "n": 1
+   }
+  ]
+ }
+}

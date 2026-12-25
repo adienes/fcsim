@@ -1,0 +1,2402 @@
+{
+ "id": "gandalf-d-d-t-3a0af",
+ "scored": "won if the game is won before an opponent takes a turn, or by its draw from an empty library",
+ "to_move": "Gandalf",
+ "commander": [
+  "Gandalf, Party Guest"
+ ],
+ "theme": "gandalf-6d941d26-t24",
+ "shown": {
+  "hands": true,
+  "library": true
+ },
+ "view": {
+  "turn": 24,
+  "round": 7,
+  "phase": "MAIN1",
+  "active_player": "Gandalf",
+  "priority_player": "Gandalf",
+  "viewer": "Gandalf",
+  "is_your_turn": true,
+  "players": [
+   {
+    "name": "Gandalf",
+    "life": 33,
+    "alive": true,
+    "hand_count": 2,
+    "library_count": 64,
+    "lands_played_this_turn": 0,
+    "max_land_plays": 1,
+    "command_zone": [],
+    "battlefield": [
+     {
+      "id": 89,
+      "name": "Hallowed Fountain",
+      "types": "Land - Plains Island",
+      "text": "({T}: Add {W} or {U}.)\\nAs Hallowed Fountain enters, you may pay 2 life. If you don't, it enters tapped."
+     },
+     {
+      "id": 90,
+      "name": "Otawara, Soaring City",
+      "types": "Legendary Land",
+      "text": "{T}: Add {U}.\\nChannel — {3}{U}, Discard Otawara, Soaring City: Return target artifact, creature, enchantment, or planeswalker to its owner's hand. This ability costs {1} less to activate for each legendary creature you control."
+     },
+     {
+      "id": 91,
+      "name": "Kitsa, Otterball Elite",
+      "types": "Legendary Creature - Otter Wizard",
+      "text": "Vigilance\\nProwess (Whenever you cast a noncreature spell, this creature gets +1/+1 until end of turn.)\\n{T}: Draw a card, then discard a card.\\n{2}, {T}: Copy target instant or sorcery spell you control. You may choose new targets for the copy. Activate only if Kitsa's power is 3 or greater.",
+      "power": 1,
+      "toughness": 3,
+      "keywords": [
+       "Vigilance",
+       "Prowess"
+      ]
+     },
+     {
+      "id": 92,
+      "name": "Steam Vents",
+      "types": "Land - Island Mountain",
+      "text": "({T}: Add {U} or {R}.)\\nAs Steam Vents enters, you may pay 2 life. If you don't, it enters tapped."
+     },
+     {
+      "id": 93,
+      "name": "Balmor, Battlemage Captain",
+      "types": "Legendary Creature - Bird Wizard",
+      "text": "Flying\\nWhenever you cast an instant or sorcery spell, creatures you control get +1/+0 and gain trample until end of turn.",
+      "power": 1,
+      "toughness": 3,
+      "keywords": [
+       "Flying"
+      ]
+     },
+     {
+      "id": 94,
+      "name": "Island",
+      "types": "Basic Land - Island",
+      "text": "({T}: Add {U}.)"
+     },
+     {
+      "id": 95,
+      "name": "Gandalf, Party Guest",
+      "types": "Legendary Creature - Avatar Wizard",
+      "text": "At the beginning of combat on your turn, you may cast an instant or sorcery spell with mana value X or less from your hand without paying its mana cost, where X is twice the number of legendary Wizards you control.",
+      "is_commander": true,
+      "power": 3,
+      "toughness": 4
+     },
+     {
+      "id": 97,
+      "name": "Sea of Clouds",
+      "types": "Land",
+      "text": "Sea of Clouds enters tapped unless you have two or more opponents.\\n{T}: Add {W} or {U}."
+     },
+     {
+      "id": 98,
+      "name": "The Emperor of Palamecia",
+      "types": "Legendary Creature - Human Noble Wizard",
+      "text": "{T}: Add {U} or {R}. Spend this mana only to cast a noncreature spell.\\nWhenever you cast a noncreature spell, if at least four mana was spent to cast it, put a +1/+1 counter on The Emperor of Palamecia. Then if it has three or more +1/+1 counters on it, transform it.",
+      "power": 2,
+      "toughness": 2
+     },
+     {
+      "id": 99,
+      "name": "Talisman of Progress",
+      "types": "Artifact",
+      "text": "{T}: Add {C}.\\n{T}: Add {W} or {U}. Talisman of Progress deals 1 damage to you."
+     },
+     {
+      "id": 100,
+      "name": "Plains",
+      "types": "Basic Land - Plains",
+      "text": "({T}: Add {W}.)"
+     },
+     {
+      "id": 101,
+      "name": "Veyran, Voice of Duality",
+      "types": "Legendary Creature - Efreet Wizard",
+      "text": "Magecraft — Whenever you cast or copy an instant or sorcery spell, Veyran, Voice of Duality gets +1/+1 until end of turn.\\nIf you casting or copying an instant or sorcery spell causes a triggered ability of a permanent you control to trigger, that ability triggers an additional time.",
+      "power": 2,
+      "toughness": 2
+     }
+    ],
+    "lands_total": 6,
+    "lands_untapped": 6,
+    "mana_available": 8,
+    "mana_sources": [
+     "Hallowed Fountain: {T}: Add {W}. / {T}: Add {U}.",
+     "Otawara, Soaring City: {T}: Add {U}.",
+     "Steam Vents: {T}: Add {U}. / {T}: Add {R}.",
+     "Island: {T}: Add {U}.",
+     "Sea of Clouds: {T}: Add {W} or {U}.",
+     "The Emperor of Palamecia: {T}: Add {U} or {R}. Spend this mana only to cast a noncreature spell.",
+     "Talisman of Progress: {T}: Add {C}. / {T}: Add {W} or {U}. Talisman of Progress deals 1 damage to you.",
+     "Plains: {T}: Add {W}."
+    ],
+    "graveyard": [
+     "Misty Rainforest",
+     "Urza's Ruinous Blast",
+     "Lórien Revealed",
+     "Azorius Signet",
+     "Akroma's Will",
+     "Wizard's Staff",
+     "Flame of Anor",
+     "Marsh Flats",
+     "Get Lost",
+     "Swan Song",
+     "Sacred Foundry",
+     "Temporal Manipulation",
+     "Flooded Strand",
+     "Island",
+     "Gandalf, Goblins' Bane",
+     "Gogo, Master of Mimicry",
+     "Bloodstained Mire",
+     "Brainstorm",
+     "Island",
+     "Island",
+     "Vraska, Soul of Stone",
+     "Minamo, School at Water's Edge"
+    ],
+    "graveyard_details": [
+     {
+      "name": "Misty Rainforest",
+      "types": "Land",
+      "mana_value": 0
+     },
+     {
+      "name": "Urza's Ruinous Blast",
+      "types": "Legendary Sorcery",
+      "mana_value": 5
+     },
+     {
+      "name": "Lórien Revealed",
+      "types": "Sorcery",
+      "mana_value": 5
+     },
+     {
+      "name": "Azorius Signet",
+      "types": "Artifact",
+      "mana_value": 2
+     },
+     {
+      "name": "Akroma's Will",
+      "types": "Instant",
+      "mana_value": 4
+     },
+     {
+      "name": "Wizard's Staff",
+      "types": "Artifact - Equipment",
+      "mana_value": 2
+     },
+     {
+      "name": "Flame of Anor",
+      "types": "Instant",
+      "mana_value": 3
+     },
+     {
+      "name": "Marsh Flats",
+      "types": "Land",
+      "mana_value": 0
+     },
+     {
+      "name": "Get Lost",
+      "types": "Instant",
+      "mana_value": 2
+     },
+     {
+      "name": "Swan Song",
+      "types": "Instant",
+      "mana_value": 1
+     },
+     {
+      "name": "Sacred Foundry",
+      "types": "Land - Mountain Plains",
+      "mana_value": 0
+     },
+     {
+      "name": "Temporal Manipulation",
+      "types": "Sorcery",
+      "mana_value": 5
+     },
+     {
+      "name": "Flooded Strand",
+      "types": "Land",
+      "mana_value": 0
+     },
+     {
+      "name": "Island",
+      "types": "Basic Land - Island",
+      "mana_value": 0
+     },
+     {
+      "name": "Gandalf, Goblins' Bane",
+      "types": "Legendary Creature - Avatar Wizard",
+      "mana_value": 3
+     },
+     {
+      "name": "Gogo, Master of Mimicry",
+      "types": "Legendary Creature - Wizard",
+      "mana_value": 3
+     },
+     {
+      "name": "Bloodstained Mire",
+      "types": "Land",
+      "mana_value": 0
+     },
+     {
+      "name": "Brainstorm",
+      "types": "Instant",
+      "mana_value": 1
+     },
+     {
+      "name": "Island",
+      "types": "Basic Land - Island",
+      "mana_value": 0
+     },
+     {
+      "name": "Island",
+      "types": "Basic Land - Island",
+      "mana_value": 0
+     },
+     {
+      "name": "Vraska, Soul of Stone",
+      "types": "Legendary Creature - Gorgon Wizard",
+      "mana_value": 3
+     },
+     {
+      "name": "Minamo, School at Water's Edge",
+      "types": "Legendary Land",
+      "mana_value": 0
+     }
+    ],
+    "graveyard_count": 22,
+    "known_library": [
+     {
+      "name": "Alania, Divergent Storm",
+      "from_top": 1
+     },
+     {
+      "name": "Ponder",
+      "from_bottom": 1
+     },
+     {
+      "name": "Ashling, Rekindled",
+      "from_top": 2
+     },
+     {
+      "name": "Fact or Fiction",
+      "from_bottom": 2
+     },
+     {
+      "name": "Part the Waterveil",
+      "from_top": 3
+     },
+     {
+      "name": "Will of the Jeskai",
+      "from_bottom": 3
+     },
+     {
+      "name": "Narset's Reversal",
+      "from_top": 4
+     },
+     {
+      "name": "Raugrin Triome",
+      "from_bottom": 4
+     },
+     {
+      "name": "Samut, Tyrant of Naktamun",
+      "from_top": 5
+     },
+     {
+      "name": "Aetherize",
+      "from_bottom": 5
+     },
+     {
+      "name": "Chameleon, Master of Disguise",
+      "from_top": 6
+     },
+     {
+      "name": "Disrupt Decorum",
+      "from_bottom": 6
+     },
+     {
+      "name": "Apex of Power",
+      "from_top": 7
+     },
+     {
+      "name": "Exotic Orchard",
+      "from_bottom": 7
+     },
+     {
+      "name": "Kaza, Roil Chaser",
+      "from_top": 8
+     },
+     {
+      "name": "Baral's Expertise",
+      "from_bottom": 8
+     },
+     {
+      "name": "Vivi Ornitier",
+      "from_top": 9
+     },
+     {
+      "name": "Plaza of Heroes",
+      "from_bottom": 9
+     },
+     {
+      "name": "Delay",
+      "from_top": 10
+     },
+     {
+      "name": "Talrand, Sky Summoner",
+      "from_bottom": 10
+     },
+     {
+      "name": "Sol Ring",
+      "from_top": 11
+     },
+     {
+      "name": "Mountain",
+      "from_bottom": 11
+     },
+     {
+      "name": "Island",
+      "from_top": 12
+     },
+     {
+      "name": "Ral, Monsoon Mage",
+      "from_bottom": 12
+     },
+     {
+      "name": "Mountain",
+      "from_top": 13
+     },
+     {
+      "name": "Relic of Legends",
+      "from_bottom": 13
+     },
+     {
+      "name": "Jace, Vryn's Prodigy",
+      "from_top": 14
+     },
+     {
+      "name": "March of Swirling Mist",
+      "from_bottom": 14
+     },
+     {
+      "name": "Preordain",
+      "from_top": 15
+     },
+     {
+      "name": "Comeuppance",
+      "from_bottom": 15
+     },
+     {
+      "name": "Venser, Shaper Savant",
+      "from_top": 16
+     },
+     {
+      "name": "Wooded Foothills",
+      "from_bottom": 16
+     },
+     {
+      "name": "Training Center",
+      "from_top": 17
+     },
+     {
+      "name": "Island",
+      "from_bottom": 17
+     },
+     {
+      "name": "Mizzix's Mastery",
+      "from_top": 18
+     },
+     {
+      "name": "Raff, Weatherlight Stalwart",
+      "from_bottom": 18
+     },
+     {
+      "name": "Arid Mesa",
+      "from_top": 19
+     },
+     {
+      "name": "Command Tower",
+      "from_bottom": 19
+     },
+     {
+      "name": "Gifts Ungiven",
+      "from_top": 20
+     },
+     {
+      "name": "Sakashima the Impostor",
+      "from_bottom": 20
+     },
+     {
+      "name": "Ancestral Vision",
+      "from_top": 21
+     },
+     {
+      "name": "Plains",
+      "from_bottom": 21
+     },
+     {
+      "name": "Jori En, Ruin Diver",
+      "from_top": 22
+     },
+     {
+      "name": "Cyclonic Rift",
+      "from_bottom": 22
+     },
+     {
+      "name": "Polluted Delta",
+      "from_top": 23
+     },
+     {
+      "name": "Savage Beating",
+      "from_bottom": 23
+     },
+     {
+      "name": "Generous Gift",
+      "from_top": 24
+     },
+     {
+      "name": "Talisman of Creativity",
+      "from_bottom": 24
+     },
+     {
+      "name": "Arcane Signet",
+      "from_top": 25
+     },
+     {
+      "name": "Spectator Seating",
+      "from_bottom": 25
+     },
+     {
+      "name": "Gale, Waterdeep Prodigy",
+      "from_top": 26
+     },
+     {
+      "name": "Island",
+      "from_bottom": 26
+     },
+     {
+      "name": "City of Brass",
+      "from_top": 27
+     },
+     {
+      "name": "Scalding Tarn",
+      "from_bottom": 27
+     },
+     {
+      "name": "Time Warp",
+      "from_top": 28
+     },
+     {
+      "name": "Surge to Victory",
+      "from_bottom": 28
+     },
+     {
+      "name": "Roaming Throne",
+      "from_top": 29
+     },
+     {
+      "name": "Path to Exile",
+      "from_bottom": 29
+     },
+     {
+      "name": "Linvala, Shield of Sea Gate",
+      "from_top": 30
+     },
+     {
+      "name": "Mana Confluence",
+      "from_bottom": 30
+     },
+     {
+      "name": "Baral, Chief of Compliance",
+      "from_top": 31
+     },
+     {
+      "name": "Swords to Plowshares",
+      "from_bottom": 31
+     },
+     {
+      "name": "Land Tax",
+      "from_top": 32
+     },
+     {
+      "name": "Mystic Sanctuary",
+      "from_bottom": 32
+     }
+    ]
+   },
+   {
+    "name": "Ygra",
+    "life": 39,
+    "alive": true,
+    "hand_count": 4,
+    "library_count": 71,
+    "lands_played_this_turn": 0,
+    "max_land_plays": 1,
+    "commander_damage_taken": {
+     "Hope Estheim": 3
+    },
+    "command_zone": [
+     {
+      "id": 206,
+      "name": "Ygra, Eater of All",
+      "mana_cost": "{3}{B}{G}",
+      "mana_value": 5,
+      "types": "Legendary Creature - Elemental Cat",
+      "is_commander": true,
+      "times_cast": 1,
+      "text": "Ward—Sacrifice a Food.\\nOther creatures are Food artifacts in addition to their other types and have \"{2}, {T}, Sacrifice this permanent: You gain 3 life.\"\\nWhenever a Food is put into a graveyard from the battlefield, put two +1/+1 counters on Ygra, Eater of All."
+     }
+    ],
+    "battlefield": [
+     {
+      "id": 198,
+      "name": "Food Token",
+      "types": "Artifact - Food",
+      "text": "{2}, {T}, Sacrifice this token: You gain 3 life.",
+      "tapped": true
+     },
+     {
+      "id": 200,
+      "name": "Food Token",
+      "types": "Artifact - Food",
+      "text": "{2}, {T}, Sacrifice this token: You gain 3 life.",
+      "tapped": true
+     },
+     {
+      "id": 202,
+      "name": "Squirrel Token",
+      "types": "Creature - Squirrel",
+      "tapped": true,
+      "power": 1,
+      "toughness": 1,
+      "keywords": [
+       "Menace"
+      ]
+     },
+     {
+      "id": 203,
+      "name": "Squirrel Token",
+      "types": "Creature - Squirrel",
+      "tapped": true,
+      "power": 1,
+      "toughness": 1,
+      "keywords": [
+       "Menace"
+      ]
+     },
+     {
+      "id": 193,
+      "name": "Restless Cottage",
+      "types": "Land",
+      "text": "Restless Cottage enters tapped.\\n{T}: Add {B} or {G}.\\n{2}{B}{G}: Restless Cottage becomes a 4/4 black and green Horror creature until end of turn. It's still a land.\\nWhenever Restless Cottage attacks, create a Food token and exile up to one target card from a graveyard."
+     },
+     {
+      "id": 194,
+      "name": "Forest",
+      "types": "Basic Land - Forest",
+      "text": "({T}: Add {G}.)",
+      "tapped": true
+     },
+     {
+      "id": 195,
+      "name": "Overgrown Tomb",
+      "types": "Land - Swamp Forest",
+      "text": "({T}: Add {B} or {G}.)\\nAs Overgrown Tomb enters, you may pay 2 life. If you don't, it enters tapped.",
+      "tapped": true
+     },
+     {
+      "id": 196,
+      "name": "Sol Ring",
+      "types": "Artifact",
+      "text": "{T}: Add {C}{C}.",
+      "tapped": true
+     },
+     {
+      "id": 197,
+      "name": "Trail of Crumbs",
+      "types": "Enchantment",
+      "text": "When Trail of Crumbs enters, create a Food token. (It's an artifact with \"{2}, {T}, Sacrifice this token: You gain 3 life.\")\\nWhenever you sacrifice a Food, you may pay {1}. If you do, look at the top two cards of your library. You may reveal a permanent card from among them and put it into your hand. Put the rest on the bottom of your library in any order."
+     },
+     {
+      "id": 199,
+      "name": "Marionette Apprentice",
+      "types": "Creature - Human Artificer",
+      "text": "Fabricate 1 (When this creature enters, put a +1/+1 counter on it or create a 1/1 colorless Servo artifact creature token.)\\nWhenever another creature or artifact you control is put into a graveyard from the battlefield, each opponent loses 1 life.",
+      "tapped": true,
+      "power": 1,
+      "toughness": 2,
+      "keywords": [
+       "Fabricate:1"
+      ]
+     },
+     {
+      "id": 201,
+      "name": "Camellia, the Seedmiser",
+      "types": "Legendary Creature - Squirrel Warlock",
+      "text": "Menace\\nOther Squirrels you control have menace.\\nWhenever you sacrifice one or more Foods, create a 1/1 green Squirrel creature token.\\n{2}, Forage: Put a +1/+1 counter on each other Squirrel you control. (To forage, exile three cards from your graveyard or sacrifice a Food.)",
+      "tapped": true,
+      "power": 3,
+      "toughness": 3,
+      "keywords": [
+       "Menace"
+      ]
+     },
+     {
+      "id": 204,
+      "name": "Cauldron Familiar",
+      "types": "Creature - Cat",
+      "text": "When Cauldron Familiar enters, each opponent loses 1 life and you gain 1 life.\\nSacrifice a Food: Return Cauldron Familiar from your graveyard to the battlefield.",
+      "tapped": true,
+      "power": 1,
+      "toughness": 1
+     },
+     {
+      "id": 205,
+      "name": "Swamp",
+      "types": "Basic Land - Swamp",
+      "text": "({T}: Add {B}.)",
+      "tapped": true
+     }
+    ],
+    "lands_total": 4,
+    "lands_untapped": 1,
+    "mana_available": 1,
+    "graveyard": [
+     "Nature's Lore",
+     "Experimental Confectioner",
+     "Kodama's Reach",
+     "Night of the Sweets' Revenge",
+     "Skullclamp",
+     "Heroic Intervention",
+     "Viridian Revel",
+     "Putrefy",
+     "Nature's Claim",
+     "Swamp",
+     "Deathcap Glade",
+     "Forest",
+     "Pitiless Plunderer",
+     "Swamp",
+     "Tainted Wood"
+    ],
+    "graveyard_details": [
+     {
+      "name": "Nature's Lore",
+      "types": "Sorcery",
+      "mana_value": 2
+     },
+     {
+      "name": "Experimental Confectioner",
+      "types": "Creature - Human Peasant",
+      "mana_value": 3
+     },
+     {
+      "name": "Kodama's Reach",
+      "types": "Sorcery - Arcane",
+      "mana_value": 3
+     },
+     {
+      "name": "Night of the Sweets' Revenge",
+      "types": "Enchantment",
+      "mana_value": 4
+     },
+     {
+      "name": "Skullclamp",
+      "types": "Artifact - Equipment",
+      "mana_value": 1
+     },
+     {
+      "name": "Heroic Intervention",
+      "types": "Instant",
+      "mana_value": 2
+     },
+     {
+      "name": "Viridian Revel",
+      "types": "Enchantment",
+      "mana_value": 3
+     },
+     {
+      "name": "Putrefy",
+      "types": "Instant",
+      "mana_value": 3
+     },
+     {
+      "name": "Nature's Claim",
+      "types": "Instant",
+      "mana_value": 1
+     },
+     {
+      "name": "Swamp",
+      "types": "Basic Land - Swamp",
+      "mana_value": 0
+     },
+     {
+      "name": "Deathcap Glade",
+      "types": "Land",
+      "mana_value": 0
+     },
+     {
+      "name": "Forest",
+      "types": "Basic Land - Forest",
+      "mana_value": 0
+     },
+     {
+      "name": "Pitiless Plunderer",
+      "types": "Creature - Human Pirate",
+      "mana_value": 4
+     },
+     {
+      "name": "Swamp",
+      "types": "Basic Land - Swamp",
+      "mana_value": 0
+     },
+     {
+      "name": "Tainted Wood",
+      "types": "Land",
+      "mana_value": 0
+     }
+    ],
+    "graveyard_count": 15,
+    "known_hand": [
+     "Zulaport Cutthroat",
+     "Mirkwood Bats",
+     "Swiftfoot Boots",
+     "Bane of Progress"
+    ]
+   },
+   {
+    "name": "Hope Estheim",
+    "life": 39,
+    "alive": true,
+    "hand_count": 4,
+    "library_count": 86,
+    "lands_played_this_turn": 0,
+    "max_land_plays": 1,
+    "command_zone": [],
+    "battlefield": [
+     {
+      "id": 310,
+      "name": "Map Token",
+      "types": "Artifact - Map",
+      "text": "{1}, {T}, Sacrifice this token: Target creature you control explores. Activate only as a sorcery. (Reveal the top card of your library. Put that card into your hand if it's a land. Otherwise, put a +1/+1 counter on that creature, then put the card back or put it into your graveyard.)"
+     },
+     {
+      "id": 304,
+      "name": "Port Town",
+      "types": "Land",
+      "text": "As Port Town enters, you may reveal a Plains or Island card from your hand. If you don't, Port Town enters tapped.\\n{T}: Add {W} or {U}.",
+      "tapped": true
+     },
+     {
+      "id": 305,
+      "name": "Plains",
+      "types": "Basic Land - Plains",
+      "text": "({T}: Add {W}.)",
+      "tapped": true
+     },
+     {
+      "id": 306,
+      "name": "Hope Estheim",
+      "types": "Legendary Creature - Human Wizard",
+      "text": "Lifelink\\nAt the beginning of your end step, each opponent mills X cards, where X is the amount of life you gained this turn.",
+      "tapped": true,
+      "is_commander": true,
+      "power": 3,
+      "toughness": 3,
+      "keywords": [
+       "Lifelink"
+      ],
+      "counters": {
+       "+1/+1": 1
+      }
+     },
+     {
+      "id": 308,
+      "name": "Command Tower",
+      "types": "Land",
+      "text": "{T}: Add one mana of any color in your commander's color identity.",
+      "tapped": true
+     },
+     {
+      "id": 309,
+      "name": "Plains",
+      "types": "Basic Land - Plains",
+      "text": "({T}: Add {W}.)",
+      "tapped": true
+     }
+    ],
+    "lands_total": 4,
+    "lands_untapped": 0,
+    "mana_available": 0,
+    "graveyard": [
+     "Daxos, Blessed by the Sun",
+     "Exemplar of Light",
+     "Soul Warden",
+     "Path to Exile",
+     "Maddening Cacophony"
+    ],
+    "graveyard_details": [
+     {
+      "name": "Daxos, Blessed by the Sun",
+      "types": "Legendary Enchantment Creature - Demigod",
+      "mana_value": 2
+     },
+     {
+      "name": "Exemplar of Light",
+      "types": "Creature - Angel",
+      "mana_value": 4
+     },
+     {
+      "name": "Soul Warden",
+      "types": "Creature - Human Cleric",
+      "mana_value": 1
+     },
+     {
+      "name": "Path to Exile",
+      "types": "Instant",
+      "mana_value": 1
+     },
+     {
+      "name": "Maddening Cacophony",
+      "types": "Sorcery",
+      "mana_value": 2
+     }
+    ],
+    "graveyard_count": 5,
+    "known_hand": [
+     "Alhammarret's Archive",
+     "Riverchurn Monument",
+     "Riot Control",
+     "Tasha's Hideous Laughter"
+    ]
+   }
+  ],
+  "hand": [
+   {
+    "id": 1,
+    "name": "Sea Gate Restoration",
+    "mana_cost": "{4}{U}{U}{U}",
+    "mana_value": 7,
+    "types": "Sorcery",
+    "oracle_text": "Draw cards equal to the number of cards in your hand plus one. You have no maximum hand size for the rest of the game.",
+    "faces": [
+     {
+      "name": "Sea Gate Restoration",
+      "mana_cost": "{4}{U}{U}{U}",
+      "types": "Sorcery",
+      "oracle_text": "Draw cards equal to the number of cards in your hand plus one. You have no maximum hand size for the rest of the game."
+     },
+     {
+      "name": "Sea Gate, Reborn",
+      "mana_cost": "no cost",
+      "types": "Land",
+      "oracle_text": "As Sea Gate, Reborn enters, you may pay 3 life. If you don't, it enters tapped.\\n{T}: Add {U}."
+     }
+    ]
+   },
+   {
+    "id": 2,
+    "name": "Karn's Temporal Sundering",
+    "mana_cost": "{4}{U}{U}",
+    "mana_value": 6,
+    "types": "Legendary Sorcery",
+    "oracle_text": "(You may cast a legendary sorcery only if you control a legendary creature or planeswalker.)\\nTarget player takes an extra turn after this one. Return up to one target nonland permanent to its owner's hand. Exile Karn's Temporal Sundering."
+   }
+  ],
+  "stack": [],
+  "recent_log": [],
+  "log_size": 10,
+  "known_texts": {
+   "Alania, Divergent Storm": "{3}{U}{R} [Legendary Creature - Otter Wizard 3/5] Whenever you cast a spell, if it's the first instant spell, the first sorcery spell, or the first Otter spell other than Alania you've cast this turn, you may have target opponent draw a card. If you do, copy that spell. You may choose new targets for the copy.",
+   "Ashling, Rekindled": "Ashling, Rekindled {1}{R} [Legendary Creature - Elemental Sorcerer] Whenever this creature enters or transforms into Ashling, Rekindled, you may discard a card. If you do, draw a card.\\nAt the beginning of your first main phase, you may pay {U}. If you do, transform Ashling. // Ashling, Rimebound [Legendary Creature - Elemental Wizard] Whenever this creature transforms into Ashling, Rimebound and at the beginning of your first main phase, add two mana of any one color. Spend this mana only to cast spells with mana value 4 or greater.\\nAt the beginning of your first main phase, you may pay {R}. If you do, transform Ashling.",
+   "Part the Waterveil": "{4}{U}{U} [Sorcery] Take an extra turn after this one. Exile Part the Waterveil.\\nAwaken 6—{6}{U}{U}{U} (If you cast this spell for {6}{U}{U}{U}, also put six +1/+1 counters on target land you control and it becomes a 0/0 Elemental creature with haste. It's still a land.)",
+   "Narset's Reversal": "{U}{U} [Instant] Copy target instant or sorcery spell, then return it to its owner's hand. You may choose new targets for the copy.",
+   "Samut, Tyrant of Naktamun": "{1}{U} [Legendary Creature - Human Wizard 2/1] Instant and sorcery spells you control have split second. (As long as a spell with split second is on the stack, players can't cast spells or activate abilities that aren't mana abilities.)",
+   "Chameleon, Master of Disguise": "{3}{U} [Legendary Creature - Human Shapeshifter Villain 2/3] You may have Chameleon enter as a copy of a creature you control, except his name is Chameleon, Master of Disguise.\\nMayhem {2}{U} (You may cast this card from your graveyard for {2}{U} if you discarded it this turn. Timing rules still apply.)",
+   "Apex of Power": "{7}{R}{R}{R} [Sorcery] Exile the top seven cards of your library. Until end of turn, you may cast spells from among them.\\nIf this spell was cast from your hand, add ten mana of any one color.",
+   "Kaza, Roil Chaser": "{U}{R} [Legendary Creature - Human Wizard 1/2] Flying, haste\\n{T}: The next instant or sorcery spell you cast this turn costs {X} less to cast, where X is the number of Wizards you control as this ability resolves.",
+   "Vivi Ornitier": "{1}{U}{R} [Legendary Creature - Wizard 0/3] {0}: Add X mana in any combination of {U} and/or {R}, where X is Vivi Ornitier's power. Activate only during your turn and only once each turn.\\nWhenever you cast a noncreature spell, put a +1/+1 counter on Vivi Ornitier and it deals 1 damage to each opponent.",
+   "Delay": "{1}{U} [Instant] Counter target spell. If the spell is countered this way, exile it with three time counters on it instead of putting it into its owner's graveyard. If it doesn't have suspend, it gains suspend. (At the beginning of its owner's upkeep, they remove a time counter. When the last is removed, they may play it without paying its mana cost. If it's a creature, it has haste.)",
+   "Sol Ring": "{1} [Artifact] {T}: Add {C}{C}.",
+   "Jace, Vryn's Prodigy": "Jace, Vryn's Prodigy {1}{U} [Legendary Creature - Human Wizard] {T}: Draw a card, then discard a card. If there are five or more cards in your graveyard, exile Jace, Vryn's Prodigy, then return him to the battlefield transformed under his owner's control. // Jace, Telepath Unbound [Legendary Planeswalker - Jace] [+1]: Up to one target creature gets -2/-0 until your next turn.\\n[-3]: You may cast target instant or sorcery card from your graveyard this turn. If that spell would be put into your graveyard this turn, exile it instead.\\n[-9]: You get an emblem with \"Whenever you cast a spell, target opponent mills five cards.\"",
+   "Preordain": "{U} [Sorcery] Scry 2, then draw a card. (To scry 2, look at the top two cards of your library, then put any number of them on the bottom and the rest on top in any order.)",
+   "Venser, Shaper Savant": "{2}{U}{U} [Legendary Creature - Human Wizard 2/2] Flash\\nWhen Venser, Shaper Savant enters, return target spell or permanent to its owner's hand.",
+   "Training Center": "[Land] Training Center enters tapped unless you have two or more opponents.\\n{T}: Add {U} or {R}.",
+   "Mizzix's Mastery": "{3}{R} [Sorcery] Exile target card that's an instant or sorcery from your graveyard. For each card exiled this way, copy it, and you may cast the copy without paying its mana cost. Exile Mizzix's Mastery.\\nOverload {5}{R}{R}{R} (You may cast this spell for its overload cost. If you do, change \"target\" in its text to \"each.\")",
+   "Arid Mesa": "[Land] {T}, Pay 1 life, Sacrifice Arid Mesa: Search your library for a Mountain or Plains card, put it onto the battlefield, then shuffle.",
+   "Gifts Ungiven": "{3}{U} [Instant] Search your library for up to four cards with different names and reveal them. Target opponent chooses two of those cards. Put the chosen cards into your graveyard and the rest into your hand. Then shuffle.",
+   "Ancestral Vision": "[Sorcery] Suspend 4—{U} (Rather than cast this card from your hand, pay {U} and exile it with four time counters on it. At the beginning of your upkeep, remove a time counter. When the last is removed, you may cast it without paying its mana cost.)\\nTarget player draws three cards.",
+   "Jori En, Ruin Diver": "{1}{U}{R} [Legendary Creature - Merfolk Wizard 2/3] Whenever you cast your second spell each turn, draw a card.",
+   "Polluted Delta": "[Land] {T}, Pay 1 life, Sacrifice Polluted Delta: Search your library for an Island or Swamp card, put it onto the battlefield, then shuffle.",
+   "Generous Gift": "{2}{W} [Instant] Destroy target permanent. Its controller creates a 3/3 green Elephant creature token.",
+   "Arcane Signet": "{2} [Artifact] {T}: Add one mana of any color in your commander's color identity.",
+   "Gale, Waterdeep Prodigy": "{2}{U} [Legendary Creature - Human Wizard 1/3] Whenever you cast an instant or sorcery spell from your hand, you may cast up to one target card of the other type from your graveyard. If a spell cast from your graveyard this way would be put into your graveyard, exile it instead.\\nChoose a Background (You can have a Background as a second commander.)",
+   "City of Brass": "[Land] Whenever City of Brass becomes tapped, it deals 1 damage to you.\\n{T}: Add one mana of any color.",
+   "Time Warp": "{3}{U}{U} [Sorcery] Target player takes an extra turn after this one.",
+   "Roaming Throne": "{4} [Artifact Creature - Golem 4/4] Ward {2}\\nAs Roaming Throne enters, choose a creature type.\\nRoaming Throne is the chosen type in addition to its other types.\\nIf a triggered ability of another creature you control of the chosen type triggers, it triggers an additional time.",
+   "Linvala, Shield of Sea Gate": "{1}{W}{U} [Legendary Creature - Angel Wizard 3/3] Flying\\nAt the beginning of combat on your turn, if you have a full party, choose target nonland permanent an opponent controls. Until your next turn, it can't attack or block, and its activated abilities can't be activated.\\nSacrifice Linvala: Choose hexproof or indestructible. Creatures you control gain that ability until end of turn.",
+   "Baral, Chief of Compliance": "{1}{U} [Legendary Creature - Human Wizard 1/3] Instant and sorcery spells you cast cost {1} less to cast.\\nWhenever a spell or ability you control counters a spell, you may draw a card. If you do, discard a card.",
+   "Land Tax": "{W} [Enchantment] At the beginning of your upkeep, if an opponent controls more lands than you, you may search your library for up to three basic land cards, reveal them, put them into your hand, then shuffle.",
+   "Mystic Sanctuary": "[Land - Island] ({T}: Add {U}.)\\nMystic Sanctuary enters tapped unless you control three or more other Islands.\\nWhen Mystic Sanctuary enters untapped, you may put target instant or sorcery card from your graveyard on top of your library.",
+   "Swords to Plowshares": "{W} [Instant] Exile target creature. Its controller gains life equal to its power.",
+   "Mana Confluence": "[Land] {T}, Pay 1 life: Add one mana of any color.",
+   "Path to Exile": "{W} [Instant] Exile target creature. Its controller may search their library for a basic land card, put that card onto the battlefield tapped, then shuffle.",
+   "Surge to Victory": "{4}{R}{R} [Sorcery] Exile target instant or sorcery card from your graveyard. Creatures you control get +X/+0 until end of turn, where X is that card's mana value. Whenever a creature you control deals combat damage to a player this turn, copy the exiled card. You may cast the copy without paying its mana cost.",
+   "Scalding Tarn": "[Land] {T}, Pay 1 life, Sacrifice Scalding Tarn: Search your library for an Island or Mountain card, put it onto the battlefield, then shuffle.",
+   "Spectator Seating": "[Land] Spectator Seating enters tapped unless you have two or more opponents.\\n{T}: Add {R} or {W}.",
+   "Talisman of Creativity": "{2} [Artifact] {T}: Add {C}.\\n{T}: Add {U} or {R}. Talisman of Creativity deals 1 damage to you.",
+   "Savage Beating": "{3}{R}{R} [Instant] Cast this spell only during your turn and only during combat.\\nChoose one —\\n• Creatures you control gain double strike until end of turn.\\n• Untap all creatures you control. After this phase, there is an additional combat phase.\\nEntwine {1}{R} (Choose both if you pay the entwine cost.)",
+   "Cyclonic Rift": "{1}{U} [Instant] Return target nonland permanent you don't control to its owner's hand.\\nOverload {6}{U} (You may cast this spell for its overload cost. If you do, change \"target\" in its text to \"each.\")",
+   "Sakashima the Impostor": "{2}{U}{U} [Legendary Creature - Human Rogue 3/1] You may have Sakashima the Impostor enter as a copy of any creature on the battlefield, except its name is Sakashima the Impostor, it's legendary in addition to its other types, and it has \"{2}{U}{U}: Return this creature to its owner's hand at the beginning of the next end step.\"",
+   "Command Tower": "[Land] {T}: Add one mana of any color in your commander's color identity.",
+   "Raff, Weatherlight Stalwart": "{W}{U} [Legendary Creature - Human Wizard 1/3] Whenever you cast an instant or sorcery spell, you may tap two untapped creatures you control. If you do, draw a card.\\n{3}{W}{W}: Creatures you control get +1/+1 and gain vigilance until end of turn.",
+   "Wooded Foothills": "[Land] {T}, Pay 1 life, Sacrifice Wooded Foothills: Search your library for a Mountain or Forest card, put it onto the battlefield, then shuffle.",
+   "Comeuppance": "{3}{W} [Instant] Prevent all damage that would be dealt to you and planeswalkers you control this turn by sources you don't control. If damage from a creature source is prevented this way, Comeuppance deals that much damage to that creature. If damage from a noncreature source is prevented this way, Comeuppance deals that much damage to the source's controller.",
+   "March of Swirling Mist": "{X}{U} [Instant] As an additional cost to cast this spell, you may exile any number of blue cards from your hand. This spell costs {2} less to cast for each card exiled this way.\\nUp to X target creatures phase out. (While they're phased out, they're treated as though they don't exist. Each one phases in before its controller untaps during their next untap step.)",
+   "Relic of Legends": "{3} [Artifact] {T}: Add one mana of any color.\\nTap an untapped legendary creature you control: Add one mana of any color.",
+   "Ral, Monsoon Mage": "Ral, Monsoon Mage {1}{R} [Legendary Creature - Human Wizard] Instant and sorcery spells you cast cost {1} less to cast.\\nWhenever you cast an instant or sorcery spell during your turn, flip a coin. If you lose the flip, Ral, Monsoon Mage deals 1 damage to you. If you win the flip, you may exile Ral. If you do, return him to the battlefield transformed under his owner's control. // Ral, Leyline Prodigy [Legendary Planeswalker - Ral] Ral, Leyline Prodigy enters with an additional loyalty counter on him for each instant and sorcery spell you've cast this turn.\\n[+1]: Until your next turn, instant and sorcery spells you cast cost {1} less to cast.\\n[-2]: Ral deals 2 damage divided as you choose among one or two targets. Draw a card if you control a blue permanent other than Ral.\\n[-8]: Exile the top eight cards of your library. You may cast instant and sorcery spells from among them this turn without paying their mana costs.",
+   "Talrand, Sky Summoner": "{2}{U}{U} [Legendary Creature - Merfolk Wizard 2/2] Whenever you cast an instant or sorcery spell, create a 2/2 blue Drake creature token with flying.",
+   "Plaza of Heroes": "[Land] {T}: Add {C}.\\n{T}: Add one mana of any color. Spend this mana only to cast a legendary spell.\\n{T}: Add one mana of any color among legendary permanents you control.\\n{3}, {T}, Exile Plaza of Heroes: Target legendary creature gains hexproof and indestructible until end of turn.",
+   "Baral's Expertise": "{3}{U}{U} [Sorcery] Return up to three target artifacts and/or creatures to their owners' hands.\\nYou may cast a spell with mana value 4 or less from your hand without paying its mana cost.",
+   "Exotic Orchard": "[Land] {T}: Add one mana of any color that a land an opponent controls could produce.",
+   "Disrupt Decorum": "{2}{R}{R} [Sorcery] Goad all creatures you don't control. (Until your next turn, those creatures attack each combat if able and attack a player other than you if able.)",
+   "Aetherize": "{3}{U} [Instant] Return all attacking creatures to their owner's hand.",
+   "Raugrin Triome": "[Land - Island Mountain Plains] ({T}: Add {U}, {R}, or {W}.)\\nRaugrin Triome enters tapped.\\nCycling {3} ({3}, Discard this card: Draw a card.)",
+   "Will of the Jeskai": "{3}{R} [Sorcery] Choose one. If you control a commander as you cast this spell, you may choose both instead.\\n• Each player may discard their hand and draw five cards.\\n• Each instant and sorcery card in your graveyard gains flashback until end of turn. The flashback cost is equal to its mana cost.",
+   "Fact or Fiction": "{3}{U} [Instant] Reveal the top five cards of your library. An opponent separates those cards into two piles. Put one pile into your hand and the other into your graveyard.",
+   "Ponder": "{U} [Sorcery] Look at the top three cards of your library, then put them back in any order. You may shuffle.\\nDraw a card.",
+   "Misty Rainforest": "[Land] {T}, Pay 1 life, Sacrifice Misty Rainforest: Search your library for a Forest or Island card, put it onto the battlefield, then shuffle.",
+   "Urza's Ruinous Blast": "{4}{W} [Legendary Sorcery] (You may cast a legendary sorcery only if you control a legendary creature or planeswalker.)\\nExile all nonland permanents that aren't legendary.",
+   "Lórien Revealed": "{3}{U}{U} [Sorcery] Draw three cards.\\nIslandcycling {1} ({1}, Discard this card: Search your library for an Island card, reveal it, put it into your hand, then shuffle.)",
+   "Azorius Signet": "{2} [Artifact] {1}, {T}: Add {W}{U}.",
+   "Akroma's Will": "{3}{W} [Instant] Choose one. If you control a commander as you cast this spell, you may choose both.\\n• Creatures you control gain flying, vigilance, and double strike until end of turn.\\n• Creatures you control gain lifelink, indestructible, and protection from each color until end of turn.",
+   "Wizard's Staff": "{1}{U} [Artifact - Equipment] Equipped creature has prowess. (Whenever its controller casts a noncreature spell, that creature gets +1/+1 until end of turn.)\\nIf an ability of equipped creature triggers, that ability triggers an additional time.\\nEquip Wizard {1}\\nEquip {3}",
+   "Flame of Anor": "{1}{U}{R} [Instant] Choose one. If you control a Wizard as you cast this spell, you may choose two instead.\\n• Target player draws two cards.\\n• Destroy target artifact.\\n• Flame of Anor deals 5 damage to target creature.",
+   "Marsh Flats": "[Land] {T}, Pay 1 life, Sacrifice Marsh Flats: Search your library for a Plains or Swamp card, put it onto the battlefield, then shuffle.",
+   "Get Lost": "{1}{W} [Instant] Destroy target creature, enchantment, or planeswalker. Its controller creates two Map tokens. (They're artifacts with \"{1}, {T}, Sacrifice this token: Target creature you control explores. Activate only as a sorcery.\")",
+   "Swan Song": "{U} [Instant] Counter target enchantment, instant, or sorcery spell. Its controller creates a 2/2 blue Bird creature token with flying.",
+   "Sacred Foundry": "[Land - Mountain Plains] ({T}: Add {R} or {W}.)\\nAs Sacred Foundry enters, you may pay 2 life. If you don't, it enters tapped.",
+   "Temporal Manipulation": "{3}{U}{U} [Sorcery] Take an extra turn after this one.",
+   "Flooded Strand": "[Land] {T}, Pay 1 life, Sacrifice Flooded Strand: Search your library for a Plains or Island card, put it onto the battlefield, then shuffle.",
+   "Gandalf, Goblins' Bane": "Gandalf, Goblins' Bane {2}{R} [Legendary Creature - Avatar Wizard] Whenever you cast a noncreature spell, Gandalf gets +1/+1 until end of turn and deals 1 damage to each opponent. // Flameshape {1}{R} [Sorcery - Adventure] Look at the top two cards of your library and exile them face down. For as long as they remain exiled, you may play them if you control a Wizard.",
+   "Gogo, Master of Mimicry": "{2}{U} [Legendary Creature - Wizard 2/4] {X}{X}, {T}: Copy target activated or triggered ability you control X times. You may choose new targets for the copies. This ability can't be copied and X can't be 0. (Mana abilities can't be targeted.)",
+   "Bloodstained Mire": "[Land] {T}, Pay 1 life, Sacrifice Bloodstained Mire: Search your library for a Swamp or Mountain card, put it onto the battlefield, then shuffle.",
+   "Brainstorm": "{U} [Instant] Draw three cards, then put two cards from your hand on top of your library in any order.",
+   "Vraska, Soul of Stone": "{U}{R}{W} [Legendary Creature - Gorgon Wizard 3/3] Artifact creatures you control have vigilance.\\nWhenever you cast a noncreature spell, create a 1/1 colorless Sculpture Treasure artifact creature token with “{T}, Sacrifice this token: Add one mana of any color.”",
+   "Minamo, School at Water's Edge": "[Legendary Land] {T}: Add {U}.\\n{U}, {T}: Untap target legendary permanent.",
+   "Zulaport Cutthroat": "{1}{B} [Creature - Human Rogue Ally 1/1] Whenever Zulaport Cutthroat or another creature you control dies, each opponent loses 1 life and you gain 1 life.",
+   "Mirkwood Bats": "{3}{B} [Creature - Bat 2/3] Flying\\nWhenever you create or sacrifice a token, each opponent loses 1 life.",
+   "Swiftfoot Boots": "{2} [Artifact - Equipment] Equipped creature has hexproof and haste.\\nEquip {1}",
+   "Bane of Progress": "{4}{G}{G} [Creature - Elemental 2/2] When Bane of Progress enters, destroy all artifacts and enchantments. Put a +1/+1 counter on Bane of Progress for each permanent destroyed this way.",
+   "Nature's Lore": "{1}{G} [Sorcery] Search your library for a Forest card, put that card onto the battlefield, then shuffle.",
+   "Experimental Confectioner": "{2}{B} [Creature - Human Peasant 2/3] When Experimental Confectioner enters, create a Food token. (It's an artifact with \"{2}, {T}, Sacrifice this token: You gain 3 life.\")\\nWhenever you sacrifice a Food, create a 1/1 black Rat creature token with \"This creature can't block.\"",
+   "Kodama's Reach": "{2}{G} [Sorcery - Arcane] Search your library for up to two basic land cards, reveal those cards, put one onto the battlefield tapped and the other into your hand, then shuffle.",
+   "Night of the Sweets' Revenge": "{3}{G} [Enchantment] When Night of the Sweets' Revenge enters, create a Food token. (It's an artifact with \"{2}, {T}, Sacrifice this token: You gain 3 life.\")\\nFoods you control have \"{T}: Add {G}.\"\\n{5}{G}{G}, Sacrifice Night of the Sweets' Revenge: Creatures you control get +X/+X until end of turn, where X is the number of Foods you control. Activate only as a sorcery.",
+   "Skullclamp": "{1} [Artifact - Equipment] Equipped creature gets +1/-1.\\nWhenever equipped creature dies, draw two cards.\\nEquip {1}",
+   "Heroic Intervention": "{1}{G} [Instant] Permanents you control gain hexproof and indestructible until end of turn.",
+   "Viridian Revel": "{1}{G}{G} [Enchantment] Whenever an artifact is put into an opponent's graveyard from the battlefield, you may draw a card.",
+   "Putrefy": "{1}{B}{G} [Instant] Destroy target artifact or creature. It can't be regenerated.",
+   "Nature's Claim": "{G} [Instant] Destroy target artifact or enchantment. Its controller gains 4 life.",
+   "Deathcap Glade": "[Land] Deathcap Glade enters tapped unless you control two or more other lands.\\n{T}: Add {B} or {G}.",
+   "Pitiless Plunderer": "{3}{B} [Creature - Human Pirate 1/4] Whenever another creature you control dies, create a Treasure token. (It's an artifact with \"{T}, Sacrifice this token: Add one mana of any color.\")",
+   "Tainted Wood": "[Land] {T}: Add {C}.\\n{T}: Add {B} or {G}. Activate only if you control a Swamp.",
+   "Alhammarret's Archive": "{5} [Legendary Artifact] If you would gain life, you gain twice that much life instead.\\nIf you would draw a card except the first one you draw in each of your draw steps, draw two cards instead.",
+   "Riverchurn Monument": "{1}{U} [Artifact] {1}, {T}: Any number of target players each mill two cards. (Each of them puts the top two cards of their library into their graveyard.)\\nExhaust — {2}{U}{U}, {T}: Any number of target players each mill cards equal to the number of cards in their graveyard. (Activate each exhaust ability only once.)",
+   "Riot Control": "{2}{W} [Instant] You gain 1 life for each creature your opponents control. Prevent all damage that would be dealt to you this turn.",
+   "Tasha's Hideous Laughter": "{1}{U}{U} [Sorcery] Each opponent exiles cards from the top of their library until that player has exiled cards with total mana value 20 or more.",
+   "Daxos, Blessed by the Sun": "{W}{W} [Legendary Enchantment Creature - Demigod 2/1] Daxos's toughness is equal to your devotion to white. (Each {W} in the mana costs of permanents you control counts toward your devotion to white.)\\nWhenever another creature you control enters or dies, you gain 1 life.",
+   "Exemplar of Light": "{2}{W}{W} [Creature - Angel 3/3] Flying\\nWhenever you gain life, put a +1/+1 counter on this creature.\\nWhenever you put one or more +1/+1 counters on this creature, draw a card. This ability triggers only once each turn.",
+   "Soul Warden": "{W} [Creature - Human Cleric 1/1] Whenever another creature enters, you gain 1 life.",
+   "Maddening Cacophony": "{1}{U} [Sorcery] Kicker {3}{U}\\nEach opponent mills eight cards. If this spell was kicked, instead each opponent mills half their library, rounded up."
+  }
+ },
+ "kind": {
+  "opponents": 2,
+  "their_life": {
+   "Ygra": 39,
+   "Hope Estheim": 39
+  },
+  "won_by": [
+   "combat damage"
+  ],
+  "plays": 8,
+  "questions": 55,
+  "extra_turns": 3,
+  "shuffles": 0,
+  "attack_wins": "no",
+  "forge_ai_wins_unopposed": false,
+  "random_wins_unopposed": "0/20"
+ },
+ "measure": {},
+ "proof": {
+  "book": [
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Activate Kitsa, Otterball Elite: {T}: Draw a card, then discard a card.",
+    "of": 7,
+    "then": 1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 2
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "Kitsa, Otterball Elite",
+     "Choose 1 card(s) to discard",
+     "MAIN1"
+    ],
+    "say": "Alania, Divergent Storm {3}{U}{R} — Legendary Creature - Otter Wizard",
+    "of": 4,
+    "then": 3
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Sea Gate Restoration {4}{U}{U}{U}",
+    "of": 6,
+    "then": 4
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "",
+     "Order your simultaneous triggers: list all of them, the first to resolve first",
+     "MAIN1"
+    ],
+    "say": "The Emperor of Palamecia (trigger) (2 copies) / The Emperor of Palamecia (trigger) (2 copies) / Veyran, Voice of Duality (trigger) (2 copies) / Veyran, Voice of Duality (trigger) (2 copies) / Kitsa, Otterball Elite (trigger) (2 copies) / Kitsa, Otterball Elite (trigger) (2 copies) / Balmor, Battlemage Captain (trigger) (2 copies) / Balmor, Battlemage Captain (trigger) (2 copies)",
+    "of": 7,
+    "then": 5
+   },
+   {
+    "ask": [
+     "choose_entity",
+     "Gandalf, Party Guest",
+     "Select a card to play",
+     "COMBAT_BEGIN"
+    ],
+    "say": "Cast Karn's Temporal Sundering without paying its mana cost",
+    "of": 4,
+    "then": 6
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Karn's Temporal Sundering",
+     "Choose targets",
+     "COMBAT_BEGIN"
+    ],
+    "say": "Gandalf (you), 33 life",
+    "of": 4,
+    "then": 7
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Karn's Temporal Sundering",
+     "Choose targets",
+     "COMBAT_BEGIN"
+    ],
+    "say": "Hope Estheim 3/3 (Hope Estheim's, Battlefield)",
+    "of": 17,
+    "then": 8
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "",
+     "Order your simultaneous triggers: list all of them, the first to resolve first",
+     "COMBAT_BEGIN"
+    ],
+    "say": "Kitsa, Otterball Elite (trigger) (2 copies) / Kitsa, Otterball Elite (trigger) (2 copies) / Balmor, Battlemage Captain (trigger) (2 copies) / Balmor, Battlemage Captain (trigger) (2 copies) / Veyran, Voice of Duality (trigger) (2 copies) / Veyran, Voice of Duality (trigger) (2 copies)",
+    "of": 7,
+    "then": 9
+   },
+   {
+    "ask": [
+     "confirm",
+     "Commander Effect",
+     "Apply this replacement effect?",
+     "COMBAT_BEGIN"
+    ],
+    "if": {
+     "Yes": 10,
+     "No": 66
+    }
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Balmor, Battlemage Captain 5/3 [Flying, Trample]: Attack Ygra, 39 life, 0 untapped creature(s) / Gandalf, Party Guest 7/4 [Trample]: Attack Ygra, 39 life, 0 untapped creature(s) / The Emperor of Palamecia 8/4 [Trample]: Attack Ygra, 39 life, 0 untapped creature(s) / Veyran, Voice of Duality 10/6 [Trample]: Attack Ygra, 39 life, 0 untapped creature(s)",
+    "of": 61,
+    "then": 11
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Part the Waterveil {4}{U}{U}",
+    "of": 6,
+    "then": 12
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "",
+     "Order your simultaneous triggers: list all of them, the first to resolve first",
+     "MAIN1"
+    ],
+    "say": "The Emperor of Palamecia (trigger) (2 copies) / The Emperor of Palamecia (trigger) (2 copies) / Kitsa, Otterball Elite (trigger) (2 copies) / Kitsa, Otterball Elite (trigger) (2 copies) / Balmor, Battlemage Captain (trigger) (2 copies) / Balmor, Battlemage Captain (trigger) (2 copies) / Veyran, Voice of Duality (trigger) (2 copies) / Veyran, Voice of Duality (trigger) (2 copies)",
+    "of": 7,
+    "then": 13
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Narset's Reversal {U}{U}",
+    "of": 5,
+    "then": 14
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "",
+     "Order your simultaneous triggers: list all of them, the first to resolve first",
+     "MAIN1"
+    ],
+    "say": "Kitsa, Otterball Elite (trigger) (2 copies) / Kitsa, Otterball Elite (trigger) (2 copies) / Balmor, Battlemage Captain (trigger) (2 copies) / Balmor, Battlemage Captain (trigger) (2 copies) / Veyran, Voice of Duality (trigger) (2 copies) / Veyran, Voice of Duality (trigger) (2 copies)",
+    "of": 7,
+    "then": 15
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 16
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 17
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 18
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 19
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 20
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 21
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 22
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 23
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 24
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 25
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 26
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 27
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 28
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 29
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 30
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 31
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 32
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 33
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority (go on to the next step)",
+    "of": 3,
+    "then": 34
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_BEGIN"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 35
+   },
+   {
+    "ask": [
+     "confirm",
+     "Gandalf, Party Guest",
+     "Cast the card this effect offers, or decline",
+     "COMBAT_BEGIN"
+    ],
+    "say": "Cast Part the Waterveil without paying its mana cost",
+    "of": 3,
+    "then": 36
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "",
+     "Order your simultaneous triggers: list all of them, the first to resolve first",
+     "COMBAT_BEGIN"
+    ],
+    "say": "Balmor, Battlemage Captain (trigger) (2 copies) / Balmor, Battlemage Captain (trigger) (2 copies) / Kitsa, Otterball Elite (trigger) (2 copies) / Kitsa, Otterball Elite (trigger) (2 copies) / Veyran, Voice of Duality (trigger) (2 copies) / Veyran, Voice of Duality (trigger) (2 copies)",
+    "of": 7,
+    "then": 37
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_BEGIN"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 38
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_BEGIN"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 39
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_BEGIN"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 40
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_BEGIN"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 41
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_BEGIN"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 42
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_BEGIN"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 43
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_BEGIN"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 44
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_BEGIN"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 45
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Balmor, Battlemage Captain 7/3 [Flying, Trample]: Attack Ygra, 9 life, 0 untapped creature(s) / Gandalf, Party Guest 9/4 [Trample]: Attack Ygra, 9 life, 0 untapped creature(s) / Kitsa, Otterball Elite 13/9 [Prowess, Trample, Vigilance]: Attack Ygra, 9 life, 0 untapped creature(s) / Veyran, Voice of Duality 16/10 [Trample]: Attack Ygra, 9 life, 0 untapped creature(s)",
+    "of": 61,
+    "then": 46
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 47
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 48
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Pass priority (go on to the next step)",
+    "of": 3,
+    "then": 49
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "END_OF_TURN"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 50
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority (go on to the next step)",
+    "of": 6,
+    "then": 51
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_BEGIN"
+    ],
+    "say": "Pass priority",
+    "of": 4,
+    "then": 52
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_BEGIN"
+    ],
+    "say": "Pass priority",
+    "of": 4,
+    "then": 53
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Balmor, Battlemage Captain 1/3 [Flying]: Attack Hope Estheim, 39 life, 0 untapped creature(s) / Gandalf, Party Guest 3/4: Attack Hope Estheim, 39 life, 0 untapped creature(s) / Kitsa, Otterball Elite 1/3 [Prowess, Vigilance]: Attack Hope Estheim, 39 life, 0 untapped creature(s) / The Lord Master of Hell 7/7: Attack Hope Estheim, 39 life, 0 untapped creature(s) / Veyran, Voice of Duality 2/2: Attack Hope Estheim, 39 life, 0 untapped creature(s)",
+    "of": 33,
+    "then": 54
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Pass priority",
+    "of": 4,
+    "then": 55
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Pass priority",
+    "of": 4,
+    "then": 56
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pass priority",
+    "of": 4,
+    "then": 57
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Pass priority (go on to the next step)",
+    "of": 6,
+    "then": 58
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "END_OF_TURN"
+    ],
+    "say": "Pass priority",
+    "of": 4,
+    "then": 59
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority (go on to the next step)",
+    "of": 7,
+    "then": 60
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_BEGIN"
+    ],
+    "say": "Pass priority",
+    "of": 4,
+    "then": 61
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_BEGIN"
+    ],
+    "say": "Pass priority",
+    "of": 4,
+    "then": 62
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Balmor, Battlemage Captain 1/3 [Flying]: Attack Hope Estheim, 13 life, 0 untapped creature(s) / Gandalf, Party Guest 3/4: Attack Hope Estheim, 13 life, 0 untapped creature(s) / Kitsa, Otterball Elite 1/3 [Prowess, Vigilance]: Attack Hope Estheim, 13 life, 0 untapped creature(s) / The Lord Master of Hell 7/7: Attack Hope Estheim, 13 life, 0 untapped creature(s) / Veyran, Voice of Duality 2/2: Attack Hope Estheim, 13 life, 0 untapped creature(s)",
+    "of": 33,
+    "then": 63
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Pass priority",
+    "of": 4,
+    "then": 64
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Pass priority",
+    "of": 4,
+    "then": 65
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pass priority",
+    "of": 4,
+    "then": -1
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Balmor, Battlemage Captain 5/3 [Flying, Trample]: Attack Ygra, 39 life, 0 untapped creature(s) / Gandalf, Party Guest 7/4 [Trample]: Attack Ygra, 39 life, 0 untapped creature(s) / The Emperor of Palamecia 8/4 [Trample]: Attack Ygra, 39 life, 0 untapped creature(s) / Veyran, Voice of Duality 10/6 [Trample]: Attack Ygra, 39 life, 0 untapped creature(s)",
+    "of": 60,
+    "then": 67
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Part the Waterveil {4}{U}{U}",
+    "of": 5,
+    "then": 68
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "",
+     "Order your simultaneous triggers: list all of them, the first to resolve first",
+     "MAIN1"
+    ],
+    "say": "Kitsa, Otterball Elite (trigger) (2 copies) / Kitsa, Otterball Elite (trigger) (2 copies) / Balmor, Battlemage Captain (trigger) (2 copies) / Balmor, Battlemage Captain (trigger) (2 copies) / The Emperor of Palamecia (trigger) (2 copies) / The Emperor of Palamecia (trigger) (2 copies) / Veyran, Voice of Duality (trigger) (2 copies) / Veyran, Voice of Duality (trigger) (2 copies)",
+    "of": 6,
+    "then": 69
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Narset's Reversal {U}{U}",
+    "of": 4,
+    "then": 70
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "",
+     "Order your simultaneous triggers: list all of them, the first to resolve first",
+     "MAIN1"
+    ],
+    "say": "Kitsa, Otterball Elite (trigger) (2 copies) / Kitsa, Otterball Elite (trigger) (2 copies) / Balmor, Battlemage Captain (trigger) (2 copies) / Balmor, Battlemage Captain (trigger) (2 copies) / Veyran, Voice of Duality (trigger) (2 copies) / Veyran, Voice of Duality (trigger) (2 copies)",
+    "of": 6,
+    "then": 71
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Activate Kitsa, Otterball Elite: {T}: Draw a card, then discard a card.",
+    "of": 2,
+    "then": 72
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "Kitsa, Otterball Elite",
+     "Choose 1 card(s) to discard",
+     "MAIN1"
+    ],
+    "say": "Ashling, Rekindled {1}{R} — Legendary Creature - Elemental Sorcerer",
+    "of": 2,
+    "then": 73
+   },
+   {
+    "ask": [
+     "confirm",
+     "Gandalf, Party Guest",
+     "Cast the card this effect offers, or decline",
+     "COMBAT_BEGIN"
+    ],
+    "say": "Cast Part the Waterveil without paying its mana cost",
+    "of": 2,
+    "then": 74
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "",
+     "Order your simultaneous triggers: list all of them, the first to resolve first",
+     "COMBAT_BEGIN"
+    ],
+    "say": "Kitsa, Otterball Elite (trigger) (2 copies) / Kitsa, Otterball Elite (trigger) (2 copies) / Balmor, Battlemage Captain (trigger) (2 copies) / Balmor, Battlemage Captain (trigger) (2 copies) / Veyran, Voice of Duality (trigger) (2 copies) / Veyran, Voice of Duality (trigger) (2 copies)",
+    "of": 6,
+    "then": 75
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Balmor, Battlemage Captain 7/3 [Flying, Trample]: Attack Ygra, 9 life, 0 untapped creature(s) / Gandalf, Party Guest 9/4 [Trample]: Attack Ygra, 9 life, 0 untapped creature(s) / Veyran, Voice of Duality 16/10 [Trample]: Attack Ygra, 9 life, 0 untapped creature(s)",
+    "of": 27,
+    "then": 76
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Activate Kitsa, Otterball Elite: {T}: Draw a card, then discard a card.",
+    "of": 5,
+    "then": 77
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 78
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "Kitsa, Otterball Elite",
+     "Choose 1 card(s) to discard",
+     "MAIN1"
+    ],
+    "say": "Samut, Tyrant of Naktamun {1}{U} — Legendary Creature - Human Wizard",
+    "of": 3,
+    "then": 79
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority (go on to the next step)",
+    "of": 3,
+    "then": 80
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_BEGIN"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 81
+   },
+   {
+    "ask": [
+     "confirm",
+     "Gandalf, Party Guest",
+     "Cast the card this effect offers, or decline",
+     "COMBAT_BEGIN"
+    ],
+    "say": "Cast Apex of Power without paying its mana cost",
+    "of": 2,
+    "then": 82
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "",
+     "Order your simultaneous triggers: list all of them, the first to resolve first",
+     "COMBAT_BEGIN"
+    ],
+    "say": "Kitsa, Otterball Elite (trigger) (2 copies) / Kitsa, Otterball Elite (trigger) (2 copies) / Balmor, Battlemage Captain (trigger) (2 copies) / Balmor, Battlemage Captain (trigger) (2 copies) / Veyran, Voice of Duality (trigger) (2 copies) / Veyran, Voice of Duality (trigger) (2 copies)",
+    "of": 6,
+    "then": 83
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_BEGIN"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 84
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_BEGIN"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 85
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_BEGIN"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 86
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_BEGIN"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 87
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_BEGIN"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 88
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_BEGIN"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 89
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_BEGIN"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 90
+   },
+   {
+    "ask": [
+     "choose_entity",
+     "Apex of Power",
+     "Select Mana to Produce",
+     "COMBAT_BEGIN"
+    ],
+    "say": "white",
+    "of": 5,
+    "then": 91
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_BEGIN"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 92
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Balmor, Battlemage Captain 3/3 [Flying, Trample]: Attack Hope Estheim, 39 life, 0 untapped creature(s) / Gandalf, Party Guest 5/4 [Trample]: Attack Hope Estheim, 39 life, 0 untapped creature(s) / The Lord Master of Hell 9/7 [Trample]: Attack Hope Estheim, 39 life, 0 untapped creature(s) / Veyran, Voice of Duality 6/4 [Trample]: Attack Hope Estheim, 39 life, 0 untapped creature(s)",
+    "of": 16,
+    "then": 93
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 94
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 95
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 96
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Pass priority (go on to the next step)",
+    "of": 7,
+    "then": 97
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "END_OF_TURN"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 98
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Activate Kitsa, Otterball Elite: {T}: Draw a card, then discard a card.",
+    "of": 5,
+    "then": 99
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 100
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "Kitsa, Otterball Elite",
+     "Choose 1 card(s) to discard",
+     "MAIN1"
+    ],
+    "say": "Chameleon, Master of Disguise {3}{U} — Legendary Creature - Human Shapeshifter Villain",
+    "of": 3,
+    "then": 101
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority (go on to the next step)",
+    "of": 5,
+    "then": 102
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_BEGIN"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 103
+   },
+   {
+    "ask": [
+     "confirm",
+     "Gandalf, Party Guest",
+     "Cast the card this effect offers, or decline",
+     "COMBAT_BEGIN"
+    ],
+    "say": "Cast Preordain without paying its mana cost",
+    "of": 2,
+    "then": 104
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "",
+     "Order your simultaneous triggers: list all of them, the first to resolve first",
+     "COMBAT_BEGIN"
+    ],
+    "say": "Kitsa, Otterball Elite (trigger) (2 copies) / Kitsa, Otterball Elite (trigger) (2 copies) / Balmor, Battlemage Captain (trigger) (2 copies) / Balmor, Battlemage Captain (trigger) (2 copies) / Veyran, Voice of Duality (trigger) (2 copies) / Veyran, Voice of Duality (trigger) (2 copies)",
+    "of": 6,
+    "then": 105
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_BEGIN"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 106
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_BEGIN"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 107
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_BEGIN"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 108
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_BEGIN"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 109
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_BEGIN"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 110
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_BEGIN"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 111
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_BEGIN"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 112
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "",
+     "Scry 2: choose the cards to keep on top of your library, in order from the top; the rest go on the bottom of your library",
+     "COMBAT_BEGIN"
+    ],
+    "say": "Training Center — Land / Mizzix's Mastery {3}{R} — Sorcery",
+    "of": 5,
+    "then": 113
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_BEGIN"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 114
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Balmor, Battlemage Captain 3/3 [Flying, Trample]: Attack Hope Estheim, 3 life, 0 untapped creature(s) / Gandalf, Party Guest 5/4 [Trample]: Attack Hope Estheim, 3 life, 0 untapped creature(s) / The Lord Master of Hell 9/7 [Trample]: Attack Hope Estheim, 3 life, 0 untapped creature(s) / Veyran, Voice of Duality 6/4 [Trample]: Attack Hope Estheim, 3 life, 0 untapped creature(s)",
+    "of": 16,
+    "then": 115
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": -1
+   }
+  ],
+  "cards": [
+   "Kitsa, Otterball Elite",
+   "Narset's Reversal",
+   "Part the Waterveil",
+   "Sea Gate Restoration"
+  ],
+  "library": "shown",
+  "runs": 6,
+  "opponents_questions": 1,
+  "whole": true
+ },
+ "source": {
+  "played": "2026-12-21_011035_forge-gandalf-ygra-tom-bombadil-hope-est_2126",
+  "turn": 24
+ },
+ "position": {
+  "round": 7,
+  "names": [
+   "Gandalf",
+   "Ygra",
+   "Hope Estheim"
+  ],
+  "board": [
+   "turn=24",
+   "activeplayer=p0",
+   "activephase=MAIN1",
+   "p0life=33",
+   "p0landsplayed=0",
+   "p0numringtemptedyou=0",
+   "p0speed=0",
+   "p0hand=Sea Gate Restoration|Set:ZNR|Art:1;Karn's Temporal Sundering|Set:DOM|Art:1",
+   "p0library=Alania, Divergent Storm|Set:BLB|Art:1;Ashling, Rekindled|Set:ECL|Art:1;Part the Waterveil|Set:PIO|Art:1;Narset's Reversal|Set:TDC|Art:1;Samut, Tyrant of Naktamun|Set:FRA|Art:1;Chameleon, Master of Disguise|Set:MSC|Art:1;Apex of Power|Set:AFC|Art:1;Kaza, Roil Chaser|Set:OTC|Art:1;Vivi Ornitier|Set:FIN|Art:1;Delay|Set:TSR|Art:1;Sol Ring|Set:TRC|Art:1;Island|Set:MDD|Art:1;Mountain|Set:MDD|Art:1;Jace, Vryn's Prodigy|Set:PIO|Art:1;Preordain|Set:SOA|Art:1;Venser, Shaper Savant|Set:J25|Art:1;Training Center|Set:TRC|Art:1;Mizzix's Mastery|Set:OTC|Art:1;Arid Mesa|Set:SPG|Art:1;Gifts Ungiven|Set:2X2|Art:1;Ancestral Vision|Set:TDC|Art:1;Jori En, Ruin Diver|Set:DDS|Art:1;Polluted Delta|Set:MH3|Art:1;Generous Gift|Set:SLZ|Art:1;Arcane Signet|Set:TRC|Art:1;Gale, Waterdeep Prodigy|Set:CLB|Art:1;City of Brass|Set:TMC|Art:1;Time Warp|Set:MSC|Art:1;Roaming Throne|Set:LCI|Art:1;Linvala, Shield of Sea Gate|Set:PLST|Art:1;Baral, Chief of Compliance|Set:MUL|Art:1;Land Tax|Set:SLZ|Art:1;Mystic Sanctuary|Set:SOC|Art:1;Swords to Plowshares|Set:TRC|Art:1;Mana Confluence|Set:EOS|Art:1;Path to Exile|Set:TRC|Art:1;Surge to Victory|Set:SOC|Art:1;Scalding Tarn|Set:SPG|Art:1;Island|Set:MDD|Art:1;Spectator Seating|Set:MSC|Art:1;Talisman of Creativity|Set:TRC|Art:1;Savage Beating|Set:MAR|Art:1;Cyclonic Rift|Set:SOA|Art:1;Plains|Set:MDD|Art:1;Sakashima the Impostor|Set:PLST|Art:1;Command Tower|Set:TRC|Art:1;Raff, Weatherlight Stalwart|Set:MUL|Art:1;Island|Set:MDD|Art:1;Wooded Foothills|Set:MH3|Art:1;Comeuppance|Set:MAR|Art:1;March of Swirling Mist|Set:NEO|Art:1;Relic of Legends|Set:MSC|Art:1;Ral, Monsoon Mage|Set:MH3|Art:1;Mountain|Set:MDD|Art:1;Talrand, Sky Summoner|Set:OTC|Art:1;Plaza of Heroes|Set:MSC|Art:1;Baral's Expertise|Set:TDC|Art:1;Exotic Orchard|Set:TRC|Art:1;Disrupt Decorum|Set:TRC|Art:1;Aetherize|Set:FDN|Art:1;Raugrin Triome|Set:IKO|Art:1;Will of the Jeskai|Set:TDC|Art:1;Fact or Fiction|Set:FRC|Art:1;Ponder|Set:TRC|Art:1",
+   "p0graveyard=Misty Rainforest|Set:SPG|Art:1;Urza's Ruinous Blast|Set:CMM|Art:1;Lórien Revealed|Set:HOC|Art:1;Azorius Signet|Set:FRC|Art:1;Akroma's Will|Set:SOA|Art:1;Wizard's Staff|Set:HOB|Art:1;Flame of Anor|Set:HOC|Art:1;Marsh Flats|Set:SPG|Art:1;Get Lost|Set:PSPL|Art:1;Swan Song|Set:EOC|Art:1;Sacred Foundry|Set:TRK|Art:1;Temporal Manipulation|Set:MB2|Art:1;Flooded Strand|Set:MH3|Art:1;Island|Set:MDD|Art:1;Gandalf, Goblins' Bane|Set:HOB|Art:1;Gogo, Master of Mimicry|Set:FIN|Art:1;Bloodstained Mire|Set:MH3|Art:1;Brainstorm|Set:TRC|Art:1;Island|Set:MDD|Art:1;Island|Set:MDD|Art:1;Vraska, Soul of Stone|Set:FRA|Art:1;Minamo, School at Water's Edge|Set:PLST|Art:1",
+   "p0battlefield=Hallowed Fountain|Set:TRK|Art:1;Otawara, Soaring City|Set:NEO|Art:1;Kitsa, Otterball Elite|Set:BLB|Art:1;Steam Vents|Set:TRK|Art:1;Balmor, Battlemage Captain|Set:FDN|Art:1;Island|Set:MDD|Art:1;Gandalf, Party Guest|Set:HOC|Art:1|IsCommander;Sea of Clouds|Set:TRC|Art:1;The Emperor of Palamecia|Set:FIN|Art:1;Talisman of Progress|Set:TRC|Art:1;Plains|Set:MDD|Art:1;Veyran, Voice of Duality|Set:SOC|Art:1",
+   "p0exile=",
+   "p0command=",
+   "p0sideboard=",
+   "p1life=39",
+   "p1landsplayed=0",
+   "p1numringtemptedyou=0",
+   "p1speed=0",
+   "p1hand=Zulaport Cutthroat|Set:SOC|Art:1;Mirkwood Bats|Set:LTR|Art:1;Swiftfoot Boots|Set:TRC|Art:1;Bane of Progress|Set:ECC|Art:1",
+   "p1library=Rapacious Guest|Set:LTC|Art:1;Necroblossom Snarl|Set:SOC|Art:1;Ravenous Squirrel|Set:BLC|Art:1;Doubling Season|Set:PZA|Art:1;Braids, Arisen Nightmare|Set:EOC|Art:1;Chatterfang, Squirrel General|Set:BLC|Art:1;Toxic Deluge|Set:TRC|Art:1;Forest|Set:MDD|Art:1;Bojuka Bog|Set:SOC|Art:1;Ninja Pizza|Set:TMC|Art:1;Llanowar Wastes|Set:SOC|Art:1;Lightning Greaves|Set:TRC|Art:1;Honored Dreyleader|Set:BLB|Art:1;Deadly Dispute|Set:MSC|Art:1;Forest|Set:MDD|Art:1;Witch's Oven|Set:PLST|Art:1;Rampant Growth|Set:TRC|Art:1;Woodland Cemetery|Set:SOC|Art:1;Gyome, Master Chef|Set:SOC|Art:1;Birds of Paradise|Set:SLZ|Art:1;Forest|Set:MDD|Art:1;Elanor Gardner|Set:LTR|Art:1;Swamp|Set:MDD|Art:1;Forest|Set:MDD|Art:1;Moldervine Reclamation|Set:SOC|Art:1;Cultivate|Set:TRC|Art:1;Many Partings|Set:TLE|Art:1;Forest|Set:MDD|Art:1;Fade from History|Set:BRO|Art:1;Assassin's Trophy|Set:SOC|Art:1;Swamp|Set:MDD|Art:1;Command Tower|Set:TRC|Art:1;Academy Manufactor|Set:BLC|Art:1;Swamp|Set:MDD|Art:1;Forest|Set:MDD|Art:1;Viscera Seer|Set:SOC|Art:1;Llanowar Elves|Set:SLZ|Art:1;The Shire|Set:HOC|Art:1;Twilight Mire|Set:SOC|Art:1;Temple of Malady|Set:SOC|Art:1;Blood Artist|Set:SOC|Art:1;Season of Gathering|Set:BLB|Art:1;Beast Within|Set:TRC|Art:1;Creeping Corrosion|Set:MBS|Art:1;Dark Ritual|Set:SLZ|Art:1;Gilded Goose|Set:SOC|Art:1;Forest|Set:MDD|Art:1;Swamp|Set:MDD|Art:1;Undergrowth Stadium|Set:TMC|Art:1;Forest|Set:MDD|Art:1;Savvy Hunter|Set:LTC|Art:1;Peregrin Took|Set:LTR|Art:1;Scavenger's Talent|Set:BLB|Art:1;Manglehorn|Set:PLST|Art:1;Exotic Orchard|Set:TRC|Art:1;Sakura-Tribe Elder|Set:SOC|Art:1;Forest|Set:MDD|Art:1;Ashnod's Altar|Set:SLZ|Art:1;Rogue's Passage|Set:TRC|Art:1;Revitalizing Repast|Set:MH3|Art:1;Nuka-Cola Vending Machine|Set:PIP|Art:1;Swamp|Set:MDD|Art:1;Arcane Signet|Set:TRC|Art:1;Pest Infestation|Set:SOC|Art:1;Greta, Sweettooth Scourge|Set:WOE|Art:1;Collective Resistance|Set:FDC|Art:1;Thornvault Forager|Set:BLB|Art:1;Tireless Provisioner|Set:J25|Art:1;Golgari Rot Farm|Set:ECC|Art:1;Heaped Harvest|Set:BLB|Art:1;Hazel's Brewmaster|Set:BLC|Art:1",
+   "p1graveyard=Nature's Lore|Set:TRC|Art:1;Experimental Confectioner|Set:WOE|Art:1;Kodama's Reach|Set:ECC|Art:1;Night of the Sweets' Revenge|Set:WOE|Art:1;Skullclamp|Set:TRC|Art:1;Heroic Intervention|Set:TRC|Art:1;Viridian Revel|Set:SLD|Art:1;Putrefy|Set:ECC|Art:1;Nature's Claim|Set:SLZ|Art:1;Swamp|Set:MDD|Art:1;Deathcap Glade|Set:SOS|Art:1;Forest|Set:MDD|Art:1;Pitiless Plunderer|Set:FIC|Art:1;Swamp|Set:MDD|Art:1;Tainted Wood|Set:DSC|Art:1",
+   "p1battlefield=Restless Cottage|Set:WOE|Art:1;Forest|Set:MDD|Art:1|Tapped;Overgrown Tomb|Set:TRK|Art:1|Tapped;Sol Ring|Set:TRC|Art:1|Tapped;Trail of Crumbs|Set:J25|Art:1;T:c_a_food_sac|Tapped;Marionette Apprentice|Set:MH3|Art:1|Tapped;T:c_a_food_sac|Tapped;Camellia, the Seedmiser|Set:BLB|Art:1|Tapped;T:g_1_1_squirrel|Tapped;T:g_1_1_squirrel|Tapped;Cauldron Familiar|Set:SLZ|Art:1|Tapped;Swamp|Set:MDD|Art:1|Tapped",
+   "p1exile=",
+   "p1command=Ygra, Eater of All|Set:BLB|Art:1|IsCommander",
+   "p1sideboard=",
+   "p2life=39",
+   "p2landsplayed=0",
+   "p2numringtemptedyou=0",
+   "p2speed=0",
+   "p2hand=Alhammarret's Archive|Set:SLC|Art:1;Riverchurn Monument|Set:DFT|Art:1;Riot Control|Set:BLC|Art:1;Tasha's Hideous Laughter|Set:AFR|Art:1",
+   "p2library=Dovin's Veto|Set:P30A|Art:1;Arcane Signet|Set:TRC|Art:1;Haliya, Guided by Light|Set:EOE|Art:1;Authority of the Consuls|Set:FIC|Art:1;Ruin Crab|Set:HBG|Art:1;Guide of Souls|Set:MH3|Art:1;Island|Set:MDD|Art:1;Swiftfoot Boots|Set:TRC|Art:1;Plains|Set:MDD|Art:1;Glacial Fortress|Set:TRC|Art:1;Island|Set:MDD|Art:1;Sol Ring|Set:TRC|Art:1;Will, Scion of Peace|Set:WOE|Art:1;Aetherflux Reservoir|Set:BRR|Art:1;Gold-Forged Thopteryx|Set:MAT|Art:1;Felidar Sovereign|Set:J25|Art:1;Y'shtola Rhul|Set:FIN|Art:1;Absorb|Set:DMR|Art:1;Blind Obedience|Set:RVR|Art:1;An Offer You Can't Refuse|Set:SLZ|Art:1;Soul's Attendant|Set:LTC|Art:1;Tranquil Cove|Set:TDM|Art:1;Prairie Stream|Set:TRC|Art:1;Supreme Verdict|Set:TRC|Art:1;Propaganda|Set:MSC|Art:1;Plains|Set:MDD|Art:1;Reliquary Tower|Set:TRC|Art:1;Island|Set:MDD|Art:1;Angel of Vitality|Set:FDC|Art:1;Cleric Class|Set:AFR|Art:1;Lightning Greaves|Set:TRC|Art:1;Plains|Set:MDD|Art:1;Radiant Fountain|Set:FDC|Art:1;Serra Ascendant|Set:PLST|Art:1;Plains|Set:MDD|Art:1;Space-Time Anomaly|Set:EOE|Art:1;Mangara, the Diplomat|Set:SOC|Art:1;Sea of Clouds|Set:TRC|Art:1;Fumigate|Set:EOC|Art:1;Island|Set:MDD|Art:1;Heliod's Intervention|Set:OTC|Art:1;Drogskol Reaver|Set:FDN|Art:1;Fractured Sanity|Set:CLB|Art:1;Ajani, Strength of the Pride|Set:J22|Art:1;Plains|Set:MDD|Art:1;Ghostly Prison|Set:SOC|Art:1;Flooded Strand|Set:MH3|Art:1;Island|Set:MDD|Art:1;The Gaffer|Set:HOC|Art:1;Adventurer's Inn|Set:FIN|Art:1;Pristine Talisman|Set:LTC|Art:1;Island|Set:MDD|Art:1;Island|Set:MDD|Art:1;Island|Set:MDD|Art:1;Swords to Plowshares|Set:TRC|Art:1;Island|Set:MDD|Art:1;Aerith Gainsborough|Set:FIN|Art:1;Azorius Signet|Set:FRC|Art:1;Heliod, Sun-Crowned|Set:CMM|Art:1;Plains|Set:MDD|Art:1;Adarkar Wastes|Set:EOC|Art:1;Deserted Beach|Set:FRA|Art:1;Restoration Magic|Set:FIN|Art:1;Boon Reflection|Set:PLST|Art:1;Talisman of Progress|Set:TRC|Art:1;Sphinx's Revelation|Set:RVR|Art:1;Suture Priest|Set:MOC|Art:1;War Report|Set:NPH|Art:1;Well of Lost Dreams|Set:LTC|Art:1;Jidoor, Aristocratic Capital|Set:FIN|Art:1;Arcane Denial|Set:MSC|Art:1;Plains|Set:MDD|Art:1;Leyline of Hope|Set:DSK|Art:1;Counterspell|Set:PF26|Art:1;Beacon of Immortality|Set:PLST|Art:1;Rhox Faithmender|Set:TDC|Art:1;Rhystic Study|Set:WOT|Art:1;Bruvac the Grandiloquent|Set:RVR|Art:1;The Wind Crystal|Set:FIN|Art:1;Kwain, Itinerant Meddler|Set:BLC|Art:1;Plains|Set:MDD|Art:1;The Water Crystal|Set:FIN|Art:1;Congregate|Set:DMR|Art:1;Plains|Set:MDD|Art:1;Floodfarm Verge|Set:DSK|Art:1;Hallowed Fountain|Set:TRK|Art:1",
+   "p2graveyard=Daxos, Blessed by the Sun|Set:MUL|Art:1;Exemplar of Light|Set:FDN|Art:1;Soul Warden|Set:SPG|Art:1;Path to Exile|Set:TRC|Art:1;Maddening Cacophony|Set:ZNR|Art:1",
+   "p2battlefield=Port Town|Set:TRC|Art:1|Tapped;Plains|Set:MDD|Art:1|Tapped;Hope Estheim|Set:FIN|Art:1|IsCommander|Tapped|Counters:P1P1=1;Command Tower|Set:TRC|Art:1|Tapped;Plains|Set:MDD|Art:1|Tapped;T:c_a_map_sac_explore",
+   "p2exile=",
+   "p2command=",
+   "p2sideboard="
+  ],
+  "copies": [],
+  "commander_damage": [
+   {
+    "owner": 2,
+    "commander": "Hope Estheim",
+    "n": 3,
+    "to": 1
+   }
+  ],
+  "commander_casts": [
+   {
+    "owner": 0,
+    "commander": "Gandalf, Party Guest",
+    "n": 1
+   },
+   {
+    "owner": 1,
+    "commander": "Ygra, Eater of All",
+    "n": 1
+   },
+   {
+    "owner": 2,
+    "commander": "Hope Estheim",
+    "n": 1
+   }
+  ]
+ }
+}

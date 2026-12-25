@@ -1,0 +1,1646 @@
+{
+ "id": "the-kirlian-effect-4e782",
+ "scored": "won if the game is won before an opponent takes a turn, or by its draw from an empty library",
+ "to_move": "Brago",
+ "commander": [
+  "Brago, King Eternal"
+ ],
+ "theme": "the kirlian effect",
+ "shown": {
+  "hands": true,
+  "library": true
+ },
+ "view": {
+  "turn": 1,
+  "round": 6,
+  "phase": "MAIN1",
+  "active_player": "Brago",
+  "priority_player": "Brago",
+  "viewer": "Brago",
+  "is_your_turn": true,
+  "players": [
+   {
+    "name": "Brago",
+    "life": 10,
+    "alive": true,
+    "hand_count": 3,
+    "library_count": 5,
+    "lands_played_this_turn": 0,
+    "max_land_plays": 1,
+    "command_zone": [
+     {
+      "id": 21,
+      "name": "Brago, King Eternal",
+      "mana_cost": "{2}{W}{U}",
+      "mana_value": 4,
+      "types": "Legendary Creature - Spirit Noble",
+      "is_commander": true,
+      "times_cast": 4,
+      "text": "Flying\\nWhenever Brago, King Eternal deals combat damage to a player, exile any number of target nonland permanents you control, then return those cards to the battlefield under their owner's control."
+     }
+    ],
+    "battlefield": [
+     {
+      "id": 9,
+      "name": "Tethered Griffin",
+      "types": "Creature - Griffin",
+      "text": "Flying\\nWhen you control no enchantments, sacrifice Tethered Griffin.",
+      "power": 2,
+      "toughness": 3,
+      "keywords": [
+       "Flying"
+      ]
+     },
+     {
+      "id": 10,
+      "name": "Griffin Rider",
+      "types": "Creature - Human Knight",
+      "text": "As long as you control a Griffin creature, Griffin Rider gets +3/+3 and has flying.",
+      "power": 4,
+      "toughness": 4,
+      "keywords": [
+       "Flying"
+      ]
+     },
+     {
+      "id": 11,
+      "name": "Scroll Thief",
+      "types": "Creature - Merfolk Rogue",
+      "text": "Whenever Scroll Thief deals combat damage to a player, draw a card.",
+      "power": 1,
+      "toughness": 3
+     },
+     {
+      "id": 12,
+      "name": "Kithkin Armor",
+      "types": "Enchantment - Aura",
+      "text": "Enchant creature\\nEnchanted creature can't be blocked by creatures with power 3 or greater.\\nSacrifice Kithkin Armor: The next time a source of your choice would deal damage to enchanted creature this turn, prevent that damage.",
+      "attached_to": "Scroll Thief",
+      "attached_to_id": 11,
+      "keywords": [
+       "Enchant:Creature"
+      ]
+     },
+     {
+      "id": 13,
+      "name": "Nomad Mythmaker",
+      "types": "Creature - Human Nomad Cleric",
+      "text": "{W}, {T}: Put target Aura card from a graveyard onto the battlefield under your control attached to a creature you control.",
+      "power": 2,
+      "toughness": 2
+     },
+     {
+      "id": 14,
+      "name": "Plains",
+      "types": "Basic Land - Plains",
+      "text": "({T}: Add {W}.)"
+     },
+     {
+      "id": 15,
+      "name": "Plains",
+      "types": "Basic Land - Plains",
+      "text": "({T}: Add {W}.)"
+     },
+     {
+      "id": 16,
+      "name": "Plains",
+      "types": "Basic Land - Plains",
+      "text": "({T}: Add {W}.)"
+     },
+     {
+      "id": 17,
+      "name": "Island",
+      "types": "Basic Land - Island",
+      "text": "({T}: Add {U}.)"
+     },
+     {
+      "id": 18,
+      "name": "Island",
+      "types": "Basic Land - Island",
+      "text": "({T}: Add {U}.)"
+     },
+     {
+      "id": 19,
+      "name": "Island",
+      "types": "Basic Land - Island",
+      "text": "({T}: Add {U}.)"
+     },
+     {
+      "id": 20,
+      "name": "Glacial Fortress",
+      "types": "Land",
+      "text": "Glacial Fortress enters tapped unless you control a Plains or an Island.\\n{T}: Add {W} or {U}."
+     }
+    ],
+    "lands_total": 7,
+    "lands_untapped": 7,
+    "mana_available": 7,
+    "mana_sources": [
+     "Plains: {T}: Add {W}.",
+     "Plains: {T}: Add {W}.",
+     "Plains: {T}: Add {W}.",
+     "Island: {T}: Add {U}.",
+     "Island: {T}: Add {U}.",
+     "Island: {T}: Add {U}.",
+     "Glacial Fortress: {T}: Add {W} or {U}."
+    ],
+    "graveyard": [],
+    "graveyard_count": 0,
+    "known_library": [
+     {
+      "name": "Plains",
+      "from_top": 1
+     },
+     {
+      "name": "Forest",
+      "from_bottom": 1
+     },
+     {
+      "name": "Island",
+      "from_top": 2
+     },
+     {
+      "name": "Mountain",
+      "from_bottom": 2
+     },
+     {
+      "name": "Swamp",
+      "from_top": 3
+     }
+    ]
+   },
+   {
+    "name": "Prosper",
+    "life": 4,
+    "alive": true,
+    "hand_count": 0,
+    "library_count": 10,
+    "lands_played_this_turn": 0,
+    "max_land_plays": 1,
+    "command_zone": [
+     {
+      "id": 51,
+      "name": "Prosper, Tome-Bound",
+      "mana_cost": "{2}{B}{R}",
+      "mana_value": 4,
+      "types": "Legendary Creature - Tiefling Warlock",
+      "is_commander": true,
+      "times_cast": 4,
+      "text": "Deathtouch\\nMystic Arcanum — At the beginning of your end step, exile the top card of your library. Until the end of your next turn, you may play that card.\\nPact Boon — Whenever you play a card from exile, create a Treasure token."
+     }
+    ],
+    "battlefield": [
+     {
+      "id": 35,
+      "name": "Squire",
+      "types": "Creature - Human Soldier",
+      "power": 3,
+      "toughness": 4,
+      "keywords": [
+       "Flying"
+      ]
+     },
+     {
+      "id": 36,
+      "name": "Griffin Guide",
+      "types": "Enchantment - Aura",
+      "text": "Enchant creature\\nEnchanted creature gets +2/+2 and has flying.\\nWhen enchanted creature dies, create a 2/2 white Griffin creature token with flying.",
+      "attached_to": "Squire",
+      "attached_to_id": 35,
+      "keywords": [
+       "Enchant:Creature",
+       "Umbra armor"
+      ]
+     },
+     {
+      "id": 37,
+      "name": "Umbra Mystic",
+      "types": "Creature - Human Wizard",
+      "text": "Auras attached to permanents you control have umbra armor. (If an enchanted permanent you control would be destroyed, instead remove all damage from it and destroy an Aura attached to it.)",
+      "power": 2,
+      "toughness": 2
+     },
+     {
+      "id": 38,
+      "name": "Nimbus Naiad",
+      "types": "Enchantment Creature - Nymph",
+      "text": "Bestow {4}{U} (If you cast this card for its bestow cost, it's an Aura spell with enchant creature. It becomes a creature again if it's not attached.)\\nFlying\\nEnchanted creature gets +2/+2 and has flying.",
+      "power": 2,
+      "toughness": 2,
+      "keywords": [
+       "Bestow:4 U",
+       "Flying"
+      ]
+     },
+     {
+      "id": 39,
+      "name": "Daxos of Meletis",
+      "types": "Legendary Creature - Human Soldier",
+      "text": "Daxos of Meletis can't be blocked by creatures with power 3 or greater.\\nWhenever Daxos of Meletis deals combat damage to a player, exile the top card of that player's library. You gain life equal to that card's mana value. Until end of turn, you may cast that card and you may spend mana as though it were mana of any color to cast that spell.",
+      "power": 2,
+      "toughness": 2
+     },
+     {
+      "id": 40,
+      "name": "Manor Gargoyle",
+      "types": "Artifact Creature - Gargoyle",
+      "text": "Defender\\nManor Gargoyle has indestructible as long as it has defender.\\n{1}: Until end of turn, Manor Gargoyle loses defender and gains flying.",
+      "power": 4,
+      "toughness": 4,
+      "keywords": [
+       "Defender",
+       "Indestructible"
+      ]
+     },
+     {
+      "id": 41,
+      "name": "Pacifism",
+      "types": "Enchantment - Aura",
+      "text": "Enchant creature\\nEnchanted creature can't attack or block.",
+      "attached_to": "Griffin Rider",
+      "attached_to_id": 10,
+      "keywords": [
+       "Enchant:Creature"
+      ]
+     },
+     {
+      "id": 42,
+      "name": "Burden of Guilt",
+      "types": "Enchantment - Aura",
+      "text": "Enchant creature\\n{1}: Tap enchanted creature.",
+      "attached_to": "Nomad Mythmaker",
+      "attached_to_id": 13,
+      "keywords": [
+       "Enchant:Creature"
+      ]
+     },
+     {
+      "id": 43,
+      "name": "Plains",
+      "types": "Basic Land - Plains",
+      "text": "({T}: Add {W}.)",
+      "tapped": true
+     },
+     {
+      "id": 44,
+      "name": "Plains",
+      "types": "Basic Land - Plains",
+      "text": "({T}: Add {W}.)",
+      "tapped": true
+     },
+     {
+      "id": 45,
+      "name": "Plains",
+      "types": "Basic Land - Plains",
+      "text": "({T}: Add {W}.)",
+      "tapped": true
+     },
+     {
+      "id": 46,
+      "name": "Island",
+      "types": "Basic Land - Island",
+      "text": "({T}: Add {U}.)",
+      "tapped": true
+     },
+     {
+      "id": 47,
+      "name": "Island",
+      "types": "Basic Land - Island",
+      "text": "({T}: Add {U}.)",
+      "tapped": true
+     },
+     {
+      "id": 48,
+      "name": "Nimbus Maze",
+      "types": "Land",
+      "text": "{T}: Add {C}.\\n{T}: Add {W}. Activate only if you control an Island.\\n{T}: Add {U}. Activate only if you control a Plains.",
+      "tapped": true
+     },
+     {
+      "id": 49,
+      "name": "Moorland Haunt",
+      "types": "Land",
+      "text": "{T}: Add {C}.\\n{W}{U}, {T}, Exile a creature card from your graveyard: Create a 1/1 white Spirit creature token with flying.",
+      "tapped": true
+     },
+     {
+      "id": 50,
+      "name": "Celestial Colonnade",
+      "types": "Land",
+      "text": "This land enters tapped.\\n{T}: Add {W} or {U}.\\n{3}{W}{U}: Until end of turn, this land becomes a 4/4 white and blue Elemental creature with flying and vigilance. It's still a land."
+     }
+    ],
+    "lands_total": 8,
+    "lands_untapped": 1,
+    "mana_available": 1,
+    "graveyard": [],
+    "graveyard_count": 0
+   }
+  ],
+  "hand": [
+   {
+    "id": 1,
+    "name": "Aura Graft",
+    "mana_cost": "{1}{U}",
+    "mana_value": 2,
+    "types": "Instant",
+    "oracle_text": "Gain control of target Aura that's attached to a permanent. Attach it to another permanent it can enchant."
+   },
+   {
+    "id": 2,
+    "name": "Day of Judgment",
+    "mana_cost": "{2}{W}{W}",
+    "mana_value": 4,
+    "types": "Sorcery",
+    "oracle_text": "Destroy all creatures."
+   },
+   {
+    "id": 3,
+    "name": "Treachery",
+    "mana_cost": "{3}{U}{U}",
+    "mana_value": 5,
+    "types": "Enchantment - Aura",
+    "oracle_text": "Enchant creature\\nWhen Treachery enters, untap up to five lands.\\nYou control enchanted creature."
+   }
+  ],
+  "stack": [],
+  "recent_log": [],
+  "log_size": 5
+ },
+ "kind": {
+  "opponents": 1,
+  "their_life": {
+   "Prosper": 4
+  },
+  "won_by": [
+   "combat damage"
+  ],
+  "plays": 6,
+  "questions": 19,
+  "extra_turns": 0,
+  "shuffles": 0,
+  "attack_wins": "unopposed",
+  "forge_ai_wins_unopposed": false,
+  "random_wins_unopposed": "2/20"
+ },
+ "measure": {
+  "score": 0.0,
+  "bits": 0.0,
+  "decisions": 21,
+  "losing": 0,
+  "trapped": 0,
+  "plays": 5,
+  "forks": 0,
+  "first": [
+   5,
+   5
+  ],
+  "pages": 106
+ },
+ "proof": {
+  "book": [
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Activate Kithkin Armor: Sacrifice CARDNAME: The next time a source of your choice would deal damage to enchanted creature this turn, prevent that damage.",
+    "of": 5,
+    "then": 1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Activate Nomad Mythmaker: {W}, {T}: Put target Aura card from a graveyard onto the battlefield under your control attached to a creature you control.",
+    "of": 3,
+    "then": 2
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 3
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Brago's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Activate Manor Gargoyle: {1}: Until end of turn, CARDNAME loses defender and gains flying.": 4,
+     "Activate Burden of Guilt: {1}: Tap enchanted creature.": 27,
+     "Pass priority": 50
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 5
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 6
+   },
+   {
+    "ask": [
+     "choose_entity",
+     "Nomad Mythmaker",
+     "Kithkin Armor (12) - Select a card to attach to.",
+     "MAIN1"
+    ],
+    "say": "Griffin Rider 4/4 (yours, Battlefield)",
+    "of": 4,
+    "then": 7
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 8
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 9
+   },
+   {
+    "ask": [
+     "choose_entity",
+     "Kithkin Armor",
+     "Choose a source ",
+     "MAIN1"
+    ],
+    "say": "Griffin Rider 1/1 (yours, Battlefield)",
+    "of": 23,
+    "then": 10
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Treachery {3}{U}{U}",
+    "of": 5,
+    "then": 11
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Treachery",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Umbra Mystic 2/2 (Prosper's, Battlefield)",
+    "of": 8,
+    "then": 12
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 13
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 14
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "Treachery",
+     "Select up to five lands to untap",
+     "MAIN1"
+    ],
+    "say": "Island — Basic Land - Island [Brago's] (3 copies) / Island — Basic Land - Island [Brago's] (3 copies) / Plains — Basic Land - Plains [Brago's] (3 copies) / Plains — Basic Land - Plains [Brago's] (3 copies) / Plains — Basic Land - Plains [Brago's] (3 copies)",
+    "of": 60,
+    "then": 15
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Aura Graft {1}{U}",
+    "of": 4,
+    "then": 16
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Aura Graft",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Griffin Guide (Prosper's, Battlefield)",
+    "of": 5,
+    "then": 17
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 18
+   },
+   {
+    "ask": [
+     "choose_entity",
+     "Aura Graft",
+     "Choose ",
+     "MAIN1"
+    ],
+    "say": "Daxos of Meletis 2/2 (Prosper's, Battlefield)",
+    "of": 7,
+    "then": 19
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Day of Judgment {2}{W}{W}",
+    "of": 3,
+    "then": 20
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 1,
+    "then": 21
+   },
+   {
+    "ask": [
+     "choose_entity",
+     "",
+     "Choose the replacement effect to apply first",
+     "MAIN1"
+    ],
+    "say": "Pacifism: Umbra armor (If enchanted permanent would be destroyed, instead remove all damage marked on it and destroy this Aura.)",
+    "of": 2,
+    "then": 22
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 1,
+    "then": 23
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority (go on to the next step)",
+    "of": 1,
+    "then": 24
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Griffin Rider 4/4 [Flying]: Attack Prosper, 4 life, 1 untapped creature(s)",
+    "of": 2,
+    "then": 25
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Pass priority",
+    "of": 1,
+    "then": 26
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pass priority",
+    "of": 1,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 28
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 29
+   },
+   {
+    "ask": [
+     "choose_entity",
+     "Nomad Mythmaker",
+     "Kithkin Armor (12) - Select a card to attach to.",
+     "MAIN1"
+    ],
+    "say": "Griffin Rider 4/4 (yours, Battlefield)",
+    "of": 4,
+    "then": 30
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 31
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 32
+   },
+   {
+    "ask": [
+     "choose_entity",
+     "Kithkin Armor",
+     "Choose a source ",
+     "MAIN1"
+    ],
+    "say": "Griffin Rider 1/1 (yours, Battlefield)",
+    "of": 23,
+    "then": 33
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Treachery {3}{U}{U}",
+    "of": 5,
+    "then": 34
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Treachery",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Umbra Mystic 2/2 (Prosper's, Battlefield)",
+    "of": 8,
+    "then": 35
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 36
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 37
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "Treachery",
+     "Select up to five lands to untap",
+     "MAIN1"
+    ],
+    "say": "Island — Basic Land - Island [Brago's] (3 copies) / Island — Basic Land - Island [Brago's] (3 copies) / Plains — Basic Land - Plains [Brago's] (3 copies) / Plains — Basic Land - Plains [Brago's] (3 copies) / Plains — Basic Land - Plains [Brago's] (3 copies)",
+    "of": 60,
+    "then": 38
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Aura Graft {1}{U}",
+    "of": 4,
+    "then": 39
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Aura Graft",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Griffin Guide (Prosper's, Battlefield)",
+    "of": 5,
+    "then": 40
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 41
+   },
+   {
+    "ask": [
+     "choose_entity",
+     "Aura Graft",
+     "Choose ",
+     "MAIN1"
+    ],
+    "say": "Daxos of Meletis 2/2 (Prosper's, Battlefield)",
+    "of": 7,
+    "then": 42
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Day of Judgment {2}{W}{W}",
+    "of": 3,
+    "then": 43
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 1,
+    "then": 44
+   },
+   {
+    "ask": [
+     "choose_entity",
+     "",
+     "Choose the replacement effect to apply first",
+     "MAIN1"
+    ],
+    "say": "Pacifism: Umbra armor (If enchanted permanent would be destroyed, instead remove all damage marked on it and destroy this Aura.)",
+    "of": 2,
+    "then": 45
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 1,
+    "then": 46
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority (go on to the next step)",
+    "of": 1,
+    "then": 47
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Griffin Rider 4/4 [Flying]: Attack Prosper, 4 life, 2 untapped creature(s)",
+    "of": 2,
+    "then": 48
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Pass priority",
+    "of": 1,
+    "then": 49
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pass priority",
+    "of": 1,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_entity",
+     "Nomad Mythmaker",
+     "Kithkin Armor (12) - Select a card to attach to.",
+     "MAIN1"
+    ],
+    "say": "Griffin Rider 4/4 (yours, Battlefield)",
+    "of": 4,
+    "then": 51
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 52
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Brago's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Activate Manor Gargoyle: {1}: Until end of turn, CARDNAME loses defender and gains flying.": 53,
+     "Activate Burden of Guilt: {1}: Tap enchanted creature.": 54,
+     "Pass priority": 55
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 7
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 30
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 56
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Brago's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Activate Manor Gargoyle: {1}: Until end of turn, CARDNAME loses defender and gains flying.": 57,
+     "Activate Burden of Guilt: {1}: Tap enchanted creature.": 58,
+     "Pass priority": 59
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 8
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 31
+   },
+   {
+    "ask": [
+     "choose_entity",
+     "Kithkin Armor",
+     "Choose a source ",
+     "MAIN1"
+    ],
+    "say": "Griffin Rider 1/1 (yours, Battlefield)",
+    "of": 23,
+    "then": 60
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Treachery {3}{U}{U}",
+    "of": 5,
+    "then": 61
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Treachery",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Umbra Mystic 2/2 (Prosper's, Battlefield)",
+    "of": 8,
+    "then": 62
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 63
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Brago's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Activate Manor Gargoyle: {1}: Until end of turn, CARDNAME loses defender and gains flying.": 64,
+     "Activate Burden of Guilt: {1}: Tap enchanted creature.": 65,
+     "Pass priority": 66
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 12
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 35
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 67
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Brago's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Activate Manor Gargoyle: {1}: Until end of turn, CARDNAME loses defender and gains flying.": 68,
+     "Activate Burden of Guilt: {1}: Tap enchanted creature.": 69,
+     "Pass priority": 70
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 13
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 36
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "Treachery",
+     "Select up to five lands to untap",
+     "MAIN1"
+    ],
+    "say": "Island — Basic Land - Island [Brago's] (3 copies) / Island — Basic Land - Island [Brago's] (3 copies) / Plains — Basic Land - Plains [Brago's] (3 copies) / Plains — Basic Land - Plains [Brago's] (3 copies) / Plains — Basic Land - Plains [Brago's] (3 copies)",
+    "of": 60,
+    "then": 71
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Aura Graft {1}{U}",
+    "of": 4,
+    "then": 72
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Aura Graft",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Griffin Guide (Prosper's, Battlefield)",
+    "of": 5,
+    "then": 73
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 74
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Brago's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Activate Manor Gargoyle: {1}: Until end of turn, CARDNAME loses defender and gains flying.": 75,
+     "Activate Burden of Guilt: {1}: Tap enchanted creature.": 76,
+     "Pass priority": 77
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 17
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 40
+   },
+   {
+    "ask": [
+     "choose_entity",
+     "Aura Graft",
+     "Choose ",
+     "MAIN1"
+    ],
+    "say": "Daxos of Meletis 2/2 (Prosper's, Battlefield)",
+    "of": 7,
+    "then": 78
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Day of Judgment {2}{W}{W}",
+    "of": 3,
+    "then": 79
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 1,
+    "then": 80
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Brago's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Activate Manor Gargoyle: {1}: Until end of turn, CARDNAME loses defender and gains flying.": 81,
+     "Activate Burden of Guilt: {1}: Tap enchanted creature.": 82,
+     "Pass priority": 83
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 1,
+    "then": 20
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 1,
+    "then": 43
+   },
+   {
+    "ask": [
+     "choose_entity",
+     "",
+     "Choose the replacement effect to apply first",
+     "MAIN1"
+    ],
+    "say": "Pacifism: Umbra armor (If enchanted permanent would be destroyed, instead remove all damage marked on it and destroy this Aura.)",
+    "of": 2,
+    "then": 84
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 1,
+    "then": 85
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Brago's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Activate Manor Gargoyle: {1}: Until end of turn, CARDNAME loses defender and gains flying.": 86,
+     "Pass priority": 92
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 1,
+    "then": 87
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 1,
+    "then": 88
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority (go on to the next step)",
+    "of": 1,
+    "then": 89
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Griffin Rider 4/4 [Flying]: Attack Prosper, 4 life, 2 untapped creature(s)",
+    "of": 2,
+    "then": 90
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Pass priority",
+    "of": 1,
+    "then": 91
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pass priority",
+    "of": 1,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority (go on to the next step)",
+    "of": 1,
+    "then": 93
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Brago's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Activate Manor Gargoyle: {1}: Until end of turn, CARDNAME loses defender and gains flying.": 94,
+     "Pass priority": 95
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 1,
+    "then": 88
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Brago's turn: choose a play or pass",
+     "COMBAT_BEGIN"
+    ],
+    "if": {
+     "Activate Manor Gargoyle: {1}: Until end of turn, CARDNAME loses defender and gains flying.": 96,
+     "Pass priority": 99
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_BEGIN"
+    ],
+    "say": "Pass priority",
+    "of": 1,
+    "then": 97
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_BEGIN"
+    ],
+    "say": "Pass priority",
+    "of": 1,
+    "then": 98
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Griffin Rider 4/4 [Flying]: Attack Prosper, 4 life, 2 untapped creature(s)",
+    "of": 2,
+    "then": 90
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Griffin Rider 4/4 [Flying]: Attack Prosper, 4 life, 2 untapped creature(s)",
+    "of": 2,
+    "then": 100
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Pass priority",
+    "of": 1,
+    "then": 101
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Brago's turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "if": {
+     "Activate Manor Gargoyle: {1}: Until end of turn, CARDNAME loses defender and gains flying.": 102,
+     "Pass priority": 103
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Pass priority",
+    "of": 1,
+    "then": 90
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pass priority",
+    "of": 1,
+    "then": 104
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Brago's turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Activate Manor Gargoyle: {1}: Until end of turn, CARDNAME loses defender and gains flying.": 105,
+     "Pass priority": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pass priority",
+    "of": 1,
+    "then": 91
+   }
+  ],
+  "cards": [
+   "Aura Graft",
+   "Burden of Guilt",
+   "Day of Judgment",
+   "Kithkin Armor",
+   "Manor Gargoyle",
+   "Nomad Mythmaker",
+   "Treachery"
+  ],
+  "library": "shown",
+  "runs": 60,
+  "opponents_questions": 12,
+  "whole": true
+ },
+ "source": {
+  "published": "Perplexing Chimera 36: the kirlian effect",
+  "url": "https://perplexingchimera.com/",
+  "changed": "a Squire for the opponent's Shaman en-Kor, whose ability could be used without end and changes nothing; no commander in reserve"
+ },
+ "position": {
+  "names": [
+   "Brago",
+   "Prosper"
+  ],
+  "round": 6,
+  "board": [
+   "activeplayer=p0",
+   "activephase=MAIN1",
+   "p0life=10",
+   "p0battlefield=Tethered Griffin;Griffin Rider|Id:2;Scroll Thief|Id:3;Kithkin Armor|AttachedTo:3;Nomad Mythmaker|Id:4;Plains;Plains;Plains;Island;Island;Island;Glacial Fortress",
+   "p0hand=Aura Graft;Day of Judgment;Treachery",
+   "p0graveyard=",
+   "p0library=Plains;Island;Swamp;Mountain;Forest",
+   "p0exile=",
+   "p1life=4",
+   "p1battlefield=Squire|Id:1;Griffin Guide|AttachedTo:1;Umbra Mystic;Nimbus Naiad;Daxos of Meletis;Manor Gargoyle;Pacifism|AttachedTo:2;Burden of Guilt|AttachedTo:4;Plains|Tapped;Plains|Tapped;Plains|Tapped;Island|Tapped;Island|Tapped;Nimbus Maze|Tapped;Moorland Haunt|Tapped;Celestial Colonnade",
+   "p1hand=",
+   "p1graveyard=",
+   "p1library=Plains;Island;Swamp;Mountain;Forest;Plains;Island;Swamp;Mountain;Forest",
+   "p1exile=",
+   "p0command=Brago, King Eternal|IsCommander",
+   "p1command=Prosper, Tome-Bound|IsCommander"
+  ],
+  "copies": [],
+  "commander_damage": [],
+  "commander_casts": [
+   {
+    "owner": 0,
+    "commander": "Brago, King Eternal",
+    "n": 4
+   },
+   {
+    "owner": 1,
+    "commander": "Prosper, Tome-Bound",
+    "n": 4
+   }
+  ]
+ }
+}

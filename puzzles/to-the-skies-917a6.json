@@ -1,0 +1,734 @@
+{
+ "id": "to-the-skies-917a6",
+ "scored": "won if the game is won before an opponent takes a turn, or by its draw from an empty library",
+ "to_move": "Kess",
+ "commander": [
+  "Kess, Dissident Mage"
+ ],
+ "theme": "to the skies",
+ "shown": {
+  "hands": true,
+  "library": true
+ },
+ "view": {
+  "turn": 1,
+  "round": 6,
+  "phase": "MAIN1",
+  "active_player": "Kess",
+  "priority_player": "Kess",
+  "viewer": "Kess",
+  "is_your_turn": true,
+  "players": [
+   {
+    "name": "Kess",
+    "life": 1,
+    "alive": true,
+    "hand_count": 4,
+    "library_count": 4,
+    "lands_played_this_turn": 0,
+    "max_land_plays": 1,
+    "command_zone": [
+     {
+      "id": 18,
+      "name": "Kess, Dissident Mage",
+      "mana_cost": "{1}{U}{B}{R}",
+      "mana_value": 4,
+      "types": "Legendary Creature - Human Wizard",
+      "is_commander": true,
+      "times_cast": 4,
+      "text": "Flying\\nDuring each of your turns, you may cast an instant or sorcery spell from your graveyard. If a spell cast this way would be put into your graveyard, exile it instead."
+     }
+    ],
+    "battlefield": [
+     {
+      "id": 9,
+      "name": "Urza's Mine",
+      "types": "Land - Urza's Mine",
+      "text": "{T}: Add {C}. If you control an Urza's Power-Plant and an Urza's Tower, add {C}{C} instead."
+     },
+     {
+      "id": 10,
+      "name": "Urza's Power Plant",
+      "types": "Land - Urza's Power-Plant",
+      "text": "{T}: Add {C}. If you control an Urza's Mine and an Urza's Tower, add {C}{C} instead."
+     },
+     {
+      "id": 11,
+      "name": "Urza's Tower",
+      "types": "Land - Urza's Tower",
+      "text": "{T}: Add {C}. If you control an Urza's Mine and an Urza's Power-Plant, add {C}{C}{C} instead."
+     },
+     {
+      "id": 12,
+      "name": "Swiftwater Cliffs",
+      "types": "Land",
+      "text": "Swiftwater Cliffs enters tapped.\\nWhen Swiftwater Cliffs enters, you gain 1 life.\\n{T}: Add {U} or {R}."
+     },
+     {
+      "id": 13,
+      "name": "Wretched Gryff",
+      "types": "Creature - Eldrazi Hippogriff",
+      "text": "Emerge {5}{U} (You may cast this spell by sacrificing a creature and paying the emerge cost reduced by that creature's mana value.)\\nWhen you cast this spell, draw a card.\\nFlying",
+      "power": 3,
+      "toughness": 4,
+      "keywords": [
+       "Flying",
+       "Emerge:5 U"
+      ]
+     },
+     {
+      "id": 14,
+      "name": "Wretched Gryff",
+      "types": "Creature - Eldrazi Hippogriff",
+      "text": "Emerge {5}{U} (You may cast this spell by sacrificing a creature and paying the emerge cost reduced by that creature's mana value.)\\nWhen you cast this spell, draw a card.\\nFlying",
+      "power": 3,
+      "toughness": 4,
+      "keywords": [
+       "Flying",
+       "Emerge:5 U"
+      ]
+     },
+     {
+      "id": 15,
+      "name": "Mulldrifter",
+      "types": "Creature - Elemental",
+      "text": "Flying\\nWhen Mulldrifter enters, draw two cards.\\nEvoke {2}{U} (You may cast this spell for its evoke cost. If you do, it's sacrificed when it enters.)",
+      "power": 2,
+      "toughness": 2,
+      "keywords": [
+       "Flying",
+       "Evoke:2 U"
+      ]
+     },
+     {
+      "id": 16,
+      "name": "Prophetic Prism",
+      "types": "Artifact",
+      "text": "When Prophetic Prism enters, draw a card.\\n{1}, {T}: Add one mana of any color."
+     },
+     {
+      "id": 17,
+      "name": "Relic of Progenitus",
+      "types": "Artifact",
+      "text": "{T}: Target player exiles a card from their graveyard.\\n{1}, Exile Relic of Progenitus: Exile all graveyards. Draw a card."
+     }
+    ],
+    "lands_total": 4,
+    "lands_untapped": 4,
+    "mana_available": 8,
+    "mana_sources": [
+     "Urza's Mine: {T}: Add {C}. If you control an Urza's Power-Plant and an Urza's Tower, add {C}{C} instead.",
+     "Urza's Power Plant: {T}: Add {C}. If you control an Urza's Mine and an Urza's Tower, add {C}{C} instead.",
+     "Urza's Tower: {T}: Add {C}. If you control an Urza's Mine and an Urza's Power-Plant, add {C}{C}{C} instead.",
+     "Swiftwater Cliffs: {T}: Add {U} or {R}.",
+     "Prophetic Prism: {1}, {T}: Add one mana of any color."
+    ],
+    "graveyard": [],
+    "graveyard_count": 0,
+    "known_library": [
+     {
+      "name": "Flame Slash",
+      "from_top": 1
+     },
+     {
+      "name": "Rolling Thunder",
+      "from_bottom": 1
+     },
+     {
+      "name": "Urza's Tower",
+      "from_top": 2
+     },
+     {
+      "name": "Echoing Decay",
+      "from_bottom": 2
+     }
+    ]
+   },
+   {
+    "name": "Tymna the Weaver",
+    "life": 8,
+    "alive": true,
+    "hand_count": 0,
+    "library_count": 10,
+    "lands_played_this_turn": 0,
+    "max_land_plays": 1,
+    "command_zone": [
+     {
+      "id": 35,
+      "name": "Tymna the Weaver",
+      "mana_cost": "{1}{W}{B}",
+      "mana_value": 3,
+      "types": "Legendary Creature - Human Cleric",
+      "is_commander": true,
+      "times_cast": 4,
+      "text": "Lifelink\\nAt the beginning of each of your postcombat main phases, you may pay X life, where X is the number of opponents that were dealt combat damage this turn. If you do, draw X cards.\\nPartner (You can have two commanders if both have partner.)"
+     }
+    ],
+    "battlefield": [
+     {
+      "id": 32,
+      "name": "Stormbound Geist",
+      "types": "Creature - Spirit",
+      "text": "Flying\\nStormbound Geist can block only creatures with flying.\\nUndying (When this creature dies, if it had no +1/+1 counters on it, return it to the battlefield under its owner's control with a +1/+1 counter on it.)",
+      "power": 2,
+      "toughness": 2,
+      "keywords": [
+       "Flying",
+       "Undying"
+      ]
+     },
+     {
+      "id": 33,
+      "name": "Stormbound Geist",
+      "types": "Creature - Spirit",
+      "text": "Flying\\nStormbound Geist can block only creatures with flying.\\nUndying (When this creature dies, if it had no +1/+1 counters on it, return it to the battlefield under its owner's control with a +1/+1 counter on it.)",
+      "power": 2,
+      "toughness": 2,
+      "keywords": [
+       "Flying",
+       "Undying"
+      ]
+     },
+     {
+      "id": 34,
+      "name": "Stormbound Geist",
+      "types": "Creature - Spirit",
+      "text": "Flying\\nStormbound Geist can block only creatures with flying.\\nUndying (When this creature dies, if it had no +1/+1 counters on it, return it to the battlefield under its owner's control with a +1/+1 counter on it.)",
+      "power": 2,
+      "toughness": 2,
+      "keywords": [
+       "Flying",
+       "Undying"
+      ]
+     }
+    ],
+    "lands_total": 0,
+    "lands_untapped": 0,
+    "mana_available": 0,
+    "graveyard": [
+     "Scornful Egotist"
+    ],
+    "graveyard_details": [
+     {
+      "name": "Scornful Egotist",
+      "types": "Creature - Human Wizard",
+      "mana_value": 8
+     }
+    ],
+    "graveyard_count": 1
+   }
+  ],
+  "hand": [
+   {
+    "id": 1,
+    "name": "Shimmering Grotto",
+    "mana_cost": "no cost",
+    "mana_value": 0,
+    "types": "Land",
+    "oracle_text": "{T}: Add {C}.\\n{1}, {T}: Add one mana of any color."
+   },
+   {
+    "id": 2,
+    "name": "Ghostly Flicker",
+    "mana_cost": "{2}{U}",
+    "mana_value": 3,
+    "types": "Instant",
+    "oracle_text": "Exile two target artifacts, creatures, and/or lands you control, then return those cards to the battlefield under your control."
+   },
+   {
+    "id": 3,
+    "name": "Flame Slash",
+    "mana_cost": "{R}",
+    "mana_value": 1,
+    "types": "Sorcery",
+    "oracle_text": "Flame Slash deals 4 damage to target creature."
+   },
+   {
+    "id": 4,
+    "name": "Diabolic Edict",
+    "mana_cost": "{1}{B}",
+    "mana_value": 2,
+    "types": "Instant",
+    "oracle_text": "Target player sacrifices a creature."
+   }
+  ],
+  "stack": [],
+  "recent_log": [],
+  "log_size": 4,
+  "known_texts": {
+   "Flame Slash": "{R} [Sorcery] Flame Slash deals 4 damage to target creature.",
+   "Urza's Tower": "[Land - Urza's Tower] {T}: Add {C}. If you control an Urza's Mine and an Urza's Power-Plant, add {C}{C}{C} instead.",
+   "Echoing Decay": "{1}{B} [Instant] Target creature and all other creatures with the same name as that creature get -2/-2 until end of turn.",
+   "Rolling Thunder": "{X}{R}{R} [Sorcery] Rolling Thunder deals X damage divided as you choose among any number of targets.",
+   "Scornful Egotist": "{7}{U} [Creature - Human Wizard 1/1] Morph {U} (You may cast this card face down as a 2/2 creature for {3}. Turn it face up any time for its morph cost.)"
+  }
+ },
+ "kind": {
+  "opponents": 1,
+  "their_life": {
+   "Tymna the Weaver": 8
+  },
+  "won_by": [
+   "combat damage"
+  ],
+  "plays": 16,
+  "questions": 24,
+  "extra_turns": 0,
+  "shuffles": 0,
+  "attack_wins": "unopposed",
+  "forge_ai_wins_unopposed": false,
+  "random_wins_unopposed": "1/20"
+ },
+ "measure": {
+  "score": 0.0,
+  "bits": 0.0,
+  "decisions": 34,
+  "losing": 0,
+  "trapped": 0,
+  "plays": 15,
+  "forks": 0,
+  "first": [
+   12,
+   12
+  ],
+  "pages": 34
+ },
+ "proof": {
+  "book": [
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Play Shimmering Grotto",
+    "of": 12,
+    "then": 1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Activate Relic of Progenitus: {T}: Target player exiles a card from their graveyard.",
+    "of": 13,
+    "then": 2
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Relic of Progenitus",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Tymna the Weaver, 8 life",
+    "of": 2,
+    "then": 3
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 11,
+    "then": 4
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Activate Urza's Tower: {T}: Add {C}. If you control an Urza's Mine and an Urza's Power-Plant, add {C}{C}{C} instead.",
+    "of": 12,
+    "then": 5
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Activate Prophetic Prism: {1}, {T}: Add one mana of any color.",
+    "of": 11,
+    "then": 6
+   },
+   {
+    "ask": [
+     "choose_entity",
+     "Prophetic Prism",
+     "Select Mana to Produce",
+     "MAIN1"
+    ],
+    "say": "blue",
+    "of": 5,
+    "then": 7
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Ghostly Flicker {2}{U}",
+    "of": 10,
+    "then": 8
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Ghostly Flicker",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Prophetic Prism (yours, Battlefield) / Relic of Progenitus (yours, Battlefield)",
+    "of": 37,
+    "then": 9
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 8,
+    "then": 10
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 10,
+    "then": 11
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Activate Swiftwater Cliffs: {T}: Add {U} or {R}.",
+    "of": 12,
+    "then": 12
+   },
+   {
+    "ask": [
+     "choose_entity",
+     "Swiftwater Cliffs",
+     "Select Mana to Produce",
+     "MAIN1"
+    ],
+    "say": "red",
+    "of": 2,
+    "then": 13
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Flame Slash {R}",
+    "of": 11,
+    "then": 14
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Flame Slash",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Stormbound Geist 2/2 (Tymna the Weaver's, Battlefield) (3 copies)",
+    "of": 3,
+    "then": 15
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 9,
+    "then": 16
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Activate Relic of Progenitus: {T}: Target player exiles a card from their graveyard.",
+    "of": 9,
+    "then": 17
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Relic of Progenitus",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Tymna the Weaver, 8 life",
+    "of": 2,
+    "then": 18
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 8,
+    "then": 19
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 8,
+    "then": 20
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Activate Urza's Mine: {T}: Add {C}. If you control an Urza's Power-Plant and an Urza's Tower, add {C}{C} instead.",
+    "of": 9,
+    "then": 21
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Activate Prophetic Prism: {1}, {T}: Add one mana of any color.",
+    "of": 8,
+    "then": 22
+   },
+   {
+    "ask": [
+     "choose_entity",
+     "Prophetic Prism",
+     "Select Mana to Produce",
+     "MAIN1"
+    ],
+    "say": "red",
+    "of": 5,
+    "then": 23
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Flame Slash {R}",
+    "of": 7,
+    "then": 24
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Flame Slash",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Stormbound Geist 2/2 (Tymna the Weaver's, Battlefield) (2 copies)",
+    "of": 3,
+    "then": 25
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 6,
+    "then": 26
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Activate Shimmering Grotto: {1}, {T}: Add one mana of any color.",
+    "of": 6,
+    "then": 27
+   },
+   {
+    "ask": [
+     "choose_entity",
+     "Shimmering Grotto",
+     "Select Mana to Produce",
+     "MAIN1"
+    ],
+    "say": "black",
+    "of": 5,
+    "then": 28
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Activate Urza's Power Plant: {T}: Add {C}. If you control an Urza's Mine and an Urza's Tower, add {C}{C} instead.",
+    "of": 4,
+    "then": 29
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Diabolic Edict {1}{B}",
+    "of": 3,
+    "then": 30
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Diabolic Edict",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Tymna the Weaver, 8 life",
+    "of": 2,
+    "then": 31
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 32
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Activate Relic of Progenitus: {1}, Exile CARDNAME: Exile all graveyards. Draw a card.",
+    "of": 2,
+    "then": 33
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Mulldrifter 2/2 [Evoke:2 U, Flying]: Attack Tymna the Weaver, 8 life, 0 untapped creature(s) / Wretched Gryff 3/4 [Emerge:5 U, Flying]: Attack Tymna the Weaver, 8 life, 0 untapped creature(s) / Wretched Gryff 3/4 [Emerge:5 U, Flying]: Attack Tymna the Weaver, 8 life, 0 untapped creature(s)",
+    "of": 6,
+    "then": -1
+   }
+  ],
+  "cards": [
+   "Diabolic Edict",
+   "Flame Slash",
+   "Ghostly Flicker",
+   "Prophetic Prism",
+   "Relic of Progenitus",
+   "Shimmering Grotto",
+   "Swiftwater Cliffs",
+   "Urza's Mine",
+   "Urza's Power Plant",
+   "Urza's Tower"
+  ],
+  "library": "shown",
+  "runs": 3,
+  "opponents_questions": 0,
+  "whole": true
+ },
+ "source": {
+  "published": "Pauper Puzzles 12: to the skies",
+  "url": "https://pauperpuzzles.wordpress.com/"
+ },
+ "position": {
+  "names": [
+   "Kess",
+   "Tymna the Weaver"
+  ],
+  "round": 6,
+  "board": [
+   "activeplayer=p0",
+   "activephase=MAIN1",
+   "p0life=1",
+   "p0battlefield=Urza's Mine;Urza's Power Plant;Urza's Tower;Swiftwater Cliffs;Wretched Gryff;Wretched Gryff;Mulldrifter;Prophetic Prism;Relic of Progenitus",
+   "p0hand=Shimmering Grotto;Ghostly Flicker;Flame Slash;Diabolic Edict",
+   "p0graveyard=",
+   "p0library=Flame Slash;Urza's Tower;Echoing Decay;Rolling Thunder",
+   "p0exile=",
+   "p1life=8",
+   "p1battlefield=Stormbound Geist;Stormbound Geist;Stormbound Geist",
+   "p1hand=",
+   "p1graveyard=Scornful Egotist",
+   "p1library=Plains;Island;Swamp;Mountain;Forest;Plains;Island;Swamp;Mountain;Forest",
+   "p1exile=",
+   "p0command=Kess, Dissident Mage|IsCommander",
+   "p1command=Tymna the Weaver|IsCommander"
+  ],
+  "copies": [],
+  "commander_damage": [],
+  "commander_casts": [
+   {
+    "owner": 0,
+    "commander": "Kess, Dissident Mage",
+    "n": 4
+   },
+   {
+    "owner": 1,
+    "commander": "Tymna the Weaver",
+    "n": 4
+   }
+  ],
+  "tap_by_hand": true
+ }
+}

@@ -1,0 +1,556 @@
+{
+ "id": "possibility-storm-wilds-of-eldraine-80a8c",
+ "scored": "won if the game is won before an opponent takes a turn, or by its draw from an empty library",
+ "to_move": "Rafiq of the Many",
+ "commander": [
+  "Rafiq of the Many"
+ ],
+ "theme": "Possibility Storm - Wilds of Eldraine #03",
+ "shown": {
+  "hands": true,
+  "library": true
+ },
+ "view": {
+  "turn": 1,
+  "round": 6,
+  "phase": "MAIN1",
+  "active_player": "Rafiq of the Many",
+  "priority_player": "Rafiq of the Many",
+  "viewer": "Rafiq of the Many",
+  "is_your_turn": true,
+  "players": [
+   {
+    "name": "Rafiq of the Many",
+    "life": 20,
+    "alive": true,
+    "hand_count": 6,
+    "library_count": 20,
+    "lands_played_this_turn": 0,
+    "max_land_plays": 1,
+    "command_zone": [
+     {
+      "id": 36,
+      "name": "Rafiq of the Many",
+      "mana_cost": "{1}{G}{W}{U}",
+      "mana_value": 4,
+      "types": "Legendary Creature - Human Knight",
+      "is_commander": true,
+      "times_cast": 4,
+      "text": "Exalted (Whenever a creature you control attacks alone, that creature gets +1/+1 until end of turn.)\\nWhenever a creature you control attacks alone, it gains double strike until end of turn."
+     }
+    ],
+    "battlefield": [
+     {
+      "id": 27,
+      "name": "Sword of Once and Future",
+      "types": "Artifact - Equipment",
+      "text": "Equipped creature gets +2/+2 and has protection from blue and from black.\\nWhenever equipped creature deals combat damage to a player, surveil 2. Then you may cast an instant or sorcery spell with mana value 2 or less from your graveyard without paying its mana cost. If that spell would be put into your graveyard, exile it instead.\\nEquip {2}",
+      "keywords": [
+       "Equip:2"
+      ]
+     },
+     {
+      "id": 28,
+      "name": "Gallant Pie-Wielder",
+      "types": "Creature - Dwarf Knight",
+      "text": "First strike\\nCelebration — Gallant Pie-Wielder has double strike as long as two or more nonland permanents entered the battlefield under your control this turn.",
+      "power": 3,
+      "toughness": 4,
+      "keywords": [
+       "First Strike",
+       "Double Strike"
+      ],
+      "counters": {
+       "+1/+1": 1
+      }
+     },
+     {
+      "id": 29,
+      "name": "Will, Scion of Peace",
+      "types": "Legendary Creature - Human Wizard",
+      "text": "Vigilance\\n{T}: Spells you cast this turn that are white and/or blue cost {X} less to cast, where X is the amount of life you gained this turn. Activate only as a sorcery.",
+      "power": 2,
+      "toughness": 4,
+      "keywords": [
+       "Vigilance"
+      ]
+     },
+     {
+      "id": 30,
+      "name": "Vantress Transmuter",
+      "types": "Creature - Human Wizard",
+      "lost_abilities": true,
+      "power": 3,
+      "toughness": 4
+     },
+     {
+      "id": 31,
+      "name": "Plains",
+      "types": "Basic Land - Plains",
+      "text": "({T}: Add {W}.)"
+     },
+     {
+      "id": 32,
+      "name": "Plains",
+      "types": "Basic Land - Plains",
+      "text": "({T}: Add {W}.)"
+     },
+     {
+      "id": 33,
+      "name": "Plains",
+      "types": "Basic Land - Plains",
+      "text": "({T}: Add {W}.)"
+     },
+     {
+      "id": 34,
+      "name": "Restless Vinestalk",
+      "types": "Land",
+      "text": "Restless Vinestalk enters tapped.\\n{T}: Add {G} or {U}.\\n{3}{G}{U}:Until end of turn, Restless Vinestalk becomes a 5/5 green and blue Plant creature with trample. It's still a land.\\nWhenever Restless Vinestalk attacks, up to one other target creature has base power and toughness 3/3 until end of turn."
+     },
+     {
+      "id": 35,
+      "name": "Restless Vinestalk",
+      "types": "Land",
+      "text": "Restless Vinestalk enters tapped.\\n{T}: Add {G} or {U}.\\n{3}{G}{U}:Until end of turn, Restless Vinestalk becomes a 5/5 green and blue Plant creature with trample. It's still a land.\\nWhenever Restless Vinestalk attacks, up to one other target creature has base power and toughness 3/3 until end of turn."
+     }
+    ],
+    "lands_total": 5,
+    "lands_untapped": 5,
+    "mana_available": 5,
+    "mana_sources": [
+     "Plains: {T}: Add {W}.",
+     "Plains: {T}: Add {W}.",
+     "Plains: {T}: Add {W}.",
+     "Restless Vinestalk: {T}: Add {G} or {U}.",
+     "Restless Vinestalk: {T}: Add {G} or {U}."
+    ],
+    "graveyard": [],
+    "graveyard_count": 0,
+    "known_library": [
+     {
+      "name": "Opt",
+      "from_top": 1
+     },
+     {
+      "name": "Opt",
+      "from_bottom": 1
+     },
+     {
+      "name": "Opt",
+      "from_top": 2
+     },
+     {
+      "name": "Opt",
+      "from_bottom": 2
+     },
+     {
+      "name": "Opt",
+      "from_top": 3
+     },
+     {
+      "name": "Opt",
+      "from_bottom": 3
+     },
+     {
+      "name": "Opt",
+      "from_top": 4
+     },
+     {
+      "name": "Opt",
+      "from_bottom": 4
+     },
+     {
+      "name": "Opt",
+      "from_top": 5
+     },
+     {
+      "name": "Opt",
+      "from_bottom": 5
+     },
+     {
+      "name": "Opt",
+      "from_top": 6
+     },
+     {
+      "name": "Opt",
+      "from_bottom": 6
+     },
+     {
+      "name": "Opt",
+      "from_top": 7
+     },
+     {
+      "name": "Opt",
+      "from_bottom": 7
+     },
+     {
+      "name": "Opt",
+      "from_top": 8
+     },
+     {
+      "name": "Opt",
+      "from_bottom": 8
+     },
+     {
+      "name": "Opt",
+      "from_top": 9
+     },
+     {
+      "name": "Opt",
+      "from_bottom": 9
+     },
+     {
+      "name": "Opt",
+      "from_top": 10
+     },
+     {
+      "name": "Opt",
+      "from_bottom": 10
+     }
+    ]
+   },
+   {
+    "name": "Krenko",
+    "life": 13,
+    "alive": true,
+    "hand_count": 0,
+    "library_count": 10,
+    "lands_played_this_turn": 0,
+    "max_land_plays": 1,
+    "command_zone": [
+     {
+      "id": 51,
+      "name": "Krenko, Mob Boss",
+      "mana_cost": "{2}{R}{R}",
+      "mana_value": 4,
+      "types": "Legendary Creature - Goblin Warrior",
+      "is_commander": true,
+      "times_cast": 4,
+      "text": "{T}: Create X 1/1 red Goblin creature tokens, where X is the number of Goblins you control."
+     }
+    ],
+    "battlefield": [
+     {
+      "id": 49,
+      "name": "Rowan, Scion of War",
+      "types": "Legendary Creature - Human Wizard",
+      "text": "Menace\\n{T}: Spells you cast this turn that are black and/or red cost {X} less to cast, where X is the amount of life you lost this turn. Activate only as a sorcery.",
+      "power": 4,
+      "toughness": 2,
+      "keywords": [
+       "Menace"
+      ]
+     },
+     {
+      "id": 50,
+      "name": "Mishra's Juggernaut",
+      "types": "Artifact Creature - Juggernaut",
+      "text": "Trample\\nMishra's Juggernaut attacks each combat if able.\\nUnearth {5}{R} ({5}{R}: Return this card from your graveyard to the battlefield. It gains haste. Exile it at the beginning of the next end step or if it would leave the battlefield. Unearth only as a sorcery.)",
+      "power": 5,
+      "toughness": 3,
+      "keywords": [
+       "Trample",
+       "Unearth:5 R"
+      ]
+     }
+    ],
+    "lands_total": 0,
+    "lands_untapped": 0,
+    "mana_available": 0,
+    "graveyard": [],
+    "graveyard_count": 0
+   }
+  ],
+  "hand": [
+   {
+    "id": 1,
+    "name": "Cheeky House-Mouse",
+    "mana_cost": "{W}",
+    "mana_value": 1,
+    "types": "Creature - Mouse",
+    "oracle_text": "",
+    "faces": [
+     {
+      "name": "Cheeky House-Mouse",
+      "mana_cost": "{W}",
+      "types": "Creature - Mouse",
+      "oracle_text": ""
+     },
+     {
+      "name": "Squeak By",
+      "mana_cost": "{W}",
+      "types": "Sorcery - Adventure",
+      "oracle_text": "Target creature you control gets +1/+1 until end of turn. It can't be blocked by creatures with power 3 or greater this turn."
+     }
+    ],
+    "power": 2,
+    "toughness": 1
+   },
+   {
+    "id": 2,
+    "name": "Tranquil Cove",
+    "mana_cost": "no cost",
+    "mana_value": 0,
+    "types": "Land",
+    "oracle_text": "Tranquil Cove enters tapped.\\nWhen Tranquil Cove enters, you gain 1 life.\\n{T}: Add {W} or {U}."
+   },
+   {
+    "id": 3,
+    "name": "Otawara, Soaring City",
+    "mana_cost": "no cost",
+    "mana_value": 0,
+    "types": "Legendary Land",
+    "oracle_text": "{T}: Add {U}.\\nChannel — {3}{U}, Discard Otawara, Soaring City: Return target artifact, creature, enchantment, or planeswalker to its owner's hand. This ability costs {1} less to activate for each legendary creature you control."
+   },
+   {
+    "id": 4,
+    "name": "Duel for Dominance",
+    "mana_cost": "{1}{G}",
+    "mana_value": 2,
+    "types": "Instant",
+    "oracle_text": "Coven — Choose target creature you control and target creature you don't control. If you control three or more creatures with different powers, put a +1/+1 counter on the chosen creature you control. Then the chosen creatures fight each other. (They each deal damage equal to their power to the other.)"
+   },
+   {
+    "id": 5,
+    "name": "Angelic Intervention",
+    "mana_cost": "{1}{W}",
+    "mana_value": 2,
+    "types": "Instant",
+    "oracle_text": "Target creature or planeswalker you control gains protection from colorless or from the color of your choice until end of turn. If it's a creature, put a +1/+1 counter on it. (It can't be blocked, targeted, dealt damage, enchanted, or equipped by anything with that quality.)"
+   },
+   {
+    "id": 6,
+    "name": "Moonsnare Specialist",
+    "mana_cost": "{3}{U}",
+    "mana_value": 4,
+    "types": "Creature - Human Ninja",
+    "oracle_text": "Ninjutsu {2}{U} ({2}{U}, Return an unblocked attacker you control to hand: Put this card onto the battlefield from your hand tapped and attacking.)\\nWhen Moonsnare Specialist enters, return up to one target creature to its owner's hand.",
+    "power": 2,
+    "toughness": 2
+   }
+  ],
+  "stack": [],
+  "recent_log": [],
+  "log_size": 5,
+  "known_texts": {
+   "Opt": "{U} [Instant] Scry 1.\\nDraw a card."
+  }
+ },
+ "kind": {
+  "opponents": 1,
+  "their_life": {
+   "Krenko": 13
+  },
+  "won_by": [
+   "combat damage"
+  ],
+  "plays": 5,
+  "questions": 6,
+  "extra_turns": 0,
+  "shuffles": 0,
+  "attack_wins": "no",
+  "forge_ai_wins_unopposed": false,
+  "random_wins_unopposed": "1/20"
+ },
+ "measure": {
+  "score": 0.0,
+  "bits": 0.0,
+  "decisions": 11,
+  "losing": 0,
+  "trapped": 0,
+  "plays": 4,
+  "forks": 0,
+  "first": [
+   12,
+   12
+  ],
+  "pages": 12
+ },
+ "proof": {
+  "book": [
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Play Otawara, Soaring City",
+    "of": 12,
+    "then": 1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Squeak By (Cheeky House-Mouse) {W}",
+    "of": 11,
+    "then": 2
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Squeak By",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Gallant Pie-Wielder 3/4 (yours, Battlefield)",
+    "of": 3,
+    "then": 3
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Duel for Dominance {1}{G}",
+    "of": 4,
+    "then": 4
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Duel for Dominance",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Gallant Pie-Wielder 3/4 (yours, Battlefield)",
+    "of": 3,
+    "then": 5
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Duel for Dominance",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Rowan, Scion of War 4/2 (Krenko's, Battlefield)",
+    "of": 2,
+    "then": 6
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Angelic Intervention {1}{W}",
+    "of": 2,
+    "then": 7
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Angelic Intervention",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Gallant Pie-Wielder 3/4 (yours, Battlefield)",
+    "of": 3,
+    "then": 8
+   },
+   {
+    "ask": [
+     "choose_entity",
+     "Angelic Intervention",
+     "Choose protection from",
+     "MAIN1"
+    ],
+    "say": "blue",
+    "of": 6,
+    "then": 9
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority (go on to the next step)",
+    "of": 2,
+    "then": 10
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Gallant Pie-Wielder 6/7 [Double Strike, First Strike, Protection from blue]: Attack Krenko, 13 life, 1 untapped creature(s) / Vantress Transmuter 3/4: Attack Krenko, 13 life, 1 untapped creature(s) / Will, Scion of Peace 2/4 [Vigilance]: Attack Krenko, 13 life, 1 untapped creature(s)",
+    "of": 8,
+    "then": 11
+   },
+   {
+    "ask": [
+     "declare_blockers",
+     "",
+     "Declare blockers: one choice for each creature that can block",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Mishra's Juggernaut 5/3 [Trample, Unearth:5 R]: Block Rafiq of the Many's Will, Scion of Peace 2/4 [Vigilance] (attacking you)": -1,
+     "Mishra's Juggernaut 5/3 [Trample, Unearth:5 R]: Block Rafiq of the Many's Vantress Transmuter 3/4 (attacking you)": -1,
+     "Mishra's Juggernaut 5/3 [Trample, Unearth:5 R]: Don't block": -1
+    }
+   }
+  ],
+  "cards": [
+   "Angelic Intervention",
+   "Duel for Dominance",
+   "Otawara, Soaring City",
+   "Squeak By"
+  ],
+  "library": "shown",
+  "runs": 9,
+  "opponents_questions": 1,
+  "whole": true
+ },
+ "source": {
+  "published": "Possibility Storm - Wilds of Eldraine #03",
+  "url": "https://i1.wp.com/www.possibilitystorm.com/wp-content/uploads/2023/10/latest-scaled.jpg?ssl=1"
+ },
+ "position": {
+  "names": [
+   "Rafiq of the Many",
+   "Krenko"
+  ],
+  "round": 6,
+  "board": [
+   "turn=1",
+   "activeplayer=p0",
+   "activephase=MAIN1",
+   "p0life=20",
+   "p0hand=Cheeky House-Mouse;Tranquil Cove;Otawara, Soaring City;Duel for Dominance;Angelic Intervention;Moonsnare Specialist",
+   "p0library=Opt;Opt;Opt;Opt;Opt;Opt;Opt;Opt;Opt;Opt;Opt;Opt;Opt;Opt;Opt;Opt;Opt;Opt;Opt;Opt",
+   "p0battlefield=Sword of Once and Future;Gallant Pie-Wielder|Counters:P1P1=1;Will, Scion of Peace;Vantress Transmuter;Plains;Plains;Plains;Restless Vinestalk;Restless Vinestalk",
+   "p1life=13",
+   "p1battlefield=Rowan, Scion of War;Mishra's Juggernaut",
+   "p1library=Plains;Island;Swamp;Mountain;Forest;Plains;Island;Swamp;Mountain;Forest",
+   "p0command=Rafiq of the Many|IsCommander",
+   "p1command=Krenko, Mob Boss|IsCommander"
+  ],
+  "copies": [],
+  "commander_damage": [],
+  "commander_casts": [
+   {
+    "owner": 0,
+    "commander": "Rafiq of the Many",
+    "n": 4
+   },
+   {
+    "owner": 1,
+    "commander": "Krenko, Mob Boss",
+    "n": 4
+   }
+  ]
+ }
+}

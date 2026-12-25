@@ -1,0 +1,1198 @@
+{
+ "id": "its-raining-its-sporing-f9407",
+ "scored": "won if the game is won before an opponent takes a turn, or by its draw from an empty library",
+ "to_move": "Meren of Clan Nel Toth",
+ "commander": [
+  "Meren of Clan Nel Toth"
+ ],
+ "theme": "its raining its sporing",
+ "shown": {
+  "hands": true,
+  "library": true
+ },
+ "view": {
+  "turn": 1,
+  "round": 6,
+  "phase": "MAIN1",
+  "active_player": "Meren of Clan Nel Toth",
+  "priority_player": "Meren of Clan Nel Toth",
+  "viewer": "Meren of Clan Nel Toth",
+  "is_your_turn": true,
+  "players": [
+   {
+    "name": "Meren of Clan Nel Toth",
+    "life": 1,
+    "alive": true,
+    "hand_count": 5,
+    "library_count": 5,
+    "lands_played_this_turn": 0,
+    "max_land_plays": 1,
+    "command_zone": [
+     {
+      "id": 26,
+      "name": "Meren of Clan Nel Toth",
+      "mana_cost": "{2}{B}{G}",
+      "mana_value": 4,
+      "types": "Legendary Creature - Human Shaman",
+      "is_commander": true,
+      "times_cast": 4,
+      "text": "Whenever another creature you control dies, you get an experience counter.\\nAt the beginning of your end step, choose target creature card in your graveyard. If that card's mana value is less than or equal to the number of experience counters you have, return it to the battlefield. Otherwise, put it into your hand."
+     }
+    ],
+    "battlefield": [
+     {
+      "id": 23,
+      "name": "Saproling Token",
+      "types": "Creature - Saproling",
+      "power": 1,
+      "toughness": 1
+     },
+     {
+      "id": 24,
+      "name": "Saproling Token",
+      "types": "Creature - Saproling",
+      "power": 1,
+      "toughness": 1
+     },
+     {
+      "id": 25,
+      "name": "Saproling Token",
+      "types": "Creature - Saproling",
+      "power": 1,
+      "toughness": 1
+     },
+     {
+      "id": 13,
+      "name": "Swamp",
+      "types": "Basic Land - Swamp",
+      "text": "({T}: Add {B}.)"
+     },
+     {
+      "id": 14,
+      "name": "Swamp",
+      "types": "Basic Land - Swamp",
+      "text": "({T}: Add {B}.)"
+     },
+     {
+      "id": 15,
+      "name": "Swamp",
+      "types": "Basic Land - Swamp",
+      "text": "({T}: Add {B}.)"
+     },
+     {
+      "id": 16,
+      "name": "Forest",
+      "types": "Basic Land - Forest",
+      "text": "({T}: Add {G}.)"
+     },
+     {
+      "id": 17,
+      "name": "Forest",
+      "types": "Basic Land - Forest",
+      "text": "({T}: Add {G}.)"
+     },
+     {
+      "id": 18,
+      "name": "Forest",
+      "types": "Basic Land - Forest",
+      "text": "({T}: Add {G}.)"
+     },
+     {
+      "id": 19,
+      "name": "Forest",
+      "types": "Basic Land - Forest",
+      "text": "({T}: Add {G}.)"
+     },
+     {
+      "id": 20,
+      "name": "Rendclaw Trow",
+      "types": "Creature - Troll",
+      "text": "Wither (This deals damage to creatures in the form of -1/-1 counters.)\\nPersist (When this creature dies, if it had no -1/-1 counters on it, return it to the battlefield under its owner's control with a -1/-1 counter on it.)",
+      "power": 2,
+      "toughness": 2,
+      "keywords": [
+       "Persist",
+       "Wither"
+      ]
+     },
+     {
+      "id": 21,
+      "name": "Falkenrath Noble",
+      "types": "Creature - Vampire Noble",
+      "text": "Flying\\nWhenever Falkenrath Noble or another creature dies, target player loses 1 life and you gain 1 life.",
+      "power": 3,
+      "toughness": 3,
+      "keywords": [
+       "Flying"
+      ],
+      "counters": {
+       "+1/+1": 1
+      }
+     },
+     {
+      "id": 22,
+      "name": "Deathspore Thallid",
+      "types": "Creature - Zombie Fungus",
+      "text": "At the beginning of your upkeep, put a spore counter on Deathspore Thallid.\\nRemove three spore counters from Deathspore Thallid: Create a 1/1 green Saproling creature token.\\nSacrifice a Saproling: Target creature gets -1/-1 until end of turn.",
+      "power": 1,
+      "toughness": 1,
+      "counters": {
+       "Spore": 2
+      }
+     }
+    ],
+    "lands_total": 7,
+    "lands_untapped": 7,
+    "mana_available": 7,
+    "mana_sources": [
+     "Swamp: {T}: Add {B}.",
+     "Swamp: {T}: Add {B}.",
+     "Swamp: {T}: Add {B}.",
+     "Forest: {T}: Add {G}.",
+     "Forest: {T}: Add {G}.",
+     "Forest: {T}: Add {G}.",
+     "Forest: {T}: Add {G}."
+    ],
+    "graveyard": [
+     "Shambling Shell",
+     "Ivy Lane Denizen"
+    ],
+    "graveyard_details": [
+     {
+      "name": "Shambling Shell",
+      "types": "Creature - Plant Zombie",
+      "mana_value": 3
+     },
+     {
+      "name": "Ivy Lane Denizen",
+      "types": "Creature - Elf Warrior",
+      "mana_value": 4
+     }
+    ],
+    "graveyard_count": 2,
+    "known_library": [
+     {
+      "name": "Plains",
+      "from_top": 1
+     },
+     {
+      "name": "Forest",
+      "from_bottom": 1
+     },
+     {
+      "name": "Island",
+      "from_top": 2
+     },
+     {
+      "name": "Mountain",
+      "from_bottom": 2
+     },
+     {
+      "name": "Swamp",
+      "from_top": 3
+     }
+    ]
+   },
+   {
+    "name": "Chulane",
+    "life": 16,
+    "alive": true,
+    "hand_count": 0,
+    "library_count": 2,
+    "lands_played_this_turn": 0,
+    "max_land_plays": 1,
+    "command_zone": [
+     {
+      "id": 41,
+      "name": "Chulane, Teller of Tales",
+      "mana_cost": "{2}{G}{W}{U}",
+      "mana_value": 5,
+      "types": "Legendary Creature - Human Druid",
+      "is_commander": true,
+      "times_cast": 4,
+      "text": "Vigilance\\nWhenever you cast a creature spell, draw a card, then you may put a land card from your hand onto the battlefield.\\n{3}, {T}: Return target creature you control to its owner's hand."
+     }
+    ],
+    "battlefield": [
+     {
+      "id": 32,
+      "name": "Urza's Tower",
+      "types": "Land - Urza's Tower",
+      "text": "{T}: Add {C}. If you control an Urza's Mine and an Urza's Power-Plant, add {C}{C}{C} instead."
+     },
+     {
+      "id": 33,
+      "name": "Urza's Tower",
+      "types": "Land - Urza's Tower",
+      "text": "{T}: Add {C}. If you control an Urza's Mine and an Urza's Power-Plant, add {C}{C}{C} instead."
+     },
+     {
+      "id": 34,
+      "name": "Urza's Mine",
+      "types": "Land - Urza's Mine",
+      "text": "{T}: Add {C}. If you control an Urza's Power-Plant and an Urza's Tower, add {C}{C} instead."
+     },
+     {
+      "id": 35,
+      "name": "Urza's Mine",
+      "types": "Land - Urza's Mine",
+      "text": "{T}: Add {C}. If you control an Urza's Power-Plant and an Urza's Tower, add {C}{C} instead."
+     },
+     {
+      "id": 36,
+      "name": "Urza's Power Plant",
+      "types": "Land - Urza's Power-Plant",
+      "text": "{T}: Add {C}. If you control an Urza's Mine and an Urza's Tower, add {C}{C} instead."
+     },
+     {
+      "id": 37,
+      "name": "Urza's Power Plant",
+      "types": "Land - Urza's Power-Plant",
+      "text": "{T}: Add {C}. If you control an Urza's Mine and an Urza's Tower, add {C}{C} instead."
+     },
+     {
+      "id": 38,
+      "name": "Mulldrifter",
+      "types": "Creature - Elemental",
+      "text": "Flying\\nWhen Mulldrifter enters, draw two cards.\\nEvoke {2}{U} (You may cast this spell for its evoke cost. If you do, it's sacrificed when it enters.)",
+      "power": 2,
+      "toughness": 2,
+      "keywords": [
+       "Flying",
+       "Evoke:2 U"
+      ]
+     },
+     {
+      "id": 39,
+      "name": "Sea Gate Oracle",
+      "types": "Creature - Human Wizard",
+      "text": "When Sea Gate Oracle enters, look at the top two cards of your library. Put one of them into your hand and the other on the bottom of your library.",
+      "power": 1,
+      "toughness": 3
+     },
+     {
+      "id": 40,
+      "name": "Lone Missionary",
+      "types": "Creature - Kor Monk",
+      "text": "When Lone Missionary enters, you gain 4 life.",
+      "power": 2,
+      "toughness": 1
+     }
+    ],
+    "lands_total": 6,
+    "lands_untapped": 6,
+    "mana_available": 14,
+    "graveyard": [
+     "Stonehorn Dignitary"
+    ],
+    "graveyard_details": [
+     {
+      "name": "Stonehorn Dignitary",
+      "types": "Creature - Rhino Soldier",
+      "mana_value": 4
+     }
+    ],
+    "graveyard_count": 1
+   }
+  ],
+  "hand": [
+   {
+    "id": 1,
+    "name": "Shrivel",
+    "mana_cost": "{1}{B}",
+    "mana_value": 2,
+    "types": "Sorcery",
+    "oracle_text": "All creatures get -1/-1 until end of turn."
+   },
+   {
+    "id": 2,
+    "name": "Exhume",
+    "mana_cost": "{1}{B}",
+    "mana_value": 2,
+    "types": "Sorcery",
+    "oracle_text": "Each player puts a creature card from their graveyard onto the battlefield."
+   },
+   {
+    "id": 3,
+    "name": "Disturbing Plot",
+    "mana_cost": "{1}{B}",
+    "mana_value": 2,
+    "types": "Sorcery",
+    "oracle_text": "Return target creature card from a graveyard to its owner's hand.\\nConspire (As you cast this spell, you may tap two untapped creatures you control that share a color with it. When you do, copy it and you may choose a new target for the copy.)"
+   },
+   {
+    "id": 4,
+    "name": "Grim Affliction",
+    "mana_cost": "{2}{B}",
+    "mana_value": 3,
+    "types": "Instant",
+    "oracle_text": "Put a -1/-1 counter on target creature, then proliferate. (Choose any number of permanents and/or players, then give each another counter of each kind already there.)"
+   },
+   {
+    "id": 5,
+    "name": "Scatter the Seeds",
+    "mana_cost": "{3}{G}{G}",
+    "mana_value": 5,
+    "types": "Instant",
+    "oracle_text": "Convoke (Your creatures can help cast this spell. Each creature you tap while casting this spell pays for {1} or one mana of that creature's color.)\\nCreate three 1/1 green Saproling creature tokens."
+   }
+  ],
+  "stack": [],
+  "recent_log": [],
+  "log_size": 3,
+  "known_texts": {
+   "Shambling Shell": "{1}{B}{G} [Creature - Plant Zombie 3/1] Sacrifice Shambling Shell: Put a +1/+1 counter on target creature.\\nDredge 3 (If you would draw a card, you may mill three cards instead. If you do, return this card from your graveyard to your hand.)",
+   "Ivy Lane Denizen": "{3}{G} [Creature - Elf Warrior 2/3] Whenever another green creature you control enters, put a +1/+1 counter on target creature.",
+   "Stonehorn Dignitary": "{3}{W} [Creature - Rhino Soldier 1/4] When Stonehorn Dignitary enters, target opponent skips their next combat phase."
+  }
+ },
+ "kind": {
+  "opponents": 1,
+  "their_life": {
+   "Chulane": 16
+  },
+  "won_by": [
+   "life loss"
+  ],
+  "plays": 13,
+  "questions": 36,
+  "extra_turns": 0,
+  "shuffles": 0,
+  "attack_wins": "no",
+  "forge_ai_wins_unopposed": false,
+  "random_wins_unopposed": "0/20"
+ },
+ "measure": {
+  "score": 0.0,
+  "bits": 0.0,
+  "decisions": 67,
+  "losing": 0,
+  "trapped": 0,
+  "plays": 13,
+  "forks": 0,
+  "first": [
+   7,
+   7
+  ],
+  "pages": 69
+ },
+ "proof": {
+  "book": [
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Scatter the Seeds {3}{G}{G}",
+    "of": 7,
+    "then": 1
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "Scatter the Seeds",
+     "Convoke: tap up to 5 of your creatures, each paying {1} or one mana of its color",
+     "MAIN1"
+    ],
+    "say": "Falkenrath Noble {3}{B} — Creature - Vampire Noble / Rendclaw Trow {2}{B/G} — Creature - Troll / Saproling Token — Creature - Saproling (3 copies) / Saproling Token — Creature - Saproling (3 copies) / Saproling Token — Creature - Saproling (3 copies)",
+    "of": 31,
+    "then": 2
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 3
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Grim Affliction {2}{B}",
+    "of": 6,
+    "then": 4
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Grim Affliction",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Sea Gate Oracle 1/3 (Chulane's, Battlefield)",
+    "of": 8,
+    "then": 5
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 6
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "Grim Affliction",
+     "Choose any number of permanents and/or players for proliferate",
+     "MAIN1"
+    ],
+    "say": "Deathspore Thallid {1}{B} — Creature - Zombie Fungus / Sea Gate Oracle {2}{U} — Creature - Human Wizard",
+    "of": 8,
+    "then": 7
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Activate Deathspore Thallid: Remove three spore counters from CARDNAME: Create a 1/1 green Saproling creature token.",
+    "of": 6,
+    "then": 8
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 9
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Exhume {1}{B}",
+    "of": 5,
+    "then": 10
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 11
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "Exhume",
+     "Select a card from your graveyard",
+     "MAIN1"
+    ],
+    "say": "Shambling Shell {1}{B}{G} — Creature - Plant Zombie",
+    "of": 2,
+    "then": 12
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 13
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Activate Deathspore Thallid: Sacrifice a Saproling: Target creature gets -1/-1 until end of turn.",
+    "of": 5,
+    "then": 14
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Deathspore Thallid",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Rendclaw Trow 2/2 (yours, Battlefield)",
+    "of": 10,
+    "then": 15
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "Deathspore Thallid",
+     "Sacrifice 1 to pay: Sacrifice a Saproling",
+     "MAIN1"
+    ],
+    "say": "Saproling Token — Creature - Saproling [tapped] (3 copies)",
+    "of": 2,
+    "then": 16
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Falkenrath Noble",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Chulane, 16 life",
+    "of": 2,
+    "then": 17
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 18
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 19
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Activate Deathspore Thallid: Sacrifice a Saproling: Target creature gets -1/-1 until end of turn.",
+    "of": 5,
+    "then": 20
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Deathspore Thallid",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Rendclaw Trow 1/1 (yours, Battlefield)",
+    "of": 10,
+    "then": 21
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "Deathspore Thallid",
+     "Sacrifice 1 to pay: Sacrifice a Saproling",
+     "MAIN1"
+    ],
+    "say": "Saproling Token — Creature - Saproling [tapped] (2 copies)",
+    "of": 2,
+    "then": 22
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Falkenrath Noble",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Chulane, 15 life",
+    "of": 2,
+    "then": 23
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 24
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 25
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "",
+     "Order your simultaneous triggers: list all of them, the first to resolve first",
+     "MAIN1"
+    ],
+    "say": "Falkenrath Noble (trigger) / Rendclaw Trow (trigger)",
+    "of": 1,
+    "then": 26
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Falkenrath Noble",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Chulane, 14 life",
+    "of": 2,
+    "then": 27
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 28
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 29
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Activate Shambling Shell: Sacrifice CARDNAME: Put a +1/+1 counter on target creature.",
+    "of": 5,
+    "then": 30
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Shambling Shell",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Rendclaw Trow 1/1 (yours, Battlefield)",
+    "of": 10,
+    "then": 31
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Falkenrath Noble",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Chulane, 13 life",
+    "of": 2,
+    "then": 32
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 33
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 34
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Activate Deathspore Thallid: Sacrifice a Saproling: Target creature gets -1/-1 until end of turn.",
+    "of": 4,
+    "then": 35
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Deathspore Thallid",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Rendclaw Trow 2/2 (yours, Battlefield)",
+    "of": 9,
+    "then": 36
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "Deathspore Thallid",
+     "Sacrifice 1 to pay: Sacrifice a Saproling",
+     "MAIN1"
+    ],
+    "say": "Saproling Token — Creature - Saproling [tapped]",
+    "of": 2,
+    "then": 37
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Falkenrath Noble",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Chulane, 12 life",
+    "of": 2,
+    "then": 38
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 39
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 40
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Activate Deathspore Thallid: Sacrifice a Saproling: Target creature gets -1/-1 until end of turn.",
+    "of": 4,
+    "then": 41
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Deathspore Thallid",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Rendclaw Trow 1/1 (yours, Battlefield)",
+    "of": 8,
+    "then": 42
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Falkenrath Noble",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Chulane, 11 life",
+    "of": 2,
+    "then": 43
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 44
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 45
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "",
+     "Order your simultaneous triggers: list all of them, the first to resolve first",
+     "MAIN1"
+    ],
+    "say": "Falkenrath Noble (trigger) / Rendclaw Trow (trigger)",
+    "of": 1,
+    "then": 46
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Falkenrath Noble",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Chulane, 10 life",
+    "of": 2,
+    "then": 47
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 48
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 49
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Activate Deathspore Thallid: Sacrifice a Saproling: Target creature gets -1/-1 until end of turn.",
+    "of": 4,
+    "then": 50
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Deathspore Thallid",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Falkenrath Noble 3/3 (yours, Battlefield)",
+    "of": 8,
+    "then": 51
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Falkenrath Noble",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Chulane, 9 life",
+    "of": 2,
+    "then": 52
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 53
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 54
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Activate Deathspore Thallid: Sacrifice a Saproling: Target creature gets -1/-1 until end of turn.",
+    "of": 4,
+    "then": 55
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Deathspore Thallid",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Falkenrath Noble 2/2 (yours, Battlefield)",
+    "of": 8,
+    "then": 56
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Falkenrath Noble",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Chulane, 8 life",
+    "of": 2,
+    "then": 57
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 58
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 59
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Activate Deathspore Thallid: Sacrifice a Saproling: Target creature gets -1/-1 until end of turn.",
+    "of": 4,
+    "then": 60
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Deathspore Thallid",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Mulldrifter 2/2 (Chulane's, Battlefield)",
+    "of": 8,
+    "then": 61
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Falkenrath Noble",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Chulane, 7 life",
+    "of": 2,
+    "then": 62
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Shrivel {1}{B}",
+    "of": 3,
+    "then": 63
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Falkenrath Noble",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Chulane, 6 life",
+    "of": 2,
+    "then": 64
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Falkenrath Noble",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Chulane, 6 life",
+    "of": 2,
+    "then": 65
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Falkenrath Noble",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Chulane, 6 life",
+    "of": 2,
+    "then": 66
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Falkenrath Noble",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Chulane, 6 life",
+    "of": 2,
+    "then": 67
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Falkenrath Noble",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Chulane, 6 life",
+    "of": 2,
+    "then": 68
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Falkenrath Noble",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Chulane, 6 life",
+    "of": 2,
+    "then": -1
+   }
+  ],
+  "cards": [
+   "Deathspore Thallid",
+   "Exhume",
+   "Grim Affliction",
+   "Scatter the Seeds",
+   "Shambling Shell",
+   "Shrivel"
+  ],
+  "library": "shown",
+  "runs": 3,
+  "opponents_questions": 0,
+  "whole": true
+ },
+ "source": {
+  "published": "Pauper Puzzles 18: its raining its sporing",
+  "url": "https://pauperpuzzles.wordpress.com/",
+  "changed": "without the opponent's Rhystic Circle, which could stop none of the life that is lost"
+ },
+ "position": {
+  "names": [
+   "Meren of Clan Nel Toth",
+   "Chulane"
+  ],
+  "round": 6,
+  "board": [
+   "activeplayer=p0",
+   "activephase=MAIN1",
+   "p0life=1",
+   "p0battlefield=Swamp;Swamp;Swamp;Forest;Forest;Forest;Forest;Rendclaw Trow;Falkenrath Noble|Counters:P1P1=1;Deathspore Thallid|Counters:SPORE=2;T:g_1_1_saproling;T:g_1_1_saproling;T:g_1_1_saproling",
+   "p0hand=Shrivel;Exhume;Disturbing Plot;Grim Affliction;Scatter the Seeds",
+   "p0graveyard=Shambling Shell;Ivy Lane Denizen",
+   "p0library=Plains;Island;Swamp;Mountain;Forest",
+   "p0exile=",
+   "p1life=16",
+   "p1battlefield=Urza's Tower;Urza's Tower;Urza's Mine;Urza's Mine;Urza's Power Plant;Urza's Power Plant;Mulldrifter;Sea Gate Oracle;Lone Missionary",
+   "p1hand=",
+   "p1graveyard=Stonehorn Dignitary",
+   "p1library=Mnemonic Wall;Ghostly Flicker",
+   "p1exile=",
+   "p0command=Meren of Clan Nel Toth|IsCommander",
+   "p1command=Chulane, Teller of Tales|IsCommander"
+  ],
+  "copies": [],
+  "commander_damage": [],
+  "commander_casts": [
+   {
+    "owner": 0,
+    "commander": "Meren of Clan Nel Toth",
+    "n": 4
+   },
+   {
+    "owner": 1,
+    "commander": "Chulane, Teller of Tales",
+    "n": 4
+   }
+  ]
+ }
+}

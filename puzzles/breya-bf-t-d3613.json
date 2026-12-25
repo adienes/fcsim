@@ -1,0 +1,1792 @@
+{
+ "id": "breya-bf-t-d3613",
+ "scored": "won if the game is won before an opponent takes a turn, or by its draw from an empty library",
+ "to_move": "Breya",
+ "commander": [
+  "Breya, Etherium Shaper"
+ ],
+ "theme": "breya-682bf816-t42",
+ "shown": {
+  "hands": true,
+  "library": true
+ },
+ "view": {
+  "turn": 42,
+  "round": 12,
+  "phase": "MAIN1",
+  "active_player": "Breya",
+  "priority_player": "Breya",
+  "viewer": "Breya",
+  "is_your_turn": true,
+  "players": [
+   {
+    "name": "Breya",
+    "life": 8,
+    "alive": true,
+    "hand_count": 6,
+    "library_count": 22,
+    "lands_played_this_turn": 0,
+    "max_land_plays": 1,
+    "command_zone": [],
+    "battlefield": [
+     {
+      "id": 82,
+      "name": "Sacred Foundry",
+      "types": "Land - Mountain Plains",
+      "text": "({T}: Add {R} or {W}.)\\nAs Sacred Foundry enters, you may pay 2 life. If you don't, it enters tapped."
+     },
+     {
+      "id": 83,
+      "name": "Mountain",
+      "types": "Basic Land - Mountain",
+      "text": "({T}: Add {R}.)"
+     },
+     {
+      "id": 84,
+      "name": "Island",
+      "types": "Basic Land - Island",
+      "text": "({T}: Add {U}.)"
+     },
+     {
+      "id": 85,
+      "name": "Watery Grave",
+      "types": "Land - Island Swamp",
+      "text": "({T}: Add {U} or {B}.)\\nAs Watery Grave enters, you may pay 2 life. If you don't, it enters tapped."
+     },
+     {
+      "id": 86,
+      "name": "Plains",
+      "types": "Basic Land - Plains",
+      "text": "({T}: Add {W}.)"
+     },
+     {
+      "id": 87,
+      "name": "Spire of Industry",
+      "types": "Land",
+      "text": "{T}: Add {C}.\\n{T}, Pay 1 life: Add one mana of any color. Activate only if you control an artifact."
+     },
+     {
+      "id": 88,
+      "name": "Marionette Apprentice",
+      "types": "Creature - Human Artificer",
+      "text": "Fabricate 1 (When this creature enters, put a +1/+1 counter on it or create a 1/1 colorless Servo artifact creature token.)\\nWhenever another creature or artifact you control is put into a graveyard from the battlefield, each opponent loses 1 life.",
+      "power": 1,
+      "toughness": 2,
+      "keywords": [
+       "Fabricate:1"
+      ]
+     },
+     {
+      "id": 89,
+      "name": "Sol Ring",
+      "types": "Artifact",
+      "text": "{T}: Add {C}{C}."
+     },
+     {
+      "id": 90,
+      "name": "Ashnod's Altar",
+      "types": "Artifact",
+      "text": "Sacrifice a creature: Add {C}{C}."
+     },
+     {
+      "id": 91,
+      "name": "Nim Deathmantle",
+      "types": "Artifact - Equipment",
+      "text": "Equipped creature gets +2/+2, has intimidate, and is a black Zombie. (A creature with intimidate can't be blocked except by artifact creatures and/or creatures that share a color with it.)\\nWhenever a nontoken creature is put into your graveyard from the battlefield, you may pay {4}. If you do, return that card to the battlefield and attach Nim Deathmantle to it.\\nEquip {4}",
+      "keywords": [
+       "Equip:4"
+      ]
+     },
+     {
+      "id": 92,
+      "name": "Swamp",
+      "types": "Basic Land - Swamp",
+      "text": "({T}: Add {B}.)"
+     },
+     {
+      "id": 93,
+      "name": "Scrap Trawler",
+      "types": "Artifact Creature - Construct",
+      "text": "Whenever Scrap Trawler or another artifact you control is put into a graveyard from the battlefield, return to your hand target artifact card in your graveyard with lesser mana value.",
+      "power": 3,
+      "toughness": 2
+     },
+     {
+      "id": 94,
+      "name": "Emry, Lurker of the Loch",
+      "types": "Legendary Creature - Merfolk Wizard",
+      "text": "Affinity for artifacts (This spell costs {1} less to cast for each artifact you control.)\\nWhen Emry, Lurker of the Loch enters, mill four cards.\\n{T}: Choose target artifact card in your graveyard. You may cast that card this turn. (You still pay its costs. Timing rules still apply.)",
+      "power": 1,
+      "toughness": 2,
+      "keywords": [
+       "Affinity:Artifact"
+      ]
+     },
+     {
+      "id": 95,
+      "name": "Seat of the Synod",
+      "types": "Artifact Land",
+      "text": "(Seat of the Synod isn't a spell.)\\n{T}: Add {U}."
+     },
+     {
+      "id": 96,
+      "name": "Breya, Etherium Shaper",
+      "types": "Legendary Artifact Creature - Human",
+      "text": "When Breya, Etherium Shaper enters, create two 1/1 blue Thopter artifact creature tokens with flying.\\n{2}, Sacrifice two artifacts: Choose one —\\n• Breya deals 3 damage to target player or planeswalker.\\n• Target creature gets -4/-4 until end of turn.\\n• You gain 5 life.",
+      "is_commander": true,
+      "power": 4,
+      "toughness": 4
+     },
+     {
+      "id": 98,
+      "name": "Esper Sentinel",
+      "types": "Artifact Creature - Human Soldier",
+      "text": "Whenever an opponent casts their first noncreature spell each turn, draw a card unless that player pays {X}, where X is Esper Sentinel's power.",
+      "power": 2,
+      "toughness": 3,
+      "equipped_by": [
+       "Sword of the Meek"
+      ]
+     },
+     {
+      "id": 99,
+      "name": "Sword of the Meek",
+      "types": "Artifact - Equipment",
+      "text": "Equipped creature gets +1/+2.\\nEquip {2}\\nWhenever a 1/1 creature you control enters, you may return Sword of the Meek from your graveyard to the battlefield, then attach it to that creature.",
+      "attached_to": "Esper Sentinel",
+      "attached_to_id": 98,
+      "keywords": [
+       "Equip:2"
+      ]
+     }
+    ],
+    "lands_total": 8,
+    "lands_untapped": 8,
+    "mana_available": 10,
+    "mana_sources": [
+     "Sacred Foundry: {T}: Add {W}. / {T}: Add {R}.",
+     "Mountain: {T}: Add {R}.",
+     "Island: {T}: Add {U}.",
+     "Watery Grave: {T}: Add {U}. / {T}: Add {B}.",
+     "Plains: {T}: Add {W}.",
+     "Spire of Industry: {T}: Add {C}. / {T}, Pay 1 life: Add one mana of any color. Activate only if you control an artifact.",
+     "Sol Ring: {T}: Add {C}{C}.",
+     "Ashnod's Altar: Sacrifice a creature: Add {C}{C}.",
+     "Swamp: {T}: Add {B}.",
+     "Seat of the Synod: {T}: Add {U}."
+    ],
+    "graveyard": [
+     "Master Transmuter",
+     "Organic Extinction",
+     "Flooded Strand",
+     "Mountain",
+     "Swords to Plowshares",
+     "Talisman of Progress",
+     "Vault of Whispers",
+     "Forensic Gadgeteer",
+     "Plains",
+     "Hallowed Fountain",
+     "Talisman of Dominance",
+     "Baleful Strix",
+     "Goldmire Bridge",
+     "Enthusiastic Mechanaut",
+     "Ornithopter of Paradise",
+     "Urza, Chief Artificer",
+     "Inventors' Fair",
+     "Unwinding Clock",
+     "Weapons Manufacturing",
+     "Chromatic Lantern",
+     "Island",
+     "Marionette Master",
+     "Silverbluff Bridge",
+     "Arcane Signet",
+     "Thoughtcast"
+    ],
+    "graveyard_details": [
+     {
+      "name": "Master Transmuter",
+      "types": "Artifact Creature - Human Artificer",
+      "mana_value": 4
+     },
+     {
+      "name": "Organic Extinction",
+      "types": "Sorcery",
+      "mana_value": 10
+     },
+     {
+      "name": "Flooded Strand",
+      "types": "Land",
+      "mana_value": 0
+     },
+     {
+      "name": "Mountain",
+      "types": "Basic Land - Mountain",
+      "mana_value": 0
+     },
+     {
+      "name": "Swords to Plowshares",
+      "types": "Instant",
+      "mana_value": 1
+     },
+     {
+      "name": "Talisman of Progress",
+      "types": "Artifact",
+      "mana_value": 2
+     },
+     {
+      "name": "Vault of Whispers",
+      "types": "Artifact Land",
+      "mana_value": 0
+     },
+     {
+      "name": "Forensic Gadgeteer",
+      "types": "Creature - Vedalken Artificer Detective",
+      "mana_value": 3
+     },
+     {
+      "name": "Plains",
+      "types": "Basic Land - Plains",
+      "mana_value": 0
+     },
+     {
+      "name": "Hallowed Fountain",
+      "types": "Land - Plains Island",
+      "mana_value": 0
+     },
+     {
+      "name": "Talisman of Dominance",
+      "types": "Artifact",
+      "mana_value": 2
+     },
+     {
+      "name": "Baleful Strix",
+      "types": "Artifact Creature - Bird",
+      "mana_value": 2
+     },
+     {
+      "name": "Goldmire Bridge",
+      "types": "Artifact Land",
+      "mana_value": 0
+     },
+     {
+      "name": "Enthusiastic Mechanaut",
+      "types": "Artifact Creature - Goblin Artificer",
+      "mana_value": 2
+     },
+     {
+      "name": "Ornithopter of Paradise",
+      "types": "Artifact Creature - Thopter",
+      "mana_value": 2
+     },
+     {
+      "name": "Urza, Chief Artificer",
+      "types": "Legendary Creature - Human Artificer",
+      "mana_value": 6
+     },
+     {
+      "name": "Inventors' Fair",
+      "types": "Legendary Land",
+      "mana_value": 0
+     },
+     {
+      "name": "Unwinding Clock",
+      "types": "Artifact",
+      "mana_value": 4
+     },
+     {
+      "name": "Weapons Manufacturing",
+      "types": "Enchantment",
+      "mana_value": 2
+     },
+     {
+      "name": "Chromatic Lantern",
+      "types": "Artifact",
+      "mana_value": 3
+     },
+     {
+      "name": "Island",
+      "types": "Basic Land - Island",
+      "mana_value": 0
+     },
+     {
+      "name": "Marionette Master",
+      "types": "Creature - Human Artificer",
+      "mana_value": 6
+     },
+     {
+      "name": "Silverbluff Bridge",
+      "types": "Artifact Land",
+      "mana_value": 0
+     },
+     {
+      "name": "Arcane Signet",
+      "types": "Artifact",
+      "mana_value": 2
+     },
+     {
+      "name": "Thoughtcast",
+      "types": "Sorcery",
+      "mana_value": 5
+     }
+    ],
+    "graveyard_count": 53,
+    "exile": [
+     "Myr Retriever",
+     "Darksteel Citadel"
+    ],
+    "known_library": [
+     {
+      "name": "Enlightened Tutor",
+      "from_top": 1
+     },
+     {
+      "name": "Swamp",
+      "from_bottom": 1
+     },
+     {
+      "name": "Sculpting Steel",
+      "from_top": 2
+     },
+     {
+      "name": "Polluted Delta",
+      "from_bottom": 2
+     },
+     {
+      "name": "Academy Ruins",
+      "from_top": 3
+     },
+     {
+      "name": "Steam Vents",
+      "from_bottom": 3
+     },
+     {
+      "name": "Ichor Wellspring",
+      "from_top": 4
+     },
+     {
+      "name": "Swan Song",
+      "from_bottom": 4
+     },
+     {
+      "name": "Skullclamp",
+      "from_top": 5
+     },
+     {
+      "name": "Mechanized Production",
+      "from_bottom": 5
+     },
+     {
+      "name": "Dispatch",
+      "from_top": 6
+     },
+     {
+      "name": "Wake the Past",
+      "from_bottom": 6
+     },
+     {
+      "name": "Thopter Spy Network",
+      "from_top": 7
+     },
+     {
+      "name": "Time Sieve",
+      "from_bottom": 7
+     },
+     {
+      "name": "Myr Battlesphere",
+      "from_top": 8
+     },
+     {
+      "name": "Exotic Orchard",
+      "from_bottom": 8
+     },
+     {
+      "name": "Thopter Foundry",
+      "from_top": 9
+     },
+     {
+      "name": "Rustvale Bridge",
+      "from_bottom": 9
+     },
+     {
+      "name": "Blood Crypt",
+      "from_top": 10
+     },
+     {
+      "name": "Solemn Simulacrum",
+      "from_bottom": 10
+     },
+     {
+      "name": "Demonic Tutor",
+      "from_top": 11
+     },
+     {
+      "name": "Jhoira, Weatherlight Captain",
+      "from_bottom": 11
+     }
+    ]
+   },
+   {
+    "name": "Hope Estheim",
+    "life": 32,
+    "alive": true,
+    "hand_count": 0,
+    "library_count": 77,
+    "lands_played_this_turn": 0,
+    "max_land_plays": 1,
+    "command_zone": [],
+    "battlefield": [
+     {
+      "id": 190,
+      "name": "Glacial Fortress",
+      "types": "Land",
+      "text": "Glacial Fortress enters tapped unless you control a Plains or an Island.\\n{T}: Add {W} or {U}.",
+      "tapped": true
+     },
+     {
+      "id": 191,
+      "name": "Command Tower",
+      "types": "Land",
+      "text": "{T}: Add one mana of any color in your commander's color identity.",
+      "tapped": true
+     },
+     {
+      "id": 192,
+      "name": "Island",
+      "types": "Basic Land - Island",
+      "text": "({T}: Add {U}.)",
+      "tapped": true
+     },
+     {
+      "id": 193,
+      "name": "Hallowed Fountain",
+      "types": "Land - Plains Island",
+      "text": "({T}: Add {W} or {U}.)\\nAs Hallowed Fountain enters, you may pay 2 life. If you don't, it enters tapped."
+     },
+     {
+      "id": 194,
+      "name": "Arcane Signet",
+      "types": "Artifact",
+      "text": "{T}: Add one mana of any color in your commander's color identity.",
+      "tapped": true
+     },
+     {
+      "id": 195,
+      "name": "Plains",
+      "types": "Basic Land - Plains",
+      "text": "({T}: Add {W}.)",
+      "tapped": true
+     },
+     {
+      "id": 196,
+      "name": "Cleric Class",
+      "types": "Enchantment - Class",
+      "text": "(Gain the next level as a sorcery to add its ability.)\\nIf you would gain life, you gain that much life plus 1 instead.\\n{3}{W}: Level 2\\nWhenever you gain life, put a +1/+1 counter on target creature you control.\\n{4}{W}: Level 3\\nWhen this Class becomes level 3, return target creature card from your graveyard to the battlefield. You gain life equal to its toughness.",
+      "class_level": 1
+     },
+     {
+      "id": 197,
+      "name": "Daxos, Blessed by the Sun",
+      "types": "Legendary Enchantment Creature - Demigod",
+      "text": "Daxos's toughness is equal to your devotion to white. (Each {W} in the mana costs of permanents you control counts toward your devotion to white.)\\nWhenever another creature you control enters or dies, you gain 1 life.",
+      "power": 2,
+      "toughness": 6
+     },
+     {
+      "id": 198,
+      "name": "Hope Estheim",
+      "types": "Legendary Creature - Human Wizard",
+      "text": "Lifelink\\nAt the beginning of your end step, each opponent mills X cards, where X is the amount of life you gained this turn.",
+      "is_commander": true,
+      "power": 2,
+      "toughness": 2,
+      "keywords": [
+       "Lifelink"
+      ]
+     },
+     {
+      "id": 200,
+      "name": "Radiant Fountain",
+      "types": "Land",
+      "text": "When Radiant Fountain enters, you gain 2 life.\\n{T}: Add {C}.",
+      "tapped": true
+     },
+     {
+      "id": 201,
+      "name": "The Wind Crystal",
+      "types": "Legendary Artifact",
+      "text": "White spells you cast cost {1} less to cast.\\nIf you would gain life, you gain twice that much life instead.\\n{4}{W}{W}, {T}: Creatures you control gain flying and lifelink until end of turn."
+     }
+    ],
+    "lands_total": 6,
+    "lands_untapped": 1,
+    "mana_available": 1,
+    "graveyard": [
+     "Flooded Strand",
+     "Haliya, Guided by Light",
+     "Y'shtola Rhul",
+     "Counterspell",
+     "Swords to Plowshares",
+     "Fumigate",
+     "Supreme Verdict",
+     "Heliod's Intervention",
+     "Ajani, Strength of the Pride",
+     "Congregate"
+    ],
+    "graveyard_details": [
+     {
+      "name": "Flooded Strand",
+      "types": "Land",
+      "mana_value": 0
+     },
+     {
+      "name": "Haliya, Guided by Light",
+      "types": "Legendary Creature - Human Soldier",
+      "mana_value": 3
+     },
+     {
+      "name": "Y'shtola Rhul",
+      "types": "Legendary Creature - Cat Druid",
+      "mana_value": 6
+     },
+     {
+      "name": "Counterspell",
+      "types": "Instant",
+      "mana_value": 2
+     },
+     {
+      "name": "Swords to Plowshares",
+      "types": "Instant",
+      "mana_value": 1
+     },
+     {
+      "name": "Fumigate",
+      "types": "Sorcery",
+      "mana_value": 5
+     },
+     {
+      "name": "Supreme Verdict",
+      "types": "Sorcery",
+      "mana_value": 4
+     },
+     {
+      "name": "Heliod's Intervention",
+      "types": "Instant",
+      "mana_value": 2
+     },
+     {
+      "name": "Ajani, Strength of the Pride",
+      "types": "Legendary Planeswalker - Ajani",
+      "mana_value": 4
+     },
+     {
+      "name": "Congregate",
+      "types": "Instant",
+      "mana_value": 4
+     }
+    ],
+    "graveyard_count": 10,
+    "exile": [
+     "Fractured Sanity (stash 1)",
+     "Sphinx's Revelation (stash 1)"
+    ]
+   }
+  ],
+  "hand": [
+   {
+    "id": 1,
+    "name": "Talisman of Creativity",
+    "mana_cost": "{2}",
+    "mana_value": 2,
+    "types": "Artifact",
+    "oracle_text": "{T}: Add {C}.\\n{T}: Add {U} or {R}. Talisman of Creativity deals 1 damage to you."
+   },
+   {
+    "id": 2,
+    "name": "Jan Jansen, Chaos Crafter",
+    "mana_cost": "{R}{W}{B}",
+    "mana_value": 3,
+    "types": "Legendary Creature - Gnome Artificer",
+    "oracle_text": "Haste\\n{T}, Sacrifice an artifact creature: Create two Treasure tokens.\\n{T}, Sacrifice a noncreature artifact: Create two 1/1 colorless Construct artifact creature tokens.",
+    "power": 3,
+    "toughness": 3
+   },
+   {
+    "id": 3,
+    "name": "Ancient Den",
+    "mana_cost": "no cost",
+    "mana_value": 0,
+    "types": "Artifact Land",
+    "oracle_text": "{T}: Add {W}."
+   },
+   {
+    "id": 4,
+    "name": "Great Furnace",
+    "mana_cost": "no cost",
+    "mana_value": 0,
+    "types": "Artifact Land",
+    "oracle_text": "{T}: Add {R}."
+   },
+   {
+    "id": 5,
+    "name": "An Offer You Can't Refuse",
+    "mana_cost": "{U}",
+    "mana_value": 1,
+    "types": "Instant",
+    "oracle_text": "Counter target noncreature spell. Its controller creates two Treasure tokens. (They're artifacts with \"{T}, Sacrifice this token: Add one mana of any color.\")"
+   },
+   {
+    "id": 6,
+    "name": "Sai, Master Thopterist",
+    "mana_cost": "{2}{U}",
+    "mana_value": 3,
+    "types": "Legendary Creature - Human Artificer",
+    "oracle_text": "Whenever you cast an artifact spell, create a 1/1 colorless Thopter artifact creature token with flying.\\n{1}{U}, Sacrifice two artifacts: Draw a card.",
+    "power": 1,
+    "toughness": 4
+   }
+  ],
+  "stack": [],
+  "recent_log": [],
+  "log_size": 7,
+  "known_texts": {
+   "Enlightened Tutor": "{W} [Instant] Search your library for an artifact or enchantment card, reveal it, then shuffle and put that card on top.",
+   "Sculpting Steel": "{3} [Artifact] You may have Sculpting Steel enter as a copy of any artifact on the battlefield.",
+   "Academy Ruins": "[Legendary Land] {T}: Add {C}.\\n{1}{U}, {T}: Put target artifact card from your graveyard on top of your library.",
+   "Ichor Wellspring": "{2} [Artifact] When Ichor Wellspring enters or is put into a graveyard from the battlefield, draw a card.",
+   "Skullclamp": "{1} [Artifact - Equipment] Equipped creature gets +1/-1.\\nWhenever equipped creature dies, draw two cards.\\nEquip {1}",
+   "Dispatch": "{W} [Instant] Tap target creature.\\nMetalcraft — If you control three or more artifacts, exile that creature.",
+   "Thopter Spy Network": "{2}{U}{U} [Enchantment] At the beginning of your upkeep, if you control an artifact, create a 1/1 colorless Thopter artifact creature token with flying.\\nWhenever one or more artifact creatures you control deal combat damage to a player, draw a card.",
+   "Myr Battlesphere": "{7} [Artifact Creature - Myr Construct 4/7] When Myr Battlesphere enters, create four 1/1 colorless Myr artifact creature tokens.\\nWhenever Myr Battlesphere attacks, you may tap X untapped Myr you control. If you do, Myr Battlesphere gets +X/+0 until end of turn and deals X damage to the player or planeswalker it's attacking.",
+   "Thopter Foundry": "{W/B}{U} [Artifact] {1}, Sacrifice a nontoken artifact: Create a 1/1 blue Thopter artifact creature token with flying. You gain 1 life.",
+   "Blood Crypt": "[Land - Swamp Mountain] ({T}: Add {B} or {R}.)\\nAs Blood Crypt enters, you may pay 2 life. If you don't, it enters tapped.",
+   "Demonic Tutor": "{1}{B} [Sorcery] Search your library for a card, put that card into your hand, then shuffle.",
+   "Jhoira, Weatherlight Captain": "{2}{U}{R} [Legendary Creature - Human Artificer 3/3] Whenever you cast a historic spell, draw a card. (Artifacts, legendaries, and Sagas are historic.)",
+   "Solemn Simulacrum": "{4} [Artifact Creature - Golem 2/2] When Solemn Simulacrum enters, you may search your library for a basic land card, put that card onto the battlefield tapped, then shuffle.\\nWhen Solemn Simulacrum dies, you may draw a card.",
+   "Rustvale Bridge": "[Artifact Land] Rustvale Bridge enters tapped.\\nIndestructible\\n{T}: Add {R} or {W}.",
+   "Exotic Orchard": "[Land] {T}: Add one mana of any color that a land an opponent controls could produce.",
+   "Time Sieve": "{U}{B} [Artifact] {T}, Sacrifice five artifacts: Take an extra turn after this one.",
+   "Wake the Past": "{5}{R}{W} [Sorcery] Return all artifact cards from your graveyard to the battlefield. They gain haste until end of turn.",
+   "Mechanized Production": "{2}{U}{U} [Enchantment - Aura] Enchant artifact you control\\nAt the beginning of your upkeep, create a token that's a copy of enchanted artifact. Then if you control eight or more artifacts with the same name as one another, you win the game.",
+   "Swan Song": "{U} [Instant] Counter target enchantment, instant, or sorcery spell. Its controller creates a 2/2 blue Bird creature token with flying.",
+   "Steam Vents": "[Land - Island Mountain] ({T}: Add {U} or {R}.)\\nAs Steam Vents enters, you may pay 2 life. If you don't, it enters tapped.",
+   "Polluted Delta": "[Land] {T}, Pay 1 life, Sacrifice Polluted Delta: Search your library for an Island or Swamp card, put it onto the battlefield, then shuffle.",
+   "Urza, Lord High Artificer": "{2}{U}{U} [Legendary Creature - Human Artificer 1/4] When Urza, Lord High Artificer enters, create a 0/0 colorless Construct artifact creature token with \"This token gets +1/+1 for each artifact you control.\"\\nTap an untapped artifact you control: Add {U}.\\n{5}: Shuffle your library, then exile the top card. Until end of turn, you may play that card without paying its mana cost.",
+   "Thought Monitor": "{6}{U} [Artifact Creature - Construct 2/2] Affinity for artifacts\\nFlying\\nWhen Thought Monitor enters, draw two cards.",
+   "Command Tower": "[Land] {T}: Add one mana of any color in your commander's color identity.",
+   "Smothering Tithe": "{3}{W} [Enchantment] Whenever an opponent draws a card, that player may pay {2}. If the player doesn't, you create a Treasure token. (It's an artifact with \"{T}, Sacrifice this token: Add one mana of any color.\")",
+   "Krark-Clan Ironworks": "{4} [Artifact] Sacrifice an artifact: Add {C}{C}.",
+   "Padeem, Consul of Innovation": "{3}{U} [Legendary Creature - Vedalken Artificer 1/4] Artifacts you control have hexproof.\\nAt the beginning of your upkeep, if you control the artifact with the highest mana value or tied for the highest mana value, draw a card.",
+   "Azorius Signet": "{2} [Artifact] {1}, {T}: Add {W}{U}.",
+   "Efficient Construction": "{3}{U} [Enchantment] Whenever you cast an artifact spell, create a 1/1 colorless Thopter artifact creature token with flying.",
+   "Path to Exile": "{W} [Instant] Exile target creature. Its controller may search their library for a basic land card, put that card onto the battlefield tapped, then shuffle.",
+   "Tezzeret, Master of the Bridge": "{4}{U}{B} [Legendary Planeswalker - Tezzeret] Creature and planeswalker spells you cast have affinity for artifacts. (They cost {1} less to cast for each artifact you control.)\\n[+2]: Tezzeret, Master of the Bridge deals X damage to each opponent, where X is the number of artifacts you control. You gain X life.\\n[-3]: Return target artifact card from your graveyard to your hand.\\n[-8]: Exile the top ten cards of your library. Put all artifact cards from among them onto the battlefield.",
+   "Fellwar Stone": "{2} [Artifact] {T}: Add one mana of any color that a land an opponent controls could produce.",
+   "Mystic Forge": "{4} [Artifact] You may look at the top card of your library any time.\\nYou may cast artifact spells and colorless spells from the top of your library.\\n{T}, Pay 1 life: Exile the top card of your library.",
+   "Godless Shrine": "[Land - Plains Swamp] ({T}: Add {W} or {B}.)\\nAs Godless Shrine enters, you may pay 2 life. If you don't, it enters tapped.",
+   "Stridehangar Automaton": "{3} [Artifact Creature - Construct 1/4] Thopters you control get +1/+1.\\nIf one or more artifact tokens would be created under your control, those tokens plus an additional 1/1 colorless Thopter artifact creature token with flying are created instead.",
+   "Foundry Inspector": "{3} [Artifact Creature - Construct 3/2] Artifact spells you cast cost {1} less to cast.",
+   "Fabricate": "{2}{U} [Sorcery] Search your library for an artifact card, reveal it, put it into your hand, then shuffle.",
+   "Whir of Invention": "{X}{U}{U}{U} [Instant] Improvise (Your artifacts can help cast this spell. Each artifact you tap after you're done activating mana abilities pays for {1}.)\\nSearch your library for an artifact card with mana value X or less, put it onto the battlefield, then shuffle.",
+   "Phyrexian Metamorph": "{3}{U/P} [Artifact Creature - Phyrexian Shapeshifter 0/0] ({U/P} can be paid with either {U} or 2 life.)\\nYou may have Phyrexian Metamorph enter as a copy of any artifact or creature on the battlefield, except it's an artifact in addition to its other types.",
+   "Razortide Bridge": "[Artifact Land] Razortide Bridge enters tapped.\\nIndestructible\\n{T}: Add {W} or {U}.",
+   "Mistvault Bridge": "[Artifact Land] Mistvault Bridge enters tapped.\\nIndestructible\\n{T}: Add {U} or {B}.",
+   "Reckless Fireweaver": "{1}{R} [Creature - Human Artificer 1/3] Whenever an artifact you control enters, Reckless Fireweaver deals 1 damage to each opponent.",
+   "Counterspell": "{U}{U} [Instant] Counter target spell.",
+   "Etherium Sculptor": "{1}{U} [Artifact Creature - Vedalken Artificer 1/2] Artifact spells you cast cost {1} less to cast.",
+   "Scalding Tarn": "[Land] {T}, Pay 1 life, Sacrifice Scalding Tarn: Search your library for an Island or Mountain card, put it onto the battlefield, then shuffle.",
+   "Drossforge Bridge": "[Artifact Land] Drossforge Bridge enters tapped.\\nIndestructible\\n{T}: Add {B} or {R}.",
+   "Cyclonic Rift": "{1}{U} [Instant] Return target nonland permanent you don't control to its owner's hand.\\nOverload {6}{U} (You may cast this spell for its overload cost. If you do, change \"target\" in its text to \"each.\")",
+   "Daretti, Scrap Savant": "{3}{R} [Legendary Planeswalker - Daretti] [+2]: Discard up to two cards, then draw that many cards.\\n[-2]: Sacrifice an artifact. If you do, return target artifact card from your graveyard to the battlefield.\\n[-10]: You get an emblem with \"Whenever an artifact is put into your graveyard from the battlefield, return that card to the battlefield at the beginning of the next end step.\"\\nDaretti, Scrap Savant can be your commander.",
+   "Master Transmuter": "{3}{U} [Artifact Creature - Human Artificer 1/2] {U}, {T}, Return an artifact you control to its owner's hand: You may put an artifact card from your hand onto the battlefield.",
+   "Organic Extinction": "{8}{W}{W} [Sorcery] Improvise (Your artifacts can help cast this spell. Each artifact you tap after you're done activating mana abilities pays for {1}.)\\nDestroy all nonartifact creatures.",
+   "Flooded Strand": "[Land] {T}, Pay 1 life, Sacrifice Flooded Strand: Search your library for a Plains or Island card, put it onto the battlefield, then shuffle.",
+   "Swords to Plowshares": "{W} [Instant] Exile target creature. Its controller gains life equal to its power.",
+   "Talisman of Progress": "{2} [Artifact] {T}: Add {C}.\\n{T}: Add {W} or {U}. Talisman of Progress deals 1 damage to you.",
+   "Vault of Whispers": "[Artifact Land] (Vault of Whispers isn't a spell.)\\n{T}: Add {B}.",
+   "Forensic Gadgeteer": "{2}{U} [Creature - Vedalken Artificer Detective 2/3] Whenever you cast an artifact spell, investigate. (Create a Clue token. It's an artifact with \"{2}, Sacrifice this token: Draw a card.\")\\nActivated abilities of artifacts you control cost {1} less to activate. This effect can't reduce the mana in that cost to less than one mana.",
+   "Hallowed Fountain": "[Land - Plains Island] ({T}: Add {W} or {U}.)\\nAs Hallowed Fountain enters, you may pay 2 life. If you don't, it enters tapped.",
+   "Talisman of Dominance": "{2} [Artifact] {T}: Add {C}.\\n{T}: Add {U} or {B}. Talisman of Dominance deals 1 damage to you.",
+   "Baleful Strix": "{U}{B} [Artifact Creature - Bird 1/1] Flying, deathtouch\\nWhen Baleful Strix enters, draw a card.",
+   "Goldmire Bridge": "[Artifact Land] Goldmire Bridge enters tapped.\\nIndestructible\\n{T}: Add {W} or {B}.",
+   "Enthusiastic Mechanaut": "{U}{R} [Artifact Creature - Goblin Artificer 2/2] Flying\\nArtifact spells you cast cost {1} less to cast.",
+   "Ornithopter of Paradise": "{2} [Artifact Creature - Thopter 0/2] Flying\\n{T}: Add one mana of any color.",
+   "Urza, Chief Artificer": "{3}{W}{U}{B} [Legendary Creature - Human Artificer 4/5] Affinity for artifact creatures (This spell costs {1} less to cast for each artifact creature you control.)\\nArtifact creatures you control have menace.\\nAt the beginning of your end step, create a 0/0 colorless Construct artifact creature token with \"This token gets +1/+1 for each artifact you control.\"",
+   "Inventors' Fair": "[Legendary Land] At the beginning of your upkeep, if you control three or more artifacts, you gain 1 life.\\n{T}: Add {C}.\\n{4}, {T}, Sacrifice Inventors' Fair: Search your library for an artifact card, reveal it, put it into your hand, then shuffle. Activate only if you control three or more artifacts.",
+   "Unwinding Clock": "{4} [Artifact] Untap all artifacts you control during each other player's untap step.",
+   "Weapons Manufacturing": "{1}{R} [Enchantment] Whenever a nontoken artifact you control enters, create a colorless artifact token named Munitions with \"When this token leaves the battlefield, it deals 2 damage to any target.\"",
+   "Chromatic Lantern": "{3} [Artifact] Lands you control have \"{T}: Add one mana of any color.\"\\n{T}: Add one mana of any color.",
+   "Marionette Master": "{4}{B}{B} [Creature - Human Artificer 1/3] Fabricate 3 (When this creature enters, put three +1/+1 counters on it or create three 1/1 colorless Servo artifact creature tokens.)\\nWhenever an artifact you control is put into a graveyard from the battlefield, target opponent loses life equal to Marionette Master's power.",
+   "Silverbluff Bridge": "[Artifact Land] Silverbluff Bridge enters tapped.\\nIndestructible\\n{T}: Add {U} or {R}.",
+   "Arcane Signet": "{2} [Artifact] {T}: Add one mana of any color in your commander's color identity.",
+   "Thoughtcast": "{4}{U} [Sorcery] Affinity for artifacts (This spell costs {1} less to cast for each artifact you control.)\\nDraw two cards.",
+   "Haliya, Guided by Light": "{2}{W} [Legendary Creature - Human Soldier 3/3] Whenever Haliya or another creature or artifact you control enters, you gain 1 life.\\nAt the beginning of your end step, draw a card if you've gained 3 or more life this turn.\\nWarp {W} (You may cast this card from your hand for its warp cost. Exile this creature at the beginning of the next end step, then you may cast it from exile on a later turn.)",
+   "Y'shtola Rhul": "{4}{U}{U} [Legendary Creature - Cat Druid 3/5] At the beginning of your end step, exile target creature you control, then return it to the battlefield under its owner's control. Then if it's the first end step of the turn, there is an additional end step after this step.",
+   "Fumigate": "{3}{W}{W} [Sorcery] Destroy all creatures. You gain 1 life for each creature destroyed this way.",
+   "Supreme Verdict": "{1}{W}{W}{U} [Sorcery] This spell can't be countered.\\nDestroy all creatures.",
+   "Heliod's Intervention": "{X}{W}{W} [Instant] Choose one —\\n• Destroy X target artifacts and/or enchantments.\\n• Target player gains twice X life.",
+   "Ajani, Strength of the Pride": "{2}{W}{W} [Legendary Planeswalker - Ajani] [+1]: You gain life equal to the number of creatures you control plus the number of planeswalkers you control.\\n[-2]: Create a 2/2 white Cat Soldier creature token named Ajani's Pridemate with \"Whenever you gain life, put a +1/+1 counter on this token.\"\\n[0]: If you have at least 15 life more than your starting life total, exile Ajani, Strength of the Pride and each artifact and creature your opponents control.",
+   "Congregate": "{3}{W} [Instant] Target player gains 2 life for each creature on the battlefield."
+  }
+ },
+ "kind": {
+  "opponents": 1,
+  "their_life": {
+   "Hope Estheim": 32
+  },
+  "won_by": [
+   "damage from spells and abilities"
+  ],
+  "plays": 8,
+  "questions": 47,
+  "extra_turns": 0,
+  "shuffles": 0,
+  "attack_wins": "no",
+  "forge_ai_wins_unopposed": false,
+  "random_wins_unopposed": "0/20"
+ },
+ "measure": {},
+ "proof": {
+  "book": [
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Play Ancient Den",
+    "of": 13,
+    "then": 1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Activate Breya, Etherium Shaper: {2}, Sacrifice two artifacts: Choose one —\n• NICKNAME deals 3 damage to target player or planeswalker.\n• Target creature gets -4/-4 until end of turn.\n• You gain 5 life.",
+    "of": 11,
+    "then": 2
+   },
+   {
+    "ask": [
+     "choose_modes",
+     "Breya, Etherium Shaper",
+     "Choose modes",
+     "MAIN1"
+    ],
+    "say": "NICKNAME deals 3 damage to target player or planeswalker.",
+    "of": 4,
+    "then": 3
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Breya, Etherium Shaper",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Hope Estheim, 32 life",
+    "of": 3,
+    "then": 4
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "Breya, Etherium Shaper",
+     "Sacrifice 2 to pay: Sacrifice two artifacts",
+     "MAIN1"
+    ],
+    "say": "Breya, Etherium Shaper {W}{U}{B}{R} — Legendary Artifact Creature - Human / Sword of the Meek {2} — Artifact - Equipment",
+    "of": 37,
+    "then": 5
+   },
+   {
+    "ask": [
+     "confirm",
+     "Breya, Etherium Shaper",
+     "Yes or no",
+     "MAIN1"
+    ],
+    "say": "No",
+    "of": 3,
+    "then": 6
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "",
+     "Order your simultaneous triggers: list all of them, the first to resolve first",
+     "MAIN1"
+    ],
+    "say": "Marionette Apprentice (trigger) (2 copies) / Marionette Apprentice (trigger) (2 copies) / Scrap Trawler (trigger) (2 copies) / Scrap Trawler (trigger) (2 copies) / Nim Deathmantle (trigger)",
+    "of": 7,
+    "then": 7
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Scrap Trawler",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Vault of Whispers (yours, Graveyard)",
+    "of": 7,
+    "then": 8
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Scrap Trawler",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Arcane Signet (yours, Graveyard)",
+    "of": 20,
+    "then": 9
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 5,
+    "then": 10
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 5,
+    "then": 11
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 5,
+    "then": 12
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 5,
+    "then": 13
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 5,
+    "then": 14
+   },
+   {
+    "ask": [
+     "confirm",
+     "Nim Deathmantle",
+     "Use this optional triggered ability",
+     "MAIN1"
+    ],
+    "say": "Yes: put it on the stack",
+    "of": 3,
+    "then": 15
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 6,
+    "then": 16
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 6,
+    "then": 17
+   },
+   {
+    "ask": [
+     "confirm",
+     "Sword of the Meek",
+     "Use this optional triggered ability",
+     "MAIN1"
+    ],
+    "say": "Yes: put it on the stack",
+    "of": 3,
+    "then": 18
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 6,
+    "then": 19
+   },
+   {
+    "ask": [
+     "confirm",
+     "Sword of the Meek",
+     "Use this optional triggered ability",
+     "MAIN1"
+    ],
+    "say": "No: skip it",
+    "of": 3,
+    "then": 20
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 6,
+    "then": 21
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Activate Breya, Etherium Shaper: {2}, Sacrifice two artifacts: Choose one —\n• NICKNAME deals 3 damage to target player or planeswalker.\n• Target creature gets -4/-4 until end of turn.\n• You gain 5 life.",
+    "of": 12,
+    "then": 22
+   },
+   {
+    "ask": [
+     "choose_modes",
+     "Breya, Etherium Shaper",
+     "Choose modes",
+     "MAIN1"
+    ],
+    "say": "NICKNAME deals 3 damage to target player or planeswalker.",
+    "of": 4,
+    "then": 23
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Breya, Etherium Shaper",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Hope Estheim, 27 life",
+    "of": 3,
+    "then": 24
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "Breya, Etherium Shaper",
+     "Sacrifice 2 to pay: Sacrifice two artifacts",
+     "MAIN1"
+    ],
+    "say": "Breya, Etherium Shaper {W}{U}{B}{R} — Legendary Artifact Creature - Zombie / Sword of the Meek {2} — Artifact - Equipment",
+    "of": 56,
+    "then": 25
+   },
+   {
+    "ask": [
+     "confirm",
+     "Breya, Etherium Shaper",
+     "Yes or no",
+     "MAIN1"
+    ],
+    "say": "No",
+    "of": 3,
+    "then": 26
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "",
+     "Order your simultaneous triggers: list all of them, the first to resolve first",
+     "MAIN1"
+    ],
+    "say": "Marionette Apprentice (trigger) (2 copies) / Marionette Apprentice (trigger) (2 copies) / Scrap Trawler (trigger) (2 copies) / Scrap Trawler (trigger) (2 copies) / Nim Deathmantle (trigger)",
+    "of": 7,
+    "then": 27
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Scrap Trawler",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Razortide Bridge (yours, Graveyard)",
+    "of": 6,
+    "then": 28
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Scrap Trawler",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Baleful Strix 1/1 (yours, Graveyard)",
+    "of": 18,
+    "then": 29
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 5,
+    "then": 30
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 5,
+    "then": 31
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 5,
+    "then": 32
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 5,
+    "then": 33
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 5,
+    "then": 34
+   },
+   {
+    "ask": [
+     "confirm",
+     "Nim Deathmantle",
+     "Use this optional triggered ability",
+     "MAIN1"
+    ],
+    "say": "Yes: put it on the stack",
+    "of": 3,
+    "then": 35
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "",
+     "Order your simultaneous triggers: list all of them, the first to resolve first",
+     "MAIN1"
+    ],
+    "say": "Marionette Apprentice (trigger) / Scrap Trawler (trigger) / Breya, Etherium Shaper (trigger)",
+    "of": 7,
+    "then": 36
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 6,
+    "then": 37
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 6,
+    "then": 38
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 6,
+    "then": 39
+   },
+   {
+    "ask": [
+     "confirm",
+     "Sword of the Meek",
+     "Use this optional triggered ability",
+     "MAIN1"
+    ],
+    "say": "Yes: put it on the stack",
+    "of": 3,
+    "then": 40
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 6,
+    "then": 41
+   },
+   {
+    "ask": [
+     "confirm",
+     "Sword of the Meek",
+     "Use this optional triggered ability",
+     "MAIN1"
+    ],
+    "say": "No: skip it",
+    "of": 3,
+    "then": 42
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 6,
+    "then": 43
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Activate Breya, Etherium Shaper: {2}, Sacrifice two artifacts: Choose one —\n• NICKNAME deals 3 damage to target player or planeswalker.\n• Target creature gets -4/-4 until end of turn.\n• You gain 5 life.",
+    "of": 11,
+    "then": 44
+   },
+   {
+    "ask": [
+     "choose_modes",
+     "Breya, Etherium Shaper",
+     "Choose modes",
+     "MAIN1"
+    ],
+    "say": "NICKNAME deals 3 damage to target player or planeswalker.",
+    "of": 4,
+    "then": 45
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Breya, Etherium Shaper",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Hope Estheim, 21 life",
+    "of": 3,
+    "then": 46
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "Breya, Etherium Shaper",
+     "Sacrifice 2 to pay: Sacrifice two artifacts",
+     "MAIN1"
+    ],
+    "say": "Ancient Den — Artifact Land / Sword of the Meek {2} — Artifact - Equipment",
+    "of": 57,
+    "then": 47
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "",
+     "Order your simultaneous triggers: list all of them, the first to resolve first",
+     "MAIN1"
+    ],
+    "say": "Marionette Apprentice (trigger) (3 copies) / Marionette Apprentice (trigger) (3 copies) / Marionette Apprentice (trigger) (3 copies) / Scrap Trawler (trigger) (3 copies) / Scrap Trawler (trigger) (3 copies) / Scrap Trawler (trigger) (3 copies)",
+    "of": 7,
+    "then": 48
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Scrap Trawler",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Ancient Den (yours, Graveyard)",
+    "of": 6,
+    "then": 49
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 6,
+    "then": 50
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 6,
+    "then": 51
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 6,
+    "then": 52
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 6,
+    "then": 53
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 6,
+    "then": 54
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Activate Breya, Etherium Shaper: {2}, Sacrifice two artifacts: Choose one —\n• NICKNAME deals 3 damage to target player or planeswalker.\n• Target creature gets -4/-4 until end of turn.\n• You gain 5 life.",
+    "of": 10,
+    "then": 55
+   },
+   {
+    "ask": [
+     "choose_modes",
+     "Breya, Etherium Shaper",
+     "Choose modes",
+     "MAIN1"
+    ],
+    "say": "NICKNAME deals 3 damage to target player or planeswalker.",
+    "of": 4,
+    "then": 56
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Breya, Etherium Shaper",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Hope Estheim, 15 life",
+    "of": 3,
+    "then": 57
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "Breya, Etherium Shaper",
+     "Sacrifice 2 to pay: Sacrifice two artifacts",
+     "MAIN1"
+    ],
+    "say": "Seat of the Synod — Artifact Land / Sol Ring {1} — Artifact",
+    "of": 30,
+    "then": 58
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "",
+     "Order your simultaneous triggers: list all of them, the first to resolve first",
+     "MAIN1"
+    ],
+    "say": "Marionette Apprentice (trigger) (3 copies) / Marionette Apprentice (trigger) (3 copies) / Marionette Apprentice (trigger) (3 copies) / Scrap Trawler (trigger) (3 copies) / Scrap Trawler (trigger) (3 copies) / Scrap Trawler (trigger) (3 copies)",
+    "of": 7,
+    "then": 59
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Scrap Trawler",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Seat of the Synod (yours, Graveyard)",
+    "of": 6,
+    "then": 60
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 6,
+    "then": 61
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 6,
+    "then": 62
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 6,
+    "then": 63
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 6,
+    "then": 64
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 6,
+    "then": 65
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Activate Breya, Etherium Shaper: {2}, Sacrifice two artifacts: Choose one —\n• NICKNAME deals 3 damage to target player or planeswalker.\n• Target creature gets -4/-4 until end of turn.\n• You gain 5 life.",
+    "of": 9,
+    "then": 66
+   },
+   {
+    "ask": [
+     "choose_modes",
+     "Breya, Etherium Shaper",
+     "Choose modes",
+     "MAIN1"
+    ],
+    "say": "NICKNAME deals 3 damage to target player or planeswalker.",
+    "of": 4,
+    "then": 67
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Breya, Etherium Shaper",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Hope Estheim, 9 life",
+    "of": 3,
+    "then": 68
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "Breya, Etherium Shaper",
+     "Sacrifice 2 to pay: Sacrifice two artifacts",
+     "MAIN1"
+    ],
+    "say": "Nim Deathmantle {2} — Artifact - Equipment / Thopter Token — Artifact Creature - Thopter",
+    "of": 16,
+    "then": 69
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "",
+     "Order your simultaneous triggers: list all of them, the first to resolve first",
+     "MAIN1"
+    ],
+    "say": "Marionette Apprentice (trigger) (2 copies) / Marionette Apprentice (trigger) (2 copies) / Scrap Trawler (trigger) (2 copies) / Scrap Trawler (trigger) (2 copies)",
+    "of": 7,
+    "then": 70
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Scrap Trawler",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Sol Ring (yours, Graveyard)",
+    "of": 6,
+    "then": 71
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 5,
+    "then": 72
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 5,
+    "then": 73
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 5,
+    "then": 74
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 5,
+    "then": 75
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Sol Ring {1}",
+    "of": 8,
+    "then": 76
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 4,
+    "then": 77
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Activate Breya, Etherium Shaper: {2}, Sacrifice two artifacts: Choose one —\n• NICKNAME deals 3 damage to target player or planeswalker.\n• Target creature gets -4/-4 until end of turn.\n• You gain 5 life.",
+    "of": 7,
+    "then": 78
+   },
+   {
+    "ask": [
+     "choose_modes",
+     "Breya, Etherium Shaper",
+     "Choose modes",
+     "MAIN1"
+    ],
+    "say": "NICKNAME deals 3 damage to target player or planeswalker.",
+    "of": 4,
+    "then": 79
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Breya, Etherium Shaper",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Hope Estheim, 4 life",
+    "of": 3,
+    "then": 80
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "Breya, Etherium Shaper",
+     "Sacrifice 2 to pay: Sacrifice two artifacts",
+     "MAIN1"
+    ],
+    "say": "Esper Sentinel {W} — Artifact Creature - Human Soldier / Sol Ring {1} — Artifact",
+    "of": 11,
+    "then": 81
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "",
+     "Order your simultaneous triggers: list all of them, the first to resolve first",
+     "MAIN1"
+    ],
+    "say": "Marionette Apprentice (trigger) (2 copies) / Marionette Apprentice (trigger) (2 copies) / Scrap Trawler (trigger) (2 copies) / Scrap Trawler (trigger) (2 copies)",
+    "of": 7,
+    "then": 82
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Scrap Trawler",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Mistvault Bridge (yours, Graveyard)",
+    "of": 5,
+    "then": 83
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Scrap Trawler",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Drossforge Bridge (yours, Graveyard)",
+    "of": 5,
+    "then": 84
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 4,
+    "then": 85
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 4,
+    "then": 86
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 4,
+    "then": 87
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 4,
+    "then": 88
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 4,
+    "then": -1
+   }
+  ],
+  "cards": [
+   "Ancient Den",
+   "Breya, Etherium Shaper",
+   "Sol Ring"
+  ],
+  "library": "shown",
+  "runs": 3,
+  "opponents_questions": 0,
+  "whole": true
+ },
+ "source": {
+  "played": "2026-12-22_122856_forge-gandalf-hope-estheim-breya-kefka_7017",
+  "turn": 42
+ },
+ "position": {
+  "round": 12,
+  "names": [
+   "Breya",
+   "Hope Estheim"
+  ],
+  "board": [
+   "turn=42",
+   "activeplayer=p0",
+   "activephase=MAIN1",
+   "p0life=8",
+   "p0landsplayed=0",
+   "p0numringtemptedyou=0",
+   "p0speed=0",
+   "p0hand=Talisman of Creativity|Set:TRC|Art:1;Jan Jansen, Chaos Crafter|Set:HBG|Art:1;Ancient Den|Set:AA2|Art:1;Great Furnace|Set:AA2|Art:1;An Offer You Can't Refuse|Set:SLZ|Art:1;Sai, Master Thopterist|Set:DRC|Art:1",
+   "p0library=Enlightened Tutor|Set:TLE|Art:1;Sculpting Steel|Set:MOC|Art:1;Academy Ruins|Set:TRC|Art:1;Ichor Wellspring|Set:FDC|Art:1;Skullclamp|Set:TRC|Art:1;Dispatch|Set:TRC|Art:1;Thopter Spy Network|Set:DRC|Art:1;Myr Battlesphere|Set:TDC|Art:1;Thopter Foundry|Set:MB2|Art:1;Blood Crypt|Set:TRK|Art:1;Demonic Tutor|Set:CMM|Art:1;Jhoira, Weatherlight Captain|Set:EOC|Art:1;Solemn Simulacrum|Set:MSC|Art:1;Rustvale Bridge|Set:EOC|Art:1;Exotic Orchard|Set:TRC|Art:1;Time Sieve|Set:PLST|Art:1;Wake the Past|Set:EOC|Art:1;Mechanized Production|Set:MAR|Art:1;Swan Song|Set:EOC|Art:1;Steam Vents|Set:TRK|Art:1;Polluted Delta|Set:MH3|Art:1;Swamp|Set:MDD|Art:1",
+   "p0graveyard=Urza, Lord High Artificer|Set:MB2|Art:1;Thought Monitor|Set:EOC|Art:1;Command Tower|Set:TRC|Art:1;Smothering Tithe|Set:WOT|Art:1;Krark-Clan Ironworks|Set:MB2|Art:1;Padeem, Consul of Innovation|Set:J25|Art:1;Azorius Signet|Set:FRC|Art:1;Efficient Construction|Set:CMM|Art:1;Path to Exile|Set:TRC|Art:1;Tezzeret, Master of the Bridge|Set:SLD|Art:1;Fellwar Stone|Set:MBC|Art:1;Mystic Forge|Set:M3C|Art:1;Godless Shrine|Set:TRK|Art:1;Stridehangar Automaton|Set:DRC|Art:1;Foundry Inspector|Set:SLZ|Art:1;Fabricate|Set:SPG|Art:1;Whir of Invention|Set:SPG|Art:1;Phyrexian Metamorph|Set:EOC|Art:1;Razortide Bridge|Set:EOC|Art:1;Mistvault Bridge|Set:BRC|Art:1;Reckless Fireweaver|Set:DRC|Art:1;Counterspell|Set:PF26|Art:1;Etherium Sculptor|Set:EOC|Art:1;Scalding Tarn|Set:SPG|Art:1;Drossforge Bridge|Set:BRC|Art:1;Cyclonic Rift|Set:SOA|Art:1;Island|Set:MDD|Art:1;Daretti, Scrap Savant|Set:CMM|Art:1;Master Transmuter|Set:FDC|Art:1;Organic Extinction|Set:EOC|Art:1;Flooded Strand|Set:MH3|Art:1;Mountain|Set:MDD|Art:1;Swords to Plowshares|Set:TRC|Art:1;Talisman of Progress|Set:TRC|Art:1;Vault of Whispers|Set:J25|Art:1;Forensic Gadgeteer|Set:MKM|Art:1;Plains|Set:MDD|Art:1;Hallowed Fountain|Set:TRK|Art:1;Talisman of Dominance|Set:TRC|Art:1;Baleful Strix|Set:SLZ|Art:1;Goldmire Bridge|Set:MOC|Art:1;Enthusiastic Mechanaut|Set:EOC|Art:1;Ornithopter of Paradise|Set:DRC|Art:1;Urza, Chief Artificer|Set:BRC|Art:1;Inventors' Fair|Set:EOS|Art:1;Unwinding Clock|Set:TRC|Art:1;Weapons Manufacturing|Set:EOE|Art:1;Chromatic Lantern|Set:MBC|Art:1;Island|Set:MDD|Art:1;Marionette Master|Set:BRC|Art:1;Silverbluff Bridge|Set:EOC|Art:1;Arcane Signet|Set:TRC|Art:1;Thoughtcast|Set:TRC|Art:1",
+   "p0battlefield=Sacred Foundry|Set:TRK|Art:1;Mountain|Set:MDD|Art:1;Island|Set:MDD|Art:1;Watery Grave|Set:TRK|Art:1;Plains|Set:MDD|Art:1;Spire of Industry|Set:TRC|Art:1;Marionette Apprentice|Set:MH3|Art:1;Sol Ring|Set:TRC|Art:1;Ashnod's Altar|Set:SLZ|Art:1;Nim Deathmantle|Set:2X2|Art:1;Swamp|Set:MDD|Art:1;Scrap Trawler|Set:MOC|Art:1;Emry, Lurker of the Loch|Set:EOC|Art:1;Seat of the Synod|Set:EOC|Art:1;Breya, Etherium Shaper|Set:MH3|Art:1|IsCommander;Esper Sentinel|Set:H2R|Art:1|Id:426;Sword of the Meek|Set:MB2|Art:1|AttachedTo:426",
+   "p0exile=Myr Retriever|Set:FDC|Art:1|ExiledWith:565;Darksteel Citadel|Set:FDC|Art:1",
+   "p0command=",
+   "p0sideboard=",
+   "p1life=32",
+   "p1landsplayed=0",
+   "p1numringtemptedyou=0",
+   "p1speed=0",
+   "p1hand=",
+   "p1library=War Report|Set:NPH|Art:1;Azorius Signet|Set:FRC|Art:1;Plains|Set:MDD|Art:1;Aetherflux Reservoir|Set:BRR|Art:1;Island|Set:MDD|Art:1;Beacon of Immortality|Set:PLST|Art:1;Port Town|Set:TRC|Art:1;Sol Ring|Set:TRC|Art:1;Swiftfoot Boots|Set:TRC|Art:1;Adventurer's Inn|Set:FIN|Art:1;Riverchurn Monument|Set:DFT|Art:1;Heliod, Sun-Crowned|Set:CMM|Art:1;Plains|Set:MDD|Art:1;Mangara, the Diplomat|Set:SOC|Art:1;An Offer You Can't Refuse|Set:SLZ|Art:1;Adarkar Wastes|Set:EOC|Art:1;Ghostly Prison|Set:SOC|Art:1;Maddening Cacophony|Set:ZNR|Art:1;Blind Obedience|Set:RVR|Art:1;Guide of Souls|Set:MH3|Art:1;Island|Set:MDD|Art:1;Rhystic Study|Set:WOT|Art:1;Island|Set:MDD|Art:1;The Gaffer|Set:HOC|Art:1;Leyline of Hope|Set:DSK|Art:1;Well of Lost Dreams|Set:LTC|Art:1;Plains|Set:MDD|Art:1;Plains|Set:MDD|Art:1;Path to Exile|Set:TRC|Art:1;Drogskol Reaver|Set:FDN|Art:1;Jidoor, Aristocratic Capital|Set:FIN|Art:1;Deserted Beach|Set:FRA|Art:1;Kwain, Itinerant Meddler|Set:BLC|Art:1;Authority of the Consuls|Set:FIC|Art:1;Tasha's Hideous Laughter|Set:AFR|Art:1;Tranquil Cove|Set:TDM|Art:1;Plains|Set:MDD|Art:1;Serra Ascendant|Set:PLST|Art:1;Riot Control|Set:BLC|Art:1;Boon Reflection|Set:PLST|Art:1;Aerith Gainsborough|Set:FIN|Art:1;Soul's Attendant|Set:LTC|Art:1;Plains|Set:MDD|Art:1;Plains|Set:MDD|Art:1;Angel of Vitality|Set:FDC|Art:1;Exemplar of Light|Set:FDN|Art:1;Restoration Magic|Set:FIN|Art:1;Soul Warden|Set:SPG|Art:1;Plains|Set:MDD|Art:1;Plains|Set:MDD|Art:1;Island|Set:MDD|Art:1;Will, Scion of Peace|Set:WOE|Art:1;The Water Crystal|Set:FIN|Art:1;Gold-Forged Thopteryx|Set:MAT|Art:1;Rhox Faithmender|Set:TDC|Art:1;Pristine Talisman|Set:LTC|Art:1;Plains|Set:MDD|Art:1;Island|Set:MDD|Art:1;Sea of Clouds|Set:TRC|Art:1;Island|Set:MDD|Art:1;Reliquary Tower|Set:TRC|Art:1;Island|Set:MDD|Art:1;Arcane Denial|Set:MSC|Art:1;Space-Time Anomaly|Set:EOE|Art:1;Felidar Sovereign|Set:J25|Art:1;Talisman of Progress|Set:TRC|Art:1;Bruvac the Grandiloquent|Set:RVR|Art:1;Island|Set:MDD|Art:1;Floodfarm Verge|Set:DSK|Art:1;Alhammarret's Archive|Set:SLC|Art:1;Absorb|Set:DMR|Art:1;Lightning Greaves|Set:TRC|Art:1;Ruin Crab|Set:HBG|Art:1;Prairie Stream|Set:TRC|Art:1;Suture Priest|Set:MOC|Art:1;Dovin's Veto|Set:P30A|Art:1;Propaganda|Set:MSC|Art:1",
+   "p1graveyard=Flooded Strand|Set:MH3|Art:1;Haliya, Guided by Light|Set:EOE|Art:1;Y'shtola Rhul|Set:FIN|Art:1;Counterspell|Set:PF26|Art:1;Swords to Plowshares|Set:TRC|Art:1;Fumigate|Set:EOC|Art:1;Supreme Verdict|Set:TRC|Art:1;Heliod's Intervention|Set:OTC|Art:1;Ajani, Strength of the Pride|Set:J22|Art:1;Congregate|Set:DMR|Art:1",
+   "p1battlefield=Glacial Fortress|Set:TRC|Art:1|Tapped;Command Tower|Set:TRC|Art:1|Tapped;Island|Set:MDD|Art:1|Tapped;Hallowed Fountain|Set:TRK|Art:1;Arcane Signet|Set:TRC|Art:1|Tapped;Plains|Set:MDD|Art:1|Tapped;Cleric Class|Set:AFR|Art:1;Daxos, Blessed by the Sun|Set:MUL|Art:1;Hope Estheim|Set:FIN|Art:1|IsCommander;Radiant Fountain|Set:FDC|Art:1|Tapped;The Wind Crystal|Set:FIN|Art:1",
+   "p1exile=Fractured Sanity|Set:CLB|Art:1|ExiledWith:591|Counters:STASH=1;Sphinx's Revelation|Set:RVR|Art:1|ExiledWith:591|Counters:STASH=1",
+   "p1command=",
+   "p1sideboard="
+  ],
+  "copies": [],
+  "commander_damage": [],
+  "commander_casts": [
+   {
+    "owner": 0,
+    "commander": "Breya, Etherium Shaper",
+    "n": 3
+   },
+   {
+    "owner": 1,
+    "commander": "Hope Estheim",
+    "n": 2
+   }
+  ]
+ }
+}

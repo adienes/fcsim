@@ -1,0 +1,803 @@
+{
+ "id": "possibility-storm-streets-of-new-capenna-12b00",
+ "scored": "won if the game is won before an opponent takes a turn, or by its draw from an empty library",
+ "to_move": "Alela",
+ "commander": [
+  "Alela, Artful Provocateur"
+ ],
+ "theme": "Possibility Storm - Streets of New Capenna #05",
+ "shown": {
+  "hands": true,
+  "library": true
+ },
+ "view": {
+  "turn": 1,
+  "round": 6,
+  "phase": "MAIN1",
+  "active_player": "Alela",
+  "priority_player": "Alela",
+  "viewer": "Alela",
+  "is_your_turn": true,
+  "players": [
+   {
+    "name": "Alela",
+    "life": 20,
+    "alive": true,
+    "hand_count": 5,
+    "library_count": 16,
+    "lands_played_this_turn": 0,
+    "max_land_plays": 1,
+    "command_zone": [
+     {
+      "id": 33,
+      "name": "Alela, Artful Provocateur",
+      "mana_cost": "{1}{W}{U}{B}",
+      "mana_value": 4,
+      "types": "Legendary Creature - Faerie Warlock",
+      "is_commander": true,
+      "times_cast": 4,
+      "text": "Flying, deathtouch, lifelink\\nOther creatures you control with flying get +1/+0.\\nWhenever you cast an artifact or enchantment spell, create a 1/1 blue Faerie creature token with flying."
+     }
+    ],
+    "battlefield": [
+     {
+      "id": 22,
+      "name": "Teferi, Who Slows the Sunset",
+      "types": "Legendary Planeswalker - Teferi",
+      "text": "[+1]: Choose up to one target artifact, up to one target creature, and up to one target land. Untap the chosen permanents you control. Tap the chosen permanents you don't control. You gain 2 life.\\n[-2]: Look at the top three cards of your library. Put one of them into your hand and the rest on the bottom of your library in any order.\\n[-7]: You get an emblem with \"Untap all permanents you control during each opponent's untap step\" and \"You draw a card during each opponent's draw step.\"",
+      "counters": {
+       "Loyalty": 1
+      }
+     },
+     {
+      "id": 23,
+      "name": "Raffine, Scheming Seer",
+      "types": "Legendary Creature - Sphinx Demon",
+      "text": "Flying, ward {1}\\nWhenever you attack, target attacking creature connives X, where X is the number of attacking creatures. (Draw X cards, then discard X cards. Put a +1/+1 counter on that creature for each nonland card discarded this way.)",
+      "power": 2,
+      "toughness": 5,
+      "keywords": [
+       "Flying",
+       "Ward:1"
+      ],
+      "counters": {
+       "+1/+1": 1
+      }
+     },
+     {
+      "id": 24,
+      "name": "Oswald Fiddlebender",
+      "types": "Legendary Creature - Gnome Artificer",
+      "text": "Magical Tinkering — {W}, {T}, Sacrifice an artifact: Search your library for an artifact card with mana value equal to 1 plus the sacrificed artifact's mana value, put it onto the battlefield, then shuffle. Activate only as a sorcery.",
+      "power": 3,
+      "toughness": 3,
+      "counters": {
+       "+1/+1": 1
+      }
+     },
+     {
+      "id": 25,
+      "name": "Mechtitan Core",
+      "types": "Artifact - Vehicle",
+      "text": "{5}, Exile Mechtitan Core and four other artifact creatures and/or Vehicles you control: Create Mechtitan, a legendary 10/10 Construct artifact creature token with flying, vigilance, trample, lifelink, and haste that's all colors. When that token leaves the battlefield, return all cards exiled with Mechtitan Core except Mechtitan Core to the battlefield tapped under their owners' control.\\nCrew 2",
+      "keywords": [
+       "Crew:2"
+      ]
+     },
+     {
+      "id": 26,
+      "name": "Surgehacker Mech",
+      "types": "Artifact - Vehicle",
+      "text": "Menace\\nWhen Surgehacker Mech enters, it deals damage equal to twice the number of Vehicles you control to target creature or planeswalker an opponent controls.\\nCrew 4",
+      "keywords": [
+       "Menace",
+       "Crew:4"
+      ]
+     },
+     {
+      "id": 27,
+      "name": "Deserted Beach",
+      "types": "Land",
+      "text": "Deserted Beach enters tapped unless you control two or more other lands.\\n{T}: Add {W} or {U}."
+     },
+     {
+      "id": 28,
+      "name": "Deserted Beach",
+      "types": "Land",
+      "text": "Deserted Beach enters tapped unless you control two or more other lands.\\n{T}: Add {W} or {U}."
+     },
+     {
+      "id": 29,
+      "name": "Deserted Beach",
+      "types": "Land",
+      "text": "Deserted Beach enters tapped unless you control two or more other lands.\\n{T}: Add {W} or {U}."
+     },
+     {
+      "id": 30,
+      "name": "Swamp",
+      "types": "Basic Land - Swamp",
+      "text": "({T}: Add {B}.)"
+     },
+     {
+      "id": 31,
+      "name": "Swamp",
+      "types": "Basic Land - Swamp",
+      "text": "({T}: Add {B}.)"
+     },
+     {
+      "id": 32,
+      "name": "Swamp",
+      "types": "Basic Land - Swamp",
+      "text": "({T}: Add {B}.)"
+     }
+    ],
+    "lands_total": 6,
+    "lands_untapped": 6,
+    "mana_available": 6,
+    "mana_sources": [
+     "Deserted Beach: {T}: Add {W} or {U}.",
+     "Deserted Beach: {T}: Add {W} or {U}.",
+     "Deserted Beach: {T}: Add {W} or {U}.",
+     "Swamp: {T}: Add {B}.",
+     "Swamp: {T}: Add {B}.",
+     "Swamp: {T}: Add {B}."
+    ],
+    "graveyard": [],
+    "graveyard_count": 0,
+    "known_library": [
+     {
+      "name": "Swamp",
+      "from_top": 1
+     },
+     {
+      "name": "Vampire's Kiss",
+      "from_bottom": 1
+     },
+     {
+      "name": "Deserted Beach",
+      "from_top": 2
+     },
+     {
+      "name": "Surgehacker Mech",
+      "from_bottom": 2
+     },
+     {
+      "name": "High-Speed Hoverbike",
+      "from_top": 3
+     },
+     {
+      "name": "Teferi, Who Slows the Sunset",
+      "from_bottom": 3
+     },
+     {
+      "name": "Swamp",
+      "from_top": 4
+     },
+     {
+      "name": "Iron Apprentice",
+      "from_bottom": 4
+     },
+     {
+      "name": "Mechtitan Core",
+      "from_top": 5
+     },
+     {
+      "name": "Swamp",
+      "from_bottom": 5
+     },
+     {
+      "name": "Raffine, Scheming Seer",
+      "from_top": 6
+     },
+     {
+      "name": "Deserted Beach",
+      "from_bottom": 6
+     },
+     {
+      "name": "Oswald Fiddlebender",
+      "from_top": 7
+     },
+     {
+      "name": "Deserted Beach",
+      "from_bottom": 7
+     },
+     {
+      "name": "Getaway Car",
+      "from_top": 8
+     },
+     {
+      "name": "Murder",
+      "from_bottom": 8
+     }
+    ]
+   },
+   {
+    "name": "Urza",
+    "life": 14,
+    "alive": true,
+    "hand_count": 0,
+    "library_count": 10,
+    "lands_played_this_turn": 0,
+    "max_land_plays": 1,
+    "command_zone": [
+     {
+      "id": 49,
+      "name": "Urza, Lord High Artificer",
+      "mana_cost": "{2}{U}{U}",
+      "mana_value": 4,
+      "types": "Legendary Creature - Human Artificer",
+      "is_commander": true,
+      "times_cast": 4,
+      "text": "When Urza, Lord High Artificer enters, create a 0/0 colorless Construct artifact creature token with \"This token gets +1/+1 for each artifact you control.\"\\nTap an untapped artifact you control: Add {U}.\\n{5}: Shuffle your library, then exile the top card. Until end of turn, you may play that card without paying its mana cost."
+     }
+    ],
+    "battlefield": [
+     {
+      "id": 46,
+      "name": "Iymrith, Desert Doom",
+      "types": "Legendary Creature - Dragon",
+      "text": "Flying\\nIymrith, Desert Doom has ward {4} as long as it's untapped.\\nWhenever Iymrith deals combat damage to a player, draw a card. Then if you have fewer than three cards in hand, draw cards equal to the difference.",
+      "power": 5,
+      "toughness": 5,
+      "keywords": [
+       "Flying",
+       "Ward:4"
+      ]
+     },
+     {
+      "id": 47,
+      "name": "Master of Winds",
+      "types": "Creature - Sphinx Wizard",
+      "text": "Flying\\nWhen Master of Winds enters, draw two cards, then discard a card.\\nWhenever you cast an instant, sorcery, or Wizard spell, you may have Master of Winds's base power and toughness become 4/1 or 1/4 until end of turn.",
+      "power": 1,
+      "toughness": 4,
+      "keywords": [
+       "Flying"
+      ]
+     },
+     {
+      "id": 48,
+      "name": "Needlethorn Drake",
+      "types": "Creature - Drake",
+      "text": "Flying, deathtouch",
+      "power": 1,
+      "toughness": 1,
+      "keywords": [
+       "Flying",
+       "Deathtouch"
+      ]
+     }
+    ],
+    "lands_total": 0,
+    "lands_untapped": 0,
+    "mana_available": 0,
+    "graveyard": [],
+    "graveyard_count": 0
+   }
+  ],
+  "hand": [
+   {
+    "id": 1,
+    "name": "Iron Apprentice",
+    "mana_cost": "{1}",
+    "mana_value": 1,
+    "types": "Artifact Creature - Construct",
+    "oracle_text": "Iron Apprentice enters with a +1/+1 counter on it.\\nWhen Iron Apprentice dies, if it had counters on it, put those counters on target creature you control.",
+    "power": 0,
+    "toughness": 0
+   },
+   {
+    "id": 2,
+    "name": "Getaway Car",
+    "mana_cost": "{3}",
+    "mana_value": 3,
+    "types": "Artifact - Vehicle",
+    "oracle_text": "Haste\\nWhenever Getaway Car attacks or blocks, return up to one target creature that crewed it this turn to its owner's hand.\\nCrew 1"
+   },
+   {
+    "id": 3,
+    "name": "High-Speed Hoverbike",
+    "mana_cost": "{2}",
+    "mana_value": 2,
+    "types": "Artifact - Vehicle",
+    "oracle_text": "Flash\\nFlying\\nWhen High-Speed Hoverbike enters, tap up to one target creature.\\nCrew 1 (Tap any number of creatures you control with total power 1 or more: This Vehicle becomes an artifact creature until end of turn.)"
+   },
+   {
+    "id": 4,
+    "name": "Vampire's Kiss",
+    "mana_cost": "{1}{B}",
+    "mana_value": 2,
+    "types": "Sorcery",
+    "oracle_text": "Target player loses 2 life and you gain 2 life. Create two Blood tokens. (They're artifacts with \"{1}, {T}, Discard a card, Sacrifice this token: Draw a card.\")"
+   },
+   {
+    "id": 5,
+    "name": "Murder",
+    "mana_cost": "{1}{B}{B}",
+    "mana_value": 3,
+    "types": "Instant",
+    "oracle_text": "Destroy target creature."
+   }
+  ],
+  "stack": [],
+  "recent_log": [],
+  "log_size": 7,
+  "known_texts": {
+   "Deserted Beach": "[Land] Deserted Beach enters tapped unless you control two or more other lands.\\n{T}: Add {W} or {U}.",
+   "High-Speed Hoverbike": "{2} [Artifact - Vehicle] Flash\\nFlying\\nWhen High-Speed Hoverbike enters, tap up to one target creature.\\nCrew 1 (Tap any number of creatures you control with total power 1 or more: This Vehicle becomes an artifact creature until end of turn.)",
+   "Mechtitan Core": "{2} [Artifact - Vehicle] {5}, Exile Mechtitan Core and four other artifact creatures and/or Vehicles you control: Create Mechtitan, a legendary 10/10 Construct artifact creature token with flying, vigilance, trample, lifelink, and haste that's all colors. When that token leaves the battlefield, return all cards exiled with Mechtitan Core except Mechtitan Core to the battlefield tapped under their owners' control.\\nCrew 2",
+   "Raffine, Scheming Seer": "{W}{U}{B} [Legendary Creature - Sphinx Demon 1/4] Flying, ward {1}\\nWhenever you attack, target attacking creature connives X, where X is the number of attacking creatures. (Draw X cards, then discard X cards. Put a +1/+1 counter on that creature for each nonland card discarded this way.)",
+   "Oswald Fiddlebender": "{1}{W} [Legendary Creature - Gnome Artificer 2/2] Magical Tinkering — {W}, {T}, Sacrifice an artifact: Search your library for an artifact card with mana value equal to 1 plus the sacrificed artifact's mana value, put it onto the battlefield, then shuffle. Activate only as a sorcery.",
+   "Getaway Car": "{3} [Artifact - Vehicle] Haste\\nWhenever Getaway Car attacks or blocks, return up to one target creature that crewed it this turn to its owner's hand.\\nCrew 1",
+   "Murder": "{1}{B}{B} [Instant] Destroy target creature.",
+   "Iron Apprentice": "{1} [Artifact Creature - Construct 0/0] Iron Apprentice enters with a +1/+1 counter on it.\\nWhen Iron Apprentice dies, if it had counters on it, put those counters on target creature you control.",
+   "Teferi, Who Slows the Sunset": "{2}{W}{U} [Legendary Planeswalker - Teferi] [+1]: Choose up to one target artifact, up to one target creature, and up to one target land. Untap the chosen permanents you control. Tap the chosen permanents you don't control. You gain 2 life.\\n[-2]: Look at the top three cards of your library. Put one of them into your hand and the rest on the bottom of your library in any order.\\n[-7]: You get an emblem with \"Untap all permanents you control during each opponent's untap step\" and \"You draw a card during each opponent's draw step.\"",
+   "Surgehacker Mech": "{4} [Artifact - Vehicle] Menace\\nWhen Surgehacker Mech enters, it deals damage equal to twice the number of Vehicles you control to target creature or planeswalker an opponent controls.\\nCrew 4",
+   "Vampire's Kiss": "{1}{B} [Sorcery] Target player loses 2 life and you gain 2 life. Create two Blood tokens. (They're artifacts with \"{1}, {T}, Discard a card, Sacrifice this token: Draw a card.\")"
+  }
+ },
+ "kind": {
+  "opponents": 1,
+  "their_life": {
+   "Urza": 14
+  },
+  "won_by": [
+   "combat damage"
+  ],
+  "plays": 9,
+  "questions": 19,
+  "extra_turns": 0,
+  "shuffles": 1,
+  "attack_wins": "no",
+  "forge_ai_wins_unopposed": false,
+  "random_wins_unopposed": "0/20"
+ },
+ "measure": {
+  "score": 0.0,
+  "bits": 0.0,
+  "decisions": 33,
+  "losing": 0,
+  "trapped": 0,
+  "plays": 8,
+  "forks": 0,
+  "first": [
+   10,
+   10
+  ],
+  "pages": 34
+ },
+ "proof": {
+  "book": [
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Activate Oswald Fiddlebender: Magical Tinkering — {W}, {T}, Sacrifice an artifact: Search your library for an artifact card with mana value equal to 1 plus the sacrificed artifact's mana value, put it onto the battlefield, then shuffle. Activate only as a sorcery.",
+    "of": 10,
+    "then": 1
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "Oswald Fiddlebender",
+     "Sacrifice 1 to pay: Sacrifice an artifact",
+     "MAIN1"
+    ],
+    "say": "Mechtitan Core {2} — Artifact - Vehicle",
+    "of": 2,
+    "then": 2
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 3
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "Oswald Fiddlebender",
+     "Select a card from your library",
+     "MAIN1"
+    ],
+    "say": "Getaway Car {3} — Artifact - Vehicle",
+    "of": 2,
+    "then": 4
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Iron Apprentice {1}",
+    "of": 8,
+    "then": 5
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 4,
+    "then": 6
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast High-Speed Hoverbike {2}",
+    "of": 7,
+    "then": 7
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 8
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "High-Speed Hoverbike",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Master of Winds 1/4 (Urza's, Battlefield)",
+    "of": 7,
+    "then": 9
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 10
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Activate High-Speed Hoverbike: Crew 1 (Tap any number of creatures you control with total power 1 or more: CARDNAME becomes an artifact creature until end of turn.)",
+    "of": 5,
+    "then": 11
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "High-Speed Hoverbike",
+     "Tap creatures to pay: Crew 1",
+     "MAIN1"
+    ],
+    "say": "Iron Apprentice {1} — Artifact Creature - Construct, power 1",
+    "of": 3,
+    "then": 12
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 13
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Activate Getaway Car: Crew 1 (Tap any number of creatures you control with total power 1 or more: CARDNAME becomes an artifact creature until end of turn.)",
+    "of": 6,
+    "then": 14
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "Getaway Car",
+     "Tap creatures to pay: Crew 1",
+     "MAIN1"
+    ],
+    "say": "High-Speed Hoverbike {2} — Artifact Creature - Vehicle, power 2",
+    "of": 3,
+    "then": 15
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 16
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Activate Surgehacker Mech: Crew 4 (Tap any number of creatures you control with total power 4 or more: CARDNAME becomes an artifact creature until end of turn.)",
+    "of": 6,
+    "then": 17
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "Surgehacker Mech",
+     "Tap creatures to pay: Crew 4",
+     "MAIN1"
+    ],
+    "say": "Getaway Car {3} — Artifact Creature - Vehicle, power 4",
+    "of": 2,
+    "then": 18
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 19
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Activate Teferi, Who Slows the Sunset: +1: Choose up to one target artifact, up to one target creature, and up to one target land. Untap the chosen permanents you control. Tap the chosen permanents you don't control. You gain 2 life.",
+    "of": 5,
+    "then": 20
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Teferi, Who Slows the Sunset",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Getaway Car 4/3 (yours, Battlefield)",
+    "of": 5,
+    "then": 21
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Teferi, Who Slows the Sunset",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Oswald Fiddlebender 3/3 (yours, Battlefield)",
+    "of": 10,
+    "then": 22
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Teferi, Who Slows the Sunset",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Deserted Beach (yours, Battlefield) [tapped] (2 copies)",
+    "of": 5,
+    "then": 23
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 24
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority (go on to the next step)",
+    "of": 7,
+    "then": 25
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_BEGIN"
+    ],
+    "say": "Pass priority",
+    "of": 4,
+    "then": 26
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Getaway Car 4/3 [Crew:1, Haste]: Attack Urza, 14 life, 2 untapped creature(s) / Oswald Fiddlebender 3/3: Attack Urza, 14 life, 2 untapped creature(s) / Raffine, Scheming Seer 2/5 [Flying, Ward:1]: Attack Urza, 14 life, 2 untapped creature(s) / Surgehacker Mech 5/5 [Crew:4, Menace]: Attack Urza, 14 life, 2 untapped creature(s)",
+    "of": 16,
+    "then": 27
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "",
+     "Order your simultaneous triggers: list all of them, the first to resolve first",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Raffine, Scheming Seer (trigger) / Getaway Car (trigger)",
+    "of": 2,
+    "then": 28
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Getaway Car",
+     "Choose targets",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "High-Speed Hoverbike 2/2 (yours, Battlefield)",
+    "of": 2,
+    "then": 29
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Raffine, Scheming Seer",
+     "Choose targets",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Surgehacker Mech 5/5 (yours, Battlefield)",
+    "of": 4,
+    "then": 30
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "Raffine, Scheming Seer",
+     "Choose 4 card(s) to discard",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Getaway Car {3} — Artifact - Vehicle / Murder {1}{B}{B} — Instant / Raffine, Scheming Seer {W}{U}{B} — Legendary Creature - Sphinx Demon / Vampire's Kiss {1}{B} — Sorcery",
+    "of": 36,
+    "then": 31
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Cast High-Speed Hoverbike {2}",
+    "of": 2,
+    "then": 32
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "High-Speed Hoverbike",
+     "Choose targets",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Needlethorn Drake 1/1 (Urza's, Battlefield)",
+    "of": 9,
+    "then": 33
+   },
+   {
+    "ask": [
+     "declare_blockers",
+     "",
+     "Declare blockers: one choice for each creature that can block",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Iymrith, Desert Doom 5/5 [Flying, Ward:4]: Block Alela's Raffine, Scheming Seer 2/5 [Flying, Ward:1] (attacking you)": -1,
+     "Iymrith, Desert Doom 5/5 [Flying, Ward:4]: Block Alela's Oswald Fiddlebender 3/3 (attacking you)": -1,
+     "Iymrith, Desert Doom 5/5 [Flying, Ward:4]: Block Alela's Surgehacker Mech 9/9 [Crew:4, Menace] (attacking you)": -1,
+     "Iymrith, Desert Doom 5/5 [Flying, Ward:4]: Block Alela's Getaway Car 4/3 [Crew:1, Haste] (attacking you)": -1,
+     "Iymrith, Desert Doom 5/5 [Flying, Ward:4]: Don't block": -1
+    }
+   }
+  ],
+  "cards": [
+   "Getaway Car",
+   "High-Speed Hoverbike",
+   "Iron Apprentice",
+   "Oswald Fiddlebender",
+   "Surgehacker Mech",
+   "Teferi, Who Slows the Sunset"
+  ],
+  "library": "shown",
+  "runs": 15,
+  "opponents_questions": 1,
+  "whole": true
+ },
+ "source": {
+  "published": "Possibility Storm - Streets of New Capenna #05",
+  "url": "https://i2.wp.com/www.possibilitystorm.com/wp-content/uploads/2022/07/latest-scaled.jpg?ssl=1"
+ },
+ "position": {
+  "names": [
+   "Alela",
+   "Urza"
+  ],
+  "round": 6,
+  "board": [
+   "p0life=20",
+   "p1life=14",
+   "turn=1",
+   "activeplayer=p0",
+   "activephase=MAIN1",
+   "p0hand=Iron Apprentice;Getaway Car;High-Speed Hoverbike;Vampire's Kiss;Murder",
+   "p0library=Mechtitan Core;Teferi, Who Slows the Sunset;High-Speed Hoverbike;Swamp;Swamp;Swamp;Getaway Car;Iron Apprentice;Deserted Beach;Deserted Beach;Deserted Beach;Vampire's Kiss;Murder;Raffine, Scheming Seer;Oswald Fiddlebender;Surgehacker Mech",
+   "p0battlefield=Teferi, Who Slows the Sunset|Counters:LOYALTY=1;Raffine, Scheming Seer|Counters:P1P1=1;Oswald Fiddlebender|Counters:P1P1=1;Mechtitan Core;Surgehacker Mech;Deserted Beach;Deserted Beach;Deserted Beach;Swamp;Swamp;Swamp",
+   "p1battlefield=Iymrith, Desert Doom;Master of Winds;Needlethorn Drake",
+   "p0precast=Ancestral Knowledge:TrigShuffle",
+   "p1library=Plains;Island;Swamp;Mountain;Forest;Plains;Island;Swamp;Mountain;Forest",
+   "p0command=Alela, Artful Provocateur|IsCommander",
+   "p1command=Urza, Lord High Artificer|IsCommander"
+  ],
+  "copies": [],
+  "commander_damage": [],
+  "commander_casts": [
+   {
+    "owner": 0,
+    "commander": "Alela, Artful Provocateur",
+    "n": 4
+   },
+   {
+    "owner": 1,
+    "commander": "Urza, Lord High Artificer",
+    "n": 4
+   }
+  ]
+ }
+}

@@ -1,0 +1,423 @@
+{
+ "id": "possibility-storm-marvel-super-heroes-d27e6",
+ "scored": "won if the game is won before an opponent takes a turn, or by its draw from an empty library",
+ "to_move": "Xenagos",
+ "commander": [
+  "Xenagos, God of Revels"
+ ],
+ "theme": "Possibility Storm - Marvel Super Heroes #01",
+ "shown": {
+  "hands": true,
+  "library": true
+ },
+ "view": {
+  "turn": 1,
+  "round": 6,
+  "phase": "MAIN1",
+  "active_player": "Xenagos",
+  "priority_player": "Xenagos",
+  "viewer": "Xenagos",
+  "is_your_turn": true,
+  "players": [
+   {
+    "name": "Xenagos",
+    "life": 20,
+    "alive": true,
+    "hand_count": 5,
+    "library_count": 5,
+    "lands_played_this_turn": 0,
+    "max_land_plays": 1,
+    "command_zone": [
+     {
+      "id": 19,
+      "name": "Xenagos, God of Revels",
+      "mana_cost": "{3}{R}{G}",
+      "mana_value": 5,
+      "types": "Legendary Enchantment Creature - God",
+      "is_commander": true,
+      "times_cast": 4,
+      "text": "Indestructible\\nAs long as your devotion to red and green is less than seven, Xenagos isn't a creature.\\nAt the beginning of combat on your turn, another target creature you control gains haste and gets +X/+X until end of turn, where X is that creature's power."
+     }
+    ],
+    "battlefield": [
+     {
+      "id": 11,
+      "name": "Thor, Asgard's Avenger",
+      "types": "Legendary Creature - God Warrior Hero",
+      "text": "Flying\\nIf another source you control would deal damage to an opponent or a permanent an opponent controls, it deals that much damage plus 1 instead.",
+      "power": 4,
+      "toughness": 4,
+      "keywords": [
+       "Flying"
+      ]
+     },
+     {
+      "id": 12,
+      "name": "Knight of Wundagore",
+      "types": "Creature - Cat Knight Villain",
+      "text": "Trample\\nWhenever you put a +1/+1 counter on another creature, put a +1/+1 counter on this creature. This ability triggers only once each turn.",
+      "power": 3,
+      "toughness": 2,
+      "keywords": [
+       "Trample"
+      ],
+      "counters": {
+       "+1/+1": 1
+      }
+     },
+     {
+      "id": 13,
+      "name": "Knight of Wundagore",
+      "types": "Creature - Cat Knight Villain",
+      "text": "Trample\\nWhenever you put a +1/+1 counter on another creature, put a +1/+1 counter on this creature. This ability triggers only once each turn.",
+      "power": 3,
+      "toughness": 2,
+      "keywords": [
+       "Trample"
+      ],
+      "counters": {
+       "+1/+1": 1
+      }
+     },
+     {
+      "id": 14,
+      "name": "Mountain",
+      "types": "Basic Land - Mountain",
+      "text": "({T}: Add {R}.)"
+     },
+     {
+      "id": 15,
+      "name": "Mountain",
+      "types": "Basic Land - Mountain",
+      "text": "({T}: Add {R}.)"
+     },
+     {
+      "id": 16,
+      "name": "Mountain",
+      "types": "Basic Land - Mountain",
+      "text": "({T}: Add {R}.)"
+     },
+     {
+      "id": 17,
+      "name": "Forest",
+      "types": "Basic Land - Forest",
+      "text": "({T}: Add {G}.)"
+     },
+     {
+      "id": 18,
+      "name": "Forest",
+      "types": "Basic Land - Forest",
+      "text": "({T}: Add {G}.)"
+     }
+    ],
+    "lands_total": 5,
+    "lands_untapped": 5,
+    "mana_available": 5,
+    "mana_sources": [
+     "Mountain: {T}: Add {R}.",
+     "Mountain: {T}: Add {R}.",
+     "Mountain: {T}: Add {R}.",
+     "Forest: {T}: Add {G}.",
+     "Forest: {T}: Add {G}."
+    ],
+    "graveyard": [],
+    "graveyard_count": 0,
+    "known_library": [
+     {
+      "name": "Plains",
+      "from_top": 1
+     },
+     {
+      "name": "Forest",
+      "from_bottom": 1
+     },
+     {
+      "name": "Island",
+      "from_top": 2
+     },
+     {
+      "name": "Mountain",
+      "from_bottom": 2
+     },
+     {
+      "name": "Swamp",
+      "from_top": 3
+     }
+    ]
+   },
+   {
+    "name": "Azusa",
+    "life": 15,
+    "alive": true,
+    "hand_count": 0,
+    "library_count": 10,
+    "lands_played_this_turn": 0,
+    "max_land_plays": 1,
+    "command_zone": [
+     {
+      "id": 34,
+      "name": "Azusa, Lost but Seeking",
+      "mana_cost": "{2}{G}",
+      "mana_value": 3,
+      "types": "Legendary Creature - Human Monk",
+      "is_commander": true,
+      "times_cast": 4,
+      "text": "You may play two additional lands on each of your turns."
+     }
+    ],
+    "battlefield": [
+     {
+      "id": 32,
+      "name": "Stick, Fearless Mentor",
+      "types": "Legendary Creature - Human Monk Hero",
+      "text": "First strike\\nWhenever a source you control deals damage to you, exile the top card of your library. You may play it until the end of your next turn. This ability triggers only once each turn.",
+      "power": 2,
+      "toughness": 1,
+      "keywords": [
+       "First Strike"
+      ]
+     },
+     {
+      "id": 33,
+      "name": "Ares, God of War",
+      "types": "Legendary Creature - God Warrior Villain",
+      "text": "Ares attacks each combat if able.\\nWhenever an attacking creature you control dies, return that card to its owner's hand.",
+      "power": 4,
+      "toughness": 3
+     }
+    ],
+    "lands_total": 0,
+    "lands_untapped": 0,
+    "mana_available": 0,
+    "graveyard": [],
+    "graveyard_count": 0
+   }
+  ],
+  "hand": [
+   {
+    "id": 1,
+    "name": "Mjölnir, Hammer of Thor",
+    "mana_cost": "{3}{R}",
+    "mana_value": 4,
+    "types": "Legendary Artifact - Equipment",
+    "oracle_text": "When Mjölnir enters, it deals 4 damage to up to one target creature.\\nDouble all damage equipped creature would deal.\\nEquip worthy {1} (A creature is worthy if it's a legendary non-Villain that's red and/or white.)\\n{2}{R}, Discard this card: It deals 2 damage to each creature."
+   },
+   {
+    "id": 2,
+    "name": "Restorative Technique",
+    "mana_cost": "{2}{G}",
+    "mana_value": 3,
+    "types": "Sorcery",
+    "oracle_text": "Target player gains 2 life, then searches their library for a basic land card, puts it onto the battlefield tapped, then shuffles. Put a +1/+1 counter on up to one target creature."
+   },
+   {
+    "id": 3,
+    "name": "Lightning Strike",
+    "mana_cost": "{1}{R}",
+    "mana_value": 2,
+    "types": "Instant",
+    "oracle_text": "Lightning Strike deals 3 damage to any target."
+   },
+   {
+    "id": 4,
+    "name": "Heroic Feast",
+    "mana_cost": "{2}{G}",
+    "mana_value": 3,
+    "types": "Enchantment",
+    "oracle_text": "When this enchantment enters, create a Food token. (It's an artifact with \"{2}, {T}, Sacrifice this token: You gain 3 life.\")\\nWhenever you gain life, choose up to that many target creatures you control. Put a +1/+1 counter on each of them."
+   },
+   {
+    "id": 5,
+    "name": "Photon Blast Barrage",
+    "mana_cost": "{X}{R}{R}",
+    "mana_value": 2,
+    "types": "Sorcery",
+    "oracle_text": "When you cast this spell, copy it X times. You may choose new targets for the copies.\\nPhoton Blast Barrage deals 1 damage to target creature."
+   }
+  ],
+  "stack": [],
+  "recent_log": [],
+  "log_size": 3
+ },
+ "kind": {
+  "opponents": 1,
+  "their_life": {
+   "Azusa": 15
+  },
+  "won_by": [
+   "combat damage"
+  ],
+  "plays": 3,
+  "questions": 3,
+  "extra_turns": 0,
+  "shuffles": 0,
+  "attack_wins": "no",
+  "forge_ai_wins_unopposed": false,
+  "random_wins_unopposed": "0/20"
+ },
+ "measure": {
+  "score": 22.1,
+  "bits": 9.2,
+  "decisions": 8,
+  "losing": 5,
+  "trapped": 2,
+  "plays": 2,
+  "forks": 1,
+  "first": [
+   5,
+   7
+  ],
+  "pages": 9
+ },
+ "proof": {
+  "book": [
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Photon Blast Barrage {X}{R}{R}",
+    "of": 7,
+    "then": 1
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Photon Blast Barrage",
+     "Choose X",
+     "MAIN1"
+    ],
+    "say": "1",
+    "of": 4,
+    "then": 2
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Photon Blast Barrage",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Stick, Fearless Mentor 2/1 (Azusa's, Battlefield)",
+    "of": 4,
+    "then": 3
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Lightning Strike {1}{R}",
+    "of": 2,
+    "then": 4
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Lightning Strike",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Azusa, 15 life",
+    "of": 6,
+    "then": 5
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Photon Blast Barrage",
+     "Choose the targets (you may keep the current ones)",
+     "MAIN1"
+    ],
+    "say": "Ares, God of War 4/3 (Azusa's, Battlefield)",
+    "of": 4,
+    "then": 6
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Knight of Wundagore 3/2 [Trample]: Attack Azusa, 11 life, 1 untapped creature(s) / Knight of Wundagore 3/2 [Trample]: Attack Azusa, 11 life, 1 untapped creature(s) / Thor, Asgard's Avenger 4/4 [Flying]: Attack Azusa, 11 life, 1 untapped creature(s)",
+    "of": 6,
+    "then": 7
+   },
+   {
+    "ask": [
+     "declare_blockers",
+     "",
+     "Declare blockers: one choice for each creature that can block",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Ares, God of War 4/3: Block Xenagos's Knight of Wundagore 3/2 [Trample] #1 (attacking you)": 8,
+     "Ares, God of War 4/3: Don't block": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Knight of Wundagore",
+     "Combat damage: 3 to divide. How much tramples over to Azusa, 11 life?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "2",
+    "of": 3,
+    "then": -1
+   }
+  ],
+  "cards": [
+   "Lightning Strike",
+   "Photon Blast Barrage"
+  ],
+  "library": "shown",
+  "runs": 6,
+  "opponents_questions": 1,
+  "whole": true
+ },
+ "source": {
+  "published": "Possibility Storm - Marvel Super Heroes #01",
+  "url": "https://www.patreon.com/mtgpuzzles/posts/marvel-super-1-161116090"
+ },
+ "position": {
+  "names": [
+   "Xenagos",
+   "Azusa"
+  ],
+  "round": 6,
+  "board": [
+   "turn=1",
+   "activeplayer=p0",
+   "activephase=MAIN1",
+   "p0life=20",
+   "p0hand=Mjölnir, Hammer of Thor;Restorative Technique;Lightning Strike;Heroic Feast;Photon Blast Barrage",
+   "p0battlefield=Thor, Asgard's Avenger;Knight of Wundagore|Counters:P1P1=1;Knight of Wundagore|Counters:P1P1=1;Mountain;Mountain;Mountain;Forest;Forest",
+   "p1life=15",
+   "p1battlefield=Stick, Fearless Mentor;Ares, God of War",
+   "p0library=Plains;Island;Swamp;Mountain;Forest",
+   "p1library=Plains;Island;Swamp;Mountain;Forest;Plains;Island;Swamp;Mountain;Forest",
+   "p0command=Xenagos, God of Revels|IsCommander",
+   "p1command=Azusa, Lost but Seeking|IsCommander"
+  ],
+  "copies": [],
+  "commander_damage": [],
+  "commander_casts": [
+   {
+    "owner": 0,
+    "commander": "Xenagos, God of Revels",
+    "n": 4
+   },
+   {
+    "owner": 1,
+    "commander": "Azusa, Lost but Seeking",
+    "n": 4
+   }
+  ]
+ }
+}

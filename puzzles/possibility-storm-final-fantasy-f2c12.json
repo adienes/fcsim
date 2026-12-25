@@ -1,0 +1,437 @@
+{
+ "id": "possibility-storm-final-fantasy-f2c12",
+ "scored": "won if the game is won before an opponent takes a turn, or by its draw from an empty library",
+ "to_move": "Yidris",
+ "commander": [
+  "Yidris, Maelstrom Wielder"
+ ],
+ "theme": "Possibility Storm - Final Fantasy #04",
+ "shown": {
+  "hands": true,
+  "library": true
+ },
+ "view": {
+  "turn": 1,
+  "round": 6,
+  "phase": "CLEANUP",
+  "active_player": "Zur the Enchanter",
+  "priority_player": "Zur the Enchanter",
+  "viewer": "Yidris",
+  "is_your_turn": false,
+  "players": [
+   {
+    "name": "Yidris",
+    "life": 20,
+    "alive": true,
+    "hand_count": 5,
+    "library_count": 1,
+    "lands_played_this_turn": 0,
+    "max_land_plays": 1,
+    "command_zone": [
+     {
+      "id": 15,
+      "name": "Yidris, Maelstrom Wielder",
+      "mana_cost": "{U}{B}{R}{G}",
+      "mana_value": 4,
+      "types": "Legendary Creature - Ogre Wizard",
+      "is_commander": true,
+      "times_cast": 4,
+      "text": "Trample\\nWhenever Yidris, Maelstrom Wielder deals combat damage to a player, as you cast spells from your hand this turn, they gain cascade. (When you cast the spell, exile cards from the top of your library until you exile a nonland card that costs less. You may cast it without paying its mana cost. Put the exiled cards on the bottom in a random order.)"
+     }
+    ],
+    "battlefield": [
+     {
+      "id": 7,
+      "name": "Generous Plunderer",
+      "types": "Creature - Human Rogue",
+      "text": "Menace\\nAt the beginning of your upkeep, you may create a Treasure token. When you do, target opponent creates a tapped Treasure token.\\nWhenever Generous Plunderer attacks, it deals damage to defending player equal to the number of artifacts they control.",
+      "power": 2,
+      "toughness": 2,
+      "keywords": [
+       "Menace"
+      ]
+     },
+     {
+      "id": 8,
+      "name": "Barbed Servitor",
+      "types": "Artifact Creature - Construct",
+      "text": "Indestructible\\nWhen Barbed Servitor enters, suspect it. (It has menace and can't block.)\\nWhenever Barbed Servitor deals combat damage to a player, you draw a card and you lose 1 life.\\nWhenever Barbed Servitor is dealt damage, target opponent loses that much life.",
+      "power": 1,
+      "toughness": 1,
+      "keywords": [
+       "Indestructible",
+       "Menace"
+      ]
+     },
+     {
+      "id": 9,
+      "name": "Evolved Sleeper",
+      "types": "Creature - Human",
+      "text": "{B}: Evolved Sleeper becomes a Human Cleric with base power and toughness 2/2.\\n{1}{B}: If Evolved Sleeper is a Cleric, put a deathtouch counter on it and it becomes a Phyrexian Human Cleric with base power and toughness 3/3.\\n{1}{B}{B}: If Evolved Sleeper is a Phyrexian, put a +1/+1 counter on it, then you draw a card and you lose 1 life.",
+      "power": 1,
+      "toughness": 1
+     },
+     {
+      "id": 10,
+      "name": "Forest",
+      "types": "Basic Land - Forest",
+      "text": "({T}: Add {G}.)"
+     },
+     {
+      "id": 11,
+      "name": "Swamp",
+      "types": "Basic Land - Swamp",
+      "text": "({T}: Add {B}.)"
+     },
+     {
+      "id": 12,
+      "name": "Swamp",
+      "types": "Basic Land - Swamp",
+      "text": "({T}: Add {B}.)"
+     },
+     {
+      "id": 13,
+      "name": "Mountain",
+      "types": "Basic Land - Mountain",
+      "text": "({T}: Add {R}.)"
+     },
+     {
+      "id": 14,
+      "name": "Mountain",
+      "types": "Basic Land - Mountain",
+      "text": "({T}: Add {R}.)"
+     }
+    ],
+    "lands_total": 5,
+    "lands_untapped": 5,
+    "mana_available": 5,
+    "mana_sources": [
+     "Forest: {T}: Add {G}.",
+     "Swamp: {T}: Add {B}.",
+     "Swamp: {T}: Add {B}.",
+     "Mountain: {T}: Add {R}.",
+     "Mountain: {T}: Add {R}."
+    ],
+    "graveyard": [],
+    "graveyard_count": 0,
+    "known_library": [
+     {
+      "name": "Opt",
+      "from_top": 1
+     }
+    ]
+   },
+   {
+    "name": "Zur the Enchanter",
+    "life": 17,
+    "alive": true,
+    "hand_count": 0,
+    "library_count": 10,
+    "lands_played_this_turn": 0,
+    "max_land_plays": 1,
+    "command_zone": [
+     {
+      "id": 30,
+      "name": "Zur the Enchanter",
+      "mana_cost": "{1}{W}{U}{B}",
+      "mana_value": 4,
+      "types": "Legendary Creature - Human Wizard",
+      "is_commander": true,
+      "times_cast": 4,
+      "text": "Flying\\nWhenever Zur the Enchanter attacks, you may search your library for an enchantment card with mana value 3 or less, put it onto the battlefield, then shuffle."
+     }
+    ],
+    "battlefield": [
+     {
+      "id": 28,
+      "name": "Ancient Adamantoise",
+      "types": "Creature - Turtle",
+      "text": "Vigilance, ward {3}\\nDamage isn't removed from this creature during cleanup steps.\\nAll damage that would be dealt to you and other permanents you control is dealt to this creature instead.\\nWhen this creature dies, exile it and create ten tapped Treasure tokens.",
+      "power": 8,
+      "toughness": 20,
+      "keywords": [
+       "Vigilance",
+       "Ward:3"
+      ]
+     },
+     {
+      "id": 29,
+      "name": "Synapse Necromage",
+      "types": "Creature - Fungus Wizard",
+      "text": "When Synapse Necromage dies, create two 1/1 black Fungus creature tokens with \"This creature can't block.\"",
+      "power": 3,
+      "toughness": 1
+     }
+    ],
+    "lands_total": 0,
+    "lands_untapped": 0,
+    "mana_available": 0,
+    "graveyard": [],
+    "graveyard_count": 0
+   }
+  ],
+  "hand": [
+   {
+    "id": 1,
+    "name": "Caught Red-Handed",
+    "mana_cost": "{4}{R}",
+    "mana_value": 5,
+    "types": "Instant",
+    "oracle_text": "This spell can't be countered. (This includes by the ward ability.)\\nGain control of target creature until end of turn. Untap that creature. It gains haste until end of turn. Suspect it. (It has menace and can't block.)"
+   },
+   {
+    "id": 2,
+    "name": "Molten Duplication",
+    "mana_cost": "{1}{R}",
+    "mana_value": 2,
+    "types": "Sorcery",
+    "oracle_text": "Create a token that's a copy of target artifact or creature you control, except it's an artifact in addition to its other types. It gains haste until end of turn. Sacrifice it at the beginning of the next end step."
+   },
+   {
+    "id": 3,
+    "name": "Cornered by Black Mages",
+    "mana_cost": "{1}{B}{B}",
+    "mana_value": 3,
+    "types": "Sorcery",
+    "oracle_text": "Target opponent sacrifices a creature of their choice.\\nCreate a 0/1 black Wizard creature token with \"Whenever you cast a noncreature spell, this token deals 1 damage to each opponent.\""
+   },
+   {
+    "id": 4,
+    "name": "Curse of the Werefox",
+    "mana_cost": "{2}{G}",
+    "mana_value": 3,
+    "types": "Sorcery",
+    "oracle_text": "Create a Monster Role token attached to target creature you control. When you do, that creature fights up to one target creature you don't control. (If you control another Role on it, put that one into the graveyard. Enchanted creature gets +1/+1 and has trample. Creatures that fight each deal damage equal to their power to the other.)"
+   },
+   {
+    "id": 5,
+    "name": "Fire Magic",
+    "mana_cost": "{R}",
+    "mana_value": 1,
+    "types": "Instant",
+    "oracle_text": "Tiered (Choose one additional cost.)\\n• Fire — {0} — Fire Magic deals 1 damage to each creature.\\n• Fira — {2} — Fire Magic deals 2 damage to each creature.\\n• Firaga — {5} — Fire Magic deals 3 damage to each creature."
+   }
+  ],
+  "stack": [],
+  "recent_log": [],
+  "log_size": 3,
+  "known_texts": {
+   "Opt": "{U} [Instant] Scry 1.\\nDraw a card."
+  }
+ },
+ "kind": {
+  "opponents": 1,
+  "their_life": {
+   "Zur the Enchanter": 17
+  },
+  "won_by": [
+   "combat damage"
+  ],
+  "plays": 6,
+  "questions": 8,
+  "extra_turns": 0,
+  "shuffles": 0,
+  "attack_wins": "no",
+  "forge_ai_wins_unopposed": false,
+  "random_wins_unopposed": "0/20"
+ },
+ "measure": {},
+ "proof": {
+  "book": [
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Zur the Enchanter's turn: choose a play or pass",
+     "CLEANUP"
+    ],
+    "say": "Cast Caught Red-Handed {4}{R}",
+    "of": 6,
+    "then": 1
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Caught Red-Handed",
+     "Choose targets",
+     "CLEANUP"
+    ],
+    "say": "Ancient Adamantoise 8/20 (Zur the Enchanter's, Battlefield)",
+    "of": 5,
+    "then": 2
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "UPKEEP"
+    ],
+    "say": "Activate Evolved Sleeper: {1}{B}{B}: If CARDNAME is a Phyrexian, put a +1/+1 counter on it, then you draw a card and you lose 1 life.",
+    "of": 5,
+    "then": 3
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "UPKEEP"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 4
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "UPKEEP"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 5
+   },
+   {
+    "ask": [
+     "confirm",
+     "Generous Plunderer",
+     "Use this optional triggered ability",
+     "UPKEEP"
+    ],
+    "say": "Yes: put it on the stack",
+    "of": 2,
+    "then": 6
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "UPKEEP"
+    ],
+    "say": "Activate Treasure Token: {T}, Sacrifice this token: Add one mana of any color.",
+    "of": 5,
+    "then": 7
+   },
+   {
+    "ask": [
+     "choose_entity",
+     "Treasure Token",
+     "Select Mana to Produce",
+     "UPKEEP"
+    ],
+    "say": "red",
+    "of": 5,
+    "then": 8
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "UPKEEP"
+    ],
+    "say": "Cast Fire Magic {R}",
+    "of": 2,
+    "then": 9
+   },
+   {
+    "ask": [
+     "choose_modes",
+     "Fire Magic",
+     "Choose modes",
+     "UPKEEP"
+    ],
+    "say": "CARDNAME deals 1 damage to each creature.",
+    "of": 3,
+    "then": 10
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Molten Duplication {1}{R}",
+    "of": 2,
+    "then": 11
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Molten Duplication",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Ancient Adamantoise 8/20 (yours, Battlefield)",
+    "of": 4,
+    "then": 12
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Ancient Adamantoise 8/20 [Vigilance, Ward:3, Haste, Menace]: Attack Zur the Enchanter, 17 life, 2 untapped creature(s) / Ancient Adamantoise 8/20 [Vigilance, Ward:3, Haste]: Attack Zur the Enchanter, 17 life, 2 untapped creature(s) / Barbed Servitor 1/1 [Indestructible, Menace]: Attack Zur the Enchanter, 17 life, 2 untapped creature(s) / Evolved Sleeper 1/1: Attack Zur the Enchanter, 17 life, 2 untapped creature(s) / Generous Plunderer 2/2 [Menace]: Attack Zur the Enchanter, 17 life, 2 untapped creature(s)",
+    "of": 32,
+    "then": -1
+   }
+  ],
+  "cards": [
+   "Caught Red-Handed",
+   "Evolved Sleeper",
+   "Fire Magic",
+   "Molten Duplication",
+   "Treasure Token"
+  ],
+  "library": "shown",
+  "runs": 3,
+  "opponents_questions": 0,
+  "whole": true
+ },
+ "source": {
+  "published": "Possibility Storm - Final Fantasy #04",
+  "url": "https://i0.wp.com/www.possibilitystorm.com/wp-content/uploads/2025/07/latest-1-scaled.jpg?ssl=1"
+ },
+ "position": {
+  "names": [
+   "Yidris",
+   "Zur the Enchanter"
+  ],
+  "round": 6,
+  "board": [
+   "turn=1",
+   "activeplayer=p1",
+   "activephase=CLEANUP",
+   "activephaseadvance=UPKEEP",
+   "p0life=20",
+   "p0hand=Caught Red-Handed;Molten Duplication;Cornered by Black Mages;Curse of the Werefox;Fire Magic",
+   "p0battlefield=Generous Plunderer;Barbed Servitor|Suspected;Evolved Sleeper;Forest;Swamp;Swamp;Mountain;Mountain",
+   "p0library=Opt",
+   "p1life=17",
+   "p1battlefield=Ancient Adamantoise|Damage:4;Synapse Necromage",
+   "p1library=Plains;Island;Swamp;Mountain;Forest;Plains;Island;Swamp;Mountain;Forest",
+   "p0command=Yidris, Maelstrom Wielder|IsCommander",
+   "p1command=Zur the Enchanter|IsCommander"
+  ],
+  "copies": [],
+  "commander_damage": [],
+  "commander_casts": [
+   {
+    "owner": 0,
+    "commander": "Yidris, Maelstrom Wielder",
+    "n": 4
+   },
+   {
+    "owner": 1,
+    "commander": "Zur the Enchanter",
+    "n": 4
+   }
+  ]
+ }
+}

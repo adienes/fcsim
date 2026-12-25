@@ -1,0 +1,954 @@
+{
+ "id": "possibility-storm-strixhaven-school-of-mages-92b0e",
+ "scored": "won if the game is won before an opponent takes a turn, or by its draw from an empty library",
+ "to_move": "Muldrotha",
+ "commander": [
+  "Muldrotha, the Gravetide"
+ ],
+ "theme": "Possibility Storm - Strixhaven: School of Mages #02",
+ "shown": {
+  "hands": true,
+  "library": true
+ },
+ "view": {
+  "turn": 2,
+  "round": 6,
+  "phase": "MAIN1",
+  "active_player": "Muldrotha",
+  "priority_player": "Muldrotha",
+  "viewer": "Muldrotha",
+  "is_your_turn": true,
+  "players": [
+   {
+    "name": "Muldrotha",
+    "life": 20,
+    "alive": true,
+    "hand_count": 4,
+    "library_count": 36,
+    "lands_played_this_turn": 0,
+    "max_land_plays": 1,
+    "command_zone": [
+     {
+      "id": 54,
+      "name": "Muldrotha, the Gravetide",
+      "mana_cost": "{3}{B}{G}{U}",
+      "mana_value": 6,
+      "types": "Legendary Creature - Elemental Avatar",
+      "is_commander": true,
+      "times_cast": 4,
+      "text": "During each of your turns, you may play a land and cast a permanent spell of each permanent type from your graveyard. (If a card has multiple permanent types, choose one as you play it.)"
+     }
+    ],
+    "battlefield": [
+     {
+      "id": 41,
+      "name": "Kasmina, Enigma Sage",
+      "types": "Legendary Planeswalker - Kasmina",
+      "text": "Each other planeswalker you control has the loyalty abilities of Kasmina, Enigma Sage.\\n[+2]: Scry 1.\\n[-X]: Create a 0/0 green and blue Fractal creature token. Put X +1/+1 counters on it.\\n[-8]: Search your library for an instant or sorcery card that shares a color with this planeswalker, exile that card, then shuffle. You may cast that card without paying its mana cost.",
+      "counters": {
+       "Loyalty": 4
+      }
+     },
+     {
+      "id": 42,
+      "name": "Garruk, Cursed Huntsman",
+      "types": "Legendary Planeswalker - Garruk",
+      "text": "[0]: Create two 2/2 black and green Wolf creature tokens with \"When this token dies, put a loyalty counter on each Garruk you control.\"\\n[-3]: Destroy target creature. Draw a card.\\n[-6]: You get an emblem with \"Creatures you control get +3/+3 and have trample.\"",
+      "counters": {
+       "Loyalty": 5
+      }
+     },
+     {
+      "id": 43,
+      "name": "Gingerbrute",
+      "types": "Artifact Creature - Food Golem",
+      "text": "Haste\\n{1}: Gingerbrute can't be blocked this turn except by creatures with haste.\\n{2}, {T}, Sacrifice Gingerbrute: You gain 3 life.",
+      "power": 7,
+      "toughness": 7,
+      "keywords": [
+       "Haste"
+      ],
+      "counters": {
+       "+1/+1": 6
+      }
+     },
+     {
+      "id": 44,
+      "name": "Lorescale Coatl",
+      "types": "Creature - Snake",
+      "text": "Whenever you draw a card, put a +1/+1 counter on Lorescale Coatl.",
+      "power": 4,
+      "toughness": 4,
+      "counters": {
+       "+1/+1": 2
+      }
+     },
+     {
+      "id": 45,
+      "name": "Eyetwitch",
+      "types": "Creature - Eye Bat",
+      "text": "Flying\\nWhen Eyetwitch dies, learn. (You may reveal a Lesson card you own from outside the game and put it into your hand, or discard a card to draw a card.)",
+      "power": 1,
+      "toughness": 1,
+      "keywords": [
+       "Flying"
+      ]
+     },
+     {
+      "id": 46,
+      "name": "Necroblossom Snarl",
+      "types": "Land",
+      "text": "As Necroblossom Snarl enters, you may reveal a Swamp or Forest card from your hand. If you don't, Necroblossom Snarl enters tapped.\\n{T}: Add {B} or {G}."
+     },
+     {
+      "id": 47,
+      "name": "Necroblossom Snarl",
+      "types": "Land",
+      "text": "As Necroblossom Snarl enters, you may reveal a Swamp or Forest card from your hand. If you don't, Necroblossom Snarl enters tapped.\\n{T}: Add {B} or {G}."
+     },
+     {
+      "id": 48,
+      "name": "Necroblossom Snarl",
+      "types": "Land",
+      "text": "As Necroblossom Snarl enters, you may reveal a Swamp or Forest card from your hand. If you don't, Necroblossom Snarl enters tapped.\\n{T}: Add {B} or {G}."
+     },
+     {
+      "id": 49,
+      "name": "Necroblossom Snarl",
+      "types": "Land",
+      "text": "As Necroblossom Snarl enters, you may reveal a Swamp or Forest card from your hand. If you don't, Necroblossom Snarl enters tapped.\\n{T}: Add {B} or {G}."
+     },
+     {
+      "id": 50,
+      "name": "Vineglimmer Snarl",
+      "types": "Land",
+      "text": "As Vineglimmer Snarl enters, you may reveal a Forest or Island card from your hand. If you don't, Vineglimmer Snarl enters tapped.\\n{T}: Add {G} or {U}."
+     },
+     {
+      "id": 51,
+      "name": "Vineglimmer Snarl",
+      "types": "Land",
+      "text": "As Vineglimmer Snarl enters, you may reveal a Forest or Island card from your hand. If you don't, Vineglimmer Snarl enters tapped.\\n{T}: Add {G} or {U}."
+     },
+     {
+      "id": 52,
+      "name": "Vineglimmer Snarl",
+      "types": "Land",
+      "text": "As Vineglimmer Snarl enters, you may reveal a Forest or Island card from your hand. If you don't, Vineglimmer Snarl enters tapped.\\n{T}: Add {G} or {U}."
+     },
+     {
+      "id": 109,
+      "name": "Wolf Token",
+      "types": "Creature - Wolf",
+      "text": "When this creature dies, put a loyalty counter on each Garruk you control.",
+      "power": 2,
+      "toughness": 2
+     },
+     {
+      "id": 110,
+      "name": "Wolf Token",
+      "types": "Creature - Wolf",
+      "text": "When this creature dies, put a loyalty counter on each Garruk you control.",
+      "power": 2,
+      "toughness": 2
+     }
+    ],
+    "lands_total": 7,
+    "lands_untapped": 7,
+    "mana_available": 7,
+    "mana_sources": [
+     "Necroblossom Snarl: {T}: Add {B} or {G}.",
+     "Necroblossom Snarl: {T}: Add {B} or {G}.",
+     "Necroblossom Snarl: {T}: Add {B} or {G}.",
+     "Necroblossom Snarl: {T}: Add {B} or {G}.",
+     "Vineglimmer Snarl: {T}: Add {G} or {U}.",
+     "Vineglimmer Snarl: {T}: Add {G} or {U}.",
+     "Vineglimmer Snarl: {T}: Add {G} or {U}."
+    ],
+    "graveyard": [],
+    "graveyard_count": 0,
+    "exile": [
+     "Mystic Reflection (face down)"
+    ],
+    "known_library": [
+     {
+      "name": "Opt",
+      "from_top": 1
+     },
+     {
+      "name": "Opt",
+      "from_bottom": 1
+     },
+     {
+      "name": "Opt",
+      "from_top": 2
+     },
+     {
+      "name": "Opt",
+      "from_bottom": 2
+     },
+     {
+      "name": "Opt",
+      "from_top": 3
+     },
+     {
+      "name": "Opt",
+      "from_bottom": 3
+     },
+     {
+      "name": "Opt",
+      "from_top": 4
+     },
+     {
+      "name": "Opt",
+      "from_bottom": 4
+     },
+     {
+      "name": "Opt",
+      "from_top": 5
+     },
+     {
+      "name": "Opt",
+      "from_bottom": 5
+     },
+     {
+      "name": "Opt",
+      "from_top": 6
+     },
+     {
+      "name": "Opt",
+      "from_bottom": 6
+     },
+     {
+      "name": "Opt",
+      "from_top": 7
+     },
+     {
+      "name": "Opt",
+      "from_bottom": 7
+     },
+     {
+      "name": "Opt",
+      "from_top": 8
+     },
+     {
+      "name": "Opt",
+      "from_bottom": 8
+     },
+     {
+      "name": "Opt",
+      "from_top": 9
+     },
+     {
+      "name": "Opt",
+      "from_bottom": 9
+     },
+     {
+      "name": "Opt",
+      "from_top": 10
+     },
+     {
+      "name": "Opt",
+      "from_bottom": 10
+     },
+     {
+      "name": "Opt",
+      "from_top": 11
+     },
+     {
+      "name": "Opt",
+      "from_bottom": 11
+     },
+     {
+      "name": "Opt",
+      "from_top": 12
+     },
+     {
+      "name": "Opt",
+      "from_bottom": 12
+     },
+     {
+      "name": "Opt",
+      "from_top": 13
+     },
+     {
+      "name": "Opt",
+      "from_bottom": 13
+     },
+     {
+      "name": "Opt",
+      "from_top": 14
+     },
+     {
+      "name": "Opt",
+      "from_bottom": 14
+     },
+     {
+      "name": "Opt",
+      "from_top": 15
+     },
+     {
+      "name": "Opt",
+      "from_bottom": 15
+     },
+     {
+      "name": "Opt",
+      "from_top": 16
+     },
+     {
+      "name": "Opt",
+      "from_bottom": 16
+     },
+     {
+      "name": "Opt",
+      "from_top": 17
+     },
+     {
+      "name": "Opt",
+      "from_bottom": 17
+     },
+     {
+      "name": "Opt",
+      "from_top": 18
+     },
+     {
+      "name": "Opt",
+      "from_bottom": 18
+     }
+    ]
+   },
+   {
+    "name": "Talrand",
+    "life": 19,
+    "alive": true,
+    "hand_count": 0,
+    "library_count": 40,
+    "lands_played_this_turn": 0,
+    "max_land_plays": 1,
+    "command_zone": [
+     {
+      "id": 104,
+      "name": "Talrand, Sky Summoner",
+      "mana_cost": "{2}{U}{U}",
+      "mana_value": 4,
+      "types": "Legendary Creature - Merfolk Wizard",
+      "is_commander": true,
+      "times_cast": 4,
+      "text": "Whenever you cast an instant or sorcery spell, create a 2/2 blue Drake creature token with flying."
+     }
+    ],
+    "battlefield": [
+     {
+      "id": 100,
+      "name": "Cubwarden",
+      "types": "Creature - Cat",
+      "text": "Mutate {2}{W}{W} (If you cast this spell for its mutate cost, put it over or under target non-Human creature you own. They mutate into the creature on top plus all abilities from under it.)\\nLifelink\\nWhenever this creature mutates, create two 1/1 white Cat creature tokens with lifelink.",
+      "power": 4,
+      "toughness": 6,
+      "keywords": [
+       "Mutate:2 W W",
+       "Lifelink"
+      ]
+     },
+     {
+      "id": 101,
+      "name": "Eradicator Valkyrie",
+      "types": "Creature - Angel Berserker",
+      "text": "Flying, lifelink, hexproof from planeswalkers\\nBoast — {1}{B}, Sacrifice a creature: Each opponent sacrifices a creature or planeswalker. (Activate only if this creature attacked this turn and only once each turn.)",
+      "power": 5,
+      "toughness": 4,
+      "keywords": [
+       "Flying",
+       "Lifelink",
+       "Hexproof:Planeswalker"
+      ]
+     },
+     {
+      "id": 102,
+      "name": "Chrome Replicator",
+      "types": "Artifact Creature - Construct",
+      "text": "When Chrome Replicator enters, if you control two or more nonland, nontoken permanents with the same name as one another, create a 4/4 colorless Construct artifact creature token.",
+      "power": 5,
+      "toughness": 5
+     },
+     {
+      "id": 103,
+      "name": "Glorious Anthem",
+      "types": "Enchantment",
+      "text": "Creatures you control get +1/+1."
+     },
+     {
+      "id": 113,
+      "name": "Cat Token",
+      "types": "Creature - Cat",
+      "text": "Lifelink",
+      "power": 2,
+      "toughness": 2,
+      "keywords": [
+       "Lifelink"
+      ]
+     },
+     {
+      "id": 114,
+      "name": "Cat Token",
+      "types": "Creature - Cat",
+      "text": "Lifelink",
+      "power": 2,
+      "toughness": 2,
+      "keywords": [
+       "Lifelink"
+      ]
+     },
+     {
+      "id": 117,
+      "name": "Construct Token",
+      "types": "Artifact Creature - Construct",
+      "power": 5,
+      "toughness": 5
+     }
+    ],
+    "lands_total": 0,
+    "lands_untapped": 0,
+    "mana_available": 0,
+    "graveyard": [],
+    "graveyard_count": 0
+   }
+  ],
+  "hand": [
+   {
+    "id": 1,
+    "name": "Plumb the Forbidden",
+    "mana_cost": "{1}{B}",
+    "mana_value": 2,
+    "types": "Instant",
+    "oracle_text": "As an additional cost to cast this spell, you may sacrifice one or more creatures. When you do, copy this spell for each creature sacrificed this way.\\nYou draw a card and you lose 1 life."
+   },
+   {
+    "id": 2,
+    "name": "Peer into the Abyss",
+    "mana_cost": "{4}{B}{B}{B}",
+    "mana_value": 7,
+    "types": "Sorcery",
+    "oracle_text": "Target player draws cards equal to half the number of cards in their library and loses half their life. Round up each time."
+   },
+   {
+    "id": 3,
+    "name": "Quandrix Command",
+    "mana_cost": "{1}{G}{U}",
+    "mana_value": 3,
+    "types": "Instant",
+    "oracle_text": "Choose two —\\n• Return target creature or planeswalker to its owner's hand.\\n• Counter target artifact or enchantment spell.\\n• Put two +1/+1 counters on target creature.\\n• Target player shuffles up to three target cards from their graveyard into their library."
+   },
+   {
+    "id": 4,
+    "name": "Poison the Cup",
+    "mana_cost": "{1}{B}{B}",
+    "mana_value": 3,
+    "types": "Instant",
+    "oracle_text": "Destroy target creature. If this spell was foretold, scry 2.\\nForetell {1}{B} (During your turn, you may pay {2} and exile this card from your hand face down. Cast it on a later turn for its foretell cost.)"
+   }
+  ],
+  "stack": [],
+  "recent_log": [],
+  "log_size": 12,
+  "known_texts": {
+   "Opt": "{U} [Instant] Scry 1.\\nDraw a card."
+  }
+ },
+ "kind": {
+  "opponents": 1,
+  "their_life": {
+   "Talrand": 19
+  },
+  "won_by": [
+   "combat damage"
+  ],
+  "plays": 7,
+  "questions": 23,
+  "extra_turns": 0,
+  "shuffles": 2,
+  "attack_wins": "no",
+  "forge_ai_wins_unopposed": false,
+  "random_wins_unopposed": "0/20"
+ },
+ "measure": {
+  "score": 0.0,
+  "bits": 0.0,
+  "decisions": 35,
+  "losing": 0,
+  "trapped": 0,
+  "plays": 6,
+  "forks": 0,
+  "first": [
+   15,
+   15
+  ],
+  "pages": 37
+ },
+ "proof": {
+  "book": [
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Mystic Reflection (face down) {U} from exile",
+    "of": 15,
+    "then": 1
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Mystic Reflection",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Wolf Token 2/2 (yours, Battlefield) (2 copies)",
+    "of": 9,
+    "then": 2
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 7,
+    "then": 3
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Activate Kasmina, Enigma Sage: -X: Create a 0/0 green and blue Fractal creature token. Put X +1/+1 counters on it.",
+    "of": 13,
+    "then": 4
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Kasmina, Enigma Sage",
+     "Choose X",
+     "MAIN1"
+    ],
+    "say": "1",
+    "of": 5,
+    "then": 5
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 7,
+    "then": 6
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Plumb the Forbidden {1}{B}, You may sacrifice any number of creatures",
+    "of": 11,
+    "then": 7
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Plumb the Forbidden",
+     "Choose X",
+     "MAIN1"
+    ],
+    "say": "5",
+    "of": 7,
+    "then": 8
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "Plumb the Forbidden",
+     "Sacrifice 5 to pay: You may sacrifice any number of creatures",
+     "MAIN1"
+    ],
+    "say": "Eyetwitch {B} — Creature - Eye Bat / Lorescale Coatl {1}{G}{U} — Creature - Snake / Wolf Token — Creature - Wolf (2 copies) / Wolf Token — Creature - Wolf (2 copies) / Wolf Token — Creature - Wolf [+1/+1 1, summoning sick]",
+    "of": 5,
+    "then": 9
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "",
+     "Order your simultaneous triggers: list all of them, the first to resolve first",
+     "MAIN1"
+    ],
+    "say": "Eyetwitch (trigger) / Wolf Token (trigger) (3 copies) / Wolf Token (trigger) (3 copies) / Wolf Token (trigger) (3 copies) / Plumb the Forbidden (trigger)",
+    "of": 1,
+    "then": 10
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 6,
+    "then": 11
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "Eyetwitch",
+     "Learn a Lesson",
+     "MAIN1"
+    ],
+    "say": "Peer into the Abyss {4}{B}{B}{B} — Sorcery",
+    "of": 7,
+    "then": 12
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 7,
+    "then": 13
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 7,
+    "then": 14
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 7,
+    "then": 15
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 7,
+    "then": 16
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "",
+     "Order your simultaneous triggers: list all of them, the first to resolve first",
+     "MAIN1"
+    ],
+    "say": "Plumb the Forbidden (a copy) / Plumb the Forbidden (a copy) / Plumb the Forbidden (a copy) / Plumb the Forbidden (a copy) / Plumb the Forbidden (a copy)",
+    "of": 1,
+    "then": 17
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 7,
+    "then": 18
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 8,
+    "then": 19
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 9,
+    "then": 20
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 10,
+    "then": 21
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 11,
+    "then": 22
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 12,
+    "then": 23
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Activate Kasmina, Enigma Sage (Garruk, Cursed Huntsman): -8: Search your library for an instant or sorcery card that shares a color with this planeswalker, exile that card, then shuffle. You may cast that card without paying its mana cost.",
+    "of": 19,
+    "then": 24
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Quandrix Command {1}{G}{U}",
+    "of": 13,
+    "then": 25
+   },
+   {
+    "ask": [
+     "choose_modes",
+     "Quandrix Command",
+     "Choose modes",
+     "MAIN1"
+    ],
+    "say": "Put two +1/+1 counters on target creature. / Target player shuffles up to three target cards from their graveyard into their library.",
+    "of": 3,
+    "then": 26
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Quandrix Command",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Gingerbrute 7/7 (yours, Battlefield)",
+    "of": 6,
+    "then": 27
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Quandrix Command",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Muldrotha (you), 14 life",
+    "of": 2,
+    "then": 28
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Quandrix Command",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Lorescale Coatl 2/2 (yours, Graveyard) / Mystic Reflection (yours, Graveyard) / Peer into the Abyss (yours, Graveyard)",
+    "of": 42,
+    "then": 29
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 30
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 31
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "Garruk, Cursed Huntsman",
+     "Select a card from your library",
+     "MAIN1"
+    ],
+    "say": "Peer into the Abyss {4}{B}{B}{B} — Sorcery",
+    "of": 2,
+    "then": 32
+   },
+   {
+    "ask": [
+     "confirm",
+     "Garruk, Cursed Huntsman",
+     "Cast the card this effect offers, or decline",
+     "MAIN1"
+    ],
+    "say": "Cast Peer into the Abyss without paying its mana cost",
+    "of": 2,
+    "then": 33
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Peer into the Abyss",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Talrand, 19 life",
+    "of": 2,
+    "then": 34
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 35
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Activate Gingerbrute: {1}: CARDNAME can't be blocked this turn except by creatures with haste.",
+    "of": 2,
+    "then": 36
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Gingerbrute 9/9 [Haste]: Attack Talrand, 9 life, 6 untapped creature(s)",
+    "of": 2,
+    "then": -1
+   }
+  ],
+  "cards": [
+   "Gingerbrute",
+   "Kasmina, Enigma Sage",
+   "Mystic Reflection",
+   "Plumb the Forbidden",
+   "Quandrix Command"
+  ],
+  "library": "shown",
+  "runs": 3,
+  "opponents_questions": 0,
+  "whole": true
+ },
+ "source": {
+  "published": "Possibility Storm - Strixhaven: School of Mages #02",
+  "url": "https://i1.wp.com/www.possibilitystorm.com/wp-content/uploads/2021/05/173.-STX2-scaled.jpg"
+ },
+ "position": {
+  "names": [
+   "Muldrotha",
+   "Talrand"
+  ],
+  "round": 6,
+  "board": [
+   "p0life=20",
+   "p1life=19",
+   "turn=2",
+   "activeplayer=p0",
+   "activephase=MAIN1",
+   "p0hand=Plumb the Forbidden;Peer into the Abyss;Quandrix Command;Poison the Cup",
+   "p0library=Opt;Opt;Opt;Opt;Opt;Opt;Opt;Opt;Opt;Opt;Opt;Opt;Opt;Opt;Opt;Opt;Opt;Opt;Opt;Opt;Opt;Opt;Opt;Opt;Opt;Opt;Opt;Opt;Opt;Opt;Opt;Opt;Opt;Opt;Opt;Opt",
+   "p0battlefield=Kasmina, Enigma Sage|Counters:LOYALTY=4;Garruk, Cursed Huntsman|Counters:LOYALTY=5;Gingerbrute|Counters:P1P1=6;Lorescale Coatl|Counters:P1P1=2;Eyetwitch;Necroblossom Snarl;Necroblossom Snarl;Necroblossom Snarl;Necroblossom Snarl;Vineglimmer Snarl;Vineglimmer Snarl;Vineglimmer Snarl",
+   "p0exile=Mystic Reflection|Foretold",
+   "p0sideboard=Expanded Anatomy;Environmental Sciences;Confront the Past",
+   "p0precast=Garruk, Cursed Huntsman:1",
+   "p1library=Opt;Opt;Opt;Opt;Opt;Opt;Opt;Opt;Opt;Opt;Opt;Opt;Opt;Opt;Opt;Opt;Opt;Opt;Opt;Opt;Opt;Opt;Opt;Opt;Opt;Opt;Opt;Opt;Opt;Opt;Opt;Opt;Opt;Opt;Opt;Opt;Opt;Opt;Opt;Opt",
+   "p1battlefield=Cubwarden;Eradicator Valkyrie;Chrome Replicator;Glorious Anthem",
+   "removesummoningsickness=true",
+   "p1precast=Cubwarden:CustomScript:DB$ Token | TokenAmount$ 2 | TokenScript$ w_1_1_cat_lifelink | TokenOwner$ You;Chrome Replicator:CustomScript:DB$ Token | TokenScript$ c_4_4_a_construct | TokenOwner$ You",
+   "p0command=Muldrotha, the Gravetide|IsCommander",
+   "p1command=Talrand, Sky Summoner|IsCommander"
+  ],
+  "copies": [],
+  "commander_damage": [],
+  "commander_casts": [
+   {
+    "owner": 0,
+    "commander": "Muldrotha, the Gravetide",
+    "n": 4
+   },
+   {
+    "owner": 1,
+    "commander": "Talrand, Sky Summoner",
+    "n": 4
+   }
+  ]
+ }
+}

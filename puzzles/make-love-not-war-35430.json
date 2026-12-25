@@ -1,0 +1,915 @@
+{
+ "id": "make-love-not-war-35430",
+ "scored": "won if the game is won before an opponent takes a turn, or by its draw from an empty library",
+ "to_move": "Teysa Karlov",
+ "commander": [
+  "Teysa Karlov"
+ ],
+ "theme": "make love not war",
+ "shown": {
+  "hands": true,
+  "library": true
+ },
+ "view": {
+  "turn": 1,
+  "round": 6,
+  "phase": "MAIN1",
+  "active_player": "Teysa Karlov",
+  "priority_player": "Teysa Karlov",
+  "viewer": "Teysa Karlov",
+  "is_your_turn": true,
+  "players": [
+   {
+    "name": "Teysa Karlov",
+    "life": 1,
+    "alive": true,
+    "hand_count": 4,
+    "library_count": 1,
+    "lands_played_this_turn": 0,
+    "max_land_plays": 1,
+    "command_zone": [
+     {
+      "id": 19,
+      "name": "Teysa Karlov",
+      "mana_cost": "{2}{W}{B}",
+      "mana_value": 4,
+      "types": "Legendary Creature - Human Advisor",
+      "is_commander": true,
+      "times_cast": 4,
+      "text": "If a creature dying causes a triggered ability of a permanent you control to trigger, that ability triggers an additional time.\\nCreature tokens you control have vigilance and lifelink."
+     }
+    ],
+    "battlefield": [
+     {
+      "id": 6,
+      "name": "Swamp",
+      "types": "Basic Land - Swamp",
+      "text": "({T}: Add {B}.)"
+     },
+     {
+      "id": 7,
+      "name": "Swamp",
+      "types": "Basic Land - Swamp",
+      "text": "({T}: Add {B}.)"
+     },
+     {
+      "id": 8,
+      "name": "Swamp",
+      "types": "Basic Land - Swamp",
+      "text": "({T}: Add {B}.)"
+     },
+     {
+      "id": 9,
+      "name": "Plains",
+      "types": "Basic Land - Plains",
+      "text": "({T}: Add {W}.)"
+     },
+     {
+      "id": 10,
+      "name": "Plains",
+      "types": "Basic Land - Plains",
+      "text": "({T}: Add {W}.)"
+     },
+     {
+      "id": 11,
+      "name": "Plains",
+      "types": "Basic Land - Plains",
+      "text": "({T}: Add {W}.)"
+     },
+     {
+      "id": 12,
+      "name": "Plains",
+      "types": "Basic Land - Plains",
+      "text": "({T}: Add {W}.)"
+     },
+     {
+      "id": 13,
+      "name": "Plains",
+      "types": "Basic Land - Plains",
+      "text": "({T}: Add {W}.)"
+     },
+     {
+      "id": 14,
+      "name": "Thraben Inspector",
+      "types": "Creature - Human Soldier",
+      "text": "When Thraben Inspector enters, investigate. (Create a Clue token. It's an artifact with \"{2}, Sacrifice this token: Draw a card.\")",
+      "power": 1,
+      "toughness": 2
+     },
+     {
+      "id": 15,
+      "name": "Foundry Screecher",
+      "types": "Creature - Bat",
+      "text": "Flying\\nFoundry Screecher gets +1/+0 as long as you control an artifact.",
+      "power": 2,
+      "toughness": 1,
+      "keywords": [
+       "Flying"
+      ]
+     },
+     {
+      "id": 16,
+      "name": "Kor Sanctifiers",
+      "types": "Creature - Kor Cleric",
+      "text": "Kicker {W} (You may pay an additional {W} as you cast this spell.)\\nWhen Kor Sanctifiers enters, if it was kicked, destroy target artifact or enchantment.",
+      "power": 2,
+      "toughness": 3,
+      "keywords": [
+       "Kicker:W"
+      ]
+     },
+     {
+      "id": 17,
+      "name": "Lone Missionary",
+      "types": "Creature - Kor Monk",
+      "text": "When Lone Missionary enters, you gain 4 life.",
+      "power": 2,
+      "toughness": 1
+     },
+     {
+      "id": 18,
+      "name": "Pacifism",
+      "types": "Enchantment - Aura",
+      "text": "Enchant creature\\nEnchanted creature can't attack or block.",
+      "attached_to": "Aura Gnarlid",
+      "attached_to_id": 33,
+      "keywords": [
+       "Enchant:Creature"
+      ]
+     }
+    ],
+    "lands_total": 8,
+    "lands_untapped": 8,
+    "mana_available": 8,
+    "mana_sources": [
+     "Swamp: {T}: Add {B}.",
+     "Swamp: {T}: Add {B}.",
+     "Swamp: {T}: Add {B}.",
+     "Plains: {T}: Add {W}.",
+     "Plains: {T}: Add {W}.",
+     "Plains: {T}: Add {W}.",
+     "Plains: {T}: Add {W}.",
+     "Plains: {T}: Add {W}."
+    ],
+    "graveyard": [],
+    "graveyard_count": 0,
+    "known_library": [
+     {
+      "name": "Leave No Trace",
+      "from_top": 1
+     }
+    ]
+   },
+   {
+    "name": "Talrand",
+    "life": 5,
+    "alive": true,
+    "hand_count": 0,
+    "library_count": 10,
+    "lands_played_this_turn": 0,
+    "max_land_plays": 1,
+    "command_zone": [
+     {
+      "id": 39,
+      "name": "Talrand, Sky Summoner",
+      "mana_cost": "{2}{U}{U}",
+      "mana_value": 4,
+      "types": "Legendary Creature - Merfolk Wizard",
+      "is_commander": true,
+      "times_cast": 4,
+      "text": "Whenever you cast an instant or sorcery spell, create a 2/2 blue Drake creature token with flying."
+     }
+    ],
+    "battlefield": [
+     {
+      "id": 33,
+      "name": "Aura Gnarlid",
+      "types": "Creature - Beast",
+      "text": "Creatures with power less than Aura Gnarlid's power can't block it.\\nAura Gnarlid gets +1/+1 for each Aura on the battlefield.",
+      "power": 6,
+      "toughness": 6
+     },
+     {
+      "id": 34,
+      "name": "Slippery Bogle",
+      "types": "Creature - Beast",
+      "text": "Hexproof (This creature can't be the target of spells or abilities your opponents control.)",
+      "power": 12,
+      "toughness": 12,
+      "keywords": [
+       "Hexproof",
+       "First Strike",
+       "Trample"
+      ]
+     },
+     {
+      "id": 35,
+      "name": "Ethereal Armor",
+      "types": "Enchantment - Aura",
+      "text": "Enchant creature\\nEnchanted creature gets +1/+1 for each enchantment you control and has first strike.",
+      "attached_to": "Slippery Bogle",
+      "attached_to_id": 34,
+      "keywords": [
+       "Enchant:Creature"
+      ]
+     },
+     {
+      "id": 36,
+      "name": "Armadillo Cloak",
+      "types": "Enchantment - Aura",
+      "text": "Enchant creature\\nEnchanted creature gets +2/+2 and has trample.\\nWhenever enchanted creature deals damage, you gain that much life.",
+      "attached_to": "Slippery Bogle",
+      "attached_to_id": 34,
+      "keywords": [
+       "Enchant:Creature"
+      ]
+     },
+     {
+      "id": 37,
+      "name": "Ancestral Mask",
+      "types": "Enchantment - Aura",
+      "text": "Enchant creature\\nEnchanted creature gets +2/+2 for each other enchantment on the battlefield.",
+      "attached_to": "Slippery Bogle",
+      "attached_to_id": 34,
+      "keywords": [
+       "Enchant:Creature"
+      ]
+     },
+     {
+      "id": 38,
+      "name": "Children of Korlis",
+      "types": "Creature - Human Rebel Cleric",
+      "text": "Sacrifice Children of Korlis: You gain life equal to the life you've lost this turn. (Damage causes loss of life.)",
+      "power": 1,
+      "toughness": 1
+     }
+    ],
+    "lands_total": 0,
+    "lands_untapped": 0,
+    "mana_available": 0,
+    "graveyard": [],
+    "graveyard_count": 0
+   }
+  ],
+  "hand": [
+   {
+    "id": 1,
+    "name": "Kor Skyfisher",
+    "mana_cost": "{1}{W}",
+    "mana_value": 2,
+    "types": "Creature - Kor Soldier",
+    "oracle_text": "Flying\\nWhen Kor Skyfisher enters, return a permanent you control to its owner's hand.",
+    "power": 2,
+    "toughness": 3
+   },
+   {
+    "id": 2,
+    "name": "Oblivion Ring",
+    "mana_cost": "{2}{W}",
+    "mana_value": 3,
+    "types": "Enchantment",
+    "oracle_text": "When Oblivion Ring enters, exile another target nonland permanent.\\nWhen Oblivion Ring leaves the battlefield, return the exiled card to the battlefield under its owner's control."
+   },
+   {
+    "id": 3,
+    "name": "Chainer's Edict",
+    "mana_cost": "{1}{B}",
+    "mana_value": 2,
+    "types": "Sorcery",
+    "oracle_text": "Target player sacrifices a creature.\\nFlashback {5}{B}{B} (You may cast this card from your graveyard for its flashback cost. Then exile it.)"
+   },
+   {
+    "id": 4,
+    "name": "Holy Light",
+    "mana_cost": "{2}{W}",
+    "mana_value": 3,
+    "types": "Instant",
+    "oracle_text": "Nonwhite creatures get -1/-1 until end of turn."
+   }
+  ],
+  "stack": [],
+  "recent_log": [],
+  "log_size": 3,
+  "known_texts": {
+   "Leave No Trace": "{1}{W} [Instant] Radiance — Destroy target enchantment and each other enchantment that shares a color with it."
+  }
+ },
+ "kind": {
+  "opponents": 1,
+  "their_life": {
+   "Talrand": 5
+  },
+  "won_by": [
+   "combat damage"
+  ],
+  "plays": 4,
+  "questions": 11,
+  "extra_turns": 0,
+  "shuffles": 0,
+  "attack_wins": "unopposed",
+  "forge_ai_wins_unopposed": false,
+  "random_wins_unopposed": "0/20"
+ },
+ "measure": {},
+ "proof": {
+  "book": [
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Oblivion Ring {2}{W}",
+    "of": 5,
+    "then": 1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 2
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Teysa Karlov's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Activate Children of Korlis: Sacrifice CARDNAME: You gain life equal to the life you've lost this turn. (Damage causes loss of life.)": 3,
+     "Pass priority": 16
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 4
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 5
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Oblivion Ring",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Pacifism (yours, Battlefield)",
+    "of": 9,
+    "then": 6
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 7
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Kor Skyfisher {1}{W}",
+    "of": 4,
+    "then": 8
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 9
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 10
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "Kor Skyfisher",
+     "Select a card from your battlefield",
+     "MAIN1"
+    ],
+    "say": "Oblivion Ring {2}{W} — Enchantment",
+    "of": 10,
+    "then": 11
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 12
+   },
+   {
+    "ask": [
+     "choose_entity",
+     "Pacifism",
+     "Pacifism - Select a card to attach to.",
+     "MAIN1"
+    ],
+    "say": "Slippery Bogle 10/10 (Talrand's, Battlefield)",
+    "of": 7,
+    "then": 13
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Oblivion Ring {2}{W}",
+    "of": 4,
+    "then": 14
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Oblivion Ring",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Aura Gnarlid 6/6 (Talrand's, Battlefield)",
+    "of": 10,
+    "then": 15
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Foundry Screecher 2/1 [Flying]: Attack Talrand, 5 life, 1 untapped creature(s) / Kor Sanctifiers 2/3 [Kicker:W]: Attack Talrand, 5 life, 1 untapped creature(s) / Lone Missionary 2/1: Attack Talrand, 5 life, 1 untapped creature(s) / Thraben Inspector 1/2: Attack Talrand, 5 life, 1 untapped creature(s)",
+    "of": 16,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Oblivion Ring",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Pacifism (yours, Battlefield)",
+    "of": 10,
+    "then": 17
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 18
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Teysa Karlov's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Activate Children of Korlis: Sacrifice CARDNAME: You gain life equal to the life you've lost this turn. (Damage causes loss of life.)": 19,
+     "Pass priority": 20
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 6
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Kor Skyfisher {1}{W}",
+    "of": 4,
+    "then": 21
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 22
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Teysa Karlov's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Activate Children of Korlis: Sacrifice CARDNAME: You gain life equal to the life you've lost this turn. (Damage causes loss of life.)": 23,
+     "Pass priority": 24
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 8
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 25
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Teysa Karlov's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Activate Children of Korlis: Sacrifice CARDNAME: You gain life equal to the life you've lost this turn. (Damage causes loss of life.)": 26,
+     "Pass priority": 27
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 9
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "Kor Skyfisher",
+     "Select a card from your battlefield",
+     "MAIN1"
+    ],
+    "say": "Oblivion Ring {2}{W} — Enchantment",
+    "of": 10,
+    "then": 28
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 29
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Teysa Karlov's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Activate Children of Korlis: Sacrifice CARDNAME: You gain life equal to the life you've lost this turn. (Damage causes loss of life.)": 30,
+     "Pass priority": 31
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 11
+   },
+   {
+    "ask": [
+     "choose_entity",
+     "Pacifism",
+     "Pacifism - Select a card to attach to.",
+     "MAIN1"
+    ],
+    "say": "Slippery Bogle 10/10 (Talrand's, Battlefield)",
+    "of": 8,
+    "then": 32
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Oblivion Ring {2}{W}",
+    "of": 4,
+    "then": 33
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Teysa Karlov's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Activate Children of Korlis: Sacrifice CARDNAME: You gain life equal to the life you've lost this turn. (Damage causes loss of life.)": 34,
+     "Pass priority": 36
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Oblivion Ring",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Aura Gnarlid 6/6 (Talrand's, Battlefield)",
+    "of": 10,
+    "then": 35
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Foundry Screecher 2/1 [Flying]: Attack Talrand, 5 life, 1 untapped creature(s) / Kor Sanctifiers 2/3 [Kicker:W]: Attack Talrand, 5 life, 1 untapped creature(s) / Lone Missionary 2/1: Attack Talrand, 5 life, 1 untapped creature(s) / Thraben Inspector 1/2: Attack Talrand, 5 life, 1 untapped creature(s)",
+    "of": 16,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Oblivion Ring",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Aura Gnarlid 6/6 (Talrand's, Battlefield)",
+    "of": 11,
+    "then": 37
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Teysa Karlov's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Activate Children of Korlis: Sacrifice CARDNAME: You gain life equal to the life you've lost this turn. (Damage causes loss of life.)": 38,
+     "Pass priority": 39
+    }
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Foundry Screecher 2/1 [Flying]: Attack Talrand, 5 life, 1 untapped creature(s) / Kor Sanctifiers 2/3 [Kicker:W]: Attack Talrand, 5 life, 1 untapped creature(s) / Lone Missionary 2/1: Attack Talrand, 5 life, 1 untapped creature(s) / Thraben Inspector 1/2: Attack Talrand, 5 life, 1 untapped creature(s)",
+    "of": 16,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Teysa Karlov's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Activate Children of Korlis: Sacrifice CARDNAME: You gain life equal to the life you've lost this turn. (Damage causes loss of life.)": 38,
+     "Pass priority": 40
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Teysa Karlov's turn: choose a play or pass",
+     "COMBAT_BEGIN"
+    ],
+    "if": {
+     "Activate Children of Korlis: Sacrifice CARDNAME: You gain life equal to the life you've lost this turn. (Damage causes loss of life.)": 38,
+     "Pass priority": 41
+    }
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Foundry Screecher 2/1 [Flying]: Attack Talrand, 5 life, 2 untapped creature(s) / Kor Sanctifiers 2/3 [Kicker:W]: Attack Talrand, 5 life, 2 untapped creature(s) / Lone Missionary 2/1: Attack Talrand, 5 life, 2 untapped creature(s) / Thraben Inspector 1/2: Attack Talrand, 5 life, 2 untapped creature(s)",
+    "of": 16,
+    "then": 42
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Teysa Karlov's turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "if": {
+     "Activate Children of Korlis: Sacrifice CARDNAME: You gain life equal to the life you've lost this turn. (Damage causes loss of life.)": -1,
+     "Pass priority": 43
+    }
+   },
+   {
+    "ask": [
+     "declare_blockers",
+     "",
+     "Declare blockers: one choice for each creature that can block",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Children of Korlis 1/1: Block Teysa Karlov's Thraben Inspector 1/2 (attacking you)": 44,
+     "Children of Korlis 1/1: Block Teysa Karlov's Kor Sanctifiers 2/3 [Kicker:W] (attacking you)": 45,
+     "Children of Korlis 1/1: Block Teysa Karlov's Lone Missionary 2/1 (attacking you)": 46,
+     "Children of Korlis 1/1: Don't block": 47
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Teysa Karlov's turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Activate Children of Korlis: Sacrifice CARDNAME: You gain life equal to the life you've lost this turn. (Damage causes loss of life.)": -1,
+     "Pass priority": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Teysa Karlov's turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Activate Children of Korlis: Sacrifice CARDNAME: You gain life equal to the life you've lost this turn. (Damage causes loss of life.)": -1,
+     "Pass priority": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Teysa Karlov's turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Activate Children of Korlis: Sacrifice CARDNAME: You gain life equal to the life you've lost this turn. (Damage causes loss of life.)": -1,
+     "Pass priority": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Teysa Karlov's turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Activate Children of Korlis: Sacrifice CARDNAME: You gain life equal to the life you've lost this turn. (Damage causes loss of life.)": -1,
+     "Pass priority": -1
+    }
+   }
+  ],
+  "cards": [
+   "Children of Korlis",
+   "Kor Skyfisher",
+   "Oblivion Ring"
+  ],
+  "library": "shown",
+  "runs": 54,
+  "opponents_questions": 15,
+  "whole": true
+ },
+ "source": {
+  "published": "Pauper Puzzles 4: make love not war",
+  "url": "https://pauperpuzzles.wordpress.com/"
+ },
+ "position": {
+  "names": [
+   "Teysa Karlov",
+   "Talrand"
+  ],
+  "round": 6,
+  "board": [
+   "activeplayer=p0",
+   "activephase=MAIN1",
+   "p0life=1",
+   "p0battlefield=Swamp;Swamp;Swamp;Plains;Plains;Plains;Plains;Plains;Thraben Inspector;Foundry Screecher;Kor Sanctifiers;Lone Missionary;Pacifism|AttachedTo:18",
+   "p0hand=Kor Skyfisher;Oblivion Ring;Chainer's Edict;Holy Light",
+   "p0graveyard=",
+   "p0library=Leave No Trace",
+   "p0exile=",
+   "p1life=5",
+   "p1battlefield=Aura Gnarlid|Id:18;Slippery Bogle|Id:19;Ethereal Armor|AttachedTo:19;Armadillo Cloak|AttachedTo:19;Ancestral Mask|AttachedTo:19;Children of Korlis",
+   "p1hand=",
+   "p1graveyard=",
+   "p1library=Plains;Island;Swamp;Mountain;Forest;Plains;Island;Swamp;Mountain;Forest",
+   "p1exile=",
+   "p0command=Teysa Karlov|IsCommander",
+   "p1command=Talrand, Sky Summoner|IsCommander"
+  ],
+  "copies": [],
+  "commander_damage": [],
+  "commander_casts": [
+   {
+    "owner": 0,
+    "commander": "Teysa Karlov",
+    "n": 4
+   },
+   {
+    "owner": 1,
+    "commander": "Talrand, Sky Summoner",
+    "n": 4
+   }
+  ]
+ }
+}

@@ -1,0 +1,1236 @@
+{
+ "id": "wheeeeee-aed03",
+ "scored": "won if the game is won before an opponent takes a turn, or by its draw from an empty library",
+ "to_move": "Kenrith",
+ "commander": [
+  "Kenrith, the Returned King"
+ ],
+ "theme": "Wheeeeee!",
+ "shown": {
+  "hands": true,
+  "library": true
+ },
+ "view": {
+  "turn": 1,
+  "round": 6,
+  "phase": "MAIN1",
+  "active_player": "Kenrith",
+  "priority_player": "Kenrith",
+  "viewer": "Kenrith",
+  "is_your_turn": true,
+  "players": [
+   {
+    "name": "Kenrith",
+    "life": 18,
+    "alive": true,
+    "hand_count": 2,
+    "library_count": 5,
+    "lands_played_this_turn": 0,
+    "max_land_plays": 1,
+    "command_zone": [
+     {
+      "id": 16,
+      "name": "Kenrith, the Returned King",
+      "mana_cost": "{4}{W}",
+      "mana_value": 5,
+      "types": "Legendary Creature - Human Noble",
+      "is_commander": true,
+      "times_cast": 4,
+      "text": "{R}: All creatures gain trample and haste until end of turn.\\n{1}{G}: Put a +1/+1 counter on target creature.\\n{2}{W}: Target player gains 5 life.\\n{3}{U}: Target player draws a card.\\n{4}{B}: Put target creature card from a graveyard onto the battlefield under its owner's control."
+     }
+    ],
+    "battlefield": [
+     {
+      "id": 10,
+      "name": "Dream Halls",
+      "types": "Enchantment",
+      "text": "Rather than pay the mana cost for a spell, its controller may discard a card that shares a color with that spell."
+     },
+     {
+      "id": 11,
+      "name": "Island",
+      "types": "Basic Land - Island",
+      "text": "({T}: Add {U}.)",
+      "tapped": true
+     },
+     {
+      "id": 12,
+      "name": "Island",
+      "types": "Basic Land - Island",
+      "text": "({T}: Add {U}.)",
+      "tapped": true
+     },
+     {
+      "id": 13,
+      "name": "Island",
+      "types": "Basic Land - Island",
+      "text": "({T}: Add {U}.)",
+      "tapped": true
+     },
+     {
+      "id": 14,
+      "name": "Island",
+      "types": "Basic Land - Island",
+      "text": "({T}: Add {U}.)",
+      "tapped": true
+     },
+     {
+      "id": 15,
+      "name": "Island",
+      "types": "Basic Land - Island",
+      "text": "({T}: Add {U}.)",
+      "tapped": true
+     }
+    ],
+    "lands_total": 5,
+    "lands_untapped": 0,
+    "mana_available": 0,
+    "graveyard": [
+     "Doomsday",
+     "Tendrils of Agony"
+    ],
+    "graveyard_details": [
+     {
+      "name": "Doomsday",
+      "types": "Sorcery",
+      "mana_value": 3
+     },
+     {
+      "name": "Tendrils of Agony",
+      "types": "Sorcery",
+      "mana_value": 4
+     }
+    ],
+    "graveyard_count": 2,
+    "known_library": [
+     {
+      "name": "Mulldrifter",
+      "from_top": 1
+     },
+     {
+      "name": "Wheel of Sun and Moon",
+      "from_bottom": 1
+     },
+     {
+      "name": "Electrolyze",
+      "from_top": 2
+     },
+     {
+      "name": "Doran, the Siege Tower",
+      "from_bottom": 2
+     },
+     {
+      "name": "Restock",
+      "from_top": 3
+     }
+    ]
+   },
+   {
+    "name": "Urza",
+    "life": 40,
+    "alive": true,
+    "hand_count": 0,
+    "library_count": 10,
+    "lands_played_this_turn": 0,
+    "max_land_plays": 1,
+    "command_zone": [
+     {
+      "id": 51,
+      "name": "Urza, Lord High Artificer",
+      "mana_cost": "{2}{U}{U}",
+      "mana_value": 4,
+      "types": "Legendary Creature - Human Artificer",
+      "is_commander": true,
+      "times_cast": 4,
+      "text": "When Urza, Lord High Artificer enters, create a 0/0 colorless Construct artifact creature token with \"This token gets +1/+1 for each artifact you control.\"\\nTap an untapped artifact you control: Add {U}.\\n{5}: Shuffle your library, then exile the top card. Until end of turn, you may play that card without paying its mana cost."
+     }
+    ],
+    "battlefield": [
+     {
+      "id": 30,
+      "name": "Zombie Token",
+      "types": "Creature - Zombie",
+      "power": 4,
+      "toughness": 4
+     },
+     {
+      "id": 31,
+      "name": "Zombie Token",
+      "types": "Creature - Zombie",
+      "power": 4,
+      "toughness": 4
+     },
+     {
+      "id": 32,
+      "name": "Zombie Token",
+      "types": "Creature - Zombie",
+      "power": 4,
+      "toughness": 4
+     },
+     {
+      "id": 33,
+      "name": "Zombie Token",
+      "types": "Creature - Zombie",
+      "power": 4,
+      "toughness": 4
+     },
+     {
+      "id": 34,
+      "name": "Zombie Token",
+      "types": "Creature - Zombie",
+      "power": 4,
+      "toughness": 4
+     },
+     {
+      "id": 35,
+      "name": "Zombie Token",
+      "types": "Creature - Zombie",
+      "power": 4,
+      "toughness": 4
+     },
+     {
+      "id": 36,
+      "name": "Zombie Token",
+      "types": "Creature - Zombie",
+      "power": 4,
+      "toughness": 4
+     },
+     {
+      "id": 37,
+      "name": "Zombie Token",
+      "types": "Creature - Zombie",
+      "power": 4,
+      "toughness": 4
+     },
+     {
+      "id": 38,
+      "name": "Zombie Token",
+      "types": "Creature - Zombie",
+      "power": 4,
+      "toughness": 4
+     },
+     {
+      "id": 39,
+      "name": "Zombie Token",
+      "types": "Creature - Zombie",
+      "power": 4,
+      "toughness": 4
+     },
+     {
+      "id": 40,
+      "name": "Zombie Token",
+      "types": "Creature - Zombie",
+      "power": 4,
+      "toughness": 4
+     },
+     {
+      "id": 41,
+      "name": "Zombie Token",
+      "types": "Creature - Zombie",
+      "power": 4,
+      "toughness": 4
+     },
+     {
+      "id": 42,
+      "name": "Zombie Token",
+      "types": "Creature - Zombie",
+      "power": 4,
+      "toughness": 4
+     },
+     {
+      "id": 29,
+      "name": "Elesh Norn, Grand Cenobite",
+      "types": "Legendary Creature - Phyrexian Praetor",
+      "text": "Vigilance\\nOther creatures you control get +2/+2.\\nCreatures your opponents control get -2/-2.",
+      "power": 4,
+      "toughness": 7,
+      "keywords": [
+       "Vigilance"
+      ]
+     },
+     {
+      "id": 43,
+      "name": "Swamp",
+      "types": "Basic Land - Swamp",
+      "text": "({T}: Add {B}.)",
+      "tapped": true
+     },
+     {
+      "id": 44,
+      "name": "Swamp",
+      "types": "Basic Land - Swamp",
+      "text": "({T}: Add {B}.)",
+      "tapped": true
+     },
+     {
+      "id": 45,
+      "name": "Swamp",
+      "types": "Basic Land - Swamp",
+      "text": "({T}: Add {B}.)",
+      "tapped": true
+     },
+     {
+      "id": 46,
+      "name": "Swamp",
+      "types": "Basic Land - Swamp",
+      "text": "({T}: Add {B}.)",
+      "tapped": true
+     },
+     {
+      "id": 47,
+      "name": "Plains",
+      "types": "Basic Land - Plains",
+      "text": "({T}: Add {W}.)",
+      "tapped": true
+     },
+     {
+      "id": 48,
+      "name": "Plains",
+      "types": "Basic Land - Plains",
+      "text": "({T}: Add {W}.)",
+      "tapped": true
+     },
+     {
+      "id": 49,
+      "name": "Plains",
+      "types": "Basic Land - Plains",
+      "text": "({T}: Add {W}.)",
+      "tapped": true
+     },
+     {
+      "id": 50,
+      "name": "Plains",
+      "types": "Basic Land - Plains",
+      "text": "({T}: Add {W}.)",
+      "tapped": true
+     }
+    ],
+    "lands_total": 8,
+    "lands_untapped": 0,
+    "mana_available": 0,
+    "graveyard": [],
+    "graveyard_count": 0
+   }
+  ],
+  "hand": [
+   {
+    "id": 1,
+    "name": "Conflux",
+    "mana_cost": "{3}{W}{U}{B}{R}{G}",
+    "mana_value": 8,
+    "types": "Sorcery",
+    "oracle_text": "Search your library for a white card, a blue card, a black card, a red card, and a green card. Reveal those cards, put them into your hand, then shuffle."
+   },
+   {
+    "id": 2,
+    "name": "Omniscience",
+    "mana_cost": "{7}{U}{U}{U}",
+    "mana_value": 10,
+    "types": "Enchantment",
+    "oracle_text": "You may cast spells from your hand without paying their mana costs."
+   }
+  ],
+  "stack": [],
+  "recent_log": [],
+  "log_size": 3,
+  "known_texts": {
+   "Mulldrifter": "{4}{U} [Creature - Elemental 2/2] Flying\\nWhen Mulldrifter enters, draw two cards.\\nEvoke {2}{U} (You may cast this spell for its evoke cost. If you do, it's sacrificed when it enters.)",
+   "Electrolyze": "{1}{U}{R} [Instant] Electrolyze deals 2 damage divided as you choose among one or two targets.\\nDraw a card.",
+   "Restock": "{3}{G}{G} [Sorcery] Return two target cards from your graveyard to your hand. Exile Restock.",
+   "Doran, the Siege Tower": "{W}{B}{G} [Legendary Creature - Treefolk Shaman 0/5] Each creature assigns combat damage equal to its toughness rather than its power.",
+   "Wheel of Sun and Moon": "{G/W}{G/W} [Enchantment - Aura] Enchant player\\nIf a card would be put into enchanted player's graveyard from anywhere, instead that card is revealed and put on the bottom of that player's library.",
+   "Doomsday": "{B}{B}{B} [Sorcery] Search your library and graveyard for five cards and exile the rest. Put the chosen cards on top of your library in any order. You lose half your life, rounded up.",
+   "Tendrils of Agony": "{2}{B}{B} [Sorcery] Target player loses 2 life and you gain 2 life.\\nStorm (When you cast this spell, copy it for each spell cast before it this turn. You may choose new targets for the copies.)"
+  }
+ },
+ "kind": {
+  "opponents": 1,
+  "their_life": {
+   "Urza": 40
+  },
+  "won_by": [
+   "damage from spells and abilities"
+  ],
+  "plays": 43,
+  "questions": 45,
+  "extra_turns": 0,
+  "shuffles": 1,
+  "attack_wins": "no",
+  "forge_ai_wins_unopposed": false,
+  "random_wins_unopposed": "0/20"
+ },
+ "measure": {},
+ "proof": {
+  "book": [
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Conflux {0}, Discard a color sharing card",
+    "of": 3,
+    "then": 1
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "Conflux",
+     "Select a card from your library",
+     "MAIN1"
+    ],
+    "say": "Wheel of Sun and Moon {G/W}{G/W} — Enchantment - Aura",
+    "of": 3,
+    "then": 2
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "Conflux",
+     "Select a card from your library",
+     "MAIN1"
+    ],
+    "say": "Mulldrifter {4}{U} — Creature - Elemental",
+    "of": 3,
+    "then": 3
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "Conflux",
+     "Select a card from your library",
+     "MAIN1"
+    ],
+    "say": "Doran, the Siege Tower {W}{B}{G} — Legendary Creature - Treefolk Shaman",
+    "of": 2,
+    "then": 4
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "Conflux",
+     "Select a card from your library",
+     "MAIN1"
+    ],
+    "say": "Electrolyze {1}{U}{R} — Instant",
+    "of": 2,
+    "then": 5
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "Conflux",
+     "Select a card from your library",
+     "MAIN1"
+    ],
+    "say": "Restock {3}{G}{G} — Sorcery",
+    "of": 2,
+    "then": 6
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Restock {0}, Discard a color sharing card",
+    "of": 6,
+    "then": 7
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Restock",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Conflux (yours, Graveyard) / Omniscience (yours, Graveyard)",
+    "of": 6,
+    "then": 8
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "Restock",
+     "Discard 1 to pay: Discard a color sharing card",
+     "MAIN1"
+    ],
+    "say": "Doran, the Siege Tower {W}{B}{G} — Legendary Creature - Treefolk Shaman",
+    "of": 2,
+    "then": 9
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 10
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Wheel of Sun and Moon {0}, Discard a color sharing card",
+    "of": 6,
+    "then": 11
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Wheel of Sun and Moon",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Kenrith (you), 18 life",
+    "of": 2,
+    "then": 12
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 13
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Omniscience {0}, Discard a color sharing card",
+    "of": 4,
+    "then": 14
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "Omniscience",
+     "Discard 1 to pay: Discard a color sharing card",
+     "MAIN1"
+    ],
+    "say": "Mulldrifter {4}{U} — Creature - Elemental",
+    "of": 2,
+    "then": 15
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Electrolyze {0}",
+    "of": 2,
+    "then": 16
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Electrolyze",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Urza, 40 life",
+    "of": 11,
+    "then": 17
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Mulldrifter {0}",
+    "of": 2,
+    "then": 18
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Electrolyze {0}, Discard a color sharing card",
+    "of": 5,
+    "then": 19
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Electrolyze",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Urza, 38 life",
+    "of": 11,
+    "then": 20
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Mulldrifter {0}",
+    "of": 2,
+    "then": 21
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Electrolyze {0}, Discard a color sharing card",
+    "of": 5,
+    "then": 22
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Electrolyze",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Urza, 36 life",
+    "of": 11,
+    "then": 23
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Mulldrifter {0}",
+    "of": 2,
+    "then": 24
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Electrolyze {0}, Discard a color sharing card",
+    "of": 5,
+    "then": 25
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Electrolyze",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Urza, 34 life",
+    "of": 11,
+    "then": 26
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Mulldrifter {0}",
+    "of": 2,
+    "then": 27
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Electrolyze {0}, Discard a color sharing card",
+    "of": 5,
+    "then": 28
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Electrolyze",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Urza, 32 life",
+    "of": 11,
+    "then": 29
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Mulldrifter {0}",
+    "of": 2,
+    "then": 30
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Electrolyze {0}, Discard a color sharing card",
+    "of": 5,
+    "then": 31
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Electrolyze",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Urza, 30 life",
+    "of": 11,
+    "then": 32
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Mulldrifter {0}",
+    "of": 2,
+    "then": 33
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Electrolyze {0}, Discard a color sharing card",
+    "of": 5,
+    "then": 34
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Electrolyze",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Urza, 28 life",
+    "of": 11,
+    "then": 35
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Mulldrifter {0}",
+    "of": 2,
+    "then": 36
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Electrolyze {0}, Discard a color sharing card",
+    "of": 5,
+    "then": 37
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Electrolyze",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Urza, 26 life",
+    "of": 11,
+    "then": 38
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Mulldrifter {0}",
+    "of": 2,
+    "then": 39
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Electrolyze {0}, Discard a color sharing card",
+    "of": 5,
+    "then": 40
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Electrolyze",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Urza, 24 life",
+    "of": 11,
+    "then": 41
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Mulldrifter {0}",
+    "of": 2,
+    "then": 42
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Electrolyze {0}, Discard a color sharing card",
+    "of": 5,
+    "then": 43
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Electrolyze",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Urza, 22 life",
+    "of": 11,
+    "then": 44
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Mulldrifter {0}",
+    "of": 2,
+    "then": 45
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Electrolyze {0}, Discard a color sharing card",
+    "of": 5,
+    "then": 46
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Electrolyze",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Urza, 20 life",
+    "of": 11,
+    "then": 47
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Mulldrifter {0}",
+    "of": 2,
+    "then": 48
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Electrolyze {0}, Discard a color sharing card",
+    "of": 5,
+    "then": 49
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Electrolyze",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Urza, 18 life",
+    "of": 11,
+    "then": 50
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Mulldrifter {0}",
+    "of": 2,
+    "then": 51
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Electrolyze {0}, Discard a color sharing card",
+    "of": 5,
+    "then": 52
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Electrolyze",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Urza, 16 life",
+    "of": 11,
+    "then": 53
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Mulldrifter {0}",
+    "of": 2,
+    "then": 54
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Electrolyze {0}, Discard a color sharing card",
+    "of": 5,
+    "then": 55
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Electrolyze",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Urza, 14 life",
+    "of": 11,
+    "then": 56
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Mulldrifter {0}",
+    "of": 2,
+    "then": 57
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Electrolyze {0}, Discard a color sharing card",
+    "of": 5,
+    "then": 58
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Electrolyze",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Urza, 12 life",
+    "of": 11,
+    "then": 59
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Mulldrifter {0}",
+    "of": 2,
+    "then": 60
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Electrolyze {0}, Discard a color sharing card",
+    "of": 5,
+    "then": 61
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Electrolyze",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Urza, 10 life",
+    "of": 11,
+    "then": 62
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Mulldrifter {0}",
+    "of": 2,
+    "then": 63
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Electrolyze {0}, Discard a color sharing card",
+    "of": 5,
+    "then": 64
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Electrolyze",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Urza, 8 life",
+    "of": 11,
+    "then": 65
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Mulldrifter {0}",
+    "of": 2,
+    "then": 66
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Electrolyze {0}, Discard a color sharing card",
+    "of": 5,
+    "then": 67
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Electrolyze",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Urza, 6 life",
+    "of": 11,
+    "then": 68
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Mulldrifter {0}",
+    "of": 2,
+    "then": 69
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Electrolyze {0}, Discard a color sharing card",
+    "of": 5,
+    "then": 70
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Electrolyze",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Urza, 4 life",
+    "of": 11,
+    "then": 71
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Mulldrifter {0}",
+    "of": 2,
+    "then": 72
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Electrolyze {0}, Discard a color sharing card",
+    "of": 5,
+    "then": 73
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Electrolyze",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Urza, 2 life",
+    "of": 11,
+    "then": -1
+   }
+  ],
+  "cards": [
+   "Conflux",
+   "Electrolyze",
+   "Mulldrifter",
+   "Omniscience",
+   "Restock",
+   "Wheel of Sun and Moon"
+  ],
+  "library": "shown",
+  "runs": 3,
+  "opponents_questions": 0,
+  "whole": true
+ },
+ "source": {
+  "published": "Star City Games 48: Wheeeeee!",
+  "url": "https://articles.starcitygames.com/articles/mind-twists-8/"
+ },
+ "position": {
+  "names": [
+   "Kenrith",
+   "Urza"
+  ],
+  "round": 6,
+  "board": [
+   "activeplayer=p0",
+   "activephase=MAIN1",
+   "p0life=18",
+   "p0battlefield=Dream Halls;Island|Tapped;Island|Tapped;Island|Tapped;Island|Tapped;Island|Tapped",
+   "p0hand=Conflux;Omniscience",
+   "p0graveyard=Doomsday;Tendrils of Agony",
+   "p0library=Mulldrifter;Electrolyze;Restock;Doran, the Siege Tower;Wheel of Sun and Moon",
+   "p0exile=",
+   "p1life=40",
+   "p1battlefield=Elesh Norn, Grand Cenobite;T:b_2_2_zombie;T:b_2_2_zombie;T:b_2_2_zombie;T:b_2_2_zombie;T:b_2_2_zombie;T:b_2_2_zombie;T:b_2_2_zombie;T:b_2_2_zombie;T:b_2_2_zombie;T:b_2_2_zombie;T:b_2_2_zombie;T:b_2_2_zombie;T:b_2_2_zombie;Swamp|Tapped;Swamp|Tapped;Swamp|Tapped;Swamp|Tapped;Plains|Tapped;Plains|Tapped;Plains|Tapped;Plains|Tapped",
+   "p1hand=",
+   "p1graveyard=",
+   "p1library=Plains;Island;Swamp;Mountain;Forest;Plains;Island;Swamp;Mountain;Forest",
+   "p1exile=",
+   "p0command=Kenrith, the Returned King|IsCommander",
+   "p1command=Urza, Lord High Artificer|IsCommander"
+  ],
+  "copies": [],
+  "commander_damage": [],
+  "commander_casts": [
+   {
+    "owner": 0,
+    "commander": "Kenrith, the Returned King",
+    "n": 4
+   },
+   {
+    "owner": 1,
+    "commander": "Urza, Lord High Artificer",
+    "n": 4
+   }
+  ]
+ }
+}

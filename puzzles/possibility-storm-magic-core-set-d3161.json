@@ -1,0 +1,636 @@
+{
+ "id": "possibility-storm-magic-core-set-d3161",
+ "scored": "won if the game is won before an opponent takes a turn, or by its draw from an empty library",
+ "to_move": "Riku of Two Reflections",
+ "commander": [
+  "Riku of Two Reflections"
+ ],
+ "theme": "Possibility Storm - Magic Core Set 2020 #06",
+ "shown": {
+  "hands": true,
+  "library": true
+ },
+ "view": {
+  "turn": 1,
+  "round": 6,
+  "phase": "MAIN1",
+  "active_player": "Riku of Two Reflections",
+  "priority_player": "Riku of Two Reflections",
+  "viewer": "Riku of Two Reflections",
+  "is_your_turn": true,
+  "players": [
+   {
+    "name": "Riku of Two Reflections",
+    "life": 20,
+    "alive": true,
+    "hand_count": 5,
+    "library_count": 5,
+    "lands_played_this_turn": 0,
+    "max_land_plays": 1,
+    "command_zone": [
+     {
+      "id": 18,
+      "name": "Riku of Two Reflections",
+      "mana_cost": "{2}{G}{U}{R}",
+      "mana_value": 5,
+      "types": "Legendary Creature - Human Wizard",
+      "is_commander": true,
+      "times_cast": 4,
+      "text": "Whenever you cast an instant or sorcery spell, you may pay {U}{R}. If you do, copy that spell. You may choose new targets for the copy.\\nWhenever another nontoken creature you control enters, you may pay {G}{U}. If you do, create a token that's a copy of that creature."
+     }
+    ],
+    "battlefield": [
+     {
+      "id": 11,
+      "name": "Domri, Anarch of Bolas",
+      "types": "Legendary Planeswalker - Domri",
+      "text": "Creatures you control get +1/+0.\\n[+1]: Add {R} or {G}. Creature spells you cast this turn can't be countered.\\n[-2]: Target creature you control fights target creature you don't control.",
+      "counters": {
+       "Loyalty": 2
+      }
+     },
+     {
+      "id": 12,
+      "name": "Millstone",
+      "types": "Artifact",
+      "text": "{2}, {T}: Target player mills two cards."
+     },
+     {
+      "id": 13,
+      "name": "Drowned Secrets",
+      "types": "Enchantment",
+      "text": "Whenever you cast a blue spell, target player mills two cards."
+     },
+     {
+      "id": 14,
+      "name": "Primal Wellspring",
+      "types": "Land",
+      "text": "(Transforms from Primal Amulet.)\\n{T}: Add one mana of any color. When that mana is spent to cast an instant or sorcery spell, copy that spell and you may choose new targets for the copy."
+     },
+     {
+      "id": 15,
+      "name": "Steam Vents",
+      "types": "Land - Island Mountain",
+      "text": "({T}: Add {U} or {R}.)\\nAs Steam Vents enters, you may pay 2 life. If you don't, it enters tapped."
+     },
+     {
+      "id": 16,
+      "name": "Steam Vents",
+      "types": "Land - Island Mountain",
+      "text": "({T}: Add {U} or {R}.)\\nAs Steam Vents enters, you may pay 2 life. If you don't, it enters tapped."
+     },
+     {
+      "id": 17,
+      "name": "Breeding Pool",
+      "types": "Land - Forest Island",
+      "text": "({T}: Add {G} or {U}.)\\nAs Breeding Pool enters, you may pay 2 life. If you don't, it enters tapped."
+     }
+    ],
+    "lands_total": 4,
+    "lands_untapped": 4,
+    "mana_available": 4,
+    "mana_sources": [
+     "Primal Wellspring: {T}: Add one mana of any color. When that mana is spent to cast an instant or sorcery spell, copy that spell and you may choose new targets…",
+     "Steam Vents: {T}: Add {U}. / {T}: Add {R}.",
+     "Steam Vents: {T}: Add {U}. / {T}: Add {R}.",
+     "Breeding Pool: {T}: Add {U}. / {T}: Add {G}."
+    ],
+    "graveyard": [],
+    "graveyard_count": 0,
+    "known_library": [
+     {
+      "name": "Plains",
+      "from_top": 1
+     },
+     {
+      "name": "Forest",
+      "from_bottom": 1
+     },
+     {
+      "name": "Island",
+      "from_top": 2
+     },
+     {
+      "name": "Mountain",
+      "from_bottom": 2
+     },
+     {
+      "name": "Swamp",
+      "from_top": 3
+     }
+    ]
+   },
+   {
+    "name": "Sisay",
+    "life": 7,
+    "alive": true,
+    "hand_count": 0,
+    "library_count": 8,
+    "lands_played_this_turn": 0,
+    "max_land_plays": 1,
+    "command_zone": [
+     {
+      "id": 34,
+      "name": "Sisay, Weatherlight Captain",
+      "mana_cost": "{2}{W}",
+      "mana_value": 3,
+      "types": "Legendary Creature - Human Soldier",
+      "is_commander": true,
+      "times_cast": 4,
+      "text": "Sisay, Weatherlight Captain gets +1/+1 for each color among other legendary permanents you control.\\n{W}{U}{B}{R}{G}: Search your library for a legendary permanent card with mana value less than Sisay's power, put that card onto the battlefield, then shuffle."
+     }
+    ],
+    "battlefield": [
+     {
+      "id": 29,
+      "name": "Valduk, Keeper of the Flame",
+      "types": "Legendary Creature - Human Shaman",
+      "text": "At the beginning of combat on your turn, for each Aura and Equipment attached to Valduk, Keeper of the Flame, create a 3/1 red Elemental creature token with trample and haste. Exile those tokens at the beginning of the next end step.",
+      "power": 5,
+      "toughness": 2,
+      "equipped_by": [
+       "Helm of the Host",
+       "Jousting Lance"
+      ]
+     },
+     {
+      "id": 30,
+      "name": "Howling Golem",
+      "types": "Artifact Creature - Golem",
+      "text": "Whenever Howling Golem attacks or blocks, each player draws a card.",
+      "power": 2,
+      "toughness": 3
+     },
+     {
+      "id": 31,
+      "name": "Nissa, Who Shakes the World",
+      "types": "Legendary Planeswalker - Nissa",
+      "text": "Whenever you tap a Forest for mana, add an additional {G}.\\n[+1]: Put three +1/+1 counters on up to one target noncreature land you control. Untap it. It becomes a 0/0 Elemental creature with vigilance and haste that's still a land.\\n[-8]: You get an emblem with \"Lands you control have indestructible.\" Search your library for any number of Forest cards, put them onto the battlefield tapped, then shuffle.",
+      "counters": {
+       "Loyalty": 3
+      }
+     },
+     {
+      "id": 32,
+      "name": "Helm of the Host",
+      "types": "Legendary Artifact - Equipment",
+      "text": "At the beginning of combat on your turn, create a token that's a copy of equipped creature, except the token isn't legendary if equipped creature is legendary. That token gains haste.\\nEquip {5}",
+      "attached_to": "Valduk, Keeper of the Flame",
+      "attached_to_id": 29,
+      "keywords": [
+       "Equip:5"
+      ]
+     },
+     {
+      "id": 33,
+      "name": "Jousting Lance",
+      "types": "Artifact - Equipment",
+      "text": "Equipped creature gets +2/+0.\\nDuring your turn, equipped creature has first strike.\\nEquip {3} ({3}: Attach to target creature you control. Equip only as a sorcery.)",
+      "attached_to": "Valduk, Keeper of the Flame",
+      "attached_to_id": 29,
+      "keywords": [
+       "Equip:3"
+      ]
+     },
+     {
+      "id": 38,
+      "name": "Valduk, Keeper of the Flame",
+      "types": "Creature - Human Shaman",
+      "text": "At the beginning of combat on your turn, for each Aura and Equipment attached to Valduk, Keeper of the Flame, create a 3/1 red Elemental creature token with trample and haste. Exile those tokens at the beginning of the next end step.",
+      "power": 3,
+      "toughness": 2,
+      "keywords": [
+       "Haste"
+      ]
+     }
+    ],
+    "lands_total": 0,
+    "lands_untapped": 0,
+    "mana_available": 0,
+    "graveyard": [],
+    "graveyard_count": 0
+   }
+  ],
+  "hand": [
+   {
+    "id": 1,
+    "name": "Metamorphic Alteration",
+    "mana_cost": "{1}{U}",
+    "mana_value": 2,
+    "types": "Enchantment - Aura",
+    "oracle_text": "Enchant creature\\nAs Metamorphic Alteration enters, choose a creature.\\nEnchanted creature is a copy of the chosen creature."
+   },
+   {
+    "id": 2,
+    "name": "Role Reversal",
+    "mana_cost": "{U}{U}{R}",
+    "mana_value": 3,
+    "types": "Sorcery",
+    "oracle_text": "Exchange control of two target permanents that share a permanent type."
+   },
+   {
+    "id": 3,
+    "name": "Maximize Velocity",
+    "mana_cost": "{R}",
+    "mana_value": 1,
+    "types": "Sorcery",
+    "oracle_text": "Target creature gets +1/+1 and gains haste until end of turn.\\nJump-start (You may cast this card from your graveyard by discarding a card in addition to paying its other costs. Then exile this card.)"
+   },
+   {
+    "id": 4,
+    "name": "Domri's Ambush",
+    "mana_cost": "{R}{G}",
+    "mana_value": 2,
+    "types": "Sorcery",
+    "oracle_text": "Put a +1/+1 counter on target creature you control. Then that creature deals damage equal to its power to target creature or planeswalker you don't control."
+   },
+   {
+    "id": 5,
+    "name": "Persistent Petitioners",
+    "mana_cost": "{1}{U}",
+    "mana_value": 2,
+    "types": "Creature - Human Advisor",
+    "oracle_text": "{1}, {T}: Target player mills a card.\\nTap four untapped Advisors you control: Target player mills twelve cards.\\nA deck can have any number of cards named Persistent Petitioners.",
+    "power": 1,
+    "toughness": 3
+   }
+  ],
+  "stack": [],
+  "recent_log": [],
+  "log_size": 5
+ },
+ "kind": {
+  "opponents": 1,
+  "their_life": {
+   "Sisay": 7
+  },
+  "won_by": [
+   "combat damage"
+  ],
+  "plays": 8,
+  "questions": 12,
+  "extra_turns": 0,
+  "shuffles": 0,
+  "attack_wins": "no",
+  "forge_ai_wins_unopposed": false,
+  "random_wins_unopposed": "0/20"
+ },
+ "measure": {},
+ "proof": {
+  "book": [
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Activate Domri, Anarch of Bolas: +1: Add {R} or {G}.",
+    "of": 12,
+    "then": 1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 7,
+    "then": 2
+   },
+   {
+    "ask": [
+     "choose_entity",
+     "Domri, Anarch of Bolas",
+     "Select Mana to Produce",
+     "MAIN1"
+    ],
+    "say": "red",
+    "of": 2,
+    "then": 3
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Activate Steam Vents: {T}: Add {U}.",
+    "of": 11,
+    "then": 4
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Activate Primal Wellspring: {T}: Add one mana of any color. When that mana is spent to cast an instant or sorcery spell, copy that spell and you may choose new targets for the copy.",
+    "of": 11,
+    "then": 5
+   },
+   {
+    "ask": [
+     "choose_entity",
+     "Primal Wellspring",
+     "Select Mana to Produce",
+     "MAIN1"
+    ],
+    "say": "blue",
+    "of": 5,
+    "then": 6
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Role Reversal {U}{U}{R}",
+    "of": 10,
+    "then": 7
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Role Reversal",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Howling Golem 2/3 (Sisay's, Battlefield) / Valduk, Keeper of the Flame 5/2 (Sisay's, Battlefield)",
+    "of": 60,
+    "then": 8
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "",
+     "Order your simultaneous triggers: list all of them, the first to resolve first",
+     "MAIN1"
+    ],
+    "say": "Drowned Secrets (trigger) / Primal Wellspring (trigger)",
+    "of": 1,
+    "then": 9
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Drowned Secrets",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Sisay, 7 life",
+    "of": 2,
+    "then": 10
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 6,
+    "then": 11
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 6,
+    "then": 12
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Role Reversal",
+     "Choose the targets (you may keep the current ones)",
+     "MAIN1"
+    ],
+    "say": "Howling Golem 2/3 (Sisay's, Battlefield) / Millstone (yours, Battlefield)",
+    "of": 60,
+    "then": 13
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 6,
+    "then": 14
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Activate Steam Vents: {T}: Add {U}.",
+    "of": 9,
+    "then": 15
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Activate Breeding Pool: {T}: Add {G}.",
+    "of": 5,
+    "then": 16
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Metamorphic Alteration {1}{U}",
+    "of": 3,
+    "then": 17
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Metamorphic Alteration",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Valduk, Keeper of the Flame 6/2 (yours, Battlefield)",
+    "of": 3,
+    "then": 18
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Drowned Secrets",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Sisay, 7 life",
+    "of": 2,
+    "then": 19
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "Metamorphic Alteration",
+     "Choose a card ",
+     "MAIN1"
+    ],
+    "say": "Valduk, Keeper of the Flame {2}{R} — Legendary Creature - Human Shaman",
+    "of": 3,
+    "then": 20
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Elemental Token 4/1 [Haste, Trample]: Attack Sisay, 7 life, 2 untapped creature(s) / Elemental Token 4/1 [Haste, Trample]: Attack Sisay, 7 life, 2 untapped creature(s) / Elemental Token 4/1 [Haste, Trample]: Attack Sisay, 7 life, 2 untapped creature(s)",
+    "of": 10,
+    "then": 21
+   },
+   {
+    "ask": [
+     "declare_blockers",
+     "",
+     "Declare blockers: one choice for each creature that can block",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Howling Golem 2/3: Block Riku of Two Reflections's Elemental Token 4/1 [Haste, Trample] #1 (attacking you) / Valduk, Keeper of the Flame 3/2 [Haste]: Block Riku of Two Reflections's Elemental Token 4/1 [Haste, Trample] #1 (attacking you)": 22,
+     "Howling Golem 2/3: Block Riku of Two Reflections's Elemental Token 4/1 [Haste, Trample] #2 (attacking you) / Valduk, Keeper of the Flame 3/2 [Haste]: Block Riku of Two Reflections's Elemental Token 4/1 [Haste, Trample] #1 (attacking you)": 23,
+     "Howling Golem 2/3: Don't block / Valduk, Keeper of the Flame 3/2 [Haste]: Block Riku of Two Reflections's Elemental Token 4/1 [Haste, Trample] #1 (attacking you)": 25,
+     "Howling Golem 2/3: Block Riku of Two Reflections's Elemental Token 4/1 [Haste, Trample] #1 (attacking you) / Valduk, Keeper of the Flame 3/2 [Haste]: Don't block": 26,
+     "Howling Golem 2/3: Don't block / Valduk, Keeper of the Flame 3/2 [Haste]: Don't block": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Elemental Token",
+     "Combat damage: 4 to divide among the blockers. How much to Valduk, Keeper of the Flame 3/2 (Sisay's, Battlefield) (lethal is 2)?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "0",
+    "of": 5,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Elemental Token",
+     "Combat damage: 4 to divide. How much tramples over to Sisay, 7 life?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "2",
+    "of": 3,
+    "then": 24
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Elemental Token",
+     "Combat damage: 4 to divide. How much tramples over to Sisay, 7 life?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "1",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Elemental Token",
+     "Combat damage: 4 to divide. How much tramples over to Sisay, 7 life?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "0",
+    "of": 3,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Elemental Token",
+     "Combat damage: 4 to divide. How much tramples over to Sisay, 7 life?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "0",
+    "of": 2,
+    "then": -1
+   }
+  ],
+  "cards": [
+   "Breeding Pool",
+   "Domri, Anarch of Bolas",
+   "Metamorphic Alteration",
+   "Primal Wellspring",
+   "Role Reversal",
+   "Steam Vents"
+  ],
+  "library": "shown",
+  "runs": 15,
+  "opponents_questions": 1,
+  "whole": true
+ },
+ "source": {
+  "published": "Possibility Storm - Magic Core Set 2020 #06",
+  "url": "http://www.possibilitystorm.com/wp-content/uploads/2019/08/125.-M206.jpg"
+ },
+ "position": {
+  "names": [
+   "Riku of Two Reflections",
+   "Sisay"
+  ],
+  "round": 6,
+  "board": [
+   "p0life=20",
+   "p1life=7",
+   "turn=1",
+   "activeplayer=p0",
+   "activephase=MAIN1",
+   "p0hand=Metamorphic Alteration;Role Reversal;Maximize Velocity;Domri's Ambush;Persistent Petitioners",
+   "p0battlefield=Domri, Anarch of Bolas|Counters:LOYALTY=2;Millstone;Drowned Secrets;Primal Amulet|Transformed;Steam Vents|NoETBTrigs;Steam Vents|NoETBTrigs;Breeding Pool|NoETBTrigs",
+   "p1library=Opt;Opt;Opt;Opt;Opt;Opt;Opt;Opt",
+   "p1battlefield=Valduk, Keeper of the Flame|Id:1;Howling Golem;Nissa, Who Shakes the World|Counters:LOYALTY=3;Helm of the Host|AttachedTo:1|ExecuteScript:TrigCopy;Jousting Lance|AttachedTo:1",
+   "p0library=Plains;Island;Swamp;Mountain;Forest",
+   "p0command=Riku of Two Reflections|IsCommander",
+   "p1command=Sisay, Weatherlight Captain|IsCommander"
+  ],
+  "copies": [],
+  "commander_damage": [],
+  "commander_casts": [
+   {
+    "owner": 0,
+    "commander": "Riku of Two Reflections",
+    "n": 4
+   },
+   {
+    "owner": 1,
+    "commander": "Sisay, Weatherlight Captain",
+    "n": 4
+   }
+  ],
+  "tap_by_hand": true
+ }
+}

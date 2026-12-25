@@ -1,0 +1,644 @@
+{
+ "id": "hazing-rituals-993bf",
+ "scored": "won if the game is won before an opponent takes a turn, or by its draw from an empty library",
+ "to_move": "Korvold",
+ "commander": [
+  "Korvold, Fae-Cursed King"
+ ],
+ "theme": "hazing rituals",
+ "shown": {
+  "hands": true,
+  "library": true
+ },
+ "view": {
+  "turn": 1,
+  "round": 6,
+  "phase": "MAIN1",
+  "active_player": "Korvold",
+  "priority_player": "Korvold",
+  "viewer": "Korvold",
+  "is_your_turn": true,
+  "players": [
+   {
+    "name": "Korvold",
+    "life": 6,
+    "alive": true,
+    "hand_count": 4,
+    "library_count": 5,
+    "lands_played_this_turn": 0,
+    "max_land_plays": 1,
+    "command_zone": [
+     {
+      "id": 25,
+      "name": "Korvold, Fae-Cursed King",
+      "mana_cost": "{2}{B}{R}{G}",
+      "mana_value": 5,
+      "types": "Legendary Creature - Dragon Noble",
+      "is_commander": true,
+      "times_cast": 4,
+      "text": "Flying\\nWhenever Korvold, Fae-Cursed King enters or attacks, sacrifice another permanent.\\nWhenever you sacrifice a permanent, put a +1/+1 counter on Korvold and draw a card."
+     }
+    ],
+    "battlefield": [
+     {
+      "id": 13,
+      "name": "Crypt Rats",
+      "types": "Creature - Rat",
+      "text": "{X}: Crypt Rats deals X damage to each creature and each player. Spend only black mana on X.",
+      "power": 1,
+      "toughness": 1
+     },
+     {
+      "id": 14,
+      "name": "Quirion Ranger",
+      "types": "Creature - Elf Ranger",
+      "text": "Return a Forest you control to its owner's hand: Untap target creature. Activate only once each turn.",
+      "power": 1,
+      "toughness": 1
+     },
+     {
+      "id": 15,
+      "name": "Battlefield Scrounger",
+      "types": "Creature - Centaur",
+      "text": "Threshold — Put three cards from your graveyard on the bottom of your library: Battlefield Scrounger gets +3/+3 until end of turn. Activate only once each turn and only if there are seven or more cards in your graveyard.",
+      "power": 3,
+      "toughness": 3
+     },
+     {
+      "id": 16,
+      "name": "Forest",
+      "types": "Basic Land - Forest",
+      "text": "({T}: Add {G}.)"
+     },
+     {
+      "id": 17,
+      "name": "Forest",
+      "types": "Basic Land - Forest",
+      "text": "({T}: Add {G}.)"
+     },
+     {
+      "id": 18,
+      "name": "Forest",
+      "types": "Basic Land - Forest",
+      "text": "({T}: Add {G}.)"
+     },
+     {
+      "id": 19,
+      "name": "Swamp",
+      "types": "Basic Land - Swamp",
+      "text": "({T}: Add {B}.)"
+     },
+     {
+      "id": 20,
+      "name": "Swamp",
+      "types": "Basic Land - Swamp",
+      "text": "({T}: Add {B}.)"
+     },
+     {
+      "id": 21,
+      "name": "Swamp",
+      "types": "Basic Land - Swamp",
+      "text": "({T}: Add {B}.)"
+     },
+     {
+      "id": 22,
+      "name": "Swamp",
+      "types": "Basic Land - Swamp",
+      "text": "({T}: Add {B}.)"
+     },
+     {
+      "id": 23,
+      "name": "Rugged Highlands",
+      "types": "Land",
+      "text": "Rugged Highlands enters tapped.\\nWhen Rugged Highlands enters, you gain 1 life.\\n{T}: Add {R} or {G}."
+     },
+     {
+      "id": 24,
+      "name": "Rugged Highlands",
+      "types": "Land",
+      "text": "Rugged Highlands enters tapped.\\nWhen Rugged Highlands enters, you gain 1 life.\\n{T}: Add {R} or {G}."
+     }
+    ],
+    "lands_total": 9,
+    "lands_untapped": 9,
+    "mana_available": 9,
+    "mana_sources": [
+     "Forest: {T}: Add {G}.",
+     "Forest: {T}: Add {G}.",
+     "Forest: {T}: Add {G}.",
+     "Swamp: {T}: Add {B}.",
+     "Swamp: {T}: Add {B}.",
+     "Swamp: {T}: Add {B}.",
+     "Swamp: {T}: Add {B}.",
+     "Rugged Highlands: {T}: Add {R} or {G}.",
+     "Rugged Highlands: {T}: Add {R} or {G}."
+    ],
+    "graveyard": [
+     "Flame Jab",
+     "Viscera Dragger",
+     "Lava Dart"
+    ],
+    "graveyard_details": [
+     {
+      "name": "Flame Jab",
+      "types": "Sorcery",
+      "mana_value": 1
+     },
+     {
+      "name": "Viscera Dragger",
+      "types": "Creature - Zombie Ogre Warrior",
+      "mana_value": 4
+     },
+     {
+      "name": "Lava Dart",
+      "types": "Instant",
+      "mana_value": 1
+     }
+    ],
+    "graveyard_count": 3,
+    "known_library": [
+     {
+      "name": "Plains",
+      "from_top": 1
+     },
+     {
+      "name": "Forest",
+      "from_bottom": 1
+     },
+     {
+      "name": "Island",
+      "from_top": 2
+     },
+     {
+      "name": "Mountain",
+      "from_bottom": 2
+     },
+     {
+      "name": "Swamp",
+      "from_top": 3
+     }
+    ]
+   },
+   {
+    "name": "Chulane",
+    "life": 20,
+    "alive": true,
+    "hand_count": 0,
+    "library_count": 10,
+    "lands_played_this_turn": 0,
+    "max_land_plays": 1,
+    "command_zone": [
+     {
+      "id": 45,
+      "name": "Chulane, Teller of Tales",
+      "mana_cost": "{2}{G}{W}{U}",
+      "mana_value": 5,
+      "types": "Legendary Creature - Human Druid",
+      "is_commander": true,
+      "times_cast": 4,
+      "text": "Vigilance\\nWhenever you cast a creature spell, draw a card, then you may put a land card from your hand onto the battlefield.\\n{3}, {T}: Return target creature you control to its owner's hand."
+     }
+    ],
+    "battlefield": [
+     {
+      "id": 38,
+      "name": "Young Wolf",
+      "types": "Creature - Wolf",
+      "text": "Undying (When this creature dies, if it had no +1/+1 counters on it, return it to the battlefield under its owner's control with a +1/+1 counter on it.)",
+      "power": 2,
+      "toughness": 2,
+      "keywords": [
+       "Undying",
+       "Vigilance"
+      ]
+     },
+     {
+      "id": 39,
+      "name": "Favor of the Overbeing",
+      "types": "Enchantment - Aura",
+      "text": "Enchant creature\\nAs long as enchanted creature is green, it gets +1/+1 and has vigilance.\\nAs long as enchanted creature is blue, it gets +1/+1 and has flying.",
+      "attached_to": "Young Wolf",
+      "attached_to_id": 38,
+      "keywords": [
+       "Enchant:Creature"
+      ]
+     },
+     {
+      "id": 40,
+      "name": "Aura Gnarlid",
+      "types": "Creature - Beast",
+      "text": "Creatures with power less than Aura Gnarlid's power can't block it.\\nAura Gnarlid gets +1/+1 for each Aura on the battlefield.",
+      "power": 8,
+      "toughness": 6,
+      "keywords": [
+       "Trample"
+      ]
+     },
+     {
+      "id": 41,
+      "name": "Rancor",
+      "types": "Enchantment - Aura",
+      "text": "Enchant creature\\nEnchanted creature gets +2/+0 and has trample.\\nWhen Rancor is put into a graveyard from the battlefield, return Rancor to its owner's hand.",
+      "attached_to": "Aura Gnarlid",
+      "attached_to_id": 40,
+      "keywords": [
+       "Enchant:Creature"
+      ]
+     },
+     {
+      "id": 42,
+      "name": "Slippery Bogle",
+      "types": "Creature - Beast",
+      "text": "Hexproof (This creature can't be the target of spells or abilities your opponents control.)",
+      "power": 7,
+      "toughness": 7,
+      "keywords": [
+       "Hexproof",
+       "Lifelink"
+      ]
+     },
+     {
+      "id": 43,
+      "name": "Lifelink",
+      "types": "Enchantment - Aura",
+      "text": "Enchant creature\\nEnchanted creature has lifelink. (Damage dealt by the creature also causes its controller to gain that much life.)",
+      "attached_to": "Slippery Bogle",
+      "attached_to_id": 42,
+      "keywords": [
+       "Enchant:Creature"
+      ]
+     },
+     {
+      "id": 44,
+      "name": "Ancestral Mask",
+      "types": "Enchantment - Aura",
+      "text": "Enchant creature\\nEnchanted creature gets +2/+2 for each other enchantment on the battlefield.",
+      "attached_to": "Slippery Bogle",
+      "attached_to_id": 42,
+      "keywords": [
+       "Enchant:Creature"
+      ]
+     }
+    ],
+    "lands_total": 0,
+    "lands_untapped": 0,
+    "mana_available": 0,
+    "graveyard": [],
+    "graveyard_count": 0
+   }
+  ],
+  "hand": [
+   {
+    "id": 1,
+    "name": "Mountain",
+    "mana_cost": "no cost",
+    "mana_value": 0,
+    "types": "Basic Land - Mountain",
+    "oracle_text": "({T}: Add {R}.)"
+   },
+   {
+    "id": 2,
+    "name": "Keldon Marauders",
+    "mana_cost": "{1}{R}",
+    "mana_value": 2,
+    "types": "Creature - Human Warrior",
+    "oracle_text": "Vanishing 2 (This creature enters with two time counters on it. At the beginning of your upkeep, remove a time counter from it. When the last is removed, sacrifice it.)\\nWhen Keldon Marauders enters or leaves the battlefield, it deals 1 damage to target player or planeswalker.",
+    "power": 3,
+    "toughness": 3
+   },
+   {
+    "id": 3,
+    "name": "Rites of Initiation",
+    "mana_cost": "{R}",
+    "mana_value": 1,
+    "types": "Instant",
+    "oracle_text": "Discard any number of cards at random. Creatures you control get +1/+0 until end of turn for each card discarded this way."
+   },
+   {
+    "id": 4,
+    "name": "Giantbaiting",
+    "mana_cost": "{2}{R/G}",
+    "mana_value": 3,
+    "types": "Sorcery",
+    "oracle_text": "Create a 4/4 red and green Giant Warrior creature token with haste. Exile it at the beginning of the next end step.\\nConspire (As you cast this spell, you may tap two untapped creatures you control that share a color with it. When you do, copy it.)"
+   }
+  ],
+  "stack": [],
+  "recent_log": [],
+  "log_size": 5,
+  "known_texts": {
+   "Flame Jab": "{R} [Sorcery] Flame Jab deals 1 damage to any target.\\nRetrace (You may cast this card from your graveyard by discarding a land card in addition to paying its other costs.)",
+   "Viscera Dragger": "{3}{B} [Creature - Zombie Ogre Warrior 3/3] Cycling {2} ({2}, Discard this card: Draw a card.)\\nUnearth {1}{B} ({1}{B}: Return this card from your graveyard to the battlefield. It gains haste. Exile it at the beginning of the next end step or if it would leave the battlefield. Unearth only as a sorcery.)",
+   "Lava Dart": "{R} [Instant] Lava Dart deals 1 damage to any target.\\nFlashback—Sacrifice a Mountain. (You may cast this card from your graveyard for its flashback cost. Then exile it.)"
+  }
+ },
+ "kind": {
+  "opponents": 1,
+  "their_life": {
+   "Chulane": 20
+  },
+  "won_by": [
+   "combat damage"
+  ],
+  "plays": 8,
+  "questions": 13,
+  "extra_turns": 0,
+  "shuffles": 0,
+  "attack_wins": "no",
+  "forge_ai_wins_unopposed": false,
+  "random_wins_unopposed": "0/20"
+ },
+ "measure": {
+  "score": 0.0,
+  "bits": 0.0,
+  "decisions": 19,
+  "losing": 0,
+  "trapped": 0,
+  "plays": 7,
+  "forks": 0,
+  "first": [
+   8,
+   8
+  ],
+  "pages": 20
+ },
+ "proof": {
+  "book": [
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Flame Jab with Retrace {R}, Discard a land card from graveyard",
+    "of": 8,
+    "then": 1
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Flame Jab",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Aura Gnarlid 8/6 (Chulane's, Battlefield)",
+    "of": 7,
+    "then": 2
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 3
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Giantbaiting {2}{R/G}",
+    "of": 6,
+    "then": 4
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Giantbaiting",
+     "How many times to pay Conspire (Tap two untapped creature that shares a color with Giantbaitings you control each)",
+     "MAIN1"
+    ],
+    "say": "1",
+    "of": 2,
+    "then": 5
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Activate Quirion Ranger: Return a Forest you control to its owner's hand: Untap target creature. Activate only once each turn.",
+    "of": 4,
+    "then": 6
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Quirion Ranger",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Battlefield Scrounger 3/3 (yours, Battlefield)",
+    "of": 5,
+    "then": 7
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 8
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Rites of Initiation {R}",
+    "of": 3,
+    "then": 9
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 10
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Rites of Initiation",
+     "Discard how many cards?",
+     "MAIN1"
+    ],
+    "say": "2",
+    "of": 3,
+    "then": 11
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Activate Battlefield Scrounger: Threshold — Put three Cards from your Graveyard on the bottom of your library: CARDNAME gets +3/+3 until end of turn. Activate only once each turn and only if there are seven or more cards in your graveyard.",
+    "of": 3,
+    "then": 12
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "Battlefield Scrounger",
+     "Put into the library 3 to pay: Put three Cards from your Graveyard on the bottom of your library",
+     "MAIN1"
+    ],
+    "say": "Lava Dart {R} — Instant / Mountain — Basic Land - Mountain / Viscera Dragger {3}{B} — Creature - Zombie Ogre Warrior",
+    "of": 35,
+    "then": 13
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 14
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Activate Crypt Rats: {X}: CARDNAME deals X damage to each creature and each player. Spend only black mana on X.",
+    "of": 2,
+    "then": 15
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Crypt Rats",
+     "Choose X",
+     "MAIN1"
+    ],
+    "say": "2",
+    "of": 5,
+    "then": 16
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Activate Crypt Rats: {X}: CARDNAME deals X damage to each creature and each player. Spend only black mana on X.",
+    "of": 2,
+    "then": 17
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Crypt Rats",
+     "Choose X",
+     "MAIN1"
+    ],
+    "say": "2",
+    "of": 3,
+    "then": 18
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 1,
+    "then": 19
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Battlefield Scrounger 8/6: Attack Chulane, 16 life, 0 untapped creature(s) / Giant Warrior Token 4/4 [Haste]: Attack Chulane, 16 life, 0 untapped creature(s) / Giant Warrior Token 4/4 [Haste]: Attack Chulane, 16 life, 0 untapped creature(s)",
+    "of": 6,
+    "then": -1
+   }
+  ],
+  "cards": [
+   "Battlefield Scrounger",
+   "Crypt Rats",
+   "Flame Jab",
+   "Giantbaiting",
+   "Quirion Ranger",
+   "Rites of Initiation"
+  ],
+  "library": "shown",
+  "runs": 3,
+  "opponents_questions": 0,
+  "whole": true
+ },
+ "source": {
+  "published": "Pauper Puzzles 9: hazing rituals",
+  "url": "https://pauperpuzzles.wordpress.com/"
+ },
+ "position": {
+  "names": [
+   "Korvold",
+   "Chulane"
+  ],
+  "round": 6,
+  "board": [
+   "activeplayer=p0",
+   "activephase=MAIN1",
+   "p0life=6",
+   "p0battlefield=Crypt Rats;Quirion Ranger;Battlefield Scrounger;Forest;Forest;Forest;Swamp;Swamp;Swamp;Swamp;Rugged Highlands;Rugged Highlands",
+   "p0hand=Mountain;Keldon Marauders;Rites of Initiation;Giantbaiting",
+   "p0graveyard=Flame Jab;Viscera Dragger;Lava Dart",
+   "p0library=Plains;Island;Swamp;Mountain;Forest",
+   "p0exile=",
+   "p1life=20",
+   "p1battlefield=Young Wolf|Id:1;Favor of the Overbeing|AttachedTo:1;Aura Gnarlid|Id:2;Rancor|AttachedTo:2;Slippery Bogle|Id:3;Lifelink|AttachedTo:3;Ancestral Mask|AttachedTo:3",
+   "p1hand=",
+   "p1graveyard=",
+   "p1library=Plains;Island;Swamp;Mountain;Forest;Plains;Island;Swamp;Mountain;Forest",
+   "p1exile=",
+   "p0command=Korvold, Fae-Cursed King|IsCommander",
+   "p1command=Chulane, Teller of Tales|IsCommander"
+  ],
+  "copies": [],
+  "commander_damage": [],
+  "commander_casts": [
+   {
+    "owner": 0,
+    "commander": "Korvold, Fae-Cursed King",
+    "n": 4
+   },
+   {
+    "owner": 1,
+    "commander": "Chulane, Teller of Tales",
+    "n": 4
+   }
+  ]
+ }
+}

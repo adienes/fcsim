@@ -1,0 +1,443 @@
+{
+ "id": "so-close-21a15",
+ "scored": "won if the game is won before an opponent takes a turn, or by its draw from an empty library",
+ "to_move": "Kaalia of the Vast",
+ "commander": [
+  "Kaalia of the Vast"
+ ],
+ "theme": "so close",
+ "shown": {
+  "hands": true,
+  "library": true
+ },
+ "view": {
+  "turn": 1,
+  "round": 6,
+  "phase": "MAIN1",
+  "active_player": "Kaalia of the Vast",
+  "priority_player": "Kaalia of the Vast",
+  "viewer": "Kaalia of the Vast",
+  "is_your_turn": true,
+  "players": [
+   {
+    "name": "Kaalia of the Vast",
+    "life": 1,
+    "alive": true,
+    "hand_count": 4,
+    "library_count": 1,
+    "lands_played_this_turn": 0,
+    "max_land_plays": 1,
+    "command_zone": [
+     {
+      "id": 12,
+      "name": "Kaalia of the Vast",
+      "mana_cost": "{1}{R}{W}{B}",
+      "mana_value": 4,
+      "types": "Legendary Creature - Human Cleric",
+      "is_commander": true,
+      "times_cast": 4,
+      "text": "Flying\\nWhenever Kaalia of the Vast attacks an opponent, you may put an Angel, Demon, or Dragon creature card from your hand onto the battlefield tapped and attacking that opponent."
+     }
+    ],
+    "battlefield": [
+     {
+      "id": 6,
+      "name": "Ancient Den",
+      "types": "Artifact Land",
+      "text": "{T}: Add {W}."
+     },
+     {
+      "id": 7,
+      "name": "Orzhov Basilica",
+      "types": "Land",
+      "text": "Orzhov Basilica enters tapped.\\nWhen Orzhov Basilica enters, return a land you control to its owner's hand.\\n{T}: Add {W}{B}."
+     },
+     {
+      "id": 8,
+      "name": "Orzhov Basilica",
+      "types": "Land",
+      "text": "Orzhov Basilica enters tapped.\\nWhen Orzhov Basilica enters, return a land you control to its owner's hand.\\n{T}: Add {W}{B}."
+     },
+     {
+      "id": 9,
+      "name": "Secluded Steppe",
+      "types": "Land",
+      "text": "Secluded Steppe enters tapped.\\n{T}: Add {W}.\\nCycling {W} ({W}, Discard this card: Draw a card.)",
+      "keywords": [
+       "Cycling:W"
+      ]
+     },
+     {
+      "id": 10,
+      "name": "Bleak Coven Vampires",
+      "types": "Creature - Vampire Warrior",
+      "text": "Metalcraft — When Bleak Coven Vampires enters, if you control three or more artifacts, target player loses 4 life and you gain 4 life.",
+      "power": 4,
+      "toughness": 3
+     },
+     {
+      "id": 11,
+      "name": "Prophetic Prism",
+      "types": "Artifact",
+      "text": "When Prophetic Prism enters, draw a card.\\n{1}, {T}: Add one mana of any color."
+     }
+    ],
+    "lands_total": 4,
+    "lands_untapped": 4,
+    "mana_available": 6,
+    "mana_sources": [
+     "Ancient Den: {T}: Add {W}.",
+     "Orzhov Basilica: {T}: Add {W}{B}.",
+     "Orzhov Basilica: {T}: Add {W}{B}.",
+     "Secluded Steppe: {T}: Add {W}.",
+     "Prophetic Prism: {1}, {T}: Add one mana of any color."
+    ],
+    "graveyard": [],
+    "graveyard_count": 0,
+    "known_library": [
+     {
+      "name": "Galvanic Blast",
+      "from_top": 1
+     }
+    ]
+   },
+   {
+    "name": "Krenko",
+    "life": 7,
+    "alive": true,
+    "hand_count": 0,
+    "library_count": 10,
+    "lands_played_this_turn": 0,
+    "max_land_plays": 1,
+    "command_zone": [
+     {
+      "id": 26,
+      "name": "Krenko, Mob Boss",
+      "mana_cost": "{2}{R}{R}",
+      "mana_value": 4,
+      "types": "Legendary Creature - Goblin Warrior",
+      "is_commander": true,
+      "times_cast": 4,
+      "text": "{T}: Create X 1/1 red Goblin creature tokens, where X is the number of Goblins you control."
+     }
+    ],
+    "battlefield": [
+     {
+      "id": 25,
+      "name": "Aven Riftwatcher",
+      "types": "Creature - Bird Rebel Soldier",
+      "text": "Flying\\nVanishing 3 (This creature enters with three time counters on it. At the beginning of your upkeep, remove a time counter from it. When the last is removed, sacrifice it.)\\nWhen Aven Riftwatcher enters or leaves the battlefield, you gain 2 life.",
+      "power": 2,
+      "toughness": 3,
+      "keywords": [
+       "Vanishing:3",
+       "Flying"
+      ],
+      "counters": {
+       "Time": 1
+      }
+     }
+    ],
+    "lands_total": 0,
+    "lands_untapped": 0,
+    "mana_available": 0,
+    "graveyard": [],
+    "graveyard_count": 0
+   }
+  ],
+  "hand": [
+   {
+    "id": 1,
+    "name": "Kor Skyfisher",
+    "mana_cost": "{1}{W}",
+    "mana_value": 2,
+    "types": "Creature - Kor Soldier",
+    "oracle_text": "Flying\\nWhen Kor Skyfisher enters, return a permanent you control to its owner's hand.",
+    "power": 2,
+    "toughness": 3
+   },
+   {
+    "id": 2,
+    "name": "Journey to Nowhere",
+    "mana_cost": "{1}{W}",
+    "mana_value": 2,
+    "types": "Enchantment",
+    "oracle_text": "When Journey to Nowhere enters, exile target creature.\\nWhen Journey to Nowhere leaves the battlefield, return the exiled card to the battlefield under its owner's control."
+   },
+   {
+    "id": 3,
+    "name": "Lightning Bolt",
+    "mana_cost": "{R}",
+    "mana_value": 1,
+    "types": "Instant",
+    "oracle_text": "Lightning Bolt deals 3 damage to any target."
+   },
+   {
+    "id": 4,
+    "name": "Thraben Inspector",
+    "mana_cost": "{W}",
+    "mana_value": 1,
+    "types": "Creature - Human Soldier",
+    "oracle_text": "When Thraben Inspector enters, investigate. (Create a Clue token. It's an artifact with \"{2}, Sacrifice this token: Draw a card.\")",
+    "power": 1,
+    "toughness": 2
+   }
+  ],
+  "stack": [],
+  "recent_log": [],
+  "log_size": 7,
+  "known_texts": {
+   "Galvanic Blast": "{R} [Instant] Galvanic Blast deals 2 damage to any target.\\nMetalcraft — Galvanic Blast deals 4 damage instead if you control three or more artifacts."
+  }
+ },
+ "kind": {
+  "opponents": 1,
+  "their_life": {
+   "Krenko": 7
+  },
+  "won_by": [
+   "damage from spells and abilities"
+  ],
+  "plays": 4,
+  "questions": 12,
+  "extra_turns": 0,
+  "shuffles": 0,
+  "attack_wins": "no",
+  "forge_ai_wins_unopposed": false,
+  "random_wins_unopposed": "3/20"
+ },
+ "measure": {},
+ "proof": {
+  "book": [
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Thraben Inspector {W}",
+    "of": 5,
+    "then": 1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 2
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 3
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Journey to Nowhere {1}{W}",
+    "of": 5,
+    "then": 4
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 5
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Journey to Nowhere",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Bleak Coven Vampires 4/3 (yours, Battlefield)",
+    "of": 3,
+    "then": 6
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 7
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Kor Skyfisher {1}{W}",
+    "of": 4,
+    "then": 8
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 9
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 10
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "Kor Skyfisher",
+     "Select a card from your battlefield",
+     "MAIN1"
+    ],
+    "say": "Journey to Nowhere {1}{W} — Enchantment",
+    "of": 8,
+    "then": 11
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 12
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Bleak Coven Vampires",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Krenko, 7 life",
+    "of": 2,
+    "then": 13
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 14
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Lightning Bolt {R}",
+    "of": 2,
+    "then": 15
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Lightning Bolt",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Krenko, 3 life",
+    "of": 6,
+    "then": -1
+   }
+  ],
+  "cards": [
+   "Journey to Nowhere",
+   "Kor Skyfisher",
+   "Lightning Bolt",
+   "Thraben Inspector"
+  ],
+  "library": "shown",
+  "runs": 3,
+  "opponents_questions": 0,
+  "whole": true
+ },
+ "source": {
+  "published": "Pauper Puzzles 1: so close",
+  "url": "https://pauperpuzzles.wordpress.com/"
+ },
+ "position": {
+  "names": [
+   "Kaalia of the Vast",
+   "Krenko"
+  ],
+  "round": 6,
+  "board": [
+   "activeplayer=p0",
+   "activephase=MAIN1",
+   "p0life=1",
+   "p0battlefield=Ancient Den;Orzhov Basilica;Orzhov Basilica;Secluded Steppe;Bleak Coven Vampires;Prophetic Prism",
+   "p0hand=Kor Skyfisher;Journey to Nowhere;Lightning Bolt;Thraben Inspector",
+   "p0graveyard=",
+   "p0library=Galvanic Blast",
+   "p0exile=",
+   "p1life=7",
+   "p1battlefield=Aven Riftwatcher|Counters:TIME=1",
+   "p1hand=",
+   "p1graveyard=",
+   "p1library=Plains;Island;Swamp;Mountain;Forest;Plains;Island;Swamp;Mountain;Forest",
+   "p1exile=",
+   "p0command=Kaalia of the Vast|IsCommander",
+   "p1command=Krenko, Mob Boss|IsCommander"
+  ],
+  "copies": [],
+  "commander_damage": [],
+  "commander_casts": [
+   {
+    "owner": 0,
+    "commander": "Kaalia of the Vast",
+    "n": 4
+   },
+   {
+    "owner": 1,
+    "commander": "Krenko, Mob Boss",
+    "n": 4
+   }
+  ]
+ }
+}

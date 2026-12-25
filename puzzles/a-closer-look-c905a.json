@@ -1,0 +1,1591 @@
+{
+ "id": "a-closer-look-c905a",
+ "scored": "won if the game is won before an opponent takes a turn, or by its draw from an empty library",
+ "to_move": "Kaalia of the Vast",
+ "commander": [
+  "Kaalia of the Vast"
+ ],
+ "theme": "a closer look",
+ "shown": {
+  "hands": true,
+  "library": true
+ },
+ "view": {
+  "turn": 1,
+  "round": 6,
+  "phase": "MAIN1",
+  "active_player": "Kaalia of the Vast",
+  "priority_player": "Kaalia of the Vast",
+  "viewer": "Kaalia of the Vast",
+  "is_your_turn": true,
+  "players": [
+   {
+    "name": "Kaalia of the Vast",
+    "life": 4,
+    "alive": true,
+    "hand_count": 7,
+    "library_count": 22,
+    "lands_played_this_turn": 0,
+    "max_land_plays": 1,
+    "command_zone": [
+     {
+      "id": 48,
+      "name": "Kaalia of the Vast",
+      "mana_cost": "{1}{R}{W}{B}",
+      "mana_value": 4,
+      "types": "Legendary Creature - Human Cleric",
+      "is_commander": true,
+      "times_cast": 4,
+      "text": "Flying\\nWhenever Kaalia of the Vast attacks an opponent, you may put an Angel, Demon, or Dragon creature card from your hand onto the battlefield tapped and attacking that opponent."
+     }
+    ],
+    "battlefield": [
+     {
+      "id": 36,
+      "name": "Mardu Blazebringer",
+      "types": "Creature - Ogre Warrior",
+      "text": "When Mardu Blazebringer attacks or blocks, sacrifice it at end of combat.",
+      "power": 4,
+      "toughness": 4,
+      "keywords": [
+       "Vigilance"
+      ]
+     },
+     {
+      "id": 37,
+      "name": "Rotting Mastodon",
+      "types": "Creature - Zombie Elephant",
+      "power": 2,
+      "toughness": 8,
+      "keywords": [
+       "Vigilance"
+      ]
+     },
+     {
+      "id": 38,
+      "name": "Brave the Sands",
+      "types": "Enchantment",
+      "text": "Creatures you control have vigilance.\\nEach creature you control can block an additional creature each combat."
+     },
+     {
+      "id": 39,
+      "name": "Plains",
+      "types": "Basic Land - Plains",
+      "text": "({T}: Add {W}.)"
+     },
+     {
+      "id": 40,
+      "name": "Plains",
+      "types": "Basic Land - Plains",
+      "text": "({T}: Add {W}.)"
+     },
+     {
+      "id": 41,
+      "name": "Mountain",
+      "types": "Basic Land - Mountain",
+      "text": "({T}: Add {R}.)"
+     },
+     {
+      "id": 42,
+      "name": "Mountain",
+      "types": "Basic Land - Mountain",
+      "text": "({T}: Add {R}.)"
+     },
+     {
+      "id": 43,
+      "name": "Swamp",
+      "types": "Basic Land - Swamp",
+      "text": "({T}: Add {B}.)"
+     },
+     {
+      "id": 44,
+      "name": "Swamp",
+      "types": "Basic Land - Swamp",
+      "text": "({T}: Add {B}.)"
+     },
+     {
+      "id": 45,
+      "name": "Swamp",
+      "types": "Basic Land - Swamp",
+      "text": "({T}: Add {B}.)"
+     },
+     {
+      "id": 46,
+      "name": "Bloodfell Caves",
+      "types": "Land",
+      "text": "Bloodfell Caves enters tapped.\\nWhen Bloodfell Caves enters, you gain 1 life.\\n{T}: Add {B} or {R}."
+     },
+     {
+      "id": 47,
+      "name": "Wind-Scarred Crag",
+      "types": "Land",
+      "text": "Wind-Scarred Crag enters tapped.\\nWhen Wind-Scarred Crag enters, you gain 1 life.\\n{T}: Add {R} or {W}."
+     }
+    ],
+    "lands_total": 9,
+    "lands_untapped": 9,
+    "mana_available": 9,
+    "mana_sources": [
+     "Plains: {T}: Add {W}.",
+     "Plains: {T}: Add {W}.",
+     "Mountain: {T}: Add {R}.",
+     "Mountain: {T}: Add {R}.",
+     "Swamp: {T}: Add {B}.",
+     "Swamp: {T}: Add {B}.",
+     "Swamp: {T}: Add {B}.",
+     "Bloodfell Caves: {T}: Add {B} or {R}.",
+     "Wind-Scarred Crag: {T}: Add {R} or {W}."
+    ],
+    "graveyard": [
+     "Alabaster Kirin",
+     "Pyrotechnics",
+     "Gore Swine",
+     "Goblin Boom Keg",
+     "Debilitating Injury",
+     "Sidisi's Pet"
+    ],
+    "graveyard_details": [
+     {
+      "name": "Alabaster Kirin",
+      "types": "Creature - Kirin",
+      "mana_value": 4
+     },
+     {
+      "name": "Pyrotechnics",
+      "types": "Sorcery",
+      "mana_value": 5
+     },
+     {
+      "name": "Gore Swine",
+      "types": "Creature - Boar",
+      "mana_value": 3
+     },
+     {
+      "name": "Goblin Boom Keg",
+      "types": "Artifact",
+      "mana_value": 4
+     },
+     {
+      "name": "Debilitating Injury",
+      "types": "Enchantment - Aura",
+      "mana_value": 2
+     },
+     {
+      "name": "Sidisi's Pet",
+      "types": "Creature - Zombie Ape",
+      "mana_value": 4
+     }
+    ],
+    "graveyard_count": 6,
+    "known_library": [
+     {
+      "name": "Plains",
+      "from_top": 1
+     },
+     {
+      "name": "Plains",
+      "from_bottom": 1
+     },
+     {
+      "name": "Plains",
+      "from_top": 2
+     },
+     {
+      "name": "Plains",
+      "from_bottom": 2
+     },
+     {
+      "name": "Plains",
+      "from_top": 3
+     },
+     {
+      "name": "Plains",
+      "from_bottom": 3
+     },
+     {
+      "name": "Plains",
+      "from_top": 4
+     },
+     {
+      "name": "Plains",
+      "from_bottom": 4
+     },
+     {
+      "name": "Plains",
+      "from_top": 5
+     },
+     {
+      "name": "Plains",
+      "from_bottom": 5
+     },
+     {
+      "name": "Plains",
+      "from_top": 6
+     },
+     {
+      "name": "Plains",
+      "from_bottom": 6
+     },
+     {
+      "name": "Plains",
+      "from_top": 7
+     },
+     {
+      "name": "Plains",
+      "from_bottom": 7
+     },
+     {
+      "name": "Plains",
+      "from_top": 8
+     },
+     {
+      "name": "Plains",
+      "from_bottom": 8
+     },
+     {
+      "name": "Plains",
+      "from_top": 9
+     },
+     {
+      "name": "Plains",
+      "from_bottom": 9
+     },
+     {
+      "name": "Plains",
+      "from_top": 10
+     },
+     {
+      "name": "Plains",
+      "from_bottom": 10
+     },
+     {
+      "name": "Plains",
+      "from_top": 11
+     },
+     {
+      "name": "Plains",
+      "from_bottom": 11
+     }
+    ]
+   },
+   {
+    "name": "Tymna the Weaver",
+    "life": 15,
+    "alive": true,
+    "hand_count": 7,
+    "library_count": 23,
+    "lands_played_this_turn": 0,
+    "max_land_plays": 1,
+    "command_zone": [
+     {
+      "id": 93,
+      "name": "Tymna the Weaver",
+      "mana_cost": "{1}{W}{B}",
+      "mana_value": 3,
+      "types": "Legendary Creature - Human Cleric",
+      "is_commander": true,
+      "times_cast": 4,
+      "text": "Lifelink\\nAt the beginning of each of your postcombat main phases, you may pay X life, where X is the number of opponents that were dealt combat damage this turn. If you do, draw X cards.\\nPartner (You can have two commanders if both have partner.)"
+     }
+    ],
+    "battlefield": [
+     {
+      "id": 81,
+      "name": "Jeskai Sage",
+      "types": "Creature - Human Monk",
+      "text": "Prowess (Whenever you cast a noncreature spell, this creature gets +1/+1 until end of turn.)\\nWhen Jeskai Sage dies, draw a card.",
+      "power": 1,
+      "toughness": 1,
+      "keywords": [
+       "Prowess"
+      ]
+     },
+     {
+      "id": 82,
+      "name": "Summit Prowler",
+      "types": "Creature - Yeti",
+      "power": 4,
+      "toughness": 3
+     },
+     {
+      "id": 83,
+      "name": "Destructor Dragon",
+      "types": "Creature - Dragon",
+      "text": "Flying\\nWhen Destructor Dragon dies, destroy target noncreature permanent.",
+      "power": 4,
+      "toughness": 4,
+      "keywords": [
+       "Flying"
+      ]
+     },
+     {
+      "id": 84,
+      "name": "Fruit of the First Tree",
+      "types": "Enchantment - Aura",
+      "text": "Enchant creature\\nWhen enchanted creature dies, you gain X life and draw X cards, where X is its toughness.",
+      "attached_to": "Destructor Dragon",
+      "attached_to_id": 83,
+      "keywords": [
+       "Enchant:Creature"
+      ]
+     },
+     {
+      "id": 85,
+      "name": "Island",
+      "types": "Basic Land - Island",
+      "text": "({T}: Add {U}.)",
+      "tapped": true
+     },
+     {
+      "id": 86,
+      "name": "Island",
+      "types": "Basic Land - Island",
+      "text": "({T}: Add {U}.)",
+      "tapped": true
+     },
+     {
+      "id": 87,
+      "name": "Mountain",
+      "types": "Basic Land - Mountain",
+      "text": "({T}: Add {R}.)",
+      "tapped": true
+     },
+     {
+      "id": 88,
+      "name": "Mountain",
+      "types": "Basic Land - Mountain",
+      "text": "({T}: Add {R}.)",
+      "tapped": true
+     },
+     {
+      "id": 89,
+      "name": "Forest",
+      "types": "Basic Land - Forest",
+      "text": "({T}: Add {G}.)",
+      "tapped": true
+     },
+     {
+      "id": 90,
+      "name": "Forest",
+      "types": "Basic Land - Forest",
+      "text": "({T}: Add {G}.)",
+      "tapped": true
+     },
+     {
+      "id": 91,
+      "name": "Swiftwater Cliffs",
+      "types": "Land",
+      "text": "Swiftwater Cliffs enters tapped.\\nWhen Swiftwater Cliffs enters, you gain 1 life.\\n{T}: Add {U} or {R}.",
+      "tapped": true
+     },
+     {
+      "id": 92,
+      "name": "Frontier Bivouac",
+      "types": "Land",
+      "text": "Frontier Bivouac enters tapped.\\n{T}: Add {G}, {U}, or {R}.",
+      "tapped": true
+     }
+    ],
+    "lands_total": 8,
+    "lands_untapped": 0,
+    "mana_available": 0,
+    "graveyard": [],
+    "graveyard_count": 0,
+    "known_hand": [
+     "Island",
+     "Island",
+     "Island",
+     "Island",
+     "Island",
+     "Island",
+     "Island"
+    ]
+   }
+  ],
+  "hand": [
+   {
+    "id": 1,
+    "name": "Collateral Damage",
+    "mana_cost": "{R}",
+    "mana_value": 1,
+    "types": "Instant",
+    "oracle_text": "As an additional cost to cast this spell, sacrifice a creature.\\nCollateral Damage deals 3 damage to any target."
+   },
+   {
+    "id": 2,
+    "name": "Dark Deal",
+    "mana_cost": "{2}{B}",
+    "mana_value": 3,
+    "types": "Sorcery",
+    "oracle_text": "Each player discards all the cards in their hand, then draws that many cards minus one."
+   },
+   {
+    "id": 3,
+    "name": "Dead Drop",
+    "mana_cost": "{9}{B}",
+    "mana_value": 10,
+    "types": "Sorcery",
+    "oracle_text": "Delve (Each card you exile from your graveyard while casting this spell pays for {1}.)\\nTarget player sacrifices two creatures."
+   },
+   {
+    "id": 4,
+    "name": "Goblin Heelcutter",
+    "mana_cost": "{3}{R}",
+    "mana_value": 4,
+    "types": "Creature - Goblin Berserker",
+    "oracle_text": "Whenever Goblin Heelcutter attacks, target creature can't block this turn.\\nDash {2}{R} (You may cast this spell for its dash cost. If you do, it gains haste, and it's returned from the battlefield to its owner's hand at the beginning of the next end step.)",
+    "power": 3,
+    "toughness": 2
+   },
+   {
+    "id": 5,
+    "name": "Scoured Barrens",
+    "mana_cost": "no cost",
+    "mana_value": 0,
+    "types": "Land",
+    "oracle_text": "Scoured Barrens enters tapped.\\nWhen Scoured Barrens enters, you gain 1 life.\\n{T}: Add {W} or {B}."
+   },
+   {
+    "id": 6,
+    "name": "Siegecraft",
+    "mana_cost": "{3}{W}",
+    "mana_value": 4,
+    "types": "Enchantment - Aura",
+    "oracle_text": "Enchant creature\\nEnchanted creature gets +2/+4."
+   },
+   {
+    "id": 7,
+    "name": "Temur Battle Rage",
+    "mana_cost": "{1}{R}",
+    "mana_value": 2,
+    "types": "Instant",
+    "oracle_text": "Target creature gains double strike until end of turn.\\nFerocious — That creature also gains trample until end of turn if you control a creature with power 4 or greater."
+   }
+  ],
+  "stack": [],
+  "recent_log": [],
+  "log_size": 7,
+  "known_texts": {
+   "Alabaster Kirin": "{3}{W} [Creature - Kirin 2/3] Flying, vigilance",
+   "Pyrotechnics": "{4}{R} [Sorcery] Pyrotechnics deals 4 damage divided as you choose among any number of targets.",
+   "Gore Swine": "{2}{R} [Creature - Boar 4/1] ",
+   "Goblin Boom Keg": "{4} [Artifact] At the beginning of your upkeep, sacrifice Goblin Boom Keg.\\nWhen Goblin Boom Keg is put into a graveyard from the battlefield, it deals 3 damage to any target.",
+   "Debilitating Injury": "{1}{B} [Enchantment - Aura] Enchant creature\\nEnchanted creature gets -2/-2.",
+   "Sidisi's Pet": "{3}{B} [Creature - Zombie Ape 1/4] Lifelink (Damage dealt by this creature also causes you to gain that much life.)\\nMorph {1}{B} (You may cast this card face down as a 2/2 creature for {3}. Turn it face up any time for its morph cost.)"
+  }
+ },
+ "kind": {
+  "opponents": 1,
+  "their_life": {
+   "Tymna the Weaver": 15
+  },
+  "won_by": [
+   "an empty library"
+  ],
+  "plays": 9,
+  "questions": 17,
+  "extra_turns": 0,
+  "shuffles": 0,
+  "attack_wins": "no",
+  "forge_ai_wins_unopposed": false,
+  "random_wins_unopposed": "0/20"
+ },
+ "measure": {
+  "score": 0.0,
+  "bits": 0.0,
+  "decisions": 24,
+  "losing": 0,
+  "trapped": 0,
+  "plays": 8,
+  "forks": 1,
+  "first": [
+   14,
+   14
+  ],
+  "pages": 87
+ },
+ "proof": {
+  "book": [
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Siegecraft {3}{W}",
+    "of": 14,
+    "then": 1
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Siegecraft",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Destructor Dragon 4/4 (Tymna the Weaver's, Battlefield)",
+    "of": 5,
+    "then": 2
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 6,
+    "then": 3
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Collateral Damage {R}, Sacrifice a creature",
+    "of": 11,
+    "then": 4
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Collateral Damage",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Jeskai Sage 1/1 (Tymna the Weaver's, Battlefield)",
+    "of": 7,
+    "then": 5
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "Collateral Damage",
+     "Sacrifice 1 to pay: Sacrifice a creature",
+     "MAIN1"
+    ],
+    "say": "Rotting Mastodon {4}{B} — Creature - Zombie Elephant",
+    "of": 2,
+    "then": 6
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 4,
+    "then": 7
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 4,
+    "then": 8
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority (go on to the next step)",
+    "of": 9,
+    "then": 9
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Mardu Blazebringer 4/4 [Vigilance]: Attack Tymna the Weaver, 15 life, 2 untapped creature(s)",
+    "of": 2,
+    "then": 10
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Pass priority",
+    "of": 4,
+    "then": 11
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Pass priority",
+    "of": 4,
+    "then": 12
+   },
+   {
+    "ask": [
+     "declare_blockers",
+     "",
+     "Declare blockers: one choice for each creature that can block",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Destructor Dragon 6/8 [Flying]: Block Kaalia of the Vast's Mardu Blazebringer 4/4 [Vigilance] (attacking you) / Summit Prowler 4/3: Block Kaalia of the Vast's Mardu Blazebringer 4/4 [Vigilance] (attacking you)": 13,
+     "Destructor Dragon 6/8 [Flying]: Don't block / Summit Prowler 4/3: Block Kaalia of the Vast's Mardu Blazebringer 4/4 [Vigilance] (attacking you)": 38,
+     "Destructor Dragon 6/8 [Flying]: Block Kaalia of the Vast's Mardu Blazebringer 4/4 [Vigilance] (attacking you) / Summit Prowler 4/3: Don't block": 62,
+     "Destructor Dragon 6/8 [Flying]: Don't block / Summit Prowler 4/3: Don't block": 63
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pass priority",
+    "of": 4,
+    "then": 14
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Mardu Blazebringer",
+     "Combat damage: 4 to divide among the blockers. How much to Summit Prowler 4/3 (Tymna the Weaver's, Battlefield) (lethal is 3)?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "0",
+    "of": 5,
+    "then": 15
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_END"
+    ],
+    "say": "Pass priority",
+    "of": 4,
+    "then": 16
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Activate Swamp: {T}: Add {B}.",
+    "of": 9,
+    "then": 17
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Activate Swamp: {T}: Add {B}.",
+    "of": 9,
+    "then": 18
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Activate Swamp: {T}: Add {B}.",
+    "of": 9,
+    "then": 19
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Activate Bloodfell Caves: {T}: Add {B} or {R}.",
+    "of": 8,
+    "then": 20
+   },
+   {
+    "ask": [
+     "choose_entity",
+     "Bloodfell Caves",
+     "Select Mana to Produce",
+     "MAIN2"
+    ],
+    "say": "black",
+    "of": 2,
+    "then": 21
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Cast Dead Drop {9}{B}",
+    "of": 4,
+    "then": 22
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Dead Drop",
+     "Choose targets",
+     "MAIN2"
+    ],
+    "say": "Tymna the Weaver, 15 life",
+    "of": 2,
+    "then": 23
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "Dead Drop",
+     "Delve: exile up to 9 card(s) from your graveyard, each paying {1}",
+     "MAIN2"
+    ],
+    "say": "Alabaster Kirin {3}{W} — Creature - Kirin / Collateral Damage {R} — Instant / Debilitating Injury {1}{B} — Enchantment - Aura / Goblin Boom Keg {4} — Artifact / Gore Swine {2}{R} — Creature - Boar / Mardu Blazebringer {2}{R} — Creature - Ogre Warrior / Pyrotechnics {4}{R} — Sorcery / Rotting Mastodon {4}{B} — Creature - Zombie Elephant / Sidisi's Pet {3}{B} — Creature - Zombie Ape",
+    "of": 60,
+    "then": 24
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "",
+     "Order your simultaneous triggers: list all of them, the first to resolve first",
+     "MAIN2"
+    ],
+    "if": {
+     "Fruit of the First Tree (trigger) / Destructor Dragon (trigger)": 25,
+     "Destructor Dragon (trigger) / Fruit of the First Tree (trigger)": 37
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Destructor Dragon",
+     "Choose targets",
+     "MAIN2"
+    ],
+    "if": {
+     "Island (yours, Battlefield) (2 copies)": 26,
+     "Mountain (yours, Battlefield) (2 copies)": 27,
+     "Forest (yours, Battlefield) (2 copies)": 28,
+     "Swiftwater Cliffs (yours, Battlefield)": 29,
+     "Frontier Bivouac (yours, Battlefield)": 30,
+     "Brave the Sands (Kaalia of the Vast's, Battlefield)": 31,
+     "Plains (Kaalia of the Vast's, Battlefield) (2 copies)": 32,
+     "Mountain (Kaalia of the Vast's, Battlefield) (2 copies)": 33,
+     "Swamp (Kaalia of the Vast's, Battlefield) (3 copies)": 34,
+     "Bloodfell Caves (Kaalia of the Vast's, Battlefield)": 35,
+     "Wind-Scarred Crag (Kaalia of the Vast's, Battlefield)": 36
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Cast Dark Deal {2}{B}",
+    "of": 3,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Cast Dark Deal {2}{B}",
+    "of": 3,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Cast Dark Deal {2}{B}",
+    "of": 3,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Cast Dark Deal {2}{B}",
+    "of": 3,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Cast Dark Deal {2}{B}",
+    "of": 3,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Cast Dark Deal {2}{B}",
+    "of": 3,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Cast Dark Deal {2}{B}",
+    "of": 3,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Cast Dark Deal {2}{B}",
+    "of": 3,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Cast Dark Deal {2}{B}",
+    "of": 3,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Cast Dark Deal {2}{B}",
+    "of": 3,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Cast Dark Deal {2}{B}",
+    "of": 3,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Destructor Dragon",
+     "Choose targets",
+     "MAIN2"
+    ],
+    "if": {
+     "Island (yours, Battlefield) (2 copies)": 26,
+     "Mountain (yours, Battlefield) (2 copies)": 27,
+     "Forest (yours, Battlefield) (2 copies)": 28,
+     "Swiftwater Cliffs (yours, Battlefield)": 29,
+     "Frontier Bivouac (yours, Battlefield)": 30,
+     "Brave the Sands (Kaalia of the Vast's, Battlefield)": 31,
+     "Plains (Kaalia of the Vast's, Battlefield) (2 copies)": 32,
+     "Mountain (Kaalia of the Vast's, Battlefield) (2 copies)": 33,
+     "Swamp (Kaalia of the Vast's, Battlefield) (3 copies)": 34,
+     "Bloodfell Caves (Kaalia of the Vast's, Battlefield)": 35,
+     "Wind-Scarred Crag (Kaalia of the Vast's, Battlefield)": 36
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pass priority",
+    "of": 4,
+    "then": 39
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_END"
+    ],
+    "say": "Pass priority",
+    "of": 4,
+    "then": 40
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Activate Swamp: {T}: Add {B}.",
+    "of": 9,
+    "then": 41
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Activate Swamp: {T}: Add {B}.",
+    "of": 9,
+    "then": 42
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Activate Swamp: {T}: Add {B}.",
+    "of": 9,
+    "then": 43
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Activate Bloodfell Caves: {T}: Add {B} or {R}.",
+    "of": 8,
+    "then": 44
+   },
+   {
+    "ask": [
+     "choose_entity",
+     "Bloodfell Caves",
+     "Select Mana to Produce",
+     "MAIN2"
+    ],
+    "say": "black",
+    "of": 2,
+    "then": 45
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Cast Dead Drop {9}{B}",
+    "of": 4,
+    "then": 46
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Dead Drop",
+     "Choose targets",
+     "MAIN2"
+    ],
+    "say": "Tymna the Weaver, 15 life",
+    "of": 2,
+    "then": 47
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "Dead Drop",
+     "Delve: exile up to 9 card(s) from your graveyard, each paying {1}",
+     "MAIN2"
+    ],
+    "say": "Alabaster Kirin {3}{W} — Creature - Kirin / Collateral Damage {R} — Instant / Debilitating Injury {1}{B} — Enchantment - Aura / Goblin Boom Keg {4} — Artifact / Gore Swine {2}{R} — Creature - Boar / Mardu Blazebringer {2}{R} — Creature - Ogre Warrior / Pyrotechnics {4}{R} — Sorcery / Rotting Mastodon {4}{B} — Creature - Zombie Elephant / Sidisi's Pet {3}{B} — Creature - Zombie Ape",
+    "of": 60,
+    "then": 48
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "",
+     "Order your simultaneous triggers: list all of them, the first to resolve first",
+     "MAIN2"
+    ],
+    "if": {
+     "Fruit of the First Tree (trigger) / Destructor Dragon (trigger)": 49,
+     "Destructor Dragon (trigger) / Fruit of the First Tree (trigger)": 61
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Destructor Dragon",
+     "Choose targets",
+     "MAIN2"
+    ],
+    "if": {
+     "Island (yours, Battlefield) (2 copies)": 50,
+     "Mountain (yours, Battlefield) (2 copies)": 51,
+     "Forest (yours, Battlefield) (2 copies)": 52,
+     "Swiftwater Cliffs (yours, Battlefield)": 53,
+     "Frontier Bivouac (yours, Battlefield)": 54,
+     "Brave the Sands (Kaalia of the Vast's, Battlefield)": 55,
+     "Plains (Kaalia of the Vast's, Battlefield) (2 copies)": 56,
+     "Mountain (Kaalia of the Vast's, Battlefield) (2 copies)": 57,
+     "Swamp (Kaalia of the Vast's, Battlefield) (3 copies)": 58,
+     "Bloodfell Caves (Kaalia of the Vast's, Battlefield)": 59,
+     "Wind-Scarred Crag (Kaalia of the Vast's, Battlefield)": 60
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Cast Dark Deal {2}{B}",
+    "of": 3,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Cast Dark Deal {2}{B}",
+    "of": 3,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Cast Dark Deal {2}{B}",
+    "of": 3,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Cast Dark Deal {2}{B}",
+    "of": 3,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Cast Dark Deal {2}{B}",
+    "of": 3,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Cast Dark Deal {2}{B}",
+    "of": 3,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Cast Dark Deal {2}{B}",
+    "of": 3,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Cast Dark Deal {2}{B}",
+    "of": 3,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Cast Dark Deal {2}{B}",
+    "of": 3,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Cast Dark Deal {2}{B}",
+    "of": 3,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Cast Dark Deal {2}{B}",
+    "of": 3,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Destructor Dragon",
+     "Choose targets",
+     "MAIN2"
+    ],
+    "if": {
+     "Island (yours, Battlefield) (2 copies)": 50,
+     "Mountain (yours, Battlefield) (2 copies)": 51,
+     "Forest (yours, Battlefield) (2 copies)": 52,
+     "Swiftwater Cliffs (yours, Battlefield)": 53,
+     "Frontier Bivouac (yours, Battlefield)": 54,
+     "Brave the Sands (Kaalia of the Vast's, Battlefield)": 55,
+     "Plains (Kaalia of the Vast's, Battlefield) (2 copies)": 56,
+     "Mountain (Kaalia of the Vast's, Battlefield) (2 copies)": 57,
+     "Swamp (Kaalia of the Vast's, Battlefield) (3 copies)": 58,
+     "Bloodfell Caves (Kaalia of the Vast's, Battlefield)": 59,
+     "Wind-Scarred Crag (Kaalia of the Vast's, Battlefield)": 60
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pass priority",
+    "of": 4,
+    "then": 15
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pass priority",
+    "of": 4,
+    "then": 64
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_END"
+    ],
+    "say": "Pass priority",
+    "of": 4,
+    "then": 65
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Activate Swamp: {T}: Add {B}.",
+    "of": 9,
+    "then": 66
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Activate Swamp: {T}: Add {B}.",
+    "of": 9,
+    "then": 67
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Activate Swamp: {T}: Add {B}.",
+    "of": 9,
+    "then": 68
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Activate Bloodfell Caves: {T}: Add {B} or {R}.",
+    "of": 8,
+    "then": 69
+   },
+   {
+    "ask": [
+     "choose_entity",
+     "Bloodfell Caves",
+     "Select Mana to Produce",
+     "MAIN2"
+    ],
+    "say": "black",
+    "of": 2,
+    "then": 70
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Cast Dead Drop {9}{B}",
+    "of": 4,
+    "then": 71
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Dead Drop",
+     "Choose targets",
+     "MAIN2"
+    ],
+    "say": "Tymna the Weaver, 11 life",
+    "of": 2,
+    "then": 72
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "Dead Drop",
+     "Delve: exile up to 9 card(s) from your graveyard, each paying {1}",
+     "MAIN2"
+    ],
+    "say": "Alabaster Kirin {3}{W} — Creature - Kirin / Collateral Damage {R} — Instant / Debilitating Injury {1}{B} — Enchantment - Aura / Goblin Boom Keg {4} — Artifact / Gore Swine {2}{R} — Creature - Boar / Mardu Blazebringer {2}{R} — Creature - Ogre Warrior / Pyrotechnics {4}{R} — Sorcery / Rotting Mastodon {4}{B} — Creature - Zombie Elephant / Sidisi's Pet {3}{B} — Creature - Zombie Ape",
+    "of": 60,
+    "then": 73
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "",
+     "Order your simultaneous triggers: list all of them, the first to resolve first",
+     "MAIN2"
+    ],
+    "if": {
+     "Fruit of the First Tree (trigger) / Destructor Dragon (trigger)": 74,
+     "Destructor Dragon (trigger) / Fruit of the First Tree (trigger)": 86
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Destructor Dragon",
+     "Choose targets",
+     "MAIN2"
+    ],
+    "if": {
+     "Island (yours, Battlefield) (2 copies)": 75,
+     "Mountain (yours, Battlefield) (2 copies)": 76,
+     "Forest (yours, Battlefield) (2 copies)": 77,
+     "Swiftwater Cliffs (yours, Battlefield)": 78,
+     "Frontier Bivouac (yours, Battlefield)": 79,
+     "Brave the Sands (Kaalia of the Vast's, Battlefield)": 80,
+     "Plains (Kaalia of the Vast's, Battlefield) (2 copies)": 81,
+     "Mountain (Kaalia of the Vast's, Battlefield) (2 copies)": 82,
+     "Swamp (Kaalia of the Vast's, Battlefield) (3 copies)": 83,
+     "Bloodfell Caves (Kaalia of the Vast's, Battlefield)": 84,
+     "Wind-Scarred Crag (Kaalia of the Vast's, Battlefield)": 85
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Cast Dark Deal {2}{B}",
+    "of": 3,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Cast Dark Deal {2}{B}",
+    "of": 3,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Cast Dark Deal {2}{B}",
+    "of": 3,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Cast Dark Deal {2}{B}",
+    "of": 3,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Cast Dark Deal {2}{B}",
+    "of": 3,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Cast Dark Deal {2}{B}",
+    "of": 3,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Cast Dark Deal {2}{B}",
+    "of": 3,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Cast Dark Deal {2}{B}",
+    "of": 3,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Cast Dark Deal {2}{B}",
+    "of": 3,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Cast Dark Deal {2}{B}",
+    "of": 3,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Cast Dark Deal {2}{B}",
+    "of": 3,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Destructor Dragon",
+     "Choose targets",
+     "MAIN2"
+    ],
+    "if": {
+     "Island (yours, Battlefield) (2 copies)": 75,
+     "Mountain (yours, Battlefield) (2 copies)": 76,
+     "Forest (yours, Battlefield) (2 copies)": 77,
+     "Swiftwater Cliffs (yours, Battlefield)": 78,
+     "Frontier Bivouac (yours, Battlefield)": 79,
+     "Brave the Sands (Kaalia of the Vast's, Battlefield)": 80,
+     "Plains (Kaalia of the Vast's, Battlefield) (2 copies)": 81,
+     "Mountain (Kaalia of the Vast's, Battlefield) (2 copies)": 82,
+     "Swamp (Kaalia of the Vast's, Battlefield) (3 copies)": 83,
+     "Bloodfell Caves (Kaalia of the Vast's, Battlefield)": 84,
+     "Wind-Scarred Crag (Kaalia of the Vast's, Battlefield)": 85
+    }
+   }
+  ],
+  "cards": [
+   "Bloodfell Caves",
+   "Collateral Damage",
+   "Dark Deal",
+   "Dead Drop",
+   "Siegecraft",
+   "Swamp"
+  ],
+  "library": "shown",
+  "runs": 248,
+  "opponents_questions": 10,
+  "whole": true
+ },
+ "source": {
+  "published": "Perplexing Chimera 45: a closer look",
+  "url": "https://perplexingchimera.com/",
+  "changed": "unnamed cards in the libraries and the opponent's hand are lands"
+ },
+ "position": {
+  "names": [
+   "Kaalia of the Vast",
+   "Tymna the Weaver"
+  ],
+  "round": 6,
+  "board": [
+   "activeplayer=p0",
+   "activephase=MAIN1",
+   "p0life=4",
+   "p0battlefield=Mardu Blazebringer;Rotting Mastodon;Brave the Sands;Plains;Plains;Mountain;Mountain;Swamp;Swamp;Swamp;Bloodfell Caves;Wind-Scarred Crag",
+   "p0hand=Collateral Damage;Dark Deal;Dead Drop;Goblin Heelcutter;Scoured Barrens;Siegecraft;Temur Battle Rage",
+   "p0graveyard=Alabaster Kirin;Pyrotechnics;Gore Swine;Goblin Boom Keg;Debilitating Injury;Sidisi's Pet",
+   "p0library=Plains;Plains;Plains;Plains;Plains;Plains;Plains;Plains;Plains;Plains;Plains;Plains;Plains;Plains;Plains;Plains;Plains;Plains;Plains;Plains;Plains;Plains",
+   "p0exile=",
+   "p1life=15",
+   "p1battlefield=Jeskai Sage;Summit Prowler;Destructor Dragon|Id:1;Fruit of the First Tree|AttachedTo:1;Island|Tapped;Island|Tapped;Mountain|Tapped;Mountain|Tapped;Forest|Tapped;Forest|Tapped;Swiftwater Cliffs|Tapped;Frontier Bivouac|Tapped",
+   "p1hand=Island;Island;Island;Island;Island;Island;Island",
+   "p1graveyard=",
+   "p1library=Island;Island;Island;Island;Island;Island;Island;Island;Island;Island;Island;Island;Island;Island;Island;Island;Island;Island;Island;Island;Island;Island;Island",
+   "p1exile=",
+   "p0command=Kaalia of the Vast|IsCommander",
+   "p1command=Tymna the Weaver|IsCommander"
+  ],
+  "copies": [],
+  "commander_damage": [],
+  "commander_casts": [
+   {
+    "owner": 0,
+    "commander": "Kaalia of the Vast",
+    "n": 4
+   },
+   {
+    "owner": 1,
+    "commander": "Tymna the Weaver",
+    "n": 4
+   }
+  ],
+  "tap_by_hand": true
+ }
+}

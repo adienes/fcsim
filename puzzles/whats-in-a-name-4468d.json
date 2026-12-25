@@ -1,0 +1,2997 @@
+{
+ "id": "whats-in-a-name-4468d",
+ "scored": "won if the game is won within 2 turns of the player to move",
+ "to_move": "Brago",
+ "commander": [
+  "Brago, King Eternal"
+ ],
+ "theme": "whats in a name",
+ "shown": {
+  "hands": true,
+  "library": true
+ },
+ "view": {
+  "turn": 1,
+  "round": 6,
+  "phase": "MAIN1",
+  "active_player": "Brago",
+  "priority_player": "Brago",
+  "viewer": "Brago",
+  "is_your_turn": true,
+  "players": [
+   {
+    "name": "Brago",
+    "life": 2,
+    "alive": true,
+    "hand_count": 6,
+    "library_count": 5,
+    "lands_played_this_turn": 0,
+    "max_land_plays": 1,
+    "command_zone": [
+     {
+      "id": 23,
+      "name": "Brago, King Eternal",
+      "mana_cost": "{2}{W}{U}",
+      "mana_value": 4,
+      "types": "Legendary Creature - Spirit Noble",
+      "is_commander": true,
+      "times_cast": 4,
+      "text": "Flying\\nWhenever Brago, King Eternal deals combat damage to a player, exile any number of target nonland permanents you control, then return those cards to the battlefield under their owner's control."
+     }
+    ],
+    "battlefield": [
+     {
+      "id": 12,
+      "name": "Celestial Convergence",
+      "types": "Enchantment",
+      "text": "Celestial Convergence enters with seven omen counters on it.\\nAt the beginning of your upkeep, remove an omen counter from Celestial Convergence. If there are no omen counters on Celestial Convergence, the player with the highest life total wins the game. If two or more players are tied for highest life total, the game is a draw.",
+      "keywords": [
+       "etbCounter:OMEN:7"
+      ],
+      "counters": {
+       "Omen": 1
+      }
+     },
+     {
+      "id": 13,
+      "name": "Azorius Herald",
+      "types": "Creature - Spirit",
+      "text": "Azorius Herald can't be blocked.\\nWhen Azorius Herald enters, you gain 4 life.\\nWhen Azorius Herald enters, sacrifice it unless {U} was spent to cast it.",
+      "power": 2,
+      "toughness": 1
+     },
+     {
+      "id": 14,
+      "name": "Guardians of Akrasa",
+      "types": "Creature - Human Soldier",
+      "text": "Defender (This creature can't attack.)\\nExalted (Whenever a creature you control attacks alone, that creature gets +1/+1 until end of turn.)",
+      "power": 0,
+      "toughness": 4,
+      "keywords": [
+       "Defender",
+       "Exalted"
+      ]
+     },
+     {
+      "id": 15,
+      "name": "Plains",
+      "types": "Basic Land - Plains",
+      "text": "({T}: Add {W}.)"
+     },
+     {
+      "id": 16,
+      "name": "Plains",
+      "types": "Basic Land - Plains",
+      "text": "({T}: Add {W}.)"
+     },
+     {
+      "id": 17,
+      "name": "Plains",
+      "types": "Basic Land - Plains",
+      "text": "({T}: Add {W}.)"
+     },
+     {
+      "id": 18,
+      "name": "Island",
+      "types": "Basic Land - Island",
+      "text": "({T}: Add {U}.)"
+     },
+     {
+      "id": 19,
+      "name": "Island",
+      "types": "Basic Land - Island",
+      "text": "({T}: Add {U}.)"
+     },
+     {
+      "id": 20,
+      "name": "Island",
+      "types": "Basic Land - Island",
+      "text": "({T}: Add {U}.)"
+     },
+     {
+      "id": 21,
+      "name": "Azorius Chancery",
+      "types": "Land",
+      "text": "Azorius Chancery enters tapped.\\nWhen Azorius Chancery enters, return a land you control to its owner's hand.\\n{T}: Add {W}{U}."
+     },
+     {
+      "id": 22,
+      "name": "Calciform Pools",
+      "types": "Land",
+      "text": "{T}: Add {C}.\\n{1}, {T}: Put a storage counter on Calciform Pools.\\n{1}, Remove X storage counters from Calciform Pools: Add X mana in any combination of {W} and/or {U}.",
+      "counters": {
+       "Storage": 10
+      }
+     }
+    ],
+    "lands_total": 8,
+    "lands_untapped": 8,
+    "mana_available": 9,
+    "mana_sources": [
+     "Plains: {T}: Add {W}.",
+     "Plains: {T}: Add {W}.",
+     "Plains: {T}: Add {W}.",
+     "Island: {T}: Add {U}.",
+     "Island: {T}: Add {U}.",
+     "Island: {T}: Add {U}.",
+     "Azorius Chancery: {T}: Add {W}{U}.",
+     "Calciform Pools: {T}: Add {C}. / {1}, Remove X storage counters from Calciform Pools: Add X mana in any combination of {W} and/or {U}."
+    ],
+    "graveyard": [],
+    "graveyard_count": 0,
+    "known_library": [
+     {
+      "name": "Plains",
+      "from_top": 1
+     },
+     {
+      "name": "Forest",
+      "from_bottom": 1
+     },
+     {
+      "name": "Island",
+      "from_top": 2
+     },
+     {
+      "name": "Mountain",
+      "from_bottom": 2
+     },
+     {
+      "name": "Swamp",
+      "from_top": 3
+     }
+    ]
+   },
+   {
+    "name": "Sisay",
+    "life": 23,
+    "alive": true,
+    "hand_count": 3,
+    "library_count": 10,
+    "lands_played_this_turn": 0,
+    "max_land_plays": 1,
+    "command_zone": [
+     {
+      "id": 50,
+      "name": "Sisay, Weatherlight Captain",
+      "mana_cost": "{2}{W}",
+      "mana_value": 3,
+      "types": "Legendary Creature - Human Soldier",
+      "is_commander": true,
+      "times_cast": 4,
+      "text": "Sisay, Weatherlight Captain gets +1/+1 for each color among other legendary permanents you control.\\n{W}{U}{B}{R}{G}: Search your library for a legendary permanent card with mana value less than Sisay's power, put that card onto the battlefield, then shuffle."
+     }
+    ],
+    "battlefield": [
+     {
+      "id": 39,
+      "name": "Augury Adept",
+      "types": "Creature - Kithkin Wizard",
+      "text": "Whenever Augury Adept deals combat damage to a player, reveal the top card of your library and put that card into your hand. You gain life equal to its mana value.",
+      "power": 2,
+      "toughness": 2
+     },
+     {
+      "id": 40,
+      "name": "Soltari Visionary",
+      "types": "Creature - Soltari Cleric",
+      "text": "Shadow (This creature can block or be blocked by only creatures with shadow.)\\nWhenever Soltari Visionary deals damage to a player, destroy target enchantment that player controls.",
+      "tapped": true,
+      "power": 2,
+      "toughness": 2,
+      "keywords": [
+       "Shadow"
+      ]
+     },
+     {
+      "id": 41,
+      "name": "Baneslayer Angel",
+      "types": "Creature - Angel",
+      "text": "Flying, first strike, lifelink, protection from Demons and from Dragons",
+      "tapped": true,
+      "power": 5,
+      "toughness": 5,
+      "keywords": [
+       "Flying",
+       "First Strike",
+       "Lifelink",
+       "Protection:Demon",
+       "Protection:Dragon"
+      ]
+     },
+     {
+      "id": 42,
+      "name": "Plains",
+      "types": "Basic Land - Plains",
+      "text": "({T}: Add {W}.)"
+     },
+     {
+      "id": 43,
+      "name": "Plains",
+      "types": "Basic Land - Plains",
+      "text": "({T}: Add {W}.)"
+     },
+     {
+      "id": 44,
+      "name": "Plains",
+      "types": "Basic Land - Plains",
+      "text": "({T}: Add {W}.)",
+      "tapped": true
+     },
+     {
+      "id": 45,
+      "name": "Island",
+      "types": "Basic Land - Island",
+      "text": "({T}: Add {U}.)"
+     },
+     {
+      "id": 46,
+      "name": "Island",
+      "types": "Basic Land - Island",
+      "text": "({T}: Add {U}.)"
+     },
+     {
+      "id": 47,
+      "name": "Island",
+      "types": "Basic Land - Island",
+      "text": "({T}: Add {U}.)",
+      "tapped": true
+     },
+     {
+      "id": 48,
+      "name": "Hallowed Fountain",
+      "types": "Land - Plains Island",
+      "text": "({T}: Add {W} or {U}.)\\nAs Hallowed Fountain enters, you may pay 2 life. If you don't, it enters tapped."
+     },
+     {
+      "id": 49,
+      "name": "Faerie Conclave",
+      "types": "Land",
+      "text": "Faerie Conclave enters tapped.\\n{T}: Add {U}.\\n{1}{U}: Faerie Conclave becomes a 2/1 blue Faerie creature with flying until end of turn. It's still a land.",
+      "tapped": true
+     }
+    ],
+    "lands_total": 8,
+    "lands_untapped": 5,
+    "mana_available": 5,
+    "graveyard": [],
+    "graveyard_count": 0,
+    "known_library": [
+     {
+      "name": "Plains",
+      "from_top": 1
+     },
+     {
+      "name": "Forest",
+      "from_bottom": 1
+     },
+     {
+      "name": "Island",
+      "from_top": 2
+     },
+     {
+      "name": "Mountain",
+      "from_bottom": 2
+     },
+     {
+      "name": "Swamp",
+      "from_top": 3
+     },
+     {
+      "name": "Swamp",
+      "from_bottom": 3
+     },
+     {
+      "name": "Mountain",
+      "from_top": 4
+     },
+     {
+      "name": "Island",
+      "from_bottom": 4
+     },
+     {
+      "name": "Forest",
+      "from_top": 5
+     },
+     {
+      "name": "Plains",
+      "from_bottom": 5
+     }
+    ],
+    "known_hand": [
+     "Outwit",
+     "Dispel",
+     "Disdainful Stroke"
+    ]
+   }
+  ],
+  "hand": [
+   {
+    "id": 1,
+    "name": "Swift Justice",
+    "mana_cost": "{W}",
+    "mana_value": 1,
+    "types": "Instant",
+    "oracle_text": "Until end of turn, target creature gets +1/+0 and gains first strike and lifelink."
+   },
+   {
+    "id": 2,
+    "name": "Meddling Mage",
+    "mana_cost": "{W}{U}",
+    "mana_value": 2,
+    "types": "Creature - Human Wizard",
+    "oracle_text": "As Meddling Mage enters, choose a nonland card name.\\nSpells with the chosen name can't be cast.",
+    "power": 2,
+    "toughness": 2
+   },
+   {
+    "id": 3,
+    "name": "Ghostly Flicker",
+    "mana_cost": "{2}{U}",
+    "mana_value": 3,
+    "types": "Instant",
+    "oracle_text": "Exile two target artifacts, creatures, and/or lands you control, then return those cards to the battlefield under your control."
+   },
+   {
+    "id": 4,
+    "name": "Donate",
+    "mana_cost": "{2}{U}",
+    "mana_value": 3,
+    "types": "Sorcery",
+    "oracle_text": "Target player gains control of target permanent you control."
+   },
+   {
+    "id": 5,
+    "name": "Delusions of Mediocrity",
+    "mana_cost": "{3}{U}",
+    "mana_value": 4,
+    "types": "Enchantment",
+    "oracle_text": "When Delusions of Mediocrity enters, you gain 10 life.\\nWhen Delusions of Mediocrity leaves the battlefield, you lose 10 life."
+   },
+   {
+    "id": 6,
+    "name": "Restoration Angel",
+    "mana_cost": "{3}{W}",
+    "mana_value": 4,
+    "types": "Creature - Angel",
+    "oracle_text": "Flash\\nFlying\\nWhen Restoration Angel enters, you may exile target non-Angel creature you control, then return that card to the battlefield under your control.",
+    "power": 3,
+    "toughness": 4
+   }
+  ],
+  "stack": [],
+  "recent_log": [],
+  "log_size": 6,
+  "known_texts": {
+   "Outwit": "{U} [Instant] Counter target spell that targets a player.",
+   "Dispel": "{U} [Instant] Counter target instant spell.",
+   "Disdainful Stroke": "{1}{U} [Instant] Counter target spell with mana value 4 or greater."
+  }
+ },
+ "kind": {
+  "opponents": 1,
+  "their_life": {
+   "Sisay": 23
+  },
+  "won_by": [
+   "Celestial Convergence wins the game"
+  ],
+  "plays": 8,
+  "questions": 25,
+  "extra_turns": 0,
+  "shuffles": 0,
+  "attack_wins": "no",
+  "forge_ai_wins_unopposed": false,
+  "random_wins_unopposed": "0/20"
+ },
+ "measure": {},
+ "proof": {
+  "book": [
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Activate Calciform Pools: {1}, Remove X storage counters from CARDNAME: Add X mana in any combination of {W} and/or {U}.",
+    "of": 9,
+    "then": 1
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Calciform Pools",
+     "Choose X",
+     "MAIN1"
+    ],
+    "say": "10",
+    "of": 11,
+    "then": 2
+   },
+   {
+    "ask": [
+     "choose_entity",
+     "Calciform Pools",
+     "Choose the colors of 10 mana",
+     "MAIN1"
+    ],
+    "say": "blue / white / white / white / white / white / white / white / white / white",
+    "of": 11,
+    "then": 3
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Meddling Mage {W}{U}",
+    "of": 10,
+    "then": 4
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 6,
+    "then": 5
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Brago's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Activate Faerie Conclave: {1}{U}: CARDNAME becomes a 2/1 blue Faerie creature with flying until end of turn. It's still a land. (It can't be blocked except by creatures with flying or reach.)": 6,
+     "Pass priority": 113
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Brago's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Activate Faerie Conclave: {1}{U}: CARDNAME becomes a 2/1 blue Faerie creature with flying until end of turn. It's still a land. (It can't be blocked except by creatures with flying or reach.)": 7,
+     "Pass priority": 45
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 6,
+    "then": 8
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 6,
+    "then": 9
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 6,
+    "then": 10
+   },
+   {
+    "ask": [
+     "choose_entity",
+     "Meddling Mage",
+     "Choose a nonland card name.",
+     "MAIN1"
+    ],
+    "say": "Disdainful Stroke",
+    "of": 17,
+    "then": 11
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Delusions of Mediocrity {3}{U}",
+    "of": 9,
+    "then": 12
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 6,
+    "then": 13
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 6,
+    "then": 14
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Restoration Angel {3}{W}",
+    "of": 8,
+    "then": 15
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 5,
+    "then": 16
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Restoration Angel",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Meddling Mage 2/2 (yours, Battlefield)",
+    "of": 3,
+    "then": 17
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 5,
+    "then": 18
+   },
+   {
+    "ask": [
+     "confirm",
+     "Restoration Angel",
+     "Use this optional triggered ability",
+     "MAIN1"
+    ],
+    "say": "Yes: put it on the stack",
+    "of": 2,
+    "then": 19
+   },
+   {
+    "ask": [
+     "choose_entity",
+     "Meddling Mage",
+     "Choose a nonland card name.",
+     "MAIN1"
+    ],
+    "say": "Dispel",
+    "of": 17,
+    "then": 20
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Swift Justice {W}",
+    "of": 6,
+    "then": 21
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Swift Justice",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Azorius Herald 2/1 (yours, Battlefield)",
+    "of": 8,
+    "then": 22
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 4,
+    "then": 23
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority (go on to the next step)",
+    "of": 5,
+    "then": 24
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Azorius Herald 3/1 [First Strike, Lifelink]: Attack Sisay, 23 life, 1 untapped creature(s)",
+    "of": 2,
+    "then": 25
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Pass priority",
+    "of": 4,
+    "then": 26
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Pass priority",
+    "of": 4,
+    "then": 27
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pass priority",
+    "of": 4,
+    "then": 28
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_FIRST_STRIKE_DAMAGE"
+    ],
+    "say": "Pass priority",
+    "of": 4,
+    "then": 29
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Cast Ghostly Flicker {2}{U}",
+    "of": 5,
+    "then": 30
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Ghostly Flicker",
+     "Choose targets",
+     "MAIN2"
+    ],
+    "say": "Azorius Herald 4/2 (yours, Battlefield) / Meddling Mage 2/2 (yours, Battlefield)",
+    "of": 38,
+    "then": 31
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 32
+   },
+   {
+    "ask": [
+     "choose_entity",
+     "Meddling Mage",
+     "Choose a nonland card name.",
+     "MAIN2"
+    ],
+    "say": "Outwit",
+    "of": 17,
+    "then": 33
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "",
+     "Order your simultaneous triggers: list all of them, the first to resolve first",
+     "MAIN2"
+    ],
+    "say": "Azorius Herald (trigger): When Azorius Herald enters, you gain 4 life. / Azorius Herald (trigger): When Azorius Herald enters, sacrifice it unless {U} was spent to cast it.",
+    "of": 1,
+    "then": 34
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 35
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 36
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Cast Donate {2}{U}",
+    "of": 4,
+    "then": 37
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Donate",
+     "Choose targets",
+     "MAIN2"
+    ],
+    "say": "Sisay, 19 life",
+    "of": 2,
+    "then": 38
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Donate",
+     "Choose targets",
+     "MAIN2"
+    ],
+    "say": "Celestial Convergence (yours, Battlefield)",
+    "of": 10,
+    "then": 39
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "UPKEEP"
+    ],
+    "if": {
+     "Activate Faerie Conclave: {1}{U}: CARDNAME becomes a 2/1 blue Faerie creature with flying until end of turn. It's still a land. (It can't be blocked except by creatures with flying or reach.)": 40,
+     "Pass priority": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "UPKEEP"
+    ],
+    "if": {
+     "Activate Faerie Conclave: {1}{U}: CARDNAME becomes a 2/1 blue Faerie creature with flying until end of turn. It's still a land. (It can't be blocked except by creatures with flying or reach.)": 41,
+     "Pass priority": 44
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "UPKEEP"
+    ],
+    "if": {
+     "Activate Faerie Conclave: {1}{U}: CARDNAME becomes a 2/1 blue Faerie creature with flying until end of turn. It's still a land. (It can't be blocked except by creatures with flying or reach.)": -1,
+     "Pass priority": 42
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "UPKEEP"
+    ],
+    "if": {
+     "Activate Faerie Conclave: {1}{U}: CARDNAME becomes a 2/1 blue Faerie creature with flying until end of turn. It's still a land. (It can't be blocked except by creatures with flying or reach.)": -1,
+     "Pass priority": 43
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "UPKEEP"
+    ],
+    "if": {
+     "Activate Faerie Conclave: {1}{U}: CARDNAME becomes a 2/1 blue Faerie creature with flying until end of turn. It's still a land. (It can't be blocked except by creatures with flying or reach.)": -1,
+     "Pass priority": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "UPKEEP"
+    ],
+    "if": {
+     "Activate Faerie Conclave: {1}{U}: CARDNAME becomes a 2/1 blue Faerie creature with flying until end of turn. It's still a land. (It can't be blocked except by creatures with flying or reach.)": 42,
+     "Pass priority": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 6,
+    "then": 46
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 6,
+    "then": 47
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Brago's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Activate Faerie Conclave: {1}{U}: CARDNAME becomes a 2/1 blue Faerie creature with flying until end of turn. It's still a land. (It can't be blocked except by creatures with flying or reach.)": 48,
+     "Pass priority": 49
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 6,
+    "then": 9
+   },
+   {
+    "ask": [
+     "choose_entity",
+     "Meddling Mage",
+     "Choose a nonland card name.",
+     "MAIN1"
+    ],
+    "say": "Disdainful Stroke",
+    "of": 17,
+    "then": 50
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Delusions of Mediocrity {3}{U}",
+    "of": 9,
+    "then": 51
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 6,
+    "then": 52
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Brago's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Activate Faerie Conclave: {1}{U}: CARDNAME becomes a 2/1 blue Faerie creature with flying until end of turn. It's still a land. (It can't be blocked except by creatures with flying or reach.)": 53,
+     "Pass priority": 54
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 6,
+    "then": 12
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 6,
+    "then": 55
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Brago's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Activate Faerie Conclave: {1}{U}: CARDNAME becomes a 2/1 blue Faerie creature with flying until end of turn. It's still a land. (It can't be blocked except by creatures with flying or reach.)": 56,
+     "Pass priority": 57
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 6,
+    "then": 13
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Restoration Angel {3}{W}",
+    "of": 8,
+    "then": 58
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 5,
+    "then": 59
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Brago's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Activate Faerie Conclave: {1}{U}: CARDNAME becomes a 2/1 blue Faerie creature with flying until end of turn. It's still a land. (It can't be blocked except by creatures with flying or reach.)": 60,
+     "Pass priority": 61
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 5,
+    "then": 15
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Restoration Angel",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Meddling Mage 2/2 (yours, Battlefield)",
+    "of": 3,
+    "then": 62
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 5,
+    "then": 63
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Brago's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Activate Faerie Conclave: {1}{U}: CARDNAME becomes a 2/1 blue Faerie creature with flying until end of turn. It's still a land. (It can't be blocked except by creatures with flying or reach.)": 64,
+     "Pass priority": 65
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 5,
+    "then": 17
+   },
+   {
+    "ask": [
+     "confirm",
+     "Restoration Angel",
+     "Use this optional triggered ability",
+     "MAIN1"
+    ],
+    "say": "Yes: put it on the stack",
+    "of": 2,
+    "then": 66
+   },
+   {
+    "ask": [
+     "choose_entity",
+     "Meddling Mage",
+     "Choose a nonland card name.",
+     "MAIN1"
+    ],
+    "say": "Dispel",
+    "of": 17,
+    "then": 67
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Swift Justice {W}",
+    "of": 6,
+    "then": 68
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Swift Justice",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Azorius Herald 2/1 (yours, Battlefield)",
+    "of": 8,
+    "then": 69
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 4,
+    "then": 70
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Brago's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Activate Faerie Conclave: {1}{U}: CARDNAME becomes a 2/1 blue Faerie creature with flying until end of turn. It's still a land. (It can't be blocked except by creatures with flying or reach.)": 71,
+     "Pass priority": 72
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 4,
+    "then": 22
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority (go on to the next step)",
+    "of": 5,
+    "then": 73
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Brago's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Activate Faerie Conclave: {1}{U}: CARDNAME becomes a 2/1 blue Faerie creature with flying until end of turn. It's still a land. (It can't be blocked except by creatures with flying or reach.)": 74,
+     "Pass priority": 75
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 4,
+    "then": 23
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Brago's turn: choose a play or pass",
+     "COMBAT_BEGIN"
+    ],
+    "if": {
+     "Activate Faerie Conclave: {1}{U}: CARDNAME becomes a 2/1 blue Faerie creature with flying until end of turn. It's still a land. (It can't be blocked except by creatures with flying or reach.)": 76,
+     "Pass priority": 79
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_BEGIN"
+    ],
+    "say": "Pass priority",
+    "of": 4,
+    "then": 77
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_BEGIN"
+    ],
+    "say": "Pass priority",
+    "of": 4,
+    "then": 78
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Azorius Herald 3/1 [First Strike, Lifelink]: Attack Sisay, 23 life, 1 untapped creature(s)",
+    "of": 2,
+    "then": 25
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Azorius Herald 3/1 [First Strike, Lifelink]: Attack Sisay, 23 life, 1 untapped creature(s)",
+    "of": 2,
+    "then": 80
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Pass priority",
+    "of": 4,
+    "then": 81
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Brago's turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "if": {
+     "Activate Faerie Conclave: {1}{U}: CARDNAME becomes a 2/1 blue Faerie creature with flying until end of turn. It's still a land. (It can't be blocked except by creatures with flying or reach.)": 82,
+     "Pass priority": 83
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Pass priority",
+    "of": 4,
+    "then": 25
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Pass priority",
+    "of": 4,
+    "then": 84
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Brago's turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "if": {
+     "Activate Faerie Conclave: {1}{U}: CARDNAME becomes a 2/1 blue Faerie creature with flying until end of turn. It's still a land. (It can't be blocked except by creatures with flying or reach.)": 85,
+     "Pass priority": 86
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Pass priority",
+    "of": 4,
+    "then": 26
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pass priority",
+    "of": 4,
+    "then": 87
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Brago's turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Activate Faerie Conclave: {1}{U}: CARDNAME becomes a 2/1 blue Faerie creature with flying until end of turn. It's still a land. (It can't be blocked except by creatures with flying or reach.)": 88,
+     "Pass priority": 89
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pass priority",
+    "of": 4,
+    "then": 27
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_FIRST_STRIKE_DAMAGE"
+    ],
+    "say": "Pass priority",
+    "of": 4,
+    "then": 90
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Brago's turn: choose a play or pass",
+     "COMBAT_FIRST_STRIKE_DAMAGE"
+    ],
+    "if": {
+     "Activate Faerie Conclave: {1}{U}: CARDNAME becomes a 2/1 blue Faerie creature with flying until end of turn. It's still a land. (It can't be blocked except by creatures with flying or reach.)": 91,
+     "Pass priority": 92
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_FIRST_STRIKE_DAMAGE"
+    ],
+    "say": "Pass priority",
+    "of": 4,
+    "then": 28
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Brago's turn: choose a play or pass",
+     "COMBAT_END"
+    ],
+    "if": {
+     "Activate Faerie Conclave: {1}{U}: CARDNAME becomes a 2/1 blue Faerie creature with flying until end of turn. It's still a land. (It can't be blocked except by creatures with flying or reach.)": 93,
+     "Pass priority": 94
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_END"
+    ],
+    "say": "Pass priority",
+    "of": 4,
+    "then": 29
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Cast Ghostly Flicker {2}{U}",
+    "of": 5,
+    "then": 95
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Ghostly Flicker",
+     "Choose targets",
+     "MAIN2"
+    ],
+    "say": "Azorius Herald 4/2 (yours, Battlefield) / Meddling Mage 2/2 (yours, Battlefield)",
+    "of": 38,
+    "then": 96
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 97
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Brago's turn: choose a play or pass",
+     "MAIN2"
+    ],
+    "if": {
+     "Activate Faerie Conclave: {1}{U}: CARDNAME becomes a 2/1 blue Faerie creature with flying until end of turn. It's still a land. (It can't be blocked except by creatures with flying or reach.)": 98,
+     "Pass priority": 99
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 31
+   },
+   {
+    "ask": [
+     "choose_entity",
+     "Meddling Mage",
+     "Choose a nonland card name.",
+     "MAIN2"
+    ],
+    "say": "Outwit",
+    "of": 17,
+    "then": 100
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "",
+     "Order your simultaneous triggers: list all of them, the first to resolve first",
+     "MAIN2"
+    ],
+    "say": "Azorius Herald (trigger): When Azorius Herald enters, you gain 4 life. / Azorius Herald (trigger): When Azorius Herald enters, sacrifice it unless {U} was spent to cast it.",
+    "of": 1,
+    "then": 101
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 102
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Brago's turn: choose a play or pass",
+     "MAIN2"
+    ],
+    "if": {
+     "Activate Faerie Conclave: {1}{U}: CARDNAME becomes a 2/1 blue Faerie creature with flying until end of turn. It's still a land. (It can't be blocked except by creatures with flying or reach.)": 103,
+     "Pass priority": 104
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 34
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 105
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Brago's turn: choose a play or pass",
+     "MAIN2"
+    ],
+    "if": {
+     "Activate Faerie Conclave: {1}{U}: CARDNAME becomes a 2/1 blue Faerie creature with flying until end of turn. It's still a land. (It can't be blocked except by creatures with flying or reach.)": 106,
+     "Pass priority": 107
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 35
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Cast Donate {2}{U}",
+    "of": 4,
+    "then": 108
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Donate",
+     "Choose targets",
+     "MAIN2"
+    ],
+    "say": "Sisay, 19 life",
+    "of": 2,
+    "then": 109
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Donate",
+     "Choose targets",
+     "MAIN2"
+    ],
+    "say": "Celestial Convergence (yours, Battlefield)",
+    "of": 10,
+    "then": 110
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Brago's turn: choose a play or pass",
+     "MAIN2"
+    ],
+    "if": {
+     "Activate Faerie Conclave: {1}{U}: CARDNAME becomes a 2/1 blue Faerie creature with flying until end of turn. It's still a land. (It can't be blocked except by creatures with flying or reach.)": 39,
+     "Pass priority": 111
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Brago's turn: choose a play or pass",
+     "MAIN2"
+    ],
+    "if": {
+     "Activate Faerie Conclave: {1}{U}: CARDNAME becomes a 2/1 blue Faerie creature with flying until end of turn. It's still a land. (It can't be blocked except by creatures with flying or reach.)": 39,
+     "Pass priority": 112
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Brago's turn: choose a play or pass",
+     "END_OF_TURN"
+    ],
+    "if": {
+     "Activate Faerie Conclave: {1}{U}: CARDNAME becomes a 2/1 blue Faerie creature with flying until end of turn. It's still a land. (It can't be blocked except by creatures with flying or reach.)": 39,
+     "Pass priority": 39
+    }
+   },
+   {
+    "ask": [
+     "choose_entity",
+     "Meddling Mage",
+     "Choose a nonland card name.",
+     "MAIN1"
+    ],
+    "say": "Disdainful Stroke",
+    "of": 17,
+    "then": 114
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Delusions of Mediocrity {3}{U}",
+    "of": 9,
+    "then": 115
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 6,
+    "then": 116
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Brago's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Activate Faerie Conclave: {1}{U}: CARDNAME becomes a 2/1 blue Faerie creature with flying until end of turn. It's still a land. (It can't be blocked except by creatures with flying or reach.)": 117,
+     "Pass priority": 121
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Brago's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Activate Faerie Conclave: {1}{U}: CARDNAME becomes a 2/1 blue Faerie creature with flying until end of turn. It's still a land. (It can't be blocked except by creatures with flying or reach.)": 118,
+     "Pass priority": 120
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 6,
+    "then": 119
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 6,
+    "then": 12
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 6,
+    "then": 51
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 6,
+    "then": 122
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Brago's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Activate Faerie Conclave: {1}{U}: CARDNAME becomes a 2/1 blue Faerie creature with flying until end of turn. It's still a land. (It can't be blocked except by creatures with flying or reach.)": 123,
+     "Pass priority": 127
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Brago's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Activate Faerie Conclave: {1}{U}: CARDNAME becomes a 2/1 blue Faerie creature with flying until end of turn. It's still a land. (It can't be blocked except by creatures with flying or reach.)": 124,
+     "Pass priority": 126
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 6,
+    "then": 125
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 6,
+    "then": 13
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 6,
+    "then": 54
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Restoration Angel {3}{W}",
+    "of": 8,
+    "then": 128
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 5,
+    "then": 129
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Brago's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Activate Faerie Conclave: {1}{U}: CARDNAME becomes a 2/1 blue Faerie creature with flying until end of turn. It's still a land. (It can't be blocked except by creatures with flying or reach.)": 130,
+     "Pass priority": 134
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Brago's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Activate Faerie Conclave: {1}{U}: CARDNAME becomes a 2/1 blue Faerie creature with flying until end of turn. It's still a land. (It can't be blocked except by creatures with flying or reach.)": 131,
+     "Pass priority": 133
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 5,
+    "then": 132
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 5,
+    "then": 15
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 5,
+    "then": 58
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Restoration Angel",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Meddling Mage 2/2 (yours, Battlefield)",
+    "of": 3,
+    "then": 135
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 5,
+    "then": 136
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Brago's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Activate Faerie Conclave: {1}{U}: CARDNAME becomes a 2/1 blue Faerie creature with flying until end of turn. It's still a land. (It can't be blocked except by creatures with flying or reach.)": 137,
+     "Pass priority": 141
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Brago's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Activate Faerie Conclave: {1}{U}: CARDNAME becomes a 2/1 blue Faerie creature with flying until end of turn. It's still a land. (It can't be blocked except by creatures with flying or reach.)": 138,
+     "Pass priority": 140
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 5,
+    "then": 139
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 5,
+    "then": 17
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 5,
+    "then": 62
+   },
+   {
+    "ask": [
+     "confirm",
+     "Restoration Angel",
+     "Use this optional triggered ability",
+     "MAIN1"
+    ],
+    "say": "Yes: put it on the stack",
+    "of": 2,
+    "then": 142
+   },
+   {
+    "ask": [
+     "choose_entity",
+     "Meddling Mage",
+     "Choose a nonland card name.",
+     "MAIN1"
+    ],
+    "say": "Dispel",
+    "of": 17,
+    "then": 143
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Swift Justice {W}",
+    "of": 6,
+    "then": 144
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Swift Justice",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Azorius Herald 2/1 (yours, Battlefield)",
+    "of": 7,
+    "then": 145
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 4,
+    "then": 146
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Brago's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Activate Faerie Conclave: {1}{U}: CARDNAME becomes a 2/1 blue Faerie creature with flying until end of turn. It's still a land. (It can't be blocked except by creatures with flying or reach.)": 147,
+     "Pass priority": 151
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Brago's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Activate Faerie Conclave: {1}{U}: CARDNAME becomes a 2/1 blue Faerie creature with flying until end of turn. It's still a land. (It can't be blocked except by creatures with flying or reach.)": 148,
+     "Pass priority": 150
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 4,
+    "then": 149
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 4,
+    "then": 22
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 4,
+    "then": 69
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority (go on to the next step)",
+    "of": 5,
+    "then": 152
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Brago's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Activate Faerie Conclave: {1}{U}: CARDNAME becomes a 2/1 blue Faerie creature with flying until end of turn. It's still a land. (It can't be blocked except by creatures with flying or reach.)": 153,
+     "Pass priority": 157
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Brago's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Activate Faerie Conclave: {1}{U}: CARDNAME becomes a 2/1 blue Faerie creature with flying until end of turn. It's still a land. (It can't be blocked except by creatures with flying or reach.)": 154,
+     "Pass priority": 156
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 4,
+    "then": 155
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 4,
+    "then": 23
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 4,
+    "then": 72
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Brago's turn: choose a play or pass",
+     "COMBAT_BEGIN"
+    ],
+    "if": {
+     "Activate Faerie Conclave: {1}{U}: CARDNAME becomes a 2/1 blue Faerie creature with flying until end of turn. It's still a land. (It can't be blocked except by creatures with flying or reach.)": 158,
+     "Pass priority": 163
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Brago's turn: choose a play or pass",
+     "COMBAT_BEGIN"
+    ],
+    "if": {
+     "Activate Faerie Conclave: {1}{U}: CARDNAME becomes a 2/1 blue Faerie creature with flying until end of turn. It's still a land. (It can't be blocked except by creatures with flying or reach.)": 159,
+     "Pass priority": 161
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_BEGIN"
+    ],
+    "say": "Pass priority",
+    "of": 4,
+    "then": 160
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_BEGIN"
+    ],
+    "say": "Pass priority",
+    "of": 4,
+    "then": 77
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_BEGIN"
+    ],
+    "say": "Pass priority",
+    "of": 4,
+    "then": 162
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_BEGIN"
+    ],
+    "say": "Pass priority",
+    "of": 4,
+    "then": 75
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Azorius Herald 3/1 [First Strike, Lifelink]: Attack Sisay, 23 life, 1 untapped creature(s)",
+    "of": 2,
+    "then": 164
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Pass priority",
+    "of": 4,
+    "then": 165
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Brago's turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "if": {
+     "Activate Faerie Conclave: {1}{U}: CARDNAME becomes a 2/1 blue Faerie creature with flying until end of turn. It's still a land. (It can't be blocked except by creatures with flying or reach.)": 166,
+     "Pass priority": 170
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Brago's turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "if": {
+     "Activate Faerie Conclave: {1}{U}: CARDNAME becomes a 2/1 blue Faerie creature with flying until end of turn. It's still a land. (It can't be blocked except by creatures with flying or reach.)": 167,
+     "Pass priority": 169
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Pass priority",
+    "of": 4,
+    "then": 168
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Pass priority",
+    "of": 4,
+    "then": 25
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Pass priority",
+    "of": 4,
+    "then": 80
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Pass priority",
+    "of": 4,
+    "then": 171
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Brago's turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "if": {
+     "Activate Faerie Conclave: {1}{U}: CARDNAME becomes a 2/1 blue Faerie creature with flying until end of turn. It's still a land. (It can't be blocked except by creatures with flying or reach.)": 172,
+     "Pass priority": 176
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Brago's turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "if": {
+     "Activate Faerie Conclave: {1}{U}: CARDNAME becomes a 2/1 blue Faerie creature with flying until end of turn. It's still a land. (It can't be blocked except by creatures with flying or reach.)": 173,
+     "Pass priority": 175
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Pass priority",
+    "of": 4,
+    "then": 174
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Pass priority",
+    "of": 4,
+    "then": 26
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Pass priority",
+    "of": 4,
+    "then": 83
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pass priority",
+    "of": 4,
+    "then": 177
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Brago's turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Activate Faerie Conclave: {1}{U}: CARDNAME becomes a 2/1 blue Faerie creature with flying until end of turn. It's still a land. (It can't be blocked except by creatures with flying or reach.)": 178,
+     "Pass priority": 182
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Brago's turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Activate Faerie Conclave: {1}{U}: CARDNAME becomes a 2/1 blue Faerie creature with flying until end of turn. It's still a land. (It can't be blocked except by creatures with flying or reach.)": 179,
+     "Pass priority": 181
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pass priority",
+    "of": 4,
+    "then": 180
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pass priority",
+    "of": 4,
+    "then": 27
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pass priority",
+    "of": 4,
+    "then": 86
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_FIRST_STRIKE_DAMAGE"
+    ],
+    "say": "Pass priority",
+    "of": 4,
+    "then": 183
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Brago's turn: choose a play or pass",
+     "COMBAT_FIRST_STRIKE_DAMAGE"
+    ],
+    "if": {
+     "Activate Faerie Conclave: {1}{U}: CARDNAME becomes a 2/1 blue Faerie creature with flying until end of turn. It's still a land. (It can't be blocked except by creatures with flying or reach.)": 184,
+     "Pass priority": 188
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Brago's turn: choose a play or pass",
+     "COMBAT_FIRST_STRIKE_DAMAGE"
+    ],
+    "if": {
+     "Activate Faerie Conclave: {1}{U}: CARDNAME becomes a 2/1 blue Faerie creature with flying until end of turn. It's still a land. (It can't be blocked except by creatures with flying or reach.)": 185,
+     "Pass priority": 187
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_FIRST_STRIKE_DAMAGE"
+    ],
+    "say": "Pass priority",
+    "of": 4,
+    "then": 186
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_FIRST_STRIKE_DAMAGE"
+    ],
+    "say": "Pass priority",
+    "of": 4,
+    "then": 28
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_FIRST_STRIKE_DAMAGE"
+    ],
+    "say": "Pass priority",
+    "of": 4,
+    "then": 89
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Brago's turn: choose a play or pass",
+     "COMBAT_END"
+    ],
+    "if": {
+     "Activate Faerie Conclave: {1}{U}: CARDNAME becomes a 2/1 blue Faerie creature with flying until end of turn. It's still a land. (It can't be blocked except by creatures with flying or reach.)": 189,
+     "Pass priority": 193
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Brago's turn: choose a play or pass",
+     "COMBAT_END"
+    ],
+    "if": {
+     "Activate Faerie Conclave: {1}{U}: CARDNAME becomes a 2/1 blue Faerie creature with flying until end of turn. It's still a land. (It can't be blocked except by creatures with flying or reach.)": 190,
+     "Pass priority": 192
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_END"
+    ],
+    "say": "Pass priority",
+    "of": 4,
+    "then": 191
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_END"
+    ],
+    "say": "Pass priority",
+    "of": 4,
+    "then": 29
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_END"
+    ],
+    "say": "Pass priority",
+    "of": 4,
+    "then": 92
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Cast Ghostly Flicker {2}{U}",
+    "of": 5,
+    "then": 194
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Ghostly Flicker",
+     "Choose targets",
+     "MAIN2"
+    ],
+    "say": "Azorius Herald 4/2 (yours, Battlefield) / Meddling Mage 2/2 (yours, Battlefield)",
+    "of": 38,
+    "then": 195
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 196
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Brago's turn: choose a play or pass",
+     "MAIN2"
+    ],
+    "if": {
+     "Activate Faerie Conclave: {1}{U}: CARDNAME becomes a 2/1 blue Faerie creature with flying until end of turn. It's still a land. (It can't be blocked except by creatures with flying or reach.)": 197,
+     "Pass priority": 201
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Brago's turn: choose a play or pass",
+     "MAIN2"
+    ],
+    "if": {
+     "Activate Faerie Conclave: {1}{U}: CARDNAME becomes a 2/1 blue Faerie creature with flying until end of turn. It's still a land. (It can't be blocked except by creatures with flying or reach.)": 198,
+     "Pass priority": 200
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 199
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 31
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 96
+   },
+   {
+    "ask": [
+     "choose_entity",
+     "Meddling Mage",
+     "Choose a nonland card name.",
+     "MAIN2"
+    ],
+    "say": "Outwit",
+    "of": 17,
+    "then": 202
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "",
+     "Order your simultaneous triggers: list all of them, the first to resolve first",
+     "MAIN2"
+    ],
+    "say": "Azorius Herald (trigger): When Azorius Herald enters, you gain 4 life. / Azorius Herald (trigger): When Azorius Herald enters, sacrifice it unless {U} was spent to cast it.",
+    "of": 1,
+    "then": 203
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 204
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Brago's turn: choose a play or pass",
+     "MAIN2"
+    ],
+    "if": {
+     "Activate Faerie Conclave: {1}{U}: CARDNAME becomes a 2/1 blue Faerie creature with flying until end of turn. It's still a land. (It can't be blocked except by creatures with flying or reach.)": 205,
+     "Pass priority": 209
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Brago's turn: choose a play or pass",
+     "MAIN2"
+    ],
+    "if": {
+     "Activate Faerie Conclave: {1}{U}: CARDNAME becomes a 2/1 blue Faerie creature with flying until end of turn. It's still a land. (It can't be blocked except by creatures with flying or reach.)": 206,
+     "Pass priority": 208
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 207
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 34
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 101
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 210
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Brago's turn: choose a play or pass",
+     "MAIN2"
+    ],
+    "if": {
+     "Activate Faerie Conclave: {1}{U}: CARDNAME becomes a 2/1 blue Faerie creature with flying until end of turn. It's still a land. (It can't be blocked except by creatures with flying or reach.)": 211,
+     "Pass priority": 215
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Brago's turn: choose a play or pass",
+     "MAIN2"
+    ],
+    "if": {
+     "Activate Faerie Conclave: {1}{U}: CARDNAME becomes a 2/1 blue Faerie creature with flying until end of turn. It's still a land. (It can't be blocked except by creatures with flying or reach.)": 212,
+     "Pass priority": 214
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 213
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 35
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 104
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Cast Donate {2}{U}",
+    "of": 4,
+    "then": 216
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Donate",
+     "Choose targets",
+     "MAIN2"
+    ],
+    "say": "Sisay, 19 life",
+    "of": 2,
+    "then": 217
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Donate",
+     "Choose targets",
+     "MAIN2"
+    ],
+    "say": "Celestial Convergence (yours, Battlefield)",
+    "of": 10,
+    "then": 218
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Brago's turn: choose a play or pass",
+     "MAIN2"
+    ],
+    "if": {
+     "Activate Faerie Conclave: {1}{U}: CARDNAME becomes a 2/1 blue Faerie creature with flying until end of turn. It's still a land. (It can't be blocked except by creatures with flying or reach.)": 219,
+     "Pass priority": 220
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Brago's turn: choose a play or pass",
+     "MAIN2"
+    ],
+    "if": {
+     "Activate Faerie Conclave: {1}{U}: CARDNAME becomes a 2/1 blue Faerie creature with flying until end of turn. It's still a land. (It can't be blocked except by creatures with flying or reach.)": 39,
+     "Pass priority": 110
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Brago's turn: choose a play or pass",
+     "MAIN2"
+    ],
+    "if": {
+     "Activate Faerie Conclave: {1}{U}: CARDNAME becomes a 2/1 blue Faerie creature with flying until end of turn. It's still a land. (It can't be blocked except by creatures with flying or reach.)": 221,
+     "Pass priority": 222
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Brago's turn: choose a play or pass",
+     "MAIN2"
+    ],
+    "if": {
+     "Activate Faerie Conclave: {1}{U}: CARDNAME becomes a 2/1 blue Faerie creature with flying until end of turn. It's still a land. (It can't be blocked except by creatures with flying or reach.)": 39,
+     "Pass priority": 111
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Brago's turn: choose a play or pass",
+     "END_OF_TURN"
+    ],
+    "if": {
+     "Activate Faerie Conclave: {1}{U}: CARDNAME becomes a 2/1 blue Faerie creature with flying until end of turn. It's still a land. (It can't be blocked except by creatures with flying or reach.)": 223,
+     "Pass priority": 39
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Brago's turn: choose a play or pass",
+     "END_OF_TURN"
+    ],
+    "if": {
+     "Activate Faerie Conclave: {1}{U}: CARDNAME becomes a 2/1 blue Faerie creature with flying until end of turn. It's still a land. (It can't be blocked except by creatures with flying or reach.)": 39,
+     "Pass priority": 112
+    }
+   }
+  ],
+  "cards": [
+   "Calciform Pools",
+   "Delusions of Mediocrity",
+   "Donate",
+   "Faerie Conclave",
+   "Ghostly Flicker",
+   "Meddling Mage",
+   "Restoration Angel",
+   "Swift Justice"
+  ],
+  "library": "shown",
+  "runs": 1660,
+  "opponents_questions": 63,
+  "whole": false
+ },
+ "source": {
+  "published": "Perplexing Chimera 27: whats in a name",
+  "url": "https://perplexingchimera.com/"
+ },
+ "position": {
+  "names": [
+   "Brago",
+   "Sisay"
+  ],
+  "round": 6,
+  "board": [
+   "activeplayer=p0",
+   "activephase=MAIN1",
+   "p0life=2",
+   "p0battlefield=Celestial Convergence|Counters:OMEN=1;Azorius Herald;Guardians of Akrasa;Plains;Plains;Plains;Island;Island;Island;Azorius Chancery;Calciform Pools|Counters:STORAGE=10",
+   "p0hand=Swift Justice;Meddling Mage;Ghostly Flicker;Donate;Delusions of Mediocrity;Restoration Angel",
+   "p0graveyard=",
+   "p0library=Plains;Island;Swamp;Mountain;Forest",
+   "p0exile=",
+   "p1life=23",
+   "p1battlefield=Augury Adept;Soltari Visionary|Tapped;Baneslayer Angel|Tapped;Plains;Plains;Plains|Tapped;Island;Island;Island|Tapped;Hallowed Fountain;Faerie Conclave|Tapped|NoETBTrigs",
+   "p1hand=Outwit;Dispel;Disdainful Stroke",
+   "p1graveyard=",
+   "p1library=Plains;Island;Swamp;Mountain;Forest;Plains;Island;Swamp;Mountain;Forest",
+   "p1exile=",
+   "p0command=Brago, King Eternal|IsCommander",
+   "p1command=Sisay, Weatherlight Captain|IsCommander"
+  ],
+  "copies": [],
+  "commander_damage": [],
+  "commander_casts": [
+   {
+    "owner": 0,
+    "commander": "Brago, King Eternal",
+    "n": 4
+   },
+   {
+    "owner": 1,
+    "commander": "Sisay, Weatherlight Captain",
+    "n": 4
+   }
+  ],
+  "turns": 2
+ }
+}

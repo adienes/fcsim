@@ -1,0 +1,2099 @@
+{
+ "id": "grounding-the-denial-9eb82",
+ "scored": "won if the game is won before an opponent takes a turn, or by its draw from an empty library",
+ "to_move": "Xenagos",
+ "commander": [
+  "Xenagos, God of Revels"
+ ],
+ "theme": "Grounding the Denial",
+ "shown": {
+  "hands": true,
+  "library": true
+ },
+ "view": {
+  "turn": 1,
+  "round": 6,
+  "phase": "MAIN1",
+  "active_player": "Xenagos",
+  "priority_player": "Xenagos",
+  "viewer": "Xenagos",
+  "is_your_turn": true,
+  "players": [
+   {
+    "name": "Xenagos",
+    "life": 5,
+    "alive": true,
+    "hand_count": 3,
+    "library_count": 5,
+    "lands_played_this_turn": 0,
+    "max_land_plays": 1,
+    "command_zone": [
+     {
+      "id": 15,
+      "name": "Xenagos, God of Revels",
+      "mana_cost": "{3}{R}{G}",
+      "mana_value": 5,
+      "types": "Legendary Enchantment Creature - God",
+      "is_commander": true,
+      "times_cast": 4,
+      "text": "Indestructible\\nAs long as your devotion to red and green is less than seven, Xenagos isn't a creature.\\nAt the beginning of combat on your turn, another target creature you control gains haste and gets +X/+X until end of turn, where X is that creature's power."
+     }
+    ],
+    "battlefield": [
+     {
+      "id": 9,
+      "name": "Runeclaw Bear",
+      "types": "Creature - Bear",
+      "power": 2,
+      "toughness": 2
+     },
+     {
+      "id": 10,
+      "name": "Mountain",
+      "types": "Basic Land - Mountain",
+      "text": "({T}: Add {R}.)"
+     },
+     {
+      "id": 11,
+      "name": "Mountain",
+      "types": "Basic Land - Mountain",
+      "text": "({T}: Add {R}.)"
+     },
+     {
+      "id": 12,
+      "name": "Mountain",
+      "types": "Basic Land - Mountain",
+      "text": "({T}: Add {R}.)"
+     },
+     {
+      "id": 13,
+      "name": "Mountain",
+      "types": "Basic Land - Mountain",
+      "text": "({T}: Add {R}.)"
+     },
+     {
+      "id": 14,
+      "name": "Mountain",
+      "types": "Basic Land - Mountain",
+      "text": "({T}: Add {R}.)"
+     }
+    ],
+    "lands_total": 5,
+    "lands_untapped": 5,
+    "mana_available": 5,
+    "mana_sources": [
+     "Mountain: {T}: Add {R}.",
+     "Mountain: {T}: Add {R}.",
+     "Mountain: {T}: Add {R}.",
+     "Mountain: {T}: Add {R}.",
+     "Mountain: {T}: Add {R}."
+    ],
+    "graveyard": [],
+    "graveyard_count": 0,
+    "known_library": [
+     {
+      "name": "Plains",
+      "from_top": 1
+     },
+     {
+      "name": "Forest",
+      "from_bottom": 1
+     },
+     {
+      "name": "Island",
+      "from_top": 2
+     },
+     {
+      "name": "Mountain",
+      "from_bottom": 2
+     },
+     {
+      "name": "Swamp",
+      "from_top": 3
+     }
+    ]
+   },
+   {
+    "name": "Lathril",
+    "life": 5,
+    "alive": true,
+    "hand_count": 3,
+    "library_count": 10,
+    "lands_played_this_turn": 0,
+    "max_land_plays": 1,
+    "command_zone": [
+     {
+      "id": 36,
+      "name": "Lathril, Blade of the Elves",
+      "mana_cost": "{2}{B}{G}",
+      "mana_value": 4,
+      "types": "Legendary Creature - Elf Noble",
+      "is_commander": true,
+      "times_cast": 4,
+      "text": "Menace\\nWhenever Lathril, Blade of the Elves deals combat damage to a player, create that many 1/1 green Elf Warrior creature tokens.\\n{T}, Tap ten untapped Elves you control: Each opponent loses 10 life and you gain 10 life."
+     }
+    ],
+    "battlefield": [
+     {
+      "id": 31,
+      "name": "Zephyr Sprite",
+      "types": "Creature - Faerie",
+      "text": "Flying",
+      "power": 1,
+      "toughness": 1,
+      "keywords": [
+       "Flying"
+      ]
+     },
+     {
+      "id": 32,
+      "name": "Island",
+      "types": "Basic Land - Island",
+      "text": "({T}: Add {U}.)"
+     },
+     {
+      "id": 33,
+      "name": "Island",
+      "types": "Basic Land - Island",
+      "text": "({T}: Add {U}.)"
+     },
+     {
+      "id": 34,
+      "name": "Island",
+      "types": "Basic Land - Island",
+      "text": "({T}: Add {U}.)"
+     },
+     {
+      "id": 35,
+      "name": "Island",
+      "types": "Basic Land - Island",
+      "text": "({T}: Add {U}.)"
+     }
+    ],
+    "lands_total": 4,
+    "lands_untapped": 4,
+    "mana_available": 4,
+    "graveyard": [],
+    "graveyard_count": 0,
+    "known_hand": [
+     "Lofty Denial",
+     "Delay",
+     "Turn Aside"
+    ]
+   }
+  ],
+  "hand": [
+   {
+    "id": 1,
+    "name": "Searing Spear",
+    "mana_cost": "{1}{R}",
+    "mana_value": 2,
+    "types": "Instant",
+    "oracle_text": "Searing Spear deals 3 damage to any target."
+   },
+   {
+    "id": 2,
+    "name": "Burst Lightning",
+    "mana_cost": "{R}",
+    "mana_value": 1,
+    "types": "Instant",
+    "oracle_text": "Kicker {4} (You may pay an additional {4} as you cast this spell.)\\nBurst Lightning deals 2 damage to any target. If this spell was kicked, it deals 4 damage instead."
+   },
+   {
+    "id": 3,
+    "name": "Guttural Response",
+    "mana_cost": "{R/G}",
+    "mana_value": 1,
+    "types": "Instant",
+    "oracle_text": "Counter target blue instant spell."
+   }
+  ],
+  "stack": [],
+  "recent_log": [],
+  "log_size": 3,
+  "known_texts": {
+   "Lofty Denial": "{1}{U} [Instant] Counter target spell unless its controller pays {1}. If you control a creature with flying, counter that spell unless its controller pays {4} instead.",
+   "Delay": "{1}{U} [Instant] Counter target spell. If the spell is countered this way, exile it with three time counters on it instead of putting it into its owner's graveyard. If it doesn't have suspend, it gains suspend. (At the beginning of its owner's upkeep, they remove a time counter. When the last is removed, they may play it without paying its mana cost. If it's a creature, it has haste.)",
+   "Turn Aside": "{U} [Instant] Counter target spell that targets a permanent you control."
+  }
+ },
+ "kind": {
+  "opponents": 1,
+  "their_life": {
+   "Lathril": 5
+  },
+  "won_by": [
+   "damage from spells and abilities"
+  ],
+  "plays": 3,
+  "questions": 9,
+  "extra_turns": 0,
+  "shuffles": 0,
+  "attack_wins": "no",
+  "forge_ai_wins_unopposed": true,
+  "random_wins_unopposed": "4/20"
+ },
+ "measure": {
+  "score": 47.9,
+  "bits": 11.8,
+  "decisions": 12,
+  "losing": 11,
+  "trapped": 5,
+  "plays": 3,
+  "forks": 21,
+  "first": [
+   3,
+   4
+  ],
+  "pages": 159
+ },
+ "proof": {
+  "book": [
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority (go on to the next step)",
+    "of": 4,
+    "then": 1
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Runeclaw Bear 2/2: Attack Lathril, 5 life, 1 untapped creature(s)",
+    "of": 2,
+    "then": 2
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Pass priority",
+    "of": 4,
+    "then": 3
+   },
+   {
+    "ask": [
+     "declare_blockers",
+     "",
+     "Declare blockers: one choice for each creature that can block",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Zephyr Sprite 1/1 [Flying]: Block Xenagos's Runeclaw Bear 2/2 (attacking you)": 4,
+     "Zephyr Sprite 1/1 [Flying]: Don't block": 90
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pass priority",
+    "of": 4,
+    "then": 5
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Cast Searing Spear {1}{R}",
+    "of": 4,
+    "then": 6
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Searing Spear",
+     "Choose targets",
+     "MAIN2"
+    ],
+    "say": "Lathril, 5 life",
+    "of": 3,
+    "then": 7
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 8
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Xenagos's turn: choose a play or pass",
+     "MAIN2"
+    ],
+    "if": {
+     "Cast Lofty Denial {1}{U}": 9,
+     "Cast Delay {1}{U}": 34,
+     "Pass priority": 65
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Xenagos's turn: choose a play or pass",
+     "MAIN2"
+    ],
+    "if": {
+     "Cast Delay {1}{U}": 10,
+     "Pass priority": 20
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Delay",
+     "Choose targets",
+     "MAIN2"
+    ],
+    "if": {
+     "Lathril's Lofty Denial on the stack": 11,
+     "Xenagos's Searing Spear on the stack": 15
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 12
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 13
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Cast Burst Lightning {R}",
+    "of": 2,
+    "then": 14
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Burst Lightning",
+     "Choose targets",
+     "MAIN2"
+    ],
+    "say": "Lathril, 2 life",
+    "of": 3,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Cast Guttural Response {R/G}",
+    "of": 3,
+    "then": 16
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Guttural Response",
+     "Choose targets",
+     "MAIN2"
+    ],
+    "say": "Lathril's Delay on the stack",
+    "of": 2,
+    "then": 17
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Cast Burst Lightning {R}",
+    "of": 2,
+    "then": 18
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Burst Lightning",
+     "Choose targets",
+     "MAIN2"
+    ],
+    "say": "Lathril, 5 life",
+    "of": 3,
+    "then": 19
+   },
+   {
+    "ask": [
+     "confirm",
+     "Lofty Denial",
+     "Pay to prevent an effect",
+     "MAIN2"
+    ],
+    "say": "Pay {1}",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 21
+   },
+   {
+    "ask": [
+     "confirm",
+     "Lofty Denial",
+     "Pay to prevent an effect",
+     "MAIN2"
+    ],
+    "say": "Pay {1}",
+    "of": 2,
+    "then": 22
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 23
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Xenagos's turn: choose a play or pass",
+     "MAIN2"
+    ],
+    "if": {
+     "Cast Delay {1}{U}": 24,
+     "Pass priority": 29
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Cast Guttural Response {R/G}",
+    "of": 3,
+    "then": 25
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 26
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 27
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Cast Burst Lightning {R}",
+    "of": 2,
+    "then": 28
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Burst Lightning",
+     "Choose targets",
+     "MAIN2"
+    ],
+    "say": "Lathril, 2 life",
+    "of": 3,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Pass priority (go on to the next step)",
+    "of": 2,
+    "then": 30
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "END_OF_TURN"
+    ],
+    "say": "Cast Burst Lightning {R}",
+    "of": 2,
+    "then": 31
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Burst Lightning",
+     "Choose targets",
+     "END_OF_TURN"
+    ],
+    "say": "Lathril, 2 life",
+    "of": 3,
+    "then": 32
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Xenagos's turn: choose a play or pass",
+     "END_OF_TURN"
+    ],
+    "if": {
+     "Cast Delay {1}{U}": 33,
+     "Pass priority": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "END_OF_TURN"
+    ],
+    "say": "Cast Guttural Response {R/G}",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Xenagos's turn: choose a play or pass",
+     "MAIN2"
+    ],
+    "if": {
+     "Cast Lofty Denial {1}{U}": 35,
+     "Pass priority": 44
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Lofty Denial",
+     "Choose targets",
+     "MAIN2"
+    ],
+    "if": {
+     "Lathril's Delay on the stack": 36,
+     "Xenagos's Searing Spear on the stack": 40
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Cast Guttural Response {R/G}",
+    "of": 3,
+    "then": 37
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Guttural Response",
+     "Choose targets",
+     "MAIN2"
+    ],
+    "say": "Lathril's Delay on the stack",
+    "of": 2,
+    "then": 38
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Cast Burst Lightning {R}",
+    "of": 2,
+    "then": 39
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Burst Lightning",
+     "Choose targets",
+     "MAIN2"
+    ],
+    "say": "Lathril, 5 life",
+    "of": 3,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Cast Guttural Response {R/G}",
+    "of": 3,
+    "then": 41
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Guttural Response",
+     "Choose targets",
+     "MAIN2"
+    ],
+    "say": "Lathril's Delay on the stack",
+    "of": 2,
+    "then": 42
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Cast Burst Lightning {R}",
+    "of": 2,
+    "then": 43
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Burst Lightning",
+     "Choose targets",
+     "MAIN2"
+    ],
+    "say": "Lathril, 5 life",
+    "of": 3,
+    "then": 19
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Cast Guttural Response {R/G}",
+    "of": 3,
+    "then": 45
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 46
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Xenagos's turn: choose a play or pass",
+     "MAIN2"
+    ],
+    "if": {
+     "Cast Lofty Denial {1}{U}": 47,
+     "Pass priority": 57
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Lofty Denial",
+     "Choose targets",
+     "MAIN2"
+    ],
+    "if": {
+     "Xenagos's Guttural Response on the stack": 48,
+     "Lathril's Delay on the stack": 50,
+     "Xenagos's Searing Spear on the stack": 55
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 49
+   },
+   {
+    "ask": [
+     "confirm",
+     "Lofty Denial",
+     "Pay to prevent an effect",
+     "MAIN2"
+    ],
+    "say": "Pay {1}",
+    "of": 2,
+    "then": 25
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 51
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 52
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 53
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Cast Burst Lightning {R}",
+    "of": 2,
+    "then": 54
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Burst Lightning",
+     "Choose targets",
+     "MAIN2"
+    ],
+    "say": "Lathril, 2 life",
+    "of": 3,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 56
+   },
+   {
+    "ask": [
+     "confirm",
+     "Lofty Denial",
+     "Pay to prevent an effect",
+     "MAIN2"
+    ],
+    "say": "Pay {1}",
+    "of": 2,
+    "then": 25
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 58
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Xenagos's turn: choose a play or pass",
+     "MAIN2"
+    ],
+    "if": {
+     "Cast Lofty Denial {1}{U}": 59,
+     "Pass priority": 61
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 60
+   },
+   {
+    "ask": [
+     "confirm",
+     "Lofty Denial",
+     "Pay to prevent an effect",
+     "MAIN2"
+    ],
+    "say": "Pay {1}",
+    "of": 2,
+    "then": 26
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Cast Burst Lightning {R}",
+    "of": 2,
+    "then": 62
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Burst Lightning",
+     "Choose targets",
+     "MAIN2"
+    ],
+    "say": "Lathril, 2 life",
+    "of": 3,
+    "then": 63
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Xenagos's turn: choose a play or pass",
+     "MAIN2"
+    ],
+    "if": {
+     "Cast Lofty Denial {1}{U}": 64,
+     "Pass priority": -1
+    }
+   },
+   {
+    "ask": [
+     "confirm",
+     "Lofty Denial",
+     "Pay to prevent an effect",
+     "MAIN2"
+    ],
+    "say": "Pay {1}",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Pass priority (go on to the next step)",
+    "of": 2,
+    "then": 66
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "END_OF_TURN"
+    ],
+    "say": "Cast Burst Lightning {R}",
+    "of": 2,
+    "then": 67
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Burst Lightning",
+     "Choose targets",
+     "END_OF_TURN"
+    ],
+    "say": "Lathril, 2 life",
+    "of": 3,
+    "then": 68
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Xenagos's turn: choose a play or pass",
+     "END_OF_TURN"
+    ],
+    "if": {
+     "Cast Lofty Denial {1}{U}": 69,
+     "Cast Delay {1}{U}": 78,
+     "Pass priority": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Xenagos's turn: choose a play or pass",
+     "END_OF_TURN"
+    ],
+    "if": {
+     "Cast Delay {1}{U}": 70,
+     "Pass priority": 76
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Delay",
+     "Choose targets",
+     "END_OF_TURN"
+    ],
+    "if": {
+     "Lathril's Lofty Denial on the stack": 71,
+     "Xenagos's Burst Lightning on the stack": 74
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "END_OF_TURN"
+    ],
+    "say": "Cast Guttural Response {R/G}",
+    "of": 2,
+    "then": 72
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Guttural Response",
+     "Choose targets",
+     "END_OF_TURN"
+    ],
+    "say": "Lathril's Delay on the stack",
+    "of": 2,
+    "then": 73
+   },
+   {
+    "ask": [
+     "confirm",
+     "Lofty Denial",
+     "Pay to prevent an effect",
+     "END_OF_TURN"
+    ],
+    "say": "Pay {1}",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "END_OF_TURN"
+    ],
+    "say": "Cast Guttural Response {R/G}",
+    "of": 2,
+    "then": 75
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Guttural Response",
+     "Choose targets",
+     "END_OF_TURN"
+    ],
+    "say": "Lathril's Delay on the stack",
+    "of": 2,
+    "then": 73
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "END_OF_TURN"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 77
+   },
+   {
+    "ask": [
+     "confirm",
+     "Lofty Denial",
+     "Pay to prevent an effect",
+     "END_OF_TURN"
+    ],
+    "say": "Pay {1}",
+    "of": 2,
+    "then": 32
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Xenagos's turn: choose a play or pass",
+     "END_OF_TURN"
+    ],
+    "if": {
+     "Cast Lofty Denial {1}{U}": 79,
+     "Pass priority": 83
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Lofty Denial",
+     "Choose targets",
+     "END_OF_TURN"
+    ],
+    "if": {
+     "Lathril's Delay on the stack": 80,
+     "Xenagos's Burst Lightning on the stack": 81
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "END_OF_TURN"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "END_OF_TURN"
+    ],
+    "say": "Cast Guttural Response {R/G}",
+    "of": 2,
+    "then": 82
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Guttural Response",
+     "Choose targets",
+     "END_OF_TURN"
+    ],
+    "say": "Lathril's Delay on the stack",
+    "of": 2,
+    "then": 73
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "END_OF_TURN"
+    ],
+    "say": "Cast Guttural Response {R/G}",
+    "of": 2,
+    "then": 84
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Xenagos's turn: choose a play or pass",
+     "END_OF_TURN"
+    ],
+    "if": {
+     "Cast Lofty Denial {1}{U}": 85,
+     "Pass priority": 88
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Lofty Denial",
+     "Choose targets",
+     "END_OF_TURN"
+    ],
+    "if": {
+     "Xenagos's Guttural Response on the stack": 86,
+     "Lathril's Delay on the stack": -1,
+     "Xenagos's Burst Lightning on the stack": 87
+    }
+   },
+   {
+    "ask": [
+     "confirm",
+     "Lofty Denial",
+     "Pay to prevent an effect",
+     "END_OF_TURN"
+    ],
+    "say": "Pay {1}",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "confirm",
+     "Lofty Denial",
+     "Pay to prevent an effect",
+     "END_OF_TURN"
+    ],
+    "say": "Pay {1}",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Xenagos's turn: choose a play or pass",
+     "END_OF_TURN"
+    ],
+    "if": {
+     "Cast Lofty Denial {1}{U}": 89,
+     "Pass priority": -1
+    }
+   },
+   {
+    "ask": [
+     "confirm",
+     "Lofty Denial",
+     "Pay to prevent an effect",
+     "END_OF_TURN"
+    ],
+    "say": "Pay {1}",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Cast Searing Spear {1}{R}",
+    "of": 4,
+    "then": 91
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Searing Spear",
+     "Choose targets",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Lathril, 5 life",
+    "of": 4,
+    "then": 92
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 93
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Xenagos's turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Cast Lofty Denial {1}{U}": 94,
+     "Cast Delay {1}{U}": 130,
+     "Pass priority": 158
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Xenagos's turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Cast Delay {1}{U}": 95,
+     "Pass priority": 105
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Delay",
+     "Choose targets",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Lathril's Lofty Denial on the stack": 96,
+     "Xenagos's Searing Spear on the stack": 99
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 97
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 98
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Cast Guttural Response {R/G}",
+    "of": 3,
+    "then": 100
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Guttural Response",
+     "Choose targets",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Lathril's Delay on the stack",
+    "of": 2,
+    "then": 101
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 102
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Cast Burst Lightning {R}",
+    "of": 2,
+    "then": 103
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Burst Lightning",
+     "Choose targets",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Zephyr Sprite 1/1 (Lathril's, Battlefield)",
+    "of": 4,
+    "then": 104
+   },
+   {
+    "ask": [
+     "confirm",
+     "Lofty Denial",
+     "Pay to prevent an effect",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pay {1}",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Cast Burst Lightning {R}",
+    "of": 3,
+    "then": 106
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Burst Lightning",
+     "Choose targets",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Zephyr Sprite 1/1 (Lathril's, Battlefield)",
+    "of": 4,
+    "then": 107
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 108
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Xenagos's turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Cast Delay {1}{U}": 109,
+     "Cast Turn Aside {U}": 117,
+     "Pass priority": 120
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Delay",
+     "Choose targets",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Xenagos's Burst Lightning on the stack": 110,
+     "Lathril's Lofty Denial on the stack": 113,
+     "Xenagos's Searing Spear on the stack": 115
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Cast Guttural Response {R/G}",
+    "of": 2,
+    "then": 111
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Guttural Response",
+     "Choose targets",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Lathril's Delay on the stack",
+    "of": 2,
+    "then": 112
+   },
+   {
+    "ask": [
+     "confirm",
+     "Lofty Denial",
+     "Pay to prevent an effect",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pay {1}",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Cast Guttural Response {R/G}",
+    "of": 2,
+    "then": 114
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Guttural Response",
+     "Choose targets",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Lathril's Delay on the stack",
+    "of": 2,
+    "then": 112
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Cast Guttural Response {R/G}",
+    "of": 2,
+    "then": 116
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Guttural Response",
+     "Choose targets",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Lathril's Delay on the stack",
+    "of": 2,
+    "then": 112
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Cast Guttural Response {R/G}",
+    "of": 2,
+    "then": 118
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Guttural Response",
+     "Choose targets",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Lathril's Turn Aside on the stack",
+    "of": 2,
+    "then": 119
+   },
+   {
+    "ask": [
+     "confirm",
+     "Lofty Denial",
+     "Pay to prevent an effect",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pay {1}",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 121
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Xenagos's turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Cast Delay {1}{U}": 122,
+     "Pass priority": 127
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Delay",
+     "Choose targets",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Lathril's Lofty Denial on the stack": 123,
+     "Xenagos's Searing Spear on the stack": 125
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Cast Guttural Response {R/G}",
+    "of": 2,
+    "then": 124
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Guttural Response",
+     "Choose targets",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Lathril's Delay on the stack",
+    "of": 2,
+    "then": 112
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Cast Guttural Response {R/G}",
+    "of": 2,
+    "then": 126
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Guttural Response",
+     "Choose targets",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Lathril's Delay on the stack",
+    "of": 2,
+    "then": 112
+   },
+   {
+    "ask": [
+     "confirm",
+     "Lofty Denial",
+     "Pay to prevent an effect",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pay {1}",
+    "of": 2,
+    "then": 128
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Xenagos's turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Cast Delay {1}{U}": 129,
+     "Pass priority": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Cast Guttural Response {R/G}",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Xenagos's turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Cast Lofty Denial {1}{U}": 131,
+     "Pass priority": 141
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Lofty Denial",
+     "Choose targets",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Lathril's Delay on the stack": 132,
+     "Xenagos's Searing Spear on the stack": 138
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Cast Guttural Response {R/G}",
+    "of": 3,
+    "then": 133
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Guttural Response",
+     "Choose targets",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Lathril's Delay on the stack",
+    "of": 2,
+    "then": 134
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 135
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 136
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 137
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Cast Guttural Response {R/G}",
+    "of": 3,
+    "then": 139
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Guttural Response",
+     "Choose targets",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Lathril's Delay on the stack",
+    "of": 2,
+    "then": 140
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 102
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Cast Guttural Response {R/G}",
+    "of": 3,
+    "then": 142
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 143
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Xenagos's turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Cast Lofty Denial {1}{U}": 144,
+     "Pass priority": 153
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Lofty Denial",
+     "Choose targets",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Xenagos's Guttural Response on the stack": 145,
+     "Lathril's Delay on the stack": 148,
+     "Xenagos's Searing Spear on the stack": 150
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Cast Burst Lightning {R}",
+    "of": 2,
+    "then": 146
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Burst Lightning",
+     "Choose targets",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Zephyr Sprite 1/1 (Lathril's, Battlefield)",
+    "of": 4,
+    "then": 147
+   },
+   {
+    "ask": [
+     "confirm",
+     "Lofty Denial",
+     "Pay to prevent an effect",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pay {1}",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 149
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 136
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Cast Burst Lightning {R}",
+    "of": 2,
+    "then": 151
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Burst Lightning",
+     "Choose targets",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Zephyr Sprite 1/1 (Lathril's, Battlefield)",
+    "of": 4,
+    "then": 152
+   },
+   {
+    "ask": [
+     "confirm",
+     "Lofty Denial",
+     "Pay to prevent an effect",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pay {1}",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 154
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Xenagos's turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Cast Lofty Denial {1}{U}": 155,
+     "Pass priority": 157
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Cast Burst Lightning {R}",
+    "of": 2,
+    "then": 156
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Burst Lightning",
+     "Choose targets",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Zephyr Sprite 1/1 (Lathril's, Battlefield)",
+    "of": 4,
+    "then": 104
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": -1
+   }
+  ],
+  "cards": [
+   "Burst Lightning",
+   "Delay",
+   "Guttural Response",
+   "Lofty Denial",
+   "Searing Spear",
+   "Turn Aside"
+  ],
+  "library": "shown",
+  "runs": 129,
+  "opponents_questions": 33,
+  "whole": true
+ },
+ "source": {
+  "designed": "Grounding the Denial",
+  "by": "neon-11"
+ },
+ "position": {
+  "names": [
+   "Xenagos",
+   "Lathril"
+  ],
+  "round": 6,
+  "board": [
+   "activeplayer=p0",
+   "activephase=MAIN1",
+   "p0life=5",
+   "p0battlefield=Runeclaw Bear;Mountain;Mountain;Mountain;Mountain;Mountain",
+   "p0hand=Searing Spear;Burst Lightning;Guttural Response",
+   "p0graveyard=",
+   "p0library=Plains;Island;Swamp;Mountain;Forest",
+   "p0exile=",
+   "p1life=5",
+   "p1battlefield=Zephyr Sprite;Island;Island;Island;Island",
+   "p1hand=Lofty Denial;Delay;Turn Aside",
+   "p1graveyard=",
+   "p1library=Plains;Island;Swamp;Mountain;Forest;Plains;Island;Swamp;Mountain;Forest",
+   "p1exile=",
+   "p0command=Xenagos, God of Revels|IsCommander",
+   "p1command=Lathril, Blade of the Elves|IsCommander"
+  ],
+  "copies": [],
+  "commander_damage": [],
+  "commander_casts": [
+   {
+    "owner": 0,
+    "commander": "Xenagos, God of Revels",
+    "n": 4
+   },
+   {
+    "owner": 1,
+    "commander": "Lathril, Blade of the Elves",
+    "n": 4
+   }
+  ]
+ }
+}

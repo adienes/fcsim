@@ -1,0 +1,652 @@
+{
+ "id": "yet-so-far-0494b",
+ "scored": "won if the game is won before an opponent takes a turn, or by its draw from an empty library",
+ "to_move": "Kaalia of the Vast",
+ "commander": [
+  "Kaalia of the Vast"
+ ],
+ "theme": "yet so far",
+ "shown": {
+  "hands": true,
+  "library": true
+ },
+ "view": {
+  "turn": 1,
+  "round": 6,
+  "phase": "MAIN1",
+  "active_player": "Kaalia of the Vast",
+  "priority_player": "Kaalia of the Vast",
+  "viewer": "Kaalia of the Vast",
+  "is_your_turn": true,
+  "players": [
+   {
+    "name": "Kaalia of the Vast",
+    "life": 4,
+    "alive": true,
+    "hand_count": 1,
+    "library_count": 5,
+    "lands_played_this_turn": 0,
+    "max_land_plays": 1,
+    "command_zone": [
+     {
+      "id": 22,
+      "name": "Kaalia of the Vast",
+      "mana_cost": "{1}{R}{W}{B}",
+      "mana_value": 4,
+      "types": "Legendary Creature - Human Cleric",
+      "is_commander": true,
+      "times_cast": 4,
+      "text": "Flying\\nWhenever Kaalia of the Vast attacks an opponent, you may put an Angel, Demon, or Dragon creature card from your hand onto the battlefield tapped and attacking that opponent."
+     }
+    ],
+    "battlefield": [
+     {
+      "id": 11,
+      "name": "Zodiac Dog",
+      "types": "Creature - Dog",
+      "text": "Mountainwalk (This creature can't be blocked as long as defending player controls a Mountain.)",
+      "power": 2,
+      "toughness": 2,
+      "keywords": [
+       "Landwalk:Mountain"
+      ]
+     },
+     {
+      "id": 12,
+      "name": "Xiahou Dun, the One-Eyed",
+      "types": "Legendary Creature - Human Soldier",
+      "text": "Horsemanship (This creature can't be blocked except by creatures with horsemanship.)\\nSacrifice Xiahou Dun, the One-Eyed: Return target black card from your graveyard to your hand. Activate only during your turn, before attackers are declared.",
+      "power": 3,
+      "toughness": 2,
+      "keywords": [
+       "Horsemanship"
+      ]
+     },
+     {
+      "id": 13,
+      "name": "Barbarian Horde",
+      "types": "Creature - Human Barbarian Soldier",
+      "power": 3,
+      "toughness": 3
+     },
+     {
+      "id": 14,
+      "name": "Lu Bu, Master-at-Arms",
+      "types": "Legendary Creature - Human Soldier Warrior",
+      "text": "Haste; horsemanship (This creature can't be blocked except by creatures with horsemanship.)",
+      "power": 4,
+      "toughness": 3,
+      "keywords": [
+       "Haste",
+       "Horsemanship"
+      ]
+     },
+     {
+      "id": 15,
+      "name": "Plains",
+      "types": "Basic Land - Plains",
+      "text": "({T}: Add {W}.)"
+     },
+     {
+      "id": 16,
+      "name": "Plains",
+      "types": "Basic Land - Plains",
+      "text": "({T}: Add {W}.)"
+     },
+     {
+      "id": 17,
+      "name": "Swamp",
+      "types": "Basic Land - Swamp",
+      "text": "({T}: Add {B}.)"
+     },
+     {
+      "id": 18,
+      "name": "Swamp",
+      "types": "Basic Land - Swamp",
+      "text": "({T}: Add {B}.)"
+     },
+     {
+      "id": 19,
+      "name": "Mountain",
+      "types": "Basic Land - Mountain",
+      "text": "({T}: Add {R}.)"
+     },
+     {
+      "id": 20,
+      "name": "Mountain",
+      "types": "Basic Land - Mountain",
+      "text": "({T}: Add {R}.)"
+     },
+     {
+      "id": 21,
+      "name": "Mountain",
+      "types": "Basic Land - Mountain",
+      "text": "({T}: Add {R}.)"
+     }
+    ],
+    "lands_total": 7,
+    "lands_untapped": 7,
+    "mana_available": 7,
+    "mana_sources": [
+     "Plains: {T}: Add {W}.",
+     "Plains: {T}: Add {W}.",
+     "Swamp: {T}: Add {B}.",
+     "Swamp: {T}: Add {B}.",
+     "Mountain: {T}: Add {R}.",
+     "Mountain: {T}: Add {R}.",
+     "Mountain: {T}: Add {R}."
+    ],
+    "graveyard": [
+     "Dong Zhou, the Tyrant",
+     "Return to Battle",
+     "Ghostly Visit",
+     "Fire Bowman"
+    ],
+    "graveyard_details": [
+     {
+      "name": "Dong Zhou, the Tyrant",
+      "types": "Legendary Creature - Human Soldier",
+      "mana_value": 5
+     },
+     {
+      "name": "Return to Battle",
+      "types": "Sorcery",
+      "mana_value": 1
+     },
+     {
+      "name": "Ghostly Visit",
+      "types": "Sorcery",
+      "mana_value": 3
+     },
+     {
+      "name": "Fire Bowman",
+      "types": "Creature - Human Soldier Archer",
+      "mana_value": 1
+     }
+    ],
+    "graveyard_count": 4,
+    "known_library": [
+     {
+      "name": "Plains",
+      "from_top": 1
+     },
+     {
+      "name": "Forest",
+      "from_bottom": 1
+     },
+     {
+      "name": "Island",
+      "from_top": 2
+     },
+     {
+      "name": "Mountain",
+      "from_bottom": 2
+     },
+     {
+      "name": "Swamp",
+      "from_top": 3
+     }
+    ]
+   },
+   {
+    "name": "Krenko",
+    "life": 4,
+    "alive": true,
+    "hand_count": 0,
+    "library_count": 10,
+    "lands_played_this_turn": 0,
+    "max_land_plays": 1,
+    "command_zone": [
+     {
+      "id": 50,
+      "name": "Krenko, Mob Boss",
+      "mana_cost": "{2}{R}{R}",
+      "mana_value": 4,
+      "types": "Legendary Creature - Goblin Warrior",
+      "is_commander": true,
+      "times_cast": 4,
+      "text": "{T}: Create X 1/1 red Goblin creature tokens, where X is the number of Goblins you control."
+     }
+    ],
+    "battlefield": [
+     {
+      "id": 35,
+      "name": "Wu Elite Cavalry",
+      "types": "Creature - Human Soldier",
+      "text": "Horsemanship (This creature can't be blocked except by creatures with horsemanship.)",
+      "tapped": true,
+      "power": 2,
+      "toughness": 3,
+      "keywords": [
+       "Horsemanship"
+      ]
+     },
+     {
+      "id": 36,
+      "name": "Zodiac Pig",
+      "types": "Creature - Boar",
+      "text": "Swampwalk (This creature can't be blocked as long as defending player controls a Swamp.)",
+      "tapped": true,
+      "power": 3,
+      "toughness": 3,
+      "keywords": [
+       "Landwalk:Swamp"
+      ]
+     },
+     {
+      "id": 37,
+      "name": "Corrupt Court Official",
+      "types": "Creature - Human Advisor",
+      "text": "When Corrupt Court Official enters, target opponent discards a card.",
+      "power": 1,
+      "toughness": 1
+     },
+     {
+      "id": 38,
+      "name": "Wu Scout",
+      "types": "Creature - Human Soldier Scout",
+      "text": "Horsemanship (This creature can't be blocked except by creatures with horsemanship.)\\nWhen Wu Scout enters, look at target opponent's hand.",
+      "power": 1,
+      "toughness": 1,
+      "keywords": [
+       "Horsemanship"
+      ]
+     },
+     {
+      "id": 39,
+      "name": "Wei Infantry",
+      "types": "Creature - Human Soldier",
+      "power": 2,
+      "toughness": 1
+     },
+     {
+      "id": 40,
+      "name": "Wei Strike Force",
+      "types": "Creature - Human Soldier",
+      "text": "Horsemanship (This creature can't be blocked except by creatures with horsemanship.)",
+      "power": 2,
+      "toughness": 1,
+      "keywords": [
+       "Horsemanship"
+      ]
+     },
+     {
+      "id": 41,
+      "name": "Straw Soldiers",
+      "types": "Creature - Scarecrow Soldier",
+      "power": 1,
+      "toughness": 3
+     },
+     {
+      "id": 42,
+      "name": "Wu Warship",
+      "types": "Creature - Human Soldier",
+      "text": "Wu Warship can't attack unless defending player controls an Island.",
+      "power": 3,
+      "toughness": 3
+     },
+     {
+      "id": 43,
+      "name": "Island",
+      "types": "Basic Land - Island",
+      "text": "({T}: Add {U}.)",
+      "tapped": true
+     },
+     {
+      "id": 44,
+      "name": "Island",
+      "types": "Basic Land - Island",
+      "text": "({T}: Add {U}.)",
+      "tapped": true
+     },
+     {
+      "id": 45,
+      "name": "Island",
+      "types": "Basic Land - Island",
+      "text": "({T}: Add {U}.)",
+      "tapped": true
+     },
+     {
+      "id": 46,
+      "name": "Island",
+      "types": "Basic Land - Island",
+      "text": "({T}: Add {U}.)",
+      "tapped": true
+     },
+     {
+      "id": 47,
+      "name": "Swamp",
+      "types": "Basic Land - Swamp",
+      "text": "({T}: Add {B}.)",
+      "tapped": true
+     },
+     {
+      "id": 48,
+      "name": "Swamp",
+      "types": "Basic Land - Swamp",
+      "text": "({T}: Add {B}.)",
+      "tapped": true
+     },
+     {
+      "id": 49,
+      "name": "Swamp",
+      "types": "Basic Land - Swamp",
+      "text": "({T}: Add {B}.)",
+      "tapped": true
+     }
+    ],
+    "lands_total": 7,
+    "lands_untapped": 0,
+    "mana_available": 0,
+    "graveyard": [],
+    "graveyard_count": 0
+   }
+  ],
+  "hand": [
+   {
+    "id": 1,
+    "name": "Loyal Retainers",
+    "mana_cost": "{2}{W}",
+    "mana_value": 3,
+    "types": "Creature - Human Advisor",
+    "oracle_text": "Sacrifice Loyal Retainers: Return target legendary creature card from your graveyard to the battlefield. Activate only during your turn, before attackers are declared.",
+    "power": 1,
+    "toughness": 1
+   }
+  ],
+  "stack": [],
+  "recent_log": [],
+  "log_size": 3,
+  "known_texts": {
+   "Dong Zhou, the Tyrant": "{4}{R} [Legendary Creature - Human Soldier 3/3] When Dong Zhou, the Tyrant enters, target creature an opponent controls deals damage equal to its power to that player.",
+   "Return to Battle": "{B} [Sorcery] Return target creature card from your graveyard to your hand.",
+   "Ghostly Visit": "{2}{B} [Sorcery] Destroy target nonblack creature.",
+   "Fire Bowman": "{R} [Creature - Human Soldier Archer 1/1] Sacrifice Fire Bowman: It deals 1 damage to any target. Activate only during your turn, before attackers are declared."
+  }
+ },
+ "kind": {
+  "opponents": 1,
+  "their_life": {
+   "Krenko": 4
+  },
+  "won_by": [
+   "combat damage"
+  ],
+  "plays": 11,
+  "questions": 11,
+  "extra_turns": 0,
+  "shuffles": 0,
+  "attack_wins": "unopposed",
+  "forge_ai_wins_unopposed": false,
+  "random_wins_unopposed": "12/20"
+ },
+ "measure": {
+  "score": 0.0,
+  "bits": 0.0,
+  "decisions": 18,
+  "losing": 0,
+  "trapped": 0,
+  "plays": 10,
+  "forks": 0,
+  "first": [
+   3,
+   3
+  ],
+  "pages": 18
+ },
+ "proof": {
+  "book": [
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Activate Xiahou Dun, the One-Eyed: Sacrifice CARDNAME: Return target black card from your graveyard to your hand. Activate only during your turn, before attackers are declared.",
+    "of": 3,
+    "then": 1
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Xiahou Dun, the One-Eyed",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Return to Battle (yours, Graveyard)",
+    "of": 2,
+    "then": 2
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Return to Battle {B}",
+    "of": 3,
+    "then": 3
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Return to Battle",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Fire Bowman 1/1 (yours, Graveyard)",
+    "of": 3,
+    "then": 4
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Fire Bowman {R}",
+    "of": 3,
+    "then": 5
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Activate Fire Bowman: Sacrifice CARDNAME: It deals 1 damage to any target. Activate only during your turn, before attackers are declared.",
+    "of": 3,
+    "then": 6
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Fire Bowman",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Wu Scout 1/1 (Krenko's, Battlefield)",
+    "of": 14,
+    "then": 7
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Loyal Retainers {2}{W}",
+    "of": 2,
+    "then": 8
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Activate Loyal Retainers: Sacrifice CARDNAME: Return target legendary creature card from your graveyard to the battlefield. Activate only during your turn, before attackers are declared.",
+    "of": 2,
+    "then": 9
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Loyal Retainers",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Xiahou Dun, the One-Eyed 3/2 (yours, Graveyard)",
+    "of": 2,
+    "then": 10
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Activate Xiahou Dun, the One-Eyed: Sacrifice CARDNAME: Return target black card from your graveyard to your hand. Activate only during your turn, before attackers are declared.",
+    "of": 2,
+    "then": 11
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Xiahou Dun, the One-Eyed",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Return to Battle (yours, Graveyard)",
+    "of": 2,
+    "then": 12
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Return to Battle {B}",
+    "of": 2,
+    "then": 13
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Return to Battle",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Fire Bowman 1/1 (yours, Graveyard)",
+    "of": 4,
+    "then": 14
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Fire Bowman {R}",
+    "of": 2,
+    "then": 15
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Activate Fire Bowman: Sacrifice CARDNAME: It deals 1 damage to any target. Activate only during your turn, before attackers are declared.",
+    "of": 2,
+    "then": 16
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Fire Bowman",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Wei Strike Force 2/1 (Krenko's, Battlefield)",
+    "of": 13,
+    "then": 17
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Barbarian Horde 3/3: Don't attack / Lu Bu, Master-at-Arms 4/3 [Haste, Horsemanship]: Attack Krenko, 4 life, 4 untapped creature(s) / Zodiac Dog 2/2 [Landwalk:Mountain]: Don't attack",
+    "of": 8,
+    "then": -1
+   }
+  ],
+  "cards": [
+   "Fire Bowman",
+   "Loyal Retainers",
+   "Return to Battle",
+   "Xiahou Dun, the One-Eyed"
+  ],
+  "library": "shown",
+  "runs": 3,
+  "opponents_questions": 0,
+  "whole": true
+ },
+ "source": {
+  "published": "Perplexing Chimera 18: yet so far",
+  "url": "https://perplexingchimera.com/"
+ },
+ "position": {
+  "names": [
+   "Kaalia of the Vast",
+   "Krenko"
+  ],
+  "round": 6,
+  "board": [
+   "activeplayer=p0",
+   "activephase=MAIN1",
+   "p0life=4",
+   "p0battlefield=Zodiac Dog;Xiahou Dun, the One-Eyed;Barbarian Horde;Lu Bu, Master-at-Arms;Plains;Plains;Swamp;Swamp;Mountain;Mountain;Mountain",
+   "p0hand=Loyal Retainers",
+   "p0graveyard=Dong Zhou, the Tyrant;Return to Battle;Ghostly Visit;Fire Bowman",
+   "p0library=Plains;Island;Swamp;Mountain;Forest",
+   "p0exile=",
+   "p1life=4",
+   "p1battlefield=Wu Elite Cavalry|Tapped;Zodiac Pig|Tapped;Corrupt Court Official;Wu Scout;Wei Infantry;Wei Strike Force;Straw Soldiers;Wu Warship;Island|Tapped;Island|Tapped;Island|Tapped;Island|Tapped;Swamp|Tapped;Swamp|Tapped;Swamp|Tapped",
+   "p1hand=",
+   "p1graveyard=",
+   "p1library=Plains;Island;Swamp;Mountain;Forest;Plains;Island;Swamp;Mountain;Forest",
+   "p1exile=",
+   "p0command=Kaalia of the Vast|IsCommander",
+   "p1command=Krenko, Mob Boss|IsCommander"
+  ],
+  "copies": [],
+  "commander_damage": [],
+  "commander_casts": [
+   {
+    "owner": 0,
+    "commander": "Kaalia of the Vast",
+    "n": 4
+   },
+   {
+    "owner": 1,
+    "commander": "Krenko, Mob Boss",
+    "n": 4
+   }
+  ]
+ }
+}

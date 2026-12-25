@@ -115,7 +115,12 @@ def seated(board: list[str], names: list[str] | None = None) -> dict:
     others = max(int(m[1]) for line in board if (m := re.match(r"p(\d)life=", line)))
     first = sum(map(ord, "".join(board)))
     names = names or [mine, *(OPPONENTS[(first + n) % len(OPPONENTS)] for n in range(others))]
-    return {"names": [n.split(",")[0] for n in names], "round": 6, "board": board + [f"p{seat}command={n}|IsCommander" for seat, n in enumerate(names)], "copies": [],
+    copies = []
+    for n, (seat, inplay) in ((n, m.groups()) for n, line in enumerate(board) if (m := re.match(r"p(\d)battlefield=(.+)", line))):
+        each = [(card[:2].lower() == "t:", card, re.search(r"\|CopyOf:([^|]+)", card)) for card in inplay.split(";")]
+        copies += [{"player": int(seat), "token": token, "place": sum(t == token for t, _, _ in each[:i]), "of": of[1]} for i, (token, _, of) in enumerate(each) if of]
+        board = [*board[:n], f"p{seat}battlefield=" + ";".join(card.replace(of[0], "") if of else card for _, card, of in each), *board[n + 1:]]
+    return {"names": [n.split(",")[0] for n in names], "round": 6, "board": board + [f"p{seat}command={n}|IsCommander" for seat, n in enumerate(names)], "copies": copies,
             "commander_damage": [], "commander_casts": [{"owner": seat, "commander": n, "n": 4} for seat, n in enumerate(names)]}
 
 
@@ -160,7 +165,7 @@ def sides(design: Mapping) -> list[dict]:
 def read_designs(path: Path) -> list[dict]:
     """Positions thought up by a person or a model: a JSON list of {"name", "idea", "me", "them"}, "them" a list where there is
     more than one opponent. Each side has its "life", its zones as lists of cards (as in Forge's state files: "Bear Cub|Tapped",
-    "Walking Ballista|Counters:P1P1=2"), "poison", "mana" that floats as it begins ("G G G"), and "empty_library": true where
+    "Walking Ballista|Counters:P1P1=2"; "Clone|CopyOf:Bear Cub", or any token with it, is a copy), "poison", "mana" that floats as it begins ("G G G"), and "empty_library": true where
     it has no card to draw: a library that is not given is filled.
 
     "play": the winning line, and "answers": what wins against other defences, as `rehearsed` reads them. "loose": "play" is
@@ -194,7 +199,7 @@ def unknown_cards(design: Mapping, database: CardDatabase, known: frozenset[str]
     """What it names that is no card legal in Commander, or none that Forge can play."""
     wrong = []
     for side in sides(design):
-        for name in dict.fromkeys(c.split("|")[0] for zone in ZONES for c in side.get(zone) or []):
+        for name in dict.fromkeys(name for zone in ZONES for c in side.get(zone) or [] for name in (c.split("|")[0], *re.findall(r"\|CopyOf:([^|]+)", c))):
             card = None if name.startswith(("t:", "T:")) else database.find(name)
             if not name.startswith(("t:", "T:")) and (card is None or card.legality != "legal" or card.front.name not in known):
                 wrong.append(name)
@@ -490,6 +495,12 @@ def proved_again(worker: ForgeWorker, row: Mapping, seconds: float = 150) -> tup
     return ({"book": found.book, "measure": found.told(), "checked": checked}, "") if sure else (None, f"the strategy fails: {checked[0]}")
 
 
+def commander_of(position: Mapping) -> str:
+    """The solver's commander: one that was cast, or one that has not left the command zone."""
+    return next((c["commander"] for c in position["commander_casts"] if c["owner"] == 0), None) \
+        or next(line for line in position["board"] if line.startswith("p0command=")).split("=")[1].split("|")[0]
+
+
 def gather(candidates: Iterable[Mapping], out: Path, *, workers: int = 3, echo: Callable[[str], None] = _say) -> list[dict]:
     """The suite, out of {"key", "name", "position", "book", "source"}: each proved again on the build of today and with other
     shuffles (`out`/admitted.jsonl). Whatever people published stays. A generated one stays if what it plays is not mostly
@@ -501,8 +512,7 @@ def gather(candidates: Iterable[Mapping], out: Path, *, workers: int = 3, echo: 
         proof, why = proved_again(worker, row)
         puzzle = None
         if proof:
-            commander = row["position"]["commander_casts"][0]["commander"]
-            puzzle, why = admit(worker, {"theme": row["name"], "commander": commander, "position": row["position"], "source": row["source"]} | proof)
+            puzzle, why = admit(worker, {"theme": row["name"], "commander": commander_of(row["position"]), "position": row["position"], "source": row["source"]} | proof)
         return {"result": f"{row['key']}: {why}"} | ({"puzzle": puzzle} if puzzle else {})
 
     rows = {f"{row['key']} {hashlib.sha1(json.dumps([row['position'], row['book']]).encode()).hexdigest()[:6]} on {build}": row for row in candidates}

@@ -1,0 +1,902 @@
+{
+ "id": "this-land-is-your-land-3c731",
+ "scored": "won if the game is won before an opponent takes a turn, or by its draw from an empty library",
+ "to_move": "Trostani",
+ "commander": [
+  "Trostani, Selesnya's Voice"
+ ],
+ "theme": "this land is your land",
+ "shown": {
+  "hands": true,
+  "library": true
+ },
+ "view": {
+  "turn": 1,
+  "round": 6,
+  "phase": "MAIN1",
+  "active_player": "Trostani",
+  "priority_player": "Trostani",
+  "viewer": "Trostani",
+  "is_your_turn": true,
+  "players": [
+   {
+    "name": "Trostani",
+    "life": 10,
+    "alive": true,
+    "hand_count": 4,
+    "library_count": 5,
+    "lands_played_this_turn": 0,
+    "max_land_plays": 1,
+    "command_zone": [
+     {
+      "id": 22,
+      "name": "Trostani, Selesnya's Voice",
+      "mana_cost": "{G}{G}{W}{W}",
+      "mana_value": 4,
+      "types": "Legendary Creature - Dryad",
+      "is_commander": true,
+      "times_cast": 4,
+      "text": "Whenever another creature you control enters, you gain life equal to that creature's toughness.\\n{1}{G}{W}, {T}: Populate. (Create a token that's a copy of a creature token you control.)"
+     }
+    ],
+    "battlefield": [
+     {
+      "id": 11,
+      "name": "Phyrexian War Beast",
+      "types": "Artifact Creature - Phyrexian Beast",
+      "text": "When Phyrexian War Beast leaves the battlefield, sacrifice a land and Phyrexian War Beast deals 1 damage to you.",
+      "power": 3,
+      "toughness": 4
+     },
+     {
+      "id": 12,
+      "name": "Arena",
+      "types": "Land",
+      "text": "{3}, {T}: Tap target creature you control and target creature of an opponent's choice they control. Those creatures fight each other. (Each deals damage equal to its power to the other.)"
+     },
+     {
+      "id": 13,
+      "name": "Cathedral of War",
+      "types": "Land",
+      "text": "Cathedral of War enters tapped.\\nExalted (Whenever a creature you control attacks alone, that creature gets +1/+1 until end of turn.)\\n{T}: Add {C}.",
+      "keywords": [
+       "Exalted"
+      ]
+     },
+     {
+      "id": 14,
+      "name": "Hall of the Bandit Lord",
+      "types": "Legendary Land",
+      "text": "Hall of the Bandit Lord enters tapped.\\n{T}, Pay 3 life: Add {C}. If that mana is spent on a creature spell, it gains haste."
+     },
+     {
+      "id": 15,
+      "name": "Llanowar Reborn",
+      "types": "Land",
+      "text": "Llanowar Reborn enters tapped.\\n{T}: Add {G}.\\nGraft 1 (This land enters with a +1/+1 counter on it. Whenever a creature enters, you may move a +1/+1 counter from this land onto it.)",
+      "keywords": [
+       "Graft:1"
+      ],
+      "counters": {
+       "+1/+1": 1
+      }
+     },
+     {
+      "id": 16,
+      "name": "Mosswort Bridge",
+      "types": "Land",
+      "text": "Hideaway 4 (When this permanent enters, look at the top four cards of your library, exile one face down, then put the rest on the bottom of your library.)\\nMosswort Bridge enters tapped.\\n{T}: Add {G}.\\n{G}, {T}: You may play the exiled card without paying its mana cost if creatures you control have total power 10 or greater.",
+      "keywords": [
+       "Hideaway:4"
+      ]
+     },
+     {
+      "id": 17,
+      "name": "Nantuko Monastery",
+      "types": "Land",
+      "text": "{T}: Add {C}.\\nThreshold — {G}{W}: Nantuko Monastery becomes a 4/4 green and white Insect Monk creature with first strike until end of turn. It's still a land. Activate only if there are seven or more cards in your graveyard."
+     },
+     {
+      "id": 18,
+      "name": "Riftstone Portal",
+      "types": "Land",
+      "text": "{T}: Add {C}.\\nAs long as Riftstone Portal is in your graveyard, lands you control have \"{T}: Add {G} or {W}.\""
+     },
+     {
+      "id": 19,
+      "name": "Ruins of Trokair",
+      "types": "Land",
+      "text": "Ruins of Trokair enters tapped.\\n{T}: Add {W}.\\n{T}, Sacrifice Ruins of Trokair: Add {W}{W}."
+     },
+     {
+      "id": 20,
+      "name": "Yavimaya Hollow",
+      "types": "Legendary Land",
+      "text": "{T}: Add {C}.\\n{G}, {T}: Regenerate target creature."
+     }
+    ],
+    "lands_total": 9,
+    "lands_untapped": 9,
+    "mana_available": 9,
+    "mana_sources": [
+     "Cathedral of War: {T}: Add {C}.",
+     "Hall of the Bandit Lord: {T}, Pay 3 life: Add {C}. If that mana is spent on a creature spell, it gains haste.",
+     "Llanowar Reborn: {T}: Add {G}.",
+     "Mosswort Bridge: {T}: Add {G}.",
+     "Nantuko Monastery: {T}: Add {C}.",
+     "Riftstone Portal: {T}: Add {C}.",
+     "Ruins of Trokair: {T}: Add {W}. / {T}, Sacrifice Ruins of Trokair: Add {W}{W}.",
+     "Yavimaya Hollow: {T}: Add {C}."
+    ],
+    "graveyard": [
+     "Blastoderm"
+    ],
+    "graveyard_details": [
+     {
+      "name": "Blastoderm",
+      "types": "Creature - Beast",
+      "mana_value": 4
+     }
+    ],
+    "graveyard_count": 1,
+    "exile": [
+     "a face-down card"
+    ],
+    "known_library": [
+     {
+      "name": "Plains",
+      "from_top": 1
+     },
+     {
+      "name": "Forest",
+      "from_bottom": 1
+     },
+     {
+      "name": "Island",
+      "from_top": 2
+     },
+     {
+      "name": "Mountain",
+      "from_bottom": 2
+     },
+     {
+      "name": "Swamp",
+      "from_top": 3
+     }
+    ]
+   },
+   {
+    "name": "Tymna the Weaver",
+    "life": 9,
+    "alive": true,
+    "hand_count": 0,
+    "library_count": 10,
+    "lands_played_this_turn": 0,
+    "max_land_plays": 1,
+    "command_zone": [
+     {
+      "id": 59,
+      "name": "Tymna the Weaver",
+      "mana_cost": "{1}{W}{B}",
+      "mana_value": 3,
+      "types": "Legendary Creature - Human Cleric",
+      "is_commander": true,
+      "times_cast": 4,
+      "text": "Lifelink\\nAt the beginning of each of your postcombat main phases, you may pay X life, where X is the number of opponents that were dealt combat damage this turn. If you do, draw X cards.\\nPartner (You can have two commanders if both have partner.)"
+     }
+    ],
+    "battlefield": [
+     {
+      "id": 38,
+      "name": "Zombie Token",
+      "types": "Creature - Zombie",
+      "power": 4,
+      "toughness": 4,
+      "keywords": [
+       "Deathtouch"
+      ]
+     },
+     {
+      "id": 39,
+      "name": "Zombie Token",
+      "types": "Creature - Zombie",
+      "power": 4,
+      "toughness": 4,
+      "keywords": [
+       "Deathtouch"
+      ]
+     },
+     {
+      "id": 40,
+      "name": "Zombie Token",
+      "types": "Creature - Zombie",
+      "power": 4,
+      "toughness": 4,
+      "keywords": [
+       "Deathtouch"
+      ]
+     },
+     {
+      "id": 41,
+      "name": "Zombie Token",
+      "types": "Creature - Zombie",
+      "power": 4,
+      "toughness": 4,
+      "keywords": [
+       "Deathtouch"
+      ]
+     },
+     {
+      "id": 42,
+      "name": "Zombie Token",
+      "types": "Creature - Zombie",
+      "power": 4,
+      "toughness": 4,
+      "keywords": [
+       "Deathtouch"
+      ]
+     },
+     {
+      "id": 43,
+      "name": "Zombie Token",
+      "types": "Creature - Zombie",
+      "power": 4,
+      "toughness": 4,
+      "keywords": [
+       "Deathtouch"
+      ]
+     },
+     {
+      "id": 44,
+      "name": "Zombie Token",
+      "types": "Creature - Zombie",
+      "power": 4,
+      "toughness": 4,
+      "keywords": [
+       "Deathtouch"
+      ]
+     },
+     {
+      "id": 45,
+      "name": "Zombie Token",
+      "types": "Creature - Zombie",
+      "power": 4,
+      "toughness": 4,
+      "keywords": [
+       "Deathtouch"
+      ]
+     },
+     {
+      "id": 46,
+      "name": "Zombie Token",
+      "types": "Creature - Zombie",
+      "power": 4,
+      "toughness": 4,
+      "keywords": [
+       "Deathtouch"
+      ]
+     },
+     {
+      "id": 47,
+      "name": "Zombie Token",
+      "types": "Creature - Zombie",
+      "power": 4,
+      "toughness": 4,
+      "keywords": [
+       "Deathtouch"
+      ]
+     },
+     {
+      "id": 48,
+      "name": "Zombie Token",
+      "types": "Creature - Zombie",
+      "power": 4,
+      "toughness": 4,
+      "keywords": [
+       "Deathtouch"
+      ]
+     },
+     {
+      "id": 49,
+      "name": "Zombie Token",
+      "types": "Creature - Zombie",
+      "power": 4,
+      "toughness": 4,
+      "keywords": [
+       "Deathtouch"
+      ]
+     },
+     {
+      "id": 50,
+      "name": "Zombie Token",
+      "types": "Creature - Zombie",
+      "power": 4,
+      "toughness": 4,
+      "keywords": [
+       "Deathtouch"
+      ]
+     },
+     {
+      "id": 35,
+      "name": "Walking Dead",
+      "types": "Creature - Zombie",
+      "text": "{B}: Regenerate Walking Dead.",
+      "power": 3,
+      "toughness": 3,
+      "keywords": [
+       "Deathtouch"
+      ]
+     },
+     {
+      "id": 36,
+      "name": "Death Baron",
+      "types": "Creature - Zombie Wizard",
+      "text": "Skeletons you control and other Zombies you control get +1/+1 and have deathtouch.",
+      "power": 3,
+      "toughness": 3
+     },
+     {
+      "id": 37,
+      "name": "Cemetery Reaper",
+      "types": "Creature - Zombie",
+      "text": "Other Zombie creatures you control get +1/+1.\\n{2}{B}, {T}: Exile target creature card from a graveyard. Create a 2/2 black Zombie creature token.",
+      "power": 3,
+      "toughness": 3,
+      "keywords": [
+       "Deathtouch"
+      ]
+     },
+     {
+      "id": 51,
+      "name": "Swamp",
+      "types": "Basic Land - Swamp",
+      "text": "({T}: Add {B}.)",
+      "tapped": true
+     },
+     {
+      "id": 52,
+      "name": "Swamp",
+      "types": "Basic Land - Swamp",
+      "text": "({T}: Add {B}.)",
+      "tapped": true
+     },
+     {
+      "id": 53,
+      "name": "Swamp",
+      "types": "Basic Land - Swamp",
+      "text": "({T}: Add {B}.)",
+      "tapped": true
+     },
+     {
+      "id": 54,
+      "name": "Swamp",
+      "types": "Basic Land - Swamp",
+      "text": "({T}: Add {B}.)",
+      "tapped": true
+     },
+     {
+      "id": 55,
+      "name": "Swamp",
+      "types": "Basic Land - Swamp",
+      "text": "({T}: Add {B}.)",
+      "tapped": true
+     },
+     {
+      "id": 56,
+      "name": "Swamp",
+      "types": "Basic Land - Swamp",
+      "text": "({T}: Add {B}.)",
+      "tapped": true
+     },
+     {
+      "id": 57,
+      "name": "Swamp",
+      "types": "Basic Land - Swamp",
+      "text": "({T}: Add {B}.)",
+      "tapped": true
+     },
+     {
+      "id": 58,
+      "name": "Swamp",
+      "types": "Basic Land - Swamp",
+      "text": "({T}: Add {B}.)",
+      "tapped": true
+     }
+    ],
+    "lands_total": 8,
+    "lands_untapped": 0,
+    "mana_available": 0,
+    "graveyard": [],
+    "graveyard_count": 0
+   }
+  ],
+  "hand": [
+   {
+    "id": 1,
+    "name": "Nature's Claim",
+    "mana_cost": "{G}",
+    "mana_value": 1,
+    "types": "Instant",
+    "oracle_text": "Destroy target artifact or enchantment. Its controller gains 4 life."
+   },
+   {
+    "id": 2,
+    "name": "Karoo",
+    "mana_cost": "no cost",
+    "mana_value": 0,
+    "types": "Land",
+    "oracle_text": "Karoo enters tapped.\\nWhen Karoo enters, sacrifice it unless you return an untapped Plains you control to its owner's hand.\\n{T}: Add {C}{W}."
+   },
+   {
+    "id": 3,
+    "name": "Rustic Clachan",
+    "mana_cost": "no cost",
+    "mana_value": 0,
+    "types": "Land",
+    "oracle_text": "As Rustic Clachan enters, you may reveal a Kithkin card from your hand. If you don't, Rustic Clachan enters tapped.\\n{T}: Add {W}.\\nReinforce 1—{1}{W} ({1}{W}, Discard this card: Put a +1/+1 counter on target creature.)"
+   },
+   {
+    "id": 4,
+    "name": "Terravore",
+    "mana_cost": "{1}{G}{G}",
+    "mana_value": 3,
+    "types": "Creature - Lhurgoyf",
+    "oracle_text": "Trample\\nTerravore's power and toughness are each equal to the number of land cards in all graveyards.",
+    "power": 0,
+    "toughness": 0
+   }
+  ],
+  "stack": [],
+  "recent_log": [],
+  "log_size": 9,
+  "known_texts": {
+   "Blastoderm": "{2}{G}{G} [Creature - Beast 5/5] Shroud (This creature can't be the target of spells or abilities.)\\nFading 3 (This creature enters with three fade counters on it. At the beginning of your upkeep, remove a fade counter from it. If you can't, sacrifice it.)"
+  }
+ },
+ "kind": {
+  "opponents": 1,
+  "their_life": {
+   "Tymna the Weaver": 9
+  },
+  "won_by": [
+   "combat damage"
+  ],
+  "plays": 15,
+  "questions": 22,
+  "extra_turns": 0,
+  "shuffles": 0,
+  "attack_wins": "no",
+  "forge_ai_wins_unopposed": false,
+  "random_wins_unopposed": "0/20"
+ },
+ "measure": {
+  "score": 0.0,
+  "bits": 0.0,
+  "decisions": 32,
+  "losing": 0,
+  "trapped": 0,
+  "plays": 14,
+  "forks": 0,
+  "first": [
+   18,
+   18
+  ],
+  "pages": 32
+ },
+ "proof": {
+  "book": [
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Activate Llanowar Reborn: {T}: Add {G}.",
+    "of": 18,
+    "then": 1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Activate Riftstone Portal: {T}: Add {C}.",
+    "of": 17,
+    "then": 2
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Nature's Claim {G}",
+    "of": 16,
+    "then": 3
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 11,
+    "then": 4
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 10,
+    "then": 5
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "Phyrexian War Beast",
+     "Sacrifice 1 land",
+     "MAIN1"
+    ],
+    "say": "Riftstone Portal — Land",
+    "of": 9,
+    "then": 6
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Activate Riftstone Portal (Arena): {T}: Add {G} or {W}.",
+    "of": 21,
+    "then": 7
+   },
+   {
+    "ask": [
+     "choose_entity",
+     "Arena",
+     "Select Mana to Produce",
+     "MAIN1"
+    ],
+    "say": "green",
+    "of": 2,
+    "then": 8
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Activate Riftstone Portal (Cathedral of War): {T}: Add {G} or {W}.",
+    "of": 20,
+    "then": 9
+   },
+   {
+    "ask": [
+     "choose_entity",
+     "Cathedral of War",
+     "Select Mana to Produce",
+     "MAIN1"
+    ],
+    "say": "green",
+    "of": 2,
+    "then": 10
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Activate Hall of the Bandit Lord: {T}, Pay 3 life: Add {C}. If that mana is spent on a creature spell, it gains haste.",
+    "of": 18,
+    "then": 11
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Terravore {1}{G}{G}",
+    "of": 16,
+    "then": 12
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 13,
+    "then": 13
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 13,
+    "then": 14
+   },
+   {
+    "ask": [
+     "confirm",
+     "Llanowar Reborn",
+     "Use this optional triggered ability",
+     "MAIN1"
+    ],
+    "say": "Yes: put it on the stack",
+    "of": 2,
+    "then": 15
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Activate Ruins of Trokair: {T}, Sacrifice CARDNAME: Add {W}{W}.",
+    "of": 15,
+    "then": 16
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Activate Rustic Clachan: Reinforce 1— {1}{W} ({1}{W}, Discard this card: Put a +1/+1 counter on target creature.)",
+    "of": 12,
+    "then": 17
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Rustic Clachan",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Terravore 3/3 (yours, Battlefield)",
+    "of": 5,
+    "then": 18
+   },
+   {
+    "ask": [
+     "choose_modes",
+     "Rustic Clachan",
+     "Which of your floating mana pays {1}{W}",
+     "MAIN1"
+    ],
+    "say": "Pay with {W}{W}, keep {C}",
+    "of": 2,
+    "then": 19
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 9,
+    "then": 20
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Play Karoo",
+    "of": 10,
+    "then": 21
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 9,
+    "then": 22
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Activate Riftstone Portal (Yavimaya Hollow): {T}: Add {G} or {W}.",
+    "of": 10,
+    "then": 23
+   },
+   {
+    "ask": [
+     "choose_entity",
+     "Yavimaya Hollow",
+     "Select Mana to Produce",
+     "MAIN1"
+    ],
+    "say": "green",
+    "of": 2,
+    "then": 24
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Activate Nantuko Monastery: Threshold — {G}{W}: CARDNAME becomes a 4/4 green and white Insect Monk creature with first strike until end of turn. It's still a land. Activate only if there are seven or more cards in your graveyard.",
+    "of": 7,
+    "then": 25
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 6,
+    "then": 26
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Activate Riftstone Portal (Nantuko Monastery): {T}: Add {G} or {W}.",
+    "of": 6,
+    "then": 27
+   },
+   {
+    "ask": [
+     "choose_entity",
+     "Nantuko Monastery",
+     "Select Mana to Produce",
+     "MAIN1"
+    ],
+    "say": "green",
+    "of": 2,
+    "then": 28
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Activate Mosswort Bridge: {G}, {T}: You may play the exiled card without paying its mana cost if creatures you control have total power 10 or greater.",
+    "of": 5,
+    "then": 29
+   },
+   {
+    "ask": [
+     "confirm",
+     "Mosswort Bridge",
+     "Cast the card this effect offers, or decline",
+     "MAIN1"
+    ],
+    "say": "Cast Holy Mantle without paying its mana cost",
+    "of": 2,
+    "then": 30
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Holy Mantle",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Terravore 6/6 (yours, Battlefield)",
+    "of": 6,
+    "then": 31
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Terravore 8/8 [Haste, Protection:Creature:creatures, Trample]: Attack Tymna the Weaver, 9 life, 16 untapped creature(s)",
+    "of": 2,
+    "then": -1
+   }
+  ],
+  "cards": [
+   "Hall of the Bandit Lord",
+   "Karoo",
+   "Llanowar Reborn",
+   "Mosswort Bridge",
+   "Nantuko Monastery",
+   "Nature's Claim",
+   "Riftstone Portal",
+   "Ruins of Trokair",
+   "Rustic Clachan",
+   "Terravore"
+  ],
+  "library": "shown",
+  "runs": 3,
+  "opponents_questions": 0,
+  "whole": true
+ },
+ "source": {
+  "published": "Perplexing Chimera 24: this land is your land",
+  "url": "https://perplexingchimera.com/"
+ },
+ "position": {
+  "names": [
+   "Trostani",
+   "Tymna the Weaver"
+  ],
+  "round": 6,
+  "board": [
+   "activeplayer=p0",
+   "activephase=MAIN1",
+   "p0life=10",
+   "p0battlefield=Phyrexian War Beast;Arena;Cathedral of War;Hall of the Bandit Lord;Llanowar Reborn|Counters:P1P1=1;Mosswort Bridge|Id:1;Nantuko Monastery;Riftstone Portal;Ruins of Trokair;Yavimaya Hollow",
+   "p0hand=Nature's Claim;Karoo;Rustic Clachan;Terravore",
+   "p0graveyard=Blastoderm",
+   "p0library=Plains;Island;Swamp;Mountain;Forest",
+   "p0exile=Holy Mantle|FaceDown|ExiledWith:1",
+   "p1life=9",
+   "p1battlefield=Walking Dead;Death Baron;Cemetery Reaper;T:b_2_2_zombie;T:b_2_2_zombie;T:b_2_2_zombie;T:b_2_2_zombie;T:b_2_2_zombie;T:b_2_2_zombie;T:b_2_2_zombie;T:b_2_2_zombie;T:b_2_2_zombie;T:b_2_2_zombie;T:b_2_2_zombie;T:b_2_2_zombie;T:b_2_2_zombie;Swamp|Tapped;Swamp|Tapped;Swamp|Tapped;Swamp|Tapped;Swamp|Tapped;Swamp|Tapped;Swamp|Tapped;Swamp|Tapped",
+   "p1hand=",
+   "p1graveyard=",
+   "p1library=Plains;Island;Swamp;Mountain;Forest;Plains;Island;Swamp;Mountain;Forest",
+   "p1exile=",
+   "p0command=Trostani, Selesnya's Voice|IsCommander",
+   "p1command=Tymna the Weaver|IsCommander"
+  ],
+  "copies": [],
+  "commander_damage": [],
+  "commander_casts": [
+   {
+    "owner": 0,
+    "commander": "Trostani, Selesnya's Voice",
+    "n": 4
+   },
+   {
+    "owner": 1,
+    "commander": "Tymna the Weaver",
+    "n": 4
+   }
+  ],
+  "tap_by_hand": true
+ }
+}

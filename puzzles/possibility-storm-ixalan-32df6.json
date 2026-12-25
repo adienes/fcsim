@@ -1,0 +1,5256 @@
+{
+ "id": "possibility-storm-ixalan-32df6",
+ "scored": "won if the game is won before an opponent takes a turn, or by its draw from an empty library",
+ "to_move": "Rakdos",
+ "commander": [
+  "Rakdos, Lord of Riots"
+ ],
+ "theme": "Possibility Storm - Ixalan #03",
+ "shown": {
+  "hands": true,
+  "library": true
+ },
+ "view": {
+  "turn": 1,
+  "round": 6,
+  "phase": "MAIN1",
+  "active_player": "Rakdos",
+  "priority_player": "Rakdos",
+  "viewer": "Rakdos",
+  "is_your_turn": true,
+  "players": [
+   {
+    "name": "Rakdos",
+    "life": 20,
+    "alive": true,
+    "hand_count": 5,
+    "library_count": 5,
+    "lands_played_this_turn": 0,
+    "max_land_plays": 1,
+    "command_zone": [
+     {
+      "id": 22,
+      "name": "Rakdos, Lord of Riots",
+      "mana_cost": "{B}{B}{R}{R}",
+      "mana_value": 4,
+      "types": "Legendary Creature - Demon",
+      "is_commander": true,
+      "times_cast": 4,
+      "text": "You can't cast this spell unless an opponent lost life this turn.\\nFlying, trample\\nCreature spells you cast cost {1} less to cast for each 1 life your opponents have lost this turn."
+     }
+    ],
+    "battlefield": [
+     {
+      "id": 11,
+      "name": "Pathmaker Initiate",
+      "types": "Creature - Human Wizard",
+      "text": "{T}: Target creature with power 2 or less can't be blocked this turn.",
+      "power": 2,
+      "toughness": 1
+     },
+     {
+      "id": 12,
+      "name": "Combat Celebrant",
+      "types": "Creature - Human Warrior",
+      "text": "If Combat Celebrant hasn't been exerted this turn, you may exert it as it attacks. When you do, untap all other creatures you control and after this phase, there is an additional combat phase. (An exerted creature won't untap during your next untap step.)",
+      "power": 4,
+      "toughness": 1
+     },
+     {
+      "id": 13,
+      "name": "Tilonalli's Skinshifter",
+      "types": "Creature - Human Shaman",
+      "text": "Haste\\nWhenever Tilonalli's Skinshifter attacks, it becomes a copy of another target nonlegendary attacking creature until end of turn.",
+      "power": 0,
+      "toughness": 1,
+      "keywords": [
+       "Haste"
+      ]
+     },
+     {
+      "id": 14,
+      "name": "Burning Sun's Avatar",
+      "types": "Creature - Dinosaur Avatar",
+      "text": "When Burning Sun's Avatar enters, it deals 3 damage to target opponent or planeswalker and 3 damage to up to one target creature.",
+      "tapped": true,
+      "power": 6,
+      "toughness": 6
+     },
+     {
+      "id": 15,
+      "name": "Carrion Screecher",
+      "types": "Creature - Zombie Bird",
+      "text": "Flying",
+      "power": 3,
+      "toughness": 1,
+      "keywords": [
+       "Flying"
+      ]
+     },
+     {
+      "id": 16,
+      "name": "Dragonskull Summit",
+      "types": "Land",
+      "text": "Dragonskull Summit enters tapped unless you control a Swamp or a Mountain.\\n{T}: Add {B} or {R}."
+     },
+     {
+      "id": 17,
+      "name": "Dragonskull Summit",
+      "types": "Land",
+      "text": "Dragonskull Summit enters tapped unless you control a Swamp or a Mountain.\\n{T}: Add {B} or {R}."
+     },
+     {
+      "id": 18,
+      "name": "Dragonskull Summit",
+      "types": "Land",
+      "text": "Dragonskull Summit enters tapped unless you control a Swamp or a Mountain.\\n{T}: Add {B} or {R}."
+     },
+     {
+      "id": 19,
+      "name": "Mountain",
+      "types": "Basic Land - Mountain",
+      "text": "({T}: Add {R}.)"
+     },
+     {
+      "id": 20,
+      "name": "Mountain",
+      "types": "Basic Land - Mountain",
+      "text": "({T}: Add {R}.)"
+     },
+     {
+      "id": 21,
+      "name": "Mountain",
+      "types": "Basic Land - Mountain",
+      "text": "({T}: Add {R}.)"
+     }
+    ],
+    "lands_total": 6,
+    "lands_untapped": 6,
+    "mana_available": 6,
+    "mana_sources": [
+     "Dragonskull Summit: {T}: Add {B} or {R}.",
+     "Dragonskull Summit: {T}: Add {B} or {R}.",
+     "Dragonskull Summit: {T}: Add {B} or {R}.",
+     "Mountain: {T}: Add {R}.",
+     "Mountain: {T}: Add {R}.",
+     "Mountain: {T}: Add {R}."
+    ],
+    "graveyard": [],
+    "graveyard_count": 0,
+    "known_library": [
+     {
+      "name": "Plains",
+      "from_top": 1
+     },
+     {
+      "name": "Forest",
+      "from_bottom": 1
+     },
+     {
+      "name": "Island",
+      "from_top": 2
+     },
+     {
+      "name": "Mountain",
+      "from_bottom": 2
+     },
+     {
+      "name": "Swamp",
+      "from_top": 3
+     }
+    ]
+   },
+   {
+    "name": "Talrand",
+    "life": 17,
+    "alive": true,
+    "hand_count": 0,
+    "library_count": 10,
+    "lands_played_this_turn": 0,
+    "max_land_plays": 1,
+    "command_zone": [
+     {
+      "id": 39,
+      "name": "Talrand, Sky Summoner",
+      "mana_cost": "{2}{U}{U}",
+      "mana_value": 4,
+      "types": "Legendary Creature - Merfolk Wizard",
+      "is_commander": true,
+      "times_cast": 4,
+      "text": "Whenever you cast an instant or sorcery spell, create a 2/2 blue Drake creature token with flying."
+     }
+    ],
+    "battlefield": [
+     {
+      "id": 35,
+      "name": "Seraph of the Suns",
+      "types": "Creature - Angel",
+      "text": "Flying\\nIndestructible (Damage and effects that say \"destroy\" don't destroy this creature. If its toughness is 0 or less, it still dies.)",
+      "power": 4,
+      "toughness": 4,
+      "keywords": [
+       "Flying",
+       "Indestructible"
+      ]
+     },
+     {
+      "id": 36,
+      "name": "Nimble Obstructionist",
+      "types": "Creature - Bird Wizard",
+      "text": "Flash\\nFlying\\nCycling {2}{U} ({2}{U}, Discard this card: Draw a card.)\\nWhen you cycle Nimble Obstructionist, counter target activated or triggered ability you don't control.",
+      "power": 3,
+      "toughness": 1,
+      "keywords": [
+       "Flash",
+       "Flying",
+       "Cycling:2 U"
+      ]
+     },
+     {
+      "id": 37,
+      "name": "Protection of the Hekma",
+      "types": "Enchantment",
+      "text": "If a source an opponent controls would deal damage to you, prevent 1 of that damage."
+     },
+     {
+      "id": 38,
+      "name": "Unquenchable Thirst",
+      "types": "Enchantment - Aura",
+      "text": "Enchant creature\\nWhen Unquenchable Thirst enters, if you control a Desert or there is a Desert card in your graveyard, tap enchanted creature.\\nEnchanted creature doesn't untap during its controller's untap step.",
+      "attached_to": "Burning Sun's Avatar",
+      "attached_to_id": 14,
+      "keywords": [
+       "Enchant:Creature"
+      ]
+     },
+     {
+      "id": 45,
+      "name": "Merfolk Token",
+      "types": "Creature - Merfolk",
+      "text": "Hexproof (This creature can't be the target of spells or abilities your opponents control.)",
+      "power": 1,
+      "toughness": 1,
+      "sick": true,
+      "keywords": [
+       "Hexproof"
+      ]
+     },
+     {
+      "id": 48,
+      "name": "Merfolk Token",
+      "types": "Creature - Merfolk",
+      "text": "Hexproof (This creature can't be the target of spells or abilities your opponents control.)",
+      "power": 1,
+      "toughness": 1,
+      "sick": true,
+      "keywords": [
+       "Hexproof"
+      ]
+     },
+     {
+      "id": 51,
+      "name": "Merfolk Token",
+      "types": "Creature - Merfolk",
+      "text": "Hexproof (This creature can't be the target of spells or abilities your opponents control.)",
+      "power": 1,
+      "toughness": 1,
+      "sick": true,
+      "keywords": [
+       "Hexproof"
+      ]
+     }
+    ],
+    "lands_total": 0,
+    "lands_untapped": 0,
+    "mana_available": 0,
+    "graveyard": [],
+    "graveyard_count": 0
+   }
+  ],
+  "hand": [
+   {
+    "id": 1,
+    "name": "Captain Lannery Storm",
+    "mana_cost": "{2}{R}",
+    "mana_value": 3,
+    "types": "Legendary Creature - Human Pirate",
+    "oracle_text": "Haste\\nWhenever Captain Lannery Storm attacks, create a Treasure token. (It's an artifact with \"{T}, Sacrifice this token: Add one mana of any color.\")\\nWhenever you sacrifice a Treasure, Captain Lannery Storm gets +1/+0 until end of turn.",
+    "power": 2,
+    "toughness": 2
+   },
+   {
+    "id": 2,
+    "name": "Mountain",
+    "mana_cost": "no cost",
+    "mana_value": 0,
+    "types": "Basic Land - Mountain",
+    "oracle_text": "({T}: Add {R}.)"
+   },
+   {
+    "id": 3,
+    "name": "Chandra's Pyrohelix",
+    "mana_cost": "{1}{R}",
+    "mana_value": 2,
+    "types": "Instant",
+    "oracle_text": "Chandra's Pyrohelix deals 2 damage divided as you choose among one or two targets."
+   },
+   {
+    "id": 4,
+    "name": "Angrath's Marauders",
+    "mana_cost": "{5}{R}{R}",
+    "mana_value": 7,
+    "types": "Creature - Human Pirate",
+    "oracle_text": "If a source you control would deal damage to a permanent or player, it deals double that damage to that permanent or player instead.",
+    "power": 4,
+    "toughness": 4
+   },
+   {
+    "id": 5,
+    "name": "Final Reward",
+    "mana_cost": "{4}{B}",
+    "mana_value": 5,
+    "types": "Instant",
+    "oracle_text": "Exile target creature."
+   }
+  ],
+  "stack": [],
+  "recent_log": [],
+  "log_size": 6
+ },
+ "kind": {
+  "opponents": 1,
+  "their_life": {
+   "Talrand": 17
+  },
+  "won_by": [
+   "combat damage"
+  ],
+  "plays": 9,
+  "questions": 20,
+  "extra_turns": 0,
+  "shuffles": 0,
+  "attack_wins": "no",
+  "forge_ai_wins_unopposed": false,
+  "random_wins_unopposed": "2/20"
+ },
+ "measure": {},
+ "proof": {
+  "book": [
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Play Mountain",
+    "of": 6,
+    "then": 1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Captain Lannery Storm {2}{R}",
+    "of": 6,
+    "then": 2
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 3
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Activate Pathmaker Initiate: {T}: Target creature with power 2 or less can't be blocked this turn.",
+    "of": 3,
+    "then": 4
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Pathmaker Initiate",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Captain Lannery Storm 2/2 (yours, Battlefield)",
+    "of": 3,
+    "then": 5
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 6
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority (go on to the next step)",
+    "of": 2,
+    "then": 7
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Captain Lannery Storm 2/2 [Haste]: Attack Talrand, 17 life, 5 untapped creature(s) / Carrion Screecher 3/1 [Flying]: Don't attack / Combat Celebrant 4/1: Attack Talrand, 17 life, 5 untapped creature(s) / Tilonalli's Skinshifter 0/1 [Haste]: Attack Talrand, 17 life, 5 untapped creature(s)",
+    "of": 16,
+    "then": 8
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "",
+     "Choose the attackers to exert, if any",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Combat Celebrant {2}{R} — Creature - Human Warrior",
+    "of": 2,
+    "then": 9
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "",
+     "Order your simultaneous triggers: list all of them, the first to resolve first",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Combat Celebrant (trigger) / Captain Lannery Storm (trigger) / Tilonalli's Skinshifter (trigger)",
+    "of": 2,
+    "then": 10
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 11
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Activate Pathmaker Initiate: {T}: Target creature with power 2 or less can't be blocked this turn.",
+    "of": 3,
+    "then": 12
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Pathmaker Initiate",
+     "Choose targets",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Tilonalli's Skinshifter 0/1 (yours, Battlefield)",
+    "of": 3,
+    "then": 13
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 14
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 15
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Pass priority",
+    "of": 4,
+    "then": 16
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Cast Final Reward {4}{B}",
+    "of": 4,
+    "then": 17
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Final Reward",
+     "Choose targets",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Seraph of the Suns 4/4 (Talrand's, Battlefield)",
+    "of": 8,
+    "then": 18
+   },
+   {
+    "ask": [
+     "declare_blockers",
+     "",
+     "Declare blockers: one choice for each creature that can block",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Merfolk Token 1/1 [Hexproof]: Block Rakdos's Combat Celebrant 4/1 [tapped] (attacking you) / Merfolk Token 1/1 [Hexproof]: Block Rakdos's Combat Celebrant 4/1 [tapped] (attacking you) / Merfolk Token 1/1 [Hexproof]: Block Rakdos's Combat Celebrant 4/1 [tapped] (attacking you) / Nimble Obstructionist 3/1 [Cycling:2 U, Flash, Flying]: Block Rakdos's Combat Celebrant 4/1 [tapped] (attacking you)": 19,
+     "Merfolk Token 1/1 [Hexproof]: Block Rakdos's Combat Celebrant 4/1 [tapped] (attacking you) / Merfolk Token 1/1 [Hexproof]: Block Rakdos's Combat Celebrant 4/1 [tapped] (attacking you) / Merfolk Token 1/1 [Hexproof]: Don't block / Nimble Obstructionist 3/1 [Cycling:2 U, Flash, Flying]: Block Rakdos's Combat Celebrant 4/1 [tapped] (attacking you)": 72,
+     "Merfolk Token 1/1 [Hexproof]: Block Rakdos's Combat Celebrant 4/1 [tapped] (attacking you) / Merfolk Token 1/1 [Hexproof]: Don't block / Merfolk Token 1/1 [Hexproof]: Don't block / Nimble Obstructionist 3/1 [Cycling:2 U, Flash, Flying]: Block Rakdos's Combat Celebrant 4/1 [tapped] (attacking you)": 117,
+     "Merfolk Token 1/1 [Hexproof]: Don't block / Merfolk Token 1/1 [Hexproof]: Don't block / Merfolk Token 1/1 [Hexproof]: Don't block / Nimble Obstructionist 3/1 [Cycling:2 U, Flash, Flying]: Block Rakdos's Combat Celebrant 4/1 [tapped] (attacking you)": 158,
+     "Merfolk Token 1/1 [Hexproof]: Block Rakdos's Combat Celebrant 4/1 [tapped] (attacking you) / Merfolk Token 1/1 [Hexproof]: Block Rakdos's Combat Celebrant 4/1 [tapped] (attacking you) / Merfolk Token 1/1 [Hexproof]: Block Rakdos's Combat Celebrant 4/1 [tapped] (attacking you) / Nimble Obstructionist 3/1 [Cycling:2 U, Flash, Flying]: Don't block": 192,
+     "Merfolk Token 1/1 [Hexproof]: Block Rakdos's Combat Celebrant 4/1 [tapped] (attacking you) / Merfolk Token 1/1 [Hexproof]: Block Rakdos's Combat Celebrant 4/1 [tapped] (attacking you) / Merfolk Token 1/1 [Hexproof]: Don't block / Nimble Obstructionist 3/1 [Cycling:2 U, Flash, Flying]: Don't block": 230,
+     "Merfolk Token 1/1 [Hexproof]: Block Rakdos's Combat Celebrant 4/1 [tapped] (attacking you) / Merfolk Token 1/1 [Hexproof]: Don't block / Merfolk Token 1/1 [Hexproof]: Don't block / Nimble Obstructionist 3/1 [Cycling:2 U, Flash, Flying]: Don't block": 262,
+     "Merfolk Token 1/1 [Hexproof]: Don't block / Merfolk Token 1/1 [Hexproof]: Don't block / Merfolk Token 1/1 [Hexproof]: Don't block / Nimble Obstructionist 3/1 [Cycling:2 U, Flash, Flying]: Don't block": 290
+    }
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Combat Celebrant",
+     "Combat damage: 4 to divide among the blockers. How much to Nimble Obstructionist 3/1 (Talrand's, Battlefield) (lethal is 1)?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "0",
+    "of": 5,
+    "then": 20
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Combat Celebrant",
+     "Combat damage: 4 to divide among the blockers. How much to Merfolk Token 1/1 (Talrand's, Battlefield) (lethal is 1)?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "0",
+    "of": 5,
+    "then": 21
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Combat Celebrant",
+     "Combat damage: 4 to divide among the blockers. How much to Merfolk Token 1/1 (Talrand's, Battlefield) (lethal is 1)?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "0",
+    "of": 5,
+    "then": 22
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Burning Sun's Avatar 6/6: Attack Talrand, 12 life, 3 untapped creature(s) / Captain Lannery Storm 3/2 [Haste]: Attack Talrand, 12 life, 3 untapped creature(s) / Carrion Screecher 3/1 [Flying]: Don't attack / Combat Celebrant 4/1: Attack Talrand, 12 life, 3 untapped creature(s)",
+    "of": 16,
+    "then": 23
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "",
+     "Choose the attackers to exert, if any",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Combat Celebrant {2}{R} — Creature - Human Warrior",
+    "of": 2,
+    "then": 24
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "",
+     "Order your simultaneous triggers: list all of them, the first to resolve first",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Combat Celebrant (trigger) / Captain Lannery Storm (trigger)",
+    "of": 1,
+    "then": 25
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 26
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 27
+   },
+   {
+    "ask": [
+     "declare_blockers",
+     "",
+     "Declare blockers: one choice for each creature that can block",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Merfolk Token 1/1 [Hexproof]: Block Rakdos's Burning Sun's Avatar 6/6 (attacking you) / Merfolk Token 1/1 [Hexproof]: Block Rakdos's Burning Sun's Avatar 6/6 (attacking you) / Nimble Obstructionist 3/1 [Cycling:2 U, Flash, Flying]: Block Rakdos's Burning Sun's Avatar 6/6 (attacking you)": 28,
+     "Merfolk Token 1/1 [Hexproof]: Block Rakdos's Burning Sun's Avatar 6/6 (attacking you) / Merfolk Token 1/1 [Hexproof]: Don't block / Nimble Obstructionist 3/1 [Cycling:2 U, Flash, Flying]: Block Rakdos's Burning Sun's Avatar 6/6 (attacking you)": 36,
+     "Merfolk Token 1/1 [Hexproof]: Don't block / Merfolk Token 1/1 [Hexproof]: Don't block / Nimble Obstructionist 3/1 [Cycling:2 U, Flash, Flying]: Block Rakdos's Burning Sun's Avatar 6/6 (attacking you)": 43,
+     "Merfolk Token 1/1 [Hexproof]: Block Rakdos's Burning Sun's Avatar 6/6 (attacking you) / Merfolk Token 1/1 [Hexproof]: Block Rakdos's Burning Sun's Avatar 6/6 (attacking you) / Nimble Obstructionist 3/1 [Cycling:2 U, Flash, Flying]: Don't block": 51,
+     "Merfolk Token 1/1 [Hexproof]: Block Rakdos's Burning Sun's Avatar 6/6 (attacking you) / Merfolk Token 1/1 [Hexproof]: Don't block / Nimble Obstructionist 3/1 [Cycling:2 U, Flash, Flying]: Don't block": 58,
+     "Merfolk Token 1/1 [Hexproof]: Don't block / Merfolk Token 1/1 [Hexproof]: Don't block / Nimble Obstructionist 3/1 [Cycling:2 U, Flash, Flying]: Don't block": 64
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 29
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Burning Sun's Avatar",
+     "Combat damage: 6 to divide among the blockers. How much to Nimble Obstructionist 3/1 (Talrand's, Battlefield) (lethal is 1)?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "0",
+    "of": 7,
+    "then": 30
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Burning Sun's Avatar",
+     "Combat damage: 6 to divide among the blockers. How much to Merfolk Token 1/1 (Talrand's, Battlefield) (lethal is 1)?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "0",
+    "of": 7,
+    "then": 31
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Burning Sun's Avatar 6/6: Attack Talrand, 7 life, 2 untapped creature(s) / Captain Lannery Storm 3/2 [Haste]: Attack Talrand, 7 life, 2 untapped creature(s) / Carrion Screecher 3/1 [Flying]: Attack Talrand, 7 life, 2 untapped creature(s) / Pathmaker Initiate 2/1: Attack Talrand, 7 life, 2 untapped creature(s)",
+    "of": 16,
+    "then": 32
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 33
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Cast Chandra's Pyrohelix {1}{R}",
+    "of": 3,
+    "then": 34
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Chandra's Pyrohelix",
+     "Choose targets",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Nimble Obstructionist 3/1 (Talrand's, Battlefield)",
+    "of": 36,
+    "then": 35
+   },
+   {
+    "ask": [
+     "declare_blockers",
+     "",
+     "Declare blockers: one choice for each creature that can block",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Merfolk Token 1/1 [Hexproof]: Block Rakdos's Pathmaker Initiate 2/1 (attacking you)": -1,
+     "Merfolk Token 1/1 [Hexproof]: Block Rakdos's Burning Sun's Avatar 6/6 (attacking you)": -1,
+     "Merfolk Token 1/1 [Hexproof]: Don't block": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 37
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Burning Sun's Avatar",
+     "Combat damage: 6 to divide among the blockers. How much to Nimble Obstructionist 3/1 (Talrand's, Battlefield) (lethal is 1)?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "0",
+    "of": 7,
+    "then": 38
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Burning Sun's Avatar 6/6: Attack Talrand, 7 life, 2 untapped creature(s) / Captain Lannery Storm 3/2 [Haste]: Attack Talrand, 7 life, 2 untapped creature(s) / Carrion Screecher 3/1 [Flying]: Attack Talrand, 7 life, 2 untapped creature(s) / Pathmaker Initiate 2/1: Attack Talrand, 7 life, 2 untapped creature(s)",
+    "of": 16,
+    "then": 39
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 40
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Cast Chandra's Pyrohelix {1}{R}",
+    "of": 3,
+    "then": 41
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Chandra's Pyrohelix",
+     "Choose targets",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Nimble Obstructionist 3/1 (Talrand's, Battlefield)",
+    "of": 36,
+    "then": 42
+   },
+   {
+    "ask": [
+     "declare_blockers",
+     "",
+     "Declare blockers: one choice for each creature that can block",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Merfolk Token 1/1 [Hexproof]: Block Rakdos's Pathmaker Initiate 2/1 (attacking you)": -1,
+     "Merfolk Token 1/1 [Hexproof]: Block Rakdos's Burning Sun's Avatar 6/6 (attacking you)": -1,
+     "Merfolk Token 1/1 [Hexproof]: Don't block": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 44
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Burning Sun's Avatar 6/6: Attack Talrand, 7 life, 2 untapped creature(s) / Captain Lannery Storm 3/2 [Haste]: Attack Talrand, 7 life, 2 untapped creature(s) / Carrion Screecher 3/1 [Flying]: Attack Talrand, 7 life, 2 untapped creature(s) / Pathmaker Initiate 2/1: Attack Talrand, 7 life, 2 untapped creature(s)",
+    "of": 16,
+    "then": 45
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 46
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Cast Chandra's Pyrohelix {1}{R}",
+    "of": 3,
+    "then": 47
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Chandra's Pyrohelix",
+     "Choose targets",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Talrand, 7 life",
+    "of": 28,
+    "then": 48
+   },
+   {
+    "ask": [
+     "declare_blockers",
+     "",
+     "Declare blockers: one choice for each creature that can block",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Merfolk Token 1/1 [Hexproof]: Block Rakdos's Pathmaker Initiate 2/1 (attacking you) / Merfolk Token 1/1 [Hexproof]: Block Rakdos's Pathmaker Initiate 2/1 (attacking you)": 49,
+     "Merfolk Token 1/1 [Hexproof]: Block Rakdos's Burning Sun's Avatar 6/6 (attacking you) / Merfolk Token 1/1 [Hexproof]: Block Rakdos's Pathmaker Initiate 2/1 (attacking you)": -1,
+     "Merfolk Token 1/1 [Hexproof]: Block Rakdos's Pathmaker Initiate 2/1 (attacking you) / Merfolk Token 1/1 [Hexproof]: Don't block": -1,
+     "Merfolk Token 1/1 [Hexproof]: Block Rakdos's Burning Sun's Avatar 6/6 (attacking you) / Merfolk Token 1/1 [Hexproof]: Block Rakdos's Burning Sun's Avatar 6/6 (attacking you)": 50,
+     "Merfolk Token 1/1 [Hexproof]: Block Rakdos's Burning Sun's Avatar 6/6 (attacking you) / Merfolk Token 1/1 [Hexproof]: Don't block": -1,
+     "Merfolk Token 1/1 [Hexproof]: Don't block / Merfolk Token 1/1 [Hexproof]: Don't block": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Pathmaker Initiate",
+     "Combat damage: 2 to divide among the blockers. How much to Merfolk Token 1/1 (Talrand's, Battlefield) (lethal is 1)?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "0",
+    "of": 3,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Burning Sun's Avatar",
+     "Combat damage: 6 to divide among the blockers. How much to Merfolk Token 1/1 (Talrand's, Battlefield) (lethal is 1)?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "0",
+    "of": 7,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 52
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Burning Sun's Avatar",
+     "Combat damage: 6 to divide among the blockers. How much to Merfolk Token 1/1 (Talrand's, Battlefield) (lethal is 1)?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "0",
+    "of": 7,
+    "then": 53
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Burning Sun's Avatar 6/6: Attack Talrand, 7 life, 2 untapped creature(s) / Captain Lannery Storm 3/2 [Haste]: Attack Talrand, 7 life, 2 untapped creature(s) / Carrion Screecher 3/1 [Flying]: Attack Talrand, 7 life, 2 untapped creature(s) / Pathmaker Initiate 2/1: Attack Talrand, 7 life, 2 untapped creature(s)",
+    "of": 16,
+    "then": 54
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 55
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Cast Chandra's Pyrohelix {1}{R}",
+    "of": 3,
+    "then": 56
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Chandra's Pyrohelix",
+     "Choose targets",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Nimble Obstructionist 3/1 (Talrand's, Battlefield)",
+    "of": 36,
+    "then": 57
+   },
+   {
+    "ask": [
+     "declare_blockers",
+     "",
+     "Declare blockers: one choice for each creature that can block",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Merfolk Token 1/1 [Hexproof]: Block Rakdos's Pathmaker Initiate 2/1 (attacking you)": -1,
+     "Merfolk Token 1/1 [Hexproof]: Block Rakdos's Burning Sun's Avatar 6/6 (attacking you)": -1,
+     "Merfolk Token 1/1 [Hexproof]: Don't block": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 59
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Burning Sun's Avatar 6/6: Attack Talrand, 7 life, 2 untapped creature(s) / Captain Lannery Storm 3/2 [Haste]: Attack Talrand, 7 life, 2 untapped creature(s) / Carrion Screecher 3/1 [Flying]: Attack Talrand, 7 life, 2 untapped creature(s) / Pathmaker Initiate 2/1: Attack Talrand, 7 life, 2 untapped creature(s)",
+    "of": 16,
+    "then": 60
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 61
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Cast Chandra's Pyrohelix {1}{R}",
+    "of": 3,
+    "then": 62
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Chandra's Pyrohelix",
+     "Choose targets",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Nimble Obstructionist 3/1 (Talrand's, Battlefield)",
+    "of": 36,
+    "then": 63
+   },
+   {
+    "ask": [
+     "declare_blockers",
+     "",
+     "Declare blockers: one choice for each creature that can block",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Merfolk Token 1/1 [Hexproof]: Block Rakdos's Pathmaker Initiate 2/1 (attacking you)": -1,
+     "Merfolk Token 1/1 [Hexproof]: Block Rakdos's Burning Sun's Avatar 6/6 (attacking you)": -1,
+     "Merfolk Token 1/1 [Hexproof]: Don't block": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 65
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Burning Sun's Avatar 6/6: Attack Talrand, 2 life, 3 untapped creature(s) / Captain Lannery Storm 3/2 [Haste]: Attack Talrand, 2 life, 3 untapped creature(s) / Carrion Screecher 3/1 [Flying]: Attack Talrand, 2 life, 3 untapped creature(s) / Pathmaker Initiate 2/1: Attack Talrand, 2 life, 3 untapped creature(s)",
+    "of": 16,
+    "then": 66
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 67
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Cast Chandra's Pyrohelix {1}{R}",
+    "of": 3,
+    "then": 68
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Chandra's Pyrohelix",
+     "Choose targets",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Nimble Obstructionist 3/1 (Talrand's, Battlefield)",
+    "of": 36,
+    "then": 69
+   },
+   {
+    "ask": [
+     "declare_blockers",
+     "",
+     "Declare blockers: one choice for each creature that can block",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Merfolk Token 1/1 [Hexproof]: Block Rakdos's Pathmaker Initiate 2/1 (attacking you) / Merfolk Token 1/1 [Hexproof]: Block Rakdos's Pathmaker Initiate 2/1 (attacking you)": 70,
+     "Merfolk Token 1/1 [Hexproof]: Block Rakdos's Burning Sun's Avatar 6/6 (attacking you) / Merfolk Token 1/1 [Hexproof]: Block Rakdos's Pathmaker Initiate 2/1 (attacking you)": -1,
+     "Merfolk Token 1/1 [Hexproof]: Block Rakdos's Pathmaker Initiate 2/1 (attacking you) / Merfolk Token 1/1 [Hexproof]: Don't block": -1,
+     "Merfolk Token 1/1 [Hexproof]: Block Rakdos's Burning Sun's Avatar 6/6 (attacking you) / Merfolk Token 1/1 [Hexproof]: Block Rakdos's Burning Sun's Avatar 6/6 (attacking you)": 71,
+     "Merfolk Token 1/1 [Hexproof]: Block Rakdos's Burning Sun's Avatar 6/6 (attacking you) / Merfolk Token 1/1 [Hexproof]: Don't block": -1,
+     "Merfolk Token 1/1 [Hexproof]: Don't block / Merfolk Token 1/1 [Hexproof]: Don't block": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Pathmaker Initiate",
+     "Combat damage: 2 to divide among the blockers. How much to Merfolk Token 1/1 (Talrand's, Battlefield) (lethal is 1)?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "0",
+    "of": 3,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Burning Sun's Avatar",
+     "Combat damage: 6 to divide among the blockers. How much to Merfolk Token 1/1 (Talrand's, Battlefield) (lethal is 1)?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "0",
+    "of": 7,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Combat Celebrant",
+     "Combat damage: 4 to divide among the blockers. How much to Nimble Obstructionist 3/1 (Talrand's, Battlefield) (lethal is 1)?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "0",
+    "of": 5,
+    "then": 73
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Combat Celebrant",
+     "Combat damage: 4 to divide among the blockers. How much to Merfolk Token 1/1 (Talrand's, Battlefield) (lethal is 1)?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "0",
+    "of": 5,
+    "then": 74
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Burning Sun's Avatar 6/6: Attack Talrand, 12 life, 3 untapped creature(s) / Captain Lannery Storm 3/2 [Haste]: Attack Talrand, 12 life, 3 untapped creature(s) / Carrion Screecher 3/1 [Flying]: Don't attack / Combat Celebrant 4/1: Attack Talrand, 12 life, 3 untapped creature(s)",
+    "of": 16,
+    "then": 75
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "",
+     "Choose the attackers to exert, if any",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Combat Celebrant {2}{R} — Creature - Human Warrior",
+    "of": 2,
+    "then": 76
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "",
+     "Order your simultaneous triggers: list all of them, the first to resolve first",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Combat Celebrant (trigger) / Captain Lannery Storm (trigger)",
+    "of": 1,
+    "then": 77
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 78
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 79
+   },
+   {
+    "ask": [
+     "declare_blockers",
+     "",
+     "Declare blockers: one choice for each creature that can block",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Merfolk Token 1/1 [Hexproof] #2: Block Rakdos's Burning Sun's Avatar 6/6 (attacking you) / Merfolk Token 1/1 [Hexproof]: Block Rakdos's Burning Sun's Avatar 6/6 (attacking you) / Nimble Obstructionist 3/1 [Cycling:2 U, Flash, Flying]: Block Rakdos's Burning Sun's Avatar 6/6 (attacking you)": 80,
+     "Merfolk Token 1/1 [Hexproof] #2: Don't block / Merfolk Token 1/1 [Hexproof]: Block Rakdos's Burning Sun's Avatar 6/6 (attacking you) / Nimble Obstructionist 3/1 [Cycling:2 U, Flash, Flying]: Block Rakdos's Burning Sun's Avatar 6/6 (attacking you)": 83,
+     "Merfolk Token 1/1 [Hexproof] #2: Block Rakdos's Burning Sun's Avatar 6/6 (attacking you) / Merfolk Token 1/1 [Hexproof]: Don't block / Nimble Obstructionist 3/1 [Cycling:2 U, Flash, Flying]: Block Rakdos's Burning Sun's Avatar 6/6 (attacking you)": 90,
+     "Merfolk Token 1/1 [Hexproof] #2: Don't block / Merfolk Token 1/1 [Hexproof]: Don't block / Nimble Obstructionist 3/1 [Cycling:2 U, Flash, Flying]: Block Rakdos's Burning Sun's Avatar 6/6 (attacking you)": 92,
+     "Merfolk Token 1/1 [Hexproof] #2: Block Rakdos's Burning Sun's Avatar 6/6 (attacking you) / Merfolk Token 1/1 [Hexproof]: Block Rakdos's Burning Sun's Avatar 6/6 (attacking you) / Nimble Obstructionist 3/1 [Cycling:2 U, Flash, Flying]: Don't block": 100,
+     "Merfolk Token 1/1 [Hexproof] #2: Don't block / Merfolk Token 1/1 [Hexproof]: Block Rakdos's Burning Sun's Avatar 6/6 (attacking you) / Nimble Obstructionist 3/1 [Cycling:2 U, Flash, Flying]: Don't block": 102,
+     "Merfolk Token 1/1 [Hexproof] #2: Block Rakdos's Burning Sun's Avatar 6/6 (attacking you) / Merfolk Token 1/1 [Hexproof]: Don't block / Nimble Obstructionist 3/1 [Cycling:2 U, Flash, Flying]: Don't block": 108,
+     "Merfolk Token 1/1 [Hexproof] #2: Don't block / Merfolk Token 1/1 [Hexproof]: Don't block / Nimble Obstructionist 3/1 [Cycling:2 U, Flash, Flying]: Don't block": 109
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 81
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Burning Sun's Avatar",
+     "Combat damage: 6 to divide among the blockers. How much to Nimble Obstructionist 3/1 (Talrand's, Battlefield) (lethal is 1)?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "0",
+    "of": 7,
+    "then": 82
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Burning Sun's Avatar",
+     "Combat damage: 6 to divide among the blockers. How much to Merfolk Token 1/1 (Talrand's, Battlefield) (lethal is 1)?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "0",
+    "of": 7,
+    "then": 31
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 84
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Burning Sun's Avatar",
+     "Combat damage: 6 to divide among the blockers. How much to Nimble Obstructionist 3/1 (Talrand's, Battlefield) (lethal is 1)?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "0",
+    "of": 7,
+    "then": 85
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Burning Sun's Avatar 6/6: Attack Talrand, 7 life, 2 untapped creature(s) / Captain Lannery Storm 3/2 [Haste]: Attack Talrand, 7 life, 2 untapped creature(s) / Carrion Screecher 3/1 [Flying]: Attack Talrand, 7 life, 2 untapped creature(s) / Pathmaker Initiate 2/1: Attack Talrand, 7 life, 2 untapped creature(s)",
+    "of": 16,
+    "then": 86
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 87
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Cast Chandra's Pyrohelix {1}{R}",
+    "of": 3,
+    "then": 88
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Chandra's Pyrohelix",
+     "Choose targets",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Nimble Obstructionist 3/1 (Talrand's, Battlefield)",
+    "of": 36,
+    "then": 89
+   },
+   {
+    "ask": [
+     "declare_blockers",
+     "",
+     "Declare blockers: one choice for each creature that can block",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Merfolk Token 1/1 [Hexproof]: Block Rakdos's Pathmaker Initiate 2/1 (attacking you)": -1,
+     "Merfolk Token 1/1 [Hexproof]: Block Rakdos's Burning Sun's Avatar 6/6 (attacking you)": -1,
+     "Merfolk Token 1/1 [Hexproof]: Don't block": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 91
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Burning Sun's Avatar",
+     "Combat damage: 6 to divide among the blockers. How much to Nimble Obstructionist 3/1 (Talrand's, Battlefield) (lethal is 1)?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "0",
+    "of": 7,
+    "then": 38
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 93
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Burning Sun's Avatar 6/6: Attack Talrand, 7 life, 2 untapped creature(s) / Captain Lannery Storm 3/2 [Haste]: Attack Talrand, 7 life, 2 untapped creature(s) / Carrion Screecher 3/1 [Flying]: Attack Talrand, 7 life, 2 untapped creature(s) / Pathmaker Initiate 2/1: Attack Talrand, 7 life, 2 untapped creature(s)",
+    "of": 16,
+    "then": 94
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 95
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Cast Chandra's Pyrohelix {1}{R}",
+    "of": 3,
+    "then": 96
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Chandra's Pyrohelix",
+     "Choose targets",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Talrand, 7 life",
+    "of": 28,
+    "then": 97
+   },
+   {
+    "ask": [
+     "declare_blockers",
+     "",
+     "Declare blockers: one choice for each creature that can block",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Merfolk Token 1/1 [Hexproof] #2: Block Rakdos's Pathmaker Initiate 2/1 (attacking you) / Merfolk Token 1/1 [Hexproof]: Block Rakdos's Pathmaker Initiate 2/1 (attacking you)": 98,
+     "Merfolk Token 1/1 [Hexproof] #2: Block Rakdos's Burning Sun's Avatar 6/6 (attacking you) / Merfolk Token 1/1 [Hexproof]: Block Rakdos's Pathmaker Initiate 2/1 (attacking you)": -1,
+     "Merfolk Token 1/1 [Hexproof] #2: Don't block / Merfolk Token 1/1 [Hexproof]: Block Rakdos's Pathmaker Initiate 2/1 (attacking you)": -1,
+     "Merfolk Token 1/1 [Hexproof] #2: Block Rakdos's Pathmaker Initiate 2/1 (attacking you) / Merfolk Token 1/1 [Hexproof]: Block Rakdos's Burning Sun's Avatar 6/6 (attacking you)": -1,
+     "Merfolk Token 1/1 [Hexproof] #2: Block Rakdos's Burning Sun's Avatar 6/6 (attacking you) / Merfolk Token 1/1 [Hexproof]: Block Rakdos's Burning Sun's Avatar 6/6 (attacking you)": 99,
+     "Merfolk Token 1/1 [Hexproof] #2: Don't block / Merfolk Token 1/1 [Hexproof]: Block Rakdos's Burning Sun's Avatar 6/6 (attacking you)": -1,
+     "Merfolk Token 1/1 [Hexproof] #2: Block Rakdos's Pathmaker Initiate 2/1 (attacking you) / Merfolk Token 1/1 [Hexproof]: Don't block": -1,
+     "Merfolk Token 1/1 [Hexproof] #2: Block Rakdos's Burning Sun's Avatar 6/6 (attacking you) / Merfolk Token 1/1 [Hexproof]: Don't block": -1,
+     "Merfolk Token 1/1 [Hexproof] #2: Don't block / Merfolk Token 1/1 [Hexproof]: Don't block": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Pathmaker Initiate",
+     "Combat damage: 2 to divide among the blockers. How much to Merfolk Token 1/1 (Talrand's, Battlefield) (lethal is 1)?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "0",
+    "of": 3,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Burning Sun's Avatar",
+     "Combat damage: 6 to divide among the blockers. How much to Merfolk Token 1/1 (Talrand's, Battlefield) (lethal is 1)?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "0",
+    "of": 7,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 101
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Burning Sun's Avatar",
+     "Combat damage: 6 to divide among the blockers. How much to Merfolk Token 1/1 (Talrand's, Battlefield) (lethal is 1)?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "0",
+    "of": 7,
+    "then": 53
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 103
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Burning Sun's Avatar 6/6: Attack Talrand, 7 life, 2 untapped creature(s) / Captain Lannery Storm 3/2 [Haste]: Attack Talrand, 7 life, 2 untapped creature(s) / Carrion Screecher 3/1 [Flying]: Attack Talrand, 7 life, 2 untapped creature(s) / Pathmaker Initiate 2/1: Attack Talrand, 7 life, 2 untapped creature(s)",
+    "of": 16,
+    "then": 104
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 105
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Cast Chandra's Pyrohelix {1}{R}",
+    "of": 3,
+    "then": 106
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Chandra's Pyrohelix",
+     "Choose targets",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Nimble Obstructionist 3/1 (Talrand's, Battlefield)",
+    "of": 36,
+    "then": 107
+   },
+   {
+    "ask": [
+     "declare_blockers",
+     "",
+     "Declare blockers: one choice for each creature that can block",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Merfolk Token 1/1 [Hexproof]: Block Rakdos's Pathmaker Initiate 2/1 (attacking you)": -1,
+     "Merfolk Token 1/1 [Hexproof]: Block Rakdos's Burning Sun's Avatar 6/6 (attacking you)": -1,
+     "Merfolk Token 1/1 [Hexproof]: Don't block": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 59
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 110
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Burning Sun's Avatar 6/6: Attack Talrand, 2 life, 3 untapped creature(s) / Captain Lannery Storm 3/2 [Haste]: Attack Talrand, 2 life, 3 untapped creature(s) / Carrion Screecher 3/1 [Flying]: Attack Talrand, 2 life, 3 untapped creature(s) / Pathmaker Initiate 2/1: Attack Talrand, 2 life, 3 untapped creature(s)",
+    "of": 16,
+    "then": 111
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 112
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Cast Chandra's Pyrohelix {1}{R}",
+    "of": 3,
+    "then": 113
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Chandra's Pyrohelix",
+     "Choose targets",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Nimble Obstructionist 3/1 (Talrand's, Battlefield)",
+    "of": 36,
+    "then": 114
+   },
+   {
+    "ask": [
+     "declare_blockers",
+     "",
+     "Declare blockers: one choice for each creature that can block",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Merfolk Token 1/1 [Hexproof] #2: Block Rakdos's Pathmaker Initiate 2/1 (attacking you) / Merfolk Token 1/1 [Hexproof]: Block Rakdos's Pathmaker Initiate 2/1 (attacking you)": 115,
+     "Merfolk Token 1/1 [Hexproof] #2: Block Rakdos's Burning Sun's Avatar 6/6 (attacking you) / Merfolk Token 1/1 [Hexproof]: Block Rakdos's Pathmaker Initiate 2/1 (attacking you)": -1,
+     "Merfolk Token 1/1 [Hexproof] #2: Don't block / Merfolk Token 1/1 [Hexproof]: Block Rakdos's Pathmaker Initiate 2/1 (attacking you)": -1,
+     "Merfolk Token 1/1 [Hexproof] #2: Block Rakdos's Pathmaker Initiate 2/1 (attacking you) / Merfolk Token 1/1 [Hexproof]: Block Rakdos's Burning Sun's Avatar 6/6 (attacking you)": -1,
+     "Merfolk Token 1/1 [Hexproof] #2: Block Rakdos's Burning Sun's Avatar 6/6 (attacking you) / Merfolk Token 1/1 [Hexproof]: Block Rakdos's Burning Sun's Avatar 6/6 (attacking you)": 116,
+     "Merfolk Token 1/1 [Hexproof] #2: Don't block / Merfolk Token 1/1 [Hexproof]: Block Rakdos's Burning Sun's Avatar 6/6 (attacking you)": -1,
+     "Merfolk Token 1/1 [Hexproof] #2: Block Rakdos's Pathmaker Initiate 2/1 (attacking you) / Merfolk Token 1/1 [Hexproof]: Don't block": -1,
+     "Merfolk Token 1/1 [Hexproof] #2: Block Rakdos's Burning Sun's Avatar 6/6 (attacking you) / Merfolk Token 1/1 [Hexproof]: Don't block": -1,
+     "Merfolk Token 1/1 [Hexproof] #2: Don't block / Merfolk Token 1/1 [Hexproof]: Don't block": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Pathmaker Initiate",
+     "Combat damage: 2 to divide among the blockers. How much to Merfolk Token 1/1 (Talrand's, Battlefield) (lethal is 1)?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "0",
+    "of": 3,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Burning Sun's Avatar",
+     "Combat damage: 6 to divide among the blockers. How much to Merfolk Token 1/1 (Talrand's, Battlefield) (lethal is 1)?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "0",
+    "of": 7,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Combat Celebrant",
+     "Combat damage: 4 to divide among the blockers. How much to Nimble Obstructionist 3/1 (Talrand's, Battlefield) (lethal is 1)?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "0",
+    "of": 5,
+    "then": 118
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Burning Sun's Avatar 6/6: Attack Talrand, 12 life, 3 untapped creature(s) / Captain Lannery Storm 3/2 [Haste]: Attack Talrand, 12 life, 3 untapped creature(s) / Carrion Screecher 3/1 [Flying]: Don't attack / Combat Celebrant 4/1: Attack Talrand, 12 life, 3 untapped creature(s)",
+    "of": 16,
+    "then": 119
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "",
+     "Choose the attackers to exert, if any",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Combat Celebrant {2}{R} — Creature - Human Warrior",
+    "of": 2,
+    "then": 120
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "",
+     "Order your simultaneous triggers: list all of them, the first to resolve first",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Combat Celebrant (trigger) / Captain Lannery Storm (trigger)",
+    "of": 1,
+    "then": 121
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 122
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 123
+   },
+   {
+    "ask": [
+     "declare_blockers",
+     "",
+     "Declare blockers: one choice for each creature that can block",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Merfolk Token 1/1 [Hexproof]: Block Rakdos's Burning Sun's Avatar 6/6 (attacking you) / Merfolk Token 1/1 [Hexproof]: Block Rakdos's Burning Sun's Avatar 6/6 (attacking you) / Nimble Obstructionist 3/1 [Cycling:2 U, Flash, Flying]: Block Rakdos's Burning Sun's Avatar 6/6 (attacking you)": 124,
+     "Merfolk Token 1/1 [Hexproof]: Block Rakdos's Burning Sun's Avatar 6/6 (attacking you) / Merfolk Token 1/1 [Hexproof]: Don't block / Nimble Obstructionist 3/1 [Cycling:2 U, Flash, Flying]: Block Rakdos's Burning Sun's Avatar 6/6 (attacking you)": 132,
+     "Merfolk Token 1/1 [Hexproof]: Don't block / Merfolk Token 1/1 [Hexproof]: Don't block / Nimble Obstructionist 3/1 [Cycling:2 U, Flash, Flying]: Block Rakdos's Burning Sun's Avatar 6/6 (attacking you)": 134,
+     "Merfolk Token 1/1 [Hexproof]: Block Rakdos's Burning Sun's Avatar 6/6 (attacking you) / Merfolk Token 1/1 [Hexproof]: Block Rakdos's Burning Sun's Avatar 6/6 (attacking you) / Nimble Obstructionist 3/1 [Cycling:2 U, Flash, Flying]: Don't block": 142,
+     "Merfolk Token 1/1 [Hexproof]: Block Rakdos's Burning Sun's Avatar 6/6 (attacking you) / Merfolk Token 1/1 [Hexproof]: Don't block / Nimble Obstructionist 3/1 [Cycling:2 U, Flash, Flying]: Don't block": 149,
+     "Merfolk Token 1/1 [Hexproof]: Don't block / Merfolk Token 1/1 [Hexproof]: Don't block / Nimble Obstructionist 3/1 [Cycling:2 U, Flash, Flying]: Don't block": 150
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 125
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Burning Sun's Avatar",
+     "Combat damage: 6 to divide among the blockers. How much to Nimble Obstructionist 3/1 (Talrand's, Battlefield) (lethal is 1)?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "0",
+    "of": 7,
+    "then": 126
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Burning Sun's Avatar",
+     "Combat damage: 6 to divide among the blockers. How much to Merfolk Token 1/1 (Talrand's, Battlefield) (lethal is 1)?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "0",
+    "of": 7,
+    "then": 127
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Burning Sun's Avatar 6/6: Attack Talrand, 7 life, 2 untapped creature(s) / Captain Lannery Storm 3/2 [Haste]: Attack Talrand, 7 life, 2 untapped creature(s) / Carrion Screecher 3/1 [Flying]: Attack Talrand, 7 life, 2 untapped creature(s) / Pathmaker Initiate 2/1: Attack Talrand, 7 life, 2 untapped creature(s)",
+    "of": 16,
+    "then": 128
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 129
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Cast Chandra's Pyrohelix {1}{R}",
+    "of": 3,
+    "then": 130
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Chandra's Pyrohelix",
+     "Choose targets",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Nimble Obstructionist 3/1 (Talrand's, Battlefield)",
+    "of": 36,
+    "then": 131
+   },
+   {
+    "ask": [
+     "declare_blockers",
+     "",
+     "Declare blockers: one choice for each creature that can block",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Merfolk Token 1/1 [Hexproof]: Block Rakdos's Pathmaker Initiate 2/1 (attacking you)": -1,
+     "Merfolk Token 1/1 [Hexproof]: Block Rakdos's Burning Sun's Avatar 6/6 (attacking you)": -1,
+     "Merfolk Token 1/1 [Hexproof]: Don't block": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 133
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Burning Sun's Avatar",
+     "Combat damage: 6 to divide among the blockers. How much to Nimble Obstructionist 3/1 (Talrand's, Battlefield) (lethal is 1)?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "0",
+    "of": 7,
+    "then": 85
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 135
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Burning Sun's Avatar 6/6: Attack Talrand, 7 life, 2 untapped creature(s) / Captain Lannery Storm 3/2 [Haste]: Attack Talrand, 7 life, 2 untapped creature(s) / Carrion Screecher 3/1 [Flying]: Attack Talrand, 7 life, 2 untapped creature(s) / Pathmaker Initiate 2/1: Attack Talrand, 7 life, 2 untapped creature(s)",
+    "of": 16,
+    "then": 136
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 137
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Cast Chandra's Pyrohelix {1}{R}",
+    "of": 3,
+    "then": 138
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Chandra's Pyrohelix",
+     "Choose targets",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Talrand, 7 life",
+    "of": 28,
+    "then": 139
+   },
+   {
+    "ask": [
+     "declare_blockers",
+     "",
+     "Declare blockers: one choice for each creature that can block",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Merfolk Token 1/1 [Hexproof]: Block Rakdos's Pathmaker Initiate 2/1 (attacking you) / Merfolk Token 1/1 [Hexproof]: Block Rakdos's Pathmaker Initiate 2/1 (attacking you)": 140,
+     "Merfolk Token 1/1 [Hexproof]: Block Rakdos's Burning Sun's Avatar 6/6 (attacking you) / Merfolk Token 1/1 [Hexproof]: Block Rakdos's Pathmaker Initiate 2/1 (attacking you)": -1,
+     "Merfolk Token 1/1 [Hexproof]: Block Rakdos's Pathmaker Initiate 2/1 (attacking you) / Merfolk Token 1/1 [Hexproof]: Don't block": -1,
+     "Merfolk Token 1/1 [Hexproof]: Block Rakdos's Burning Sun's Avatar 6/6 (attacking you) / Merfolk Token 1/1 [Hexproof]: Block Rakdos's Burning Sun's Avatar 6/6 (attacking you)": 141,
+     "Merfolk Token 1/1 [Hexproof]: Block Rakdos's Burning Sun's Avatar 6/6 (attacking you) / Merfolk Token 1/1 [Hexproof]: Don't block": -1,
+     "Merfolk Token 1/1 [Hexproof]: Don't block / Merfolk Token 1/1 [Hexproof]: Don't block": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Pathmaker Initiate",
+     "Combat damage: 2 to divide among the blockers. How much to Merfolk Token 1/1 (Talrand's, Battlefield) (lethal is 1)?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "0",
+    "of": 3,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Burning Sun's Avatar",
+     "Combat damage: 6 to divide among the blockers. How much to Merfolk Token 1/1 (Talrand's, Battlefield) (lethal is 1)?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "0",
+    "of": 7,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 143
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Burning Sun's Avatar",
+     "Combat damage: 6 to divide among the blockers. How much to Merfolk Token 1/1 (Talrand's, Battlefield) (lethal is 1)?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "0",
+    "of": 7,
+    "then": 144
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Burning Sun's Avatar 6/6: Attack Talrand, 7 life, 2 untapped creature(s) / Captain Lannery Storm 3/2 [Haste]: Attack Talrand, 7 life, 2 untapped creature(s) / Carrion Screecher 3/1 [Flying]: Attack Talrand, 7 life, 2 untapped creature(s) / Pathmaker Initiate 2/1: Attack Talrand, 7 life, 2 untapped creature(s)",
+    "of": 16,
+    "then": 145
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 146
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Cast Chandra's Pyrohelix {1}{R}",
+    "of": 3,
+    "then": 147
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Chandra's Pyrohelix",
+     "Choose targets",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Nimble Obstructionist 3/1 (Talrand's, Battlefield)",
+    "of": 36,
+    "then": 148
+   },
+   {
+    "ask": [
+     "declare_blockers",
+     "",
+     "Declare blockers: one choice for each creature that can block",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Merfolk Token 1/1 [Hexproof]: Block Rakdos's Pathmaker Initiate 2/1 (attacking you)": -1,
+     "Merfolk Token 1/1 [Hexproof]: Block Rakdos's Burning Sun's Avatar 6/6 (attacking you)": -1,
+     "Merfolk Token 1/1 [Hexproof]: Don't block": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 103
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 151
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Burning Sun's Avatar 6/6: Attack Talrand, 2 life, 3 untapped creature(s) / Captain Lannery Storm 3/2 [Haste]: Attack Talrand, 2 life, 3 untapped creature(s) / Carrion Screecher 3/1 [Flying]: Attack Talrand, 2 life, 3 untapped creature(s) / Pathmaker Initiate 2/1: Attack Talrand, 2 life, 3 untapped creature(s)",
+    "of": 16,
+    "then": 152
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 153
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Cast Chandra's Pyrohelix {1}{R}",
+    "of": 3,
+    "then": 154
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Chandra's Pyrohelix",
+     "Choose targets",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Nimble Obstructionist 3/1 (Talrand's, Battlefield)",
+    "of": 36,
+    "then": 155
+   },
+   {
+    "ask": [
+     "declare_blockers",
+     "",
+     "Declare blockers: one choice for each creature that can block",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Merfolk Token 1/1 [Hexproof]: Block Rakdos's Pathmaker Initiate 2/1 (attacking you) / Merfolk Token 1/1 [Hexproof]: Block Rakdos's Pathmaker Initiate 2/1 (attacking you)": 156,
+     "Merfolk Token 1/1 [Hexproof]: Block Rakdos's Burning Sun's Avatar 6/6 (attacking you) / Merfolk Token 1/1 [Hexproof]: Block Rakdos's Pathmaker Initiate 2/1 (attacking you)": -1,
+     "Merfolk Token 1/1 [Hexproof]: Block Rakdos's Pathmaker Initiate 2/1 (attacking you) / Merfolk Token 1/1 [Hexproof]: Don't block": -1,
+     "Merfolk Token 1/1 [Hexproof]: Block Rakdos's Burning Sun's Avatar 6/6 (attacking you) / Merfolk Token 1/1 [Hexproof]: Block Rakdos's Burning Sun's Avatar 6/6 (attacking you)": 157,
+     "Merfolk Token 1/1 [Hexproof]: Block Rakdos's Burning Sun's Avatar 6/6 (attacking you) / Merfolk Token 1/1 [Hexproof]: Don't block": -1,
+     "Merfolk Token 1/1 [Hexproof]: Don't block / Merfolk Token 1/1 [Hexproof]: Don't block": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Pathmaker Initiate",
+     "Combat damage: 2 to divide among the blockers. How much to Merfolk Token 1/1 (Talrand's, Battlefield) (lethal is 1)?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "0",
+    "of": 3,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Burning Sun's Avatar",
+     "Combat damage: 6 to divide among the blockers. How much to Merfolk Token 1/1 (Talrand's, Battlefield) (lethal is 1)?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "0",
+    "of": 7,
+    "then": -1
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Burning Sun's Avatar 6/6: Attack Talrand, 12 life, 3 untapped creature(s) / Captain Lannery Storm 3/2 [Haste]: Attack Talrand, 12 life, 3 untapped creature(s) / Carrion Screecher 3/1 [Flying]: Attack Talrand, 12 life, 3 untapped creature(s) / Combat Celebrant 4/1: Attack Talrand, 12 life, 3 untapped creature(s)",
+    "of": 16,
+    "then": 159
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "",
+     "Choose the attackers to exert, if any",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Combat Celebrant {2}{R} — Creature - Human Warrior",
+    "of": 2,
+    "then": 160
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "",
+     "Order your simultaneous triggers: list all of them, the first to resolve first",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Combat Celebrant (trigger) / Captain Lannery Storm (trigger)",
+    "of": 1,
+    "then": 161
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 162
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 163
+   },
+   {
+    "ask": [
+     "declare_blockers",
+     "",
+     "Declare blockers: one choice for each creature that can block",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Merfolk Token 1/1 [Hexproof]: Block Rakdos's Burning Sun's Avatar 6/6 (attacking you) / Merfolk Token 1/1 [Hexproof]: Block Rakdos's Burning Sun's Avatar 6/6 (attacking you) / Merfolk Token 1/1 [Hexproof]: Block Rakdos's Burning Sun's Avatar 6/6 (attacking you)": 164,
+     "Merfolk Token 1/1 [Hexproof]: Block Rakdos's Burning Sun's Avatar 6/6 (attacking you) / Merfolk Token 1/1 [Hexproof]: Block Rakdos's Burning Sun's Avatar 6/6 (attacking you) / Merfolk Token 1/1 [Hexproof]: Don't block": 174,
+     "Merfolk Token 1/1 [Hexproof]: Block Rakdos's Burning Sun's Avatar 6/6 (attacking you) / Merfolk Token 1/1 [Hexproof]: Don't block / Merfolk Token 1/1 [Hexproof]: Don't block": 183,
+     "Merfolk Token 1/1 [Hexproof]: Don't block / Merfolk Token 1/1 [Hexproof]: Don't block / Merfolk Token 1/1 [Hexproof]: Don't block": 191
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 165
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Burning Sun's Avatar",
+     "Combat damage: 6 to divide among the blockers. How much to Merfolk Token 1/1 (Talrand's, Battlefield) (lethal is 1)?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "0",
+    "of": 7,
+    "then": 166
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Burning Sun's Avatar",
+     "Combat damage: 6 to divide among the blockers. How much to Merfolk Token 1/1 (Talrand's, Battlefield) (lethal is 1)?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "0",
+    "of": 7,
+    "then": 167
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Burning Sun's Avatar 6/6: Attack Talrand, 5 life, 2 untapped creature(s) / Captain Lannery Storm 3/2 [Haste]: Attack Talrand, 5 life, 2 untapped creature(s) / Carrion Screecher 3/1 [Flying]: Attack Talrand, 5 life, 2 untapped creature(s) / Pathmaker Initiate 2/1: Attack Talrand, 5 life, 2 untapped creature(s)",
+    "of": 16,
+    "then": 168
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 169
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Cast Chandra's Pyrohelix {1}{R}",
+    "of": 3,
+    "then": 170
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Chandra's Pyrohelix",
+     "Choose targets",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Talrand, 5 life",
+    "of": 28,
+    "then": 171
+   },
+   {
+    "ask": [
+     "declare_blockers",
+     "",
+     "Declare blockers: one choice for each creature that can block",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Merfolk Token 1/1 [Hexproof]: Block Rakdos's Pathmaker Initiate 2/1 (attacking you) / Merfolk Token 1/1 [Hexproof]: Block Rakdos's Pathmaker Initiate 2/1 (attacking you)": 172,
+     "Merfolk Token 1/1 [Hexproof]: Block Rakdos's Burning Sun's Avatar 6/6 (attacking you) / Merfolk Token 1/1 [Hexproof]: Block Rakdos's Pathmaker Initiate 2/1 (attacking you)": -1,
+     "Merfolk Token 1/1 [Hexproof]: Block Rakdos's Pathmaker Initiate 2/1 (attacking you) / Merfolk Token 1/1 [Hexproof]: Don't block": -1,
+     "Merfolk Token 1/1 [Hexproof]: Block Rakdos's Burning Sun's Avatar 6/6 (attacking you) / Merfolk Token 1/1 [Hexproof]: Block Rakdos's Burning Sun's Avatar 6/6 (attacking you)": 173,
+     "Merfolk Token 1/1 [Hexproof]: Block Rakdos's Burning Sun's Avatar 6/6 (attacking you) / Merfolk Token 1/1 [Hexproof]: Don't block": -1,
+     "Merfolk Token 1/1 [Hexproof]: Don't block / Merfolk Token 1/1 [Hexproof]: Don't block": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Pathmaker Initiate",
+     "Combat damage: 2 to divide among the blockers. How much to Merfolk Token 1/1 (Talrand's, Battlefield) (lethal is 1)?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "0",
+    "of": 3,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Burning Sun's Avatar",
+     "Combat damage: 6 to divide among the blockers. How much to Merfolk Token 1/1 (Talrand's, Battlefield) (lethal is 1)?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "0",
+    "of": 7,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 175
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Burning Sun's Avatar",
+     "Combat damage: 6 to divide among the blockers. How much to Merfolk Token 1/1 (Talrand's, Battlefield) (lethal is 1)?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "0",
+    "of": 7,
+    "then": 176
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Burning Sun's Avatar 6/6: Attack Talrand, 5 life, 2 untapped creature(s) / Captain Lannery Storm 3/2 [Haste]: Attack Talrand, 5 life, 2 untapped creature(s) / Carrion Screecher 3/1 [Flying]: Attack Talrand, 5 life, 2 untapped creature(s) / Pathmaker Initiate 2/1: Attack Talrand, 5 life, 2 untapped creature(s)",
+    "of": 16,
+    "then": 177
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 178
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Cast Chandra's Pyrohelix {1}{R}",
+    "of": 3,
+    "then": 179
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Chandra's Pyrohelix",
+     "Choose targets",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Talrand, 5 life",
+    "of": 28,
+    "then": 180
+   },
+   {
+    "ask": [
+     "declare_blockers",
+     "",
+     "Declare blockers: one choice for each creature that can block",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Merfolk Token 1/1 [Hexproof] #2: Block Rakdos's Pathmaker Initiate 2/1 (attacking you) / Merfolk Token 1/1 [Hexproof]: Block Rakdos's Pathmaker Initiate 2/1 (attacking you)": 181,
+     "Merfolk Token 1/1 [Hexproof] #2: Block Rakdos's Burning Sun's Avatar 6/6 (attacking you) / Merfolk Token 1/1 [Hexproof]: Block Rakdos's Pathmaker Initiate 2/1 (attacking you)": -1,
+     "Merfolk Token 1/1 [Hexproof] #2: Don't block / Merfolk Token 1/1 [Hexproof]: Block Rakdos's Pathmaker Initiate 2/1 (attacking you)": -1,
+     "Merfolk Token 1/1 [Hexproof] #2: Block Rakdos's Pathmaker Initiate 2/1 (attacking you) / Merfolk Token 1/1 [Hexproof]: Block Rakdos's Burning Sun's Avatar 6/6 (attacking you)": -1,
+     "Merfolk Token 1/1 [Hexproof] #2: Block Rakdos's Burning Sun's Avatar 6/6 (attacking you) / Merfolk Token 1/1 [Hexproof]: Block Rakdos's Burning Sun's Avatar 6/6 (attacking you)": 182,
+     "Merfolk Token 1/1 [Hexproof] #2: Don't block / Merfolk Token 1/1 [Hexproof]: Block Rakdos's Burning Sun's Avatar 6/6 (attacking you)": -1,
+     "Merfolk Token 1/1 [Hexproof] #2: Block Rakdos's Pathmaker Initiate 2/1 (attacking you) / Merfolk Token 1/1 [Hexproof]: Don't block": -1,
+     "Merfolk Token 1/1 [Hexproof] #2: Block Rakdos's Burning Sun's Avatar 6/6 (attacking you) / Merfolk Token 1/1 [Hexproof]: Don't block": -1,
+     "Merfolk Token 1/1 [Hexproof] #2: Don't block / Merfolk Token 1/1 [Hexproof]: Don't block": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Pathmaker Initiate",
+     "Combat damage: 2 to divide among the blockers. How much to Merfolk Token 1/1 (Talrand's, Battlefield) (lethal is 1)?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "0",
+    "of": 3,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Burning Sun's Avatar",
+     "Combat damage: 6 to divide among the blockers. How much to Merfolk Token 1/1 (Talrand's, Battlefield) (lethal is 1)?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "0",
+    "of": 7,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 184
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Burning Sun's Avatar 6/6: Attack Talrand, 5 life, 2 untapped creature(s) / Captain Lannery Storm 3/2 [Haste]: Attack Talrand, 5 life, 2 untapped creature(s) / Carrion Screecher 3/1 [Flying]: Attack Talrand, 5 life, 2 untapped creature(s) / Pathmaker Initiate 2/1: Attack Talrand, 5 life, 2 untapped creature(s)",
+    "of": 16,
+    "then": 185
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 186
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Cast Chandra's Pyrohelix {1}{R}",
+    "of": 3,
+    "then": 187
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Chandra's Pyrohelix",
+     "Choose targets",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Talrand, 5 life",
+    "of": 28,
+    "then": 188
+   },
+   {
+    "ask": [
+     "declare_blockers",
+     "",
+     "Declare blockers: one choice for each creature that can block",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Merfolk Token 1/1 [Hexproof]: Block Rakdos's Pathmaker Initiate 2/1 (attacking you) / Merfolk Token 1/1 [Hexproof]: Block Rakdos's Pathmaker Initiate 2/1 (attacking you)": 189,
+     "Merfolk Token 1/1 [Hexproof]: Block Rakdos's Burning Sun's Avatar 6/6 (attacking you) / Merfolk Token 1/1 [Hexproof]: Block Rakdos's Pathmaker Initiate 2/1 (attacking you)": -1,
+     "Merfolk Token 1/1 [Hexproof]: Block Rakdos's Pathmaker Initiate 2/1 (attacking you) / Merfolk Token 1/1 [Hexproof]: Don't block": -1,
+     "Merfolk Token 1/1 [Hexproof]: Block Rakdos's Burning Sun's Avatar 6/6 (attacking you) / Merfolk Token 1/1 [Hexproof]: Block Rakdos's Burning Sun's Avatar 6/6 (attacking you)": 190,
+     "Merfolk Token 1/1 [Hexproof]: Block Rakdos's Burning Sun's Avatar 6/6 (attacking you) / Merfolk Token 1/1 [Hexproof]: Don't block": -1,
+     "Merfolk Token 1/1 [Hexproof]: Don't block / Merfolk Token 1/1 [Hexproof]: Don't block": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Pathmaker Initiate",
+     "Combat damage: 2 to divide among the blockers. How much to Merfolk Token 1/1 (Talrand's, Battlefield) (lethal is 1)?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "0",
+    "of": 3,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Burning Sun's Avatar",
+     "Combat damage: 6 to divide among the blockers. How much to Merfolk Token 1/1 (Talrand's, Battlefield) (lethal is 1)?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "0",
+    "of": 7,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Combat Celebrant",
+     "Combat damage: 4 to divide among the blockers. How much to Merfolk Token 1/1 (Talrand's, Battlefield) (lethal is 1)?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "0",
+    "of": 5,
+    "then": 193
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Combat Celebrant",
+     "Combat damage: 4 to divide among the blockers. How much to Merfolk Token 1/1 (Talrand's, Battlefield) (lethal is 1)?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "0",
+    "of": 5,
+    "then": 194
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Burning Sun's Avatar 6/6: Attack Talrand, 12 life, 3 untapped creature(s) / Captain Lannery Storm 3/2 [Haste]: Attack Talrand, 12 life, 3 untapped creature(s) / Carrion Screecher 3/1 [Flying]: Don't attack / Combat Celebrant 4/1: Attack Talrand, 12 life, 3 untapped creature(s)",
+    "of": 16,
+    "then": 195
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "",
+     "Choose the attackers to exert, if any",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Combat Celebrant {2}{R} — Creature - Human Warrior",
+    "of": 2,
+    "then": 196
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "",
+     "Order your simultaneous triggers: list all of them, the first to resolve first",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Combat Celebrant (trigger) / Captain Lannery Storm (trigger)",
+    "of": 1,
+    "then": 197
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 198
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 199
+   },
+   {
+    "ask": [
+     "declare_blockers",
+     "",
+     "Declare blockers: one choice for each creature that can block",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Merfolk Token 1/1 [Hexproof]: Block Rakdos's Burning Sun's Avatar 6/6 (attacking you) / Merfolk Token 1/1 [Hexproof]: Block Rakdos's Burning Sun's Avatar 6/6 (attacking you) / Nimble Obstructionist 3/1 [Cycling:2 U, Flash, Flying]: Block Rakdos's Burning Sun's Avatar 6/6 (attacking you)": 200,
+     "Merfolk Token 1/1 [Hexproof]: Block Rakdos's Burning Sun's Avatar 6/6 (attacking you) / Merfolk Token 1/1 [Hexproof]: Don't block / Nimble Obstructionist 3/1 [Cycling:2 U, Flash, Flying]: Block Rakdos's Burning Sun's Avatar 6/6 (attacking you)": 207,
+     "Merfolk Token 1/1 [Hexproof]: Don't block / Merfolk Token 1/1 [Hexproof]: Don't block / Nimble Obstructionist 3/1 [Cycling:2 U, Flash, Flying]: Block Rakdos's Burning Sun's Avatar 6/6 (attacking you)": 213,
+     "Merfolk Token 1/1 [Hexproof]: Block Rakdos's Burning Sun's Avatar 6/6 (attacking you) / Merfolk Token 1/1 [Hexproof]: Block Rakdos's Burning Sun's Avatar 6/6 (attacking you) / Nimble Obstructionist 3/1 [Cycling:2 U, Flash, Flying]: Don't block": 214,
+     "Merfolk Token 1/1 [Hexproof]: Block Rakdos's Burning Sun's Avatar 6/6 (attacking you) / Merfolk Token 1/1 [Hexproof]: Don't block / Nimble Obstructionist 3/1 [Cycling:2 U, Flash, Flying]: Don't block": 220,
+     "Merfolk Token 1/1 [Hexproof]: Don't block / Merfolk Token 1/1 [Hexproof]: Don't block / Nimble Obstructionist 3/1 [Cycling:2 U, Flash, Flying]: Don't block": 225
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 201
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Burning Sun's Avatar",
+     "Combat damage: 6 to divide among the blockers. How much to Nimble Obstructionist 3/1 (Talrand's, Battlefield) (lethal is 1)?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "0",
+    "of": 7,
+    "then": 202
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Burning Sun's Avatar",
+     "Combat damage: 6 to divide among the blockers. How much to Merfolk Token 1/1 (Talrand's, Battlefield) (lethal is 1)?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "0",
+    "of": 7,
+    "then": 203
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Burning Sun's Avatar 6/6: Attack Talrand, 7 life, 2 untapped creature(s) / Captain Lannery Storm 3/2 [Haste]: Attack Talrand, 7 life, 2 untapped creature(s) / Carrion Screecher 3/1 [Flying]: Attack Talrand, 7 life, 2 untapped creature(s) / Pathmaker Initiate 2/1: Attack Talrand, 7 life, 2 untapped creature(s)",
+    "of": 16,
+    "then": 204
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 205
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Cast Chandra's Pyrohelix {1}{R}",
+    "of": 3,
+    "then": 206
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Chandra's Pyrohelix",
+     "Choose targets",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Nimble Obstructionist 3/1 (Talrand's, Battlefield)",
+    "of": 36,
+    "then": 35
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 208
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Burning Sun's Avatar",
+     "Combat damage: 6 to divide among the blockers. How much to Nimble Obstructionist 3/1 (Talrand's, Battlefield) (lethal is 1)?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "0",
+    "of": 7,
+    "then": 209
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Burning Sun's Avatar 6/6: Attack Talrand, 7 life, 2 untapped creature(s) / Captain Lannery Storm 3/2 [Haste]: Attack Talrand, 7 life, 2 untapped creature(s) / Carrion Screecher 3/1 [Flying]: Attack Talrand, 7 life, 2 untapped creature(s) / Pathmaker Initiate 2/1: Attack Talrand, 7 life, 2 untapped creature(s)",
+    "of": 16,
+    "then": 210
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 211
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Cast Chandra's Pyrohelix {1}{R}",
+    "of": 3,
+    "then": 212
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Chandra's Pyrohelix",
+     "Choose targets",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Nimble Obstructionist 3/1 (Talrand's, Battlefield)",
+    "of": 36,
+    "then": 42
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 44
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 215
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Burning Sun's Avatar",
+     "Combat damage: 6 to divide among the blockers. How much to Merfolk Token 1/1 (Talrand's, Battlefield) (lethal is 1)?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "0",
+    "of": 7,
+    "then": 216
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Burning Sun's Avatar 6/6: Attack Talrand, 7 life, 2 untapped creature(s) / Captain Lannery Storm 3/2 [Haste]: Attack Talrand, 7 life, 2 untapped creature(s) / Carrion Screecher 3/1 [Flying]: Attack Talrand, 7 life, 2 untapped creature(s) / Pathmaker Initiate 2/1: Attack Talrand, 7 life, 2 untapped creature(s)",
+    "of": 16,
+    "then": 217
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 218
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Cast Chandra's Pyrohelix {1}{R}",
+    "of": 3,
+    "then": 219
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Chandra's Pyrohelix",
+     "Choose targets",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Nimble Obstructionist 3/1 (Talrand's, Battlefield)",
+    "of": 36,
+    "then": 57
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 221
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Burning Sun's Avatar 6/6: Attack Talrand, 7 life, 2 untapped creature(s) / Captain Lannery Storm 3/2 [Haste]: Attack Talrand, 7 life, 2 untapped creature(s) / Carrion Screecher 3/1 [Flying]: Attack Talrand, 7 life, 2 untapped creature(s) / Pathmaker Initiate 2/1: Attack Talrand, 7 life, 2 untapped creature(s)",
+    "of": 16,
+    "then": 222
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 223
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Cast Chandra's Pyrohelix {1}{R}",
+    "of": 3,
+    "then": 224
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Chandra's Pyrohelix",
+     "Choose targets",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Nimble Obstructionist 3/1 (Talrand's, Battlefield)",
+    "of": 36,
+    "then": 63
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 226
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Burning Sun's Avatar 6/6: Attack Talrand, 2 life, 3 untapped creature(s) / Captain Lannery Storm 3/2 [Haste]: Attack Talrand, 2 life, 3 untapped creature(s) / Carrion Screecher 3/1 [Flying]: Attack Talrand, 2 life, 3 untapped creature(s) / Pathmaker Initiate 2/1: Attack Talrand, 2 life, 3 untapped creature(s)",
+    "of": 16,
+    "then": 227
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 228
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Cast Chandra's Pyrohelix {1}{R}",
+    "of": 3,
+    "then": 229
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Chandra's Pyrohelix",
+     "Choose targets",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Nimble Obstructionist 3/1 (Talrand's, Battlefield)",
+    "of": 36,
+    "then": 69
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Combat Celebrant",
+     "Combat damage: 4 to divide among the blockers. How much to Merfolk Token 1/1 (Talrand's, Battlefield) (lethal is 1)?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "0",
+    "of": 5,
+    "then": 231
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Burning Sun's Avatar 6/6: Attack Talrand, 12 life, 3 untapped creature(s) / Captain Lannery Storm 3/2 [Haste]: Attack Talrand, 12 life, 3 untapped creature(s) / Carrion Screecher 3/1 [Flying]: Don't attack / Combat Celebrant 4/1: Attack Talrand, 12 life, 3 untapped creature(s)",
+    "of": 16,
+    "then": 232
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "",
+     "Choose the attackers to exert, if any",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Combat Celebrant {2}{R} — Creature - Human Warrior",
+    "of": 2,
+    "then": 233
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "",
+     "Order your simultaneous triggers: list all of them, the first to resolve first",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Combat Celebrant (trigger) / Captain Lannery Storm (trigger)",
+    "of": 1,
+    "then": 234
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 235
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 236
+   },
+   {
+    "ask": [
+     "declare_blockers",
+     "",
+     "Declare blockers: one choice for each creature that can block",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Merfolk Token 1/1 [Hexproof] #2: Block Rakdos's Burning Sun's Avatar 6/6 (attacking you) / Merfolk Token 1/1 [Hexproof]: Block Rakdos's Burning Sun's Avatar 6/6 (attacking you) / Nimble Obstructionist 3/1 [Cycling:2 U, Flash, Flying]: Block Rakdos's Burning Sun's Avatar 6/6 (attacking you)": 237,
+     "Merfolk Token 1/1 [Hexproof] #2: Don't block / Merfolk Token 1/1 [Hexproof]: Block Rakdos's Burning Sun's Avatar 6/6 (attacking you) / Nimble Obstructionist 3/1 [Cycling:2 U, Flash, Flying]: Block Rakdos's Burning Sun's Avatar 6/6 (attacking you)": 240,
+     "Merfolk Token 1/1 [Hexproof] #2: Block Rakdos's Burning Sun's Avatar 6/6 (attacking you) / Merfolk Token 1/1 [Hexproof]: Don't block / Nimble Obstructionist 3/1 [Cycling:2 U, Flash, Flying]: Block Rakdos's Burning Sun's Avatar 6/6 (attacking you)": 246,
+     "Merfolk Token 1/1 [Hexproof] #2: Don't block / Merfolk Token 1/1 [Hexproof]: Don't block / Nimble Obstructionist 3/1 [Cycling:2 U, Flash, Flying]: Block Rakdos's Burning Sun's Avatar 6/6 (attacking you)": 248,
+     "Merfolk Token 1/1 [Hexproof] #2: Block Rakdos's Burning Sun's Avatar 6/6 (attacking you) / Merfolk Token 1/1 [Hexproof]: Block Rakdos's Burning Sun's Avatar 6/6 (attacking you) / Nimble Obstructionist 3/1 [Cycling:2 U, Flash, Flying]: Don't block": 249,
+     "Merfolk Token 1/1 [Hexproof] #2: Don't block / Merfolk Token 1/1 [Hexproof]: Block Rakdos's Burning Sun's Avatar 6/6 (attacking you) / Nimble Obstructionist 3/1 [Cycling:2 U, Flash, Flying]: Don't block": 251,
+     "Merfolk Token 1/1 [Hexproof] #2: Block Rakdos's Burning Sun's Avatar 6/6 (attacking you) / Merfolk Token 1/1 [Hexproof]: Don't block / Nimble Obstructionist 3/1 [Cycling:2 U, Flash, Flying]: Don't block": 256,
+     "Merfolk Token 1/1 [Hexproof] #2: Don't block / Merfolk Token 1/1 [Hexproof]: Don't block / Nimble Obstructionist 3/1 [Cycling:2 U, Flash, Flying]: Don't block": 257
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 238
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Burning Sun's Avatar",
+     "Combat damage: 6 to divide among the blockers. How much to Nimble Obstructionist 3/1 (Talrand's, Battlefield) (lethal is 1)?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "0",
+    "of": 7,
+    "then": 239
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Burning Sun's Avatar",
+     "Combat damage: 6 to divide among the blockers. How much to Merfolk Token 1/1 (Talrand's, Battlefield) (lethal is 1)?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "0",
+    "of": 7,
+    "then": 203
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 241
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Burning Sun's Avatar",
+     "Combat damage: 6 to divide among the blockers. How much to Nimble Obstructionist 3/1 (Talrand's, Battlefield) (lethal is 1)?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "0",
+    "of": 7,
+    "then": 242
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Burning Sun's Avatar 6/6: Attack Talrand, 7 life, 2 untapped creature(s) / Captain Lannery Storm 3/2 [Haste]: Attack Talrand, 7 life, 2 untapped creature(s) / Carrion Screecher 3/1 [Flying]: Attack Talrand, 7 life, 2 untapped creature(s) / Pathmaker Initiate 2/1: Attack Talrand, 7 life, 2 untapped creature(s)",
+    "of": 16,
+    "then": 243
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 244
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Cast Chandra's Pyrohelix {1}{R}",
+    "of": 3,
+    "then": 245
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Chandra's Pyrohelix",
+     "Choose targets",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Nimble Obstructionist 3/1 (Talrand's, Battlefield)",
+    "of": 36,
+    "then": 89
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 247
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Burning Sun's Avatar",
+     "Combat damage: 6 to divide among the blockers. How much to Nimble Obstructionist 3/1 (Talrand's, Battlefield) (lethal is 1)?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "0",
+    "of": 7,
+    "then": 209
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 93
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 250
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Burning Sun's Avatar",
+     "Combat damage: 6 to divide among the blockers. How much to Merfolk Token 1/1 (Talrand's, Battlefield) (lethal is 1)?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "0",
+    "of": 7,
+    "then": 216
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 252
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Burning Sun's Avatar 6/6: Attack Talrand, 7 life, 2 untapped creature(s) / Captain Lannery Storm 3/2 [Haste]: Attack Talrand, 7 life, 2 untapped creature(s) / Carrion Screecher 3/1 [Flying]: Attack Talrand, 7 life, 2 untapped creature(s) / Pathmaker Initiate 2/1: Attack Talrand, 7 life, 2 untapped creature(s)",
+    "of": 16,
+    "then": 253
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 254
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Cast Chandra's Pyrohelix {1}{R}",
+    "of": 3,
+    "then": 255
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Chandra's Pyrohelix",
+     "Choose targets",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Nimble Obstructionist 3/1 (Talrand's, Battlefield)",
+    "of": 36,
+    "then": 107
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 221
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 258
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Burning Sun's Avatar 6/6: Attack Talrand, 2 life, 3 untapped creature(s) / Captain Lannery Storm 3/2 [Haste]: Attack Talrand, 2 life, 3 untapped creature(s) / Carrion Screecher 3/1 [Flying]: Attack Talrand, 2 life, 3 untapped creature(s) / Pathmaker Initiate 2/1: Attack Talrand, 2 life, 3 untapped creature(s)",
+    "of": 16,
+    "then": 259
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 260
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Cast Chandra's Pyrohelix {1}{R}",
+    "of": 3,
+    "then": 261
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Chandra's Pyrohelix",
+     "Choose targets",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Nimble Obstructionist 3/1 (Talrand's, Battlefield)",
+    "of": 36,
+    "then": 114
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Burning Sun's Avatar 6/6: Attack Talrand, 12 life, 3 untapped creature(s) / Captain Lannery Storm 3/2 [Haste]: Attack Talrand, 12 life, 3 untapped creature(s) / Carrion Screecher 3/1 [Flying]: Don't attack / Combat Celebrant 4/1: Attack Talrand, 12 life, 3 untapped creature(s)",
+    "of": 16,
+    "then": 263
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "",
+     "Choose the attackers to exert, if any",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Combat Celebrant {2}{R} — Creature - Human Warrior",
+    "of": 2,
+    "then": 264
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "",
+     "Order your simultaneous triggers: list all of them, the first to resolve first",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Combat Celebrant (trigger) / Captain Lannery Storm (trigger)",
+    "of": 1,
+    "then": 265
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 266
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 267
+   },
+   {
+    "ask": [
+     "declare_blockers",
+     "",
+     "Declare blockers: one choice for each creature that can block",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Merfolk Token 1/1 [Hexproof]: Block Rakdos's Burning Sun's Avatar 6/6 (attacking you) / Merfolk Token 1/1 [Hexproof]: Block Rakdos's Burning Sun's Avatar 6/6 (attacking you) / Nimble Obstructionist 3/1 [Cycling:2 U, Flash, Flying]: Block Rakdos's Burning Sun's Avatar 6/6 (attacking you)": 268,
+     "Merfolk Token 1/1 [Hexproof]: Block Rakdos's Burning Sun's Avatar 6/6 (attacking you) / Merfolk Token 1/1 [Hexproof]: Don't block / Nimble Obstructionist 3/1 [Cycling:2 U, Flash, Flying]: Block Rakdos's Burning Sun's Avatar 6/6 (attacking you)": 275,
+     "Merfolk Token 1/1 [Hexproof]: Don't block / Merfolk Token 1/1 [Hexproof]: Don't block / Nimble Obstructionist 3/1 [Cycling:2 U, Flash, Flying]: Block Rakdos's Burning Sun's Avatar 6/6 (attacking you)": 277,
+     "Merfolk Token 1/1 [Hexproof]: Block Rakdos's Burning Sun's Avatar 6/6 (attacking you) / Merfolk Token 1/1 [Hexproof]: Block Rakdos's Burning Sun's Avatar 6/6 (attacking you) / Nimble Obstructionist 3/1 [Cycling:2 U, Flash, Flying]: Don't block": 278,
+     "Merfolk Token 1/1 [Hexproof]: Block Rakdos's Burning Sun's Avatar 6/6 (attacking you) / Merfolk Token 1/1 [Hexproof]: Don't block / Nimble Obstructionist 3/1 [Cycling:2 U, Flash, Flying]: Don't block": 284,
+     "Merfolk Token 1/1 [Hexproof]: Don't block / Merfolk Token 1/1 [Hexproof]: Don't block / Nimble Obstructionist 3/1 [Cycling:2 U, Flash, Flying]: Don't block": 285
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 269
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Burning Sun's Avatar",
+     "Combat damage: 6 to divide among the blockers. How much to Nimble Obstructionist 3/1 (Talrand's, Battlefield) (lethal is 1)?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "0",
+    "of": 7,
+    "then": 270
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Burning Sun's Avatar",
+     "Combat damage: 6 to divide among the blockers. How much to Merfolk Token 1/1 (Talrand's, Battlefield) (lethal is 1)?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "0",
+    "of": 7,
+    "then": 271
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Burning Sun's Avatar 6/6: Attack Talrand, 7 life, 2 untapped creature(s) / Captain Lannery Storm 3/2 [Haste]: Attack Talrand, 7 life, 2 untapped creature(s) / Carrion Screecher 3/1 [Flying]: Attack Talrand, 7 life, 2 untapped creature(s) / Pathmaker Initiate 2/1: Attack Talrand, 7 life, 2 untapped creature(s)",
+    "of": 16,
+    "then": 272
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 273
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Cast Chandra's Pyrohelix {1}{R}",
+    "of": 3,
+    "then": 274
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Chandra's Pyrohelix",
+     "Choose targets",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Nimble Obstructionist 3/1 (Talrand's, Battlefield)",
+    "of": 36,
+    "then": 131
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 276
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Burning Sun's Avatar",
+     "Combat damage: 6 to divide among the blockers. How much to Nimble Obstructionist 3/1 (Talrand's, Battlefield) (lethal is 1)?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "0",
+    "of": 7,
+    "then": 242
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 135
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 279
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Burning Sun's Avatar",
+     "Combat damage: 6 to divide among the blockers. How much to Merfolk Token 1/1 (Talrand's, Battlefield) (lethal is 1)?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "0",
+    "of": 7,
+    "then": 280
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Burning Sun's Avatar 6/6: Attack Talrand, 7 life, 2 untapped creature(s) / Captain Lannery Storm 3/2 [Haste]: Attack Talrand, 7 life, 2 untapped creature(s) / Carrion Screecher 3/1 [Flying]: Attack Talrand, 7 life, 2 untapped creature(s) / Pathmaker Initiate 2/1: Attack Talrand, 7 life, 2 untapped creature(s)",
+    "of": 16,
+    "then": 281
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 282
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Cast Chandra's Pyrohelix {1}{R}",
+    "of": 3,
+    "then": 283
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Chandra's Pyrohelix",
+     "Choose targets",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Nimble Obstructionist 3/1 (Talrand's, Battlefield)",
+    "of": 36,
+    "then": 148
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 252
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 286
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Burning Sun's Avatar 6/6: Attack Talrand, 2 life, 3 untapped creature(s) / Captain Lannery Storm 3/2 [Haste]: Attack Talrand, 2 life, 3 untapped creature(s) / Carrion Screecher 3/1 [Flying]: Attack Talrand, 2 life, 3 untapped creature(s) / Pathmaker Initiate 2/1: Attack Talrand, 2 life, 3 untapped creature(s)",
+    "of": 16,
+    "then": 287
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 288
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Cast Chandra's Pyrohelix {1}{R}",
+    "of": 3,
+    "then": 289
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Chandra's Pyrohelix",
+     "Choose targets",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Nimble Obstructionist 3/1 (Talrand's, Battlefield)",
+    "of": 36,
+    "then": 155
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Burning Sun's Avatar 6/6: Attack Talrand, 9 life, 4 untapped creature(s) / Captain Lannery Storm 3/2 [Haste]: Attack Talrand, 9 life, 4 untapped creature(s) / Carrion Screecher 3/1 [Flying]: Don't attack / Combat Celebrant 4/1: Attack Talrand, 9 life, 4 untapped creature(s)",
+    "of": 16,
+    "then": 291
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "",
+     "Choose the attackers to exert, if any",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Combat Celebrant {2}{R} — Creature - Human Warrior",
+    "of": 2,
+    "then": 292
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "",
+     "Order your simultaneous triggers: list all of them, the first to resolve first",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Combat Celebrant (trigger) / Captain Lannery Storm (trigger)",
+    "of": 1,
+    "then": 293
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 294
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 295
+   },
+   {
+    "ask": [
+     "declare_blockers",
+     "",
+     "Declare blockers: one choice for each creature that can block",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Merfolk Token 1/1 [Hexproof]: Block Rakdos's Burning Sun's Avatar 6/6 (attacking you) / Merfolk Token 1/1 [Hexproof]: Block Rakdos's Burning Sun's Avatar 6/6 (attacking you) / Merfolk Token 1/1 [Hexproof]: Block Rakdos's Burning Sun's Avatar 6/6 (attacking you) / Nimble Obstructionist 3/1 [Cycling:2 U, Flash, Flying]: Block Rakdos's Burning Sun's Avatar 6/6 (attacking you)": 296,
+     "Merfolk Token 1/1 [Hexproof]: Block Rakdos's Burning Sun's Avatar 6/6 (attacking you) / Merfolk Token 1/1 [Hexproof]: Block Rakdos's Burning Sun's Avatar 6/6 (attacking you) / Merfolk Token 1/1 [Hexproof]: Don't block / Nimble Obstructionist 3/1 [Cycling:2 U, Flash, Flying]: Block Rakdos's Burning Sun's Avatar 6/6 (attacking you)": 349,
+     "Merfolk Token 1/1 [Hexproof]: Block Rakdos's Burning Sun's Avatar 6/6 (attacking you) / Merfolk Token 1/1 [Hexproof]: Don't block / Merfolk Token 1/1 [Hexproof]: Don't block / Nimble Obstructionist 3/1 [Cycling:2 U, Flash, Flying]: Block Rakdos's Burning Sun's Avatar 6/6 (attacking you)": 360,
+     "Merfolk Token 1/1 [Hexproof]: Don't block / Merfolk Token 1/1 [Hexproof]: Don't block / Merfolk Token 1/1 [Hexproof]: Don't block / Nimble Obstructionist 3/1 [Cycling:2 U, Flash, Flying]: Block Rakdos's Burning Sun's Avatar 6/6 (attacking you)": 370,
+     "Merfolk Token 1/1 [Hexproof]: Block Rakdos's Burning Sun's Avatar 6/6 (attacking you) / Merfolk Token 1/1 [Hexproof]: Block Rakdos's Burning Sun's Avatar 6/6 (attacking you) / Merfolk Token 1/1 [Hexproof]: Block Rakdos's Burning Sun's Avatar 6/6 (attacking you) / Nimble Obstructionist 3/1 [Cycling:2 U, Flash, Flying]: Don't block": 391,
+     "Merfolk Token 1/1 [Hexproof]: Block Rakdos's Burning Sun's Avatar 6/6 (attacking you) / Merfolk Token 1/1 [Hexproof]: Block Rakdos's Burning Sun's Avatar 6/6 (attacking you) / Merfolk Token 1/1 [Hexproof]: Don't block / Nimble Obstructionist 3/1 [Cycling:2 U, Flash, Flying]: Don't block": 402,
+     "Merfolk Token 1/1 [Hexproof]: Block Rakdos's Burning Sun's Avatar 6/6 (attacking you) / Merfolk Token 1/1 [Hexproof]: Don't block / Merfolk Token 1/1 [Hexproof]: Don't block / Nimble Obstructionist 3/1 [Cycling:2 U, Flash, Flying]: Don't block": 412,
+     "Merfolk Token 1/1 [Hexproof]: Don't block / Merfolk Token 1/1 [Hexproof]: Don't block / Merfolk Token 1/1 [Hexproof]: Don't block / Nimble Obstructionist 3/1 [Cycling:2 U, Flash, Flying]: Don't block": 421
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 297
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Burning Sun's Avatar",
+     "Combat damage: 6 to divide among the blockers. How much to Nimble Obstructionist 3/1 (Talrand's, Battlefield) (lethal is 1)?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "0",
+    "of": 7,
+    "then": 298
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Burning Sun's Avatar",
+     "Combat damage: 6 to divide among the blockers. How much to Merfolk Token 1/1 (Talrand's, Battlefield) (lethal is 1)?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "0",
+    "of": 7,
+    "then": 299
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Burning Sun's Avatar",
+     "Combat damage: 6 to divide among the blockers. How much to Merfolk Token 1/1 (Talrand's, Battlefield) (lethal is 1)?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "0",
+    "of": 7,
+    "then": 300
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Captain Lannery Storm 3/2 [Haste]: Attack Talrand, 4 life, 3 untapped creature(s) / Carrion Screecher 3/1 [Flying]: Attack Talrand, 4 life, 3 untapped creature(s) / Combat Celebrant 4/1: Attack Talrand, 4 life, 3 untapped creature(s) / Pathmaker Initiate 2/1: Attack Talrand, 4 life, 3 untapped creature(s)",
+    "of": 16,
+    "then": 301
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 302
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 303
+   },
+   {
+    "ask": [
+     "declare_blockers",
+     "",
+     "Declare blockers: one choice for each creature that can block",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Merfolk Token 1/1 [Hexproof]: Block Rakdos's Pathmaker Initiate 2/1 (attacking you) / Merfolk Token 1/1 [Hexproof]: Block Rakdos's Pathmaker Initiate 2/1 (attacking you) / Nimble Obstructionist 3/1 [Cycling:2 U, Flash, Flying]: Block Rakdos's Pathmaker Initiate 2/1 (attacking you)": 304,
+     "Merfolk Token 1/1 [Hexproof]: Block Rakdos's Combat Celebrant 4/1 (attacking you) / Merfolk Token 1/1 [Hexproof]: Block Rakdos's Pathmaker Initiate 2/1 (attacking you) / Nimble Obstructionist 3/1 [Cycling:2 U, Flash, Flying]: Block Rakdos's Pathmaker Initiate 2/1 (attacking you)": 307,
+     "Merfolk Token 1/1 [Hexproof]: Block Rakdos's Pathmaker Initiate 2/1 (attacking you) / Merfolk Token 1/1 [Hexproof]: Don't block / Nimble Obstructionist 3/1 [Cycling:2 U, Flash, Flying]: Block Rakdos's Pathmaker Initiate 2/1 (attacking you)": 309,
+     "Merfolk Token 1/1 [Hexproof]: Block Rakdos's Combat Celebrant 4/1 (attacking you) / Merfolk Token 1/1 [Hexproof]: Block Rakdos's Combat Celebrant 4/1 (attacking you) / Nimble Obstructionist 3/1 [Cycling:2 U, Flash, Flying]: Block Rakdos's Pathmaker Initiate 2/1 (attacking you)": 311,
+     "Merfolk Token 1/1 [Hexproof]: Block Rakdos's Combat Celebrant 4/1 (attacking you) / Merfolk Token 1/1 [Hexproof]: Don't block / Nimble Obstructionist 3/1 [Cycling:2 U, Flash, Flying]: Block Rakdos's Pathmaker Initiate 2/1 (attacking you)": 313,
+     "Merfolk Token 1/1 [Hexproof]: Don't block / Merfolk Token 1/1 [Hexproof]: Don't block / Nimble Obstructionist 3/1 [Cycling:2 U, Flash, Flying]: Block Rakdos's Pathmaker Initiate 2/1 (attacking you)": 314,
+     "Merfolk Token 1/1 [Hexproof]: Block Rakdos's Pathmaker Initiate 2/1 (attacking you) / Merfolk Token 1/1 [Hexproof]: Block Rakdos's Pathmaker Initiate 2/1 (attacking you) / Nimble Obstructionist 3/1 [Cycling:2 U, Flash, Flying]: Block Rakdos's Combat Celebrant 4/1 (attacking you)": 315,
+     "Merfolk Token 1/1 [Hexproof]: Block Rakdos's Combat Celebrant 4/1 (attacking you) / Merfolk Token 1/1 [Hexproof]: Block Rakdos's Pathmaker Initiate 2/1 (attacking you) / Nimble Obstructionist 3/1 [Cycling:2 U, Flash, Flying]: Block Rakdos's Combat Celebrant 4/1 (attacking you)": 317,
+     "Merfolk Token 1/1 [Hexproof]: Block Rakdos's Pathmaker Initiate 2/1 (attacking you) / Merfolk Token 1/1 [Hexproof]: Don't block / Nimble Obstructionist 3/1 [Cycling:2 U, Flash, Flying]: Block Rakdos's Combat Celebrant 4/1 (attacking you)": 319,
+     "Merfolk Token 1/1 [Hexproof]: Block Rakdos's Combat Celebrant 4/1 (attacking you) / Merfolk Token 1/1 [Hexproof]: Block Rakdos's Combat Celebrant 4/1 (attacking you) / Nimble Obstructionist 3/1 [Cycling:2 U, Flash, Flying]: Block Rakdos's Combat Celebrant 4/1 (attacking you)": 320,
+     "Merfolk Token 1/1 [Hexproof]: Block Rakdos's Combat Celebrant 4/1 (attacking you) / Merfolk Token 1/1 [Hexproof]: Don't block / Nimble Obstructionist 3/1 [Cycling:2 U, Flash, Flying]: Block Rakdos's Combat Celebrant 4/1 (attacking you)": 323,
+     "Merfolk Token 1/1 [Hexproof]: Don't block / Merfolk Token 1/1 [Hexproof]: Don't block / Nimble Obstructionist 3/1 [Cycling:2 U, Flash, Flying]: Block Rakdos's Combat Celebrant 4/1 (attacking you)": 325,
+     "Merfolk Token 1/1 [Hexproof]: Block Rakdos's Pathmaker Initiate 2/1 (attacking you) / Merfolk Token 1/1 [Hexproof]: Block Rakdos's Pathmaker Initiate 2/1 (attacking you) / Nimble Obstructionist 3/1 [Cycling:2 U, Flash, Flying]: Block Rakdos's Carrion Screecher 3/1 [Flying] (attacking you)": 326,
+     "Merfolk Token 1/1 [Hexproof]: Block Rakdos's Combat Celebrant 4/1 (attacking you) / Merfolk Token 1/1 [Hexproof]: Block Rakdos's Pathmaker Initiate 2/1 (attacking you) / Nimble Obstructionist 3/1 [Cycling:2 U, Flash, Flying]: Block Rakdos's Carrion Screecher 3/1 [Flying] (attacking you)": 328,
+     "Merfolk Token 1/1 [Hexproof]: Block Rakdos's Pathmaker Initiate 2/1 (attacking you) / Merfolk Token 1/1 [Hexproof]: Don't block / Nimble Obstructionist 3/1 [Cycling:2 U, Flash, Flying]: Block Rakdos's Carrion Screecher 3/1 [Flying] (attacking you)": 330,
+     "Merfolk Token 1/1 [Hexproof]: Block Rakdos's Combat Celebrant 4/1 (attacking you) / Merfolk Token 1/1 [Hexproof]: Block Rakdos's Combat Celebrant 4/1 (attacking you) / Nimble Obstructionist 3/1 [Cycling:2 U, Flash, Flying]: Block Rakdos's Carrion Screecher 3/1 [Flying] (attacking you)": 331,
+     "Merfolk Token 1/1 [Hexproof]: Block Rakdos's Combat Celebrant 4/1 (attacking you) / Merfolk Token 1/1 [Hexproof]: Don't block / Nimble Obstructionist 3/1 [Cycling:2 U, Flash, Flying]: Block Rakdos's Carrion Screecher 3/1 [Flying] (attacking you)": 336,
+     "Merfolk Token 1/1 [Hexproof]: Don't block / Merfolk Token 1/1 [Hexproof]: Don't block / Nimble Obstructionist 3/1 [Cycling:2 U, Flash, Flying]: Block Rakdos's Carrion Screecher 3/1 [Flying] (attacking you)": 340,
+     "Merfolk Token 1/1 [Hexproof]: Block Rakdos's Pathmaker Initiate 2/1 (attacking you) / Merfolk Token 1/1 [Hexproof]: Block Rakdos's Pathmaker Initiate 2/1 (attacking you) / Nimble Obstructionist 3/1 [Cycling:2 U, Flash, Flying]: Don't block": 341,
+     "Merfolk Token 1/1 [Hexproof]: Block Rakdos's Combat Celebrant 4/1 (attacking you) / Merfolk Token 1/1 [Hexproof]: Block Rakdos's Pathmaker Initiate 2/1 (attacking you) / Nimble Obstructionist 3/1 [Cycling:2 U, Flash, Flying]: Don't block": 343,
+     "Merfolk Token 1/1 [Hexproof]: Block Rakdos's Pathmaker Initiate 2/1 (attacking you) / Merfolk Token 1/1 [Hexproof]: Don't block / Nimble Obstructionist 3/1 [Cycling:2 U, Flash, Flying]: Don't block": 344,
+     "Merfolk Token 1/1 [Hexproof]: Block Rakdos's Combat Celebrant 4/1 (attacking you) / Merfolk Token 1/1 [Hexproof]: Block Rakdos's Combat Celebrant 4/1 (attacking you) / Nimble Obstructionist 3/1 [Cycling:2 U, Flash, Flying]: Don't block": 345,
+     "Merfolk Token 1/1 [Hexproof]: Block Rakdos's Combat Celebrant 4/1 (attacking you) / Merfolk Token 1/1 [Hexproof]: Don't block / Nimble Obstructionist 3/1 [Cycling:2 U, Flash, Flying]: Don't block": 347,
+     "Merfolk Token 1/1 [Hexproof]: Don't block / Merfolk Token 1/1 [Hexproof]: Don't block / Nimble Obstructionist 3/1 [Cycling:2 U, Flash, Flying]: Don't block": 348
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 305
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Pathmaker Initiate",
+     "Combat damage: 2 to divide among the blockers. How much to Nimble Obstructionist 3/1 (Talrand's, Battlefield) (lethal is 1)?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "0",
+    "of": 3,
+    "then": 306
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Pathmaker Initiate",
+     "Combat damage: 2 to divide among the blockers. How much to Merfolk Token 1/1 (Talrand's, Battlefield) (lethal is 1)?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "0",
+    "of": 3,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 308
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Pathmaker Initiate",
+     "Combat damage: 2 to divide among the blockers. How much to Nimble Obstructionist 3/1 (Talrand's, Battlefield) (lethal is 1)?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "0",
+    "of": 3,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 310
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Pathmaker Initiate",
+     "Combat damage: 2 to divide among the blockers. How much to Nimble Obstructionist 3/1 (Talrand's, Battlefield) (lethal is 1)?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "0",
+    "of": 3,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 312
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Combat Celebrant",
+     "Combat damage: 4 to divide among the blockers. How much to Merfolk Token 1/1 (Talrand's, Battlefield) (lethal is 1)?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "0",
+    "of": 5,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 316
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Pathmaker Initiate",
+     "Combat damage: 2 to divide among the blockers. How much to Merfolk Token 1/1 (Talrand's, Battlefield) (lethal is 1)?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "0",
+    "of": 3,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 318
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Combat Celebrant",
+     "Combat damage: 4 to divide among the blockers. How much to Nimble Obstructionist 3/1 (Talrand's, Battlefield) (lethal is 1)?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "0",
+    "of": 5,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 321
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Combat Celebrant",
+     "Combat damage: 4 to divide among the blockers. How much to Nimble Obstructionist 3/1 (Talrand's, Battlefield) (lethal is 1)?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "0",
+    "of": 5,
+    "then": 322
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Combat Celebrant",
+     "Combat damage: 4 to divide among the blockers. How much to Merfolk Token 1/1 (Talrand's, Battlefield) (lethal is 1)?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "0",
+    "of": 5,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 324
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Combat Celebrant",
+     "Combat damage: 4 to divide among the blockers. How much to Nimble Obstructionist 3/1 (Talrand's, Battlefield) (lethal is 1)?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "0",
+    "of": 5,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 327
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Pathmaker Initiate",
+     "Combat damage: 2 to divide among the blockers. How much to Merfolk Token 1/1 (Talrand's, Battlefield) (lethal is 1)?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "0",
+    "of": 3,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Cast Chandra's Pyrohelix {1}{R}",
+    "of": 3,
+    "then": 329
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Chandra's Pyrohelix",
+     "Choose targets",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Talrand, 4 life",
+    "of": 36,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 332
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Combat Celebrant",
+     "Combat damage: 4 to divide among the blockers. How much to Merfolk Token 1/1 (Talrand's, Battlefield) (lethal is 1)?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "0",
+    "of": 5,
+    "then": 333
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Pass priority (go on to the next step)",
+    "of": 3,
+    "then": 334
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "END_OF_TURN"
+    ],
+    "say": "Cast Chandra's Pyrohelix {1}{R}",
+    "of": 3,
+    "then": 335
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Chandra's Pyrohelix",
+     "Choose targets",
+     "END_OF_TURN"
+    ],
+    "say": "Talrand, 1 life",
+    "of": 15,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 337
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Pass priority (go on to the next step)",
+    "of": 3,
+    "then": 338
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "END_OF_TURN"
+    ],
+    "say": "Cast Chandra's Pyrohelix {1}{R}",
+    "of": 3,
+    "then": 339
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Chandra's Pyrohelix",
+     "Choose targets",
+     "END_OF_TURN"
+    ],
+    "say": "Talrand, 1 life",
+    "of": 15,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 342
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Pathmaker Initiate",
+     "Combat damage: 2 to divide among the blockers. How much to Merfolk Token 1/1 (Talrand's, Battlefield) (lethal is 1)?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "0",
+    "of": 3,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 346
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Combat Celebrant",
+     "Combat damage: 4 to divide among the blockers. How much to Merfolk Token 1/1 (Talrand's, Battlefield) (lethal is 1)?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "0",
+    "of": 5,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 350
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Burning Sun's Avatar",
+     "Combat damage: 6 to divide among the blockers. How much to Nimble Obstructionist 3/1 (Talrand's, Battlefield) (lethal is 1)?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "0",
+    "of": 7,
+    "then": 351
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Burning Sun's Avatar",
+     "Combat damage: 6 to divide among the blockers. How much to Merfolk Token 1/1 (Talrand's, Battlefield) (lethal is 1)?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "0",
+    "of": 7,
+    "then": 352
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Burning Sun's Avatar 6/6: Attack Talrand, 4 life, 3 untapped creature(s) / Captain Lannery Storm 3/2 [Haste]: Attack Talrand, 4 life, 3 untapped creature(s) / Carrion Screecher 3/1 [Flying]: Attack Talrand, 4 life, 3 untapped creature(s) / Combat Celebrant 4/1: Attack Talrand, 4 life, 3 untapped creature(s) / Pathmaker Initiate 2/1: Attack Talrand, 4 life, 3 untapped creature(s)",
+    "of": 32,
+    "then": 353
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 354
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Cast Chandra's Pyrohelix {1}{R}",
+    "of": 3,
+    "then": 355
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Chandra's Pyrohelix",
+     "Choose targets",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Nimble Obstructionist 3/1 (Talrand's, Battlefield)",
+    "of": 45,
+    "then": 356
+   },
+   {
+    "ask": [
+     "declare_blockers",
+     "",
+     "Declare blockers: one choice for each creature that can block",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Merfolk Token 1/1 [Hexproof] #2: Block Rakdos's Pathmaker Initiate 2/1 (attacking you) / Merfolk Token 1/1 [Hexproof]: Block Rakdos's Pathmaker Initiate 2/1 (attacking you)": 357,
+     "Merfolk Token 1/1 [Hexproof] #2: Block Rakdos's Combat Celebrant 4/1 (attacking you) / Merfolk Token 1/1 [Hexproof]: Block Rakdos's Pathmaker Initiate 2/1 (attacking you)": -1,
+     "Merfolk Token 1/1 [Hexproof] #2: Block Rakdos's Burning Sun's Avatar 6/6 (attacking you) / Merfolk Token 1/1 [Hexproof]: Block Rakdos's Pathmaker Initiate 2/1 (attacking you)": -1,
+     "Merfolk Token 1/1 [Hexproof] #2: Don't block / Merfolk Token 1/1 [Hexproof]: Block Rakdos's Pathmaker Initiate 2/1 (attacking you)": -1,
+     "Merfolk Token 1/1 [Hexproof] #2: Block Rakdos's Pathmaker Initiate 2/1 (attacking you) / Merfolk Token 1/1 [Hexproof]: Block Rakdos's Combat Celebrant 4/1 (attacking you)": -1,
+     "Merfolk Token 1/1 [Hexproof] #2: Block Rakdos's Combat Celebrant 4/1 (attacking you) / Merfolk Token 1/1 [Hexproof]: Block Rakdos's Combat Celebrant 4/1 (attacking you)": 358,
+     "Merfolk Token 1/1 [Hexproof] #2: Block Rakdos's Burning Sun's Avatar 6/6 (attacking you) / Merfolk Token 1/1 [Hexproof]: Block Rakdos's Combat Celebrant 4/1 (attacking you)": -1,
+     "Merfolk Token 1/1 [Hexproof] #2: Don't block / Merfolk Token 1/1 [Hexproof]: Block Rakdos's Combat Celebrant 4/1 (attacking you)": -1,
+     "Merfolk Token 1/1 [Hexproof] #2: Block Rakdos's Pathmaker Initiate 2/1 (attacking you) / Merfolk Token 1/1 [Hexproof]: Block Rakdos's Burning Sun's Avatar 6/6 (attacking you)": -1,
+     "Merfolk Token 1/1 [Hexproof] #2: Block Rakdos's Combat Celebrant 4/1 (attacking you) / Merfolk Token 1/1 [Hexproof]: Block Rakdos's Burning Sun's Avatar 6/6 (attacking you)": -1,
+     "Merfolk Token 1/1 [Hexproof] #2: Block Rakdos's Burning Sun's Avatar 6/6 (attacking you) / Merfolk Token 1/1 [Hexproof]: Block Rakdos's Burning Sun's Avatar 6/6 (attacking you)": 359,
+     "Merfolk Token 1/1 [Hexproof] #2: Don't block / Merfolk Token 1/1 [Hexproof]: Block Rakdos's Burning Sun's Avatar 6/6 (attacking you)": -1,
+     "Merfolk Token 1/1 [Hexproof] #2: Block Rakdos's Pathmaker Initiate 2/1 (attacking you) / Merfolk Token 1/1 [Hexproof]: Don't block": -1,
+     "Merfolk Token 1/1 [Hexproof] #2: Block Rakdos's Combat Celebrant 4/1 (attacking you) / Merfolk Token 1/1 [Hexproof]: Don't block": -1,
+     "Merfolk Token 1/1 [Hexproof] #2: Block Rakdos's Burning Sun's Avatar 6/6 (attacking you) / Merfolk Token 1/1 [Hexproof]: Don't block": -1,
+     "Merfolk Token 1/1 [Hexproof] #2: Don't block / Merfolk Token 1/1 [Hexproof]: Don't block": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Pathmaker Initiate",
+     "Combat damage: 2 to divide among the blockers. How much to Merfolk Token 1/1 (Talrand's, Battlefield) (lethal is 1)?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "0",
+    "of": 3,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Combat Celebrant",
+     "Combat damage: 4 to divide among the blockers. How much to Merfolk Token 1/1 (Talrand's, Battlefield) (lethal is 1)?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "0",
+    "of": 5,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Burning Sun's Avatar",
+     "Combat damage: 6 to divide among the blockers. How much to Merfolk Token 1/1 (Talrand's, Battlefield) (lethal is 1)?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "0",
+    "of": 7,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 361
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Burning Sun's Avatar",
+     "Combat damage: 6 to divide among the blockers. How much to Nimble Obstructionist 3/1 (Talrand's, Battlefield) (lethal is 1)?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "0",
+    "of": 7,
+    "then": 362
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Burning Sun's Avatar 6/6: Attack Talrand, 4 life, 3 untapped creature(s) / Captain Lannery Storm 3/2 [Haste]: Attack Talrand, 4 life, 3 untapped creature(s) / Carrion Screecher 3/1 [Flying]: Attack Talrand, 4 life, 3 untapped creature(s) / Combat Celebrant 4/1: Attack Talrand, 4 life, 3 untapped creature(s) / Pathmaker Initiate 2/1: Attack Talrand, 4 life, 3 untapped creature(s)",
+    "of": 32,
+    "then": 363
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 364
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Cast Chandra's Pyrohelix {1}{R}",
+    "of": 3,
+    "then": 365
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Chandra's Pyrohelix",
+     "Choose targets",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Nimble Obstructionist 3/1 (Talrand's, Battlefield)",
+    "of": 45,
+    "then": 366
+   },
+   {
+    "ask": [
+     "declare_blockers",
+     "",
+     "Declare blockers: one choice for each creature that can block",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Merfolk Token 1/1 [Hexproof]: Block Rakdos's Pathmaker Initiate 2/1 (attacking you) / Merfolk Token 1/1 [Hexproof]: Block Rakdos's Pathmaker Initiate 2/1 (attacking you)": 367,
+     "Merfolk Token 1/1 [Hexproof]: Block Rakdos's Combat Celebrant 4/1 (attacking you) / Merfolk Token 1/1 [Hexproof]: Block Rakdos's Pathmaker Initiate 2/1 (attacking you)": -1,
+     "Merfolk Token 1/1 [Hexproof]: Block Rakdos's Burning Sun's Avatar 6/6 (attacking you) / Merfolk Token 1/1 [Hexproof]: Block Rakdos's Pathmaker Initiate 2/1 (attacking you)": -1,
+     "Merfolk Token 1/1 [Hexproof]: Block Rakdos's Pathmaker Initiate 2/1 (attacking you) / Merfolk Token 1/1 [Hexproof]: Don't block": -1,
+     "Merfolk Token 1/1 [Hexproof]: Block Rakdos's Combat Celebrant 4/1 (attacking you) / Merfolk Token 1/1 [Hexproof]: Block Rakdos's Combat Celebrant 4/1 (attacking you)": 368,
+     "Merfolk Token 1/1 [Hexproof]: Block Rakdos's Burning Sun's Avatar 6/6 (attacking you) / Merfolk Token 1/1 [Hexproof]: Block Rakdos's Combat Celebrant 4/1 (attacking you)": -1,
+     "Merfolk Token 1/1 [Hexproof]: Block Rakdos's Combat Celebrant 4/1 (attacking you) / Merfolk Token 1/1 [Hexproof]: Don't block": -1,
+     "Merfolk Token 1/1 [Hexproof]: Block Rakdos's Burning Sun's Avatar 6/6 (attacking you) / Merfolk Token 1/1 [Hexproof]: Block Rakdos's Burning Sun's Avatar 6/6 (attacking you)": 369,
+     "Merfolk Token 1/1 [Hexproof]: Block Rakdos's Burning Sun's Avatar 6/6 (attacking you) / Merfolk Token 1/1 [Hexproof]: Don't block": -1,
+     "Merfolk Token 1/1 [Hexproof]: Don't block / Merfolk Token 1/1 [Hexproof]: Don't block": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Pathmaker Initiate",
+     "Combat damage: 2 to divide among the blockers. How much to Merfolk Token 1/1 (Talrand's, Battlefield) (lethal is 1)?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "0",
+    "of": 3,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Combat Celebrant",
+     "Combat damage: 4 to divide among the blockers. How much to Merfolk Token 1/1 (Talrand's, Battlefield) (lethal is 1)?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "0",
+    "of": 5,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Burning Sun's Avatar",
+     "Combat damage: 6 to divide among the blockers. How much to Merfolk Token 1/1 (Talrand's, Battlefield) (lethal is 1)?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "0",
+    "of": 7,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 371
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Burning Sun's Avatar 6/6: Attack Talrand, 4 life, 3 untapped creature(s) / Captain Lannery Storm 3/2 [Haste]: Attack Talrand, 4 life, 3 untapped creature(s) / Carrion Screecher 3/1 [Flying]: Attack Talrand, 4 life, 3 untapped creature(s) / Combat Celebrant 4/1: Attack Talrand, 4 life, 3 untapped creature(s) / Pathmaker Initiate 2/1: Attack Talrand, 4 life, 3 untapped creature(s)",
+    "of": 32,
+    "then": 372
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 373
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Cast Chandra's Pyrohelix {1}{R}",
+    "of": 3,
+    "then": 374
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Chandra's Pyrohelix",
+     "Choose targets",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Talrand, 4 life",
+    "of": 36,
+    "then": 375
+   },
+   {
+    "ask": [
+     "declare_blockers",
+     "",
+     "Declare blockers: one choice for each creature that can block",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Merfolk Token 1/1 [Hexproof]: Block Rakdos's Pathmaker Initiate 2/1 (attacking you) / Merfolk Token 1/1 [Hexproof]: Block Rakdos's Pathmaker Initiate 2/1 (attacking you) / Merfolk Token 1/1 [Hexproof]: Block Rakdos's Pathmaker Initiate 2/1 (attacking you)": 376,
+     "Merfolk Token 1/1 [Hexproof]: Block Rakdos's Combat Celebrant 4/1 (attacking you) / Merfolk Token 1/1 [Hexproof]: Block Rakdos's Pathmaker Initiate 2/1 (attacking you) / Merfolk Token 1/1 [Hexproof]: Block Rakdos's Pathmaker Initiate 2/1 (attacking you)": 378,
+     "Merfolk Token 1/1 [Hexproof]: Block Rakdos's Burning Sun's Avatar 6/6 (attacking you) / Merfolk Token 1/1 [Hexproof]: Block Rakdos's Pathmaker Initiate 2/1 (attacking you) / Merfolk Token 1/1 [Hexproof]: Block Rakdos's Pathmaker Initiate 2/1 (attacking you)": 379,
+     "Merfolk Token 1/1 [Hexproof]: Block Rakdos's Pathmaker Initiate 2/1 (attacking you) / Merfolk Token 1/1 [Hexproof]: Block Rakdos's Pathmaker Initiate 2/1 (attacking you) / Merfolk Token 1/1 [Hexproof]: Don't block": 380,
+     "Merfolk Token 1/1 [Hexproof]: Block Rakdos's Combat Celebrant 4/1 (attacking you) / Merfolk Token 1/1 [Hexproof]: Block Rakdos's Combat Celebrant 4/1 (attacking you) / Merfolk Token 1/1 [Hexproof]: Block Rakdos's Pathmaker Initiate 2/1 (attacking you)": 381,
+     "Merfolk Token 1/1 [Hexproof]: Block Rakdos's Burning Sun's Avatar 6/6 (attacking you) / Merfolk Token 1/1 [Hexproof]: Block Rakdos's Combat Celebrant 4/1 (attacking you) / Merfolk Token 1/1 [Hexproof]: Block Rakdos's Pathmaker Initiate 2/1 (attacking you)": -1,
+     "Merfolk Token 1/1 [Hexproof]: Block Rakdos's Combat Celebrant 4/1 (attacking you) / Merfolk Token 1/1 [Hexproof]: Block Rakdos's Pathmaker Initiate 2/1 (attacking you) / Merfolk Token 1/1 [Hexproof]: Don't block": -1,
+     "Merfolk Token 1/1 [Hexproof]: Block Rakdos's Burning Sun's Avatar 6/6 (attacking you) / Merfolk Token 1/1 [Hexproof]: Block Rakdos's Burning Sun's Avatar 6/6 (attacking you) / Merfolk Token 1/1 [Hexproof]: Block Rakdos's Pathmaker Initiate 2/1 (attacking you)": 382,
+     "Merfolk Token 1/1 [Hexproof]: Block Rakdos's Burning Sun's Avatar 6/6 (attacking you) / Merfolk Token 1/1 [Hexproof]: Block Rakdos's Pathmaker Initiate 2/1 (attacking you) / Merfolk Token 1/1 [Hexproof]: Don't block": -1,
+     "Merfolk Token 1/1 [Hexproof]: Block Rakdos's Pathmaker Initiate 2/1 (attacking you) / Merfolk Token 1/1 [Hexproof]: Don't block / Merfolk Token 1/1 [Hexproof]: Don't block": -1,
+     "Merfolk Token 1/1 [Hexproof]: Block Rakdos's Combat Celebrant 4/1 (attacking you) / Merfolk Token 1/1 [Hexproof]: Block Rakdos's Combat Celebrant 4/1 (attacking you) / Merfolk Token 1/1 [Hexproof]: Block Rakdos's Combat Celebrant 4/1 (attacking you)": 383,
+     "Merfolk Token 1/1 [Hexproof]: Block Rakdos's Burning Sun's Avatar 6/6 (attacking you) / Merfolk Token 1/1 [Hexproof]: Block Rakdos's Combat Celebrant 4/1 (attacking you) / Merfolk Token 1/1 [Hexproof]: Block Rakdos's Combat Celebrant 4/1 (attacking you)": 385,
+     "Merfolk Token 1/1 [Hexproof]: Block Rakdos's Combat Celebrant 4/1 (attacking you) / Merfolk Token 1/1 [Hexproof]: Block Rakdos's Combat Celebrant 4/1 (attacking you) / Merfolk Token 1/1 [Hexproof]: Don't block": 386,
+     "Merfolk Token 1/1 [Hexproof]: Block Rakdos's Burning Sun's Avatar 6/6 (attacking you) / Merfolk Token 1/1 [Hexproof]: Block Rakdos's Burning Sun's Avatar 6/6 (attacking you) / Merfolk Token 1/1 [Hexproof]: Block Rakdos's Combat Celebrant 4/1 (attacking you)": 387,
+     "Merfolk Token 1/1 [Hexproof]: Block Rakdos's Burning Sun's Avatar 6/6 (attacking you) / Merfolk Token 1/1 [Hexproof]: Block Rakdos's Combat Celebrant 4/1 (attacking you) / Merfolk Token 1/1 [Hexproof]: Don't block": -1,
+     "Merfolk Token 1/1 [Hexproof]: Block Rakdos's Combat Celebrant 4/1 (attacking you) / Merfolk Token 1/1 [Hexproof]: Don't block / Merfolk Token 1/1 [Hexproof]: Don't block": -1,
+     "Merfolk Token 1/1 [Hexproof]: Block Rakdos's Burning Sun's Avatar 6/6 (attacking you) / Merfolk Token 1/1 [Hexproof]: Block Rakdos's Burning Sun's Avatar 6/6 (attacking you) / Merfolk Token 1/1 [Hexproof]: Block Rakdos's Burning Sun's Avatar 6/6 (attacking you)": 388,
+     "Merfolk Token 1/1 [Hexproof]: Block Rakdos's Burning Sun's Avatar 6/6 (attacking you) / Merfolk Token 1/1 [Hexproof]: Block Rakdos's Burning Sun's Avatar 6/6 (attacking you) / Merfolk Token 1/1 [Hexproof]: Don't block": 390,
+     "Merfolk Token 1/1 [Hexproof]: Block Rakdos's Burning Sun's Avatar 6/6 (attacking you) / Merfolk Token 1/1 [Hexproof]: Don't block / Merfolk Token 1/1 [Hexproof]: Don't block": -1,
+     "Merfolk Token 1/1 [Hexproof]: Don't block / Merfolk Token 1/1 [Hexproof]: Don't block / Merfolk Token 1/1 [Hexproof]: Don't block": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Pathmaker Initiate",
+     "Combat damage: 2 to divide among the blockers. How much to Merfolk Token 1/1 (Talrand's, Battlefield) (lethal is 1)?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "0",
+    "of": 3,
+    "then": 377
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Pathmaker Initiate",
+     "Combat damage: 2 to divide among the blockers. How much to Merfolk Token 1/1 (Talrand's, Battlefield) (lethal is 1)?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "0",
+    "of": 3,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Pathmaker Initiate",
+     "Combat damage: 2 to divide among the blockers. How much to Merfolk Token 1/1 (Talrand's, Battlefield) (lethal is 1)?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "0",
+    "of": 3,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Pathmaker Initiate",
+     "Combat damage: 2 to divide among the blockers. How much to Merfolk Token 1/1 (Talrand's, Battlefield) (lethal is 1)?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "0",
+    "of": 3,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Pathmaker Initiate",
+     "Combat damage: 2 to divide among the blockers. How much to Merfolk Token 1/1 (Talrand's, Battlefield) (lethal is 1)?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "0",
+    "of": 3,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Combat Celebrant",
+     "Combat damage: 4 to divide among the blockers. How much to Merfolk Token 1/1 (Talrand's, Battlefield) (lethal is 1)?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "0",
+    "of": 5,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Burning Sun's Avatar",
+     "Combat damage: 6 to divide among the blockers. How much to Merfolk Token 1/1 (Talrand's, Battlefield) (lethal is 1)?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "0",
+    "of": 7,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Combat Celebrant",
+     "Combat damage: 4 to divide among the blockers. How much to Merfolk Token 1/1 (Talrand's, Battlefield) (lethal is 1)?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "0",
+    "of": 5,
+    "then": 384
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Combat Celebrant",
+     "Combat damage: 4 to divide among the blockers. How much to Merfolk Token 1/1 (Talrand's, Battlefield) (lethal is 1)?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "0",
+    "of": 5,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Combat Celebrant",
+     "Combat damage: 4 to divide among the blockers. How much to Merfolk Token 1/1 (Talrand's, Battlefield) (lethal is 1)?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "0",
+    "of": 5,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Combat Celebrant",
+     "Combat damage: 4 to divide among the blockers. How much to Merfolk Token 1/1 (Talrand's, Battlefield) (lethal is 1)?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "0",
+    "of": 5,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Burning Sun's Avatar",
+     "Combat damage: 6 to divide among the blockers. How much to Merfolk Token 1/1 (Talrand's, Battlefield) (lethal is 1)?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "0",
+    "of": 7,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Burning Sun's Avatar",
+     "Combat damage: 6 to divide among the blockers. How much to Merfolk Token 1/1 (Talrand's, Battlefield) (lethal is 1)?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "0",
+    "of": 7,
+    "then": 389
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Burning Sun's Avatar",
+     "Combat damage: 6 to divide among the blockers. How much to Merfolk Token 1/1 (Talrand's, Battlefield) (lethal is 1)?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "0",
+    "of": 7,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Burning Sun's Avatar",
+     "Combat damage: 6 to divide among the blockers. How much to Merfolk Token 1/1 (Talrand's, Battlefield) (lethal is 1)?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "0",
+    "of": 7,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 392
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Burning Sun's Avatar",
+     "Combat damage: 6 to divide among the blockers. How much to Merfolk Token 1/1 (Talrand's, Battlefield) (lethal is 1)?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "0",
+    "of": 7,
+    "then": 393
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Burning Sun's Avatar",
+     "Combat damage: 6 to divide among the blockers. How much to Merfolk Token 1/1 (Talrand's, Battlefield) (lethal is 1)?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "0",
+    "of": 7,
+    "then": 394
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Burning Sun's Avatar 6/6: Attack Talrand, 4 life, 3 untapped creature(s) / Captain Lannery Storm 3/2 [Haste]: Attack Talrand, 4 life, 3 untapped creature(s) / Carrion Screecher 3/1 [Flying]: Attack Talrand, 4 life, 3 untapped creature(s) / Combat Celebrant 4/1: Attack Talrand, 4 life, 3 untapped creature(s) / Pathmaker Initiate 2/1: Attack Talrand, 4 life, 3 untapped creature(s)",
+    "of": 32,
+    "then": 395
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 396
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Cast Chandra's Pyrohelix {1}{R}",
+    "of": 3,
+    "then": 397
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Chandra's Pyrohelix",
+     "Choose targets",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Nimble Obstructionist 3/1 (Talrand's, Battlefield)",
+    "of": 45,
+    "then": 398
+   },
+   {
+    "ask": [
+     "declare_blockers",
+     "",
+     "Declare blockers: one choice for each creature that can block",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Merfolk Token 1/1 [Hexproof]: Block Rakdos's Pathmaker Initiate 2/1 (attacking you) / Merfolk Token 1/1 [Hexproof]: Block Rakdos's Pathmaker Initiate 2/1 (attacking you)": 399,
+     "Merfolk Token 1/1 [Hexproof]: Block Rakdos's Combat Celebrant 4/1 (attacking you) / Merfolk Token 1/1 [Hexproof]: Block Rakdos's Pathmaker Initiate 2/1 (attacking you)": -1,
+     "Merfolk Token 1/1 [Hexproof]: Block Rakdos's Burning Sun's Avatar 6/6 (attacking you) / Merfolk Token 1/1 [Hexproof]: Block Rakdos's Pathmaker Initiate 2/1 (attacking you)": -1,
+     "Merfolk Token 1/1 [Hexproof]: Block Rakdos's Pathmaker Initiate 2/1 (attacking you) / Merfolk Token 1/1 [Hexproof]: Don't block": -1,
+     "Merfolk Token 1/1 [Hexproof]: Block Rakdos's Combat Celebrant 4/1 (attacking you) / Merfolk Token 1/1 [Hexproof]: Block Rakdos's Combat Celebrant 4/1 (attacking you)": 400,
+     "Merfolk Token 1/1 [Hexproof]: Block Rakdos's Burning Sun's Avatar 6/6 (attacking you) / Merfolk Token 1/1 [Hexproof]: Block Rakdos's Combat Celebrant 4/1 (attacking you)": -1,
+     "Merfolk Token 1/1 [Hexproof]: Block Rakdos's Combat Celebrant 4/1 (attacking you) / Merfolk Token 1/1 [Hexproof]: Don't block": -1,
+     "Merfolk Token 1/1 [Hexproof]: Block Rakdos's Burning Sun's Avatar 6/6 (attacking you) / Merfolk Token 1/1 [Hexproof]: Block Rakdos's Burning Sun's Avatar 6/6 (attacking you)": 401,
+     "Merfolk Token 1/1 [Hexproof]: Block Rakdos's Burning Sun's Avatar 6/6 (attacking you) / Merfolk Token 1/1 [Hexproof]: Don't block": -1,
+     "Merfolk Token 1/1 [Hexproof]: Don't block / Merfolk Token 1/1 [Hexproof]: Don't block": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Pathmaker Initiate",
+     "Combat damage: 2 to divide among the blockers. How much to Merfolk Token 1/1 (Talrand's, Battlefield) (lethal is 1)?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "0",
+    "of": 3,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Combat Celebrant",
+     "Combat damage: 4 to divide among the blockers. How much to Merfolk Token 1/1 (Talrand's, Battlefield) (lethal is 1)?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "0",
+    "of": 5,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Burning Sun's Avatar",
+     "Combat damage: 6 to divide among the blockers. How much to Merfolk Token 1/1 (Talrand's, Battlefield) (lethal is 1)?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "0",
+    "of": 7,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 403
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Burning Sun's Avatar",
+     "Combat damage: 6 to divide among the blockers. How much to Merfolk Token 1/1 (Talrand's, Battlefield) (lethal is 1)?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "0",
+    "of": 7,
+    "then": 404
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Burning Sun's Avatar 6/6: Attack Talrand, 4 life, 3 untapped creature(s) / Captain Lannery Storm 3/2 [Haste]: Attack Talrand, 4 life, 3 untapped creature(s) / Carrion Screecher 3/1 [Flying]: Attack Talrand, 4 life, 3 untapped creature(s) / Combat Celebrant 4/1: Attack Talrand, 4 life, 3 untapped creature(s) / Pathmaker Initiate 2/1: Attack Talrand, 4 life, 3 untapped creature(s)",
+    "of": 32,
+    "then": 405
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 406
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Cast Chandra's Pyrohelix {1}{R}",
+    "of": 3,
+    "then": 407
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Chandra's Pyrohelix",
+     "Choose targets",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Nimble Obstructionist 3/1 (Talrand's, Battlefield)",
+    "of": 45,
+    "then": 408
+   },
+   {
+    "ask": [
+     "declare_blockers",
+     "",
+     "Declare blockers: one choice for each creature that can block",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Merfolk Token 1/1 [Hexproof] #2: Block Rakdos's Pathmaker Initiate 2/1 (attacking you) / Merfolk Token 1/1 [Hexproof]: Block Rakdos's Pathmaker Initiate 2/1 (attacking you)": 409,
+     "Merfolk Token 1/1 [Hexproof] #2: Block Rakdos's Combat Celebrant 4/1 (attacking you) / Merfolk Token 1/1 [Hexproof]: Block Rakdos's Pathmaker Initiate 2/1 (attacking you)": -1,
+     "Merfolk Token 1/1 [Hexproof] #2: Block Rakdos's Burning Sun's Avatar 6/6 (attacking you) / Merfolk Token 1/1 [Hexproof]: Block Rakdos's Pathmaker Initiate 2/1 (attacking you)": -1,
+     "Merfolk Token 1/1 [Hexproof] #2: Don't block / Merfolk Token 1/1 [Hexproof]: Block Rakdos's Pathmaker Initiate 2/1 (attacking you)": -1,
+     "Merfolk Token 1/1 [Hexproof] #2: Block Rakdos's Pathmaker Initiate 2/1 (attacking you) / Merfolk Token 1/1 [Hexproof]: Block Rakdos's Combat Celebrant 4/1 (attacking you)": -1,
+     "Merfolk Token 1/1 [Hexproof] #2: Block Rakdos's Combat Celebrant 4/1 (attacking you) / Merfolk Token 1/1 [Hexproof]: Block Rakdos's Combat Celebrant 4/1 (attacking you)": 410,
+     "Merfolk Token 1/1 [Hexproof] #2: Block Rakdos's Burning Sun's Avatar 6/6 (attacking you) / Merfolk Token 1/1 [Hexproof]: Block Rakdos's Combat Celebrant 4/1 (attacking you)": -1,
+     "Merfolk Token 1/1 [Hexproof] #2: Don't block / Merfolk Token 1/1 [Hexproof]: Block Rakdos's Combat Celebrant 4/1 (attacking you)": -1,
+     "Merfolk Token 1/1 [Hexproof] #2: Block Rakdos's Pathmaker Initiate 2/1 (attacking you) / Merfolk Token 1/1 [Hexproof]: Block Rakdos's Burning Sun's Avatar 6/6 (attacking you)": -1,
+     "Merfolk Token 1/1 [Hexproof] #2: Block Rakdos's Combat Celebrant 4/1 (attacking you) / Merfolk Token 1/1 [Hexproof]: Block Rakdos's Burning Sun's Avatar 6/6 (attacking you)": -1,
+     "Merfolk Token 1/1 [Hexproof] #2: Block Rakdos's Burning Sun's Avatar 6/6 (attacking you) / Merfolk Token 1/1 [Hexproof]: Block Rakdos's Burning Sun's Avatar 6/6 (attacking you)": 411,
+     "Merfolk Token 1/1 [Hexproof] #2: Don't block / Merfolk Token 1/1 [Hexproof]: Block Rakdos's Burning Sun's Avatar 6/6 (attacking you)": -1,
+     "Merfolk Token 1/1 [Hexproof] #2: Block Rakdos's Pathmaker Initiate 2/1 (attacking you) / Merfolk Token 1/1 [Hexproof]: Don't block": -1,
+     "Merfolk Token 1/1 [Hexproof] #2: Block Rakdos's Combat Celebrant 4/1 (attacking you) / Merfolk Token 1/1 [Hexproof]: Don't block": -1,
+     "Merfolk Token 1/1 [Hexproof] #2: Block Rakdos's Burning Sun's Avatar 6/6 (attacking you) / Merfolk Token 1/1 [Hexproof]: Don't block": -1,
+     "Merfolk Token 1/1 [Hexproof] #2: Don't block / Merfolk Token 1/1 [Hexproof]: Don't block": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Pathmaker Initiate",
+     "Combat damage: 2 to divide among the blockers. How much to Merfolk Token 1/1 (Talrand's, Battlefield) (lethal is 1)?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "0",
+    "of": 3,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Combat Celebrant",
+     "Combat damage: 4 to divide among the blockers. How much to Merfolk Token 1/1 (Talrand's, Battlefield) (lethal is 1)?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "0",
+    "of": 5,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Burning Sun's Avatar",
+     "Combat damage: 6 to divide among the blockers. How much to Merfolk Token 1/1 (Talrand's, Battlefield) (lethal is 1)?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "0",
+    "of": 7,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 413
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Burning Sun's Avatar 6/6: Attack Talrand, 4 life, 3 untapped creature(s) / Captain Lannery Storm 3/2 [Haste]: Attack Talrand, 4 life, 3 untapped creature(s) / Carrion Screecher 3/1 [Flying]: Attack Talrand, 4 life, 3 untapped creature(s) / Combat Celebrant 4/1: Attack Talrand, 4 life, 3 untapped creature(s) / Pathmaker Initiate 2/1: Attack Talrand, 4 life, 3 untapped creature(s)",
+    "of": 32,
+    "then": 414
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 415
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Cast Chandra's Pyrohelix {1}{R}",
+    "of": 3,
+    "then": 416
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Chandra's Pyrohelix",
+     "Choose targets",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Nimble Obstructionist 3/1 (Talrand's, Battlefield)",
+    "of": 45,
+    "then": 417
+   },
+   {
+    "ask": [
+     "declare_blockers",
+     "",
+     "Declare blockers: one choice for each creature that can block",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Merfolk Token 1/1 [Hexproof]: Block Rakdos's Pathmaker Initiate 2/1 (attacking you) / Merfolk Token 1/1 [Hexproof]: Block Rakdos's Pathmaker Initiate 2/1 (attacking you)": 418,
+     "Merfolk Token 1/1 [Hexproof]: Block Rakdos's Combat Celebrant 4/1 (attacking you) / Merfolk Token 1/1 [Hexproof]: Block Rakdos's Pathmaker Initiate 2/1 (attacking you)": -1,
+     "Merfolk Token 1/1 [Hexproof]: Block Rakdos's Burning Sun's Avatar 6/6 (attacking you) / Merfolk Token 1/1 [Hexproof]: Block Rakdos's Pathmaker Initiate 2/1 (attacking you)": -1,
+     "Merfolk Token 1/1 [Hexproof]: Block Rakdos's Pathmaker Initiate 2/1 (attacking you) / Merfolk Token 1/1 [Hexproof]: Don't block": -1,
+     "Merfolk Token 1/1 [Hexproof]: Block Rakdos's Combat Celebrant 4/1 (attacking you) / Merfolk Token 1/1 [Hexproof]: Block Rakdos's Combat Celebrant 4/1 (attacking you)": 419,
+     "Merfolk Token 1/1 [Hexproof]: Block Rakdos's Burning Sun's Avatar 6/6 (attacking you) / Merfolk Token 1/1 [Hexproof]: Block Rakdos's Combat Celebrant 4/1 (attacking you)": -1,
+     "Merfolk Token 1/1 [Hexproof]: Block Rakdos's Combat Celebrant 4/1 (attacking you) / Merfolk Token 1/1 [Hexproof]: Don't block": -1,
+     "Merfolk Token 1/1 [Hexproof]: Block Rakdos's Burning Sun's Avatar 6/6 (attacking you) / Merfolk Token 1/1 [Hexproof]: Block Rakdos's Burning Sun's Avatar 6/6 (attacking you)": 420,
+     "Merfolk Token 1/1 [Hexproof]: Block Rakdos's Burning Sun's Avatar 6/6 (attacking you) / Merfolk Token 1/1 [Hexproof]: Don't block": -1,
+     "Merfolk Token 1/1 [Hexproof]: Don't block / Merfolk Token 1/1 [Hexproof]: Don't block": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Pathmaker Initiate",
+     "Combat damage: 2 to divide among the blockers. How much to Merfolk Token 1/1 (Talrand's, Battlefield) (lethal is 1)?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "0",
+    "of": 3,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Combat Celebrant",
+     "Combat damage: 4 to divide among the blockers. How much to Merfolk Token 1/1 (Talrand's, Battlefield) (lethal is 1)?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "0",
+    "of": 5,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Burning Sun's Avatar",
+     "Combat damage: 6 to divide among the blockers. How much to Merfolk Token 1/1 (Talrand's, Battlefield) (lethal is 1)?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "0",
+    "of": 7,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": -1
+   }
+  ],
+  "cards": [
+   "Captain Lannery Storm",
+   "Chandra's Pyrohelix",
+   "Final Reward",
+   "Mountain",
+   "Pathmaker Initiate"
+  ],
+  "library": "shown",
+  "runs": 457,
+  "opponents_questions": 33,
+  "whole": true
+ },
+ "source": {
+  "published": "Possibility Storm - Ixalan #03",
+  "url": "http://www.possibilitystorm.com/033-ixalan-season-puzzle-3/"
+ },
+ "position": {
+  "names": [
+   "Rakdos",
+   "Talrand"
+  ],
+  "round": 6,
+  "board": [
+   "activeplayer=p0",
+   "activephase=main1",
+   "p0life=20",
+   "p1life=17",
+   "p0hand=Captain Lannery Storm; Mountain|Set:XLN; Chandra's Pyrohelix; Angrath's Marauders; Final Reward;",
+   "p0graveyard=",
+   "p0battlefield=Pathmaker Initiate; Combat Celebrant; Tilonalli's Skinshifter; Burning Sun's Avatar|Tapped|Id:420; Carrion Screecher; Dragonskull Summit|Set:XLN; Dragonskull Summit|Set:XLN; Dragonskull Summit|Set:XLN; Mountain|Set:XLN; Mountain|Set:XLN; Mountain|Set:XLN;",
+   "p1battlefield=Seraph of the Suns; Nimble Obstructionist; Protection of the Hekma; Unquenchable Thirst|AttachedTo:420;",
+   "p1precast=Deeproot Waters:TrigToken;Deeproot Waters:TrigToken;Deeproot Waters:TrigToken;",
+   "p1graveyard=",
+   "p1exile=",
+   "p0library=Plains;Island;Swamp;Mountain;Forest",
+   "p1library=Plains;Island;Swamp;Mountain;Forest;Plains;Island;Swamp;Mountain;Forest",
+   "p0command=Rakdos, Lord of Riots|IsCommander",
+   "p1command=Talrand, Sky Summoner|IsCommander"
+  ],
+  "copies": [],
+  "commander_damage": [],
+  "commander_casts": [
+   {
+    "owner": 0,
+    "commander": "Rakdos, Lord of Riots",
+    "n": 4
+   },
+   {
+    "owner": 1,
+    "commander": "Talrand, Sky Summoner",
+    "n": 4
+   }
+  ]
+ }
+}

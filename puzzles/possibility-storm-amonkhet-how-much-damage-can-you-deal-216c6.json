@@ -1,0 +1,340 @@
+{
+ "id": "possibility-storm-amonkhet-how-much-damage-can-you-deal-216c6",
+ "scored": "won if the game is won before an opponent takes a turn, or by its draw from an empty library",
+ "to_move": "Mizzix of the Izmagnus",
+ "commander": [
+  "Mizzix of the Izmagnus"
+ ],
+ "theme": "Possibility Storm - Amonkhet #04 - How much damage can you deal?",
+ "shown": {
+  "hands": true,
+  "library": true
+ },
+ "view": {
+  "turn": 1,
+  "round": 6,
+  "phase": "MAIN1",
+  "active_player": "Mizzix of the Izmagnus",
+  "priority_player": "Mizzix of the Izmagnus",
+  "viewer": "Mizzix of the Izmagnus",
+  "is_your_turn": true,
+  "players": [
+   {
+    "name": "Mizzix of the Izmagnus",
+    "life": 20,
+    "alive": true,
+    "hand_count": 4,
+    "library_count": 5,
+    "lands_played_this_turn": 0,
+    "max_land_plays": 1,
+    "command_zone": [
+     {
+      "id": 18,
+      "name": "Mizzix of the Izmagnus",
+      "mana_cost": "{2}{U}{R}",
+      "mana_value": 4,
+      "types": "Legendary Creature - Goblin Wizard",
+      "is_commander": true,
+      "times_cast": 4,
+      "text": "Whenever you cast an instant or sorcery spell with mana value greater than the number of experience counters you have, you get an experience counter.\\nInstant and sorcery spells you cast cost {1} less to cast for each experience counter you have."
+     }
+    ],
+    "battlefield": [
+     {
+      "id": 10,
+      "name": "Mountain",
+      "types": "Basic Land - Mountain",
+      "text": "({T}: Add {R}.)"
+     },
+     {
+      "id": 11,
+      "name": "Mountain",
+      "types": "Basic Land - Mountain",
+      "text": "({T}: Add {R}.)"
+     },
+     {
+      "id": 12,
+      "name": "Mountain",
+      "types": "Basic Land - Mountain",
+      "text": "({T}: Add {R}.)"
+     },
+     {
+      "id": 13,
+      "name": "Mountain",
+      "types": "Basic Land - Mountain",
+      "text": "({T}: Add {R}.)"
+     },
+     {
+      "id": 14,
+      "name": "Saheeli Rai",
+      "types": "Legendary Planeswalker - Saheeli",
+      "text": "[+1]: Scry 1. Saheeli Rai deals 1 damage to each opponent.\\n[-2]: Create a token that's a copy of target artifact or creature you control, except it's an artifact in addition to its other types. That token gains haste. Exile it at the beginning of the next end step.\\n[-7]: Search your library for up to three artifact cards with different names, put them onto the battlefield, then shuffle.",
+      "counters": {
+       "Loyalty": 3
+      }
+     },
+     {
+      "id": 15,
+      "name": "Combat Celebrant",
+      "types": "Creature - Human Warrior",
+      "text": "If Combat Celebrant hasn't been exerted this turn, you may exert it as it attacks. When you do, untap all other creatures you control and after this phase, there is an additional combat phase. (An exerted creature won't untap during your next untap step.)",
+      "power": 4,
+      "toughness": 1
+     },
+     {
+      "id": 16,
+      "name": "Identity Thief",
+      "types": "Creature - Shapeshifter",
+      "text": "Whenever Identity Thief attacks, you may exile another target nontoken creature. If you do, Identity Thief becomes a copy of that creature until end of turn. Return the exiled card to the battlefield under its owner's control at the beginning of the next end step.",
+      "power": 0,
+      "toughness": 3
+     },
+     {
+      "id": 17,
+      "name": "Mirrorpool",
+      "types": "Land",
+      "text": "Mirrorpool enters tapped.\\n{T}: Add {C}.\\n{2}{C}, {T}, Sacrifice Mirrorpool: Copy target instant or sorcery spell you control. You may choose new targets for the copy.\\n{4}{C}, {T}, Sacrifice Mirrorpool: Create a token that's a copy of target creature you control."
+     }
+    ],
+    "lands_total": 5,
+    "lands_untapped": 5,
+    "mana_available": 5,
+    "mana_sources": [
+     "Mountain: {T}: Add {R}.",
+     "Mountain: {T}: Add {R}.",
+     "Mountain: {T}: Add {R}.",
+     "Mountain: {T}: Add {R}.",
+     "Mirrorpool: {T}: Add {C}."
+    ],
+    "graveyard": [],
+    "graveyard_count": 0,
+    "known_library": [
+     {
+      "name": "Plains",
+      "from_top": 1
+     },
+     {
+      "name": "Forest",
+      "from_bottom": 1
+     },
+     {
+      "name": "Island",
+      "from_top": 2
+     },
+     {
+      "name": "Mountain",
+      "from_bottom": 2
+     },
+     {
+      "name": "Swamp",
+      "from_top": 3
+     }
+    ]
+   },
+   {
+    "name": "Olivia Voldaren",
+    "life": 1,
+    "alive": true,
+    "hand_count": 0,
+    "library_count": 10,
+    "lands_played_this_turn": 0,
+    "max_land_plays": 1,
+    "command_zone": [
+     {
+      "id": 31,
+      "name": "Olivia Voldaren",
+      "mana_cost": "{2}{B}{R}",
+      "mana_value": 4,
+      "types": "Legendary Creature - Vampire",
+      "is_commander": true,
+      "times_cast": 4,
+      "text": "Flying\\n{1}{R}: Olivia Voldaren deals 1 damage to another target creature. That creature becomes a Vampire in addition to its other types. Put a +1/+1 counter on Olivia Voldaren.\\n{3}{B}{B}: Gain control of target Vampire for as long as you control Olivia Voldaren."
+     }
+    ],
+    "battlefield": [],
+    "lands_total": 0,
+    "lands_untapped": 0,
+    "mana_available": 0,
+    "graveyard": [],
+    "graveyard_count": 0
+   }
+  ],
+  "hand": [
+   {
+    "id": 1,
+    "name": "Brazen Scourge",
+    "mana_cost": "{1}{R}{R}",
+    "mana_value": 3,
+    "types": "Creature - Gremlin",
+    "oracle_text": "Haste",
+    "power": 3,
+    "toughness": 3
+   },
+   {
+    "id": 2,
+    "name": "Hazoret's Favor",
+    "mana_cost": "{2}{R}",
+    "mana_value": 3,
+    "types": "Enchantment",
+    "oracle_text": "At the beginning of combat on your turn, you may have target creature you control get +2/+0 and gain haste until end of turn. If you do, sacrifice it at the beginning of the next end step."
+   },
+   {
+    "id": 3,
+    "name": "Wastes",
+    "mana_cost": "no cost",
+    "mana_value": 0,
+    "types": "Basic Land",
+    "oracle_text": "{T}: Add {C}."
+   },
+   {
+    "id": 4,
+    "name": "Insult // Injury",
+    "mana_cost": "{2}{R} // {2}{R}",
+    "mana_value": 6,
+    "types": "Sorcery",
+    "oracle_text": "(Insult) Damage can't be prevented this turn. If a source you control would deal damage this turn, it deals double that damage instead.\n\n(Injury) Aftermath (Cast this spell only from your graveyard. Then exile it.)\\nInjury deals 2 damage to target creature and 2 damage to target player or planeswalker.",
+    "faces": [
+     {
+      "name": "Insult",
+      "mana_cost": "{2}{R}",
+      "types": "Sorcery",
+      "oracle_text": "Damage can't be prevented this turn. If a source you control would deal damage this turn, it deals double that damage instead."
+     },
+     {
+      "name": "Injury",
+      "mana_cost": "{2}{R}",
+      "types": "Sorcery",
+      "oracle_text": "Aftermath (Cast this spell only from your graveyard. Then exile it.)\\nInjury deals 2 damage to target creature and 2 damage to target player or planeswalker."
+     }
+    ]
+   }
+  ],
+  "stack": [],
+  "recent_log": [],
+  "log_size": 5
+ },
+ "kind": {
+  "opponents": 1,
+  "their_life": {
+   "Olivia Voldaren": 1
+  },
+  "won_by": [
+   "damage from spells and abilities"
+  ],
+  "plays": 4,
+  "questions": 4,
+  "extra_turns": 0,
+  "shuffles": 0,
+  "attack_wins": "unopposed",
+  "forge_ai_wins_unopposed": true,
+  "random_wins_unopposed": "17/20"
+ },
+ "measure": {},
+ "proof": {
+  "book": [
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Play Wastes",
+    "of": 7,
+    "then": 1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Brazen Scourge {1}{R}{R}",
+    "of": 7,
+    "then": 2
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Hazoret's Favor {2}{R}",
+    "of": 5,
+    "then": 3
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Activate Saheeli Rai: +1: Scry 1. CARDNAME deals 1 damage to each opponent.",
+    "of": 3,
+    "then": 4
+   },
+   {
+    "ask": [
+     "confirm",
+     "",
+     "Scry 1: Gigantosaurus",
+     "MAIN1"
+    ],
+    "say": "Keep Gigantosaurus on top of your library",
+    "of": 2,
+    "then": -1
+   }
+  ],
+  "cards": [
+   "Brazen Scourge",
+   "Hazoret's Favor",
+   "Saheeli Rai",
+   "Wastes"
+  ],
+  "library": "shown",
+  "runs": 3,
+  "opponents_questions": 0,
+  "whole": true
+ },
+ "source": {
+  "published": "Possibility Storm - Amonkhet #04 - How much damage can you deal?",
+  "url": "https://i.redd.it/vfe0zsipygzy.png"
+ },
+ "position": {
+  "names": [
+   "Mizzix of the Izmagnus",
+   "Olivia Voldaren"
+  ],
+  "round": 6,
+  "board": [
+   "activeplayer=p0",
+   "activephase=Main1",
+   "p0life=20",
+   "p1life=1",
+   "p0hand=Brazen Scourge;Hazoret's Favor;Wastes;Insult // Injury",
+   "p0battlefield=Mountain;Mountain;Mountain;Mountain;Saheeli Rai|Counters:LOYALTY=3;Combat Celebrant;Identity Thief;Mirrorpool",
+   "p1battlefield=",
+   "p0library=Plains;Island;Swamp;Mountain;Forest",
+   "p1library=Plains;Island;Swamp;Mountain;Forest;Plains;Island;Swamp;Mountain;Forest",
+   "p0command=Mizzix of the Izmagnus|IsCommander",
+   "p1command=Olivia Voldaren|IsCommander"
+  ],
+  "copies": [],
+  "commander_damage": [],
+  "commander_casts": [
+   {
+    "owner": 0,
+    "commander": "Mizzix of the Izmagnus",
+    "n": 4
+   },
+   {
+    "owner": 1,
+    "commander": "Olivia Voldaren",
+    "n": 4
+   }
+  ]
+ }
+}

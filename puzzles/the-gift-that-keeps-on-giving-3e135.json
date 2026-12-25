@@ -1,0 +1,625 @@
+{
+ "id": "the-gift-that-keeps-on-giving-3e135",
+ "scored": "won if the game is won before an opponent takes a turn, or by its draw from an empty library",
+ "to_move": "Yidris",
+ "commander": [
+  "Yidris, Maelstrom Wielder"
+ ],
+ "theme": "the gift that keeps on giving",
+ "shown": {
+  "hands": true,
+  "library": true
+ },
+ "view": {
+  "turn": 1,
+  "round": 6,
+  "phase": "MAIN1",
+  "active_player": "Yidris",
+  "priority_player": "Yidris",
+  "viewer": "Yidris",
+  "is_your_turn": true,
+  "players": [
+   {
+    "name": "Yidris",
+    "life": 1,
+    "alive": true,
+    "hand_count": 3,
+    "library_count": 4,
+    "lands_played_this_turn": 0,
+    "max_land_plays": 1,
+    "command_zone": [
+     {
+      "id": 14,
+      "name": "Yidris, Maelstrom Wielder",
+      "mana_cost": "{U}{B}{R}{G}",
+      "mana_value": 4,
+      "types": "Legendary Creature - Ogre Wizard",
+      "is_commander": true,
+      "times_cast": 4,
+      "text": "Trample\\nWhenever Yidris, Maelstrom Wielder deals combat damage to a player, as you cast spells from your hand this turn, they gain cascade. (When you cast the spell, exile cards from the top of your library until you exile a nonland card that costs less. You may cast it without paying its mana cost. Put the exiled cards on the bottom in a random order.)"
+     }
+    ],
+    "battlefield": [
+     {
+      "id": 8,
+      "name": "Simic Growth Chamber",
+      "types": "Land",
+      "text": "Simic Growth Chamber enters tapped.\\nWhen Simic Growth Chamber enters, return a land you control to its owner's hand.\\n{T}: Add {G}{U}."
+     },
+     {
+      "id": 9,
+      "name": "Island",
+      "types": "Basic Land - Island",
+      "text": "({T}: Add {U}.)"
+     },
+     {
+      "id": 10,
+      "name": "Forest",
+      "types": "Basic Land - Forest",
+      "text": "({T}: Add {G}.)"
+     },
+     {
+      "id": 11,
+      "name": "Forest",
+      "types": "Basic Land - Forest",
+      "text": "({T}: Add {G}.)"
+     },
+     {
+      "id": 12,
+      "name": "Mulldrifter",
+      "types": "Creature - Elemental",
+      "text": "Flying\\nWhen Mulldrifter enters, draw two cards.\\nEvoke {2}{U} (You may cast this spell for its evoke cost. If you do, it's sacrificed when it enters.)",
+      "power": 2,
+      "toughness": 2,
+      "keywords": [
+       "Flying",
+       "Evoke:2 U"
+      ]
+     },
+     {
+      "id": 13,
+      "name": "Sakura-Tribe Scout",
+      "types": "Creature - Snake Shaman Scout",
+      "text": "{T}: You may put a land card from your hand onto the battlefield.",
+      "power": 1,
+      "toughness": 1
+     }
+    ],
+    "lands_total": 4,
+    "lands_untapped": 4,
+    "mana_available": 5,
+    "mana_sources": [
+     "Simic Growth Chamber: {T}: Add {G}{U}.",
+     "Island: {T}: Add {U}.",
+     "Forest: {T}: Add {G}.",
+     "Forest: {T}: Add {G}."
+    ],
+    "graveyard": [],
+    "graveyard_count": 0,
+    "known_library": [
+     {
+      "name": "Mnemonic Wall",
+      "from_top": 1
+     },
+     {
+      "name": "Fireball",
+      "from_bottom": 1
+     },
+     {
+      "name": "Nightscape Familiar",
+      "from_top": 2
+     },
+     {
+      "name": "Lightning Bolt",
+      "from_bottom": 2
+     }
+    ]
+   },
+   {
+    "name": "Krenko",
+    "life": 5,
+    "alive": true,
+    "hand_count": 0,
+    "library_count": 10,
+    "lands_played_this_turn": 0,
+    "max_land_plays": 1,
+    "command_zone": [
+     {
+      "id": 28,
+      "name": "Krenko, Mob Boss",
+      "mana_cost": "{2}{R}{R}",
+      "mana_value": 4,
+      "types": "Legendary Creature - Goblin Warrior",
+      "is_commander": true,
+      "times_cast": 4,
+      "text": "{T}: Create X 1/1 red Goblin creature tokens, where X is the number of Goblins you control."
+     }
+    ],
+    "battlefield": [
+     {
+      "id": 27,
+      "name": "Ulamog's Crusher",
+      "types": "Creature - Eldrazi",
+      "text": "Annihilator 2 (Whenever this creature attacks, defending player sacrifices two permanents.)\\nUlamog's Crusher attacks each combat if able.",
+      "power": 8,
+      "toughness": 8,
+      "keywords": [
+       "Annihilator:2"
+      ]
+     }
+    ],
+    "lands_total": 0,
+    "lands_untapped": 0,
+    "mana_available": 0,
+    "graveyard": [],
+    "graveyard_count": 0
+   }
+  ],
+  "hand": [
+   {
+    "id": 1,
+    "name": "Izzet Boilerworks",
+    "mana_cost": "no cost",
+    "mana_value": 0,
+    "types": "Land",
+    "oracle_text": "Izzet Boilerworks enters tapped.\\nWhen Izzet Boilerworks enters, return a land you control to its owner's hand.\\n{T}: Add {U}{R}."
+   },
+   {
+    "id": 2,
+    "name": "Snap",
+    "mana_cost": "{1}{U}",
+    "mana_value": 2,
+    "types": "Instant",
+    "oracle_text": "Return target creature to its owner's hand. Untap up to two lands."
+   },
+   {
+    "id": 3,
+    "name": "Mortuary Mire",
+    "mana_cost": "no cost",
+    "mana_value": 0,
+    "types": "Land",
+    "oracle_text": "Mortuary Mire enters tapped.\\nWhen Mortuary Mire enters, you may put target creature card from your graveyard on top of your library.\\n{T}: Add {B}."
+   }
+  ],
+  "stack": [],
+  "recent_log": [],
+  "log_size": 4,
+  "known_texts": {
+   "Mnemonic Wall": "{4}{U} [Creature - Wall 0/4] Defender\\nWhen Mnemonic Wall enters, you may return target instant or sorcery card from your graveyard to your hand.",
+   "Nightscape Familiar": "{1}{B} [Creature - Zombie 1/1] Blue spells and red spells you cast cost {1} less to cast.\\n{1}{B}: Regenerate Nightscape Familiar.",
+   "Lightning Bolt": "{R} [Instant] Lightning Bolt deals 3 damage to any target.",
+   "Fireball": "{X}{R} [Sorcery] This spell costs {1} more to cast for each target beyond the first.\\nFireball deals X damage divided evenly, rounded down, among any number of targets."
+  }
+ },
+ "kind": {
+  "opponents": 1,
+  "their_life": {
+   "Krenko": 5
+  },
+  "won_by": [
+   "damage from spells and abilities"
+  ],
+  "plays": 13,
+  "questions": 21,
+  "extra_turns": 0,
+  "shuffles": 0,
+  "attack_wins": "no",
+  "forge_ai_wins_unopposed": false,
+  "random_wins_unopposed": "0/20"
+ },
+ "measure": {},
+ "proof": {
+  "book": [
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority (go on to the next step)",
+    "of": 8,
+    "then": 1
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Mulldrifter 2/2 [Evoke:2 U, Flying]: Attack Krenko, 5 life, 1 untapped creature(s) / Sakura-Tribe Scout 1/1: Don't attack",
+    "of": 4,
+    "then": 2
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Pass priority",
+    "of": 6,
+    "then": 3
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pass priority",
+    "of": 6,
+    "then": 4
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Activate Island: {T}: Add {U}.",
+    "of": 8,
+    "then": 5
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Play Izzet Boilerworks",
+    "of": 7,
+    "then": 6
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Pass priority",
+    "of": 5,
+    "then": 7
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "Izzet Boilerworks",
+     "Select a card from your battlefield",
+     "MAIN2"
+    ],
+    "say": "Island — Basic Land - Island",
+    "of": 4,
+    "then": 8
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Activate Simic Growth Chamber: {T}: Add {G}{U}.",
+    "of": 5,
+    "then": 9
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Cast Snap {1}{U}",
+    "of": 4,
+    "then": 10
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Snap",
+     "Choose targets",
+     "MAIN2"
+    ],
+    "say": "Mulldrifter 2/2 (yours, Battlefield)",
+    "of": 3,
+    "then": 11
+   },
+   {
+    "ask": [
+     "choose_modes",
+     "Snap",
+     "Which of your floating mana pays {1}{U}",
+     "MAIN2"
+    ],
+    "say": "Pay with {U}{G}, keep {U}",
+    "of": 2,
+    "then": 12
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 13
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "Snap",
+     "Select up to two lands to untap",
+     "MAIN2"
+    ],
+    "say": "Izzet Boilerworks — Land / Simic Growth Chamber — Land",
+    "of": 4,
+    "then": 14
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Activate Forest: {T}: Add {G}.",
+    "of": 7,
+    "then": 15
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Activate Forest: {T}: Add {G}.",
+    "of": 7,
+    "then": 16
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Cast Mulldrifter {2}{U}",
+    "of": 6,
+    "then": 17
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Pass priority",
+    "of": 4,
+    "then": 18
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "",
+     "Order your simultaneous triggers: list all of them, the first to resolve first",
+     "MAIN2"
+    ],
+    "say": "Mulldrifter (trigger): Evoke (You may cast this spell for its evoke cost. If you do, it's sacrificed when it enters.) / Mulldrifter (trigger): When Mulldrifter enters, draw two cards.",
+    "of": 2,
+    "then": 19
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Pass priority",
+    "of": 4,
+    "then": 20
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Activate Sakura-Tribe Scout: {T}: You may put a land card from your hand onto the battlefield.",
+    "of": 4,
+    "then": 21
+   },
+   {
+    "ask": [
+     "confirm",
+     "Sakura-Tribe Scout",
+     "Yes or no",
+     "MAIN2"
+    ],
+    "say": "Yes",
+    "of": 2,
+    "then": 22
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "Sakura-Tribe Scout",
+     "Select a card from your hand",
+     "MAIN2"
+    ],
+    "say": "Mortuary Mire — Land",
+    "of": 3,
+    "then": 23
+   },
+   {
+    "ask": [
+     "confirm",
+     "Mortuary Mire",
+     "Use this optional triggered ability",
+     "MAIN2"
+    ],
+    "say": "Yes: put it on the stack",
+    "of": 2,
+    "then": 24
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Activate Simic Growth Chamber: {T}: Add {G}{U}.",
+    "of": 4,
+    "then": 25
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Activate Izzet Boilerworks: {T}: Add {U}{R}.",
+    "of": 3,
+    "then": 26
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Cast Mulldrifter {2}{U}",
+    "of": 2,
+    "then": 27
+   },
+   {
+    "ask": [
+     "choose_modes",
+     "Mulldrifter",
+     "Which of your floating mana pays {2}{U}",
+     "MAIN2"
+    ],
+    "say": "Pay with {U}{U}{G}, keep {R}",
+    "of": 3,
+    "then": 28
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "",
+     "Order your simultaneous triggers: list all of them, the first to resolve first",
+     "MAIN2"
+    ],
+    "say": "Mulldrifter (trigger): When Mulldrifter enters, draw two cards. / Mulldrifter (trigger): Evoke (You may cast this spell for its evoke cost. If you do, it's sacrificed when it enters.)",
+    "of": 2,
+    "then": 29
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 30
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Cast Lightning Bolt {R}",
+    "of": 2,
+    "then": 31
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Lightning Bolt",
+     "Choose targets",
+     "MAIN2"
+    ],
+    "say": "Krenko, 3 life",
+    "of": 4,
+    "then": -1
+   }
+  ],
+  "cards": [
+   "Forest",
+   "Island",
+   "Izzet Boilerworks",
+   "Lightning Bolt",
+   "Mulldrifter",
+   "Sakura-Tribe Scout",
+   "Simic Growth Chamber",
+   "Snap"
+  ],
+  "library": "shown",
+  "runs": 3,
+  "opponents_questions": 0,
+  "whole": true
+ },
+ "source": {
+  "published": "Pauper Puzzles 28: the gift that keeps on giving",
+  "url": "https://pauperpuzzles.wordpress.com/"
+ },
+ "position": {
+  "names": [
+   "Yidris",
+   "Krenko"
+  ],
+  "round": 6,
+  "board": [
+   "activeplayer=p0",
+   "activephase=MAIN1",
+   "p0life=1",
+   "p0battlefield=Simic Growth Chamber;Island;Forest;Forest;Mulldrifter;Sakura-Tribe Scout",
+   "p0hand=Izzet Boilerworks;Snap;Mortuary Mire",
+   "p0graveyard=",
+   "p0library=Mnemonic Wall;Nightscape Familiar;Lightning Bolt;Fireball",
+   "p0exile=",
+   "p1life=5",
+   "p1battlefield=Ulamog's Crusher",
+   "p1hand=",
+   "p1graveyard=",
+   "p1library=Plains;Island;Swamp;Mountain;Forest;Plains;Island;Swamp;Mountain;Forest",
+   "p1exile=",
+   "p0command=Yidris, Maelstrom Wielder|IsCommander",
+   "p1command=Krenko, Mob Boss|IsCommander"
+  ],
+  "copies": [],
+  "commander_damage": [],
+  "commander_casts": [
+   {
+    "owner": 0,
+    "commander": "Yidris, Maelstrom Wielder",
+    "n": 4
+   },
+   {
+    "owner": 1,
+    "commander": "Krenko, Mob Boss",
+    "n": 4
+   }
+  ],
+  "tap_by_hand": true
+ }
+}

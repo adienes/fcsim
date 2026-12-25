@@ -1,0 +1,570 @@
+{
+ "id": "possibility-storm-strixhaven-school-of-mages-26943",
+ "scored": "won if the game is won before an opponent takes a turn, or by its draw from an empty library",
+ "to_move": "Breya",
+ "commander": [
+  "Breya, Etherium Shaper"
+ ],
+ "theme": "Possibility Storm - Strixhaven: School of Mages #04",
+ "shown": {
+  "hands": true,
+  "library": true
+ },
+ "view": {
+  "turn": 1,
+  "round": 6,
+  "phase": "MAIN1",
+  "active_player": "Breya",
+  "priority_player": "Breya",
+  "viewer": "Breya",
+  "is_your_turn": true,
+  "players": [
+   {
+    "name": "Breya",
+    "life": 1,
+    "alive": true,
+    "hand_count": 4,
+    "library_count": 40,
+    "lands_played_this_turn": 0,
+    "max_land_plays": 1,
+    "command_zone": [
+     {
+      "id": 56,
+      "name": "Breya, Etherium Shaper",
+      "mana_cost": "{W}{U}{B}{R}",
+      "mana_value": 4,
+      "types": "Legendary Artifact Creature - Human",
+      "is_commander": true,
+      "times_cast": 4,
+      "text": "When Breya, Etherium Shaper enters, create two 1/1 blue Thopter artifact creature tokens with flying.\\n{2}, Sacrifice two artifacts: Choose one —\\n• Breya deals 3 damage to target player or planeswalker.\\n• Target creature gets -4/-4 until end of turn.\\n• You gain 5 life."
+     }
+    ],
+    "battlefield": [
+     {
+      "id": 45,
+      "name": "Bonecrusher Giant",
+      "types": "Creature - Giant",
+      "text": "Whenever Bonecrusher Giant becomes the target of a spell, Bonecrusher Giant deals 2 damage to that spell's controller.",
+      "power": 4,
+      "toughness": 3
+     },
+     {
+      "id": 46,
+      "name": "Blade Historian",
+      "types": "Creature - Human Cleric",
+      "text": "Attacking creatures you control have double strike.",
+      "power": 2,
+      "toughness": 3
+     },
+     {
+      "id": 47,
+      "name": "Dogged Pursuit",
+      "types": "Enchantment",
+      "text": "At the beginning of your end step, each opponent loses 1 life and you gain 1 life."
+     },
+     {
+      "id": 48,
+      "name": "Dogged Pursuit",
+      "types": "Enchantment",
+      "text": "At the beginning of your end step, each opponent loses 1 life and you gain 1 life."
+     },
+     {
+      "id": 49,
+      "name": "Dogged Pursuit",
+      "types": "Enchantment",
+      "text": "At the beginning of your end step, each opponent loses 1 life and you gain 1 life."
+     },
+     {
+      "id": 50,
+      "name": "Savai Triome",
+      "types": "Land - Mountain Plains Swamp",
+      "text": "({T}: Add {R}, {W}, or {B}.)\\nSavai Triome enters tapped.\\nCycling {3} ({3}, Discard this card: Draw a card.)",
+      "keywords": [
+       "Cycling:3"
+      ]
+     },
+     {
+      "id": 51,
+      "name": "Savai Triome",
+      "types": "Land - Mountain Plains Swamp",
+      "text": "({T}: Add {R}, {W}, or {B}.)\\nSavai Triome enters tapped.\\nCycling {3} ({3}, Discard this card: Draw a card.)",
+      "keywords": [
+       "Cycling:3"
+      ]
+     },
+     {
+      "id": 52,
+      "name": "Savai Triome",
+      "types": "Land - Mountain Plains Swamp",
+      "text": "({T}: Add {R}, {W}, or {B}.)\\nSavai Triome enters tapped.\\nCycling {3} ({3}, Discard this card: Draw a card.)",
+      "keywords": [
+       "Cycling:3"
+      ]
+     },
+     {
+      "id": 53,
+      "name": "Furycalm Snarl",
+      "types": "Land",
+      "text": "As Furycalm Snarl enters, you may reveal a Mountain or Plains card from your hand. If you don't, Furycalm Snarl enters tapped.\\n{T}: Add {R} or {W}."
+     },
+     {
+      "id": 54,
+      "name": "Furycalm Snarl",
+      "types": "Land",
+      "text": "As Furycalm Snarl enters, you may reveal a Mountain or Plains card from your hand. If you don't, Furycalm Snarl enters tapped.\\n{T}: Add {R} or {W}."
+     },
+     {
+      "id": 55,
+      "name": "Furycalm Snarl",
+      "types": "Land",
+      "text": "As Furycalm Snarl enters, you may reveal a Mountain or Plains card from your hand. If you don't, Furycalm Snarl enters tapped.\\n{T}: Add {R} or {W}."
+     }
+    ],
+    "lands_total": 6,
+    "lands_untapped": 6,
+    "mana_available": 6,
+    "mana_sources": [
+     "Savai Triome: {T}: Add {W}. / {T}: Add {B}. / {T}: Add {R}.",
+     "Savai Triome: {T}: Add {W}. / {T}: Add {B}. / {T}: Add {R}.",
+     "Savai Triome: {T}: Add {W}. / {T}: Add {B}. / {T}: Add {R}.",
+     "Furycalm Snarl: {T}: Add {R} or {W}.",
+     "Furycalm Snarl: {T}: Add {R} or {W}.",
+     "Furycalm Snarl: {T}: Add {R} or {W}."
+    ],
+    "graveyard": [],
+    "graveyard_count": 0,
+    "known_library": [
+     {
+      "name": "Opt",
+      "from_top": 1
+     },
+     {
+      "name": "Opt",
+      "from_bottom": 1
+     },
+     {
+      "name": "Opt",
+      "from_top": 2
+     },
+     {
+      "name": "Opt",
+      "from_bottom": 2
+     },
+     {
+      "name": "Opt",
+      "from_top": 3
+     },
+     {
+      "name": "Opt",
+      "from_bottom": 3
+     },
+     {
+      "name": "Opt",
+      "from_top": 4
+     },
+     {
+      "name": "Opt",
+      "from_bottom": 4
+     },
+     {
+      "name": "Opt",
+      "from_top": 5
+     },
+     {
+      "name": "Opt",
+      "from_bottom": 5
+     },
+     {
+      "name": "Opt",
+      "from_top": 6
+     },
+     {
+      "name": "Opt",
+      "from_bottom": 6
+     },
+     {
+      "name": "Opt",
+      "from_top": 7
+     },
+     {
+      "name": "Opt",
+      "from_bottom": 7
+     },
+     {
+      "name": "Opt",
+      "from_top": 8
+     },
+     {
+      "name": "Opt",
+      "from_bottom": 8
+     },
+     {
+      "name": "Opt",
+      "from_top": 9
+     },
+     {
+      "name": "Opt",
+      "from_bottom": 9
+     },
+     {
+      "name": "Opt",
+      "from_top": 10
+     },
+     {
+      "name": "Opt",
+      "from_bottom": 10
+     },
+     {
+      "name": "Opt",
+      "from_top": 11
+     },
+     {
+      "name": "Opt",
+      "from_bottom": 11
+     },
+     {
+      "name": "Opt",
+      "from_top": 12
+     },
+     {
+      "name": "Opt",
+      "from_bottom": 12
+     },
+     {
+      "name": "Opt",
+      "from_top": 13
+     },
+     {
+      "name": "Opt",
+      "from_bottom": 13
+     },
+     {
+      "name": "Opt",
+      "from_top": 14
+     },
+     {
+      "name": "Opt",
+      "from_bottom": 14
+     },
+     {
+      "name": "Opt",
+      "from_top": 15
+     },
+     {
+      "name": "Opt",
+      "from_bottom": 15
+     },
+     {
+      "name": "Opt",
+      "from_top": 16
+     },
+     {
+      "name": "Opt",
+      "from_bottom": 16
+     },
+     {
+      "name": "Opt",
+      "from_top": 17
+     },
+     {
+      "name": "Opt",
+      "from_bottom": 17
+     },
+     {
+      "name": "Opt",
+      "from_top": 18
+     },
+     {
+      "name": "Opt",
+      "from_bottom": 18
+     },
+     {
+      "name": "Opt",
+      "from_top": 19
+     },
+     {
+      "name": "Opt",
+      "from_bottom": 19
+     },
+     {
+      "name": "Opt",
+      "from_top": 20
+     },
+     {
+      "name": "Opt",
+      "from_bottom": 20
+     }
+    ]
+   },
+   {
+    "name": "Wrexial",
+    "life": 6,
+    "alive": true,
+    "hand_count": 0,
+    "library_count": 40,
+    "lands_played_this_turn": 0,
+    "max_land_plays": 1,
+    "command_zone": [
+     {
+      "id": 100,
+      "name": "Wrexial, the Risen Deep",
+      "mana_cost": "{3}{U}{U}{B}",
+      "mana_value": 6,
+      "types": "Legendary Creature - Kraken",
+      "is_commander": true,
+      "times_cast": 4,
+      "text": "Islandwalk, swampwalk (This creature can't be blocked as long as defending player controls an Island or a Swamp.)\\nWhenever Wrexial, the Risen Deep deals combat damage to a player, you may cast target instant or sorcery card from that player's graveyard without paying its mana cost. If that spell would be put into a graveyard this turn, exile it instead."
+     }
+    ],
+    "battlefield": [
+     {
+      "id": 99,
+      "name": "Leyline Tyrant",
+      "types": "Creature - Dragon",
+      "text": "Flying\\nYou don't lose unspent red mana as steps and phases end.\\nWhen Leyline Tyrant dies, you may pay any amount of {R}. When you do, it deals that much damage to any target.",
+      "power": 4,
+      "toughness": 4,
+      "keywords": [
+       "Flying"
+      ]
+     }
+    ],
+    "lands_total": 0,
+    "lands_untapped": 0,
+    "mana_available": 7,
+    "graveyard": [],
+    "graveyard_count": 0,
+    "mana_pool": "7R (total 7)"
+   }
+  ],
+  "hand": [
+   {
+    "id": 1,
+    "name": "Silverquill Command",
+    "mana_cost": "{2}{W}{B}",
+    "mana_value": 4,
+    "types": "Sorcery",
+    "oracle_text": "Choose two —\\n• Target creature gets +3/+3 and gains flying until end of turn.\\n• Return target creature card with mana value 2 or less from your graveyard to the battlefield.\\n• Target player draws a card and loses 1 life.\\n• Target opponent sacrifices a creature."
+   },
+   {
+    "id": 2,
+    "name": "Killian, Ink Duelist",
+    "mana_cost": "{W}{B}",
+    "mana_value": 2,
+    "types": "Legendary Creature - Human Warlock",
+    "oracle_text": "Lifelink\\nMenace (This creature can't be blocked except by two or more creatures.)\\nSpells you cast that target a creature cost {2} less to cast.",
+    "power": 2,
+    "toughness": 2
+   },
+   {
+    "id": 3,
+    "name": "Heated Debate",
+    "mana_cost": "{2}{R}",
+    "mana_value": 3,
+    "types": "Instant",
+    "oracle_text": "This spell can't be countered. (This includes by the ward ability.)\\nHeated Debate deals 4 damage to target creature or planeswalker."
+   },
+   {
+    "id": 4,
+    "name": "Tome Shredder",
+    "mana_cost": "{2}{R}",
+    "mana_value": 3,
+    "types": "Creature - Wolf",
+    "oracle_text": "Haste\\n{T}, Exile an instant or sorcery card from your graveyard: Put a +1/+1 counter on Tome Shredder.",
+    "power": 2,
+    "toughness": 2
+   }
+  ],
+  "stack": [],
+  "recent_log": [],
+  "log_size": 9,
+  "known_texts": {
+   "Opt": "{U} [Instant] Scry 1.\\nDraw a card."
+  }
+ },
+ "kind": {
+  "opponents": 1,
+  "their_life": {
+   "Wrexial": 6
+  },
+  "won_by": [
+   "combat damage"
+  ],
+  "plays": 3,
+  "questions": 3,
+  "extra_turns": 0,
+  "shuffles": 0,
+  "attack_wins": "unopposed",
+  "forge_ai_wins_unopposed": true,
+  "random_wins_unopposed": "13/20"
+ },
+ "measure": {
+  "score": 1.5,
+  "bits": 1.4,
+  "decisions": 5,
+  "losing": 2,
+  "trapped": 0,
+  "plays": 2,
+  "forks": 0,
+  "first": [
+   5,
+   5
+  ],
+  "pages": 9
+ },
+ "proof": {
+  "book": [
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Silverquill Command {2}{W}{B}",
+    "of": 5,
+    "then": 1
+   },
+   {
+    "ask": [
+     "choose_modes",
+     "Silverquill Command",
+     "Choose modes",
+     "MAIN1"
+    ],
+    "say": "Target opponent sacrifices a creature. / Target player draws a card and loses 1 life.",
+    "of": 3,
+    "then": 2
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Silverquill Command",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Wrexial, 6 life",
+    "of": 2,
+    "then": 3
+   },
+   {
+    "ask": [
+     "confirm",
+     "Leyline Tyrant",
+     "Use this optional triggered ability",
+     "MAIN1"
+    ],
+    "if": {
+     "Yes: put it on the stack": 4,
+     "No: skip it": 5
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Leyline Tyrant",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "if": {
+     "Wrexial (you), 5 life": 5,
+     "Breya, 1 life": 7,
+     "Bonecrusher Giant 4/3 (Breya's, Battlefield)": 7,
+     "Blade Historian 2/3 (Breya's, Battlefield)": 7
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Killian, Ink Duelist {W}{B}",
+    "of": 2,
+    "then": 6
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Blade Historian 2/3: Attack Wrexial, 5 life, 0 untapped creature(s) / Bonecrusher Giant 4/3: Attack Wrexial, 5 life, 0 untapped creature(s)",
+    "of": 4,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Killian, Ink Duelist {W}{B}",
+    "of": 2,
+    "then": 8
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Blade Historian 2/3: Attack Wrexial, 5 life, 0 untapped creature(s) / Bonecrusher Giant 4/3: Attack Wrexial, 5 life, 0 untapped creature(s)",
+    "of": 4,
+    "then": -1
+   }
+  ],
+  "cards": [
+   "Killian, Ink Duelist",
+   "Silverquill Command"
+  ],
+  "library": "shown",
+  "runs": 15,
+  "opponents_questions": 2,
+  "whole": true
+ },
+ "source": {
+  "published": "Possibility Storm - Strixhaven: School of Mages #04",
+  "url": "https://i2.wp.com/www.possibilitystorm.com/wp-content/uploads/2021/06/175.-STX4-scaled.jpg"
+ },
+ "position": {
+  "names": [
+   "Breya",
+   "Wrexial"
+  ],
+  "round": 6,
+  "board": [
+   "p0life=1",
+   "p1life=6",
+   "turn=1",
+   "activeplayer=p0",
+   "activephase=MAIN1",
+   "p0hand=Silverquill Command;Killian, Ink Duelist;Heated Debate;Tome Shredder",
+   "p0library=Opt;Opt;Opt;Opt;Opt;Opt;Opt;Opt;Opt;Opt;Opt;Opt;Opt;Opt;Opt;Opt;Opt;Opt;Opt;Opt;Opt;Opt;Opt;Opt;Opt;Opt;Opt;Opt;Opt;Opt;Opt;Opt;Opt;Opt;Opt;Opt;Opt;Opt;Opt;Opt",
+   "p0battlefield=Bonecrusher Giant;Blade Historian;Dogged Pursuit;Dogged Pursuit;Dogged Pursuit;Savai Triome;Savai Triome;Savai Triome;Furycalm Snarl;Furycalm Snarl;Furycalm Snarl",
+   "p1battlefield=Leyline Tyrant",
+   "p1library=Opt;Opt;Opt;Opt;Opt;Opt;Opt;Opt;Opt;Opt;Opt;Opt;Opt;Opt;Opt;Opt;Opt;Opt;Opt;Opt;Opt;Opt;Opt;Opt;Opt;Opt;Opt;Opt;Opt;Opt;Opt;Opt;Opt;Opt;Opt;Opt;Opt;Opt;Opt;Opt",
+   "p1persistentmana=R R R R R R R",
+   "p0command=Breya, Etherium Shaper|IsCommander",
+   "p1command=Wrexial, the Risen Deep|IsCommander"
+  ],
+  "copies": [],
+  "commander_damage": [],
+  "commander_casts": [
+   {
+    "owner": 0,
+    "commander": "Breya, Etherium Shaper",
+    "n": 4
+   },
+   {
+    "owner": 1,
+    "commander": "Wrexial, the Risen Deep",
+    "n": 4
+   }
+  ]
+ }
+}

@@ -1,0 +1,511 @@
+{
+ "id": "possibility-storm-zendikar-rising-78859",
+ "scored": "won if the game is won before an opponent takes a turn, or by its draw from an empty library",
+ "to_move": "Kinnan",
+ "commander": [
+  "Kinnan, Bonder Prodigy"
+ ],
+ "theme": "Possibility Storm - Zendikar Rising #03",
+ "shown": {
+  "hands": true,
+  "library": true
+ },
+ "view": {
+  "turn": 1,
+  "round": 6,
+  "phase": "MAIN1",
+  "active_player": "Kinnan",
+  "priority_player": "Kinnan",
+  "viewer": "Kinnan",
+  "is_your_turn": true,
+  "players": [
+   {
+    "name": "Kinnan",
+    "life": 1,
+    "alive": true,
+    "hand_count": 3,
+    "library_count": 5,
+    "lands_played_this_turn": 0,
+    "max_land_plays": 1,
+    "command_zone": [
+     {
+      "id": 17,
+      "name": "Kinnan, Bonder Prodigy",
+      "mana_cost": "{G}{U}",
+      "mana_value": 2,
+      "types": "Legendary Creature - Human Druid",
+      "is_commander": true,
+      "times_cast": 4,
+      "text": "Whenever you tap a nonland permanent for mana, add one mana of any type that permanent produced.\\n{5}{G}{U}: Look at the top five cards of your library. You may put a non-Human creature card from among them onto the battlefield. Put the rest on the bottom of your library in a random order."
+     }
+    ],
+    "battlefield": [
+     {
+      "id": 9,
+      "name": "Forest",
+      "types": "Basic Land - Forest",
+      "text": "({T}: Add {G}.)"
+     },
+     {
+      "id": 10,
+      "name": "Forest",
+      "types": "Basic Land - Forest",
+      "text": "({T}: Add {G}.)"
+     },
+     {
+      "id": 11,
+      "name": "Forest",
+      "types": "Basic Land - Forest",
+      "text": "({T}: Add {G}.)"
+     },
+     {
+      "id": 12,
+      "name": "Island",
+      "types": "Basic Land - Island",
+      "text": "({T}: Add {U}.)"
+     },
+     {
+      "id": 13,
+      "name": "Island",
+      "types": "Basic Land - Island",
+      "text": "({T}: Add {U}.)"
+     },
+     {
+      "id": 14,
+      "name": "Springmantle Cleric",
+      "types": "Creature - Elf Cleric",
+      "text": "Springmantle Cleric enters with a +1/+1 counter on it for each color of mana spent to cast it.",
+      "power": 4,
+      "toughness": 5,
+      "counters": {
+       "+1/+1": 2
+      }
+     },
+     {
+      "id": 15,
+      "name": "Canopy Baloth",
+      "types": "Creature - Beast",
+      "text": "Landfall — Whenever a land you control enters, Canopy Baloth gets +2/+2 until end of turn.",
+      "power": 4,
+      "toughness": 3
+     },
+     {
+      "id": 16,
+      "name": "Lotus Cobra",
+      "types": "Creature - Snake",
+      "text": "Landfall — Whenever a land you control enters, add one mana of any color.",
+      "power": 2,
+      "toughness": 1
+     }
+    ],
+    "lands_total": 5,
+    "lands_untapped": 5,
+    "mana_available": 5,
+    "mana_sources": [
+     "Forest: {T}: Add {G}.",
+     "Forest: {T}: Add {G}.",
+     "Forest: {T}: Add {G}.",
+     "Island: {T}: Add {U}.",
+     "Island: {T}: Add {U}."
+    ],
+    "graveyard": [],
+    "graveyard_count": 0,
+    "known_library": [
+     {
+      "name": "Plains",
+      "from_top": 1
+     },
+     {
+      "name": "Forest",
+      "from_bottom": 1
+     },
+     {
+      "name": "Island",
+      "from_top": 2
+     },
+     {
+      "name": "Mountain",
+      "from_bottom": 2
+     },
+     {
+      "name": "Swamp",
+      "from_top": 3
+     }
+    ]
+   },
+   {
+    "name": "Lathril",
+    "life": 6,
+    "alive": true,
+    "hand_count": 0,
+    "library_count": 10,
+    "lands_played_this_turn": 0,
+    "max_land_plays": 1,
+    "command_zone": [
+     {
+      "id": 32,
+      "name": "Lathril, Blade of the Elves",
+      "mana_cost": "{2}{B}{G}",
+      "mana_value": 4,
+      "types": "Legendary Creature - Elf Noble",
+      "is_commander": true,
+      "times_cast": 4,
+      "text": "Menace\\nWhenever Lathril, Blade of the Elves deals combat damage to a player, create that many 1/1 green Elf Warrior creature tokens.\\n{T}, Tap ten untapped Elves you control: Each opponent loses 10 life and you gain 10 life."
+     }
+    ],
+    "battlefield": [
+     {
+      "id": 30,
+      "name": "Goremand",
+      "types": "Creature - Demon",
+      "text": "As an additional cost to cast this spell, sacrifice a creature.\\nFlying\\nTrample (This creature can deal excess combat damage to the player or planeswalker it's attacking.)\\nWhen Goremand enters, each opponent sacrifices a creature.",
+      "power": 5,
+      "toughness": 5,
+      "keywords": [
+       "Flying",
+       "Trample"
+      ]
+     },
+     {
+      "id": 31,
+      "name": "Massacre Wurm",
+      "types": "Creature - Phyrexian Wurm",
+      "text": "When Massacre Wurm enters, creatures your opponents control get -2/-2 until end of turn.\\nWhenever a creature an opponent controls dies, that player loses 2 life.",
+      "power": 6,
+      "toughness": 5
+     }
+    ],
+    "lands_total": 0,
+    "lands_untapped": 0,
+    "mana_available": 0,
+    "graveyard": [],
+    "graveyard_count": 0
+   }
+  ],
+  "hand": [
+   {
+    "id": 1,
+    "name": "Kazandu Mammoth",
+    "mana_cost": "{1}{G}{G}",
+    "mana_value": 3,
+    "types": "Creature - Elephant",
+    "oracle_text": "Landfall — Whenever a land you control enters, Kazandu Mammoth gets +2/+2 until end of turn.",
+    "faces": [
+     {
+      "name": "Kazandu Mammoth",
+      "mana_cost": "{1}{G}{G}",
+      "types": "Creature - Elephant",
+      "oracle_text": "Landfall — Whenever a land you control enters, Kazandu Mammoth gets +2/+2 until end of turn."
+     },
+     {
+      "name": "Kazandu Valley",
+      "mana_cost": "no cost",
+      "types": "Land",
+      "oracle_text": "Kazandu Valley enters tapped.\\n{T}: Add {G}."
+     }
+    ],
+    "power": 3,
+    "toughness": 3
+   },
+   {
+    "id": 2,
+    "name": "Glasspool Mimic",
+    "mana_cost": "{2}{U}",
+    "mana_value": 3,
+    "types": "Creature - Shapeshifter Rogue",
+    "oracle_text": "You may have Glasspool Mimic enter as a copy of a creature you control, except it's a Shapeshifter Rogue in addition to its other types.",
+    "faces": [
+     {
+      "name": "Glasspool Mimic",
+      "mana_cost": "{2}{U}",
+      "types": "Creature - Shapeshifter Rogue",
+      "oracle_text": "You may have Glasspool Mimic enter as a copy of a creature you control, except it's a Shapeshifter Rogue in addition to its other types."
+     },
+     {
+      "name": "Glasspool Shore",
+      "mana_cost": "no cost",
+      "types": "Land",
+      "oracle_text": "Glasspool Shore enters tapped.\\n{T}: Add {U}."
+     }
+    ],
+    "power": 0,
+    "toughness": 0
+   },
+   {
+    "id": 3,
+    "name": "Khalni Ambush",
+    "mana_cost": "{2}{G}",
+    "mana_value": 3,
+    "types": "Instant",
+    "oracle_text": "Target creature you control fights target creature you don't control. (Each deals damage equal to its power to the other.)",
+    "faces": [
+     {
+      "name": "Khalni Ambush",
+      "mana_cost": "{2}{G}",
+      "types": "Instant",
+      "oracle_text": "Target creature you control fights target creature you don't control. (Each deals damage equal to its power to the other.)"
+     },
+     {
+      "name": "Khalni Territory",
+      "mana_cost": "no cost",
+      "types": "Land",
+      "oracle_text": "Khalni Territory enters tapped.\\n{T}: Add {G}."
+     }
+    ]
+   }
+  ],
+  "stack": [],
+  "recent_log": [],
+  "log_size": 4
+ },
+ "kind": {
+  "opponents": 1,
+  "their_life": {
+   "Lathril": 6
+  },
+  "won_by": [
+   "combat damage"
+  ],
+  "plays": 4,
+  "questions": 8,
+  "extra_turns": 0,
+  "shuffles": 0,
+  "attack_wins": "unopposed",
+  "forge_ai_wins_unopposed": false,
+  "random_wins_unopposed": "7/20"
+ },
+ "measure": {
+  "score": 22.2,
+  "bits": 12.4,
+  "decisions": 14,
+  "losing": 10,
+  "trapped": 1,
+  "plays": 3,
+  "forks": 0,
+  "first": [
+   4,
+   7
+  ],
+  "pages": 15
+ },
+ "proof": {
+  "book": [
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Play Kazandu Valley (Kazandu Mammoth)",
+    "of": 7,
+    "then": 1
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "",
+     "Order your simultaneous triggers: list all of them, the first to resolve first",
+     "MAIN1"
+    ],
+    "say": "Lotus Cobra (trigger) / Canopy Baloth (trigger)",
+    "of": 2,
+    "then": 2
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 3
+   },
+   {
+    "ask": [
+     "choose_entity",
+     "Lotus Cobra",
+     "Select Mana to Produce",
+     "MAIN1"
+    ],
+    "say": "white",
+    "of": 5,
+    "then": 4
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 5
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Glasspool Mimic {2}{U}",
+    "of": 3,
+    "then": 6
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 7
+   },
+   {
+    "ask": [
+     "confirm",
+     "Glasspool Mimic",
+     "Apply this replacement effect?",
+     "MAIN1"
+    ],
+    "say": "Yes",
+    "of": 2,
+    "then": 8
+   },
+   {
+    "ask": [
+     "choose_entity",
+     "Glasspool Mimic",
+     "Choose a card ",
+     "MAIN1"
+    ],
+    "say": "Springmantle Cleric 4/5 (yours, Battlefield)",
+    "of": 3,
+    "then": 9
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority (go on to the next step)",
+    "of": 2,
+    "then": 10
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Canopy Baloth 6/5: Attack Lathril, 6 life, 2 untapped creature(s) / Lotus Cobra 2/1: Attack Lathril, 6 life, 2 untapped creature(s) / Springmantle Cleric 4/5: Attack Lathril, 6 life, 2 untapped creature(s)",
+    "of": 8,
+    "then": 11
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Cast Khalni Ambush {2}{G}",
+    "of": 2,
+    "then": 12
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Khalni Ambush",
+     "Choose targets",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Springmantle Cleric 5/6 (yours, Battlefield)",
+    "of": 4,
+    "then": 13
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Khalni Ambush",
+     "Choose targets",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Goremand 5/5 (Lathril's, Battlefield)",
+    "of": 2,
+    "then": 14
+   },
+   {
+    "ask": [
+     "declare_blockers",
+     "",
+     "Declare blockers: one choice for each creature that can block",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Massacre Wurm 6/5: Block Kinnan's Springmantle Cleric 4/5 (attacking you)": -1,
+     "Massacre Wurm 6/5: Block Kinnan's Canopy Baloth 6/5 (attacking you)": -1,
+     "Massacre Wurm 6/5: Block Kinnan's Lotus Cobra 2/1 (attacking you)": -1,
+     "Massacre Wurm 6/5: Don't block": -1
+    }
+   }
+  ],
+  "cards": [
+   "Glasspool Mimic",
+   "Kazandu Valley",
+   "Khalni Ambush"
+  ],
+  "library": "shown",
+  "runs": 12,
+  "opponents_questions": 1,
+  "whole": true
+ },
+ "source": {
+  "published": "Possibility Storm - Zendikar Rising #03",
+  "url": "https://i1.wp.com/www.possibilitystorm.com/wp-content/uploads/2020/10/159.-ZNR3-scaled.jpg"
+ },
+ "position": {
+  "names": [
+   "Kinnan",
+   "Lathril"
+  ],
+  "round": 6,
+  "board": [
+   "p0life=1",
+   "p1life=6",
+   "turn=1",
+   "activeplayer=p0",
+   "activephase=MAIN1",
+   "p0hand=Kazandu Mammoth;Glasspool Mimic;Khalni Ambush",
+   "p0battlefield=Forest;Forest;Forest;Island;Island;Springmantle Cleric|Counters:P1P1=2;Canopy Baloth;Lotus Cobra",
+   "p1battlefield=Goremand;Massacre Wurm",
+   "p0library=Plains;Island;Swamp;Mountain;Forest",
+   "p1library=Plains;Island;Swamp;Mountain;Forest;Plains;Island;Swamp;Mountain;Forest",
+   "p0command=Kinnan, Bonder Prodigy|IsCommander",
+   "p1command=Lathril, Blade of the Elves|IsCommander"
+  ],
+  "copies": [],
+  "commander_damage": [],
+  "commander_casts": [
+   {
+    "owner": 0,
+    "commander": "Kinnan, Bonder Prodigy",
+    "n": 4
+   },
+   {
+    "owner": 1,
+    "commander": "Lathril, Blade of the Elves",
+    "n": 4
+   }
+  ]
+ }
+}

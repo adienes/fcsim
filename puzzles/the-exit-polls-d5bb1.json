@@ -1,0 +1,1551 @@
+{
+ "id": "the-exit-polls-d5bb1",
+ "scored": "won if the game is won before an opponent takes a turn, or by its draw from an empty library",
+ "to_move": "Kynaios and Tiro of Meletis",
+ "commander": [
+  "Kynaios and Tiro of Meletis"
+ ],
+ "theme": "the exit polls",
+ "shown": {
+  "hands": true,
+  "library": true
+ },
+ "view": {
+  "turn": 1,
+  "round": 6,
+  "phase": "MAIN2",
+  "active_player": "Urza",
+  "priority_player": "Urza",
+  "viewer": "Kynaios and Tiro of Meletis",
+  "is_your_turn": false,
+  "players": [
+   {
+    "name": "Kynaios and Tiro of Meletis",
+    "life": 3,
+    "alive": true,
+    "hand_count": 2,
+    "library_count": 2,
+    "lands_played_this_turn": 0,
+    "max_land_plays": 1,
+    "command_zone": [
+     {
+      "id": 23,
+      "name": "Kynaios and Tiro of Meletis",
+      "mana_cost": "{R}{G}{W}{U}",
+      "mana_value": 4,
+      "types": "Legendary Creature - Human Soldier",
+      "is_commander": true,
+      "times_cast": 4,
+      "text": "At the beginning of your end step, draw a card. Each player may put a land card from their hand onto the battlefield, then each opponent who didn't draws a card."
+     }
+    ],
+    "battlefield": [
+     {
+      "id": 5,
+      "name": "Cogwork Spy",
+      "types": "Artifact Creature - Bird Construct",
+      "text": "Reveal Cogwork Spy as you draft it. You may look at the next card drafted from this booster pack.\\nFlying",
+      "tapped": true,
+      "power": 2,
+      "toughness": 1,
+      "equipped_by": [
+       "Explorer's Scope"
+      ],
+      "keywords": [
+       "Flying",
+       "Haste"
+      ]
+     },
+     {
+      "id": 6,
+      "name": "Explorer's Scope",
+      "types": "Artifact - Equipment",
+      "text": "Whenever equipped creature attacks, look at the top card of your library. If it's a land card, you may put it onto the battlefield tapped.\\nEquip {1} ({1}: Attach to target creature you control. Equip only as a sorcery.)",
+      "attached_to": "Cogwork Spy",
+      "attached_to_id": 5,
+      "keywords": [
+       "Equip:1"
+      ]
+     },
+     {
+      "id": 7,
+      "name": "Enraged Revolutionary",
+      "types": "Creature - Human Warrior",
+      "text": "Dethrone (Whenever this creature attacks the player with the most life or tied for most life, put a +1/+1 counter on it.)",
+      "power": 2,
+      "toughness": 1,
+      "keywords": [
+       "Dethrone",
+       "Haste"
+      ]
+     },
+     {
+      "id": 8,
+      "name": "Gnarlid Pack",
+      "types": "Creature - Beast",
+      "text": "Multikicker {1}{G} (You may pay an additional {1}{G} any number of times as you cast this spell.)\\nGnarlid Pack enters with a +1/+1 counter on it for each time it was kicked.",
+      "power": 2,
+      "toughness": 2,
+      "keywords": [
+       "Multikicker:1 G",
+       "Haste"
+      ]
+     },
+     {
+      "id": 9,
+      "name": "Runed Servitor",
+      "types": "Artifact Creature - Construct",
+      "text": "When Runed Servitor dies, each player draws a card.",
+      "power": 4,
+      "toughness": 4,
+      "equipped_by": [
+       "Deathrender"
+      ],
+      "keywords": [
+       "Haste"
+      ]
+     },
+     {
+      "id": 10,
+      "name": "Deathrender",
+      "types": "Artifact - Equipment",
+      "text": "Equipped creature gets +2/+2.\\nWhenever equipped creature dies, you may put a creature card from your hand onto the battlefield and attach Deathrender to it.\\nEquip {2}",
+      "attached_to": "Runed Servitor",
+      "attached_to_id": 9,
+      "keywords": [
+       "Equip:2"
+      ]
+     },
+     {
+      "id": 11,
+      "name": "Cinder Wall",
+      "types": "Creature - Wall",
+      "text": "Defender\\nWhen Cinder Wall blocks, destroy it at end of combat.",
+      "power": 3,
+      "toughness": 3,
+      "keywords": [
+       "Defender",
+       "Haste"
+      ]
+     },
+     {
+      "id": 12,
+      "name": "Power of Fire",
+      "types": "Enchantment - Aura",
+      "text": "Enchant creature\\nEnchanted creature has \"{T}: This creature deals 1 damage to any target.\"",
+      "attached_to": "Cinder Wall",
+      "attached_to_id": 11,
+      "keywords": [
+       "Enchant:Creature"
+      ]
+     },
+     {
+      "id": 13,
+      "name": "Pitchburn Devils",
+      "types": "Creature - Devil",
+      "text": "When Pitchburn Devils dies, it deals 3 damage to any target.",
+      "power": 3,
+      "toughness": 3,
+      "keywords": [
+       "Haste"
+      ]
+     },
+     {
+      "id": 14,
+      "name": "Fires of Yavimaya",
+      "types": "Enchantment",
+      "text": "Creatures you control have haste.\\nSacrifice Fires of Yavimaya: Target creature gets +2/+2 until end of turn."
+     },
+     {
+      "id": 15,
+      "name": "Brago's Representative",
+      "types": "Creature - Human Advisor",
+      "text": "While voting, you get an additional vote. (The votes can be for different choices or for the same choice.)",
+      "power": 1,
+      "toughness": 4,
+      "keywords": [
+       "Haste"
+      ]
+     },
+     {
+      "id": 16,
+      "name": "Mountain",
+      "types": "Basic Land - Mountain",
+      "text": "({T}: Add {R}.)",
+      "tapped": true
+     },
+     {
+      "id": 17,
+      "name": "Mountain",
+      "types": "Basic Land - Mountain",
+      "text": "({T}: Add {R}.)",
+      "tapped": true
+     },
+     {
+      "id": 18,
+      "name": "Mountain",
+      "types": "Basic Land - Mountain",
+      "text": "({T}: Add {R}.)",
+      "tapped": true
+     },
+     {
+      "id": 19,
+      "name": "Mountain",
+      "types": "Basic Land - Mountain",
+      "text": "({T}: Add {R}.)",
+      "tapped": true
+     },
+     {
+      "id": 20,
+      "name": "Forest",
+      "types": "Basic Land - Forest",
+      "text": "({T}: Add {G}.)",
+      "tapped": true
+     },
+     {
+      "id": 21,
+      "name": "Forest",
+      "types": "Basic Land - Forest",
+      "text": "({T}: Add {G}.)",
+      "tapped": true
+     },
+     {
+      "id": 22,
+      "name": "Reflecting Pool",
+      "types": "Land",
+      "text": "{T}: Add one mana of any type that a land you control could produce.",
+      "tapped": true
+     }
+    ],
+    "lands_total": 7,
+    "lands_untapped": 0,
+    "mana_available": 0,
+    "graveyard": [],
+    "graveyard_count": 0,
+    "known_library": [
+     {
+      "name": "Boldwyr Intimidator",
+      "from_top": 1
+     },
+     {
+      "name": "Favorable Winds",
+      "from_bottom": 1
+     }
+    ]
+   },
+   {
+    "name": "Urza",
+    "life": 14,
+    "alive": true,
+    "hand_count": 1,
+    "library_count": 10,
+    "lands_played_this_turn": 0,
+    "max_land_plays": 1,
+    "command_zone": [
+     {
+      "id": 51,
+      "name": "Urza, Lord High Artificer",
+      "mana_cost": "{2}{U}{U}",
+      "mana_value": 4,
+      "types": "Legendary Creature - Human Artificer",
+      "is_commander": true,
+      "times_cast": 4,
+      "text": "When Urza, Lord High Artificer enters, create a 0/0 colorless Construct artifact creature token with \"This token gets +1/+1 for each artifact you control.\"\\nTap an untapped artifact you control: Add {U}.\\n{5}: Shuffle your library, then exile the top card. Until end of turn, you may play that card without paying its mana cost."
+     }
+    ],
+    "battlefield": [
+     {
+      "id": 38,
+      "name": "Typhoid Rats",
+      "types": "Creature - Rat",
+      "text": "Deathtouch (Any amount of damage this deals to a creature is enough to destroy it.)",
+      "power": 1,
+      "toughness": 1,
+      "keywords": [
+       "Deathtouch"
+      ]
+     },
+     {
+      "id": 39,
+      "name": "Grudge Keeper",
+      "types": "Creature - Zombie Wizard",
+      "text": "Whenever players finish voting, each opponent who voted for a choice you didn't vote for loses 2 life.",
+      "power": 2,
+      "toughness": 1
+     },
+     {
+      "id": 40,
+      "name": "Minamo Scrollkeeper",
+      "types": "Creature - Human Wizard",
+      "text": "Defender\\nYour maximum hand size is increased by one.",
+      "power": 2,
+      "toughness": 3,
+      "keywords": [
+       "Defender"
+      ]
+     },
+     {
+      "id": 41,
+      "name": "Crookclaw Transmuter",
+      "types": "Creature - Bird Wizard",
+      "text": "Flash\\nFlying\\nWhen Crookclaw Transmuter enters, switch target creature's power and toughness until end of turn.",
+      "power": 4,
+      "toughness": 2,
+      "keywords": [
+       "Flash",
+       "Flying"
+      ]
+     },
+     {
+      "id": 42,
+      "name": "Zombie Goliath",
+      "types": "Creature - Zombie Giant",
+      "power": 4,
+      "toughness": 3
+     },
+     {
+      "id": 43,
+      "name": "Jetting Glasskite",
+      "types": "Creature - Spirit",
+      "text": "Flying\\nWhenever Jetting Glasskite becomes the target of a spell or ability for the first time each turn, counter that spell or ability.",
+      "tapped": true,
+      "power": 5,
+      "toughness": 5,
+      "keywords": [
+       "Flying"
+      ]
+     },
+     {
+      "id": 44,
+      "name": "Favorable Winds",
+      "types": "Enchantment",
+      "text": "Creatures you control with flying get +1/+1."
+     },
+     {
+      "id": 45,
+      "name": "Island",
+      "types": "Basic Land - Island",
+      "text": "({T}: Add {U}.)"
+     },
+     {
+      "id": 46,
+      "name": "Island",
+      "types": "Basic Land - Island",
+      "text": "({T}: Add {U}.)"
+     },
+     {
+      "id": 47,
+      "name": "Island",
+      "types": "Basic Land - Island",
+      "text": "({T}: Add {U}.)"
+     },
+     {
+      "id": 48,
+      "name": "Swamp",
+      "types": "Basic Land - Swamp",
+      "text": "({T}: Add {B}.)"
+     },
+     {
+      "id": 49,
+      "name": "Swamp",
+      "types": "Basic Land - Swamp",
+      "text": "({T}: Add {B}.)",
+      "tapped": true
+     },
+     {
+      "id": 50,
+      "name": "Swamp",
+      "types": "Basic Land - Swamp",
+      "text": "({T}: Add {B}.)",
+      "tapped": true
+     }
+    ],
+    "lands_total": 6,
+    "lands_untapped": 4,
+    "mana_available": 4,
+    "graveyard": [],
+    "graveyard_count": 0,
+    "known_hand": [
+     "Bite of the Black Rose"
+    ]
+   }
+  ],
+  "hand": [
+   {
+    "id": 1,
+    "name": "Trumpet Blast",
+    "mana_cost": "{2}{R}",
+    "mana_value": 3,
+    "types": "Instant",
+    "oracle_text": "Attacking creatures get +2/+0 until end of turn."
+   },
+   {
+    "id": 2,
+    "name": "Scaled Wurm",
+    "mana_cost": "{7}{G}",
+    "mana_value": 8,
+    "types": "Creature - Wurm",
+    "oracle_text": "",
+    "power": 7,
+    "toughness": 6
+   }
+  ],
+  "stack": [],
+  "recent_log": [],
+  "log_size": 4,
+  "known_texts": {
+   "Boldwyr Intimidator": "{5}{R}{R} [Creature - Giant Warrior 5/5] Cowards can't block Warriors.\\n{R}: Target creature becomes a Coward until end of turn.\\n{2}{R}: Target creature becomes a Warrior until end of turn.",
+   "Favorable Winds": "{1}{U} [Enchantment] Creatures you control with flying get +1/+1.",
+   "Bite of the Black Rose": "{3}{B} [Sorcery] Will of the council — Starting with you, each player votes for sickness or psychosis. If sickness gets more votes, creatures your opponents control get -2/-2 until end of turn. If psychosis gets more votes or the vote is tied, each opponent discards two cards."
+  }
+ },
+ "kind": {
+  "opponents": 1,
+  "their_life": {
+   "Urza": 14
+  },
+  "won_by": [
+   "combat damage"
+  ],
+  "plays": 9,
+  "questions": 18,
+  "extra_turns": 0,
+  "shuffles": 0,
+  "attack_wins": "no",
+  "forge_ai_wins_unopposed": false,
+  "random_wins_unopposed": "0/20"
+ },
+ "measure": {},
+ "proof": {
+  "book": [
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Urza's turn: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Activate Fires of Yavimaya: Sacrifice CARDNAME: Target creature gets +2/+2 until end of turn.",
+    "of": 3,
+    "then": 1
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Fires of Yavimaya",
+     "Choose targets",
+     "MAIN2"
+    ],
+    "say": "Enraged Revolutionary 2/1 (yours, Battlefield)",
+    "of": 13,
+    "then": 2
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Urza's turn: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 3
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Urza's turn: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 4
+   },
+   {
+    "ask": [
+     "choose_entity",
+     "Bite of the Black Rose",
+     "Bite of the Black Rose (27) Vote:",
+     "MAIN2"
+    ],
+    "if": {
+     "Sickness": 5,
+     "Psychosis": 51
+    }
+   },
+   {
+    "ask": [
+     "choose_entity",
+     "Bite of the Black Rose",
+     "Bite of the Black Rose (27) Vote:",
+     "MAIN2"
+    ],
+    "say": "Sickness",
+    "of": 2,
+    "then": 6
+   },
+   {
+    "ask": [
+     "choose_entity",
+     "Bite of the Black Rose",
+     "Bite of the Black Rose (27) Vote:",
+     "MAIN2"
+    ],
+    "say": "Sickness",
+    "of": 2,
+    "then": 7
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Urza's turn: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 8
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Urza's turn: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Activate Power of Fire (Cinder Wall): {T}: CARDNAME deals 1 damage to any target.",
+    "of": 2,
+    "then": 9
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Cinder Wall",
+     "Choose targets",
+     "MAIN2"
+    ],
+    "say": "Pitchburn Devils 1/1 (yours, Battlefield)",
+    "of": 13,
+    "then": 10
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Pitchburn Devils",
+     "Choose targets",
+     "MAIN2"
+    ],
+    "say": "Runed Servitor 2/2 (yours, Battlefield)",
+    "of": 12,
+    "then": 11
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "",
+     "Order your simultaneous triggers: list all of them, the first to resolve first",
+     "MAIN2"
+    ],
+    "say": "Runed Servitor (trigger) / Deathrender (trigger)",
+    "of": 2,
+    "then": 12
+   },
+   {
+    "ask": [
+     "confirm",
+     "Deathrender",
+     "Use this optional triggered ability",
+     "MAIN2"
+    ],
+    "say": "Yes: put it on the stack",
+    "of": 2,
+    "then": 13
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "Deathrender",
+     "Select a card from your hand",
+     "MAIN2"
+    ],
+    "say": "Boldwyr Intimidator {5}{R}{R} — Creature - Giant Warrior",
+    "of": 3,
+    "then": 14
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN2"
+    ],
+    "if": {
+     "Play Plains": 15,
+     "Pass priority (go on to the next step)": 33
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Activate Power of Fire (Cinder Wall): {T}: CARDNAME deals 1 damage to any target.",
+    "of": 7,
+    "then": 16
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Cinder Wall",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Typhoid Rats 1/1 (Urza's, Battlefield)",
+    "of": 12,
+    "then": 17
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 4,
+    "then": 18
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Activate Boldwyr Intimidator: {R}: Target creature becomes a Coward until end of turn.",
+    "of": 6,
+    "then": 19
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Boldwyr Intimidator",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Grudge Keeper 2/1 (Urza's, Battlefield)",
+    "of": 9,
+    "then": 20
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 4,
+    "then": 21
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Activate Boldwyr Intimidator: {R}: Target creature becomes a Coward until end of turn.",
+    "of": 6,
+    "then": 22
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Boldwyr Intimidator",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Minamo Scrollkeeper 2/3 (Urza's, Battlefield)",
+    "of": 9,
+    "then": 23
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 4,
+    "then": 24
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Activate Boldwyr Intimidator: {R}: Target creature becomes a Coward until end of turn.",
+    "of": 6,
+    "then": 25
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Boldwyr Intimidator",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Crookclaw Transmuter 4/2 (Urza's, Battlefield)",
+    "of": 9,
+    "then": 26
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 4,
+    "then": 27
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Activate Boldwyr Intimidator: {R}: Target creature becomes a Coward until end of turn.",
+    "of": 6,
+    "then": 28
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Boldwyr Intimidator",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Zombie Goliath 4/3 (Urza's, Battlefield)",
+    "of": 9,
+    "then": 29
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 4,
+    "then": 30
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority (go on to the next step)",
+    "of": 6,
+    "then": 31
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Boldwyr Intimidator 7/7: Attack Urza, 14 life, 4 untapped creature(s) / Brago's Representative 1/4: Don't attack / Enraged Revolutionary 2/1 [Dethrone]: Attack Urza, 14 life, 4 untapped creature(s)",
+    "of": 8,
+    "then": 32
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Cast Trumpet Blast {2}{R}",
+    "of": 4,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Activate Power of Fire (Cinder Wall): {T}: CARDNAME deals 1 damage to any target.",
+    "of": 7,
+    "then": 34
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Cinder Wall",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Typhoid Rats 1/1 (Urza's, Battlefield)",
+    "of": 12,
+    "then": 35
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 4,
+    "then": 36
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Activate Boldwyr Intimidator: {R}: Target creature becomes a Coward until end of turn.",
+    "of": 6,
+    "then": 37
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Boldwyr Intimidator",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Grudge Keeper 2/1 (Urza's, Battlefield)",
+    "of": 9,
+    "then": 38
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 4,
+    "then": 39
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Activate Boldwyr Intimidator: {R}: Target creature becomes a Coward until end of turn.",
+    "of": 6,
+    "then": 40
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Boldwyr Intimidator",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Minamo Scrollkeeper 2/3 (Urza's, Battlefield)",
+    "of": 9,
+    "then": 41
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 4,
+    "then": 42
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Activate Boldwyr Intimidator: {R}: Target creature becomes a Coward until end of turn.",
+    "of": 6,
+    "then": 43
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Boldwyr Intimidator",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Crookclaw Transmuter 4/2 (Urza's, Battlefield)",
+    "of": 9,
+    "then": 44
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 4,
+    "then": 45
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Activate Boldwyr Intimidator: {R}: Target creature becomes a Coward until end of turn.",
+    "of": 6,
+    "then": 46
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Boldwyr Intimidator",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Zombie Goliath 4/3 (Urza's, Battlefield)",
+    "of": 9,
+    "then": 47
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 4,
+    "then": 48
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority (go on to the next step)",
+    "of": 6,
+    "then": 49
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Boldwyr Intimidator 7/7: Attack Urza, 14 life, 4 untapped creature(s) / Brago's Representative 1/4: Don't attack / Enraged Revolutionary 2/1 [Dethrone]: Attack Urza, 14 life, 4 untapped creature(s)",
+    "of": 8,
+    "then": 50
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Cast Trumpet Blast {2}{R}",
+    "of": 4,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_entity",
+     "Bite of the Black Rose",
+     "Bite of the Black Rose (27) Vote:",
+     "MAIN2"
+    ],
+    "say": "Sickness",
+    "of": 2,
+    "then": 52
+   },
+   {
+    "ask": [
+     "choose_entity",
+     "Bite of the Black Rose",
+     "Bite of the Black Rose (27) Vote:",
+     "MAIN2"
+    ],
+    "say": "Sickness",
+    "of": 2,
+    "then": 53
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Urza's turn: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 54
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Urza's turn: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Activate Power of Fire (Cinder Wall): {T}: CARDNAME deals 1 damage to any target.",
+    "of": 2,
+    "then": 55
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Cinder Wall",
+     "Choose targets",
+     "MAIN2"
+    ],
+    "say": "Pitchburn Devils 1/1 (yours, Battlefield)",
+    "of": 13,
+    "then": 56
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Pitchburn Devils",
+     "Choose targets",
+     "MAIN2"
+    ],
+    "say": "Runed Servitor 2/2 (yours, Battlefield)",
+    "of": 12,
+    "then": 57
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "",
+     "Order your simultaneous triggers: list all of them, the first to resolve first",
+     "MAIN2"
+    ],
+    "say": "Runed Servitor (trigger) / Deathrender (trigger)",
+    "of": 2,
+    "then": 58
+   },
+   {
+    "ask": [
+     "confirm",
+     "Deathrender",
+     "Use this optional triggered ability",
+     "MAIN2"
+    ],
+    "say": "Yes: put it on the stack",
+    "of": 2,
+    "then": 59
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "Deathrender",
+     "Select a card from your hand",
+     "MAIN2"
+    ],
+    "say": "Boldwyr Intimidator {5}{R}{R} — Creature - Giant Warrior",
+    "of": 3,
+    "then": 60
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN2"
+    ],
+    "if": {
+     "Play Plains": 61,
+     "Pass priority (go on to the next step)": 79
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Activate Power of Fire (Cinder Wall): {T}: CARDNAME deals 1 damage to any target.",
+    "of": 7,
+    "then": 62
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Cinder Wall",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Typhoid Rats 1/1 (Urza's, Battlefield)",
+    "of": 12,
+    "then": 63
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 4,
+    "then": 64
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Activate Boldwyr Intimidator: {R}: Target creature becomes a Coward until end of turn.",
+    "of": 6,
+    "then": 65
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Boldwyr Intimidator",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Grudge Keeper 2/1 (Urza's, Battlefield)",
+    "of": 9,
+    "then": 66
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 4,
+    "then": 67
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Activate Boldwyr Intimidator: {R}: Target creature becomes a Coward until end of turn.",
+    "of": 6,
+    "then": 68
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Boldwyr Intimidator",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Minamo Scrollkeeper 2/3 (Urza's, Battlefield)",
+    "of": 9,
+    "then": 69
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 4,
+    "then": 70
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Activate Boldwyr Intimidator: {R}: Target creature becomes a Coward until end of turn.",
+    "of": 6,
+    "then": 71
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Boldwyr Intimidator",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Crookclaw Transmuter 4/2 (Urza's, Battlefield)",
+    "of": 9,
+    "then": 72
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 4,
+    "then": 73
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Activate Boldwyr Intimidator: {R}: Target creature becomes a Coward until end of turn.",
+    "of": 6,
+    "then": 74
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Boldwyr Intimidator",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Zombie Goliath 4/3 (Urza's, Battlefield)",
+    "of": 9,
+    "then": 75
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 4,
+    "then": 76
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority (go on to the next step)",
+    "of": 6,
+    "then": 77
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Boldwyr Intimidator 7/7: Attack Urza, 14 life, 4 untapped creature(s) / Brago's Representative 1/4: Don't attack / Enraged Revolutionary 2/1 [Dethrone]: Attack Urza, 14 life, 4 untapped creature(s)",
+    "of": 8,
+    "then": 78
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Cast Trumpet Blast {2}{R}",
+    "of": 4,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Activate Power of Fire (Cinder Wall): {T}: CARDNAME deals 1 damage to any target.",
+    "of": 7,
+    "then": 80
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Cinder Wall",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Typhoid Rats 1/1 (Urza's, Battlefield)",
+    "of": 12,
+    "then": 81
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 4,
+    "then": 82
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Activate Boldwyr Intimidator: {R}: Target creature becomes a Coward until end of turn.",
+    "of": 6,
+    "then": 83
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Boldwyr Intimidator",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Grudge Keeper 2/1 (Urza's, Battlefield)",
+    "of": 9,
+    "then": 84
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 4,
+    "then": 85
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Activate Boldwyr Intimidator: {R}: Target creature becomes a Coward until end of turn.",
+    "of": 6,
+    "then": 86
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Boldwyr Intimidator",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Minamo Scrollkeeper 2/3 (Urza's, Battlefield)",
+    "of": 9,
+    "then": 87
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 4,
+    "then": 88
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Activate Boldwyr Intimidator: {R}: Target creature becomes a Coward until end of turn.",
+    "of": 6,
+    "then": 89
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Boldwyr Intimidator",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Crookclaw Transmuter 4/2 (Urza's, Battlefield)",
+    "of": 9,
+    "then": 90
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 4,
+    "then": 91
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Activate Boldwyr Intimidator: {R}: Target creature becomes a Coward until end of turn.",
+    "of": 6,
+    "then": 92
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Boldwyr Intimidator",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Zombie Goliath 4/3 (Urza's, Battlefield)",
+    "of": 9,
+    "then": 93
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 4,
+    "then": 94
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority (go on to the next step)",
+    "of": 6,
+    "then": 95
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Boldwyr Intimidator 7/7: Attack Urza, 14 life, 4 untapped creature(s) / Brago's Representative 1/4: Don't attack / Enraged Revolutionary 2/1 [Dethrone]: Attack Urza, 14 life, 4 untapped creature(s)",
+    "of": 8,
+    "then": 96
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Cast Trumpet Blast {2}{R}",
+    "of": 4,
+    "then": -1
+   }
+  ],
+  "cards": [
+   "Boldwyr Intimidator",
+   "Fires of Yavimaya",
+   "Plains",
+   "Power of Fire",
+   "Trumpet Blast"
+  ],
+  "library": "shown",
+  "runs": 12,
+  "opponents_questions": 3,
+  "whole": true
+ },
+ "source": {
+  "published": "Perplexing Chimera 42: the exit polls",
+  "url": "https://perplexingchimera.com/",
+  "changed": "Brago's Representative is added, whose second vote stands for what the text says: that the opponent will vote for 'sickness'; under the known top card of the library lies a card that does nothing"
+ },
+ "position": {
+  "names": [
+   "Kynaios and Tiro of Meletis",
+   "Urza"
+  ],
+  "round": 6,
+  "board": [
+   "activeplayer=p1",
+   "activephase=MAIN2",
+   "p0life=3",
+   "p0battlefield=Cogwork Spy|Tapped|Id:1;Explorer's Scope|AttachedTo:1;Enraged Revolutionary;Gnarlid Pack;Runed Servitor|Id:2;Deathrender|AttachedTo:2;Cinder Wall|Id:3;Power of Fire|AttachedTo:3;Pitchburn Devils;Fires of Yavimaya;Brago's Representative;Mountain|Tapped;Mountain|Tapped;Mountain|Tapped;Mountain|Tapped;Forest|Tapped;Forest|Tapped;Reflecting Pool|Tapped",
+   "p0hand=Trumpet Blast;Scaled Wurm",
+   "p0graveyard=",
+   "p0library=Boldwyr Intimidator;Favorable Winds",
+   "p0exile=",
+   "p1life=14",
+   "p1battlefield=Typhoid Rats;Grudge Keeper;Minamo Scrollkeeper;Crookclaw Transmuter;Zombie Goliath;Jetting Glasskite|Tapped;Favorable Winds;Island;Island;Island;Swamp;Swamp|Tapped;Swamp|Tapped",
+   "p1hand=Bite of the Black Rose",
+   "p1graveyard=",
+   "p1library=Plains;Island;Swamp;Mountain;Forest;Plains;Island;Swamp;Mountain;Forest",
+   "p1exile=",
+   "p0command=Kynaios and Tiro of Meletis|IsCommander",
+   "p1command=Urza, Lord High Artificer|IsCommander"
+  ],
+  "copies": [],
+  "commander_damage": [],
+  "commander_casts": [
+   {
+    "owner": 0,
+    "commander": "Kynaios and Tiro of Meletis",
+    "n": 4
+   },
+   {
+    "owner": 1,
+    "commander": "Urza, Lord High Artificer",
+    "n": 4
+   }
+  ],
+  "opening": [
+   "Cast Bite of the Black Rose"
+  ]
+ }
+}

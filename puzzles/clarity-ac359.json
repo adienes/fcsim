@@ -1,0 +1,5329 @@
+{
+ "id": "clarity-ac359",
+ "scored": "won if the game is won before an opponent takes a turn, or by its draw from an empty library",
+ "to_move": "Riku of Two Reflections",
+ "commander": [
+  "Riku of Two Reflections"
+ ],
+ "theme": "clarity",
+ "shown": {
+  "hands": true,
+  "library": true
+ },
+ "view": {
+  "turn": 1,
+  "round": 6,
+  "phase": "MAIN1",
+  "active_player": "Riku of Two Reflections",
+  "priority_player": "Riku of Two Reflections",
+  "viewer": "Riku of Two Reflections",
+  "is_your_turn": true,
+  "players": [
+   {
+    "name": "Riku of Two Reflections",
+    "life": 3,
+    "alive": true,
+    "hand_count": 3,
+    "library_count": 1,
+    "lands_played_this_turn": 0,
+    "max_land_plays": 1,
+    "command_zone": [
+     {
+      "id": 20,
+      "name": "Riku of Two Reflections",
+      "mana_cost": "{2}{G}{U}{R}",
+      "mana_value": 5,
+      "types": "Legendary Creature - Human Wizard",
+      "is_commander": true,
+      "times_cast": 4,
+      "text": "Whenever you cast an instant or sorcery spell, you may pay {U}{R}. If you do, copy that spell. You may choose new targets for the copy.\\nWhenever another nontoken creature you control enters, you may pay {G}{U}. If you do, create a token that's a copy of that creature."
+     }
+    ],
+    "battlefield": [
+     {
+      "id": 5,
+      "name": "Tuskguard Captain",
+      "types": "Creature - Human Warrior",
+      "text": "Outlast {G} ({G}, {T}: Put a +1/+1 counter on this creature. Outlast only as a sorcery.)\\nEach creature you control with a +1/+1 counter on it has trample.",
+      "power": 2,
+      "toughness": 3,
+      "keywords": [
+       "Outlast:G"
+      ]
+     },
+     {
+      "id": 6,
+      "name": "Monastery Flock",
+      "types": "Creature - Bird",
+      "text": "Defender, flying\\nMorph {U} (You may cast this card face down as a 2/2 creature for {3}. Turn it face up any time for its morph cost.)",
+      "power": 0,
+      "toughness": 5,
+      "keywords": [
+       "Defender",
+       "Flying",
+       "Morph:U"
+      ]
+     },
+     {
+      "id": 7,
+      "name": "Lens of Clarity",
+      "types": "Artifact",
+      "text": "You may look at the top card of your library and at face-down creatures you don't control any time."
+     },
+     {
+      "id": 8,
+      "name": "Forest",
+      "types": "Basic Land - Forest",
+      "text": "({T}: Add {G}.)"
+     },
+     {
+      "id": 9,
+      "name": "Forest",
+      "types": "Basic Land - Forest",
+      "text": "({T}: Add {G}.)"
+     },
+     {
+      "id": 10,
+      "name": "Island",
+      "types": "Basic Land - Island",
+      "text": "({T}: Add {U}.)"
+     },
+     {
+      "id": 11,
+      "name": "Island",
+      "types": "Basic Land - Island",
+      "text": "({T}: Add {U}.)"
+     },
+     {
+      "id": 12,
+      "name": "Island",
+      "types": "Basic Land - Island",
+      "text": "({T}: Add {U}.)"
+     },
+     {
+      "id": 13,
+      "name": "Island",
+      "types": "Basic Land - Island",
+      "text": "({T}: Add {U}.)"
+     },
+     {
+      "id": 14,
+      "name": "Mountain",
+      "types": "Basic Land - Mountain",
+      "text": "({T}: Add {R}.)"
+     },
+     {
+      "id": 15,
+      "name": "Mountain",
+      "types": "Basic Land - Mountain",
+      "text": "({T}: Add {R}.)"
+     },
+     {
+      "id": 16,
+      "name": "Mountain",
+      "types": "Basic Land - Mountain",
+      "text": "({T}: Add {R}.)"
+     },
+     {
+      "id": 17,
+      "name": "Mountain",
+      "types": "Basic Land - Mountain",
+      "text": "({T}: Add {R}.)"
+     },
+     {
+      "id": 18,
+      "name": "Swiftwater Cliffs",
+      "types": "Land",
+      "text": "Swiftwater Cliffs enters tapped.\\nWhen Swiftwater Cliffs enters, you gain 1 life.\\n{T}: Add {U} or {R}."
+     },
+     {
+      "id": 19,
+      "name": "Swiftwater Cliffs",
+      "types": "Land",
+      "text": "Swiftwater Cliffs enters tapped.\\nWhen Swiftwater Cliffs enters, you gain 1 life.\\n{T}: Add {U} or {R}."
+     }
+    ],
+    "lands_total": 12,
+    "lands_untapped": 12,
+    "mana_available": 12,
+    "mana_sources": [
+     "Forest: {T}: Add {G}.",
+     "Forest: {T}: Add {G}.",
+     "Island: {T}: Add {U}.",
+     "Island: {T}: Add {U}.",
+     "Island: {T}: Add {U}.",
+     "Island: {T}: Add {U}.",
+     "Mountain: {T}: Add {R}.",
+     "Mountain: {T}: Add {R}.",
+     "Mountain: {T}: Add {R}.",
+     "Mountain: {T}: Add {R}.",
+     "Swiftwater Cliffs: {T}: Add {U} or {R}.",
+     "Swiftwater Cliffs: {T}: Add {U} or {R}."
+    ],
+    "graveyard": [],
+    "graveyard_count": 0,
+    "known_library": [
+     {
+      "name": "Valley Dasher",
+      "from_top": 1
+     }
+    ]
+   },
+   {
+    "name": "Urza",
+    "life": 2,
+    "alive": true,
+    "hand_count": 0,
+    "library_count": 10,
+    "lands_played_this_turn": 0,
+    "max_land_plays": 1,
+    "command_zone": [
+     {
+      "id": 45,
+      "name": "Urza, Lord High Artificer",
+      "mana_cost": "{2}{U}{U}",
+      "mana_value": 4,
+      "types": "Legendary Creature - Human Artificer",
+      "is_commander": true,
+      "times_cast": 4,
+      "text": "When Urza, Lord High Artificer enters, create a 0/0 colorless Construct artifact creature token with \"This token gets +1/+1 for each artifact you control.\"\\nTap an untapped artifact you control: Add {U}.\\n{5}: Shuffle your library, then exile the top card. Until end of turn, you may play that card without paying its mana cost."
+     }
+    ],
+    "battlefield": [
+     {
+      "id": 33,
+      "name": "Armament Corps",
+      "types": "Creature - Human Soldier",
+      "text": "When Armament Corps enters, distribute two +1/+1 counters among one or two target creatures you control.",
+      "power": 5,
+      "toughness": 5,
+      "keywords": [
+       "Flying"
+      ],
+      "counters": {
+       "+1/+1": 1
+      }
+     },
+     {
+      "id": 34,
+      "name": "Mistfire Weaver (face down)",
+      "types": "Creature",
+      "text": "Face down, a 2/2 without abilities. Face up: Flying\\nMorph {2}{U} (You may cast this card face down as a 2/2 creature for {3}. Turn it face up any time for its morph cost.)\\nWhen Mistfire Weaver is turned face up, target creature you control gains hexproof until end of turn.",
+      "power": 2,
+      "toughness": 3
+     },
+     {
+      "id": 35,
+      "name": "Abzan Falconer",
+      "types": "Creature - Human Soldier",
+      "text": "Outlast {W} ({W}, {T}: Put a +1/+1 counter on this creature. Outlast only as a sorcery.)\\nEach creature you control with a +1/+1 counter on it has flying.",
+      "tapped": true,
+      "power": 3,
+      "toughness": 4,
+      "keywords": [
+       "Outlast:W",
+       "Flying"
+      ],
+      "counters": {
+       "+1/+1": 1
+      }
+     },
+     {
+      "id": 36,
+      "name": "Secret Plans",
+      "types": "Enchantment",
+      "text": "Face-down creatures you control get +0/+1.\\nWhenever a permanent you control is turned face up, draw a card."
+     },
+     {
+      "id": 37,
+      "name": "Plains",
+      "types": "Basic Land - Plains",
+      "text": "({T}: Add {W}.)",
+      "tapped": true
+     },
+     {
+      "id": 38,
+      "name": "Plains",
+      "types": "Basic Land - Plains",
+      "text": "({T}: Add {W}.)",
+      "tapped": true
+     },
+     {
+      "id": 39,
+      "name": "Swamp",
+      "types": "Basic Land - Swamp",
+      "text": "({T}: Add {B}.)",
+      "tapped": true
+     },
+     {
+      "id": 40,
+      "name": "Swamp",
+      "types": "Basic Land - Swamp",
+      "text": "({T}: Add {B}.)",
+      "tapped": true
+     },
+     {
+      "id": 41,
+      "name": "Forest",
+      "types": "Basic Land - Forest",
+      "text": "({T}: Add {G}.)",
+      "tapped": true
+     },
+     {
+      "id": 42,
+      "name": "Plains",
+      "types": "Basic Land - Plains",
+      "text": "({T}: Add {W}.)"
+     },
+     {
+      "id": 43,
+      "name": "Dismal Backwater",
+      "types": "Land",
+      "text": "Dismal Backwater enters tapped.\\nWhen Dismal Backwater enters, you gain 1 life.\\n{T}: Add {U} or {B}."
+     },
+     {
+      "id": 44,
+      "name": "Opulent Palace",
+      "types": "Land",
+      "text": "Opulent Palace enters tapped.\\n{T}: Add {B}, {G}, or {U}."
+     }
+    ],
+    "lands_total": 8,
+    "lands_untapped": 3,
+    "mana_available": 3,
+    "graveyard": [],
+    "graveyard_count": 0
+   }
+  ],
+  "hand": [
+   {
+    "id": 1,
+    "name": "Force Away",
+    "mana_cost": "{1}{U}",
+    "mana_value": 2,
+    "types": "Instant",
+    "oracle_text": "Return target creature to its owner's hand.\\nFerocious — If you control a creature with power 4 or greater, you may draw a card. If you do, discard a card."
+   },
+   {
+    "id": 2,
+    "name": "Bear's Companion",
+    "mana_cost": "{2}{G}{U}{R}",
+    "mana_value": 5,
+    "types": "Creature - Human Warrior",
+    "oracle_text": "When Bear's Companion enters, create a 4/4 green Bear creature token.",
+    "power": 2,
+    "toughness": 2
+   },
+   {
+    "id": 3,
+    "name": "Clever Impersonator",
+    "mana_cost": "{2}{U}{U}",
+    "mana_value": 4,
+    "types": "Creature - Shapeshifter",
+    "oracle_text": "You may have Clever Impersonator enter as a copy of any nonland permanent on the battlefield.",
+    "power": 0,
+    "toughness": 0
+   }
+  ],
+  "stack": [],
+  "recent_log": [],
+  "log_size": 7,
+  "known_texts": {
+   "Valley Dasher": "{1}{R} [Creature - Human Berserker 2/2] Haste\\nValley Dasher attacks each combat if able."
+  }
+ },
+ "kind": {
+  "opponents": 1,
+  "their_life": {
+   "Urza": 2
+  },
+  "won_by": [
+   "combat damage"
+  ],
+  "plays": 5,
+  "questions": 10,
+  "extra_turns": 0,
+  "shuffles": 0,
+  "attack_wins": "unopposed",
+  "forge_ai_wins_unopposed": false,
+  "random_wins_unopposed": "9/20"
+ },
+ "measure": {
+  "score": 0.0,
+  "bits": 0.0,
+  "decisions": 19,
+  "losing": 0,
+  "trapped": 0,
+  "plays": 4,
+  "forks": 23,
+  "first": [
+   5,
+   5
+  ],
+  "pages": 403
+ },
+ "proof": {
+  "book": [
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Clever Impersonator {2}{U}{U}",
+    "of": 5,
+    "then": 1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 2
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Riku of Two Reflections's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Activate Mistfire Weaver (face down): Morph {2}{U} (Turn this face up any time for its morph cost.)": 3,
+     "Pass priority": 81
+    }
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "",
+     "Order your simultaneous triggers: list all of them, the first to resolve first",
+     "MAIN1"
+    ],
+    "if": {
+     "Secret Plans (trigger) / Mistfire Weaver (trigger)": 4,
+     "Mistfire Weaver (trigger) / Secret Plans (trigger)": 74
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Mistfire Weaver",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "if": {
+     "Armament Corps 5/5 (yours, Battlefield)": 5,
+     "Mistfire Weaver 3/1 (yours, Battlefield)": 28,
+     "Abzan Falconer 3/4 (yours, Battlefield)": 51
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 6
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 7
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 8
+   },
+   {
+    "ask": [
+     "confirm",
+     "Clever Impersonator",
+     "Apply this replacement effect?",
+     "MAIN1"
+    ],
+    "say": "Yes",
+    "of": 2,
+    "then": 9
+   },
+   {
+    "ask": [
+     "choose_entity",
+     "Clever Impersonator",
+     "Choose a card ",
+     "MAIN1"
+    ],
+    "say": "Armament Corps 5/5 (Urza's, Battlefield)",
+    "of": 7,
+    "then": 10
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Armament Corps",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Tuskguard Captain 2/3 (yours, Battlefield)",
+    "of": 6,
+    "then": 11
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 12
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Force Away {1}{U}",
+    "of": 4,
+    "then": 13
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Force Away",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Armament Corps 4/4 (yours, Battlefield)",
+    "of": 5,
+    "then": 14
+   },
+   {
+    "ask": [
+     "confirm",
+     "Force Away",
+     "Pay to prevent an effect",
+     "MAIN1"
+    ],
+    "say": "Draw a Card",
+    "of": 2,
+    "then": 15
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "Force Away",
+     "Choose 1 card(s) to discard",
+     "MAIN1"
+    ],
+    "say": "Bear's Companion {2}{G}{U}{R} — Creature - Human Warrior",
+    "of": 3,
+    "then": 16
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Valley Dasher {1}{R}",
+    "of": 4,
+    "then": 17
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Clever Impersonator {2}{U}{U}",
+    "of": 3,
+    "then": 18
+   },
+   {
+    "ask": [
+     "confirm",
+     "Clever Impersonator",
+     "Apply this replacement effect?",
+     "MAIN1"
+    ],
+    "say": "Yes",
+    "of": 2,
+    "then": 19
+   },
+   {
+    "ask": [
+     "choose_entity",
+     "Clever Impersonator",
+     "Choose a card ",
+     "MAIN1"
+    ],
+    "say": "Valley Dasher 2/2 (yours, Battlefield)",
+    "of": 8,
+    "then": 20
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Tuskguard Captain 4/5 [Outlast:G, Trample]: Attack Urza, 2 life, 2 untapped creature(s) / Valley Dasher 2/2 [Haste] #2: Attack Urza, 2 life, 2 untapped creature(s) / Valley Dasher 2/2 [Haste]: Attack Urza, 2 life, 2 untapped creature(s)",
+    "of": 2,
+    "then": 21
+   },
+   {
+    "ask": [
+     "declare_blockers",
+     "",
+     "Declare blockers: one choice for each creature that can block",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Armament Corps 5/5 [Flying, Hexproof]: Block Riku of Two Reflections's Tuskguard Captain 4/5 [Outlast:G, Trample] (attacking you) / Mistfire Weaver 3/1 [Flying, Morph:2 U]: Block Riku of Two Reflections's Tuskguard Captain 4/5 [Outlast:G, Trample] (attacking you)": 22,
+     "Armament Corps 5/5 [Flying, Hexproof]: Block Riku of Two Reflections's Tuskguard Captain 4/5 [Outlast:G, Trample] (attacking you) / Mistfire Weaver 3/1 [Flying, Morph:2 U]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] (attacking you)": -1,
+     "Armament Corps 5/5 [Flying, Hexproof]: Block Riku of Two Reflections's Tuskguard Captain 4/5 [Outlast:G, Trample] (attacking you) / Mistfire Weaver 3/1 [Flying, Morph:2 U]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] #2 (attacking you)": -1,
+     "Armament Corps 5/5 [Flying, Hexproof]: Block Riku of Two Reflections's Tuskguard Captain 4/5 [Outlast:G, Trample] (attacking you) / Mistfire Weaver 3/1 [Flying, Morph:2 U]: Don't block": -1,
+     "Armament Corps 5/5 [Flying, Hexproof]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] (attacking you) / Mistfire Weaver 3/1 [Flying, Morph:2 U]: Block Riku of Two Reflections's Tuskguard Captain 4/5 [Outlast:G, Trample] (attacking you)": 23,
+     "Armament Corps 5/5 [Flying, Hexproof]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] (attacking you) / Mistfire Weaver 3/1 [Flying, Morph:2 U]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] (attacking you)": 24,
+     "Armament Corps 5/5 [Flying, Hexproof]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] (attacking you) / Mistfire Weaver 3/1 [Flying, Morph:2 U]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] #2 (attacking you)": -1,
+     "Armament Corps 5/5 [Flying, Hexproof]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] (attacking you) / Mistfire Weaver 3/1 [Flying, Morph:2 U]: Don't block": -1,
+     "Armament Corps 5/5 [Flying, Hexproof]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] #2 (attacking you) / Mistfire Weaver 3/1 [Flying, Morph:2 U]: Block Riku of Two Reflections's Tuskguard Captain 4/5 [Outlast:G, Trample] (attacking you)": 25,
+     "Armament Corps 5/5 [Flying, Hexproof]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] #2 (attacking you) / Mistfire Weaver 3/1 [Flying, Morph:2 U]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] (attacking you)": -1,
+     "Armament Corps 5/5 [Flying, Hexproof]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] #2 (attacking you) / Mistfire Weaver 3/1 [Flying, Morph:2 U]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] #2 (attacking you)": 26,
+     "Armament Corps 5/5 [Flying, Hexproof]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] #2 (attacking you) / Mistfire Weaver 3/1 [Flying, Morph:2 U]: Don't block": -1,
+     "Armament Corps 5/5 [Flying, Hexproof]: Don't block / Mistfire Weaver 3/1 [Flying, Morph:2 U]: Block Riku of Two Reflections's Tuskguard Captain 4/5 [Outlast:G, Trample] (attacking you)": 27,
+     "Armament Corps 5/5 [Flying, Hexproof]: Don't block / Mistfire Weaver 3/1 [Flying, Morph:2 U]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] (attacking you)": -1,
+     "Armament Corps 5/5 [Flying, Hexproof]: Don't block / Mistfire Weaver 3/1 [Flying, Morph:2 U]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] #2 (attacking you)": -1,
+     "Armament Corps 5/5 [Flying, Hexproof]: Don't block / Mistfire Weaver 3/1 [Flying, Morph:2 U]: Don't block": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Tuskguard Captain",
+     "Combat damage: 4 to divide among the blockers. How much to Armament Corps 5/5 (Urza's, Battlefield) (lethal is 5)?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "0",
+    "of": 5,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Tuskguard Captain",
+     "Combat damage: 4 to divide. How much tramples over to Urza, 2 life?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "0",
+    "of": 4,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Valley Dasher",
+     "Combat damage: 2 to divide among the blockers. How much to Armament Corps 5/5 (Urza's, Battlefield) (lethal is 5)?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "0",
+    "of": 3,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Tuskguard Captain",
+     "Combat damage: 4 to divide. How much tramples over to Urza, 2 life?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "0",
+    "of": 4,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Valley Dasher",
+     "Combat damage: 2 to divide among the blockers. How much to Armament Corps 5/5 (Urza's, Battlefield) (lethal is 5)?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "0",
+    "of": 3,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Tuskguard Captain",
+     "Combat damage: 4 to divide. How much tramples over to Urza, 2 life?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "0",
+    "of": 4,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 29
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 30
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 31
+   },
+   {
+    "ask": [
+     "confirm",
+     "Clever Impersonator",
+     "Apply this replacement effect?",
+     "MAIN1"
+    ],
+    "say": "Yes",
+    "of": 2,
+    "then": 32
+   },
+   {
+    "ask": [
+     "choose_entity",
+     "Clever Impersonator",
+     "Choose a card ",
+     "MAIN1"
+    ],
+    "say": "Armament Corps 5/5 (Urza's, Battlefield)",
+    "of": 7,
+    "then": 33
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Armament Corps",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Tuskguard Captain 2/3 (yours, Battlefield)",
+    "of": 6,
+    "then": 34
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 35
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Force Away {1}{U}",
+    "of": 4,
+    "then": 36
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Force Away",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Armament Corps 4/4 (yours, Battlefield)",
+    "of": 5,
+    "then": 37
+   },
+   {
+    "ask": [
+     "confirm",
+     "Force Away",
+     "Pay to prevent an effect",
+     "MAIN1"
+    ],
+    "say": "Draw a Card",
+    "of": 2,
+    "then": 38
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "Force Away",
+     "Choose 1 card(s) to discard",
+     "MAIN1"
+    ],
+    "say": "Bear's Companion {2}{G}{U}{R} — Creature - Human Warrior",
+    "of": 3,
+    "then": 39
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Valley Dasher {1}{R}",
+    "of": 4,
+    "then": 40
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Clever Impersonator {2}{U}{U}",
+    "of": 3,
+    "then": 41
+   },
+   {
+    "ask": [
+     "confirm",
+     "Clever Impersonator",
+     "Apply this replacement effect?",
+     "MAIN1"
+    ],
+    "say": "Yes",
+    "of": 2,
+    "then": 42
+   },
+   {
+    "ask": [
+     "choose_entity",
+     "Clever Impersonator",
+     "Choose a card ",
+     "MAIN1"
+    ],
+    "say": "Valley Dasher 2/2 (yours, Battlefield)",
+    "of": 8,
+    "then": 43
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Tuskguard Captain 4/5 [Outlast:G, Trample]: Attack Urza, 2 life, 2 untapped creature(s) / Valley Dasher 2/2 [Haste] #2: Attack Urza, 2 life, 2 untapped creature(s) / Valley Dasher 2/2 [Haste]: Attack Urza, 2 life, 2 untapped creature(s)",
+    "of": 2,
+    "then": 44
+   },
+   {
+    "ask": [
+     "declare_blockers",
+     "",
+     "Declare blockers: one choice for each creature that can block",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Armament Corps 5/5 [Flying]: Block Riku of Two Reflections's Tuskguard Captain 4/5 [Outlast:G, Trample] (attacking you) / Mistfire Weaver 3/1 [Flying, Hexproof, Morph:2 U]: Block Riku of Two Reflections's Tuskguard Captain 4/5 [Outlast:G, Trample] (attacking you)": 45,
+     "Armament Corps 5/5 [Flying]: Block Riku of Two Reflections's Tuskguard Captain 4/5 [Outlast:G, Trample] (attacking you) / Mistfire Weaver 3/1 [Flying, Hexproof, Morph:2 U]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] (attacking you)": -1,
+     "Armament Corps 5/5 [Flying]: Block Riku of Two Reflections's Tuskguard Captain 4/5 [Outlast:G, Trample] (attacking you) / Mistfire Weaver 3/1 [Flying, Hexproof, Morph:2 U]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] #2 (attacking you)": -1,
+     "Armament Corps 5/5 [Flying]: Block Riku of Two Reflections's Tuskguard Captain 4/5 [Outlast:G, Trample] (attacking you) / Mistfire Weaver 3/1 [Flying, Hexproof, Morph:2 U]: Don't block": -1,
+     "Armament Corps 5/5 [Flying]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] (attacking you) / Mistfire Weaver 3/1 [Flying, Hexproof, Morph:2 U]: Block Riku of Two Reflections's Tuskguard Captain 4/5 [Outlast:G, Trample] (attacking you)": 46,
+     "Armament Corps 5/5 [Flying]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] (attacking you) / Mistfire Weaver 3/1 [Flying, Hexproof, Morph:2 U]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] (attacking you)": 47,
+     "Armament Corps 5/5 [Flying]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] (attacking you) / Mistfire Weaver 3/1 [Flying, Hexproof, Morph:2 U]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] #2 (attacking you)": -1,
+     "Armament Corps 5/5 [Flying]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] (attacking you) / Mistfire Weaver 3/1 [Flying, Hexproof, Morph:2 U]: Don't block": -1,
+     "Armament Corps 5/5 [Flying]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] #2 (attacking you) / Mistfire Weaver 3/1 [Flying, Hexproof, Morph:2 U]: Block Riku of Two Reflections's Tuskguard Captain 4/5 [Outlast:G, Trample] (attacking you)": 48,
+     "Armament Corps 5/5 [Flying]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] #2 (attacking you) / Mistfire Weaver 3/1 [Flying, Hexproof, Morph:2 U]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] (attacking you)": -1,
+     "Armament Corps 5/5 [Flying]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] #2 (attacking you) / Mistfire Weaver 3/1 [Flying, Hexproof, Morph:2 U]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] #2 (attacking you)": 49,
+     "Armament Corps 5/5 [Flying]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] #2 (attacking you) / Mistfire Weaver 3/1 [Flying, Hexproof, Morph:2 U]: Don't block": -1,
+     "Armament Corps 5/5 [Flying]: Don't block / Mistfire Weaver 3/1 [Flying, Hexproof, Morph:2 U]: Block Riku of Two Reflections's Tuskguard Captain 4/5 [Outlast:G, Trample] (attacking you)": 50,
+     "Armament Corps 5/5 [Flying]: Don't block / Mistfire Weaver 3/1 [Flying, Hexproof, Morph:2 U]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] (attacking you)": -1,
+     "Armament Corps 5/5 [Flying]: Don't block / Mistfire Weaver 3/1 [Flying, Hexproof, Morph:2 U]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] #2 (attacking you)": -1,
+     "Armament Corps 5/5 [Flying]: Don't block / Mistfire Weaver 3/1 [Flying, Hexproof, Morph:2 U]: Don't block": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Tuskguard Captain",
+     "Combat damage: 4 to divide among the blockers. How much to Armament Corps 5/5 (Urza's, Battlefield) (lethal is 5)?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "0",
+    "of": 5,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Tuskguard Captain",
+     "Combat damage: 4 to divide. How much tramples over to Urza, 2 life?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "0",
+    "of": 4,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Valley Dasher",
+     "Combat damage: 2 to divide among the blockers. How much to Armament Corps 5/5 (Urza's, Battlefield) (lethal is 5)?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "0",
+    "of": 3,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Tuskguard Captain",
+     "Combat damage: 4 to divide. How much tramples over to Urza, 2 life?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "0",
+    "of": 4,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Valley Dasher",
+     "Combat damage: 2 to divide among the blockers. How much to Armament Corps 5/5 (Urza's, Battlefield) (lethal is 5)?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "0",
+    "of": 3,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Tuskguard Captain",
+     "Combat damage: 4 to divide. How much tramples over to Urza, 2 life?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "0",
+    "of": 4,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 52
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 53
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 54
+   },
+   {
+    "ask": [
+     "confirm",
+     "Clever Impersonator",
+     "Apply this replacement effect?",
+     "MAIN1"
+    ],
+    "say": "Yes",
+    "of": 2,
+    "then": 55
+   },
+   {
+    "ask": [
+     "choose_entity",
+     "Clever Impersonator",
+     "Choose a card ",
+     "MAIN1"
+    ],
+    "say": "Armament Corps 5/5 (Urza's, Battlefield)",
+    "of": 7,
+    "then": 56
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Armament Corps",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Tuskguard Captain 2/3 (yours, Battlefield)",
+    "of": 6,
+    "then": 57
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 58
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Force Away {1}{U}",
+    "of": 4,
+    "then": 59
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Force Away",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Armament Corps 4/4 (yours, Battlefield)",
+    "of": 5,
+    "then": 60
+   },
+   {
+    "ask": [
+     "confirm",
+     "Force Away",
+     "Pay to prevent an effect",
+     "MAIN1"
+    ],
+    "say": "Draw a Card",
+    "of": 2,
+    "then": 61
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "Force Away",
+     "Choose 1 card(s) to discard",
+     "MAIN1"
+    ],
+    "say": "Bear's Companion {2}{G}{U}{R} — Creature - Human Warrior",
+    "of": 3,
+    "then": 62
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Valley Dasher {1}{R}",
+    "of": 4,
+    "then": 63
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Clever Impersonator {2}{U}{U}",
+    "of": 3,
+    "then": 64
+   },
+   {
+    "ask": [
+     "confirm",
+     "Clever Impersonator",
+     "Apply this replacement effect?",
+     "MAIN1"
+    ],
+    "say": "Yes",
+    "of": 2,
+    "then": 65
+   },
+   {
+    "ask": [
+     "choose_entity",
+     "Clever Impersonator",
+     "Choose a card ",
+     "MAIN1"
+    ],
+    "say": "Valley Dasher 2/2 (yours, Battlefield)",
+    "of": 8,
+    "then": 66
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Tuskguard Captain 4/5 [Outlast:G, Trample]: Attack Urza, 2 life, 2 untapped creature(s) / Valley Dasher 2/2 [Haste] #2: Attack Urza, 2 life, 2 untapped creature(s) / Valley Dasher 2/2 [Haste]: Attack Urza, 2 life, 2 untapped creature(s)",
+    "of": 2,
+    "then": 67
+   },
+   {
+    "ask": [
+     "declare_blockers",
+     "",
+     "Declare blockers: one choice for each creature that can block",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Armament Corps 5/5 [Flying]: Block Riku of Two Reflections's Tuskguard Captain 4/5 [Outlast:G, Trample] (attacking you) / Mistfire Weaver 3/1 [Flying, Morph:2 U]: Block Riku of Two Reflections's Tuskguard Captain 4/5 [Outlast:G, Trample] (attacking you)": 68,
+     "Armament Corps 5/5 [Flying]: Block Riku of Two Reflections's Tuskguard Captain 4/5 [Outlast:G, Trample] (attacking you) / Mistfire Weaver 3/1 [Flying, Morph:2 U]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] (attacking you)": -1,
+     "Armament Corps 5/5 [Flying]: Block Riku of Two Reflections's Tuskguard Captain 4/5 [Outlast:G, Trample] (attacking you) / Mistfire Weaver 3/1 [Flying, Morph:2 U]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] #2 (attacking you)": -1,
+     "Armament Corps 5/5 [Flying]: Block Riku of Two Reflections's Tuskguard Captain 4/5 [Outlast:G, Trample] (attacking you) / Mistfire Weaver 3/1 [Flying, Morph:2 U]: Don't block": -1,
+     "Armament Corps 5/5 [Flying]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] (attacking you) / Mistfire Weaver 3/1 [Flying, Morph:2 U]: Block Riku of Two Reflections's Tuskguard Captain 4/5 [Outlast:G, Trample] (attacking you)": 69,
+     "Armament Corps 5/5 [Flying]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] (attacking you) / Mistfire Weaver 3/1 [Flying, Morph:2 U]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] (attacking you)": 70,
+     "Armament Corps 5/5 [Flying]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] (attacking you) / Mistfire Weaver 3/1 [Flying, Morph:2 U]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] #2 (attacking you)": -1,
+     "Armament Corps 5/5 [Flying]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] (attacking you) / Mistfire Weaver 3/1 [Flying, Morph:2 U]: Don't block": -1,
+     "Armament Corps 5/5 [Flying]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] #2 (attacking you) / Mistfire Weaver 3/1 [Flying, Morph:2 U]: Block Riku of Two Reflections's Tuskguard Captain 4/5 [Outlast:G, Trample] (attacking you)": 71,
+     "Armament Corps 5/5 [Flying]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] #2 (attacking you) / Mistfire Weaver 3/1 [Flying, Morph:2 U]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] (attacking you)": -1,
+     "Armament Corps 5/5 [Flying]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] #2 (attacking you) / Mistfire Weaver 3/1 [Flying, Morph:2 U]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] #2 (attacking you)": 72,
+     "Armament Corps 5/5 [Flying]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] #2 (attacking you) / Mistfire Weaver 3/1 [Flying, Morph:2 U]: Don't block": -1,
+     "Armament Corps 5/5 [Flying]: Don't block / Mistfire Weaver 3/1 [Flying, Morph:2 U]: Block Riku of Two Reflections's Tuskguard Captain 4/5 [Outlast:G, Trample] (attacking you)": 73,
+     "Armament Corps 5/5 [Flying]: Don't block / Mistfire Weaver 3/1 [Flying, Morph:2 U]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] (attacking you)": -1,
+     "Armament Corps 5/5 [Flying]: Don't block / Mistfire Weaver 3/1 [Flying, Morph:2 U]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] #2 (attacking you)": -1,
+     "Armament Corps 5/5 [Flying]: Don't block / Mistfire Weaver 3/1 [Flying, Morph:2 U]: Don't block": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Tuskguard Captain",
+     "Combat damage: 4 to divide among the blockers. How much to Armament Corps 5/5 (Urza's, Battlefield) (lethal is 5)?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "0",
+    "of": 5,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Tuskguard Captain",
+     "Combat damage: 4 to divide. How much tramples over to Urza, 2 life?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "0",
+    "of": 4,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Valley Dasher",
+     "Combat damage: 2 to divide among the blockers. How much to Armament Corps 5/5 (Urza's, Battlefield) (lethal is 5)?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "0",
+    "of": 3,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Tuskguard Captain",
+     "Combat damage: 4 to divide. How much tramples over to Urza, 2 life?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "0",
+    "of": 4,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Valley Dasher",
+     "Combat damage: 2 to divide among the blockers. How much to Armament Corps 5/5 (Urza's, Battlefield) (lethal is 5)?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "0",
+    "of": 3,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Tuskguard Captain",
+     "Combat damage: 4 to divide. How much tramples over to Urza, 2 life?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "0",
+    "of": 4,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Mistfire Weaver",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "if": {
+     "Armament Corps 5/5 (yours, Battlefield)": 75,
+     "Mistfire Weaver 3/1 (yours, Battlefield)": 77,
+     "Abzan Falconer 3/4 (yours, Battlefield)": 79
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 76
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 7
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 78
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 30
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 80
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 53
+   },
+   {
+    "ask": [
+     "confirm",
+     "Clever Impersonator",
+     "Apply this replacement effect?",
+     "MAIN1"
+    ],
+    "say": "Yes",
+    "of": 2,
+    "then": 82
+   },
+   {
+    "ask": [
+     "choose_entity",
+     "Clever Impersonator",
+     "Choose a card ",
+     "MAIN1"
+    ],
+    "say": "Armament Corps 5/5 (Urza's, Battlefield)",
+    "of": 7,
+    "then": 83
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Armament Corps",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Tuskguard Captain 2/3 (yours, Battlefield)",
+    "of": 6,
+    "then": 84
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 85
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Riku of Two Reflections's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Activate Mistfire Weaver (face down): Morph {2}{U} (Turn this face up any time for its morph cost.)": 86,
+     "Pass priority": 101
+    }
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "",
+     "Order your simultaneous triggers: list all of them, the first to resolve first",
+     "MAIN1"
+    ],
+    "if": {
+     "Secret Plans (trigger) / Mistfire Weaver (trigger)": 87,
+     "Mistfire Weaver (trigger) / Secret Plans (trigger)": 94
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Mistfire Weaver",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "if": {
+     "Armament Corps 5/5 (yours, Battlefield)": 88,
+     "Mistfire Weaver 3/1 (yours, Battlefield)": 90,
+     "Abzan Falconer 3/4 (yours, Battlefield)": 92
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 89
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 11
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 91
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 34
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 93
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 57
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Mistfire Weaver",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "if": {
+     "Armament Corps 5/5 (yours, Battlefield)": 95,
+     "Mistfire Weaver 3/1 (yours, Battlefield)": 97,
+     "Abzan Falconer 3/4 (yours, Battlefield)": 99
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 96
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 11
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 98
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 34
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 100
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 57
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Force Away {1}{U}",
+    "of": 4,
+    "then": 102
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Force Away",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Armament Corps 4/4 (yours, Battlefield)",
+    "of": 6,
+    "then": 103
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Riku of Two Reflections's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Activate Mistfire Weaver (face down): Morph {2}{U} (Turn this face up any time for its morph cost.)": 104,
+     "Pass priority": 119
+    }
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "",
+     "Order your simultaneous triggers: list all of them, the first to resolve first",
+     "MAIN1"
+    ],
+    "if": {
+     "Secret Plans (trigger) / Mistfire Weaver (trigger)": 105,
+     "Mistfire Weaver (trigger) / Secret Plans (trigger)": 112
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Mistfire Weaver",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "if": {
+     "Armament Corps 5/5 (yours, Battlefield)": 106,
+     "Mistfire Weaver 3/1 (yours, Battlefield)": 108,
+     "Abzan Falconer 3/4 (yours, Battlefield)": 110
+    }
+   },
+   {
+    "ask": [
+     "confirm",
+     "Force Away",
+     "Pay to prevent an effect",
+     "MAIN1"
+    ],
+    "say": "Draw a Card",
+    "of": 2,
+    "then": 107
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "Force Away",
+     "Choose 1 card(s) to discard",
+     "MAIN1"
+    ],
+    "say": "Bear's Companion {2}{G}{U}{R} — Creature - Human Warrior",
+    "of": 3,
+    "then": 16
+   },
+   {
+    "ask": [
+     "confirm",
+     "Force Away",
+     "Pay to prevent an effect",
+     "MAIN1"
+    ],
+    "say": "Draw a Card",
+    "of": 2,
+    "then": 109
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "Force Away",
+     "Choose 1 card(s) to discard",
+     "MAIN1"
+    ],
+    "say": "Bear's Companion {2}{G}{U}{R} — Creature - Human Warrior",
+    "of": 3,
+    "then": 39
+   },
+   {
+    "ask": [
+     "confirm",
+     "Force Away",
+     "Pay to prevent an effect",
+     "MAIN1"
+    ],
+    "say": "Draw a Card",
+    "of": 2,
+    "then": 111
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "Force Away",
+     "Choose 1 card(s) to discard",
+     "MAIN1"
+    ],
+    "say": "Bear's Companion {2}{G}{U}{R} — Creature - Human Warrior",
+    "of": 3,
+    "then": 62
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Mistfire Weaver",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "if": {
+     "Armament Corps 5/5 (yours, Battlefield)": 113,
+     "Mistfire Weaver 3/1 (yours, Battlefield)": 115,
+     "Abzan Falconer 3/4 (yours, Battlefield)": 117
+    }
+   },
+   {
+    "ask": [
+     "confirm",
+     "Force Away",
+     "Pay to prevent an effect",
+     "MAIN1"
+    ],
+    "say": "Draw a Card",
+    "of": 2,
+    "then": 114
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "Force Away",
+     "Choose 1 card(s) to discard",
+     "MAIN1"
+    ],
+    "say": "Bear's Companion {2}{G}{U}{R} — Creature - Human Warrior",
+    "of": 3,
+    "then": 16
+   },
+   {
+    "ask": [
+     "confirm",
+     "Force Away",
+     "Pay to prevent an effect",
+     "MAIN1"
+    ],
+    "say": "Draw a Card",
+    "of": 2,
+    "then": 116
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "Force Away",
+     "Choose 1 card(s) to discard",
+     "MAIN1"
+    ],
+    "say": "Bear's Companion {2}{G}{U}{R} — Creature - Human Warrior",
+    "of": 3,
+    "then": 39
+   },
+   {
+    "ask": [
+     "confirm",
+     "Force Away",
+     "Pay to prevent an effect",
+     "MAIN1"
+    ],
+    "say": "Draw a Card",
+    "of": 2,
+    "then": 118
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "Force Away",
+     "Choose 1 card(s) to discard",
+     "MAIN1"
+    ],
+    "say": "Bear's Companion {2}{G}{U}{R} — Creature - Human Warrior",
+    "of": 3,
+    "then": 62
+   },
+   {
+    "ask": [
+     "confirm",
+     "Force Away",
+     "Pay to prevent an effect",
+     "MAIN1"
+    ],
+    "say": "Draw a Card",
+    "of": 2,
+    "then": 120
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "Force Away",
+     "Choose 1 card(s) to discard",
+     "MAIN1"
+    ],
+    "say": "Bear's Companion {2}{G}{U}{R} — Creature - Human Warrior",
+    "of": 3,
+    "then": 121
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Valley Dasher {1}{R}",
+    "of": 4,
+    "then": 122
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Riku of Two Reflections's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Activate Mistfire Weaver (face down): Morph {2}{U} (Turn this face up any time for its morph cost.)": 123,
+     "Pass priority": 126
+    }
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "",
+     "Order your simultaneous triggers: list all of them, the first to resolve first",
+     "MAIN1"
+    ],
+    "if": {
+     "Secret Plans (trigger) / Mistfire Weaver (trigger)": 124,
+     "Mistfire Weaver (trigger) / Secret Plans (trigger)": 125
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Mistfire Weaver",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "if": {
+     "Armament Corps 5/5 (yours, Battlefield)": 17,
+     "Mistfire Weaver 3/1 (yours, Battlefield)": 40,
+     "Abzan Falconer 3/4 (yours, Battlefield)": 63
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Mistfire Weaver",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "if": {
+     "Armament Corps 5/5 (yours, Battlefield)": 17,
+     "Mistfire Weaver 3/1 (yours, Battlefield)": 40,
+     "Abzan Falconer 3/4 (yours, Battlefield)": 63
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Clever Impersonator {2}{U}{U}",
+    "of": 3,
+    "then": 127
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Riku of Two Reflections's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Activate Mistfire Weaver (face down): Morph {2}{U} (Turn this face up any time for its morph cost.)": 128,
+     "Pass priority": 191
+    }
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "",
+     "Order your simultaneous triggers: list all of them, the first to resolve first",
+     "MAIN1"
+    ],
+    "if": {
+     "Secret Plans (trigger) / Mistfire Weaver (trigger)": 129,
+     "Mistfire Weaver (trigger) / Secret Plans (trigger)": 160
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Mistfire Weaver",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "if": {
+     "Armament Corps 5/5 (yours, Battlefield)": 130,
+     "Mistfire Weaver 3/1 (yours, Battlefield)": 140,
+     "Abzan Falconer 3/4 (yours, Battlefield)": 150
+    }
+   },
+   {
+    "ask": [
+     "confirm",
+     "Clever Impersonator",
+     "Apply this replacement effect?",
+     "MAIN1"
+    ],
+    "say": "Yes",
+    "of": 2,
+    "then": 131
+   },
+   {
+    "ask": [
+     "choose_entity",
+     "Clever Impersonator",
+     "Choose a card ",
+     "MAIN1"
+    ],
+    "say": "Valley Dasher 2/2 (yours, Battlefield)",
+    "of": 8,
+    "then": 132
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Tuskguard Captain 4/5 [Outlast:G, Trample]: Attack Urza, 2 life, 2 untapped creature(s) / Valley Dasher 2/2 [Haste] #2: Attack Urza, 2 life, 2 untapped creature(s) / Valley Dasher 2/2 [Haste]: Attack Urza, 2 life, 2 untapped creature(s)",
+    "of": 2,
+    "then": 133
+   },
+   {
+    "ask": [
+     "declare_blockers",
+     "",
+     "Declare blockers: one choice for each creature that can block",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Armament Corps 5/5 [Flying, Hexproof]: Block Riku of Two Reflections's Tuskguard Captain 4/5 [Outlast:G, Trample] (attacking you) / Mistfire Weaver 3/1 [Flying, Morph:2 U]: Block Riku of Two Reflections's Tuskguard Captain 4/5 [Outlast:G, Trample] (attacking you)": 134,
+     "Armament Corps 5/5 [Flying, Hexproof]: Block Riku of Two Reflections's Tuskguard Captain 4/5 [Outlast:G, Trample] (attacking you) / Mistfire Weaver 3/1 [Flying, Morph:2 U]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] (attacking you)": -1,
+     "Armament Corps 5/5 [Flying, Hexproof]: Block Riku of Two Reflections's Tuskguard Captain 4/5 [Outlast:G, Trample] (attacking you) / Mistfire Weaver 3/1 [Flying, Morph:2 U]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] #2 (attacking you)": -1,
+     "Armament Corps 5/5 [Flying, Hexproof]: Block Riku of Two Reflections's Tuskguard Captain 4/5 [Outlast:G, Trample] (attacking you) / Mistfire Weaver 3/1 [Flying, Morph:2 U]: Don't block": -1,
+     "Armament Corps 5/5 [Flying, Hexproof]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] (attacking you) / Mistfire Weaver 3/1 [Flying, Morph:2 U]: Block Riku of Two Reflections's Tuskguard Captain 4/5 [Outlast:G, Trample] (attacking you)": 135,
+     "Armament Corps 5/5 [Flying, Hexproof]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] (attacking you) / Mistfire Weaver 3/1 [Flying, Morph:2 U]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] (attacking you)": 136,
+     "Armament Corps 5/5 [Flying, Hexproof]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] (attacking you) / Mistfire Weaver 3/1 [Flying, Morph:2 U]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] #2 (attacking you)": -1,
+     "Armament Corps 5/5 [Flying, Hexproof]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] (attacking you) / Mistfire Weaver 3/1 [Flying, Morph:2 U]: Don't block": -1,
+     "Armament Corps 5/5 [Flying, Hexproof]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] #2 (attacking you) / Mistfire Weaver 3/1 [Flying, Morph:2 U]: Block Riku of Two Reflections's Tuskguard Captain 4/5 [Outlast:G, Trample] (attacking you)": 137,
+     "Armament Corps 5/5 [Flying, Hexproof]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] #2 (attacking you) / Mistfire Weaver 3/1 [Flying, Morph:2 U]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] (attacking you)": -1,
+     "Armament Corps 5/5 [Flying, Hexproof]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] #2 (attacking you) / Mistfire Weaver 3/1 [Flying, Morph:2 U]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] #2 (attacking you)": 138,
+     "Armament Corps 5/5 [Flying, Hexproof]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] #2 (attacking you) / Mistfire Weaver 3/1 [Flying, Morph:2 U]: Don't block": -1,
+     "Armament Corps 5/5 [Flying, Hexproof]: Don't block / Mistfire Weaver 3/1 [Flying, Morph:2 U]: Block Riku of Two Reflections's Tuskguard Captain 4/5 [Outlast:G, Trample] (attacking you)": 139,
+     "Armament Corps 5/5 [Flying, Hexproof]: Don't block / Mistfire Weaver 3/1 [Flying, Morph:2 U]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] (attacking you)": -1,
+     "Armament Corps 5/5 [Flying, Hexproof]: Don't block / Mistfire Weaver 3/1 [Flying, Morph:2 U]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] #2 (attacking you)": -1,
+     "Armament Corps 5/5 [Flying, Hexproof]: Don't block / Mistfire Weaver 3/1 [Flying, Morph:2 U]: Don't block": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Tuskguard Captain",
+     "Combat damage: 4 to divide among the blockers. How much to Armament Corps 5/5 (Urza's, Battlefield) (lethal is 5)?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "0",
+    "of": 5,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Tuskguard Captain",
+     "Combat damage: 4 to divide. How much tramples over to Urza, 2 life?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "0",
+    "of": 4,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Valley Dasher",
+     "Combat damage: 2 to divide among the blockers. How much to Armament Corps 5/5 (Urza's, Battlefield) (lethal is 5)?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "0",
+    "of": 3,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Tuskguard Captain",
+     "Combat damage: 4 to divide. How much tramples over to Urza, 2 life?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "0",
+    "of": 4,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Valley Dasher",
+     "Combat damage: 2 to divide among the blockers. How much to Armament Corps 5/5 (Urza's, Battlefield) (lethal is 5)?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "0",
+    "of": 3,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Tuskguard Captain",
+     "Combat damage: 4 to divide. How much tramples over to Urza, 2 life?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "0",
+    "of": 4,
+    "then": -1
+   },
+   {
+    "ask": [
+     "confirm",
+     "Clever Impersonator",
+     "Apply this replacement effect?",
+     "MAIN1"
+    ],
+    "say": "Yes",
+    "of": 2,
+    "then": 141
+   },
+   {
+    "ask": [
+     "choose_entity",
+     "Clever Impersonator",
+     "Choose a card ",
+     "MAIN1"
+    ],
+    "say": "Valley Dasher 2/2 (yours, Battlefield)",
+    "of": 8,
+    "then": 142
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Tuskguard Captain 4/5 [Outlast:G, Trample]: Attack Urza, 2 life, 2 untapped creature(s) / Valley Dasher 2/2 [Haste] #2: Attack Urza, 2 life, 2 untapped creature(s) / Valley Dasher 2/2 [Haste]: Attack Urza, 2 life, 2 untapped creature(s)",
+    "of": 2,
+    "then": 143
+   },
+   {
+    "ask": [
+     "declare_blockers",
+     "",
+     "Declare blockers: one choice for each creature that can block",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Armament Corps 5/5 [Flying]: Block Riku of Two Reflections's Tuskguard Captain 4/5 [Outlast:G, Trample] (attacking you) / Mistfire Weaver 3/1 [Flying, Hexproof, Morph:2 U]: Block Riku of Two Reflections's Tuskguard Captain 4/5 [Outlast:G, Trample] (attacking you)": 144,
+     "Armament Corps 5/5 [Flying]: Block Riku of Two Reflections's Tuskguard Captain 4/5 [Outlast:G, Trample] (attacking you) / Mistfire Weaver 3/1 [Flying, Hexproof, Morph:2 U]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] (attacking you)": -1,
+     "Armament Corps 5/5 [Flying]: Block Riku of Two Reflections's Tuskguard Captain 4/5 [Outlast:G, Trample] (attacking you) / Mistfire Weaver 3/1 [Flying, Hexproof, Morph:2 U]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] #2 (attacking you)": -1,
+     "Armament Corps 5/5 [Flying]: Block Riku of Two Reflections's Tuskguard Captain 4/5 [Outlast:G, Trample] (attacking you) / Mistfire Weaver 3/1 [Flying, Hexproof, Morph:2 U]: Don't block": -1,
+     "Armament Corps 5/5 [Flying]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] (attacking you) / Mistfire Weaver 3/1 [Flying, Hexproof, Morph:2 U]: Block Riku of Two Reflections's Tuskguard Captain 4/5 [Outlast:G, Trample] (attacking you)": 145,
+     "Armament Corps 5/5 [Flying]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] (attacking you) / Mistfire Weaver 3/1 [Flying, Hexproof, Morph:2 U]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] (attacking you)": 146,
+     "Armament Corps 5/5 [Flying]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] (attacking you) / Mistfire Weaver 3/1 [Flying, Hexproof, Morph:2 U]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] #2 (attacking you)": -1,
+     "Armament Corps 5/5 [Flying]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] (attacking you) / Mistfire Weaver 3/1 [Flying, Hexproof, Morph:2 U]: Don't block": -1,
+     "Armament Corps 5/5 [Flying]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] #2 (attacking you) / Mistfire Weaver 3/1 [Flying, Hexproof, Morph:2 U]: Block Riku of Two Reflections's Tuskguard Captain 4/5 [Outlast:G, Trample] (attacking you)": 147,
+     "Armament Corps 5/5 [Flying]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] #2 (attacking you) / Mistfire Weaver 3/1 [Flying, Hexproof, Morph:2 U]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] (attacking you)": -1,
+     "Armament Corps 5/5 [Flying]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] #2 (attacking you) / Mistfire Weaver 3/1 [Flying, Hexproof, Morph:2 U]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] #2 (attacking you)": 148,
+     "Armament Corps 5/5 [Flying]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] #2 (attacking you) / Mistfire Weaver 3/1 [Flying, Hexproof, Morph:2 U]: Don't block": -1,
+     "Armament Corps 5/5 [Flying]: Don't block / Mistfire Weaver 3/1 [Flying, Hexproof, Morph:2 U]: Block Riku of Two Reflections's Tuskguard Captain 4/5 [Outlast:G, Trample] (attacking you)": 149,
+     "Armament Corps 5/5 [Flying]: Don't block / Mistfire Weaver 3/1 [Flying, Hexproof, Morph:2 U]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] (attacking you)": -1,
+     "Armament Corps 5/5 [Flying]: Don't block / Mistfire Weaver 3/1 [Flying, Hexproof, Morph:2 U]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] #2 (attacking you)": -1,
+     "Armament Corps 5/5 [Flying]: Don't block / Mistfire Weaver 3/1 [Flying, Hexproof, Morph:2 U]: Don't block": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Tuskguard Captain",
+     "Combat damage: 4 to divide among the blockers. How much to Armament Corps 5/5 (Urza's, Battlefield) (lethal is 5)?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "0",
+    "of": 5,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Tuskguard Captain",
+     "Combat damage: 4 to divide. How much tramples over to Urza, 2 life?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "0",
+    "of": 4,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Valley Dasher",
+     "Combat damage: 2 to divide among the blockers. How much to Armament Corps 5/5 (Urza's, Battlefield) (lethal is 5)?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "0",
+    "of": 3,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Tuskguard Captain",
+     "Combat damage: 4 to divide. How much tramples over to Urza, 2 life?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "0",
+    "of": 4,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Valley Dasher",
+     "Combat damage: 2 to divide among the blockers. How much to Armament Corps 5/5 (Urza's, Battlefield) (lethal is 5)?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "0",
+    "of": 3,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Tuskguard Captain",
+     "Combat damage: 4 to divide. How much tramples over to Urza, 2 life?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "0",
+    "of": 4,
+    "then": -1
+   },
+   {
+    "ask": [
+     "confirm",
+     "Clever Impersonator",
+     "Apply this replacement effect?",
+     "MAIN1"
+    ],
+    "say": "Yes",
+    "of": 2,
+    "then": 151
+   },
+   {
+    "ask": [
+     "choose_entity",
+     "Clever Impersonator",
+     "Choose a card ",
+     "MAIN1"
+    ],
+    "say": "Valley Dasher 2/2 (yours, Battlefield)",
+    "of": 8,
+    "then": 152
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Tuskguard Captain 4/5 [Outlast:G, Trample]: Attack Urza, 2 life, 2 untapped creature(s) / Valley Dasher 2/2 [Haste] #2: Attack Urza, 2 life, 2 untapped creature(s) / Valley Dasher 2/2 [Haste]: Attack Urza, 2 life, 2 untapped creature(s)",
+    "of": 2,
+    "then": 153
+   },
+   {
+    "ask": [
+     "declare_blockers",
+     "",
+     "Declare blockers: one choice for each creature that can block",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Armament Corps 5/5 [Flying]: Block Riku of Two Reflections's Tuskguard Captain 4/5 [Outlast:G, Trample] (attacking you) / Mistfire Weaver 3/1 [Flying, Morph:2 U]: Block Riku of Two Reflections's Tuskguard Captain 4/5 [Outlast:G, Trample] (attacking you)": 154,
+     "Armament Corps 5/5 [Flying]: Block Riku of Two Reflections's Tuskguard Captain 4/5 [Outlast:G, Trample] (attacking you) / Mistfire Weaver 3/1 [Flying, Morph:2 U]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] (attacking you)": -1,
+     "Armament Corps 5/5 [Flying]: Block Riku of Two Reflections's Tuskguard Captain 4/5 [Outlast:G, Trample] (attacking you) / Mistfire Weaver 3/1 [Flying, Morph:2 U]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] #2 (attacking you)": -1,
+     "Armament Corps 5/5 [Flying]: Block Riku of Two Reflections's Tuskguard Captain 4/5 [Outlast:G, Trample] (attacking you) / Mistfire Weaver 3/1 [Flying, Morph:2 U]: Don't block": -1,
+     "Armament Corps 5/5 [Flying]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] (attacking you) / Mistfire Weaver 3/1 [Flying, Morph:2 U]: Block Riku of Two Reflections's Tuskguard Captain 4/5 [Outlast:G, Trample] (attacking you)": 155,
+     "Armament Corps 5/5 [Flying]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] (attacking you) / Mistfire Weaver 3/1 [Flying, Morph:2 U]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] (attacking you)": 156,
+     "Armament Corps 5/5 [Flying]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] (attacking you) / Mistfire Weaver 3/1 [Flying, Morph:2 U]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] #2 (attacking you)": -1,
+     "Armament Corps 5/5 [Flying]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] (attacking you) / Mistfire Weaver 3/1 [Flying, Morph:2 U]: Don't block": -1,
+     "Armament Corps 5/5 [Flying]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] #2 (attacking you) / Mistfire Weaver 3/1 [Flying, Morph:2 U]: Block Riku of Two Reflections's Tuskguard Captain 4/5 [Outlast:G, Trample] (attacking you)": 157,
+     "Armament Corps 5/5 [Flying]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] #2 (attacking you) / Mistfire Weaver 3/1 [Flying, Morph:2 U]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] (attacking you)": -1,
+     "Armament Corps 5/5 [Flying]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] #2 (attacking you) / Mistfire Weaver 3/1 [Flying, Morph:2 U]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] #2 (attacking you)": 158,
+     "Armament Corps 5/5 [Flying]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] #2 (attacking you) / Mistfire Weaver 3/1 [Flying, Morph:2 U]: Don't block": -1,
+     "Armament Corps 5/5 [Flying]: Don't block / Mistfire Weaver 3/1 [Flying, Morph:2 U]: Block Riku of Two Reflections's Tuskguard Captain 4/5 [Outlast:G, Trample] (attacking you)": 159,
+     "Armament Corps 5/5 [Flying]: Don't block / Mistfire Weaver 3/1 [Flying, Morph:2 U]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] (attacking you)": -1,
+     "Armament Corps 5/5 [Flying]: Don't block / Mistfire Weaver 3/1 [Flying, Morph:2 U]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] #2 (attacking you)": -1,
+     "Armament Corps 5/5 [Flying]: Don't block / Mistfire Weaver 3/1 [Flying, Morph:2 U]: Don't block": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Tuskguard Captain",
+     "Combat damage: 4 to divide among the blockers. How much to Armament Corps 5/5 (Urza's, Battlefield) (lethal is 5)?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "0",
+    "of": 5,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Tuskguard Captain",
+     "Combat damage: 4 to divide. How much tramples over to Urza, 2 life?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "0",
+    "of": 4,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Valley Dasher",
+     "Combat damage: 2 to divide among the blockers. How much to Armament Corps 5/5 (Urza's, Battlefield) (lethal is 5)?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "0",
+    "of": 3,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Tuskguard Captain",
+     "Combat damage: 4 to divide. How much tramples over to Urza, 2 life?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "0",
+    "of": 4,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Valley Dasher",
+     "Combat damage: 2 to divide among the blockers. How much to Armament Corps 5/5 (Urza's, Battlefield) (lethal is 5)?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "0",
+    "of": 3,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Tuskguard Captain",
+     "Combat damage: 4 to divide. How much tramples over to Urza, 2 life?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "0",
+    "of": 4,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Mistfire Weaver",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "if": {
+     "Armament Corps 5/5 (yours, Battlefield)": 161,
+     "Mistfire Weaver 3/1 (yours, Battlefield)": 171,
+     "Abzan Falconer 3/4 (yours, Battlefield)": 181
+    }
+   },
+   {
+    "ask": [
+     "confirm",
+     "Clever Impersonator",
+     "Apply this replacement effect?",
+     "MAIN1"
+    ],
+    "say": "Yes",
+    "of": 2,
+    "then": 162
+   },
+   {
+    "ask": [
+     "choose_entity",
+     "Clever Impersonator",
+     "Choose a card ",
+     "MAIN1"
+    ],
+    "say": "Valley Dasher 2/2 (yours, Battlefield)",
+    "of": 8,
+    "then": 163
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Tuskguard Captain 4/5 [Outlast:G, Trample]: Attack Urza, 2 life, 2 untapped creature(s) / Valley Dasher 2/2 [Haste] #2: Attack Urza, 2 life, 2 untapped creature(s) / Valley Dasher 2/2 [Haste]: Attack Urza, 2 life, 2 untapped creature(s)",
+    "of": 2,
+    "then": 164
+   },
+   {
+    "ask": [
+     "declare_blockers",
+     "",
+     "Declare blockers: one choice for each creature that can block",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Armament Corps 5/5 [Flying, Hexproof]: Block Riku of Two Reflections's Tuskguard Captain 4/5 [Outlast:G, Trample] (attacking you) / Mistfire Weaver 3/1 [Flying, Morph:2 U]: Block Riku of Two Reflections's Tuskguard Captain 4/5 [Outlast:G, Trample] (attacking you)": 165,
+     "Armament Corps 5/5 [Flying, Hexproof]: Block Riku of Two Reflections's Tuskguard Captain 4/5 [Outlast:G, Trample] (attacking you) / Mistfire Weaver 3/1 [Flying, Morph:2 U]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] (attacking you)": -1,
+     "Armament Corps 5/5 [Flying, Hexproof]: Block Riku of Two Reflections's Tuskguard Captain 4/5 [Outlast:G, Trample] (attacking you) / Mistfire Weaver 3/1 [Flying, Morph:2 U]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] #2 (attacking you)": -1,
+     "Armament Corps 5/5 [Flying, Hexproof]: Block Riku of Two Reflections's Tuskguard Captain 4/5 [Outlast:G, Trample] (attacking you) / Mistfire Weaver 3/1 [Flying, Morph:2 U]: Don't block": -1,
+     "Armament Corps 5/5 [Flying, Hexproof]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] (attacking you) / Mistfire Weaver 3/1 [Flying, Morph:2 U]: Block Riku of Two Reflections's Tuskguard Captain 4/5 [Outlast:G, Trample] (attacking you)": 166,
+     "Armament Corps 5/5 [Flying, Hexproof]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] (attacking you) / Mistfire Weaver 3/1 [Flying, Morph:2 U]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] (attacking you)": 167,
+     "Armament Corps 5/5 [Flying, Hexproof]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] (attacking you) / Mistfire Weaver 3/1 [Flying, Morph:2 U]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] #2 (attacking you)": -1,
+     "Armament Corps 5/5 [Flying, Hexproof]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] (attacking you) / Mistfire Weaver 3/1 [Flying, Morph:2 U]: Don't block": -1,
+     "Armament Corps 5/5 [Flying, Hexproof]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] #2 (attacking you) / Mistfire Weaver 3/1 [Flying, Morph:2 U]: Block Riku of Two Reflections's Tuskguard Captain 4/5 [Outlast:G, Trample] (attacking you)": 168,
+     "Armament Corps 5/5 [Flying, Hexproof]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] #2 (attacking you) / Mistfire Weaver 3/1 [Flying, Morph:2 U]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] (attacking you)": -1,
+     "Armament Corps 5/5 [Flying, Hexproof]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] #2 (attacking you) / Mistfire Weaver 3/1 [Flying, Morph:2 U]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] #2 (attacking you)": 169,
+     "Armament Corps 5/5 [Flying, Hexproof]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] #2 (attacking you) / Mistfire Weaver 3/1 [Flying, Morph:2 U]: Don't block": -1,
+     "Armament Corps 5/5 [Flying, Hexproof]: Don't block / Mistfire Weaver 3/1 [Flying, Morph:2 U]: Block Riku of Two Reflections's Tuskguard Captain 4/5 [Outlast:G, Trample] (attacking you)": 170,
+     "Armament Corps 5/5 [Flying, Hexproof]: Don't block / Mistfire Weaver 3/1 [Flying, Morph:2 U]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] (attacking you)": -1,
+     "Armament Corps 5/5 [Flying, Hexproof]: Don't block / Mistfire Weaver 3/1 [Flying, Morph:2 U]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] #2 (attacking you)": -1,
+     "Armament Corps 5/5 [Flying, Hexproof]: Don't block / Mistfire Weaver 3/1 [Flying, Morph:2 U]: Don't block": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Tuskguard Captain",
+     "Combat damage: 4 to divide among the blockers. How much to Armament Corps 5/5 (Urza's, Battlefield) (lethal is 5)?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "0",
+    "of": 5,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Tuskguard Captain",
+     "Combat damage: 4 to divide. How much tramples over to Urza, 2 life?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "0",
+    "of": 4,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Valley Dasher",
+     "Combat damage: 2 to divide among the blockers. How much to Armament Corps 5/5 (Urza's, Battlefield) (lethal is 5)?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "0",
+    "of": 3,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Tuskguard Captain",
+     "Combat damage: 4 to divide. How much tramples over to Urza, 2 life?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "0",
+    "of": 4,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Valley Dasher",
+     "Combat damage: 2 to divide among the blockers. How much to Armament Corps 5/5 (Urza's, Battlefield) (lethal is 5)?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "0",
+    "of": 3,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Tuskguard Captain",
+     "Combat damage: 4 to divide. How much tramples over to Urza, 2 life?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "0",
+    "of": 4,
+    "then": -1
+   },
+   {
+    "ask": [
+     "confirm",
+     "Clever Impersonator",
+     "Apply this replacement effect?",
+     "MAIN1"
+    ],
+    "say": "Yes",
+    "of": 2,
+    "then": 172
+   },
+   {
+    "ask": [
+     "choose_entity",
+     "Clever Impersonator",
+     "Choose a card ",
+     "MAIN1"
+    ],
+    "say": "Valley Dasher 2/2 (yours, Battlefield)",
+    "of": 8,
+    "then": 173
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Tuskguard Captain 4/5 [Outlast:G, Trample]: Attack Urza, 2 life, 2 untapped creature(s) / Valley Dasher 2/2 [Haste] #2: Attack Urza, 2 life, 2 untapped creature(s) / Valley Dasher 2/2 [Haste]: Attack Urza, 2 life, 2 untapped creature(s)",
+    "of": 2,
+    "then": 174
+   },
+   {
+    "ask": [
+     "declare_blockers",
+     "",
+     "Declare blockers: one choice for each creature that can block",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Armament Corps 5/5 [Flying]: Block Riku of Two Reflections's Tuskguard Captain 4/5 [Outlast:G, Trample] (attacking you) / Mistfire Weaver 3/1 [Flying, Hexproof, Morph:2 U]: Block Riku of Two Reflections's Tuskguard Captain 4/5 [Outlast:G, Trample] (attacking you)": 175,
+     "Armament Corps 5/5 [Flying]: Block Riku of Two Reflections's Tuskguard Captain 4/5 [Outlast:G, Trample] (attacking you) / Mistfire Weaver 3/1 [Flying, Hexproof, Morph:2 U]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] (attacking you)": -1,
+     "Armament Corps 5/5 [Flying]: Block Riku of Two Reflections's Tuskguard Captain 4/5 [Outlast:G, Trample] (attacking you) / Mistfire Weaver 3/1 [Flying, Hexproof, Morph:2 U]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] #2 (attacking you)": -1,
+     "Armament Corps 5/5 [Flying]: Block Riku of Two Reflections's Tuskguard Captain 4/5 [Outlast:G, Trample] (attacking you) / Mistfire Weaver 3/1 [Flying, Hexproof, Morph:2 U]: Don't block": -1,
+     "Armament Corps 5/5 [Flying]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] (attacking you) / Mistfire Weaver 3/1 [Flying, Hexproof, Morph:2 U]: Block Riku of Two Reflections's Tuskguard Captain 4/5 [Outlast:G, Trample] (attacking you)": 176,
+     "Armament Corps 5/5 [Flying]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] (attacking you) / Mistfire Weaver 3/1 [Flying, Hexproof, Morph:2 U]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] (attacking you)": 177,
+     "Armament Corps 5/5 [Flying]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] (attacking you) / Mistfire Weaver 3/1 [Flying, Hexproof, Morph:2 U]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] #2 (attacking you)": -1,
+     "Armament Corps 5/5 [Flying]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] (attacking you) / Mistfire Weaver 3/1 [Flying, Hexproof, Morph:2 U]: Don't block": -1,
+     "Armament Corps 5/5 [Flying]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] #2 (attacking you) / Mistfire Weaver 3/1 [Flying, Hexproof, Morph:2 U]: Block Riku of Two Reflections's Tuskguard Captain 4/5 [Outlast:G, Trample] (attacking you)": 178,
+     "Armament Corps 5/5 [Flying]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] #2 (attacking you) / Mistfire Weaver 3/1 [Flying, Hexproof, Morph:2 U]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] (attacking you)": -1,
+     "Armament Corps 5/5 [Flying]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] #2 (attacking you) / Mistfire Weaver 3/1 [Flying, Hexproof, Morph:2 U]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] #2 (attacking you)": 179,
+     "Armament Corps 5/5 [Flying]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] #2 (attacking you) / Mistfire Weaver 3/1 [Flying, Hexproof, Morph:2 U]: Don't block": -1,
+     "Armament Corps 5/5 [Flying]: Don't block / Mistfire Weaver 3/1 [Flying, Hexproof, Morph:2 U]: Block Riku of Two Reflections's Tuskguard Captain 4/5 [Outlast:G, Trample] (attacking you)": 180,
+     "Armament Corps 5/5 [Flying]: Don't block / Mistfire Weaver 3/1 [Flying, Hexproof, Morph:2 U]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] (attacking you)": -1,
+     "Armament Corps 5/5 [Flying]: Don't block / Mistfire Weaver 3/1 [Flying, Hexproof, Morph:2 U]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] #2 (attacking you)": -1,
+     "Armament Corps 5/5 [Flying]: Don't block / Mistfire Weaver 3/1 [Flying, Hexproof, Morph:2 U]: Don't block": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Tuskguard Captain",
+     "Combat damage: 4 to divide among the blockers. How much to Armament Corps 5/5 (Urza's, Battlefield) (lethal is 5)?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "0",
+    "of": 5,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Tuskguard Captain",
+     "Combat damage: 4 to divide. How much tramples over to Urza, 2 life?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "0",
+    "of": 4,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Valley Dasher",
+     "Combat damage: 2 to divide among the blockers. How much to Armament Corps 5/5 (Urza's, Battlefield) (lethal is 5)?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "0",
+    "of": 3,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Tuskguard Captain",
+     "Combat damage: 4 to divide. How much tramples over to Urza, 2 life?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "0",
+    "of": 4,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Valley Dasher",
+     "Combat damage: 2 to divide among the blockers. How much to Armament Corps 5/5 (Urza's, Battlefield) (lethal is 5)?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "0",
+    "of": 3,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Tuskguard Captain",
+     "Combat damage: 4 to divide. How much tramples over to Urza, 2 life?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "0",
+    "of": 4,
+    "then": -1
+   },
+   {
+    "ask": [
+     "confirm",
+     "Clever Impersonator",
+     "Apply this replacement effect?",
+     "MAIN1"
+    ],
+    "say": "Yes",
+    "of": 2,
+    "then": 182
+   },
+   {
+    "ask": [
+     "choose_entity",
+     "Clever Impersonator",
+     "Choose a card ",
+     "MAIN1"
+    ],
+    "say": "Valley Dasher 2/2 (yours, Battlefield)",
+    "of": 8,
+    "then": 183
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Tuskguard Captain 4/5 [Outlast:G, Trample]: Attack Urza, 2 life, 2 untapped creature(s) / Valley Dasher 2/2 [Haste] #2: Attack Urza, 2 life, 2 untapped creature(s) / Valley Dasher 2/2 [Haste]: Attack Urza, 2 life, 2 untapped creature(s)",
+    "of": 2,
+    "then": 184
+   },
+   {
+    "ask": [
+     "declare_blockers",
+     "",
+     "Declare blockers: one choice for each creature that can block",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Armament Corps 5/5 [Flying]: Block Riku of Two Reflections's Tuskguard Captain 4/5 [Outlast:G, Trample] (attacking you) / Mistfire Weaver 3/1 [Flying, Morph:2 U]: Block Riku of Two Reflections's Tuskguard Captain 4/5 [Outlast:G, Trample] (attacking you)": 185,
+     "Armament Corps 5/5 [Flying]: Block Riku of Two Reflections's Tuskguard Captain 4/5 [Outlast:G, Trample] (attacking you) / Mistfire Weaver 3/1 [Flying, Morph:2 U]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] (attacking you)": -1,
+     "Armament Corps 5/5 [Flying]: Block Riku of Two Reflections's Tuskguard Captain 4/5 [Outlast:G, Trample] (attacking you) / Mistfire Weaver 3/1 [Flying, Morph:2 U]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] #2 (attacking you)": -1,
+     "Armament Corps 5/5 [Flying]: Block Riku of Two Reflections's Tuskguard Captain 4/5 [Outlast:G, Trample] (attacking you) / Mistfire Weaver 3/1 [Flying, Morph:2 U]: Don't block": -1,
+     "Armament Corps 5/5 [Flying]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] (attacking you) / Mistfire Weaver 3/1 [Flying, Morph:2 U]: Block Riku of Two Reflections's Tuskguard Captain 4/5 [Outlast:G, Trample] (attacking you)": 186,
+     "Armament Corps 5/5 [Flying]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] (attacking you) / Mistfire Weaver 3/1 [Flying, Morph:2 U]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] (attacking you)": 187,
+     "Armament Corps 5/5 [Flying]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] (attacking you) / Mistfire Weaver 3/1 [Flying, Morph:2 U]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] #2 (attacking you)": -1,
+     "Armament Corps 5/5 [Flying]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] (attacking you) / Mistfire Weaver 3/1 [Flying, Morph:2 U]: Don't block": -1,
+     "Armament Corps 5/5 [Flying]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] #2 (attacking you) / Mistfire Weaver 3/1 [Flying, Morph:2 U]: Block Riku of Two Reflections's Tuskguard Captain 4/5 [Outlast:G, Trample] (attacking you)": 188,
+     "Armament Corps 5/5 [Flying]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] #2 (attacking you) / Mistfire Weaver 3/1 [Flying, Morph:2 U]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] (attacking you)": -1,
+     "Armament Corps 5/5 [Flying]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] #2 (attacking you) / Mistfire Weaver 3/1 [Flying, Morph:2 U]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] #2 (attacking you)": 189,
+     "Armament Corps 5/5 [Flying]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] #2 (attacking you) / Mistfire Weaver 3/1 [Flying, Morph:2 U]: Don't block": -1,
+     "Armament Corps 5/5 [Flying]: Don't block / Mistfire Weaver 3/1 [Flying, Morph:2 U]: Block Riku of Two Reflections's Tuskguard Captain 4/5 [Outlast:G, Trample] (attacking you)": 190,
+     "Armament Corps 5/5 [Flying]: Don't block / Mistfire Weaver 3/1 [Flying, Morph:2 U]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] (attacking you)": -1,
+     "Armament Corps 5/5 [Flying]: Don't block / Mistfire Weaver 3/1 [Flying, Morph:2 U]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] #2 (attacking you)": -1,
+     "Armament Corps 5/5 [Flying]: Don't block / Mistfire Weaver 3/1 [Flying, Morph:2 U]: Don't block": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Tuskguard Captain",
+     "Combat damage: 4 to divide among the blockers. How much to Armament Corps 5/5 (Urza's, Battlefield) (lethal is 5)?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "0",
+    "of": 5,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Tuskguard Captain",
+     "Combat damage: 4 to divide. How much tramples over to Urza, 2 life?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "0",
+    "of": 4,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Valley Dasher",
+     "Combat damage: 2 to divide among the blockers. How much to Armament Corps 5/5 (Urza's, Battlefield) (lethal is 5)?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "0",
+    "of": 3,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Tuskguard Captain",
+     "Combat damage: 4 to divide. How much tramples over to Urza, 2 life?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "0",
+    "of": 4,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Valley Dasher",
+     "Combat damage: 2 to divide among the blockers. How much to Armament Corps 5/5 (Urza's, Battlefield) (lethal is 5)?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "0",
+    "of": 3,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Tuskguard Captain",
+     "Combat damage: 4 to divide. How much tramples over to Urza, 2 life?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "0",
+    "of": 4,
+    "then": -1
+   },
+   {
+    "ask": [
+     "confirm",
+     "Clever Impersonator",
+     "Apply this replacement effect?",
+     "MAIN1"
+    ],
+    "say": "Yes",
+    "of": 2,
+    "then": 192
+   },
+   {
+    "ask": [
+     "choose_entity",
+     "Clever Impersonator",
+     "Choose a card ",
+     "MAIN1"
+    ],
+    "say": "Valley Dasher 2/2 (yours, Battlefield)",
+    "of": 8,
+    "then": 193
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Riku of Two Reflections's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Activate Mistfire Weaver (face down): Morph {2}{U} (Turn this face up any time for its morph cost.)": 194,
+     "Pass priority": 245
+    }
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "",
+     "Order your simultaneous triggers: list all of them, the first to resolve first",
+     "MAIN1"
+    ],
+    "if": {
+     "Secret Plans (trigger) / Mistfire Weaver (trigger)": 195,
+     "Mistfire Weaver (trigger) / Secret Plans (trigger)": 220
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Mistfire Weaver",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "if": {
+     "Armament Corps 5/5 (yours, Battlefield)": 196,
+     "Mistfire Weaver 3/1 (yours, Battlefield)": 204,
+     "Abzan Falconer 3/4 (yours, Battlefield)": 212
+    }
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Tuskguard Captain 4/5 [Outlast:G, Trample]: Attack Urza, 2 life, 2 untapped creature(s) / Valley Dasher 2/2 [Haste] #2: Attack Urza, 2 life, 2 untapped creature(s) / Valley Dasher 2/2 [Haste]: Attack Urza, 2 life, 2 untapped creature(s)",
+    "of": 2,
+    "then": 197
+   },
+   {
+    "ask": [
+     "declare_blockers",
+     "",
+     "Declare blockers: one choice for each creature that can block",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Armament Corps 5/5 [Flying, Hexproof]: Block Riku of Two Reflections's Tuskguard Captain 4/5 [Outlast:G, Trample] (attacking you) / Mistfire Weaver 3/1 [Flying, Morph:2 U]: Block Riku of Two Reflections's Tuskguard Captain 4/5 [Outlast:G, Trample] (attacking you)": 198,
+     "Armament Corps 5/5 [Flying, Hexproof]: Block Riku of Two Reflections's Tuskguard Captain 4/5 [Outlast:G, Trample] (attacking you) / Mistfire Weaver 3/1 [Flying, Morph:2 U]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] (attacking you)": -1,
+     "Armament Corps 5/5 [Flying, Hexproof]: Block Riku of Two Reflections's Tuskguard Captain 4/5 [Outlast:G, Trample] (attacking you) / Mistfire Weaver 3/1 [Flying, Morph:2 U]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] #2 (attacking you)": -1,
+     "Armament Corps 5/5 [Flying, Hexproof]: Block Riku of Two Reflections's Tuskguard Captain 4/5 [Outlast:G, Trample] (attacking you) / Mistfire Weaver 3/1 [Flying, Morph:2 U]: Don't block": -1,
+     "Armament Corps 5/5 [Flying, Hexproof]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] (attacking you) / Mistfire Weaver 3/1 [Flying, Morph:2 U]: Block Riku of Two Reflections's Tuskguard Captain 4/5 [Outlast:G, Trample] (attacking you)": 199,
+     "Armament Corps 5/5 [Flying, Hexproof]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] (attacking you) / Mistfire Weaver 3/1 [Flying, Morph:2 U]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] (attacking you)": 200,
+     "Armament Corps 5/5 [Flying, Hexproof]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] (attacking you) / Mistfire Weaver 3/1 [Flying, Morph:2 U]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] #2 (attacking you)": -1,
+     "Armament Corps 5/5 [Flying, Hexproof]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] (attacking you) / Mistfire Weaver 3/1 [Flying, Morph:2 U]: Don't block": -1,
+     "Armament Corps 5/5 [Flying, Hexproof]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] #2 (attacking you) / Mistfire Weaver 3/1 [Flying, Morph:2 U]: Block Riku of Two Reflections's Tuskguard Captain 4/5 [Outlast:G, Trample] (attacking you)": 201,
+     "Armament Corps 5/5 [Flying, Hexproof]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] #2 (attacking you) / Mistfire Weaver 3/1 [Flying, Morph:2 U]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] (attacking you)": -1,
+     "Armament Corps 5/5 [Flying, Hexproof]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] #2 (attacking you) / Mistfire Weaver 3/1 [Flying, Morph:2 U]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] #2 (attacking you)": 202,
+     "Armament Corps 5/5 [Flying, Hexproof]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] #2 (attacking you) / Mistfire Weaver 3/1 [Flying, Morph:2 U]: Don't block": -1,
+     "Armament Corps 5/5 [Flying, Hexproof]: Don't block / Mistfire Weaver 3/1 [Flying, Morph:2 U]: Block Riku of Two Reflections's Tuskguard Captain 4/5 [Outlast:G, Trample] (attacking you)": 203,
+     "Armament Corps 5/5 [Flying, Hexproof]: Don't block / Mistfire Weaver 3/1 [Flying, Morph:2 U]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] (attacking you)": -1,
+     "Armament Corps 5/5 [Flying, Hexproof]: Don't block / Mistfire Weaver 3/1 [Flying, Morph:2 U]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] #2 (attacking you)": -1,
+     "Armament Corps 5/5 [Flying, Hexproof]: Don't block / Mistfire Weaver 3/1 [Flying, Morph:2 U]: Don't block": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Tuskguard Captain",
+     "Combat damage: 4 to divide among the blockers. How much to Armament Corps 5/5 (Urza's, Battlefield) (lethal is 5)?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "0",
+    "of": 5,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Tuskguard Captain",
+     "Combat damage: 4 to divide. How much tramples over to Urza, 2 life?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "0",
+    "of": 4,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Valley Dasher",
+     "Combat damage: 2 to divide among the blockers. How much to Armament Corps 5/5 (Urza's, Battlefield) (lethal is 5)?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "0",
+    "of": 3,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Tuskguard Captain",
+     "Combat damage: 4 to divide. How much tramples over to Urza, 2 life?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "0",
+    "of": 4,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Valley Dasher",
+     "Combat damage: 2 to divide among the blockers. How much to Armament Corps 5/5 (Urza's, Battlefield) (lethal is 5)?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "0",
+    "of": 3,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Tuskguard Captain",
+     "Combat damage: 4 to divide. How much tramples over to Urza, 2 life?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "0",
+    "of": 4,
+    "then": -1
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Tuskguard Captain 4/5 [Outlast:G, Trample]: Attack Urza, 2 life, 2 untapped creature(s) / Valley Dasher 2/2 [Haste] #2: Attack Urza, 2 life, 2 untapped creature(s) / Valley Dasher 2/2 [Haste]: Attack Urza, 2 life, 2 untapped creature(s)",
+    "of": 2,
+    "then": 205
+   },
+   {
+    "ask": [
+     "declare_blockers",
+     "",
+     "Declare blockers: one choice for each creature that can block",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Armament Corps 5/5 [Flying]: Block Riku of Two Reflections's Tuskguard Captain 4/5 [Outlast:G, Trample] (attacking you) / Mistfire Weaver 3/1 [Flying, Hexproof, Morph:2 U]: Block Riku of Two Reflections's Tuskguard Captain 4/5 [Outlast:G, Trample] (attacking you)": 206,
+     "Armament Corps 5/5 [Flying]: Block Riku of Two Reflections's Tuskguard Captain 4/5 [Outlast:G, Trample] (attacking you) / Mistfire Weaver 3/1 [Flying, Hexproof, Morph:2 U]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] (attacking you)": -1,
+     "Armament Corps 5/5 [Flying]: Block Riku of Two Reflections's Tuskguard Captain 4/5 [Outlast:G, Trample] (attacking you) / Mistfire Weaver 3/1 [Flying, Hexproof, Morph:2 U]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] #2 (attacking you)": -1,
+     "Armament Corps 5/5 [Flying]: Block Riku of Two Reflections's Tuskguard Captain 4/5 [Outlast:G, Trample] (attacking you) / Mistfire Weaver 3/1 [Flying, Hexproof, Morph:2 U]: Don't block": -1,
+     "Armament Corps 5/5 [Flying]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] (attacking you) / Mistfire Weaver 3/1 [Flying, Hexproof, Morph:2 U]: Block Riku of Two Reflections's Tuskguard Captain 4/5 [Outlast:G, Trample] (attacking you)": 207,
+     "Armament Corps 5/5 [Flying]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] (attacking you) / Mistfire Weaver 3/1 [Flying, Hexproof, Morph:2 U]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] (attacking you)": 208,
+     "Armament Corps 5/5 [Flying]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] (attacking you) / Mistfire Weaver 3/1 [Flying, Hexproof, Morph:2 U]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] #2 (attacking you)": -1,
+     "Armament Corps 5/5 [Flying]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] (attacking you) / Mistfire Weaver 3/1 [Flying, Hexproof, Morph:2 U]: Don't block": -1,
+     "Armament Corps 5/5 [Flying]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] #2 (attacking you) / Mistfire Weaver 3/1 [Flying, Hexproof, Morph:2 U]: Block Riku of Two Reflections's Tuskguard Captain 4/5 [Outlast:G, Trample] (attacking you)": 209,
+     "Armament Corps 5/5 [Flying]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] #2 (attacking you) / Mistfire Weaver 3/1 [Flying, Hexproof, Morph:2 U]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] (attacking you)": -1,
+     "Armament Corps 5/5 [Flying]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] #2 (attacking you) / Mistfire Weaver 3/1 [Flying, Hexproof, Morph:2 U]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] #2 (attacking you)": 210,
+     "Armament Corps 5/5 [Flying]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] #2 (attacking you) / Mistfire Weaver 3/1 [Flying, Hexproof, Morph:2 U]: Don't block": -1,
+     "Armament Corps 5/5 [Flying]: Don't block / Mistfire Weaver 3/1 [Flying, Hexproof, Morph:2 U]: Block Riku of Two Reflections's Tuskguard Captain 4/5 [Outlast:G, Trample] (attacking you)": 211,
+     "Armament Corps 5/5 [Flying]: Don't block / Mistfire Weaver 3/1 [Flying, Hexproof, Morph:2 U]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] (attacking you)": -1,
+     "Armament Corps 5/5 [Flying]: Don't block / Mistfire Weaver 3/1 [Flying, Hexproof, Morph:2 U]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] #2 (attacking you)": -1,
+     "Armament Corps 5/5 [Flying]: Don't block / Mistfire Weaver 3/1 [Flying, Hexproof, Morph:2 U]: Don't block": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Tuskguard Captain",
+     "Combat damage: 4 to divide among the blockers. How much to Armament Corps 5/5 (Urza's, Battlefield) (lethal is 5)?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "0",
+    "of": 5,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Tuskguard Captain",
+     "Combat damage: 4 to divide. How much tramples over to Urza, 2 life?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "0",
+    "of": 4,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Valley Dasher",
+     "Combat damage: 2 to divide among the blockers. How much to Armament Corps 5/5 (Urza's, Battlefield) (lethal is 5)?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "0",
+    "of": 3,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Tuskguard Captain",
+     "Combat damage: 4 to divide. How much tramples over to Urza, 2 life?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "0",
+    "of": 4,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Valley Dasher",
+     "Combat damage: 2 to divide among the blockers. How much to Armament Corps 5/5 (Urza's, Battlefield) (lethal is 5)?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "0",
+    "of": 3,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Tuskguard Captain",
+     "Combat damage: 4 to divide. How much tramples over to Urza, 2 life?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "0",
+    "of": 4,
+    "then": -1
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Tuskguard Captain 4/5 [Outlast:G, Trample]: Attack Urza, 2 life, 2 untapped creature(s) / Valley Dasher 2/2 [Haste] #2: Attack Urza, 2 life, 2 untapped creature(s) / Valley Dasher 2/2 [Haste]: Attack Urza, 2 life, 2 untapped creature(s)",
+    "of": 2,
+    "then": 213
+   },
+   {
+    "ask": [
+     "declare_blockers",
+     "",
+     "Declare blockers: one choice for each creature that can block",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Armament Corps 5/5 [Flying]: Block Riku of Two Reflections's Tuskguard Captain 4/5 [Outlast:G, Trample] (attacking you) / Mistfire Weaver 3/1 [Flying, Morph:2 U]: Block Riku of Two Reflections's Tuskguard Captain 4/5 [Outlast:G, Trample] (attacking you)": 214,
+     "Armament Corps 5/5 [Flying]: Block Riku of Two Reflections's Tuskguard Captain 4/5 [Outlast:G, Trample] (attacking you) / Mistfire Weaver 3/1 [Flying, Morph:2 U]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] (attacking you)": -1,
+     "Armament Corps 5/5 [Flying]: Block Riku of Two Reflections's Tuskguard Captain 4/5 [Outlast:G, Trample] (attacking you) / Mistfire Weaver 3/1 [Flying, Morph:2 U]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] #2 (attacking you)": -1,
+     "Armament Corps 5/5 [Flying]: Block Riku of Two Reflections's Tuskguard Captain 4/5 [Outlast:G, Trample] (attacking you) / Mistfire Weaver 3/1 [Flying, Morph:2 U]: Don't block": -1,
+     "Armament Corps 5/5 [Flying]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] (attacking you) / Mistfire Weaver 3/1 [Flying, Morph:2 U]: Block Riku of Two Reflections's Tuskguard Captain 4/5 [Outlast:G, Trample] (attacking you)": 215,
+     "Armament Corps 5/5 [Flying]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] (attacking you) / Mistfire Weaver 3/1 [Flying, Morph:2 U]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] (attacking you)": 216,
+     "Armament Corps 5/5 [Flying]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] (attacking you) / Mistfire Weaver 3/1 [Flying, Morph:2 U]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] #2 (attacking you)": -1,
+     "Armament Corps 5/5 [Flying]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] (attacking you) / Mistfire Weaver 3/1 [Flying, Morph:2 U]: Don't block": -1,
+     "Armament Corps 5/5 [Flying]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] #2 (attacking you) / Mistfire Weaver 3/1 [Flying, Morph:2 U]: Block Riku of Two Reflections's Tuskguard Captain 4/5 [Outlast:G, Trample] (attacking you)": 217,
+     "Armament Corps 5/5 [Flying]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] #2 (attacking you) / Mistfire Weaver 3/1 [Flying, Morph:2 U]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] (attacking you)": -1,
+     "Armament Corps 5/5 [Flying]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] #2 (attacking you) / Mistfire Weaver 3/1 [Flying, Morph:2 U]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] #2 (attacking you)": 218,
+     "Armament Corps 5/5 [Flying]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] #2 (attacking you) / Mistfire Weaver 3/1 [Flying, Morph:2 U]: Don't block": -1,
+     "Armament Corps 5/5 [Flying]: Don't block / Mistfire Weaver 3/1 [Flying, Morph:2 U]: Block Riku of Two Reflections's Tuskguard Captain 4/5 [Outlast:G, Trample] (attacking you)": 219,
+     "Armament Corps 5/5 [Flying]: Don't block / Mistfire Weaver 3/1 [Flying, Morph:2 U]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] (attacking you)": -1,
+     "Armament Corps 5/5 [Flying]: Don't block / Mistfire Weaver 3/1 [Flying, Morph:2 U]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] #2 (attacking you)": -1,
+     "Armament Corps 5/5 [Flying]: Don't block / Mistfire Weaver 3/1 [Flying, Morph:2 U]: Don't block": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Tuskguard Captain",
+     "Combat damage: 4 to divide among the blockers. How much to Armament Corps 5/5 (Urza's, Battlefield) (lethal is 5)?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "0",
+    "of": 5,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Tuskguard Captain",
+     "Combat damage: 4 to divide. How much tramples over to Urza, 2 life?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "0",
+    "of": 4,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Valley Dasher",
+     "Combat damage: 2 to divide among the blockers. How much to Armament Corps 5/5 (Urza's, Battlefield) (lethal is 5)?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "0",
+    "of": 3,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Tuskguard Captain",
+     "Combat damage: 4 to divide. How much tramples over to Urza, 2 life?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "0",
+    "of": 4,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Valley Dasher",
+     "Combat damage: 2 to divide among the blockers. How much to Armament Corps 5/5 (Urza's, Battlefield) (lethal is 5)?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "0",
+    "of": 3,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Tuskguard Captain",
+     "Combat damage: 4 to divide. How much tramples over to Urza, 2 life?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "0",
+    "of": 4,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Mistfire Weaver",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "if": {
+     "Armament Corps 5/5 (yours, Battlefield)": 221,
+     "Mistfire Weaver 3/1 (yours, Battlefield)": 229,
+     "Abzan Falconer 3/4 (yours, Battlefield)": 237
+    }
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Tuskguard Captain 4/5 [Outlast:G, Trample]: Attack Urza, 2 life, 2 untapped creature(s) / Valley Dasher 2/2 [Haste] #2: Attack Urza, 2 life, 2 untapped creature(s) / Valley Dasher 2/2 [Haste]: Attack Urza, 2 life, 2 untapped creature(s)",
+    "of": 2,
+    "then": 222
+   },
+   {
+    "ask": [
+     "declare_blockers",
+     "",
+     "Declare blockers: one choice for each creature that can block",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Armament Corps 5/5 [Flying, Hexproof]: Block Riku of Two Reflections's Tuskguard Captain 4/5 [Outlast:G, Trample] (attacking you) / Mistfire Weaver 3/1 [Flying, Morph:2 U]: Block Riku of Two Reflections's Tuskguard Captain 4/5 [Outlast:G, Trample] (attacking you)": 223,
+     "Armament Corps 5/5 [Flying, Hexproof]: Block Riku of Two Reflections's Tuskguard Captain 4/5 [Outlast:G, Trample] (attacking you) / Mistfire Weaver 3/1 [Flying, Morph:2 U]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] (attacking you)": -1,
+     "Armament Corps 5/5 [Flying, Hexproof]: Block Riku of Two Reflections's Tuskguard Captain 4/5 [Outlast:G, Trample] (attacking you) / Mistfire Weaver 3/1 [Flying, Morph:2 U]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] #2 (attacking you)": -1,
+     "Armament Corps 5/5 [Flying, Hexproof]: Block Riku of Two Reflections's Tuskguard Captain 4/5 [Outlast:G, Trample] (attacking you) / Mistfire Weaver 3/1 [Flying, Morph:2 U]: Don't block": -1,
+     "Armament Corps 5/5 [Flying, Hexproof]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] (attacking you) / Mistfire Weaver 3/1 [Flying, Morph:2 U]: Block Riku of Two Reflections's Tuskguard Captain 4/5 [Outlast:G, Trample] (attacking you)": 224,
+     "Armament Corps 5/5 [Flying, Hexproof]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] (attacking you) / Mistfire Weaver 3/1 [Flying, Morph:2 U]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] (attacking you)": 225,
+     "Armament Corps 5/5 [Flying, Hexproof]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] (attacking you) / Mistfire Weaver 3/1 [Flying, Morph:2 U]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] #2 (attacking you)": -1,
+     "Armament Corps 5/5 [Flying, Hexproof]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] (attacking you) / Mistfire Weaver 3/1 [Flying, Morph:2 U]: Don't block": -1,
+     "Armament Corps 5/5 [Flying, Hexproof]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] #2 (attacking you) / Mistfire Weaver 3/1 [Flying, Morph:2 U]: Block Riku of Two Reflections's Tuskguard Captain 4/5 [Outlast:G, Trample] (attacking you)": 226,
+     "Armament Corps 5/5 [Flying, Hexproof]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] #2 (attacking you) / Mistfire Weaver 3/1 [Flying, Morph:2 U]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] (attacking you)": -1,
+     "Armament Corps 5/5 [Flying, Hexproof]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] #2 (attacking you) / Mistfire Weaver 3/1 [Flying, Morph:2 U]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] #2 (attacking you)": 227,
+     "Armament Corps 5/5 [Flying, Hexproof]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] #2 (attacking you) / Mistfire Weaver 3/1 [Flying, Morph:2 U]: Don't block": -1,
+     "Armament Corps 5/5 [Flying, Hexproof]: Don't block / Mistfire Weaver 3/1 [Flying, Morph:2 U]: Block Riku of Two Reflections's Tuskguard Captain 4/5 [Outlast:G, Trample] (attacking you)": 228,
+     "Armament Corps 5/5 [Flying, Hexproof]: Don't block / Mistfire Weaver 3/1 [Flying, Morph:2 U]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] (attacking you)": -1,
+     "Armament Corps 5/5 [Flying, Hexproof]: Don't block / Mistfire Weaver 3/1 [Flying, Morph:2 U]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] #2 (attacking you)": -1,
+     "Armament Corps 5/5 [Flying, Hexproof]: Don't block / Mistfire Weaver 3/1 [Flying, Morph:2 U]: Don't block": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Tuskguard Captain",
+     "Combat damage: 4 to divide among the blockers. How much to Armament Corps 5/5 (Urza's, Battlefield) (lethal is 5)?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "0",
+    "of": 5,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Tuskguard Captain",
+     "Combat damage: 4 to divide. How much tramples over to Urza, 2 life?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "0",
+    "of": 4,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Valley Dasher",
+     "Combat damage: 2 to divide among the blockers. How much to Armament Corps 5/5 (Urza's, Battlefield) (lethal is 5)?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "0",
+    "of": 3,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Tuskguard Captain",
+     "Combat damage: 4 to divide. How much tramples over to Urza, 2 life?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "0",
+    "of": 4,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Valley Dasher",
+     "Combat damage: 2 to divide among the blockers. How much to Armament Corps 5/5 (Urza's, Battlefield) (lethal is 5)?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "0",
+    "of": 3,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Tuskguard Captain",
+     "Combat damage: 4 to divide. How much tramples over to Urza, 2 life?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "0",
+    "of": 4,
+    "then": -1
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Tuskguard Captain 4/5 [Outlast:G, Trample]: Attack Urza, 2 life, 2 untapped creature(s) / Valley Dasher 2/2 [Haste] #2: Attack Urza, 2 life, 2 untapped creature(s) / Valley Dasher 2/2 [Haste]: Attack Urza, 2 life, 2 untapped creature(s)",
+    "of": 2,
+    "then": 230
+   },
+   {
+    "ask": [
+     "declare_blockers",
+     "",
+     "Declare blockers: one choice for each creature that can block",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Armament Corps 5/5 [Flying]: Block Riku of Two Reflections's Tuskguard Captain 4/5 [Outlast:G, Trample] (attacking you) / Mistfire Weaver 3/1 [Flying, Hexproof, Morph:2 U]: Block Riku of Two Reflections's Tuskguard Captain 4/5 [Outlast:G, Trample] (attacking you)": 231,
+     "Armament Corps 5/5 [Flying]: Block Riku of Two Reflections's Tuskguard Captain 4/5 [Outlast:G, Trample] (attacking you) / Mistfire Weaver 3/1 [Flying, Hexproof, Morph:2 U]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] (attacking you)": -1,
+     "Armament Corps 5/5 [Flying]: Block Riku of Two Reflections's Tuskguard Captain 4/5 [Outlast:G, Trample] (attacking you) / Mistfire Weaver 3/1 [Flying, Hexproof, Morph:2 U]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] #2 (attacking you)": -1,
+     "Armament Corps 5/5 [Flying]: Block Riku of Two Reflections's Tuskguard Captain 4/5 [Outlast:G, Trample] (attacking you) / Mistfire Weaver 3/1 [Flying, Hexproof, Morph:2 U]: Don't block": -1,
+     "Armament Corps 5/5 [Flying]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] (attacking you) / Mistfire Weaver 3/1 [Flying, Hexproof, Morph:2 U]: Block Riku of Two Reflections's Tuskguard Captain 4/5 [Outlast:G, Trample] (attacking you)": 232,
+     "Armament Corps 5/5 [Flying]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] (attacking you) / Mistfire Weaver 3/1 [Flying, Hexproof, Morph:2 U]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] (attacking you)": 233,
+     "Armament Corps 5/5 [Flying]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] (attacking you) / Mistfire Weaver 3/1 [Flying, Hexproof, Morph:2 U]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] #2 (attacking you)": -1,
+     "Armament Corps 5/5 [Flying]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] (attacking you) / Mistfire Weaver 3/1 [Flying, Hexproof, Morph:2 U]: Don't block": -1,
+     "Armament Corps 5/5 [Flying]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] #2 (attacking you) / Mistfire Weaver 3/1 [Flying, Hexproof, Morph:2 U]: Block Riku of Two Reflections's Tuskguard Captain 4/5 [Outlast:G, Trample] (attacking you)": 234,
+     "Armament Corps 5/5 [Flying]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] #2 (attacking you) / Mistfire Weaver 3/1 [Flying, Hexproof, Morph:2 U]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] (attacking you)": -1,
+     "Armament Corps 5/5 [Flying]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] #2 (attacking you) / Mistfire Weaver 3/1 [Flying, Hexproof, Morph:2 U]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] #2 (attacking you)": 235,
+     "Armament Corps 5/5 [Flying]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] #2 (attacking you) / Mistfire Weaver 3/1 [Flying, Hexproof, Morph:2 U]: Don't block": -1,
+     "Armament Corps 5/5 [Flying]: Don't block / Mistfire Weaver 3/1 [Flying, Hexproof, Morph:2 U]: Block Riku of Two Reflections's Tuskguard Captain 4/5 [Outlast:G, Trample] (attacking you)": 236,
+     "Armament Corps 5/5 [Flying]: Don't block / Mistfire Weaver 3/1 [Flying, Hexproof, Morph:2 U]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] (attacking you)": -1,
+     "Armament Corps 5/5 [Flying]: Don't block / Mistfire Weaver 3/1 [Flying, Hexproof, Morph:2 U]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] #2 (attacking you)": -1,
+     "Armament Corps 5/5 [Flying]: Don't block / Mistfire Weaver 3/1 [Flying, Hexproof, Morph:2 U]: Don't block": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Tuskguard Captain",
+     "Combat damage: 4 to divide among the blockers. How much to Armament Corps 5/5 (Urza's, Battlefield) (lethal is 5)?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "0",
+    "of": 5,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Tuskguard Captain",
+     "Combat damage: 4 to divide. How much tramples over to Urza, 2 life?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "0",
+    "of": 4,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Valley Dasher",
+     "Combat damage: 2 to divide among the blockers. How much to Armament Corps 5/5 (Urza's, Battlefield) (lethal is 5)?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "0",
+    "of": 3,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Tuskguard Captain",
+     "Combat damage: 4 to divide. How much tramples over to Urza, 2 life?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "0",
+    "of": 4,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Valley Dasher",
+     "Combat damage: 2 to divide among the blockers. How much to Armament Corps 5/5 (Urza's, Battlefield) (lethal is 5)?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "0",
+    "of": 3,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Tuskguard Captain",
+     "Combat damage: 4 to divide. How much tramples over to Urza, 2 life?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "0",
+    "of": 4,
+    "then": -1
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Tuskguard Captain 4/5 [Outlast:G, Trample]: Attack Urza, 2 life, 2 untapped creature(s) / Valley Dasher 2/2 [Haste] #2: Attack Urza, 2 life, 2 untapped creature(s) / Valley Dasher 2/2 [Haste]: Attack Urza, 2 life, 2 untapped creature(s)",
+    "of": 2,
+    "then": 238
+   },
+   {
+    "ask": [
+     "declare_blockers",
+     "",
+     "Declare blockers: one choice for each creature that can block",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Armament Corps 5/5 [Flying]: Block Riku of Two Reflections's Tuskguard Captain 4/5 [Outlast:G, Trample] (attacking you) / Mistfire Weaver 3/1 [Flying, Morph:2 U]: Block Riku of Two Reflections's Tuskguard Captain 4/5 [Outlast:G, Trample] (attacking you)": 239,
+     "Armament Corps 5/5 [Flying]: Block Riku of Two Reflections's Tuskguard Captain 4/5 [Outlast:G, Trample] (attacking you) / Mistfire Weaver 3/1 [Flying, Morph:2 U]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] (attacking you)": -1,
+     "Armament Corps 5/5 [Flying]: Block Riku of Two Reflections's Tuskguard Captain 4/5 [Outlast:G, Trample] (attacking you) / Mistfire Weaver 3/1 [Flying, Morph:2 U]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] #2 (attacking you)": -1,
+     "Armament Corps 5/5 [Flying]: Block Riku of Two Reflections's Tuskguard Captain 4/5 [Outlast:G, Trample] (attacking you) / Mistfire Weaver 3/1 [Flying, Morph:2 U]: Don't block": -1,
+     "Armament Corps 5/5 [Flying]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] (attacking you) / Mistfire Weaver 3/1 [Flying, Morph:2 U]: Block Riku of Two Reflections's Tuskguard Captain 4/5 [Outlast:G, Trample] (attacking you)": 240,
+     "Armament Corps 5/5 [Flying]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] (attacking you) / Mistfire Weaver 3/1 [Flying, Morph:2 U]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] (attacking you)": 241,
+     "Armament Corps 5/5 [Flying]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] (attacking you) / Mistfire Weaver 3/1 [Flying, Morph:2 U]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] #2 (attacking you)": -1,
+     "Armament Corps 5/5 [Flying]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] (attacking you) / Mistfire Weaver 3/1 [Flying, Morph:2 U]: Don't block": -1,
+     "Armament Corps 5/5 [Flying]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] #2 (attacking you) / Mistfire Weaver 3/1 [Flying, Morph:2 U]: Block Riku of Two Reflections's Tuskguard Captain 4/5 [Outlast:G, Trample] (attacking you)": 242,
+     "Armament Corps 5/5 [Flying]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] #2 (attacking you) / Mistfire Weaver 3/1 [Flying, Morph:2 U]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] (attacking you)": -1,
+     "Armament Corps 5/5 [Flying]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] #2 (attacking you) / Mistfire Weaver 3/1 [Flying, Morph:2 U]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] #2 (attacking you)": 243,
+     "Armament Corps 5/5 [Flying]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] #2 (attacking you) / Mistfire Weaver 3/1 [Flying, Morph:2 U]: Don't block": -1,
+     "Armament Corps 5/5 [Flying]: Don't block / Mistfire Weaver 3/1 [Flying, Morph:2 U]: Block Riku of Two Reflections's Tuskguard Captain 4/5 [Outlast:G, Trample] (attacking you)": 244,
+     "Armament Corps 5/5 [Flying]: Don't block / Mistfire Weaver 3/1 [Flying, Morph:2 U]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] (attacking you)": -1,
+     "Armament Corps 5/5 [Flying]: Don't block / Mistfire Weaver 3/1 [Flying, Morph:2 U]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] #2 (attacking you)": -1,
+     "Armament Corps 5/5 [Flying]: Don't block / Mistfire Weaver 3/1 [Flying, Morph:2 U]: Don't block": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Tuskguard Captain",
+     "Combat damage: 4 to divide among the blockers. How much to Armament Corps 5/5 (Urza's, Battlefield) (lethal is 5)?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "0",
+    "of": 5,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Tuskguard Captain",
+     "Combat damage: 4 to divide. How much tramples over to Urza, 2 life?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "0",
+    "of": 4,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Valley Dasher",
+     "Combat damage: 2 to divide among the blockers. How much to Armament Corps 5/5 (Urza's, Battlefield) (lethal is 5)?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "0",
+    "of": 3,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Tuskguard Captain",
+     "Combat damage: 4 to divide. How much tramples over to Urza, 2 life?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "0",
+    "of": 4,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Valley Dasher",
+     "Combat damage: 2 to divide among the blockers. How much to Armament Corps 5/5 (Urza's, Battlefield) (lethal is 5)?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "0",
+    "of": 3,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Tuskguard Captain",
+     "Combat damage: 4 to divide. How much tramples over to Urza, 2 life?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "0",
+    "of": 4,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Riku of Two Reflections's turn: choose a play or pass",
+     "COMBAT_BEGIN"
+    ],
+    "if": {
+     "Activate Mistfire Weaver (face down): Morph {2}{U} (Turn this face up any time for its morph cost.)": 246,
+     "Pass priority": 249
+    }
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "",
+     "Order your simultaneous triggers: list all of them, the first to resolve first",
+     "COMBAT_BEGIN"
+    ],
+    "if": {
+     "Secret Plans (trigger) / Mistfire Weaver (trigger)": 247,
+     "Mistfire Weaver (trigger) / Secret Plans (trigger)": 248
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Mistfire Weaver",
+     "Choose targets",
+     "COMBAT_BEGIN"
+    ],
+    "if": {
+     "Armament Corps 5/5 (yours, Battlefield)": 196,
+     "Mistfire Weaver 3/1 (yours, Battlefield)": 204,
+     "Abzan Falconer 3/4 (yours, Battlefield)": 212
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Mistfire Weaver",
+     "Choose targets",
+     "COMBAT_BEGIN"
+    ],
+    "if": {
+     "Armament Corps 5/5 (yours, Battlefield)": 221,
+     "Mistfire Weaver 3/1 (yours, Battlefield)": 229,
+     "Abzan Falconer 3/4 (yours, Battlefield)": 237
+    }
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Tuskguard Captain 4/5 [Outlast:G, Trample]: Attack Urza, 2 life, 2 untapped creature(s) / Valley Dasher 2/2 [Haste] #2: Attack Urza, 2 life, 2 untapped creature(s) / Valley Dasher 2/2 [Haste]: Attack Urza, 2 life, 2 untapped creature(s)",
+    "of": 2,
+    "then": 250
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Riku of Two Reflections's turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "if": {
+     "Activate Mistfire Weaver (face down): Morph {2}{U} (Turn this face up any time for its morph cost.)": 251,
+     "Pass priority": 296
+    }
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "",
+     "Order your simultaneous triggers: list all of them, the first to resolve first",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "if": {
+     "Secret Plans (trigger) / Mistfire Weaver (trigger)": 252,
+     "Mistfire Weaver (trigger) / Secret Plans (trigger)": 274
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Mistfire Weaver",
+     "Choose targets",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "if": {
+     "Armament Corps 5/5 (yours, Battlefield)": 253,
+     "Mistfire Weaver 3/1 (yours, Battlefield)": 260,
+     "Abzan Falconer 3/4 (yours, Battlefield)": 267
+    }
+   },
+   {
+    "ask": [
+     "declare_blockers",
+     "",
+     "Declare blockers: one choice for each creature that can block",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Armament Corps 5/5 [Flying, Hexproof]: Block Riku of Two Reflections's Tuskguard Captain 4/5 [Outlast:G, Trample] (attacking you) / Mistfire Weaver 3/1 [Flying, Morph:2 U]: Block Riku of Two Reflections's Tuskguard Captain 4/5 [Outlast:G, Trample] (attacking you)": 254,
+     "Armament Corps 5/5 [Flying, Hexproof]: Block Riku of Two Reflections's Tuskguard Captain 4/5 [Outlast:G, Trample] (attacking you) / Mistfire Weaver 3/1 [Flying, Morph:2 U]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] (attacking you)": -1,
+     "Armament Corps 5/5 [Flying, Hexproof]: Block Riku of Two Reflections's Tuskguard Captain 4/5 [Outlast:G, Trample] (attacking you) / Mistfire Weaver 3/1 [Flying, Morph:2 U]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] #2 (attacking you)": -1,
+     "Armament Corps 5/5 [Flying, Hexproof]: Block Riku of Two Reflections's Tuskguard Captain 4/5 [Outlast:G, Trample] (attacking you) / Mistfire Weaver 3/1 [Flying, Morph:2 U]: Don't block": -1,
+     "Armament Corps 5/5 [Flying, Hexproof]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] (attacking you) / Mistfire Weaver 3/1 [Flying, Morph:2 U]: Block Riku of Two Reflections's Tuskguard Captain 4/5 [Outlast:G, Trample] (attacking you)": 255,
+     "Armament Corps 5/5 [Flying, Hexproof]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] (attacking you) / Mistfire Weaver 3/1 [Flying, Morph:2 U]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] (attacking you)": 256,
+     "Armament Corps 5/5 [Flying, Hexproof]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] (attacking you) / Mistfire Weaver 3/1 [Flying, Morph:2 U]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] #2 (attacking you)": -1,
+     "Armament Corps 5/5 [Flying, Hexproof]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] (attacking you) / Mistfire Weaver 3/1 [Flying, Morph:2 U]: Don't block": -1,
+     "Armament Corps 5/5 [Flying, Hexproof]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] #2 (attacking you) / Mistfire Weaver 3/1 [Flying, Morph:2 U]: Block Riku of Two Reflections's Tuskguard Captain 4/5 [Outlast:G, Trample] (attacking you)": 257,
+     "Armament Corps 5/5 [Flying, Hexproof]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] #2 (attacking you) / Mistfire Weaver 3/1 [Flying, Morph:2 U]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] (attacking you)": -1,
+     "Armament Corps 5/5 [Flying, Hexproof]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] #2 (attacking you) / Mistfire Weaver 3/1 [Flying, Morph:2 U]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] #2 (attacking you)": 258,
+     "Armament Corps 5/5 [Flying, Hexproof]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] #2 (attacking you) / Mistfire Weaver 3/1 [Flying, Morph:2 U]: Don't block": -1,
+     "Armament Corps 5/5 [Flying, Hexproof]: Don't block / Mistfire Weaver 3/1 [Flying, Morph:2 U]: Block Riku of Two Reflections's Tuskguard Captain 4/5 [Outlast:G, Trample] (attacking you)": 259,
+     "Armament Corps 5/5 [Flying, Hexproof]: Don't block / Mistfire Weaver 3/1 [Flying, Morph:2 U]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] (attacking you)": -1,
+     "Armament Corps 5/5 [Flying, Hexproof]: Don't block / Mistfire Weaver 3/1 [Flying, Morph:2 U]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] #2 (attacking you)": -1,
+     "Armament Corps 5/5 [Flying, Hexproof]: Don't block / Mistfire Weaver 3/1 [Flying, Morph:2 U]: Don't block": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Tuskguard Captain",
+     "Combat damage: 4 to divide among the blockers. How much to Armament Corps 5/5 (Urza's, Battlefield) (lethal is 5)?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "0",
+    "of": 5,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Tuskguard Captain",
+     "Combat damage: 4 to divide. How much tramples over to Urza, 2 life?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "0",
+    "of": 4,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Valley Dasher",
+     "Combat damage: 2 to divide among the blockers. How much to Armament Corps 5/5 (Urza's, Battlefield) (lethal is 5)?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "0",
+    "of": 3,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Tuskguard Captain",
+     "Combat damage: 4 to divide. How much tramples over to Urza, 2 life?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "0",
+    "of": 4,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Valley Dasher",
+     "Combat damage: 2 to divide among the blockers. How much to Armament Corps 5/5 (Urza's, Battlefield) (lethal is 5)?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "0",
+    "of": 3,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Tuskguard Captain",
+     "Combat damage: 4 to divide. How much tramples over to Urza, 2 life?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "0",
+    "of": 4,
+    "then": -1
+   },
+   {
+    "ask": [
+     "declare_blockers",
+     "",
+     "Declare blockers: one choice for each creature that can block",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Armament Corps 5/5 [Flying]: Block Riku of Two Reflections's Tuskguard Captain 4/5 [Outlast:G, Trample] (attacking you) / Mistfire Weaver 3/1 [Flying, Hexproof, Morph:2 U]: Block Riku of Two Reflections's Tuskguard Captain 4/5 [Outlast:G, Trample] (attacking you)": 261,
+     "Armament Corps 5/5 [Flying]: Block Riku of Two Reflections's Tuskguard Captain 4/5 [Outlast:G, Trample] (attacking you) / Mistfire Weaver 3/1 [Flying, Hexproof, Morph:2 U]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] (attacking you)": -1,
+     "Armament Corps 5/5 [Flying]: Block Riku of Two Reflections's Tuskguard Captain 4/5 [Outlast:G, Trample] (attacking you) / Mistfire Weaver 3/1 [Flying, Hexproof, Morph:2 U]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] #2 (attacking you)": -1,
+     "Armament Corps 5/5 [Flying]: Block Riku of Two Reflections's Tuskguard Captain 4/5 [Outlast:G, Trample] (attacking you) / Mistfire Weaver 3/1 [Flying, Hexproof, Morph:2 U]: Don't block": -1,
+     "Armament Corps 5/5 [Flying]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] (attacking you) / Mistfire Weaver 3/1 [Flying, Hexproof, Morph:2 U]: Block Riku of Two Reflections's Tuskguard Captain 4/5 [Outlast:G, Trample] (attacking you)": 262,
+     "Armament Corps 5/5 [Flying]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] (attacking you) / Mistfire Weaver 3/1 [Flying, Hexproof, Morph:2 U]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] (attacking you)": 263,
+     "Armament Corps 5/5 [Flying]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] (attacking you) / Mistfire Weaver 3/1 [Flying, Hexproof, Morph:2 U]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] #2 (attacking you)": -1,
+     "Armament Corps 5/5 [Flying]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] (attacking you) / Mistfire Weaver 3/1 [Flying, Hexproof, Morph:2 U]: Don't block": -1,
+     "Armament Corps 5/5 [Flying]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] #2 (attacking you) / Mistfire Weaver 3/1 [Flying, Hexproof, Morph:2 U]: Block Riku of Two Reflections's Tuskguard Captain 4/5 [Outlast:G, Trample] (attacking you)": 264,
+     "Armament Corps 5/5 [Flying]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] #2 (attacking you) / Mistfire Weaver 3/1 [Flying, Hexproof, Morph:2 U]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] (attacking you)": -1,
+     "Armament Corps 5/5 [Flying]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] #2 (attacking you) / Mistfire Weaver 3/1 [Flying, Hexproof, Morph:2 U]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] #2 (attacking you)": 265,
+     "Armament Corps 5/5 [Flying]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] #2 (attacking you) / Mistfire Weaver 3/1 [Flying, Hexproof, Morph:2 U]: Don't block": -1,
+     "Armament Corps 5/5 [Flying]: Don't block / Mistfire Weaver 3/1 [Flying, Hexproof, Morph:2 U]: Block Riku of Two Reflections's Tuskguard Captain 4/5 [Outlast:G, Trample] (attacking you)": 266,
+     "Armament Corps 5/5 [Flying]: Don't block / Mistfire Weaver 3/1 [Flying, Hexproof, Morph:2 U]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] (attacking you)": -1,
+     "Armament Corps 5/5 [Flying]: Don't block / Mistfire Weaver 3/1 [Flying, Hexproof, Morph:2 U]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] #2 (attacking you)": -1,
+     "Armament Corps 5/5 [Flying]: Don't block / Mistfire Weaver 3/1 [Flying, Hexproof, Morph:2 U]: Don't block": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Tuskguard Captain",
+     "Combat damage: 4 to divide among the blockers. How much to Armament Corps 5/5 (Urza's, Battlefield) (lethal is 5)?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "0",
+    "of": 5,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Tuskguard Captain",
+     "Combat damage: 4 to divide. How much tramples over to Urza, 2 life?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "0",
+    "of": 4,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Valley Dasher",
+     "Combat damage: 2 to divide among the blockers. How much to Armament Corps 5/5 (Urza's, Battlefield) (lethal is 5)?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "0",
+    "of": 3,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Tuskguard Captain",
+     "Combat damage: 4 to divide. How much tramples over to Urza, 2 life?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "0",
+    "of": 4,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Valley Dasher",
+     "Combat damage: 2 to divide among the blockers. How much to Armament Corps 5/5 (Urza's, Battlefield) (lethal is 5)?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "0",
+    "of": 3,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Tuskguard Captain",
+     "Combat damage: 4 to divide. How much tramples over to Urza, 2 life?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "0",
+    "of": 4,
+    "then": -1
+   },
+   {
+    "ask": [
+     "declare_blockers",
+     "",
+     "Declare blockers: one choice for each creature that can block",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Armament Corps 5/5 [Flying]: Block Riku of Two Reflections's Tuskguard Captain 4/5 [Outlast:G, Trample] (attacking you) / Mistfire Weaver 3/1 [Flying, Morph:2 U]: Block Riku of Two Reflections's Tuskguard Captain 4/5 [Outlast:G, Trample] (attacking you)": 268,
+     "Armament Corps 5/5 [Flying]: Block Riku of Two Reflections's Tuskguard Captain 4/5 [Outlast:G, Trample] (attacking you) / Mistfire Weaver 3/1 [Flying, Morph:2 U]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] (attacking you)": -1,
+     "Armament Corps 5/5 [Flying]: Block Riku of Two Reflections's Tuskguard Captain 4/5 [Outlast:G, Trample] (attacking you) / Mistfire Weaver 3/1 [Flying, Morph:2 U]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] #2 (attacking you)": -1,
+     "Armament Corps 5/5 [Flying]: Block Riku of Two Reflections's Tuskguard Captain 4/5 [Outlast:G, Trample] (attacking you) / Mistfire Weaver 3/1 [Flying, Morph:2 U]: Don't block": -1,
+     "Armament Corps 5/5 [Flying]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] (attacking you) / Mistfire Weaver 3/1 [Flying, Morph:2 U]: Block Riku of Two Reflections's Tuskguard Captain 4/5 [Outlast:G, Trample] (attacking you)": 269,
+     "Armament Corps 5/5 [Flying]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] (attacking you) / Mistfire Weaver 3/1 [Flying, Morph:2 U]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] (attacking you)": 270,
+     "Armament Corps 5/5 [Flying]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] (attacking you) / Mistfire Weaver 3/1 [Flying, Morph:2 U]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] #2 (attacking you)": -1,
+     "Armament Corps 5/5 [Flying]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] (attacking you) / Mistfire Weaver 3/1 [Flying, Morph:2 U]: Don't block": -1,
+     "Armament Corps 5/5 [Flying]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] #2 (attacking you) / Mistfire Weaver 3/1 [Flying, Morph:2 U]: Block Riku of Two Reflections's Tuskguard Captain 4/5 [Outlast:G, Trample] (attacking you)": 271,
+     "Armament Corps 5/5 [Flying]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] #2 (attacking you) / Mistfire Weaver 3/1 [Flying, Morph:2 U]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] (attacking you)": -1,
+     "Armament Corps 5/5 [Flying]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] #2 (attacking you) / Mistfire Weaver 3/1 [Flying, Morph:2 U]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] #2 (attacking you)": 272,
+     "Armament Corps 5/5 [Flying]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] #2 (attacking you) / Mistfire Weaver 3/1 [Flying, Morph:2 U]: Don't block": -1,
+     "Armament Corps 5/5 [Flying]: Don't block / Mistfire Weaver 3/1 [Flying, Morph:2 U]: Block Riku of Two Reflections's Tuskguard Captain 4/5 [Outlast:G, Trample] (attacking you)": 273,
+     "Armament Corps 5/5 [Flying]: Don't block / Mistfire Weaver 3/1 [Flying, Morph:2 U]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] (attacking you)": -1,
+     "Armament Corps 5/5 [Flying]: Don't block / Mistfire Weaver 3/1 [Flying, Morph:2 U]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] #2 (attacking you)": -1,
+     "Armament Corps 5/5 [Flying]: Don't block / Mistfire Weaver 3/1 [Flying, Morph:2 U]: Don't block": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Tuskguard Captain",
+     "Combat damage: 4 to divide among the blockers. How much to Armament Corps 5/5 (Urza's, Battlefield) (lethal is 5)?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "0",
+    "of": 5,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Tuskguard Captain",
+     "Combat damage: 4 to divide. How much tramples over to Urza, 2 life?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "0",
+    "of": 4,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Valley Dasher",
+     "Combat damage: 2 to divide among the blockers. How much to Armament Corps 5/5 (Urza's, Battlefield) (lethal is 5)?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "0",
+    "of": 3,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Tuskguard Captain",
+     "Combat damage: 4 to divide. How much tramples over to Urza, 2 life?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "0",
+    "of": 4,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Valley Dasher",
+     "Combat damage: 2 to divide among the blockers. How much to Armament Corps 5/5 (Urza's, Battlefield) (lethal is 5)?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "0",
+    "of": 3,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Tuskguard Captain",
+     "Combat damage: 4 to divide. How much tramples over to Urza, 2 life?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "0",
+    "of": 4,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Mistfire Weaver",
+     "Choose targets",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "if": {
+     "Armament Corps 5/5 (yours, Battlefield)": 275,
+     "Mistfire Weaver 3/1 (yours, Battlefield)": 282,
+     "Abzan Falconer 3/4 (yours, Battlefield)": 289
+    }
+   },
+   {
+    "ask": [
+     "declare_blockers",
+     "",
+     "Declare blockers: one choice for each creature that can block",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Armament Corps 5/5 [Flying, Hexproof]: Block Riku of Two Reflections's Tuskguard Captain 4/5 [Outlast:G, Trample] (attacking you) / Mistfire Weaver 3/1 [Flying, Morph:2 U]: Block Riku of Two Reflections's Tuskguard Captain 4/5 [Outlast:G, Trample] (attacking you)": 276,
+     "Armament Corps 5/5 [Flying, Hexproof]: Block Riku of Two Reflections's Tuskguard Captain 4/5 [Outlast:G, Trample] (attacking you) / Mistfire Weaver 3/1 [Flying, Morph:2 U]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] (attacking you)": -1,
+     "Armament Corps 5/5 [Flying, Hexproof]: Block Riku of Two Reflections's Tuskguard Captain 4/5 [Outlast:G, Trample] (attacking you) / Mistfire Weaver 3/1 [Flying, Morph:2 U]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] #2 (attacking you)": -1,
+     "Armament Corps 5/5 [Flying, Hexproof]: Block Riku of Two Reflections's Tuskguard Captain 4/5 [Outlast:G, Trample] (attacking you) / Mistfire Weaver 3/1 [Flying, Morph:2 U]: Don't block": -1,
+     "Armament Corps 5/5 [Flying, Hexproof]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] (attacking you) / Mistfire Weaver 3/1 [Flying, Morph:2 U]: Block Riku of Two Reflections's Tuskguard Captain 4/5 [Outlast:G, Trample] (attacking you)": 277,
+     "Armament Corps 5/5 [Flying, Hexproof]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] (attacking you) / Mistfire Weaver 3/1 [Flying, Morph:2 U]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] (attacking you)": 278,
+     "Armament Corps 5/5 [Flying, Hexproof]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] (attacking you) / Mistfire Weaver 3/1 [Flying, Morph:2 U]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] #2 (attacking you)": -1,
+     "Armament Corps 5/5 [Flying, Hexproof]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] (attacking you) / Mistfire Weaver 3/1 [Flying, Morph:2 U]: Don't block": -1,
+     "Armament Corps 5/5 [Flying, Hexproof]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] #2 (attacking you) / Mistfire Weaver 3/1 [Flying, Morph:2 U]: Block Riku of Two Reflections's Tuskguard Captain 4/5 [Outlast:G, Trample] (attacking you)": 279,
+     "Armament Corps 5/5 [Flying, Hexproof]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] #2 (attacking you) / Mistfire Weaver 3/1 [Flying, Morph:2 U]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] (attacking you)": -1,
+     "Armament Corps 5/5 [Flying, Hexproof]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] #2 (attacking you) / Mistfire Weaver 3/1 [Flying, Morph:2 U]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] #2 (attacking you)": 280,
+     "Armament Corps 5/5 [Flying, Hexproof]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] #2 (attacking you) / Mistfire Weaver 3/1 [Flying, Morph:2 U]: Don't block": -1,
+     "Armament Corps 5/5 [Flying, Hexproof]: Don't block / Mistfire Weaver 3/1 [Flying, Morph:2 U]: Block Riku of Two Reflections's Tuskguard Captain 4/5 [Outlast:G, Trample] (attacking you)": 281,
+     "Armament Corps 5/5 [Flying, Hexproof]: Don't block / Mistfire Weaver 3/1 [Flying, Morph:2 U]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] (attacking you)": -1,
+     "Armament Corps 5/5 [Flying, Hexproof]: Don't block / Mistfire Weaver 3/1 [Flying, Morph:2 U]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] #2 (attacking you)": -1,
+     "Armament Corps 5/5 [Flying, Hexproof]: Don't block / Mistfire Weaver 3/1 [Flying, Morph:2 U]: Don't block": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Tuskguard Captain",
+     "Combat damage: 4 to divide among the blockers. How much to Armament Corps 5/5 (Urza's, Battlefield) (lethal is 5)?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "0",
+    "of": 5,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Tuskguard Captain",
+     "Combat damage: 4 to divide. How much tramples over to Urza, 2 life?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "0",
+    "of": 4,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Valley Dasher",
+     "Combat damage: 2 to divide among the blockers. How much to Armament Corps 5/5 (Urza's, Battlefield) (lethal is 5)?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "0",
+    "of": 3,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Tuskguard Captain",
+     "Combat damage: 4 to divide. How much tramples over to Urza, 2 life?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "0",
+    "of": 4,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Valley Dasher",
+     "Combat damage: 2 to divide among the blockers. How much to Armament Corps 5/5 (Urza's, Battlefield) (lethal is 5)?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "0",
+    "of": 3,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Tuskguard Captain",
+     "Combat damage: 4 to divide. How much tramples over to Urza, 2 life?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "0",
+    "of": 4,
+    "then": -1
+   },
+   {
+    "ask": [
+     "declare_blockers",
+     "",
+     "Declare blockers: one choice for each creature that can block",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Armament Corps 5/5 [Flying]: Block Riku of Two Reflections's Tuskguard Captain 4/5 [Outlast:G, Trample] (attacking you) / Mistfire Weaver 3/1 [Flying, Hexproof, Morph:2 U]: Block Riku of Two Reflections's Tuskguard Captain 4/5 [Outlast:G, Trample] (attacking you)": 283,
+     "Armament Corps 5/5 [Flying]: Block Riku of Two Reflections's Tuskguard Captain 4/5 [Outlast:G, Trample] (attacking you) / Mistfire Weaver 3/1 [Flying, Hexproof, Morph:2 U]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] (attacking you)": -1,
+     "Armament Corps 5/5 [Flying]: Block Riku of Two Reflections's Tuskguard Captain 4/5 [Outlast:G, Trample] (attacking you) / Mistfire Weaver 3/1 [Flying, Hexproof, Morph:2 U]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] #2 (attacking you)": -1,
+     "Armament Corps 5/5 [Flying]: Block Riku of Two Reflections's Tuskguard Captain 4/5 [Outlast:G, Trample] (attacking you) / Mistfire Weaver 3/1 [Flying, Hexproof, Morph:2 U]: Don't block": -1,
+     "Armament Corps 5/5 [Flying]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] (attacking you) / Mistfire Weaver 3/1 [Flying, Hexproof, Morph:2 U]: Block Riku of Two Reflections's Tuskguard Captain 4/5 [Outlast:G, Trample] (attacking you)": 284,
+     "Armament Corps 5/5 [Flying]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] (attacking you) / Mistfire Weaver 3/1 [Flying, Hexproof, Morph:2 U]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] (attacking you)": 285,
+     "Armament Corps 5/5 [Flying]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] (attacking you) / Mistfire Weaver 3/1 [Flying, Hexproof, Morph:2 U]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] #2 (attacking you)": -1,
+     "Armament Corps 5/5 [Flying]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] (attacking you) / Mistfire Weaver 3/1 [Flying, Hexproof, Morph:2 U]: Don't block": -1,
+     "Armament Corps 5/5 [Flying]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] #2 (attacking you) / Mistfire Weaver 3/1 [Flying, Hexproof, Morph:2 U]: Block Riku of Two Reflections's Tuskguard Captain 4/5 [Outlast:G, Trample] (attacking you)": 286,
+     "Armament Corps 5/5 [Flying]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] #2 (attacking you) / Mistfire Weaver 3/1 [Flying, Hexproof, Morph:2 U]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] (attacking you)": -1,
+     "Armament Corps 5/5 [Flying]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] #2 (attacking you) / Mistfire Weaver 3/1 [Flying, Hexproof, Morph:2 U]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] #2 (attacking you)": 287,
+     "Armament Corps 5/5 [Flying]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] #2 (attacking you) / Mistfire Weaver 3/1 [Flying, Hexproof, Morph:2 U]: Don't block": -1,
+     "Armament Corps 5/5 [Flying]: Don't block / Mistfire Weaver 3/1 [Flying, Hexproof, Morph:2 U]: Block Riku of Two Reflections's Tuskguard Captain 4/5 [Outlast:G, Trample] (attacking you)": 288,
+     "Armament Corps 5/5 [Flying]: Don't block / Mistfire Weaver 3/1 [Flying, Hexproof, Morph:2 U]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] (attacking you)": -1,
+     "Armament Corps 5/5 [Flying]: Don't block / Mistfire Weaver 3/1 [Flying, Hexproof, Morph:2 U]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] #2 (attacking you)": -1,
+     "Armament Corps 5/5 [Flying]: Don't block / Mistfire Weaver 3/1 [Flying, Hexproof, Morph:2 U]: Don't block": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Tuskguard Captain",
+     "Combat damage: 4 to divide among the blockers. How much to Armament Corps 5/5 (Urza's, Battlefield) (lethal is 5)?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "0",
+    "of": 5,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Tuskguard Captain",
+     "Combat damage: 4 to divide. How much tramples over to Urza, 2 life?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "0",
+    "of": 4,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Valley Dasher",
+     "Combat damage: 2 to divide among the blockers. How much to Armament Corps 5/5 (Urza's, Battlefield) (lethal is 5)?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "0",
+    "of": 3,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Tuskguard Captain",
+     "Combat damage: 4 to divide. How much tramples over to Urza, 2 life?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "0",
+    "of": 4,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Valley Dasher",
+     "Combat damage: 2 to divide among the blockers. How much to Armament Corps 5/5 (Urza's, Battlefield) (lethal is 5)?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "0",
+    "of": 3,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Tuskguard Captain",
+     "Combat damage: 4 to divide. How much tramples over to Urza, 2 life?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "0",
+    "of": 4,
+    "then": -1
+   },
+   {
+    "ask": [
+     "declare_blockers",
+     "",
+     "Declare blockers: one choice for each creature that can block",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Armament Corps 5/5 [Flying]: Block Riku of Two Reflections's Tuskguard Captain 4/5 [Outlast:G, Trample] (attacking you) / Mistfire Weaver 3/1 [Flying, Morph:2 U]: Block Riku of Two Reflections's Tuskguard Captain 4/5 [Outlast:G, Trample] (attacking you)": 290,
+     "Armament Corps 5/5 [Flying]: Block Riku of Two Reflections's Tuskguard Captain 4/5 [Outlast:G, Trample] (attacking you) / Mistfire Weaver 3/1 [Flying, Morph:2 U]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] (attacking you)": -1,
+     "Armament Corps 5/5 [Flying]: Block Riku of Two Reflections's Tuskguard Captain 4/5 [Outlast:G, Trample] (attacking you) / Mistfire Weaver 3/1 [Flying, Morph:2 U]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] #2 (attacking you)": -1,
+     "Armament Corps 5/5 [Flying]: Block Riku of Two Reflections's Tuskguard Captain 4/5 [Outlast:G, Trample] (attacking you) / Mistfire Weaver 3/1 [Flying, Morph:2 U]: Don't block": -1,
+     "Armament Corps 5/5 [Flying]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] (attacking you) / Mistfire Weaver 3/1 [Flying, Morph:2 U]: Block Riku of Two Reflections's Tuskguard Captain 4/5 [Outlast:G, Trample] (attacking you)": 291,
+     "Armament Corps 5/5 [Flying]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] (attacking you) / Mistfire Weaver 3/1 [Flying, Morph:2 U]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] (attacking you)": 292,
+     "Armament Corps 5/5 [Flying]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] (attacking you) / Mistfire Weaver 3/1 [Flying, Morph:2 U]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] #2 (attacking you)": -1,
+     "Armament Corps 5/5 [Flying]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] (attacking you) / Mistfire Weaver 3/1 [Flying, Morph:2 U]: Don't block": -1,
+     "Armament Corps 5/5 [Flying]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] #2 (attacking you) / Mistfire Weaver 3/1 [Flying, Morph:2 U]: Block Riku of Two Reflections's Tuskguard Captain 4/5 [Outlast:G, Trample] (attacking you)": 293,
+     "Armament Corps 5/5 [Flying]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] #2 (attacking you) / Mistfire Weaver 3/1 [Flying, Morph:2 U]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] (attacking you)": -1,
+     "Armament Corps 5/5 [Flying]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] #2 (attacking you) / Mistfire Weaver 3/1 [Flying, Morph:2 U]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] #2 (attacking you)": 294,
+     "Armament Corps 5/5 [Flying]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] #2 (attacking you) / Mistfire Weaver 3/1 [Flying, Morph:2 U]: Don't block": -1,
+     "Armament Corps 5/5 [Flying]: Don't block / Mistfire Weaver 3/1 [Flying, Morph:2 U]: Block Riku of Two Reflections's Tuskguard Captain 4/5 [Outlast:G, Trample] (attacking you)": 295,
+     "Armament Corps 5/5 [Flying]: Don't block / Mistfire Weaver 3/1 [Flying, Morph:2 U]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] (attacking you)": -1,
+     "Armament Corps 5/5 [Flying]: Don't block / Mistfire Weaver 3/1 [Flying, Morph:2 U]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] #2 (attacking you)": -1,
+     "Armament Corps 5/5 [Flying]: Don't block / Mistfire Weaver 3/1 [Flying, Morph:2 U]: Don't block": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Tuskguard Captain",
+     "Combat damage: 4 to divide among the blockers. How much to Armament Corps 5/5 (Urza's, Battlefield) (lethal is 5)?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "0",
+    "of": 5,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Tuskguard Captain",
+     "Combat damage: 4 to divide. How much tramples over to Urza, 2 life?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "0",
+    "of": 4,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Valley Dasher",
+     "Combat damage: 2 to divide among the blockers. How much to Armament Corps 5/5 (Urza's, Battlefield) (lethal is 5)?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "0",
+    "of": 3,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Tuskguard Captain",
+     "Combat damage: 4 to divide. How much tramples over to Urza, 2 life?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "0",
+    "of": 4,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Valley Dasher",
+     "Combat damage: 2 to divide among the blockers. How much to Armament Corps 5/5 (Urza's, Battlefield) (lethal is 5)?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "0",
+    "of": 3,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Tuskguard Captain",
+     "Combat damage: 4 to divide. How much tramples over to Urza, 2 life?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "0",
+    "of": 4,
+    "then": -1
+   },
+   {
+    "ask": [
+     "declare_blockers",
+     "",
+     "Declare blockers: one choice for each creature that can block",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Armament Corps 5/5 [Flying]: Block Riku of Two Reflections's Tuskguard Captain 4/5 [Outlast:G, Trample] (attacking you) / Mistfire Weaver (face down) 2/3: Block Riku of Two Reflections's Tuskguard Captain 4/5 [Outlast:G, Trample] (attacking you)": 297,
+     "Armament Corps 5/5 [Flying]: Block Riku of Two Reflections's Tuskguard Captain 4/5 [Outlast:G, Trample] (attacking you) / Mistfire Weaver (face down) 2/3: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] (attacking you)": 308,
+     "Armament Corps 5/5 [Flying]: Block Riku of Two Reflections's Tuskguard Captain 4/5 [Outlast:G, Trample] (attacking you) / Mistfire Weaver (face down) 2/3: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] #2 (attacking you)": 312,
+     "Armament Corps 5/5 [Flying]: Block Riku of Two Reflections's Tuskguard Captain 4/5 [Outlast:G, Trample] (attacking you) / Mistfire Weaver (face down) 2/3: Don't block": 316,
+     "Armament Corps 5/5 [Flying]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] (attacking you) / Mistfire Weaver (face down) 2/3: Block Riku of Two Reflections's Tuskguard Captain 4/5 [Outlast:G, Trample] (attacking you)": 320,
+     "Armament Corps 5/5 [Flying]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] (attacking you) / Mistfire Weaver (face down) 2/3: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] (attacking you)": 331,
+     "Armament Corps 5/5 [Flying]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] (attacking you) / Mistfire Weaver (face down) 2/3: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] #2 (attacking you)": 342,
+     "Armament Corps 5/5 [Flying]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] (attacking you) / Mistfire Weaver (face down) 2/3: Don't block": 346,
+     "Armament Corps 5/5 [Flying]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] #2 (attacking you) / Mistfire Weaver (face down) 2/3: Block Riku of Two Reflections's Tuskguard Captain 4/5 [Outlast:G, Trample] (attacking you)": 350,
+     "Armament Corps 5/5 [Flying]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] #2 (attacking you) / Mistfire Weaver (face down) 2/3: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] (attacking you)": 361,
+     "Armament Corps 5/5 [Flying]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] #2 (attacking you) / Mistfire Weaver (face down) 2/3: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] #2 (attacking you)": 365,
+     "Armament Corps 5/5 [Flying]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] #2 (attacking you) / Mistfire Weaver (face down) 2/3: Don't block": 376,
+     "Armament Corps 5/5 [Flying]: Don't block / Mistfire Weaver (face down) 2/3: Block Riku of Two Reflections's Tuskguard Captain 4/5 [Outlast:G, Trample] (attacking you)": 380,
+     "Armament Corps 5/5 [Flying]: Don't block / Mistfire Weaver (face down) 2/3: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] (attacking you)": 391,
+     "Armament Corps 5/5 [Flying]: Don't block / Mistfire Weaver (face down) 2/3: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] #2 (attacking you)": 395,
+     "Armament Corps 5/5 [Flying]: Don't block / Mistfire Weaver (face down) 2/3: Don't block": 399
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Riku of Two Reflections's turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Activate Mistfire Weaver (face down): Morph {2}{U} (Turn this face up any time for its morph cost.)": 298,
+     "Pass priority": 307
+    }
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "",
+     "Order your simultaneous triggers: list all of them, the first to resolve first",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Secret Plans (trigger) / Mistfire Weaver (trigger)": 299,
+     "Mistfire Weaver (trigger) / Secret Plans (trigger)": 303
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Mistfire Weaver",
+     "Choose targets",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Armament Corps 5/5 (yours, Battlefield)": 300,
+     "Mistfire Weaver 3/1 (yours, Battlefield)": 301,
+     "Abzan Falconer 3/4 (yours, Battlefield)": 302
+    }
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Tuskguard Captain",
+     "Combat damage: 4 to divide among the blockers. How much to Armament Corps 5/5 (Urza's, Battlefield) (lethal is 5)?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "0",
+    "of": 5,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Tuskguard Captain",
+     "Combat damage: 4 to divide among the blockers. How much to Armament Corps 5/5 (Urza's, Battlefield) (lethal is 5)?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "0",
+    "of": 5,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Tuskguard Captain",
+     "Combat damage: 4 to divide among the blockers. How much to Armament Corps 5/5 (Urza's, Battlefield) (lethal is 5)?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "0",
+    "of": 5,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Mistfire Weaver",
+     "Choose targets",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Armament Corps 5/5 (yours, Battlefield)": 304,
+     "Mistfire Weaver 3/1 (yours, Battlefield)": 305,
+     "Abzan Falconer 3/4 (yours, Battlefield)": 306
+    }
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Tuskguard Captain",
+     "Combat damage: 4 to divide among the blockers. How much to Armament Corps 5/5 (Urza's, Battlefield) (lethal is 5)?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "0",
+    "of": 5,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Tuskguard Captain",
+     "Combat damage: 4 to divide among the blockers. How much to Armament Corps 5/5 (Urza's, Battlefield) (lethal is 5)?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "0",
+    "of": 5,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Tuskguard Captain",
+     "Combat damage: 4 to divide among the blockers. How much to Armament Corps 5/5 (Urza's, Battlefield) (lethal is 5)?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "0",
+    "of": 5,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Tuskguard Captain",
+     "Combat damage: 4 to divide among the blockers. How much to Armament Corps 5/5 (Urza's, Battlefield) (lethal is 5)?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "0",
+    "of": 5,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Riku of Two Reflections's turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Activate Mistfire Weaver (face down): Morph {2}{U} (Turn this face up any time for its morph cost.)": 309,
+     "Pass priority": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "",
+     "Order your simultaneous triggers: list all of them, the first to resolve first",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Secret Plans (trigger) / Mistfire Weaver (trigger)": 310,
+     "Mistfire Weaver (trigger) / Secret Plans (trigger)": 311
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Mistfire Weaver",
+     "Choose targets",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Armament Corps 5/5 (yours, Battlefield)": -1,
+     "Mistfire Weaver 3/1 (yours, Battlefield)": -1,
+     "Abzan Falconer 3/4 (yours, Battlefield)": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Mistfire Weaver",
+     "Choose targets",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Armament Corps 5/5 (yours, Battlefield)": -1,
+     "Mistfire Weaver 3/1 (yours, Battlefield)": -1,
+     "Abzan Falconer 3/4 (yours, Battlefield)": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Riku of Two Reflections's turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Activate Mistfire Weaver (face down): Morph {2}{U} (Turn this face up any time for its morph cost.)": 313,
+     "Pass priority": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "",
+     "Order your simultaneous triggers: list all of them, the first to resolve first",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Secret Plans (trigger) / Mistfire Weaver (trigger)": 314,
+     "Mistfire Weaver (trigger) / Secret Plans (trigger)": 315
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Mistfire Weaver",
+     "Choose targets",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Armament Corps 5/5 (yours, Battlefield)": -1,
+     "Mistfire Weaver 3/1 (yours, Battlefield)": -1,
+     "Abzan Falconer 3/4 (yours, Battlefield)": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Mistfire Weaver",
+     "Choose targets",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Armament Corps 5/5 (yours, Battlefield)": -1,
+     "Mistfire Weaver 3/1 (yours, Battlefield)": -1,
+     "Abzan Falconer 3/4 (yours, Battlefield)": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Riku of Two Reflections's turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Activate Mistfire Weaver (face down): Morph {2}{U} (Turn this face up any time for its morph cost.)": 317,
+     "Pass priority": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "",
+     "Order your simultaneous triggers: list all of them, the first to resolve first",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Secret Plans (trigger) / Mistfire Weaver (trigger)": 318,
+     "Mistfire Weaver (trigger) / Secret Plans (trigger)": 319
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Mistfire Weaver",
+     "Choose targets",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Armament Corps 5/5 (yours, Battlefield)": -1,
+     "Mistfire Weaver 3/1 (yours, Battlefield)": -1,
+     "Abzan Falconer 3/4 (yours, Battlefield)": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Mistfire Weaver",
+     "Choose targets",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Armament Corps 5/5 (yours, Battlefield)": -1,
+     "Mistfire Weaver 3/1 (yours, Battlefield)": -1,
+     "Abzan Falconer 3/4 (yours, Battlefield)": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Riku of Two Reflections's turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Activate Mistfire Weaver (face down): Morph {2}{U} (Turn this face up any time for its morph cost.)": 321,
+     "Pass priority": 330
+    }
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "",
+     "Order your simultaneous triggers: list all of them, the first to resolve first",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Secret Plans (trigger) / Mistfire Weaver (trigger)": 322,
+     "Mistfire Weaver (trigger) / Secret Plans (trigger)": 326
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Mistfire Weaver",
+     "Choose targets",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Armament Corps 5/5 (yours, Battlefield)": 323,
+     "Mistfire Weaver 3/1 (yours, Battlefield)": 324,
+     "Abzan Falconer 3/4 (yours, Battlefield)": 325
+    }
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Tuskguard Captain",
+     "Combat damage: 4 to divide. How much tramples over to Urza, 2 life?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "0",
+    "of": 4,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Tuskguard Captain",
+     "Combat damage: 4 to divide. How much tramples over to Urza, 2 life?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "0",
+    "of": 4,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Tuskguard Captain",
+     "Combat damage: 4 to divide. How much tramples over to Urza, 2 life?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "0",
+    "of": 4,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Mistfire Weaver",
+     "Choose targets",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Armament Corps 5/5 (yours, Battlefield)": 327,
+     "Mistfire Weaver 3/1 (yours, Battlefield)": 328,
+     "Abzan Falconer 3/4 (yours, Battlefield)": 329
+    }
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Tuskguard Captain",
+     "Combat damage: 4 to divide. How much tramples over to Urza, 2 life?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "0",
+    "of": 4,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Tuskguard Captain",
+     "Combat damage: 4 to divide. How much tramples over to Urza, 2 life?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "0",
+    "of": 4,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Tuskguard Captain",
+     "Combat damage: 4 to divide. How much tramples over to Urza, 2 life?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "0",
+    "of": 4,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Tuskguard Captain",
+     "Combat damage: 4 to divide. How much tramples over to Urza, 2 life?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "0",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Riku of Two Reflections's turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Activate Mistfire Weaver (face down): Morph {2}{U} (Turn this face up any time for its morph cost.)": 332,
+     "Pass priority": 341
+    }
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "",
+     "Order your simultaneous triggers: list all of them, the first to resolve first",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Secret Plans (trigger) / Mistfire Weaver (trigger)": 333,
+     "Mistfire Weaver (trigger) / Secret Plans (trigger)": 337
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Mistfire Weaver",
+     "Choose targets",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Armament Corps 5/5 (yours, Battlefield)": 334,
+     "Mistfire Weaver 3/1 (yours, Battlefield)": 335,
+     "Abzan Falconer 3/4 (yours, Battlefield)": 336
+    }
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Valley Dasher",
+     "Combat damage: 2 to divide among the blockers. How much to Armament Corps 5/5 (Urza's, Battlefield) (lethal is 5)?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "0",
+    "of": 3,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Valley Dasher",
+     "Combat damage: 2 to divide among the blockers. How much to Armament Corps 5/5 (Urza's, Battlefield) (lethal is 5)?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "0",
+    "of": 3,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Valley Dasher",
+     "Combat damage: 2 to divide among the blockers. How much to Armament Corps 5/5 (Urza's, Battlefield) (lethal is 5)?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "0",
+    "of": 3,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Mistfire Weaver",
+     "Choose targets",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Armament Corps 5/5 (yours, Battlefield)": 338,
+     "Mistfire Weaver 3/1 (yours, Battlefield)": 339,
+     "Abzan Falconer 3/4 (yours, Battlefield)": 340
+    }
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Valley Dasher",
+     "Combat damage: 2 to divide among the blockers. How much to Armament Corps 5/5 (Urza's, Battlefield) (lethal is 5)?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "0",
+    "of": 3,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Valley Dasher",
+     "Combat damage: 2 to divide among the blockers. How much to Armament Corps 5/5 (Urza's, Battlefield) (lethal is 5)?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "0",
+    "of": 3,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Valley Dasher",
+     "Combat damage: 2 to divide among the blockers. How much to Armament Corps 5/5 (Urza's, Battlefield) (lethal is 5)?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "0",
+    "of": 3,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Valley Dasher",
+     "Combat damage: 2 to divide among the blockers. How much to Armament Corps 5/5 (Urza's, Battlefield) (lethal is 5)?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "0",
+    "of": 3,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Riku of Two Reflections's turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Activate Mistfire Weaver (face down): Morph {2}{U} (Turn this face up any time for its morph cost.)": 343,
+     "Pass priority": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "",
+     "Order your simultaneous triggers: list all of them, the first to resolve first",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Secret Plans (trigger) / Mistfire Weaver (trigger)": 344,
+     "Mistfire Weaver (trigger) / Secret Plans (trigger)": 345
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Mistfire Weaver",
+     "Choose targets",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Armament Corps 5/5 (yours, Battlefield)": -1,
+     "Mistfire Weaver 3/1 (yours, Battlefield)": -1,
+     "Abzan Falconer 3/4 (yours, Battlefield)": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Mistfire Weaver",
+     "Choose targets",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Armament Corps 5/5 (yours, Battlefield)": -1,
+     "Mistfire Weaver 3/1 (yours, Battlefield)": -1,
+     "Abzan Falconer 3/4 (yours, Battlefield)": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Riku of Two Reflections's turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Activate Mistfire Weaver (face down): Morph {2}{U} (Turn this face up any time for its morph cost.)": 347,
+     "Pass priority": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "",
+     "Order your simultaneous triggers: list all of them, the first to resolve first",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Secret Plans (trigger) / Mistfire Weaver (trigger)": 348,
+     "Mistfire Weaver (trigger) / Secret Plans (trigger)": 349
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Mistfire Weaver",
+     "Choose targets",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Armament Corps 5/5 (yours, Battlefield)": -1,
+     "Mistfire Weaver 3/1 (yours, Battlefield)": -1,
+     "Abzan Falconer 3/4 (yours, Battlefield)": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Mistfire Weaver",
+     "Choose targets",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Armament Corps 5/5 (yours, Battlefield)": -1,
+     "Mistfire Weaver 3/1 (yours, Battlefield)": -1,
+     "Abzan Falconer 3/4 (yours, Battlefield)": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Riku of Two Reflections's turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Activate Mistfire Weaver (face down): Morph {2}{U} (Turn this face up any time for its morph cost.)": 351,
+     "Pass priority": 360
+    }
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "",
+     "Order your simultaneous triggers: list all of them, the first to resolve first",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Secret Plans (trigger) / Mistfire Weaver (trigger)": 352,
+     "Mistfire Weaver (trigger) / Secret Plans (trigger)": 356
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Mistfire Weaver",
+     "Choose targets",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Armament Corps 5/5 (yours, Battlefield)": 353,
+     "Mistfire Weaver 3/1 (yours, Battlefield)": 354,
+     "Abzan Falconer 3/4 (yours, Battlefield)": 355
+    }
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Tuskguard Captain",
+     "Combat damage: 4 to divide. How much tramples over to Urza, 2 life?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "0",
+    "of": 4,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Tuskguard Captain",
+     "Combat damage: 4 to divide. How much tramples over to Urza, 2 life?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "0",
+    "of": 4,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Tuskguard Captain",
+     "Combat damage: 4 to divide. How much tramples over to Urza, 2 life?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "0",
+    "of": 4,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Mistfire Weaver",
+     "Choose targets",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Armament Corps 5/5 (yours, Battlefield)": 357,
+     "Mistfire Weaver 3/1 (yours, Battlefield)": 358,
+     "Abzan Falconer 3/4 (yours, Battlefield)": 359
+    }
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Tuskguard Captain",
+     "Combat damage: 4 to divide. How much tramples over to Urza, 2 life?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "0",
+    "of": 4,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Tuskguard Captain",
+     "Combat damage: 4 to divide. How much tramples over to Urza, 2 life?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "0",
+    "of": 4,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Tuskguard Captain",
+     "Combat damage: 4 to divide. How much tramples over to Urza, 2 life?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "0",
+    "of": 4,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Tuskguard Captain",
+     "Combat damage: 4 to divide. How much tramples over to Urza, 2 life?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "0",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Riku of Two Reflections's turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Activate Mistfire Weaver (face down): Morph {2}{U} (Turn this face up any time for its morph cost.)": 362,
+     "Pass priority": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "",
+     "Order your simultaneous triggers: list all of them, the first to resolve first",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Secret Plans (trigger) / Mistfire Weaver (trigger)": 363,
+     "Mistfire Weaver (trigger) / Secret Plans (trigger)": 364
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Mistfire Weaver",
+     "Choose targets",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Armament Corps 5/5 (yours, Battlefield)": -1,
+     "Mistfire Weaver 3/1 (yours, Battlefield)": -1,
+     "Abzan Falconer 3/4 (yours, Battlefield)": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Mistfire Weaver",
+     "Choose targets",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Armament Corps 5/5 (yours, Battlefield)": -1,
+     "Mistfire Weaver 3/1 (yours, Battlefield)": -1,
+     "Abzan Falconer 3/4 (yours, Battlefield)": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Riku of Two Reflections's turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Activate Mistfire Weaver (face down): Morph {2}{U} (Turn this face up any time for its morph cost.)": 366,
+     "Pass priority": 375
+    }
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "",
+     "Order your simultaneous triggers: list all of them, the first to resolve first",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Secret Plans (trigger) / Mistfire Weaver (trigger)": 367,
+     "Mistfire Weaver (trigger) / Secret Plans (trigger)": 371
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Mistfire Weaver",
+     "Choose targets",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Armament Corps 5/5 (yours, Battlefield)": 368,
+     "Mistfire Weaver 3/1 (yours, Battlefield)": 369,
+     "Abzan Falconer 3/4 (yours, Battlefield)": 370
+    }
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Valley Dasher",
+     "Combat damage: 2 to divide among the blockers. How much to Armament Corps 5/5 (Urza's, Battlefield) (lethal is 5)?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "0",
+    "of": 3,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Valley Dasher",
+     "Combat damage: 2 to divide among the blockers. How much to Armament Corps 5/5 (Urza's, Battlefield) (lethal is 5)?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "0",
+    "of": 3,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Valley Dasher",
+     "Combat damage: 2 to divide among the blockers. How much to Armament Corps 5/5 (Urza's, Battlefield) (lethal is 5)?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "0",
+    "of": 3,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Mistfire Weaver",
+     "Choose targets",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Armament Corps 5/5 (yours, Battlefield)": 372,
+     "Mistfire Weaver 3/1 (yours, Battlefield)": 373,
+     "Abzan Falconer 3/4 (yours, Battlefield)": 374
+    }
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Valley Dasher",
+     "Combat damage: 2 to divide among the blockers. How much to Armament Corps 5/5 (Urza's, Battlefield) (lethal is 5)?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "0",
+    "of": 3,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Valley Dasher",
+     "Combat damage: 2 to divide among the blockers. How much to Armament Corps 5/5 (Urza's, Battlefield) (lethal is 5)?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "0",
+    "of": 3,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Valley Dasher",
+     "Combat damage: 2 to divide among the blockers. How much to Armament Corps 5/5 (Urza's, Battlefield) (lethal is 5)?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "0",
+    "of": 3,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Valley Dasher",
+     "Combat damage: 2 to divide among the blockers. How much to Armament Corps 5/5 (Urza's, Battlefield) (lethal is 5)?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "0",
+    "of": 3,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Riku of Two Reflections's turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Activate Mistfire Weaver (face down): Morph {2}{U} (Turn this face up any time for its morph cost.)": 377,
+     "Pass priority": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "",
+     "Order your simultaneous triggers: list all of them, the first to resolve first",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Secret Plans (trigger) / Mistfire Weaver (trigger)": 378,
+     "Mistfire Weaver (trigger) / Secret Plans (trigger)": 379
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Mistfire Weaver",
+     "Choose targets",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Armament Corps 5/5 (yours, Battlefield)": -1,
+     "Mistfire Weaver 3/1 (yours, Battlefield)": -1,
+     "Abzan Falconer 3/4 (yours, Battlefield)": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Mistfire Weaver",
+     "Choose targets",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Armament Corps 5/5 (yours, Battlefield)": -1,
+     "Mistfire Weaver 3/1 (yours, Battlefield)": -1,
+     "Abzan Falconer 3/4 (yours, Battlefield)": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Riku of Two Reflections's turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Activate Mistfire Weaver (face down): Morph {2}{U} (Turn this face up any time for its morph cost.)": 381,
+     "Pass priority": 390
+    }
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "",
+     "Order your simultaneous triggers: list all of them, the first to resolve first",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Secret Plans (trigger) / Mistfire Weaver (trigger)": 382,
+     "Mistfire Weaver (trigger) / Secret Plans (trigger)": 386
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Mistfire Weaver",
+     "Choose targets",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Armament Corps 5/5 (yours, Battlefield)": 383,
+     "Mistfire Weaver 3/1 (yours, Battlefield)": 384,
+     "Abzan Falconer 3/4 (yours, Battlefield)": 385
+    }
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Tuskguard Captain",
+     "Combat damage: 4 to divide. How much tramples over to Urza, 2 life?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "0",
+    "of": 4,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Tuskguard Captain",
+     "Combat damage: 4 to divide. How much tramples over to Urza, 2 life?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "0",
+    "of": 4,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Tuskguard Captain",
+     "Combat damage: 4 to divide. How much tramples over to Urza, 2 life?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "0",
+    "of": 4,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Mistfire Weaver",
+     "Choose targets",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Armament Corps 5/5 (yours, Battlefield)": 387,
+     "Mistfire Weaver 3/1 (yours, Battlefield)": 388,
+     "Abzan Falconer 3/4 (yours, Battlefield)": 389
+    }
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Tuskguard Captain",
+     "Combat damage: 4 to divide. How much tramples over to Urza, 2 life?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "0",
+    "of": 4,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Tuskguard Captain",
+     "Combat damage: 4 to divide. How much tramples over to Urza, 2 life?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "0",
+    "of": 4,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Tuskguard Captain",
+     "Combat damage: 4 to divide. How much tramples over to Urza, 2 life?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "0",
+    "of": 4,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Tuskguard Captain",
+     "Combat damage: 4 to divide. How much tramples over to Urza, 2 life?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "0",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Riku of Two Reflections's turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Activate Mistfire Weaver (face down): Morph {2}{U} (Turn this face up any time for its morph cost.)": 392,
+     "Pass priority": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "",
+     "Order your simultaneous triggers: list all of them, the first to resolve first",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Secret Plans (trigger) / Mistfire Weaver (trigger)": 393,
+     "Mistfire Weaver (trigger) / Secret Plans (trigger)": 394
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Mistfire Weaver",
+     "Choose targets",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Armament Corps 5/5 (yours, Battlefield)": -1,
+     "Mistfire Weaver 3/1 (yours, Battlefield)": -1,
+     "Abzan Falconer 3/4 (yours, Battlefield)": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Mistfire Weaver",
+     "Choose targets",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Armament Corps 5/5 (yours, Battlefield)": -1,
+     "Mistfire Weaver 3/1 (yours, Battlefield)": -1,
+     "Abzan Falconer 3/4 (yours, Battlefield)": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Riku of Two Reflections's turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Activate Mistfire Weaver (face down): Morph {2}{U} (Turn this face up any time for its morph cost.)": 396,
+     "Pass priority": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "",
+     "Order your simultaneous triggers: list all of them, the first to resolve first",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Secret Plans (trigger) / Mistfire Weaver (trigger)": 397,
+     "Mistfire Weaver (trigger) / Secret Plans (trigger)": 398
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Mistfire Weaver",
+     "Choose targets",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Armament Corps 5/5 (yours, Battlefield)": -1,
+     "Mistfire Weaver 3/1 (yours, Battlefield)": -1,
+     "Abzan Falconer 3/4 (yours, Battlefield)": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Mistfire Weaver",
+     "Choose targets",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Armament Corps 5/5 (yours, Battlefield)": -1,
+     "Mistfire Weaver 3/1 (yours, Battlefield)": -1,
+     "Abzan Falconer 3/4 (yours, Battlefield)": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Riku of Two Reflections's turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Activate Mistfire Weaver (face down): Morph {2}{U} (Turn this face up any time for its morph cost.)": 400,
+     "Pass priority": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "",
+     "Order your simultaneous triggers: list all of them, the first to resolve first",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Secret Plans (trigger) / Mistfire Weaver (trigger)": 401,
+     "Mistfire Weaver (trigger) / Secret Plans (trigger)": 402
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Mistfire Weaver",
+     "Choose targets",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Armament Corps 5/5 (yours, Battlefield)": -1,
+     "Mistfire Weaver 3/1 (yours, Battlefield)": -1,
+     "Abzan Falconer 3/4 (yours, Battlefield)": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Mistfire Weaver",
+     "Choose targets",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Armament Corps 5/5 (yours, Battlefield)": -1,
+     "Mistfire Weaver 3/1 (yours, Battlefield)": -1,
+     "Abzan Falconer 3/4 (yours, Battlefield)": -1
+    }
+   }
+  ],
+  "cards": [
+   "Clever Impersonator",
+   "Force Away",
+   "Mistfire Weaver",
+   "Valley Dasher"
+  ],
+  "library": "shown",
+  "runs": 1040,
+  "opponents_questions": 118,
+  "whole": true
+ },
+ "source": {
+  "published": "Perplexing Chimera 1: clarity",
+  "url": "https://perplexingchimera.com/"
+ },
+ "position": {
+  "names": [
+   "Riku of Two Reflections",
+   "Urza"
+  ],
+  "round": 6,
+  "board": [
+   "activeplayer=p0",
+   "activephase=MAIN1",
+   "p0life=3",
+   "p0battlefield=Tuskguard Captain;Monastery Flock;Lens of Clarity;Forest;Forest;Island;Island;Island;Island;Mountain;Mountain;Mountain;Mountain;Swiftwater Cliffs;Swiftwater Cliffs",
+   "p0hand=Force Away;Bear's Companion;Clever Impersonator",
+   "p0graveyard=",
+   "p0library=Valley Dasher",
+   "p0exile=",
+   "p1life=2",
+   "p1battlefield=Armament Corps|Counters:P1P1=1;Mistfire Weaver|FaceDown;Abzan Falconer|Counters:P1P1=1|Tapped;Secret Plans;Plains|Tapped;Plains|Tapped;Swamp|Tapped;Swamp|Tapped;Forest|Tapped;Plains;Dismal Backwater;Opulent Palace",
+   "p1hand=",
+   "p1graveyard=",
+   "p1library=Plains;Island;Swamp;Mountain;Forest;Plains;Island;Swamp;Mountain;Forest",
+   "p1exile=",
+   "p0command=Riku of Two Reflections|IsCommander",
+   "p1command=Urza, Lord High Artificer|IsCommander"
+  ],
+  "copies": [],
+  "commander_damage": [],
+  "commander_casts": [
+   {
+    "owner": 0,
+    "commander": "Riku of Two Reflections",
+    "n": 4
+   },
+   {
+    "owner": 1,
+    "commander": "Urza, Lord High Artificer",
+    "n": 4
+   }
+  ]
+ }
+}

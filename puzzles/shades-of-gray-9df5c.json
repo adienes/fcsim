@@ -1,0 +1,632 @@
+{
+ "id": "shades-of-gray-9df5c",
+ "scored": "won if the game is won before an opponent takes a turn, or by its draw from an empty library",
+ "to_move": "Teysa Karlov",
+ "commander": [
+  "Teysa Karlov"
+ ],
+ "theme": "shades of gray",
+ "shown": {
+  "hands": true,
+  "library": true
+ },
+ "view": {
+  "turn": 1,
+  "round": 6,
+  "phase": "MAIN1",
+  "active_player": "Teysa Karlov",
+  "priority_player": "Teysa Karlov",
+  "viewer": "Teysa Karlov",
+  "is_your_turn": true,
+  "players": [
+   {
+    "name": "Teysa Karlov",
+    "life": 1,
+    "alive": true,
+    "hand_count": 2,
+    "library_count": 5,
+    "lands_played_this_turn": 0,
+    "max_land_plays": 1,
+    "command_zone": [
+     {
+      "id": 21,
+      "name": "Teysa Karlov",
+      "mana_cost": "{2}{W}{B}",
+      "mana_value": 4,
+      "types": "Legendary Creature - Human Advisor",
+      "is_commander": true,
+      "times_cast": 4,
+      "text": "If a creature dying causes a triggered ability of a permanent you control to trigger, that ability triggers an additional time.\\nCreature tokens you control have vigilance and lifelink."
+     }
+    ],
+    "battlefield": [
+     {
+      "id": 12,
+      "name": "Master of Diversion",
+      "types": "Creature - Human Scout",
+      "text": "Whenever Master of Diversion attacks, tap target creature defending player controls.",
+      "power": 2,
+      "toughness": 2,
+      "keywords": [
+       "First Strike"
+      ]
+     },
+     {
+      "id": 13,
+      "name": "Lashknife",
+      "types": "Enchantment - Aura",
+      "text": "If you control a Plains, you may tap an untapped creature you control rather than pay this spell's mana cost.\\nEnchant creature\\nEnchanted creature has first strike.",
+      "attached_to": "Master of Diversion",
+      "attached_to_id": 12,
+      "keywords": [
+       "Enchant:Creature"
+      ]
+     },
+     {
+      "id": 14,
+      "name": "Sultai Scavenger",
+      "types": "Creature - Bird Warrior",
+      "text": "Delve (Each card you exile from your graveyard while casting this spell pays for {1}.)\\nFlying",
+      "power": 3,
+      "toughness": 3,
+      "keywords": [
+       "Delve",
+       "Flying"
+      ]
+     },
+     {
+      "id": 15,
+      "name": "Tortured Existence",
+      "types": "Enchantment",
+      "text": "{B}, Discard a creature card: Return target creature card from your graveyard to your hand."
+     },
+     {
+      "id": 16,
+      "name": "Swamp",
+      "types": "Basic Land - Swamp",
+      "text": "({T}: Add {B}.)"
+     },
+     {
+      "id": 17,
+      "name": "Swamp",
+      "types": "Basic Land - Swamp",
+      "text": "({T}: Add {B}.)"
+     },
+     {
+      "id": 18,
+      "name": "Swamp",
+      "types": "Basic Land - Swamp",
+      "text": "({T}: Add {B}.)"
+     },
+     {
+      "id": 19,
+      "name": "Plains",
+      "types": "Basic Land - Plains",
+      "text": "({T}: Add {W}.)"
+     },
+     {
+      "id": 20,
+      "name": "Plains",
+      "types": "Basic Land - Plains",
+      "text": "({T}: Add {W}.)"
+     }
+    ],
+    "lands_total": 5,
+    "lands_untapped": 5,
+    "mana_available": 5,
+    "mana_sources": [
+     "Swamp: {T}: Add {B}.",
+     "Swamp: {T}: Add {B}.",
+     "Swamp: {T}: Add {B}.",
+     "Plains: {T}: Add {W}.",
+     "Plains: {T}: Add {W}."
+    ],
+    "graveyard": [
+     "Qarsi Sadist",
+     "Agent of Shauku",
+     "Blind Hunter",
+     "Monk Realist"
+    ],
+    "graveyard_details": [
+     {
+      "name": "Qarsi Sadist",
+      "types": "Creature - Human Cleric",
+      "mana_value": 2
+     },
+     {
+      "name": "Agent of Shauku",
+      "types": "Creature - Human Mercenary",
+      "mana_value": 2
+     },
+     {
+      "name": "Blind Hunter",
+      "types": "Creature - Bat",
+      "mana_value": 4
+     },
+     {
+      "name": "Monk Realist",
+      "types": "Creature - Human Monk Cleric",
+      "mana_value": 2
+     }
+    ],
+    "graveyard_count": 4,
+    "known_library": [
+     {
+      "name": "Plains",
+      "from_top": 1
+     },
+     {
+      "name": "Forest",
+      "from_bottom": 1
+     },
+     {
+      "name": "Island",
+      "from_top": 2
+     },
+     {
+      "name": "Mountain",
+      "from_bottom": 2
+     },
+     {
+      "name": "Swamp",
+      "from_top": 3
+     }
+    ]
+   },
+   {
+    "name": "Lathril",
+    "life": 5,
+    "alive": true,
+    "hand_count": 0,
+    "library_count": 10,
+    "lands_played_this_turn": 0,
+    "max_land_plays": 1,
+    "command_zone": [
+     {
+      "id": 39,
+      "name": "Lathril, Blade of the Elves",
+      "mana_cost": "{2}{B}{G}",
+      "mana_value": 4,
+      "types": "Legendary Creature - Elf Noble",
+      "is_commander": true,
+      "times_cast": 4,
+      "text": "Menace\\nWhenever Lathril, Blade of the Elves deals combat damage to a player, create that many 1/1 green Elf Warrior creature tokens.\\n{T}, Tap ten untapped Elves you control: Each opponent loses 10 life and you gain 10 life."
+     }
+    ],
+    "battlefield": [
+     {
+      "id": 35,
+      "name": "Vampiric Link",
+      "types": "Enchantment - Aura",
+      "text": "Enchant creature\\nWhenever enchanted creature deals damage, you gain that much life.",
+      "attached_to": "Master of Diversion",
+      "attached_to_id": 12,
+      "keywords": [
+       "Enchant:Creature"
+      ]
+     },
+     {
+      "id": 36,
+      "name": "Seraph of Dawn",
+      "types": "Creature - Angel",
+      "text": "Flying, lifelink",
+      "power": 2,
+      "toughness": 4,
+      "keywords": [
+       "Flying",
+       "Lifelink"
+      ]
+     },
+     {
+      "id": 37,
+      "name": "Gurmag Angler",
+      "types": "Creature - Zombie Fish",
+      "text": "Delve (Each card you exile from your graveyard while casting this spell pays for {1}.)",
+      "power": 6,
+      "toughness": 7,
+      "keywords": [
+       "Delve",
+       "Flying"
+      ]
+     },
+     {
+      "id": 38,
+      "name": "Nimbus Wings",
+      "types": "Enchantment - Aura",
+      "text": "Enchant creature\\nEnchanted creature gets +1/+2 and has flying.",
+      "attached_to": "Gurmag Angler",
+      "attached_to_id": 37,
+      "keywords": [
+       "Enchant:Creature"
+      ]
+     }
+    ],
+    "lands_total": 0,
+    "lands_untapped": 0,
+    "mana_available": 0,
+    "graveyard": [],
+    "graveyard_count": 0
+   }
+  ],
+  "hand": [
+   {
+    "id": 1,
+    "name": "Cho-Manno's Blessing",
+    "mana_cost": "{W}{W}",
+    "mana_value": 2,
+    "types": "Enchantment - Aura",
+    "oracle_text": "Flash\\nEnchant creature\\nAs Cho-Manno's Blessing enters, choose a color.\\nEnchanted creature has protection from the chosen color. This effect doesn't remove Cho-Manno's Blessing."
+   },
+   {
+    "id": 2,
+    "name": "Aurora Eidolon",
+    "mana_cost": "{3}{W}",
+    "mana_value": 4,
+    "types": "Creature - Spirit",
+    "oracle_text": "{W}, Sacrifice Aurora Eidolon: Prevent the next 3 damage that would be dealt to any target this turn.\\nWhenever you cast a multicolored spell, you may return Aurora Eidolon from your graveyard to your hand.",
+    "power": 2,
+    "toughness": 2
+   }
+  ],
+  "stack": [],
+  "recent_log": [],
+  "log_size": 3,
+  "known_texts": {
+   "Qarsi Sadist": "{1}{B} [Creature - Human Cleric 1/3] Exploit (When this creature enters, you may sacrifice a creature.)\\nWhen Qarsi Sadist exploits a creature, target opponent loses 2 life and you gain 2 life.",
+   "Agent of Shauku": "{1}{B} [Creature - Human Mercenary 1/1] {1}{B}, Sacrifice a land: Target creature gets +2/+0 until end of turn.",
+   "Blind Hunter": "{2}{W}{B} [Creature - Bat 2/2] Flying\\nHaunt (When this creature dies, exile it haunting target creature.)\\nWhen Blind Hunter enters or the creature it haunts dies, target player loses 2 life and you gain 2 life.",
+   "Monk Realist": "{1}{W} [Creature - Human Monk Cleric 1/1] When Monk Realist enters, destroy target enchantment."
+  }
+ },
+ "kind": {
+  "opponents": 1,
+  "their_life": {
+   "Lathril": 5
+  },
+  "won_by": [
+   "combat damage"
+  ],
+  "plays": 4,
+  "questions": 10,
+  "extra_turns": 0,
+  "shuffles": 0,
+  "attack_wins": "no",
+  "forge_ai_wins_unopposed": false,
+  "random_wins_unopposed": "0/20"
+ },
+ "measure": {
+  "score": 12.8,
+  "bits": 7.5,
+  "decisions": 16,
+  "losing": 6,
+  "trapped": 0,
+  "plays": 3,
+  "forks": 0,
+  "first": [
+   4,
+   4
+  ],
+  "pages": 24
+ },
+ "proof": {
+  "book": [
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Cho-Manno's Blessing {W}{W}",
+    "of": 4,
+    "then": 1
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Cho-Manno's Blessing",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Gurmag Angler 6/7 (Lathril's, Battlefield)",
+    "of": 4,
+    "then": 2
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 3
+   },
+   {
+    "ask": [
+     "choose_entity",
+     "Cho-Manno's Blessing",
+     "Choose a color",
+     "MAIN1"
+    ],
+    "say": "white",
+    "of": 5,
+    "then": 4
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority (go on to the next step)",
+    "of": 2,
+    "then": 5
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Master of Diversion 2/2 [First Strike]: Attack Lathril, 5 life, 2 untapped creature(s) / Sultai Scavenger 3/3 [Delve, Flying]: Attack Lathril, 5 life, 2 untapped creature(s)",
+    "of": 4,
+    "then": 6
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 7
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 8
+   },
+   {
+    "ask": [
+     "declare_blockers",
+     "",
+     "Declare blockers: one choice for each creature that can block",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Gurmag Angler 5/5 [Delve]: Block Teysa Karlov's Master of Diversion 2/2 [First Strike] (attacking you)": 9,
+     "Gurmag Angler 5/5 [Delve]: Don't block": 16
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 10
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_FIRST_STRIKE_DAMAGE"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 11
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Activate Tortured Existence: {B}, Discard a creature card: Return target creature card from your graveyard to your hand.",
+    "of": 2,
+    "then": 12
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Tortured Existence",
+     "Choose targets",
+     "MAIN2"
+    ],
+    "say": "Qarsi Sadist 1/3 (yours, Graveyard)",
+    "of": 5,
+    "then": 13
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Cast Qarsi Sadist {1}{B}",
+    "of": 3,
+    "then": 14
+   },
+   {
+    "ask": [
+     "confirm",
+     "Qarsi Sadist",
+     "Yes or no",
+     "MAIN2"
+    ],
+    "say": "Yes",
+    "of": 2,
+    "then": 15
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "Qarsi Sadist",
+     "Sacrifice 0 to 1 creature",
+     "MAIN2"
+    ],
+    "say": "Qarsi Sadist {1}{B} — Creature - Human Cleric",
+    "of": 3,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 17
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_FIRST_STRIKE_DAMAGE"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 18
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_FIRST_STRIKE_DAMAGE"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 19
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Activate Tortured Existence: {B}, Discard a creature card: Return target creature card from your graveyard to your hand.",
+    "of": 2,
+    "then": 20
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Tortured Existence",
+     "Choose targets",
+     "MAIN2"
+    ],
+    "say": "Qarsi Sadist 1/3 (yours, Graveyard)",
+    "of": 4,
+    "then": 21
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Cast Qarsi Sadist {1}{B}",
+    "of": 3,
+    "then": 22
+   },
+   {
+    "ask": [
+     "confirm",
+     "Qarsi Sadist",
+     "Yes or no",
+     "MAIN2"
+    ],
+    "say": "Yes",
+    "of": 2,
+    "then": 23
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "Qarsi Sadist",
+     "Sacrifice 0 to 1 creature",
+     "MAIN2"
+    ],
+    "say": "Qarsi Sadist {1}{B} — Creature - Human Cleric",
+    "of": 4,
+    "then": -1
+   }
+  ],
+  "cards": [
+   "Cho-Manno's Blessing",
+   "Qarsi Sadist",
+   "Tortured Existence"
+  ],
+  "library": "shown",
+  "runs": 6,
+  "opponents_questions": 1,
+  "whole": true
+ },
+ "source": {
+  "published": "Pauper Puzzles 15: shades of gray",
+  "url": "https://pauperpuzzles.wordpress.com/"
+ },
+ "position": {
+  "names": [
+   "Teysa Karlov",
+   "Lathril"
+  ],
+  "round": 6,
+  "board": [
+   "activeplayer=p0",
+   "activephase=MAIN1",
+   "p0life=1",
+   "p0battlefield=Master of Diversion|Id:1;Lashknife|AttachedTo:1;Sultai Scavenger;Tortured Existence;Swamp;Swamp;Swamp;Plains;Plains",
+   "p0hand=Cho-Manno's Blessing;Aurora Eidolon",
+   "p0graveyard=Qarsi Sadist;Agent of Shauku;Blind Hunter;Monk Realist",
+   "p0library=Plains;Island;Swamp;Mountain;Forest",
+   "p0exile=",
+   "p1life=5",
+   "p1battlefield=Vampiric Link|AttachedTo:1;Seraph of Dawn;Gurmag Angler|Id:2;Nimbus Wings|AttachedTo:2",
+   "p1hand=",
+   "p1graveyard=",
+   "p1library=Plains;Island;Swamp;Mountain;Forest;Plains;Island;Swamp;Mountain;Forest",
+   "p1exile=",
+   "p0command=Teysa Karlov|IsCommander",
+   "p1command=Lathril, Blade of the Elves|IsCommander"
+  ],
+  "copies": [],
+  "commander_damage": [],
+  "commander_casts": [
+   {
+    "owner": 0,
+    "commander": "Teysa Karlov",
+    "n": 4
+   },
+   {
+    "owner": 1,
+    "commander": "Lathril, Blade of the Elves",
+    "n": 4
+   }
+  ]
+ }
+}

@@ -6,14 +6,18 @@ import com.google.gson.JsonObject;
 import forge.ai.ComputerUtilMana;
 import forge.card.CardStateName;
 import forge.card.MagicColor;
+import forge.game.CardTraitBase;
 import forge.game.Game;
 import forge.game.GameEntity;
 import forge.game.GameLogEntry;
 import forge.game.card.Card;
 import forge.game.card.CardCollection;
 import forge.game.card.CardCollectionView;
+import forge.game.card.CardFactory;
 import forge.game.card.CardState;
+import forge.game.card.CardTraitChanges;
 import forge.game.card.CounterType;
+import forge.game.card.ICardTraitChanges;
 import forge.game.combat.Combat;
 import forge.game.keyword.KeywordInterface;
 import forge.game.phase.PhaseHandler;
@@ -22,13 +26,20 @@ import forge.game.spellability.SpellAbility;
 import forge.game.spellability.SpellAbilityStackInstance;
 import forge.game.spellability.TargetChoices;
 import forge.game.zone.ZoneType;
+import forge.item.IPaperCard;
 
 import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.Collection;
 import java.util.Collections;
 import java.util.HashMap;
+import java.util.HashSet;
 import java.util.List;
 import java.util.Map;
+import java.util.Set;
+import java.util.TreeMap;
 import java.util.WeakHashMap;
+import java.util.concurrent.ConcurrentHashMap;
 
 /**
  * Serializes the Forge Game state from a specific seat's perspective (respecting hidden info).
@@ -401,6 +412,67 @@ public final class StateSerializer {
         return String.join(", ", out);
     }
 
+    /**
+     * What a permanent can do beyond its printed text: what a copy was given ("except it has ..."), and what a spell or an ability
+     * gave it. What it has from another permanent is said by that one. Until 2026-12-25 a Progenitor Mimic was the creature
+     * it copied, without a word of the tokens to come.
+     */
+    private static List<String> gained(Card c) {
+        List<CardTraitBase> more = new ArrayList<>();
+        if (!c.getCloneStates().isEmpty() && !c.isFaceDown()) {
+            Set<String> printed = printed(c);
+            traits(c.getCurrentState()).stream().filter(t -> t.isIntrinsic() && !printed.isEmpty() && !printed.contains(written(t))).forEach(more::add);
+        }
+        for (ICardTraitChanges given : c.getChangedCardTraits().column(0L).values()) { // the others are by a permanent's static ability
+            if (given instanceof CardTraitChanges changes) {
+                for (Collection<? extends CardTraitBase> some : Arrays.asList(changes.getAbilities(), changes.getTriggers(), changes.getStaticAbilities(), changes.getReplacements())) {
+                    if (some != null) {
+                        more.addAll(some);
+                    }
+                }
+            }
+        }
+        List<String> out = new ArrayList<>();
+        for (CardTraitBase t : more) {
+            String said = t.getKeyword() != null ? "" : t.toString(); // keywords are listed by themselves
+            if (!said.isEmpty() && !out.contains(said)) {
+                out.add(said);
+            }
+        }
+        return out;
+    }
+
+    private static final Map<String, Set<String>> PRINTED = new ConcurrentHashMap<>();
+
+    /** The abilities and keywords of the card of this name; none if there is no such card. */
+    private static Set<String> printed(Card c) {
+        return PRINTED.computeIfAbsent(c.getName(), name -> {
+            IPaperCard paper = BridgeMain.lookupCard(name);
+            Card card = paper == null ? null : CardFactory.getCard(paper, c.getOwner(), c.getGame());
+            Set<String> said = new HashSet<>();
+            for (CardStateName state : card == null ? List.<CardStateName>of() : card.getStates()) {
+                traits(card.getState(state)).forEach(t -> said.add(written(t)));
+                card.getState(state).getIntrinsicKeywords().forEach(k -> said.add(k.getOriginal()));
+            }
+            return said;
+        });
+    }
+
+    /** What an ability is, whatever the card is called that has it. */
+    private static String written(CardTraitBase t) {
+        return new TreeMap<>(t.getOriginalMapParams()).toString();
+    }
+
+    /** The abilities of a card that is in play. */
+    private static List<CardTraitBase> traits(CardState state) {
+        List<CardTraitBase> all = new ArrayList<>();
+        state.getTriggers().forEach(all::add);
+        state.getStaticAbilities().forEach(all::add);
+        state.getSpellAbilities().stream().filter(sa -> !sa.isSpell()).forEach(all::add);
+        state.getReplacementEffects().forEach(all::add);
+        return all;
+    }
+
     /** The texts of a card's abilities, for an effect with no oracle text of its own. */
     static List<String> abilityTexts(Card c) {
         List<String> out = new ArrayList<>();
@@ -453,6 +525,13 @@ public final class StateSerializer {
             o.addProperty("text", clip(c.getOracleText(), CARD_TEXT));
         } else if (c.isFaceDown() && known(c, viewer)) {
             o.addProperty("text", "Face down, a 2/2 without abilities. Face up: " + clip(c.getState(CardStateName.Original).getOracleText(), CARD_TEXT));
+        }
+        JsonArray gained = new JsonArray();
+        gained(c).forEach(gained::add);
+        if (gained.size() > 0) {
+            o.add("gained", gained);
+        } else if (!c.isFaceDown() && traits(c.getCurrentState()).isEmpty() && c.getKeywords().isEmpty() && !printed(c).isEmpty()) {
+            o.addProperty("lost_abilities", true);
         }
         if (c.isTapped()) o.addProperty("tapped", true);
         if (c.isCommander()) o.addProperty("is_commander", true);

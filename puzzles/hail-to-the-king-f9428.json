@@ -1,0 +1,871 @@
+{
+ "id": "hail-to-the-king-f9428",
+ "scored": "won if the game is won before an opponent takes a turn, or by its draw from an empty library",
+ "to_move": "Trostani",
+ "commander": [
+  "Trostani, Selesnya's Voice"
+ ],
+ "theme": "hail to the king",
+ "shown": {
+  "hands": true,
+  "library": true
+ },
+ "view": {
+  "turn": 1,
+  "round": 6,
+  "phase": "END_OF_TURN",
+  "active_player": "Azusa",
+  "priority_player": "Azusa",
+  "viewer": "Trostani",
+  "is_your_turn": false,
+  "players": [
+   {
+    "name": "Trostani",
+    "life": 11,
+    "alive": true,
+    "hand_count": 3,
+    "library_count": 5,
+    "lands_played_this_turn": 0,
+    "max_land_plays": 1,
+    "command_zone": [
+     {
+      "id": 26,
+      "name": "Trostani, Selesnya's Voice",
+      "mana_cost": "{G}{G}{W}{W}",
+      "mana_value": 4,
+      "types": "Legendary Creature - Dryad",
+      "is_commander": true,
+      "times_cast": 4,
+      "text": "Whenever another creature you control enters, you gain life equal to that creature's toughness.\\n{1}{G}{W}, {T}: Populate. (Create a token that's a copy of a creature token you control.)"
+     }
+    ],
+    "battlefield": [
+     {
+      "id": 11,
+      "name": "Lone Missionary",
+      "types": "Creature - Kor Monk",
+      "text": "When Lone Missionary enters, you gain 4 life.",
+      "power": 2,
+      "toughness": 1,
+      "sick": true
+     },
+     {
+      "id": 12,
+      "name": "Pulsemage Advocate",
+      "types": "Creature - Human Cleric",
+      "text": "{T}: Return three target cards from an opponent's graveyard to their hand. Return target creature card from your graveyard to the battlefield.",
+      "power": 1,
+      "toughness": 3
+     },
+     {
+      "id": 13,
+      "name": "Oracle of Nectars",
+      "types": "Creature - Elf Cleric",
+      "text": "{X}, {T}: You gain X life.",
+      "power": 2,
+      "toughness": 2
+     },
+     {
+      "id": 14,
+      "name": "Spike Feeder",
+      "types": "Creature - Spike",
+      "text": "Spike Feeder enters with two +1/+1 counters on it.\\n{2}, Remove a +1/+1 counter from Spike Feeder: Put a +1/+1 counter on target creature.\\nRemove a +1/+1 counter from Spike Feeder: You gain 2 life.",
+      "power": 2,
+      "toughness": 2,
+      "keywords": [
+       "etbCounter:P1P1:2"
+      ],
+      "counters": {
+       "+1/+1": 2
+      }
+     },
+     {
+      "id": 15,
+      "name": "Plaguemaw Beast",
+      "types": "Creature - Phyrexian Beast",
+      "text": "{T}, Sacrifice a creature: Proliferate. (Choose any number of permanents and/or players, then give each another counter of each kind already there.)",
+      "power": 4,
+      "toughness": 3
+     },
+     {
+      "id": 16,
+      "name": "Mycoid Shepherd",
+      "types": "Creature - Fungus",
+      "text": "Whenever Mycoid Shepherd or another creature you control with power 5 or greater dies, you may gain 5 life.",
+      "power": 5,
+      "toughness": 4
+     },
+     {
+      "id": 17,
+      "name": "Felidar Sovereign",
+      "types": "Creature - Cat Beast",
+      "text": "Vigilance, lifelink\\nAt the beginning of your upkeep, if you have 40 or more life, you win the game.",
+      "power": 4,
+      "toughness": 6,
+      "keywords": [
+       "Vigilance",
+       "Lifelink"
+      ]
+     },
+     {
+      "id": 18,
+      "name": "Midsummer Revel",
+      "types": "Enchantment",
+      "text": "At the beginning of your upkeep, you may put a verse counter on Midsummer Revel.\\n{G}, Sacrifice Midsummer Revel: Create X 3/3 green Beast creature tokens, where X is the number of verse counters on Midsummer Revel.",
+      "counters": {
+       "Verse": 1
+      }
+     },
+     {
+      "id": 19,
+      "name": "Forest",
+      "types": "Basic Land - Forest",
+      "text": "({T}: Add {G}.)"
+     },
+     {
+      "id": 20,
+      "name": "Forest",
+      "types": "Basic Land - Forest",
+      "text": "({T}: Add {G}.)"
+     },
+     {
+      "id": 21,
+      "name": "Forest",
+      "types": "Basic Land - Forest",
+      "text": "({T}: Add {G}.)"
+     },
+     {
+      "id": 22,
+      "name": "Plains",
+      "types": "Basic Land - Plains",
+      "text": "({T}: Add {W}.)"
+     },
+     {
+      "id": 23,
+      "name": "Plains",
+      "types": "Basic Land - Plains",
+      "text": "({T}: Add {W}.)"
+     },
+     {
+      "id": 24,
+      "name": "Plains",
+      "types": "Basic Land - Plains",
+      "text": "({T}: Add {W}.)",
+      "tapped": true
+     },
+     {
+      "id": 25,
+      "name": "Radiant Fountain",
+      "types": "Land",
+      "text": "When Radiant Fountain enters, you gain 2 life.\\n{T}: Add {C}.",
+      "tapped": true
+     }
+    ],
+    "lands_total": 7,
+    "lands_untapped": 5,
+    "mana_available": 5,
+    "mana_sources": [
+     "Forest: {T}: Add {G}.",
+     "Forest: {T}: Add {G}.",
+     "Forest: {T}: Add {G}.",
+     "Plains: {T}: Add {W}.",
+     "Plains: {T}: Add {W}."
+    ],
+    "graveyard": [
+     "Phantom Nomad",
+     "Stingerfling Spider"
+    ],
+    "graveyard_details": [
+     {
+      "name": "Phantom Nomad",
+      "types": "Creature - Spirit Nomad",
+      "mana_value": 2
+     },
+     {
+      "name": "Stingerfling Spider",
+      "types": "Creature - Spider",
+      "mana_value": 5
+     }
+    ],
+    "graveyard_count": 2,
+    "known_library": [
+     {
+      "name": "Plains",
+      "from_top": 1
+     },
+     {
+      "name": "Forest",
+      "from_bottom": 1
+     },
+     {
+      "name": "Island",
+      "from_top": 2
+     },
+     {
+      "name": "Mountain",
+      "from_bottom": 2
+     },
+     {
+      "name": "Swamp",
+      "from_top": 3
+     }
+    ]
+   },
+   {
+    "name": "Azusa",
+    "life": 20,
+    "alive": true,
+    "hand_count": 0,
+    "library_count": 10,
+    "lands_played_this_turn": 0,
+    "max_land_plays": 1,
+    "command_zone": [
+     {
+      "id": 56,
+      "name": "Azusa, Lost but Seeking",
+      "mana_cost": "{2}{G}",
+      "mana_value": 3,
+      "types": "Legendary Creature - Human Monk",
+      "is_commander": true,
+      "times_cast": 4,
+      "text": "You may play two additional lands on each of your turns."
+     }
+    ],
+    "battlefield": [
+     {
+      "id": 41,
+      "name": "Vampire Nighthawk",
+      "types": "Creature - Vampire Shaman",
+      "text": "Flying, deathtouch, lifelink",
+      "tapped": true,
+      "power": 2,
+      "toughness": 3,
+      "keywords": [
+       "Flying",
+       "Deathtouch",
+       "Lifelink",
+       "Trample"
+      ]
+     },
+     {
+      "id": 42,
+      "name": "Archetype of Aggression",
+      "types": "Enchantment Creature - Human Warrior",
+      "text": "Creatures you control have trample.\\nCreatures your opponents control lose trample and can't have or gain trample.",
+      "power": 3,
+      "toughness": 2,
+      "keywords": [
+       "Trample"
+      ]
+     },
+     {
+      "id": 43,
+      "name": "Emrakul's Hatcher",
+      "types": "Creature - Eldrazi Drone",
+      "text": "When Emrakul's Hatcher enters, create three 0/1 colorless Eldrazi Spawn creature tokens. They have \"Sacrifice this creature: Add {C}.\"",
+      "power": 3,
+      "toughness": 3,
+      "keywords": [
+       "Trample"
+      ]
+     },
+     {
+      "id": 44,
+      "name": "Fate Unraveler",
+      "types": "Enchantment Creature - Hag",
+      "text": "Whenever an opponent draws a card, Fate Unraveler deals 1 damage to that player.",
+      "power": 3,
+      "toughness": 4,
+      "keywords": [
+       "Trample"
+      ]
+     },
+     {
+      "id": 45,
+      "name": "Lurebound Scarecrow",
+      "types": "Artifact Creature - Scarecrow",
+      "text": "As Lurebound Scarecrow enters, choose a color.\\nWhen you control no permanents of the chosen color, sacrifice Lurebound Scarecrow.",
+      "power": 4,
+      "toughness": 4,
+      "keywords": [
+       "ETBReplacement:Other:ChooseColor",
+       "Trample"
+      ],
+      "chosen_color": "black"
+     },
+     {
+      "id": 46,
+      "name": "Bearer of the Heavens",
+      "types": "Creature - Giant",
+      "text": "When Bearer of the Heavens dies, destroy all permanents at the beginning of the next end step.",
+      "power": 10,
+      "toughness": 10,
+      "keywords": [
+       "Trample"
+      ]
+     },
+     {
+      "id": 47,
+      "name": "Artisan of Kozilek",
+      "types": "Creature - Eldrazi",
+      "text": "When you cast this spell, you may return target creature card from your graveyard to the battlefield.\\nAnnihilator 2 (Whenever this creature attacks, defending player sacrifices two permanents.)",
+      "power": 10,
+      "toughness": 9,
+      "keywords": [
+       "Annihilator:2",
+       "Trample"
+      ]
+     },
+     {
+      "id": 48,
+      "name": "Leyline of Lightning",
+      "types": "Enchantment",
+      "text": "If Leyline of Lightning is in your opening hand, you may begin the game with it on the battlefield.\\nWhenever you cast a spell, you may pay {1}. If you do, Leyline of Lightning deals 1 damage to target player or planeswalker."
+     },
+     {
+      "id": 49,
+      "name": "Swamp",
+      "types": "Basic Land - Swamp",
+      "text": "({T}: Add {B}.)"
+     },
+     {
+      "id": 50,
+      "name": "Swamp",
+      "types": "Basic Land - Swamp",
+      "text": "({T}: Add {B}.)",
+      "tapped": true
+     },
+     {
+      "id": 51,
+      "name": "Swamp",
+      "types": "Basic Land - Swamp",
+      "text": "({T}: Add {B}.)",
+      "tapped": true
+     },
+     {
+      "id": 52,
+      "name": "Mountain",
+      "types": "Basic Land - Mountain",
+      "text": "({T}: Add {R}.)"
+     },
+     {
+      "id": 53,
+      "name": "Mountain",
+      "types": "Basic Land - Mountain",
+      "text": "({T}: Add {R}.)",
+      "tapped": true
+     },
+     {
+      "id": 54,
+      "name": "Mountain",
+      "types": "Basic Land - Mountain",
+      "text": "({T}: Add {R}.)",
+      "tapped": true
+     },
+     {
+      "id": 55,
+      "name": "Mountain",
+      "types": "Basic Land - Mountain",
+      "text": "({T}: Add {R}.)",
+      "tapped": true
+     }
+    ],
+    "lands_total": 7,
+    "lands_untapped": 2,
+    "mana_available": 2,
+    "graveyard": [
+     "Lightning Bolt",
+     "Doom Blade"
+    ],
+    "graveyard_details": [
+     {
+      "name": "Lightning Bolt",
+      "types": "Instant",
+      "mana_value": 1
+     },
+     {
+      "name": "Doom Blade",
+      "types": "Instant",
+      "mana_value": 2
+     }
+    ],
+    "graveyard_count": 2
+   }
+  ],
+  "hand": [
+   {
+    "id": 1,
+    "name": "Mutant's Prey",
+    "mana_cost": "{G}",
+    "mana_value": 1,
+    "types": "Instant",
+    "oracle_text": "Target creature you control with a +1/+1 counter on it fights target creature an opponent controls. (Each deals damage equal to its power to the other.)"
+   },
+   {
+    "id": 2,
+    "name": "Cursebreak",
+    "mana_cost": "{1}{W}",
+    "mana_value": 2,
+    "types": "Instant",
+    "oracle_text": "Destroy target enchantment. You gain 2 life."
+   },
+   {
+    "id": 3,
+    "name": "Meditation Puzzle",
+    "mana_cost": "{3}{W}{W}",
+    "mana_value": 5,
+    "types": "Instant",
+    "oracle_text": "Convoke (Your creatures can help cast this spell. Each creature you tap while casting this spell pays for {1} or one mana of that creature's color.)\\nYou gain 8 life."
+   }
+  ],
+  "stack": [],
+  "recent_log": [],
+  "log_size": 5,
+  "known_texts": {
+   "Phantom Nomad": "{1}{W} [Creature - Spirit Nomad 0/0] Phantom Nomad enters with two +1/+1 counters on it.\\nIf damage would be dealt to Phantom Nomad, prevent that damage. Remove a +1/+1 counter from Phantom Nomad.",
+   "Stingerfling Spider": "{4}{G} [Creature - Spider 2/5] Reach\\nWhen Stingerfling Spider enters, you may destroy target creature with flying.",
+   "Lightning Bolt": "{R} [Instant] Lightning Bolt deals 3 damage to any target.",
+   "Doom Blade": "{1}{B} [Instant] Destroy target nonblack creature."
+  }
+ },
+ "kind": {
+  "opponents": 1,
+  "their_life": {
+   "Azusa": 20
+  },
+  "won_by": [
+   "Felidar Sovereign wins the game"
+  ],
+  "plays": 8,
+  "questions": 20,
+  "extra_turns": 0,
+  "shuffles": 0,
+  "attack_wins": "unopposed",
+  "forge_ai_wins_unopposed": false,
+  "random_wins_unopposed": "0/20"
+ },
+ "measure": {},
+ "proof": {
+  "book": [
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Azusa's turn: choose a play or pass",
+     "END_OF_TURN"
+    ],
+    "say": "Activate Spike Feeder: {2}, Remove a +1/+1 counter from CARDNAME: Put a +1/+1 counter on target creature.",
+    "of": 9,
+    "then": 1
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Spike Feeder",
+     "Choose targets",
+     "END_OF_TURN"
+    ],
+    "say": "Felidar Sovereign 4/6 (yours, Battlefield)",
+    "of": 14,
+    "then": 2
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Azusa's turn: choose a play or pass",
+     "END_OF_TURN"
+    ],
+    "say": "Pass priority",
+    "of": 9,
+    "then": 3
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Azusa's turn: choose a play or pass",
+     "END_OF_TURN"
+    ],
+    "say": "Cast Mutant's Prey {G}",
+    "of": 9,
+    "then": 4
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Mutant's Prey",
+     "Choose targets",
+     "END_OF_TURN"
+    ],
+    "say": "Felidar Sovereign 5/7 (yours, Battlefield)",
+    "of": 2,
+    "then": 5
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Mutant's Prey",
+     "Choose targets",
+     "END_OF_TURN"
+    ],
+    "say": "Vampire Nighthawk 2/3 (Azusa's, Battlefield)",
+    "of": 7,
+    "then": 6
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Azusa's turn: choose a play or pass",
+     "END_OF_TURN"
+    ],
+    "say": "Pass priority",
+    "of": 7,
+    "then": 7
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Azusa's turn: choose a play or pass",
+     "END_OF_TURN"
+    ],
+    "say": "Pass priority",
+    "of": 8,
+    "then": 8
+   },
+   {
+    "ask": [
+     "confirm",
+     "Mycoid Shepherd",
+     "Use this optional triggered ability",
+     "END_OF_TURN"
+    ],
+    "say": "Yes: put it on the stack",
+    "of": 2,
+    "then": 9
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Azusa's turn: choose a play or pass",
+     "END_OF_TURN"
+    ],
+    "say": "Cast Cursebreak {1}{W}",
+    "of": 8,
+    "then": 10
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Cursebreak",
+     "Choose targets",
+     "END_OF_TURN"
+    ],
+    "say": "Fate Unraveler 3/4 (Azusa's, Battlefield)",
+    "of": 4,
+    "then": 11
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Azusa's turn: choose a play or pass",
+     "END_OF_TURN"
+    ],
+    "say": "Pass priority",
+    "of": 6,
+    "then": 12
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Azusa's turn: choose a play or pass",
+     "END_OF_TURN"
+    ],
+    "say": "Pass priority",
+    "of": 6,
+    "then": 13
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Azusa's turn: choose a play or pass",
+     "END_OF_TURN"
+    ],
+    "say": "Activate Pulsemage Advocate: {T}: Return three target cards from an opponent's graveyard to their hand. Return target creature card from your graveyard to the battlefield.",
+    "of": 6,
+    "then": 14
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Pulsemage Advocate",
+     "Choose targets",
+     "END_OF_TURN"
+    ],
+    "say": "Fate Unraveler 3/4 (Azusa's, Graveyard) / Lurebound Scarecrow 4/4 (Azusa's, Graveyard) / Vampire Nighthawk 2/3 (Azusa's, Graveyard)",
+    "of": 10,
+    "then": 15
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Pulsemage Advocate",
+     "Choose targets",
+     "END_OF_TURN"
+    ],
+    "say": "Felidar Sovereign 4/6 (yours, Graveyard)",
+    "of": 3,
+    "then": 16
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Azusa's turn: choose a play or pass",
+     "END_OF_TURN"
+    ],
+    "say": "Pass priority",
+    "of": 5,
+    "then": 17
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Azusa's turn: choose a play or pass",
+     "END_OF_TURN"
+    ],
+    "say": "Cast Meditation Puzzle {3}{W}{W}",
+    "of": 5,
+    "then": 18
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "Meditation Puzzle",
+     "Convoke: tap up to 5 of your creatures, each paying {1} or one mana of its color",
+     "END_OF_TURN"
+    ],
+    "say": "Felidar Sovereign {4}{W}{W} — Creature - Cat Beast / Lone Missionary {1}{W} — Creature - Kor Monk / Mycoid Shepherd {1}{G}{G}{W} — Creature - Fungus / Oracle of Nectars {2}{G/W} — Creature - Elf Cleric / Spike Feeder {1}{G}{G} — Creature - Spike",
+    "of": 60,
+    "then": 19
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Azusa's turn: choose a play or pass",
+     "END_OF_TURN"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 20
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Azusa's turn: choose a play or pass",
+     "END_OF_TURN"
+    ],
+    "say": "Activate Plaguemaw Beast: {T}, Sacrifice a creature: Proliferate.",
+    "of": 3,
+    "then": 21
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "Plaguemaw Beast",
+     "Sacrifice 1 to pay: Sacrifice a creature",
+     "END_OF_TURN"
+    ],
+    "say": "Mycoid Shepherd {1}{G}{G}{W} — Creature - Fungus",
+    "of": 7,
+    "then": 22
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Azusa's turn: choose a play or pass",
+     "END_OF_TURN"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 23
+   },
+   {
+    "ask": [
+     "confirm",
+     "Mycoid Shepherd",
+     "Use this optional triggered ability",
+     "END_OF_TURN"
+    ],
+    "say": "Yes: put it on the stack",
+    "of": 2,
+    "then": 24
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Azusa's turn: choose a play or pass",
+     "END_OF_TURN"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 25
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "Plaguemaw Beast",
+     "Choose any number of permanents and/or players for proliferate",
+     "END_OF_TURN"
+    ],
+    "say": "Spike Feeder {1}{G}{G} — Creature - Spike",
+    "of": 4,
+    "then": 26
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Azusa's turn: choose a play or pass",
+     "END_OF_TURN"
+    ],
+    "say": "Activate Spike Feeder: Remove a +1/+1 counter from CARDNAME: You gain 2 life.",
+    "of": 2,
+    "then": 27
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Azusa's turn: choose a play or pass",
+     "END_OF_TURN"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 28
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Azusa's turn: choose a play or pass",
+     "END_OF_TURN"
+    ],
+    "say": "Activate Spike Feeder: Remove a +1/+1 counter from CARDNAME: You gain 2 life.",
+    "of": 2,
+    "then": 29
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "",
+     "Order your simultaneous triggers: list all of them, the first to resolve first",
+     "UPKEEP"
+    ],
+    "say": "Midsummer Revel (trigger) / Felidar Sovereign (trigger)",
+    "of": 1,
+    "then": 30
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "UPKEEP"
+    ],
+    "say": "Pass priority",
+    "of": 1,
+    "then": 31
+   },
+   {
+    "ask": [
+     "confirm",
+     "Midsummer Revel",
+     "Use this optional triggered ability",
+     "UPKEEP"
+    ],
+    "say": "Yes: put it on the stack",
+    "of": 2,
+    "then": 32
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "UPKEEP"
+    ],
+    "say": "Pass priority",
+    "of": 1,
+    "then": -1
+   }
+  ],
+  "cards": [
+   "Cursebreak",
+   "Meditation Puzzle",
+   "Mutant's Prey",
+   "Plaguemaw Beast",
+   "Pulsemage Advocate",
+   "Spike Feeder"
+  ],
+  "library": "shown",
+  "runs": 3,
+  "opponents_questions": 0,
+  "whole": true
+ },
+ "source": {
+  "published": "Perplexing Chimera 40: hail to the king",
+  "url": "https://perplexingchimera.com/"
+ },
+ "position": {
+  "names": [
+   "Trostani",
+   "Azusa"
+  ],
+  "round": 6,
+  "board": [
+   "activeplayer=p1",
+   "activephase=END_OF_TURN",
+   "p0life=11",
+   "p0battlefield=Lone Missionary|SummonSick;Pulsemage Advocate;Oracle of Nectars;Spike Feeder|Counters:P1P1=2;Plaguemaw Beast;Mycoid Shepherd;Felidar Sovereign;Midsummer Revel|Counters:VERSE=1;Forest;Forest;Forest;Plains;Plains;Plains|Tapped;Radiant Fountain|Tapped",
+   "p0hand=Mutant's Prey;Cursebreak;Meditation Puzzle",
+   "p0graveyard=Phantom Nomad;Stingerfling Spider",
+   "p0library=Plains;Island;Swamp;Mountain;Forest",
+   "p0exile=",
+   "p1life=20",
+   "p1battlefield=Vampire Nighthawk|Tapped;Archetype of Aggression;Emrakul's Hatcher;Fate Unraveler;Lurebound Scarecrow|ChosenColor:black;Bearer of the Heavens;Artisan of Kozilek;Leyline of Lightning;Swamp;Swamp|Tapped;Swamp|Tapped;Mountain;Mountain|Tapped;Mountain|Tapped;Mountain|Tapped",
+   "p1hand=",
+   "p1graveyard=Lightning Bolt;Doom Blade",
+   "p1library=Plains;Island;Swamp;Mountain;Forest;Plains;Island;Swamp;Mountain;Forest",
+   "p1exile=",
+   "p0command=Trostani, Selesnya's Voice|IsCommander",
+   "p1command=Azusa, Lost but Seeking|IsCommander"
+  ],
+  "copies": [],
+  "commander_damage": [],
+  "commander_casts": [
+   {
+    "owner": 0,
+    "commander": "Trostani, Selesnya's Voice",
+    "n": 4
+   },
+   {
+    "owner": 1,
+    "commander": "Azusa, Lost but Seeking",
+    "n": 4
+   }
+  ],
+  "opening": []
+ }
+}

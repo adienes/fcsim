@@ -1,0 +1,553 @@
+{
+ "id": "waking-life-0ff1e",
+ "scored": "won if the game is won before an opponent takes a turn, or by its draw from an empty library",
+ "to_move": "Winota",
+ "commander": [
+  "Winota, Joiner of Forces"
+ ],
+ "theme": "waking life",
+ "shown": {
+  "hands": true,
+  "library": true
+ },
+ "view": {
+  "turn": 1,
+  "round": 6,
+  "phase": "MAIN1",
+  "active_player": "Winota",
+  "priority_player": "Winota",
+  "viewer": "Winota",
+  "is_your_turn": true,
+  "players": [
+   {
+    "name": "Winota",
+    "life": 1,
+    "alive": true,
+    "hand_count": 3,
+    "library_count": 5,
+    "lands_played_this_turn": 0,
+    "max_land_plays": 1,
+    "command_zone": [
+     {
+      "id": 26,
+      "name": "Winota, Joiner of Forces",
+      "mana_cost": "{2}{R}{W}",
+      "mana_value": 4,
+      "types": "Legendary Creature - Human Warrior",
+      "is_commander": true,
+      "times_cast": 4,
+      "text": "Whenever a non-Human creature you control attacks, look at the top six cards of your library. You may put a Human creature card from among them onto the battlefield tapped and attacking. It gains indestructible until end of turn. Put the rest of the cards on the bottom of your library in a random order."
+     }
+    ],
+    "battlefield": [
+     {
+      "id": 17,
+      "name": "Mountain",
+      "types": "Basic Land - Mountain",
+      "text": "({T}: Add {R}.)"
+     },
+     {
+      "id": 18,
+      "name": "Mountain",
+      "types": "Basic Land - Mountain",
+      "text": "({T}: Add {R}.)"
+     },
+     {
+      "id": 19,
+      "name": "Mountain",
+      "types": "Basic Land - Mountain",
+      "text": "({T}: Add {R}.)"
+     },
+     {
+      "id": 20,
+      "name": "Mountain",
+      "types": "Basic Land - Mountain",
+      "text": "({T}: Add {R}.)"
+     },
+     {
+      "id": 21,
+      "name": "Mountain",
+      "types": "Basic Land - Mountain",
+      "text": "({T}: Add {R}.)"
+     },
+     {
+      "id": 22,
+      "name": "Mountain",
+      "types": "Basic Land - Mountain",
+      "text": "({T}: Add {R}.)"
+     },
+     {
+      "id": 23,
+      "name": "Plains",
+      "types": "Basic Land - Plains",
+      "text": "({T}: Add {W}.)"
+     },
+     {
+      "id": 24,
+      "name": "Plains",
+      "types": "Basic Land - Plains",
+      "text": "({T}: Add {W}.)"
+     },
+     {
+      "id": 25,
+      "name": "Plains",
+      "types": "Basic Land - Plains",
+      "text": "({T}: Add {W}.)"
+     }
+    ],
+    "lands_total": 9,
+    "lands_untapped": 9,
+    "mana_available": 9,
+    "mana_sources": [
+     "Mountain: {T}: Add {R}.",
+     "Mountain: {T}: Add {R}.",
+     "Mountain: {T}: Add {R}.",
+     "Mountain: {T}: Add {R}.",
+     "Mountain: {T}: Add {R}.",
+     "Mountain: {T}: Add {R}.",
+     "Plains: {T}: Add {W}.",
+     "Plains: {T}: Add {W}.",
+     "Plains: {T}: Add {W}."
+    ],
+    "graveyard": [
+     "Forge Devil",
+     "Altac Bloodseeker",
+     "Lightning Strike",
+     "Paragon of Fierce Defiance",
+     "Selfless Cathar",
+     "Torch Fiend",
+     "Scrapyard Mongrel",
+     "Kinsbaile Skirmisher"
+    ],
+    "graveyard_details": [
+     {
+      "name": "Forge Devil",
+      "types": "Creature - Devil",
+      "mana_value": 1
+     },
+     {
+      "name": "Altac Bloodseeker",
+      "types": "Creature - Human Berserker",
+      "mana_value": 2
+     },
+     {
+      "name": "Lightning Strike",
+      "types": "Instant",
+      "mana_value": 2
+     },
+     {
+      "name": "Paragon of Fierce Defiance",
+      "types": "Creature - Human Warrior",
+      "mana_value": 4
+     },
+     {
+      "name": "Selfless Cathar",
+      "types": "Creature - Human Cleric",
+      "mana_value": 1
+     },
+     {
+      "name": "Torch Fiend",
+      "types": "Creature - Devil",
+      "mana_value": 2
+     },
+     {
+      "name": "Scrapyard Mongrel",
+      "types": "Creature - Dog",
+      "mana_value": 4
+     },
+     {
+      "name": "Kinsbaile Skirmisher",
+      "types": "Creature - Kithkin Soldier",
+      "mana_value": 2
+     }
+    ],
+    "graveyard_count": 8,
+    "known_library": [
+     {
+      "name": "Plains",
+      "from_top": 1
+     },
+     {
+      "name": "Forest",
+      "from_bottom": 1
+     },
+     {
+      "name": "Island",
+      "from_top": 2
+     },
+     {
+      "name": "Mountain",
+      "from_bottom": 2
+     },
+     {
+      "name": "Swamp",
+      "from_top": 3
+     }
+    ]
+   },
+   {
+    "name": "Olivia Voldaren",
+    "life": 6,
+    "alive": true,
+    "hand_count": 0,
+    "library_count": 10,
+    "lands_played_this_turn": 0,
+    "max_land_plays": 1,
+    "command_zone": [
+     {
+      "id": 53,
+      "name": "Olivia Voldaren",
+      "mana_cost": "{2}{B}{R}",
+      "mana_value": 4,
+      "types": "Legendary Creature - Vampire",
+      "is_commander": true,
+      "times_cast": 4,
+      "text": "Flying\\n{1}{R}: Olivia Voldaren deals 1 damage to another target creature. That creature becomes a Vampire in addition to its other types. Put a +1/+1 counter on Olivia Voldaren.\\n{3}{B}{B}: Gain control of target Vampire for as long as you control Olivia Voldaren."
+     }
+    ],
+    "battlefield": [
+     {
+      "id": 39,
+      "name": "Military Intelligence",
+      "types": "Enchantment",
+      "text": "Whenever you attack with two or more creatures, draw a card."
+     },
+     {
+      "id": 40,
+      "name": "Typhoid Rats",
+      "types": "Creature - Rat",
+      "text": "Deathtouch (Any amount of damage this deals to a creature is enough to destroy it.)",
+      "tapped": true,
+      "power": 1,
+      "toughness": 1,
+      "keywords": [
+       "Deathtouch"
+      ]
+     },
+     {
+      "id": 41,
+      "name": "Carrion Crow",
+      "types": "Creature - Zombie Bird",
+      "text": "Flying (This creature can't be blocked except by creatures with flying or reach.)\\nCarrion Crow enters tapped.",
+      "tapped": true,
+      "power": 2,
+      "toughness": 2,
+      "keywords": [
+       "Flying"
+      ]
+     },
+     {
+      "id": 42,
+      "name": "Jorubai Murk Lurker",
+      "types": "Creature - Leech",
+      "text": "Jorubai Murk Lurker gets +1/+1 as long as you control a Swamp.\\n{1}{B}: Target creature gains lifelink until end of turn. (Damage dealt by the creature also causes its controller to gain that much life.)",
+      "tapped": true,
+      "power": 2,
+      "toughness": 4
+     },
+     {
+      "id": 43,
+      "name": "Juggernaut",
+      "types": "Artifact Creature - Juggernaut",
+      "text": "Juggernaut attacks each combat if able.\\nJuggernaut can't be blocked by Walls.",
+      "tapped": true,
+      "power": 5,
+      "toughness": 3
+     },
+     {
+      "id": 44,
+      "name": "Swamp",
+      "types": "Basic Land - Swamp",
+      "text": "({T}: Add {B}.)",
+      "tapped": true
+     },
+     {
+      "id": 45,
+      "name": "Swamp",
+      "types": "Basic Land - Swamp",
+      "text": "({T}: Add {B}.)",
+      "tapped": true
+     },
+     {
+      "id": 46,
+      "name": "Swamp",
+      "types": "Basic Land - Swamp",
+      "text": "({T}: Add {B}.)",
+      "tapped": true
+     },
+     {
+      "id": 47,
+      "name": "Swamp",
+      "types": "Basic Land - Swamp",
+      "text": "({T}: Add {B}.)",
+      "tapped": true
+     },
+     {
+      "id": 48,
+      "name": "Swamp",
+      "types": "Basic Land - Swamp",
+      "text": "({T}: Add {B}.)",
+      "tapped": true
+     },
+     {
+      "id": 49,
+      "name": "Island",
+      "types": "Basic Land - Island",
+      "text": "({T}: Add {U}.)",
+      "tapped": true
+     },
+     {
+      "id": 50,
+      "name": "Island",
+      "types": "Basic Land - Island",
+      "text": "({T}: Add {U}.)",
+      "tapped": true
+     },
+     {
+      "id": 51,
+      "name": "Island",
+      "types": "Basic Land - Island",
+      "text": "({T}: Add {U}.)",
+      "tapped": true
+     },
+     {
+      "id": 52,
+      "name": "Island",
+      "types": "Basic Land - Island",
+      "text": "({T}: Add {U}.)",
+      "tapped": true
+     }
+    ],
+    "lands_total": 9,
+    "lands_untapped": 0,
+    "mana_available": 0,
+    "graveyard": [],
+    "graveyard_count": 0
+   }
+  ],
+  "hand": [
+   {
+    "id": 1,
+    "name": "Sanctified Charge",
+    "mana_cost": "{4}{W}",
+    "mana_value": 5,
+    "types": "Instant",
+    "oracle_text": "Creatures you control get +2/+1 until end of turn. White creatures you control also gain first strike until end of turn. (They deal combat damage before creatures without first strike.)"
+   },
+   {
+    "id": 2,
+    "name": "Return to the Ranks",
+    "mana_cost": "{X}{W}{W}",
+    "mana_value": 2,
+    "types": "Sorcery",
+    "oracle_text": "Convoke (Your creatures can help cast this spell. Each creature you tap while casting this spell pays for {1} or one mana of that creature's color.)\\nReturn X target creature cards with mana value 2 or less from your graveyard to the battlefield."
+   },
+   {
+    "id": 3,
+    "name": "Thundering Giant",
+    "mana_cost": "{3}{R}{R}",
+    "mana_value": 5,
+    "types": "Creature - Giant",
+    "oracle_text": "Haste (This creature can attack and {T} as soon as it comes under your control.)",
+    "power": 4,
+    "toughness": 3
+   }
+  ],
+  "stack": [],
+  "recent_log": [],
+  "log_size": 4,
+  "known_texts": {
+   "Forge Devil": "{R} [Creature - Devil 1/1] When Forge Devil enters, it deals 1 damage to target creature and 1 damage to you.",
+   "Altac Bloodseeker": "{1}{R} [Creature - Human Berserker 2/1] Whenever a creature an opponent controls dies, Altac Bloodseeker gets +2/+0 and gains first strike and haste until end of turn. (It deals combat damage before creatures without first strike, and it can attack and {T} as soon as it comes under your control.)",
+   "Lightning Strike": "{1}{R} [Instant] Lightning Strike deals 3 damage to any target.",
+   "Paragon of Fierce Defiance": "{3}{R} [Creature - Human Warrior 2/2] Other red creatures you control get +1/+1.\\n{R}, {T}: Another target red creature you control gains haste until end of turn. (It can attack and {T} this turn.)",
+   "Selfless Cathar": "{W} [Creature - Human Cleric 1/1] {1}{W}, Sacrifice Selfless Cathar: Creatures you control get +1/+1 until end of turn.",
+   "Torch Fiend": "{1}{R} [Creature - Devil 2/1] {R}, Sacrifice Torch Fiend: Destroy target artifact.",
+   "Scrapyard Mongrel": "{3}{R} [Creature - Dog 3/3] As long as you control an artifact, Scrapyard Mongrel gets +2/+0 and has trample. (It can deal excess combat damage to the player or planeswalker it's attacking.)",
+   "Kinsbaile Skirmisher": "{1}{W} [Creature - Kithkin Soldier 2/2] When Kinsbaile Skirmisher enters, target creature gets +1/+1 until end of turn."
+  }
+ },
+ "kind": {
+  "opponents": 1,
+  "their_life": {
+   "Olivia Voldaren": 6
+  },
+  "won_by": [
+   "combat damage"
+  ],
+  "plays": 4,
+  "questions": 7,
+  "extra_turns": 0,
+  "shuffles": 0,
+  "attack_wins": "no",
+  "forge_ai_wins_unopposed": false,
+  "random_wins_unopposed": "0/20"
+ },
+ "measure": {},
+ "proof": {
+  "book": [
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Return to the Ranks {X}{W}{W}",
+    "of": 4,
+    "then": 1
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Return to the Ranks",
+     "Choose X",
+     "MAIN1"
+    ],
+    "say": "4",
+    "of": 8,
+    "then": 2
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Return to the Ranks",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Altac Bloodseeker 2/1 (yours, Graveyard) / Kinsbaile Skirmisher 2/2 (yours, Graveyard) / Selfless Cathar 1/1 (yours, Graveyard) / Torch Fiend 2/1 (yours, Graveyard)",
+    "of": 5,
+    "then": 3
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Kinsbaile Skirmisher",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Altac Bloodseeker 2/1 (yours, Battlefield)",
+    "of": 8,
+    "then": 4
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 5
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Activate Torch Fiend: {R}, Sacrifice CARDNAME: Destroy target artifact.",
+    "of": 3,
+    "then": 6
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 7
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 8
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Activate Selfless Cathar: {1}{W}, Sacrifice CARDNAME: Creatures you control get +1/+1 until end of turn.",
+    "of": 2,
+    "then": 9
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Altac Bloodseeker 6/3 [First Strike, Haste]: Attack Olivia Voldaren, 6 life, 0 untapped creature(s)",
+    "of": 2,
+    "then": -1
+   }
+  ],
+  "cards": [
+   "Return to the Ranks",
+   "Selfless Cathar",
+   "Torch Fiend"
+  ],
+  "library": "shown",
+  "runs": 3,
+  "opponents_questions": 0,
+  "whole": true
+ },
+ "source": {
+  "published": "Perplexing Chimera 13: waking life",
+  "url": "https://perplexingchimera.com/"
+ },
+ "position": {
+  "names": [
+   "Winota",
+   "Olivia Voldaren"
+  ],
+  "round": 6,
+  "board": [
+   "activeplayer=p0",
+   "activephase=MAIN1",
+   "p0life=1",
+   "p0battlefield=Mountain;Mountain;Mountain;Mountain;Mountain;Mountain;Plains;Plains;Plains",
+   "p0hand=Sanctified Charge;Return to the Ranks;Thundering Giant",
+   "p0graveyard=Forge Devil;Altac Bloodseeker;Lightning Strike;Paragon of Fierce Defiance;Selfless Cathar;Torch Fiend;Scrapyard Mongrel;Kinsbaile Skirmisher",
+   "p0library=Plains;Island;Swamp;Mountain;Forest",
+   "p0exile=",
+   "p1life=6",
+   "p1battlefield=Military Intelligence;Typhoid Rats|Tapped;Carrion Crow|Tapped;Jorubai Murk Lurker|Tapped;Juggernaut|Tapped;Swamp|Tapped;Swamp|Tapped;Swamp|Tapped;Swamp|Tapped;Swamp|Tapped;Island|Tapped;Island|Tapped;Island|Tapped;Island|Tapped",
+   "p1hand=",
+   "p1graveyard=",
+   "p1library=Plains;Island;Swamp;Mountain;Forest;Plains;Island;Swamp;Mountain;Forest",
+   "p1exile=",
+   "p0command=Winota, Joiner of Forces|IsCommander",
+   "p1command=Olivia Voldaren|IsCommander"
+  ],
+  "copies": [],
+  "commander_damage": [],
+  "commander_casts": [
+   {
+    "owner": 0,
+    "commander": "Winota, Joiner of Forces",
+    "n": 4
+   },
+   {
+    "owner": 1,
+    "commander": "Olivia Voldaren",
+    "n": 4
+   }
+  ]
+ }
+}

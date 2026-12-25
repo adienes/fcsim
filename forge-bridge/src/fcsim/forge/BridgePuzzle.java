@@ -4,11 +4,9 @@ import com.google.common.eventbus.Subscribe;
 import com.google.gson.JsonArray;
 import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;
-import forge.ImageKeys;
 import forge.StaticData;
 import forge.card.GamePieceType;
 import forge.deck.Deck;
-import forge.game.CardTraitBase;
 import forge.game.Game;
 import forge.game.GameEndReason;
 import forge.game.GameLogEntry;
@@ -31,7 +29,6 @@ import forge.game.player.PlayerOutcome;
 import forge.game.player.RegisteredPlayer;
 import forge.game.spellability.SpellAbility;
 import forge.game.trigger.TriggerHandler;
-import forge.game.zone.PlayerZone;
 import forge.game.phase.PhaseType;
 import forge.game.zone.ZoneType;
 import forge.item.IPaperCard;
@@ -42,146 +39,22 @@ import java.util.Collections;
 import java.util.EnumSet;
 import java.util.List;
 import java.util.Map;
-import java.util.Random;
 
 /**
- * A position from a game, kept as a puzzle: one player to move, who has to win before an opponent takes a turn.
+ * A puzzle: a position, and one player to move who has to win before an opponent takes a turn.
  *
- * {@link #save} writes the board of a running game as Forge's own state text (the format of its puzzle files), with what
- * that leaves out of a Commander game: the commander damage dealt, how often each commander was cast, and the players'
- * names. {@link #run} deals that position in a new game and plays it from there: every seat is asked over the protocol, so
- * the caller chooses the opponents' answers too, and the game stops as lost when a turn begins that is not the solver's.
- *
- * Forge's text also makes a token bare, without its abilities, and a copy the card it is printed as; so a token is written by
- * its script, and "copies" says what each copy copies and with what exceptions.
- *
- * A saved position is a position of its own: what neither can carry (an effect until end of turn, a permission to play a
- * card in exile, who goaded a creature) is not in it. The caller proves a line in the position as it is dealt
- * here, not in the game it came from; "views", what each seat is shown, come with both so that the two can be compared.
+ * {@link #run} deals it in a new game and plays it from there: every seat is asked over the protocol, so the caller chooses the
+ * opponents' answers too, and the game stops as lost when a turn begins that is not the solver's. A position is Forge's own
+ * state text (the format of its puzzle files), and what that leaves out of a Commander game: the players' names, the commander
+ * damage dealt, how often each commander was cast, and in "copies" what a permanent is a copy of ("except": how it differs,
+ * where that is not what its own card says).
  */
 final class BridgePuzzle {
     private BridgePuzzle() {}
 
-    static JsonObject save(Game game) {
-        List<Player> players = new ArrayList<>(game.getPlayers());
-        GameState text = new GameState();
-        text.initFromGame(game);
-        JsonObject out = new JsonObject();
-        JsonArray copies = new JsonArray();
-        JsonArray lines = new JsonArray();
-        text.toString().lines().forEach(l -> lines.add(withTokensAndCopies(l, players, copies)));
-        out.add("board", lines);
-        out.add("copies", copies);
-        JsonArray names = new JsonArray();
-        JsonArray damage = new JsonArray();
-        JsonArray casts = new JsonArray();
-        for (Player p : players) {
-            names.add(p.getName());
-            for (Map.Entry<Card, Integer> e : p.getCommanderDamage()) {
-                int owner = players.indexOf(e.getKey().getOwner());
-                if (owner >= 0 && e.getValue() != null && e.getValue() > 0) { // the commander of a player who is out deals no more
-                    damage.add(commanderFact(owner, e.getKey(), e.getValue(), players.indexOf(p)));
-                }
-            }
-            for (Card c : p.getCommanders()) {
-                if (p.getCommanderCast(c) > 0) {
-                    casts.add(commanderFact(players.indexOf(p), c, p.getCommanderCast(c), -1));
-                }
-            }
-        }
-        out.add("names", names);
-        out.addProperty("round", GameTracker.roundOf(game));
-        out.add("commander_damage", damage);
-        out.add("commander_casts", casts);
-        out.add("views", views(game));
-        return out;
-    }
-
-    /** A player's battlefield line with each token named by its script; what is a copy goes to `copies`, by its place in play. */
-    private static String withTokensAndCopies(String line, List<Player> players, JsonArray copies) {
-        java.util.regex.Matcher m = java.util.regex.Pattern.compile("p(\\d)battlefield=(.+)").matcher(line);
-        if (!m.matches()) {
-            return line;
-        }
-        int seat = Integer.parseInt(m.group(1));
-        List<Card> cards = new ArrayList<>();
-        for (Card c : players.get(seat).getGame().getCardsIncludePhasingIn(ZoneType.Battlefield)) {
-            if (c.getZone().getPlayer() == players.get(seat) && !(c instanceof DetachedCardEffect) && (c.isToken() || c.getPaperCard() != null)) {
-                cards.add(c);
-            }
-        }
-        String[] written = m.group(2).split(";");
-        if (written.length != cards.size()) {
-            throw new IllegalStateException(written.length + " permanents written of " + cards.size());
-        }
-        int tokens = 0;
-        int others = 0;
-        for (int i = 0; i < written.length; i++) {
-            Card c = cards.get(i);
-            int place = c.isToken() ? tokens++ : others++; // Forge puts the tokens into play first
-            Card of = null;
-            CardTraitBase cause = null;
-            if (!c.getCloneStates().isEmpty()) {
-                forge.game.card.CardCloneStates last = null;
-                for (forge.game.card.CardCloneStates states : c.getCloneStates().values()) {
-                    last = states;
-                }
-                of = last.getOrigin();
-                cause = last.getSource();
-            } else if (c.isToken() && tokenScript(c) != null) {
-                written[i] = "T:" + tokenScript(c) + written[i].substring(modifiersFrom(written[i]));
-            } else if (c.isToken() && c.getPaperCard() != null) {
-                of = c;
-                cause = c.getTokenSpawningAbility();
-            }
-            if (of != null) {
-                JsonObject o = new JsonObject();
-                o.addProperty("player", seat);
-                o.addProperty("token", c.isToken());
-                o.addProperty("place", place);
-                if (of.isToken() && tokenScript(of) != null) {
-                    o.addProperty("of_token", tokenScript(of));
-                } else {
-                    o.addProperty("of", BridgeMain.lookupCard(of.getName()) != null || of.getPaperCard() == null ? of.getName() : of.getPaperCard().getName());
-                }
-                if (of.getCurrentStateName() == forge.card.CardStateName.Backside) {
-                    o.addProperty("back", true);
-                }
-                JsonObject params = new JsonObject();
-                if (cause != null) {
-                    cause.getMapParams().forEach(params::addProperty);
-                }
-                o.add("except", params);
-                copies.add(o);
-            }
-        }
-        return "p" + seat + "battlefield=" + String.join(";", written);
-    }
-
     private static int modifiersFrom(String element) {
         int bar = element.indexOf('|');
         return bar < 0 ? element.length() : bar;
-    }
-
-    /** The script a token was made from, or null: a copy of a card has none. */
-    private static String tokenScript(Card token) {
-        String image = ImageKeys.getTokenImageName(token.getImageKey() == null ? "" : token.getImageKey());
-        if (image == null) {
-            return null;
-        }
-        String script = image.split("\\|")[0];
-        return StaticData.instance().getAllTokens().containsRule(script) ? script : null;
-    }
-
-    private static JsonObject commanderFact(int owner, Card commander, int n, int to) {
-        JsonObject o = new JsonObject();
-        o.addProperty("owner", owner);
-        o.addProperty("commander", commander.getPaperCard() != null ? commander.getPaperCard().getName() : commander.getName());
-        o.addProperty("n", n);
-        if (to >= 0) {
-            o.addProperty("to", to);
-        }
-        return o;
     }
 
     private static JsonArray views(Game game) {
@@ -339,8 +212,12 @@ final class BridgePuzzle {
             }
             SpellAbility cause = new SpellAbility.EmptySa(token ? ApiType.CopyPermanent : ApiType.Clone, c);
             cause.setCardState(c.getState(forge.card.CardStateName.Original)); // where its picture's set is looked up
-            fact.getAsJsonObject("except").entrySet().forEach(e -> cause.putParam(e.getKey(), e.getValue().getAsString()));
             c.removeCloneStates(); // what it copied as it was put back
+            if (fact.has("except")) {
+                fact.getAsJsonObject("except").entrySet().forEach(e -> cause.putParam(e.getKey(), e.getValue().getAsString()));
+            } else {
+                exceptions(c).forEach(cause::putParam);
+            }
             c.addCloneState(CardFactory.getCloneStates(copied, c, cause), owner.getGame().getNextTimestamp());
             com.google.common.collect.Multiset<CounterType> counters = com.google.common.collect.HashMultiset.create();
             for (String counter : fact.get("counters").getAsString().split(",")) {
@@ -349,6 +226,21 @@ final class BridgePuzzle {
                 }
             }
             c.setCounters(counters);
+        }
+
+        /** "... as a copy of any creature, except ...": what the card itself says of the copies that it becomes. */
+        private static Map<String, String> exceptions(Card c) {
+            List<SpellAbility> all = new ArrayList<>(c.getSpellAbilities());
+            c.getTriggers().forEach(t -> all.add(t.ensureAbility()));
+            c.getReplacementEffects().forEach(r -> all.add(r.ensureAbility()));
+            for (SpellAbility whole : all) {
+                for (SpellAbility sa = whole; sa != null; sa = sa.getSubAbility()) {
+                    if (sa.getApi() == ApiType.Clone) {
+                        return sa.getMapParams();
+                    }
+                }
+            }
+            return Map.of();
         }
 
         private static Card commander(List<Player> players, JsonObject fact) {
@@ -457,14 +349,13 @@ final class BridgePuzzle {
     }
 
     /**
-     * Plays a saved position. "state": what {@link #save} wrote (its "views" are not read); "solver": the seat to move, by
-     * place in "names"; "seed": the shuffles and coin flips from here on. "shuffle": "all" libraries are shuffled first, by
-     * the seed, or those of the "others". The state may say more than a saved one: "goal": "survive" to the solver's next turn,
-     * where a puzzle is otherwise to win before an opponent's turn begins, or at its draw from an empty library; "turns"
-     * ({@link Loader#turns}); "opening", what the player whose turn it is does first, unasked, before it passes (a spell
-     * of theirs is on the stack as the puzzle begins). "lean": questions carry a key of the position instead
-     * of the board, for a search; "whole_keys": the text it is made from. "tap_by_hand": the solver may tap its lands for mana one by one. "show_hands",
-     * "show_library": the solver is told the opponents' hands and the order of its own library.
+     * Plays a position. "state": the position; "solver": the seat to move, by place in "names"; "seed": the shuffles and coin
+     * flips from here on. The state may say more: "goal": "survive" to the solver's next turn, where a puzzle is otherwise to
+     * win before an opponent's turn begins, or at its draw from an empty library; "turns" ({@link Loader#turns}); "opening",
+     * what the player whose turn it is does first, unasked, before it passes (a spell of theirs is on the stack as the puzzle
+     * begins). "lean": questions carry a key of the position instead of the board, for a search; "whole_keys": the text it is
+     * made from. "tap_by_hand": the solver may tap its lands for mana one by one. "show_hands", "show_library": the solver is
+     * told the opponents' hands and the order of its own library.
      */
     static JsonObject run(JsonObject cmd, BridgeProtocol protocol) {
         JsonObject saved = cmd.getAsJsonObject("state");
@@ -508,20 +399,6 @@ final class BridgePuzzle {
         try {
             match.startGame(game, () -> {
                 new Loader(saved).deal(game);
-                String shuffled = cmd.has("shuffle") ? cmd.get("shuffle").getAsString() : "";
-                if (!shuffled.isEmpty()) {
-                    Random order = new Random(seed);
-                    for (Player p : seats) {
-                        if (p == solver && !"all".equals(shuffled)) {
-                            continue;
-                        }
-                        PlayerZone library = p.getZone(ZoneType.Library);
-                        List<Card> cards = new ArrayList<>();
-                        library.getCards().forEach(cards::add);
-                        Collections.shuffle(cards, order);
-                        library.setCards(cards);
-                    }
-                }
                 LlmPlayerController pilot = lobbies.get(solverSeat).getLastController();
                 if (cmd.has("show_hands") && cmd.get("show_hands").getAsBoolean()) {
                     seats.stream().filter(p -> p != solver).forEach(p -> pilot.tell(p.getCardsIn(ZoneType.Hand)));

@@ -485,10 +485,6 @@ public final class LlmPlayerController extends PlayerControllerAi {
         }
         seat.llmCalls++;
         JsonObject resp = protocol.request(req);
-        if (resp != null && resp.has("save")) { // the board as it is now, for a puzzle: the same question comes again with it
-            req.add("saved", BridgePuzzle.save(game));
-            resp = protocol.request(req);
-        }
         if (resp != null && resp.has("end_game")) { // the caller has what it came for: the game is over, as a draw
             game.setGameOver(forge.game.GameEndReason.Draw);
             return null;
@@ -4190,18 +4186,19 @@ public final class LlmPlayerController extends PlayerControllerAi {
         List<Card> noted = new ArrayList<>(libraryPicks);
         libraryPicks.clear();
         libraryPicksFor = null;
-        if (bypassLlm() || cards == null || cards.size() < 2 || destinationZone != ZoneType.Library
-                || !orderedMoveToTopOfLibrary(destinationZone, source) || groupSame(cards).size() == 1) {
+        boolean onTop = orderedMoveToTopOfLibrary(destinationZone, source);
+        if (bypassLlm() || cards == null || cards.size() < 2 || destinationZone != ZoneType.Library || !onTop && !withinReach(cards)
+                || groupSame(cards).size() == 1) {
             return super.orderMoveToZoneList(cards, destinationZone, source);
         }
         List<Card> top = noted.size() == cards.size() && new HashSet<>(noted).equals(new HashSet<>(cards)) ? noted : null;
         if (top == null) {
-            if (inLoop("the order of cards on top of a library")) {
+            if (inLoop("the order of cards put into a library")) {
                 return super.orderMoveToZoneList(cards, destinationZone, source);
             }
             try {
-                top = pickCards(sourceName(source), "Put these cards on top of the library in the order you choose: list all "
-                        + "of them, the top card first", null, cards, cards.size(), cards.size(), true);
+                top = pickCards(sourceName(source), "Put these cards on " + (onTop ? "top" : "the bottom") + " of the library in the order "
+                        + "you choose: list all of them, the top" + (onTop ? "" : "most") + " card first", null, cards, cards.size(), cards.size(), true);
             } catch (Exception e) {
                 System.err.println("[fcsim-bridge] orderMoveToZoneList fallback: " + e);
                 fallback("bridge: orderMoveToZoneList: " + e);
@@ -4211,8 +4208,17 @@ public final class LlmPlayerController extends PlayerControllerAi {
             }
         }
         List<Card> moves = new ArrayList<>(top);
-        Collections.reverse(moves); // moved onto the top one at a time: the last one moved ends on top
+        if (onTop) {
+            Collections.reverse(moves); // moved onto the top one at a time: the last one moved ends on top
+        }
         return new CardCollection(moves);
+    }
+
+    /** Whether cards that go to the bottom of a library may soon be drawn: with three others above them their order is not asked for. */
+    private static boolean withinReach(CardCollectionView cards) {
+        CardCollection others = new CardCollection(cards.getFirst().getOwner().getCardsIn(ZoneType.Library));
+        others.removeAll(cards);
+        return others.size() < 3;
     }
 
     /**

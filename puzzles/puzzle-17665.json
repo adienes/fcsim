@@ -1,0 +1,1351 @@
+{
+ "id": "puzzle-17665",
+ "scored": "won if the game is won within 2 turns of the player to move",
+ "to_move": "Brago",
+ "commander": [
+  "Brago, King Eternal"
+ ],
+ "theme": "Puzzle 8",
+ "shown": {
+  "hands": true,
+  "library": true
+ },
+ "view": {
+  "turn": 1,
+  "round": 6,
+  "phase": "MAIN1",
+  "active_player": "Brago",
+  "priority_player": "Brago",
+  "viewer": "Brago",
+  "is_your_turn": true,
+  "players": [
+   {
+    "name": "Brago",
+    "life": 4,
+    "alive": true,
+    "hand_count": 4,
+    "library_count": 2,
+    "lands_played_this_turn": 0,
+    "max_land_plays": 1,
+    "command_zone": [
+     {
+      "id": 18,
+      "name": "Brago, King Eternal",
+      "mana_cost": "{2}{W}{U}",
+      "mana_value": 4,
+      "types": "Legendary Creature - Spirit Noble",
+      "is_commander": true,
+      "times_cast": 4,
+      "text": "Flying\\nWhenever Brago, King Eternal deals combat damage to a player, exile any number of target nonland permanents you control, then return those cards to the battlefield under their owner's control."
+     }
+    ],
+    "battlefield": [
+     {
+      "id": 7,
+      "name": "Mindslaver",
+      "types": "Legendary Artifact",
+      "text": "{4}, {T}, Sacrifice Mindslaver: You control target player during that player's next turn. (You see all cards that player could see and make all decisions for the player.)"
+     },
+     {
+      "id": 8,
+      "name": "Plains",
+      "types": "Basic Land - Plains",
+      "text": "({T}: Add {W}.)"
+     },
+     {
+      "id": 9,
+      "name": "Plains",
+      "types": "Basic Land - Plains",
+      "text": "({T}: Add {W}.)"
+     },
+     {
+      "id": 10,
+      "name": "Cloudpost",
+      "types": "Land - Locus",
+      "text": "Cloudpost enters tapped.\\n{T}: Add {C} for each Locus on the battlefield."
+     },
+     {
+      "id": 11,
+      "name": "Cloudpost",
+      "types": "Land - Locus",
+      "text": "Cloudpost enters tapped.\\n{T}: Add {C} for each Locus on the battlefield."
+     },
+     {
+      "id": 12,
+      "name": "Wastes",
+      "types": "Basic Land",
+      "text": "{T}: Add {C}.",
+      "tapped": true
+     },
+     {
+      "id": 13,
+      "name": "Ur-Golem's Eye",
+      "types": "Artifact",
+      "text": "{T}: Add {C}{C}."
+     },
+     {
+      "id": 14,
+      "name": "Gemstone Array",
+      "types": "Artifact",
+      "text": "{2}: Put a charge counter on Gemstone Array.\\nRemove a charge counter from Gemstone Array: Add one mana of any color.",
+      "counters": {
+       "Charge": 3
+      }
+     },
+     {
+      "id": 15,
+      "name": "Glorious Anthem",
+      "types": "Enchantment",
+      "text": "Creatures you control get +1/+1."
+     },
+     {
+      "id": 16,
+      "name": "Glorious Anthem",
+      "types": "Enchantment",
+      "text": "Creatures you control get +1/+1."
+     },
+     {
+      "id": 17,
+      "name": "Ivory Mask",
+      "types": "Enchantment",
+      "text": "You have shroud. (You can't be the target of spells or abilities.)"
+     }
+    ],
+    "lands_total": 5,
+    "lands_untapped": 4,
+    "mana_available": 9,
+    "mana_sources": [
+     "Plains: {T}: Add {W}.",
+     "Plains: {T}: Add {W}.",
+     "Cloudpost: {T}: Add {C} for each Locus on the battlefield.",
+     "Cloudpost: {T}: Add {C} for each Locus on the battlefield.",
+     "Ur-Golem's Eye: {T}: Add {C}{C}.",
+     "Gemstone Array: Remove a charge counter from Gemstone Array: Add one mana of any color."
+    ],
+    "graveyard": [],
+    "graveyard_count": 0,
+    "known_library": [
+     {
+      "name": "Cloudpost",
+      "from_top": 1
+     },
+     {
+      "name": "Plains",
+      "from_bottom": 1
+     }
+    ]
+   },
+   {
+    "name": "Olivia Voldaren",
+    "life": 19,
+    "alive": true,
+    "hand_count": 3,
+    "library_count": 2,
+    "lands_played_this_turn": 0,
+    "max_land_plays": 1,
+    "command_zone": [
+     {
+      "id": 46,
+      "name": "Olivia Voldaren",
+      "mana_cost": "{2}{B}{R}",
+      "mana_value": 4,
+      "types": "Legendary Creature - Vampire",
+      "is_commander": true,
+      "times_cast": 4,
+      "text": "Flying\\n{1}{R}: Olivia Voldaren deals 1 damage to another target creature. That creature becomes a Vampire in addition to its other types. Put a +1/+1 counter on Olivia Voldaren.\\n{3}{B}{B}: Gain control of target Vampire for as long as you control Olivia Voldaren."
+     }
+    ],
+    "battlefield": [
+     {
+      "id": 27,
+      "name": "Mountain",
+      "types": "Basic Land - Mountain",
+      "text": "({T}: Add {R}.)",
+      "tapped": true
+     },
+     {
+      "id": 28,
+      "name": "Mountain",
+      "types": "Basic Land - Mountain",
+      "text": "({T}: Add {R}.)",
+      "tapped": true
+     },
+     {
+      "id": 29,
+      "name": "Mountain",
+      "types": "Basic Land - Mountain",
+      "text": "({T}: Add {R}.)",
+      "tapped": true
+     },
+     {
+      "id": 30,
+      "name": "Mountain",
+      "types": "Basic Land - Mountain",
+      "text": "({T}: Add {R}.)",
+      "tapped": true
+     },
+     {
+      "id": 31,
+      "name": "Mountain",
+      "types": "Basic Land - Mountain",
+      "text": "({T}: Add {R}.)",
+      "tapped": true
+     },
+     {
+      "id": 32,
+      "name": "Mountain",
+      "types": "Basic Land - Mountain",
+      "text": "({T}: Add {R}.)",
+      "tapped": true
+     },
+     {
+      "id": 33,
+      "name": "Mountain",
+      "types": "Basic Land - Mountain",
+      "text": "({T}: Add {R}.)",
+      "tapped": true
+     },
+     {
+      "id": 34,
+      "name": "Mountain",
+      "types": "Basic Land - Mountain",
+      "text": "({T}: Add {R}.)",
+      "tapped": true
+     },
+     {
+      "id": 35,
+      "name": "Mountain",
+      "types": "Basic Land - Mountain",
+      "text": "({T}: Add {R}.)",
+      "tapped": true
+     },
+     {
+      "id": 36,
+      "name": "Mountain",
+      "types": "Basic Land - Mountain",
+      "text": "({T}: Add {R}.)",
+      "tapped": true
+     },
+     {
+      "id": 37,
+      "name": "Mountain",
+      "types": "Basic Land - Mountain",
+      "text": "({T}: Add {R}.)",
+      "tapped": true
+     },
+     {
+      "id": 38,
+      "name": "Grand Melee",
+      "types": "Enchantment",
+      "text": "All creatures attack each combat if able.\\nAll creatures block each combat if able."
+     },
+     {
+      "id": 39,
+      "name": "Goblin Piledriver",
+      "types": "Creature - Goblin Warrior",
+      "text": "Protection from blue (This creature can't be blocked, targeted, dealt damage, or enchanted by anything blue.)\\nWhenever Goblin Piledriver attacks, it gets +2/+0 until end of turn for each other attacking Goblin.",
+      "tapped": true,
+      "power": 1,
+      "toughness": 2,
+      "keywords": [
+       "Protection from blue"
+      ]
+     },
+     {
+      "id": 40,
+      "name": "Goblin Piledriver",
+      "types": "Creature - Goblin Warrior",
+      "text": "Protection from blue (This creature can't be blocked, targeted, dealt damage, or enchanted by anything blue.)\\nWhenever Goblin Piledriver attacks, it gets +2/+0 until end of turn for each other attacking Goblin.",
+      "tapped": true,
+      "power": 1,
+      "toughness": 2,
+      "keywords": [
+       "Protection from blue"
+      ]
+     },
+     {
+      "id": 41,
+      "name": "Goblin Piledriver",
+      "types": "Creature - Goblin Warrior",
+      "text": "Protection from blue (This creature can't be blocked, targeted, dealt damage, or enchanted by anything blue.)\\nWhenever Goblin Piledriver attacks, it gets +2/+0 until end of turn for each other attacking Goblin.",
+      "tapped": true,
+      "power": 1,
+      "toughness": 2,
+      "keywords": [
+       "Protection from blue"
+      ]
+     },
+     {
+      "id": 42,
+      "name": "Goblin Piledriver",
+      "types": "Creature - Goblin Warrior",
+      "text": "Protection from blue (This creature can't be blocked, targeted, dealt damage, or enchanted by anything blue.)\\nWhenever Goblin Piledriver attacks, it gets +2/+0 until end of turn for each other attacking Goblin.",
+      "tapped": true,
+      "power": 1,
+      "toughness": 2,
+      "keywords": [
+       "Protection from blue"
+      ]
+     },
+     {
+      "id": 43,
+      "name": "Goblin Goon",
+      "types": "Creature - Goblin Mutant",
+      "text": "Goblin Goon can't attack unless you control more creatures than defending player.\\nGoblin Goon can't block unless you control more creatures than attacking player.",
+      "tapped": true,
+      "power": 6,
+      "toughness": 6
+     },
+     {
+      "id": 44,
+      "name": "Goblin Sharpshooter",
+      "types": "Creature - Goblin",
+      "text": "This creature doesn't untap during your untap step.\\nWhenever a creature dies, untap this creature.\\n{T}: This creature deals 1 damage to any target.",
+      "tapped": true,
+      "power": 1,
+      "toughness": 1
+     },
+     {
+      "id": 45,
+      "name": "Anodet Lurker",
+      "types": "Artifact Creature - Construct",
+      "text": "When Anodet Lurker dies, you gain 3 life.",
+      "tapped": true,
+      "power": 3,
+      "toughness": 3
+     }
+    ],
+    "lands_total": 11,
+    "lands_untapped": 0,
+    "mana_available": 0,
+    "graveyard": [],
+    "graveyard_count": 0,
+    "known_library": [
+     {
+      "name": "Tooth of Chiss-Goria",
+      "from_top": 1
+     },
+     {
+      "name": "Plains",
+      "from_bottom": 1
+     }
+    ],
+    "known_hand": [
+     "Shrapnel Blast",
+     "Avarice Totem",
+     "Oblivion Stone"
+    ]
+   }
+  ],
+  "hand": [
+   {
+    "id": 1,
+    "name": "Akroma, Angel of Wrath",
+    "mana_cost": "{5}{W}{W}{W}",
+    "mana_value": 8,
+    "types": "Legendary Creature - Angel",
+    "oracle_text": "Flying, first strike, vigilance, trample, haste, protection from black and from red",
+    "power": 6,
+    "toughness": 6
+   },
+   {
+    "id": 2,
+    "name": "Wing Shards",
+    "mana_cost": "{1}{W}{W}",
+    "mana_value": 3,
+    "types": "Instant",
+    "oracle_text": "Target player sacrifices an attacking creature.\\nStorm (When you cast this spell, copy it for each spell cast before it this turn. You may choose new targets for the copies.)"
+   },
+   {
+    "id": 3,
+    "name": "Wing Shards",
+    "mana_cost": "{1}{W}{W}",
+    "mana_value": 3,
+    "types": "Instant",
+    "oracle_text": "Target player sacrifices an attacking creature.\\nStorm (When you cast this spell, copy it for each spell cast before it this turn. You may choose new targets for the copies.)"
+   },
+   {
+    "id": 4,
+    "name": "Retaliate",
+    "mana_cost": "{2}{W}{W}",
+    "mana_value": 4,
+    "types": "Instant",
+    "oracle_text": "Destroy all creatures that dealt damage to you this turn."
+   }
+  ],
+  "stack": [],
+  "recent_log": [],
+  "log_size": 5,
+  "known_texts": {
+   "Cloudpost": "[Land - Locus] Cloudpost enters tapped.\\n{T}: Add {C} for each Locus on the battlefield.",
+   "Tooth of Chiss-Goria": "{3} [Artifact] Flash\\nAffinity for artifacts (This spell costs {1} less to cast for each artifact you control.)\\n{T}: Target creature gets +1/+0 until end of turn.",
+   "Shrapnel Blast": "{1}{R} [Instant] As an additional cost to cast this spell, sacrifice an artifact.\\nShrapnel Blast deals 5 damage to any target.",
+   "Avarice Totem": "{1} [Artifact] {5}: Exchange control of Avarice Totem and target nonland permanent.",
+   "Oblivion Stone": "{3} [Artifact] {4}, {T}: Put a fate counter on target permanent.\\n{5}, {T}, Sacrifice Oblivion Stone: Destroy each nonland permanent without a fate counter on it, then remove all fate counters from all permanents."
+  }
+ },
+ "kind": {
+  "opponents": 1,
+  "their_life": {
+   "Olivia Voldaren": 19
+  },
+  "won_by": [
+   "combat damage"
+  ],
+  "plays": 28,
+  "questions": 64,
+  "extra_turns": 0,
+  "shuffles": 0,
+  "attack_wins": "no",
+  "forge_ai_wins_unopposed": false,
+  "random_wins_unopposed": "0/20"
+ },
+ "measure": {},
+ "proof": {
+  "book": [
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Activate Cloudpost: {T}: Add {C} for each Locus on the battlefield.",
+    "of": 11,
+    "then": 1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Activate Ur-Golem's Eye: {T}: Add {C}{C}.",
+    "of": 11,
+    "then": 2
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Activate Mindslaver: {4}, {T}, Sacrifice CARDNAME: You control target player during that player's next turn.",
+    "of": 10,
+    "then": 3
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 8,
+    "then": 4
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority (go on to the next step)",
+    "of": 8,
+    "then": 5
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Pass priority",
+    "of": 8,
+    "then": 6
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Pass priority (go on to the next step)",
+    "of": 8,
+    "then": 7
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "END_OF_TURN"
+    ],
+    "say": "Pass priority",
+    "of": 8,
+    "then": 8
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Olivia Voldaren's turn: choose a play or pass",
+     "UPKEEP"
+    ],
+    "say": "Pass priority",
+    "of": 6,
+    "then": 9
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Olivia Voldaren's turn: choose a play or pass",
+     "DRAW"
+    ],
+    "say": "Pass priority",
+    "of": 6,
+    "then": 10
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Avarice Totem {1}",
+    "of": 6,
+    "then": 11
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 4,
+    "then": 12
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Olivia Voldaren's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 6,
+    "then": 13
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Activate Avarice Totem: {5}: Exchange control of CARDNAME and target nonland permanent.",
+    "of": 6,
+    "then": 14
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Avarice Totem",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Goblin Goon 6/6 (yours, Battlefield)",
+    "of": 10,
+    "then": 15
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Activate Avarice Totem: {5}: Exchange control of CARDNAME and target nonland permanent.",
+    "of": 5,
+    "then": 16
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Avarice Totem",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Ur-Golem's Eye (Brago's, Battlefield)",
+    "of": 10,
+    "then": 17
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Olivia Voldaren's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 6,
+    "then": 18
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Olivia Voldaren's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 7,
+    "then": 19
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority (go on to the next step)",
+    "of": 2,
+    "then": 20
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Olivia Voldaren's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Wing Shards {1}{W}{W}",
+    "of": 6,
+    "then": 21
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Olivia Voldaren's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 22
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 23
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 24
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Olivia Voldaren's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 25
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 26
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Olivia Voldaren's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 27
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Tooth of Chiss-Goria {3}",
+    "of": 2,
+    "then": 28
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Olivia Voldaren's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 29
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority (go on to the next step)",
+    "of": 2,
+    "then": 30
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Olivia Voldaren's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 31
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Olivia Voldaren's turn: choose a play or pass",
+     "COMBAT_BEGIN"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 32
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Anodet Lurker 3/3: Attack Brago, 4 life, 1 untapped creature(s) / Goblin Piledriver 1/2 [Protection from blue]: Attack Brago, 4 life, 1 untapped creature(s) / Goblin Piledriver 1/2 [Protection from blue]: Attack Brago, 4 life, 1 untapped creature(s) / Goblin Piledriver 1/2 [Protection from blue]: Attack Brago, 4 life, 1 untapped creature(s) / Goblin Piledriver 1/2 [Protection from blue]: Attack Brago, 4 life, 1 untapped creature(s)",
+    "of": 1,
+    "then": 33
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 34
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Olivia Voldaren's turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Activate Gemstone Array: Remove a charge counter from CARDNAME: Add one mana of any color.",
+    "of": 2,
+    "then": 35
+   },
+   {
+    "ask": [
+     "choose_entity",
+     "Gemstone Array",
+     "Select Mana to Produce",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "white",
+    "of": 5,
+    "then": 36
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Olivia Voldaren's turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Activate Gemstone Array: Remove a charge counter from CARDNAME: Add one mana of any color.",
+    "of": 2,
+    "then": 37
+   },
+   {
+    "ask": [
+     "choose_entity",
+     "Gemstone Array",
+     "Select Mana to Produce",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "white",
+    "of": 5,
+    "then": 38
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Olivia Voldaren's turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Activate Gemstone Array: Remove a charge counter from CARDNAME: Add one mana of any color.",
+    "of": 4,
+    "then": 39
+   },
+   {
+    "ask": [
+     "choose_entity",
+     "Gemstone Array",
+     "Select Mana to Produce",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "white",
+    "of": 5,
+    "then": 40
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Olivia Voldaren's turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Cast Wing Shards {1}{W}{W}",
+    "of": 3,
+    "then": 41
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 42
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "",
+     "Order your simultaneous triggers: list all of them, the first to resolve first",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Wing Shards (a copy) / Wing Shards (a copy) / Wing Shards (a copy)",
+    "of": 1,
+    "then": 43
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 44
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "Wing Shards",
+     "Sacrifice 1 Creature",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Goblin Piledriver {1}{R} — Creature - Goblin Warrior (4 copies)",
+    "of": 2,
+    "then": 45
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 46
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Activate Goblin Sharpshooter: {T}: This creature deals 1 damage to any target.",
+    "of": 3,
+    "then": 47
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Goblin Sharpshooter",
+     "Choose targets",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Olivia Voldaren (you), 19 life",
+    "of": 5,
+    "then": 48
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 49
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 50
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "Wing Shards",
+     "Sacrifice 1 Creature",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Goblin Piledriver {1}{R} — Creature - Goblin Warrior (3 copies)",
+    "of": 2,
+    "then": 51
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 52
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Activate Goblin Sharpshooter: {T}: This creature deals 1 damage to any target.",
+    "of": 3,
+    "then": 53
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Goblin Sharpshooter",
+     "Choose targets",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Olivia Voldaren (you), 18 life",
+    "of": 5,
+    "then": 54
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 55
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 56
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "Wing Shards",
+     "Sacrifice 1 Creature",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Goblin Piledriver {1}{R} — Creature - Goblin Warrior (2 copies)",
+    "of": 2,
+    "then": 57
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 58
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Activate Goblin Sharpshooter: {T}: This creature deals 1 damage to any target.",
+    "of": 3,
+    "then": 59
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Goblin Sharpshooter",
+     "Choose targets",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Olivia Voldaren (you), 17 life",
+    "of": 5,
+    "then": 60
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 61
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 62
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "Wing Shards",
+     "Sacrifice 1 Creature",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Goblin Piledriver {1}{R} — Creature - Goblin Warrior",
+    "of": 2,
+    "then": 63
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 64
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Activate Goblin Sharpshooter: {T}: This creature deals 1 damage to any target.",
+    "of": 3,
+    "then": 65
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Goblin Sharpshooter",
+     "Choose targets",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Goblin Sharpshooter 1/1 (yours, Battlefield)",
+    "of": 4,
+    "then": 66
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Activate Tooth of Chiss-Goria: {T}: Target creature gets +1/+0 until end of turn.",
+    "of": 2,
+    "then": 67
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Tooth of Chiss-Goria",
+     "Choose targets",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Goblin Goon 8/8 (Brago's, Battlefield)",
+    "of": 3,
+    "then": 68
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Play Cloudpost",
+    "of": 7,
+    "then": 69
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Activate Cloudpost: {T}: Add {C} for each Locus on the battlefield.",
+    "of": 6,
+    "then": 70
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Activate Cloudpost: {T}: Add {C} for each Locus on the battlefield.",
+    "of": 6,
+    "then": 71
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Activate Wastes: {T}: Add {C}.",
+    "of": 5,
+    "then": 72
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Activate Gemstone Array: {2}: Put a charge counter on CARDNAME.",
+    "of": 4,
+    "then": 73
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 4,
+    "then": 74
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Activate Gemstone Array: Remove a charge counter from CARDNAME: Add one mana of any color.",
+    "of": 6,
+    "then": 75
+   },
+   {
+    "ask": [
+     "choose_entity",
+     "Gemstone Array",
+     "Select Mana to Produce",
+     "MAIN1"
+    ],
+    "say": "white",
+    "of": 5,
+    "then": 76
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Activate Plains: {T}: Add {W}.",
+    "of": 5,
+    "then": 77
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Activate Plains: {T}: Add {W}.",
+    "of": 5,
+    "then": 78
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Akroma, Angel of Wrath {5}{W}{W}{W}",
+    "of": 4,
+    "then": 79
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Akroma, Angel of Wrath 8/8 [First Strike, Flying, Haste, Trample, Vigilance]: Attack Olivia Voldaren, 16 life, 0 untapped creature(s) / Goblin Goon 8/8: Attack Olivia Voldaren, 16 life, 0 untapped creature(s)",
+    "of": 1,
+    "then": -1
+   }
+  ],
+  "cards": [
+   "Akroma, Angel of Wrath",
+   "Avarice Totem",
+   "Cloudpost",
+   "Gemstone Array",
+   "Goblin Sharpshooter",
+   "Mindslaver",
+   "Plains",
+   "Tooth of Chiss-Goria",
+   "Ur-Golem's Eye",
+   "Wastes",
+   "Wing Shards"
+  ],
+  "library": "shown",
+  "runs": 3,
+  "opponents_questions": 0,
+  "whole": true
+ },
+ "source": {
+  "published": "Star City Games 6: Puzzle 8",
+  "url": "https://articles.starcitygames.com/articles/magic-puzzles-in-play-vol-3-knowing-your-outs/",
+  "changed": "a tapped Wastes is added for the one mana that the printed solution carried from one step of combat to the next, as the rules had it until 2009; under the known top card of each library lies a Plains"
+ },
+ "position": {
+  "names": [
+   "Brago",
+   "Olivia Voldaren"
+  ],
+  "round": 6,
+  "board": [
+   "activeplayer=p0",
+   "activephase=MAIN1",
+   "p0life=4",
+   "p0battlefield=Mindslaver;Plains;Plains;Cloudpost;Cloudpost;Wastes|Tapped;Ur-Golem's Eye;Gemstone Array|Counters:CHARGE=3;Glorious Anthem;Glorious Anthem;Ivory Mask",
+   "p0hand=Akroma, Angel of Wrath;Wing Shards;Wing Shards;Retaliate",
+   "p0graveyard=",
+   "p0library=Cloudpost;Plains",
+   "p0exile=",
+   "p1life=19",
+   "p1battlefield=Mountain|Tapped;Mountain|Tapped;Mountain|Tapped;Mountain|Tapped;Mountain|Tapped;Mountain|Tapped;Mountain|Tapped;Mountain|Tapped;Mountain|Tapped;Mountain|Tapped;Mountain|Tapped;Grand Melee;Goblin Piledriver|Tapped;Goblin Piledriver|Tapped;Goblin Piledriver|Tapped;Goblin Piledriver|Tapped;Goblin Goon|Tapped;Goblin Sharpshooter|Tapped;Anodet Lurker|Tapped",
+   "p1hand=Shrapnel Blast;Avarice Totem;Oblivion Stone",
+   "p1graveyard=",
+   "p1library=Tooth of Chiss-Goria;Plains",
+   "p1exile=",
+   "p0command=Brago, King Eternal|IsCommander",
+   "p1command=Olivia Voldaren|IsCommander"
+  ],
+  "copies": [],
+  "commander_damage": [],
+  "commander_casts": [
+   {
+    "owner": 0,
+    "commander": "Brago, King Eternal",
+    "n": 4
+   },
+   {
+    "owner": 1,
+    "commander": "Olivia Voldaren",
+    "n": 4
+   }
+  ],
+  "tap_by_hand": true,
+  "turns": 2
+ }
+}

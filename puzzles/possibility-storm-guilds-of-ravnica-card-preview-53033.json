@@ -1,0 +1,632 @@
+{
+ "id": "possibility-storm-guilds-of-ravnica-card-preview-53033",
+ "scored": "won if the game is won before an opponent takes a turn, or by its draw from an empty library",
+ "to_move": "Kess",
+ "commander": [
+  "Kess, Dissident Mage"
+ ],
+ "theme": "Possibility Storm - Guilds of Ravnica #00 (Card Preview)",
+ "shown": {
+  "hands": true,
+  "library": true
+ },
+ "view": {
+  "turn": 1,
+  "round": 6,
+  "phase": "MAIN1",
+  "active_player": "Kess",
+  "priority_player": "Kess",
+  "viewer": "Kess",
+  "is_your_turn": true,
+  "players": [
+   {
+    "name": "Kess",
+    "life": 20,
+    "alive": true,
+    "hand_count": 6,
+    "library_count": 40,
+    "lands_played_this_turn": 0,
+    "max_land_plays": 1,
+    "command_zone": [
+     {
+      "id": 57,
+      "name": "Kess, Dissident Mage",
+      "mana_cost": "{1}{U}{B}{R}",
+      "mana_value": 4,
+      "types": "Legendary Creature - Human Wizard Pirate",
+      "is_commander": true,
+      "times_cast": 4,
+      "text": "Flying\\nDuring each of your turns, you may cast an instant or sorcery spell from your graveyard. If a spell cast this way would be put into your graveyard, exile it instead."
+     }
+    ],
+    "battlefield": [
+     {
+      "id": 47,
+      "name": "Electrostatic Field",
+      "types": "Creature - Wall Pirate",
+      "text": "Defender\\nWhenever you cast an instant or sorcery spell, Electrostatic Field deals 1 damage to each opponent.",
+      "power": 1,
+      "toughness": 5,
+      "keywords": [
+       "Defender"
+      ]
+     },
+     {
+      "id": 48,
+      "name": "Admiral Beckett Brass",
+      "types": "Legendary Creature - Human Pirate",
+      "text": "Other Pirates you control get +1/+1.\\nAt the beginning of your end step, gain control of target nonland permanent controlled by a player who was dealt combat damage by three or more Pirates this turn.",
+      "power": 3,
+      "toughness": 3
+     },
+     {
+      "id": 49,
+      "name": "Arcane Adaptation",
+      "types": "Enchantment",
+      "text": "As Arcane Adaptation enters, choose a creature type.\\nCreatures you control are the chosen type in addition to their other types. The same is true for creature spells you control and creature cards you own that aren't on the battlefield.",
+      "chosen_type": "Pirate"
+     },
+     {
+      "id": 50,
+      "name": "Island",
+      "types": "Basic Land - Island",
+      "text": "({T}: Add {U}.)"
+     },
+     {
+      "id": 51,
+      "name": "Island",
+      "types": "Basic Land - Island",
+      "text": "({T}: Add {U}.)"
+     },
+     {
+      "id": 52,
+      "name": "Island",
+      "types": "Basic Land - Island",
+      "text": "({T}: Add {U}.)"
+     },
+     {
+      "id": 53,
+      "name": "Swamp",
+      "types": "Basic Land - Swamp",
+      "text": "({T}: Add {B}.)"
+     },
+     {
+      "id": 54,
+      "name": "Swamp",
+      "types": "Basic Land - Swamp",
+      "text": "({T}: Add {B}.)"
+     },
+     {
+      "id": 55,
+      "name": "Mountain",
+      "types": "Basic Land - Mountain",
+      "text": "({T}: Add {R}.)"
+     },
+     {
+      "id": 56,
+      "name": "Mountain",
+      "types": "Basic Land - Mountain",
+      "text": "({T}: Add {R}.)"
+     }
+    ],
+    "lands_total": 7,
+    "lands_untapped": 7,
+    "mana_available": 7,
+    "mana_sources": [
+     "Island: {T}: Add {U}.",
+     "Island: {T}: Add {U}.",
+     "Island: {T}: Add {U}.",
+     "Swamp: {T}: Add {B}.",
+     "Swamp: {T}: Add {B}.",
+     "Mountain: {T}: Add {R}.",
+     "Mountain: {T}: Add {R}."
+    ],
+    "graveyard": [],
+    "graveyard_count": 0,
+    "known_library": [
+     {
+      "name": "Plains",
+      "from_top": 1
+     },
+     {
+      "name": "Plains",
+      "from_bottom": 1
+     },
+     {
+      "name": "Plains",
+      "from_top": 2
+     },
+     {
+      "name": "Plains",
+      "from_bottom": 2
+     },
+     {
+      "name": "Plains",
+      "from_top": 3
+     },
+     {
+      "name": "Plains",
+      "from_bottom": 3
+     },
+     {
+      "name": "Plains",
+      "from_top": 4
+     },
+     {
+      "name": "Plains",
+      "from_bottom": 4
+     },
+     {
+      "name": "Plains",
+      "from_top": 5
+     },
+     {
+      "name": "Plains",
+      "from_bottom": 5
+     },
+     {
+      "name": "Plains",
+      "from_top": 6
+     },
+     {
+      "name": "Plains",
+      "from_bottom": 6
+     },
+     {
+      "name": "Plains",
+      "from_top": 7
+     },
+     {
+      "name": "Plains",
+      "from_bottom": 7
+     },
+     {
+      "name": "Plains",
+      "from_top": 8
+     },
+     {
+      "name": "Plains",
+      "from_bottom": 8
+     },
+     {
+      "name": "Plains",
+      "from_top": 9
+     },
+     {
+      "name": "Plains",
+      "from_bottom": 9
+     },
+     {
+      "name": "Plains",
+      "from_top": 10
+     },
+     {
+      "name": "Plains",
+      "from_bottom": 10
+     },
+     {
+      "name": "Plains",
+      "from_top": 11
+     },
+     {
+      "name": "Plains",
+      "from_bottom": 11
+     },
+     {
+      "name": "Plains",
+      "from_top": 12
+     },
+     {
+      "name": "Plains",
+      "from_bottom": 12
+     },
+     {
+      "name": "Plains",
+      "from_top": 13
+     },
+     {
+      "name": "Plains",
+      "from_bottom": 13
+     },
+     {
+      "name": "Plains",
+      "from_top": 14
+     },
+     {
+      "name": "Plains",
+      "from_bottom": 14
+     },
+     {
+      "name": "Plains",
+      "from_top": 15
+     },
+     {
+      "name": "Plains",
+      "from_bottom": 15
+     },
+     {
+      "name": "Plains",
+      "from_top": 16
+     },
+     {
+      "name": "Plains",
+      "from_bottom": 16
+     },
+     {
+      "name": "Plains",
+      "from_top": 17
+     },
+     {
+      "name": "Plains",
+      "from_bottom": 17
+     },
+     {
+      "name": "Plains",
+      "from_top": 18
+     },
+     {
+      "name": "Plains",
+      "from_bottom": 18
+     },
+     {
+      "name": "Plains",
+      "from_top": 19
+     },
+     {
+      "name": "Plains",
+      "from_bottom": 19
+     },
+     {
+      "name": "Plains",
+      "from_top": 20
+     },
+     {
+      "name": "Plains",
+      "from_bottom": 20
+     }
+    ]
+   },
+   {
+    "name": "Wrexial",
+    "life": 17,
+    "alive": true,
+    "hand_count": 0,
+    "library_count": 40,
+    "lands_played_this_turn": 0,
+    "max_land_plays": 1,
+    "command_zone": [
+     {
+      "id": 106,
+      "name": "Wrexial, the Risen Deep",
+      "mana_cost": "{3}{U}{U}{B}",
+      "mana_value": 6,
+      "types": "Legendary Creature - Kraken",
+      "is_commander": true,
+      "times_cast": 4,
+      "text": "Islandwalk, swampwalk (This creature can't be blocked as long as defending player controls an Island or a Swamp.)\\nWhenever Wrexial, the Risen Deep deals combat damage to a player, you may cast target instant or sorcery card from that player's graveyard without paying its mana cost. If that spell would be put into a graveyard this turn, exile it instead."
+     }
+    ],
+    "battlefield": [
+     {
+      "id": 100,
+      "name": "Omniscience",
+      "types": "Enchantment",
+      "text": "You may cast spells from your hand without paying their mana costs."
+     },
+     {
+      "id": 101,
+      "name": "Chromium, the Mutable",
+      "types": "Legendary Creature - Elder Dragon",
+      "text": "Flash\\nThis spell can't be countered.\\nFlying\\nDiscard a card: Until end of turn, Chromium, the Mutable becomes a Human with base power and toughness 1/1, loses all abilities, and gains hexproof. It can't be blocked this turn.",
+      "power": 7,
+      "toughness": 7,
+      "keywords": [
+       "Flash",
+       "Flying"
+      ]
+     },
+     {
+      "id": 102,
+      "name": "Nicol Bolas, the Ravager",
+      "types": "Legendary Creature - Elder Dragon",
+      "text": "Flying\\nWhen Nicol Bolas, the Ravager enters, each opponent discards a card.\\n{4}{U}{B}{R}: Exile Nicol Bolas, the Ravager, then return him to the battlefield transformed under his owner's control. Activate only as a sorcery.",
+      "power": 4,
+      "toughness": 4,
+      "keywords": [
+       "Flying"
+      ]
+     },
+     {
+      "id": 103,
+      "name": "Vaevictis Asmadi, the Dire",
+      "types": "Legendary Creature - Elder Dragon",
+      "text": "Flying\\nWhenever Vaevictis Asmadi, the Dire attacks, for each player, choose target permanent that player controls. Those players sacrifice those permanents. Each player who sacrificed a permanent this way reveals the top card of their library, then puts it onto the battlefield if it's a permanent card.",
+      "power": 6,
+      "toughness": 6,
+      "keywords": [
+       "Flying"
+      ]
+     },
+     {
+      "id": 104,
+      "name": "Palladia-Mors, the Ruiner",
+      "types": "Legendary Creature - Elder Dragon",
+      "text": "Flying, vigilance, trample\\nPalladia-Mors, the Ruiner has hexproof if it hasn't dealt damage yet.",
+      "power": 6,
+      "toughness": 6,
+      "keywords": [
+       "Flying",
+       "Vigilance",
+       "Trample",
+       "Hexproof"
+      ]
+     },
+     {
+      "id": 105,
+      "name": "Arcades, the Strategist",
+      "types": "Legendary Creature - Elder Dragon",
+      "text": "Flying, vigilance\\nWhenever a creature you control with defender enters, draw a card.\\nEach creature you control with defender assigns combat damage equal to its toughness rather than its power and can attack as though it didn't have defender.",
+      "power": 3,
+      "toughness": 5,
+      "keywords": [
+       "Flying",
+       "Vigilance"
+      ]
+     }
+    ],
+    "lands_total": 0,
+    "lands_untapped": 0,
+    "mana_available": 0,
+    "graveyard": [],
+    "graveyard_count": 0
+   }
+  ],
+  "hand": [
+   {
+    "id": 1,
+    "name": "Storm Fleet Sprinter",
+    "mana_cost": "{1}{U}{R}",
+    "mana_value": 3,
+    "types": "Creature - Human Pirate",
+    "oracle_text": "Haste\\nStorm Fleet Sprinter can't be blocked.",
+    "power": 2,
+    "toughness": 2
+   },
+   {
+    "id": 2,
+    "name": "Spell Swindle",
+    "mana_cost": "{3}{U}{U}",
+    "mana_value": 5,
+    "types": "Instant",
+    "oracle_text": "Counter target spell. Create X Treasure tokens, where X is that spell's mana value. (They're artifacts with \"{T}, Sacrifice this token: Add one mana of any color.\")"
+   },
+   {
+    "id": 3,
+    "name": "Strangling Spores",
+    "mana_cost": "{3}{B}",
+    "mana_value": 4,
+    "types": "Instant",
+    "oracle_text": "Target creature gets -3/-3 until end of turn."
+   },
+   {
+    "id": 4,
+    "name": "Totally Lost",
+    "mana_cost": "{4}{U}",
+    "mana_value": 5,
+    "types": "Instant",
+    "oracle_text": "Put target nonland permanent on top of its owner's library."
+   },
+   {
+    "id": 5,
+    "name": "Sleep",
+    "mana_cost": "{2}{U}{U}",
+    "mana_value": 4,
+    "types": "Sorcery",
+    "oracle_text": "Tap all creatures target player controls. Those creatures don't untap during that player's next untap step."
+   },
+   {
+    "id": 6,
+    "name": "Act of Treason",
+    "mana_cost": "{2}{R}",
+    "mana_value": 3,
+    "types": "Sorcery",
+    "oracle_text": "Gain control of target creature until end of turn. Untap that creature. It gains haste until end of turn. (It can attack and {T} this turn.)"
+   }
+  ],
+  "stack": [],
+  "recent_log": [],
+  "log_size": 4
+ },
+ "kind": {
+  "opponents": 1,
+  "their_life": {
+   "Wrexial": 17
+  },
+  "won_by": [
+   "combat damage"
+  ],
+  "plays": 6,
+  "questions": 7,
+  "extra_turns": 0,
+  "shuffles": 0,
+  "attack_wins": "no",
+  "forge_ai_wins_unopposed": false,
+  "random_wins_unopposed": "0/20"
+ },
+ "measure": {},
+ "proof": {
+  "book": [
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Sleep {2}{U}{U}",
+    "of": 6,
+    "then": 1
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Sleep",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Wrexial, 17 life",
+    "of": 2,
+    "then": 2
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Act of Treason {2}{R}",
+    "of": 3,
+    "then": 3
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Act of Treason",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Arcades, the Strategist 3/5 (Wrexial's, Battlefield)",
+    "of": 6,
+    "then": 4
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Admiral Beckett Brass 3/3: Attack Wrexial, 15 life, 0 untapped creature(s) / Arcades, the Strategist 4/6 [Flying, Vigilance, Haste]: Attack Wrexial, 15 life, 0 untapped creature(s) / Electrostatic Field 1/5 [Defender]: Attack Wrexial, 15 life, 0 untapped creature(s)",
+    "of": 8,
+    "then": 5
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Admiral Beckett Brass",
+     "Choose targets",
+     "END_OF_TURN"
+    ],
+    "say": "Omniscience (Wrexial's, Battlefield)",
+    "of": 4,
+    "then": 6
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "END_OF_TURN"
+    ],
+    "say": "Cast Strangling Spores {0}",
+    "of": 3,
+    "then": 7
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Strangling Spores",
+     "Choose targets",
+     "END_OF_TURN"
+    ],
+    "say": "Arcades, the Strategist 4/6 (yours, Battlefield)",
+    "of": 6,
+    "then": 8
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "END_OF_TURN"
+    ],
+    "say": "Cast Spell Swindle {0}",
+    "of": 3,
+    "then": 9
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "END_OF_TURN"
+    ],
+    "say": "Cast Totally Lost {0}",
+    "of": 2,
+    "then": 10
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Totally Lost",
+     "Choose targets",
+     "END_OF_TURN"
+    ],
+    "say": "Arcades, the Strategist 4/6 (yours, Battlefield)",
+    "of": 8,
+    "then": -1
+   }
+  ],
+  "cards": [
+   "Act of Treason",
+   "Sleep",
+   "Spell Swindle",
+   "Strangling Spores",
+   "Totally Lost"
+  ],
+  "library": "shown",
+  "runs": 3,
+  "opponents_questions": 0,
+  "whole": true
+ },
+ "source": {
+  "published": "Possibility Storm - Guilds of Ravnica #00 (Card Preview)",
+  "url": "https://i0.wp.com/www.possibilitystorm.com/wp-content/uploads/2018/09/f739hjf02q.jpg"
+ },
+ "position": {
+  "names": [
+   "Kess",
+   "Wrexial"
+  ],
+  "round": 6,
+  "board": [
+   "p0life=20",
+   "p1life=17",
+   "turn=1",
+   "activeplayer=p0",
+   "activephase=MAIN1",
+   "p0hand=Storm Fleet Sprinter;Spell Swindle;Strangling Spores;Totally Lost;Sleep;Act of Treason",
+   "p0library=Plains|Set:GRN;Plains|Set:GRN;Plains|Set:GRN;Plains|Set:GRN;Plains|Set:GRN;Plains|Set:GRN;Plains|Set:GRN;Plains|Set:GRN;Plains|Set:GRN;Plains|Set:GRN;Plains|Set:GRN;Plains|Set:GRN;Plains|Set:GRN;Plains|Set:GRN;Plains|Set:GRN;Plains|Set:GRN;Plains|Set:GRN;Plains|Set:GRN;Plains|Set:GRN;Plains|Set:GRN;Plains|Set:GRN;Plains|Set:GRN;Plains|Set:GRN;Plains|Set:GRN;Plains|Set:GRN;Plains|Set:GRN;Plains|Set:GRN;Plains|Set:GRN;Plains|Set:GRN;Plains|Set:GRN;Plains|Set:GRN;Plains|Set:GRN;Plains|Set:GRN;Plains|Set:GRN;Plains|Set:GRN;Plains|Set:GRN;Plains|Set:GRN;Plains|Set:GRN;Plains|Set:GRN;Plains|Set:GRN",
+   "p0battlefield=Electrostatic Field;Admiral Beckett Brass;Arcane Adaptation|ChosenType:Pirate;Island|Set:GRN;Island|Set:GRN;Island|Set:GRN;Swamp|Set:GRN;Swamp|Set:GRN;Mountain|Set:GRN;Mountain|Set:GRN",
+   "p1library=Plains|Set:GRN;Plains|Set:GRN;Plains|Set:GRN;Plains|Set:GRN;Plains|Set:GRN;Plains|Set:GRN;Plains|Set:GRN;Plains|Set:GRN;Plains|Set:GRN;Plains|Set:GRN;Plains|Set:GRN;Plains|Set:GRN;Plains|Set:GRN;Plains|Set:GRN;Plains|Set:GRN;Plains|Set:GRN;Plains|Set:GRN;Plains|Set:GRN;Plains|Set:GRN;Plains|Set:GRN;Plains|Set:GRN;Plains|Set:GRN;Plains|Set:GRN;Plains|Set:GRN;Plains|Set:GRN;Plains|Set:GRN;Plains|Set:GRN;Plains|Set:GRN;Plains|Set:GRN;Plains|Set:GRN;Plains|Set:GRN;Plains|Set:GRN;Plains|Set:GRN;Plains|Set:GRN;Plains|Set:GRN;Plains|Set:GRN;Plains|Set:GRN;Plains|Set:GRN;Plains|Set:GRN;Plains|Set:GRN",
+   "p1battlefield=Omniscience;Chromium, the Mutable;Nicol Bolas, the Ravager;Vaevictis Asmadi, the Dire;Palladia-Mors, the Ruiner;Arcades, the Strategist",
+   "p0command=Kess, Dissident Mage|IsCommander",
+   "p1command=Wrexial, the Risen Deep|IsCommander"
+  ],
+  "copies": [],
+  "commander_damage": [],
+  "commander_casts": [
+   {
+    "owner": 0,
+    "commander": "Kess, Dissident Mage",
+    "n": 4
+   },
+   {
+    "owner": 1,
+    "commander": "Wrexial, the Risen Deep",
+    "n": 4
+   }
+  ]
+ }
+}

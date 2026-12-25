@@ -1,7 +1,8 @@
-"""Endgame puzzles: a position is a puzzle only with a line that wins it against every defence and without luck."""
+"""Endgame puzzles: a position is a puzzle only with a strategy that wins it against every defence and without luck."""
 
 from __future__ import annotations
 
+import itertools
 import json
 import re
 from pathlib import Path
@@ -9,9 +10,18 @@ from pathlib import Path
 import pytest
 
 from fcsim.agents import Reply
-from fcsim.forge.puzzles import BOARD, Line, attempt, check_puzzle, differences, first_answer, play, prove, read_journal, read_puzzle, render_book, replies
+from fcsim.forge import judge
+from fcsim.forge.puzzles import BOARD, check_puzzle, first_answer, play, read_journal, read_puzzle, render_book
 
 PUZZLES = sorted((Path(__file__).parent.parent / "puzzles").glob("*.json"))
+
+
+@pytest.fixture(scope="module")
+def helper(worker):
+    """A second game of Forge, for the opponents to think in."""
+    from fcsim.forge.runtime import ForgeWorker
+    with ForgeWorker(one_core=True) as forge:
+        yield forge
 
 
 @pytest.fixture(scope="module")
@@ -34,86 +44,13 @@ def _position(mine: dict, theirs: dict) -> dict:
     return {"names": ["Me", "You"], "board": lines, "copies": [], "commander_damage": [], "commander_casts": []}
 
 
-def _line(worker, position: dict, wanted: tuple[str, ...]) -> list[dict]:
-    """The answers of a player who takes the first of `wanted` it is offered, attacks with everything, and else passes."""
-    told: list[dict] = []
-
-    def answer(frame: dict) -> dict:
-        labels = [o["label"] for o in frame.get("options") or []]
-        hits = [i for w in wanted for i, label in enumerate(labels) if label.startswith(w)]
-        attack = frame["decision"] == "declare_attackers"
-        reply = Line._attack(frame) if attack else {"choices": hits[:1]} if hits else first_answer(frame)
-        told.append({**{k: frame.get(k, "") for k in ("decision", "source", "title", "options", "groups")}, "turn": frame["state"]["turn"],
-                     "phase": frame["state"]["phase"], "labels": [labels[i] for i in reply.get("choices", [])], **reply})
-        return reply
-
-    play(worker, position, 0, answer, first_answer, seed=1)
-    return told
-
-
-def _proof(worker, mine: dict, theirs: dict, *wanted: str):
-    position = _position(mine, theirs)
-    line = _line(worker, position, wanted)
-    return prove(worker, position, 0, lambda: Line(line))
-
-
-def test_a_win_the_opponent_could_have_countered_is_no_puzzle(worker):
-    bolt = {"hand": "Lightning Bolt", "battlefield": "Mountain"}
-    assert _proof(worker, bolt, {"life": 3}, "Cast Lightning Bolt", "You").won
-    held = {"life": 3, "hand": "Counterspell", "battlefield": "Island;Island"}
-    refuted = _proof(worker, bolt, held, "Cast Lightning Bolt", "You")
-    assert not refuted.won and refuted.why == "refuted" and "Cast Counterspell" in refuted.refutation[0]
-    tapped = held | {"battlefield": "Island|Tapped;Island"}
-    assert _proof(worker, bolt, tapped, "Cast Lightning Bolt", "You").won, "a Counterspell they cannot pay for is no defence"
-
-
-def test_a_win_the_opponent_could_have_blocked_is_no_puzzle(worker):
-    you = {"life": 3, "battlefield": "Grizzly Bears"}
-    refuted = _proof(worker, {"battlefield": "Hill Giant"}, you)
-    assert not refuted.won and "Block Me's Hill Giant" in refuted.refutation[0]
-    proof = _proof(worker, {"battlefield": "Hill Giant;Hill Giant"}, you)
-    assert proof.won and proof.questions == 1 and proof.library == "any"
-
-
-def test_a_win_that_needs_its_draw_needs_the_library_shown(worker):
-    mine = {"hand": "Opt", "battlefield": "Mountain;Island", "library": "Lightning Bolt;Plains;Plains;Plains;Plains"}
-    proof = _proof(worker, mine, {"life": 3}, "Cast Opt", "Cast Lightning Bolt", "You")
-    assert proof.won and proof.library == "shown"
-    # Ponder's shuffle comes out as it will, and no order of the library helps: the win is luck
-    ponder = {"hand": "Ponder", "battlefield": "Mountain;Island", "library": "Plains;Plains;Plains;Lightning Bolt"}
-    unsure = _proof(worker, ponder, {"life": 3}, "Cast Ponder", "Yes", "Cast Lightning Bolt", "You")
-    assert not unsure.won and unsure.why in ("the line needs luck", "the line does not win here: an opponent's turn began")
-
-
-def test_a_board_comes_back_with_its_tokens_and_copies(worker):
-    # Forge's own state text makes a Treasure that adds no mana and a copy the card it is printed as
-    position = _position({"battlefield": "T:c_a_treasure_sac;Clone;Hill Giant|Counters:P1P1=2;Mountain|Tapped"}, {"battlefield": "Serra Angel"})
-    position["copies"] = [{"player": 0, "token": False, "place": 0, "of": "Serra Angel", "except": {}}]
-    boards: list[dict] = []
-
-    def save(frame: dict) -> dict:
-        if "saved" not in frame:
-            return {"save": True}
-        boards.append(frame["saved"])
-        return {"end_game": True}
-
-    play(worker, position, 0, save, first_answer, seed=1)
-    (saved,) = boards
-    mine = {c["name"]: c for c in saved["views"][0]["players"][0]["battlefield"]}
-    assert "Add one mana" in mine["Treasure Token"]["text"]
-    assert sorted(mine) == ["Hill Giant", "Mountain", "Serra Angel", "Treasure Token"] and mine["Hill Giant"]["power"] == 5
-    assert [(c["place"], c["of"]) for c in saved["copies"]] == [(0, "Serra Angel")]
-    again = play(worker, saved, 0, lambda _: {"end_game": True}, first_answer, seed=1)
-    assert differences(saved["views"], again["views"]) == []
-
-
 HINTS = re.compile(r"puzzle|lethal|winning|win the game|wins? (this|now)|\bsolution|\bsolve|\bforced|before an opponent|scored|benchmark|find the", re.I)
 
 
-def test_a_model_is_asked_for_its_move_and_told_nothing_of_a_win(worker):
+def test_a_model_is_asked_for_its_move_and_told_nothing_of_a_win(worker, helper):
     position = _position({"hand": "Lightning Bolt", "battlefield": "Mountain", "library": "Plains;Island"}, {"life": 3, "hand": "Shock"}) | {"round": 6}
     puzzle = {"id": "bolt", "to_move": "Me", "commander": ["Krenko, Mob Boss"], "position": position, "shown": {"hands": True, "library": False},
-              "scored": "won if the game is won before an opponent takes a turn", "proof": {"plays": ["Cast Lightning Bolt {R}"]}}
+              "scored": "won if the game is won before an opponent takes a turn"}
     asked: list[str] = []
 
     class Model:
@@ -125,15 +62,15 @@ def test_a_model_is_asked_for_its_move_and_told_nothing_of_a_win(worker):
             pick = next((int(i) for i, label in options if label.startswith(("Cast Lightning Bolt", "You"))), 0)
             return Reply(text="", data={"choices": [pick], "why": "burn"}, seconds=0.0, cost_usd=0.0)
 
-    row = attempt(worker, puzzle, Model)
-    assert row["solved"] and row["moves"] == 2 and row["fallbacks"] == 0 and row["branches"] == 0
+    row = judge.attempt(worker, helper, puzzle, Model)
+    assert row["solved"] and row["moves"] == 2 and row["fallbacks"] == 0
     assert "ROUND 6 (table turn 9)" in asked[1] and "cards you know: Shock" in asked[1]
     assert "RECENT" not in asked[1], "how the board was set up is not in the log"
     for text in asked:
         assert not HINTS.search(text), HINTS.search(text)
 
 
-def test_a_model_plays_on_where_a_defence_breaks_its_line(worker):
+def test_a_model_has_to_win_against_the_best_defence(worker, helper):
     # A Counterspell for the first Bolt: one with a second Bolt casts it, one that does not see it has lost
     mine = {"hand": "Lightning Bolt;Shock", "battlefield": "Mountain;Mountain", "library": "Plains"}
     position = _position(mine, {"life": 2, "hand": "Counterspell", "battlefield": "Island;Island"}) | {"round": 6}
@@ -156,14 +93,15 @@ def test_a_model_plays_on_where_a_defence_breaks_its_line(worker):
                 return Reply(text="", data={"choices": [pick], "why": ""}, seconds=0.0, cost_usd=0.01)
         return Model
 
-    row = attempt(worker, puzzle, model(("You", "Cast Lightning Bolt", "Cast Shock")))
-    assert row["solved"] and row["branches"] == 1 and len(row["games"]) == 2 and len(talks) == 2
-    assert row["moves"] == 6 and row["cost_usd"] == pytest.approx(0.06), "what it has answered is not asked, or paid for, again"
-    row = attempt(worker, puzzle, model(("You", "Cast Lightning Bolt")))
-    assert row["solved"] is False and row["won_unopposed"] and "Cast Counterspell" in row["why"]
+    row = judge.attempt(worker, helper, puzzle, model(("You", "Cast Lightning Bolt", "Cast Shock")))
+    assert row["solved"] and row["moves"] == sum(map(len, talks)) and row["cost_usd"] == pytest.approx(0.01 * row["moves"]), row["why"]
+    asked = [prompt for talk in talks for prompt in talk]
+    assert len(asked) == len(set(asked)), "what it has answered is not asked, or paid for, again"
+    row = judge.attempt(worker, helper, puzzle, model(("You", "Cast Lightning Bolt")))
+    assert row["solved"] is False and "Cast Counterspell {U}{U}" in row["games"][0]["opponents"], row
 
 
-def test_a_model_has_the_turns_a_position_leaves(worker):
+def test_a_model_has_the_turns_a_position_leaves(worker, helper):
     """A win at the opponent's upkeep was stopped at the beginning of that turn, and scored as a miss (2026-12-24)."""
     class Waits:
         model, effort = "fake", None
@@ -174,8 +112,8 @@ def test_a_model_has_the_turns_a_position_leaves(worker):
 
     position = _position({"battlefield": "Forest"}, {"life": 1, "battlefield": "Juzám Djinn|Tapped"}) | {"round": 6}
     puzzle = {"id": "djinn", "to_move": "Me", "commander": ["Krenko, Mob Boss"], "position": position, "shown": {"hands": True, "library": False}}
-    assert attempt(worker, puzzle, Waits)["solved"] is False
-    assert attempt(worker, puzzle | {"position": position | {"turns": 2}}, Waits)["solved"] is True
+    assert judge.attempt(worker, helper, puzzle, Waits)["solved"] is False
+    assert judge.attempt(worker, helper, puzzle | {"position": position | {"turns": 2}}, Waits)["solved"] is True
 
 
 def test_the_suite_keeps_what_people_published_and_no_generated_puzzle_twice(worker, tmp_path):
@@ -224,12 +162,6 @@ def test_what_is_drawn_after_a_shuffle_may_be_answered_but_not_foreseen(worker):
     assert any("knows what will be drawn" in why for _, why in bet), bet
 
 
-def test_every_answer_to_a_block_is_tried_once():
-    frame = {"decision": "declare_blockers", "groups": [{"group": 0, "label": "Bear"}, {"group": 1, "label": "Elf"}],
-             "options": [{"group": g, "label": label} for g in (0, 1) for label in ("Don't block", "Block Giant #1", "Block Giant #2")]}
-    assert [r["choices"] for r in replies(frame)] == [[0, 3], [0, 4], [1, 3], [1, 4], [1, 5]], "either giant, but both on one is another block than one on each"
-
-
 def test_a_play_that_forge_takes_back_is_no_defence_and_no_part_of_a_win():
     from fcsim.forge.solve import played_out
 
@@ -272,7 +204,7 @@ def test_a_puzzle_in_the_library_says_what_it_is(path):
     # "turns" is there only where the solver has more than one
     assert puzzle["id"] == path.stem and set(BOARD) - {"turns", "goal", "opening"} <= set(puzzle["position"])
     assert puzzle["to_move"] in puzzle["position"]["names"] and len(puzzle["position"]["names"]) == puzzle["kind"]["opponents"] + 1
-    assert puzzle["proof"].get("line") or puzzle["proof"].get("book")
+    assert puzzle["proof"]["book"]
     assert puzzle["proof"]["library"] in ("any", "shown")
     assert puzzle["shown"]["library"] == (puzzle["proof"]["library"] == "shown")
     assert "Users" not in json.dumps(puzzle), "a path of this machine"
@@ -483,7 +415,6 @@ def test_what_earlier_games_found_out_changes_nothing_in_the_next(worker) -> Non
     assert len(met[0]) > 500
 
 
-
 def test_who_passed_is_asked_again_once_something_has_happened(worker) -> None:
     # A pass was remembered by the size of hands, stack and battlefield, so whoever passed on the way to combat was not asked
     # again after the opponent's Giant Growth had resolved, and could not answer it (2026-12-23)
@@ -511,7 +442,7 @@ def test_a_second_combat_is_asked_about_like_the_first(worker) -> None:
     def mine(frame: dict) -> dict:
         labels = [o["label"] for o in frame.get("options") or []]
         if frame["decision"] == "declare_attackers":
-            return Line._attack(frame)
+            return {"choices": [next(i for i, label in enumerate(labels) if label.startswith("Attack"))]}
         if frame["decision"] == "choose_action" and frame["state"]["phase"] == "COMBAT_DECLARE_ATTACKERS":
             asked.append(frame["state"]["turn"])
         wanted = [i for i, label in enumerate(labels) if label.startswith("Cast World at War")]
@@ -988,7 +919,7 @@ def test_a_published_puzzle_reads_as_a_design(worker):
 def test_the_opponents_search_follows_the_game_it_is_told_of(worker, monkeypatch, tmp_path):
     """The search keeps the options of a question in an order of its own. It was told the answers in the order Forge asks in,
     and defended in another game: it broke off, or let a losing line through (2026-12-24)."""
-    from fcsim.forge import judge, workshop
+    from fcsim.forge import workshop
     from fcsim.forge.runtime import ForgeWorker
     from fcsim.forge.solve import Follower
 
@@ -1626,3 +1557,87 @@ def test_a_source_of_damage_is_chosen_among_sources(worker, tmp_path):
 
     worker.run_puzzle({"state": position, "solver": 0, "seed": 1, "timeout_seconds": 10}, answer)
     assert len(asked) == 1 and not any(label.startswith("--") for label in asked[0]), asked[:2]
+
+
+def test_what_left_until_something_else_leaves_comes_back(worker):
+    """Suspension Field's ruling in Forge's text says what it exiled, not until when (Perplexing Chimera 22, 2026-12-25)."""
+    from fcsim.forge.solve import Search
+
+    position = _position({"battlefield": "Mountain;Mountain;Plains;Plains", "hand": "Disenchant;Fling", "exile": "Hill Giant|ExiledWith:1"},
+                         {"life": 3, "battlefield": "Suspension Field|Id:1"}) | {"round": 6}
+    assert Search(worker, position, 0, max_seconds=30).solve()
+
+
+def test_a_plan_goes_on_when_other_cards_are_drawn_than_it_names():
+    """After another shuffle there was no Murder to discard, and all that the plan had yet to say was forgotten (Getaway Car, 2026-12-25)."""
+    from fcsim.forge.solve import Along
+
+    ask = ["choose_cards", "Raffine", "Discard", "COMBAT"]
+    plan = Along([{"ask": ask, "say": "Fog {G} \u2014 Instant / Murder {1}{B}{B} \u2014 Instant", "then": 1},
+                  {"ask": ["choose_action", "", "", "COMBAT"], "say": "Cast Shock {R}", "then": 2}])
+    hand = ["Forest \u2014 Land", "Fog {G} \u2014 Instant", "Shock {R} \u2014 Instant", "Opt {U} \u2014 Instant"]
+    frame = {"decision": "choose_cards", "source": "Raffine", "options": [{"label": card} for card in hand]}
+    words = [" / ".join(pair) for pair in itertools.combinations(hand, 2)]
+    assert words[plan.says(frame, words)] == "Fog {G} \u2014 Instant / Opt {U} \u2014 Instant"  # no land, and not the Shock that is to be cast
+    plan.hears(frame, "Fog {G} \u2014 Instant / Opt {U} \u2014 Instant", True)
+    assert plan.says({"decision": "choose_action", "options": []}, ["Pass priority", "Cast Shock {R}"]) == 1 and not plan.proved
+
+
+def test_cards_that_go_under_an_empty_library_are_put_in_order(worker):
+    """Battlefield Scrounger's cost put them there as they lay in the graveyard, the oldest on top (Pauper Puzzles 10, 2026-12-25)."""
+    from fcsim.forge.solve import Search
+
+    position = _position({"battlefield": "Battlefield Scrounger|Tapped;Island;Mountain", "hand": "Quicken", "library": "", "graveyard": "Fog;Fog;Fog;Fog;Fog;Fog;Lightning Bolt"},
+                         {"life": 3}) | {"round": 6}
+    search = Search(worker, position, 0, max_seconds=60)
+    assert search.solve()
+    assert any("the bottom of the library in the order" in page["ask"][2] for page in search.book())
+
+
+def test_a_design_may_begin_with_a_copy(worker, tmp_path):
+    """A Clone that is put back is a 0/0 without its creature, and what copies it gets the ability its own text adds, which its
+    player has to be told of (Perplexing Chimera 34)."""
+    from fcsim.forge import workshop
+    from fcsim.forge.agent import format_state
+
+    (tmp_path / "designs.json").write_text(json.dumps([{"name": "Mimic", "turn": "theirs", "phase": "END_OF_TURN", "me": {"hand": ["Shock"], "battlefield": [
+        "Mountain", "Progenitor Mimic|CopyOf:Deathpact Angel|Tapped", "T:c_1_1_a_construct|CopyOf:Hill Giant", "Clone|CopyOf:Hill Giant|Counters:P1P1=1"]}, "them": {}}]))
+    position = workshop.read_designs(tmp_path / "designs.json")[0]["position"]
+    seen: list[dict] = []
+
+    def answer(frame: dict) -> dict:
+        seen.append(frame["state"])
+        return next(({"choices": [i]} for i, o in enumerate(frame["options"]) if o.get("action") == "pass"), None) or first_answer(frame)
+
+    play(worker, position, 0, answer, first_answer, seed=1)
+    began, later = (next(s for s in seen if s["phase"] == phase) for phase in ("END_OF_TURN", "MAIN1"))
+    told = format_state(began)
+    assert "Deathpact Angel (5/5; tapped; Flying; also has: \"At the beginning of your upkeep, if Deathpact Angel isn't a token, create a token that's a copy of Deathpact Angel.\")" in told, told
+    assert "Hill Giant (3/3)" in told and "Hill Giant (4/4; P1P1:1)" in told.replace("+1/+1:1", "P1P1:1") and "lost its abilities" not in told, told
+    assert [c["name"] for c in later["players"][0]["battlefield"]].count("Deathpact Angel") == 2
+
+
+def test_a_permanent_says_what_it_was_given_and_what_it_lost(worker):
+    """It was shown with its printed text whatever had become of it (2026-12-25)."""
+    from fcsim.forge.agent import format_state
+
+    def told(mine: dict, *plays: str) -> str:
+        seen: list[dict] = []
+        todo = list(plays)
+
+        def answer(frame: dict) -> dict:
+            seen.append(frame["state"])
+            for i, o in enumerate(frame["options"]):
+                if todo and todo[0] in o["label"]:
+                    todo.pop(0)
+                    return {"choices": [i]}
+            return first_answer(frame)
+
+        play(worker, _position(mine, {}), 0, answer, first_answer, seed=1)
+        assert not todo, todo
+        return format_state(next(s for s in reversed(seen) if s["phase"] == "MAIN1" and not s["stack"]))
+
+    given = told({"battlefield": "Swamp;Forest;Mountain;Grizzly Bears", "hand": "Infuse with Vitality;Shock"}, "Cast Infuse with Vitality")
+    assert "Grizzly Bears (2/2; Deathtouch; also has: \"When this creature dies, return it to the battlefield tapped under its owner's control.\")" in given, given
+    lost = told({"battlefield": "Island;Island;Island;Mountain;Serra Angel", "hand": "Snakeform;Shock"}, "Cast Snakeform")
+    assert "Serra Angel (1/1; has lost its abilities)" in lost, lost

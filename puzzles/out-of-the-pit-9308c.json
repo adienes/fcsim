@@ -1,0 +1,530 @@
+{
+ "id": "out-of-the-pit-9308c",
+ "scored": "won if the game is won before an opponent takes a turn, or by its draw from an empty library",
+ "to_move": "Teysa Karlov",
+ "commander": [
+  "Teysa Karlov"
+ ],
+ "theme": "out of the pit",
+ "shown": {
+  "hands": true,
+  "library": true
+ },
+ "view": {
+  "turn": 1,
+  "round": 6,
+  "phase": "MAIN1",
+  "active_player": "Teysa Karlov",
+  "priority_player": "Teysa Karlov",
+  "viewer": "Teysa Karlov",
+  "is_your_turn": true,
+  "players": [
+   {
+    "name": "Teysa Karlov",
+    "life": 6,
+    "alive": true,
+    "hand_count": 3,
+    "library_count": 5,
+    "lands_played_this_turn": 0,
+    "max_land_plays": 1,
+    "command_zone": [
+     {
+      "id": 22,
+      "name": "Teysa Karlov",
+      "mana_cost": "{2}{W}{B}",
+      "mana_value": 4,
+      "types": "Legendary Creature - Human Advisor",
+      "is_commander": true,
+      "times_cast": 4,
+      "text": "If a creature dying causes a triggered ability of a permanent you control to trigger, that ability triggers an additional time.\\nCreature tokens you control have vigilance and lifelink."
+     }
+    ],
+    "battlefield": [
+     {
+      "id": 11,
+      "name": "Keening Apparition",
+      "types": "Creature - Spirit",
+      "text": "Sacrifice Keening Apparition: Destroy target enchantment.",
+      "power": 4,
+      "toughness": 4
+     },
+     {
+      "id": 12,
+      "name": "Undead Executioner",
+      "types": "Creature - Zombie",
+      "text": "When Undead Executioner dies, you may have target creature get -2/-2 until end of turn.",
+      "power": 5,
+      "toughness": 4,
+      "keywords": [
+       "Fear"
+      ]
+     },
+     {
+      "id": 13,
+      "name": "Dragon Shadow",
+      "types": "Enchantment - Aura",
+      "text": "Enchant creature\\nEnchanted creature gets +1/+0 and has fear. (It can't be blocked except by artifact creatures and/or black creatures.)\\nWhen a creature with mana value 6 or greater enters, you may return Dragon Shadow from your graveyard to the battlefield attached to that creature.",
+      "attached_to": "Undead Executioner",
+      "attached_to_id": 12,
+      "keywords": [
+       "Enchant:Creature"
+      ]
+     },
+     {
+      "id": 14,
+      "name": "Tribal Golem",
+      "types": "Artifact Creature - Golem",
+      "text": "Tribal Golem has trample as long as you control a Beast, haste as long as you control a Goblin, first strike as long as you control a Soldier, flying as long as you control a Wizard, and \"{B}: Regenerate Tribal Golem\" as long as you control a Zombie.",
+      "power": 6,
+      "toughness": 6
+     },
+     {
+      "id": 15,
+      "name": "Death Pit Offering",
+      "types": "Enchantment",
+      "text": "When Death Pit Offering enters, sacrifice all creatures you control.\\nCreatures you control get +2/+2."
+     },
+     {
+      "id": 16,
+      "name": "Plains",
+      "types": "Basic Land - Plains",
+      "text": "({T}: Add {W}.)"
+     },
+     {
+      "id": 17,
+      "name": "Plains",
+      "types": "Basic Land - Plains",
+      "text": "({T}: Add {W}.)"
+     },
+     {
+      "id": 18,
+      "name": "Plains",
+      "types": "Basic Land - Plains",
+      "text": "({T}: Add {W}.)"
+     },
+     {
+      "id": 19,
+      "name": "Plains",
+      "types": "Basic Land - Plains",
+      "text": "({T}: Add {W}.)"
+     },
+     {
+      "id": 20,
+      "name": "Swamp",
+      "types": "Basic Land - Swamp",
+      "text": "({T}: Add {B}.)"
+     },
+     {
+      "id": 21,
+      "name": "Swamp",
+      "types": "Basic Land - Swamp",
+      "text": "({T}: Add {B}.)"
+     }
+    ],
+    "lands_total": 6,
+    "lands_untapped": 6,
+    "mana_available": 6,
+    "mana_sources": [
+     "Plains: {T}: Add {W}.",
+     "Plains: {T}: Add {W}.",
+     "Plains: {T}: Add {W}.",
+     "Plains: {T}: Add {W}.",
+     "Swamp: {T}: Add {B}.",
+     "Swamp: {T}: Add {B}."
+    ],
+    "graveyard": [
+     "Grixis Slavedriver",
+     "Pallid Mycoderm"
+    ],
+    "graveyard_details": [
+     {
+      "name": "Grixis Slavedriver",
+      "types": "Creature - Zombie Giant",
+      "mana_value": 6
+     },
+     {
+      "name": "Pallid Mycoderm",
+      "types": "Creature - Fungus",
+      "mana_value": 4
+     }
+    ],
+    "graveyard_count": 2,
+    "known_library": [
+     {
+      "name": "Plains",
+      "from_top": 1
+     },
+     {
+      "name": "Forest",
+      "from_bottom": 1
+     },
+     {
+      "name": "Island",
+      "from_top": 2
+     },
+     {
+      "name": "Mountain",
+      "from_bottom": 2
+     },
+     {
+      "name": "Swamp",
+      "from_top": 3
+     }
+    ]
+   },
+   {
+    "name": "Wrexial",
+    "life": 7,
+    "alive": true,
+    "hand_count": 0,
+    "library_count": 10,
+    "lands_played_this_turn": 0,
+    "max_land_plays": 1,
+    "command_zone": [
+     {
+      "id": 45,
+      "name": "Wrexial, the Risen Deep",
+      "mana_cost": "{3}{U}{U}{B}",
+      "mana_value": 6,
+      "types": "Legendary Creature - Kraken",
+      "is_commander": true,
+      "times_cast": 4,
+      "text": "Islandwalk, swampwalk (This creature can't be blocked as long as defending player controls an Island or a Swamp.)\\nWhenever Wrexial, the Risen Deep deals combat damage to a player, you may cast target instant or sorcery card from that player's graveyard without paying its mana cost. If that spell would be put into a graveyard this turn, exile it instead."
+     }
+    ],
+    "battlefield": [
+     {
+      "id": 36,
+      "name": "Goblin Electromancer",
+      "types": "Creature - Goblin Wizard",
+      "text": "Instant and sorcery spells you cast cost {1} less to cast.",
+      "power": 2,
+      "toughness": 2
+     },
+     {
+      "id": 37,
+      "name": "Aven Fleetwing",
+      "types": "Creature - Bird Soldier",
+      "text": "Flying\\nHexproof (This creature can't be the target of spells or abilities your opponents control.)",
+      "power": 2,
+      "toughness": 2,
+      "keywords": [
+       "Flying",
+       "Hexproof"
+      ]
+     },
+     {
+      "id": 38,
+      "name": "Chandra's Spitfire",
+      "types": "Creature - Elemental",
+      "text": "Flying\\nWhenever an opponent is dealt noncombat damage, Chandra's Spitfire gets +3/+0 until end of turn.",
+      "power": 1,
+      "toughness": 3,
+      "keywords": [
+       "Flying"
+      ]
+     },
+     {
+      "id": 39,
+      "name": "Anodet Lurker",
+      "types": "Artifact Creature - Construct",
+      "text": "When Anodet Lurker dies, you gain 3 life.",
+      "power": 3,
+      "toughness": 3
+     },
+     {
+      "id": 40,
+      "name": "Island",
+      "types": "Basic Land - Island",
+      "text": "({T}: Add {U}.)",
+      "tapped": true
+     },
+     {
+      "id": 41,
+      "name": "Island",
+      "types": "Basic Land - Island",
+      "text": "({T}: Add {U}.)",
+      "tapped": true
+     },
+     {
+      "id": 42,
+      "name": "Mountain",
+      "types": "Basic Land - Mountain",
+      "text": "({T}: Add {R}.)",
+      "tapped": true
+     },
+     {
+      "id": 43,
+      "name": "Mountain",
+      "types": "Basic Land - Mountain",
+      "text": "({T}: Add {R}.)",
+      "tapped": true
+     },
+     {
+      "id": 44,
+      "name": "Mountain",
+      "types": "Basic Land - Mountain",
+      "text": "({T}: Add {R}.)",
+      "tapped": true
+     }
+    ],
+    "lands_total": 5,
+    "lands_untapped": 0,
+    "mana_available": 0,
+    "graveyard": [],
+    "graveyard_count": 0
+   }
+  ],
+  "hand": [
+   {
+    "id": 1,
+    "name": "Flicker",
+    "mana_cost": "{1}{W}",
+    "mana_value": 2,
+    "types": "Sorcery",
+    "oracle_text": "Exile target nontoken permanent, then return it to the battlefield under its owner's control."
+   },
+   {
+    "id": 2,
+    "name": "Shallow Grave",
+    "mana_cost": "{1}{B}",
+    "mana_value": 2,
+    "types": "Instant",
+    "oracle_text": "Return the top creature card of your graveyard to the battlefield. That creature gains haste until end of turn. Exile it at the beginning of the next end step."
+   },
+   {
+    "id": 3,
+    "name": "Grim Return",
+    "mana_cost": "{2}{B}",
+    "mana_value": 3,
+    "types": "Instant",
+    "oracle_text": "Choose target creature card in a graveyard that was put there from the battlefield this turn. Put that card onto the battlefield under your control."
+   }
+  ],
+  "stack": [],
+  "recent_log": [],
+  "log_size": 3,
+  "known_texts": {
+   "Grixis Slavedriver": "{5}{B} [Creature - Zombie Giant 4/4] When Grixis Slavedriver leaves the battlefield, create a 2/2 black Zombie creature token.\\nUnearth {3}{B} ({3}{B}: Return this card from your graveyard to the battlefield. It gains haste. Exile it at the beginning of the next end step or if it would leave the battlefield. Unearth only as a sorcery.)",
+   "Pallid Mycoderm": "{3}{W} [Creature - Fungus 2/4] At the beginning of your upkeep, put a spore counter on Pallid Mycoderm.\\nRemove three spore counters from Pallid Mycoderm: Create a 1/1 green Saproling creature token.\\nSacrifice a Saproling: Each creature you control that's a Fungus or a Saproling gets +1/+1 until end of turn."
+  }
+ },
+ "kind": {
+  "opponents": 1,
+  "their_life": {
+   "Wrexial": 7
+  },
+  "won_by": [
+   "combat damage"
+  ],
+  "plays": 4,
+  "questions": 7,
+  "extra_turns": 0,
+  "shuffles": 0,
+  "attack_wins": "unopposed",
+  "forge_ai_wins_unopposed": true,
+  "random_wins_unopposed": "3/20"
+ },
+ "measure": {
+  "score": 0.0,
+  "bits": 0.0,
+  "decisions": 12,
+  "losing": 0,
+  "trapped": 0,
+  "plays": 3,
+  "forks": 0,
+  "first": [
+   6,
+   6
+  ],
+  "pages": 12
+ },
+ "proof": {
+  "book": [
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Flicker {1}{W}",
+    "of": 6,
+    "then": 1
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Flicker",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Death Pit Offering (yours, Battlefield)",
+    "of": 12,
+    "then": 2
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 4,
+    "then": 3
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 4,
+    "then": 4
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Undead Executioner",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Goblin Electromancer 2/2 (Wrexial's, Battlefield)",
+    "of": 3,
+    "then": 5
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 6
+   },
+   {
+    "ask": [
+     "confirm",
+     "Undead Executioner",
+     "Use this optional triggered ability",
+     "MAIN1"
+    ],
+    "say": "Yes: put it on the stack",
+    "of": 2,
+    "then": 7
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Grim Return {2}{B}",
+    "of": 4,
+    "then": 8
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Grim Return",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Goblin Electromancer 2/2 (Wrexial's, Graveyard)",
+    "of": 4,
+    "then": 9
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Shallow Grave {1}{B}",
+    "of": 2,
+    "then": 10
+   },
+   {
+    "ask": [
+     "confirm",
+     "Dragon Shadow",
+     "Use this optional triggered ability",
+     "MAIN1"
+    ],
+    "say": "Yes: put it on the stack",
+    "of": 2,
+    "then": 11
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Tribal Golem 7/6 [Fear, Flying, Haste]: Attack Wrexial, 7 life, 3 untapped creature(s)",
+    "of": 2,
+    "then": -1
+   }
+  ],
+  "cards": [
+   "Flicker",
+   "Grim Return",
+   "Shallow Grave"
+  ],
+  "library": "shown",
+  "runs": 3,
+  "opponents_questions": 0,
+  "whole": true
+ },
+ "source": {
+  "published": "Perplexing Chimera 33: out of the pit",
+  "url": "https://perplexingchimera.com/"
+ },
+ "position": {
+  "names": [
+   "Teysa Karlov",
+   "Wrexial"
+  ],
+  "round": 6,
+  "board": [
+   "activeplayer=p0",
+   "activephase=MAIN1",
+   "p0life=6",
+   "p0battlefield=Keening Apparition;Undead Executioner|Id:1;Dragon Shadow|AttachedTo:1;Tribal Golem;Death Pit Offering;Plains;Plains;Plains;Plains;Swamp;Swamp",
+   "p0hand=Flicker;Shallow Grave;Grim Return",
+   "p0graveyard=Grixis Slavedriver;Pallid Mycoderm",
+   "p0library=Plains;Island;Swamp;Mountain;Forest",
+   "p0exile=",
+   "p1life=7",
+   "p1battlefield=Goblin Electromancer;Aven Fleetwing;Chandra's Spitfire;Anodet Lurker;Island|Tapped;Island|Tapped;Mountain|Tapped;Mountain|Tapped;Mountain|Tapped",
+   "p1hand=",
+   "p1graveyard=",
+   "p1library=Plains;Island;Swamp;Mountain;Forest;Plains;Island;Swamp;Mountain;Forest",
+   "p1exile=",
+   "p0command=Teysa Karlov|IsCommander",
+   "p1command=Wrexial, the Risen Deep|IsCommander"
+  ],
+  "copies": [],
+  "commander_damage": [],
+  "commander_casts": [
+   {
+    "owner": 0,
+    "commander": "Teysa Karlov",
+    "n": 4
+   },
+   {
+    "owner": 1,
+    "commander": "Wrexial, the Risen Deep",
+    "n": 4
+   }
+  ]
+ }
+}

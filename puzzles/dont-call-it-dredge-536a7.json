@@ -1,0 +1,818 @@
+{
+ "id": "dont-call-it-dredge-536a7",
+ "scored": "won if the game is won within 2 turns of the player to move",
+ "to_move": "Kess",
+ "commander": [
+  "Kess, Dissident Mage"
+ ],
+ "theme": "dont call it dredge",
+ "shown": {
+  "hands": true,
+  "library": true
+ },
+ "view": {
+  "turn": 1,
+  "round": 6,
+  "phase": "MAIN1",
+  "active_player": "Kess",
+  "priority_player": "Kess",
+  "viewer": "Kess",
+  "is_your_turn": true,
+  "players": [
+   {
+    "name": "Kess",
+    "life": 4,
+    "alive": true,
+    "hand_count": 2,
+    "library_count": 2,
+    "lands_played_this_turn": 0,
+    "max_land_plays": 1,
+    "command_zone": [
+     {
+      "id": 14,
+      "name": "Kess, Dissident Mage",
+      "mana_cost": "{1}{U}{B}{R}",
+      "mana_value": 4,
+      "types": "Legendary Creature - Human Wizard",
+      "is_commander": true,
+      "times_cast": 4,
+      "text": "Flying\\nDuring each of your turns, you may cast an instant or sorcery spell from your graveyard. If a spell cast this way would be put into your graveyard, exile it instead."
+     }
+    ],
+    "battlefield": [
+     {
+      "id": 7,
+      "name": "Shadow Guildmage",
+      "types": "Creature - Human Wizard",
+      "text": "{U}, {T}: Put target creature you control on top of its owner's library.\\n{R}, {T}: Shadow Guildmage deals 1 damage to any target and 1 damage to you.",
+      "power": 1,
+      "toughness": 1
+     },
+     {
+      "id": 8,
+      "name": "Plague Witch",
+      "types": "Creature - Elf Spellshaper",
+      "text": "{B}, {T}, Discard a card: Target creature gets -1/-1 until end of turn.",
+      "power": 1,
+      "toughness": 1
+     },
+     {
+      "id": 9,
+      "name": "Puppeteer Clique",
+      "types": "Creature - Faerie Wizard",
+      "text": "Flying\\nWhen Puppeteer Clique enters, put target creature card from an opponent's graveyard onto the battlefield under your control. It gains haste. At the beginning of your next end step, exile it.\\nPersist (When this creature dies, if it had no -1/-1 counters on it, return it to the battlefield under its owner's control with a -1/-1 counter on it.)",
+      "power": 3,
+      "toughness": 2,
+      "keywords": [
+       "Flying",
+       "Persist"
+      ]
+     },
+     {
+      "id": 10,
+      "name": "Island",
+      "types": "Basic Land - Island",
+      "text": "({T}: Add {U}.)"
+     },
+     {
+      "id": 11,
+      "name": "Swamp",
+      "types": "Basic Land - Swamp",
+      "text": "({T}: Add {B}.)"
+     },
+     {
+      "id": 12,
+      "name": "Swamp",
+      "types": "Basic Land - Swamp",
+      "text": "({T}: Add {B}.)"
+     },
+     {
+      "id": 13,
+      "name": "Izzet Guildgate",
+      "types": "Land - Gate",
+      "text": "Izzet Guildgate enters tapped.\\n{T}: Add {U} or {R}."
+     }
+    ],
+    "lands_total": 4,
+    "lands_untapped": 4,
+    "mana_available": 4,
+    "mana_sources": [
+     "Island: {T}: Add {U}.",
+     "Swamp: {T}: Add {B}.",
+     "Swamp: {T}: Add {B}.",
+     "Izzet Guildgate: {T}: Add {U} or {R}."
+    ],
+    "graveyard": [
+     "Ponder",
+     "Ultimate Price"
+    ],
+    "graveyard_details": [
+     {
+      "name": "Ponder",
+      "types": "Sorcery",
+      "mana_value": 1
+     },
+     {
+      "name": "Ultimate Price",
+      "types": "Instant",
+      "mana_value": 2
+     }
+    ],
+    "graveyard_count": 2,
+    "known_library": [
+     {
+      "name": "Exhume",
+      "from_top": 1
+     },
+     {
+      "name": "Nicol Bolas, Planeswalker",
+      "from_bottom": 1
+     }
+    ]
+   },
+   {
+    "name": "Wrexial",
+    "life": 6,
+    "alive": true,
+    "hand_count": 0,
+    "library_count": 10,
+    "lands_played_this_turn": 0,
+    "max_land_plays": 1,
+    "command_zone": [
+     {
+      "id": 42,
+      "name": "Wrexial, the Risen Deep",
+      "mana_cost": "{3}{U}{U}{B}",
+      "mana_value": 6,
+      "types": "Legendary Creature - Kraken",
+      "is_commander": true,
+      "times_cast": 4,
+      "text": "Islandwalk, swampwalk (This creature can't be blocked as long as defending player controls an Island or a Swamp.)\\nWhenever Wrexial, the Risen Deep deals combat damage to a player, you may cast target instant or sorcery card from that player's graveyard without paying its mana cost. If that spell would be put into a graveyard this turn, exile it instead."
+     }
+    ],
+    "battlefield": [
+     {
+      "id": 28,
+      "name": "Child of Night",
+      "types": "Creature - Vampire",
+      "text": "Lifelink",
+      "tapped": true,
+      "power": 2,
+      "toughness": 1,
+      "keywords": [
+       "Lifelink"
+      ]
+     },
+     {
+      "id": 29,
+      "name": "Duskmantle Seer",
+      "types": "Creature - Vampire Wizard",
+      "text": "Flying\\nAt the beginning of your upkeep, each player reveals the top card of their library, loses life equal to that card's mana value, then puts it into their hand.",
+      "tapped": true,
+      "power": 6,
+      "toughness": 6,
+      "equipped_by": [
+       "Assault Suit"
+      ],
+      "keywords": [
+       "Flying",
+       "Haste"
+      ]
+     },
+     {
+      "id": 30,
+      "name": "Assault Suit",
+      "types": "Artifact - Equipment",
+      "text": "Equipped creature gets +2/+2, has haste, can't attack you or planeswalkers you control, and can't be sacrificed.\\nAt the beginning of each opponent's upkeep, you may have that player gain control of equipped creature until end of turn. If you do, untap it.\\nEquip {3}",
+      "attached_to": "Duskmantle Seer",
+      "attached_to_id": 29,
+      "keywords": [
+       "Equip:3"
+      ]
+     },
+     {
+      "id": 31,
+      "name": "Skaab Ruinator",
+      "types": "Creature - Zombie Horror",
+      "text": "As an additional cost to cast this spell, exile three creature cards from your graveyard.\\nFlying\\nYou may cast Skaab Ruinator from your graveyard.",
+      "tapped": true,
+      "power": 5,
+      "toughness": 6,
+      "keywords": [
+       "Flying"
+      ]
+     },
+     {
+      "id": 32,
+      "name": "Abyssal Gatekeeper",
+      "types": "Creature - Horror",
+      "text": "When Abyssal Gatekeeper dies, each player sacrifices a creature.",
+      "power": 1,
+      "toughness": 1
+     },
+     {
+      "id": 33,
+      "name": "Insectile Aberration",
+      "types": "Creature - Human Insect",
+      "text": "Flying",
+      "power": 3,
+      "toughness": 2,
+      "keywords": [
+       "Flying"
+      ]
+     },
+     {
+      "id": 34,
+      "name": "Faerie Macabre",
+      "types": "Creature - Faerie Rogue",
+      "text": "Flying\\nDiscard Faerie Macabre: Exile up to two target cards from graveyards.",
+      "power": 2,
+      "toughness": 2,
+      "keywords": [
+       "Flying"
+      ]
+     },
+     {
+      "id": 35,
+      "name": "Nightveil Specter",
+      "types": "Creature - Specter",
+      "text": "Flying\\nWhenever Nightveil Specter deals combat damage to a player, that player exiles the top card of their library.\\nYou may play lands and cast spells from among cards exiled with Nightveil Specter.",
+      "power": 2,
+      "toughness": 3,
+      "keywords": [
+       "Flying"
+      ]
+     },
+     {
+      "id": 36,
+      "name": "Island",
+      "types": "Basic Land - Island",
+      "text": "({T}: Add {U}.)",
+      "tapped": true
+     },
+     {
+      "id": 37,
+      "name": "Island",
+      "types": "Basic Land - Island",
+      "text": "({T}: Add {U}.)",
+      "tapped": true
+     },
+     {
+      "id": 38,
+      "name": "Swamp",
+      "types": "Basic Land - Swamp",
+      "text": "({T}: Add {B}.)",
+      "tapped": true
+     },
+     {
+      "id": 39,
+      "name": "Swamp",
+      "types": "Basic Land - Swamp",
+      "text": "({T}: Add {B}.)",
+      "tapped": true
+     },
+     {
+      "id": 40,
+      "name": "Watery Grave",
+      "types": "Land - Island Swamp",
+      "text": "({T}: Add {U} or {B}.)\\nAs Watery Grave enters, you may pay 2 life. If you don't, it enters tapped.",
+      "tapped": true
+     },
+     {
+      "id": 41,
+      "name": "Watery Grave",
+      "types": "Land - Island Swamp",
+      "text": "({T}: Add {U} or {B}.)\\nAs Watery Grave enters, you may pay 2 life. If you don't, it enters tapped.",
+      "tapped": true
+     }
+    ],
+    "lands_total": 6,
+    "lands_untapped": 0,
+    "mana_available": 0,
+    "graveyard": [
+     "Soul of Innistrad"
+    ],
+    "graveyard_details": [
+     {
+      "name": "Soul of Innistrad",
+      "types": "Creature - Avatar",
+      "mana_value": 6
+     }
+    ],
+    "graveyard_count": 1,
+    "known_library": [
+     {
+      "name": "Plains",
+      "from_top": 1
+     },
+     {
+      "name": "Forest",
+      "from_bottom": 1
+     },
+     {
+      "name": "Island",
+      "from_top": 2
+     },
+     {
+      "name": "Mountain",
+      "from_bottom": 2
+     },
+     {
+      "name": "Swamp",
+      "from_top": 3
+     },
+     {
+      "name": "Swamp",
+      "from_bottom": 3
+     },
+     {
+      "name": "Mountain",
+      "from_top": 4
+     },
+     {
+      "name": "Island",
+      "from_bottom": 4
+     },
+     {
+      "name": "Forest",
+      "from_top": 5
+     },
+     {
+      "name": "Plains",
+      "from_bottom": 5
+     }
+    ]
+   }
+  ],
+  "hand": [
+   {
+    "id": 1,
+    "name": "Dredge",
+    "mana_cost": "{B}",
+    "mana_value": 1,
+    "types": "Instant",
+    "oracle_text": "Sacrifice a creature or land.\\nDraw a card."
+   },
+   {
+    "id": 2,
+    "name": "Set Adrift",
+    "mana_cost": "{5}{U}",
+    "mana_value": 6,
+    "types": "Sorcery",
+    "oracle_text": "Delve (Each card you exile from your graveyard while casting this spell pays for {1}.)\\nPut target nonland permanent on top of its owner's library."
+   }
+  ],
+  "stack": [],
+  "recent_log": [],
+  "log_size": 6,
+  "known_texts": {
+   "Exhume": "{1}{B} [Sorcery] Each player puts a creature card from their graveyard onto the battlefield.",
+   "Nicol Bolas, Planeswalker": "{4}{U}{B}{B}{R} [Legendary Planeswalker - Bolas] [+3]: Destroy target noncreature permanent.\\n[-2]: Gain control of target creature.\\n[-9]: Nicol Bolas, Planeswalker deals 7 damage to target player or planeswalker. That player or that planeswalker's controller discards seven cards, then sacrifices seven permanents.",
+   "Ponder": "{U} [Sorcery] Look at the top three cards of your library, then put them back in any order. You may shuffle.\\nDraw a card.",
+   "Ultimate Price": "{1}{B} [Instant] Destroy target monocolored creature.",
+   "Soul of Innistrad": "{4}{B}{B} [Creature - Avatar 6/6] Deathtouch\\n{3}{B}{B}: Return up to three target creature cards from your graveyard to your hand.\\n{3}{B}{B}, Exile Soul of Innistrad from your graveyard: Return up to three target creature cards from your graveyard to your hand."
+  }
+ },
+ "kind": {
+  "opponents": 1,
+  "their_life": {
+   "Wrexial": 6
+  },
+  "won_by": [
+   "life loss"
+  ],
+  "plays": 2,
+  "questions": 6,
+  "extra_turns": 0,
+  "shuffles": 0,
+  "attack_wins": "unopposed",
+  "forge_ai_wins_unopposed": false,
+  "random_wins_unopposed": "1/20"
+ },
+ "measure": {
+  "score": 0.0,
+  "bits": 0.0,
+  "decisions": 11,
+  "losing": 0,
+  "trapped": 0,
+  "plays": 2,
+  "forks": 0,
+  "first": [
+   6,
+   6
+  ],
+  "pages": 32
+ },
+ "proof": {
+  "book": [
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Activate Plague Witch: {B}, {T}, Discard a card: Target creature gets -1/-1 until end of turn.",
+    "of": 6,
+    "then": 1
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Plague Witch",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Abyssal Gatekeeper 1/1 (Wrexial's, Battlefield)",
+    "of": 10,
+    "then": 2
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "Plague Witch",
+     "Discard 1 to pay: Discard a card",
+     "MAIN1"
+    ],
+    "say": "Dredge {B} — Instant",
+    "of": 2,
+    "then": 3
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 4
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 5
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "Abyssal Gatekeeper",
+     "Sacrifice 1 creature",
+     "MAIN1"
+    ],
+    "say": "Puppeteer Clique {3}{B}{B} — Creature - Faerie Wizard",
+    "of": 3,
+    "then": 6
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "Abyssal Gatekeeper",
+     "Sacrifice 1 creature",
+     "MAIN1"
+    ],
+    "if": {
+     "Child of Night {1}{B} — Creature - Vampire": 7,
+     "Skaab Ruinator {1}{U}{U} — Creature - Zombie Horror": 12,
+     "Insectile Aberration — Creature - Human Insect": 17,
+     "Faerie Macabre {1}{B}{B} — Creature - Faerie Rogue": 22,
+     "Nightveil Specter {U/B}{U/B}{U/B} — Creature - Specter": 27
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 8
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Puppeteer Clique",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Soul of Innistrad 6/6 (Wrexial's, Graveyard)",
+    "of": 3,
+    "then": 9
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 10
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Activate Shadow Guildmage: {U}, {T}: Put target creature you control on top of its owner's library.",
+    "of": 4,
+    "then": 11
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Shadow Guildmage",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Soul of Innistrad 6/6 (yours, Battlefield)",
+    "of": 4,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 13
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Puppeteer Clique",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Soul of Innistrad 6/6 (Wrexial's, Graveyard)",
+    "of": 3,
+    "then": 14
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 15
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Activate Shadow Guildmage: {U}, {T}: Put target creature you control on top of its owner's library.",
+    "of": 4,
+    "then": 16
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Shadow Guildmage",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Soul of Innistrad 6/6 (yours, Battlefield)",
+    "of": 4,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 18
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Puppeteer Clique",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Soul of Innistrad 6/6 (Wrexial's, Graveyard)",
+    "of": 3,
+    "then": 19
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 20
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Activate Shadow Guildmage: {U}, {T}: Put target creature you control on top of its owner's library.",
+    "of": 4,
+    "then": 21
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Shadow Guildmage",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Soul of Innistrad 6/6 (yours, Battlefield)",
+    "of": 4,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 23
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Puppeteer Clique",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Soul of Innistrad 6/6 (Wrexial's, Graveyard)",
+    "of": 3,
+    "then": 24
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 25
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Activate Shadow Guildmage: {U}, {T}: Put target creature you control on top of its owner's library.",
+    "of": 4,
+    "then": 26
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Shadow Guildmage",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Soul of Innistrad 6/6 (yours, Battlefield)",
+    "of": 4,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 28
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Puppeteer Clique",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Soul of Innistrad 6/6 (Wrexial's, Graveyard)",
+    "of": 3,
+    "then": 29
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 30
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Activate Shadow Guildmage: {U}, {T}: Put target creature you control on top of its owner's library.",
+    "of": 4,
+    "then": 31
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Shadow Guildmage",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Soul of Innistrad 6/6 (yours, Battlefield)",
+    "of": 4,
+    "then": -1
+   }
+  ],
+  "cards": [
+   "Plague Witch",
+   "Shadow Guildmage"
+  ],
+  "library": "shown",
+  "runs": 15,
+  "opponents_questions": 1,
+  "whole": true
+ },
+ "source": {
+  "published": "Perplexing Chimera 15: dont call it dredge",
+  "url": "https://perplexingchimera.com/"
+ },
+ "position": {
+  "names": [
+   "Kess",
+   "Wrexial"
+  ],
+  "round": 6,
+  "board": [
+   "activeplayer=p0",
+   "activephase=MAIN1",
+   "p0life=4",
+   "p0battlefield=Shadow Guildmage;Plague Witch;Puppeteer Clique;Island;Swamp;Swamp;Izzet Guildgate",
+   "p0hand=Dredge;Set Adrift",
+   "p0graveyard=Ponder;Ultimate Price",
+   "p0library=Exhume;Nicol Bolas, Planeswalker",
+   "p0exile=",
+   "p1life=6",
+   "p1battlefield=Child of Night|Tapped;Duskmantle Seer|Tapped|Id:1;Assault Suit|AttachedTo:1;Skaab Ruinator|Tapped;Abyssal Gatekeeper;Delver of Secrets|Transformed;Faerie Macabre;Nightveil Specter;Island|Tapped;Island|Tapped;Swamp|Tapped;Swamp|Tapped;Watery Grave|Tapped;Watery Grave|Tapped",
+   "p1hand=",
+   "p1graveyard=Soul of Innistrad",
+   "p1library=Plains;Island;Swamp;Mountain;Forest;Plains;Island;Swamp;Mountain;Forest",
+   "p1exile=",
+   "p0command=Kess, Dissident Mage|IsCommander",
+   "p1command=Wrexial, the Risen Deep|IsCommander"
+  ],
+  "copies": [],
+  "commander_damage": [],
+  "commander_casts": [
+   {
+    "owner": 0,
+    "commander": "Kess, Dissident Mage",
+    "n": 4
+   },
+   {
+    "owner": 1,
+    "commander": "Wrexial, the Risen Deep",
+    "n": 4
+   }
+  ],
+  "turns": 2
+ }
+}

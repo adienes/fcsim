@@ -1,0 +1,1892 @@
+{
+ "id": "thou-shalt-not-covet-a6479",
+ "scored": "won if the game is won before an opponent takes a turn, or by its draw from an empty library",
+ "to_move": "Trostani",
+ "commander": [
+  "Trostani, Selesnya's Voice"
+ ],
+ "theme": "thou shalt not covet",
+ "shown": {
+  "hands": true,
+  "library": true
+ },
+ "view": {
+  "turn": 1,
+  "round": 6,
+  "phase": "MAIN1",
+  "active_player": "Trostani",
+  "priority_player": "Trostani",
+  "viewer": "Trostani",
+  "is_your_turn": true,
+  "players": [
+   {
+    "name": "Trostani",
+    "life": 4,
+    "alive": true,
+    "hand_count": 3,
+    "library_count": 1,
+    "lands_played_this_turn": 0,
+    "max_land_plays": 1,
+    "command_zone": [
+     {
+      "id": 19,
+      "name": "Trostani, Selesnya's Voice",
+      "mana_cost": "{G}{G}{W}{W}",
+      "mana_value": 4,
+      "types": "Legendary Creature - Dryad",
+      "is_commander": true,
+      "times_cast": 4,
+      "text": "Whenever another creature you control enters, you gain life equal to that creature's toughness.\\n{1}{G}{W}, {T}: Populate. (Create a token that's a copy of a creature token you control.)"
+     }
+    ],
+    "battlefield": [
+     {
+      "id": 5,
+      "name": "Nyxborn Shieldmate",
+      "types": "Enchantment Creature - Human Soldier",
+      "text": "Bestow {2}{W} (If you cast this card for its bestow cost, it's an Aura spell with enchant creature. It becomes a creature again if it's not attached.)\\nEnchanted creature gets +1/+2.",
+      "power": 2,
+      "toughness": 3,
+      "keywords": [
+       "Bestow:2 W"
+      ]
+     },
+     {
+      "id": 6,
+      "name": "Loyal Pegasus",
+      "types": "Creature - Pegasus",
+      "text": "Flying\\nLoyal Pegasus can't attack or block alone.",
+      "power": 3,
+      "toughness": 2,
+      "keywords": [
+       "Flying"
+      ]
+     },
+     {
+      "id": 7,
+      "name": "Oakheart Dryads",
+      "types": "Enchantment Creature - Nymph Dryad",
+      "text": "Constellation — Whenever Oakheart Dryads or another enchantment you control enters, target creature gets +1/+1 until end of turn.",
+      "power": 3,
+      "toughness": 4
+     },
+     {
+      "id": 8,
+      "name": "Griffin Dreamfinder",
+      "types": "Creature - Griffin",
+      "text": "Flying\\nWhen Griffin Dreamfinder enters, return target enchantment card from your graveyard to your hand.",
+      "power": 2,
+      "toughness": 5,
+      "keywords": [
+       "Flying"
+      ]
+     },
+     {
+      "id": 9,
+      "name": "Goldenhide Ox",
+      "types": "Enchantment Creature - Ox",
+      "text": "Constellation — Whenever Goldenhide Ox or another enchantment you control enters, target creature must be blocked this turn if able.",
+      "power": 6,
+      "toughness": 5
+     },
+     {
+      "id": 10,
+      "name": "Spear of Heliod",
+      "types": "Legendary Artifact Enchantment",
+      "text": "Creatures you control get +1/+1.\\n{1}{W}{W}, {T}: Destroy target creature that dealt damage to you this turn."
+     },
+     {
+      "id": 11,
+      "name": "Forest",
+      "types": "Basic Land - Forest",
+      "text": "({T}: Add {G}.)"
+     },
+     {
+      "id": 12,
+      "name": "Forest",
+      "types": "Basic Land - Forest",
+      "text": "({T}: Add {G}.)"
+     },
+     {
+      "id": 13,
+      "name": "Forest",
+      "types": "Basic Land - Forest",
+      "text": "({T}: Add {G}.)"
+     },
+     {
+      "id": 14,
+      "name": "Plains",
+      "types": "Basic Land - Plains",
+      "text": "({T}: Add {W}.)"
+     },
+     {
+      "id": 15,
+      "name": "Plains",
+      "types": "Basic Land - Plains",
+      "text": "({T}: Add {W}.)"
+     },
+     {
+      "id": 16,
+      "name": "Plains",
+      "types": "Basic Land - Plains",
+      "text": "({T}: Add {W}.)"
+     },
+     {
+      "id": 17,
+      "name": "Plains",
+      "types": "Basic Land - Plains",
+      "text": "({T}: Add {W}.)"
+     },
+     {
+      "id": 18,
+      "name": "Temple of Plenty",
+      "types": "Land",
+      "text": "Temple of Plenty enters tapped.\\nWhen Temple of Plenty enters, scry 1. (Look at the top card of your library. You may put that card on the bottom.)\\n{T}: Add {G} or {W}.",
+      "tapped": true
+     }
+    ],
+    "lands_total": 8,
+    "lands_untapped": 7,
+    "mana_available": 7,
+    "mana_sources": [
+     "Forest: {T}: Add {G}.",
+     "Forest: {T}: Add {G}.",
+     "Forest: {T}: Add {G}.",
+     "Plains: {T}: Add {W}.",
+     "Plains: {T}: Add {W}.",
+     "Plains: {T}: Add {W}.",
+     "Plains: {T}: Add {W}."
+    ],
+    "graveyard": [],
+    "graveyard_count": 0,
+    "known_library": [
+     {
+      "name": "Gods Willing",
+      "from_top": 1
+     }
+    ]
+   },
+   {
+    "name": "Prosper",
+    "life": 8,
+    "alive": true,
+    "hand_count": 0,
+    "library_count": 10,
+    "lands_played_this_turn": 0,
+    "max_land_plays": 1,
+    "command_zone": [
+     {
+      "id": 47,
+      "name": "Prosper, Tome-Bound",
+      "mana_cost": "{2}{B}{R}",
+      "mana_value": 4,
+      "types": "Legendary Creature - Tiefling Warlock",
+      "is_commander": true,
+      "times_cast": 4,
+      "text": "Deathtouch\\nMystic Arcanum — At the beginning of your end step, exile the top card of your library. Until the end of your next turn, you may play that card.\\nPact Boon — Whenever you play a card from exile, create a Treasure token."
+     }
+    ],
+    "battlefield": [
+     {
+      "id": 32,
+      "name": "Eidolon of the Great Revel",
+      "types": "Enchantment Creature - Spirit",
+      "text": "Whenever a player casts a spell with mana value 3 or less, Eidolon of the Great Revel deals 2 damage to that player.",
+      "power": 2,
+      "toughness": 2
+     },
+     {
+      "id": 33,
+      "name": "War-Wing Siren",
+      "types": "Creature - Siren Soldier",
+      "text": "Flying\\nHeroic — Whenever you cast a spell that targets War-Wing Siren, put a +1/+1 counter on War-Wing Siren.",
+      "power": 1,
+      "toughness": 3,
+      "keywords": [
+       "Flying"
+      ]
+     },
+     {
+      "id": 34,
+      "name": "Stormcaller of Keranos",
+      "types": "Creature - Human Shaman",
+      "text": "Haste\\n{1}{U}: Scry 1. (Look at the top card of your library. You may put that card on the bottom.)",
+      "power": 2,
+      "toughness": 2,
+      "keywords": [
+       "Haste"
+      ]
+     },
+     {
+      "id": 35,
+      "name": "Borderland Minotaur",
+      "types": "Creature - Minotaur Warrior",
+      "power": 4,
+      "toughness": 3
+     },
+     {
+      "id": 36,
+      "name": "Prescient Chimera",
+      "types": "Creature - Chimera",
+      "text": "Flying\\nWhenever you cast an instant or sorcery spell, scry 1. (Look at the top card of your library. You may put that card on the bottom.)",
+      "power": 3,
+      "toughness": 4,
+      "keywords": [
+       "Flying"
+      ]
+     },
+     {
+      "id": 37,
+      "name": "Gold-Forged Sentinel",
+      "types": "Artifact Creature - Chimera",
+      "text": "Flying",
+      "power": 4,
+      "toughness": 4,
+      "keywords": [
+       "Flying"
+      ]
+     },
+     {
+      "id": 38,
+      "name": "Nemesis of Mortals",
+      "types": "Creature - Snake",
+      "text": "This spell costs {1} less to cast for each creature card in your graveyard.\\n{7}{G}{G}: Monstrosity 5. This ability costs {1} less to activate for each creature card in your graveyard. (If this creature isn't monstrous, put five +1/+1 counters on it and it becomes monstrous.)",
+      "tapped": true,
+      "power": 11,
+      "toughness": 11,
+      "keywords": [
+       "Flying"
+      ],
+      "counters": {
+       "+1/+1": 5
+      }
+     },
+     {
+      "id": 39,
+      "name": "Hypnotic Siren",
+      "types": "Enchantment - Aura",
+      "text": "Bestow {5}{U}{U} (If you cast this card for its bestow cost, it's an Aura spell with enchant creature. It becomes a creature again if it's not attached.)\\nFlying\\nYou control enchanted creature.\\nEnchanted creature gets +1/+1 and has flying.",
+      "attached_to": "Nemesis of Mortals",
+      "attached_to_id": 38,
+      "keywords": [
+       "Bestow:5 U U:GainControl",
+       "Flying",
+       "Enchant:Creature"
+      ]
+     },
+     {
+      "id": 40,
+      "name": "Island",
+      "types": "Basic Land - Island",
+      "text": "({T}: Add {U}.)",
+      "tapped": true
+     },
+     {
+      "id": 41,
+      "name": "Island",
+      "types": "Basic Land - Island",
+      "text": "({T}: Add {U}.)",
+      "tapped": true
+     },
+     {
+      "id": 42,
+      "name": "Island",
+      "types": "Basic Land - Island",
+      "text": "({T}: Add {U}.)",
+      "tapped": true
+     },
+     {
+      "id": 43,
+      "name": "Mountain",
+      "types": "Basic Land - Mountain",
+      "text": "({T}: Add {R}.)",
+      "tapped": true
+     },
+     {
+      "id": 44,
+      "name": "Mountain",
+      "types": "Basic Land - Mountain",
+      "text": "({T}: Add {R}.)",
+      "tapped": true
+     },
+     {
+      "id": 45,
+      "name": "Mountain",
+      "types": "Basic Land - Mountain",
+      "text": "({T}: Add {R}.)",
+      "tapped": true
+     },
+     {
+      "id": 46,
+      "name": "Mountain",
+      "types": "Basic Land - Mountain",
+      "text": "({T}: Add {R}.)",
+      "tapped": true
+     }
+    ],
+    "lands_total": 7,
+    "lands_untapped": 0,
+    "mana_available": 0,
+    "graveyard": [],
+    "graveyard_count": 0
+   }
+  ],
+  "hand": [
+   {
+    "id": 1,
+    "name": "Chained to the Rocks",
+    "mana_cost": "{W}",
+    "mana_value": 1,
+    "types": "Enchantment - Aura",
+    "oracle_text": "Enchant Mountain you control\\nWhen Chained to the Rocks enters, exile target creature an opponent controls until Chained to the Rocks leaves the battlefield. (That creature returns under its owner's control.)"
+   },
+   {
+    "id": 2,
+    "name": "Nylea's Presence",
+    "mana_cost": "{1}{G}",
+    "mana_value": 2,
+    "types": "Enchantment - Aura",
+    "oracle_text": "Enchant land\\nWhen Nylea's Presence enters, draw a card.\\nEnchanted land is every basic land type in addition to its other types."
+   },
+   {
+    "id": 3,
+    "name": "Last Breath",
+    "mana_cost": "{1}{W}",
+    "mana_value": 2,
+    "types": "Instant",
+    "oracle_text": "Exile target creature with power 2 or less. Its controller gains 4 life."
+   }
+  ],
+  "stack": [],
+  "recent_log": [],
+  "log_size": 4,
+  "known_texts": {
+   "Gods Willing": "{W} [Instant] Target creature you control gains protection from the color of your choice until end of turn. (It can't be blocked, targeted, dealt damage, enchanted, or equipped by anything of that color.)\\nScry 1."
+  }
+ },
+ "kind": {
+  "opponents": 1,
+  "their_life": {
+   "Prosper": 8
+  },
+  "won_by": [
+   "combat damage"
+  ],
+  "plays": 12,
+  "questions": 22,
+  "extra_turns": 0,
+  "shuffles": 0,
+  "attack_wins": "unopposed",
+  "forge_ai_wins_unopposed": false,
+  "random_wins_unopposed": "11/20"
+ },
+ "measure": {
+  "score": 0.2,
+  "bits": 0.3,
+  "decisions": 30,
+  "losing": 1,
+  "trapped": 0,
+  "plays": 11,
+  "forks": 0,
+  "first": [
+   5,
+   5
+  ],
+  "pages": 89
+ },
+ "proof": {
+  "book": [
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Activate Forest: {T}: Add {G}.",
+    "of": 5,
+    "then": 1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Activate Forest: {T}: Add {G}.",
+    "of": 5,
+    "then": 2
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Nylea's Presence {1}{G}",
+    "of": 5,
+    "then": 3
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Nylea's Presence",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Temple of Plenty (yours, Battlefield)",
+    "of": 6,
+    "then": 4
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 4,
+    "then": 5
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 5,
+    "then": 6
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "",
+     "Order your simultaneous triggers: list all of them, the first to resolve first",
+     "MAIN1"
+    ],
+    "say": "Oakheart Dryads (trigger) / Goldenhide Ox (trigger) / Nylea's Presence (trigger)",
+    "of": 1,
+    "then": 7
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Goldenhide Ox",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Loyal Pegasus 3/2 (yours, Battlefield)",
+    "of": 12,
+    "then": 8
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Oakheart Dryads",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Goldenhide Ox 6/5 (yours, Battlefield)",
+    "of": 12,
+    "then": 9
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 5,
+    "then": 10
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 5,
+    "then": 11
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 5,
+    "then": 12
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Activate Forest: {T}: Add {G}.",
+    "of": 7,
+    "then": 13
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Activate Plains: {T}: Add {W}.",
+    "of": 6,
+    "then": 14
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Activate Plains: {T}: Add {W}.",
+    "of": 6,
+    "then": 15
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Activate Spear of Heliod: {1}{W}{W}, {T}: Destroy target creature that dealt damage to you this turn.",
+    "of": 6,
+    "then": 16
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 4,
+    "then": 17
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Activate Plains: {T}: Add {W}.",
+    "of": 5,
+    "then": 18
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Chained to the Rocks {W}",
+    "of": 5,
+    "then": 19
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 20
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "",
+     "Order your simultaneous triggers: list all of them, the first to resolve first",
+     "MAIN1"
+    ],
+    "say": "Oakheart Dryads (trigger) / Goldenhide Ox (trigger) / Chained to the Rocks (trigger)",
+    "of": 1,
+    "then": 21
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Chained to the Rocks",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Gold-Forged Sentinel 4/4 (Prosper's, Battlefield)",
+    "of": 6,
+    "then": 22
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Goldenhide Ox",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Griffin Dreamfinder 2/5 (yours, Battlefield)",
+    "of": 11,
+    "then": 23
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Oakheart Dryads",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Goldenhide Ox 7/6 (yours, Battlefield)",
+    "of": 11,
+    "then": 24
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 25
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 26
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 27
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Activate Plains: {T}: Add {W}.",
+    "of": 3,
+    "then": 28
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Gods Willing {W}",
+    "of": 2,
+    "then": 29
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Gods Willing",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Goldenhide Ox 8/7 (yours, Battlefield)",
+    "of": 5,
+    "then": 30
+   },
+   {
+    "ask": [
+     "choose_entity",
+     "Gods Willing",
+     "Choose protection from",
+     "MAIN1"
+    ],
+    "say": "red",
+    "of": 5,
+    "then": 31
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Goldenhide Ox 8/7 [Protection from red]: Attack Prosper, 8 life, 4 untapped creature(s) / Griffin Dreamfinder 2/5 [Flying]: Attack Prosper, 8 life, 4 untapped creature(s) / Loyal Pegasus 3/2 [Flying]: Attack Prosper, 8 life, 4 untapped creature(s) / Nyxborn Shieldmate 2/3 [Bestow:2 W]: Don't attack / Oakheart Dryads 3/4: Don't attack",
+    "of": 32,
+    "then": 32
+   },
+   {
+    "ask": [
+     "declare_blockers",
+     "",
+     "Declare blockers: one choice for each creature that can block",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Prescient Chimera 3/4 [Flying]: Block Trostani's Loyal Pegasus 3/2 [Flying] (attacking you) / War-Wing Siren 1/3 [Flying]: Block Trostani's Loyal Pegasus 3/2 [Flying] (attacking you)": 33,
+     "Prescient Chimera 3/4 [Flying]: Block Trostani's Griffin Dreamfinder 2/5 [Flying] (attacking you) / War-Wing Siren 1/3 [Flying]: Block Trostani's Loyal Pegasus 3/2 [Flying] (attacking you)": -1,
+     "Prescient Chimera 3/4 [Flying]: Don't block / War-Wing Siren 1/3 [Flying]: Block Trostani's Loyal Pegasus 3/2 [Flying] (attacking you)": 41,
+     "Prescient Chimera 3/4 [Flying]: Block Trostani's Loyal Pegasus 3/2 [Flying] (attacking you) / War-Wing Siren 1/3 [Flying]: Block Trostani's Griffin Dreamfinder 2/5 [Flying] (attacking you)": -1,
+     "Prescient Chimera 3/4 [Flying]: Block Trostani's Griffin Dreamfinder 2/5 [Flying] (attacking you) / War-Wing Siren 1/3 [Flying]: Block Trostani's Griffin Dreamfinder 2/5 [Flying] (attacking you)": 49,
+     "Prescient Chimera 3/4 [Flying]: Don't block / War-Wing Siren 1/3 [Flying]: Block Trostani's Griffin Dreamfinder 2/5 [Flying] (attacking you)": 57,
+     "Prescient Chimera 3/4 [Flying]: Block Trostani's Loyal Pegasus 3/2 [Flying] (attacking you) / War-Wing Siren 1/3 [Flying]: Don't block": 65,
+     "Prescient Chimera 3/4 [Flying]: Block Trostani's Griffin Dreamfinder 2/5 [Flying] (attacking you) / War-Wing Siren 1/3 [Flying]: Don't block": 73,
+     "Prescient Chimera 3/4 [Flying]: Don't block / War-Wing Siren 1/3 [Flying]: Don't block": 81
+    }
+   },
+   {
+    "ask": [
+     "declare_blockers",
+     "",
+     "Declare blockers: one choice for each creature that can block",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Prescient Chimera 3/4 [Flying]: Block Trostani's Loyal Pegasus 3/2 [Flying] (attacking you) / War-Wing Siren 1/3 [Flying]: Block Trostani's Loyal Pegasus 3/2 [Flying] (attacking you)": 34,
+     "Prescient Chimera 3/4 [Flying]: Block Trostani's Griffin Dreamfinder 2/5 [Flying] (attacking you) / War-Wing Siren 1/3 [Flying]: Block Trostani's Loyal Pegasus 3/2 [Flying] (attacking you)": -1,
+     "Prescient Chimera 3/4 [Flying]: Don't block / War-Wing Siren 1/3 [Flying]: Block Trostani's Loyal Pegasus 3/2 [Flying] (attacking you)": 35,
+     "Prescient Chimera 3/4 [Flying]: Block Trostani's Loyal Pegasus 3/2 [Flying] (attacking you) / War-Wing Siren 1/3 [Flying]: Block Trostani's Griffin Dreamfinder 2/5 [Flying] (attacking you)": -1,
+     "Prescient Chimera 3/4 [Flying]: Block Trostani's Griffin Dreamfinder 2/5 [Flying] (attacking you) / War-Wing Siren 1/3 [Flying]: Block Trostani's Griffin Dreamfinder 2/5 [Flying] (attacking you)": 36,
+     "Prescient Chimera 3/4 [Flying]: Don't block / War-Wing Siren 1/3 [Flying]: Block Trostani's Griffin Dreamfinder 2/5 [Flying] (attacking you)": 37,
+     "Prescient Chimera 3/4 [Flying]: Block Trostani's Loyal Pegasus 3/2 [Flying] (attacking you) / War-Wing Siren 1/3 [Flying]: Don't block": 38,
+     "Prescient Chimera 3/4 [Flying]: Block Trostani's Griffin Dreamfinder 2/5 [Flying] (attacking you) / War-Wing Siren 1/3 [Flying]: Don't block": 39,
+     "Prescient Chimera 3/4 [Flying]: Don't block / War-Wing Siren 1/3 [Flying]: Don't block": 40
+    }
+   },
+   {
+    "ask": [
+     "declare_blockers",
+     "",
+     "Declare blockers: one choice for each creature that can block",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Prescient Chimera 3/4 [Flying]: Block Trostani's Loyal Pegasus 3/2 [Flying] (attacking you) / War-Wing Siren 1/3 [Flying]: Block Trostani's Loyal Pegasus 3/2 [Flying] (attacking you)": -1,
+     "Prescient Chimera 3/4 [Flying]: Block Trostani's Griffin Dreamfinder 2/5 [Flying] (attacking you) / War-Wing Siren 1/3 [Flying]: Block Trostani's Loyal Pegasus 3/2 [Flying] (attacking you)": -1,
+     "Prescient Chimera 3/4 [Flying]: Don't block / War-Wing Siren 1/3 [Flying]: Block Trostani's Loyal Pegasus 3/2 [Flying] (attacking you)": -1,
+     "Prescient Chimera 3/4 [Flying]: Block Trostani's Loyal Pegasus 3/2 [Flying] (attacking you) / War-Wing Siren 1/3 [Flying]: Block Trostani's Griffin Dreamfinder 2/5 [Flying] (attacking you)": -1,
+     "Prescient Chimera 3/4 [Flying]: Block Trostani's Griffin Dreamfinder 2/5 [Flying] (attacking you) / War-Wing Siren 1/3 [Flying]: Block Trostani's Griffin Dreamfinder 2/5 [Flying] (attacking you)": -1,
+     "Prescient Chimera 3/4 [Flying]: Don't block / War-Wing Siren 1/3 [Flying]: Block Trostani's Griffin Dreamfinder 2/5 [Flying] (attacking you)": -1,
+     "Prescient Chimera 3/4 [Flying]: Block Trostani's Loyal Pegasus 3/2 [Flying] (attacking you) / War-Wing Siren 1/3 [Flying]: Don't block": -1,
+     "Prescient Chimera 3/4 [Flying]: Block Trostani's Griffin Dreamfinder 2/5 [Flying] (attacking you) / War-Wing Siren 1/3 [Flying]: Don't block": -1,
+     "Prescient Chimera 3/4 [Flying]: Don't block / War-Wing Siren 1/3 [Flying]: Don't block": -1
+    }
+   },
+   {
+    "ask": [
+     "declare_blockers",
+     "",
+     "Declare blockers: one choice for each creature that can block",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Prescient Chimera 3/4 [Flying]: Block Trostani's Loyal Pegasus 3/2 [Flying] (attacking you) / War-Wing Siren 1/3 [Flying]: Block Trostani's Loyal Pegasus 3/2 [Flying] (attacking you)": -1,
+     "Prescient Chimera 3/4 [Flying]: Block Trostani's Griffin Dreamfinder 2/5 [Flying] (attacking you) / War-Wing Siren 1/3 [Flying]: Block Trostani's Loyal Pegasus 3/2 [Flying] (attacking you)": -1,
+     "Prescient Chimera 3/4 [Flying]: Don't block / War-Wing Siren 1/3 [Flying]: Block Trostani's Loyal Pegasus 3/2 [Flying] (attacking you)": -1,
+     "Prescient Chimera 3/4 [Flying]: Block Trostani's Loyal Pegasus 3/2 [Flying] (attacking you) / War-Wing Siren 1/3 [Flying]: Block Trostani's Griffin Dreamfinder 2/5 [Flying] (attacking you)": -1,
+     "Prescient Chimera 3/4 [Flying]: Block Trostani's Griffin Dreamfinder 2/5 [Flying] (attacking you) / War-Wing Siren 1/3 [Flying]: Block Trostani's Griffin Dreamfinder 2/5 [Flying] (attacking you)": -1,
+     "Prescient Chimera 3/4 [Flying]: Don't block / War-Wing Siren 1/3 [Flying]: Block Trostani's Griffin Dreamfinder 2/5 [Flying] (attacking you)": -1,
+     "Prescient Chimera 3/4 [Flying]: Block Trostani's Loyal Pegasus 3/2 [Flying] (attacking you) / War-Wing Siren 1/3 [Flying]: Don't block": -1,
+     "Prescient Chimera 3/4 [Flying]: Block Trostani's Griffin Dreamfinder 2/5 [Flying] (attacking you) / War-Wing Siren 1/3 [Flying]: Don't block": -1,
+     "Prescient Chimera 3/4 [Flying]: Don't block / War-Wing Siren 1/3 [Flying]: Don't block": -1
+    }
+   },
+   {
+    "ask": [
+     "declare_blockers",
+     "",
+     "Declare blockers: one choice for each creature that can block",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Prescient Chimera 3/4 [Flying]: Block Trostani's Loyal Pegasus 3/2 [Flying] (attacking you) / War-Wing Siren 1/3 [Flying]: Block Trostani's Loyal Pegasus 3/2 [Flying] (attacking you)": -1,
+     "Prescient Chimera 3/4 [Flying]: Block Trostani's Griffin Dreamfinder 2/5 [Flying] (attacking you) / War-Wing Siren 1/3 [Flying]: Block Trostani's Loyal Pegasus 3/2 [Flying] (attacking you)": -1,
+     "Prescient Chimera 3/4 [Flying]: Don't block / War-Wing Siren 1/3 [Flying]: Block Trostani's Loyal Pegasus 3/2 [Flying] (attacking you)": -1,
+     "Prescient Chimera 3/4 [Flying]: Block Trostani's Loyal Pegasus 3/2 [Flying] (attacking you) / War-Wing Siren 1/3 [Flying]: Block Trostani's Griffin Dreamfinder 2/5 [Flying] (attacking you)": -1,
+     "Prescient Chimera 3/4 [Flying]: Block Trostani's Griffin Dreamfinder 2/5 [Flying] (attacking you) / War-Wing Siren 1/3 [Flying]: Block Trostani's Griffin Dreamfinder 2/5 [Flying] (attacking you)": -1,
+     "Prescient Chimera 3/4 [Flying]: Don't block / War-Wing Siren 1/3 [Flying]: Block Trostani's Griffin Dreamfinder 2/5 [Flying] (attacking you)": -1,
+     "Prescient Chimera 3/4 [Flying]: Block Trostani's Loyal Pegasus 3/2 [Flying] (attacking you) / War-Wing Siren 1/3 [Flying]: Don't block": -1,
+     "Prescient Chimera 3/4 [Flying]: Block Trostani's Griffin Dreamfinder 2/5 [Flying] (attacking you) / War-Wing Siren 1/3 [Flying]: Don't block": -1,
+     "Prescient Chimera 3/4 [Flying]: Don't block / War-Wing Siren 1/3 [Flying]: Don't block": -1
+    }
+   },
+   {
+    "ask": [
+     "declare_blockers",
+     "",
+     "Declare blockers: one choice for each creature that can block",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Prescient Chimera 3/4 [Flying]: Block Trostani's Loyal Pegasus 3/2 [Flying] (attacking you) / War-Wing Siren 1/3 [Flying]: Block Trostani's Loyal Pegasus 3/2 [Flying] (attacking you)": -1,
+     "Prescient Chimera 3/4 [Flying]: Block Trostani's Griffin Dreamfinder 2/5 [Flying] (attacking you) / War-Wing Siren 1/3 [Flying]: Block Trostani's Loyal Pegasus 3/2 [Flying] (attacking you)": -1,
+     "Prescient Chimera 3/4 [Flying]: Don't block / War-Wing Siren 1/3 [Flying]: Block Trostani's Loyal Pegasus 3/2 [Flying] (attacking you)": -1,
+     "Prescient Chimera 3/4 [Flying]: Block Trostani's Loyal Pegasus 3/2 [Flying] (attacking you) / War-Wing Siren 1/3 [Flying]: Block Trostani's Griffin Dreamfinder 2/5 [Flying] (attacking you)": -1,
+     "Prescient Chimera 3/4 [Flying]: Block Trostani's Griffin Dreamfinder 2/5 [Flying] (attacking you) / War-Wing Siren 1/3 [Flying]: Block Trostani's Griffin Dreamfinder 2/5 [Flying] (attacking you)": -1,
+     "Prescient Chimera 3/4 [Flying]: Don't block / War-Wing Siren 1/3 [Flying]: Block Trostani's Griffin Dreamfinder 2/5 [Flying] (attacking you)": -1,
+     "Prescient Chimera 3/4 [Flying]: Block Trostani's Loyal Pegasus 3/2 [Flying] (attacking you) / War-Wing Siren 1/3 [Flying]: Don't block": -1,
+     "Prescient Chimera 3/4 [Flying]: Block Trostani's Griffin Dreamfinder 2/5 [Flying] (attacking you) / War-Wing Siren 1/3 [Flying]: Don't block": -1,
+     "Prescient Chimera 3/4 [Flying]: Don't block / War-Wing Siren 1/3 [Flying]: Don't block": -1
+    }
+   },
+   {
+    "ask": [
+     "declare_blockers",
+     "",
+     "Declare blockers: one choice for each creature that can block",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Prescient Chimera 3/4 [Flying]: Block Trostani's Loyal Pegasus 3/2 [Flying] (attacking you) / War-Wing Siren 1/3 [Flying]: Block Trostani's Loyal Pegasus 3/2 [Flying] (attacking you)": -1,
+     "Prescient Chimera 3/4 [Flying]: Block Trostani's Griffin Dreamfinder 2/5 [Flying] (attacking you) / War-Wing Siren 1/3 [Flying]: Block Trostani's Loyal Pegasus 3/2 [Flying] (attacking you)": -1,
+     "Prescient Chimera 3/4 [Flying]: Don't block / War-Wing Siren 1/3 [Flying]: Block Trostani's Loyal Pegasus 3/2 [Flying] (attacking you)": -1,
+     "Prescient Chimera 3/4 [Flying]: Block Trostani's Loyal Pegasus 3/2 [Flying] (attacking you) / War-Wing Siren 1/3 [Flying]: Block Trostani's Griffin Dreamfinder 2/5 [Flying] (attacking you)": -1,
+     "Prescient Chimera 3/4 [Flying]: Block Trostani's Griffin Dreamfinder 2/5 [Flying] (attacking you) / War-Wing Siren 1/3 [Flying]: Block Trostani's Griffin Dreamfinder 2/5 [Flying] (attacking you)": -1,
+     "Prescient Chimera 3/4 [Flying]: Don't block / War-Wing Siren 1/3 [Flying]: Block Trostani's Griffin Dreamfinder 2/5 [Flying] (attacking you)": -1,
+     "Prescient Chimera 3/4 [Flying]: Block Trostani's Loyal Pegasus 3/2 [Flying] (attacking you) / War-Wing Siren 1/3 [Flying]: Don't block": -1,
+     "Prescient Chimera 3/4 [Flying]: Block Trostani's Griffin Dreamfinder 2/5 [Flying] (attacking you) / War-Wing Siren 1/3 [Flying]: Don't block": -1,
+     "Prescient Chimera 3/4 [Flying]: Don't block / War-Wing Siren 1/3 [Flying]: Don't block": -1
+    }
+   },
+   {
+    "ask": [
+     "declare_blockers",
+     "",
+     "Declare blockers: one choice for each creature that can block",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Prescient Chimera 3/4 [Flying]: Block Trostani's Loyal Pegasus 3/2 [Flying] (attacking you) / War-Wing Siren 1/3 [Flying]: Block Trostani's Loyal Pegasus 3/2 [Flying] (attacking you)": -1,
+     "Prescient Chimera 3/4 [Flying]: Block Trostani's Griffin Dreamfinder 2/5 [Flying] (attacking you) / War-Wing Siren 1/3 [Flying]: Block Trostani's Loyal Pegasus 3/2 [Flying] (attacking you)": -1,
+     "Prescient Chimera 3/4 [Flying]: Don't block / War-Wing Siren 1/3 [Flying]: Block Trostani's Loyal Pegasus 3/2 [Flying] (attacking you)": -1,
+     "Prescient Chimera 3/4 [Flying]: Block Trostani's Loyal Pegasus 3/2 [Flying] (attacking you) / War-Wing Siren 1/3 [Flying]: Block Trostani's Griffin Dreamfinder 2/5 [Flying] (attacking you)": -1,
+     "Prescient Chimera 3/4 [Flying]: Block Trostani's Griffin Dreamfinder 2/5 [Flying] (attacking you) / War-Wing Siren 1/3 [Flying]: Block Trostani's Griffin Dreamfinder 2/5 [Flying] (attacking you)": -1,
+     "Prescient Chimera 3/4 [Flying]: Don't block / War-Wing Siren 1/3 [Flying]: Block Trostani's Griffin Dreamfinder 2/5 [Flying] (attacking you)": -1,
+     "Prescient Chimera 3/4 [Flying]: Block Trostani's Loyal Pegasus 3/2 [Flying] (attacking you) / War-Wing Siren 1/3 [Flying]: Don't block": -1,
+     "Prescient Chimera 3/4 [Flying]: Block Trostani's Griffin Dreamfinder 2/5 [Flying] (attacking you) / War-Wing Siren 1/3 [Flying]: Don't block": -1,
+     "Prescient Chimera 3/4 [Flying]: Don't block / War-Wing Siren 1/3 [Flying]: Don't block": -1
+    }
+   },
+   {
+    "ask": [
+     "declare_blockers",
+     "",
+     "Declare blockers: one choice for each creature that can block",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Prescient Chimera 3/4 [Flying]: Block Trostani's Loyal Pegasus 3/2 [Flying] (attacking you) / War-Wing Siren 1/3 [Flying]: Block Trostani's Loyal Pegasus 3/2 [Flying] (attacking you)": -1,
+     "Prescient Chimera 3/4 [Flying]: Block Trostani's Griffin Dreamfinder 2/5 [Flying] (attacking you) / War-Wing Siren 1/3 [Flying]: Block Trostani's Loyal Pegasus 3/2 [Flying] (attacking you)": -1,
+     "Prescient Chimera 3/4 [Flying]: Don't block / War-Wing Siren 1/3 [Flying]: Block Trostani's Loyal Pegasus 3/2 [Flying] (attacking you)": -1,
+     "Prescient Chimera 3/4 [Flying]: Block Trostani's Loyal Pegasus 3/2 [Flying] (attacking you) / War-Wing Siren 1/3 [Flying]: Block Trostani's Griffin Dreamfinder 2/5 [Flying] (attacking you)": -1,
+     "Prescient Chimera 3/4 [Flying]: Block Trostani's Griffin Dreamfinder 2/5 [Flying] (attacking you) / War-Wing Siren 1/3 [Flying]: Block Trostani's Griffin Dreamfinder 2/5 [Flying] (attacking you)": -1,
+     "Prescient Chimera 3/4 [Flying]: Don't block / War-Wing Siren 1/3 [Flying]: Block Trostani's Griffin Dreamfinder 2/5 [Flying] (attacking you)": -1,
+     "Prescient Chimera 3/4 [Flying]: Block Trostani's Loyal Pegasus 3/2 [Flying] (attacking you) / War-Wing Siren 1/3 [Flying]: Don't block": -1,
+     "Prescient Chimera 3/4 [Flying]: Block Trostani's Griffin Dreamfinder 2/5 [Flying] (attacking you) / War-Wing Siren 1/3 [Flying]: Don't block": -1,
+     "Prescient Chimera 3/4 [Flying]: Don't block / War-Wing Siren 1/3 [Flying]: Don't block": -1
+    }
+   },
+   {
+    "ask": [
+     "declare_blockers",
+     "",
+     "Declare blockers: one choice for each creature that can block",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Prescient Chimera 3/4 [Flying]: Block Trostani's Loyal Pegasus 3/2 [Flying] (attacking you) / War-Wing Siren 1/3 [Flying]: Block Trostani's Loyal Pegasus 3/2 [Flying] (attacking you)": 42,
+     "Prescient Chimera 3/4 [Flying]: Block Trostani's Griffin Dreamfinder 2/5 [Flying] (attacking you) / War-Wing Siren 1/3 [Flying]: Block Trostani's Loyal Pegasus 3/2 [Flying] (attacking you)": -1,
+     "Prescient Chimera 3/4 [Flying]: Don't block / War-Wing Siren 1/3 [Flying]: Block Trostani's Loyal Pegasus 3/2 [Flying] (attacking you)": 43,
+     "Prescient Chimera 3/4 [Flying]: Block Trostani's Loyal Pegasus 3/2 [Flying] (attacking you) / War-Wing Siren 1/3 [Flying]: Block Trostani's Griffin Dreamfinder 2/5 [Flying] (attacking you)": -1,
+     "Prescient Chimera 3/4 [Flying]: Block Trostani's Griffin Dreamfinder 2/5 [Flying] (attacking you) / War-Wing Siren 1/3 [Flying]: Block Trostani's Griffin Dreamfinder 2/5 [Flying] (attacking you)": 44,
+     "Prescient Chimera 3/4 [Flying]: Don't block / War-Wing Siren 1/3 [Flying]: Block Trostani's Griffin Dreamfinder 2/5 [Flying] (attacking you)": 45,
+     "Prescient Chimera 3/4 [Flying]: Block Trostani's Loyal Pegasus 3/2 [Flying] (attacking you) / War-Wing Siren 1/3 [Flying]: Don't block": 46,
+     "Prescient Chimera 3/4 [Flying]: Block Trostani's Griffin Dreamfinder 2/5 [Flying] (attacking you) / War-Wing Siren 1/3 [Flying]: Don't block": 47,
+     "Prescient Chimera 3/4 [Flying]: Don't block / War-Wing Siren 1/3 [Flying]: Don't block": 48
+    }
+   },
+   {
+    "ask": [
+     "declare_blockers",
+     "",
+     "Declare blockers: one choice for each creature that can block",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Prescient Chimera 3/4 [Flying]: Block Trostani's Loyal Pegasus 3/2 [Flying] (attacking you) / War-Wing Siren 1/3 [Flying]: Block Trostani's Loyal Pegasus 3/2 [Flying] (attacking you)": -1,
+     "Prescient Chimera 3/4 [Flying]: Block Trostani's Griffin Dreamfinder 2/5 [Flying] (attacking you) / War-Wing Siren 1/3 [Flying]: Block Trostani's Loyal Pegasus 3/2 [Flying] (attacking you)": -1,
+     "Prescient Chimera 3/4 [Flying]: Don't block / War-Wing Siren 1/3 [Flying]: Block Trostani's Loyal Pegasus 3/2 [Flying] (attacking you)": -1,
+     "Prescient Chimera 3/4 [Flying]: Block Trostani's Loyal Pegasus 3/2 [Flying] (attacking you) / War-Wing Siren 1/3 [Flying]: Block Trostani's Griffin Dreamfinder 2/5 [Flying] (attacking you)": -1,
+     "Prescient Chimera 3/4 [Flying]: Block Trostani's Griffin Dreamfinder 2/5 [Flying] (attacking you) / War-Wing Siren 1/3 [Flying]: Block Trostani's Griffin Dreamfinder 2/5 [Flying] (attacking you)": -1,
+     "Prescient Chimera 3/4 [Flying]: Don't block / War-Wing Siren 1/3 [Flying]: Block Trostani's Griffin Dreamfinder 2/5 [Flying] (attacking you)": -1,
+     "Prescient Chimera 3/4 [Flying]: Block Trostani's Loyal Pegasus 3/2 [Flying] (attacking you) / War-Wing Siren 1/3 [Flying]: Don't block": -1,
+     "Prescient Chimera 3/4 [Flying]: Block Trostani's Griffin Dreamfinder 2/5 [Flying] (attacking you) / War-Wing Siren 1/3 [Flying]: Don't block": -1,
+     "Prescient Chimera 3/4 [Flying]: Don't block / War-Wing Siren 1/3 [Flying]: Don't block": -1
+    }
+   },
+   {
+    "ask": [
+     "declare_blockers",
+     "",
+     "Declare blockers: one choice for each creature that can block",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Prescient Chimera 3/4 [Flying]: Block Trostani's Loyal Pegasus 3/2 [Flying] (attacking you) / War-Wing Siren 1/3 [Flying]: Block Trostani's Loyal Pegasus 3/2 [Flying] (attacking you)": -1,
+     "Prescient Chimera 3/4 [Flying]: Block Trostani's Griffin Dreamfinder 2/5 [Flying] (attacking you) / War-Wing Siren 1/3 [Flying]: Block Trostani's Loyal Pegasus 3/2 [Flying] (attacking you)": -1,
+     "Prescient Chimera 3/4 [Flying]: Don't block / War-Wing Siren 1/3 [Flying]: Block Trostani's Loyal Pegasus 3/2 [Flying] (attacking you)": -1,
+     "Prescient Chimera 3/4 [Flying]: Block Trostani's Loyal Pegasus 3/2 [Flying] (attacking you) / War-Wing Siren 1/3 [Flying]: Block Trostani's Griffin Dreamfinder 2/5 [Flying] (attacking you)": -1,
+     "Prescient Chimera 3/4 [Flying]: Block Trostani's Griffin Dreamfinder 2/5 [Flying] (attacking you) / War-Wing Siren 1/3 [Flying]: Block Trostani's Griffin Dreamfinder 2/5 [Flying] (attacking you)": -1,
+     "Prescient Chimera 3/4 [Flying]: Don't block / War-Wing Siren 1/3 [Flying]: Block Trostani's Griffin Dreamfinder 2/5 [Flying] (attacking you)": -1,
+     "Prescient Chimera 3/4 [Flying]: Block Trostani's Loyal Pegasus 3/2 [Flying] (attacking you) / War-Wing Siren 1/3 [Flying]: Don't block": -1,
+     "Prescient Chimera 3/4 [Flying]: Block Trostani's Griffin Dreamfinder 2/5 [Flying] (attacking you) / War-Wing Siren 1/3 [Flying]: Don't block": -1,
+     "Prescient Chimera 3/4 [Flying]: Don't block / War-Wing Siren 1/3 [Flying]: Don't block": -1
+    }
+   },
+   {
+    "ask": [
+     "declare_blockers",
+     "",
+     "Declare blockers: one choice for each creature that can block",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Prescient Chimera 3/4 [Flying]: Block Trostani's Loyal Pegasus 3/2 [Flying] (attacking you) / War-Wing Siren 1/3 [Flying]: Block Trostani's Loyal Pegasus 3/2 [Flying] (attacking you)": -1,
+     "Prescient Chimera 3/4 [Flying]: Block Trostani's Griffin Dreamfinder 2/5 [Flying] (attacking you) / War-Wing Siren 1/3 [Flying]: Block Trostani's Loyal Pegasus 3/2 [Flying] (attacking you)": -1,
+     "Prescient Chimera 3/4 [Flying]: Don't block / War-Wing Siren 1/3 [Flying]: Block Trostani's Loyal Pegasus 3/2 [Flying] (attacking you)": -1,
+     "Prescient Chimera 3/4 [Flying]: Block Trostani's Loyal Pegasus 3/2 [Flying] (attacking you) / War-Wing Siren 1/3 [Flying]: Block Trostani's Griffin Dreamfinder 2/5 [Flying] (attacking you)": -1,
+     "Prescient Chimera 3/4 [Flying]: Block Trostani's Griffin Dreamfinder 2/5 [Flying] (attacking you) / War-Wing Siren 1/3 [Flying]: Block Trostani's Griffin Dreamfinder 2/5 [Flying] (attacking you)": -1,
+     "Prescient Chimera 3/4 [Flying]: Don't block / War-Wing Siren 1/3 [Flying]: Block Trostani's Griffin Dreamfinder 2/5 [Flying] (attacking you)": -1,
+     "Prescient Chimera 3/4 [Flying]: Block Trostani's Loyal Pegasus 3/2 [Flying] (attacking you) / War-Wing Siren 1/3 [Flying]: Don't block": -1,
+     "Prescient Chimera 3/4 [Flying]: Block Trostani's Griffin Dreamfinder 2/5 [Flying] (attacking you) / War-Wing Siren 1/3 [Flying]: Don't block": -1,
+     "Prescient Chimera 3/4 [Flying]: Don't block / War-Wing Siren 1/3 [Flying]: Don't block": -1
+    }
+   },
+   {
+    "ask": [
+     "declare_blockers",
+     "",
+     "Declare blockers: one choice for each creature that can block",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Prescient Chimera 3/4 [Flying]: Block Trostani's Loyal Pegasus 3/2 [Flying] (attacking you) / War-Wing Siren 1/3 [Flying]: Block Trostani's Loyal Pegasus 3/2 [Flying] (attacking you)": -1,
+     "Prescient Chimera 3/4 [Flying]: Block Trostani's Griffin Dreamfinder 2/5 [Flying] (attacking you) / War-Wing Siren 1/3 [Flying]: Block Trostani's Loyal Pegasus 3/2 [Flying] (attacking you)": -1,
+     "Prescient Chimera 3/4 [Flying]: Don't block / War-Wing Siren 1/3 [Flying]: Block Trostani's Loyal Pegasus 3/2 [Flying] (attacking you)": -1,
+     "Prescient Chimera 3/4 [Flying]: Block Trostani's Loyal Pegasus 3/2 [Flying] (attacking you) / War-Wing Siren 1/3 [Flying]: Block Trostani's Griffin Dreamfinder 2/5 [Flying] (attacking you)": -1,
+     "Prescient Chimera 3/4 [Flying]: Block Trostani's Griffin Dreamfinder 2/5 [Flying] (attacking you) / War-Wing Siren 1/3 [Flying]: Block Trostani's Griffin Dreamfinder 2/5 [Flying] (attacking you)": -1,
+     "Prescient Chimera 3/4 [Flying]: Don't block / War-Wing Siren 1/3 [Flying]: Block Trostani's Griffin Dreamfinder 2/5 [Flying] (attacking you)": -1,
+     "Prescient Chimera 3/4 [Flying]: Block Trostani's Loyal Pegasus 3/2 [Flying] (attacking you) / War-Wing Siren 1/3 [Flying]: Don't block": -1,
+     "Prescient Chimera 3/4 [Flying]: Block Trostani's Griffin Dreamfinder 2/5 [Flying] (attacking you) / War-Wing Siren 1/3 [Flying]: Don't block": -1,
+     "Prescient Chimera 3/4 [Flying]: Don't block / War-Wing Siren 1/3 [Flying]: Don't block": -1
+    }
+   },
+   {
+    "ask": [
+     "declare_blockers",
+     "",
+     "Declare blockers: one choice for each creature that can block",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Prescient Chimera 3/4 [Flying]: Block Trostani's Loyal Pegasus 3/2 [Flying] (attacking you) / War-Wing Siren 1/3 [Flying]: Block Trostani's Loyal Pegasus 3/2 [Flying] (attacking you)": -1,
+     "Prescient Chimera 3/4 [Flying]: Block Trostani's Griffin Dreamfinder 2/5 [Flying] (attacking you) / War-Wing Siren 1/3 [Flying]: Block Trostani's Loyal Pegasus 3/2 [Flying] (attacking you)": -1,
+     "Prescient Chimera 3/4 [Flying]: Don't block / War-Wing Siren 1/3 [Flying]: Block Trostani's Loyal Pegasus 3/2 [Flying] (attacking you)": -1,
+     "Prescient Chimera 3/4 [Flying]: Block Trostani's Loyal Pegasus 3/2 [Flying] (attacking you) / War-Wing Siren 1/3 [Flying]: Block Trostani's Griffin Dreamfinder 2/5 [Flying] (attacking you)": -1,
+     "Prescient Chimera 3/4 [Flying]: Block Trostani's Griffin Dreamfinder 2/5 [Flying] (attacking you) / War-Wing Siren 1/3 [Flying]: Block Trostani's Griffin Dreamfinder 2/5 [Flying] (attacking you)": -1,
+     "Prescient Chimera 3/4 [Flying]: Don't block / War-Wing Siren 1/3 [Flying]: Block Trostani's Griffin Dreamfinder 2/5 [Flying] (attacking you)": -1,
+     "Prescient Chimera 3/4 [Flying]: Block Trostani's Loyal Pegasus 3/2 [Flying] (attacking you) / War-Wing Siren 1/3 [Flying]: Don't block": -1,
+     "Prescient Chimera 3/4 [Flying]: Block Trostani's Griffin Dreamfinder 2/5 [Flying] (attacking you) / War-Wing Siren 1/3 [Flying]: Don't block": -1,
+     "Prescient Chimera 3/4 [Flying]: Don't block / War-Wing Siren 1/3 [Flying]: Don't block": -1
+    }
+   },
+   {
+    "ask": [
+     "declare_blockers",
+     "",
+     "Declare blockers: one choice for each creature that can block",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Prescient Chimera 3/4 [Flying]: Block Trostani's Loyal Pegasus 3/2 [Flying] (attacking you) / War-Wing Siren 1/3 [Flying]: Block Trostani's Loyal Pegasus 3/2 [Flying] (attacking you)": -1,
+     "Prescient Chimera 3/4 [Flying]: Block Trostani's Griffin Dreamfinder 2/5 [Flying] (attacking you) / War-Wing Siren 1/3 [Flying]: Block Trostani's Loyal Pegasus 3/2 [Flying] (attacking you)": -1,
+     "Prescient Chimera 3/4 [Flying]: Don't block / War-Wing Siren 1/3 [Flying]: Block Trostani's Loyal Pegasus 3/2 [Flying] (attacking you)": -1,
+     "Prescient Chimera 3/4 [Flying]: Block Trostani's Loyal Pegasus 3/2 [Flying] (attacking you) / War-Wing Siren 1/3 [Flying]: Block Trostani's Griffin Dreamfinder 2/5 [Flying] (attacking you)": -1,
+     "Prescient Chimera 3/4 [Flying]: Block Trostani's Griffin Dreamfinder 2/5 [Flying] (attacking you) / War-Wing Siren 1/3 [Flying]: Block Trostani's Griffin Dreamfinder 2/5 [Flying] (attacking you)": -1,
+     "Prescient Chimera 3/4 [Flying]: Don't block / War-Wing Siren 1/3 [Flying]: Block Trostani's Griffin Dreamfinder 2/5 [Flying] (attacking you)": -1,
+     "Prescient Chimera 3/4 [Flying]: Block Trostani's Loyal Pegasus 3/2 [Flying] (attacking you) / War-Wing Siren 1/3 [Flying]: Don't block": -1,
+     "Prescient Chimera 3/4 [Flying]: Block Trostani's Griffin Dreamfinder 2/5 [Flying] (attacking you) / War-Wing Siren 1/3 [Flying]: Don't block": -1,
+     "Prescient Chimera 3/4 [Flying]: Don't block / War-Wing Siren 1/3 [Flying]: Don't block": -1
+    }
+   },
+   {
+    "ask": [
+     "declare_blockers",
+     "",
+     "Declare blockers: one choice for each creature that can block",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Prescient Chimera 3/4 [Flying]: Block Trostani's Loyal Pegasus 3/2 [Flying] (attacking you) / War-Wing Siren 1/3 [Flying]: Block Trostani's Loyal Pegasus 3/2 [Flying] (attacking you)": -1,
+     "Prescient Chimera 3/4 [Flying]: Block Trostani's Griffin Dreamfinder 2/5 [Flying] (attacking you) / War-Wing Siren 1/3 [Flying]: Block Trostani's Loyal Pegasus 3/2 [Flying] (attacking you)": -1,
+     "Prescient Chimera 3/4 [Flying]: Don't block / War-Wing Siren 1/3 [Flying]: Block Trostani's Loyal Pegasus 3/2 [Flying] (attacking you)": -1,
+     "Prescient Chimera 3/4 [Flying]: Block Trostani's Loyal Pegasus 3/2 [Flying] (attacking you) / War-Wing Siren 1/3 [Flying]: Block Trostani's Griffin Dreamfinder 2/5 [Flying] (attacking you)": -1,
+     "Prescient Chimera 3/4 [Flying]: Block Trostani's Griffin Dreamfinder 2/5 [Flying] (attacking you) / War-Wing Siren 1/3 [Flying]: Block Trostani's Griffin Dreamfinder 2/5 [Flying] (attacking you)": -1,
+     "Prescient Chimera 3/4 [Flying]: Don't block / War-Wing Siren 1/3 [Flying]: Block Trostani's Griffin Dreamfinder 2/5 [Flying] (attacking you)": -1,
+     "Prescient Chimera 3/4 [Flying]: Block Trostani's Loyal Pegasus 3/2 [Flying] (attacking you) / War-Wing Siren 1/3 [Flying]: Don't block": -1,
+     "Prescient Chimera 3/4 [Flying]: Block Trostani's Griffin Dreamfinder 2/5 [Flying] (attacking you) / War-Wing Siren 1/3 [Flying]: Don't block": -1,
+     "Prescient Chimera 3/4 [Flying]: Don't block / War-Wing Siren 1/3 [Flying]: Don't block": -1
+    }
+   },
+   {
+    "ask": [
+     "declare_blockers",
+     "",
+     "Declare blockers: one choice for each creature that can block",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Prescient Chimera 3/4 [Flying]: Block Trostani's Loyal Pegasus 3/2 [Flying] (attacking you) / War-Wing Siren 1/3 [Flying]: Block Trostani's Loyal Pegasus 3/2 [Flying] (attacking you)": 50,
+     "Prescient Chimera 3/4 [Flying]: Block Trostani's Griffin Dreamfinder 2/5 [Flying] (attacking you) / War-Wing Siren 1/3 [Flying]: Block Trostani's Loyal Pegasus 3/2 [Flying] (attacking you)": -1,
+     "Prescient Chimera 3/4 [Flying]: Don't block / War-Wing Siren 1/3 [Flying]: Block Trostani's Loyal Pegasus 3/2 [Flying] (attacking you)": 51,
+     "Prescient Chimera 3/4 [Flying]: Block Trostani's Loyal Pegasus 3/2 [Flying] (attacking you) / War-Wing Siren 1/3 [Flying]: Block Trostani's Griffin Dreamfinder 2/5 [Flying] (attacking you)": -1,
+     "Prescient Chimera 3/4 [Flying]: Block Trostani's Griffin Dreamfinder 2/5 [Flying] (attacking you) / War-Wing Siren 1/3 [Flying]: Block Trostani's Griffin Dreamfinder 2/5 [Flying] (attacking you)": 52,
+     "Prescient Chimera 3/4 [Flying]: Don't block / War-Wing Siren 1/3 [Flying]: Block Trostani's Griffin Dreamfinder 2/5 [Flying] (attacking you)": 53,
+     "Prescient Chimera 3/4 [Flying]: Block Trostani's Loyal Pegasus 3/2 [Flying] (attacking you) / War-Wing Siren 1/3 [Flying]: Don't block": 54,
+     "Prescient Chimera 3/4 [Flying]: Block Trostani's Griffin Dreamfinder 2/5 [Flying] (attacking you) / War-Wing Siren 1/3 [Flying]: Don't block": 55,
+     "Prescient Chimera 3/4 [Flying]: Don't block / War-Wing Siren 1/3 [Flying]: Don't block": 56
+    }
+   },
+   {
+    "ask": [
+     "declare_blockers",
+     "",
+     "Declare blockers: one choice for each creature that can block",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Prescient Chimera 3/4 [Flying]: Block Trostani's Loyal Pegasus 3/2 [Flying] (attacking you) / War-Wing Siren 1/3 [Flying]: Block Trostani's Loyal Pegasus 3/2 [Flying] (attacking you)": -1,
+     "Prescient Chimera 3/4 [Flying]: Block Trostani's Griffin Dreamfinder 2/5 [Flying] (attacking you) / War-Wing Siren 1/3 [Flying]: Block Trostani's Loyal Pegasus 3/2 [Flying] (attacking you)": -1,
+     "Prescient Chimera 3/4 [Flying]: Don't block / War-Wing Siren 1/3 [Flying]: Block Trostani's Loyal Pegasus 3/2 [Flying] (attacking you)": -1,
+     "Prescient Chimera 3/4 [Flying]: Block Trostani's Loyal Pegasus 3/2 [Flying] (attacking you) / War-Wing Siren 1/3 [Flying]: Block Trostani's Griffin Dreamfinder 2/5 [Flying] (attacking you)": -1,
+     "Prescient Chimera 3/4 [Flying]: Block Trostani's Griffin Dreamfinder 2/5 [Flying] (attacking you) / War-Wing Siren 1/3 [Flying]: Block Trostani's Griffin Dreamfinder 2/5 [Flying] (attacking you)": -1,
+     "Prescient Chimera 3/4 [Flying]: Don't block / War-Wing Siren 1/3 [Flying]: Block Trostani's Griffin Dreamfinder 2/5 [Flying] (attacking you)": -1,
+     "Prescient Chimera 3/4 [Flying]: Block Trostani's Loyal Pegasus 3/2 [Flying] (attacking you) / War-Wing Siren 1/3 [Flying]: Don't block": -1,
+     "Prescient Chimera 3/4 [Flying]: Block Trostani's Griffin Dreamfinder 2/5 [Flying] (attacking you) / War-Wing Siren 1/3 [Flying]: Don't block": -1,
+     "Prescient Chimera 3/4 [Flying]: Don't block / War-Wing Siren 1/3 [Flying]: Don't block": -1
+    }
+   },
+   {
+    "ask": [
+     "declare_blockers",
+     "",
+     "Declare blockers: one choice for each creature that can block",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Prescient Chimera 3/4 [Flying]: Block Trostani's Loyal Pegasus 3/2 [Flying] (attacking you) / War-Wing Siren 1/3 [Flying]: Block Trostani's Loyal Pegasus 3/2 [Flying] (attacking you)": -1,
+     "Prescient Chimera 3/4 [Flying]: Block Trostani's Griffin Dreamfinder 2/5 [Flying] (attacking you) / War-Wing Siren 1/3 [Flying]: Block Trostani's Loyal Pegasus 3/2 [Flying] (attacking you)": -1,
+     "Prescient Chimera 3/4 [Flying]: Don't block / War-Wing Siren 1/3 [Flying]: Block Trostani's Loyal Pegasus 3/2 [Flying] (attacking you)": -1,
+     "Prescient Chimera 3/4 [Flying]: Block Trostani's Loyal Pegasus 3/2 [Flying] (attacking you) / War-Wing Siren 1/3 [Flying]: Block Trostani's Griffin Dreamfinder 2/5 [Flying] (attacking you)": -1,
+     "Prescient Chimera 3/4 [Flying]: Block Trostani's Griffin Dreamfinder 2/5 [Flying] (attacking you) / War-Wing Siren 1/3 [Flying]: Block Trostani's Griffin Dreamfinder 2/5 [Flying] (attacking you)": -1,
+     "Prescient Chimera 3/4 [Flying]: Don't block / War-Wing Siren 1/3 [Flying]: Block Trostani's Griffin Dreamfinder 2/5 [Flying] (attacking you)": -1,
+     "Prescient Chimera 3/4 [Flying]: Block Trostani's Loyal Pegasus 3/2 [Flying] (attacking you) / War-Wing Siren 1/3 [Flying]: Don't block": -1,
+     "Prescient Chimera 3/4 [Flying]: Block Trostani's Griffin Dreamfinder 2/5 [Flying] (attacking you) / War-Wing Siren 1/3 [Flying]: Don't block": -1,
+     "Prescient Chimera 3/4 [Flying]: Don't block / War-Wing Siren 1/3 [Flying]: Don't block": -1
+    }
+   },
+   {
+    "ask": [
+     "declare_blockers",
+     "",
+     "Declare blockers: one choice for each creature that can block",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Prescient Chimera 3/4 [Flying]: Block Trostani's Loyal Pegasus 3/2 [Flying] (attacking you) / War-Wing Siren 1/3 [Flying]: Block Trostani's Loyal Pegasus 3/2 [Flying] (attacking you)": -1,
+     "Prescient Chimera 3/4 [Flying]: Block Trostani's Griffin Dreamfinder 2/5 [Flying] (attacking you) / War-Wing Siren 1/3 [Flying]: Block Trostani's Loyal Pegasus 3/2 [Flying] (attacking you)": -1,
+     "Prescient Chimera 3/4 [Flying]: Don't block / War-Wing Siren 1/3 [Flying]: Block Trostani's Loyal Pegasus 3/2 [Flying] (attacking you)": -1,
+     "Prescient Chimera 3/4 [Flying]: Block Trostani's Loyal Pegasus 3/2 [Flying] (attacking you) / War-Wing Siren 1/3 [Flying]: Block Trostani's Griffin Dreamfinder 2/5 [Flying] (attacking you)": -1,
+     "Prescient Chimera 3/4 [Flying]: Block Trostani's Griffin Dreamfinder 2/5 [Flying] (attacking you) / War-Wing Siren 1/3 [Flying]: Block Trostani's Griffin Dreamfinder 2/5 [Flying] (attacking you)": -1,
+     "Prescient Chimera 3/4 [Flying]: Don't block / War-Wing Siren 1/3 [Flying]: Block Trostani's Griffin Dreamfinder 2/5 [Flying] (attacking you)": -1,
+     "Prescient Chimera 3/4 [Flying]: Block Trostani's Loyal Pegasus 3/2 [Flying] (attacking you) / War-Wing Siren 1/3 [Flying]: Don't block": -1,
+     "Prescient Chimera 3/4 [Flying]: Block Trostani's Griffin Dreamfinder 2/5 [Flying] (attacking you) / War-Wing Siren 1/3 [Flying]: Don't block": -1,
+     "Prescient Chimera 3/4 [Flying]: Don't block / War-Wing Siren 1/3 [Flying]: Don't block": -1
+    }
+   },
+   {
+    "ask": [
+     "declare_blockers",
+     "",
+     "Declare blockers: one choice for each creature that can block",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Prescient Chimera 3/4 [Flying]: Block Trostani's Loyal Pegasus 3/2 [Flying] (attacking you) / War-Wing Siren 1/3 [Flying]: Block Trostani's Loyal Pegasus 3/2 [Flying] (attacking you)": -1,
+     "Prescient Chimera 3/4 [Flying]: Block Trostani's Griffin Dreamfinder 2/5 [Flying] (attacking you) / War-Wing Siren 1/3 [Flying]: Block Trostani's Loyal Pegasus 3/2 [Flying] (attacking you)": -1,
+     "Prescient Chimera 3/4 [Flying]: Don't block / War-Wing Siren 1/3 [Flying]: Block Trostani's Loyal Pegasus 3/2 [Flying] (attacking you)": -1,
+     "Prescient Chimera 3/4 [Flying]: Block Trostani's Loyal Pegasus 3/2 [Flying] (attacking you) / War-Wing Siren 1/3 [Flying]: Block Trostani's Griffin Dreamfinder 2/5 [Flying] (attacking you)": -1,
+     "Prescient Chimera 3/4 [Flying]: Block Trostani's Griffin Dreamfinder 2/5 [Flying] (attacking you) / War-Wing Siren 1/3 [Flying]: Block Trostani's Griffin Dreamfinder 2/5 [Flying] (attacking you)": -1,
+     "Prescient Chimera 3/4 [Flying]: Don't block / War-Wing Siren 1/3 [Flying]: Block Trostani's Griffin Dreamfinder 2/5 [Flying] (attacking you)": -1,
+     "Prescient Chimera 3/4 [Flying]: Block Trostani's Loyal Pegasus 3/2 [Flying] (attacking you) / War-Wing Siren 1/3 [Flying]: Don't block": -1,
+     "Prescient Chimera 3/4 [Flying]: Block Trostani's Griffin Dreamfinder 2/5 [Flying] (attacking you) / War-Wing Siren 1/3 [Flying]: Don't block": -1,
+     "Prescient Chimera 3/4 [Flying]: Don't block / War-Wing Siren 1/3 [Flying]: Don't block": -1
+    }
+   },
+   {
+    "ask": [
+     "declare_blockers",
+     "",
+     "Declare blockers: one choice for each creature that can block",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Prescient Chimera 3/4 [Flying]: Block Trostani's Loyal Pegasus 3/2 [Flying] (attacking you) / War-Wing Siren 1/3 [Flying]: Block Trostani's Loyal Pegasus 3/2 [Flying] (attacking you)": -1,
+     "Prescient Chimera 3/4 [Flying]: Block Trostani's Griffin Dreamfinder 2/5 [Flying] (attacking you) / War-Wing Siren 1/3 [Flying]: Block Trostani's Loyal Pegasus 3/2 [Flying] (attacking you)": -1,
+     "Prescient Chimera 3/4 [Flying]: Don't block / War-Wing Siren 1/3 [Flying]: Block Trostani's Loyal Pegasus 3/2 [Flying] (attacking you)": -1,
+     "Prescient Chimera 3/4 [Flying]: Block Trostani's Loyal Pegasus 3/2 [Flying] (attacking you) / War-Wing Siren 1/3 [Flying]: Block Trostani's Griffin Dreamfinder 2/5 [Flying] (attacking you)": -1,
+     "Prescient Chimera 3/4 [Flying]: Block Trostani's Griffin Dreamfinder 2/5 [Flying] (attacking you) / War-Wing Siren 1/3 [Flying]: Block Trostani's Griffin Dreamfinder 2/5 [Flying] (attacking you)": -1,
+     "Prescient Chimera 3/4 [Flying]: Don't block / War-Wing Siren 1/3 [Flying]: Block Trostani's Griffin Dreamfinder 2/5 [Flying] (attacking you)": -1,
+     "Prescient Chimera 3/4 [Flying]: Block Trostani's Loyal Pegasus 3/2 [Flying] (attacking you) / War-Wing Siren 1/3 [Flying]: Don't block": -1,
+     "Prescient Chimera 3/4 [Flying]: Block Trostani's Griffin Dreamfinder 2/5 [Flying] (attacking you) / War-Wing Siren 1/3 [Flying]: Don't block": -1,
+     "Prescient Chimera 3/4 [Flying]: Don't block / War-Wing Siren 1/3 [Flying]: Don't block": -1
+    }
+   },
+   {
+    "ask": [
+     "declare_blockers",
+     "",
+     "Declare blockers: one choice for each creature that can block",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Prescient Chimera 3/4 [Flying]: Block Trostani's Loyal Pegasus 3/2 [Flying] (attacking you) / War-Wing Siren 1/3 [Flying]: Block Trostani's Loyal Pegasus 3/2 [Flying] (attacking you)": -1,
+     "Prescient Chimera 3/4 [Flying]: Block Trostani's Griffin Dreamfinder 2/5 [Flying] (attacking you) / War-Wing Siren 1/3 [Flying]: Block Trostani's Loyal Pegasus 3/2 [Flying] (attacking you)": -1,
+     "Prescient Chimera 3/4 [Flying]: Don't block / War-Wing Siren 1/3 [Flying]: Block Trostani's Loyal Pegasus 3/2 [Flying] (attacking you)": -1,
+     "Prescient Chimera 3/4 [Flying]: Block Trostani's Loyal Pegasus 3/2 [Flying] (attacking you) / War-Wing Siren 1/3 [Flying]: Block Trostani's Griffin Dreamfinder 2/5 [Flying] (attacking you)": -1,
+     "Prescient Chimera 3/4 [Flying]: Block Trostani's Griffin Dreamfinder 2/5 [Flying] (attacking you) / War-Wing Siren 1/3 [Flying]: Block Trostani's Griffin Dreamfinder 2/5 [Flying] (attacking you)": -1,
+     "Prescient Chimera 3/4 [Flying]: Don't block / War-Wing Siren 1/3 [Flying]: Block Trostani's Griffin Dreamfinder 2/5 [Flying] (attacking you)": -1,
+     "Prescient Chimera 3/4 [Flying]: Block Trostani's Loyal Pegasus 3/2 [Flying] (attacking you) / War-Wing Siren 1/3 [Flying]: Don't block": -1,
+     "Prescient Chimera 3/4 [Flying]: Block Trostani's Griffin Dreamfinder 2/5 [Flying] (attacking you) / War-Wing Siren 1/3 [Flying]: Don't block": -1,
+     "Prescient Chimera 3/4 [Flying]: Don't block / War-Wing Siren 1/3 [Flying]: Don't block": -1
+    }
+   },
+   {
+    "ask": [
+     "declare_blockers",
+     "",
+     "Declare blockers: one choice for each creature that can block",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Prescient Chimera 3/4 [Flying]: Block Trostani's Loyal Pegasus 3/2 [Flying] (attacking you) / War-Wing Siren 1/3 [Flying]: Block Trostani's Loyal Pegasus 3/2 [Flying] (attacking you)": -1,
+     "Prescient Chimera 3/4 [Flying]: Block Trostani's Griffin Dreamfinder 2/5 [Flying] (attacking you) / War-Wing Siren 1/3 [Flying]: Block Trostani's Loyal Pegasus 3/2 [Flying] (attacking you)": -1,
+     "Prescient Chimera 3/4 [Flying]: Don't block / War-Wing Siren 1/3 [Flying]: Block Trostani's Loyal Pegasus 3/2 [Flying] (attacking you)": -1,
+     "Prescient Chimera 3/4 [Flying]: Block Trostani's Loyal Pegasus 3/2 [Flying] (attacking you) / War-Wing Siren 1/3 [Flying]: Block Trostani's Griffin Dreamfinder 2/5 [Flying] (attacking you)": -1,
+     "Prescient Chimera 3/4 [Flying]: Block Trostani's Griffin Dreamfinder 2/5 [Flying] (attacking you) / War-Wing Siren 1/3 [Flying]: Block Trostani's Griffin Dreamfinder 2/5 [Flying] (attacking you)": -1,
+     "Prescient Chimera 3/4 [Flying]: Don't block / War-Wing Siren 1/3 [Flying]: Block Trostani's Griffin Dreamfinder 2/5 [Flying] (attacking you)": -1,
+     "Prescient Chimera 3/4 [Flying]: Block Trostani's Loyal Pegasus 3/2 [Flying] (attacking you) / War-Wing Siren 1/3 [Flying]: Don't block": -1,
+     "Prescient Chimera 3/4 [Flying]: Block Trostani's Griffin Dreamfinder 2/5 [Flying] (attacking you) / War-Wing Siren 1/3 [Flying]: Don't block": -1,
+     "Prescient Chimera 3/4 [Flying]: Don't block / War-Wing Siren 1/3 [Flying]: Don't block": -1
+    }
+   },
+   {
+    "ask": [
+     "declare_blockers",
+     "",
+     "Declare blockers: one choice for each creature that can block",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Prescient Chimera 3/4 [Flying]: Block Trostani's Loyal Pegasus 3/2 [Flying] (attacking you) / War-Wing Siren 1/3 [Flying]: Block Trostani's Loyal Pegasus 3/2 [Flying] (attacking you)": 58,
+     "Prescient Chimera 3/4 [Flying]: Block Trostani's Griffin Dreamfinder 2/5 [Flying] (attacking you) / War-Wing Siren 1/3 [Flying]: Block Trostani's Loyal Pegasus 3/2 [Flying] (attacking you)": -1,
+     "Prescient Chimera 3/4 [Flying]: Don't block / War-Wing Siren 1/3 [Flying]: Block Trostani's Loyal Pegasus 3/2 [Flying] (attacking you)": 59,
+     "Prescient Chimera 3/4 [Flying]: Block Trostani's Loyal Pegasus 3/2 [Flying] (attacking you) / War-Wing Siren 1/3 [Flying]: Block Trostani's Griffin Dreamfinder 2/5 [Flying] (attacking you)": -1,
+     "Prescient Chimera 3/4 [Flying]: Block Trostani's Griffin Dreamfinder 2/5 [Flying] (attacking you) / War-Wing Siren 1/3 [Flying]: Block Trostani's Griffin Dreamfinder 2/5 [Flying] (attacking you)": 60,
+     "Prescient Chimera 3/4 [Flying]: Don't block / War-Wing Siren 1/3 [Flying]: Block Trostani's Griffin Dreamfinder 2/5 [Flying] (attacking you)": 61,
+     "Prescient Chimera 3/4 [Flying]: Block Trostani's Loyal Pegasus 3/2 [Flying] (attacking you) / War-Wing Siren 1/3 [Flying]: Don't block": 62,
+     "Prescient Chimera 3/4 [Flying]: Block Trostani's Griffin Dreamfinder 2/5 [Flying] (attacking you) / War-Wing Siren 1/3 [Flying]: Don't block": 63,
+     "Prescient Chimera 3/4 [Flying]: Don't block / War-Wing Siren 1/3 [Flying]: Don't block": 64
+    }
+   },
+   {
+    "ask": [
+     "declare_blockers",
+     "",
+     "Declare blockers: one choice for each creature that can block",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Prescient Chimera 3/4 [Flying]: Block Trostani's Loyal Pegasus 3/2 [Flying] (attacking you) / War-Wing Siren 1/3 [Flying]: Block Trostani's Loyal Pegasus 3/2 [Flying] (attacking you)": -1,
+     "Prescient Chimera 3/4 [Flying]: Block Trostani's Griffin Dreamfinder 2/5 [Flying] (attacking you) / War-Wing Siren 1/3 [Flying]: Block Trostani's Loyal Pegasus 3/2 [Flying] (attacking you)": -1,
+     "Prescient Chimera 3/4 [Flying]: Don't block / War-Wing Siren 1/3 [Flying]: Block Trostani's Loyal Pegasus 3/2 [Flying] (attacking you)": -1,
+     "Prescient Chimera 3/4 [Flying]: Block Trostani's Loyal Pegasus 3/2 [Flying] (attacking you) / War-Wing Siren 1/3 [Flying]: Block Trostani's Griffin Dreamfinder 2/5 [Flying] (attacking you)": -1,
+     "Prescient Chimera 3/4 [Flying]: Block Trostani's Griffin Dreamfinder 2/5 [Flying] (attacking you) / War-Wing Siren 1/3 [Flying]: Block Trostani's Griffin Dreamfinder 2/5 [Flying] (attacking you)": -1,
+     "Prescient Chimera 3/4 [Flying]: Don't block / War-Wing Siren 1/3 [Flying]: Block Trostani's Griffin Dreamfinder 2/5 [Flying] (attacking you)": -1,
+     "Prescient Chimera 3/4 [Flying]: Block Trostani's Loyal Pegasus 3/2 [Flying] (attacking you) / War-Wing Siren 1/3 [Flying]: Don't block": -1,
+     "Prescient Chimera 3/4 [Flying]: Block Trostani's Griffin Dreamfinder 2/5 [Flying] (attacking you) / War-Wing Siren 1/3 [Flying]: Don't block": -1,
+     "Prescient Chimera 3/4 [Flying]: Don't block / War-Wing Siren 1/3 [Flying]: Don't block": -1
+    }
+   },
+   {
+    "ask": [
+     "declare_blockers",
+     "",
+     "Declare blockers: one choice for each creature that can block",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Prescient Chimera 3/4 [Flying]: Block Trostani's Loyal Pegasus 3/2 [Flying] (attacking you) / War-Wing Siren 1/3 [Flying]: Block Trostani's Loyal Pegasus 3/2 [Flying] (attacking you)": -1,
+     "Prescient Chimera 3/4 [Flying]: Block Trostani's Griffin Dreamfinder 2/5 [Flying] (attacking you) / War-Wing Siren 1/3 [Flying]: Block Trostani's Loyal Pegasus 3/2 [Flying] (attacking you)": -1,
+     "Prescient Chimera 3/4 [Flying]: Don't block / War-Wing Siren 1/3 [Flying]: Block Trostani's Loyal Pegasus 3/2 [Flying] (attacking you)": -1,
+     "Prescient Chimera 3/4 [Flying]: Block Trostani's Loyal Pegasus 3/2 [Flying] (attacking you) / War-Wing Siren 1/3 [Flying]: Block Trostani's Griffin Dreamfinder 2/5 [Flying] (attacking you)": -1,
+     "Prescient Chimera 3/4 [Flying]: Block Trostani's Griffin Dreamfinder 2/5 [Flying] (attacking you) / War-Wing Siren 1/3 [Flying]: Block Trostani's Griffin Dreamfinder 2/5 [Flying] (attacking you)": -1,
+     "Prescient Chimera 3/4 [Flying]: Don't block / War-Wing Siren 1/3 [Flying]: Block Trostani's Griffin Dreamfinder 2/5 [Flying] (attacking you)": -1,
+     "Prescient Chimera 3/4 [Flying]: Block Trostani's Loyal Pegasus 3/2 [Flying] (attacking you) / War-Wing Siren 1/3 [Flying]: Don't block": -1,
+     "Prescient Chimera 3/4 [Flying]: Block Trostani's Griffin Dreamfinder 2/5 [Flying] (attacking you) / War-Wing Siren 1/3 [Flying]: Don't block": -1,
+     "Prescient Chimera 3/4 [Flying]: Don't block / War-Wing Siren 1/3 [Flying]: Don't block": -1
+    }
+   },
+   {
+    "ask": [
+     "declare_blockers",
+     "",
+     "Declare blockers: one choice for each creature that can block",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Prescient Chimera 3/4 [Flying]: Block Trostani's Loyal Pegasus 3/2 [Flying] (attacking you) / War-Wing Siren 1/3 [Flying]: Block Trostani's Loyal Pegasus 3/2 [Flying] (attacking you)": -1,
+     "Prescient Chimera 3/4 [Flying]: Block Trostani's Griffin Dreamfinder 2/5 [Flying] (attacking you) / War-Wing Siren 1/3 [Flying]: Block Trostani's Loyal Pegasus 3/2 [Flying] (attacking you)": -1,
+     "Prescient Chimera 3/4 [Flying]: Don't block / War-Wing Siren 1/3 [Flying]: Block Trostani's Loyal Pegasus 3/2 [Flying] (attacking you)": -1,
+     "Prescient Chimera 3/4 [Flying]: Block Trostani's Loyal Pegasus 3/2 [Flying] (attacking you) / War-Wing Siren 1/3 [Flying]: Block Trostani's Griffin Dreamfinder 2/5 [Flying] (attacking you)": -1,
+     "Prescient Chimera 3/4 [Flying]: Block Trostani's Griffin Dreamfinder 2/5 [Flying] (attacking you) / War-Wing Siren 1/3 [Flying]: Block Trostani's Griffin Dreamfinder 2/5 [Flying] (attacking you)": -1,
+     "Prescient Chimera 3/4 [Flying]: Don't block / War-Wing Siren 1/3 [Flying]: Block Trostani's Griffin Dreamfinder 2/5 [Flying] (attacking you)": -1,
+     "Prescient Chimera 3/4 [Flying]: Block Trostani's Loyal Pegasus 3/2 [Flying] (attacking you) / War-Wing Siren 1/3 [Flying]: Don't block": -1,
+     "Prescient Chimera 3/4 [Flying]: Block Trostani's Griffin Dreamfinder 2/5 [Flying] (attacking you) / War-Wing Siren 1/3 [Flying]: Don't block": -1,
+     "Prescient Chimera 3/4 [Flying]: Don't block / War-Wing Siren 1/3 [Flying]: Don't block": -1
+    }
+   },
+   {
+    "ask": [
+     "declare_blockers",
+     "",
+     "Declare blockers: one choice for each creature that can block",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Prescient Chimera 3/4 [Flying]: Block Trostani's Loyal Pegasus 3/2 [Flying] (attacking you) / War-Wing Siren 1/3 [Flying]: Block Trostani's Loyal Pegasus 3/2 [Flying] (attacking you)": -1,
+     "Prescient Chimera 3/4 [Flying]: Block Trostani's Griffin Dreamfinder 2/5 [Flying] (attacking you) / War-Wing Siren 1/3 [Flying]: Block Trostani's Loyal Pegasus 3/2 [Flying] (attacking you)": -1,
+     "Prescient Chimera 3/4 [Flying]: Don't block / War-Wing Siren 1/3 [Flying]: Block Trostani's Loyal Pegasus 3/2 [Flying] (attacking you)": -1,
+     "Prescient Chimera 3/4 [Flying]: Block Trostani's Loyal Pegasus 3/2 [Flying] (attacking you) / War-Wing Siren 1/3 [Flying]: Block Trostani's Griffin Dreamfinder 2/5 [Flying] (attacking you)": -1,
+     "Prescient Chimera 3/4 [Flying]: Block Trostani's Griffin Dreamfinder 2/5 [Flying] (attacking you) / War-Wing Siren 1/3 [Flying]: Block Trostani's Griffin Dreamfinder 2/5 [Flying] (attacking you)": -1,
+     "Prescient Chimera 3/4 [Flying]: Don't block / War-Wing Siren 1/3 [Flying]: Block Trostani's Griffin Dreamfinder 2/5 [Flying] (attacking you)": -1,
+     "Prescient Chimera 3/4 [Flying]: Block Trostani's Loyal Pegasus 3/2 [Flying] (attacking you) / War-Wing Siren 1/3 [Flying]: Don't block": -1,
+     "Prescient Chimera 3/4 [Flying]: Block Trostani's Griffin Dreamfinder 2/5 [Flying] (attacking you) / War-Wing Siren 1/3 [Flying]: Don't block": -1,
+     "Prescient Chimera 3/4 [Flying]: Don't block / War-Wing Siren 1/3 [Flying]: Don't block": -1
+    }
+   },
+   {
+    "ask": [
+     "declare_blockers",
+     "",
+     "Declare blockers: one choice for each creature that can block",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Prescient Chimera 3/4 [Flying]: Block Trostani's Loyal Pegasus 3/2 [Flying] (attacking you) / War-Wing Siren 1/3 [Flying]: Block Trostani's Loyal Pegasus 3/2 [Flying] (attacking you)": -1,
+     "Prescient Chimera 3/4 [Flying]: Block Trostani's Griffin Dreamfinder 2/5 [Flying] (attacking you) / War-Wing Siren 1/3 [Flying]: Block Trostani's Loyal Pegasus 3/2 [Flying] (attacking you)": -1,
+     "Prescient Chimera 3/4 [Flying]: Don't block / War-Wing Siren 1/3 [Flying]: Block Trostani's Loyal Pegasus 3/2 [Flying] (attacking you)": -1,
+     "Prescient Chimera 3/4 [Flying]: Block Trostani's Loyal Pegasus 3/2 [Flying] (attacking you) / War-Wing Siren 1/3 [Flying]: Block Trostani's Griffin Dreamfinder 2/5 [Flying] (attacking you)": -1,
+     "Prescient Chimera 3/4 [Flying]: Block Trostani's Griffin Dreamfinder 2/5 [Flying] (attacking you) / War-Wing Siren 1/3 [Flying]: Block Trostani's Griffin Dreamfinder 2/5 [Flying] (attacking you)": -1,
+     "Prescient Chimera 3/4 [Flying]: Don't block / War-Wing Siren 1/3 [Flying]: Block Trostani's Griffin Dreamfinder 2/5 [Flying] (attacking you)": -1,
+     "Prescient Chimera 3/4 [Flying]: Block Trostani's Loyal Pegasus 3/2 [Flying] (attacking you) / War-Wing Siren 1/3 [Flying]: Don't block": -1,
+     "Prescient Chimera 3/4 [Flying]: Block Trostani's Griffin Dreamfinder 2/5 [Flying] (attacking you) / War-Wing Siren 1/3 [Flying]: Don't block": -1,
+     "Prescient Chimera 3/4 [Flying]: Don't block / War-Wing Siren 1/3 [Flying]: Don't block": -1
+    }
+   },
+   {
+    "ask": [
+     "declare_blockers",
+     "",
+     "Declare blockers: one choice for each creature that can block",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Prescient Chimera 3/4 [Flying]: Block Trostani's Loyal Pegasus 3/2 [Flying] (attacking you) / War-Wing Siren 1/3 [Flying]: Block Trostani's Loyal Pegasus 3/2 [Flying] (attacking you)": -1,
+     "Prescient Chimera 3/4 [Flying]: Block Trostani's Griffin Dreamfinder 2/5 [Flying] (attacking you) / War-Wing Siren 1/3 [Flying]: Block Trostani's Loyal Pegasus 3/2 [Flying] (attacking you)": -1,
+     "Prescient Chimera 3/4 [Flying]: Don't block / War-Wing Siren 1/3 [Flying]: Block Trostani's Loyal Pegasus 3/2 [Flying] (attacking you)": -1,
+     "Prescient Chimera 3/4 [Flying]: Block Trostani's Loyal Pegasus 3/2 [Flying] (attacking you) / War-Wing Siren 1/3 [Flying]: Block Trostani's Griffin Dreamfinder 2/5 [Flying] (attacking you)": -1,
+     "Prescient Chimera 3/4 [Flying]: Block Trostani's Griffin Dreamfinder 2/5 [Flying] (attacking you) / War-Wing Siren 1/3 [Flying]: Block Trostani's Griffin Dreamfinder 2/5 [Flying] (attacking you)": -1,
+     "Prescient Chimera 3/4 [Flying]: Don't block / War-Wing Siren 1/3 [Flying]: Block Trostani's Griffin Dreamfinder 2/5 [Flying] (attacking you)": -1,
+     "Prescient Chimera 3/4 [Flying]: Block Trostani's Loyal Pegasus 3/2 [Flying] (attacking you) / War-Wing Siren 1/3 [Flying]: Don't block": -1,
+     "Prescient Chimera 3/4 [Flying]: Block Trostani's Griffin Dreamfinder 2/5 [Flying] (attacking you) / War-Wing Siren 1/3 [Flying]: Don't block": -1,
+     "Prescient Chimera 3/4 [Flying]: Don't block / War-Wing Siren 1/3 [Flying]: Don't block": -1
+    }
+   },
+   {
+    "ask": [
+     "declare_blockers",
+     "",
+     "Declare blockers: one choice for each creature that can block",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Prescient Chimera 3/4 [Flying]: Block Trostani's Loyal Pegasus 3/2 [Flying] (attacking you) / War-Wing Siren 1/3 [Flying]: Block Trostani's Loyal Pegasus 3/2 [Flying] (attacking you)": -1,
+     "Prescient Chimera 3/4 [Flying]: Block Trostani's Griffin Dreamfinder 2/5 [Flying] (attacking you) / War-Wing Siren 1/3 [Flying]: Block Trostani's Loyal Pegasus 3/2 [Flying] (attacking you)": -1,
+     "Prescient Chimera 3/4 [Flying]: Don't block / War-Wing Siren 1/3 [Flying]: Block Trostani's Loyal Pegasus 3/2 [Flying] (attacking you)": -1,
+     "Prescient Chimera 3/4 [Flying]: Block Trostani's Loyal Pegasus 3/2 [Flying] (attacking you) / War-Wing Siren 1/3 [Flying]: Block Trostani's Griffin Dreamfinder 2/5 [Flying] (attacking you)": -1,
+     "Prescient Chimera 3/4 [Flying]: Block Trostani's Griffin Dreamfinder 2/5 [Flying] (attacking you) / War-Wing Siren 1/3 [Flying]: Block Trostani's Griffin Dreamfinder 2/5 [Flying] (attacking you)": -1,
+     "Prescient Chimera 3/4 [Flying]: Don't block / War-Wing Siren 1/3 [Flying]: Block Trostani's Griffin Dreamfinder 2/5 [Flying] (attacking you)": -1,
+     "Prescient Chimera 3/4 [Flying]: Block Trostani's Loyal Pegasus 3/2 [Flying] (attacking you) / War-Wing Siren 1/3 [Flying]: Don't block": -1,
+     "Prescient Chimera 3/4 [Flying]: Block Trostani's Griffin Dreamfinder 2/5 [Flying] (attacking you) / War-Wing Siren 1/3 [Flying]: Don't block": -1,
+     "Prescient Chimera 3/4 [Flying]: Don't block / War-Wing Siren 1/3 [Flying]: Don't block": -1
+    }
+   },
+   {
+    "ask": [
+     "declare_blockers",
+     "",
+     "Declare blockers: one choice for each creature that can block",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Prescient Chimera 3/4 [Flying]: Block Trostani's Loyal Pegasus 3/2 [Flying] (attacking you) / War-Wing Siren 1/3 [Flying]: Block Trostani's Loyal Pegasus 3/2 [Flying] (attacking you)": 66,
+     "Prescient Chimera 3/4 [Flying]: Block Trostani's Griffin Dreamfinder 2/5 [Flying] (attacking you) / War-Wing Siren 1/3 [Flying]: Block Trostani's Loyal Pegasus 3/2 [Flying] (attacking you)": -1,
+     "Prescient Chimera 3/4 [Flying]: Don't block / War-Wing Siren 1/3 [Flying]: Block Trostani's Loyal Pegasus 3/2 [Flying] (attacking you)": 67,
+     "Prescient Chimera 3/4 [Flying]: Block Trostani's Loyal Pegasus 3/2 [Flying] (attacking you) / War-Wing Siren 1/3 [Flying]: Block Trostani's Griffin Dreamfinder 2/5 [Flying] (attacking you)": -1,
+     "Prescient Chimera 3/4 [Flying]: Block Trostani's Griffin Dreamfinder 2/5 [Flying] (attacking you) / War-Wing Siren 1/3 [Flying]: Block Trostani's Griffin Dreamfinder 2/5 [Flying] (attacking you)": 68,
+     "Prescient Chimera 3/4 [Flying]: Don't block / War-Wing Siren 1/3 [Flying]: Block Trostani's Griffin Dreamfinder 2/5 [Flying] (attacking you)": 69,
+     "Prescient Chimera 3/4 [Flying]: Block Trostani's Loyal Pegasus 3/2 [Flying] (attacking you) / War-Wing Siren 1/3 [Flying]: Don't block": 70,
+     "Prescient Chimera 3/4 [Flying]: Block Trostani's Griffin Dreamfinder 2/5 [Flying] (attacking you) / War-Wing Siren 1/3 [Flying]: Don't block": 71,
+     "Prescient Chimera 3/4 [Flying]: Don't block / War-Wing Siren 1/3 [Flying]: Don't block": 72
+    }
+   },
+   {
+    "ask": [
+     "declare_blockers",
+     "",
+     "Declare blockers: one choice for each creature that can block",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Prescient Chimera 3/4 [Flying]: Block Trostani's Loyal Pegasus 3/2 [Flying] (attacking you) / War-Wing Siren 1/3 [Flying]: Block Trostani's Loyal Pegasus 3/2 [Flying] (attacking you)": -1,
+     "Prescient Chimera 3/4 [Flying]: Block Trostani's Griffin Dreamfinder 2/5 [Flying] (attacking you) / War-Wing Siren 1/3 [Flying]: Block Trostani's Loyal Pegasus 3/2 [Flying] (attacking you)": -1,
+     "Prescient Chimera 3/4 [Flying]: Don't block / War-Wing Siren 1/3 [Flying]: Block Trostani's Loyal Pegasus 3/2 [Flying] (attacking you)": -1,
+     "Prescient Chimera 3/4 [Flying]: Block Trostani's Loyal Pegasus 3/2 [Flying] (attacking you) / War-Wing Siren 1/3 [Flying]: Block Trostani's Griffin Dreamfinder 2/5 [Flying] (attacking you)": -1,
+     "Prescient Chimera 3/4 [Flying]: Block Trostani's Griffin Dreamfinder 2/5 [Flying] (attacking you) / War-Wing Siren 1/3 [Flying]: Block Trostani's Griffin Dreamfinder 2/5 [Flying] (attacking you)": -1,
+     "Prescient Chimera 3/4 [Flying]: Don't block / War-Wing Siren 1/3 [Flying]: Block Trostani's Griffin Dreamfinder 2/5 [Flying] (attacking you)": -1,
+     "Prescient Chimera 3/4 [Flying]: Block Trostani's Loyal Pegasus 3/2 [Flying] (attacking you) / War-Wing Siren 1/3 [Flying]: Don't block": -1,
+     "Prescient Chimera 3/4 [Flying]: Block Trostani's Griffin Dreamfinder 2/5 [Flying] (attacking you) / War-Wing Siren 1/3 [Flying]: Don't block": -1,
+     "Prescient Chimera 3/4 [Flying]: Don't block / War-Wing Siren 1/3 [Flying]: Don't block": -1
+    }
+   },
+   {
+    "ask": [
+     "declare_blockers",
+     "",
+     "Declare blockers: one choice for each creature that can block",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Prescient Chimera 3/4 [Flying]: Block Trostani's Loyal Pegasus 3/2 [Flying] (attacking you) / War-Wing Siren 1/3 [Flying]: Block Trostani's Loyal Pegasus 3/2 [Flying] (attacking you)": -1,
+     "Prescient Chimera 3/4 [Flying]: Block Trostani's Griffin Dreamfinder 2/5 [Flying] (attacking you) / War-Wing Siren 1/3 [Flying]: Block Trostani's Loyal Pegasus 3/2 [Flying] (attacking you)": -1,
+     "Prescient Chimera 3/4 [Flying]: Don't block / War-Wing Siren 1/3 [Flying]: Block Trostani's Loyal Pegasus 3/2 [Flying] (attacking you)": -1,
+     "Prescient Chimera 3/4 [Flying]: Block Trostani's Loyal Pegasus 3/2 [Flying] (attacking you) / War-Wing Siren 1/3 [Flying]: Block Trostani's Griffin Dreamfinder 2/5 [Flying] (attacking you)": -1,
+     "Prescient Chimera 3/4 [Flying]: Block Trostani's Griffin Dreamfinder 2/5 [Flying] (attacking you) / War-Wing Siren 1/3 [Flying]: Block Trostani's Griffin Dreamfinder 2/5 [Flying] (attacking you)": -1,
+     "Prescient Chimera 3/4 [Flying]: Don't block / War-Wing Siren 1/3 [Flying]: Block Trostani's Griffin Dreamfinder 2/5 [Flying] (attacking you)": -1,
+     "Prescient Chimera 3/4 [Flying]: Block Trostani's Loyal Pegasus 3/2 [Flying] (attacking you) / War-Wing Siren 1/3 [Flying]: Don't block": -1,
+     "Prescient Chimera 3/4 [Flying]: Block Trostani's Griffin Dreamfinder 2/5 [Flying] (attacking you) / War-Wing Siren 1/3 [Flying]: Don't block": -1,
+     "Prescient Chimera 3/4 [Flying]: Don't block / War-Wing Siren 1/3 [Flying]: Don't block": -1
+    }
+   },
+   {
+    "ask": [
+     "declare_blockers",
+     "",
+     "Declare blockers: one choice for each creature that can block",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Prescient Chimera 3/4 [Flying]: Block Trostani's Loyal Pegasus 3/2 [Flying] (attacking you) / War-Wing Siren 1/3 [Flying]: Block Trostani's Loyal Pegasus 3/2 [Flying] (attacking you)": -1,
+     "Prescient Chimera 3/4 [Flying]: Block Trostani's Griffin Dreamfinder 2/5 [Flying] (attacking you) / War-Wing Siren 1/3 [Flying]: Block Trostani's Loyal Pegasus 3/2 [Flying] (attacking you)": -1,
+     "Prescient Chimera 3/4 [Flying]: Don't block / War-Wing Siren 1/3 [Flying]: Block Trostani's Loyal Pegasus 3/2 [Flying] (attacking you)": -1,
+     "Prescient Chimera 3/4 [Flying]: Block Trostani's Loyal Pegasus 3/2 [Flying] (attacking you) / War-Wing Siren 1/3 [Flying]: Block Trostani's Griffin Dreamfinder 2/5 [Flying] (attacking you)": -1,
+     "Prescient Chimera 3/4 [Flying]: Block Trostani's Griffin Dreamfinder 2/5 [Flying] (attacking you) / War-Wing Siren 1/3 [Flying]: Block Trostani's Griffin Dreamfinder 2/5 [Flying] (attacking you)": -1,
+     "Prescient Chimera 3/4 [Flying]: Don't block / War-Wing Siren 1/3 [Flying]: Block Trostani's Griffin Dreamfinder 2/5 [Flying] (attacking you)": -1,
+     "Prescient Chimera 3/4 [Flying]: Block Trostani's Loyal Pegasus 3/2 [Flying] (attacking you) / War-Wing Siren 1/3 [Flying]: Don't block": -1,
+     "Prescient Chimera 3/4 [Flying]: Block Trostani's Griffin Dreamfinder 2/5 [Flying] (attacking you) / War-Wing Siren 1/3 [Flying]: Don't block": -1,
+     "Prescient Chimera 3/4 [Flying]: Don't block / War-Wing Siren 1/3 [Flying]: Don't block": -1
+    }
+   },
+   {
+    "ask": [
+     "declare_blockers",
+     "",
+     "Declare blockers: one choice for each creature that can block",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Prescient Chimera 3/4 [Flying]: Block Trostani's Loyal Pegasus 3/2 [Flying] (attacking you) / War-Wing Siren 1/3 [Flying]: Block Trostani's Loyal Pegasus 3/2 [Flying] (attacking you)": -1,
+     "Prescient Chimera 3/4 [Flying]: Block Trostani's Griffin Dreamfinder 2/5 [Flying] (attacking you) / War-Wing Siren 1/3 [Flying]: Block Trostani's Loyal Pegasus 3/2 [Flying] (attacking you)": -1,
+     "Prescient Chimera 3/4 [Flying]: Don't block / War-Wing Siren 1/3 [Flying]: Block Trostani's Loyal Pegasus 3/2 [Flying] (attacking you)": -1,
+     "Prescient Chimera 3/4 [Flying]: Block Trostani's Loyal Pegasus 3/2 [Flying] (attacking you) / War-Wing Siren 1/3 [Flying]: Block Trostani's Griffin Dreamfinder 2/5 [Flying] (attacking you)": -1,
+     "Prescient Chimera 3/4 [Flying]: Block Trostani's Griffin Dreamfinder 2/5 [Flying] (attacking you) / War-Wing Siren 1/3 [Flying]: Block Trostani's Griffin Dreamfinder 2/5 [Flying] (attacking you)": -1,
+     "Prescient Chimera 3/4 [Flying]: Don't block / War-Wing Siren 1/3 [Flying]: Block Trostani's Griffin Dreamfinder 2/5 [Flying] (attacking you)": -1,
+     "Prescient Chimera 3/4 [Flying]: Block Trostani's Loyal Pegasus 3/2 [Flying] (attacking you) / War-Wing Siren 1/3 [Flying]: Don't block": -1,
+     "Prescient Chimera 3/4 [Flying]: Block Trostani's Griffin Dreamfinder 2/5 [Flying] (attacking you) / War-Wing Siren 1/3 [Flying]: Don't block": -1,
+     "Prescient Chimera 3/4 [Flying]: Don't block / War-Wing Siren 1/3 [Flying]: Don't block": -1
+    }
+   },
+   {
+    "ask": [
+     "declare_blockers",
+     "",
+     "Declare blockers: one choice for each creature that can block",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Prescient Chimera 3/4 [Flying]: Block Trostani's Loyal Pegasus 3/2 [Flying] (attacking you) / War-Wing Siren 1/3 [Flying]: Block Trostani's Loyal Pegasus 3/2 [Flying] (attacking you)": -1,
+     "Prescient Chimera 3/4 [Flying]: Block Trostani's Griffin Dreamfinder 2/5 [Flying] (attacking you) / War-Wing Siren 1/3 [Flying]: Block Trostani's Loyal Pegasus 3/2 [Flying] (attacking you)": -1,
+     "Prescient Chimera 3/4 [Flying]: Don't block / War-Wing Siren 1/3 [Flying]: Block Trostani's Loyal Pegasus 3/2 [Flying] (attacking you)": -1,
+     "Prescient Chimera 3/4 [Flying]: Block Trostani's Loyal Pegasus 3/2 [Flying] (attacking you) / War-Wing Siren 1/3 [Flying]: Block Trostani's Griffin Dreamfinder 2/5 [Flying] (attacking you)": -1,
+     "Prescient Chimera 3/4 [Flying]: Block Trostani's Griffin Dreamfinder 2/5 [Flying] (attacking you) / War-Wing Siren 1/3 [Flying]: Block Trostani's Griffin Dreamfinder 2/5 [Flying] (attacking you)": -1,
+     "Prescient Chimera 3/4 [Flying]: Don't block / War-Wing Siren 1/3 [Flying]: Block Trostani's Griffin Dreamfinder 2/5 [Flying] (attacking you)": -1,
+     "Prescient Chimera 3/4 [Flying]: Block Trostani's Loyal Pegasus 3/2 [Flying] (attacking you) / War-Wing Siren 1/3 [Flying]: Don't block": -1,
+     "Prescient Chimera 3/4 [Flying]: Block Trostani's Griffin Dreamfinder 2/5 [Flying] (attacking you) / War-Wing Siren 1/3 [Flying]: Don't block": -1,
+     "Prescient Chimera 3/4 [Flying]: Don't block / War-Wing Siren 1/3 [Flying]: Don't block": -1
+    }
+   },
+   {
+    "ask": [
+     "declare_blockers",
+     "",
+     "Declare blockers: one choice for each creature that can block",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Prescient Chimera 3/4 [Flying]: Block Trostani's Loyal Pegasus 3/2 [Flying] (attacking you) / War-Wing Siren 1/3 [Flying]: Block Trostani's Loyal Pegasus 3/2 [Flying] (attacking you)": -1,
+     "Prescient Chimera 3/4 [Flying]: Block Trostani's Griffin Dreamfinder 2/5 [Flying] (attacking you) / War-Wing Siren 1/3 [Flying]: Block Trostani's Loyal Pegasus 3/2 [Flying] (attacking you)": -1,
+     "Prescient Chimera 3/4 [Flying]: Don't block / War-Wing Siren 1/3 [Flying]: Block Trostani's Loyal Pegasus 3/2 [Flying] (attacking you)": -1,
+     "Prescient Chimera 3/4 [Flying]: Block Trostani's Loyal Pegasus 3/2 [Flying] (attacking you) / War-Wing Siren 1/3 [Flying]: Block Trostani's Griffin Dreamfinder 2/5 [Flying] (attacking you)": -1,
+     "Prescient Chimera 3/4 [Flying]: Block Trostani's Griffin Dreamfinder 2/5 [Flying] (attacking you) / War-Wing Siren 1/3 [Flying]: Block Trostani's Griffin Dreamfinder 2/5 [Flying] (attacking you)": -1,
+     "Prescient Chimera 3/4 [Flying]: Don't block / War-Wing Siren 1/3 [Flying]: Block Trostani's Griffin Dreamfinder 2/5 [Flying] (attacking you)": -1,
+     "Prescient Chimera 3/4 [Flying]: Block Trostani's Loyal Pegasus 3/2 [Flying] (attacking you) / War-Wing Siren 1/3 [Flying]: Don't block": -1,
+     "Prescient Chimera 3/4 [Flying]: Block Trostani's Griffin Dreamfinder 2/5 [Flying] (attacking you) / War-Wing Siren 1/3 [Flying]: Don't block": -1,
+     "Prescient Chimera 3/4 [Flying]: Don't block / War-Wing Siren 1/3 [Flying]: Don't block": -1
+    }
+   },
+   {
+    "ask": [
+     "declare_blockers",
+     "",
+     "Declare blockers: one choice for each creature that can block",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Prescient Chimera 3/4 [Flying]: Block Trostani's Loyal Pegasus 3/2 [Flying] (attacking you) / War-Wing Siren 1/3 [Flying]: Block Trostani's Loyal Pegasus 3/2 [Flying] (attacking you)": -1,
+     "Prescient Chimera 3/4 [Flying]: Block Trostani's Griffin Dreamfinder 2/5 [Flying] (attacking you) / War-Wing Siren 1/3 [Flying]: Block Trostani's Loyal Pegasus 3/2 [Flying] (attacking you)": -1,
+     "Prescient Chimera 3/4 [Flying]: Don't block / War-Wing Siren 1/3 [Flying]: Block Trostani's Loyal Pegasus 3/2 [Flying] (attacking you)": -1,
+     "Prescient Chimera 3/4 [Flying]: Block Trostani's Loyal Pegasus 3/2 [Flying] (attacking you) / War-Wing Siren 1/3 [Flying]: Block Trostani's Griffin Dreamfinder 2/5 [Flying] (attacking you)": -1,
+     "Prescient Chimera 3/4 [Flying]: Block Trostani's Griffin Dreamfinder 2/5 [Flying] (attacking you) / War-Wing Siren 1/3 [Flying]: Block Trostani's Griffin Dreamfinder 2/5 [Flying] (attacking you)": -1,
+     "Prescient Chimera 3/4 [Flying]: Don't block / War-Wing Siren 1/3 [Flying]: Block Trostani's Griffin Dreamfinder 2/5 [Flying] (attacking you)": -1,
+     "Prescient Chimera 3/4 [Flying]: Block Trostani's Loyal Pegasus 3/2 [Flying] (attacking you) / War-Wing Siren 1/3 [Flying]: Don't block": -1,
+     "Prescient Chimera 3/4 [Flying]: Block Trostani's Griffin Dreamfinder 2/5 [Flying] (attacking you) / War-Wing Siren 1/3 [Flying]: Don't block": -1,
+     "Prescient Chimera 3/4 [Flying]: Don't block / War-Wing Siren 1/3 [Flying]: Don't block": -1
+    }
+   },
+   {
+    "ask": [
+     "declare_blockers",
+     "",
+     "Declare blockers: one choice for each creature that can block",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Prescient Chimera 3/4 [Flying]: Block Trostani's Loyal Pegasus 3/2 [Flying] (attacking you) / War-Wing Siren 1/3 [Flying]: Block Trostani's Loyal Pegasus 3/2 [Flying] (attacking you)": 74,
+     "Prescient Chimera 3/4 [Flying]: Block Trostani's Griffin Dreamfinder 2/5 [Flying] (attacking you) / War-Wing Siren 1/3 [Flying]: Block Trostani's Loyal Pegasus 3/2 [Flying] (attacking you)": -1,
+     "Prescient Chimera 3/4 [Flying]: Don't block / War-Wing Siren 1/3 [Flying]: Block Trostani's Loyal Pegasus 3/2 [Flying] (attacking you)": 75,
+     "Prescient Chimera 3/4 [Flying]: Block Trostani's Loyal Pegasus 3/2 [Flying] (attacking you) / War-Wing Siren 1/3 [Flying]: Block Trostani's Griffin Dreamfinder 2/5 [Flying] (attacking you)": -1,
+     "Prescient Chimera 3/4 [Flying]: Block Trostani's Griffin Dreamfinder 2/5 [Flying] (attacking you) / War-Wing Siren 1/3 [Flying]: Block Trostani's Griffin Dreamfinder 2/5 [Flying] (attacking you)": 76,
+     "Prescient Chimera 3/4 [Flying]: Don't block / War-Wing Siren 1/3 [Flying]: Block Trostani's Griffin Dreamfinder 2/5 [Flying] (attacking you)": 77,
+     "Prescient Chimera 3/4 [Flying]: Block Trostani's Loyal Pegasus 3/2 [Flying] (attacking you) / War-Wing Siren 1/3 [Flying]: Don't block": 78,
+     "Prescient Chimera 3/4 [Flying]: Block Trostani's Griffin Dreamfinder 2/5 [Flying] (attacking you) / War-Wing Siren 1/3 [Flying]: Don't block": 79,
+     "Prescient Chimera 3/4 [Flying]: Don't block / War-Wing Siren 1/3 [Flying]: Don't block": 80
+    }
+   },
+   {
+    "ask": [
+     "declare_blockers",
+     "",
+     "Declare blockers: one choice for each creature that can block",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Prescient Chimera 3/4 [Flying]: Block Trostani's Loyal Pegasus 3/2 [Flying] (attacking you) / War-Wing Siren 1/3 [Flying]: Block Trostani's Loyal Pegasus 3/2 [Flying] (attacking you)": -1,
+     "Prescient Chimera 3/4 [Flying]: Block Trostani's Griffin Dreamfinder 2/5 [Flying] (attacking you) / War-Wing Siren 1/3 [Flying]: Block Trostani's Loyal Pegasus 3/2 [Flying] (attacking you)": -1,
+     "Prescient Chimera 3/4 [Flying]: Don't block / War-Wing Siren 1/3 [Flying]: Block Trostani's Loyal Pegasus 3/2 [Flying] (attacking you)": -1,
+     "Prescient Chimera 3/4 [Flying]: Block Trostani's Loyal Pegasus 3/2 [Flying] (attacking you) / War-Wing Siren 1/3 [Flying]: Block Trostani's Griffin Dreamfinder 2/5 [Flying] (attacking you)": -1,
+     "Prescient Chimera 3/4 [Flying]: Block Trostani's Griffin Dreamfinder 2/5 [Flying] (attacking you) / War-Wing Siren 1/3 [Flying]: Block Trostani's Griffin Dreamfinder 2/5 [Flying] (attacking you)": -1,
+     "Prescient Chimera 3/4 [Flying]: Don't block / War-Wing Siren 1/3 [Flying]: Block Trostani's Griffin Dreamfinder 2/5 [Flying] (attacking you)": -1,
+     "Prescient Chimera 3/4 [Flying]: Block Trostani's Loyal Pegasus 3/2 [Flying] (attacking you) / War-Wing Siren 1/3 [Flying]: Don't block": -1,
+     "Prescient Chimera 3/4 [Flying]: Block Trostani's Griffin Dreamfinder 2/5 [Flying] (attacking you) / War-Wing Siren 1/3 [Flying]: Don't block": -1,
+     "Prescient Chimera 3/4 [Flying]: Don't block / War-Wing Siren 1/3 [Flying]: Don't block": -1
+    }
+   },
+   {
+    "ask": [
+     "declare_blockers",
+     "",
+     "Declare blockers: one choice for each creature that can block",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Prescient Chimera 3/4 [Flying]: Block Trostani's Loyal Pegasus 3/2 [Flying] (attacking you) / War-Wing Siren 1/3 [Flying]: Block Trostani's Loyal Pegasus 3/2 [Flying] (attacking you)": -1,
+     "Prescient Chimera 3/4 [Flying]: Block Trostani's Griffin Dreamfinder 2/5 [Flying] (attacking you) / War-Wing Siren 1/3 [Flying]: Block Trostani's Loyal Pegasus 3/2 [Flying] (attacking you)": -1,
+     "Prescient Chimera 3/4 [Flying]: Don't block / War-Wing Siren 1/3 [Flying]: Block Trostani's Loyal Pegasus 3/2 [Flying] (attacking you)": -1,
+     "Prescient Chimera 3/4 [Flying]: Block Trostani's Loyal Pegasus 3/2 [Flying] (attacking you) / War-Wing Siren 1/3 [Flying]: Block Trostani's Griffin Dreamfinder 2/5 [Flying] (attacking you)": -1,
+     "Prescient Chimera 3/4 [Flying]: Block Trostani's Griffin Dreamfinder 2/5 [Flying] (attacking you) / War-Wing Siren 1/3 [Flying]: Block Trostani's Griffin Dreamfinder 2/5 [Flying] (attacking you)": -1,
+     "Prescient Chimera 3/4 [Flying]: Don't block / War-Wing Siren 1/3 [Flying]: Block Trostani's Griffin Dreamfinder 2/5 [Flying] (attacking you)": -1,
+     "Prescient Chimera 3/4 [Flying]: Block Trostani's Loyal Pegasus 3/2 [Flying] (attacking you) / War-Wing Siren 1/3 [Flying]: Don't block": -1,
+     "Prescient Chimera 3/4 [Flying]: Block Trostani's Griffin Dreamfinder 2/5 [Flying] (attacking you) / War-Wing Siren 1/3 [Flying]: Don't block": -1,
+     "Prescient Chimera 3/4 [Flying]: Don't block / War-Wing Siren 1/3 [Flying]: Don't block": -1
+    }
+   },
+   {
+    "ask": [
+     "declare_blockers",
+     "",
+     "Declare blockers: one choice for each creature that can block",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Prescient Chimera 3/4 [Flying]: Block Trostani's Loyal Pegasus 3/2 [Flying] (attacking you) / War-Wing Siren 1/3 [Flying]: Block Trostani's Loyal Pegasus 3/2 [Flying] (attacking you)": -1,
+     "Prescient Chimera 3/4 [Flying]: Block Trostani's Griffin Dreamfinder 2/5 [Flying] (attacking you) / War-Wing Siren 1/3 [Flying]: Block Trostani's Loyal Pegasus 3/2 [Flying] (attacking you)": -1,
+     "Prescient Chimera 3/4 [Flying]: Don't block / War-Wing Siren 1/3 [Flying]: Block Trostani's Loyal Pegasus 3/2 [Flying] (attacking you)": -1,
+     "Prescient Chimera 3/4 [Flying]: Block Trostani's Loyal Pegasus 3/2 [Flying] (attacking you) / War-Wing Siren 1/3 [Flying]: Block Trostani's Griffin Dreamfinder 2/5 [Flying] (attacking you)": -1,
+     "Prescient Chimera 3/4 [Flying]: Block Trostani's Griffin Dreamfinder 2/5 [Flying] (attacking you) / War-Wing Siren 1/3 [Flying]: Block Trostani's Griffin Dreamfinder 2/5 [Flying] (attacking you)": -1,
+     "Prescient Chimera 3/4 [Flying]: Don't block / War-Wing Siren 1/3 [Flying]: Block Trostani's Griffin Dreamfinder 2/5 [Flying] (attacking you)": -1,
+     "Prescient Chimera 3/4 [Flying]: Block Trostani's Loyal Pegasus 3/2 [Flying] (attacking you) / War-Wing Siren 1/3 [Flying]: Don't block": -1,
+     "Prescient Chimera 3/4 [Flying]: Block Trostani's Griffin Dreamfinder 2/5 [Flying] (attacking you) / War-Wing Siren 1/3 [Flying]: Don't block": -1,
+     "Prescient Chimera 3/4 [Flying]: Don't block / War-Wing Siren 1/3 [Flying]: Don't block": -1
+    }
+   },
+   {
+    "ask": [
+     "declare_blockers",
+     "",
+     "Declare blockers: one choice for each creature that can block",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Prescient Chimera 3/4 [Flying]: Block Trostani's Loyal Pegasus 3/2 [Flying] (attacking you) / War-Wing Siren 1/3 [Flying]: Block Trostani's Loyal Pegasus 3/2 [Flying] (attacking you)": -1,
+     "Prescient Chimera 3/4 [Flying]: Block Trostani's Griffin Dreamfinder 2/5 [Flying] (attacking you) / War-Wing Siren 1/3 [Flying]: Block Trostani's Loyal Pegasus 3/2 [Flying] (attacking you)": -1,
+     "Prescient Chimera 3/4 [Flying]: Don't block / War-Wing Siren 1/3 [Flying]: Block Trostani's Loyal Pegasus 3/2 [Flying] (attacking you)": -1,
+     "Prescient Chimera 3/4 [Flying]: Block Trostani's Loyal Pegasus 3/2 [Flying] (attacking you) / War-Wing Siren 1/3 [Flying]: Block Trostani's Griffin Dreamfinder 2/5 [Flying] (attacking you)": -1,
+     "Prescient Chimera 3/4 [Flying]: Block Trostani's Griffin Dreamfinder 2/5 [Flying] (attacking you) / War-Wing Siren 1/3 [Flying]: Block Trostani's Griffin Dreamfinder 2/5 [Flying] (attacking you)": -1,
+     "Prescient Chimera 3/4 [Flying]: Don't block / War-Wing Siren 1/3 [Flying]: Block Trostani's Griffin Dreamfinder 2/5 [Flying] (attacking you)": -1,
+     "Prescient Chimera 3/4 [Flying]: Block Trostani's Loyal Pegasus 3/2 [Flying] (attacking you) / War-Wing Siren 1/3 [Flying]: Don't block": -1,
+     "Prescient Chimera 3/4 [Flying]: Block Trostani's Griffin Dreamfinder 2/5 [Flying] (attacking you) / War-Wing Siren 1/3 [Flying]: Don't block": -1,
+     "Prescient Chimera 3/4 [Flying]: Don't block / War-Wing Siren 1/3 [Flying]: Don't block": -1
+    }
+   },
+   {
+    "ask": [
+     "declare_blockers",
+     "",
+     "Declare blockers: one choice for each creature that can block",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Prescient Chimera 3/4 [Flying]: Block Trostani's Loyal Pegasus 3/2 [Flying] (attacking you) / War-Wing Siren 1/3 [Flying]: Block Trostani's Loyal Pegasus 3/2 [Flying] (attacking you)": -1,
+     "Prescient Chimera 3/4 [Flying]: Block Trostani's Griffin Dreamfinder 2/5 [Flying] (attacking you) / War-Wing Siren 1/3 [Flying]: Block Trostani's Loyal Pegasus 3/2 [Flying] (attacking you)": -1,
+     "Prescient Chimera 3/4 [Flying]: Don't block / War-Wing Siren 1/3 [Flying]: Block Trostani's Loyal Pegasus 3/2 [Flying] (attacking you)": -1,
+     "Prescient Chimera 3/4 [Flying]: Block Trostani's Loyal Pegasus 3/2 [Flying] (attacking you) / War-Wing Siren 1/3 [Flying]: Block Trostani's Griffin Dreamfinder 2/5 [Flying] (attacking you)": -1,
+     "Prescient Chimera 3/4 [Flying]: Block Trostani's Griffin Dreamfinder 2/5 [Flying] (attacking you) / War-Wing Siren 1/3 [Flying]: Block Trostani's Griffin Dreamfinder 2/5 [Flying] (attacking you)": -1,
+     "Prescient Chimera 3/4 [Flying]: Don't block / War-Wing Siren 1/3 [Flying]: Block Trostani's Griffin Dreamfinder 2/5 [Flying] (attacking you)": -1,
+     "Prescient Chimera 3/4 [Flying]: Block Trostani's Loyal Pegasus 3/2 [Flying] (attacking you) / War-Wing Siren 1/3 [Flying]: Don't block": -1,
+     "Prescient Chimera 3/4 [Flying]: Block Trostani's Griffin Dreamfinder 2/5 [Flying] (attacking you) / War-Wing Siren 1/3 [Flying]: Don't block": -1,
+     "Prescient Chimera 3/4 [Flying]: Don't block / War-Wing Siren 1/3 [Flying]: Don't block": -1
+    }
+   },
+   {
+    "ask": [
+     "declare_blockers",
+     "",
+     "Declare blockers: one choice for each creature that can block",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Prescient Chimera 3/4 [Flying]: Block Trostani's Loyal Pegasus 3/2 [Flying] (attacking you) / War-Wing Siren 1/3 [Flying]: Block Trostani's Loyal Pegasus 3/2 [Flying] (attacking you)": -1,
+     "Prescient Chimera 3/4 [Flying]: Block Trostani's Griffin Dreamfinder 2/5 [Flying] (attacking you) / War-Wing Siren 1/3 [Flying]: Block Trostani's Loyal Pegasus 3/2 [Flying] (attacking you)": -1,
+     "Prescient Chimera 3/4 [Flying]: Don't block / War-Wing Siren 1/3 [Flying]: Block Trostani's Loyal Pegasus 3/2 [Flying] (attacking you)": -1,
+     "Prescient Chimera 3/4 [Flying]: Block Trostani's Loyal Pegasus 3/2 [Flying] (attacking you) / War-Wing Siren 1/3 [Flying]: Block Trostani's Griffin Dreamfinder 2/5 [Flying] (attacking you)": -1,
+     "Prescient Chimera 3/4 [Flying]: Block Trostani's Griffin Dreamfinder 2/5 [Flying] (attacking you) / War-Wing Siren 1/3 [Flying]: Block Trostani's Griffin Dreamfinder 2/5 [Flying] (attacking you)": -1,
+     "Prescient Chimera 3/4 [Flying]: Don't block / War-Wing Siren 1/3 [Flying]: Block Trostani's Griffin Dreamfinder 2/5 [Flying] (attacking you)": -1,
+     "Prescient Chimera 3/4 [Flying]: Block Trostani's Loyal Pegasus 3/2 [Flying] (attacking you) / War-Wing Siren 1/3 [Flying]: Don't block": -1,
+     "Prescient Chimera 3/4 [Flying]: Block Trostani's Griffin Dreamfinder 2/5 [Flying] (attacking you) / War-Wing Siren 1/3 [Flying]: Don't block": -1,
+     "Prescient Chimera 3/4 [Flying]: Don't block / War-Wing Siren 1/3 [Flying]: Don't block": -1
+    }
+   },
+   {
+    "ask": [
+     "declare_blockers",
+     "",
+     "Declare blockers: one choice for each creature that can block",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Prescient Chimera 3/4 [Flying]: Block Trostani's Loyal Pegasus 3/2 [Flying] (attacking you) / War-Wing Siren 1/3 [Flying]: Block Trostani's Loyal Pegasus 3/2 [Flying] (attacking you)": -1,
+     "Prescient Chimera 3/4 [Flying]: Block Trostani's Griffin Dreamfinder 2/5 [Flying] (attacking you) / War-Wing Siren 1/3 [Flying]: Block Trostani's Loyal Pegasus 3/2 [Flying] (attacking you)": -1,
+     "Prescient Chimera 3/4 [Flying]: Don't block / War-Wing Siren 1/3 [Flying]: Block Trostani's Loyal Pegasus 3/2 [Flying] (attacking you)": -1,
+     "Prescient Chimera 3/4 [Flying]: Block Trostani's Loyal Pegasus 3/2 [Flying] (attacking you) / War-Wing Siren 1/3 [Flying]: Block Trostani's Griffin Dreamfinder 2/5 [Flying] (attacking you)": -1,
+     "Prescient Chimera 3/4 [Flying]: Block Trostani's Griffin Dreamfinder 2/5 [Flying] (attacking you) / War-Wing Siren 1/3 [Flying]: Block Trostani's Griffin Dreamfinder 2/5 [Flying] (attacking you)": -1,
+     "Prescient Chimera 3/4 [Flying]: Don't block / War-Wing Siren 1/3 [Flying]: Block Trostani's Griffin Dreamfinder 2/5 [Flying] (attacking you)": -1,
+     "Prescient Chimera 3/4 [Flying]: Block Trostani's Loyal Pegasus 3/2 [Flying] (attacking you) / War-Wing Siren 1/3 [Flying]: Don't block": -1,
+     "Prescient Chimera 3/4 [Flying]: Block Trostani's Griffin Dreamfinder 2/5 [Flying] (attacking you) / War-Wing Siren 1/3 [Flying]: Don't block": -1,
+     "Prescient Chimera 3/4 [Flying]: Don't block / War-Wing Siren 1/3 [Flying]: Don't block": -1
+    }
+   },
+   {
+    "ask": [
+     "declare_blockers",
+     "",
+     "Declare blockers: one choice for each creature that can block",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Prescient Chimera 3/4 [Flying]: Block Trostani's Loyal Pegasus 3/2 [Flying] (attacking you) / War-Wing Siren 1/3 [Flying]: Block Trostani's Loyal Pegasus 3/2 [Flying] (attacking you)": 82,
+     "Prescient Chimera 3/4 [Flying]: Block Trostani's Griffin Dreamfinder 2/5 [Flying] (attacking you) / War-Wing Siren 1/3 [Flying]: Block Trostani's Loyal Pegasus 3/2 [Flying] (attacking you)": -1,
+     "Prescient Chimera 3/4 [Flying]: Don't block / War-Wing Siren 1/3 [Flying]: Block Trostani's Loyal Pegasus 3/2 [Flying] (attacking you)": 83,
+     "Prescient Chimera 3/4 [Flying]: Block Trostani's Loyal Pegasus 3/2 [Flying] (attacking you) / War-Wing Siren 1/3 [Flying]: Block Trostani's Griffin Dreamfinder 2/5 [Flying] (attacking you)": -1,
+     "Prescient Chimera 3/4 [Flying]: Block Trostani's Griffin Dreamfinder 2/5 [Flying] (attacking you) / War-Wing Siren 1/3 [Flying]: Block Trostani's Griffin Dreamfinder 2/5 [Flying] (attacking you)": 84,
+     "Prescient Chimera 3/4 [Flying]: Don't block / War-Wing Siren 1/3 [Flying]: Block Trostani's Griffin Dreamfinder 2/5 [Flying] (attacking you)": 85,
+     "Prescient Chimera 3/4 [Flying]: Block Trostani's Loyal Pegasus 3/2 [Flying] (attacking you) / War-Wing Siren 1/3 [Flying]: Don't block": 86,
+     "Prescient Chimera 3/4 [Flying]: Block Trostani's Griffin Dreamfinder 2/5 [Flying] (attacking you) / War-Wing Siren 1/3 [Flying]: Don't block": 87,
+     "Prescient Chimera 3/4 [Flying]: Don't block / War-Wing Siren 1/3 [Flying]: Don't block": 88
+    }
+   },
+   {
+    "ask": [
+     "declare_blockers",
+     "",
+     "Declare blockers: one choice for each creature that can block",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Prescient Chimera 3/4 [Flying]: Block Trostani's Loyal Pegasus 3/2 [Flying] (attacking you) / War-Wing Siren 1/3 [Flying]: Block Trostani's Loyal Pegasus 3/2 [Flying] (attacking you)": -1,
+     "Prescient Chimera 3/4 [Flying]: Block Trostani's Griffin Dreamfinder 2/5 [Flying] (attacking you) / War-Wing Siren 1/3 [Flying]: Block Trostani's Loyal Pegasus 3/2 [Flying] (attacking you)": -1,
+     "Prescient Chimera 3/4 [Flying]: Don't block / War-Wing Siren 1/3 [Flying]: Block Trostani's Loyal Pegasus 3/2 [Flying] (attacking you)": -1,
+     "Prescient Chimera 3/4 [Flying]: Block Trostani's Loyal Pegasus 3/2 [Flying] (attacking you) / War-Wing Siren 1/3 [Flying]: Block Trostani's Griffin Dreamfinder 2/5 [Flying] (attacking you)": -1,
+     "Prescient Chimera 3/4 [Flying]: Block Trostani's Griffin Dreamfinder 2/5 [Flying] (attacking you) / War-Wing Siren 1/3 [Flying]: Block Trostani's Griffin Dreamfinder 2/5 [Flying] (attacking you)": -1,
+     "Prescient Chimera 3/4 [Flying]: Don't block / War-Wing Siren 1/3 [Flying]: Block Trostani's Griffin Dreamfinder 2/5 [Flying] (attacking you)": -1,
+     "Prescient Chimera 3/4 [Flying]: Block Trostani's Loyal Pegasus 3/2 [Flying] (attacking you) / War-Wing Siren 1/3 [Flying]: Don't block": -1,
+     "Prescient Chimera 3/4 [Flying]: Block Trostani's Griffin Dreamfinder 2/5 [Flying] (attacking you) / War-Wing Siren 1/3 [Flying]: Don't block": -1,
+     "Prescient Chimera 3/4 [Flying]: Don't block / War-Wing Siren 1/3 [Flying]: Don't block": -1
+    }
+   },
+   {
+    "ask": [
+     "declare_blockers",
+     "",
+     "Declare blockers: one choice for each creature that can block",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Prescient Chimera 3/4 [Flying]: Block Trostani's Loyal Pegasus 3/2 [Flying] (attacking you) / War-Wing Siren 1/3 [Flying]: Block Trostani's Loyal Pegasus 3/2 [Flying] (attacking you)": -1,
+     "Prescient Chimera 3/4 [Flying]: Block Trostani's Griffin Dreamfinder 2/5 [Flying] (attacking you) / War-Wing Siren 1/3 [Flying]: Block Trostani's Loyal Pegasus 3/2 [Flying] (attacking you)": -1,
+     "Prescient Chimera 3/4 [Flying]: Don't block / War-Wing Siren 1/3 [Flying]: Block Trostani's Loyal Pegasus 3/2 [Flying] (attacking you)": -1,
+     "Prescient Chimera 3/4 [Flying]: Block Trostani's Loyal Pegasus 3/2 [Flying] (attacking you) / War-Wing Siren 1/3 [Flying]: Block Trostani's Griffin Dreamfinder 2/5 [Flying] (attacking you)": -1,
+     "Prescient Chimera 3/4 [Flying]: Block Trostani's Griffin Dreamfinder 2/5 [Flying] (attacking you) / War-Wing Siren 1/3 [Flying]: Block Trostani's Griffin Dreamfinder 2/5 [Flying] (attacking you)": -1,
+     "Prescient Chimera 3/4 [Flying]: Don't block / War-Wing Siren 1/3 [Flying]: Block Trostani's Griffin Dreamfinder 2/5 [Flying] (attacking you)": -1,
+     "Prescient Chimera 3/4 [Flying]: Block Trostani's Loyal Pegasus 3/2 [Flying] (attacking you) / War-Wing Siren 1/3 [Flying]: Don't block": -1,
+     "Prescient Chimera 3/4 [Flying]: Block Trostani's Griffin Dreamfinder 2/5 [Flying] (attacking you) / War-Wing Siren 1/3 [Flying]: Don't block": -1,
+     "Prescient Chimera 3/4 [Flying]: Don't block / War-Wing Siren 1/3 [Flying]: Don't block": -1
+    }
+   },
+   {
+    "ask": [
+     "declare_blockers",
+     "",
+     "Declare blockers: one choice for each creature that can block",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Prescient Chimera 3/4 [Flying]: Block Trostani's Loyal Pegasus 3/2 [Flying] (attacking you) / War-Wing Siren 1/3 [Flying]: Block Trostani's Loyal Pegasus 3/2 [Flying] (attacking you)": -1,
+     "Prescient Chimera 3/4 [Flying]: Block Trostani's Griffin Dreamfinder 2/5 [Flying] (attacking you) / War-Wing Siren 1/3 [Flying]: Block Trostani's Loyal Pegasus 3/2 [Flying] (attacking you)": -1,
+     "Prescient Chimera 3/4 [Flying]: Don't block / War-Wing Siren 1/3 [Flying]: Block Trostani's Loyal Pegasus 3/2 [Flying] (attacking you)": -1,
+     "Prescient Chimera 3/4 [Flying]: Block Trostani's Loyal Pegasus 3/2 [Flying] (attacking you) / War-Wing Siren 1/3 [Flying]: Block Trostani's Griffin Dreamfinder 2/5 [Flying] (attacking you)": -1,
+     "Prescient Chimera 3/4 [Flying]: Block Trostani's Griffin Dreamfinder 2/5 [Flying] (attacking you) / War-Wing Siren 1/3 [Flying]: Block Trostani's Griffin Dreamfinder 2/5 [Flying] (attacking you)": -1,
+     "Prescient Chimera 3/4 [Flying]: Don't block / War-Wing Siren 1/3 [Flying]: Block Trostani's Griffin Dreamfinder 2/5 [Flying] (attacking you)": -1,
+     "Prescient Chimera 3/4 [Flying]: Block Trostani's Loyal Pegasus 3/2 [Flying] (attacking you) / War-Wing Siren 1/3 [Flying]: Don't block": -1,
+     "Prescient Chimera 3/4 [Flying]: Block Trostani's Griffin Dreamfinder 2/5 [Flying] (attacking you) / War-Wing Siren 1/3 [Flying]: Don't block": -1,
+     "Prescient Chimera 3/4 [Flying]: Don't block / War-Wing Siren 1/3 [Flying]: Don't block": -1
+    }
+   },
+   {
+    "ask": [
+     "declare_blockers",
+     "",
+     "Declare blockers: one choice for each creature that can block",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Prescient Chimera 3/4 [Flying]: Block Trostani's Loyal Pegasus 3/2 [Flying] (attacking you) / War-Wing Siren 1/3 [Flying]: Block Trostani's Loyal Pegasus 3/2 [Flying] (attacking you)": -1,
+     "Prescient Chimera 3/4 [Flying]: Block Trostani's Griffin Dreamfinder 2/5 [Flying] (attacking you) / War-Wing Siren 1/3 [Flying]: Block Trostani's Loyal Pegasus 3/2 [Flying] (attacking you)": -1,
+     "Prescient Chimera 3/4 [Flying]: Don't block / War-Wing Siren 1/3 [Flying]: Block Trostani's Loyal Pegasus 3/2 [Flying] (attacking you)": -1,
+     "Prescient Chimera 3/4 [Flying]: Block Trostani's Loyal Pegasus 3/2 [Flying] (attacking you) / War-Wing Siren 1/3 [Flying]: Block Trostani's Griffin Dreamfinder 2/5 [Flying] (attacking you)": -1,
+     "Prescient Chimera 3/4 [Flying]: Block Trostani's Griffin Dreamfinder 2/5 [Flying] (attacking you) / War-Wing Siren 1/3 [Flying]: Block Trostani's Griffin Dreamfinder 2/5 [Flying] (attacking you)": -1,
+     "Prescient Chimera 3/4 [Flying]: Don't block / War-Wing Siren 1/3 [Flying]: Block Trostani's Griffin Dreamfinder 2/5 [Flying] (attacking you)": -1,
+     "Prescient Chimera 3/4 [Flying]: Block Trostani's Loyal Pegasus 3/2 [Flying] (attacking you) / War-Wing Siren 1/3 [Flying]: Don't block": -1,
+     "Prescient Chimera 3/4 [Flying]: Block Trostani's Griffin Dreamfinder 2/5 [Flying] (attacking you) / War-Wing Siren 1/3 [Flying]: Don't block": -1,
+     "Prescient Chimera 3/4 [Flying]: Don't block / War-Wing Siren 1/3 [Flying]: Don't block": -1
+    }
+   },
+   {
+    "ask": [
+     "declare_blockers",
+     "",
+     "Declare blockers: one choice for each creature that can block",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Prescient Chimera 3/4 [Flying]: Block Trostani's Loyal Pegasus 3/2 [Flying] (attacking you) / War-Wing Siren 1/3 [Flying]: Block Trostani's Loyal Pegasus 3/2 [Flying] (attacking you)": -1,
+     "Prescient Chimera 3/4 [Flying]: Block Trostani's Griffin Dreamfinder 2/5 [Flying] (attacking you) / War-Wing Siren 1/3 [Flying]: Block Trostani's Loyal Pegasus 3/2 [Flying] (attacking you)": -1,
+     "Prescient Chimera 3/4 [Flying]: Don't block / War-Wing Siren 1/3 [Flying]: Block Trostani's Loyal Pegasus 3/2 [Flying] (attacking you)": -1,
+     "Prescient Chimera 3/4 [Flying]: Block Trostani's Loyal Pegasus 3/2 [Flying] (attacking you) / War-Wing Siren 1/3 [Flying]: Block Trostani's Griffin Dreamfinder 2/5 [Flying] (attacking you)": -1,
+     "Prescient Chimera 3/4 [Flying]: Block Trostani's Griffin Dreamfinder 2/5 [Flying] (attacking you) / War-Wing Siren 1/3 [Flying]: Block Trostani's Griffin Dreamfinder 2/5 [Flying] (attacking you)": -1,
+     "Prescient Chimera 3/4 [Flying]: Don't block / War-Wing Siren 1/3 [Flying]: Block Trostani's Griffin Dreamfinder 2/5 [Flying] (attacking you)": -1,
+     "Prescient Chimera 3/4 [Flying]: Block Trostani's Loyal Pegasus 3/2 [Flying] (attacking you) / War-Wing Siren 1/3 [Flying]: Don't block": -1,
+     "Prescient Chimera 3/4 [Flying]: Block Trostani's Griffin Dreamfinder 2/5 [Flying] (attacking you) / War-Wing Siren 1/3 [Flying]: Don't block": -1,
+     "Prescient Chimera 3/4 [Flying]: Don't block / War-Wing Siren 1/3 [Flying]: Don't block": -1
+    }
+   },
+   {
+    "ask": [
+     "declare_blockers",
+     "",
+     "Declare blockers: one choice for each creature that can block",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Prescient Chimera 3/4 [Flying]: Block Trostani's Loyal Pegasus 3/2 [Flying] (attacking you) / War-Wing Siren 1/3 [Flying]: Block Trostani's Loyal Pegasus 3/2 [Flying] (attacking you)": -1,
+     "Prescient Chimera 3/4 [Flying]: Block Trostani's Griffin Dreamfinder 2/5 [Flying] (attacking you) / War-Wing Siren 1/3 [Flying]: Block Trostani's Loyal Pegasus 3/2 [Flying] (attacking you)": -1,
+     "Prescient Chimera 3/4 [Flying]: Don't block / War-Wing Siren 1/3 [Flying]: Block Trostani's Loyal Pegasus 3/2 [Flying] (attacking you)": -1,
+     "Prescient Chimera 3/4 [Flying]: Block Trostani's Loyal Pegasus 3/2 [Flying] (attacking you) / War-Wing Siren 1/3 [Flying]: Block Trostani's Griffin Dreamfinder 2/5 [Flying] (attacking you)": -1,
+     "Prescient Chimera 3/4 [Flying]: Block Trostani's Griffin Dreamfinder 2/5 [Flying] (attacking you) / War-Wing Siren 1/3 [Flying]: Block Trostani's Griffin Dreamfinder 2/5 [Flying] (attacking you)": -1,
+     "Prescient Chimera 3/4 [Flying]: Don't block / War-Wing Siren 1/3 [Flying]: Block Trostani's Griffin Dreamfinder 2/5 [Flying] (attacking you)": -1,
+     "Prescient Chimera 3/4 [Flying]: Block Trostani's Loyal Pegasus 3/2 [Flying] (attacking you) / War-Wing Siren 1/3 [Flying]: Don't block": -1,
+     "Prescient Chimera 3/4 [Flying]: Block Trostani's Griffin Dreamfinder 2/5 [Flying] (attacking you) / War-Wing Siren 1/3 [Flying]: Don't block": -1,
+     "Prescient Chimera 3/4 [Flying]: Don't block / War-Wing Siren 1/3 [Flying]: Don't block": -1
+    }
+   },
+   {
+    "ask": [
+     "declare_blockers",
+     "",
+     "Declare blockers: one choice for each creature that can block",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Prescient Chimera 3/4 [Flying]: Block Trostani's Loyal Pegasus 3/2 [Flying] (attacking you) / War-Wing Siren 1/3 [Flying]: Block Trostani's Loyal Pegasus 3/2 [Flying] (attacking you)": -1,
+     "Prescient Chimera 3/4 [Flying]: Block Trostani's Griffin Dreamfinder 2/5 [Flying] (attacking you) / War-Wing Siren 1/3 [Flying]: Block Trostani's Loyal Pegasus 3/2 [Flying] (attacking you)": -1,
+     "Prescient Chimera 3/4 [Flying]: Don't block / War-Wing Siren 1/3 [Flying]: Block Trostani's Loyal Pegasus 3/2 [Flying] (attacking you)": -1,
+     "Prescient Chimera 3/4 [Flying]: Block Trostani's Loyal Pegasus 3/2 [Flying] (attacking you) / War-Wing Siren 1/3 [Flying]: Block Trostani's Griffin Dreamfinder 2/5 [Flying] (attacking you)": -1,
+     "Prescient Chimera 3/4 [Flying]: Block Trostani's Griffin Dreamfinder 2/5 [Flying] (attacking you) / War-Wing Siren 1/3 [Flying]: Block Trostani's Griffin Dreamfinder 2/5 [Flying] (attacking you)": -1,
+     "Prescient Chimera 3/4 [Flying]: Don't block / War-Wing Siren 1/3 [Flying]: Block Trostani's Griffin Dreamfinder 2/5 [Flying] (attacking you)": -1,
+     "Prescient Chimera 3/4 [Flying]: Block Trostani's Loyal Pegasus 3/2 [Flying] (attacking you) / War-Wing Siren 1/3 [Flying]: Don't block": -1,
+     "Prescient Chimera 3/4 [Flying]: Block Trostani's Griffin Dreamfinder 2/5 [Flying] (attacking you) / War-Wing Siren 1/3 [Flying]: Don't block": -1,
+     "Prescient Chimera 3/4 [Flying]: Don't block / War-Wing Siren 1/3 [Flying]: Don't block": -1
+    }
+   }
+  ],
+  "cards": [
+   "Chained to the Rocks",
+   "Forest",
+   "Gods Willing",
+   "Nylea's Presence",
+   "Plains",
+   "Spear of Heliod"
+  ],
+  "library": "shown",
+  "runs": 27,
+  "opponents_questions": 57,
+  "whole": true
+ },
+ "source": {
+  "published": "Perplexing Chimera 39: thou shalt not covet",
+  "url": "https://perplexingchimera.com/"
+ },
+ "position": {
+  "names": [
+   "Trostani",
+   "Prosper"
+  ],
+  "round": 6,
+  "board": [
+   "activeplayer=p0",
+   "activephase=MAIN1",
+   "p0life=4",
+   "p0battlefield=Nyxborn Shieldmate;Loyal Pegasus;Oakheart Dryads;Griffin Dreamfinder;Goldenhide Ox;Spear of Heliod;Forest;Forest;Forest;Plains;Plains;Plains;Plains;Temple of Plenty|Tapped",
+   "p0hand=Chained to the Rocks;Nylea's Presence;Last Breath",
+   "p0graveyard=",
+   "p0library=Gods Willing",
+   "p0exile=",
+   "p1life=8",
+   "p1battlefield=Eidolon of the Great Revel;War-Wing Siren;Stormcaller of Keranos;Borderland Minotaur;Prescient Chimera;Gold-Forged Sentinel;Nemesis of Mortals|Tapped|Monstrous|Counters:P1P1=5|Id:1|Owner:P0;Hypnotic Siren|AttachedTo:1;Island|Tapped;Island|Tapped;Island|Tapped;Mountain|Tapped;Mountain|Tapped;Mountain|Tapped;Mountain|Tapped",
+   "p1hand=",
+   "p1graveyard=",
+   "p1library=Plains;Island;Swamp;Mountain;Forest;Plains;Island;Swamp;Mountain;Forest",
+   "p1exile=",
+   "p0command=Trostani, Selesnya's Voice|IsCommander",
+   "p1command=Prosper, Tome-Bound|IsCommander"
+  ],
+  "copies": [],
+  "commander_damage": [],
+  "commander_casts": [
+   {
+    "owner": 0,
+    "commander": "Trostani, Selesnya's Voice",
+    "n": 4
+   },
+   {
+    "owner": 1,
+    "commander": "Prosper, Tome-Bound",
+    "n": 4
+   }
+  ],
+  "tap_by_hand": true
+ }
+}

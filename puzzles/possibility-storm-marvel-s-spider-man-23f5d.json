@@ -1,0 +1,2147 @@
+{
+ "id": "possibility-storm-marvel-s-spider-man-23f5d",
+ "scored": "won if the game is won before an opponent takes a turn, or by its draw from an empty library",
+ "to_move": "Kess",
+ "commander": [
+  "Kess, Dissident Mage"
+ ],
+ "theme": "Possibility Storm - Marvel's Spider-Man #02",
+ "shown": {
+  "hands": true,
+  "library": true
+ },
+ "view": {
+  "turn": 1,
+  "round": 6,
+  "phase": "MAIN1",
+  "active_player": "Kess",
+  "priority_player": "Kess",
+  "viewer": "Kess",
+  "is_your_turn": true,
+  "players": [
+   {
+    "name": "Kess",
+    "life": 20,
+    "alive": true,
+    "hand_count": 6,
+    "library_count": 5,
+    "lands_played_this_turn": 0,
+    "max_land_plays": 1,
+    "command_zone": [
+     {
+      "id": 20,
+      "name": "Kess, Dissident Mage",
+      "mana_cost": "{1}{U}{B}{R}",
+      "mana_value": 4,
+      "types": "Legendary Creature - Human Wizard",
+      "is_commander": true,
+      "times_cast": 4,
+      "text": "Flying\\nDuring each of your turns, you may cast an instant or sorcery spell from your graveyard. If a spell cast this way would be put into your graveyard, exile it instead."
+     }
+    ],
+    "battlefield": [
+     {
+      "id": 12,
+      "name": "Green Goblin",
+      "types": "Legendary Creature - Goblin Human Villain",
+      "text": "Flying, menace\\nSpells you cast from your graveyard cost {2} less to cast.\\nGoblin Formula — Each nonland card in your graveyard has mayhem. The mayhem cost is equal to its mana cost. (You may cast a card from your graveyard for its mayhem cost if you discarded it this turn. Timing rules still apply.)",
+      "power": 3,
+      "toughness": 3,
+      "keywords": [
+       "Flying",
+       "Menace"
+      ]
+     },
+     {
+      "id": 13,
+      "name": "Prowler, Clawed Thief",
+      "types": "Legendary Creature - Human Rogue Villain",
+      "text": "Menace (This creature can't be blocked except by two or more creatures.)\\nWhenever another Villain you control enters, Prowler connives. (Draw a card, then discard a card. If you discarded a nonland card, put a +1/+1 counter on this creature.)",
+      "power": 2,
+      "toughness": 3,
+      "keywords": [
+       "Menace"
+      ]
+     },
+     {
+      "id": 14,
+      "name": "Island",
+      "types": "Basic Land - Island",
+      "text": "({T}: Add {U}.)"
+     },
+     {
+      "id": 15,
+      "name": "Island",
+      "types": "Basic Land - Island",
+      "text": "({T}: Add {U}.)"
+     },
+     {
+      "id": 16,
+      "name": "Swamp",
+      "types": "Basic Land - Swamp",
+      "text": "({T}: Add {B}.)"
+     },
+     {
+      "id": 17,
+      "name": "Swamp",
+      "types": "Basic Land - Swamp",
+      "text": "({T}: Add {B}.)"
+     },
+     {
+      "id": 18,
+      "name": "Mountain",
+      "types": "Basic Land - Mountain",
+      "text": "({T}: Add {R}.)"
+     },
+     {
+      "id": 19,
+      "name": "Mountain",
+      "types": "Basic Land - Mountain",
+      "text": "({T}: Add {R}.)"
+     }
+    ],
+    "lands_total": 6,
+    "lands_untapped": 6,
+    "mana_available": 6,
+    "mana_sources": [
+     "Island: {T}: Add {U}.",
+     "Island: {T}: Add {U}.",
+     "Swamp: {T}: Add {B}.",
+     "Swamp: {T}: Add {B}.",
+     "Mountain: {T}: Add {R}.",
+     "Mountain: {T}: Add {R}."
+    ],
+    "graveyard": [],
+    "graveyard_count": 0,
+    "known_library": [
+     {
+      "name": "Plains",
+      "from_top": 1
+     },
+     {
+      "name": "Forest",
+      "from_bottom": 1
+     },
+     {
+      "name": "Island",
+      "from_top": 2
+     },
+     {
+      "name": "Mountain",
+      "from_bottom": 2
+     },
+     {
+      "name": "Swamp",
+      "from_top": 3
+     }
+    ]
+   },
+   {
+    "name": "Chulane",
+    "life": 14,
+    "alive": true,
+    "hand_count": 0,
+    "library_count": 10,
+    "lands_played_this_turn": 0,
+    "max_land_plays": 1,
+    "command_zone": [
+     {
+      "id": 36,
+      "name": "Chulane, Teller of Tales",
+      "mana_cost": "{2}{G}{W}{U}",
+      "mana_value": 5,
+      "types": "Legendary Creature - Human Druid",
+      "is_commander": true,
+      "times_cast": 4,
+      "text": "Vigilance\\nWhenever you cast a creature spell, draw a card, then you may put a land card from your hand onto the battlefield.\\n{3}, {T}: Return target creature you control to its owner's hand."
+     }
+    ],
+    "battlefield": [
+     {
+      "id": 33,
+      "name": "Agatha's Soul Cauldron",
+      "types": "Legendary Artifact",
+      "text": "You may spend mana as though it were mana of any color to activate abilities of creatures you control.\\nCreatures you control with +1/+1 counters on them have all activated abilities of all creature cards exiled with Agatha's Soul Cauldron.\\n{T}: Exile target card from a graveyard. When a creature card is exiled this way, put a +1/+1 counter on target creature you control."
+     },
+     {
+      "id": 34,
+      "name": "Spider-Gwen, Free Spirit",
+      "types": "Legendary Creature - Spider Human Hero",
+      "text": "Reach\\nWhenever Spider-Gwen becomes tapped, you may discard a card. If you do, draw a card.",
+      "power": 2,
+      "toughness": 3,
+      "keywords": [
+       "Reach"
+      ]
+     },
+     {
+      "id": 35,
+      "name": "Spider-Man, Brooklyn Visionary",
+      "types": "Legendary Creature - Spider Human Hero",
+      "text": "Web-slinging {2}{G} (You may cast this spell for {2}{G} if you also return a tapped creature you control to its owner's hand.)\\nWhen Spider-Man enters, search your library for a basic land card, put it onto the battlefield tapped, then shuffle.",
+      "power": 4,
+      "toughness": 3,
+      "keywords": [
+       "Web-slinging:2 G"
+      ]
+     }
+    ],
+    "lands_total": 0,
+    "lands_untapped": 0,
+    "mana_available": 0,
+    "graveyard": [],
+    "graveyard_count": 0
+   }
+  ],
+  "hand": [
+   {
+    "id": 1,
+    "name": "Hobgoblin, Mantled Marauder",
+    "mana_cost": "{1}{R}",
+    "mana_value": 2,
+    "types": "Legendary Creature - Goblin Human Villain",
+    "oracle_text": "Flying, haste\\nWhenever you discard a card, Hobgoblin gets +2/+0 until end of turn.",
+    "power": 1,
+    "toughness": 2
+   },
+   {
+    "id": 2,
+    "name": "Chameleon, Master of Disguise",
+    "mana_cost": "{3}{U}",
+    "mana_value": 4,
+    "types": "Legendary Creature - Human Shapeshifter Villain",
+    "oracle_text": "You may have Chameleon enter as a copy of a creature you control, except his name is Chameleon, Master of Disguise.\\nMayhem {2}{U} (You may cast this card from your graveyard for {2}{U} if you discarded it this turn. Timing rules still apply.)",
+    "power": 2,
+    "toughness": 3
+   },
+   {
+    "id": 3,
+    "name": "Rocket-Powered Goblin Glider",
+    "mana_cost": "{3}",
+    "mana_value": 3,
+    "types": "Artifact - Equipment",
+    "oracle_text": "When this Equipment enters, if it was cast from your graveyard, attach it to target creature you control.\\nEquipped creature gets +2/+0 and has flying and haste.\\nEquip {2}\\nMayhem {2}"
+   },
+   {
+    "id": 4,
+    "name": "Romantic Rendezvous",
+    "mana_cost": "{1}{R}",
+    "mana_value": 2,
+    "types": "Sorcery",
+    "oracle_text": "Discard a card, then draw two cards."
+   },
+   {
+    "id": 5,
+    "name": "Swarm, Being of Bees",
+    "mana_cost": "{2}{B}",
+    "mana_value": 3,
+    "types": "Legendary Creature - Insect Villain",
+    "oracle_text": "Flash\\nFlying\\nMayhem {B} (You may cast this card from your graveyard for {B} if you discarded it this turn. Timing rules still apply.)",
+    "power": 2,
+    "toughness": 2
+   },
+   {
+    "id": 6,
+    "name": "Pumpkin Bombardment",
+    "mana_cost": "{B/R}",
+    "mana_value": 1,
+    "types": "Sorcery",
+    "oracle_text": "As an additional cost to cast this spell, discard a card or pay {2}.\\nPumpkin Bombardment deals 3 damage to target creature."
+   }
+  ],
+  "stack": [],
+  "recent_log": [],
+  "log_size": 3
+ },
+ "kind": {
+  "opponents": 1,
+  "their_life": {
+   "Chulane": 14
+  },
+  "won_by": [
+   "combat damage"
+  ],
+  "plays": 7,
+  "questions": 9,
+  "extra_turns": 0,
+  "shuffles": 0,
+  "attack_wins": "no",
+  "forge_ai_wins_unopposed": false,
+  "random_wins_unopposed": "0/20"
+ },
+ "measure": {},
+ "proof": {
+  "book": [
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Pumpkin Bombardment {B/R}, Discard a card",
+    "of": 8,
+    "then": 1
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Pumpkin Bombardment",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Spider-Gwen, Free Spirit 2/3 (Chulane's, Battlefield)",
+    "of": 4,
+    "then": 2
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "Pumpkin Bombardment",
+     "Discard 1 to pay: Discard a card",
+     "MAIN1"
+    ],
+    "say": "Swarm, Being of Bees {2}{B} — Legendary Creature - Insect Villain",
+    "of": 5,
+    "then": 3
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 4
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Kess's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Activate Agatha's Soul Cauldron: {T}: Exile target card from a graveyard. When a creature card is exiled this way, put a +1/+1 counter on target creature you control.": 5,
+     "Pass priority": 22
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Swarm, Being of Bees {B} from graveyard",
+    "of": 2,
+    "then": 6
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "Prowler, Clawed Thief",
+     "Choose 1 card(s) to discard",
+     "MAIN1"
+    ],
+    "say": "Hobgoblin, Mantled Marauder {1}{R} — Legendary Creature - Goblin Human Villain",
+    "of": 5,
+    "then": 7
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Hobgoblin, Mantled Marauder {1}{R} from graveyard",
+    "of": 6,
+    "then": 8
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "Prowler, Clawed Thief",
+     "Choose 1 card(s) to discard",
+     "MAIN1"
+    ],
+    "say": "Chameleon, Master of Disguise {3}{U} — Legendary Creature - Human Shapeshifter Villain",
+    "of": 5,
+    "then": 9
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Chameleon, Master of Disguise {2}{U} from graveyard",
+    "of": 6,
+    "then": 10
+   },
+   {
+    "ask": [
+     "confirm",
+     "Chameleon, Master of Disguise",
+     "Apply this replacement effect?",
+     "MAIN1"
+    ],
+    "say": "Yes",
+    "of": 2,
+    "then": 11
+   },
+   {
+    "ask": [
+     "choose_entity",
+     "Chameleon, Master of Disguise",
+     "Choose a card ",
+     "MAIN1"
+    ],
+    "say": "Hobgoblin, Mantled Marauder 3/2 (yours, Battlefield)",
+    "of": 4,
+    "then": 12
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "Prowler, Clawed Thief",
+     "Choose 1 card(s) to discard",
+     "MAIN1"
+    ],
+    "say": "Rocket-Powered Goblin Glider {3} — Artifact - Equipment",
+    "of": 5,
+    "then": 13
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "",
+     "Order your simultaneous triggers: list all of them, the first to resolve first",
+     "MAIN1"
+    ],
+    "say": "Hobgoblin, Mantled Marauder (trigger) / Chameleon, Master of Disguise (trigger)",
+    "of": 1,
+    "then": 14
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Rocket-Powered Goblin Glider {2} from graveyard",
+    "of": 6,
+    "then": 15
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Rocket-Powered Goblin Glider",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Swarm, Being of Bees 2/2 (yours, Battlefield)",
+    "of": 5,
+    "then": 16
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Romantic Rendezvous {1}{R}",
+    "of": 6,
+    "then": 17
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "Romantic Rendezvous",
+     "Choose 1 card(s) to discard",
+     "MAIN1"
+    ],
+    "say": "Plains — Basic Land - Plains",
+    "of": 3,
+    "then": 18
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "",
+     "Order your simultaneous triggers: list all of them, the first to resolve first",
+     "MAIN1"
+    ],
+    "say": "Hobgoblin, Mantled Marauder (trigger) / Chameleon, Master of Disguise (trigger)",
+    "of": 1,
+    "then": 19
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority (go on to the next step)",
+    "of": 1,
+    "then": 20
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Chameleon, Master of Disguise 5/2 [Flying, Haste]: Attack Chulane, 14 life, 1 untapped creature(s) / Green Goblin 3/3 [Flying, Menace]: Attack Chulane, 14 life, 1 untapped creature(s) / Hobgoblin, Mantled Marauder 7/2 [Flying, Haste, Mayhem:1 {R}]: Attack Chulane, 14 life, 1 untapped creature(s) / Prowler, Clawed Thief 5/6 [Menace]: Attack Chulane, 14 life, 1 untapped creature(s) / Swarm, Being of Bees 4/2 [Flash, Flying, Haste, Mayhem:B]: Attack Chulane, 14 life, 1 untapped creature(s)",
+    "of": 32,
+    "then": 21
+   },
+   {
+    "ask": [
+     "declare_blockers",
+     "",
+     "Declare blockers: one choice for each creature that can block",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Spider-Man, Brooklyn Visionary 4/3 [Web-slinging:2 G]: Block Kess's Prowler, Clawed Thief 5/6 [Menace] (attacking you)": -1,
+     "Spider-Man, Brooklyn Visionary 4/3 [Web-slinging:2 G]: Don't block": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Swarm, Being of Bees {B} from graveyard",
+    "of": 6,
+    "then": 23
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Kess's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Activate Agatha's Soul Cauldron: {T}: Exile target card from a graveyard. When a creature card is exiled this way, put a +1/+1 counter on target creature you control.": 24,
+     "Pass priority": 57
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Agatha's Soul Cauldron",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "if": {
+     "Spider-Gwen, Free Spirit 2/3 (yours, Graveyard)": 25,
+     "Pumpkin Bombardment (Kess's, Graveyard)": 41
+    }
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "Prowler, Clawed Thief",
+     "Choose 1 card(s) to discard",
+     "MAIN1"
+    ],
+    "say": "Hobgoblin, Mantled Marauder {1}{R} — Legendary Creature - Goblin Human Villain",
+    "of": 5,
+    "then": 26
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Hobgoblin, Mantled Marauder {1}{R} from graveyard",
+    "of": 6,
+    "then": 27
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "Prowler, Clawed Thief",
+     "Choose 1 card(s) to discard",
+     "MAIN1"
+    ],
+    "say": "Chameleon, Master of Disguise {3}{U} — Legendary Creature - Human Shapeshifter Villain",
+    "of": 5,
+    "then": 28
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Chameleon, Master of Disguise {2}{U} from graveyard",
+    "of": 6,
+    "then": 29
+   },
+   {
+    "ask": [
+     "confirm",
+     "Chameleon, Master of Disguise",
+     "Apply this replacement effect?",
+     "MAIN1"
+    ],
+    "say": "Yes",
+    "of": 2,
+    "then": 30
+   },
+   {
+    "ask": [
+     "choose_entity",
+     "Chameleon, Master of Disguise",
+     "Choose a card ",
+     "MAIN1"
+    ],
+    "say": "Hobgoblin, Mantled Marauder 3/2 (yours, Battlefield)",
+    "of": 4,
+    "then": 31
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "Prowler, Clawed Thief",
+     "Choose 1 card(s) to discard",
+     "MAIN1"
+    ],
+    "say": "Rocket-Powered Goblin Glider {3} — Artifact - Equipment",
+    "of": 5,
+    "then": 32
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "",
+     "Order your simultaneous triggers: list all of them, the first to resolve first",
+     "MAIN1"
+    ],
+    "say": "Hobgoblin, Mantled Marauder (trigger) / Chameleon, Master of Disguise (trigger)",
+    "of": 1,
+    "then": 33
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Rocket-Powered Goblin Glider {2} from graveyard",
+    "of": 6,
+    "then": 34
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Rocket-Powered Goblin Glider",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Swarm, Being of Bees 2/2 (yours, Battlefield)",
+    "of": 5,
+    "then": 35
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Romantic Rendezvous {1}{R}",
+    "of": 6,
+    "then": 36
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "Romantic Rendezvous",
+     "Choose 1 card(s) to discard",
+     "MAIN1"
+    ],
+    "say": "Plains — Basic Land - Plains",
+    "of": 3,
+    "then": 37
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "",
+     "Order your simultaneous triggers: list all of them, the first to resolve first",
+     "MAIN1"
+    ],
+    "say": "Hobgoblin, Mantled Marauder (trigger) / Chameleon, Master of Disguise (trigger)",
+    "of": 1,
+    "then": 38
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority (go on to the next step)",
+    "of": 1,
+    "then": 39
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Chameleon, Master of Disguise 5/2 [Flying, Haste]: Attack Chulane, 14 life, 1 untapped creature(s) / Green Goblin 3/3 [Flying, Menace]: Attack Chulane, 14 life, 1 untapped creature(s) / Hobgoblin, Mantled Marauder 7/2 [Flying, Haste, Mayhem:1 {R}]: Attack Chulane, 14 life, 1 untapped creature(s) / Prowler, Clawed Thief 5/6 [Menace]: Attack Chulane, 14 life, 1 untapped creature(s) / Swarm, Being of Bees 4/2 [Flash, Flying, Haste, Mayhem:B]: Attack Chulane, 14 life, 1 untapped creature(s)",
+    "of": 32,
+    "then": 40
+   },
+   {
+    "ask": [
+     "declare_blockers",
+     "",
+     "Declare blockers: one choice for each creature that can block",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Spider-Man, Brooklyn Visionary 5/4 [Web-slinging:2 G]: Block Kess's Prowler, Clawed Thief 5/6 [Menace] (attacking you)": -1,
+     "Spider-Man, Brooklyn Visionary 5/4 [Web-slinging:2 G]: Don't block": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "Prowler, Clawed Thief",
+     "Choose 1 card(s) to discard",
+     "MAIN1"
+    ],
+    "say": "Hobgoblin, Mantled Marauder {1}{R} — Legendary Creature - Goblin Human Villain",
+    "of": 5,
+    "then": 42
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Hobgoblin, Mantled Marauder {1}{R} from graveyard",
+    "of": 6,
+    "then": 43
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "Prowler, Clawed Thief",
+     "Choose 1 card(s) to discard",
+     "MAIN1"
+    ],
+    "say": "Chameleon, Master of Disguise {3}{U} — Legendary Creature - Human Shapeshifter Villain",
+    "of": 5,
+    "then": 44
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Chameleon, Master of Disguise {2}{U} from graveyard",
+    "of": 6,
+    "then": 45
+   },
+   {
+    "ask": [
+     "confirm",
+     "Chameleon, Master of Disguise",
+     "Apply this replacement effect?",
+     "MAIN1"
+    ],
+    "say": "Yes",
+    "of": 2,
+    "then": 46
+   },
+   {
+    "ask": [
+     "choose_entity",
+     "Chameleon, Master of Disguise",
+     "Choose a card ",
+     "MAIN1"
+    ],
+    "say": "Hobgoblin, Mantled Marauder 3/2 (yours, Battlefield)",
+    "of": 4,
+    "then": 47
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "Prowler, Clawed Thief",
+     "Choose 1 card(s) to discard",
+     "MAIN1"
+    ],
+    "say": "Rocket-Powered Goblin Glider {3} — Artifact - Equipment",
+    "of": 5,
+    "then": 48
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "",
+     "Order your simultaneous triggers: list all of them, the first to resolve first",
+     "MAIN1"
+    ],
+    "say": "Hobgoblin, Mantled Marauder (trigger) / Chameleon, Master of Disguise (trigger)",
+    "of": 1,
+    "then": 49
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Rocket-Powered Goblin Glider {2} from graveyard",
+    "of": 6,
+    "then": 50
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Rocket-Powered Goblin Glider",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Swarm, Being of Bees 2/2 (yours, Battlefield)",
+    "of": 5,
+    "then": 51
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Romantic Rendezvous {1}{R}",
+    "of": 6,
+    "then": 52
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "Romantic Rendezvous",
+     "Choose 1 card(s) to discard",
+     "MAIN1"
+    ],
+    "say": "Plains — Basic Land - Plains",
+    "of": 3,
+    "then": 53
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "",
+     "Order your simultaneous triggers: list all of them, the first to resolve first",
+     "MAIN1"
+    ],
+    "say": "Hobgoblin, Mantled Marauder (trigger) / Chameleon, Master of Disguise (trigger)",
+    "of": 1,
+    "then": 54
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority (go on to the next step)",
+    "of": 1,
+    "then": 55
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Chameleon, Master of Disguise 5/2 [Flying, Haste]: Attack Chulane, 14 life, 1 untapped creature(s) / Green Goblin 3/3 [Flying, Menace]: Attack Chulane, 14 life, 1 untapped creature(s) / Hobgoblin, Mantled Marauder 7/2 [Flying, Haste, Mayhem:1 {R}]: Attack Chulane, 14 life, 1 untapped creature(s) / Prowler, Clawed Thief 5/6 [Menace]: Attack Chulane, 14 life, 1 untapped creature(s) / Swarm, Being of Bees 4/2 [Flash, Flying, Haste, Mayhem:B]: Attack Chulane, 14 life, 1 untapped creature(s)",
+    "of": 32,
+    "then": 56
+   },
+   {
+    "ask": [
+     "declare_blockers",
+     "",
+     "Declare blockers: one choice for each creature that can block",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Spider-Man, Brooklyn Visionary 4/3 [Web-slinging:2 G]: Block Kess's Prowler, Clawed Thief 5/6 [Menace] (attacking you)": -1,
+     "Spider-Man, Brooklyn Visionary 4/3 [Web-slinging:2 G]: Don't block": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Kess's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Activate Agatha's Soul Cauldron: {T}: Exile target card from a graveyard. When a creature card is exiled this way, put a +1/+1 counter on target creature you control.": 58,
+     "Pass priority": 59
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Agatha's Soul Cauldron",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "if": {
+     "Spider-Gwen, Free Spirit 2/3 (yours, Graveyard)": 25,
+     "Pumpkin Bombardment (Kess's, Graveyard)": 41
+    }
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "Prowler, Clawed Thief",
+     "Choose 1 card(s) to discard",
+     "MAIN1"
+    ],
+    "say": "Hobgoblin, Mantled Marauder {1}{R} — Legendary Creature - Goblin Human Villain",
+    "of": 5,
+    "then": 60
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Hobgoblin, Mantled Marauder {1}{R} from graveyard",
+    "of": 6,
+    "then": 61
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Kess's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Activate Agatha's Soul Cauldron: {T}: Exile target card from a graveyard. When a creature card is exiled this way, put a +1/+1 counter on target creature you control.": 62,
+     "Pass priority": 65
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Agatha's Soul Cauldron",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "if": {
+     "Spider-Gwen, Free Spirit 2/3 (yours, Graveyard)": 63,
+     "Pumpkin Bombardment (Kess's, Graveyard)": 64
+    }
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "Prowler, Clawed Thief",
+     "Choose 1 card(s) to discard",
+     "MAIN1"
+    ],
+    "say": "Chameleon, Master of Disguise {3}{U} — Legendary Creature - Human Shapeshifter Villain",
+    "of": 5,
+    "then": 28
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "Prowler, Clawed Thief",
+     "Choose 1 card(s) to discard",
+     "MAIN1"
+    ],
+    "say": "Chameleon, Master of Disguise {3}{U} — Legendary Creature - Human Shapeshifter Villain",
+    "of": 5,
+    "then": 44
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Kess's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Activate Agatha's Soul Cauldron: {T}: Exile target card from a graveyard. When a creature card is exiled this way, put a +1/+1 counter on target creature you control.": 66,
+     "Pass priority": 67
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Agatha's Soul Cauldron",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "if": {
+     "Spider-Gwen, Free Spirit 2/3 (yours, Graveyard)": 63,
+     "Pumpkin Bombardment (Kess's, Graveyard)": 64
+    }
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "Prowler, Clawed Thief",
+     "Choose 1 card(s) to discard",
+     "MAIN1"
+    ],
+    "say": "Chameleon, Master of Disguise {3}{U} — Legendary Creature - Human Shapeshifter Villain",
+    "of": 5,
+    "then": 68
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Kess's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Activate Agatha's Soul Cauldron: {T}: Exile target card from a graveyard. When a creature card is exiled this way, put a +1/+1 counter on target creature you control.": 69,
+     "Pass priority": 78
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Agatha's Soul Cauldron",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "if": {
+     "Spider-Gwen, Free Spirit 2/3 (yours, Graveyard)": 28,
+     "Pumpkin Bombardment (Kess's, Graveyard)": 44,
+     "Chameleon, Master of Disguise 2/3 (Kess's, Graveyard)": 70
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Romantic Rendezvous {1}{R}",
+    "of": 5,
+    "then": 71
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "Romantic Rendezvous",
+     "Choose 1 card(s) to discard",
+     "MAIN1"
+    ],
+    "say": "Rocket-Powered Goblin Glider {3} — Artifact - Equipment",
+    "of": 3,
+    "then": 72
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Play Swamp",
+    "of": 5,
+    "then": 73
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Rocket-Powered Goblin Glider {2} from graveyard",
+    "of": 2,
+    "then": 74
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Rocket-Powered Goblin Glider",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Swarm, Being of Bees 2/2 (yours, Battlefield)",
+    "of": 4,
+    "then": 75
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority (go on to the next step)",
+    "of": 1,
+    "then": 76
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Green Goblin 3/3 [Flying, Menace]: Attack Chulane, 14 life, 1 untapped creature(s) / Hobgoblin, Mantled Marauder 5/2 [Flying, Haste, Mayhem:1 {R}]: Attack Chulane, 14 life, 1 untapped creature(s) / Prowler, Clawed Thief 4/5 [Menace]: Attack Chulane, 14 life, 1 untapped creature(s) / Swarm, Being of Bees 4/2 [Flash, Flying, Haste, Mayhem:B]: Attack Chulane, 14 life, 1 untapped creature(s)",
+    "of": 16,
+    "then": 77
+   },
+   {
+    "ask": [
+     "declare_blockers",
+     "",
+     "Declare blockers: one choice for each creature that can block",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Spider-Man, Brooklyn Visionary 5/4 [Web-slinging:2 G]: Block Kess's Prowler, Clawed Thief 4/5 [Menace] (attacking you)": -1,
+     "Spider-Man, Brooklyn Visionary 5/4 [Web-slinging:2 G]: Don't block": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Chameleon, Master of Disguise {2}{U} from graveyard",
+    "of": 6,
+    "then": 79
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Kess's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Activate Agatha's Soul Cauldron: {T}: Exile target card from a graveyard. When a creature card is exiled this way, put a +1/+1 counter on target creature you control.": 80,
+     "Pass priority": 89
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Agatha's Soul Cauldron",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "if": {
+     "Spider-Gwen, Free Spirit 2/3 (yours, Graveyard)": 81,
+     "Pumpkin Bombardment (Kess's, Graveyard)": 85
+    }
+   },
+   {
+    "ask": [
+     "confirm",
+     "Chameleon, Master of Disguise",
+     "Apply this replacement effect?",
+     "MAIN1"
+    ],
+    "say": "Yes",
+    "of": 2,
+    "then": 82
+   },
+   {
+    "ask": [
+     "choose_entity",
+     "Chameleon, Master of Disguise",
+     "Choose a card ",
+     "MAIN1"
+    ],
+    "say": "Hobgoblin, Mantled Marauder 3/2 (yours, Battlefield)",
+    "of": 4,
+    "then": 83
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "Prowler, Clawed Thief",
+     "Choose 1 card(s) to discard",
+     "MAIN1"
+    ],
+    "say": "Rocket-Powered Goblin Glider {3} — Artifact - Equipment",
+    "of": 5,
+    "then": 84
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "",
+     "Order your simultaneous triggers: list all of them, the first to resolve first",
+     "MAIN1"
+    ],
+    "say": "Hobgoblin, Mantled Marauder (trigger) / Chameleon, Master of Disguise (trigger)",
+    "of": 1,
+    "then": 33
+   },
+   {
+    "ask": [
+     "confirm",
+     "Chameleon, Master of Disguise",
+     "Apply this replacement effect?",
+     "MAIN1"
+    ],
+    "say": "Yes",
+    "of": 2,
+    "then": 86
+   },
+   {
+    "ask": [
+     "choose_entity",
+     "Chameleon, Master of Disguise",
+     "Choose a card ",
+     "MAIN1"
+    ],
+    "say": "Hobgoblin, Mantled Marauder 3/2 (yours, Battlefield)",
+    "of": 4,
+    "then": 87
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "Prowler, Clawed Thief",
+     "Choose 1 card(s) to discard",
+     "MAIN1"
+    ],
+    "say": "Rocket-Powered Goblin Glider {3} — Artifact - Equipment",
+    "of": 5,
+    "then": 88
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "",
+     "Order your simultaneous triggers: list all of them, the first to resolve first",
+     "MAIN1"
+    ],
+    "say": "Hobgoblin, Mantled Marauder (trigger) / Chameleon, Master of Disguise (trigger)",
+    "of": 1,
+    "then": 49
+   },
+   {
+    "ask": [
+     "confirm",
+     "Chameleon, Master of Disguise",
+     "Apply this replacement effect?",
+     "MAIN1"
+    ],
+    "say": "Yes",
+    "of": 2,
+    "then": 90
+   },
+   {
+    "ask": [
+     "choose_entity",
+     "Chameleon, Master of Disguise",
+     "Choose a card ",
+     "MAIN1"
+    ],
+    "say": "Hobgoblin, Mantled Marauder 3/2 (yours, Battlefield)",
+    "of": 4,
+    "then": 91
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Kess's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Activate Agatha's Soul Cauldron: {T}: Exile target card from a graveyard. When a creature card is exiled this way, put a +1/+1 counter on target creature you control.": 92,
+     "Pass priority": 97
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Agatha's Soul Cauldron",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "if": {
+     "Spider-Gwen, Free Spirit 2/3 (yours, Graveyard)": 93,
+     "Pumpkin Bombardment (Kess's, Graveyard)": 95
+    }
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "Prowler, Clawed Thief",
+     "Choose 1 card(s) to discard",
+     "MAIN1"
+    ],
+    "say": "Rocket-Powered Goblin Glider {3} — Artifact - Equipment",
+    "of": 5,
+    "then": 94
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "",
+     "Order your simultaneous triggers: list all of them, the first to resolve first",
+     "MAIN1"
+    ],
+    "say": "Hobgoblin, Mantled Marauder (trigger) / Chameleon, Master of Disguise (trigger)",
+    "of": 1,
+    "then": 33
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "Prowler, Clawed Thief",
+     "Choose 1 card(s) to discard",
+     "MAIN1"
+    ],
+    "say": "Rocket-Powered Goblin Glider {3} — Artifact - Equipment",
+    "of": 5,
+    "then": 96
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "",
+     "Order your simultaneous triggers: list all of them, the first to resolve first",
+     "MAIN1"
+    ],
+    "say": "Hobgoblin, Mantled Marauder (trigger) / Chameleon, Master of Disguise (trigger)",
+    "of": 1,
+    "then": 49
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "Prowler, Clawed Thief",
+     "Choose 1 card(s) to discard",
+     "MAIN1"
+    ],
+    "say": "Rocket-Powered Goblin Glider {3} — Artifact - Equipment",
+    "of": 5,
+    "then": 98
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "",
+     "Order your simultaneous triggers: list all of them, the first to resolve first",
+     "MAIN1"
+    ],
+    "say": "Hobgoblin, Mantled Marauder (trigger) / Chameleon, Master of Disguise (trigger)",
+    "of": 1,
+    "then": 99
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Kess's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Activate Agatha's Soul Cauldron: {T}: Exile target card from a graveyard. When a creature card is exiled this way, put a +1/+1 counter on target creature you control.": 100,
+     "Pass priority": 107
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Agatha's Soul Cauldron",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "if": {
+     "Spider-Gwen, Free Spirit 2/3 (yours, Graveyard)": 33,
+     "Pumpkin Bombardment (Kess's, Graveyard)": 49,
+     "Rocket-Powered Goblin Glider (Kess's, Graveyard)": 101
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Romantic Rendezvous {1}{R}",
+    "of": 5,
+    "then": 102
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "Romantic Rendezvous",
+     "Choose 1 card(s) to discard",
+     "MAIN1"
+    ],
+    "say": "Plains — Basic Land - Plains",
+    "of": 3,
+    "then": 103
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "",
+     "Order your simultaneous triggers: list all of them, the first to resolve first",
+     "MAIN1"
+    ],
+    "say": "Hobgoblin, Mantled Marauder (trigger) / Chameleon, Master of Disguise (trigger)",
+    "of": 1,
+    "then": 104
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority (go on to the next step)",
+    "of": 5,
+    "then": 105
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Chameleon, Master of Disguise 5/2 [Flying, Haste]: Attack Chulane, 14 life, 1 untapped creature(s) / Green Goblin 3/3 [Flying, Menace]: Attack Chulane, 14 life, 1 untapped creature(s) / Hobgoblin, Mantled Marauder 7/2 [Flying, Haste, Mayhem:1 {R}]: Attack Chulane, 14 life, 1 untapped creature(s) / Prowler, Clawed Thief 5/6 [Menace]: Attack Chulane, 14 life, 1 untapped creature(s)",
+    "of": 16,
+    "then": 106
+   },
+   {
+    "ask": [
+     "declare_blockers",
+     "",
+     "Declare blockers: one choice for each creature that can block",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Spider-Man, Brooklyn Visionary 4/3 [Web-slinging:2 G]: Block Kess's Prowler, Clawed Thief 5/6 [Menace] (attacking you)": -1,
+     "Spider-Man, Brooklyn Visionary 4/3 [Web-slinging:2 G]: Don't block": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Kess's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Activate Agatha's Soul Cauldron: {T}: Exile target card from a graveyard. When a creature card is exiled this way, put a +1/+1 counter on target creature you control.": 108,
+     "Pass priority": 109
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Agatha's Soul Cauldron",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "if": {
+     "Spider-Gwen, Free Spirit 2/3 (yours, Graveyard)": 33,
+     "Pumpkin Bombardment (Kess's, Graveyard)": 49,
+     "Rocket-Powered Goblin Glider (Kess's, Graveyard)": 101
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Rocket-Powered Goblin Glider {2} from graveyard",
+    "of": 6,
+    "then": 110
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Kess's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Activate Agatha's Soul Cauldron: {T}: Exile target card from a graveyard. When a creature card is exiled this way, put a +1/+1 counter on target creature you control.": 111,
+     "Pass priority": 114
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Agatha's Soul Cauldron",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "if": {
+     "Spider-Gwen, Free Spirit 2/3 (yours, Graveyard)": 112,
+     "Pumpkin Bombardment (Kess's, Graveyard)": 113
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Rocket-Powered Goblin Glider",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Swarm, Being of Bees 2/2 (yours, Battlefield)",
+    "of": 5,
+    "then": 35
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Rocket-Powered Goblin Glider",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Swarm, Being of Bees 2/2 (yours, Battlefield)",
+    "of": 5,
+    "then": 51
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Rocket-Powered Goblin Glider",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Swarm, Being of Bees 2/2 (yours, Battlefield)",
+    "of": 5,
+    "then": 115
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Kess's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Activate Agatha's Soul Cauldron: {T}: Exile target card from a graveyard. When a creature card is exiled this way, put a +1/+1 counter on target creature you control.": 116,
+     "Pass priority": 117
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Agatha's Soul Cauldron",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "if": {
+     "Spider-Gwen, Free Spirit 2/3 (yours, Graveyard)": 35,
+     "Pumpkin Bombardment (Kess's, Graveyard)": 51
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Romantic Rendezvous {1}{R}",
+    "of": 6,
+    "then": 118
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Kess's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Activate Agatha's Soul Cauldron: {T}: Exile target card from a graveyard. When a creature card is exiled this way, put a +1/+1 counter on target creature you control.": 119,
+     "Pass priority": 124
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Agatha's Soul Cauldron",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "if": {
+     "Spider-Gwen, Free Spirit 2/3 (yours, Graveyard)": 120,
+     "Pumpkin Bombardment (Kess's, Graveyard)": 122
+    }
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "Romantic Rendezvous",
+     "Choose 1 card(s) to discard",
+     "MAIN1"
+    ],
+    "say": "Plains — Basic Land - Plains",
+    "of": 3,
+    "then": 121
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "",
+     "Order your simultaneous triggers: list all of them, the first to resolve first",
+     "MAIN1"
+    ],
+    "say": "Hobgoblin, Mantled Marauder (trigger) / Chameleon, Master of Disguise (trigger)",
+    "of": 1,
+    "then": 38
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "Romantic Rendezvous",
+     "Choose 1 card(s) to discard",
+     "MAIN1"
+    ],
+    "say": "Plains — Basic Land - Plains",
+    "of": 3,
+    "then": 123
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "",
+     "Order your simultaneous triggers: list all of them, the first to resolve first",
+     "MAIN1"
+    ],
+    "say": "Hobgoblin, Mantled Marauder (trigger) / Chameleon, Master of Disguise (trigger)",
+    "of": 1,
+    "then": 54
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "Romantic Rendezvous",
+     "Choose 1 card(s) to discard",
+     "MAIN1"
+    ],
+    "say": "Plains — Basic Land - Plains",
+    "of": 3,
+    "then": 125
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "",
+     "Order your simultaneous triggers: list all of them, the first to resolve first",
+     "MAIN1"
+    ],
+    "say": "Hobgoblin, Mantled Marauder (trigger) / Chameleon, Master of Disguise (trigger)",
+    "of": 1,
+    "then": 126
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Kess's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Activate Agatha's Soul Cauldron: {T}: Exile target card from a graveyard. When a creature card is exiled this way, put a +1/+1 counter on target creature you control.": 127,
+     "Pass priority": 134
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Agatha's Soul Cauldron",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "if": {
+     "Spider-Gwen, Free Spirit 2/3 (yours, Graveyard)": 38,
+     "Pumpkin Bombardment (Kess's, Graveyard)": 54,
+     "Plains (Kess's, Graveyard)": 128,
+     "Romantic Rendezvous (Kess's, Graveyard)": 131
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority (go on to the next step)",
+    "of": 1,
+    "then": 129
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Chameleon, Master of Disguise 5/2 [Flying, Haste]: Attack Chulane, 14 life, 1 untapped creature(s) / Green Goblin 3/3 [Flying, Menace]: Attack Chulane, 14 life, 1 untapped creature(s) / Hobgoblin, Mantled Marauder 7/2 [Flying, Haste, Mayhem:1 {R}]: Attack Chulane, 14 life, 1 untapped creature(s) / Prowler, Clawed Thief 5/6 [Menace]: Attack Chulane, 14 life, 1 untapped creature(s) / Swarm, Being of Bees 4/2 [Flash, Flying, Haste, Mayhem:B]: Attack Chulane, 14 life, 1 untapped creature(s)",
+    "of": 32,
+    "then": 130
+   },
+   {
+    "ask": [
+     "declare_blockers",
+     "",
+     "Declare blockers: one choice for each creature that can block",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Spider-Man, Brooklyn Visionary 4/3 [Web-slinging:2 G]: Block Kess's Prowler, Clawed Thief 5/6 [Menace] (attacking you)": -1,
+     "Spider-Man, Brooklyn Visionary 4/3 [Web-slinging:2 G]: Don't block": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority (go on to the next step)",
+    "of": 1,
+    "then": 132
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Chameleon, Master of Disguise 5/2 [Flying, Haste]: Attack Chulane, 14 life, 1 untapped creature(s) / Green Goblin 3/3 [Flying, Menace]: Attack Chulane, 14 life, 1 untapped creature(s) / Hobgoblin, Mantled Marauder 7/2 [Flying, Haste, Mayhem:1 {R}]: Attack Chulane, 14 life, 1 untapped creature(s) / Prowler, Clawed Thief 5/6 [Menace]: Attack Chulane, 14 life, 1 untapped creature(s) / Swarm, Being of Bees 4/2 [Flash, Flying, Haste, Mayhem:B]: Attack Chulane, 14 life, 1 untapped creature(s)",
+    "of": 32,
+    "then": 133
+   },
+   {
+    "ask": [
+     "declare_blockers",
+     "",
+     "Declare blockers: one choice for each creature that can block",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Spider-Man, Brooklyn Visionary 4/3 [Web-slinging:2 G]: Block Kess's Prowler, Clawed Thief 5/6 [Menace] (attacking you)": -1,
+     "Spider-Man, Brooklyn Visionary 4/3 [Web-slinging:2 G]: Don't block": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Kess's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Activate Agatha's Soul Cauldron: {T}: Exile target card from a graveyard. When a creature card is exiled this way, put a +1/+1 counter on target creature you control.": 135,
+     "Pass priority": 136
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Agatha's Soul Cauldron",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "if": {
+     "Spider-Gwen, Free Spirit 2/3 (yours, Graveyard)": 38,
+     "Pumpkin Bombardment (Kess's, Graveyard)": 54,
+     "Plains (Kess's, Graveyard)": 128,
+     "Romantic Rendezvous (Kess's, Graveyard)": 131
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority (go on to the next step)",
+    "of": 1,
+    "then": 137
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Kess's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Activate Agatha's Soul Cauldron: {T}: Exile target card from a graveyard. When a creature card is exiled this way, put a +1/+1 counter on target creature you control.": 138,
+     "Pass priority": 139
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Agatha's Soul Cauldron",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "if": {
+     "Spider-Gwen, Free Spirit 2/3 (yours, Graveyard)": 38,
+     "Pumpkin Bombardment (Kess's, Graveyard)": 54,
+     "Plains (Kess's, Graveyard)": 128,
+     "Romantic Rendezvous (Kess's, Graveyard)": 131
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Kess's turn: choose a play or pass",
+     "COMBAT_BEGIN"
+    ],
+    "if": {
+     "Activate Agatha's Soul Cauldron: {T}: Exile target card from a graveyard. When a creature card is exiled this way, put a +1/+1 counter on target creature you control.": 140,
+     "Pass priority": 149
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Agatha's Soul Cauldron",
+     "Choose targets",
+     "COMBAT_BEGIN"
+    ],
+    "if": {
+     "Spider-Gwen, Free Spirit 2/3 (yours, Graveyard)": 141,
+     "Pumpkin Bombardment (Kess's, Graveyard)": 143,
+     "Plains (Kess's, Graveyard)": 145,
+     "Romantic Rendezvous (Kess's, Graveyard)": 147
+    }
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Chameleon, Master of Disguise 5/2 [Flying, Haste]: Attack Chulane, 14 life, 1 untapped creature(s) / Green Goblin 3/3 [Flying, Menace]: Attack Chulane, 14 life, 1 untapped creature(s) / Hobgoblin, Mantled Marauder 7/2 [Flying, Haste, Mayhem:1 {R}]: Attack Chulane, 14 life, 1 untapped creature(s) / Prowler, Clawed Thief 5/6 [Menace]: Attack Chulane, 14 life, 1 untapped creature(s) / Swarm, Being of Bees 4/2 [Flash, Flying, Haste, Mayhem:B]: Attack Chulane, 14 life, 1 untapped creature(s)",
+    "of": 32,
+    "then": 142
+   },
+   {
+    "ask": [
+     "declare_blockers",
+     "",
+     "Declare blockers: one choice for each creature that can block",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Spider-Man, Brooklyn Visionary 5/4 [Web-slinging:2 G]: Block Kess's Prowler, Clawed Thief 5/6 [Menace] (attacking you)": -1,
+     "Spider-Man, Brooklyn Visionary 5/4 [Web-slinging:2 G]: Don't block": -1
+    }
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Chameleon, Master of Disguise 5/2 [Flying, Haste]: Attack Chulane, 14 life, 1 untapped creature(s) / Green Goblin 3/3 [Flying, Menace]: Attack Chulane, 14 life, 1 untapped creature(s) / Hobgoblin, Mantled Marauder 7/2 [Flying, Haste, Mayhem:1 {R}]: Attack Chulane, 14 life, 1 untapped creature(s) / Prowler, Clawed Thief 5/6 [Menace]: Attack Chulane, 14 life, 1 untapped creature(s) / Swarm, Being of Bees 4/2 [Flash, Flying, Haste, Mayhem:B]: Attack Chulane, 14 life, 1 untapped creature(s)",
+    "of": 32,
+    "then": 144
+   },
+   {
+    "ask": [
+     "declare_blockers",
+     "",
+     "Declare blockers: one choice for each creature that can block",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Spider-Man, Brooklyn Visionary 4/3 [Web-slinging:2 G]: Block Kess's Prowler, Clawed Thief 5/6 [Menace] (attacking you)": -1,
+     "Spider-Man, Brooklyn Visionary 4/3 [Web-slinging:2 G]: Don't block": -1
+    }
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Chameleon, Master of Disguise 5/2 [Flying, Haste]: Attack Chulane, 14 life, 1 untapped creature(s) / Green Goblin 3/3 [Flying, Menace]: Attack Chulane, 14 life, 1 untapped creature(s) / Hobgoblin, Mantled Marauder 7/2 [Flying, Haste, Mayhem:1 {R}]: Attack Chulane, 14 life, 1 untapped creature(s) / Prowler, Clawed Thief 5/6 [Menace]: Attack Chulane, 14 life, 1 untapped creature(s) / Swarm, Being of Bees 4/2 [Flash, Flying, Haste, Mayhem:B]: Attack Chulane, 14 life, 1 untapped creature(s)",
+    "of": 32,
+    "then": 146
+   },
+   {
+    "ask": [
+     "declare_blockers",
+     "",
+     "Declare blockers: one choice for each creature that can block",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Spider-Man, Brooklyn Visionary 4/3 [Web-slinging:2 G]: Block Kess's Prowler, Clawed Thief 5/6 [Menace] (attacking you)": -1,
+     "Spider-Man, Brooklyn Visionary 4/3 [Web-slinging:2 G]: Don't block": -1
+    }
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Chameleon, Master of Disguise 5/2 [Flying, Haste]: Attack Chulane, 14 life, 1 untapped creature(s) / Green Goblin 3/3 [Flying, Menace]: Attack Chulane, 14 life, 1 untapped creature(s) / Hobgoblin, Mantled Marauder 7/2 [Flying, Haste, Mayhem:1 {R}]: Attack Chulane, 14 life, 1 untapped creature(s) / Prowler, Clawed Thief 5/6 [Menace]: Attack Chulane, 14 life, 1 untapped creature(s) / Swarm, Being of Bees 4/2 [Flash, Flying, Haste, Mayhem:B]: Attack Chulane, 14 life, 1 untapped creature(s)",
+    "of": 32,
+    "then": 148
+   },
+   {
+    "ask": [
+     "declare_blockers",
+     "",
+     "Declare blockers: one choice for each creature that can block",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Spider-Man, Brooklyn Visionary 4/3 [Web-slinging:2 G]: Block Kess's Prowler, Clawed Thief 5/6 [Menace] (attacking you)": -1,
+     "Spider-Man, Brooklyn Visionary 4/3 [Web-slinging:2 G]: Don't block": -1
+    }
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Chameleon, Master of Disguise 5/2 [Flying, Haste]: Attack Chulane, 14 life, 1 untapped creature(s) / Green Goblin 3/3 [Flying, Menace]: Attack Chulane, 14 life, 1 untapped creature(s) / Hobgoblin, Mantled Marauder 7/2 [Flying, Haste, Mayhem:1 {R}]: Attack Chulane, 14 life, 1 untapped creature(s) / Prowler, Clawed Thief 5/6 [Menace]: Attack Chulane, 14 life, 1 untapped creature(s) / Swarm, Being of Bees 4/2 [Flash, Flying, Haste, Mayhem:B]: Attack Chulane, 14 life, 1 untapped creature(s)",
+    "of": 32,
+    "then": 150
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Kess's turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "if": {
+     "Activate Agatha's Soul Cauldron: {T}: Exile target card from a graveyard. When a creature card is exiled this way, put a +1/+1 counter on target creature you control.": 151,
+     "Pass priority": 156
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Agatha's Soul Cauldron",
+     "Choose targets",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "if": {
+     "Spider-Gwen, Free Spirit 2/3 (yours, Graveyard)": 152,
+     "Pumpkin Bombardment (Kess's, Graveyard)": 153,
+     "Plains (Kess's, Graveyard)": 154,
+     "Romantic Rendezvous (Kess's, Graveyard)": 155
+    }
+   },
+   {
+    "ask": [
+     "declare_blockers",
+     "",
+     "Declare blockers: one choice for each creature that can block",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Spider-Man, Brooklyn Visionary 5/4 [Web-slinging:2 G]: Block Kess's Prowler, Clawed Thief 5/6 [Menace] (attacking you)": -1,
+     "Spider-Man, Brooklyn Visionary 5/4 [Web-slinging:2 G]: Don't block": -1
+    }
+   },
+   {
+    "ask": [
+     "declare_blockers",
+     "",
+     "Declare blockers: one choice for each creature that can block",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Spider-Man, Brooklyn Visionary 4/3 [Web-slinging:2 G]: Block Kess's Prowler, Clawed Thief 5/6 [Menace] (attacking you)": -1,
+     "Spider-Man, Brooklyn Visionary 4/3 [Web-slinging:2 G]: Don't block": -1
+    }
+   },
+   {
+    "ask": [
+     "declare_blockers",
+     "",
+     "Declare blockers: one choice for each creature that can block",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Spider-Man, Brooklyn Visionary 4/3 [Web-slinging:2 G]: Block Kess's Prowler, Clawed Thief 5/6 [Menace] (attacking you)": -1,
+     "Spider-Man, Brooklyn Visionary 4/3 [Web-slinging:2 G]: Don't block": -1
+    }
+   },
+   {
+    "ask": [
+     "declare_blockers",
+     "",
+     "Declare blockers: one choice for each creature that can block",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Spider-Man, Brooklyn Visionary 4/3 [Web-slinging:2 G]: Block Kess's Prowler, Clawed Thief 5/6 [Menace] (attacking you)": -1,
+     "Spider-Man, Brooklyn Visionary 4/3 [Web-slinging:2 G]: Don't block": -1
+    }
+   },
+   {
+    "ask": [
+     "declare_blockers",
+     "",
+     "Declare blockers: one choice for each creature that can block",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Spider-Man, Brooklyn Visionary 4/3 [Web-slinging:2 G]: Block Kess's Prowler, Clawed Thief 5/6 [Menace] (attacking you)": -1,
+     "Spider-Man, Brooklyn Visionary 4/3 [Web-slinging:2 G]: Don't block": 157
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Kess's turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Activate Agatha's Soul Cauldron: {T}: Exile target card from a graveyard. When a creature card is exiled this way, put a +1/+1 counter on target creature you control.": 158,
+     "Pass priority": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Agatha's Soul Cauldron",
+     "Choose targets",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Spider-Gwen, Free Spirit 2/3 (yours, Graveyard)": -1,
+     "Pumpkin Bombardment (Kess's, Graveyard)": -1,
+     "Plains (Kess's, Graveyard)": -1,
+     "Romantic Rendezvous (Kess's, Graveyard)": -1
+    }
+   }
+  ],
+  "cards": [
+   "Agatha's Soul Cauldron",
+   "Chameleon, Master of Disguise",
+   "Hobgoblin, Mantled Marauder",
+   "Pumpkin Bombardment",
+   "Rocket-Powered Goblin Glider",
+   "Romantic Rendezvous",
+   "Swamp",
+   "Swarm, Being of Bees"
+  ],
+  "library": "shown",
+  "runs": 262,
+  "opponents_questions": 53,
+  "whole": true
+ },
+ "source": {
+  "published": "Possibility Storm - Marvel's Spider-Man #02",
+  "url": "https://i2.wp.com/www.possibilitystorm.com/wp-content/uploads/2025/09/latest-4-scaled.jpg?ssl=1"
+ },
+ "position": {
+  "names": [
+   "Kess",
+   "Chulane"
+  ],
+  "round": 6,
+  "board": [
+   "turn=1",
+   "activeplayer=p0",
+   "activephase=MAIN1",
+   "p0life=20",
+   "p0hand=Hobgoblin, Mantled Marauder;Chameleon, Master of Disguise;Rocket-Powered Goblin Glider;Romantic Rendezvous;Swarm, Being of Bees;Pumpkin Bombardment",
+   "p0battlefield=Norman Osborn|Modal;Prowler, Clawed Thief;Island;Island;Swamp;Swamp;Mountain;Mountain",
+   "p1life=14",
+   "p1battlefield=Agatha's Soul Cauldron;Spider-Gwen, Free Spirit;Spider-Man, Brooklyn Visionary",
+   "p0library=Plains;Island;Swamp;Mountain;Forest",
+   "p1library=Plains;Island;Swamp;Mountain;Forest;Plains;Island;Swamp;Mountain;Forest",
+   "p0command=Kess, Dissident Mage|IsCommander",
+   "p1command=Chulane, Teller of Tales|IsCommander"
+  ],
+  "copies": [],
+  "commander_damage": [],
+  "commander_casts": [
+   {
+    "owner": 0,
+    "commander": "Kess, Dissident Mage",
+    "n": 4
+   },
+   {
+    "owner": 1,
+    "commander": "Chulane, Teller of Tales",
+    "n": 4
+   }
+  ]
+ }
+}

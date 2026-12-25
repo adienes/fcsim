@@ -663,7 +663,7 @@ def doing(frame: Mapping, word: str) -> int:
 
 class Along:
     """A strategy found before as a search's line: also in a position that has changed since, where it goes on with its plan as far
-    as it can when the opponent does what it has no answer to."""
+    as it can when the opponent does what it has no answer to, or other cards are drawn than those it names."""
 
     def __init__(self, book: list[dict]) -> None:
         self.book, self.at, self.heard, self.left = book, 0, 0, False
@@ -675,16 +675,34 @@ class Along:
         page = self.book[self.at]
         if mine != ("say" in page):
             return  # a question the strategy does not know
-        if mine and word != page["say"]:
+        as_told = word == page["say"] if mine else word in page["if"]
+        if mine and not as_told and not self.drawn_otherwise(frame, page):
             self.left = page["ask"][0] == frame["decision"]  # another way than the strategy's
             return
         self.heard += 1
-        self.proved = self.proved and (mine or word in page["if"])
+        self.proved = self.proved and as_told
         self.at = page["then"] if mine else page["if"].get(word, page["if"][idle(page["if"])])
 
     def says(self, frame: Mapping, words: list[str]) -> int | None:
         page = self.book[self.at] if not self.left and 0 <= self.at < len(self.book) else {}
+        if "say" in page and self.drawn_otherwise(frame, page):
+            named, later = page["say"].split(" / "), " / ".join(p.get("say", "") for p in self.book[self.at + 1:])
+            kinds = Counter(kind for card in named for kind in card.partition(" \u2014 ")[2].split())
+
+            def near(word: str) -> tuple[int, int, int]:
+                """The cards it has in common with what the plan says, then the fewer that the plan has a use for, then of the same kinds."""
+                cards = word.split(" / ")
+                return ((Counter(cards) & Counter(named)).total(), -sum(re.split(r" [{(\u2014]", card)[0] in later for card in cards),
+                        (Counter(kind for card in cards for kind in card.partition(" \u2014 ")[2].split()) & kinds).total())
+
+            return words.index(max(words, key=near))
         return words.index(page["say"]) if page.get("say") in words else None
+
+    @staticmethod
+    def drawn_otherwise(frame: Mapping, page: Mapping) -> bool:
+        """Whether this is the page's question about cards, and those that it names are not all there."""
+        return frame["decision"] == "choose_cards" and [frame["decision"], frame.get("source", "")] == page["ask"][:2] \
+            and not Counter(page["say"].split(" / ")) <= Counter(o["label"] for o in frame["options"] for _ in range(o.get("copies", 1)))
 
     def fit(self, frame: Mapping) -> tuple[int, bool]:
         return self.heard, not self.left

@@ -1,0 +1,487 @@
+{
+ "id": "impact-imminent-1ae89",
+ "scored": "won if the player to move is alive when its next turn begins",
+ "to_move": "Rakdos",
+ "commander": [
+  "Rakdos, Lord of Riots"
+ ],
+ "theme": "impact imminent",
+ "shown": {
+  "hands": true,
+  "library": true
+ },
+ "view": {
+  "turn": 1,
+  "round": 6,
+  "phase": "MAIN2",
+  "active_player": "Azusa",
+  "priority_player": "Azusa",
+  "viewer": "Rakdos",
+  "is_your_turn": false,
+  "players": [
+   {
+    "name": "Rakdos",
+    "life": 13,
+    "alive": true,
+    "hand_count": 3,
+    "library_count": 5,
+    "lands_played_this_turn": 0,
+    "max_land_plays": 1,
+    "command_zone": [
+     {
+      "id": 25,
+      "name": "Rakdos, Lord of Riots",
+      "mana_cost": "{B}{B}{R}{R}",
+      "mana_value": 4,
+      "types": "Legendary Creature - Demon",
+      "is_commander": true,
+      "times_cast": 4,
+      "text": "You can't cast this spell unless an opponent lost life this turn.\\nFlying, trample\\nCreature spells you cast cost {1} less to cast for each 1 life your opponents have lost this turn."
+     }
+    ],
+    "battlefield": [
+     {
+      "id": 15,
+      "name": "Goblin Arsonist",
+      "types": "Creature - Goblin Shaman",
+      "text": "When Goblin Arsonist dies, you may have it deal 1 damage to any target.",
+      "power": 1,
+      "toughness": 1
+     },
+     {
+      "id": 16,
+      "name": "Cabal Torturer",
+      "types": "Creature - Human Minion",
+      "text": "{B}, {T}: Target creature gets -1/-1 until end of turn.\\nThreshold — {3}{B}{B}, {T}: Target creature gets -2/-2 until end of turn. Activate only if there are seven or more cards in your graveyard.",
+      "power": 1,
+      "toughness": 1
+     },
+     {
+      "id": 17,
+      "name": "Shinka Gatekeeper",
+      "types": "Creature - Ogre Warrior",
+      "text": "Whenever Shinka Gatekeeper is dealt damage, it deals that much damage to you.",
+      "power": 3,
+      "toughness": 2
+     },
+     {
+      "id": 18,
+      "name": "Rotting Legion",
+      "types": "Creature - Zombie",
+      "text": "Rotting Legion enters tapped.",
+      "power": 4,
+      "toughness": 5
+     },
+     {
+      "id": 19,
+      "name": "Phyrexian Totem",
+      "types": "Artifact",
+      "text": "{T}: Add {B}.\\n{2}{B}: Phyrexian Totem becomes a 5/5 black Phyrexian Horror artifact creature with trample until end of turn.\\nWhenever Phyrexian Totem is dealt damage, if it's a creature, sacrifice that many permanents."
+     },
+     {
+      "id": 20,
+      "name": "Mountain",
+      "types": "Basic Land - Mountain",
+      "text": "({T}: Add {R}.)"
+     },
+     {
+      "id": 21,
+      "name": "Mountain",
+      "types": "Basic Land - Mountain",
+      "text": "({T}: Add {R}.)"
+     },
+     {
+      "id": 22,
+      "name": "Mountain",
+      "types": "Basic Land - Mountain",
+      "text": "({T}: Add {R}.)",
+      "tapped": true
+     },
+     {
+      "id": 23,
+      "name": "Swamp",
+      "types": "Basic Land - Swamp",
+      "text": "({T}: Add {B}.)"
+     },
+     {
+      "id": 24,
+      "name": "Swamp",
+      "types": "Basic Land - Swamp",
+      "text": "({T}: Add {B}.)",
+      "tapped": true
+     }
+    ],
+    "lands_total": 5,
+    "lands_untapped": 3,
+    "mana_available": 4,
+    "mana_sources": [
+     "Phyrexian Totem: {T}: Add {B}.",
+     "Mountain: {T}: Add {R}.",
+     "Mountain: {T}: Add {R}.",
+     "Swamp: {T}: Add {B}."
+    ],
+    "graveyard": [
+     "Cruel Edict",
+     "Mountain",
+     "Mountain",
+     "Mountain",
+     "Swamp",
+     "Swamp"
+    ],
+    "graveyard_details": [
+     {
+      "name": "Cruel Edict",
+      "types": "Sorcery",
+      "mana_value": 2
+     },
+     {
+      "name": "Mountain",
+      "types": "Basic Land - Mountain",
+      "mana_value": 0
+     },
+     {
+      "name": "Mountain",
+      "types": "Basic Land - Mountain",
+      "mana_value": 0
+     },
+     {
+      "name": "Mountain",
+      "types": "Basic Land - Mountain",
+      "mana_value": 0
+     },
+     {
+      "name": "Swamp",
+      "types": "Basic Land - Swamp",
+      "mana_value": 0
+     },
+     {
+      "name": "Swamp",
+      "types": "Basic Land - Swamp",
+      "mana_value": 0
+     }
+    ],
+    "graveyard_count": 6,
+    "known_library": [
+     {
+      "name": "Plains",
+      "from_top": 1
+     },
+     {
+      "name": "Forest",
+      "from_bottom": 1
+     },
+     {
+      "name": "Island",
+      "from_top": 2
+     },
+     {
+      "name": "Mountain",
+      "from_bottom": 2
+     },
+     {
+      "name": "Swamp",
+      "from_top": 3
+     }
+    ]
+   },
+   {
+    "name": "Azusa",
+    "life": 16,
+    "alive": true,
+    "hand_count": 1,
+    "library_count": 10,
+    "lands_played_this_turn": 0,
+    "max_land_plays": 1,
+    "command_zone": [
+     {
+      "id": 49,
+      "name": "Azusa, Lost but Seeking",
+      "mana_cost": "{2}{G}",
+      "mana_value": 3,
+      "types": "Legendary Creature - Human Monk",
+      "is_commander": true,
+      "times_cast": 4,
+      "text": "You may play two additional lands on each of your turns."
+     }
+    ],
+    "battlefield": [
+     {
+      "id": 39,
+      "name": "Bird Maiden",
+      "types": "Creature - Human Bird",
+      "text": "Flying",
+      "tapped": true,
+      "power": 1,
+      "toughness": 2,
+      "keywords": [
+       "Flying"
+      ]
+     },
+     {
+      "id": 40,
+      "name": "Pygmy Pyrosaur",
+      "types": "Creature - Lizard",
+      "text": "Pygmy Pyrosaur can't block.\\n{R}: Pygmy Pyrosaur gets +1/+0 until end of turn.",
+      "power": 1,
+      "toughness": 1
+     },
+     {
+      "id": 41,
+      "name": "Wild Colos",
+      "types": "Creature - Goat Beast",
+      "text": "Haste",
+      "power": 2,
+      "toughness": 2,
+      "keywords": [
+       "Haste"
+      ]
+     },
+     {
+      "id": 42,
+      "name": "Giant Spider",
+      "types": "Creature - Spider",
+      "text": "Reach (This creature can block creatures with flying.)",
+      "power": 2,
+      "toughness": 4,
+      "keywords": [
+       "Reach"
+      ]
+     },
+     {
+      "id": 43,
+      "name": "Beacon Behemoth",
+      "types": "Creature - Beast",
+      "text": "{1}: Target creature with power 5 or greater gains vigilance until end of turn.",
+      "power": 5,
+      "toughness": 3
+     },
+     {
+      "id": 44,
+      "name": "Mountain",
+      "types": "Basic Land - Mountain",
+      "text": "({T}: Add {R}.)"
+     },
+     {
+      "id": 45,
+      "name": "Mountain",
+      "types": "Basic Land - Mountain",
+      "text": "({T}: Add {R}.)"
+     },
+     {
+      "id": 46,
+      "name": "Forest",
+      "types": "Basic Land - Forest",
+      "text": "({T}: Add {G}.)"
+     },
+     {
+      "id": 47,
+      "name": "Forest",
+      "types": "Basic Land - Forest",
+      "text": "({T}: Add {G}.)"
+     },
+     {
+      "id": 48,
+      "name": "Forest",
+      "types": "Basic Land - Forest",
+      "text": "({T}: Add {G}.)"
+     }
+    ],
+    "lands_total": 5,
+    "lands_untapped": 5,
+    "mana_available": 5,
+    "graveyard": [],
+    "graveyard_count": 0,
+    "known_hand": [
+     "Shivan Meteor"
+    ]
+   }
+  ],
+  "hand": [
+   {
+    "id": 1,
+    "name": "Banners Raised",
+    "mana_cost": "{R}",
+    "mana_value": 1,
+    "types": "Instant",
+    "oracle_text": "Creatures you control get +1/+0 until end of turn."
+   },
+   {
+    "id": 2,
+    "name": "Soulshriek",
+    "mana_cost": "{B}",
+    "mana_value": 1,
+    "types": "Instant",
+    "oracle_text": "Target creature you control gets +X/+0 until end of turn, where X is the number of creature cards in your graveyard. Sacrifice that creature at the beginning of the next end step."
+   },
+   {
+    "id": 3,
+    "name": "Lash of the Whip",
+    "mana_cost": "{4}{B}",
+    "mana_value": 5,
+    "types": "Instant",
+    "oracle_text": "Target creature gets -4/-4 until end of turn."
+   }
+  ],
+  "stack": [],
+  "recent_log": [],
+  "log_size": 4,
+  "known_texts": {
+   "Cruel Edict": "{1}{B} [Sorcery] Target opponent sacrifices a creature of their choice.",
+   "Shivan Meteor": "{3}{R}{R} [Sorcery] Shivan Meteor deals 13 damage to target creature.\\nSuspend 2—{1}{R}{R} (Rather than cast this card from your hand, you may pay {1}{R}{R} and exile it with two time counters on it. At the beginning of your upkeep, remove a time counter. When the last is removed, you may cast it without paying its mana cost.)"
+  }
+ },
+ "kind": {
+  "opponents": 1,
+  "their_life": {
+   "Azusa": 16
+  },
+  "won_by": [
+   "living through their turn"
+  ],
+  "plays": 2,
+  "questions": 3,
+  "extra_turns": 0,
+  "shuffles": 0,
+  "attack_wins": "no",
+  "forge_ai_wins_unopposed": false,
+  "random_wins_unopposed": "0/20"
+ },
+ "measure": {},
+ "proof": {
+  "book": [
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Azusa's turn: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Activate Phyrexian Totem: {2}{B}: CARDNAME becomes a 5/5 black Phyrexian Horror artifact creature with trample until end of turn.",
+    "of": 5,
+    "then": 1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Azusa's turn: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 2
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Azusa's turn: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Activate Cabal Torturer: {B}, {T}: Target creature gets -1/-1 until end of turn.",
+    "of": 3,
+    "then": 3
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Cabal Torturer",
+     "Choose targets",
+     "MAIN2"
+    ],
+    "say": "Goblin Arsonist 1/1 (yours, Battlefield)",
+    "of": 10,
+    "then": 4
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Goblin Arsonist",
+     "Choose targets",
+     "MAIN2"
+    ],
+    "say": "Phyrexian Totem 5/5 (yours, Battlefield)",
+    "of": 11,
+    "then": 5
+   },
+   {
+    "ask": [
+     "confirm",
+     "Goblin Arsonist",
+     "Use this optional triggered ability",
+     "MAIN2"
+    ],
+    "say": "Yes: put it on the stack",
+    "of": 2,
+    "then": 6
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "Phyrexian Totem",
+     "Sacrifice 1 permanent",
+     "MAIN2"
+    ],
+    "say": "Shinka Gatekeeper {2}{R} — Creature - Ogre Warrior",
+    "of": 8,
+    "then": -1
+   }
+  ],
+  "cards": [
+   "Cabal Torturer",
+   "Phyrexian Totem"
+  ],
+  "library": "shown",
+  "runs": 3,
+  "opponents_questions": 0,
+  "whole": true
+ },
+ "source": {
+  "published": "Perplexing Chimera 43: impact imminent",
+  "url": "https://perplexingchimera.com/"
+ },
+ "position": {
+  "names": [
+   "Rakdos",
+   "Azusa"
+  ],
+  "round": 6,
+  "board": [
+   "activeplayer=p1",
+   "activephase=MAIN2",
+   "p0life=13",
+   "p0battlefield=Goblin Arsonist;Cabal Torturer;Shinka Gatekeeper;Rotting Legion;Phyrexian Totem;Mountain;Mountain;Mountain|Tapped;Swamp;Swamp|Tapped",
+   "p0hand=Banners Raised;Soulshriek;Lash of the Whip",
+   "p0graveyard=Cruel Edict;Mountain;Mountain;Mountain;Swamp;Swamp",
+   "p0library=Plains;Island;Swamp;Mountain;Forest",
+   "p0exile=",
+   "p1life=16",
+   "p1battlefield=Bird Maiden|Tapped;Pygmy Pyrosaur;Wild Colos;Giant Spider;Beacon Behemoth;Mountain;Mountain;Forest;Forest;Forest",
+   "p1hand=Shivan Meteor",
+   "p1graveyard=",
+   "p1library=Plains;Island;Swamp;Mountain;Forest;Plains;Island;Swamp;Mountain;Forest",
+   "p1exile=",
+   "p0command=Rakdos, Lord of Riots|IsCommander",
+   "p1command=Azusa, Lost but Seeking|IsCommander"
+  ],
+  "copies": [],
+  "commander_damage": [],
+  "commander_casts": [
+   {
+    "owner": 0,
+    "commander": "Rakdos, Lord of Riots",
+    "n": 4
+   },
+   {
+    "owner": 1,
+    "commander": "Azusa, Lost but Seeking",
+    "n": 4
+   }
+  ],
+  "goal": "survive",
+  "opening": [
+   "Cast Shivan Meteor",
+   "Shinka Gatekeeper"
+  ]
+ }
+}

@@ -1,0 +1,682 @@
+{
+ "id": "possibility-storm-ixalan-87ae2",
+ "scored": "won if the game is won before an opponent takes a turn, or by its draw from an empty library",
+ "to_move": "Kenrith",
+ "commander": [
+  "Kenrith, the Returned King"
+ ],
+ "theme": "Possibility Storm - Ixalan #07",
+ "shown": {
+  "hands": true,
+  "library": true
+ },
+ "view": {
+  "turn": 1,
+  "round": 6,
+  "phase": "MAIN1",
+  "active_player": "Kenrith",
+  "priority_player": "Kenrith",
+  "viewer": "Kenrith",
+  "is_your_turn": true,
+  "players": [
+   {
+    "name": "Kenrith",
+    "life": 11,
+    "alive": true,
+    "hand_count": 4,
+    "library_count": 5,
+    "lands_played_this_turn": 0,
+    "max_land_plays": 1,
+    "command_zone": [
+     {
+      "id": 27,
+      "name": "Kenrith, the Returned King",
+      "mana_cost": "{4}{W}",
+      "mana_value": 5,
+      "types": "Legendary Creature - Human Noble",
+      "is_commander": true,
+      "times_cast": 4,
+      "text": "{R}: All creatures gain trample and haste until end of turn.\\n{1}{G}: Put a +1/+1 counter on target creature.\\n{2}{W}: Target player gains 5 life.\\n{3}{U}: Target player draws a card.\\n{4}{B}: Put target creature card from a graveyard onto the battlefield under its owner's control."
+     }
+    ],
+    "battlefield": [
+     {
+      "id": 14,
+      "name": "Mechanized Production",
+      "types": "Enchantment - Aura",
+      "text": "Enchant artifact you control\\nAt the beginning of your upkeep, create a token that's a copy of enchanted artifact. Then if you control eight or more artifacts with the same name as one another, you win the game.",
+      "attached_to": "God-Pharaoh's Gift",
+      "attached_to_id": 15
+     },
+     {
+      "id": 15,
+      "name": "God-Pharaoh's Gift",
+      "types": "Artifact",
+      "text": "At the beginning of combat on your turn, you may exile a creature card from your graveyard. If you do, create a token that's a copy of that card, except it's a 4/4 black Zombie. It gains haste until end of turn."
+     },
+     {
+      "id": 16,
+      "name": "God-Pharaoh's Gift",
+      "types": "Artifact",
+      "text": "At the beginning of combat on your turn, you may exile a creature card from your graveyard. If you do, create a token that's a copy of that card, except it's a 4/4 black Zombie. It gains haste until end of turn."
+     },
+     {
+      "id": 17,
+      "name": "Huatli, Warrior Poet",
+      "types": "Legendary Planeswalker - Huatli",
+      "text": "[+2]: You gain life equal to the greatest power among creatures you control.\\n[0]: Create a 3/3 green Dinosaur creature token with trample.\\n[-X]: Huatli, Warrior Poet deals X damage divided as you choose among any number of target creatures. Creatures dealt damage this way can't block this turn.",
+      "counters": {
+       "Loyalty": 3
+      }
+     },
+     {
+      "id": 18,
+      "name": "Pia Nalaar",
+      "types": "Legendary Creature - Human Artificer",
+      "text": "When Pia Nalaar enters, create a 1/1 colorless Thopter artifact creature token with flying.\\n{1}{R}: Target artifact creature gets +1/+0 until end of turn.\\n{1}, Sacrifice an artifact: Target creature can't block this turn.",
+      "power": 2,
+      "toughness": 2
+     },
+     {
+      "id": 19,
+      "name": "Anointed Procession",
+      "types": "Enchantment",
+      "text": "If an effect would create one or more tokens under your control, it creates twice that many of those tokens instead."
+     },
+     {
+      "id": 20,
+      "name": "Spire of Industry",
+      "types": "Land",
+      "text": "{T}: Add {C}.\\n{T}, Pay 1 life: Add one mana of any color. Activate only if you control an artifact."
+     },
+     {
+      "id": 21,
+      "name": "Spire of Industry",
+      "types": "Land",
+      "text": "{T}: Add {C}.\\n{T}, Pay 1 life: Add one mana of any color. Activate only if you control an artifact."
+     },
+     {
+      "id": 22,
+      "name": "Spire of Industry",
+      "types": "Land",
+      "text": "{T}: Add {C}.\\n{T}, Pay 1 life: Add one mana of any color. Activate only if you control an artifact."
+     },
+     {
+      "id": 23,
+      "name": "Inspiring Vantage",
+      "types": "Land",
+      "text": "Inspiring Vantage enters tapped unless you control two or fewer other lands.\\n{T}: Add {R} or {W}."
+     },
+     {
+      "id": 24,
+      "name": "Inspiring Vantage",
+      "types": "Land",
+      "text": "Inspiring Vantage enters tapped unless you control two or fewer other lands.\\n{T}: Add {R} or {W}."
+     },
+     {
+      "id": 25,
+      "name": "Inspiring Vantage",
+      "types": "Land",
+      "text": "Inspiring Vantage enters tapped unless you control two or fewer other lands.\\n{T}: Add {R} or {W}."
+     },
+     {
+      "id": 26,
+      "name": "Inspiring Vantage",
+      "types": "Land",
+      "text": "Inspiring Vantage enters tapped unless you control two or fewer other lands.\\n{T}: Add {R} or {W}."
+     }
+    ],
+    "lands_total": 7,
+    "lands_untapped": 7,
+    "mana_available": 7,
+    "mana_sources": [
+     "Spire of Industry: {T}: Add {C}. / {T}, Pay 1 life: Add one mana of any color. Activate only if you control an artifact.",
+     "Spire of Industry: {T}: Add {C}. / {T}, Pay 1 life: Add one mana of any color. Activate only if you control an artifact.",
+     "Spire of Industry: {T}: Add {C}. / {T}, Pay 1 life: Add one mana of any color. Activate only if you control an artifact.",
+     "Inspiring Vantage: {T}: Add {R} or {W}.",
+     "Inspiring Vantage: {T}: Add {R} or {W}.",
+     "Inspiring Vantage: {T}: Add {R} or {W}.",
+     "Inspiring Vantage: {T}: Add {R} or {W}."
+    ],
+    "graveyard": [
+     "Reckless Fireweaver",
+     "Gearseeker Serpent",
+     "Storm Sculptor",
+     "Temmet, Vizier of Naktamun"
+    ],
+    "graveyard_details": [
+     {
+      "name": "Reckless Fireweaver",
+      "types": "Creature - Human Artificer",
+      "mana_value": 2
+     },
+     {
+      "name": "Gearseeker Serpent",
+      "types": "Creature - Serpent",
+      "mana_value": 7
+     },
+     {
+      "name": "Storm Sculptor",
+      "types": "Creature - Merfolk Wizard",
+      "mana_value": 4
+     },
+     {
+      "name": "Temmet, Vizier of Naktamun",
+      "types": "Legendary Creature - Human Cleric",
+      "mana_value": 2
+     }
+    ],
+    "graveyard_count": 4,
+    "known_library": [
+     {
+      "name": "Plains",
+      "from_top": 1
+     },
+     {
+      "name": "Forest",
+      "from_bottom": 1
+     },
+     {
+      "name": "Island",
+      "from_top": 2
+     },
+     {
+      "name": "Mountain",
+      "from_bottom": 2
+     },
+     {
+      "name": "Swamp",
+      "from_top": 3
+     }
+    ]
+   },
+   {
+    "name": "Olivia Voldaren",
+    "life": 13,
+    "alive": true,
+    "hand_count": 0,
+    "library_count": 10,
+    "lands_played_this_turn": 0,
+    "max_land_plays": 1,
+    "command_zone": [
+     {
+      "id": 50,
+      "name": "Olivia Voldaren",
+      "mana_cost": "{2}{B}{R}",
+      "mana_value": 4,
+      "types": "Legendary Creature - Vampire",
+      "is_commander": true,
+      "times_cast": 4,
+      "text": "Flying\\n{1}{R}: Olivia Voldaren deals 1 damage to another target creature. That creature becomes a Vampire in addition to its other types. Put a +1/+1 counter on Olivia Voldaren.\\n{3}{B}{B}: Gain control of target Vampire for as long as you control Olivia Voldaren."
+     }
+    ],
+    "battlefield": [
+     {
+      "id": 41,
+      "name": "Trueheart Duelist",
+      "types": "Creature - Human Warrior",
+      "text": "Trueheart Duelist can block an additional creature each combat.\\nEmbalm {2}{W} ({2}{W}, Exile this card from your graveyard: Create a token that's a copy of it, except it's a white Zombie Human Warrior with no mana cost. Embalm only as a sorcery.)",
+      "power": 2,
+      "toughness": 2,
+      "keywords": [
+       "Embalm:2 W"
+      ]
+     },
+     {
+      "id": 42,
+      "name": "Trueheart Duelist",
+      "types": "Creature - Human Warrior",
+      "text": "Trueheart Duelist can block an additional creature each combat.\\nEmbalm {2}{W} ({2}{W}, Exile this card from your graveyard: Create a token that's a copy of it, except it's a white Zombie Human Warrior with no mana cost. Embalm only as a sorcery.)",
+      "power": 2,
+      "toughness": 2,
+      "keywords": [
+       "Embalm:2 W"
+      ]
+     },
+     {
+      "id": 43,
+      "name": "Trueheart Duelist",
+      "types": "Creature - Human Warrior",
+      "text": "Trueheart Duelist can block an additional creature each combat.\\nEmbalm {2}{W} ({2}{W}, Exile this card from your graveyard: Create a token that's a copy of it, except it's a white Zombie Human Warrior with no mana cost. Embalm only as a sorcery.)",
+      "power": 2,
+      "toughness": 2,
+      "keywords": [
+       "Embalm:2 W"
+      ]
+     },
+     {
+      "id": 44,
+      "name": "Trueheart Duelist",
+      "types": "Creature - Human Warrior",
+      "text": "Trueheart Duelist can block an additional creature each combat.\\nEmbalm {2}{W} ({2}{W}, Exile this card from your graveyard: Create a token that's a copy of it, except it's a white Zombie Human Warrior with no mana cost. Embalm only as a sorcery.)",
+      "power": 2,
+      "toughness": 2,
+      "keywords": [
+       "Embalm:2 W"
+      ]
+     },
+     {
+      "id": 45,
+      "name": "Queen's Agent",
+      "types": "Creature - Vampire Scout",
+      "text": "Lifelink\\nWhen Queen's Agent enters, it explores. (Reveal the top card of your library. Put that card into your hand if it's a land. Otherwise, put a +1/+1 counter on this creature, then put the card back or put it into your graveyard.)",
+      "power": 4,
+      "toughness": 4,
+      "keywords": [
+       "Lifelink"
+      ],
+      "counters": {
+       "+1/+1": 1
+      }
+     },
+     {
+      "id": 46,
+      "name": "Queen's Agent",
+      "types": "Creature - Vampire Scout",
+      "text": "Lifelink\\nWhen Queen's Agent enters, it explores. (Reveal the top card of your library. Put that card into your hand if it's a land. Otherwise, put a +1/+1 counter on this creature, then put the card back or put it into your graveyard.)",
+      "power": 4,
+      "toughness": 4,
+      "keywords": [
+       "Lifelink"
+      ],
+      "counters": {
+       "+1/+1": 1
+      }
+     },
+     {
+      "id": 47,
+      "name": "Queen's Agent",
+      "types": "Creature - Vampire Scout",
+      "text": "Lifelink\\nWhen Queen's Agent enters, it explores. (Reveal the top card of your library. Put that card into your hand if it's a land. Otherwise, put a +1/+1 counter on this creature, then put the card back or put it into your graveyard.)",
+      "power": 4,
+      "toughness": 4,
+      "keywords": [
+       "Lifelink"
+      ],
+      "counters": {
+       "+1/+1": 1
+      }
+     },
+     {
+      "id": 48,
+      "name": "Queen's Agent",
+      "types": "Creature - Vampire Scout",
+      "text": "Lifelink\\nWhen Queen's Agent enters, it explores. (Reveal the top card of your library. Put that card into your hand if it's a land. Otherwise, put a +1/+1 counter on this creature, then put the card back or put it into your graveyard.)",
+      "power": 4,
+      "toughness": 4,
+      "keywords": [
+       "Lifelink"
+      ],
+      "counters": {
+       "+1/+1": 1
+      }
+     },
+     {
+      "id": 49,
+      "name": "Ashes of the Abhorrent",
+      "types": "Enchantment",
+      "text": "Players can't cast spells from graveyards or activate abilities of cards in graveyards.\\nWhenever a creature dies, you gain 1 life."
+     }
+    ],
+    "lands_total": 0,
+    "lands_untapped": 0,
+    "mana_available": 0,
+    "graveyard": [],
+    "graveyard_count": 0
+   }
+  ],
+  "hand": [
+   {
+    "id": 1,
+    "name": "Duskborne Skymarcher",
+    "mana_cost": "{W}",
+    "mana_value": 1,
+    "types": "Creature - Vampire Cleric",
+    "oracle_text": "Flying\\n{W}, {T}: Target attacking Vampire gets +1/+1 until end of turn.",
+    "power": 1,
+    "toughness": 1
+   },
+   {
+    "id": 2,
+    "name": "Gilded Sentinel",
+    "mana_cost": "{4}",
+    "mana_value": 4,
+    "types": "Artifact Creature - Golem",
+    "oracle_text": "",
+    "power": 3,
+    "toughness": 3
+   },
+   {
+    "id": 3,
+    "name": "Regisaur Alpha",
+    "mana_cost": "{3}{R}{G}",
+    "mana_value": 5,
+    "types": "Creature - Dinosaur",
+    "oracle_text": "Other Dinosaurs you control have haste.\\nWhen Regisaur Alpha enters, create a 3/3 green Dinosaur creature token with trample.",
+    "power": 4,
+    "toughness": 4
+   },
+   {
+    "id": 4,
+    "name": "Merciless Javelineer",
+    "mana_cost": "{2}{B}{R}",
+    "mana_value": 4,
+    "types": "Creature - Minotaur Warrior",
+    "oracle_text": "{2}, Discard a card: Put a -1/-1 counter on target creature. That creature can't block this turn.",
+    "power": 4,
+    "toughness": 2
+   }
+  ],
+  "stack": [],
+  "recent_log": [],
+  "log_size": 8,
+  "known_texts": {
+   "Reckless Fireweaver": "{1}{R} [Creature - Human Artificer 1/3] Whenever an artifact you control enters, Reckless Fireweaver deals 1 damage to each opponent.",
+   "Gearseeker Serpent": "{5}{U}{U} [Creature - Serpent 5/6] Affinity for artifacts (This spell costs {1} less to cast for each artifact you control.)\\n{5}{U}: Gearseeker Serpent can't be blocked this turn.",
+   "Storm Sculptor": "{3}{U} [Creature - Merfolk Wizard 3/2] Storm Sculptor can't be blocked.\\nWhen Storm Sculptor enters, return a creature you control to its owner's hand.",
+   "Temmet, Vizier of Naktamun": "{W}{U} [Legendary Creature - Human Cleric 2/2] At the beginning of combat on your turn, target creature token you control gets +1/+1 until end of turn and can't be blocked this turn.\\nEmbalm {3}{W}{U} ({3}{W}{U}, Exile this card from your graveyard: Create a token that's a copy of it, except it's a white Zombie Human Cleric with no mana cost. Embalm only as a sorcery.)"
+  }
+ },
+ "kind": {
+  "opponents": 1,
+  "their_life": {
+   "Olivia Voldaren": 13
+  },
+  "won_by": [
+   "combat damage"
+  ],
+  "plays": 3,
+  "questions": 13,
+  "extra_turns": 0,
+  "shuffles": 0,
+  "attack_wins": "no",
+  "forge_ai_wins_unopposed": false,
+  "random_wins_unopposed": "0/20"
+ },
+ "measure": {},
+ "proof": {
+  "book": [
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Merciless Javelineer {2}{B}{R}",
+    "of": 10,
+    "then": 1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 2
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Activate Merciless Javelineer: {2}, Discard a card: Put a -1/-1 counter on target creature. That creature can't block this turn.",
+    "of": 8,
+    "then": 3
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Merciless Javelineer",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Queen's Agent 4/4 (Olivia Voldaren's, Battlefield) (4 copies)",
+    "of": 4,
+    "then": 4
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "Merciless Javelineer",
+     "Discard 1 to pay: Discard a card",
+     "MAIN1"
+    ],
+    "say": "Duskborne Skymarcher {W} — Creature - Vampire Cleric",
+    "of": 3,
+    "then": 5
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 1,
+    "then": 6
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority (go on to the next step)",
+    "of": 1,
+    "then": 7
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_BEGIN"
+    ],
+    "say": "Pass priority",
+    "of": 1,
+    "then": 8
+   },
+   {
+    "ask": [
+     "confirm",
+     "God-Pharaoh's Gift",
+     "Use this optional triggered ability",
+     "COMBAT_BEGIN"
+    ],
+    "say": "Yes: put it on the stack",
+    "of": 2,
+    "then": 9
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "God-Pharaoh's Gift",
+     "Select a card from your graveyard",
+     "COMBAT_BEGIN"
+    ],
+    "say": "Duskborne Skymarcher {W} — Creature - Vampire Cleric",
+    "of": 6,
+    "then": 10
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_BEGIN"
+    ],
+    "say": "Pass priority",
+    "of": 1,
+    "then": 11
+   },
+   {
+    "ask": [
+     "confirm",
+     "God-Pharaoh's Gift",
+     "Use this optional triggered ability",
+     "COMBAT_BEGIN"
+    ],
+    "say": "Yes: put it on the stack",
+    "of": 2,
+    "then": 12
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "God-Pharaoh's Gift",
+     "Select a card from your graveyard",
+     "COMBAT_BEGIN"
+    ],
+    "say": "Storm Sculptor {3}{U} — Creature - Merfolk Wizard",
+    "of": 5,
+    "then": 13
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_BEGIN"
+    ],
+    "say": "Pass priority",
+    "of": 1,
+    "then": 14
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "Storm Sculptor",
+     "Select a card from your battlefield",
+     "COMBAT_BEGIN"
+    ],
+    "say": "Pia Nalaar {2}{R} — Legendary Creature - Human Artificer",
+    "of": 4,
+    "then": 15
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_BEGIN"
+    ],
+    "say": "Pass priority",
+    "of": 1,
+    "then": 16
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "Storm Sculptor",
+     "Select a card from your battlefield",
+     "COMBAT_BEGIN"
+    ],
+    "say": "Merciless Javelineer {2}{B}{R} — Creature - Minotaur Warrior",
+    "of": 3,
+    "then": 17
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_BEGIN"
+    ],
+    "say": "Pass priority",
+    "of": 1,
+    "then": 18
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Duskborne Skymarcher 4/4 [Flying, Haste]: Attack Olivia Voldaren, 13 life, 8 untapped creature(s) / Duskborne Skymarcher 4/4 [Flying, Haste]: Attack Olivia Voldaren, 13 life, 8 untapped creature(s) / Storm Sculptor 4/4 [Haste]: Attack Olivia Voldaren, 13 life, 8 untapped creature(s) / Storm Sculptor 4/4 [Haste]: Attack Olivia Voldaren, 13 life, 8 untapped creature(s)",
+    "of": 9,
+    "then": 19
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Pass priority",
+    "of": 1,
+    "then": 20
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pass priority",
+    "of": 1,
+    "then": -1
+   }
+  ],
+  "cards": [
+   "Merciless Javelineer"
+  ],
+  "library": "shown",
+  "runs": 3,
+  "opponents_questions": 0,
+  "whole": true
+ },
+ "source": {
+  "published": "Possibility Storm - Ixalan #07",
+  "url": "http://www.possibilitystorm.com/ixalan-season-puzzle-7/"
+ },
+ "position": {
+  "names": [
+   "Kenrith",
+   "Olivia Voldaren"
+  ],
+  "round": 6,
+  "board": [
+   "activeplayer=p0",
+   "activephase=main1",
+   "p0life=11",
+   "p1life=13",
+   "p0hand=Duskborne Skymarcher; Gilded Sentinel; Regisaur Alpha; Merciless Javelineer;",
+   "p0precast=",
+   "p0graveyard=Reckless Fireweaver; Gearseeker Serpent; Storm Sculptor; Temmet, Vizier of Naktamun;",
+   "p0battlefield=Mechanized Production|AttachedTo:420; God-Pharaoh's Gift|Id:420; God-Pharaoh's Gift; Huatli, Warrior Poet|Counters:LOYALTY=3; Pia Nalaar; Anointed Procession; Spire of Industry; Spire of Industry; Spire of Industry; Inspiring Vantage|Set:KLD; Inspiring Vantage|Set:KLD; Inspiring Vantage|Set:KLD; Inspiring Vantage|Set:KLD;",
+   "p1battlefield=Trueheart Duelist; Trueheart Duelist; Trueheart Duelist; Trueheart Duelist; Queen's Agent|Counters:P1P1=1; Queen's Agent|Counters:P1P1=1; Queen's Agent|Counters:P1P1=1; Queen's Agent|Counters:P1P1=1; Ashes of the Abhorrent;",
+   "p1precast=Trespasser's Curse;",
+   "p1graveyard=",
+   "p1exile=",
+   "p0library=Plains;Island;Swamp;Mountain;Forest",
+   "p1library=Plains;Island;Swamp;Mountain;Forest;Plains;Island;Swamp;Mountain;Forest",
+   "p0command=Kenrith, the Returned King|IsCommander",
+   "p1command=Olivia Voldaren|IsCommander"
+  ],
+  "copies": [],
+  "commander_damage": [],
+  "commander_casts": [
+   {
+    "owner": 0,
+    "commander": "Kenrith, the Returned King",
+    "n": 4
+   },
+   {
+    "owner": 1,
+    "commander": "Olivia Voldaren",
+    "n": 4
+   }
+  ]
+ }
+}

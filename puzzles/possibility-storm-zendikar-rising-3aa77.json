@@ -1,0 +1,1404 @@
+{
+ "id": "possibility-storm-zendikar-rising-3aa77",
+ "scored": "won if the game is won before an opponent takes a turn, or by its draw from an empty library",
+ "to_move": "Teysa Karlov",
+ "commander": [
+  "Teysa Karlov"
+ ],
+ "theme": "Possibility Storm - Zendikar Rising #01",
+ "shown": {
+  "hands": true,
+  "library": true
+ },
+ "view": {
+  "turn": 1,
+  "round": 6,
+  "phase": "MAIN1",
+  "active_player": "Teysa Karlov",
+  "priority_player": "Teysa Karlov",
+  "viewer": "Teysa Karlov",
+  "is_your_turn": true,
+  "players": [
+   {
+    "name": "Teysa Karlov",
+    "life": 15,
+    "alive": true,
+    "hand_count": 4,
+    "library_count": 5,
+    "lands_played_this_turn": 0,
+    "max_land_plays": 1,
+    "command_zone": [
+     {
+      "id": 20,
+      "name": "Teysa Karlov",
+      "mana_cost": "{2}{W}{B}",
+      "mana_value": 4,
+      "types": "Legendary Creature - Human Advisor",
+      "is_commander": true,
+      "times_cast": 4,
+      "text": "If a creature dying causes a triggered ability of a permanent you control to trigger, that ability triggers an additional time.\\nCreature tokens you control have vigilance and lifelink."
+     }
+    ],
+    "battlefield": [
+     {
+      "id": 10,
+      "name": "Angel of Destiny",
+      "types": "Creature - Angel Cleric",
+      "text": "Flying, double strike\\nWhenever a creature you control deals combat damage to a player, you and that player each gain that much life.\\nAt the beginning of your end step, if you have at least 15 life more than your starting life total, each player Angel of Destiny attacked this turn loses the game.",
+      "power": 2,
+      "toughness": 6,
+      "keywords": [
+       "Flying",
+       "Double Strike"
+      ]
+     },
+     {
+      "id": 11,
+      "name": "Scourge of the Skyclaves",
+      "types": "Creature - Demon",
+      "text": "Kicker {4}{B}\\nWhen you cast this spell, if it was kicked, each player loses half their life, rounded up.\\nScourge of the Skyclaves's power and toughness are each equal to 20 minus the highest life total among players.",
+      "power": 5,
+      "toughness": 5,
+      "keywords": [
+       "Kicker:4 B"
+      ]
+     },
+     {
+      "id": 12,
+      "name": "Thundering Chariot",
+      "types": "Artifact - Vehicle",
+      "text": "First strike, trample, haste\\nCrew 1 (Tap any number of creatures you control with total power 1 or more: This Vehicle becomes an artifact creature until end of turn.)",
+      "keywords": [
+       "First Strike",
+       "Trample",
+       "Haste",
+       "Crew:1"
+      ]
+     },
+     {
+      "id": 13,
+      "name": "Bastion of Remembrance",
+      "types": "Enchantment",
+      "text": "When Bastion of Remembrance enters, create a 1/1 white Human Soldier creature token.\\nWhenever a creature you control dies, each opponent loses 1 life and you gain 1 life."
+     },
+     {
+      "id": 14,
+      "name": "Plains",
+      "types": "Basic Land - Plains",
+      "text": "({T}: Add {W}.)"
+     },
+     {
+      "id": 15,
+      "name": "Plains",
+      "types": "Basic Land - Plains",
+      "text": "({T}: Add {W}.)"
+     },
+     {
+      "id": 16,
+      "name": "Plains",
+      "types": "Basic Land - Plains",
+      "text": "({T}: Add {W}.)"
+     },
+     {
+      "id": 17,
+      "name": "Swamp",
+      "types": "Basic Land - Swamp",
+      "text": "({T}: Add {B}.)"
+     },
+     {
+      "id": 18,
+      "name": "Swamp",
+      "types": "Basic Land - Swamp",
+      "text": "({T}: Add {B}.)"
+     },
+     {
+      "id": 19,
+      "name": "Swamp",
+      "types": "Basic Land - Swamp",
+      "text": "({T}: Add {B}.)"
+     }
+    ],
+    "lands_total": 6,
+    "lands_untapped": 6,
+    "mana_available": 6,
+    "mana_sources": [
+     "Plains: {T}: Add {W}.",
+     "Plains: {T}: Add {W}.",
+     "Plains: {T}: Add {W}.",
+     "Swamp: {T}: Add {B}.",
+     "Swamp: {T}: Add {B}.",
+     "Swamp: {T}: Add {B}."
+    ],
+    "graveyard": [],
+    "graveyard_count": 0,
+    "known_library": [
+     {
+      "name": "Plains",
+      "from_top": 1
+     },
+     {
+      "name": "Forest",
+      "from_bottom": 1
+     },
+     {
+      "name": "Island",
+      "from_top": 2
+     },
+     {
+      "name": "Mountain",
+      "from_bottom": 2
+     },
+     {
+      "name": "Swamp",
+      "from_top": 3
+     }
+    ]
+   },
+   {
+    "name": "Lathril",
+    "life": 11,
+    "alive": true,
+    "hand_count": 0,
+    "library_count": 10,
+    "lands_played_this_turn": 0,
+    "max_land_plays": 1,
+    "command_zone": [
+     {
+      "id": 36,
+      "name": "Lathril, Blade of the Elves",
+      "mana_cost": "{2}{B}{G}",
+      "mana_value": 4,
+      "types": "Legendary Creature - Elf Noble",
+      "is_commander": true,
+      "times_cast": 4,
+      "text": "Menace\\nWhenever Lathril, Blade of the Elves deals combat damage to a player, create that many 1/1 green Elf Warrior creature tokens.\\n{T}, Tap ten untapped Elves you control: Each opponent loses 10 life and you gain 10 life."
+     }
+    ],
+    "battlefield": [
+     {
+      "id": 33,
+      "name": "Loch Dragon",
+      "types": "Creature - Dragon",
+      "text": "Flying\\nWhenever Loch Dragon enters or attacks, you may discard a card. If you do, draw a card.",
+      "power": 3,
+      "toughness": 2,
+      "keywords": [
+       "Flying"
+      ]
+     },
+     {
+      "id": 34,
+      "name": "Expedition Diviner",
+      "types": "Creature - Merfolk Wizard",
+      "text": "Flying\\nAs long as you control another Wizard, Expedition Diviner has \"When this creature dies, draw a card.\"",
+      "power": 3,
+      "toughness": 2,
+      "keywords": [
+       "Flying"
+      ]
+     },
+     {
+      "id": 35,
+      "name": "Loch Dragon",
+      "types": "Creature - Dragon",
+      "text": "Flying\\nWhenever Loch Dragon enters or attacks, you may discard a card. If you do, draw a card.",
+      "power": 3,
+      "toughness": 2,
+      "keywords": [
+       "Flying"
+      ]
+     }
+    ],
+    "lands_total": 0,
+    "lands_untapped": 0,
+    "mana_available": 0,
+    "graveyard": [],
+    "graveyard_count": 0
+   }
+  ],
+  "hand": [
+   {
+    "id": 1,
+    "name": "Dire Tactics",
+    "mana_cost": "{W}{B}",
+    "mana_value": 2,
+    "types": "Instant",
+    "oracle_text": "Exile target creature. If you don't control a Human, you lose life equal to that creature's toughness."
+   },
+   {
+    "id": 2,
+    "name": "Malakir Blood-Priest",
+    "mana_cost": "{1}{B}",
+    "mana_value": 2,
+    "types": "Creature - Vampire Cleric",
+    "oracle_text": "When Malakir Blood-Priest enters, each opponent loses X life and you gain X life, where X is the number of creatures in your party. (Your party consists of up to one each of Cleric, Rogue, Warrior, and Wizard.)",
+    "power": 2,
+    "toughness": 1
+   },
+   {
+    "id": 3,
+    "name": "Shadowspear",
+    "mana_cost": "{1}",
+    "mana_value": 1,
+    "types": "Legendary Artifact - Equipment",
+    "oracle_text": "Equipped creature gets +1/+1 and has trample and lifelink.\\n{1}: Permanents your opponents control lose hexproof and indestructible until end of turn.\\nEquip {2}"
+   },
+   {
+    "id": 4,
+    "name": "Light of Hope",
+    "mana_cost": "{W}",
+    "mana_value": 1,
+    "types": "Instant",
+    "oracle_text": "Choose one —\\n• You gain 4 life.\\n• Destroy target enchantment.\\n• Put a +1/+1 counter on target creature."
+   }
+  ],
+  "stack": [],
+  "recent_log": [],
+  "log_size": 3
+ },
+ "kind": {
+  "opponents": 1,
+  "their_life": {
+   "Lathril": 11
+  },
+  "won_by": [
+   "combat damage"
+  ],
+  "plays": 6,
+  "questions": 13,
+  "extra_turns": 0,
+  "shuffles": 0,
+  "attack_wins": "no",
+  "forge_ai_wins_unopposed": false,
+  "random_wins_unopposed": "0/20"
+ },
+ "measure": {
+  "score": 0.0,
+  "bits": 0.0,
+  "decisions": 20,
+  "losing": 0,
+  "trapped": 0,
+  "plays": 5,
+  "forks": 0,
+  "first": [
+   6,
+   6
+  ],
+  "pages": 95
+ },
+ "proof": {
+  "book": [
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Shadowspear {1}",
+    "of": 6,
+    "then": 1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 4,
+    "then": 2
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Activate Shadowspear: Equip {2} ({2}: Attach to target creature you control. Equip only as a sorcery.)",
+    "of": 7,
+    "then": 3
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Shadowspear",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Scourge of the Skyclaves 5/5 (yours, Battlefield)",
+    "of": 2,
+    "then": 4
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 5,
+    "then": 5
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Activate Thundering Chariot: Crew 1 (Tap any number of creatures you control with total power 1 or more: CARDNAME becomes an artifact creature until end of turn.)",
+    "of": 7,
+    "then": 6
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "Thundering Chariot",
+     "Tap creatures to pay: Crew 1",
+     "MAIN1"
+    ],
+    "say": "Angel of Destiny {3}{W}{W} — Creature - Angel Cleric, power 2",
+    "of": 3,
+    "then": 7
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 5,
+    "then": 8
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Dire Tactics {W}{B}",
+    "of": 7,
+    "then": 9
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Dire Tactics",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Angel of Destiny 2/6 (yours, Battlefield)",
+    "of": 5,
+    "then": 10
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 4,
+    "then": 11
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority (go on to the next step)",
+    "of": 4,
+    "then": 12
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_BEGIN"
+    ],
+    "say": "Pass priority",
+    "of": 4,
+    "then": 13
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Scourge of the Skyclaves 10/10 [Kicker:4 B, Lifelink, Trample]: Attack Lathril, 11 life, 3 untapped creature(s) / Thundering Chariot 3/3 [Crew:1, First Strike, Haste, Trample]: Attack Lathril, 11 life, 3 untapped creature(s)",
+    "of": 4,
+    "then": 14
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 15
+   },
+   {
+    "ask": [
+     "declare_blockers",
+     "",
+     "Declare blockers: one choice for each creature that can block",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Expedition Diviner 3/2 [Flying]: Block Teysa Karlov's Scourge of the Skyclaves 10/10 [Kicker:4 B, Lifelink, Trample] (attacking you) / Loch Dragon 3/2 [Flying]: Block Teysa Karlov's Scourge of the Skyclaves 10/10 [Kicker:4 B, Lifelink, Trample] (attacking you) / Loch Dragon 3/2 [Flying]: Block Teysa Karlov's Scourge of the Skyclaves 10/10 [Kicker:4 B, Lifelink, Trample] (attacking you)": 16,
+     "Expedition Diviner 3/2 [Flying]: Block Teysa Karlov's Scourge of the Skyclaves 10/10 [Kicker:4 B, Lifelink, Trample] (attacking you) / Loch Dragon 3/2 [Flying]: Block Teysa Karlov's Scourge of the Skyclaves 10/10 [Kicker:4 B, Lifelink, Trample] (attacking you) / Loch Dragon 3/2 [Flying]: Block Teysa Karlov's Thundering Chariot 3/3 [Crew:1, First Strike, Haste, Trample] (attacking you)": 20,
+     "Expedition Diviner 3/2 [Flying]: Block Teysa Karlov's Scourge of the Skyclaves 10/10 [Kicker:4 B, Lifelink, Trample] (attacking you) / Loch Dragon 3/2 [Flying]: Block Teysa Karlov's Scourge of the Skyclaves 10/10 [Kicker:4 B, Lifelink, Trample] (attacking you) / Loch Dragon 3/2 [Flying]: Don't block": 25,
+     "Expedition Diviner 3/2 [Flying]: Block Teysa Karlov's Thundering Chariot 3/3 [Crew:1, First Strike, Haste, Trample] (attacking you) / Loch Dragon 3/2 [Flying]: Block Teysa Karlov's Scourge of the Skyclaves 10/10 [Kicker:4 B, Lifelink, Trample] (attacking you) / Loch Dragon 3/2 [Flying]: Block Teysa Karlov's Scourge of the Skyclaves 10/10 [Kicker:4 B, Lifelink, Trample] (attacking you)": 29,
+     "Expedition Diviner 3/2 [Flying]: Block Teysa Karlov's Thundering Chariot 3/3 [Crew:1, First Strike, Haste, Trample] (attacking you) / Loch Dragon 3/2 [Flying]: Block Teysa Karlov's Scourge of the Skyclaves 10/10 [Kicker:4 B, Lifelink, Trample] (attacking you) / Loch Dragon 3/2 [Flying]: Block Teysa Karlov's Thundering Chariot 3/3 [Crew:1, First Strike, Haste, Trample] (attacking you)": 34,
+     "Expedition Diviner 3/2 [Flying]: Block Teysa Karlov's Thundering Chariot 3/3 [Crew:1, First Strike, Haste, Trample] (attacking you) / Loch Dragon 3/2 [Flying]: Block Teysa Karlov's Scourge of the Skyclaves 10/10 [Kicker:4 B, Lifelink, Trample] (attacking you) / Loch Dragon 3/2 [Flying]: Don't block": 39,
+     "Expedition Diviner 3/2 [Flying]: Don't block / Loch Dragon 3/2 [Flying]: Block Teysa Karlov's Scourge of the Skyclaves 10/10 [Kicker:4 B, Lifelink, Trample] (attacking you) / Loch Dragon 3/2 [Flying]: Block Teysa Karlov's Scourge of the Skyclaves 10/10 [Kicker:4 B, Lifelink, Trample] (attacking you)": 44,
+     "Expedition Diviner 3/2 [Flying]: Don't block / Loch Dragon 3/2 [Flying]: Block Teysa Karlov's Scourge of the Skyclaves 10/10 [Kicker:4 B, Lifelink, Trample] (attacking you) / Loch Dragon 3/2 [Flying]: Block Teysa Karlov's Thundering Chariot 3/3 [Crew:1, First Strike, Haste, Trample] (attacking you)": 48,
+     "Expedition Diviner 3/2 [Flying]: Don't block / Loch Dragon 3/2 [Flying]: Block Teysa Karlov's Scourge of the Skyclaves 10/10 [Kicker:4 B, Lifelink, Trample] (attacking you) / Loch Dragon 3/2 [Flying]: Don't block": 53,
+     "Expedition Diviner 3/2 [Flying]: Block Teysa Karlov's Scourge of the Skyclaves 10/10 [Kicker:4 B, Lifelink, Trample] (attacking you) / Loch Dragon 3/2 [Flying]: Block Teysa Karlov's Thundering Chariot 3/3 [Crew:1, First Strike, Haste, Trample] (attacking you) / Loch Dragon 3/2 [Flying]: Block Teysa Karlov's Thundering Chariot 3/3 [Crew:1, First Strike, Haste, Trample] (attacking you)": 57,
+     "Expedition Diviner 3/2 [Flying]: Block Teysa Karlov's Scourge of the Skyclaves 10/10 [Kicker:4 B, Lifelink, Trample] (attacking you) / Loch Dragon 3/2 [Flying]: Block Teysa Karlov's Thundering Chariot 3/3 [Crew:1, First Strike, Haste, Trample] (attacking you) / Loch Dragon 3/2 [Flying]: Don't block": 62,
+     "Expedition Diviner 3/2 [Flying]: Block Teysa Karlov's Thundering Chariot 3/3 [Crew:1, First Strike, Haste, Trample] (attacking you) / Loch Dragon 3/2 [Flying]: Block Teysa Karlov's Thundering Chariot 3/3 [Crew:1, First Strike, Haste, Trample] (attacking you) / Loch Dragon 3/2 [Flying]: Block Teysa Karlov's Thundering Chariot 3/3 [Crew:1, First Strike, Haste, Trample] (attacking you)": 67,
+     "Expedition Diviner 3/2 [Flying]: Block Teysa Karlov's Thundering Chariot 3/3 [Crew:1, First Strike, Haste, Trample] (attacking you) / Loch Dragon 3/2 [Flying]: Block Teysa Karlov's Thundering Chariot 3/3 [Crew:1, First Strike, Haste, Trample] (attacking you) / Loch Dragon 3/2 [Flying]: Don't block": 72,
+     "Expedition Diviner 3/2 [Flying]: Don't block / Loch Dragon 3/2 [Flying]: Block Teysa Karlov's Thundering Chariot 3/3 [Crew:1, First Strike, Haste, Trample] (attacking you) / Loch Dragon 3/2 [Flying]: Block Teysa Karlov's Thundering Chariot 3/3 [Crew:1, First Strike, Haste, Trample] (attacking you)": 76,
+     "Expedition Diviner 3/2 [Flying]: Don't block / Loch Dragon 3/2 [Flying]: Block Teysa Karlov's Thundering Chariot 3/3 [Crew:1, First Strike, Haste, Trample] (attacking you) / Loch Dragon 3/2 [Flying]: Don't block": 80,
+     "Expedition Diviner 3/2 [Flying]: Block Teysa Karlov's Scourge of the Skyclaves 10/10 [Kicker:4 B, Lifelink, Trample] (attacking you) / Loch Dragon 3/2 [Flying]: Don't block / Loch Dragon 3/2 [Flying]: Don't block": 84,
+     "Expedition Diviner 3/2 [Flying]: Block Teysa Karlov's Thundering Chariot 3/3 [Crew:1, First Strike, Haste, Trample] (attacking you) / Loch Dragon 3/2 [Flying]: Don't block / Loch Dragon 3/2 [Flying]: Don't block": 88,
+     "Expedition Diviner 3/2 [Flying]: Don't block / Loch Dragon 3/2 [Flying]: Don't block / Loch Dragon 3/2 [Flying]: Don't block": 92
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Cast Light of Hope {W}",
+    "of": 3,
+    "then": 17
+   },
+   {
+    "ask": [
+     "choose_modes",
+     "Light of Hope",
+     "Choose modes",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Put a +1/+1 counter on target creature.",
+    "of": 3,
+    "then": 18
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Light of Hope",
+     "Choose targets",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Thundering Chariot 3/3 (yours, Battlefield)",
+    "of": 4,
+    "then": 19
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Scourge of the Skyclaves",
+     "Combat damage: 12 to divide. How much tramples over to Lathril, 7 life?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "6",
+    "of": 7,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Cast Light of Hope {W}",
+    "of": 3,
+    "then": 21
+   },
+   {
+    "ask": [
+     "choose_modes",
+     "Light of Hope",
+     "Choose modes",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Put a +1/+1 counter on target creature.",
+    "of": 3,
+    "then": 22
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Light of Hope",
+     "Choose targets",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Thundering Chariot 3/3 (yours, Battlefield)",
+    "of": 5,
+    "then": 23
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Thundering Chariot",
+     "Combat damage: 4 to divide. How much tramples over to Lathril, 11 life?",
+     "COMBAT_FIRST_STRIKE_DAMAGE"
+    ],
+    "say": "2",
+    "of": 3,
+    "then": 24
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Scourge of the Skyclaves",
+     "Combat damage: 12 to divide. How much tramples over to Lathril, 9 life?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "8",
+    "of": 9,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Cast Light of Hope {W}",
+    "of": 3,
+    "then": 26
+   },
+   {
+    "ask": [
+     "choose_modes",
+     "Light of Hope",
+     "Choose modes",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Put a +1/+1 counter on target creature.",
+    "of": 3,
+    "then": 27
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Light of Hope",
+     "Choose targets",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Thundering Chariot 3/3 (yours, Battlefield)",
+    "of": 5,
+    "then": 28
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Scourge of the Skyclaves",
+     "Combat damage: 12 to divide. How much tramples over to Lathril, 7 life?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "8",
+    "of": 9,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Cast Light of Hope {W}",
+    "of": 3,
+    "then": 30
+   },
+   {
+    "ask": [
+     "choose_modes",
+     "Light of Hope",
+     "Choose modes",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Put a +1/+1 counter on target creature.",
+    "of": 3,
+    "then": 31
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Light of Hope",
+     "Choose targets",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Thundering Chariot 3/3 (yours, Battlefield)",
+    "of": 4,
+    "then": 32
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Thundering Chariot",
+     "Combat damage: 4 to divide. How much tramples over to Lathril, 11 life?",
+     "COMBAT_FIRST_STRIKE_DAMAGE"
+    ],
+    "say": "2",
+    "of": 3,
+    "then": 33
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Scourge of the Skyclaves",
+     "Combat damage: 12 to divide. How much tramples over to Lathril, 9 life?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "8",
+    "of": 9,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Cast Light of Hope {W}",
+    "of": 3,
+    "then": 35
+   },
+   {
+    "ask": [
+     "choose_modes",
+     "Light of Hope",
+     "Choose modes",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Put a +1/+1 counter on target creature.",
+    "of": 3,
+    "then": 36
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Light of Hope",
+     "Choose targets",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Scourge of the Skyclaves 10/10 (yours, Battlefield)",
+    "of": 5,
+    "then": 37
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Thundering Chariot",
+     "Combat damage: 3 to divide among the blockers. How much to Expedition Diviner 3/2 (Lathril's, Battlefield) (lethal is 2)?",
+     "COMBAT_FIRST_STRIKE_DAMAGE"
+    ],
+    "say": "0",
+    "of": 4,
+    "then": 38
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Scourge of the Skyclaves",
+     "Combat damage: 11 to divide. How much tramples over to Lathril, 11 life?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "9",
+    "of": 10,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Cast Light of Hope {W}",
+    "of": 3,
+    "then": 40
+   },
+   {
+    "ask": [
+     "choose_modes",
+     "Light of Hope",
+     "Choose modes",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Put a +1/+1 counter on target creature.",
+    "of": 3,
+    "then": 41
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Light of Hope",
+     "Choose targets",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Thundering Chariot 3/3 (yours, Battlefield)",
+    "of": 5,
+    "then": 42
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Thundering Chariot",
+     "Combat damage: 4 to divide. How much tramples over to Lathril, 11 life?",
+     "COMBAT_FIRST_STRIKE_DAMAGE"
+    ],
+    "say": "1",
+    "of": 3,
+    "then": 43
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Scourge of the Skyclaves",
+     "Combat damage: 11 to divide. How much tramples over to Lathril, 10 life?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "9",
+    "of": 10,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Cast Light of Hope {W}",
+    "of": 3,
+    "then": 45
+   },
+   {
+    "ask": [
+     "choose_modes",
+     "Light of Hope",
+     "Choose modes",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Put a +1/+1 counter on target creature.",
+    "of": 3,
+    "then": 46
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Light of Hope",
+     "Choose targets",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Thundering Chariot 3/3 (yours, Battlefield)",
+    "of": 4,
+    "then": 47
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Scourge of the Skyclaves",
+     "Combat damage: 12 to divide. How much tramples over to Lathril, 7 life?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "8",
+    "of": 9,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Cast Light of Hope {W}",
+    "of": 3,
+    "then": 49
+   },
+   {
+    "ask": [
+     "choose_modes",
+     "Light of Hope",
+     "Choose modes",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Put a +1/+1 counter on target creature.",
+    "of": 3,
+    "then": 50
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Light of Hope",
+     "Choose targets",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Scourge of the Skyclaves 10/10 (yours, Battlefield)",
+    "of": 5,
+    "then": 51
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Thundering Chariot",
+     "Combat damage: 3 to divide. How much tramples over to Lathril, 11 life?",
+     "COMBAT_FIRST_STRIKE_DAMAGE"
+    ],
+    "say": "1",
+    "of": 2,
+    "then": 52
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Scourge of the Skyclaves",
+     "Combat damage: 12 to divide. How much tramples over to Lathril, 10 life?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "9",
+    "of": 11,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Cast Light of Hope {W}",
+    "of": 3,
+    "then": 54
+   },
+   {
+    "ask": [
+     "choose_modes",
+     "Light of Hope",
+     "Choose modes",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Put a +1/+1 counter on target creature.",
+    "of": 3,
+    "then": 55
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Light of Hope",
+     "Choose targets",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Thundering Chariot 3/3 (yours, Battlefield)",
+    "of": 5,
+    "then": 56
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Scourge of the Skyclaves",
+     "Combat damage: 12 to divide. How much tramples over to Lathril, 7 life?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "9",
+    "of": 11,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Cast Light of Hope {W}",
+    "of": 3,
+    "then": 58
+   },
+   {
+    "ask": [
+     "choose_modes",
+     "Light of Hope",
+     "Choose modes",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Put a +1/+1 counter on target creature.",
+    "of": 3,
+    "then": 59
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Light of Hope",
+     "Choose targets",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Scourge of the Skyclaves 10/10 (yours, Battlefield)",
+    "of": 4,
+    "then": 60
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Thundering Chariot",
+     "Combat damage: 3 to divide among the blockers. How much to Loch Dragon 3/2 (Lathril's, Battlefield) (lethal is 2)?",
+     "COMBAT_FIRST_STRIKE_DAMAGE"
+    ],
+    "say": "0",
+    "of": 4,
+    "then": 61
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Scourge of the Skyclaves",
+     "Combat damage: 11 to divide. How much tramples over to Lathril, 11 life?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "9",
+    "of": 10,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Cast Light of Hope {W}",
+    "of": 3,
+    "then": 63
+   },
+   {
+    "ask": [
+     "choose_modes",
+     "Light of Hope",
+     "Choose modes",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Put a +1/+1 counter on target creature.",
+    "of": 3,
+    "then": 64
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Light of Hope",
+     "Choose targets",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Scourge of the Skyclaves 10/10 (yours, Battlefield)",
+    "of": 5,
+    "then": 65
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Thundering Chariot",
+     "Combat damage: 3 to divide. How much tramples over to Lathril, 11 life?",
+     "COMBAT_FIRST_STRIKE_DAMAGE"
+    ],
+    "say": "1",
+    "of": 2,
+    "then": 66
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Scourge of the Skyclaves",
+     "Combat damage: 12 to divide. How much tramples over to Lathril, 10 life?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "9",
+    "of": 11,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Cast Light of Hope {W}",
+    "of": 3,
+    "then": 68
+   },
+   {
+    "ask": [
+     "choose_modes",
+     "Light of Hope",
+     "Choose modes",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Put a +1/+1 counter on target creature.",
+    "of": 3,
+    "then": 69
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Light of Hope",
+     "Choose targets",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Scourge of the Skyclaves 10/10 (yours, Battlefield)",
+    "of": 4,
+    "then": 70
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Thundering Chariot",
+     "Combat damage: 3 to divide among the blockers. How much to Loch Dragon 3/2 (Lathril's, Battlefield) (lethal is 2)?",
+     "COMBAT_FIRST_STRIKE_DAMAGE"
+    ],
+    "say": "0",
+    "of": 4,
+    "then": 71
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Thundering Chariot",
+     "Combat damage: 3 to divide among the blockers. How much to Expedition Diviner 3/2 (Lathril's, Battlefield) (lethal is 2)?",
+     "COMBAT_FIRST_STRIKE_DAMAGE"
+    ],
+    "say": "0",
+    "of": 4,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Cast Light of Hope {W}",
+    "of": 3,
+    "then": 73
+   },
+   {
+    "ask": [
+     "choose_modes",
+     "Light of Hope",
+     "Choose modes",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Put a +1/+1 counter on target creature.",
+    "of": 3,
+    "then": 74
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Light of Hope",
+     "Choose targets",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Scourge of the Skyclaves 10/10 (yours, Battlefield)",
+    "of": 5,
+    "then": 75
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Thundering Chariot",
+     "Combat damage: 3 to divide among the blockers. How much to Loch Dragon 3/2 (Lathril's, Battlefield) (lethal is 2)?",
+     "COMBAT_FIRST_STRIKE_DAMAGE"
+    ],
+    "say": "0",
+    "of": 4,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Cast Light of Hope {W}",
+    "of": 3,
+    "then": 77
+   },
+   {
+    "ask": [
+     "choose_modes",
+     "Light of Hope",
+     "Choose modes",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Put a +1/+1 counter on target creature.",
+    "of": 3,
+    "then": 78
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Light of Hope",
+     "Choose targets",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Scourge of the Skyclaves 10/10 (yours, Battlefield)",
+    "of": 4,
+    "then": 79
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Thundering Chariot",
+     "Combat damage: 3 to divide among the blockers. How much to Loch Dragon 3/2 (Lathril's, Battlefield) (lethal is 2)?",
+     "COMBAT_FIRST_STRIKE_DAMAGE"
+    ],
+    "say": "0",
+    "of": 4,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Cast Light of Hope {W}",
+    "of": 3,
+    "then": 81
+   },
+   {
+    "ask": [
+     "choose_modes",
+     "Light of Hope",
+     "Choose modes",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Put a +1/+1 counter on target creature.",
+    "of": 3,
+    "then": 82
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Light of Hope",
+     "Choose targets",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Scourge of the Skyclaves 10/10 (yours, Battlefield)",
+    "of": 5,
+    "then": 83
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Thundering Chariot",
+     "Combat damage: 3 to divide. How much tramples over to Lathril, 11 life?",
+     "COMBAT_FIRST_STRIKE_DAMAGE"
+    ],
+    "say": "0",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Cast Light of Hope {W}",
+    "of": 3,
+    "then": 85
+   },
+   {
+    "ask": [
+     "choose_modes",
+     "Light of Hope",
+     "Choose modes",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Put a +1/+1 counter on target creature.",
+    "of": 3,
+    "then": 86
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Light of Hope",
+     "Choose targets",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Thundering Chariot 3/3 (yours, Battlefield)",
+    "of": 4,
+    "then": 87
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Scourge of the Skyclaves",
+     "Combat damage: 12 to divide. How much tramples over to Lathril, 7 life?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "6",
+    "of": 11,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Cast Light of Hope {W}",
+    "of": 3,
+    "then": 89
+   },
+   {
+    "ask": [
+     "choose_modes",
+     "Light of Hope",
+     "Choose modes",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Put a +1/+1 counter on target creature.",
+    "of": 3,
+    "then": 90
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Light of Hope",
+     "Choose targets",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Thundering Chariot 3/3 (yours, Battlefield)",
+    "of": 4,
+    "then": 91
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Thundering Chariot",
+     "Combat damage: 4 to divide. How much tramples over to Lathril, 11 life?",
+     "COMBAT_FIRST_STRIKE_DAMAGE"
+    ],
+    "say": "1",
+    "of": 3,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Cast Light of Hope {W}",
+    "of": 3,
+    "then": 93
+   },
+   {
+    "ask": [
+     "choose_modes",
+     "Light of Hope",
+     "Choose modes",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Put a +1/+1 counter on target creature.",
+    "of": 3,
+    "then": 94
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Light of Hope",
+     "Choose targets",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Thundering Chariot 3/3 (yours, Battlefield)",
+    "of": 4,
+    "then": -1
+   }
+  ],
+  "cards": [
+   "Dire Tactics",
+   "Light of Hope",
+   "Shadowspear",
+   "Thundering Chariot"
+  ],
+  "library": "shown",
+  "runs": 54,
+  "opponents_questions": 1,
+  "whole": true
+ },
+ "source": {
+  "published": "Possibility Storm - Zendikar Rising #01",
+  "url": "https://i2.wp.com/www.possibilitystorm.com/wp-content/uploads/2020/09/157.-ZNR1-scaled.jpg"
+ },
+ "position": {
+  "names": [
+   "Teysa Karlov",
+   "Lathril"
+  ],
+  "round": 6,
+  "board": [
+   "p0life=15",
+   "p1life=11",
+   "turn=1",
+   "activeplayer=p0",
+   "activephase=MAIN1",
+   "p0hand=Dire Tactics;Malakir Blood-Priest;Shadowspear;Light of Hope",
+   "p0battlefield=Angel of Destiny;Scourge of the Skyclaves;Thundering Chariot;Bastion of Remembrance;Plains;Plains;Plains;Swamp;Swamp;Swamp",
+   "p1battlefield=Loch Dragon;Expedition Diviner;Loch Dragon",
+   "p0library=Plains;Island;Swamp;Mountain;Forest",
+   "p1library=Plains;Island;Swamp;Mountain;Forest;Plains;Island;Swamp;Mountain;Forest",
+   "p0command=Teysa Karlov|IsCommander",
+   "p1command=Lathril, Blade of the Elves|IsCommander"
+  ],
+  "copies": [],
+  "commander_damage": [],
+  "commander_casts": [
+   {
+    "owner": 0,
+    "commander": "Teysa Karlov",
+    "n": 4
+   },
+   {
+    "owner": 1,
+    "commander": "Lathril, Blade of the Elves",
+    "n": 4
+   }
+  ]
+ }
+}

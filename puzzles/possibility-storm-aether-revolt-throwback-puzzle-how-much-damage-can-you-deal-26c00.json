@@ -1,0 +1,530 @@
+{
+ "id": "possibility-storm-aether-revolt-throwback-puzzle-how-much-damage-can-you-deal-26c00",
+ "scored": "won if the game is won before an opponent takes a turn, or by its draw from an empty library",
+ "to_move": "Trostani",
+ "commander": [
+  "Trostani, Selesnya's Voice"
+ ],
+ "theme": "Possibility Storm - Aether Revolt Throwback Puzzle - how much damage can you deal?",
+ "shown": {
+  "hands": true,
+  "library": true
+ },
+ "view": {
+  "turn": 1,
+  "round": 6,
+  "phase": "MAIN1",
+  "active_player": "Trostani",
+  "priority_player": "Trostani",
+  "viewer": "Trostani",
+  "is_your_turn": true,
+  "players": [
+   {
+    "name": "Trostani",
+    "life": 20,
+    "alive": true,
+    "hand_count": 6,
+    "library_count": 5,
+    "lands_played_this_turn": 0,
+    "max_land_plays": 1,
+    "command_zone": [
+     {
+      "id": 24,
+      "name": "Trostani, Selesnya's Voice",
+      "mana_cost": "{G}{G}{W}{W}",
+      "mana_value": 4,
+      "types": "Legendary Creature - Dryad",
+      "is_commander": true,
+      "times_cast": 4,
+      "text": "Whenever another creature you control enters, you gain life equal to that creature's toughness.\\n{1}{G}{W}, {T}: Populate. (Create a token that's a copy of a creature token you control.)"
+     }
+    ],
+    "battlefield": [
+     {
+      "id": 12,
+      "name": "Inspiring Statuary",
+      "types": "Artifact",
+      "text": "Nonartifact spells you cast have improvise. (Your artifacts can help cast those spells. Each artifact you tap after you're done activating mana abilities pays for {1}.)"
+     },
+     {
+      "id": 13,
+      "name": "Fabrication Module",
+      "types": "Artifact",
+      "text": "Whenever you get one or more {E} (energy counters), put a +1/+1 counter on target creature you control.\\n{4}, {T}: You get {E}."
+     },
+     {
+      "id": 14,
+      "name": "Decoction Module",
+      "types": "Artifact",
+      "text": "Whenever a creature you control enters, you get {E} (an energy counter).\\n{4}, {T}: Return target creature you control to its owner's hand."
+     },
+     {
+      "id": 15,
+      "name": "Cultivator's Caravan",
+      "types": "Artifact - Vehicle",
+      "text": "{T}: Add one mana of any color.\\nCrew 3 (Tap any number of creatures you control with total power 3 or more: This Vehicle becomes an artifact creature until end of turn.)",
+      "keywords": [
+       "Crew:3"
+      ]
+     },
+     {
+      "id": 16,
+      "name": "Crackdown Construct",
+      "types": "Artifact Creature - Construct",
+      "text": "Whenever you activate an ability of an artifact or creature that isn't a mana ability, Crackdown Construct gets +1/+1 until end of turn.",
+      "power": 2,
+      "toughness": 2
+     },
+     {
+      "id": 17,
+      "name": "Plains",
+      "types": "Basic Land - Plains",
+      "text": "({T}: Add {W}.)"
+     },
+     {
+      "id": 18,
+      "name": "Plains",
+      "types": "Basic Land - Plains",
+      "text": "({T}: Add {W}.)"
+     },
+     {
+      "id": 19,
+      "name": "Plains",
+      "types": "Basic Land - Plains",
+      "text": "({T}: Add {W}.)"
+     },
+     {
+      "id": 20,
+      "name": "Plains",
+      "types": "Basic Land - Plains",
+      "text": "({T}: Add {W}.)"
+     },
+     {
+      "id": 21,
+      "name": "Forest",
+      "types": "Basic Land - Forest",
+      "text": "({T}: Add {G}.)"
+     },
+     {
+      "id": 22,
+      "name": "Forest",
+      "types": "Basic Land - Forest",
+      "text": "({T}: Add {G}.)"
+     },
+     {
+      "id": 23,
+      "name": "Forest",
+      "types": "Basic Land - Forest",
+      "text": "({T}: Add {G}.)"
+     }
+    ],
+    "lands_total": 7,
+    "lands_untapped": 7,
+    "mana_available": 8,
+    "mana_sources": [
+     "Cultivator's Caravan: {T}: Add one mana of any color.",
+     "Plains: {T}: Add {W}.",
+     "Plains: {T}: Add {W}.",
+     "Plains: {T}: Add {W}.",
+     "Plains: {T}: Add {W}.",
+     "Forest: {T}: Add {G}.",
+     "Forest: {T}: Add {G}.",
+     "Forest: {T}: Add {G}."
+    ],
+    "graveyard": [],
+    "graveyard_count": 0,
+    "known_library": [
+     {
+      "name": "Plains",
+      "from_top": 1
+     },
+     {
+      "name": "Forest",
+      "from_bottom": 1
+     },
+     {
+      "name": "Island",
+      "from_top": 2
+     },
+     {
+      "name": "Mountain",
+      "from_bottom": 2
+     },
+     {
+      "name": "Swamp",
+      "from_top": 3
+     }
+    ]
+   },
+   {
+    "name": "Zur the Enchanter",
+    "life": 1,
+    "alive": true,
+    "hand_count": 0,
+    "library_count": 10,
+    "lands_played_this_turn": 0,
+    "max_land_plays": 1,
+    "command_zone": [
+     {
+      "id": 47,
+      "name": "Zur the Enchanter",
+      "mana_cost": "{1}{W}{U}{B}",
+      "mana_value": 4,
+      "types": "Legendary Creature - Human Wizard",
+      "is_commander": true,
+      "times_cast": 4,
+      "text": "Flying\\nWhenever Zur the Enchanter attacks, you may search your library for an enchantment card with mana value 3 or less, put it onto the battlefield, then shuffle."
+     }
+    ],
+    "battlefield": [
+     {
+      "id": 37,
+      "name": "Servo",
+      "types": "Artifact Creature - Servo",
+      "power": 1,
+      "toughness": 1
+     },
+     {
+      "id": 38,
+      "name": "Servo",
+      "types": "Artifact Creature - Servo",
+      "power": 1,
+      "toughness": 1
+     },
+     {
+      "id": 39,
+      "name": "Servo",
+      "types": "Artifact Creature - Servo",
+      "power": 1,
+      "toughness": 1
+     },
+     {
+      "id": 40,
+      "name": "Servo",
+      "types": "Artifact Creature - Servo",
+      "power": 1,
+      "toughness": 1
+     },
+     {
+      "id": 41,
+      "name": "Servo",
+      "types": "Artifact Creature - Servo",
+      "power": 1,
+      "toughness": 1
+     },
+     {
+      "id": 42,
+      "name": "Servo",
+      "types": "Artifact Creature - Servo",
+      "power": 1,
+      "toughness": 1
+     },
+     {
+      "id": 43,
+      "name": "Servo",
+      "types": "Artifact Creature - Servo",
+      "power": 1,
+      "toughness": 1
+     },
+     {
+      "id": 44,
+      "name": "Servo",
+      "types": "Artifact Creature - Servo",
+      "power": 1,
+      "toughness": 1
+     },
+     {
+      "id": 45,
+      "name": "Servo",
+      "types": "Artifact Creature - Servo",
+      "power": 1,
+      "toughness": 1
+     },
+     {
+      "id": 46,
+      "name": "Servo",
+      "types": "Artifact Creature - Servo",
+      "power": 1,
+      "toughness": 1
+     }
+    ],
+    "lands_total": 0,
+    "lands_untapped": 0,
+    "mana_available": 0,
+    "graveyard": [],
+    "graveyard_count": 0
+   }
+  ],
+  "hand": [
+   {
+    "id": 1,
+    "name": "Nature's Way",
+    "mana_cost": "{1}{G}",
+    "mana_value": 2,
+    "types": "Sorcery",
+    "oracle_text": "Target creature you control gains vigilance and trample until end of turn. It deals damage equal to its power to target creature you don't control."
+   },
+   {
+    "id": 2,
+    "name": "Engineered Might",
+    "mana_cost": "{3}{G}{W}",
+    "mana_value": 5,
+    "types": "Sorcery",
+    "oracle_text": "Choose one —\\n• Target creature gets +5/+5 and gains trample until end of turn.\\n• Creatures you control get +2/+2 and gain vigilance until end of turn."
+   },
+   {
+    "id": 3,
+    "name": "Animation Module",
+    "mana_cost": "{1}",
+    "mana_value": 1,
+    "types": "Artifact",
+    "oracle_text": "Whenever one or more +1/+1 counters are put on a permanent you control, you may pay {1}. If you do, create a 1/1 colorless Servo artifact creature token.\\n{3}, {T}: Choose a counter on target permanent or player. Give that permanent or player another counter of that kind."
+   },
+   {
+    "id": 4,
+    "name": "Felidar Guardian",
+    "mana_cost": "{3}{W}",
+    "mana_value": 4,
+    "types": "Creature - Cat Beast",
+    "oracle_text": "When Felidar Guardian enters, you may exile another target permanent you control, then return that card to the battlefield under its owner's control.",
+    "power": 1,
+    "toughness": 4
+   },
+   {
+    "id": 5,
+    "name": "Sram's Expertise",
+    "mana_cost": "{2}{W}{W}",
+    "mana_value": 4,
+    "types": "Sorcery",
+    "oracle_text": "Create three 1/1 colorless Servo artifact creature tokens.\\nYou may cast a spell with mana value 3 or less from your hand without paying its mana cost."
+   },
+   {
+    "id": 6,
+    "name": "Walking Ballista",
+    "mana_cost": "{X}{X}",
+    "mana_value": 0,
+    "types": "Artifact Creature - Construct",
+    "oracle_text": "Walking Ballista enters with X +1/+1 counters on it.\\n{4}: Put a +1/+1 counter on Walking Ballista.\\nRemove a +1/+1 counter from Walking Ballista: It deals 1 damage to any target.",
+    "power": 0,
+    "toughness": 0
+   }
+  ],
+  "stack": [],
+  "recent_log": [],
+  "log_size": 3
+ },
+ "kind": {
+  "opponents": 1,
+  "their_life": {
+   "Zur the Enchanter": 1
+  },
+  "won_by": [
+   "damage from spells and abilities"
+  ],
+  "plays": 5,
+  "questions": 5,
+  "extra_turns": 0,
+  "shuffles": 0,
+  "attack_wins": "unopposed",
+  "forge_ai_wins_unopposed": true,
+  "random_wins_unopposed": "2/20"
+ },
+ "measure": {
+  "score": 2.2,
+  "bits": 2.8,
+  "decisions": 12,
+  "losing": 1,
+  "trapped": 0,
+  "plays": 5,
+  "forks": 0,
+  "first": [
+   9,
+   9
+  ],
+  "pages": 12
+ },
+ "proof": {
+  "book": [
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Felidar Guardian {3}{W}",
+    "of": 9,
+    "then": 1
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "Felidar Guardian",
+     "Improvise: tap up to 3 of your artifacts, each paying {1}",
+     "MAIN1"
+    ],
+    "say": "Decoction Module {2} — Artifact / Fabrication Module {3} — Artifact / Inspiring Statuary {3} — Artifact",
+    "of": 26,
+    "then": 2
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "",
+     "Order your simultaneous triggers: list all of them, the first to resolve first",
+     "MAIN1"
+    ],
+    "say": "Decoction Module (trigger) / Felidar Guardian (trigger)",
+    "of": 2,
+    "then": 3
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Felidar Guardian",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Forest (yours, Battlefield) (3 copies)",
+    "of": 8,
+    "then": 4
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Activate Cultivator's Caravan: Crew 3 (Tap any number of creatures you control with total power 3 or more: CARDNAME becomes an artifact creature until end of turn.)",
+    "of": 2,
+    "then": 5
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Fabrication Module",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Felidar Guardian 1/4 (yours, Battlefield)",
+    "of": 3,
+    "then": 6
+   },
+   {
+    "ask": [
+     "confirm",
+     "Felidar Guardian",
+     "Use this optional triggered ability",
+     "MAIN1"
+    ],
+    "say": "No: skip it",
+    "of": 2,
+    "then": 7
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Walking Ballista {X}{X}",
+    "of": 6,
+    "then": 8
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Walking Ballista",
+     "Choose X",
+     "MAIN1"
+    ],
+    "say": "1",
+    "of": 4,
+    "then": 9
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Activate Walking Ballista: {4}: Put a +1/+1 counter on CARDNAME.",
+    "of": 3,
+    "then": 10
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Activate Walking Ballista: Remove a +1/+1 counter from CARDNAME: It deals 1 damage to any target.",
+    "of": 2,
+    "then": 11
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Walking Ballista",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Zur the Enchanter, 1 life",
+    "of": 7,
+    "then": -1
+   }
+  ],
+  "cards": [
+   "Cultivator's Caravan",
+   "Felidar Guardian",
+   "Walking Ballista"
+  ],
+  "library": "shown",
+  "runs": 3,
+  "opponents_questions": 0,
+  "whole": true
+ },
+ "source": {
+  "published": "Possibility Storm - Aether Revolt Throwback Puzzle - how much damage can you deal?",
+  "url": "http://www.possibilitystorm.com/wp-content/uploads/2018/03/056.-AER003-April-2.jpg"
+ },
+ "position": {
+  "names": [
+   "Trostani",
+   "Zur the Enchanter"
+  ],
+  "round": 6,
+  "board": [
+   "p0life=20",
+   "p1life=1",
+   "turn=1",
+   "activeplayer=p0",
+   "activephase=MAIN1",
+   "p0hand=Nature's Way;Engineered Might;Animation Module;Felidar Guardian;Sram's Expertise;Walking Ballista",
+   "p0battlefield=Inspiring Statuary;Fabrication Module;Decoction Module;Cultivator's Caravan;Crackdown Construct;Plains|Set:KLD;Plains|Set:KLD;Plains|Set:KLD;Plains|Set:KLD;Forest|Set:KLD;Forest|Set:KLD;Forest|Set:KLD",
+   "p1battlefield=t:Servo,P:1,T:1,Cost:no cost,Types:Artifact-Creature-Servo,Keywords:,Image:c_1_1_servo2;t:Servo,P:1,T:1,Cost:no cost,Types:Artifact-Creature-Servo,Keywords:,Image:c_1_1_servo;t:Servo,P:1,T:1,Cost:no cost,Types:Artifact-Creature-Servo,Keywords:,Image:c_1_1_servo2;t:Servo,P:1,T:1,Cost:no cost,Types:Artifact-Creature-Servo,Keywords:,Image:c_1_1_servo;t:Servo,P:1,T:1,Cost:no cost,Types:Artifact-Creature-Servo,Keywords:,Image:c_1_1_servo3;t:Servo,P:1,T:1,Cost:no cost,Types:Artifact-Creature-Servo,Keywords:,Image:c_1_1_servo;t:Servo,P:1,T:1,Cost:no cost,Types:Artifact-Creature-Servo,Keywords:,Image:c_1_1_servo;t:Servo,P:1,T:1,Cost:no cost,Types:Artifact-Creature-Servo,Keywords:,Image:c_1_1_servo;t:Servo,P:1,T:1,Cost:no cost,Types:Artifact-Creature-Servo,Keywords:,Image:c_1_1_servo;t:Servo,P:1,T:1,Cost:no cost,Types:Artifact-Creature-Servo,Keywords:,Image:c_1_1_servo2",
+   "p0library=Plains;Island;Swamp;Mountain;Forest",
+   "p1library=Plains;Island;Swamp;Mountain;Forest;Plains;Island;Swamp;Mountain;Forest",
+   "p0command=Trostani, Selesnya's Voice|IsCommander",
+   "p1command=Zur the Enchanter|IsCommander"
+  ],
+  "copies": [],
+  "commander_damage": [],
+  "commander_casts": [
+   {
+    "owner": 0,
+    "commander": "Trostani, Selesnya's Voice",
+    "n": 4
+   },
+   {
+    "owner": 1,
+    "commander": "Zur the Enchanter",
+    "n": 4
+   }
+  ]
+ }
+}

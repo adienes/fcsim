@@ -1,0 +1,685 @@
+{
+ "id": "fight-club-fc76d",
+ "scored": "won if the game is won before an opponent takes a turn, or by its draw from an empty library",
+ "to_move": "Korvold",
+ "commander": [
+  "Korvold, Fae-Cursed King"
+ ],
+ "theme": "fight club",
+ "shown": {
+  "hands": true,
+  "library": true
+ },
+ "view": {
+  "turn": 1,
+  "round": 6,
+  "phase": "MAIN1",
+  "active_player": "Korvold",
+  "priority_player": "Korvold",
+  "viewer": "Korvold",
+  "is_your_turn": true,
+  "players": [
+   {
+    "name": "Korvold",
+    "life": 1,
+    "alive": true,
+    "hand_count": 4,
+    "library_count": 5,
+    "lands_played_this_turn": 0,
+    "max_land_plays": 1,
+    "command_zone": [
+     {
+      "id": 18,
+      "name": "Korvold, Fae-Cursed King",
+      "mana_cost": "{2}{B}{R}{G}",
+      "mana_value": 5,
+      "types": "Legendary Creature - Dragon Noble",
+      "is_commander": true,
+      "times_cast": 4,
+      "text": "Flying\\nWhenever Korvold, Fae-Cursed King enters or attacks, sacrifice another permanent.\\nWhenever you sacrifice a permanent, put a +1/+1 counter on Korvold and draw a card."
+     }
+    ],
+    "battlefield": [
+     {
+      "id": 10,
+      "name": "Quirion Ranger",
+      "types": "Creature - Elf Ranger",
+      "text": "Return a Forest you control to its owner's hand: Untap target creature. Activate only once each turn.",
+      "power": 1,
+      "toughness": 1
+     },
+     {
+      "id": 11,
+      "name": "Skarrgan Pit-Skulk",
+      "types": "Creature - Human Warrior",
+      "text": "Bloodthirst 1 (If an opponent was dealt damage this turn, this creature enters with a +1/+1 counter on it.)\\nCreatures with power less than Skarrgan Pit-Skulk's power can't block it.",
+      "power": 3,
+      "toughness": 1,
+      "equipped_by": [
+       "Bonesplitter"
+      ],
+      "keywords": [
+       "Bloodthirst:1"
+      ]
+     },
+     {
+      "id": 12,
+      "name": "Bonesplitter",
+      "types": "Artifact - Equipment",
+      "text": "Equipped creature gets +2/+0.\\nEquip {1}",
+      "attached_to": "Skarrgan Pit-Skulk",
+      "attached_to_id": 11,
+      "keywords": [
+       "Equip:1"
+      ]
+     },
+     {
+      "id": 13,
+      "name": "Vault Skirge",
+      "types": "Artifact Creature - Phyrexian Imp",
+      "text": "({B/P} can be paid with either {B} or 2 life.)\\nFlying\\nLifelink (Damage dealt by this creature also causes you to gain that much life.)",
+      "power": 3,
+      "toughness": 1,
+      "keywords": [
+       "Flying",
+       "Lifelink",
+       "Trample"
+      ]
+     },
+     {
+      "id": 14,
+      "name": "Rancor",
+      "types": "Enchantment - Aura",
+      "text": "Enchant creature\\nEnchanted creature gets +2/+0 and has trample.\\nWhen Rancor is put into a graveyard from the battlefield, return Rancor to its owner's hand.",
+      "attached_to": "Vault Skirge",
+      "attached_to_id": 13,
+      "keywords": [
+       "Enchant:Creature"
+      ]
+     },
+     {
+      "id": 15,
+      "name": "Forest",
+      "types": "Basic Land - Forest",
+      "text": "({T}: Add {G}.)"
+     },
+     {
+      "id": 16,
+      "name": "Forest",
+      "types": "Basic Land - Forest",
+      "text": "({T}: Add {G}.)"
+     },
+     {
+      "id": 17,
+      "name": "Forest",
+      "types": "Basic Land - Forest",
+      "text": "({T}: Add {G}.)"
+     }
+    ],
+    "lands_total": 3,
+    "lands_untapped": 3,
+    "mana_available": 3,
+    "mana_sources": [
+     "Forest: {T}: Add {G}.",
+     "Forest: {T}: Add {G}.",
+     "Forest: {T}: Add {G}."
+    ],
+    "graveyard": [],
+    "graveyard_count": 0,
+    "known_library": [
+     {
+      "name": "Plains",
+      "from_top": 1
+     },
+     {
+      "name": "Forest",
+      "from_bottom": 1
+     },
+     {
+      "name": "Island",
+      "from_top": 2
+     },
+     {
+      "name": "Mountain",
+      "from_bottom": 2
+     },
+     {
+      "name": "Swamp",
+      "from_top": 3
+     }
+    ]
+   },
+   {
+    "name": "Azusa",
+    "life": 6,
+    "alive": true,
+    "hand_count": 0,
+    "library_count": 10,
+    "lands_played_this_turn": 0,
+    "max_land_plays": 1,
+    "command_zone": [
+     {
+      "id": 35,
+      "name": "Azusa, Lost but Seeking",
+      "mana_cost": "{2}{G}",
+      "mana_value": 3,
+      "types": "Legendary Creature - Human Monk",
+      "is_commander": true,
+      "times_cast": 4,
+      "text": "You may play two additional lands on each of your turns."
+     }
+    ],
+    "battlefield": [
+     {
+      "id": 32,
+      "name": "Twisted Abomination",
+      "types": "Creature - Zombie Mutant",
+      "text": "{B}: Regenerate Twisted Abomination.\\nSwampcycling {2} ({2}, Discard this card: Search your library for a Swamp card, reveal it, put it into your hand, then shuffle.)",
+      "power": 5,
+      "toughness": 3,
+      "keywords": [
+       "TypeCycling:Swamp:2"
+      ]
+     },
+     {
+      "id": 33,
+      "name": "Falkenrath Noble",
+      "types": "Creature - Vampire Noble",
+      "text": "Flying\\nWhenever Falkenrath Noble or another creature dies, target player loses 1 life and you gain 1 life.",
+      "power": 2,
+      "toughness": 2,
+      "keywords": [
+       "Flying"
+      ]
+     },
+     {
+      "id": 34,
+      "name": "Sultai Scavenger",
+      "types": "Creature - Bird Warrior",
+      "text": "Delve (Each card you exile from your graveyard while casting this spell pays for {1}.)\\nFlying",
+      "power": 3,
+      "toughness": 3,
+      "keywords": [
+       "Delve",
+       "Flying"
+      ]
+     }
+    ],
+    "lands_total": 0,
+    "lands_untapped": 0,
+    "mana_available": 0,
+    "graveyard": [],
+    "graveyard_count": 0
+   }
+  ],
+  "hand": [
+   {
+    "id": 1,
+    "name": "Nourish",
+    "mana_cost": "{G}{G}",
+    "mana_value": 2,
+    "types": "Instant",
+    "oracle_text": "You gain 6 life."
+   },
+   {
+    "id": 2,
+    "name": "Pit Fight",
+    "mana_cost": "{1}{R/G}",
+    "mana_value": 2,
+    "types": "Instant",
+    "oracle_text": "Target creature you control fights another target creature. (Each deals damage equal to its power to the other.)"
+   },
+   {
+    "id": 3,
+    "name": "Mutagenic Growth",
+    "mana_cost": "{G/P}",
+    "mana_value": 1,
+    "types": "Instant",
+    "oracle_text": "({G/P} can be paid with either {G} or 2 life.)\\nTarget creature gets +2/+2 until end of turn."
+   },
+   {
+    "id": 4,
+    "name": "Elemental Uprising",
+    "mana_cost": "{1}{G}",
+    "mana_value": 2,
+    "types": "Instant",
+    "oracle_text": "Target land you control becomes a 4/4 Elemental creature with haste until end of turn. It's still a land. It must be blocked this turn if able."
+   }
+  ],
+  "stack": [],
+  "recent_log": [],
+  "log_size": 3
+ },
+ "kind": {
+  "opponents": 1,
+  "their_life": {
+   "Azusa": 6
+  },
+  "won_by": [
+   "combat damage"
+  ],
+  "plays": 9,
+  "questions": 15,
+  "extra_turns": 0,
+  "shuffles": 0,
+  "attack_wins": "unopposed",
+  "forge_ai_wins_unopposed": false,
+  "random_wins_unopposed": "4/20"
+ },
+ "measure": {
+  "score": 0.0,
+  "bits": 0.0,
+  "decisions": 22,
+  "losing": 0,
+  "trapped": 0,
+  "plays": 8,
+  "forks": 0,
+  "first": [
+   7,
+   7
+  ],
+  "pages": 31
+ },
+ "proof": {
+  "book": [
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Activate Forest: {T}: Add {G}.",
+    "of": 7,
+    "then": 1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Activate Forest: {T}: Add {G}.",
+    "of": 7,
+    "then": 2
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Elemental Uprising {1}{G}",
+    "of": 7,
+    "then": 3
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Elemental Uprising",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Forest (yours, Battlefield) [tapped] (2 copies)",
+    "of": 2,
+    "then": 4
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 5
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Activate Quirion Ranger: Return a Forest you control to its owner's hand: Untap target creature. Activate only once each turn.",
+    "of": 5,
+    "then": 6
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Quirion Ranger",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Forest 4/4 (yours, Battlefield)",
+    "of": 7,
+    "then": 7
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "Quirion Ranger",
+     "Return 1 to pay: Return a Forest you control to its owner's hand",
+     "MAIN1"
+    ],
+    "say": "Forest — Basic Land - Forest [tapped]",
+    "of": 3,
+    "then": 8
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 9
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Play Forest",
+    "of": 8,
+    "then": 10
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Pit Fight {1}{R/G}",
+    "of": 7,
+    "then": 11
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Pit Fight",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Forest 4/4 (yours, Battlefield)",
+    "of": 4,
+    "then": 12
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Pit Fight",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Vault Skirge 3/1 (yours, Battlefield)",
+    "of": 6,
+    "then": 13
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 14
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Falkenrath Noble",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "if": {
+     "Azusa (you), 6 life": 15,
+     "Korvold, 4 life": 23
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 16
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 17
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Rancor {G}",
+    "of": 5,
+    "then": 18
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Rancor",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Skarrgan Pit-Skulk 3/1 (yours, Battlefield)",
+    "of": 6,
+    "then": 19
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 20
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Mutagenic Growth {G/P}",
+    "of": 2,
+    "then": 21
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Mutagenic Growth",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Skarrgan Pit-Skulk 5/1 (yours, Battlefield)",
+    "of": 6,
+    "then": 22
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Quirion Ranger 1/1: Don't attack / Skarrgan Pit-Skulk 7/3 [Bloodthirst:1, Trample]: Attack Azusa, 6 life, 3 untapped creature(s)",
+    "of": 4,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 24
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 25
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Rancor {G}",
+    "of": 5,
+    "then": 26
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Rancor",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Skarrgan Pit-Skulk 3/1 (yours, Battlefield)",
+    "of": 6,
+    "then": 27
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 28
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Mutagenic Growth {G/P}",
+    "of": 2,
+    "then": 29
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Mutagenic Growth",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Skarrgan Pit-Skulk 5/1 (yours, Battlefield)",
+    "of": 6,
+    "then": 30
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Quirion Ranger 1/1: Don't attack / Skarrgan Pit-Skulk 7/3 [Bloodthirst:1, Trample]: Attack Azusa, 7 life, 3 untapped creature(s)",
+    "of": 4,
+    "then": -1
+   }
+  ],
+  "cards": [
+   "Elemental Uprising",
+   "Forest",
+   "Mutagenic Growth",
+   "Pit Fight",
+   "Quirion Ranger",
+   "Rancor"
+  ],
+  "library": "shown",
+  "runs": 6,
+  "opponents_questions": 1,
+  "whole": true
+ },
+ "source": {
+  "published": "Pauper Puzzles 24: fight club",
+  "url": "https://pauperpuzzles.wordpress.com/"
+ },
+ "position": {
+  "names": [
+   "Korvold",
+   "Azusa"
+  ],
+  "round": 6,
+  "board": [
+   "activeplayer=p0",
+   "activephase=MAIN1",
+   "p0life=1",
+   "p0battlefield=Quirion Ranger;Skarrgan Pit-Skulk|Id:1;Bonesplitter|AttachedTo:1;Vault Skirge|Id:2;Rancor|AttachedTo:2;Forest;Forest;Forest",
+   "p0hand=Nourish;Pit Fight;Mutagenic Growth;Elemental Uprising",
+   "p0graveyard=",
+   "p0library=Plains;Island;Swamp;Mountain;Forest",
+   "p0exile=",
+   "p1life=6",
+   "p1battlefield=Twisted Abomination;Falkenrath Noble;Sultai Scavenger",
+   "p1hand=",
+   "p1graveyard=",
+   "p1library=Plains;Island;Swamp;Mountain;Forest;Plains;Island;Swamp;Mountain;Forest",
+   "p1exile=",
+   "p0command=Korvold, Fae-Cursed King|IsCommander",
+   "p1command=Azusa, Lost but Seeking|IsCommander"
+  ],
+  "copies": [],
+  "commander_damage": [],
+  "commander_casts": [
+   {
+    "owner": 0,
+    "commander": "Korvold, Fae-Cursed King",
+    "n": 4
+   },
+   {
+    "owner": 1,
+    "commander": "Azusa, Lost but Seeking",
+    "n": 4
+   }
+  ],
+  "tap_by_hand": true
+ }
+}

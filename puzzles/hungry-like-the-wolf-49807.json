@@ -1,0 +1,874 @@
+{
+ "id": "hungry-like-the-wolf-49807",
+ "scored": "won if the game is won before an opponent takes a turn, or by its draw from an empty library",
+ "to_move": "Xenagos",
+ "commander": [
+  "Xenagos, God of Revels"
+ ],
+ "theme": "hungry like the wolf",
+ "shown": {
+  "hands": true,
+  "library": true
+ },
+ "view": {
+  "turn": 1,
+  "round": 6,
+  "phase": "MAIN1",
+  "active_player": "Xenagos",
+  "priority_player": "Xenagos",
+  "viewer": "Xenagos",
+  "is_your_turn": true,
+  "players": [
+   {
+    "name": "Xenagos",
+    "life": 20,
+    "alive": true,
+    "hand_count": 3,
+    "library_count": 4,
+    "lands_played_this_turn": 0,
+    "max_land_plays": 1,
+    "command_zone": [
+     {
+      "id": 23,
+      "name": "Xenagos, God of Revels",
+      "mana_cost": "{3}{R}{G}",
+      "mana_value": 5,
+      "types": "Legendary Enchantment Creature - God",
+      "is_commander": true,
+      "times_cast": 4,
+      "text": "Indestructible\\nAs long as your devotion to red and green is less than seven, Xenagos isn't a creature.\\nAt the beginning of combat on your turn, another target creature you control gains haste and gets +X/+X until end of turn, where X is that creature's power."
+     }
+    ],
+    "battlefield": [
+     {
+      "id": 11,
+      "name": "Wolf Token",
+      "types": "Creature - Wolf",
+      "power": 2,
+      "toughness": 2,
+      "sick": true
+     },
+     {
+      "id": 8,
+      "name": "Master of the Wild Hunt",
+      "types": "Creature - Human Shaman",
+      "text": "At the beginning of your upkeep, create a 2/2 green Wolf creature token.\\n{T}: Tap all untapped Wolf creatures you control. Each Wolf tapped this way deals damage equal to its power to target creature. That creature deals damage equal to its power divided as its controller chooses among any number of those Wolves.",
+      "power": 11,
+      "toughness": 9,
+      "keywords": [
+       "Trample"
+      ],
+      "counters": {
+       "+1/+1": 3
+      }
+     },
+     {
+      "id": 9,
+      "name": "Oakenform",
+      "types": "Enchantment - Aura",
+      "text": "Enchant creature\\nEnchanted creature gets +3/+3.",
+      "attached_to": "Master of the Wild Hunt",
+      "attached_to_id": 8,
+      "keywords": [
+       "Enchant:Creature"
+      ]
+     },
+     {
+      "id": 10,
+      "name": "Rancor",
+      "types": "Enchantment - Aura",
+      "text": "Enchant creature\\nEnchanted creature gets +2/+0 and has trample.\\nWhen Rancor is put into a graveyard from the battlefield, return Rancor to its owner's hand.",
+      "attached_to": "Master of the Wild Hunt",
+      "attached_to_id": 8,
+      "keywords": [
+       "Enchant:Creature"
+      ]
+     },
+     {
+      "id": 12,
+      "name": "Rot Wolf",
+      "types": "Creature - Phyrexian Wolf",
+      "text": "Infect (This creature deals damage to creatures in the form of -1/-1 counters and to players in the form of poison counters.)\\nWhenever a creature dealt damage by Rot Wolf this turn dies, you may draw a card.",
+      "power": 2,
+      "toughness": 2,
+      "keywords": [
+       "Infect"
+      ]
+     },
+     {
+      "id": 13,
+      "name": "Timber Wolves",
+      "types": "Creature - Wolf",
+      "text": "Banding (Any creatures with banding, and up to one without, can attack in a band. Bands are blocked as a group. If any creatures with banding you control are blocking or being blocked by a creature, you divide that creature's combat damage, not its controller, among any of the creatures it's being blocked by or is blocking.)",
+      "power": 1,
+      "toughness": 1,
+      "keywords": [
+       "Banding"
+      ]
+     },
+     {
+      "id": 14,
+      "name": "Wyluli Wolf",
+      "types": "Creature - Wolf",
+      "text": "{T}: Target creature gets +1/+1 until end of turn.",
+      "power": 1,
+      "toughness": 1
+     },
+     {
+      "id": 15,
+      "name": "Forest",
+      "types": "Basic Land - Forest",
+      "text": "({T}: Add {G}.)"
+     },
+     {
+      "id": 16,
+      "name": "Forest",
+      "types": "Basic Land - Forest",
+      "text": "({T}: Add {G}.)"
+     },
+     {
+      "id": 17,
+      "name": "Forest",
+      "types": "Basic Land - Forest",
+      "text": "({T}: Add {G}.)"
+     },
+     {
+      "id": 18,
+      "name": "Forest",
+      "types": "Basic Land - Forest",
+      "text": "({T}: Add {G}.)"
+     },
+     {
+      "id": 19,
+      "name": "Forest",
+      "types": "Basic Land - Forest",
+      "text": "({T}: Add {G}.)"
+     },
+     {
+      "id": 20,
+      "name": "Forest",
+      "types": "Basic Land - Forest",
+      "text": "({T}: Add {G}.)"
+     },
+     {
+      "id": 21,
+      "name": "Forest",
+      "types": "Basic Land - Forest",
+      "text": "({T}: Add {G}.)",
+      "tapped": true
+     },
+     {
+      "id": 22,
+      "name": "Llanowar Reborn",
+      "types": "Land",
+      "text": "Llanowar Reborn enters tapped.\\n{T}: Add {G}.\\nGraft 1 (This land enters with a +1/+1 counter on it. Whenever a creature enters, you may move a +1/+1 counter from this land onto it.)",
+      "keywords": [
+       "Graft:1"
+      ]
+     }
+    ],
+    "lands_total": 8,
+    "lands_untapped": 7,
+    "mana_available": 7,
+    "mana_sources": [
+     "Forest: {T}: Add {G}.",
+     "Forest: {T}: Add {G}.",
+     "Forest: {T}: Add {G}.",
+     "Forest: {T}: Add {G}.",
+     "Forest: {T}: Add {G}.",
+     "Forest: {T}: Add {G}.",
+     "Llanowar Reborn: {T}: Add {G}."
+    ],
+    "graveyard": [],
+    "graveyard_count": 0,
+    "known_library": [
+     {
+      "name": "Howling Wolf",
+      "from_top": 1
+     },
+     {
+      "name": "Burst of Strength",
+      "from_bottom": 1
+     },
+     {
+      "name": "Howling Wolf",
+      "from_top": 2
+     },
+     {
+      "name": "Howling Wolf",
+      "from_bottom": 2
+     }
+    ]
+   },
+   {
+    "name": "Urza",
+    "life": 114,
+    "alive": true,
+    "hand_count": 0,
+    "library_count": 10,
+    "lands_played_this_turn": 0,
+    "max_land_plays": 1,
+    "command_zone": [
+     {
+      "id": 55,
+      "name": "Urza, Lord High Artificer",
+      "mana_cost": "{2}{U}{U}",
+      "mana_value": 4,
+      "types": "Legendary Creature - Human Artificer",
+      "is_commander": true,
+      "times_cast": 4,
+      "text": "When Urza, Lord High Artificer enters, create a 0/0 colorless Construct artifact creature token with \"This token gets +1/+1 for each artifact you control.\"\\nTap an untapped artifact you control: Add {U}.\\n{5}: Shuffle your library, then exile the top card. Until end of turn, you may play that card without paying its mana cost."
+     }
+    ],
+    "battlefield": [
+     {
+      "id": 39,
+      "name": "Soldier Token",
+      "types": "Creature - Soldier",
+      "power": 1,
+      "toughness": 1
+     },
+     {
+      "id": 40,
+      "name": "Soldier Token",
+      "types": "Creature - Soldier",
+      "power": 1,
+      "toughness": 1
+     },
+     {
+      "id": 41,
+      "name": "Soldier Token",
+      "types": "Creature - Soldier",
+      "power": 1,
+      "toughness": 1
+     },
+     {
+      "id": 38,
+      "name": "Elspeth Tirel",
+      "types": "Legendary Planeswalker - Elspeth",
+      "text": "[+2]: You gain 1 life for each creature you control.\\n[-2]: Create three 1/1 white Soldier creature tokens.\\n[-5]: Destroy all other permanents except for lands and tokens.",
+      "counters": {
+       "Loyalty": 2
+      }
+     },
+     {
+      "id": 42,
+      "name": "Elixir of Immortality",
+      "types": "Artifact",
+      "text": "{2}, {T}: You gain 5 life. Shuffle Elixir of Immortality and your graveyard into their owner's library."
+     },
+     {
+      "id": 43,
+      "name": "Angelic Chorus",
+      "types": "Enchantment",
+      "text": "Whenever a creature you control enters, you gain life equal to its toughness."
+     },
+     {
+      "id": 44,
+      "name": "Sands of Delirium",
+      "types": "Artifact",
+      "text": "{X}, {T}: Target player mills X cards.",
+      "tapped": true
+     },
+     {
+      "id": 45,
+      "name": "Plains",
+      "types": "Basic Land - Plains",
+      "text": "({T}: Add {W}.)",
+      "tapped": true
+     },
+     {
+      "id": 46,
+      "name": "Plains",
+      "types": "Basic Land - Plains",
+      "text": "({T}: Add {W}.)",
+      "tapped": true
+     },
+     {
+      "id": 47,
+      "name": "Plains",
+      "types": "Basic Land - Plains",
+      "text": "({T}: Add {W}.)",
+      "tapped": true
+     },
+     {
+      "id": 48,
+      "name": "Plains",
+      "types": "Basic Land - Plains",
+      "text": "({T}: Add {W}.)",
+      "tapped": true
+     },
+     {
+      "id": 49,
+      "name": "Plains",
+      "types": "Basic Land - Plains",
+      "text": "({T}: Add {W}.)",
+      "tapped": true
+     },
+     {
+      "id": 50,
+      "name": "Plains",
+      "types": "Basic Land - Plains",
+      "text": "({T}: Add {W}.)",
+      "tapped": true
+     },
+     {
+      "id": 51,
+      "name": "Plains",
+      "types": "Basic Land - Plains",
+      "text": "({T}: Add {W}.)",
+      "tapped": true
+     },
+     {
+      "id": 52,
+      "name": "Island",
+      "types": "Basic Land - Island",
+      "text": "({T}: Add {U}.)",
+      "tapped": true
+     },
+     {
+      "id": 53,
+      "name": "Island",
+      "types": "Basic Land - Island",
+      "text": "({T}: Add {U}.)",
+      "tapped": true
+     },
+     {
+      "id": 54,
+      "name": "Island",
+      "types": "Basic Land - Island",
+      "text": "({T}: Add {U}.)",
+      "tapped": true
+     }
+    ],
+    "lands_total": 10,
+    "lands_untapped": 0,
+    "mana_available": 0,
+    "graveyard": [],
+    "graveyard_count": 0
+   }
+  ],
+  "hand": [
+   {
+    "id": 1,
+    "name": "Scent of Ivy",
+    "mana_cost": "{G}",
+    "mana_value": 1,
+    "types": "Instant",
+    "oracle_text": "Reveal any number of green cards in your hand. Target creature gets +X/+X until end of turn, where X is the number of cards revealed this way."
+   },
+   {
+    "id": 2,
+    "name": "Howling Wolf",
+    "mana_cost": "{2}{G}{G}",
+    "mana_value": 4,
+    "types": "Creature - Wolf",
+    "oracle_text": "When Howling Wolf enters, you may search your library for up to three cards named Howling Wolf, reveal them, put them into your hand, then shuffle.",
+    "power": 2,
+    "toughness": 2
+   },
+   {
+    "id": 3,
+    "name": "Gather Courage",
+    "mana_cost": "{G}",
+    "mana_value": 1,
+    "types": "Instant",
+    "oracle_text": "Convoke (Your creatures can help cast this spell. Each creature you tap while casting this spell pays for {1} or one mana of that creature's color.)\\nTarget creature gets +2/+2 until end of turn."
+   }
+  ],
+  "stack": [],
+  "recent_log": [],
+  "log_size": 6,
+  "known_texts": {
+   "Howling Wolf": "{2}{G}{G} [Creature - Wolf 2/2] When Howling Wolf enters, you may search your library for up to three cards named Howling Wolf, reveal them, put them into your hand, then shuffle.",
+   "Burst of Strength": "{G} [Instant] Put a +1/+1 counter on target creature and untap it."
+  }
+ },
+ "kind": {
+  "opponents": 1,
+  "their_life": {
+   "Urza": 114
+  },
+  "won_by": [
+   "poison"
+  ],
+  "plays": 8,
+  "questions": 16,
+  "extra_turns": 0,
+  "shuffles": 1,
+  "attack_wins": "no",
+  "forge_ai_wins_unopposed": false,
+  "random_wins_unopposed": "0/20"
+ },
+ "measure": {},
+ "proof": {
+  "book": [
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Howling Wolf {2}{G}{G}",
+    "of": 6,
+    "then": 1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 5,
+    "then": 2
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 5,
+    "then": 3
+   },
+   {
+    "ask": [
+     "confirm",
+     "Howling Wolf",
+     "Use this optional triggered ability",
+     "MAIN1"
+    ],
+    "say": "Yes: put it on the stack",
+    "of": 2,
+    "then": 4
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "Howling Wolf",
+     "Select a card from your library (1 / 3)",
+     "MAIN1"
+    ],
+    "say": "Howling Wolf {2}{G}{G} — Creature - Wolf (3 copies)",
+    "of": 2,
+    "then": 5
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "Howling Wolf",
+     "Select a card from your library (2 / 3)",
+     "MAIN1"
+    ],
+    "say": "Howling Wolf {2}{G}{G} — Creature - Wolf (2 copies)",
+    "of": 2,
+    "then": 6
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "Howling Wolf",
+     "Select a card from your library (3 / 3)",
+     "MAIN1"
+    ],
+    "say": "Howling Wolf {2}{G}{G} — Creature - Wolf",
+    "of": 2,
+    "then": 7
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Activate Wyluli Wolf: {T}: Target creature gets +1/+1 until end of turn.",
+    "of": 5,
+    "then": 8
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Wyluli Wolf",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Rot Wolf 2/2 (yours, Battlefield)",
+    "of": 7,
+    "then": 9
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 4,
+    "then": 10
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Gather Courage {G}",
+    "of": 4,
+    "then": 11
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Gather Courage",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Rot Wolf 3/3 (yours, Battlefield)",
+    "of": 7,
+    "then": 12
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "Gather Courage",
+     "Convoke: tap up to 1 of your creatures, each paying {1} or one mana of its color",
+     "MAIN1"
+    ],
+    "say": "Timber Wolves {G} — Creature - Wolf",
+    "of": 6,
+    "then": 13
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 14
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Activate Master of the Wild Hunt: {T}: Tap all untapped Wolf creatures you control. Each Wolf tapped this way deals damage equal to its power to target creature. That creature deals damage equal to its power divided as its controller chooses among any number of those Wolves.",
+    "of": 3,
+    "then": 15
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Master of the Wild Hunt",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Master of the Wild Hunt 11/9 (yours, Battlefield)",
+    "of": 7,
+    "then": 16
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 17
+   },
+   {
+    "ask": [
+     "confirm",
+     "Master of the Wild Hunt",
+     "Yes or no",
+     "MAIN1"
+    ],
+    "say": "Yes",
+    "of": 2,
+    "then": 18
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Master of the Wild Hunt",
+     "Combat damage: 6 to divide among the blockers. How much to Wolf Token 2/2 (yours, Battlefield) (lethal is 2)?",
+     "MAIN1"
+    ],
+    "say": "0",
+    "of": 7,
+    "then": 19
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Master of the Wild Hunt",
+     "Combat damage: 6 to divide among the blockers. How much to Rot Wolf 5/5 (yours, Battlefield) (lethal is 5)?",
+     "MAIN1"
+    ],
+    "say": "0",
+    "of": 7,
+    "then": 20
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "",
+     "Order your simultaneous triggers: list all of them, the first to resolve first",
+     "MAIN1"
+    ],
+    "say": "Rot Wolf (trigger) / Rancor (trigger)",
+    "of": 1,
+    "then": 21
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 22
+   },
+   {
+    "ask": [
+     "confirm",
+     "Rot Wolf",
+     "Use this optional triggered ability",
+     "MAIN1"
+    ],
+    "say": "Yes: put it on the stack",
+    "of": 2,
+    "then": 23
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 24
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Scent of Ivy {G}",
+    "of": 4,
+    "then": 25
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Scent of Ivy",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Rot Wolf 5/5 (yours, Battlefield)",
+    "of": 5,
+    "then": 26
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 27
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Burst of Strength {G}",
+    "of": 3,
+    "then": 28
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Burst of Strength",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Rot Wolf 10/10 (yours, Battlefield)",
+    "of": 5,
+    "then": 29
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Rancor {G}",
+    "of": 2,
+    "then": 30
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Rancor",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Rot Wolf 11/11 (yours, Battlefield)",
+    "of": 5,
+    "then": 31
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Rot Wolf 13/11 [Infect, Trample]: Attack Urza, 114 life, 3 untapped creature(s)",
+    "of": 3,
+    "then": 32
+   },
+   {
+    "ask": [
+     "declare_blockers",
+     "",
+     "Declare blockers: one choice for each creature that can block",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Soldier Token 1/1: Block Xenagos's Rot Wolf 13/11 [Infect, Trample] (attacking you) / Soldier Token 1/1: Block Xenagos's Rot Wolf 13/11 [Infect, Trample] (attacking you) / Soldier Token 1/1: Block Xenagos's Rot Wolf 13/11 [Infect, Trample] (attacking you)": 33,
+     "Soldier Token 1/1: Block Xenagos's Rot Wolf 13/11 [Infect, Trample] (attacking you) / Soldier Token 1/1: Block Xenagos's Rot Wolf 13/11 [Infect, Trample] (attacking you) / Soldier Token 1/1: Don't block": 34,
+     "Soldier Token 1/1: Block Xenagos's Rot Wolf 13/11 [Infect, Trample] (attacking you) / Soldier Token 1/1: Don't block / Soldier Token 1/1: Don't block": 36,
+     "Soldier Token 1/1: Don't block / Soldier Token 1/1: Don't block / Soldier Token 1/1: Don't block": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Rot Wolf",
+     "Combat damage: 13 to divide. How much tramples over to Urza, 114 life?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "10",
+    "of": 11,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Rot Wolf",
+     "Combat damage: 13 to divide. How much tramples over to Urza, 114 life?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "10",
+    "of": 12,
+    "then": 35
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Rot Wolf",
+     "Combat damage: 3 to divide among the blockers. How much to Soldier Token 1/1 (Urza's, Battlefield) (lethal is 1)?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "1",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Rot Wolf",
+     "Combat damage: 13 to divide. How much tramples over to Urza, 114 life?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "10",
+    "of": 13,
+    "then": -1
+   }
+  ],
+  "cards": [
+   "Burst of Strength",
+   "Gather Courage",
+   "Howling Wolf",
+   "Master of the Wild Hunt",
+   "Rancor",
+   "Scent of Ivy",
+   "Wyluli Wolf"
+  ],
+  "library": "shown",
+  "runs": 12,
+  "opponents_questions": 1,
+  "whole": true
+ },
+ "source": {
+  "published": "Perplexing Chimera 4: hungry like the wolf",
+  "url": "https://perplexingchimera.com/"
+ },
+ "position": {
+  "names": [
+   "Xenagos",
+   "Urza"
+  ],
+  "round": 6,
+  "board": [
+   "activeplayer=p0",
+   "activephase=MAIN1",
+   "p0life=20",
+   "p0battlefield=Master of the Wild Hunt|Id:1|Counters:P1P1=3;Oakenform|AttachedTo:1;Rancor|AttachedTo:1;T:g_2_2_wolf|SummonSick;Rot Wolf;Timber Wolves;Wyluli Wolf;Forest;Forest;Forest;Forest;Forest;Forest;Forest|Tapped;Llanowar Reborn",
+   "p0hand=Scent of Ivy;Howling Wolf;Gather Courage",
+   "p0graveyard=",
+   "p0library=Howling Wolf;Howling Wolf;Howling Wolf;Burst of Strength",
+   "p0exile=",
+   "p1life=114",
+   "p1battlefield=Elspeth Tirel|Counters:LOYALTY=2;T:w_1_1_soldier;T:w_1_1_soldier;T:w_1_1_soldier;Elixir of Immortality;Angelic Chorus;Sands of Delirium|Tapped;Plains|Tapped;Plains|Tapped;Plains|Tapped;Plains|Tapped;Plains|Tapped;Plains|Tapped;Plains|Tapped;Island|Tapped;Island|Tapped;Island|Tapped",
+   "p1hand=",
+   "p1graveyard=",
+   "p1library=Plains;Island;Swamp;Mountain;Forest;Plains;Island;Swamp;Mountain;Forest",
+   "p1exile=",
+   "p0command=Xenagos, God of Revels|IsCommander",
+   "p1command=Urza, Lord High Artificer|IsCommander"
+  ],
+  "copies": [],
+  "commander_damage": [],
+  "commander_casts": [
+   {
+    "owner": 0,
+    "commander": "Xenagos, God of Revels",
+    "n": 4
+   },
+   {
+    "owner": 1,
+    "commander": "Urza, Lord High Artificer",
+    "n": 4
+   }
+  ]
+ }
+}

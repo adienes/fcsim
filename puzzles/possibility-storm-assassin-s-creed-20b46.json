@@ -1,0 +1,947 @@
+{
+ "id": "possibility-storm-assassin-s-creed-20b46",
+ "scored": "won if the game is won before an opponent takes a turn, or by its draw from an empty library",
+ "to_move": "Kess",
+ "commander": [
+  "Kess, Dissident Mage"
+ ],
+ "theme": "Possibility Storm - Assassin's Creed #01",
+ "shown": {
+  "hands": true,
+  "library": true
+ },
+ "view": {
+  "turn": 1,
+  "round": 6,
+  "phase": "MAIN1",
+  "active_player": "Kess",
+  "priority_player": "Kess",
+  "viewer": "Kess",
+  "is_your_turn": true,
+  "players": [
+   {
+    "name": "Kess",
+    "life": 5,
+    "alive": true,
+    "hand_count": 4,
+    "library_count": 5,
+    "lands_played_this_turn": 0,
+    "max_land_plays": 1,
+    "command_zone": [
+     {
+      "id": 19,
+      "name": "Kess, Dissident Mage",
+      "mana_cost": "{1}{U}{B}{R}",
+      "mana_value": 4,
+      "types": "Legendary Creature - Human Wizard",
+      "is_commander": true,
+      "times_cast": 4,
+      "text": "Flying\\nDuring each of your turns, you may cast an instant or sorcery spell from your graveyard. If a spell cast this way would be put into your graveyard, exile it instead."
+     }
+    ],
+    "battlefield": [
+     {
+      "id": 10,
+      "name": "Edward Kenway",
+      "types": "Legendary Creature - Human Assassin Pirate",
+      "text": "At the beginning of your end step, create a Treasure token for each tapped Assassin, Pirate, and/or Vehicle you control.\\nWhenever a Vehicle you control deals combat damage to a player, look at the top card of that player's library, then exile it face down. You may play that card for as long as it remains exiled.",
+      "power": 5,
+      "toughness": 5
+     },
+     {
+      "id": 11,
+      "name": "Adrestia",
+      "types": "Legendary Artifact - Vehicle",
+      "text": "Islandwalk (This creature can't be blocked as long as defending player controls an Island.)\\nWhenever Adrestia attacks, if an Assassin crewed it this turn, draw a card. Adrestia becomes an Assassin in addition to its other types until end of turn.\\nCrew 1",
+      "keywords": [
+       "Landwalk:Island",
+       "Crew:1"
+      ]
+     },
+     {
+      "id": 12,
+      "name": "Sword of Feast and Famine",
+      "types": "Artifact - Equipment",
+      "text": "Equipped creature gets +2/+2 and has protection from black and from green.\\nWhenever equipped creature deals combat damage to a player, that player discards a card and you untap all lands you control.\\nEquip {2}",
+      "keywords": [
+       "Equip:2"
+      ]
+     },
+     {
+      "id": 13,
+      "name": "Submerged Boneyard",
+      "types": "Land",
+      "text": "Submerged Boneyard enters tapped.\\n{T}: Add {U} or {B}."
+     },
+     {
+      "id": 14,
+      "name": "Submerged Boneyard",
+      "types": "Land",
+      "text": "Submerged Boneyard enters tapped.\\n{T}: Add {U} or {B}."
+     },
+     {
+      "id": 15,
+      "name": "Submerged Boneyard",
+      "types": "Land",
+      "text": "Submerged Boneyard enters tapped.\\n{T}: Add {U} or {B}."
+     },
+     {
+      "id": 16,
+      "name": "Submerged Boneyard",
+      "types": "Land",
+      "text": "Submerged Boneyard enters tapped.\\n{T}: Add {U} or {B}."
+     },
+     {
+      "id": 17,
+      "name": "Mountain",
+      "types": "Basic Land - Mountain",
+      "text": "({T}: Add {R}.)"
+     },
+     {
+      "id": 18,
+      "name": "Mountain",
+      "types": "Basic Land - Mountain",
+      "text": "({T}: Add {R}.)"
+     }
+    ],
+    "lands_total": 6,
+    "lands_untapped": 6,
+    "mana_available": 6,
+    "mana_sources": [
+     "Submerged Boneyard: {T}: Add {U} or {B}.",
+     "Submerged Boneyard: {T}: Add {U} or {B}.",
+     "Submerged Boneyard: {T}: Add {U} or {B}.",
+     "Submerged Boneyard: {T}: Add {U} or {B}.",
+     "Mountain: {T}: Add {R}.",
+     "Mountain: {T}: Add {R}."
+    ],
+    "graveyard": [],
+    "graveyard_count": 0,
+    "known_library": [
+     {
+      "name": "Plains",
+      "from_top": 1
+     },
+     {
+      "name": "Forest",
+      "from_bottom": 1
+     },
+     {
+      "name": "Island",
+      "from_top": 2
+     },
+     {
+      "name": "Mountain",
+      "from_bottom": 2
+     },
+     {
+      "name": "Swamp",
+      "from_top": 3
+     }
+    ]
+   },
+   {
+    "name": "Sisay",
+    "life": 5,
+    "alive": true,
+    "hand_count": 3,
+    "library_count": 5,
+    "lands_played_this_turn": 0,
+    "max_land_plays": 1,
+    "command_zone": [
+     {
+      "id": 35,
+      "name": "Sisay, Weatherlight Captain",
+      "mana_cost": "{2}{W}",
+      "mana_value": 3,
+      "types": "Legendary Creature - Human Soldier",
+      "is_commander": true,
+      "times_cast": 4,
+      "text": "Sisay, Weatherlight Captain gets +1/+1 for each color among other legendary permanents you control.\\n{W}{U}{B}{R}{G}: Search your library for a legendary permanent card with mana value less than Sisay's power, put that card onto the battlefield, then shuffle."
+     }
+    ],
+    "battlefield": [
+     {
+      "id": 30,
+      "name": "Kaalia of the Vast",
+      "types": "Legendary Creature - Human Cleric",
+      "text": "Flying\\nWhenever Kaalia of the Vast attacks an opponent, you may put an Angel, Demon, or Dragon creature card from your hand onto the battlefield tapped and attacking that opponent.",
+      "power": 5,
+      "toughness": 5,
+      "keywords": [
+       "Flying"
+      ],
+      "counters": {
+       "+1/+1": 3
+      }
+     },
+     {
+      "id": 31,
+      "name": "Nomad Outpost",
+      "types": "Land",
+      "text": "Nomad Outpost enters tapped.\\n{T}: Add {R}, {W}, or {B}.",
+      "tapped": true
+     },
+     {
+      "id": 32,
+      "name": "Nomad Outpost",
+      "types": "Land",
+      "text": "Nomad Outpost enters tapped.\\n{T}: Add {R}, {W}, or {B}.",
+      "tapped": true
+     },
+     {
+      "id": 33,
+      "name": "Nomad Outpost",
+      "types": "Land",
+      "text": "Nomad Outpost enters tapped.\\n{T}: Add {R}, {W}, or {B}.",
+      "tapped": true
+     },
+     {
+      "id": 34,
+      "name": "Nomad Outpost",
+      "types": "Land",
+      "text": "Nomad Outpost enters tapped.\\n{T}: Add {R}, {W}, or {B}.",
+      "tapped": true
+     }
+    ],
+    "lands_total": 4,
+    "lands_untapped": 0,
+    "mana_available": 0,
+    "graveyard": [],
+    "graveyard_count": 0,
+    "known_hand": [
+     "Flare of Fortitude",
+     "Marionette Apprentice",
+     "Kozilek's Command"
+    ]
+   }
+  ],
+  "hand": [
+   {
+    "id": 1,
+    "name": "Poison-Blade Mentor",
+    "mana_cost": "{1}{B}",
+    "mana_value": 2,
+    "types": "Creature - Human Assassin",
+    "oracle_text": "Deathtouch (Any amount of damage this deals to a creature is enough to destroy it.)\\nWhenever Poison-Blade Mentor attacks, another target Assassin you control gains deathtouch until end of turn.",
+    "power": 2,
+    "toughness": 1
+   },
+   {
+    "id": 2,
+    "name": "Fatal Push",
+    "mana_cost": "{B}",
+    "mana_value": 1,
+    "types": "Instant",
+    "oracle_text": "Destroy target creature if it has mana value 2 or less.\\nRevolt — Destroy that creature if it has mana value 4 or less instead if a permanent you controlled left the battlefield this turn."
+   },
+   {
+    "id": 3,
+    "name": "Terminate",
+    "mana_cost": "{B}{R}",
+    "mana_value": 2,
+    "types": "Instant",
+    "oracle_text": "Destroy target creature. It can't be regenerated."
+   },
+   {
+    "id": 4,
+    "name": "Apple of Eden, Isu Relic",
+    "mana_cost": "{4}",
+    "mana_value": 4,
+    "types": "Legendary Artifact",
+    "oracle_text": "{T}, Pay 4 life, Sacrifice Apple of Eden: Look at target opponent's hand and exile those cards face down. You may play those cards this turn, and mana of any type can be spent to cast them. Until end of turn, whenever you play a land or cast a spell this way, its owner draws a card. At the beginning of the next end step, return the exiled cards to their owner's hand. Activate only as a sorcery."
+   }
+  ],
+  "stack": [],
+  "recent_log": [],
+  "log_size": 11,
+  "known_texts": {
+   "Flare of Fortitude": "{2}{W}{W} [Instant] You may sacrifice a nontoken white creature rather than pay this spell's mana cost.\\nUntil end of turn, your life total can't change, and permanents you control gain hexproof and indestructible.",
+   "Marionette Apprentice": "{1}{B} [Creature - Human Artificer 1/2] Fabricate 1 (When this creature enters, put a +1/+1 counter on it or create a 1/1 colorless Servo artifact creature token.)\\nWhenever another creature or artifact you control is put into a graveyard from the battlefield, each opponent loses 1 life.",
+   "Kozilek's Command": "{X}{C}{C} [Kindred Instant - Eldrazi] Choose two —\\n• Target player creates X 0/1 colorless Eldrazi Spawn creature tokens with \"Sacrifice this creature: Add {C}.\"\\n• Target player scries X, then draws a card.\\n• Exile target creature with mana value X or less.\\n• Exile up to X target cards from graveyards."
+  }
+ },
+ "kind": {
+  "opponents": 1,
+  "their_life": {
+   "Sisay": 5
+  },
+  "won_by": [
+   "combat damage"
+  ],
+  "plays": 13,
+  "questions": 34,
+  "extra_turns": 0,
+  "shuffles": 0,
+  "attack_wins": "unopposed",
+  "forge_ai_wins_unopposed": true,
+  "random_wins_unopposed": "3/20"
+ },
+ "measure": {},
+ "proof": {
+  "book": [
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Apple of Eden, Isu Relic {4}",
+    "of": 7,
+    "then": 1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 4,
+    "then": 2
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Kess's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Cast Flare of Fortitude with AltCost {0}, Sacrifice a nontoken white creature": 3,
+     "Pass priority": 45
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 4,
+    "then": 4
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 4,
+    "then": 5
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Activate Apple of Eden, Isu Relic: {T}, Pay 4 life, Sacrifice CARDNAME: Look at target opponent's hand and exile those cards face down. You may play those cards this turn, and mana of any type can be spent to cast them. Until end of turn, whenever you play a land or cast a spell this way, its …",
+    "of": 7,
+    "then": 6
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 4,
+    "then": 7
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Activate Adrestia: Crew 1 (Tap any number of creatures you control with total power 1 or more: CARDNAME becomes an artifact creature until end of turn.)",
+    "of": 8,
+    "then": 8
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 4,
+    "then": 9
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Activate Sword of Feast and Famine: Equip {2} ({2}: Attach to target creature you control. Equip only as a sorcery.)",
+    "of": 7,
+    "then": 10
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Sword of Feast and Famine",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Adrestia 4/3 (yours, Battlefield)",
+    "of": 2,
+    "then": 11
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Adrestia 6/5 [Crew:1, Landwalk:Island, Protection from black, Protection from green]: Attack Sisay, 5 life, 0 untapped creature(s)",
+    "of": 2,
+    "then": 12
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "",
+     "Order your simultaneous triggers: list all of them, the first to resolve first",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "Edward Kenway (trigger) / Sword of Feast and Famine (trigger)",
+    "of": 1,
+    "then": 13
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Cast Marionette Apprentice {1}{B} from exile",
+    "of": 9,
+    "then": 14
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Pass priority",
+    "of": 5,
+    "then": 15
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Pass priority",
+    "of": 5,
+    "then": 16
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Pass priority",
+    "of": 6,
+    "then": 17
+   },
+   {
+    "ask": [
+     "confirm",
+     "Marionette Apprentice",
+     "Pay to prevent an effect",
+     "MAIN2"
+    ],
+    "say": "Don't pay",
+    "of": 2,
+    "then": 18
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Cast Poison-Blade Mentor {1}{B}",
+    "of": 9,
+    "then": 19
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Pass priority",
+    "of": 6,
+    "then": 20
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Activate Adrestia: Crew 1 (Tap any number of creatures you control with total power 1 or more: CARDNAME becomes an artifact creature until end of turn.)",
+    "of": 8,
+    "then": 21
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "Adrestia",
+     "Tap creatures to pay: Crew 1",
+     "MAIN2"
+    ],
+    "say": "Poison-Blade Mentor {1}{B} — Creature - Human Assassin, power 2",
+    "of": 4,
+    "then": 22
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Pass priority",
+    "of": 6,
+    "then": 23
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Pass priority (go on to the next step)",
+    "of": 8,
+    "then": 24
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "",
+     "Order your simultaneous triggers: list all of them, the first to resolve first",
+     "END_OF_TURN"
+    ],
+    "say": "Edward Kenway (trigger) / Apple of Eden, Isu Relic (trigger)",
+    "of": 1,
+    "then": 25
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "END_OF_TURN"
+    ],
+    "say": "Pass priority",
+    "of": 6,
+    "then": 26
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "END_OF_TURN"
+    ],
+    "say": "Pass priority",
+    "of": 7,
+    "then": 27
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "END_OF_TURN"
+    ],
+    "say": "Pass priority",
+    "of": 6,
+    "then": 28
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "CLEANUP"
+    ],
+    "say": "Activate Treasure Token: {T}, Sacrifice this token: Add one mana of any color.",
+    "of": 6,
+    "then": 29
+   },
+   {
+    "ask": [
+     "choose_entity",
+     "Treasure Token",
+     "Select Mana to Produce",
+     "CLEANUP"
+    ],
+    "say": "black",
+    "of": 5,
+    "then": 30
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "CLEANUP"
+    ],
+    "say": "Activate Treasure Token: {T}, Sacrifice this token: Add one mana of any color.",
+    "of": 6,
+    "then": 31
+   },
+   {
+    "ask": [
+     "choose_entity",
+     "Treasure Token",
+     "Select Mana to Produce",
+     "CLEANUP"
+    ],
+    "say": "black",
+    "of": 5,
+    "then": 32
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "CLEANUP"
+    ],
+    "say": "Activate Treasure Token: {T}, Sacrifice this token: Add one mana of any color.",
+    "of": 6,
+    "then": 33
+   },
+   {
+    "ask": [
+     "choose_entity",
+     "Treasure Token",
+     "Select Mana to Produce",
+     "CLEANUP"
+    ],
+    "say": "red",
+    "of": 5,
+    "then": 34
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "CLEANUP"
+    ],
+    "say": "Cast Fatal Push {B}",
+    "of": 5,
+    "then": 35
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Fatal Push",
+     "Choose targets",
+     "CLEANUP"
+    ],
+    "say": "Poison-Blade Mentor 2/1 (yours, Battlefield)",
+    "of": 4,
+    "then": 36
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "CLEANUP"
+    ],
+    "say": "Cast Terminate {B}{R}",
+    "of": 4,
+    "then": 37
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Terminate",
+     "Choose targets",
+     "CLEANUP"
+    ],
+    "say": "Edward Kenway 5/5 (yours, Battlefield)",
+    "of": 4,
+    "then": 38
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "CLEANUP"
+    ],
+    "say": "Pass priority",
+    "of": 1,
+    "then": 39
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "CLEANUP"
+    ],
+    "say": "Pass priority",
+    "of": 1,
+    "then": 40
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "CLEANUP"
+    ],
+    "say": "Pass priority",
+    "of": 1,
+    "then": 41
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "CLEANUP"
+    ],
+    "say": "Pass priority",
+    "of": 1,
+    "then": 42
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "CLEANUP"
+    ],
+    "say": "Pass priority",
+    "of": 1,
+    "then": 43
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "CLEANUP"
+    ],
+    "say": "Pass priority",
+    "of": 1,
+    "then": 44
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "CLEANUP"
+    ],
+    "say": "Pass priority",
+    "of": 1,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Activate Apple of Eden, Isu Relic: {T}, Pay 4 life, Sacrifice CARDNAME: Look at target opponent's hand and exile those cards face down. You may play those cards this turn, and mana of any type can be spent to cast them. Until end of turn, whenever you play a land or cast a spell this way, its …",
+    "of": 7,
+    "then": 46
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 4,
+    "then": 47
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Kess's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Cast Flare of Fortitude with AltCost {0}, Sacrifice a nontoken white creature": 48,
+     "Pass priority": 49
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 4,
+    "then": 6
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Fatal Push {B}",
+    "of": 8,
+    "then": 50
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Fatal Push",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Kaalia of the Vast 5/5 (Sisay's, Battlefield)",
+    "of": 2,
+    "then": 51
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 52
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority (go on to the next step)",
+    "of": 2,
+    "then": 53
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_BEGIN"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 54
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Edward Kenway 5/5: Attack Sisay, 5 life, 0 untapped creature(s)",
+    "of": 2,
+    "then": -1
+   }
+  ],
+  "cards": [
+   "Adrestia",
+   "Apple of Eden, Isu Relic",
+   "Fatal Push",
+   "Flare of Fortitude",
+   "Marionette Apprentice",
+   "Poison-Blade Mentor",
+   "Sword of Feast and Famine",
+   "Terminate",
+   "Treasure Token"
+  ],
+  "library": "shown",
+  "runs": 9,
+  "opponents_questions": 2,
+  "whole": true
+ },
+ "source": {
+  "published": "Possibility Storm - Assassin's Creed #01",
+  "url": "https://i1.wp.com/www.possibilitystorm.com/wp-content/uploads/2024/07/latest-scaled.jpg?ssl=1"
+ },
+ "position": {
+  "names": [
+   "Kess",
+   "Sisay"
+  ],
+  "round": 6,
+  "board": [
+   "turn=1",
+   "activeplayer=p0",
+   "activephase=MAIN1",
+   "p0life=5",
+   "p0hand=Poison-Blade Mentor;Fatal Push;Terminate;Apple of Eden, Isu Relic",
+   "p0battlefield=Edward Kenway;Adrestia;Sword of Feast and Famine;Submerged Boneyard;Submerged Boneyard;Submerged Boneyard;Submerged Boneyard;Mountain;Mountain",
+   "p1life=5",
+   "p1hand=Flare of Fortitude;Marionette Apprentice;Kozilek's Command",
+   "p1library=Opt;Opt;Opt;Opt;Opt",
+   "p1battlefield=Kaalia of the Vast|Counters:P1P1=3;Nomad Outpost|Tapped;Nomad Outpost|Tapped;Nomad Outpost|Tapped;Nomad Outpost|Tapped",
+   "p0library=Plains;Island;Swamp;Mountain;Forest",
+   "p0command=Kess, Dissident Mage|IsCommander",
+   "p1command=Sisay, Weatherlight Captain|IsCommander"
+  ],
+  "copies": [],
+  "commander_damage": [],
+  "commander_casts": [
+   {
+    "owner": 0,
+    "commander": "Kess, Dissident Mage",
+    "n": 4
+   },
+   {
+    "owner": 1,
+    "commander": "Sisay, Weatherlight Captain",
+    "n": 4
+   }
+  ]
+ }
+}

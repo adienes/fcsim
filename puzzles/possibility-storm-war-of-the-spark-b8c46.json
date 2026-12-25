@@ -1,0 +1,777 @@
+{
+ "id": "possibility-storm-war-of-the-spark-b8c46",
+ "scored": "won if the game is won before an opponent takes a turn, or by its draw from an empty library",
+ "to_move": "Kaalia of the Vast",
+ "commander": [
+  "Kaalia of the Vast"
+ ],
+ "theme": "Possibility Storm - War of the Spark #01",
+ "shown": {
+  "hands": true,
+  "library": true
+ },
+ "view": {
+  "turn": 1,
+  "round": 6,
+  "phase": "MAIN1",
+  "active_player": "Kaalia of the Vast",
+  "priority_player": "Kaalia of the Vast",
+  "viewer": "Kaalia of the Vast",
+  "is_your_turn": true,
+  "players": [
+   {
+    "name": "Kaalia of the Vast",
+    "life": 20,
+    "alive": true,
+    "hand_count": 4,
+    "library_count": 5,
+    "lands_played_this_turn": 0,
+    "max_land_plays": 1,
+    "command_zone": [
+     {
+      "id": 18,
+      "name": "Kaalia of the Vast",
+      "mana_cost": "{1}{R}{W}{B}",
+      "mana_value": 4,
+      "types": "Legendary Creature - Human Cleric",
+      "is_commander": true,
+      "times_cast": 4,
+      "text": "Flying\\nWhenever Kaalia of the Vast attacks an opponent, you may put an Angel, Demon, or Dragon creature card from your hand onto the battlefield tapped and attacking that opponent."
+     }
+    ],
+    "battlefield": [
+     {
+      "id": 11,
+      "name": "Zombie Army",
+      "types": "Creature - Zombie Army",
+      "power": 5,
+      "toughness": 2,
+      "equipped_by": [
+       "Forebear's Blade"
+      ],
+      "keywords": [
+       "Trample",
+       "Vigilance"
+      ],
+      "counters": {
+       "+1/+1": 2
+      }
+     },
+     {
+      "id": 10,
+      "name": "Dreadhorde Twins",
+      "types": "Creature - Zombie Jackal Warrior",
+      "text": "When Dreadhorde Twins enters, amass Zombies 2. (Put two +1/+1 counters on an Army you control. It's also a Zombie. If you don't control an Army, create a 0/0 black Zombie Army creature token first.)\\nZombie tokens you control have trample.",
+      "power": 2,
+      "toughness": 2
+     },
+     {
+      "id": 12,
+      "name": "Dreadhorde Twins",
+      "types": "Creature - Zombie Jackal Warrior",
+      "text": "When Dreadhorde Twins enters, amass Zombies 2. (Put two +1/+1 counters on an Army you control. It's also a Zombie. If you don't control an Army, create a 0/0 black Zombie Army creature token first.)\\nZombie tokens you control have trample.",
+      "power": 2,
+      "toughness": 2
+     },
+     {
+      "id": 13,
+      "name": "Clifftop Retreat",
+      "types": "Land",
+      "text": "Clifftop Retreat enters tapped unless you control a Mountain or a Plains.\\n{T}: Add {R} or {W}."
+     },
+     {
+      "id": 14,
+      "name": "Plains",
+      "types": "Basic Land - Plains",
+      "text": "({T}: Add {W}.)"
+     },
+     {
+      "id": 15,
+      "name": "Swamp",
+      "types": "Basic Land - Swamp",
+      "text": "({T}: Add {B}.)"
+     },
+     {
+      "id": 16,
+      "name": "Swamp",
+      "types": "Basic Land - Swamp",
+      "text": "({T}: Add {B}.)"
+     },
+     {
+      "id": 17,
+      "name": "Forebear's Blade",
+      "types": "Artifact - Equipment",
+      "text": "Equipped creature gets +3/+0 and has vigilance and trample.\\nWhenever equipped creature dies, attach Forebear's Blade to target creature you control.\\nEquip {3}",
+      "attached_to": "Zombie Army",
+      "attached_to_id": 11,
+      "keywords": [
+       "Equip:3"
+      ]
+     }
+    ],
+    "lands_total": 4,
+    "lands_untapped": 4,
+    "mana_available": 4,
+    "mana_sources": [
+     "Clifftop Retreat: {T}: Add {R} or {W}.",
+     "Plains: {T}: Add {W}.",
+     "Swamp: {T}: Add {B}.",
+     "Swamp: {T}: Add {B}."
+    ],
+    "graveyard": [],
+    "graveyard_count": 0,
+    "known_library": [
+     {
+      "name": "Plains",
+      "from_top": 1
+     },
+     {
+      "name": "Forest",
+      "from_bottom": 1
+     },
+     {
+      "name": "Island",
+      "from_top": 2
+     },
+     {
+      "name": "Mountain",
+      "from_bottom": 2
+     },
+     {
+      "name": "Swamp",
+      "from_top": 3
+     }
+    ]
+   },
+   {
+    "name": "Olivia Voldaren",
+    "life": 4,
+    "alive": true,
+    "hand_count": 0,
+    "library_count": 10,
+    "lands_played_this_turn": 0,
+    "max_land_plays": 1,
+    "command_zone": [
+     {
+      "id": 36,
+      "name": "Olivia Voldaren",
+      "mana_cost": "{2}{B}{R}",
+      "mana_value": 4,
+      "types": "Legendary Creature - Vampire",
+      "is_commander": true,
+      "times_cast": 4,
+      "text": "Flying\\n{1}{R}: Olivia Voldaren deals 1 damage to another target creature. That creature becomes a Vampire in addition to its other types. Put a +1/+1 counter on Olivia Voldaren.\\n{3}{B}{B}: Gain control of target Vampire for as long as you control Olivia Voldaren."
+     }
+    ],
+    "battlefield": [
+     {
+      "id": 31,
+      "name": "Domri, Anarch of Bolas",
+      "types": "Legendary Planeswalker - Domri",
+      "text": "Creatures you control get +1/+0.\\n[+1]: Add {R} or {G}. Creature spells you cast this turn can't be countered.\\n[-2]: Target creature you control fights target creature you don't control.",
+      "counters": {
+       "Loyalty": 2
+      }
+     },
+     {
+      "id": 32,
+      "name": "Dire Fleet Daredevil",
+      "types": "Creature - Human Pirate",
+      "text": "First strike\\nWhen Dire Fleet Daredevil enters, exile target instant or sorcery card from an opponent's graveyard. You may cast it this turn, and you may spend mana as though it were mana of any type to cast that spell. If that spell would be put into a graveyard this turn, exile it instead.",
+      "power": 3,
+      "toughness": 1,
+      "keywords": [
+       "First Strike"
+      ]
+     },
+     {
+      "id": 33,
+      "name": "Dire Fleet Daredevil",
+      "types": "Creature - Human Pirate",
+      "text": "First strike\\nWhen Dire Fleet Daredevil enters, exile target instant or sorcery card from an opponent's graveyard. You may cast it this turn, and you may spend mana as though it were mana of any type to cast that spell. If that spell would be put into a graveyard this turn, exile it instead.",
+      "power": 3,
+      "toughness": 1,
+      "keywords": [
+       "First Strike"
+      ]
+     },
+     {
+      "id": 34,
+      "name": "Dire Fleet Daredevil",
+      "types": "Creature - Human Pirate",
+      "text": "First strike\\nWhen Dire Fleet Daredevil enters, exile target instant or sorcery card from an opponent's graveyard. You may cast it this turn, and you may spend mana as though it were mana of any type to cast that spell. If that spell would be put into a graveyard this turn, exile it instead.",
+      "power": 3,
+      "toughness": 1,
+      "keywords": [
+       "First Strike"
+      ]
+     },
+     {
+      "id": 35,
+      "name": "Evolution Sage",
+      "types": "Creature - Elf Druid",
+      "text": "Landfall — Whenever a land you control enters, proliferate. (Choose any number of permanents and/or players, then give each another counter of each kind already there.)",
+      "power": 4,
+      "toughness": 2
+     }
+    ],
+    "lands_total": 0,
+    "lands_untapped": 0,
+    "mana_available": 0,
+    "graveyard": [],
+    "graveyard_count": 0
+   }
+  ],
+  "hand": [
+   {
+    "id": 1,
+    "name": "Martyr for the Cause",
+    "mana_cost": "{1}{W}",
+    "mana_value": 2,
+    "types": "Creature - Human Soldier",
+    "oracle_text": "When Martyr for the Cause dies, proliferate. (Choose any number of permanents and/or players, then give each another counter of each kind already there.)",
+    "power": 2,
+    "toughness": 2
+   },
+   {
+    "id": 2,
+    "name": "Spark Harvest",
+    "mana_cost": "{B}",
+    "mana_value": 1,
+    "types": "Sorcery",
+    "oracle_text": "As an additional cost to cast this spell, sacrifice a creature or pay {3}{B}.\\nDestroy target creature or planeswalker."
+   },
+   {
+    "id": 3,
+    "name": "Dreadhorde Twins",
+    "mana_cost": "{3}{R}",
+    "mana_value": 4,
+    "types": "Creature - Zombie Jackal Warrior",
+    "oracle_text": "When Dreadhorde Twins enters, amass Zombies 2. (Put two +1/+1 counters on an Army you control. It's also a Zombie. If you don't control an Army, create a 0/0 black Zombie Army creature token first.)\\nZombie tokens you control have trample.",
+    "power": 2,
+    "toughness": 2
+   },
+   {
+    "id": 4,
+    "name": "Resolute Watchdog",
+    "mana_cost": "{W}",
+    "mana_value": 1,
+    "types": "Creature - Dog",
+    "oracle_text": "Defender\\n{1}, Sacrifice Resolute Watchdog: Target creature you control gains indestructible until end of turn. (Damage and effects that say \"destroy\" don't destroy it.)",
+    "power": 1,
+    "toughness": 3
+   }
+  ],
+  "stack": [],
+  "recent_log": [],
+  "log_size": 4
+ },
+ "kind": {
+  "opponents": 1,
+  "their_life": {
+   "Olivia Voldaren": 4
+  },
+  "won_by": [
+   "combat damage"
+  ],
+  "plays": 4,
+  "questions": 8,
+  "extra_turns": 0,
+  "shuffles": 0,
+  "attack_wins": "unopposed",
+  "forge_ai_wins_unopposed": false,
+  "random_wins_unopposed": "10/20"
+ },
+ "measure": {
+  "score": 42.9,
+  "bits": 13.8,
+  "decisions": 13,
+  "losing": 11,
+  "trapped": 6,
+  "plays": 3,
+  "forks": 0,
+  "first": [
+   5,
+   6
+  ],
+  "pages": 38
+ },
+ "proof": {
+  "book": [
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Resolute Watchdog {W}",
+    "of": 6,
+    "then": 1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Spark Harvest {B}, Sacrifice a creature",
+    "of": 5,
+    "then": 2
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Spark Harvest",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Evolution Sage 4/2 (Olivia Voldaren's, Battlefield)",
+    "of": 6,
+    "then": 3
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "Spark Harvest",
+     "Sacrifice 1 to pay: Sacrifice a creature",
+     "MAIN1"
+    ],
+    "say": "Zombie Army — Creature - Zombie Army",
+    "of": 3,
+    "then": 4
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Forebear's Blade",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Dreadhorde Twins 2/2 (yours, Battlefield) (2 copies)",
+    "of": 2,
+    "then": 5
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 6
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 7
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority (go on to the next step)",
+    "of": 3,
+    "then": 8
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Dreadhorde Twins 2/2: Attack Olivia Voldaren, 4 life, 3 untapped creature(s) / Dreadhorde Twins 5/2 [Trample, Vigilance]: Attack Olivia Voldaren, 4 life, 3 untapped creature(s)",
+    "of": 9,
+    "then": 9
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 10
+   },
+   {
+    "ask": [
+     "declare_blockers",
+     "",
+     "Declare blockers: one choice for each creature that can block",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Dire Fleet Daredevil 3/1 [First Strike]: Block Kaalia of the Vast's Dreadhorde Twins 5/2 [Trample, Vigilance] (attacking you) / Dire Fleet Daredevil 3/1 [First Strike]: Block Kaalia of the Vast's Dreadhorde Twins 5/2 [Trample, Vigilance] (attacking you) / Dire Fleet Daredevil 3/1 [First Strike]: Block Kaalia of the Vast's Dreadhorde Twins 5/2 [Trample, Vigilance] (attacking you)": 11,
+     "Dire Fleet Daredevil 3/1 [First Strike]: Block Kaalia of the Vast's Dreadhorde Twins 2/2 (attacking you) / Dire Fleet Daredevil 3/1 [First Strike]: Block Kaalia of the Vast's Dreadhorde Twins 5/2 [Trample, Vigilance] (attacking you) / Dire Fleet Daredevil 3/1 [First Strike]: Block Kaalia of the Vast's Dreadhorde Twins 5/2 [Trample, Vigilance] (attacking you)": 14,
+     "Dire Fleet Daredevil 3/1 [First Strike]: Block Kaalia of the Vast's Dreadhorde Twins 5/2 [Trample, Vigilance] (attacking you) / Dire Fleet Daredevil 3/1 [First Strike]: Block Kaalia of the Vast's Dreadhorde Twins 5/2 [Trample, Vigilance] (attacking you) / Dire Fleet Daredevil 3/1 [First Strike]: Don't block": 17,
+     "Dire Fleet Daredevil 3/1 [First Strike]: Block Kaalia of the Vast's Dreadhorde Twins 2/2 (attacking you) / Dire Fleet Daredevil 3/1 [First Strike]: Block Kaalia of the Vast's Dreadhorde Twins 2/2 (attacking you) / Dire Fleet Daredevil 3/1 [First Strike]: Block Kaalia of the Vast's Dreadhorde Twins 5/2 [Trample, Vigilance] (attacking you)": 21,
+     "Dire Fleet Daredevil 3/1 [First Strike]: Block Kaalia of the Vast's Dreadhorde Twins 2/2 (attacking you) / Dire Fleet Daredevil 3/1 [First Strike]: Block Kaalia of the Vast's Dreadhorde Twins 5/2 [Trample, Vigilance] (attacking you) / Dire Fleet Daredevil 3/1 [First Strike]: Don't block": 24,
+     "Dire Fleet Daredevil 3/1 [First Strike]: Block Kaalia of the Vast's Dreadhorde Twins 5/2 [Trample, Vigilance] (attacking you) / Dire Fleet Daredevil 3/1 [First Strike]: Don't block / Dire Fleet Daredevil 3/1 [First Strike]: Don't block": 27,
+     "Dire Fleet Daredevil 3/1 [First Strike]: Block Kaalia of the Vast's Dreadhorde Twins 2/2 (attacking you) / Dire Fleet Daredevil 3/1 [First Strike]: Block Kaalia of the Vast's Dreadhorde Twins 2/2 (attacking you) / Dire Fleet Daredevil 3/1 [First Strike]: Block Kaalia of the Vast's Dreadhorde Twins 2/2 (attacking you)": 30,
+     "Dire Fleet Daredevil 3/1 [First Strike]: Block Kaalia of the Vast's Dreadhorde Twins 2/2 (attacking you) / Dire Fleet Daredevil 3/1 [First Strike]: Block Kaalia of the Vast's Dreadhorde Twins 2/2 (attacking you) / Dire Fleet Daredevil 3/1 [First Strike]: Don't block": 32,
+     "Dire Fleet Daredevil 3/1 [First Strike]: Block Kaalia of the Vast's Dreadhorde Twins 2/2 (attacking you) / Dire Fleet Daredevil 3/1 [First Strike]: Don't block / Dire Fleet Daredevil 3/1 [First Strike]: Don't block": 34,
+     "Dire Fleet Daredevil 3/1 [First Strike]: Don't block / Dire Fleet Daredevil 3/1 [First Strike]: Don't block / Dire Fleet Daredevil 3/1 [First Strike]: Don't block": 36
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Activate Resolute Watchdog: {1}, Sacrifice CARDNAME: Target creature you control gains indestructible until end of turn.",
+    "of": 2,
+    "then": 12
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Resolute Watchdog",
+     "Choose targets",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Dreadhorde Twins 5/2 (yours, Battlefield)",
+    "of": 3,
+    "then": 13
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Dreadhorde Twins",
+     "Combat damage: 5 to divide. How much tramples over to Olivia Voldaren, 4 life?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "2",
+    "of": 3,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Activate Resolute Watchdog: {1}, Sacrifice CARDNAME: Target creature you control gains indestructible until end of turn.",
+    "of": 2,
+    "then": 15
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Resolute Watchdog",
+     "Choose targets",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Dreadhorde Twins 2/2 (yours, Battlefield)",
+    "of": 3,
+    "then": 16
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Dreadhorde Twins",
+     "Combat damage: 5 to divide. How much tramples over to Olivia Voldaren, 4 life?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "4",
+    "of": 5,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Activate Resolute Watchdog: {1}, Sacrifice CARDNAME: Target creature you control gains indestructible until end of turn.",
+    "of": 2,
+    "then": 18
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Resolute Watchdog",
+     "Choose targets",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Dreadhorde Twins 5/2 (yours, Battlefield)",
+    "of": 3,
+    "then": 19
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Dreadhorde Twins",
+     "Combat damage: 5 to divide. How much tramples over to Olivia Voldaren, 4 life?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "2",
+    "of": 4,
+    "then": 20
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Dreadhorde Twins",
+     "Combat damage: 3 to divide among the blockers. How much to Dire Fleet Daredevil 3/1 (Olivia Voldaren's, Battlefield) (lethal is 1)?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "2",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Activate Resolute Watchdog: {1}, Sacrifice CARDNAME: Target creature you control gains indestructible until end of turn.",
+    "of": 2,
+    "then": 22
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Resolute Watchdog",
+     "Choose targets",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Dreadhorde Twins 5/2 (yours, Battlefield)",
+    "of": 3,
+    "then": 23
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Dreadhorde Twins",
+     "Combat damage: 5 to divide. How much tramples over to Olivia Voldaren, 4 life?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "4",
+    "of": 5,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Activate Resolute Watchdog: {1}, Sacrifice CARDNAME: Target creature you control gains indestructible until end of turn.",
+    "of": 2,
+    "then": 25
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Resolute Watchdog",
+     "Choose targets",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Dreadhorde Twins 5/2 (yours, Battlefield)",
+    "of": 3,
+    "then": 26
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Dreadhorde Twins",
+     "Combat damage: 5 to divide. How much tramples over to Olivia Voldaren, 4 life?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "4",
+    "of": 5,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Activate Resolute Watchdog: {1}, Sacrifice CARDNAME: Target creature you control gains indestructible until end of turn.",
+    "of": 2,
+    "then": 28
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Resolute Watchdog",
+     "Choose targets",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Dreadhorde Twins 5/2 (yours, Battlefield)",
+    "of": 3,
+    "then": 29
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Dreadhorde Twins",
+     "Combat damage: 5 to divide. How much tramples over to Olivia Voldaren, 4 life?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "4",
+    "of": 5,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Activate Resolute Watchdog: {1}, Sacrifice CARDNAME: Target creature you control gains indestructible until end of turn.",
+    "of": 2,
+    "then": 31
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Resolute Watchdog",
+     "Choose targets",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Dreadhorde Twins 5/2 (yours, Battlefield)",
+    "of": 3,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Activate Resolute Watchdog: {1}, Sacrifice CARDNAME: Target creature you control gains indestructible until end of turn.",
+    "of": 2,
+    "then": 33
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Resolute Watchdog",
+     "Choose targets",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Dreadhorde Twins 5/2 (yours, Battlefield)",
+    "of": 3,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Activate Resolute Watchdog: {1}, Sacrifice CARDNAME: Target creature you control gains indestructible until end of turn.",
+    "of": 2,
+    "then": 35
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Resolute Watchdog",
+     "Choose targets",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Dreadhorde Twins 5/2 (yours, Battlefield)",
+    "of": 3,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Activate Resolute Watchdog: {1}, Sacrifice CARDNAME: Target creature you control gains indestructible until end of turn.",
+    "of": 2,
+    "then": 37
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Resolute Watchdog",
+     "Choose targets",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Dreadhorde Twins 5/2 (yours, Battlefield)",
+    "of": 3,
+    "then": -1
+   }
+  ],
+  "cards": [
+   "Resolute Watchdog",
+   "Spark Harvest"
+  ],
+  "library": "shown",
+  "runs": 30,
+  "opponents_questions": 1,
+  "whole": true
+ },
+ "source": {
+  "published": "Possibility Storm - War of the Spark #01",
+  "url": "http://www.possibilitystorm.com/wp-content/uploads/2019/05/111.-WAR1.jpg"
+ },
+ "position": {
+  "names": [
+   "Kaalia of the Vast",
+   "Olivia Voldaren"
+  ],
+  "round": 6,
+  "board": [
+   "p0life=20",
+   "p1life=4",
+   "turn=1",
+   "activeplayer=p0",
+   "activephase=MAIN1",
+   "p0hand=Martyr for the Cause;Spark Harvest;Dreadhorde Twins;Resolute Watchdog",
+   "p0battlefield=Dreadhorde Twins;t:Zombie Army,P:0,T:0,Cost:no cost,Color:B,Types:Creature-Zombie-Army,Image:b_0_0_zombie_army3_war,Keywords:|Id:7|Counters:P1P1=2;Dreadhorde Twins;Clifftop Retreat|NoETBTrigs;Plains;Swamp;Swamp;Forebear's Blade|AttachedTo:7",
+   "p1battlefield=Domri, Anarch of Bolas|Counters:LOYALTY=2;Dire Fleet Daredevil;Dire Fleet Daredevil;Dire Fleet Daredevil;Evolution Sage",
+   "p0library=Plains;Island;Swamp;Mountain;Forest",
+   "p1library=Plains;Island;Swamp;Mountain;Forest;Plains;Island;Swamp;Mountain;Forest",
+   "p0command=Kaalia of the Vast|IsCommander",
+   "p1command=Olivia Voldaren|IsCommander"
+  ],
+  "copies": [],
+  "commander_damage": [],
+  "commander_casts": [
+   {
+    "owner": 0,
+    "commander": "Kaalia of the Vast",
+    "n": 4
+   },
+   {
+    "owner": 1,
+    "commander": "Olivia Voldaren",
+    "n": 4
+   }
+  ]
+ }
+}

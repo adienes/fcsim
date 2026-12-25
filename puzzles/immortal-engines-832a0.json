@@ -1,0 +1,622 @@
+{
+ "id": "immortal-engines-832a0",
+ "scored": "won if the game is won before an opponent takes a turn, or by its draw from an empty library",
+ "to_move": "Rafiq of the Many",
+ "commander": [
+  "Rafiq of the Many"
+ ],
+ "theme": "immortal engines",
+ "shown": {
+  "hands": true,
+  "library": true
+ },
+ "view": {
+  "turn": 1,
+  "round": 6,
+  "phase": "MAIN1",
+  "active_player": "Rafiq of the Many",
+  "priority_player": "Rafiq of the Many",
+  "viewer": "Rafiq of the Many",
+  "is_your_turn": true,
+  "players": [
+   {
+    "name": "Rafiq of the Many",
+    "life": 5,
+    "alive": true,
+    "hand_count": 3,
+    "library_count": 5,
+    "lands_played_this_turn": 0,
+    "max_land_plays": 1,
+    "command_zone": [
+     {
+      "id": 19,
+      "name": "Rafiq of the Many",
+      "mana_cost": "{1}{G}{W}{U}",
+      "mana_value": 4,
+      "types": "Legendary Creature - Human Knight",
+      "is_commander": true,
+      "times_cast": 4,
+      "text": "Exalted (Whenever a creature you control attacks alone, that creature gets +1/+1 until end of turn.)\\nWhenever a creature you control attacks alone, it gains double strike until end of turn."
+     }
+    ],
+    "battlefield": [
+     {
+      "id": 9,
+      "name": "Hornet Nest",
+      "types": "Creature - Insect",
+      "text": "Defender (This creature can't attack.)\\nWhenever Hornet Nest is dealt damage, create that many 1/1 green Insect creature tokens with flying and deathtouch. (Any amount of damage a creature with deathtouch deals to a creature is enough to destroy it.)",
+      "power": 0,
+      "toughness": 2,
+      "keywords": [
+       "Defender"
+      ]
+     },
+     {
+      "id": 10,
+      "name": "Noble Hierarch",
+      "types": "Creature - Human Druid",
+      "text": "Exalted (Whenever a creature you control attacks alone, that creature gets +1/+1 until end of turn.)\\n{T}: Add {G}, {W}, or {U}.",
+      "power": 0,
+      "toughness": 1,
+      "keywords": [
+       "Exalted"
+      ]
+     },
+     {
+      "id": 11,
+      "name": "Ulvenwald Tracker",
+      "types": "Creature - Human Shaman",
+      "text": "{1}{G}, {T}: Target creature you control fights another target creature.",
+      "power": 1,
+      "toughness": 1
+     },
+     {
+      "id": 12,
+      "name": "Wickerbough Elder",
+      "types": "Creature - Treefolk Shaman",
+      "text": "Wickerbough Elder enters with a -1/-1 counter on it.\\n{G}, Remove a -1/-1 counter from Wickerbough Elder: Destroy target artifact or enchantment.",
+      "power": 4,
+      "toughness": 4,
+      "keywords": [
+       "etbCounter:M1M1:1"
+      ]
+     },
+     {
+      "id": 13,
+      "name": "Wingcrafter",
+      "types": "Creature - Human Wizard",
+      "text": "Soulbond (You may pair this creature with another unpaired creature when either enters. They remain paired for as long as you control both of them.)\\nAs long as Wingcrafter is paired with another creature, both creatures have flying.",
+      "power": 1,
+      "toughness": 1,
+      "keywords": [
+       "Soulbond"
+      ]
+     },
+     {
+      "id": 14,
+      "name": "Forest",
+      "types": "Basic Land - Forest",
+      "text": "({T}: Add {G}.)"
+     },
+     {
+      "id": 15,
+      "name": "Forest",
+      "types": "Basic Land - Forest",
+      "text": "({T}: Add {G}.)"
+     },
+     {
+      "id": 16,
+      "name": "Forest",
+      "types": "Basic Land - Forest",
+      "text": "({T}: Add {G}.)"
+     },
+     {
+      "id": 17,
+      "name": "Island",
+      "types": "Basic Land - Island",
+      "text": "({T}: Add {U}.)"
+     },
+     {
+      "id": 18,
+      "name": "Island",
+      "types": "Basic Land - Island",
+      "text": "({T}: Add {U}.)"
+     }
+    ],
+    "lands_total": 5,
+    "lands_untapped": 5,
+    "mana_available": 6,
+    "mana_sources": [
+     "Noble Hierarch: {T}: Add {W}, {U}, {G}.",
+     "Forest: {T}: Add {G}.",
+     "Forest: {T}: Add {G}.",
+     "Forest: {T}: Add {G}.",
+     "Island: {T}: Add {U}.",
+     "Island: {T}: Add {U}."
+    ],
+    "graveyard": [],
+    "graveyard_count": 0,
+    "known_library": [
+     {
+      "name": "Plains",
+      "from_top": 1
+     },
+     {
+      "name": "Forest",
+      "from_bottom": 1
+     },
+     {
+      "name": "Island",
+      "from_top": 2
+     },
+     {
+      "name": "Mountain",
+      "from_bottom": 2
+     },
+     {
+      "name": "Swamp",
+      "from_top": 3
+     }
+    ]
+   },
+   {
+    "name": "Sisay",
+    "life": 8,
+    "alive": true,
+    "hand_count": 0,
+    "library_count": 10,
+    "lands_played_this_turn": 0,
+    "max_land_plays": 1,
+    "command_zone": [
+     {
+      "id": 54,
+      "name": "Sisay, Weatherlight Captain",
+      "mana_cost": "{2}{W}",
+      "mana_value": 3,
+      "types": "Legendary Creature - Human Soldier",
+      "is_commander": true,
+      "times_cast": 4,
+      "text": "Sisay, Weatherlight Captain gets +1/+1 for each color among other legendary permanents you control.\\n{W}{U}{B}{R}{G}: Search your library for a legendary permanent card with mana value less than Sisay's power, put that card onto the battlefield, then shuffle."
+     }
+    ],
+    "battlefield": [
+     {
+      "id": 41,
+      "name": "Nefarious Lich",
+      "types": "Enchantment",
+      "text": "If damage would be dealt to you, exile that many cards from your graveyard instead. If you can't, you lose the game.\\nIf you would gain life, draw that many cards instead.\\nWhen Nefarious Lich leaves the battlefield, you lose the game."
+     },
+     {
+      "id": 42,
+      "name": "Transcendence",
+      "types": "Enchantment",
+      "text": "You don't lose the game for having 0 or less life.\\nWhen you have 20 or more life, you lose the game.\\nWhenever you lose life, you gain 2 life for each 1 life you lost. (Damage dealt to you causes you to lose life.)"
+     },
+     {
+      "id": 43,
+      "name": "Liability",
+      "types": "Enchantment",
+      "text": "Whenever a nontoken permanent is put into a player's graveyard from the battlefield, that player loses 1 life."
+     },
+     {
+      "id": 44,
+      "name": "Orzhov Guildmage",
+      "types": "Creature - Human Wizard",
+      "text": "{2}{W}: Target player gains 1 life.\\n{2}{B}: Each player loses 1 life.",
+      "power": 2,
+      "toughness": 2
+     },
+     {
+      "id": 45,
+      "name": "Putrid Warrior",
+      "types": "Creature - Zombie Soldier Warrior",
+      "text": "Whenever Putrid Warrior deals damage, choose one —\\n• Each player loses 1 life.\\n• Each player gains 1 life.",
+      "power": 2,
+      "toughness": 2
+     },
+     {
+      "id": 46,
+      "name": "Shepherd of Rot",
+      "types": "Creature - Zombie Cleric",
+      "text": "{T}: Each player loses 1 life for each Zombie on the battlefield.",
+      "tapped": true,
+      "power": 1,
+      "toughness": 1
+     },
+     {
+      "id": 47,
+      "name": "Plains",
+      "types": "Basic Land - Plains",
+      "text": "({T}: Add {W}.)",
+      "tapped": true
+     },
+     {
+      "id": 48,
+      "name": "Plains",
+      "types": "Basic Land - Plains",
+      "text": "({T}: Add {W}.)",
+      "tapped": true
+     },
+     {
+      "id": 49,
+      "name": "Swamp",
+      "types": "Basic Land - Swamp",
+      "text": "({T}: Add {B}.)",
+      "tapped": true
+     },
+     {
+      "id": 50,
+      "name": "Piranha Marsh",
+      "types": "Land",
+      "text": "Piranha Marsh enters tapped.\\nWhen Piranha Marsh enters, target player loses 1 life.\\n{T}: Add {B}.",
+      "tapped": true
+     },
+     {
+      "id": 51,
+      "name": "Godless Shrine",
+      "types": "Land - Plains Swamp",
+      "text": "({T}: Add {W} or {B}.)\\nAs Godless Shrine enters, you may pay 2 life. If you don't, it enters tapped.",
+      "tapped": true
+     },
+     {
+      "id": 52,
+      "name": "Isolated Chapel",
+      "types": "Land",
+      "text": "Isolated Chapel enters tapped unless you control a Plains or a Swamp.\\n{T}: Add {W} or {B}.",
+      "tapped": true
+     },
+     {
+      "id": 53,
+      "name": "Temple of Silence",
+      "types": "Land",
+      "text": "Temple of Silence enters tapped.\\nWhen Temple of Silence enters, scry 1.\\n{T}: Add {W} or {B}.",
+      "tapped": true
+     }
+    ],
+    "lands_total": 7,
+    "lands_untapped": 0,
+    "mana_available": 0,
+    "graveyard": [
+     "Plains",
+     "Plains",
+     "Plains",
+     "Plains",
+     "Plains",
+     "Plains",
+     "Plains",
+     "Plains",
+     "Plains"
+    ],
+    "graveyard_details": [
+     {
+      "name": "Plains",
+      "types": "Basic Land - Plains",
+      "mana_value": 0
+     },
+     {
+      "name": "Plains",
+      "types": "Basic Land - Plains",
+      "mana_value": 0
+     },
+     {
+      "name": "Plains",
+      "types": "Basic Land - Plains",
+      "mana_value": 0
+     },
+     {
+      "name": "Plains",
+      "types": "Basic Land - Plains",
+      "mana_value": 0
+     },
+     {
+      "name": "Plains",
+      "types": "Basic Land - Plains",
+      "mana_value": 0
+     },
+     {
+      "name": "Plains",
+      "types": "Basic Land - Plains",
+      "mana_value": 0
+     },
+     {
+      "name": "Plains",
+      "types": "Basic Land - Plains",
+      "mana_value": 0
+     },
+     {
+      "name": "Plains",
+      "types": "Basic Land - Plains",
+      "mana_value": 0
+     },
+     {
+      "name": "Plains",
+      "types": "Basic Land - Plains",
+      "mana_value": 0
+     }
+    ],
+    "graveyard_count": 9
+   }
+  ],
+  "hand": [
+   {
+    "id": 1,
+    "name": "False Demise",
+    "mana_cost": "{2}{U}",
+    "mana_value": 3,
+    "types": "Enchantment - Aura",
+    "oracle_text": "Enchant creature\\nWhen enchanted creature dies, return that card to the battlefield under your control."
+   },
+   {
+    "id": 2,
+    "name": "Frost Breath",
+    "mana_cost": "{2}{U}",
+    "mana_value": 3,
+    "types": "Instant",
+    "oracle_text": "Tap up to two target creatures. Those creatures don't untap during their controller's next untap step."
+   },
+   {
+    "id": 3,
+    "name": "Gather Courage",
+    "mana_cost": "{G}",
+    "mana_value": 1,
+    "types": "Instant",
+    "oracle_text": "Convoke (Your creatures can help cast this spell. Each creature you tap while casting this spell pays for {1} or one mana of that creature's color.)\\nTarget creature gets +2/+2 until end of turn."
+   }
+  ],
+  "stack": [],
+  "recent_log": [],
+  "log_size": 8
+ },
+ "kind": {
+  "opponents": 1,
+  "their_life": {
+   "Sisay": 8
+  },
+  "won_by": [
+   "an effect"
+  ],
+  "plays": 5,
+  "questions": 9,
+  "extra_turns": 0,
+  "shuffles": 0,
+  "attack_wins": "no",
+  "forge_ai_wins_unopposed": false,
+  "random_wins_unopposed": "0/20"
+ },
+ "measure": {},
+ "proof": {
+  "book": [
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast False Demise {2}{U}",
+    "of": 6,
+    "then": 1
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "False Demise",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Wickerbough Elder 4/4 (yours, Battlefield)",
+    "of": 8,
+    "then": 2
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Gather Courage {G}",
+    "of": 4,
+    "then": 3
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Gather Courage",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Wingcrafter 1/1 (yours, Battlefield)",
+    "of": 8,
+    "then": 4
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "Gather Courage",
+     "Convoke: tap up to 1 of your creatures, each paying {1} or one mana of its color",
+     "MAIN1"
+    ],
+    "say": "Hornet Nest {2}{G} — Creature - Insect",
+    "of": 6,
+    "then": 5
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 6
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 7
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority (go on to the next step)",
+    "of": 3,
+    "then": 8
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Noble Hierarch 0/1 [Exalted]: Don't attack / Ulvenwald Tracker 1/1: Don't attack / Wickerbough Elder 4/4 [etbCounter:M1M1:1]: Don't attack / Wingcrafter 3/3 [Soulbond]: Attack Sisay, 8 life, 2 untapped creature(s)",
+    "of": 16,
+    "then": 9
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 10
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Activate Ulvenwald Tracker: {1}{G}, {T}: Target creature you control fights another target creature.",
+    "of": 3,
+    "then": 11
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Ulvenwald Tracker",
+     "Choose targets",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Wickerbough Elder 4/4 (yours, Battlefield)",
+    "of": 5,
+    "then": 12
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Ulvenwald Tracker",
+     "Choose targets",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Wingcrafter 4/4 (yours, Battlefield)",
+    "of": 7,
+    "then": 13
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Activate Wickerbough Elder: {G}, Remove a -1/-1 counter from CARDNAME: Destroy target artifact or enchantment.",
+    "of": 2,
+    "then": 14
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Wickerbough Elder",
+     "Choose targets",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Nefarious Lich (Sisay's, Battlefield)",
+    "of": 3,
+    "then": 15
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "",
+     "Order your simultaneous triggers: list all of them, the first to resolve first",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "if": {
+     "Liability (trigger) / Nefarious Lich (trigger)": -1,
+     "Nefarious Lich (trigger) / Liability (trigger)": -1
+    }
+   }
+  ],
+  "cards": [
+   "False Demise",
+   "Gather Courage",
+   "Ulvenwald Tracker",
+   "Wickerbough Elder"
+  ],
+  "library": "shown",
+  "runs": 6,
+  "opponents_questions": 1,
+  "whole": true
+ },
+ "source": {
+  "published": "Perplexing Chimera 16: immortal engines",
+  "url": "https://perplexingchimera.com/",
+  "changed": "the soulbond creatures begin unpaired"
+ },
+ "position": {
+  "names": [
+   "Rafiq of the Many",
+   "Sisay"
+  ],
+  "round": 6,
+  "board": [
+   "activeplayer=p0",
+   "activephase=MAIN1",
+   "p0life=5",
+   "p0battlefield=Hornet Nest;Noble Hierarch;Ulvenwald Tracker;Wickerbough Elder;Wingcrafter;Forest;Forest;Forest;Island;Island",
+   "p0hand=False Demise;Frost Breath;Gather Courage",
+   "p0graveyard=",
+   "p0library=Plains;Island;Swamp;Mountain;Forest",
+   "p0exile=",
+   "p1life=8",
+   "p1battlefield=Nefarious Lich;Transcendence;Liability;Orzhov Guildmage;Putrid Warrior;Shepherd of Rot|Tapped;Plains|Tapped;Plains|Tapped;Swamp|Tapped;Piranha Marsh|Tapped;Godless Shrine|Tapped;Isolated Chapel|Tapped;Temple of Silence|Tapped",
+   "p1hand=",
+   "p1graveyard=Plains;Plains;Plains;Plains;Plains;Plains;Plains;Plains;Plains",
+   "p1library=Plains;Island;Swamp;Mountain;Forest;Plains;Island;Swamp;Mountain;Forest",
+   "p1exile=",
+   "p0command=Rafiq of the Many|IsCommander",
+   "p1command=Sisay, Weatherlight Captain|IsCommander"
+  ],
+  "copies": [],
+  "commander_damage": [],
+  "commander_casts": [
+   {
+    "owner": 0,
+    "commander": "Rafiq of the Many",
+    "n": 4
+   },
+   {
+    "owner": 1,
+    "commander": "Sisay, Weatherlight Captain",
+    "n": 4
+   }
+  ]
+ }
+}

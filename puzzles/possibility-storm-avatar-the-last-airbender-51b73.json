@@ -1,0 +1,1023 @@
+{
+ "id": "possibility-storm-avatar-the-last-airbender-51b73",
+ "scored": "won if the game is won before an opponent takes a turn, or by its draw from an empty library",
+ "to_move": "Yidris",
+ "commander": [
+  "Yidris, Maelstrom Wielder"
+ ],
+ "theme": "Possibility Storm - Avatar: The Last Airbender #02",
+ "shown": {
+  "hands": true,
+  "library": true
+ },
+ "view": {
+  "turn": 1,
+  "round": 6,
+  "phase": "MAIN1",
+  "active_player": "Yidris",
+  "priority_player": "Yidris",
+  "viewer": "Yidris",
+  "is_your_turn": true,
+  "players": [
+   {
+    "name": "Yidris",
+    "life": 20,
+    "alive": true,
+    "hand_count": 5,
+    "library_count": 5,
+    "lands_played_this_turn": 0,
+    "max_land_plays": 1,
+    "command_zone": [
+     {
+      "id": 24,
+      "name": "Yidris, Maelstrom Wielder",
+      "mana_cost": "{U}{B}{R}{G}",
+      "mana_value": 4,
+      "types": "Legendary Creature - Ogre Wizard",
+      "is_commander": true,
+      "times_cast": 4,
+      "text": "Trample\\nWhenever Yidris, Maelstrom Wielder deals combat damage to a player, as you cast spells from your hand this turn, they gain cascade. (When you cast the spell, exile cards from the top of your library until you exile a nonland card that costs less. You may cast it without paying its mana cost. Put the exiled cards on the bottom in a random order.)"
+     }
+    ],
+    "battlefield": [
+     {
+      "id": 14,
+      "name": "Juggernaut",
+      "types": "Artifact Creature - Juggernaut",
+      "text": "Juggernaut attacks each combat if able.\\nJuggernaut can't be blocked by Walls.",
+      "power": 5,
+      "toughness": 3
+     },
+     {
+      "id": 15,
+      "name": "Geyser Leaper",
+      "types": "Creature - Human Warrior Ally",
+      "text": "Flying\\nWaterbend {4}: Draw a card, then discard a card.",
+      "power": 4,
+      "toughness": 3,
+      "keywords": [
+       "Flying"
+      ]
+     },
+     {
+      "id": 16,
+      "name": "Fire Nation Cadets",
+      "types": "Creature - Human Soldier",
+      "text": "This creature has firebending 2 as long as there's a Lesson card in your graveyard. (Whenever this creature attacks, add {R}{R}. This mana lasts until end of combat.)\\n{2}: This creature gets +1/+0 until end of turn.",
+      "power": 1,
+      "toughness": 2,
+      "keywords": [
+       "Firebending:2"
+      ]
+     },
+     {
+      "id": 17,
+      "name": "Bespoke Battlegarb",
+      "types": "Artifact - Equipment",
+      "text": "Equipped creature gets +2/+0.\\nCelebration — At the beginning of combat on your turn, if two or more nonland permanents entered the battlefield under your control this turn, attach Bespoke Battlegarb to up to one target creature you control.\\nEquip {2} ({2}: Attach to target creature you control. Equip only as a sorcery.)",
+      "keywords": [
+       "Equip:2"
+      ]
+     },
+     {
+      "id": 18,
+      "name": "Red Herring",
+      "types": "Artifact Creature - Clue Fish",
+      "text": "Haste\\nRed Herring attacks each combat if able.\\n{2}, Sacrifice Red Herring: Draw a card.",
+      "power": 2,
+      "toughness": 2,
+      "keywords": [
+       "Haste"
+      ]
+     },
+     {
+      "id": 19,
+      "name": "Ominous Asylum",
+      "types": "Land",
+      "text": "This land enters tapped.\\n{T}: Add {B} or {R}.\\n{4}, {T}: Surveil 1. (Look at the top card of your library. You may put it into your graveyard.)"
+     },
+     {
+      "id": 20,
+      "name": "Ominous Asylum",
+      "types": "Land",
+      "text": "This land enters tapped.\\n{T}: Add {B} or {R}.\\n{4}, {T}: Surveil 1. (Look at the top card of your library. You may put it into your graveyard.)"
+     },
+     {
+      "id": 21,
+      "name": "Ominous Asylum",
+      "types": "Land",
+      "text": "This land enters tapped.\\n{T}: Add {B} or {R}.\\n{4}, {T}: Surveil 1. (Look at the top card of your library. You may put it into your graveyard.)"
+     },
+     {
+      "id": 22,
+      "name": "Peculiar Lighthouse",
+      "types": "Land",
+      "text": "Peculiar Lighthouse enters tapped unless a player has 13 or less life.\\n{T}: Add {U} or {R}."
+     },
+     {
+      "id": 23,
+      "name": "Peculiar Lighthouse",
+      "types": "Land",
+      "text": "Peculiar Lighthouse enters tapped unless a player has 13 or less life.\\n{T}: Add {U} or {R}."
+     }
+    ],
+    "lands_total": 5,
+    "lands_untapped": 5,
+    "mana_available": 5,
+    "mana_sources": [
+     "Ominous Asylum: {T}: Add {B} or {R}.",
+     "Ominous Asylum: {T}: Add {B} or {R}.",
+     "Ominous Asylum: {T}: Add {B} or {R}.",
+     "Peculiar Lighthouse: {T}: Add {U} or {R}.",
+     "Peculiar Lighthouse: {T}: Add {U} or {R}."
+    ],
+    "graveyard": [
+     "Ball Lightning",
+     "Abandon Attachments",
+     "Flamewake Phoenix"
+    ],
+    "graveyard_details": [
+     {
+      "name": "Ball Lightning",
+      "types": "Creature - Elemental",
+      "mana_value": 3
+     },
+     {
+      "name": "Abandon Attachments",
+      "types": "Instant - Lesson",
+      "mana_value": 2
+     },
+     {
+      "name": "Flamewake Phoenix",
+      "types": "Creature - Phoenix",
+      "mana_value": 3
+     }
+    ],
+    "graveyard_count": 3,
+    "known_library": [
+     {
+      "name": "Plains",
+      "from_top": 1
+     },
+     {
+      "name": "Forest",
+      "from_bottom": 1
+     },
+     {
+      "name": "Island",
+      "from_top": 2
+     },
+     {
+      "name": "Mountain",
+      "from_bottom": 2
+     },
+     {
+      "name": "Swamp",
+      "from_top": 3
+     }
+    ]
+   },
+   {
+    "name": "Wrexial",
+    "life": 13,
+    "alive": true,
+    "hand_count": 0,
+    "library_count": 10,
+    "lands_played_this_turn": 0,
+    "max_land_plays": 1,
+    "command_zone": [
+     {
+      "id": 39,
+      "name": "Wrexial, the Risen Deep",
+      "mana_cost": "{3}{U}{U}{B}",
+      "mana_value": 6,
+      "types": "Legendary Creature - Kraken",
+      "is_commander": true,
+      "times_cast": 4,
+      "text": "Islandwalk, swampwalk (This creature can't be blocked as long as defending player controls an Island or a Swamp.)\\nWhenever Wrexial, the Risen Deep deals combat damage to a player, you may cast target instant or sorcery card from that player's graveyard without paying its mana cost. If that spell would be put into a graveyard this turn, exile it instead."
+     }
+    ],
+    "battlefield": [
+     {
+      "id": 37,
+      "name": "Archangel of Tithes",
+      "types": "Creature - Angel",
+      "text": "Flying\\nAs long as Archangel of Tithes is untapped, creatures can't attack you or planeswalkers you control unless their controller pays {1} for each of those creatures.\\nAs long as Archangel of Tithes is attacking, creatures can't block unless their controller pays {1} for each of those creatures.",
+      "power": 3,
+      "toughness": 5,
+      "keywords": [
+       "Flying"
+      ]
+     },
+     {
+      "id": 38,
+      "name": "Fog Bank",
+      "types": "Creature - Wall",
+      "text": "Defender, flying\\nPrevent all combat damage that would be dealt to and dealt by Fog Bank.",
+      "power": 0,
+      "toughness": 2,
+      "keywords": [
+       "Defender",
+       "Flying"
+      ]
+     }
+    ],
+    "lands_total": 0,
+    "lands_untapped": 0,
+    "mana_available": 0,
+    "graveyard": [],
+    "graveyard_count": 0
+   }
+  ],
+  "hand": [
+   {
+    "id": 1,
+    "name": "Hustle // Bustle",
+    "mana_cost": "{U/R} // {4}{R/G}{R/G}",
+    "mana_value": 7,
+    "types": "Instant Sorcery",
+    "oracle_text": "(Hustle) Target creature attacks or blocks this turn if able.\n\n(Bustle) Creatures you control get +2/+2 and gain trample until end of turn. You may turn a creature you control face up.",
+    "faces": [
+     {
+      "name": "Hustle",
+      "mana_cost": "{U/R}",
+      "types": "Instant",
+      "oracle_text": "Target creature attacks or blocks this turn if able."
+     },
+     {
+      "name": "Bustle",
+      "mana_cost": "{4}{R/G}{R/G}",
+      "types": "Sorcery",
+      "oracle_text": "Creatures you control get +2/+2 and gain trample until end of turn. You may turn a creature you control face up."
+     }
+    ]
+   },
+   {
+    "id": 2,
+    "name": "Deadly Precision",
+    "mana_cost": "{B}",
+    "mana_value": 1,
+    "types": "Sorcery",
+    "oracle_text": "As an additional cost to cast this spell, pay {4} or sacrifice an artifact or creature.\\nDestroy target creature."
+   },
+   {
+    "id": 3,
+    "name": "Lightning Strike",
+    "mana_cost": "{1}{R}",
+    "mana_value": 2,
+    "types": "Instant",
+    "oracle_text": "Lightning Strike deals 3 damage to any target."
+   },
+   {
+    "id": 4,
+    "name": "Carnage, Crimson Chaos",
+    "mana_cost": "{2}{B}{R}",
+    "mana_value": 4,
+    "types": "Legendary Creature - Symbiote Villain",
+    "oracle_text": "Trample\\nWhen Carnage enters, return target creature card with mana value 3 or less from your graveyard to the battlefield. It gains \"This creature attacks each combat if able\" and \"When this creature deals combat damage to a player, sacrifice it.\"\\nMayhem {B}{R}",
+    "power": 4,
+    "toughness": 3
+   },
+   {
+    "id": 5,
+    "name": "Jet's Brainwashing",
+    "mana_cost": "{R}",
+    "mana_value": 1,
+    "types": "Sorcery",
+    "oracle_text": "Kicker {3} (You may pay an additional {3} as you cast this spell.)\\nTarget creature can't block this turn. If this spell was kicked, gain control of that creature until end of turn, untap it, and it gains haste until end of turn.\\nCreate a Clue token. (It's an artifact with \"{2}, Sacrifice this token: Draw a card.\")"
+   }
+  ],
+  "stack": [],
+  "recent_log": [],
+  "log_size": 8,
+  "known_texts": {
+   "Ball Lightning": "{R}{R}{R} [Creature - Elemental 6/1] Trample (This creature can deal excess combat damage to the player or planeswalker it's attacking.)\\nHaste (This creature can attack and {T} as soon as it comes under your control.)\\nAt the beginning of the end step, sacrifice Ball Lightning.",
+   "Abandon Attachments": "{1}{U/R} [Instant - Lesson] You may discard a card. If you do, draw two cards.",
+   "Flamewake Phoenix": "{1}{R}{R} [Creature - Phoenix 2/2] Flying, haste\\nFlamewake Phoenix attacks each combat if able.\\nFerocious — At the beginning of combat on your turn, if you control a creature with power 4 or greater, you may pay {R}. If you do, return Flamewake Phoenix from your graveyard to the battlefield."
+  }
+ },
+ "kind": {
+  "opponents": 1,
+  "their_life": {
+   "Wrexial": 13
+  },
+  "won_by": [
+   "combat damage"
+  ],
+  "plays": 6,
+  "questions": 11,
+  "extra_turns": 0,
+  "shuffles": 0,
+  "attack_wins": "no",
+  "forge_ai_wins_unopposed": false,
+  "random_wins_unopposed": "0/20"
+ },
+ "measure": {},
+ "proof": {
+  "book": [
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Jet's Brainwashing {R}",
+    "of": 15,
+    "then": 1
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Jet's Brainwashing",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Fog Bank 0/2 (Wrexial's, Battlefield)",
+    "of": 6,
+    "then": 2
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 6,
+    "then": 3
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Activate Geyser Leaper: Waterbend {4}: Draw a card, then discard a card. (While paying a waterbend cost, you can tap your artifacts and creatures to help. Each one pays for {1}.)",
+    "of": 10,
+    "then": 4
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "Geyser Leaper",
+     "Tap up to 4 of your artifacts and creatures, each paying {1}",
+     "MAIN1"
+    ],
+    "say": "Bespoke Battlegarb {1}{R} — Artifact - Equipment / Clue Token — Artifact - Clue / Fire Nation Cadets {R} — Creature - Human Soldier / Geyser Leaper {4}{U} — Creature - Human Warrior Ally",
+    "of": 57,
+    "then": 5
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 7,
+    "then": 6
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "Geyser Leaper",
+     "Choose 1 card(s) to discard",
+     "MAIN1"
+    ],
+    "say": "Carnage, Crimson Chaos {2}{B}{R} — Legendary Creature - Symbiote Villain",
+    "of": 5,
+    "then": 7
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Deadly Precision {B}, Sacrifice an artifact or creature",
+    "of": 11,
+    "then": 8
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Deadly Precision",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Archangel of Tithes 3/5 (Wrexial's, Battlefield)",
+    "of": 6,
+    "then": 9
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "Deadly Precision",
+     "Sacrifice 1 to pay: Sacrifice an artifact or creature",
+     "MAIN1"
+    ],
+    "say": "Geyser Leaper {4}{U} — Creature - Human Warrior Ally",
+    "of": 6,
+    "then": 10
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 6,
+    "then": 11
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Carnage, Crimson Chaos {B}{R} from graveyard",
+    "of": 9,
+    "then": 12
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 13
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Carnage, Crimson Chaos",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Ball Lightning 6/1 (yours, Graveyard)",
+    "of": 2,
+    "then": 14
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 15
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Play Plains",
+    "of": 3,
+    "then": 16
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Lightning Strike {1}{R}",
+    "of": 7,
+    "then": 17
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Lightning Strike",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Wrexial, 13 life",
+    "of": 8,
+    "then": 18
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "",
+     "Order your simultaneous triggers: list all of them, the first to resolve first",
+     "COMBAT_BEGIN"
+    ],
+    "if": {
+     "Flamewake Phoenix (trigger) / Bespoke Battlegarb (trigger)": 19,
+     "Bespoke Battlegarb (trigger) / Flamewake Phoenix (trigger)": 38
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Bespoke Battlegarb",
+     "Choose targets",
+     "COMBAT_BEGIN"
+    ],
+    "if": {
+     "Juggernaut 5/3 (yours, Battlefield)": 20,
+     "Fire Nation Cadets 1/2 (yours, Battlefield)": 23,
+     "Red Herring 2/2 (yours, Battlefield)": 26,
+     "Carnage, Crimson Chaos 4/3 (yours, Battlefield)": 29,
+     "Ball Lightning 6/1 (yours, Battlefield)": 32,
+     "": 35
+    }
+   },
+   {
+    "ask": [
+     "confirm",
+     "Flamewake Phoenix",
+     "Use this optional triggered ability",
+     "COMBAT_BEGIN"
+    ],
+    "if": {
+     "Yes: put it on the stack": 21,
+     "No: skip it": 22
+    }
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "if": {
+     "Ball Lightning 6/1 [Haste, Trample]: Attack Wrexial, 10 life, 1 untapped creature(s) / Juggernaut 7/3: Attack Wrexial, 10 life, 1 untapped creature(s) / Red Herring 2/2 [Haste]: Attack Wrexial, 10 life, 1 untapped creature(s)": -1
+    }
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "if": {
+     "Ball Lightning 6/1 [Haste, Trample]: Attack Wrexial, 10 life, 1 untapped creature(s) / Juggernaut 7/3: Attack Wrexial, 10 life, 1 untapped creature(s) / Red Herring 2/2 [Haste]: Attack Wrexial, 10 life, 1 untapped creature(s)": -1
+    }
+   },
+   {
+    "ask": [
+     "confirm",
+     "Flamewake Phoenix",
+     "Use this optional triggered ability",
+     "COMBAT_BEGIN"
+    ],
+    "if": {
+     "Yes: put it on the stack": 24,
+     "No: skip it": 25
+    }
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "if": {
+     "Ball Lightning 6/1 [Haste, Trample]: Attack Wrexial, 10 life, 1 untapped creature(s) / Juggernaut 5/3: Attack Wrexial, 10 life, 1 untapped creature(s) / Red Herring 2/2 [Haste]: Attack Wrexial, 10 life, 1 untapped creature(s)": -1
+    }
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "if": {
+     "Ball Lightning 6/1 [Haste, Trample]: Attack Wrexial, 10 life, 1 untapped creature(s) / Juggernaut 5/3: Attack Wrexial, 10 life, 1 untapped creature(s) / Red Herring 2/2 [Haste]: Attack Wrexial, 10 life, 1 untapped creature(s)": -1
+    }
+   },
+   {
+    "ask": [
+     "confirm",
+     "Flamewake Phoenix",
+     "Use this optional triggered ability",
+     "COMBAT_BEGIN"
+    ],
+    "if": {
+     "Yes: put it on the stack": 27,
+     "No: skip it": 28
+    }
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "if": {
+     "Ball Lightning 6/1 [Haste, Trample]: Attack Wrexial, 10 life, 1 untapped creature(s) / Juggernaut 5/3: Attack Wrexial, 10 life, 1 untapped creature(s) / Red Herring 4/2 [Haste]: Attack Wrexial, 10 life, 1 untapped creature(s)": -1
+    }
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "if": {
+     "Ball Lightning 6/1 [Haste, Trample]: Attack Wrexial, 10 life, 1 untapped creature(s) / Juggernaut 5/3: Attack Wrexial, 10 life, 1 untapped creature(s) / Red Herring 4/2 [Haste]: Attack Wrexial, 10 life, 1 untapped creature(s)": -1
+    }
+   },
+   {
+    "ask": [
+     "confirm",
+     "Flamewake Phoenix",
+     "Use this optional triggered ability",
+     "COMBAT_BEGIN"
+    ],
+    "if": {
+     "Yes: put it on the stack": 30,
+     "No: skip it": 31
+    }
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "if": {
+     "Ball Lightning 6/1 [Haste, Trample]: Attack Wrexial, 10 life, 1 untapped creature(s) / Juggernaut 5/3: Attack Wrexial, 10 life, 1 untapped creature(s) / Red Herring 2/2 [Haste]: Attack Wrexial, 10 life, 1 untapped creature(s)": -1
+    }
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "if": {
+     "Ball Lightning 6/1 [Haste, Trample]: Attack Wrexial, 10 life, 1 untapped creature(s) / Juggernaut 5/3: Attack Wrexial, 10 life, 1 untapped creature(s) / Red Herring 2/2 [Haste]: Attack Wrexial, 10 life, 1 untapped creature(s)": -1
+    }
+   },
+   {
+    "ask": [
+     "confirm",
+     "Flamewake Phoenix",
+     "Use this optional triggered ability",
+     "COMBAT_BEGIN"
+    ],
+    "if": {
+     "Yes: put it on the stack": 33,
+     "No: skip it": 34
+    }
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "if": {
+     "Ball Lightning 8/1 [Haste, Trample]: Attack Wrexial, 10 life, 1 untapped creature(s) / Juggernaut 5/3: Attack Wrexial, 10 life, 1 untapped creature(s) / Red Herring 2/2 [Haste]: Attack Wrexial, 10 life, 1 untapped creature(s)": -1
+    }
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "if": {
+     "Ball Lightning 8/1 [Haste, Trample]: Attack Wrexial, 10 life, 1 untapped creature(s) / Juggernaut 5/3: Attack Wrexial, 10 life, 1 untapped creature(s) / Red Herring 2/2 [Haste]: Attack Wrexial, 10 life, 1 untapped creature(s)": -1
+    }
+   },
+   {
+    "ask": [
+     "confirm",
+     "Flamewake Phoenix",
+     "Use this optional triggered ability",
+     "COMBAT_BEGIN"
+    ],
+    "if": {
+     "Yes: put it on the stack": 36,
+     "No: skip it": 37
+    }
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "if": {
+     "Ball Lightning 6/1 [Haste, Trample]: Attack Wrexial, 10 life, 1 untapped creature(s) / Juggernaut 5/3: Attack Wrexial, 10 life, 1 untapped creature(s) / Red Herring 2/2 [Haste]: Attack Wrexial, 10 life, 1 untapped creature(s)": -1
+    }
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "if": {
+     "Ball Lightning 6/1 [Haste, Trample]: Attack Wrexial, 10 life, 1 untapped creature(s) / Juggernaut 5/3: Attack Wrexial, 10 life, 1 untapped creature(s) / Red Herring 2/2 [Haste]: Attack Wrexial, 10 life, 1 untapped creature(s)": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Bespoke Battlegarb",
+     "Choose targets",
+     "COMBAT_BEGIN"
+    ],
+    "if": {
+     "Juggernaut 5/3 (yours, Battlefield)": 39,
+     "Fire Nation Cadets 1/2 (yours, Battlefield)": 42,
+     "Red Herring 2/2 (yours, Battlefield)": 45,
+     "Carnage, Crimson Chaos 4/3 (yours, Battlefield)": 48,
+     "Ball Lightning 6/1 (yours, Battlefield)": 51,
+     "": 54
+    }
+   },
+   {
+    "ask": [
+     "confirm",
+     "Flamewake Phoenix",
+     "Use this optional triggered ability",
+     "COMBAT_BEGIN"
+    ],
+    "if": {
+     "Yes: put it on the stack": 40,
+     "No: skip it": 41
+    }
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "if": {
+     "Ball Lightning 6/1 [Haste, Trample]: Attack Wrexial, 10 life, 1 untapped creature(s) / Juggernaut 7/3: Attack Wrexial, 10 life, 1 untapped creature(s) / Red Herring 2/2 [Haste]: Attack Wrexial, 10 life, 1 untapped creature(s)": -1
+    }
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "if": {
+     "Ball Lightning 6/1 [Haste, Trample]: Attack Wrexial, 10 life, 1 untapped creature(s) / Juggernaut 7/3: Attack Wrexial, 10 life, 1 untapped creature(s) / Red Herring 2/2 [Haste]: Attack Wrexial, 10 life, 1 untapped creature(s)": -1
+    }
+   },
+   {
+    "ask": [
+     "confirm",
+     "Flamewake Phoenix",
+     "Use this optional triggered ability",
+     "COMBAT_BEGIN"
+    ],
+    "if": {
+     "Yes: put it on the stack": 43,
+     "No: skip it": 44
+    }
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "if": {
+     "Ball Lightning 6/1 [Haste, Trample]: Attack Wrexial, 10 life, 1 untapped creature(s) / Juggernaut 5/3: Attack Wrexial, 10 life, 1 untapped creature(s) / Red Herring 2/2 [Haste]: Attack Wrexial, 10 life, 1 untapped creature(s)": -1
+    }
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "if": {
+     "Ball Lightning 6/1 [Haste, Trample]: Attack Wrexial, 10 life, 1 untapped creature(s) / Juggernaut 5/3: Attack Wrexial, 10 life, 1 untapped creature(s) / Red Herring 2/2 [Haste]: Attack Wrexial, 10 life, 1 untapped creature(s)": -1
+    }
+   },
+   {
+    "ask": [
+     "confirm",
+     "Flamewake Phoenix",
+     "Use this optional triggered ability",
+     "COMBAT_BEGIN"
+    ],
+    "if": {
+     "Yes: put it on the stack": 46,
+     "No: skip it": 47
+    }
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "if": {
+     "Ball Lightning 6/1 [Haste, Trample]: Attack Wrexial, 10 life, 1 untapped creature(s) / Juggernaut 5/3: Attack Wrexial, 10 life, 1 untapped creature(s) / Red Herring 4/2 [Haste]: Attack Wrexial, 10 life, 1 untapped creature(s)": -1
+    }
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "if": {
+     "Ball Lightning 6/1 [Haste, Trample]: Attack Wrexial, 10 life, 1 untapped creature(s) / Juggernaut 5/3: Attack Wrexial, 10 life, 1 untapped creature(s) / Red Herring 4/2 [Haste]: Attack Wrexial, 10 life, 1 untapped creature(s)": -1
+    }
+   },
+   {
+    "ask": [
+     "confirm",
+     "Flamewake Phoenix",
+     "Use this optional triggered ability",
+     "COMBAT_BEGIN"
+    ],
+    "if": {
+     "Yes: put it on the stack": 49,
+     "No: skip it": 50
+    }
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "if": {
+     "Ball Lightning 6/1 [Haste, Trample]: Attack Wrexial, 10 life, 1 untapped creature(s) / Juggernaut 5/3: Attack Wrexial, 10 life, 1 untapped creature(s) / Red Herring 2/2 [Haste]: Attack Wrexial, 10 life, 1 untapped creature(s)": -1
+    }
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "if": {
+     "Ball Lightning 6/1 [Haste, Trample]: Attack Wrexial, 10 life, 1 untapped creature(s) / Juggernaut 5/3: Attack Wrexial, 10 life, 1 untapped creature(s) / Red Herring 2/2 [Haste]: Attack Wrexial, 10 life, 1 untapped creature(s)": -1
+    }
+   },
+   {
+    "ask": [
+     "confirm",
+     "Flamewake Phoenix",
+     "Use this optional triggered ability",
+     "COMBAT_BEGIN"
+    ],
+    "if": {
+     "Yes: put it on the stack": 52,
+     "No: skip it": 53
+    }
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "if": {
+     "Ball Lightning 8/1 [Haste, Trample]: Attack Wrexial, 10 life, 1 untapped creature(s) / Juggernaut 5/3: Attack Wrexial, 10 life, 1 untapped creature(s) / Red Herring 2/2 [Haste]: Attack Wrexial, 10 life, 1 untapped creature(s)": -1
+    }
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "if": {
+     "Ball Lightning 8/1 [Haste, Trample]: Attack Wrexial, 10 life, 1 untapped creature(s) / Juggernaut 5/3: Attack Wrexial, 10 life, 1 untapped creature(s) / Red Herring 2/2 [Haste]: Attack Wrexial, 10 life, 1 untapped creature(s)": -1
+    }
+   },
+   {
+    "ask": [
+     "confirm",
+     "Flamewake Phoenix",
+     "Use this optional triggered ability",
+     "COMBAT_BEGIN"
+    ],
+    "if": {
+     "Yes: put it on the stack": 55,
+     "No: skip it": 56
+    }
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "if": {
+     "Ball Lightning 6/1 [Haste, Trample]: Attack Wrexial, 10 life, 1 untapped creature(s) / Juggernaut 5/3: Attack Wrexial, 10 life, 1 untapped creature(s) / Red Herring 2/2 [Haste]: Attack Wrexial, 10 life, 1 untapped creature(s)": -1
+    }
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "if": {
+     "Ball Lightning 6/1 [Haste, Trample]: Attack Wrexial, 10 life, 1 untapped creature(s) / Juggernaut 5/3: Attack Wrexial, 10 life, 1 untapped creature(s) / Red Herring 2/2 [Haste]: Attack Wrexial, 10 life, 1 untapped creature(s)": -1
+    }
+   }
+  ],
+  "cards": [
+   "Carnage, Crimson Chaos",
+   "Deadly Precision",
+   "Geyser Leaper",
+   "Jet's Brainwashing",
+   "Lightning Strike",
+   "Plains"
+  ],
+  "library": "shown",
+  "runs": 72,
+  "opponents_questions": 15,
+  "whole": true
+ },
+ "source": {
+  "published": "Possibility Storm - Avatar: The Last Airbender #02",
+  "url": "https://i1.wp.com/www.possibilitystorm.com/wp-content/uploads/2025/11/latest-1-scaled.jpg?ssl=1"
+ },
+ "position": {
+  "names": [
+   "Yidris",
+   "Wrexial"
+  ],
+  "round": 6,
+  "board": [
+   "turn=1",
+   "activeplayer=p0",
+   "activephase=MAIN1",
+   "p0life=20",
+   "p0hand=Hustle // Bustle;Deadly Precision;Lightning Strike;Carnage, Crimson Chaos|Set:SPM|Art:1;Jet's Brainwashing",
+   "p0graveyard=Ball Lightning;Abandon Attachments;Flamewake Phoenix",
+   "p0battlefield=Juggernaut;Geyser Leaper;Fire Nation Cadets;Bespoke Battlegarb;Red Herring;Ominous Asylum;Ominous Asylum;Ominous Asylum;Peculiar Lighthouse;Peculiar Lighthouse",
+   "p1life=13",
+   "p1battlefield=Archangel of Tithes;Fog Bank",
+   "p1precast=Secret of Bloodbending->Human",
+   "p0library=Plains;Island;Swamp;Mountain;Forest",
+   "p1library=Plains;Island;Swamp;Mountain;Forest;Plains;Island;Swamp;Mountain;Forest",
+   "p0command=Yidris, Maelstrom Wielder|IsCommander",
+   "p1command=Wrexial, the Risen Deep|IsCommander"
+  ],
+  "copies": [],
+  "commander_damage": [],
+  "commander_casts": [
+   {
+    "owner": 0,
+    "commander": "Yidris, Maelstrom Wielder",
+    "n": 4
+   },
+   {
+    "owner": 1,
+    "commander": "Wrexial, the Risen Deep",
+    "n": 4
+   }
+  ]
+ }
+}

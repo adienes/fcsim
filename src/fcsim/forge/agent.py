@@ -205,6 +205,10 @@ def _fmt_perm(p: dict) -> str:
         flags.append("sick")
     if p.get("keywords"):
         flags.append(", ".join(p["keywords"][:4]))
+    if p.get("gained"):
+        flags.append("also has: " + " ".join(f'"{clean_text(g, p["name"])}"' for g in p["gained"]))
+    if p.get("lost_abilities"):
+        flags.append("has lost its abilities")
     if p.get("counters"):
         flags.append(" ".join(f"{k}:{v}" for k, v in p["counters"].items()))
     if p.get("attached_to"):

@@ -1,0 +1,1805 @@
+{
+ "id": "finish-him-49468",
+ "scored": "won if the game is won before an opponent takes a turn, or by its draw from an empty library",
+ "to_move": "Xenagos",
+ "commander": [
+  "Xenagos, God of Revels"
+ ],
+ "theme": "finish him",
+ "shown": {
+  "hands": true,
+  "library": true
+ },
+ "view": {
+  "turn": 1,
+  "round": 6,
+  "phase": "MAIN1",
+  "active_player": "Xenagos",
+  "priority_player": "Xenagos",
+  "viewer": "Xenagos",
+  "is_your_turn": true,
+  "players": [
+   {
+    "name": "Xenagos",
+    "life": 5,
+    "alive": true,
+    "hand_count": 0,
+    "library_count": 1,
+    "lands_played_this_turn": 0,
+    "max_land_plays": 1,
+    "command_zone": [
+     {
+      "id": 19,
+      "name": "Xenagos, God of Revels",
+      "mana_cost": "{3}{R}{G}",
+      "mana_value": 5,
+      "types": "Legendary Enchantment Creature - God",
+      "is_commander": true,
+      "times_cast": 4,
+      "text": "Indestructible\\nAs long as your devotion to red and green is less than seven, Xenagos isn't a creature.\\nAt the beginning of combat on your turn, another target creature you control gains haste and gets +X/+X until end of turn, where X is that creature's power."
+     }
+    ],
+    "battlefield": [
+     {
+      "id": 2,
+      "name": "Kolaghan Stormsinger",
+      "types": "Creature - Human Shaman",
+      "text": "Haste\\nMegamorph {R} (You may cast this card face down as a 2/2 creature for {3}. Turn it face up any time for its megamorph cost and put a +1/+1 counter on it.)\\nWhen Kolaghan Stormsinger is turned face up, target creature gains haste until end of turn.",
+      "power": 5,
+      "toughness": 4,
+      "equipped_by": [
+       "Hero's Blade"
+      ],
+      "keywords": [
+       "Haste",
+       "Megamorph:R"
+      ],
+      "counters": {
+       "+1/+1": 1
+      }
+     },
+     {
+      "id": 3,
+      "name": "Hero's Blade",
+      "types": "Artifact - Equipment",
+      "text": "Equipped creature gets +3/+2.\\nWhenever a legendary creature you control enters, you may attach Hero's Blade to it.\\nEquip {4} ({4}: Attach to target creature you control. Equip only as a sorcery.)",
+      "attached_to": "Kolaghan Stormsinger",
+      "attached_to_id": 2,
+      "keywords": [
+       "Equip:4"
+      ]
+     },
+     {
+      "id": 4,
+      "name": "Ire Shaman (face down)",
+      "types": "Creature",
+      "text": "Face down, a 2/2 without abilities. Face up: Menace (This creature can't be blocked except by two or more creatures.)\\nMegamorph {R} (You may cast this card face down as a 2/2 creature for {3}. Turn it face up any time for its megamorph cost and put a +1/+1 counter on it.)\\nWhen Ire Shaman is turned face up, exile the top card of your library. Until end of turn, you may play that card.",
+      "power": 2,
+      "toughness": 2
+     },
+     {
+      "id": 5,
+      "name": "Lurking Arynx",
+      "types": "Creature - Cat Beast",
+      "text": "Formidable — {2}{G}: Target creature blocks Lurking Arynx this turn if able. Activate only if creatures you control have total power 8 or greater.",
+      "power": 3,
+      "toughness": 5
+     },
+     {
+      "id": 6,
+      "name": "Sprinting Warbrute",
+      "types": "Creature - Ogre Berserker",
+      "text": "Sprinting Warbrute attacks each combat if able.\\nDash {3}{R} (You may cast this spell for its dash cost. If you do, it gains haste, and it's returned from the battlefield to its owner's hand at the beginning of the next end step.)",
+      "power": 5,
+      "toughness": 4,
+      "keywords": [
+       "Dash:3 R"
+      ]
+     },
+     {
+      "id": 7,
+      "name": "Savage Ventmaw",
+      "types": "Creature - Dragon",
+      "text": "Flying\\nWhenever Savage Ventmaw attacks, add {R}{R}{R}{G}{G}{G}. Until end of turn, you don't lose this mana as steps and phases end.",
+      "power": 4,
+      "toughness": 4,
+      "keywords": [
+       "Flying"
+      ]
+     },
+     {
+      "id": 8,
+      "name": "Mountain",
+      "types": "Basic Land - Mountain",
+      "text": "({T}: Add {R}.)"
+     },
+     {
+      "id": 9,
+      "name": "Sheltered Aerie",
+      "types": "Enchantment - Aura",
+      "text": "Enchant land\\nEnchanted land has \"{T}: Add two mana of any one color.\"",
+      "attached_to": "Mountain",
+      "attached_to_id": 8,
+      "keywords": [
+       "Enchant:Land"
+      ]
+     },
+     {
+      "id": 10,
+      "name": "Mountain",
+      "types": "Basic Land - Mountain",
+      "text": "({T}: Add {R}.)"
+     },
+     {
+      "id": 11,
+      "name": "Mountain",
+      "types": "Basic Land - Mountain",
+      "text": "({T}: Add {R}.)",
+      "tapped": true
+     },
+     {
+      "id": 12,
+      "name": "Mountain",
+      "types": "Basic Land - Mountain",
+      "text": "({T}: Add {R}.)",
+      "tapped": true
+     },
+     {
+      "id": 13,
+      "name": "Mountain",
+      "types": "Basic Land - Mountain",
+      "text": "({T}: Add {R}.)",
+      "tapped": true
+     },
+     {
+      "id": 14,
+      "name": "Forest",
+      "types": "Basic Land - Forest",
+      "text": "({T}: Add {G}.)"
+     },
+     {
+      "id": 15,
+      "name": "Forest",
+      "types": "Basic Land - Forest",
+      "text": "({T}: Add {G}.)",
+      "tapped": true
+     },
+     {
+      "id": 16,
+      "name": "Forest",
+      "types": "Basic Land - Forest",
+      "text": "({T}: Add {G}.)",
+      "tapped": true
+     },
+     {
+      "id": 17,
+      "name": "Forest",
+      "types": "Basic Land - Forest",
+      "text": "({T}: Add {G}.)",
+      "tapped": true
+     },
+     {
+      "id": 18,
+      "name": "Forest",
+      "types": "Basic Land - Forest",
+      "text": "({T}: Add {G}.)",
+      "tapped": true
+     }
+    ],
+    "lands_total": 10,
+    "lands_untapped": 3,
+    "mana_available": 4,
+    "mana_sources": [
+     "Mountain: {T}: Add {R}. / {T}: Add two mana of any one color.",
+     "Mountain: {T}: Add {R}.",
+     "Forest: {T}: Add {G}."
+    ],
+    "graveyard": [],
+    "graveyard_count": 0,
+    "known_library": [
+     {
+      "name": "Lose Calm",
+      "from_top": 1
+     }
+    ]
+   },
+   {
+    "name": "Prosper",
+    "life": 1,
+    "alive": true,
+    "hand_count": 0,
+    "library_count": 10,
+    "lands_played_this_turn": 0,
+    "max_land_plays": 1,
+    "command_zone": [
+     {
+      "id": 51,
+      "name": "Prosper, Tome-Bound",
+      "mana_cost": "{2}{B}{R}",
+      "mana_value": 4,
+      "types": "Legendary Creature - Tiefling Warlock",
+      "is_commander": true,
+      "times_cast": 4,
+      "text": "Deathtouch\\nMystic Arcanum — At the beginning of your end step, exile the top card of your library. Until the end of your next turn, you may play that card.\\nPact Boon — Whenever you play a card from exile, create a Treasure token."
+     }
+    ],
+    "battlefield": [
+     {
+      "id": 40,
+      "name": "Spirit Warrior",
+      "types": "Creature - Spirit Warrior",
+      "power": 5,
+      "toughness": 5
+     },
+     {
+      "id": 33,
+      "name": "Embodiment of Spring",
+      "types": "Creature - Elemental",
+      "text": "{1}{G}, {T}, Sacrifice Embodiment of Spring: Search your library for a basic land card, put it onto the battlefield tapped, then shuffle.",
+      "power": 0,
+      "toughness": 3
+     },
+     {
+      "id": 34,
+      "name": "Disowned Ancestor",
+      "types": "Creature - Spirit Warrior",
+      "text": "Outlast {1}{B} ({1}{B}, {T}: Put a +1/+1 counter on this creature. Outlast only as a sorcery.)",
+      "power": 1,
+      "toughness": 5,
+      "keywords": [
+       "Outlast:1 B",
+       "Reach"
+      ],
+      "counters": {
+       "+1/+1": 1
+      }
+     },
+     {
+      "id": 35,
+      "name": "Smoke Teller",
+      "types": "Creature - Human Shaman",
+      "text": "{1}{U}: Look at target face-down creature.",
+      "power": 2,
+      "toughness": 2
+     },
+     {
+      "id": 36,
+      "name": "Archers' Parapet",
+      "types": "Creature - Wall",
+      "text": "Defender\\n{1}{B}, {T}: Each opponent loses 1 life.",
+      "power": 0,
+      "toughness": 5,
+      "keywords": [
+       "Defender"
+      ]
+     },
+     {
+      "id": 37,
+      "name": "Longshot Squad",
+      "types": "Creature - Dog Archer",
+      "text": "Outlast {1}{G} ({1}{G}, {T}: Put a +1/+1 counter on this creature. Outlast only as a sorcery.)\\nEach creature you control with a +1/+1 counter on it has reach. (A creature with reach can block creatures with flying.)",
+      "power": 4,
+      "toughness": 4,
+      "keywords": [
+       "Outlast:1 G",
+       "Reach"
+      ],
+      "counters": {
+       "+1/+1": 1
+      }
+     },
+     {
+      "id": 38,
+      "name": "Woolly Loxodon",
+      "types": "Creature - Elephant Warrior",
+      "text": "Morph {5}{G} (You may cast this card face down as a 2/2 creature for {3}. Turn it face up any time for its morph cost.)",
+      "tapped": true,
+      "power": 6,
+      "toughness": 7,
+      "keywords": [
+       "Morph:5 G"
+      ]
+     },
+     {
+      "id": 39,
+      "name": "Cloudform",
+      "types": "Enchantment",
+      "text": "When Cloudform enters, it becomes an Aura with enchant creature. Manifest the top card of your library and attach Cloudform to it. (To manifest a card, put it onto the battlefield face down as a 2/2 creature. Turn it face up any time for its mana cost if it's a creature card.)\\nEnchanted creature has flying and hexproof."
+     },
+     {
+      "id": 41,
+      "name": "Island",
+      "types": "Basic Land - Island",
+      "text": "({T}: Add {U}.)",
+      "tapped": true
+     },
+     {
+      "id": 42,
+      "name": "Island",
+      "types": "Basic Land - Island",
+      "text": "({T}: Add {U}.)",
+      "tapped": true
+     },
+     {
+      "id": 43,
+      "name": "Island",
+      "types": "Basic Land - Island",
+      "text": "({T}: Add {U}.)",
+      "tapped": true
+     },
+     {
+      "id": 44,
+      "name": "Swamp",
+      "types": "Basic Land - Swamp",
+      "text": "({T}: Add {B}.)",
+      "tapped": true
+     },
+     {
+      "id": 45,
+      "name": "Swamp",
+      "types": "Basic Land - Swamp",
+      "text": "({T}: Add {B}.)",
+      "tapped": true
+     },
+     {
+      "id": 46,
+      "name": "Swamp",
+      "types": "Basic Land - Swamp",
+      "text": "({T}: Add {B}.)",
+      "tapped": true
+     },
+     {
+      "id": 47,
+      "name": "Swamp",
+      "types": "Basic Land - Swamp",
+      "text": "({T}: Add {B}.)",
+      "tapped": true
+     },
+     {
+      "id": 48,
+      "name": "Forest",
+      "types": "Basic Land - Forest",
+      "text": "({T}: Add {G}.)",
+      "tapped": true
+     },
+     {
+      "id": 49,
+      "name": "Forest",
+      "types": "Basic Land - Forest",
+      "text": "({T}: Add {G}.)",
+      "tapped": true
+     },
+     {
+      "id": 50,
+      "name": "Forest",
+      "types": "Basic Land - Forest",
+      "text": "({T}: Add {G}.)",
+      "tapped": true
+     }
+    ],
+    "lands_total": 10,
+    "lands_untapped": 0,
+    "mana_available": 0,
+    "graveyard": [],
+    "graveyard_count": 0
+   }
+  ],
+  "hand": [],
+  "stack": [],
+  "recent_log": [],
+  "log_size": 3,
+  "known_texts": {
+   "Lose Calm": "{3}{R} [Sorcery] Gain control of target creature until end of turn. Untap that creature. It gains haste and menace until end of turn. (A creature with menace can't be blocked except by two or more creatures.)"
+  }
+ },
+ "kind": {
+  "opponents": 1,
+  "their_life": {
+   "Prosper": 1
+  },
+  "won_by": [
+   "combat damage"
+  ],
+  "plays": 5,
+  "questions": 8,
+  "extra_turns": 0,
+  "shuffles": 0,
+  "attack_wins": "unopposed",
+  "forge_ai_wins_unopposed": true,
+  "random_wins_unopposed": "18/20"
+ },
+ "measure": {},
+ "proof": {
+  "book": [
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority (go on to the next step)",
+    "of": 4,
+    "then": 1
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Ire Shaman (face down) 2/2: Don't attack / Kolaghan Stormsinger 5/4 [Haste, Megamorph:R]: Don't attack / Lurking Arynx 3/5: Attack Prosper, 1 life, 6 untapped creature(s) / Savage Ventmaw 4/4 [Flying]: Attack Prosper, 1 life, 6 untapped creature(s) / Sprinting Warbrute 5/4 [Dash:3 R]: Attack Prosper, 1 life, 6 untapped creature(s)",
+    "of": 16,
+    "then": 2
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 3
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Activate Lurking Arynx: Formidable — {2}{G}: Target creature blocks CARDNAME this turn if able. Activate only if creatures you control have total power 8 or greater.",
+    "of": 3,
+    "then": 4
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Lurking Arynx",
+     "Choose targets",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Archers' Parapet 0/5 (Prosper's, Battlefield)",
+    "of": 12,
+    "then": 5
+   },
+   {
+    "ask": [
+     "choose_modes",
+     "Lurking Arynx",
+     "Which of your floating mana pays {2}{G}",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Pay with {G}{G}{G}, keep {R}{R}{R}",
+    "of": 3,
+    "then": 6
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 7
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Activate Lurking Arynx: Formidable — {2}{G}: Target creature blocks CARDNAME this turn if able. Activate only if creatures you control have total power 8 or greater.",
+    "of": 3,
+    "then": 8
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Lurking Arynx",
+     "Choose targets",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Longshot Squad 4/4 (Prosper's, Battlefield)",
+    "of": 12,
+    "then": 9
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Activate Lurking Arynx: Formidable — {2}{G}: Target creature blocks CARDNAME this turn if able. Activate only if creatures you control have total power 8 or greater.",
+    "of": 3,
+    "then": 10
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Lurking Arynx",
+     "Choose targets",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Disowned Ancestor 1/5 (Prosper's, Battlefield)",
+    "of": 12,
+    "then": 11
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Activate Ire Shaman (face down): Megamorph {R} (Turn this face up any time for its morph cost.)",
+    "of": 2,
+    "then": 12
+   },
+   {
+    "ask": [
+     "declare_blockers",
+     "",
+     "Declare blockers: one choice for each creature that can block",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Archers' Parapet 0/5 [Defender]: Block Xenagos's Lurking Arynx 3/5 (attacking you) / Disowned Ancestor 1/5 [Outlast:1 B, Reach]: Block Xenagos's Lurking Arynx 3/5 (attacking you) / Embodiment of Spring 0/3: Block Xenagos's Lurking Arynx 3/5 (attacking you) / Hollowhenge Beast 5/5: Block Xenagos's Lurking Arynx 3/5 (attacking you) / Longshot Squad 4/4 [Outlast:1 G, Reach]: Block Xenagos's Lurking Arynx 3/5 (attacking you) / Smoke Teller 2/2: Block Xenagos's Lurking Arynx 3/5 (attacking you)": 13,
+     "Archers' Parapet 0/5 [Defender]: Block Xenagos's Lurking Arynx 3/5 (attacking you) / Disowned Ancestor 1/5 [Outlast:1 B, Reach]: Block Xenagos's Lurking Arynx 3/5 (attacking you) / Embodiment of Spring 0/3: Block Xenagos's Lurking Arynx 3/5 (attacking you) / Hollowhenge Beast 5/5: Block Xenagos's Sprinting Warbrute 5/4 [Dash:3 R] (attacking you) / Longshot Squad 4/4 [Outlast:1 G, Reach]: Block Xenagos's Lurking Arynx 3/5 (attacking you) / Smoke Teller 2/2: Block Xenagos's Lurking Arynx 3/5 (attacking you)": 18,
+     "Archers' Parapet 0/5 [Defender]: Block Xenagos's Lurking Arynx 3/5 (attacking you) / Disowned Ancestor 1/5 [Outlast:1 B, Reach]: Block Xenagos's Lurking Arynx 3/5 (attacking you) / Embodiment of Spring 0/3: Block Xenagos's Lurking Arynx 3/5 (attacking you) / Hollowhenge Beast 5/5: Don't block / Longshot Squad 4/4 [Outlast:1 G, Reach]: Block Xenagos's Lurking Arynx 3/5 (attacking you) / Smoke Teller 2/2: Block Xenagos's Lurking Arynx 3/5 (attacking you)": 22,
+     "Archers' Parapet 0/5 [Defender]: Block Xenagos's Lurking Arynx 3/5 (attacking you) / Disowned Ancestor 1/5 [Outlast:1 B, Reach]: Block Xenagos's Lurking Arynx 3/5 (attacking you) / Embodiment of Spring 0/3: Block Xenagos's Lurking Arynx 3/5 (attacking you) / Hollowhenge Beast 5/5: Block Xenagos's Lurking Arynx 3/5 (attacking you) / Longshot Squad 4/4 [Outlast:1 G, Reach]: Don't block / Smoke Teller 2/2: Block Xenagos's Lurking Arynx 3/5 (attacking you)": -1,
+     "Archers' Parapet 0/5 [Defender]: Block Xenagos's Lurking Arynx 3/5 (attacking you) / Disowned Ancestor 1/5 [Outlast:1 B, Reach]: Block Xenagos's Lurking Arynx 3/5 (attacking you) / Embodiment of Spring 0/3: Block Xenagos's Lurking Arynx 3/5 (attacking you) / Hollowhenge Beast 5/5: Block Xenagos's Sprinting Warbrute 5/4 [Dash:3 R] (attacking you) / Longshot Squad 4/4 [Outlast:1 G, Reach]: Don't block / Smoke Teller 2/2: Block Xenagos's Lurking Arynx 3/5 (attacking you)": -1,
+     "Archers' Parapet 0/5 [Defender]: Block Xenagos's Lurking Arynx 3/5 (attacking you) / Disowned Ancestor 1/5 [Outlast:1 B, Reach]: Block Xenagos's Lurking Arynx 3/5 (attacking you) / Embodiment of Spring 0/3: Block Xenagos's Lurking Arynx 3/5 (attacking you) / Hollowhenge Beast 5/5: Don't block / Longshot Squad 4/4 [Outlast:1 G, Reach]: Don't block / Smoke Teller 2/2: Block Xenagos's Lurking Arynx 3/5 (attacking you)": -1,
+     "Archers' Parapet 0/5 [Defender]: Don't block / Disowned Ancestor 1/5 [Outlast:1 B, Reach]: Block Xenagos's Lurking Arynx 3/5 (attacking you) / Embodiment of Spring 0/3: Block Xenagos's Lurking Arynx 3/5 (attacking you) / Hollowhenge Beast 5/5: Block Xenagos's Lurking Arynx 3/5 (attacking you) / Longshot Squad 4/4 [Outlast:1 G, Reach]: Block Xenagos's Lurking Arynx 3/5 (attacking you) / Smoke Teller 2/2: Block Xenagos's Lurking Arynx 3/5 (attacking you)": -1,
+     "Archers' Parapet 0/5 [Defender]: Don't block / Disowned Ancestor 1/5 [Outlast:1 B, Reach]: Block Xenagos's Lurking Arynx 3/5 (attacking you) / Embodiment of Spring 0/3: Block Xenagos's Lurking Arynx 3/5 (attacking you) / Hollowhenge Beast 5/5: Block Xenagos's Sprinting Warbrute 5/4 [Dash:3 R] (attacking you) / Longshot Squad 4/4 [Outlast:1 G, Reach]: Block Xenagos's Lurking Arynx 3/5 (attacking you) / Smoke Teller 2/2: Block Xenagos's Lurking Arynx 3/5 (attacking you)": -1,
+     "Archers' Parapet 0/5 [Defender]: Don't block / Disowned Ancestor 1/5 [Outlast:1 B, Reach]: Block Xenagos's Lurking Arynx 3/5 (attacking you) / Embodiment of Spring 0/3: Block Xenagos's Lurking Arynx 3/5 (attacking you) / Hollowhenge Beast 5/5: Don't block / Longshot Squad 4/4 [Outlast:1 G, Reach]: Block Xenagos's Lurking Arynx 3/5 (attacking you) / Smoke Teller 2/2: Block Xenagos's Lurking Arynx 3/5 (attacking you)": -1,
+     "Archers' Parapet 0/5 [Defender]: Don't block / Disowned Ancestor 1/5 [Outlast:1 B, Reach]: Block Xenagos's Lurking Arynx 3/5 (attacking you) / Embodiment of Spring 0/3: Block Xenagos's Lurking Arynx 3/5 (attacking you) / Hollowhenge Beast 5/5: Block Xenagos's Lurking Arynx 3/5 (attacking you) / Longshot Squad 4/4 [Outlast:1 G, Reach]: Don't block / Smoke Teller 2/2: Block Xenagos's Lurking Arynx 3/5 (attacking you)": -1,
+     "Archers' Parapet 0/5 [Defender]: Don't block / Disowned Ancestor 1/5 [Outlast:1 B, Reach]: Block Xenagos's Lurking Arynx 3/5 (attacking you) / Embodiment of Spring 0/3: Block Xenagos's Lurking Arynx 3/5 (attacking you) / Hollowhenge Beast 5/5: Block Xenagos's Sprinting Warbrute 5/4 [Dash:3 R] (attacking you) / Longshot Squad 4/4 [Outlast:1 G, Reach]: Don't block / Smoke Teller 2/2: Block Xenagos's Lurking Arynx 3/5 (attacking you)": -1,
+     "Archers' Parapet 0/5 [Defender]: Don't block / Disowned Ancestor 1/5 [Outlast:1 B, Reach]: Block Xenagos's Lurking Arynx 3/5 (attacking you) / Embodiment of Spring 0/3: Block Xenagos's Lurking Arynx 3/5 (attacking you) / Hollowhenge Beast 5/5: Don't block / Longshot Squad 4/4 [Outlast:1 G, Reach]: Don't block / Smoke Teller 2/2: Block Xenagos's Lurking Arynx 3/5 (attacking you)": -1,
+     "Archers' Parapet 0/5 [Defender]: Block Xenagos's Lurking Arynx 3/5 (attacking you) / Disowned Ancestor 1/5 [Outlast:1 B, Reach]: Block Xenagos's Lurking Arynx 3/5 (attacking you) / Embodiment of Spring 0/3: Block Xenagos's Lurking Arynx 3/5 (attacking you) / Hollowhenge Beast 5/5: Block Xenagos's Lurking Arynx 3/5 (attacking you) / Longshot Squad 4/4 [Outlast:1 G, Reach]: Block Xenagos's Lurking Arynx 3/5 (attacking you) / Smoke Teller 2/2: Block Xenagos's Sprinting Warbrute 5/4 [Dash:3 R] (attacking you)": 26,
+     "Archers' Parapet 0/5 [Defender]: Block Xenagos's Lurking Arynx 3/5 (attacking you) / Disowned Ancestor 1/5 [Outlast:1 B, Reach]: Block Xenagos's Lurking Arynx 3/5 (attacking you) / Embodiment of Spring 0/3: Block Xenagos's Lurking Arynx 3/5 (attacking you) / Hollowhenge Beast 5/5: Block Xenagos's Sprinting Warbrute 5/4 [Dash:3 R] (attacking you) / Longshot Squad 4/4 [Outlast:1 G, Reach]: Block Xenagos's Lurking Arynx 3/5 (attacking you) / Smoke Teller 2/2: Block Xenagos's Sprinting Warbrute 5/4 [Dash:3 R] (attacking you)": 30,
+     "Archers' Parapet 0/5 [Defender]: Block Xenagos's Lurking Arynx 3/5 (attacking you) / Disowned Ancestor 1/5 [Outlast:1 B, Reach]: Block Xenagos's Lurking Arynx 3/5 (attacking you) / Embodiment of Spring 0/3: Block Xenagos's Lurking Arynx 3/5 (attacking you) / Hollowhenge Beast 5/5: Don't block / Longshot Squad 4/4 [Outlast:1 G, Reach]: Block Xenagos's Lurking Arynx 3/5 (attacking you) / Smoke Teller 2/2: Block Xenagos's Sprinting Warbrute 5/4 [Dash:3 R] (attacking you)": 34,
+     "Archers' Parapet 0/5 [Defender]: Block Xenagos's Lurking Arynx 3/5 (attacking you) / Disowned Ancestor 1/5 [Outlast:1 B, Reach]: Block Xenagos's Lurking Arynx 3/5 (attacking you) / Embodiment of Spring 0/3: Block Xenagos's Lurking Arynx 3/5 (attacking you) / Hollowhenge Beast 5/5: Block Xenagos's Lurking Arynx 3/5 (attacking you) / Longshot Squad 4/4 [Outlast:1 G, Reach]: Don't block / Smoke Teller 2/2: Block Xenagos's Sprinting Warbrute 5/4 [Dash:3 R] (attacking you)": -1,
+     "Archers' Parapet 0/5 [Defender]: Block Xenagos's Lurking Arynx 3/5 (attacking you) / Disowned Ancestor 1/5 [Outlast:1 B, Reach]: Block Xenagos's Lurking Arynx 3/5 (attacking you) / Embodiment of Spring 0/3: Block Xenagos's Lurking Arynx 3/5 (attacking you) / Hollowhenge Beast 5/5: Block Xenagos's Sprinting Warbrute 5/4 [Dash:3 R] (attacking you) / Longshot Squad 4/4 [Outlast:1 G, Reach]: Don't block / Smoke Teller 2/2: Block Xenagos's Sprinting Warbrute 5/4 [Dash:3 R] (attacking you)": -1,
+     "Archers' Parapet 0/5 [Defender]: Block Xenagos's Lurking Arynx 3/5 (attacking you) / Disowned Ancestor 1/5 [Outlast:1 B, Reach]: Block Xenagos's Lurking Arynx 3/5 (attacking you) / Embodiment of Spring 0/3: Block Xenagos's Lurking Arynx 3/5 (attacking you) / Hollowhenge Beast 5/5: Don't block / Longshot Squad 4/4 [Outlast:1 G, Reach]: Don't block / Smoke Teller 2/2: Block Xenagos's Sprinting Warbrute 5/4 [Dash:3 R] (attacking you)": -1,
+     "Archers' Parapet 0/5 [Defender]: Don't block / Disowned Ancestor 1/5 [Outlast:1 B, Reach]: Block Xenagos's Lurking Arynx 3/5 (attacking you) / Embodiment of Spring 0/3: Block Xenagos's Lurking Arynx 3/5 (attacking you) / Hollowhenge Beast 5/5: Block Xenagos's Lurking Arynx 3/5 (attacking you) / Longshot Squad 4/4 [Outlast:1 G, Reach]: Block Xenagos's Lurking Arynx 3/5 (attacking you) / Smoke Teller 2/2: Block Xenagos's Sprinting Warbrute 5/4 [Dash:3 R] (attacking you)": -1,
+     "Archers' Parapet 0/5 [Defender]: Don't block / Disowned Ancestor 1/5 [Outlast:1 B, Reach]: Block Xenagos's Lurking Arynx 3/5 (attacking you) / Embodiment of Spring 0/3: Block Xenagos's Lurking Arynx 3/5 (attacking you) / Hollowhenge Beast 5/5: Block Xenagos's Sprinting Warbrute 5/4 [Dash:3 R] (attacking you) / Longshot Squad 4/4 [Outlast:1 G, Reach]: Block Xenagos's Lurking Arynx 3/5 (attacking you) / Smoke Teller 2/2: Block Xenagos's Sprinting Warbrute 5/4 [Dash:3 R] (attacking you)": -1,
+     "Archers' Parapet 0/5 [Defender]: Don't block / Disowned Ancestor 1/5 [Outlast:1 B, Reach]: Block Xenagos's Lurking Arynx 3/5 (attacking you) / Embodiment of Spring 0/3: Block Xenagos's Lurking Arynx 3/5 (attacking you) / Hollowhenge Beast 5/5: Don't block / Longshot Squad 4/4 [Outlast:1 G, Reach]: Block Xenagos's Lurking Arynx 3/5 (attacking you) / Smoke Teller 2/2: Block Xenagos's Sprinting Warbrute 5/4 [Dash:3 R] (attacking you)": -1,
+     "Archers' Parapet 0/5 [Defender]: Don't block / Disowned Ancestor 1/5 [Outlast:1 B, Reach]: Block Xenagos's Lurking Arynx 3/5 (attacking you) / Embodiment of Spring 0/3: Block Xenagos's Lurking Arynx 3/5 (attacking you) / Hollowhenge Beast 5/5: Block Xenagos's Lurking Arynx 3/5 (attacking you) / Longshot Squad 4/4 [Outlast:1 G, Reach]: Don't block / Smoke Teller 2/2: Block Xenagos's Sprinting Warbrute 5/4 [Dash:3 R] (attacking you)": -1,
+     "Archers' Parapet 0/5 [Defender]: Don't block / Disowned Ancestor 1/5 [Outlast:1 B, Reach]: Block Xenagos's Lurking Arynx 3/5 (attacking you) / Embodiment of Spring 0/3: Block Xenagos's Lurking Arynx 3/5 (attacking you) / Hollowhenge Beast 5/5: Block Xenagos's Sprinting Warbrute 5/4 [Dash:3 R] (attacking you) / Longshot Squad 4/4 [Outlast:1 G, Reach]: Don't block / Smoke Teller 2/2: Block Xenagos's Sprinting Warbrute 5/4 [Dash:3 R] (attacking you)": -1,
+     "Archers' Parapet 0/5 [Defender]: Don't block / Disowned Ancestor 1/5 [Outlast:1 B, Reach]: Block Xenagos's Lurking Arynx 3/5 (attacking you) / Embodiment of Spring 0/3: Block Xenagos's Lurking Arynx 3/5 (attacking you) / Hollowhenge Beast 5/5: Don't block / Longshot Squad 4/4 [Outlast:1 G, Reach]: Don't block / Smoke Teller 2/2: Block Xenagos's Sprinting Warbrute 5/4 [Dash:3 R] (attacking you)": -1,
+     "Archers' Parapet 0/5 [Defender]: Block Xenagos's Lurking Arynx 3/5 (attacking you) / Disowned Ancestor 1/5 [Outlast:1 B, Reach]: Block Xenagos's Lurking Arynx 3/5 (attacking you) / Embodiment of Spring 0/3: Block Xenagos's Lurking Arynx 3/5 (attacking you) / Hollowhenge Beast 5/5: Block Xenagos's Lurking Arynx 3/5 (attacking you) / Longshot Squad 4/4 [Outlast:1 G, Reach]: Block Xenagos's Lurking Arynx 3/5 (attacking you) / Smoke Teller 2/2: Don't block": 37,
+     "Archers' Parapet 0/5 [Defender]: Block Xenagos's Lurking Arynx 3/5 (attacking you) / Disowned Ancestor 1/5 [Outlast:1 B, Reach]: Block Xenagos's Lurking Arynx 3/5 (attacking you) / Embodiment of Spring 0/3: Block Xenagos's Lurking Arynx 3/5 (attacking you) / Hollowhenge Beast 5/5: Block Xenagos's Sprinting Warbrute 5/4 [Dash:3 R] (attacking you) / Longshot Squad 4/4 [Outlast:1 G, Reach]: Block Xenagos's Lurking Arynx 3/5 (attacking you) / Smoke Teller 2/2: Don't block": 41,
+     "Archers' Parapet 0/5 [Defender]: Block Xenagos's Lurking Arynx 3/5 (attacking you) / Disowned Ancestor 1/5 [Outlast:1 B, Reach]: Block Xenagos's Lurking Arynx 3/5 (attacking you) / Embodiment of Spring 0/3: Block Xenagos's Lurking Arynx 3/5 (attacking you) / Hollowhenge Beast 5/5: Don't block / Longshot Squad 4/4 [Outlast:1 G, Reach]: Block Xenagos's Lurking Arynx 3/5 (attacking you) / Smoke Teller 2/2: Don't block": 44,
+     "Archers' Parapet 0/5 [Defender]: Block Xenagos's Lurking Arynx 3/5 (attacking you) / Disowned Ancestor 1/5 [Outlast:1 B, Reach]: Block Xenagos's Lurking Arynx 3/5 (attacking you) / Embodiment of Spring 0/3: Block Xenagos's Lurking Arynx 3/5 (attacking you) / Hollowhenge Beast 5/5: Block Xenagos's Lurking Arynx 3/5 (attacking you) / Longshot Squad 4/4 [Outlast:1 G, Reach]: Don't block / Smoke Teller 2/2: Don't block": -1,
+     "Archers' Parapet 0/5 [Defender]: Block Xenagos's Lurking Arynx 3/5 (attacking you) / Disowned Ancestor 1/5 [Outlast:1 B, Reach]: Block Xenagos's Lurking Arynx 3/5 (attacking you) / Embodiment of Spring 0/3: Block Xenagos's Lurking Arynx 3/5 (attacking you) / Hollowhenge Beast 5/5: Block Xenagos's Sprinting Warbrute 5/4 [Dash:3 R] (attacking you) / Longshot Squad 4/4 [Outlast:1 G, Reach]: Don't block / Smoke Teller 2/2: Don't block": -1,
+     "Archers' Parapet 0/5 [Defender]: Block Xenagos's Lurking Arynx 3/5 (attacking you) / Disowned Ancestor 1/5 [Outlast:1 B, Reach]: Block Xenagos's Lurking Arynx 3/5 (attacking you) / Embodiment of Spring 0/3: Block Xenagos's Lurking Arynx 3/5 (attacking you) / Hollowhenge Beast 5/5: Don't block / Longshot Squad 4/4 [Outlast:1 G, Reach]: Don't block / Smoke Teller 2/2: Don't block": -1,
+     "Archers' Parapet 0/5 [Defender]: Don't block / Disowned Ancestor 1/5 [Outlast:1 B, Reach]: Block Xenagos's Lurking Arynx 3/5 (attacking you) / Embodiment of Spring 0/3: Block Xenagos's Lurking Arynx 3/5 (attacking you) / Hollowhenge Beast 5/5: Block Xenagos's Lurking Arynx 3/5 (attacking you) / Longshot Squad 4/4 [Outlast:1 G, Reach]: Block Xenagos's Lurking Arynx 3/5 (attacking you) / Smoke Teller 2/2: Don't block": -1,
+     "Archers' Parapet 0/5 [Defender]: Don't block / Disowned Ancestor 1/5 [Outlast:1 B, Reach]: Block Xenagos's Lurking Arynx 3/5 (attacking you) / Embodiment of Spring 0/3: Block Xenagos's Lurking Arynx 3/5 (attacking you) / Hollowhenge Beast 5/5: Block Xenagos's Sprinting Warbrute 5/4 [Dash:3 R] (attacking you) / Longshot Squad 4/4 [Outlast:1 G, Reach]: Block Xenagos's Lurking Arynx 3/5 (attacking you) / Smoke Teller 2/2: Don't block": -1,
+     "Archers' Parapet 0/5 [Defender]: Don't block / Disowned Ancestor 1/5 [Outlast:1 B, Reach]: Block Xenagos's Lurking Arynx 3/5 (attacking you) / Embodiment of Spring 0/3: Block Xenagos's Lurking Arynx 3/5 (attacking you) / Hollowhenge Beast 5/5: Don't block / Longshot Squad 4/4 [Outlast:1 G, Reach]: Block Xenagos's Lurking Arynx 3/5 (attacking you) / Smoke Teller 2/2: Don't block": -1,
+     "Archers' Parapet 0/5 [Defender]: Don't block / Disowned Ancestor 1/5 [Outlast:1 B, Reach]: Block Xenagos's Lurking Arynx 3/5 (attacking you) / Embodiment of Spring 0/3: Block Xenagos's Lurking Arynx 3/5 (attacking you) / Hollowhenge Beast 5/5: Block Xenagos's Lurking Arynx 3/5 (attacking you) / Longshot Squad 4/4 [Outlast:1 G, Reach]: Don't block / Smoke Teller 2/2: Don't block": -1,
+     "Archers' Parapet 0/5 [Defender]: Don't block / Disowned Ancestor 1/5 [Outlast:1 B, Reach]: Block Xenagos's Lurking Arynx 3/5 (attacking you) / Embodiment of Spring 0/3: Block Xenagos's Lurking Arynx 3/5 (attacking you) / Hollowhenge Beast 5/5: Block Xenagos's Sprinting Warbrute 5/4 [Dash:3 R] (attacking you) / Longshot Squad 4/4 [Outlast:1 G, Reach]: Don't block / Smoke Teller 2/2: Don't block": -1,
+     "Archers' Parapet 0/5 [Defender]: Don't block / Disowned Ancestor 1/5 [Outlast:1 B, Reach]: Block Xenagos's Lurking Arynx 3/5 (attacking you) / Embodiment of Spring 0/3: Block Xenagos's Lurking Arynx 3/5 (attacking you) / Hollowhenge Beast 5/5: Don't block / Longshot Squad 4/4 [Outlast:1 G, Reach]: Don't block / Smoke Teller 2/2: Don't block": -1,
+     "Archers' Parapet 0/5 [Defender]: Block Xenagos's Lurking Arynx 3/5 (attacking you) / Disowned Ancestor 1/5 [Outlast:1 B, Reach]: Don't block / Embodiment of Spring 0/3: Block Xenagos's Lurking Arynx 3/5 (attacking you) / Hollowhenge Beast 5/5: Block Xenagos's Lurking Arynx 3/5 (attacking you) / Longshot Squad 4/4 [Outlast:1 G, Reach]: Block Xenagos's Lurking Arynx 3/5 (attacking you) / Smoke Teller 2/2: Block Xenagos's Lurking Arynx 3/5 (attacking you)": -1,
+     "Archers' Parapet 0/5 [Defender]: Block Xenagos's Lurking Arynx 3/5 (attacking you) / Disowned Ancestor 1/5 [Outlast:1 B, Reach]: Don't block / Embodiment of Spring 0/3: Block Xenagos's Lurking Arynx 3/5 (attacking you) / Hollowhenge Beast 5/5: Block Xenagos's Sprinting Warbrute 5/4 [Dash:3 R] (attacking you) / Longshot Squad 4/4 [Outlast:1 G, Reach]: Block Xenagos's Lurking Arynx 3/5 (attacking you) / Smoke Teller 2/2: Block Xenagos's Lurking Arynx 3/5 (attacking you)": -1,
+     "Archers' Parapet 0/5 [Defender]: Block Xenagos's Lurking Arynx 3/5 (attacking you) / Disowned Ancestor 1/5 [Outlast:1 B, Reach]: Don't block / Embodiment of Spring 0/3: Block Xenagos's Lurking Arynx 3/5 (attacking you) / Hollowhenge Beast 5/5: Don't block / Longshot Squad 4/4 [Outlast:1 G, Reach]: Block Xenagos's Lurking Arynx 3/5 (attacking you) / Smoke Teller 2/2: Block Xenagos's Lurking Arynx 3/5 (attacking you)": -1,
+     "Archers' Parapet 0/5 [Defender]: Block Xenagos's Lurking Arynx 3/5 (attacking you) / Disowned Ancestor 1/5 [Outlast:1 B, Reach]: Don't block / Embodiment of Spring 0/3: Block Xenagos's Lurking Arynx 3/5 (attacking you) / Hollowhenge Beast 5/5: Block Xenagos's Lurking Arynx 3/5 (attacking you) / Longshot Squad 4/4 [Outlast:1 G, Reach]: Don't block / Smoke Teller 2/2: Block Xenagos's Lurking Arynx 3/5 (attacking you)": -1,
+     "Archers' Parapet 0/5 [Defender]: Block Xenagos's Lurking Arynx 3/5 (attacking you) / Disowned Ancestor 1/5 [Outlast:1 B, Reach]: Don't block / Embodiment of Spring 0/3: Block Xenagos's Lurking Arynx 3/5 (attacking you) / Hollowhenge Beast 5/5: Block Xenagos's Sprinting Warbrute 5/4 [Dash:3 R] (attacking you) / Longshot Squad 4/4 [Outlast:1 G, Reach]: Don't block / Smoke Teller 2/2: Block Xenagos's Lurking Arynx 3/5 (attacking you)": -1,
+     "Archers' Parapet 0/5 [Defender]: Block Xenagos's Lurking Arynx 3/5 (attacking you) / Disowned Ancestor 1/5 [Outlast:1 B, Reach]: Don't block / Embodiment of Spring 0/3: Block Xenagos's Lurking Arynx 3/5 (attacking you) / Hollowhenge Beast 5/5: Don't block / Longshot Squad 4/4 [Outlast:1 G, Reach]: Don't block / Smoke Teller 2/2: Block Xenagos's Lurking Arynx 3/5 (attacking you)": -1,
+     "Archers' Parapet 0/5 [Defender]: Don't block / Disowned Ancestor 1/5 [Outlast:1 B, Reach]: Don't block / Embodiment of Spring 0/3: Block Xenagos's Lurking Arynx 3/5 (attacking you) / Hollowhenge Beast 5/5: Block Xenagos's Lurking Arynx 3/5 (attacking you) / Longshot Squad 4/4 [Outlast:1 G, Reach]: Block Xenagos's Lurking Arynx 3/5 (attacking you) / Smoke Teller 2/2: Block Xenagos's Lurking Arynx 3/5 (attacking you)": -1,
+     "Archers' Parapet 0/5 [Defender]: Don't block / Disowned Ancestor 1/5 [Outlast:1 B, Reach]: Don't block / Embodiment of Spring 0/3: Block Xenagos's Lurking Arynx 3/5 (attacking you) / Hollowhenge Beast 5/5: Block Xenagos's Sprinting Warbrute 5/4 [Dash:3 R] (attacking you) / Longshot Squad 4/4 [Outlast:1 G, Reach]: Block Xenagos's Lurking Arynx 3/5 (attacking you) / Smoke Teller 2/2: Block Xenagos's Lurking Arynx 3/5 (attacking you)": -1,
+     "Archers' Parapet 0/5 [Defender]: Don't block / Disowned Ancestor 1/5 [Outlast:1 B, Reach]: Don't block / Embodiment of Spring 0/3: Block Xenagos's Lurking Arynx 3/5 (attacking you) / Hollowhenge Beast 5/5: Don't block / Longshot Squad 4/4 [Outlast:1 G, Reach]: Block Xenagos's Lurking Arynx 3/5 (attacking you) / Smoke Teller 2/2: Block Xenagos's Lurking Arynx 3/5 (attacking you)": -1,
+     "Archers' Parapet 0/5 [Defender]: Don't block / Disowned Ancestor 1/5 [Outlast:1 B, Reach]: Don't block / Embodiment of Spring 0/3: Block Xenagos's Lurking Arynx 3/5 (attacking you) / Hollowhenge Beast 5/5: Block Xenagos's Lurking Arynx 3/5 (attacking you) / Longshot Squad 4/4 [Outlast:1 G, Reach]: Don't block / Smoke Teller 2/2: Block Xenagos's Lurking Arynx 3/5 (attacking you)": -1,
+     "Archers' Parapet 0/5 [Defender]: Don't block / Disowned Ancestor 1/5 [Outlast:1 B, Reach]: Don't block / Embodiment of Spring 0/3: Block Xenagos's Lurking Arynx 3/5 (attacking you) / Hollowhenge Beast 5/5: Block Xenagos's Sprinting Warbrute 5/4 [Dash:3 R] (attacking you) / Longshot Squad 4/4 [Outlast:1 G, Reach]: Don't block / Smoke Teller 2/2: Block Xenagos's Lurking Arynx 3/5 (attacking you)": -1,
+     "Archers' Parapet 0/5 [Defender]: Don't block / Disowned Ancestor 1/5 [Outlast:1 B, Reach]: Don't block / Embodiment of Spring 0/3: Block Xenagos's Lurking Arynx 3/5 (attacking you) / Hollowhenge Beast 5/5: Don't block / Longshot Squad 4/4 [Outlast:1 G, Reach]: Don't block / Smoke Teller 2/2: Block Xenagos's Lurking Arynx 3/5 (attacking you)": -1,
+     "Archers' Parapet 0/5 [Defender]: Block Xenagos's Lurking Arynx 3/5 (attacking you) / Disowned Ancestor 1/5 [Outlast:1 B, Reach]: Don't block / Embodiment of Spring 0/3: Block Xenagos's Lurking Arynx 3/5 (attacking you) / Hollowhenge Beast 5/5: Block Xenagos's Lurking Arynx 3/5 (attacking you) / Longshot Squad 4/4 [Outlast:1 G, Reach]: Block Xenagos's Lurking Arynx 3/5 (attacking you) / Smoke Teller 2/2: Block Xenagos's Sprinting Warbrute 5/4 [Dash:3 R] (attacking you)": -1,
+     "Archers' Parapet 0/5 [Defender]: Block Xenagos's Lurking Arynx 3/5 (attacking you) / Disowned Ancestor 1/5 [Outlast:1 B, Reach]: Don't block / Embodiment of Spring 0/3: Block Xenagos's Lurking Arynx 3/5 (attacking you) / Hollowhenge Beast 5/5: Block Xenagos's Sprinting Warbrute 5/4 [Dash:3 R] (attacking you) / Longshot Squad 4/4 [Outlast:1 G, Reach]: Block Xenagos's Lurking Arynx 3/5 (attacking you) / Smoke Teller 2/2: Block Xenagos's Sprinting Warbrute 5/4 [Dash:3 R] (attacking you)": -1,
+     "Archers' Parapet 0/5 [Defender]: Block Xenagos's Lurking Arynx 3/5 (attacking you) / Disowned Ancestor 1/5 [Outlast:1 B, Reach]: Don't block / Embodiment of Spring 0/3: Block Xenagos's Lurking Arynx 3/5 (attacking you) / Hollowhenge Beast 5/5: Don't block / Longshot Squad 4/4 [Outlast:1 G, Reach]: Block Xenagos's Lurking Arynx 3/5 (attacking you) / Smoke Teller 2/2: Block Xenagos's Sprinting Warbrute 5/4 [Dash:3 R] (attacking you)": -1,
+     "Archers' Parapet 0/5 [Defender]: Block Xenagos's Lurking Arynx 3/5 (attacking you) / Disowned Ancestor 1/5 [Outlast:1 B, Reach]: Don't block / Embodiment of Spring 0/3: Block Xenagos's Lurking Arynx 3/5 (attacking you) / Hollowhenge Beast 5/5: Block Xenagos's Lurking Arynx 3/5 (attacking you) / Longshot Squad 4/4 [Outlast:1 G, Reach]: Don't block / Smoke Teller 2/2: Block Xenagos's Sprinting Warbrute 5/4 [Dash:3 R] (attacking you)": -1,
+     "Archers' Parapet 0/5 [Defender]: Block Xenagos's Lurking Arynx 3/5 (attacking you) / Disowned Ancestor 1/5 [Outlast:1 B, Reach]: Don't block / Embodiment of Spring 0/3: Block Xenagos's Lurking Arynx 3/5 (attacking you) / Hollowhenge Beast 5/5: Block Xenagos's Sprinting Warbrute 5/4 [Dash:3 R] (attacking you) / Longshot Squad 4/4 [Outlast:1 G, Reach]: Don't block / Smoke Teller 2/2: Block Xenagos's Sprinting Warbrute 5/4 [Dash:3 R] (attacking you)": -1,
+     "Archers' Parapet 0/5 [Defender]: Block Xenagos's Lurking Arynx 3/5 (attacking you) / Disowned Ancestor 1/5 [Outlast:1 B, Reach]: Don't block / Embodiment of Spring 0/3: Block Xenagos's Lurking Arynx 3/5 (attacking you) / Hollowhenge Beast 5/5: Don't block / Longshot Squad 4/4 [Outlast:1 G, Reach]: Don't block / Smoke Teller 2/2: Block Xenagos's Sprinting Warbrute 5/4 [Dash:3 R] (attacking you)": -1,
+     "Archers' Parapet 0/5 [Defender]: Don't block / Disowned Ancestor 1/5 [Outlast:1 B, Reach]: Don't block / Embodiment of Spring 0/3: Block Xenagos's Lurking Arynx 3/5 (attacking you) / Hollowhenge Beast 5/5: Block Xenagos's Lurking Arynx 3/5 (attacking you) / Longshot Squad 4/4 [Outlast:1 G, Reach]: Block Xenagos's Lurking Arynx 3/5 (attacking you) / Smoke Teller 2/2: Block Xenagos's Sprinting Warbrute 5/4 [Dash:3 R] (attacking you)": -1,
+     "Archers' Parapet 0/5 [Defender]: Don't block / Disowned Ancestor 1/5 [Outlast:1 B, Reach]: Don't block / Embodiment of Spring 0/3: Block Xenagos's Lurking Arynx 3/5 (attacking you) / Hollowhenge Beast 5/5: Block Xenagos's Sprinting Warbrute 5/4 [Dash:3 R] (attacking you) / Longshot Squad 4/4 [Outlast:1 G, Reach]: Block Xenagos's Lurking Arynx 3/5 (attacking you) / Smoke Teller 2/2: Block Xenagos's Sprinting Warbrute 5/4 [Dash:3 R] (attacking you)": -1,
+     "Archers' Parapet 0/5 [Defender]: Don't block / Disowned Ancestor 1/5 [Outlast:1 B, Reach]: Don't block / Embodiment of Spring 0/3: Block Xenagos's Lurking Arynx 3/5 (attacking you) / Hollowhenge Beast 5/5: Don't block / Longshot Squad 4/4 [Outlast:1 G, Reach]: Block Xenagos's Lurking Arynx 3/5 (attacking you) / Smoke Teller 2/2: Block Xenagos's Sprinting Warbrute 5/4 [Dash:3 R] (attacking you)": -1,
+     "Archers' Parapet 0/5 [Defender]: Don't block / Disowned Ancestor 1/5 [Outlast:1 B, Reach]: Don't block / Embodiment of Spring 0/3: Block Xenagos's Lurking Arynx 3/5 (attacking you) / Hollowhenge Beast 5/5: Block Xenagos's Lurking Arynx 3/5 (attacking you) / Longshot Squad 4/4 [Outlast:1 G, Reach]: Don't block / Smoke Teller 2/2: Block Xenagos's Sprinting Warbrute 5/4 [Dash:3 R] (attacking you)": -1,
+     "Archers' Parapet 0/5 [Defender]: Don't block / Disowned Ancestor 1/5 [Outlast:1 B, Reach]: Don't block / Embodiment of Spring 0/3: Block Xenagos's Lurking Arynx 3/5 (attacking you) / Hollowhenge Beast 5/5: Block Xenagos's Sprinting Warbrute 5/4 [Dash:3 R] (attacking you) / Longshot Squad 4/4 [Outlast:1 G, Reach]: Don't block / Smoke Teller 2/2: Block Xenagos's Sprinting Warbrute 5/4 [Dash:3 R] (attacking you)": -1,
+     "Archers' Parapet 0/5 [Defender]: Don't block / Disowned Ancestor 1/5 [Outlast:1 B, Reach]: Don't block / Embodiment of Spring 0/3: Block Xenagos's Lurking Arynx 3/5 (attacking you) / Hollowhenge Beast 5/5: Don't block / Longshot Squad 4/4 [Outlast:1 G, Reach]: Don't block / Smoke Teller 2/2: Block Xenagos's Sprinting Warbrute 5/4 [Dash:3 R] (attacking you)": -1,
+     "Archers' Parapet 0/5 [Defender]: Block Xenagos's Lurking Arynx 3/5 (attacking you) / Disowned Ancestor 1/5 [Outlast:1 B, Reach]: Don't block / Embodiment of Spring 0/3: Block Xenagos's Lurking Arynx 3/5 (attacking you) / Hollowhenge Beast 5/5: Block Xenagos's Lurking Arynx 3/5 (attacking you) / Longshot Squad 4/4 [Outlast:1 G, Reach]: Block Xenagos's Lurking Arynx 3/5 (attacking you) / Smoke Teller 2/2: Don't block": -1,
+     "Archers' Parapet 0/5 [Defender]: Block Xenagos's Lurking Arynx 3/5 (attacking you) / Disowned Ancestor 1/5 [Outlast:1 B, Reach]: Don't block / Embodiment of Spring 0/3: Block Xenagos's Lurking Arynx 3/5 (attacking you) / Hollowhenge Beast 5/5: Block Xenagos's Sprinting Warbrute 5/4 [Dash:3 R] (attacking you) / Longshot Squad 4/4 [Outlast:1 G, Reach]: Block Xenagos's Lurking Arynx 3/5 (attacking you) / Smoke Teller 2/2: Don't block": -1,
+     "Archers' Parapet 0/5 [Defender]: Block Xenagos's Lurking Arynx 3/5 (attacking you) / Disowned Ancestor 1/5 [Outlast:1 B, Reach]: Don't block / Embodiment of Spring 0/3: Block Xenagos's Lurking Arynx 3/5 (attacking you) / Hollowhenge Beast 5/5: Don't block / Longshot Squad 4/4 [Outlast:1 G, Reach]: Block Xenagos's Lurking Arynx 3/5 (attacking you) / Smoke Teller 2/2: Don't block": -1,
+     "Archers' Parapet 0/5 [Defender]: Block Xenagos's Lurking Arynx 3/5 (attacking you) / Disowned Ancestor 1/5 [Outlast:1 B, Reach]: Don't block / Embodiment of Spring 0/3: Block Xenagos's Lurking Arynx 3/5 (attacking you) / Hollowhenge Beast 5/5: Block Xenagos's Lurking Arynx 3/5 (attacking you) / Longshot Squad 4/4 [Outlast:1 G, Reach]: Don't block / Smoke Teller 2/2: Don't block": -1,
+     "Archers' Parapet 0/5 [Defender]: Block Xenagos's Lurking Arynx 3/5 (attacking you) / Disowned Ancestor 1/5 [Outlast:1 B, Reach]: Don't block / Embodiment of Spring 0/3: Block Xenagos's Lurking Arynx 3/5 (attacking you) / Hollowhenge Beast 5/5: Block Xenagos's Sprinting Warbrute 5/4 [Dash:3 R] (attacking you) / Longshot Squad 4/4 [Outlast:1 G, Reach]: Don't block / Smoke Teller 2/2: Don't block": -1,
+     "Archers' Parapet 0/5 [Defender]: Block Xenagos's Lurking Arynx 3/5 (attacking you) / Disowned Ancestor 1/5 [Outlast:1 B, Reach]: Don't block / Embodiment of Spring 0/3: Block Xenagos's Lurking Arynx 3/5 (attacking you) / Hollowhenge Beast 5/5: Don't block / Longshot Squad 4/4 [Outlast:1 G, Reach]: Don't block / Smoke Teller 2/2: Don't block": -1,
+     "Archers' Parapet 0/5 [Defender]: Don't block / Disowned Ancestor 1/5 [Outlast:1 B, Reach]: Don't block / Embodiment of Spring 0/3: Block Xenagos's Lurking Arynx 3/5 (attacking you) / Hollowhenge Beast 5/5: Block Xenagos's Lurking Arynx 3/5 (attacking you) / Longshot Squad 4/4 [Outlast:1 G, Reach]: Block Xenagos's Lurking Arynx 3/5 (attacking you) / Smoke Teller 2/2: Don't block": -1,
+     "Archers' Parapet 0/5 [Defender]: Don't block / Disowned Ancestor 1/5 [Outlast:1 B, Reach]: Don't block / Embodiment of Spring 0/3: Block Xenagos's Lurking Arynx 3/5 (attacking you) / Hollowhenge Beast 5/5: Block Xenagos's Sprinting Warbrute 5/4 [Dash:3 R] (attacking you) / Longshot Squad 4/4 [Outlast:1 G, Reach]: Block Xenagos's Lurking Arynx 3/5 (attacking you) / Smoke Teller 2/2: Don't block": -1,
+     "Archers' Parapet 0/5 [Defender]: Don't block / Disowned Ancestor 1/5 [Outlast:1 B, Reach]: Don't block / Embodiment of Spring 0/3: Block Xenagos's Lurking Arynx 3/5 (attacking you) / Hollowhenge Beast 5/5: Don't block / Longshot Squad 4/4 [Outlast:1 G, Reach]: Block Xenagos's Lurking Arynx 3/5 (attacking you) / Smoke Teller 2/2: Don't block": -1,
+     "Archers' Parapet 0/5 [Defender]: Don't block / Disowned Ancestor 1/5 [Outlast:1 B, Reach]: Don't block / Embodiment of Spring 0/3: Block Xenagos's Lurking Arynx 3/5 (attacking you) / Hollowhenge Beast 5/5: Block Xenagos's Lurking Arynx 3/5 (attacking you) / Longshot Squad 4/4 [Outlast:1 G, Reach]: Don't block / Smoke Teller 2/2: Don't block": -1,
+     "Archers' Parapet 0/5 [Defender]: Don't block / Disowned Ancestor 1/5 [Outlast:1 B, Reach]: Don't block / Embodiment of Spring 0/3: Block Xenagos's Lurking Arynx 3/5 (attacking you) / Hollowhenge Beast 5/5: Block Xenagos's Sprinting Warbrute 5/4 [Dash:3 R] (attacking you) / Longshot Squad 4/4 [Outlast:1 G, Reach]: Don't block / Smoke Teller 2/2: Don't block": -1,
+     "Archers' Parapet 0/5 [Defender]: Don't block / Disowned Ancestor 1/5 [Outlast:1 B, Reach]: Don't block / Embodiment of Spring 0/3: Block Xenagos's Lurking Arynx 3/5 (attacking you) / Hollowhenge Beast 5/5: Don't block / Longshot Squad 4/4 [Outlast:1 G, Reach]: Don't block / Smoke Teller 2/2: Don't block": -1,
+     "Archers' Parapet 0/5 [Defender]: Block Xenagos's Lurking Arynx 3/5 (attacking you) / Disowned Ancestor 1/5 [Outlast:1 B, Reach]: Block Xenagos's Lurking Arynx 3/5 (attacking you) / Embodiment of Spring 0/3: Block Xenagos's Sprinting Warbrute 5/4 [Dash:3 R] (attacking you) / Hollowhenge Beast 5/5: Block Xenagos's Lurking Arynx 3/5 (attacking you) / Longshot Squad 4/4 [Outlast:1 G, Reach]: Block Xenagos's Lurking Arynx 3/5 (attacking you) / Smoke Teller 2/2: Block Xenagos's Lurking Arynx 3/5 (attacking you)": 47,
+     "Archers' Parapet 0/5 [Defender]: Block Xenagos's Lurking Arynx 3/5 (attacking you) / Disowned Ancestor 1/5 [Outlast:1 B, Reach]: Block Xenagos's Lurking Arynx 3/5 (attacking you) / Embodiment of Spring 0/3: Block Xenagos's Sprinting Warbrute 5/4 [Dash:3 R] (attacking you) / Hollowhenge Beast 5/5: Block Xenagos's Sprinting Warbrute 5/4 [Dash:3 R] (attacking you) / Longshot Squad 4/4 [Outlast:1 G, Reach]: Block Xenagos's Lurking Arynx 3/5 (attacking you) / Smoke Teller 2/2: Block Xenagos's Lurking Arynx 3/5 (attacking you)": 51,
+     "Archers' Parapet 0/5 [Defender]: Block Xenagos's Lurking Arynx 3/5 (attacking you) / Disowned Ancestor 1/5 [Outlast:1 B, Reach]: Block Xenagos's Lurking Arynx 3/5 (attacking you) / Embodiment of Spring 0/3: Block Xenagos's Sprinting Warbrute 5/4 [Dash:3 R] (attacking you) / Hollowhenge Beast 5/5: Don't block / Longshot Squad 4/4 [Outlast:1 G, Reach]: Block Xenagos's Lurking Arynx 3/5 (attacking you) / Smoke Teller 2/2: Block Xenagos's Lurking Arynx 3/5 (attacking you)": 55,
+     "Archers' Parapet 0/5 [Defender]: Block Xenagos's Lurking Arynx 3/5 (attacking you) / Disowned Ancestor 1/5 [Outlast:1 B, Reach]: Block Xenagos's Lurking Arynx 3/5 (attacking you) / Embodiment of Spring 0/3: Block Xenagos's Sprinting Warbrute 5/4 [Dash:3 R] (attacking you) / Hollowhenge Beast 5/5: Block Xenagos's Lurking Arynx 3/5 (attacking you) / Longshot Squad 4/4 [Outlast:1 G, Reach]: Don't block / Smoke Teller 2/2: Block Xenagos's Lurking Arynx 3/5 (attacking you)": -1,
+     "Archers' Parapet 0/5 [Defender]: Block Xenagos's Lurking Arynx 3/5 (attacking you) / Disowned Ancestor 1/5 [Outlast:1 B, Reach]: Block Xenagos's Lurking Arynx 3/5 (attacking you) / Embodiment of Spring 0/3: Block Xenagos's Sprinting Warbrute 5/4 [Dash:3 R] (attacking you) / Hollowhenge Beast 5/5: Block Xenagos's Sprinting Warbrute 5/4 [Dash:3 R] (attacking you) / Longshot Squad 4/4 [Outlast:1 G, Reach]: Don't block / Smoke Teller 2/2: Block Xenagos's Lurking Arynx 3/5 (attacking you)": -1,
+     "Archers' Parapet 0/5 [Defender]: Block Xenagos's Lurking Arynx 3/5 (attacking you) / Disowned Ancestor 1/5 [Outlast:1 B, Reach]: Block Xenagos's Lurking Arynx 3/5 (attacking you) / Embodiment of Spring 0/3: Block Xenagos's Sprinting Warbrute 5/4 [Dash:3 R] (attacking you) / Hollowhenge Beast 5/5: Don't block / Longshot Squad 4/4 [Outlast:1 G, Reach]: Don't block / Smoke Teller 2/2: Block Xenagos's Lurking Arynx 3/5 (attacking you)": -1,
+     "Archers' Parapet 0/5 [Defender]: Don't block / Disowned Ancestor 1/5 [Outlast:1 B, Reach]: Block Xenagos's Lurking Arynx 3/5 (attacking you) / Embodiment of Spring 0/3: Block Xenagos's Sprinting Warbrute 5/4 [Dash:3 R] (attacking you) / Hollowhenge Beast 5/5: Block Xenagos's Lurking Arynx 3/5 (attacking you) / Longshot Squad 4/4 [Outlast:1 G, Reach]: Block Xenagos's Lurking Arynx 3/5 (attacking you) / Smoke Teller 2/2: Block Xenagos's Lurking Arynx 3/5 (attacking you)": -1,
+     "Archers' Parapet 0/5 [Defender]: Don't block / Disowned Ancestor 1/5 [Outlast:1 B, Reach]: Block Xenagos's Lurking Arynx 3/5 (attacking you) / Embodiment of Spring 0/3: Block Xenagos's Sprinting Warbrute 5/4 [Dash:3 R] (attacking you) / Hollowhenge Beast 5/5: Block Xenagos's Sprinting Warbrute 5/4 [Dash:3 R] (attacking you) / Longshot Squad 4/4 [Outlast:1 G, Reach]: Block Xenagos's Lurking Arynx 3/5 (attacking you) / Smoke Teller 2/2: Block Xenagos's Lurking Arynx 3/5 (attacking you)": -1,
+     "Archers' Parapet 0/5 [Defender]: Don't block / Disowned Ancestor 1/5 [Outlast:1 B, Reach]: Block Xenagos's Lurking Arynx 3/5 (attacking you) / Embodiment of Spring 0/3: Block Xenagos's Sprinting Warbrute 5/4 [Dash:3 R] (attacking you) / Hollowhenge Beast 5/5: Don't block / Longshot Squad 4/4 [Outlast:1 G, Reach]: Block Xenagos's Lurking Arynx 3/5 (attacking you) / Smoke Teller 2/2: Block Xenagos's Lurking Arynx 3/5 (attacking you)": -1,
+     "Archers' Parapet 0/5 [Defender]: Don't block / Disowned Ancestor 1/5 [Outlast:1 B, Reach]: Block Xenagos's Lurking Arynx 3/5 (attacking you) / Embodiment of Spring 0/3: Block Xenagos's Sprinting Warbrute 5/4 [Dash:3 R] (attacking you) / Hollowhenge Beast 5/5: Block Xenagos's Lurking Arynx 3/5 (attacking you) / Longshot Squad 4/4 [Outlast:1 G, Reach]: Don't block / Smoke Teller 2/2: Block Xenagos's Lurking Arynx 3/5 (attacking you)": -1,
+     "Archers' Parapet 0/5 [Defender]: Don't block / Disowned Ancestor 1/5 [Outlast:1 B, Reach]: Block Xenagos's Lurking Arynx 3/5 (attacking you) / Embodiment of Spring 0/3: Block Xenagos's Sprinting Warbrute 5/4 [Dash:3 R] (attacking you) / Hollowhenge Beast 5/5: Block Xenagos's Sprinting Warbrute 5/4 [Dash:3 R] (attacking you) / Longshot Squad 4/4 [Outlast:1 G, Reach]: Don't block / Smoke Teller 2/2: Block Xenagos's Lurking Arynx 3/5 (attacking you)": -1,
+     "Archers' Parapet 0/5 [Defender]: Don't block / Disowned Ancestor 1/5 [Outlast:1 B, Reach]: Block Xenagos's Lurking Arynx 3/5 (attacking you) / Embodiment of Spring 0/3: Block Xenagos's Sprinting Warbrute 5/4 [Dash:3 R] (attacking you) / Hollowhenge Beast 5/5: Don't block / Longshot Squad 4/4 [Outlast:1 G, Reach]: Don't block / Smoke Teller 2/2: Block Xenagos's Lurking Arynx 3/5 (attacking you)": -1,
+     "Archers' Parapet 0/5 [Defender]: Block Xenagos's Lurking Arynx 3/5 (attacking you) / Disowned Ancestor 1/5 [Outlast:1 B, Reach]: Block Xenagos's Lurking Arynx 3/5 (attacking you) / Embodiment of Spring 0/3: Block Xenagos's Sprinting Warbrute 5/4 [Dash:3 R] (attacking you) / Hollowhenge Beast 5/5: Block Xenagos's Lurking Arynx 3/5 (attacking you) / Longshot Squad 4/4 [Outlast:1 G, Reach]: Block Xenagos's Lurking Arynx 3/5 (attacking you) / Smoke Teller 2/2: Block Xenagos's Sprinting Warbrute 5/4 [Dash:3 R] (attacking you)": 58,
+     "Archers' Parapet 0/5 [Defender]: Block Xenagos's Lurking Arynx 3/5 (attacking you) / Disowned Ancestor 1/5 [Outlast:1 B, Reach]: Block Xenagos's Lurking Arynx 3/5 (attacking you) / Embodiment of Spring 0/3: Block Xenagos's Sprinting Warbrute 5/4 [Dash:3 R] (attacking you) / Hollowhenge Beast 5/5: Block Xenagos's Sprinting Warbrute 5/4 [Dash:3 R] (attacking you) / Longshot Squad 4/4 [Outlast:1 G, Reach]: Block Xenagos's Lurking Arynx 3/5 (attacking you) / Smoke Teller 2/2: Block Xenagos's Sprinting Warbrute 5/4 [Dash:3 R] (attacking you)": 62,
+     "Archers' Parapet 0/5 [Defender]: Block Xenagos's Lurking Arynx 3/5 (attacking you) / Disowned Ancestor 1/5 [Outlast:1 B, Reach]: Block Xenagos's Lurking Arynx 3/5 (attacking you) / Embodiment of Spring 0/3: Block Xenagos's Sprinting Warbrute 5/4 [Dash:3 R] (attacking you) / Hollowhenge Beast 5/5: Don't block / Longshot Squad 4/4 [Outlast:1 G, Reach]: Block Xenagos's Lurking Arynx 3/5 (attacking you) / Smoke Teller 2/2: Block Xenagos's Sprinting Warbrute 5/4 [Dash:3 R] (attacking you)": 66,
+     "Archers' Parapet 0/5 [Defender]: Block Xenagos's Lurking Arynx 3/5 (attacking you) / Disowned Ancestor 1/5 [Outlast:1 B, Reach]: Block Xenagos's Lurking Arynx 3/5 (attacking you) / Embodiment of Spring 0/3: Block Xenagos's Sprinting Warbrute 5/4 [Dash:3 R] (attacking you) / Hollowhenge Beast 5/5: Block Xenagos's Lurking Arynx 3/5 (attacking you) / Longshot Squad 4/4 [Outlast:1 G, Reach]: Don't block / Smoke Teller 2/2: Block Xenagos's Sprinting Warbrute 5/4 [Dash:3 R] (attacking you)": -1,
+     "Archers' Parapet 0/5 [Defender]: Block Xenagos's Lurking Arynx 3/5 (attacking you) / Disowned Ancestor 1/5 [Outlast:1 B, Reach]: Block Xenagos's Lurking Arynx 3/5 (attacking you) / Embodiment of Spring 0/3: Block Xenagos's Sprinting Warbrute 5/4 [Dash:3 R] (attacking you) / Hollowhenge Beast 5/5: Block Xenagos's Sprinting Warbrute 5/4 [Dash:3 R] (attacking you) / Longshot Squad 4/4 [Outlast:1 G, Reach]: Don't block / Smoke Teller 2/2: Block Xenagos's Sprinting Warbrute 5/4 [Dash:3 R] (attacking you)": -1,
+     "Archers' Parapet 0/5 [Defender]: Block Xenagos's Lurking Arynx 3/5 (attacking you) / Disowned Ancestor 1/5 [Outlast:1 B, Reach]: Block Xenagos's Lurking Arynx 3/5 (attacking you) / Embodiment of Spring 0/3: Block Xenagos's Sprinting Warbrute 5/4 [Dash:3 R] (attacking you) / Hollowhenge Beast 5/5: Don't block / Longshot Squad 4/4 [Outlast:1 G, Reach]: Don't block / Smoke Teller 2/2: Block Xenagos's Sprinting Warbrute 5/4 [Dash:3 R] (attacking you)": -1,
+     "Archers' Parapet 0/5 [Defender]: Don't block / Disowned Ancestor 1/5 [Outlast:1 B, Reach]: Block Xenagos's Lurking Arynx 3/5 (attacking you) / Embodiment of Spring 0/3: Block Xenagos's Sprinting Warbrute 5/4 [Dash:3 R] (attacking you) / Hollowhenge Beast 5/5: Block Xenagos's Lurking Arynx 3/5 (attacking you) / Longshot Squad 4/4 [Outlast:1 G, Reach]: Block Xenagos's Lurking Arynx 3/5 (attacking you) / Smoke Teller 2/2: Block Xenagos's Sprinting Warbrute 5/4 [Dash:3 R] (attacking you)": -1,
+     "Archers' Parapet 0/5 [Defender]: Don't block / Disowned Ancestor 1/5 [Outlast:1 B, Reach]: Block Xenagos's Lurking Arynx 3/5 (attacking you) / Embodiment of Spring 0/3: Block Xenagos's Sprinting Warbrute 5/4 [Dash:3 R] (attacking you) / Hollowhenge Beast 5/5: Block Xenagos's Sprinting Warbrute 5/4 [Dash:3 R] (attacking you) / Longshot Squad 4/4 [Outlast:1 G, Reach]: Block Xenagos's Lurking Arynx 3/5 (attacking you) / Smoke Teller 2/2: Block Xenagos's Sprinting Warbrute 5/4 [Dash:3 R] (attacking you)": -1,
+     "Archers' Parapet 0/5 [Defender]: Don't block / Disowned Ancestor 1/5 [Outlast:1 B, Reach]: Block Xenagos's Lurking Arynx 3/5 (attacking you) / Embodiment of Spring 0/3: Block Xenagos's Sprinting Warbrute 5/4 [Dash:3 R] (attacking you) / Hollowhenge Beast 5/5: Don't block / Longshot Squad 4/4 [Outlast:1 G, Reach]: Block Xenagos's Lurking Arynx 3/5 (attacking you) / Smoke Teller 2/2: Block Xenagos's Sprinting Warbrute 5/4 [Dash:3 R] (attacking you)": -1,
+     "Archers' Parapet 0/5 [Defender]: Don't block / Disowned Ancestor 1/5 [Outlast:1 B, Reach]: Block Xenagos's Lurking Arynx 3/5 (attacking you) / Embodiment of Spring 0/3: Block Xenagos's Sprinting Warbrute 5/4 [Dash:3 R] (attacking you) / Hollowhenge Beast 5/5: Block Xenagos's Lurking Arynx 3/5 (attacking you) / Longshot Squad 4/4 [Outlast:1 G, Reach]: Don't block / Smoke Teller 2/2: Block Xenagos's Sprinting Warbrute 5/4 [Dash:3 R] (attacking you)": -1,
+     "Archers' Parapet 0/5 [Defender]: Don't block / Disowned Ancestor 1/5 [Outlast:1 B, Reach]: Block Xenagos's Lurking Arynx 3/5 (attacking you) / Embodiment of Spring 0/3: Block Xenagos's Sprinting Warbrute 5/4 [Dash:3 R] (attacking you) / Hollowhenge Beast 5/5: Block Xenagos's Sprinting Warbrute 5/4 [Dash:3 R] (attacking you) / Longshot Squad 4/4 [Outlast:1 G, Reach]: Don't block / Smoke Teller 2/2: Block Xenagos's Sprinting Warbrute 5/4 [Dash:3 R] (attacking you)": -1,
+     "Archers' Parapet 0/5 [Defender]: Don't block / Disowned Ancestor 1/5 [Outlast:1 B, Reach]: Block Xenagos's Lurking Arynx 3/5 (attacking you) / Embodiment of Spring 0/3: Block Xenagos's Sprinting Warbrute 5/4 [Dash:3 R] (attacking you) / Hollowhenge Beast 5/5: Don't block / Longshot Squad 4/4 [Outlast:1 G, Reach]: Don't block / Smoke Teller 2/2: Block Xenagos's Sprinting Warbrute 5/4 [Dash:3 R] (attacking you)": -1,
+     "Archers' Parapet 0/5 [Defender]: Block Xenagos's Lurking Arynx 3/5 (attacking you) / Disowned Ancestor 1/5 [Outlast:1 B, Reach]: Block Xenagos's Lurking Arynx 3/5 (attacking you) / Embodiment of Spring 0/3: Block Xenagos's Sprinting Warbrute 5/4 [Dash:3 R] (attacking you) / Hollowhenge Beast 5/5: Block Xenagos's Lurking Arynx 3/5 (attacking you) / Longshot Squad 4/4 [Outlast:1 G, Reach]: Block Xenagos's Lurking Arynx 3/5 (attacking you) / Smoke Teller 2/2: Don't block": 69,
+     "Archers' Parapet 0/5 [Defender]: Block Xenagos's Lurking Arynx 3/5 (attacking you) / Disowned Ancestor 1/5 [Outlast:1 B, Reach]: Block Xenagos's Lurking Arynx 3/5 (attacking you) / Embodiment of Spring 0/3: Block Xenagos's Sprinting Warbrute 5/4 [Dash:3 R] (attacking you) / Hollowhenge Beast 5/5: Block Xenagos's Sprinting Warbrute 5/4 [Dash:3 R] (attacking you) / Longshot Squad 4/4 [Outlast:1 G, Reach]: Block Xenagos's Lurking Arynx 3/5 (attacking you) / Smoke Teller 2/2: Don't block": 72,
+     "Archers' Parapet 0/5 [Defender]: Block Xenagos's Lurking Arynx 3/5 (attacking you) / Disowned Ancestor 1/5 [Outlast:1 B, Reach]: Block Xenagos's Lurking Arynx 3/5 (attacking you) / Embodiment of Spring 0/3: Block Xenagos's Sprinting Warbrute 5/4 [Dash:3 R] (attacking you) / Hollowhenge Beast 5/5: Don't block / Longshot Squad 4/4 [Outlast:1 G, Reach]: Block Xenagos's Lurking Arynx 3/5 (attacking you) / Smoke Teller 2/2: Don't block": 75,
+     "Archers' Parapet 0/5 [Defender]: Block Xenagos's Lurking Arynx 3/5 (attacking you) / Disowned Ancestor 1/5 [Outlast:1 B, Reach]: Block Xenagos's Lurking Arynx 3/5 (attacking you) / Embodiment of Spring 0/3: Block Xenagos's Sprinting Warbrute 5/4 [Dash:3 R] (attacking you) / Hollowhenge Beast 5/5: Block Xenagos's Lurking Arynx 3/5 (attacking you) / Longshot Squad 4/4 [Outlast:1 G, Reach]: Don't block / Smoke Teller 2/2: Don't block": -1,
+     "Archers' Parapet 0/5 [Defender]: Block Xenagos's Lurking Arynx 3/5 (attacking you) / Disowned Ancestor 1/5 [Outlast:1 B, Reach]: Block Xenagos's Lurking Arynx 3/5 (attacking you) / Embodiment of Spring 0/3: Block Xenagos's Sprinting Warbrute 5/4 [Dash:3 R] (attacking you) / Hollowhenge Beast 5/5: Block Xenagos's Sprinting Warbrute 5/4 [Dash:3 R] (attacking you) / Longshot Squad 4/4 [Outlast:1 G, Reach]: Don't block / Smoke Teller 2/2: Don't block": -1,
+     "Archers' Parapet 0/5 [Defender]: Block Xenagos's Lurking Arynx 3/5 (attacking you) / Disowned Ancestor 1/5 [Outlast:1 B, Reach]: Block Xenagos's Lurking Arynx 3/5 (attacking you) / Embodiment of Spring 0/3: Block Xenagos's Sprinting Warbrute 5/4 [Dash:3 R] (attacking you) / Hollowhenge Beast 5/5: Don't block / Longshot Squad 4/4 [Outlast:1 G, Reach]: Don't block / Smoke Teller 2/2: Don't block": -1,
+     "Archers' Parapet 0/5 [Defender]: Don't block / Disowned Ancestor 1/5 [Outlast:1 B, Reach]: Block Xenagos's Lurking Arynx 3/5 (attacking you) / Embodiment of Spring 0/3: Block Xenagos's Sprinting Warbrute 5/4 [Dash:3 R] (attacking you) / Hollowhenge Beast 5/5: Block Xenagos's Lurking Arynx 3/5 (attacking you) / Longshot Squad 4/4 [Outlast:1 G, Reach]: Block Xenagos's Lurking Arynx 3/5 (attacking you) / Smoke Teller 2/2: Don't block": -1,
+     "Archers' Parapet 0/5 [Defender]: Don't block / Disowned Ancestor 1/5 [Outlast:1 B, Reach]: Block Xenagos's Lurking Arynx 3/5 (attacking you) / Embodiment of Spring 0/3: Block Xenagos's Sprinting Warbrute 5/4 [Dash:3 R] (attacking you) / Hollowhenge Beast 5/5: Block Xenagos's Sprinting Warbrute 5/4 [Dash:3 R] (attacking you) / Longshot Squad 4/4 [Outlast:1 G, Reach]: Block Xenagos's Lurking Arynx 3/5 (attacking you) / Smoke Teller 2/2: Don't block": -1,
+     "Archers' Parapet 0/5 [Defender]: Don't block / Disowned Ancestor 1/5 [Outlast:1 B, Reach]: Block Xenagos's Lurking Arynx 3/5 (attacking you) / Embodiment of Spring 0/3: Block Xenagos's Sprinting Warbrute 5/4 [Dash:3 R] (attacking you) / Hollowhenge Beast 5/5: Don't block / Longshot Squad 4/4 [Outlast:1 G, Reach]: Block Xenagos's Lurking Arynx 3/5 (attacking you) / Smoke Teller 2/2: Don't block": -1,
+     "Archers' Parapet 0/5 [Defender]: Don't block / Disowned Ancestor 1/5 [Outlast:1 B, Reach]: Block Xenagos's Lurking Arynx 3/5 (attacking you) / Embodiment of Spring 0/3: Block Xenagos's Sprinting Warbrute 5/4 [Dash:3 R] (attacking you) / Hollowhenge Beast 5/5: Block Xenagos's Lurking Arynx 3/5 (attacking you) / Longshot Squad 4/4 [Outlast:1 G, Reach]: Don't block / Smoke Teller 2/2: Don't block": -1,
+     "Archers' Parapet 0/5 [Defender]: Don't block / Disowned Ancestor 1/5 [Outlast:1 B, Reach]: Block Xenagos's Lurking Arynx 3/5 (attacking you) / Embodiment of Spring 0/3: Block Xenagos's Sprinting Warbrute 5/4 [Dash:3 R] (attacking you) / Hollowhenge Beast 5/5: Block Xenagos's Sprinting Warbrute 5/4 [Dash:3 R] (attacking you) / Longshot Squad 4/4 [Outlast:1 G, Reach]: Don't block / Smoke Teller 2/2: Don't block": -1,
+     "Archers' Parapet 0/5 [Defender]: Don't block / Disowned Ancestor 1/5 [Outlast:1 B, Reach]: Block Xenagos's Lurking Arynx 3/5 (attacking you) / Embodiment of Spring 0/3: Block Xenagos's Sprinting Warbrute 5/4 [Dash:3 R] (attacking you) / Hollowhenge Beast 5/5: Don't block / Longshot Squad 4/4 [Outlast:1 G, Reach]: Don't block / Smoke Teller 2/2: Don't block": -1,
+     "Archers' Parapet 0/5 [Defender]: Block Xenagos's Lurking Arynx 3/5 (attacking you) / Disowned Ancestor 1/5 [Outlast:1 B, Reach]: Don't block / Embodiment of Spring 0/3: Block Xenagos's Sprinting Warbrute 5/4 [Dash:3 R] (attacking you) / Hollowhenge Beast 5/5: Block Xenagos's Lurking Arynx 3/5 (attacking you) / Longshot Squad 4/4 [Outlast:1 G, Reach]: Block Xenagos's Lurking Arynx 3/5 (attacking you) / Smoke Teller 2/2: Block Xenagos's Lurking Arynx 3/5 (attacking you)": -1,
+     "Archers' Parapet 0/5 [Defender]: Block Xenagos's Lurking Arynx 3/5 (attacking you) / Disowned Ancestor 1/5 [Outlast:1 B, Reach]: Don't block / Embodiment of Spring 0/3: Block Xenagos's Sprinting Warbrute 5/4 [Dash:3 R] (attacking you) / Hollowhenge Beast 5/5: Block Xenagos's Sprinting Warbrute 5/4 [Dash:3 R] (attacking you) / Longshot Squad 4/4 [Outlast:1 G, Reach]: Block Xenagos's Lurking Arynx 3/5 (attacking you) / Smoke Teller 2/2: Block Xenagos's Lurking Arynx 3/5 (attacking you)": -1,
+     "Archers' Parapet 0/5 [Defender]: Block Xenagos's Lurking Arynx 3/5 (attacking you) / Disowned Ancestor 1/5 [Outlast:1 B, Reach]: Don't block / Embodiment of Spring 0/3: Block Xenagos's Sprinting Warbrute 5/4 [Dash:3 R] (attacking you) / Hollowhenge Beast 5/5: Don't block / Longshot Squad 4/4 [Outlast:1 G, Reach]: Block Xenagos's Lurking Arynx 3/5 (attacking you) / Smoke Teller 2/2: Block Xenagos's Lurking Arynx 3/5 (attacking you)": -1,
+     "Archers' Parapet 0/5 [Defender]: Block Xenagos's Lurking Arynx 3/5 (attacking you) / Disowned Ancestor 1/5 [Outlast:1 B, Reach]: Don't block / Embodiment of Spring 0/3: Block Xenagos's Sprinting Warbrute 5/4 [Dash:3 R] (attacking you) / Hollowhenge Beast 5/5: Block Xenagos's Lurking Arynx 3/5 (attacking you) / Longshot Squad 4/4 [Outlast:1 G, Reach]: Don't block / Smoke Teller 2/2: Block Xenagos's Lurking Arynx 3/5 (attacking you)": -1,
+     "Archers' Parapet 0/5 [Defender]: Block Xenagos's Lurking Arynx 3/5 (attacking you) / Disowned Ancestor 1/5 [Outlast:1 B, Reach]: Don't block / Embodiment of Spring 0/3: Block Xenagos's Sprinting Warbrute 5/4 [Dash:3 R] (attacking you) / Hollowhenge Beast 5/5: Block Xenagos's Sprinting Warbrute 5/4 [Dash:3 R] (attacking you) / Longshot Squad 4/4 [Outlast:1 G, Reach]: Don't block / Smoke Teller 2/2: Block Xenagos's Lurking Arynx 3/5 (attacking you)": -1,
+     "Archers' Parapet 0/5 [Defender]: Block Xenagos's Lurking Arynx 3/5 (attacking you) / Disowned Ancestor 1/5 [Outlast:1 B, Reach]: Don't block / Embodiment of Spring 0/3: Block Xenagos's Sprinting Warbrute 5/4 [Dash:3 R] (attacking you) / Hollowhenge Beast 5/5: Don't block / Longshot Squad 4/4 [Outlast:1 G, Reach]: Don't block / Smoke Teller 2/2: Block Xenagos's Lurking Arynx 3/5 (attacking you)": -1,
+     "Archers' Parapet 0/5 [Defender]: Don't block / Disowned Ancestor 1/5 [Outlast:1 B, Reach]: Don't block / Embodiment of Spring 0/3: Block Xenagos's Sprinting Warbrute 5/4 [Dash:3 R] (attacking you) / Hollowhenge Beast 5/5: Block Xenagos's Lurking Arynx 3/5 (attacking you) / Longshot Squad 4/4 [Outlast:1 G, Reach]: Block Xenagos's Lurking Arynx 3/5 (attacking you) / Smoke Teller 2/2: Block Xenagos's Lurking Arynx 3/5 (attacking you)": -1,
+     "Archers' Parapet 0/5 [Defender]: Don't block / Disowned Ancestor 1/5 [Outlast:1 B, Reach]: Don't block / Embodiment of Spring 0/3: Block Xenagos's Sprinting Warbrute 5/4 [Dash:3 R] (attacking you) / Hollowhenge Beast 5/5: Block Xenagos's Sprinting Warbrute 5/4 [Dash:3 R] (attacking you) / Longshot Squad 4/4 [Outlast:1 G, Reach]: Block Xenagos's Lurking Arynx 3/5 (attacking you) / Smoke Teller 2/2: Block Xenagos's Lurking Arynx 3/5 (attacking you)": -1,
+     "Archers' Parapet 0/5 [Defender]: Don't block / Disowned Ancestor 1/5 [Outlast:1 B, Reach]: Don't block / Embodiment of Spring 0/3: Block Xenagos's Sprinting Warbrute 5/4 [Dash:3 R] (attacking you) / Hollowhenge Beast 5/5: Don't block / Longshot Squad 4/4 [Outlast:1 G, Reach]: Block Xenagos's Lurking Arynx 3/5 (attacking you) / Smoke Teller 2/2: Block Xenagos's Lurking Arynx 3/5 (attacking you)": -1,
+     "Archers' Parapet 0/5 [Defender]: Don't block / Disowned Ancestor 1/5 [Outlast:1 B, Reach]: Don't block / Embodiment of Spring 0/3: Block Xenagos's Sprinting Warbrute 5/4 [Dash:3 R] (attacking you) / Hollowhenge Beast 5/5: Block Xenagos's Lurking Arynx 3/5 (attacking you) / Longshot Squad 4/4 [Outlast:1 G, Reach]: Don't block / Smoke Teller 2/2: Block Xenagos's Lurking Arynx 3/5 (attacking you)": -1,
+     "Archers' Parapet 0/5 [Defender]: Don't block / Disowned Ancestor 1/5 [Outlast:1 B, Reach]: Don't block / Embodiment of Spring 0/3: Block Xenagos's Sprinting Warbrute 5/4 [Dash:3 R] (attacking you) / Hollowhenge Beast 5/5: Block Xenagos's Sprinting Warbrute 5/4 [Dash:3 R] (attacking you) / Longshot Squad 4/4 [Outlast:1 G, Reach]: Don't block / Smoke Teller 2/2: Block Xenagos's Lurking Arynx 3/5 (attacking you)": -1,
+     "Archers' Parapet 0/5 [Defender]: Don't block / Disowned Ancestor 1/5 [Outlast:1 B, Reach]: Don't block / Embodiment of Spring 0/3: Block Xenagos's Sprinting Warbrute 5/4 [Dash:3 R] (attacking you) / Hollowhenge Beast 5/5: Don't block / Longshot Squad 4/4 [Outlast:1 G, Reach]: Don't block / Smoke Teller 2/2: Block Xenagos's Lurking Arynx 3/5 (attacking you)": -1,
+     "Archers' Parapet 0/5 [Defender]: Block Xenagos's Lurking Arynx 3/5 (attacking you) / Disowned Ancestor 1/5 [Outlast:1 B, Reach]: Don't block / Embodiment of Spring 0/3: Block Xenagos's Sprinting Warbrute 5/4 [Dash:3 R] (attacking you) / Hollowhenge Beast 5/5: Block Xenagos's Lurking Arynx 3/5 (attacking you) / Longshot Squad 4/4 [Outlast:1 G, Reach]: Block Xenagos's Lurking Arynx 3/5 (attacking you) / Smoke Teller 2/2: Block Xenagos's Sprinting Warbrute 5/4 [Dash:3 R] (attacking you)": -1,
+     "Archers' Parapet 0/5 [Defender]: Block Xenagos's Lurking Arynx 3/5 (attacking you) / Disowned Ancestor 1/5 [Outlast:1 B, Reach]: Don't block / Embodiment of Spring 0/3: Block Xenagos's Sprinting Warbrute 5/4 [Dash:3 R] (attacking you) / Hollowhenge Beast 5/5: Block Xenagos's Sprinting Warbrute 5/4 [Dash:3 R] (attacking you) / Longshot Squad 4/4 [Outlast:1 G, Reach]: Block Xenagos's Lurking Arynx 3/5 (attacking you) / Smoke Teller 2/2: Block Xenagos's Sprinting Warbrute 5/4 [Dash:3 R] (attacking you)": -1,
+     "Archers' Parapet 0/5 [Defender]: Block Xenagos's Lurking Arynx 3/5 (attacking you) / Disowned Ancestor 1/5 [Outlast:1 B, Reach]: Don't block / Embodiment of Spring 0/3: Block Xenagos's Sprinting Warbrute 5/4 [Dash:3 R] (attacking you) / Hollowhenge Beast 5/5: Don't block / Longshot Squad 4/4 [Outlast:1 G, Reach]: Block Xenagos's Lurking Arynx 3/5 (attacking you) / Smoke Teller 2/2: Block Xenagos's Sprinting Warbrute 5/4 [Dash:3 R] (attacking you)": -1,
+     "Archers' Parapet 0/5 [Defender]: Block Xenagos's Lurking Arynx 3/5 (attacking you) / Disowned Ancestor 1/5 [Outlast:1 B, Reach]: Don't block / Embodiment of Spring 0/3: Block Xenagos's Sprinting Warbrute 5/4 [Dash:3 R] (attacking you) / Hollowhenge Beast 5/5: Block Xenagos's Lurking Arynx 3/5 (attacking you) / Longshot Squad 4/4 [Outlast:1 G, Reach]: Don't block / Smoke Teller 2/2: Block Xenagos's Sprinting Warbrute 5/4 [Dash:3 R] (attacking you)": -1,
+     "Archers' Parapet 0/5 [Defender]: Block Xenagos's Lurking Arynx 3/5 (attacking you) / Disowned Ancestor 1/5 [Outlast:1 B, Reach]: Don't block / Embodiment of Spring 0/3: Block Xenagos's Sprinting Warbrute 5/4 [Dash:3 R] (attacking you) / Hollowhenge Beast 5/5: Block Xenagos's Sprinting Warbrute 5/4 [Dash:3 R] (attacking you) / Longshot Squad 4/4 [Outlast:1 G, Reach]: Don't block / Smoke Teller 2/2: Block Xenagos's Sprinting Warbrute 5/4 [Dash:3 R] (attacking you)": -1,
+     "Archers' Parapet 0/5 [Defender]: Block Xenagos's Lurking Arynx 3/5 (attacking you) / Disowned Ancestor 1/5 [Outlast:1 B, Reach]: Don't block / Embodiment of Spring 0/3: Block Xenagos's Sprinting Warbrute 5/4 [Dash:3 R] (attacking you) / Hollowhenge Beast 5/5: Don't block / Longshot Squad 4/4 [Outlast:1 G, Reach]: Don't block / Smoke Teller 2/2: Block Xenagos's Sprinting Warbrute 5/4 [Dash:3 R] (attacking you)": -1,
+     "Archers' Parapet 0/5 [Defender]: Don't block / Disowned Ancestor 1/5 [Outlast:1 B, Reach]: Don't block / Embodiment of Spring 0/3: Block Xenagos's Sprinting Warbrute 5/4 [Dash:3 R] (attacking you) / Hollowhenge Beast 5/5: Block Xenagos's Lurking Arynx 3/5 (attacking you) / Longshot Squad 4/4 [Outlast:1 G, Reach]: Block Xenagos's Lurking Arynx 3/5 (attacking you) / Smoke Teller 2/2: Block Xenagos's Sprinting Warbrute 5/4 [Dash:3 R] (attacking you)": -1,
+     "Archers' Parapet 0/5 [Defender]: Don't block / Disowned Ancestor 1/5 [Outlast:1 B, Reach]: Don't block / Embodiment of Spring 0/3: Block Xenagos's Sprinting Warbrute 5/4 [Dash:3 R] (attacking you) / Hollowhenge Beast 5/5: Block Xenagos's Sprinting Warbrute 5/4 [Dash:3 R] (attacking you) / Longshot Squad 4/4 [Outlast:1 G, Reach]: Block Xenagos's Lurking Arynx 3/5 (attacking you) / Smoke Teller 2/2: Block Xenagos's Sprinting Warbrute 5/4 [Dash:3 R] (attacking you)": -1,
+     "Archers' Parapet 0/5 [Defender]: Don't block / Disowned Ancestor 1/5 [Outlast:1 B, Reach]: Don't block / Embodiment of Spring 0/3: Block Xenagos's Sprinting Warbrute 5/4 [Dash:3 R] (attacking you) / Hollowhenge Beast 5/5: Don't block / Longshot Squad 4/4 [Outlast:1 G, Reach]: Block Xenagos's Lurking Arynx 3/5 (attacking you) / Smoke Teller 2/2: Block Xenagos's Sprinting Warbrute 5/4 [Dash:3 R] (attacking you)": -1,
+     "Archers' Parapet 0/5 [Defender]: Don't block / Disowned Ancestor 1/5 [Outlast:1 B, Reach]: Don't block / Embodiment of Spring 0/3: Block Xenagos's Sprinting Warbrute 5/4 [Dash:3 R] (attacking you) / Hollowhenge Beast 5/5: Block Xenagos's Lurking Arynx 3/5 (attacking you) / Longshot Squad 4/4 [Outlast:1 G, Reach]: Don't block / Smoke Teller 2/2: Block Xenagos's Sprinting Warbrute 5/4 [Dash:3 R] (attacking you)": -1,
+     "Archers' Parapet 0/5 [Defender]: Don't block / Disowned Ancestor 1/5 [Outlast:1 B, Reach]: Don't block / Embodiment of Spring 0/3: Block Xenagos's Sprinting Warbrute 5/4 [Dash:3 R] (attacking you) / Hollowhenge Beast 5/5: Block Xenagos's Sprinting Warbrute 5/4 [Dash:3 R] (attacking you) / Longshot Squad 4/4 [Outlast:1 G, Reach]: Don't block / Smoke Teller 2/2: Block Xenagos's Sprinting Warbrute 5/4 [Dash:3 R] (attacking you)": -1,
+     "Archers' Parapet 0/5 [Defender]: Don't block / Disowned Ancestor 1/5 [Outlast:1 B, Reach]: Don't block / Embodiment of Spring 0/3: Block Xenagos's Sprinting Warbrute 5/4 [Dash:3 R] (attacking you) / Hollowhenge Beast 5/5: Don't block / Longshot Squad 4/4 [Outlast:1 G, Reach]: Don't block / Smoke Teller 2/2: Block Xenagos's Sprinting Warbrute 5/4 [Dash:3 R] (attacking you)": -1,
+     "Archers' Parapet 0/5 [Defender]: Block Xenagos's Lurking Arynx 3/5 (attacking you) / Disowned Ancestor 1/5 [Outlast:1 B, Reach]: Don't block / Embodiment of Spring 0/3: Block Xenagos's Sprinting Warbrute 5/4 [Dash:3 R] (attacking you) / Hollowhenge Beast 5/5: Block Xenagos's Lurking Arynx 3/5 (attacking you) / Longshot Squad 4/4 [Outlast:1 G, Reach]: Block Xenagos's Lurking Arynx 3/5 (attacking you) / Smoke Teller 2/2: Don't block": -1,
+     "Archers' Parapet 0/5 [Defender]: Block Xenagos's Lurking Arynx 3/5 (attacking you) / Disowned Ancestor 1/5 [Outlast:1 B, Reach]: Don't block / Embodiment of Spring 0/3: Block Xenagos's Sprinting Warbrute 5/4 [Dash:3 R] (attacking you) / Hollowhenge Beast 5/5: Block Xenagos's Sprinting Warbrute 5/4 [Dash:3 R] (attacking you) / Longshot Squad 4/4 [Outlast:1 G, Reach]: Block Xenagos's Lurking Arynx 3/5 (attacking you) / Smoke Teller 2/2: Don't block": -1,
+     "Archers' Parapet 0/5 [Defender]: Block Xenagos's Lurking Arynx 3/5 (attacking you) / Disowned Ancestor 1/5 [Outlast:1 B, Reach]: Don't block / Embodiment of Spring 0/3: Block Xenagos's Sprinting Warbrute 5/4 [Dash:3 R] (attacking you) / Hollowhenge Beast 5/5: Don't block / Longshot Squad 4/4 [Outlast:1 G, Reach]: Block Xenagos's Lurking Arynx 3/5 (attacking you) / Smoke Teller 2/2: Don't block": -1,
+     "Archers' Parapet 0/5 [Defender]: Block Xenagos's Lurking Arynx 3/5 (attacking you) / Disowned Ancestor 1/5 [Outlast:1 B, Reach]: Don't block / Embodiment of Spring 0/3: Block Xenagos's Sprinting Warbrute 5/4 [Dash:3 R] (attacking you) / Hollowhenge Beast 5/5: Block Xenagos's Lurking Arynx 3/5 (attacking you) / Longshot Squad 4/4 [Outlast:1 G, Reach]: Don't block / Smoke Teller 2/2: Don't block": -1,
+     "Archers' Parapet 0/5 [Defender]: Block Xenagos's Lurking Arynx 3/5 (attacking you) / Disowned Ancestor 1/5 [Outlast:1 B, Reach]: Don't block / Embodiment of Spring 0/3: Block Xenagos's Sprinting Warbrute 5/4 [Dash:3 R] (attacking you) / Hollowhenge Beast 5/5: Block Xenagos's Sprinting Warbrute 5/4 [Dash:3 R] (attacking you) / Longshot Squad 4/4 [Outlast:1 G, Reach]: Don't block / Smoke Teller 2/2: Don't block": -1,
+     "Archers' Parapet 0/5 [Defender]: Block Xenagos's Lurking Arynx 3/5 (attacking you) / Disowned Ancestor 1/5 [Outlast:1 B, Reach]: Don't block / Embodiment of Spring 0/3: Block Xenagos's Sprinting Warbrute 5/4 [Dash:3 R] (attacking you) / Hollowhenge Beast 5/5: Don't block / Longshot Squad 4/4 [Outlast:1 G, Reach]: Don't block / Smoke Teller 2/2: Don't block": -1,
+     "Archers' Parapet 0/5 [Defender]: Don't block / Disowned Ancestor 1/5 [Outlast:1 B, Reach]: Don't block / Embodiment of Spring 0/3: Block Xenagos's Sprinting Warbrute 5/4 [Dash:3 R] (attacking you) / Hollowhenge Beast 5/5: Block Xenagos's Lurking Arynx 3/5 (attacking you) / Longshot Squad 4/4 [Outlast:1 G, Reach]: Block Xenagos's Lurking Arynx 3/5 (attacking you) / Smoke Teller 2/2: Don't block": -1,
+     "Archers' Parapet 0/5 [Defender]: Don't block / Disowned Ancestor 1/5 [Outlast:1 B, Reach]: Don't block / Embodiment of Spring 0/3: Block Xenagos's Sprinting Warbrute 5/4 [Dash:3 R] (attacking you) / Hollowhenge Beast 5/5: Block Xenagos's Sprinting Warbrute 5/4 [Dash:3 R] (attacking you) / Longshot Squad 4/4 [Outlast:1 G, Reach]: Block Xenagos's Lurking Arynx 3/5 (attacking you) / Smoke Teller 2/2: Don't block": -1,
+     "Archers' Parapet 0/5 [Defender]: Don't block / Disowned Ancestor 1/5 [Outlast:1 B, Reach]: Don't block / Embodiment of Spring 0/3: Block Xenagos's Sprinting Warbrute 5/4 [Dash:3 R] (attacking you) / Hollowhenge Beast 5/5: Don't block / Longshot Squad 4/4 [Outlast:1 G, Reach]: Block Xenagos's Lurking Arynx 3/5 (attacking you) / Smoke Teller 2/2: Don't block": -1,
+     "Archers' Parapet 0/5 [Defender]: Don't block / Disowned Ancestor 1/5 [Outlast:1 B, Reach]: Don't block / Embodiment of Spring 0/3: Block Xenagos's Sprinting Warbrute 5/4 [Dash:3 R] (attacking you) / Hollowhenge Beast 5/5: Block Xenagos's Lurking Arynx 3/5 (attacking you) / Longshot Squad 4/4 [Outlast:1 G, Reach]: Don't block / Smoke Teller 2/2: Don't block": -1,
+     "Archers' Parapet 0/5 [Defender]: Don't block / Disowned Ancestor 1/5 [Outlast:1 B, Reach]: Don't block / Embodiment of Spring 0/3: Block Xenagos's Sprinting Warbrute 5/4 [Dash:3 R] (attacking you) / Hollowhenge Beast 5/5: Block Xenagos's Sprinting Warbrute 5/4 [Dash:3 R] (attacking you) / Longshot Squad 4/4 [Outlast:1 G, Reach]: Don't block / Smoke Teller 2/2: Don't block": -1,
+     "Archers' Parapet 0/5 [Defender]: Don't block / Disowned Ancestor 1/5 [Outlast:1 B, Reach]: Don't block / Embodiment of Spring 0/3: Block Xenagos's Sprinting Warbrute 5/4 [Dash:3 R] (attacking you) / Hollowhenge Beast 5/5: Don't block / Longshot Squad 4/4 [Outlast:1 G, Reach]: Don't block / Smoke Teller 2/2: Don't block": -1,
+     "Archers' Parapet 0/5 [Defender]: Block Xenagos's Lurking Arynx 3/5 (attacking you) / Disowned Ancestor 1/5 [Outlast:1 B, Reach]: Block Xenagos's Lurking Arynx 3/5 (attacking you) / Embodiment of Spring 0/3: Don't block / Hollowhenge Beast 5/5: Block Xenagos's Lurking Arynx 3/5 (attacking you) / Longshot Squad 4/4 [Outlast:1 G, Reach]: Block Xenagos's Lurking Arynx 3/5 (attacking you) / Smoke Teller 2/2: Block Xenagos's Lurking Arynx 3/5 (attacking you)": 77,
+     "Archers' Parapet 0/5 [Defender]: Block Xenagos's Lurking Arynx 3/5 (attacking you) / Disowned Ancestor 1/5 [Outlast:1 B, Reach]: Block Xenagos's Lurking Arynx 3/5 (attacking you) / Embodiment of Spring 0/3: Don't block / Hollowhenge Beast 5/5: Block Xenagos's Sprinting Warbrute 5/4 [Dash:3 R] (attacking you) / Longshot Squad 4/4 [Outlast:1 G, Reach]: Block Xenagos's Lurking Arynx 3/5 (attacking you) / Smoke Teller 2/2: Block Xenagos's Lurking Arynx 3/5 (attacking you)": 81,
+     "Archers' Parapet 0/5 [Defender]: Block Xenagos's Lurking Arynx 3/5 (attacking you) / Disowned Ancestor 1/5 [Outlast:1 B, Reach]: Block Xenagos's Lurking Arynx 3/5 (attacking you) / Embodiment of Spring 0/3: Don't block / Hollowhenge Beast 5/5: Don't block / Longshot Squad 4/4 [Outlast:1 G, Reach]: Block Xenagos's Lurking Arynx 3/5 (attacking you) / Smoke Teller 2/2: Block Xenagos's Lurking Arynx 3/5 (attacking you)": 84,
+     "Archers' Parapet 0/5 [Defender]: Block Xenagos's Lurking Arynx 3/5 (attacking you) / Disowned Ancestor 1/5 [Outlast:1 B, Reach]: Block Xenagos's Lurking Arynx 3/5 (attacking you) / Embodiment of Spring 0/3: Don't block / Hollowhenge Beast 5/5: Block Xenagos's Lurking Arynx 3/5 (attacking you) / Longshot Squad 4/4 [Outlast:1 G, Reach]: Don't block / Smoke Teller 2/2: Block Xenagos's Lurking Arynx 3/5 (attacking you)": -1,
+     "Archers' Parapet 0/5 [Defender]: Block Xenagos's Lurking Arynx 3/5 (attacking you) / Disowned Ancestor 1/5 [Outlast:1 B, Reach]: Block Xenagos's Lurking Arynx 3/5 (attacking you) / Embodiment of Spring 0/3: Don't block / Hollowhenge Beast 5/5: Block Xenagos's Sprinting Warbrute 5/4 [Dash:3 R] (attacking you) / Longshot Squad 4/4 [Outlast:1 G, Reach]: Don't block / Smoke Teller 2/2: Block Xenagos's Lurking Arynx 3/5 (attacking you)": -1,
+     "Archers' Parapet 0/5 [Defender]: Block Xenagos's Lurking Arynx 3/5 (attacking you) / Disowned Ancestor 1/5 [Outlast:1 B, Reach]: Block Xenagos's Lurking Arynx 3/5 (attacking you) / Embodiment of Spring 0/3: Don't block / Hollowhenge Beast 5/5: Don't block / Longshot Squad 4/4 [Outlast:1 G, Reach]: Don't block / Smoke Teller 2/2: Block Xenagos's Lurking Arynx 3/5 (attacking you)": -1,
+     "Archers' Parapet 0/5 [Defender]: Don't block / Disowned Ancestor 1/5 [Outlast:1 B, Reach]: Block Xenagos's Lurking Arynx 3/5 (attacking you) / Embodiment of Spring 0/3: Don't block / Hollowhenge Beast 5/5: Block Xenagos's Lurking Arynx 3/5 (attacking you) / Longshot Squad 4/4 [Outlast:1 G, Reach]: Block Xenagos's Lurking Arynx 3/5 (attacking you) / Smoke Teller 2/2: Block Xenagos's Lurking Arynx 3/5 (attacking you)": -1,
+     "Archers' Parapet 0/5 [Defender]: Don't block / Disowned Ancestor 1/5 [Outlast:1 B, Reach]: Block Xenagos's Lurking Arynx 3/5 (attacking you) / Embodiment of Spring 0/3: Don't block / Hollowhenge Beast 5/5: Block Xenagos's Sprinting Warbrute 5/4 [Dash:3 R] (attacking you) / Longshot Squad 4/4 [Outlast:1 G, Reach]: Block Xenagos's Lurking Arynx 3/5 (attacking you) / Smoke Teller 2/2: Block Xenagos's Lurking Arynx 3/5 (attacking you)": -1,
+     "Archers' Parapet 0/5 [Defender]: Don't block / Disowned Ancestor 1/5 [Outlast:1 B, Reach]: Block Xenagos's Lurking Arynx 3/5 (attacking you) / Embodiment of Spring 0/3: Don't block / Hollowhenge Beast 5/5: Don't block / Longshot Squad 4/4 [Outlast:1 G, Reach]: Block Xenagos's Lurking Arynx 3/5 (attacking you) / Smoke Teller 2/2: Block Xenagos's Lurking Arynx 3/5 (attacking you)": -1,
+     "Archers' Parapet 0/5 [Defender]: Don't block / Disowned Ancestor 1/5 [Outlast:1 B, Reach]: Block Xenagos's Lurking Arynx 3/5 (attacking you) / Embodiment of Spring 0/3: Don't block / Hollowhenge Beast 5/5: Block Xenagos's Lurking Arynx 3/5 (attacking you) / Longshot Squad 4/4 [Outlast:1 G, Reach]: Don't block / Smoke Teller 2/2: Block Xenagos's Lurking Arynx 3/5 (attacking you)": -1,
+     "Archers' Parapet 0/5 [Defender]: Don't block / Disowned Ancestor 1/5 [Outlast:1 B, Reach]: Block Xenagos's Lurking Arynx 3/5 (attacking you) / Embodiment of Spring 0/3: Don't block / Hollowhenge Beast 5/5: Block Xenagos's Sprinting Warbrute 5/4 [Dash:3 R] (attacking you) / Longshot Squad 4/4 [Outlast:1 G, Reach]: Don't block / Smoke Teller 2/2: Block Xenagos's Lurking Arynx 3/5 (attacking you)": -1,
+     "Archers' Parapet 0/5 [Defender]: Don't block / Disowned Ancestor 1/5 [Outlast:1 B, Reach]: Block Xenagos's Lurking Arynx 3/5 (attacking you) / Embodiment of Spring 0/3: Don't block / Hollowhenge Beast 5/5: Don't block / Longshot Squad 4/4 [Outlast:1 G, Reach]: Don't block / Smoke Teller 2/2: Block Xenagos's Lurking Arynx 3/5 (attacking you)": -1,
+     "Archers' Parapet 0/5 [Defender]: Block Xenagos's Lurking Arynx 3/5 (attacking you) / Disowned Ancestor 1/5 [Outlast:1 B, Reach]: Block Xenagos's Lurking Arynx 3/5 (attacking you) / Embodiment of Spring 0/3: Don't block / Hollowhenge Beast 5/5: Block Xenagos's Lurking Arynx 3/5 (attacking you) / Longshot Squad 4/4 [Outlast:1 G, Reach]: Block Xenagos's Lurking Arynx 3/5 (attacking you) / Smoke Teller 2/2: Block Xenagos's Sprinting Warbrute 5/4 [Dash:3 R] (attacking you)": 87,
+     "Archers' Parapet 0/5 [Defender]: Block Xenagos's Lurking Arynx 3/5 (attacking you) / Disowned Ancestor 1/5 [Outlast:1 B, Reach]: Block Xenagos's Lurking Arynx 3/5 (attacking you) / Embodiment of Spring 0/3: Don't block / Hollowhenge Beast 5/5: Block Xenagos's Sprinting Warbrute 5/4 [Dash:3 R] (attacking you) / Longshot Squad 4/4 [Outlast:1 G, Reach]: Block Xenagos's Lurking Arynx 3/5 (attacking you) / Smoke Teller 2/2: Block Xenagos's Sprinting Warbrute 5/4 [Dash:3 R] (attacking you)": 90,
+     "Archers' Parapet 0/5 [Defender]: Block Xenagos's Lurking Arynx 3/5 (attacking you) / Disowned Ancestor 1/5 [Outlast:1 B, Reach]: Block Xenagos's Lurking Arynx 3/5 (attacking you) / Embodiment of Spring 0/3: Don't block / Hollowhenge Beast 5/5: Don't block / Longshot Squad 4/4 [Outlast:1 G, Reach]: Block Xenagos's Lurking Arynx 3/5 (attacking you) / Smoke Teller 2/2: Block Xenagos's Sprinting Warbrute 5/4 [Dash:3 R] (attacking you)": 93,
+     "Archers' Parapet 0/5 [Defender]: Block Xenagos's Lurking Arynx 3/5 (attacking you) / Disowned Ancestor 1/5 [Outlast:1 B, Reach]: Block Xenagos's Lurking Arynx 3/5 (attacking you) / Embodiment of Spring 0/3: Don't block / Hollowhenge Beast 5/5: Block Xenagos's Lurking Arynx 3/5 (attacking you) / Longshot Squad 4/4 [Outlast:1 G, Reach]: Don't block / Smoke Teller 2/2: Block Xenagos's Sprinting Warbrute 5/4 [Dash:3 R] (attacking you)": -1,
+     "Archers' Parapet 0/5 [Defender]: Block Xenagos's Lurking Arynx 3/5 (attacking you) / Disowned Ancestor 1/5 [Outlast:1 B, Reach]: Block Xenagos's Lurking Arynx 3/5 (attacking you) / Embodiment of Spring 0/3: Don't block / Hollowhenge Beast 5/5: Block Xenagos's Sprinting Warbrute 5/4 [Dash:3 R] (attacking you) / Longshot Squad 4/4 [Outlast:1 G, Reach]: Don't block / Smoke Teller 2/2: Block Xenagos's Sprinting Warbrute 5/4 [Dash:3 R] (attacking you)": -1,
+     "Archers' Parapet 0/5 [Defender]: Block Xenagos's Lurking Arynx 3/5 (attacking you) / Disowned Ancestor 1/5 [Outlast:1 B, Reach]: Block Xenagos's Lurking Arynx 3/5 (attacking you) / Embodiment of Spring 0/3: Don't block / Hollowhenge Beast 5/5: Don't block / Longshot Squad 4/4 [Outlast:1 G, Reach]: Don't block / Smoke Teller 2/2: Block Xenagos's Sprinting Warbrute 5/4 [Dash:3 R] (attacking you)": -1,
+     "Archers' Parapet 0/5 [Defender]: Don't block / Disowned Ancestor 1/5 [Outlast:1 B, Reach]: Block Xenagos's Lurking Arynx 3/5 (attacking you) / Embodiment of Spring 0/3: Don't block / Hollowhenge Beast 5/5: Block Xenagos's Lurking Arynx 3/5 (attacking you) / Longshot Squad 4/4 [Outlast:1 G, Reach]: Block Xenagos's Lurking Arynx 3/5 (attacking you) / Smoke Teller 2/2: Block Xenagos's Sprinting Warbrute 5/4 [Dash:3 R] (attacking you)": -1,
+     "Archers' Parapet 0/5 [Defender]: Don't block / Disowned Ancestor 1/5 [Outlast:1 B, Reach]: Block Xenagos's Lurking Arynx 3/5 (attacking you) / Embodiment of Spring 0/3: Don't block / Hollowhenge Beast 5/5: Block Xenagos's Sprinting Warbrute 5/4 [Dash:3 R] (attacking you) / Longshot Squad 4/4 [Outlast:1 G, Reach]: Block Xenagos's Lurking Arynx 3/5 (attacking you) / Smoke Teller 2/2: Block Xenagos's Sprinting Warbrute 5/4 [Dash:3 R] (attacking you)": -1,
+     "Archers' Parapet 0/5 [Defender]: Don't block / Disowned Ancestor 1/5 [Outlast:1 B, Reach]: Block Xenagos's Lurking Arynx 3/5 (attacking you) / Embodiment of Spring 0/3: Don't block / Hollowhenge Beast 5/5: Don't block / Longshot Squad 4/4 [Outlast:1 G, Reach]: Block Xenagos's Lurking Arynx 3/5 (attacking you) / Smoke Teller 2/2: Block Xenagos's Sprinting Warbrute 5/4 [Dash:3 R] (attacking you)": -1,
+     "Archers' Parapet 0/5 [Defender]: Don't block / Disowned Ancestor 1/5 [Outlast:1 B, Reach]: Block Xenagos's Lurking Arynx 3/5 (attacking you) / Embodiment of Spring 0/3: Don't block / Hollowhenge Beast 5/5: Block Xenagos's Lurking Arynx 3/5 (attacking you) / Longshot Squad 4/4 [Outlast:1 G, Reach]: Don't block / Smoke Teller 2/2: Block Xenagos's Sprinting Warbrute 5/4 [Dash:3 R] (attacking you)": -1,
+     "Archers' Parapet 0/5 [Defender]: Don't block / Disowned Ancestor 1/5 [Outlast:1 B, Reach]: Block Xenagos's Lurking Arynx 3/5 (attacking you) / Embodiment of Spring 0/3: Don't block / Hollowhenge Beast 5/5: Block Xenagos's Sprinting Warbrute 5/4 [Dash:3 R] (attacking you) / Longshot Squad 4/4 [Outlast:1 G, Reach]: Don't block / Smoke Teller 2/2: Block Xenagos's Sprinting Warbrute 5/4 [Dash:3 R] (attacking you)": -1,
+     "Archers' Parapet 0/5 [Defender]: Don't block / Disowned Ancestor 1/5 [Outlast:1 B, Reach]: Block Xenagos's Lurking Arynx 3/5 (attacking you) / Embodiment of Spring 0/3: Don't block / Hollowhenge Beast 5/5: Don't block / Longshot Squad 4/4 [Outlast:1 G, Reach]: Don't block / Smoke Teller 2/2: Block Xenagos's Sprinting Warbrute 5/4 [Dash:3 R] (attacking you)": -1,
+     "Archers' Parapet 0/5 [Defender]: Block Xenagos's Lurking Arynx 3/5 (attacking you) / Disowned Ancestor 1/5 [Outlast:1 B, Reach]: Block Xenagos's Lurking Arynx 3/5 (attacking you) / Embodiment of Spring 0/3: Don't block / Hollowhenge Beast 5/5: Block Xenagos's Lurking Arynx 3/5 (attacking you) / Longshot Squad 4/4 [Outlast:1 G, Reach]: Block Xenagos's Lurking Arynx 3/5 (attacking you) / Smoke Teller 2/2: Don't block": 95,
+     "Archers' Parapet 0/5 [Defender]: Block Xenagos's Lurking Arynx 3/5 (attacking you) / Disowned Ancestor 1/5 [Outlast:1 B, Reach]: Block Xenagos's Lurking Arynx 3/5 (attacking you) / Embodiment of Spring 0/3: Don't block / Hollowhenge Beast 5/5: Block Xenagos's Sprinting Warbrute 5/4 [Dash:3 R] (attacking you) / Longshot Squad 4/4 [Outlast:1 G, Reach]: Block Xenagos's Lurking Arynx 3/5 (attacking you) / Smoke Teller 2/2: Don't block": 98,
+     "Archers' Parapet 0/5 [Defender]: Block Xenagos's Lurking Arynx 3/5 (attacking you) / Disowned Ancestor 1/5 [Outlast:1 B, Reach]: Block Xenagos's Lurking Arynx 3/5 (attacking you) / Embodiment of Spring 0/3: Don't block / Hollowhenge Beast 5/5: Don't block / Longshot Squad 4/4 [Outlast:1 G, Reach]: Block Xenagos's Lurking Arynx 3/5 (attacking you) / Smoke Teller 2/2: Don't block": 100,
+     "Archers' Parapet 0/5 [Defender]: Block Xenagos's Lurking Arynx 3/5 (attacking you) / Disowned Ancestor 1/5 [Outlast:1 B, Reach]: Block Xenagos's Lurking Arynx 3/5 (attacking you) / Embodiment of Spring 0/3: Don't block / Hollowhenge Beast 5/5: Block Xenagos's Lurking Arynx 3/5 (attacking you) / Longshot Squad 4/4 [Outlast:1 G, Reach]: Don't block / Smoke Teller 2/2: Don't block": -1,
+     "Archers' Parapet 0/5 [Defender]: Block Xenagos's Lurking Arynx 3/5 (attacking you) / Disowned Ancestor 1/5 [Outlast:1 B, Reach]: Block Xenagos's Lurking Arynx 3/5 (attacking you) / Embodiment of Spring 0/3: Don't block / Hollowhenge Beast 5/5: Block Xenagos's Sprinting Warbrute 5/4 [Dash:3 R] (attacking you) / Longshot Squad 4/4 [Outlast:1 G, Reach]: Don't block / Smoke Teller 2/2: Don't block": -1,
+     "Archers' Parapet 0/5 [Defender]: Block Xenagos's Lurking Arynx 3/5 (attacking you) / Disowned Ancestor 1/5 [Outlast:1 B, Reach]: Block Xenagos's Lurking Arynx 3/5 (attacking you) / Embodiment of Spring 0/3: Don't block / Hollowhenge Beast 5/5: Don't block / Longshot Squad 4/4 [Outlast:1 G, Reach]: Don't block / Smoke Teller 2/2: Don't block": -1,
+     "Archers' Parapet 0/5 [Defender]: Don't block / Disowned Ancestor 1/5 [Outlast:1 B, Reach]: Block Xenagos's Lurking Arynx 3/5 (attacking you) / Embodiment of Spring 0/3: Don't block / Hollowhenge Beast 5/5: Block Xenagos's Lurking Arynx 3/5 (attacking you) / Longshot Squad 4/4 [Outlast:1 G, Reach]: Block Xenagos's Lurking Arynx 3/5 (attacking you) / Smoke Teller 2/2: Don't block": -1,
+     "Archers' Parapet 0/5 [Defender]: Don't block / Disowned Ancestor 1/5 [Outlast:1 B, Reach]: Block Xenagos's Lurking Arynx 3/5 (attacking you) / Embodiment of Spring 0/3: Don't block / Hollowhenge Beast 5/5: Block Xenagos's Sprinting Warbrute 5/4 [Dash:3 R] (attacking you) / Longshot Squad 4/4 [Outlast:1 G, Reach]: Block Xenagos's Lurking Arynx 3/5 (attacking you) / Smoke Teller 2/2: Don't block": -1,
+     "Archers' Parapet 0/5 [Defender]: Don't block / Disowned Ancestor 1/5 [Outlast:1 B, Reach]: Block Xenagos's Lurking Arynx 3/5 (attacking you) / Embodiment of Spring 0/3: Don't block / Hollowhenge Beast 5/5: Don't block / Longshot Squad 4/4 [Outlast:1 G, Reach]: Block Xenagos's Lurking Arynx 3/5 (attacking you) / Smoke Teller 2/2: Don't block": -1,
+     "Archers' Parapet 0/5 [Defender]: Don't block / Disowned Ancestor 1/5 [Outlast:1 B, Reach]: Block Xenagos's Lurking Arynx 3/5 (attacking you) / Embodiment of Spring 0/3: Don't block / Hollowhenge Beast 5/5: Block Xenagos's Lurking Arynx 3/5 (attacking you) / Longshot Squad 4/4 [Outlast:1 G, Reach]: Don't block / Smoke Teller 2/2: Don't block": -1,
+     "Archers' Parapet 0/5 [Defender]: Don't block / Disowned Ancestor 1/5 [Outlast:1 B, Reach]: Block Xenagos's Lurking Arynx 3/5 (attacking you) / Embodiment of Spring 0/3: Don't block / Hollowhenge Beast 5/5: Block Xenagos's Sprinting Warbrute 5/4 [Dash:3 R] (attacking you) / Longshot Squad 4/4 [Outlast:1 G, Reach]: Don't block / Smoke Teller 2/2: Don't block": -1,
+     "Archers' Parapet 0/5 [Defender]: Don't block / Disowned Ancestor 1/5 [Outlast:1 B, Reach]: Block Xenagos's Lurking Arynx 3/5 (attacking you) / Embodiment of Spring 0/3: Don't block / Hollowhenge Beast 5/5: Don't block / Longshot Squad 4/4 [Outlast:1 G, Reach]: Don't block / Smoke Teller 2/2: Don't block": -1,
+     "Archers' Parapet 0/5 [Defender]: Block Xenagos's Lurking Arynx 3/5 (attacking you) / Disowned Ancestor 1/5 [Outlast:1 B, Reach]: Don't block / Embodiment of Spring 0/3: Don't block / Hollowhenge Beast 5/5: Block Xenagos's Lurking Arynx 3/5 (attacking you) / Longshot Squad 4/4 [Outlast:1 G, Reach]: Block Xenagos's Lurking Arynx 3/5 (attacking you) / Smoke Teller 2/2: Block Xenagos's Lurking Arynx 3/5 (attacking you)": -1,
+     "Archers' Parapet 0/5 [Defender]: Block Xenagos's Lurking Arynx 3/5 (attacking you) / Disowned Ancestor 1/5 [Outlast:1 B, Reach]: Don't block / Embodiment of Spring 0/3: Don't block / Hollowhenge Beast 5/5: Block Xenagos's Sprinting Warbrute 5/4 [Dash:3 R] (attacking you) / Longshot Squad 4/4 [Outlast:1 G, Reach]: Block Xenagos's Lurking Arynx 3/5 (attacking you) / Smoke Teller 2/2: Block Xenagos's Lurking Arynx 3/5 (attacking you)": -1,
+     "Archers' Parapet 0/5 [Defender]: Block Xenagos's Lurking Arynx 3/5 (attacking you) / Disowned Ancestor 1/5 [Outlast:1 B, Reach]: Don't block / Embodiment of Spring 0/3: Don't block / Hollowhenge Beast 5/5: Don't block / Longshot Squad 4/4 [Outlast:1 G, Reach]: Block Xenagos's Lurking Arynx 3/5 (attacking you) / Smoke Teller 2/2: Block Xenagos's Lurking Arynx 3/5 (attacking you)": -1,
+     "Archers' Parapet 0/5 [Defender]: Block Xenagos's Lurking Arynx 3/5 (attacking you) / Disowned Ancestor 1/5 [Outlast:1 B, Reach]: Don't block / Embodiment of Spring 0/3: Don't block / Hollowhenge Beast 5/5: Block Xenagos's Lurking Arynx 3/5 (attacking you) / Longshot Squad 4/4 [Outlast:1 G, Reach]: Don't block / Smoke Teller 2/2: Block Xenagos's Lurking Arynx 3/5 (attacking you)": -1,
+     "Archers' Parapet 0/5 [Defender]: Block Xenagos's Lurking Arynx 3/5 (attacking you) / Disowned Ancestor 1/5 [Outlast:1 B, Reach]: Don't block / Embodiment of Spring 0/3: Don't block / Hollowhenge Beast 5/5: Block Xenagos's Sprinting Warbrute 5/4 [Dash:3 R] (attacking you) / Longshot Squad 4/4 [Outlast:1 G, Reach]: Don't block / Smoke Teller 2/2: Block Xenagos's Lurking Arynx 3/5 (attacking you)": -1,
+     "Archers' Parapet 0/5 [Defender]: Block Xenagos's Lurking Arynx 3/5 (attacking you) / Disowned Ancestor 1/5 [Outlast:1 B, Reach]: Don't block / Embodiment of Spring 0/3: Don't block / Hollowhenge Beast 5/5: Don't block / Longshot Squad 4/4 [Outlast:1 G, Reach]: Don't block / Smoke Teller 2/2: Block Xenagos's Lurking Arynx 3/5 (attacking you)": -1,
+     "Archers' Parapet 0/5 [Defender]: Don't block / Disowned Ancestor 1/5 [Outlast:1 B, Reach]: Don't block / Embodiment of Spring 0/3: Don't block / Hollowhenge Beast 5/5: Block Xenagos's Lurking Arynx 3/5 (attacking you) / Longshot Squad 4/4 [Outlast:1 G, Reach]: Block Xenagos's Lurking Arynx 3/5 (attacking you) / Smoke Teller 2/2: Block Xenagos's Lurking Arynx 3/5 (attacking you)": -1,
+     "Archers' Parapet 0/5 [Defender]: Don't block / Disowned Ancestor 1/5 [Outlast:1 B, Reach]: Don't block / Embodiment of Spring 0/3: Don't block / Hollowhenge Beast 5/5: Block Xenagos's Sprinting Warbrute 5/4 [Dash:3 R] (attacking you) / Longshot Squad 4/4 [Outlast:1 G, Reach]: Block Xenagos's Lurking Arynx 3/5 (attacking you) / Smoke Teller 2/2: Block Xenagos's Lurking Arynx 3/5 (attacking you)": -1,
+     "Archers' Parapet 0/5 [Defender]: Don't block / Disowned Ancestor 1/5 [Outlast:1 B, Reach]: Don't block / Embodiment of Spring 0/3: Don't block / Hollowhenge Beast 5/5: Don't block / Longshot Squad 4/4 [Outlast:1 G, Reach]: Block Xenagos's Lurking Arynx 3/5 (attacking you) / Smoke Teller 2/2: Block Xenagos's Lurking Arynx 3/5 (attacking you)": -1,
+     "Archers' Parapet 0/5 [Defender]: Don't block / Disowned Ancestor 1/5 [Outlast:1 B, Reach]: Don't block / Embodiment of Spring 0/3: Don't block / Hollowhenge Beast 5/5: Block Xenagos's Lurking Arynx 3/5 (attacking you) / Longshot Squad 4/4 [Outlast:1 G, Reach]: Don't block / Smoke Teller 2/2: Block Xenagos's Lurking Arynx 3/5 (attacking you)": -1,
+     "Archers' Parapet 0/5 [Defender]: Don't block / Disowned Ancestor 1/5 [Outlast:1 B, Reach]: Don't block / Embodiment of Spring 0/3: Don't block / Hollowhenge Beast 5/5: Block Xenagos's Sprinting Warbrute 5/4 [Dash:3 R] (attacking you) / Longshot Squad 4/4 [Outlast:1 G, Reach]: Don't block / Smoke Teller 2/2: Block Xenagos's Lurking Arynx 3/5 (attacking you)": -1,
+     "Archers' Parapet 0/5 [Defender]: Don't block / Disowned Ancestor 1/5 [Outlast:1 B, Reach]: Don't block / Embodiment of Spring 0/3: Don't block / Hollowhenge Beast 5/5: Don't block / Longshot Squad 4/4 [Outlast:1 G, Reach]: Don't block / Smoke Teller 2/2: Block Xenagos's Lurking Arynx 3/5 (attacking you)": -1,
+     "Archers' Parapet 0/5 [Defender]: Block Xenagos's Lurking Arynx 3/5 (attacking you) / Disowned Ancestor 1/5 [Outlast:1 B, Reach]: Don't block / Embodiment of Spring 0/3: Don't block / Hollowhenge Beast 5/5: Block Xenagos's Lurking Arynx 3/5 (attacking you) / Longshot Squad 4/4 [Outlast:1 G, Reach]: Block Xenagos's Lurking Arynx 3/5 (attacking you) / Smoke Teller 2/2: Block Xenagos's Sprinting Warbrute 5/4 [Dash:3 R] (attacking you)": -1,
+     "Archers' Parapet 0/5 [Defender]: Block Xenagos's Lurking Arynx 3/5 (attacking you) / Disowned Ancestor 1/5 [Outlast:1 B, Reach]: Don't block / Embodiment of Spring 0/3: Don't block / Hollowhenge Beast 5/5: Block Xenagos's Sprinting Warbrute 5/4 [Dash:3 R] (attacking you) / Longshot Squad 4/4 [Outlast:1 G, Reach]: Block Xenagos's Lurking Arynx 3/5 (attacking you) / Smoke Teller 2/2: Block Xenagos's Sprinting Warbrute 5/4 [Dash:3 R] (attacking you)": -1,
+     "Archers' Parapet 0/5 [Defender]: Block Xenagos's Lurking Arynx 3/5 (attacking you) / Disowned Ancestor 1/5 [Outlast:1 B, Reach]: Don't block / Embodiment of Spring 0/3: Don't block / Hollowhenge Beast 5/5: Don't block / Longshot Squad 4/4 [Outlast:1 G, Reach]: Block Xenagos's Lurking Arynx 3/5 (attacking you) / Smoke Teller 2/2: Block Xenagos's Sprinting Warbrute 5/4 [Dash:3 R] (attacking you)": -1,
+     "Archers' Parapet 0/5 [Defender]: Block Xenagos's Lurking Arynx 3/5 (attacking you) / Disowned Ancestor 1/5 [Outlast:1 B, Reach]: Don't block / Embodiment of Spring 0/3: Don't block / Hollowhenge Beast 5/5: Block Xenagos's Lurking Arynx 3/5 (attacking you) / Longshot Squad 4/4 [Outlast:1 G, Reach]: Don't block / Smoke Teller 2/2: Block Xenagos's Sprinting Warbrute 5/4 [Dash:3 R] (attacking you)": -1,
+     "Archers' Parapet 0/5 [Defender]: Block Xenagos's Lurking Arynx 3/5 (attacking you) / Disowned Ancestor 1/5 [Outlast:1 B, Reach]: Don't block / Embodiment of Spring 0/3: Don't block / Hollowhenge Beast 5/5: Block Xenagos's Sprinting Warbrute 5/4 [Dash:3 R] (attacking you) / Longshot Squad 4/4 [Outlast:1 G, Reach]: Don't block / Smoke Teller 2/2: Block Xenagos's Sprinting Warbrute 5/4 [Dash:3 R] (attacking you)": -1,
+     "Archers' Parapet 0/5 [Defender]: Block Xenagos's Lurking Arynx 3/5 (attacking you) / Disowned Ancestor 1/5 [Outlast:1 B, Reach]: Don't block / Embodiment of Spring 0/3: Don't block / Hollowhenge Beast 5/5: Don't block / Longshot Squad 4/4 [Outlast:1 G, Reach]: Don't block / Smoke Teller 2/2: Block Xenagos's Sprinting Warbrute 5/4 [Dash:3 R] (attacking you)": -1,
+     "Archers' Parapet 0/5 [Defender]: Don't block / Disowned Ancestor 1/5 [Outlast:1 B, Reach]: Don't block / Embodiment of Spring 0/3: Don't block / Hollowhenge Beast 5/5: Block Xenagos's Lurking Arynx 3/5 (attacking you) / Longshot Squad 4/4 [Outlast:1 G, Reach]: Block Xenagos's Lurking Arynx 3/5 (attacking you) / Smoke Teller 2/2: Block Xenagos's Sprinting Warbrute 5/4 [Dash:3 R] (attacking you)": -1,
+     "Archers' Parapet 0/5 [Defender]: Don't block / Disowned Ancestor 1/5 [Outlast:1 B, Reach]: Don't block / Embodiment of Spring 0/3: Don't block / Hollowhenge Beast 5/5: Block Xenagos's Sprinting Warbrute 5/4 [Dash:3 R] (attacking you) / Longshot Squad 4/4 [Outlast:1 G, Reach]: Block Xenagos's Lurking Arynx 3/5 (attacking you) / Smoke Teller 2/2: Block Xenagos's Sprinting Warbrute 5/4 [Dash:3 R] (attacking you)": -1,
+     "Archers' Parapet 0/5 [Defender]: Don't block / Disowned Ancestor 1/5 [Outlast:1 B, Reach]: Don't block / Embodiment of Spring 0/3: Don't block / Hollowhenge Beast 5/5: Don't block / Longshot Squad 4/4 [Outlast:1 G, Reach]: Block Xenagos's Lurking Arynx 3/5 (attacking you) / Smoke Teller 2/2: Block Xenagos's Sprinting Warbrute 5/4 [Dash:3 R] (attacking you)": -1,
+     "Archers' Parapet 0/5 [Defender]: Don't block / Disowned Ancestor 1/5 [Outlast:1 B, Reach]: Don't block / Embodiment of Spring 0/3: Don't block / Hollowhenge Beast 5/5: Block Xenagos's Lurking Arynx 3/5 (attacking you) / Longshot Squad 4/4 [Outlast:1 G, Reach]: Don't block / Smoke Teller 2/2: Block Xenagos's Sprinting Warbrute 5/4 [Dash:3 R] (attacking you)": -1,
+     "Archers' Parapet 0/5 [Defender]: Don't block / Disowned Ancestor 1/5 [Outlast:1 B, Reach]: Don't block / Embodiment of Spring 0/3: Don't block / Hollowhenge Beast 5/5: Block Xenagos's Sprinting Warbrute 5/4 [Dash:3 R] (attacking you) / Longshot Squad 4/4 [Outlast:1 G, Reach]: Don't block / Smoke Teller 2/2: Block Xenagos's Sprinting Warbrute 5/4 [Dash:3 R] (attacking you)": -1,
+     "Archers' Parapet 0/5 [Defender]: Don't block / Disowned Ancestor 1/5 [Outlast:1 B, Reach]: Don't block / Embodiment of Spring 0/3: Don't block / Hollowhenge Beast 5/5: Don't block / Longshot Squad 4/4 [Outlast:1 G, Reach]: Don't block / Smoke Teller 2/2: Block Xenagos's Sprinting Warbrute 5/4 [Dash:3 R] (attacking you)": -1,
+     "Archers' Parapet 0/5 [Defender]: Block Xenagos's Lurking Arynx 3/5 (attacking you) / Disowned Ancestor 1/5 [Outlast:1 B, Reach]: Don't block / Embodiment of Spring 0/3: Don't block / Hollowhenge Beast 5/5: Block Xenagos's Lurking Arynx 3/5 (attacking you) / Longshot Squad 4/4 [Outlast:1 G, Reach]: Block Xenagos's Lurking Arynx 3/5 (attacking you) / Smoke Teller 2/2: Don't block": -1,
+     "Archers' Parapet 0/5 [Defender]: Block Xenagos's Lurking Arynx 3/5 (attacking you) / Disowned Ancestor 1/5 [Outlast:1 B, Reach]: Don't block / Embodiment of Spring 0/3: Don't block / Hollowhenge Beast 5/5: Block Xenagos's Sprinting Warbrute 5/4 [Dash:3 R] (attacking you) / Longshot Squad 4/4 [Outlast:1 G, Reach]: Block Xenagos's Lurking Arynx 3/5 (attacking you) / Smoke Teller 2/2: Don't block": -1,
+     "Archers' Parapet 0/5 [Defender]: Block Xenagos's Lurking Arynx 3/5 (attacking you) / Disowned Ancestor 1/5 [Outlast:1 B, Reach]: Don't block / Embodiment of Spring 0/3: Don't block / Hollowhenge Beast 5/5: Don't block / Longshot Squad 4/4 [Outlast:1 G, Reach]: Block Xenagos's Lurking Arynx 3/5 (attacking you) / Smoke Teller 2/2: Don't block": -1,
+     "Archers' Parapet 0/5 [Defender]: Block Xenagos's Lurking Arynx 3/5 (attacking you) / Disowned Ancestor 1/5 [Outlast:1 B, Reach]: Don't block / Embodiment of Spring 0/3: Don't block / Hollowhenge Beast 5/5: Block Xenagos's Lurking Arynx 3/5 (attacking you) / Longshot Squad 4/4 [Outlast:1 G, Reach]: Don't block / Smoke Teller 2/2: Don't block": -1,
+     "Archers' Parapet 0/5 [Defender]: Block Xenagos's Lurking Arynx 3/5 (attacking you) / Disowned Ancestor 1/5 [Outlast:1 B, Reach]: Don't block / Embodiment of Spring 0/3: Don't block / Hollowhenge Beast 5/5: Block Xenagos's Sprinting Warbrute 5/4 [Dash:3 R] (attacking you) / Longshot Squad 4/4 [Outlast:1 G, Reach]: Don't block / Smoke Teller 2/2: Don't block": -1,
+     "Archers' Parapet 0/5 [Defender]: Block Xenagos's Lurking Arynx 3/5 (attacking you) / Disowned Ancestor 1/5 [Outlast:1 B, Reach]: Don't block / Embodiment of Spring 0/3: Don't block / Hollowhenge Beast 5/5: Don't block / Longshot Squad 4/4 [Outlast:1 G, Reach]: Don't block / Smoke Teller 2/2: Don't block": -1,
+     "Archers' Parapet 0/5 [Defender]: Don't block / Disowned Ancestor 1/5 [Outlast:1 B, Reach]: Don't block / Embodiment of Spring 0/3: Don't block / Hollowhenge Beast 5/5: Block Xenagos's Lurking Arynx 3/5 (attacking you) / Longshot Squad 4/4 [Outlast:1 G, Reach]: Block Xenagos's Lurking Arynx 3/5 (attacking you) / Smoke Teller 2/2: Don't block": -1,
+     "Archers' Parapet 0/5 [Defender]: Don't block / Disowned Ancestor 1/5 [Outlast:1 B, Reach]: Don't block / Embodiment of Spring 0/3: Don't block / Hollowhenge Beast 5/5: Block Xenagos's Sprinting Warbrute 5/4 [Dash:3 R] (attacking you) / Longshot Squad 4/4 [Outlast:1 G, Reach]: Block Xenagos's Lurking Arynx 3/5 (attacking you) / Smoke Teller 2/2: Don't block": -1,
+     "Archers' Parapet 0/5 [Defender]: Don't block / Disowned Ancestor 1/5 [Outlast:1 B, Reach]: Don't block / Embodiment of Spring 0/3: Don't block / Hollowhenge Beast 5/5: Don't block / Longshot Squad 4/4 [Outlast:1 G, Reach]: Block Xenagos's Lurking Arynx 3/5 (attacking you) / Smoke Teller 2/2: Don't block": -1,
+     "Archers' Parapet 0/5 [Defender]: Don't block / Disowned Ancestor 1/5 [Outlast:1 B, Reach]: Don't block / Embodiment of Spring 0/3: Don't block / Hollowhenge Beast 5/5: Block Xenagos's Lurking Arynx 3/5 (attacking you) / Longshot Squad 4/4 [Outlast:1 G, Reach]: Don't block / Smoke Teller 2/2: Don't block": -1,
+     "Archers' Parapet 0/5 [Defender]: Don't block / Disowned Ancestor 1/5 [Outlast:1 B, Reach]: Don't block / Embodiment of Spring 0/3: Don't block / Hollowhenge Beast 5/5: Block Xenagos's Sprinting Warbrute 5/4 [Dash:3 R] (attacking you) / Longshot Squad 4/4 [Outlast:1 G, Reach]: Don't block / Smoke Teller 2/2: Don't block": -1,
+     "Archers' Parapet 0/5 [Defender]: Don't block / Disowned Ancestor 1/5 [Outlast:1 B, Reach]: Don't block / Embodiment of Spring 0/3: Don't block / Hollowhenge Beast 5/5: Don't block / Longshot Squad 4/4 [Outlast:1 G, Reach]: Don't block / Smoke Teller 2/2: Don't block": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Lurking Arynx",
+     "Combat damage: 3 to divide among the blockers. How much to Embodiment of Spring 0/3 (Prosper's, Battlefield) (lethal is 3)?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "0",
+    "of": 4,
+    "then": 14
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Lurking Arynx",
+     "Combat damage: 3 to divide among the blockers. How much to Disowned Ancestor 1/5 (Prosper's, Battlefield) (lethal is 5)?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "0",
+    "of": 4,
+    "then": 15
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Lurking Arynx",
+     "Combat damage: 3 to divide among the blockers. How much to Smoke Teller 2/2 (Prosper's, Battlefield) (lethal is 2)?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "0",
+    "of": 4,
+    "then": 16
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Lurking Arynx",
+     "Combat damage: 3 to divide among the blockers. How much to Archers' Parapet 0/5 (Prosper's, Battlefield) (lethal is 5)?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "0",
+    "of": 4,
+    "then": 17
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Lurking Arynx",
+     "Combat damage: 3 to divide among the blockers. How much to Longshot Squad 4/4 (Prosper's, Battlefield) (lethal is 4)?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "0",
+    "of": 4,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Lurking Arynx",
+     "Combat damage: 3 to divide among the blockers. How much to Embodiment of Spring 0/3 (Prosper's, Battlefield) (lethal is 3)?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "0",
+    "of": 4,
+    "then": 19
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Lurking Arynx",
+     "Combat damage: 3 to divide among the blockers. How much to Disowned Ancestor 1/5 (Prosper's, Battlefield) (lethal is 5)?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "0",
+    "of": 4,
+    "then": 20
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Lurking Arynx",
+     "Combat damage: 3 to divide among the blockers. How much to Smoke Teller 2/2 (Prosper's, Battlefield) (lethal is 2)?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "0",
+    "of": 4,
+    "then": 21
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Lurking Arynx",
+     "Combat damage: 3 to divide among the blockers. How much to Archers' Parapet 0/5 (Prosper's, Battlefield) (lethal is 5)?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "0",
+    "of": 4,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Lurking Arynx",
+     "Combat damage: 3 to divide among the blockers. How much to Embodiment of Spring 0/3 (Prosper's, Battlefield) (lethal is 3)?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "0",
+    "of": 4,
+    "then": 23
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Lurking Arynx",
+     "Combat damage: 3 to divide among the blockers. How much to Disowned Ancestor 1/5 (Prosper's, Battlefield) (lethal is 5)?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "0",
+    "of": 4,
+    "then": 24
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Lurking Arynx",
+     "Combat damage: 3 to divide among the blockers. How much to Smoke Teller 2/2 (Prosper's, Battlefield) (lethal is 2)?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "0",
+    "of": 4,
+    "then": 25
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Lurking Arynx",
+     "Combat damage: 3 to divide among the blockers. How much to Archers' Parapet 0/5 (Prosper's, Battlefield) (lethal is 5)?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "0",
+    "of": 4,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Lurking Arynx",
+     "Combat damage: 3 to divide among the blockers. How much to Embodiment of Spring 0/3 (Prosper's, Battlefield) (lethal is 3)?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "0",
+    "of": 4,
+    "then": 27
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Lurking Arynx",
+     "Combat damage: 3 to divide among the blockers. How much to Disowned Ancestor 1/5 (Prosper's, Battlefield) (lethal is 5)?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "0",
+    "of": 4,
+    "then": 28
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Lurking Arynx",
+     "Combat damage: 3 to divide among the blockers. How much to Archers' Parapet 0/5 (Prosper's, Battlefield) (lethal is 5)?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "0",
+    "of": 4,
+    "then": 29
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Lurking Arynx",
+     "Combat damage: 3 to divide among the blockers. How much to Longshot Squad 4/4 (Prosper's, Battlefield) (lethal is 4)?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "0",
+    "of": 4,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Lurking Arynx",
+     "Combat damage: 3 to divide among the blockers. How much to Embodiment of Spring 0/3 (Prosper's, Battlefield) (lethal is 3)?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "0",
+    "of": 4,
+    "then": 31
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Lurking Arynx",
+     "Combat damage: 3 to divide among the blockers. How much to Disowned Ancestor 1/5 (Prosper's, Battlefield) (lethal is 5)?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "0",
+    "of": 4,
+    "then": 32
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Lurking Arynx",
+     "Combat damage: 3 to divide among the blockers. How much to Archers' Parapet 0/5 (Prosper's, Battlefield) (lethal is 5)?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "0",
+    "of": 4,
+    "then": 33
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Sprinting Warbrute",
+     "Combat damage: 5 to divide among the blockers. How much to Smoke Teller 2/2 (Prosper's, Battlefield) (lethal is 2)?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "0",
+    "of": 6,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Lurking Arynx",
+     "Combat damage: 3 to divide among the blockers. How much to Embodiment of Spring 0/3 (Prosper's, Battlefield) (lethal is 3)?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "0",
+    "of": 4,
+    "then": 35
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Lurking Arynx",
+     "Combat damage: 3 to divide among the blockers. How much to Disowned Ancestor 1/5 (Prosper's, Battlefield) (lethal is 5)?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "0",
+    "of": 4,
+    "then": 36
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Lurking Arynx",
+     "Combat damage: 3 to divide among the blockers. How much to Archers' Parapet 0/5 (Prosper's, Battlefield) (lethal is 5)?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "0",
+    "of": 4,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Lurking Arynx",
+     "Combat damage: 3 to divide among the blockers. How much to Embodiment of Spring 0/3 (Prosper's, Battlefield) (lethal is 3)?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "0",
+    "of": 4,
+    "then": 38
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Lurking Arynx",
+     "Combat damage: 3 to divide among the blockers. How much to Disowned Ancestor 1/5 (Prosper's, Battlefield) (lethal is 5)?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "0",
+    "of": 4,
+    "then": 39
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Lurking Arynx",
+     "Combat damage: 3 to divide among the blockers. How much to Archers' Parapet 0/5 (Prosper's, Battlefield) (lethal is 5)?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "0",
+    "of": 4,
+    "then": 40
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Lurking Arynx",
+     "Combat damage: 3 to divide among the blockers. How much to Longshot Squad 4/4 (Prosper's, Battlefield) (lethal is 4)?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "0",
+    "of": 4,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Lurking Arynx",
+     "Combat damage: 3 to divide among the blockers. How much to Embodiment of Spring 0/3 (Prosper's, Battlefield) (lethal is 3)?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "0",
+    "of": 4,
+    "then": 42
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Lurking Arynx",
+     "Combat damage: 3 to divide among the blockers. How much to Disowned Ancestor 1/5 (Prosper's, Battlefield) (lethal is 5)?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "0",
+    "of": 4,
+    "then": 43
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Lurking Arynx",
+     "Combat damage: 3 to divide among the blockers. How much to Archers' Parapet 0/5 (Prosper's, Battlefield) (lethal is 5)?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "0",
+    "of": 4,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Lurking Arynx",
+     "Combat damage: 3 to divide among the blockers. How much to Embodiment of Spring 0/3 (Prosper's, Battlefield) (lethal is 3)?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "0",
+    "of": 4,
+    "then": 45
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Lurking Arynx",
+     "Combat damage: 3 to divide among the blockers. How much to Disowned Ancestor 1/5 (Prosper's, Battlefield) (lethal is 5)?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "0",
+    "of": 4,
+    "then": 46
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Lurking Arynx",
+     "Combat damage: 3 to divide among the blockers. How much to Archers' Parapet 0/5 (Prosper's, Battlefield) (lethal is 5)?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "0",
+    "of": 4,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Lurking Arynx",
+     "Combat damage: 3 to divide among the blockers. How much to Disowned Ancestor 1/5 (Prosper's, Battlefield) (lethal is 5)?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "0",
+    "of": 4,
+    "then": 48
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Lurking Arynx",
+     "Combat damage: 3 to divide among the blockers. How much to Smoke Teller 2/2 (Prosper's, Battlefield) (lethal is 2)?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "0",
+    "of": 4,
+    "then": 49
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Lurking Arynx",
+     "Combat damage: 3 to divide among the blockers. How much to Archers' Parapet 0/5 (Prosper's, Battlefield) (lethal is 5)?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "0",
+    "of": 4,
+    "then": 50
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Lurking Arynx",
+     "Combat damage: 3 to divide among the blockers. How much to Longshot Squad 4/4 (Prosper's, Battlefield) (lethal is 4)?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "0",
+    "of": 4,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Lurking Arynx",
+     "Combat damage: 3 to divide among the blockers. How much to Disowned Ancestor 1/5 (Prosper's, Battlefield) (lethal is 5)?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "0",
+    "of": 4,
+    "then": 52
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Lurking Arynx",
+     "Combat damage: 3 to divide among the blockers. How much to Smoke Teller 2/2 (Prosper's, Battlefield) (lethal is 2)?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "0",
+    "of": 4,
+    "then": 53
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Lurking Arynx",
+     "Combat damage: 3 to divide among the blockers. How much to Archers' Parapet 0/5 (Prosper's, Battlefield) (lethal is 5)?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "0",
+    "of": 4,
+    "then": 54
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Sprinting Warbrute",
+     "Combat damage: 5 to divide among the blockers. How much to Embodiment of Spring 0/3 (Prosper's, Battlefield) (lethal is 3)?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "0",
+    "of": 6,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Lurking Arynx",
+     "Combat damage: 3 to divide among the blockers. How much to Disowned Ancestor 1/5 (Prosper's, Battlefield) (lethal is 5)?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "0",
+    "of": 4,
+    "then": 56
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Lurking Arynx",
+     "Combat damage: 3 to divide among the blockers. How much to Smoke Teller 2/2 (Prosper's, Battlefield) (lethal is 2)?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "0",
+    "of": 4,
+    "then": 57
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Lurking Arynx",
+     "Combat damage: 3 to divide among the blockers. How much to Archers' Parapet 0/5 (Prosper's, Battlefield) (lethal is 5)?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "0",
+    "of": 4,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Lurking Arynx",
+     "Combat damage: 3 to divide among the blockers. How much to Disowned Ancestor 1/5 (Prosper's, Battlefield) (lethal is 5)?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "0",
+    "of": 4,
+    "then": 59
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Lurking Arynx",
+     "Combat damage: 3 to divide among the blockers. How much to Archers' Parapet 0/5 (Prosper's, Battlefield) (lethal is 5)?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "0",
+    "of": 4,
+    "then": 60
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Lurking Arynx",
+     "Combat damage: 3 to divide among the blockers. How much to Longshot Squad 4/4 (Prosper's, Battlefield) (lethal is 4)?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "0",
+    "of": 4,
+    "then": 61
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Sprinting Warbrute",
+     "Combat damage: 5 to divide among the blockers. How much to Embodiment of Spring 0/3 (Prosper's, Battlefield) (lethal is 3)?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "0",
+    "of": 6,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Lurking Arynx",
+     "Combat damage: 3 to divide among the blockers. How much to Disowned Ancestor 1/5 (Prosper's, Battlefield) (lethal is 5)?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "0",
+    "of": 4,
+    "then": 63
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Lurking Arynx",
+     "Combat damage: 3 to divide among the blockers. How much to Archers' Parapet 0/5 (Prosper's, Battlefield) (lethal is 5)?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "0",
+    "of": 4,
+    "then": 64
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Sprinting Warbrute",
+     "Combat damage: 5 to divide among the blockers. How much to Embodiment of Spring 0/3 (Prosper's, Battlefield) (lethal is 3)?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "0",
+    "of": 6,
+    "then": 65
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Sprinting Warbrute",
+     "Combat damage: 5 to divide among the blockers. How much to Smoke Teller 2/2 (Prosper's, Battlefield) (lethal is 2)?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "0",
+    "of": 6,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Lurking Arynx",
+     "Combat damage: 3 to divide among the blockers. How much to Disowned Ancestor 1/5 (Prosper's, Battlefield) (lethal is 5)?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "0",
+    "of": 4,
+    "then": 67
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Lurking Arynx",
+     "Combat damage: 3 to divide among the blockers. How much to Archers' Parapet 0/5 (Prosper's, Battlefield) (lethal is 5)?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "0",
+    "of": 4,
+    "then": 68
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Sprinting Warbrute",
+     "Combat damage: 5 to divide among the blockers. How much to Embodiment of Spring 0/3 (Prosper's, Battlefield) (lethal is 3)?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "0",
+    "of": 6,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Lurking Arynx",
+     "Combat damage: 3 to divide among the blockers. How much to Disowned Ancestor 1/5 (Prosper's, Battlefield) (lethal is 5)?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "0",
+    "of": 4,
+    "then": 70
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Lurking Arynx",
+     "Combat damage: 3 to divide among the blockers. How much to Archers' Parapet 0/5 (Prosper's, Battlefield) (lethal is 5)?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "0",
+    "of": 4,
+    "then": 71
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Lurking Arynx",
+     "Combat damage: 3 to divide among the blockers. How much to Longshot Squad 4/4 (Prosper's, Battlefield) (lethal is 4)?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "0",
+    "of": 4,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Lurking Arynx",
+     "Combat damage: 3 to divide among the blockers. How much to Disowned Ancestor 1/5 (Prosper's, Battlefield) (lethal is 5)?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "0",
+    "of": 4,
+    "then": 73
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Lurking Arynx",
+     "Combat damage: 3 to divide among the blockers. How much to Archers' Parapet 0/5 (Prosper's, Battlefield) (lethal is 5)?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "0",
+    "of": 4,
+    "then": 74
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Sprinting Warbrute",
+     "Combat damage: 5 to divide among the blockers. How much to Embodiment of Spring 0/3 (Prosper's, Battlefield) (lethal is 3)?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "0",
+    "of": 6,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Lurking Arynx",
+     "Combat damage: 3 to divide among the blockers. How much to Disowned Ancestor 1/5 (Prosper's, Battlefield) (lethal is 5)?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "0",
+    "of": 4,
+    "then": 76
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Lurking Arynx",
+     "Combat damage: 3 to divide among the blockers. How much to Archers' Parapet 0/5 (Prosper's, Battlefield) (lethal is 5)?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "0",
+    "of": 4,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Lurking Arynx",
+     "Combat damage: 3 to divide among the blockers. How much to Disowned Ancestor 1/5 (Prosper's, Battlefield) (lethal is 5)?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "0",
+    "of": 4,
+    "then": 78
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Lurking Arynx",
+     "Combat damage: 3 to divide among the blockers. How much to Smoke Teller 2/2 (Prosper's, Battlefield) (lethal is 2)?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "0",
+    "of": 4,
+    "then": 79
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Lurking Arynx",
+     "Combat damage: 3 to divide among the blockers. How much to Archers' Parapet 0/5 (Prosper's, Battlefield) (lethal is 5)?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "0",
+    "of": 4,
+    "then": 80
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Lurking Arynx",
+     "Combat damage: 3 to divide among the blockers. How much to Longshot Squad 4/4 (Prosper's, Battlefield) (lethal is 4)?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "0",
+    "of": 4,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Lurking Arynx",
+     "Combat damage: 3 to divide among the blockers. How much to Disowned Ancestor 1/5 (Prosper's, Battlefield) (lethal is 5)?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "0",
+    "of": 4,
+    "then": 82
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Lurking Arynx",
+     "Combat damage: 3 to divide among the blockers. How much to Smoke Teller 2/2 (Prosper's, Battlefield) (lethal is 2)?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "0",
+    "of": 4,
+    "then": 83
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Lurking Arynx",
+     "Combat damage: 3 to divide among the blockers. How much to Archers' Parapet 0/5 (Prosper's, Battlefield) (lethal is 5)?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "0",
+    "of": 4,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Lurking Arynx",
+     "Combat damage: 3 to divide among the blockers. How much to Disowned Ancestor 1/5 (Prosper's, Battlefield) (lethal is 5)?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "0",
+    "of": 4,
+    "then": 85
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Lurking Arynx",
+     "Combat damage: 3 to divide among the blockers. How much to Smoke Teller 2/2 (Prosper's, Battlefield) (lethal is 2)?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "0",
+    "of": 4,
+    "then": 86
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Lurking Arynx",
+     "Combat damage: 3 to divide among the blockers. How much to Archers' Parapet 0/5 (Prosper's, Battlefield) (lethal is 5)?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "0",
+    "of": 4,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Lurking Arynx",
+     "Combat damage: 3 to divide among the blockers. How much to Disowned Ancestor 1/5 (Prosper's, Battlefield) (lethal is 5)?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "0",
+    "of": 4,
+    "then": 88
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Lurking Arynx",
+     "Combat damage: 3 to divide among the blockers. How much to Archers' Parapet 0/5 (Prosper's, Battlefield) (lethal is 5)?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "0",
+    "of": 4,
+    "then": 89
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Lurking Arynx",
+     "Combat damage: 3 to divide among the blockers. How much to Longshot Squad 4/4 (Prosper's, Battlefield) (lethal is 4)?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "0",
+    "of": 4,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Lurking Arynx",
+     "Combat damage: 3 to divide among the blockers. How much to Disowned Ancestor 1/5 (Prosper's, Battlefield) (lethal is 5)?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "0",
+    "of": 4,
+    "then": 91
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Lurking Arynx",
+     "Combat damage: 3 to divide among the blockers. How much to Archers' Parapet 0/5 (Prosper's, Battlefield) (lethal is 5)?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "0",
+    "of": 4,
+    "then": 92
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Sprinting Warbrute",
+     "Combat damage: 5 to divide among the blockers. How much to Smoke Teller 2/2 (Prosper's, Battlefield) (lethal is 2)?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "0",
+    "of": 6,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Lurking Arynx",
+     "Combat damage: 3 to divide among the blockers. How much to Disowned Ancestor 1/5 (Prosper's, Battlefield) (lethal is 5)?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "0",
+    "of": 4,
+    "then": 94
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Lurking Arynx",
+     "Combat damage: 3 to divide among the blockers. How much to Archers' Parapet 0/5 (Prosper's, Battlefield) (lethal is 5)?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "0",
+    "of": 4,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Lurking Arynx",
+     "Combat damage: 3 to divide among the blockers. How much to Disowned Ancestor 1/5 (Prosper's, Battlefield) (lethal is 5)?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "0",
+    "of": 4,
+    "then": 96
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Lurking Arynx",
+     "Combat damage: 3 to divide among the blockers. How much to Archers' Parapet 0/5 (Prosper's, Battlefield) (lethal is 5)?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "0",
+    "of": 4,
+    "then": 97
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Lurking Arynx",
+     "Combat damage: 3 to divide among the blockers. How much to Longshot Squad 4/4 (Prosper's, Battlefield) (lethal is 4)?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "0",
+    "of": 4,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Lurking Arynx",
+     "Combat damage: 3 to divide among the blockers. How much to Disowned Ancestor 1/5 (Prosper's, Battlefield) (lethal is 5)?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "0",
+    "of": 4,
+    "then": 99
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Lurking Arynx",
+     "Combat damage: 3 to divide among the blockers. How much to Archers' Parapet 0/5 (Prosper's, Battlefield) (lethal is 5)?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "0",
+    "of": 4,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Lurking Arynx",
+     "Combat damage: 3 to divide among the blockers. How much to Disowned Ancestor 1/5 (Prosper's, Battlefield) (lethal is 5)?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "0",
+    "of": 4,
+    "then": 101
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Lurking Arynx",
+     "Combat damage: 3 to divide among the blockers. How much to Archers' Parapet 0/5 (Prosper's, Battlefield) (lethal is 5)?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "0",
+    "of": 4,
+    "then": -1
+   }
+  ],
+  "cards": [
+   "Ire Shaman",
+   "Lurking Arynx"
+  ],
+  "library": "shown",
+  "runs": 376,
+  "opponents_questions": 1,
+  "whole": true
+ },
+ "source": {
+  "published": "Perplexing Chimera 48: finish him",
+  "url": "https://perplexingchimera.com/",
+  "changed": "two more reach creatures that could block are left out"
+ },
+ "position": {
+  "names": [
+   "Xenagos",
+   "Prosper"
+  ],
+  "round": 6,
+  "board": [
+   "activeplayer=p0",
+   "activephase=MAIN1",
+   "p0life=5",
+   "p0battlefield=Kolaghan Stormsinger|Counters:P1P1=1|Id:1;Hero's Blade|AttachedTo:1;Ire Shaman|FaceDown;Lurking Arynx;Sprinting Warbrute;Savage Ventmaw;Mountain|Id:2;Sheltered Aerie|AttachedTo:2;Mountain;Mountain|Tapped;Mountain|Tapped;Mountain|Tapped;Forest;Forest|Tapped;Forest|Tapped;Forest|Tapped;Forest|Tapped",
+   "p0hand=",
+   "p0graveyard=",
+   "p0library=Lose Calm",
+   "p0exile=",
+   "p1life=1",
+   "p1battlefield=Embodiment of Spring;Disowned Ancestor|Counters:P1P1=1;Smoke Teller;Archers' Parapet;Longshot Squad|Counters:P1P1=1;Woolly Loxodon|Tapped|Id:3;Cloudform|AttachedTo:3;t:Spirit Warrior,P:5,T:5,Color:BG,Types:Creature-Spirit-Warrior,Keywords:,Image:bg_x_x_spirit_warrior;Island|Tapped;Island|Tapped;Island|Tapped;Swamp|Tapped;Swamp|Tapped;Swamp|Tapped;Swamp|Tapped;Forest|Tapped;Forest|Tapped;Forest|Tapped",
+   "p1hand=",
+   "p1graveyard=",
+   "p1library=Plains;Island;Swamp;Mountain;Forest;Plains;Island;Swamp;Mountain;Forest",
+   "p1exile=",
+   "p0command=Xenagos, God of Revels|IsCommander",
+   "p1command=Prosper, Tome-Bound|IsCommander"
+  ],
+  "copies": [],
+  "commander_damage": [],
+  "commander_casts": [
+   {
+    "owner": 0,
+    "commander": "Xenagos, God of Revels",
+    "n": 4
+   },
+   {
+    "owner": 1,
+    "commander": "Prosper, Tome-Bound",
+    "n": 4
+   }
+  ]
+ }
+}

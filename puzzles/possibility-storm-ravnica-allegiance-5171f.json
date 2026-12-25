@@ -1,0 +1,1304 @@
+{
+ "id": "possibility-storm-ravnica-allegiance-5171f",
+ "scored": "won if the game is won before an opponent takes a turn, or by its draw from an empty library",
+ "to_move": "Breya",
+ "commander": [
+  "Breya, Etherium Shaper"
+ ],
+ "theme": "Possibility Storm - Ravnica Allegiance #09",
+ "shown": {
+  "hands": true,
+  "library": true
+ },
+ "view": {
+  "turn": 1,
+  "round": 6,
+  "phase": "MAIN1",
+  "active_player": "Breya",
+  "priority_player": "Breya",
+  "viewer": "Breya",
+  "is_your_turn": true,
+  "players": [
+   {
+    "name": "Breya",
+    "life": 20,
+    "alive": true,
+    "hand_count": 5,
+    "library_count": 40,
+    "lands_played_this_turn": 0,
+    "max_land_plays": 1,
+    "command_zone": [
+     {
+      "id": 59,
+      "name": "Breya, Etherium Shaper",
+      "mana_cost": "{W}{U}{B}{R}",
+      "mana_value": 4,
+      "types": "Legendary Artifact Creature - Human",
+      "is_commander": true,
+      "times_cast": 4,
+      "text": "When Breya, Etherium Shaper enters, create two 1/1 blue Thopter artifact creature tokens with flying.\\n{2}, Sacrifice two artifacts: Choose one —\\n• Breya deals 3 damage to target player or planeswalker.\\n• Target creature gets -4/-4 until end of turn.\\n• You gain 5 life."
+     }
+    ],
+    "battlefield": [
+     {
+      "id": 46,
+      "name": "Goblin Electromancer",
+      "types": "Creature - Goblin Wizard",
+      "text": "Instant and sorcery spells you cast cost {1} less to cast.",
+      "power": 2,
+      "toughness": 2
+     },
+     {
+      "id": 47,
+      "name": "Fanatical Firebrand",
+      "types": "Creature - Goblin Pirate",
+      "text": "Haste\\n{T}, Sacrifice Fanatical Firebrand: It deals 1 damage to any target.",
+      "power": 1,
+      "toughness": 1,
+      "keywords": [
+       "Haste"
+      ]
+     },
+     {
+      "id": 48,
+      "name": "Jaya Ballard",
+      "types": "Legendary Planeswalker - Jaya",
+      "text": "[+1]: Add {R}{R}{R}. Spend this mana only to cast instant or sorcery spells.\\n[+1]: Discard up to three cards, then draw that many cards.\\n[-8]: You get an emblem with \"You may cast instant and sorcery spells from your graveyard. If a spell cast this way would be put into your graveyard, exile it instead.\"",
+      "counters": {
+       "Loyalty": 7
+      }
+     },
+     {
+      "id": 49,
+      "name": "Watery Grave",
+      "types": "Land - Island Swamp",
+      "text": "({T}: Add {U} or {B}.)\\nAs Watery Grave enters, you may pay 2 life. If you don't, it enters tapped."
+     },
+     {
+      "id": 50,
+      "name": "Watery Grave",
+      "types": "Land - Island Swamp",
+      "text": "({T}: Add {U} or {B}.)\\nAs Watery Grave enters, you may pay 2 life. If you don't, it enters tapped."
+     },
+     {
+      "id": 51,
+      "name": "Watery Grave",
+      "types": "Land - Island Swamp",
+      "text": "({T}: Add {U} or {B}.)\\nAs Watery Grave enters, you may pay 2 life. If you don't, it enters tapped."
+     },
+     {
+      "id": 52,
+      "name": "Watery Grave",
+      "types": "Land - Island Swamp",
+      "text": "({T}: Add {U} or {B}.)\\nAs Watery Grave enters, you may pay 2 life. If you don't, it enters tapped."
+     },
+     {
+      "id": 53,
+      "name": "Blood Crypt",
+      "types": "Land - Swamp Mountain",
+      "text": "({T}: Add {B} or {R}.)\\nAs Blood Crypt enters, you may pay 2 life. If you don't, it enters tapped."
+     },
+     {
+      "id": 54,
+      "name": "Blood Crypt",
+      "types": "Land - Swamp Mountain",
+      "text": "({T}: Add {B} or {R}.)\\nAs Blood Crypt enters, you may pay 2 life. If you don't, it enters tapped."
+     },
+     {
+      "id": 55,
+      "name": "Blood Crypt",
+      "types": "Land - Swamp Mountain",
+      "text": "({T}: Add {B} or {R}.)\\nAs Blood Crypt enters, you may pay 2 life. If you don't, it enters tapped."
+     },
+     {
+      "id": 56,
+      "name": "Blood Crypt",
+      "types": "Land - Swamp Mountain",
+      "text": "({T}: Add {B} or {R}.)\\nAs Blood Crypt enters, you may pay 2 life. If you don't, it enters tapped."
+     },
+     {
+      "id": 57,
+      "name": "Island",
+      "types": "Basic Land - Island",
+      "text": "({T}: Add {U}.)"
+     },
+     {
+      "id": 58,
+      "name": "Island",
+      "types": "Basic Land - Island",
+      "text": "({T}: Add {U}.)"
+     }
+    ],
+    "lands_total": 10,
+    "lands_untapped": 10,
+    "mana_available": 10,
+    "mana_sources": [
+     "Watery Grave: {T}: Add {U}. / {T}: Add {B}.",
+     "Watery Grave: {T}: Add {U}. / {T}: Add {B}.",
+     "Watery Grave: {T}: Add {U}. / {T}: Add {B}.",
+     "Watery Grave: {T}: Add {U}. / {T}: Add {B}.",
+     "Blood Crypt: {T}: Add {B}. / {T}: Add {R}.",
+     "Blood Crypt: {T}: Add {B}. / {T}: Add {R}.",
+     "Blood Crypt: {T}: Add {B}. / {T}: Add {R}.",
+     "Blood Crypt: {T}: Add {B}. / {T}: Add {R}.",
+     "Island: {T}: Add {U}.",
+     "Island: {T}: Add {U}."
+    ],
+    "graveyard": [],
+    "graveyard_count": 0,
+    "known_library": [
+     {
+      "name": "Angel of Grace",
+      "from_top": 1
+     },
+     {
+      "name": "Angel of Grace",
+      "from_bottom": 1
+     },
+     {
+      "name": "Angel of Grace",
+      "from_top": 2
+     },
+     {
+      "name": "Angel of Grace",
+      "from_bottom": 2
+     },
+     {
+      "name": "Angel of Grace",
+      "from_top": 3
+     },
+     {
+      "name": "Angel of Grace",
+      "from_bottom": 3
+     },
+     {
+      "name": "Angel of Grace",
+      "from_top": 4
+     },
+     {
+      "name": "Angel of Grace",
+      "from_bottom": 4
+     },
+     {
+      "name": "Angel of Grace",
+      "from_top": 5
+     },
+     {
+      "name": "Angel of Grace",
+      "from_bottom": 5
+     },
+     {
+      "name": "Angel of Grace",
+      "from_top": 6
+     },
+     {
+      "name": "Angel of Grace",
+      "from_bottom": 6
+     },
+     {
+      "name": "Angel of Grace",
+      "from_top": 7
+     },
+     {
+      "name": "Angel of Grace",
+      "from_bottom": 7
+     },
+     {
+      "name": "Angel of Grace",
+      "from_top": 8
+     },
+     {
+      "name": "Angel of Grace",
+      "from_bottom": 8
+     },
+     {
+      "name": "Angel of Grace",
+      "from_top": 9
+     },
+     {
+      "name": "Angel of Grace",
+      "from_bottom": 9
+     },
+     {
+      "name": "Angel of Grace",
+      "from_top": 10
+     },
+     {
+      "name": "Angel of Grace",
+      "from_bottom": 10
+     },
+     {
+      "name": "Angel of Grace",
+      "from_top": 11
+     },
+     {
+      "name": "Angel of Grace",
+      "from_bottom": 11
+     },
+     {
+      "name": "Angel of Grace",
+      "from_top": 12
+     },
+     {
+      "name": "Angel of Grace",
+      "from_bottom": 12
+     },
+     {
+      "name": "Angel of Grace",
+      "from_top": 13
+     },
+     {
+      "name": "Angel of Grace",
+      "from_bottom": 13
+     },
+     {
+      "name": "Angel of Grace",
+      "from_top": 14
+     },
+     {
+      "name": "Angel of Grace",
+      "from_bottom": 14
+     },
+     {
+      "name": "Angel of Grace",
+      "from_top": 15
+     },
+     {
+      "name": "Angel of Grace",
+      "from_bottom": 15
+     },
+     {
+      "name": "Angel of Grace",
+      "from_top": 16
+     },
+     {
+      "name": "Angel of Grace",
+      "from_bottom": 16
+     },
+     {
+      "name": "Angel of Grace",
+      "from_top": 17
+     },
+     {
+      "name": "Angel of Grace",
+      "from_bottom": 17
+     },
+     {
+      "name": "Angel of Grace",
+      "from_top": 18
+     },
+     {
+      "name": "Angel of Grace",
+      "from_bottom": 18
+     },
+     {
+      "name": "Angel of Grace",
+      "from_top": 19
+     },
+     {
+      "name": "Angel of Grace",
+      "from_bottom": 19
+     },
+     {
+      "name": "Angel of Grace",
+      "from_top": 20
+     },
+     {
+      "name": "Angel of Grace",
+      "from_bottom": 20
+     }
+    ]
+   },
+   {
+    "name": "Krenko",
+    "life": 20,
+    "alive": true,
+    "hand_count": 1,
+    "library_count": 8,
+    "lands_played_this_turn": 0,
+    "max_land_plays": 1,
+    "command_zone": [
+     {
+      "id": 86,
+      "name": "Krenko, Mob Boss",
+      "mana_cost": "{2}{R}{R}",
+      "mana_value": 4,
+      "types": "Legendary Creature - Goblin Warrior",
+      "is_commander": true,
+      "times_cast": 4,
+      "text": "{T}: Create X 1/1 red Goblin creature tokens, where X is the number of Goblins you control."
+     }
+    ],
+    "battlefield": [
+     {
+      "id": 80,
+      "name": "Fleet Swallower",
+      "types": "Creature - Fish",
+      "text": "Whenever Fleet Swallower attacks, target player mills half their library, rounded up.",
+      "power": 6,
+      "toughness": 6
+     },
+     {
+      "id": 81,
+      "name": "The Haunt of Hightower",
+      "types": "Legendary Creature - Vampire",
+      "text": "Flying, lifelink\\nWhenever The Haunt of Hightower attacks, defending player discards a card.\\nWhenever a card is put into an opponent's graveyard from anywhere, put a +1/+1 counter on The Haunt of Hightower.",
+      "power": 3,
+      "toughness": 3,
+      "keywords": [
+       "Flying",
+       "Lifelink"
+      ]
+     },
+     {
+      "id": 82,
+      "name": "Omnispell Adept",
+      "types": "Creature - Human Wizard",
+      "text": "{2}{U}, {T}: You may cast an instant or sorcery spell from your hand without paying its mana cost.",
+      "power": 3,
+      "toughness": 4
+     },
+     {
+      "id": 83,
+      "name": "Siren Stormtamer",
+      "types": "Creature - Siren Pirate Wizard",
+      "text": "Flying\\n{U}, Sacrifice Siren Stormtamer: Counter target spell or ability that targets you or a creature you control.",
+      "power": 1,
+      "toughness": 1,
+      "keywords": [
+       "Flying"
+      ]
+     },
+     {
+      "id": 84,
+      "name": "Nightveil Predator",
+      "types": "Creature - Vampire",
+      "text": "Flying, deathtouch\\nHexproof (This creature can't be the target of spells or abilities your opponents control.)",
+      "power": 3,
+      "toughness": 3,
+      "keywords": [
+       "Flying",
+       "Deathtouch",
+       "Hexproof"
+      ]
+     },
+     {
+      "id": 85,
+      "name": "Wand of Vertebrae",
+      "types": "Artifact",
+      "text": "{T}: Mill a card.\\n{2}, {T}, Exile Wand of Vertebrae: Shuffle up to five target cards from your graveyard into your library.",
+      "tapped": true
+     }
+    ],
+    "lands_total": 0,
+    "lands_untapped": 0,
+    "mana_available": 1,
+    "graveyard": [
+     "Drowned Secrets",
+     "Howling Golem",
+     "Homarid Explorer",
+     "Arclight Phoenix",
+     "Act of Treason",
+     "Millstone",
+     "Vicious Rumors",
+     "Screaming Shield",
+     "Act of Treason"
+    ],
+    "graveyard_details": [
+     {
+      "name": "Drowned Secrets",
+      "types": "Enchantment",
+      "mana_value": 2
+     },
+     {
+      "name": "Howling Golem",
+      "types": "Artifact Creature - Golem",
+      "mana_value": 3
+     },
+     {
+      "name": "Homarid Explorer",
+      "types": "Creature - Homarid Scout",
+      "mana_value": 4
+     },
+     {
+      "name": "Arclight Phoenix",
+      "types": "Creature - Phoenix",
+      "mana_value": 4
+     },
+     {
+      "name": "Act of Treason",
+      "types": "Sorcery",
+      "mana_value": 3
+     },
+     {
+      "name": "Millstone",
+      "types": "Artifact",
+      "mana_value": 2
+     },
+     {
+      "name": "Vicious Rumors",
+      "types": "Sorcery",
+      "mana_value": 1
+     },
+     {
+      "name": "Screaming Shield",
+      "types": "Artifact - Equipment",
+      "mana_value": 1
+     },
+     {
+      "name": "Act of Treason",
+      "types": "Sorcery",
+      "mana_value": 3
+     }
+    ],
+    "graveyard_count": 9,
+    "mana_pool": "1U (total 1)",
+    "known_hand": [
+     "Swamp"
+    ]
+   }
+  ],
+  "hand": [
+   {
+    "id": 1,
+    "name": "Fiery Finish",
+    "mana_cost": "{4}{R}{R}",
+    "mana_value": 6,
+    "types": "Sorcery",
+    "oracle_text": "Fiery Finish deals 7 damage to target creature."
+   },
+   {
+    "id": 2,
+    "name": "Salvager of Secrets",
+    "mana_cost": "{3}{U}{U}",
+    "mana_value": 5,
+    "types": "Creature - Merfolk Wizard",
+    "oracle_text": "When Salvager of Secrets enters, return target instant or sorcery card from your graveyard to your hand.",
+    "power": 2,
+    "toughness": 2
+   },
+   {
+    "id": 3,
+    "name": "Homarid Explorer",
+    "mana_cost": "{3}{U}",
+    "mana_value": 4,
+    "types": "Creature - Homarid Scout",
+    "oracle_text": "When Homarid Explorer enters, target player mills four cards.",
+    "power": 3,
+    "toughness": 3
+   },
+   {
+    "id": 4,
+    "name": "Mnemonic Betrayal",
+    "mana_cost": "{1}{U}{B}",
+    "mana_value": 3,
+    "types": "Sorcery",
+    "oracle_text": "Exile all cards from all opponents' graveyards. You may cast spells from among those cards this turn, and you may spend mana as though it were mana of any type to cast those spells. At the beginning of the next end step, if any of those cards remain exiled, return them to their owners' graveyards.\\nExile Mnemonic Betrayal."
+   },
+   {
+    "id": 5,
+    "name": "Thud",
+    "mana_cost": "{R}",
+    "mana_value": 1,
+    "types": "Sorcery",
+    "oracle_text": "As an additional cost to cast this spell, sacrifice a creature.\\nThud deals damage equal to the sacrificed creature's power to any target."
+   }
+  ],
+  "stack": [],
+  "recent_log": [],
+  "log_size": 4,
+  "known_texts": {
+   "Angel of Grace": "{3}{W}{W} [Creature - Angel 5/4] Flash\\nFlying\\nWhen Angel of Grace enters, until end of turn, damage that would reduce your life total to less than 1 reduces it to 1 instead.\\n{4}{W}{W}, Exile Angel of Grace from your graveyard: Your life total becomes 10.",
+   "Drowned Secrets": "{1}{U} [Enchantment] Whenever you cast a blue spell, target player mills two cards.",
+   "Howling Golem": "{3} [Artifact Creature - Golem 2/3] Whenever Howling Golem attacks or blocks, each player draws a card.",
+   "Homarid Explorer": "{3}{U} [Creature - Homarid Scout 3/3] When Homarid Explorer enters, target player mills four cards.",
+   "Arclight Phoenix": "{3}{R} [Creature - Phoenix 3/2] Flying, haste\\nAt the beginning of combat on your turn, if you've cast three or more instant and sorcery spells this turn, return Arclight Phoenix from your graveyard to the battlefield.",
+   "Act of Treason": "{2}{R} [Sorcery] Gain control of target creature until end of turn. Untap that creature. It gains haste until end of turn. (It can attack and {T} this turn.)",
+   "Millstone": "{2} [Artifact] {2}, {T}: Target player mills two cards.",
+   "Vicious Rumors": "{B} [Sorcery] Vicious Rumors deals 1 damage to each opponent. Each opponent discards a card, then mills a card. You gain 1 life.",
+   "Screaming Shield": "{1} [Artifact - Equipment] Equipped creature gets +0/+3 and has \"{2}, {T}: Target player mills three cards.\"\\nEquip {3} ({3}: Attach to target creature you control. Equip only as a sorcery.)"
+  }
+ },
+ "kind": {
+  "opponents": 1,
+  "their_life": {
+   "Krenko": 20
+  },
+  "won_by": [
+   "damage from spells and abilities"
+  ],
+  "plays": 8,
+  "questions": 28,
+  "extra_turns": 0,
+  "shuffles": 0,
+  "attack_wins": "no",
+  "forge_ai_wins_unopposed": false,
+  "random_wins_unopposed": "0/20"
+ },
+ "measure": {},
+ "proof": {
+  "book": [
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Activate Jaya Ballard: +1: Discard up to three cards, then draw that many cards.",
+    "of": 9,
+    "then": 1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 2
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "Jaya Ballard",
+     "Choose 0 to 3 card(s) to discard",
+     "MAIN1"
+    ],
+    "say": "Fiery Finish {4}{R}{R} — Sorcery / Homarid Explorer {3}{U} — Creature - Homarid Scout / Salvager of Secrets {3}{U}{U} — Creature - Merfolk Wizard",
+    "of": 26,
+    "then": 3
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 4
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 5
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 6
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Activate Fanatical Firebrand: {T}, Sacrifice CARDNAME: It deals 1 damage to any target.",
+    "of": 4,
+    "then": 7
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Fanatical Firebrand",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Siren Stormtamer 1/1 (Krenko's, Battlefield)",
+    "of": 9,
+    "then": 8
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Breya's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Activate Siren Stormtamer: {U}, Sacrifice CARDNAME: Counter target spell or ability that targets you or a creature you control.": 9,
+     "Pass priority": 36
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Mnemonic Betrayal {1}{U}{B}",
+    "of": 3,
+    "then": 10
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Act of Treason {2}{R} from exile",
+    "of": 12,
+    "then": 11
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Act of Treason",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "The Haunt of Hightower 7/7 (Krenko's, Battlefield)",
+    "of": 4,
+    "then": 12
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Act of Treason {2}{R} from exile",
+    "of": 11,
+    "then": 13
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Act of Treason",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Omnispell Adept 3/4 (Krenko's, Battlefield)",
+    "of": 4,
+    "then": 14
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 15
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Vicious Rumors {B} from exile",
+    "of": 11,
+    "then": 16
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 17
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 18
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 19
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 20
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority (go on to the next step)",
+    "of": 8,
+    "then": 21
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Goblin Electromancer 2/2: Don't attack / Omnispell Adept 3/4 [Haste]: Don't attack / The Haunt of Hightower 12/12 [Flying, Haste, Lifelink]: Don't attack",
+    "of": 8,
+    "then": 22
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 23
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Pass priority (go on to the next step)",
+    "of": 8,
+    "then": 24
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "END_OF_TURN"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 25
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "END_OF_TURN"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 26
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "END_OF_TURN"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 27
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "END_OF_TURN"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 28
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "END_OF_TURN"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 29
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "END_OF_TURN"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 30
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "END_OF_TURN"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 31
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "END_OF_TURN"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 32
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "END_OF_TURN"
+    ],
+    "say": "Activate Omnispell Adept: {2}{U}, {T}: You may cast an instant or sorcery spell from your hand without paying its mana cost.",
+    "of": 2,
+    "then": 33
+   },
+   {
+    "ask": [
+     "confirm",
+     "Omnispell Adept",
+     "Cast the card this effect offers, or decline",
+     "END_OF_TURN"
+    ],
+    "say": "Cast Thud without paying its mana cost",
+    "of": 2,
+    "then": 34
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Thud",
+     "Choose targets",
+     "END_OF_TURN"
+    ],
+    "say": "Krenko, 19 life",
+    "of": 7,
+    "then": 35
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "Thud",
+     "Sacrifice 1 to pay: Sacrifice a creature",
+     "END_OF_TURN"
+    ],
+    "say": "The Haunt of Hightower {4}{B}{B} — Legendary Creature - Vampire",
+    "of": 3,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Breya's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Activate Siren Stormtamer: {U}, Sacrifice CARDNAME: Counter target spell or ability that targets you or a creature you control.": 9,
+     "Pass priority": 37
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Mnemonic Betrayal {1}{U}{B}",
+    "of": 3,
+    "then": 38
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Act of Treason {2}{R} from exile",
+    "of": 12,
+    "then": 39
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Act of Treason",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "The Haunt of Hightower 7/7 (Krenko's, Battlefield)",
+    "of": 4,
+    "then": 40
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Act of Treason {2}{R} from exile",
+    "of": 11,
+    "then": 41
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Act of Treason",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Omnispell Adept 3/4 (Krenko's, Battlefield)",
+    "of": 4,
+    "then": 42
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 43
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Vicious Rumors {B} from exile",
+    "of": 11,
+    "then": 44
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 45
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 46
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 47
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 48
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority (go on to the next step)",
+    "of": 8,
+    "then": 49
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Goblin Electromancer 2/2: Don't attack / Omnispell Adept 3/4 [Haste]: Don't attack / The Haunt of Hightower 12/12 [Flying, Haste, Lifelink]: Don't attack",
+    "of": 8,
+    "then": 50
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 51
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Pass priority (go on to the next step)",
+    "of": 8,
+    "then": 52
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "END_OF_TURN"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 53
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "END_OF_TURN"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 54
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "END_OF_TURN"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 55
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "END_OF_TURN"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 56
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "END_OF_TURN"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 57
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "END_OF_TURN"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 58
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "END_OF_TURN"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 59
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "END_OF_TURN"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 60
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "END_OF_TURN"
+    ],
+    "say": "Activate Omnispell Adept: {2}{U}, {T}: You may cast an instant or sorcery spell from your hand without paying its mana cost.",
+    "of": 2,
+    "then": 61
+   },
+   {
+    "ask": [
+     "confirm",
+     "Omnispell Adept",
+     "Cast the card this effect offers, or decline",
+     "END_OF_TURN"
+    ],
+    "say": "Cast Thud without paying its mana cost",
+    "of": 2,
+    "then": 62
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Thud",
+     "Choose targets",
+     "END_OF_TURN"
+    ],
+    "say": "Krenko, 19 life",
+    "of": 7,
+    "then": 63
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "Thud",
+     "Sacrifice 1 to pay: Sacrifice a creature",
+     "END_OF_TURN"
+    ],
+    "say": "The Haunt of Hightower {4}{B}{B} — Legendary Creature - Vampire",
+    "of": 3,
+    "then": -1
+   }
+  ],
+  "cards": [
+   "Act of Treason",
+   "Fanatical Firebrand",
+   "Jaya Ballard",
+   "Mnemonic Betrayal",
+   "Omnispell Adept",
+   "Siren Stormtamer",
+   "Vicious Rumors"
+  ],
+  "library": "shown",
+  "runs": 9,
+  "opponents_questions": 2,
+  "whole": true
+ },
+ "source": {
+  "published": "Possibility Storm - Ravnica Allegiance #09",
+  "url": "http://www.possibilitystorm.com/wp-content/uploads/2019/03/106.RNA9_.jpg"
+ },
+ "position": {
+  "names": [
+   "Breya",
+   "Krenko"
+  ],
+  "round": 6,
+  "board": [
+   "p0life=20",
+   "p1life=20",
+   "turn=1",
+   "activeplayer=p0",
+   "activephase=MAIN1",
+   "p0hand=Fiery Finish;Salvager of Secrets;Homarid Explorer;Mnemonic Betrayal;Thud",
+   "p0library=Angel of Grace;Angel of Grace;Angel of Grace;Angel of Grace;Angel of Grace;Angel of Grace;Angel of Grace;Angel of Grace;Angel of Grace;Angel of Grace;Angel of Grace;Angel of Grace;Angel of Grace;Angel of Grace;Angel of Grace;Angel of Grace;Angel of Grace;Angel of Grace;Angel of Grace;Angel of Grace;Angel of Grace;Angel of Grace;Angel of Grace;Angel of Grace;Angel of Grace;Angel of Grace;Angel of Grace;Angel of Grace;Angel of Grace;Angel of Grace;Angel of Grace;Angel of Grace;Angel of Grace;Angel of Grace;Angel of Grace;Angel of Grace;Angel of Grace;Angel of Grace;Angel of Grace;Angel of Grace",
+   "p0battlefield=Goblin Electromancer;Fanatical Firebrand;Jaya Ballard|Counters:LOYALTY=7;Watery Grave|NoETBTrigs;Watery Grave|NoETBTrigs;Watery Grave|NoETBTrigs;Watery Grave|NoETBTrigs;Blood Crypt|NoETBTrigs;Blood Crypt|NoETBTrigs;Blood Crypt|NoETBTrigs;Blood Crypt|NoETBTrigs;Island;Island",
+   "p1hand=Swamp",
+   "p1library=Angel of Grace;Angel of Grace;Angel of Grace;Angel of Grace;Angel of Grace;Angel of Grace;Angel of Grace;Angel of Grace",
+   "p1graveyard=Drowned Secrets;Howling Golem;Homarid Explorer;Arclight Phoenix;Act of Treason;Millstone;Vicious Rumors;Screaming Shield;Act of Treason",
+   "p1battlefield=Fleet Swallower;The Haunt of Hightower;Omnispell Adept;Siren Stormtamer;Nightveil Predator;Wand of Vertebrae|Tapped",
+   "p1persistentmana=U",
+   "p0command=Breya, Etherium Shaper|IsCommander",
+   "p1command=Krenko, Mob Boss|IsCommander"
+  ],
+  "copies": [],
+  "commander_damage": [],
+  "commander_casts": [
+   {
+    "owner": 0,
+    "commander": "Breya, Etherium Shaper",
+    "n": 4
+   },
+   {
+    "owner": 1,
+    "commander": "Krenko, Mob Boss",
+    "n": 4
+   }
+  ]
+ }
+}

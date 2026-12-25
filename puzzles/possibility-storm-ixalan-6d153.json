@@ -1,0 +1,4315 @@
+{
+ "id": "possibility-storm-ixalan-6d153",
+ "scored": "won if the game is won before an opponent takes a turn, or by its draw from an empty library",
+ "to_move": "Kess",
+ "commander": [
+  "Kess, Dissident Mage"
+ ],
+ "theme": "Possibility Storm - Ixalan #04",
+ "shown": {
+  "hands": true,
+  "library": true
+ },
+ "view": {
+  "turn": 1,
+  "round": 6,
+  "phase": "MAIN1",
+  "active_player": "Kess",
+  "priority_player": "Kess",
+  "viewer": "Kess",
+  "is_your_turn": true,
+  "players": [
+   {
+    "name": "Kess",
+    "life": 20,
+    "alive": true,
+    "hand_count": 4,
+    "library_count": 1,
+    "lands_played_this_turn": 0,
+    "max_land_plays": 1,
+    "command_zone": [
+     {
+      "id": 21,
+      "name": "Kess, Dissident Mage",
+      "mana_cost": "{1}{U}{B}{R}",
+      "mana_value": 4,
+      "types": "Legendary Creature - Human Wizard",
+      "is_commander": true,
+      "times_cast": 4,
+      "text": "Flying\\nDuring each of your turns, you may cast an instant or sorcery spell from your graveyard. If a spell cast this way would be put into your graveyard, exile it instead."
+     }
+    ],
+    "battlefield": [
+     {
+      "id": 17,
+      "name": "Drake",
+      "types": "Creature - Drake",
+      "power": 2,
+      "toughness": 2,
+      "keywords": [
+       "Flying"
+      ]
+     },
+     {
+      "id": 18,
+      "name": "Drake",
+      "types": "Creature - Drake",
+      "power": 2,
+      "toughness": 2,
+      "keywords": [
+       "Flying"
+      ]
+     },
+     {
+      "id": 19,
+      "name": "Drake",
+      "types": "Creature - Drake",
+      "power": 2,
+      "toughness": 2,
+      "keywords": [
+       "Flying"
+      ]
+     },
+     {
+      "id": 20,
+      "name": "Drake",
+      "types": "Creature - Drake",
+      "power": 2,
+      "toughness": 2,
+      "keywords": [
+       "Flying"
+      ]
+     },
+     {
+      "id": 10,
+      "name": "Marauding Looter",
+      "types": "Creature - Human Pirate",
+      "text": "Raid — At the beginning of your end step, if you attacked this turn, you may draw a card. If you do, discard a card.",
+      "power": 4,
+      "toughness": 3
+     },
+     {
+      "id": 11,
+      "name": "Drake Haven",
+      "types": "Enchantment",
+      "text": "Whenever you cycle or discard a card, you may pay {1}. If you do, create a 2/2 blue Drake creature token with flying."
+     },
+     {
+      "id": 12,
+      "name": "Faith of the Devoted",
+      "types": "Enchantment",
+      "text": "Whenever you cycle or discard a card, you may pay {1}. If you do, each opponent loses 2 life and you gain 2 life."
+     },
+     {
+      "id": 13,
+      "name": "Spirebluff Canal",
+      "types": "Land",
+      "text": "Spirebluff Canal enters tapped unless you control two or fewer other lands.\\n{T}: Add {U} or {R}."
+     },
+     {
+      "id": 14,
+      "name": "Spirebluff Canal",
+      "types": "Land",
+      "text": "Spirebluff Canal enters tapped unless you control two or fewer other lands.\\n{T}: Add {U} or {R}."
+     },
+     {
+      "id": 15,
+      "name": "Dragonskull Summit",
+      "types": "Land",
+      "text": "Dragonskull Summit enters tapped unless you control a Swamp or a Mountain.\\n{T}: Add {B} or {R}."
+     },
+     {
+      "id": 16,
+      "name": "Dragonskull Summit",
+      "types": "Land",
+      "text": "Dragonskull Summit enters tapped unless you control a Swamp or a Mountain.\\n{T}: Add {B} or {R}."
+     }
+    ],
+    "lands_total": 4,
+    "lands_untapped": 4,
+    "mana_available": 4,
+    "mana_sources": [
+     "Spirebluff Canal: {T}: Add {U} or {R}.",
+     "Spirebluff Canal: {T}: Add {U} or {R}.",
+     "Dragonskull Summit: {T}: Add {B} or {R}.",
+     "Dragonskull Summit: {T}: Add {B} or {R}."
+    ],
+    "graveyard": [
+     "Hollow One",
+     "River Sneak",
+     "Vile Manifestation",
+     "Horror of the Broken Lands"
+    ],
+    "graveyard_details": [
+     {
+      "name": "Hollow One",
+      "types": "Artifact Creature - Golem",
+      "mana_value": 5
+     },
+     {
+      "name": "River Sneak",
+      "types": "Creature - Merfolk Warrior",
+      "mana_value": 2
+     },
+     {
+      "name": "Vile Manifestation",
+      "types": "Creature - Horror",
+      "mana_value": 2
+     },
+     {
+      "name": "Horror of the Broken Lands",
+      "types": "Creature - Horror",
+      "mana_value": 5
+     }
+    ],
+    "graveyard_count": 4,
+    "known_library": [
+     {
+      "name": "Mountain",
+      "from_top": 1
+     }
+    ]
+   },
+   {
+    "name": "Heliod",
+    "life": 8,
+    "alive": true,
+    "hand_count": 0,
+    "library_count": 10,
+    "lands_played_this_turn": 0,
+    "max_land_plays": 1,
+    "command_zone": [
+     {
+      "id": 38,
+      "name": "Heliod, Sun-Crowned",
+      "mana_cost": "{2}{W}",
+      "mana_value": 3,
+      "types": "Legendary Enchantment Creature - God",
+      "is_commander": true,
+      "times_cast": 4,
+      "text": "Indestructible\\nAs long as your devotion to white is less than five, Heliod isn't a creature.\\nWhenever you gain life, put a +1/+1 counter on target creature or enchantment you control.\\n{1}{W}: Another target creature gains lifelink until end of turn."
+     }
+    ],
+    "battlefield": [
+     {
+      "id": 34,
+      "name": "Kinjalli's Sunwing",
+      "types": "Creature - Dinosaur",
+      "text": "Flying\\nCreatures your opponents control enter tapped.",
+      "power": 2,
+      "toughness": 3,
+      "keywords": [
+       "Flying"
+      ]
+     },
+     {
+      "id": 35,
+      "name": "Hinterland Drake",
+      "types": "Creature - Drake",
+      "text": "Flying\\nHinterland Drake can't block artifact creatures.",
+      "power": 2,
+      "toughness": 3,
+      "keywords": [
+       "Flying"
+      ]
+     },
+     {
+      "id": 36,
+      "name": "Hinterland Drake",
+      "types": "Creature - Drake",
+      "text": "Flying\\nHinterland Drake can't block artifact creatures.",
+      "power": 2,
+      "toughness": 3,
+      "keywords": [
+       "Flying"
+      ]
+     },
+     {
+      "id": 37,
+      "name": "Kinjalli's Sunwing",
+      "types": "Creature - Dinosaur",
+      "text": "Flying\\nCreatures your opponents control enter tapped.",
+      "power": 2,
+      "toughness": 3,
+      "keywords": [
+       "Flying"
+      ]
+     }
+    ],
+    "lands_total": 0,
+    "lands_untapped": 0,
+    "mana_available": 0,
+    "graveyard": [],
+    "graveyard_count": 0
+   }
+  ],
+  "hand": [
+   {
+    "id": 1,
+    "name": "Claim // Fame",
+    "mana_cost": "{B} // {1}{R}",
+    "mana_value": 3,
+    "types": "Sorcery",
+    "oracle_text": "(Claim) Return target creature card with mana value 2 or less from your graveyard to the battlefield.\n\n(Fame) Aftermath (Cast this spell only from your graveyard. Then exile it.)\\nTarget creature gets +2/+0 and gains haste until end of turn.",
+    "faces": [
+     {
+      "name": "Claim",
+      "mana_cost": "{B}",
+      "types": "Sorcery",
+      "oracle_text": "Return target creature card with mana value 2 or less from your graveyard to the battlefield."
+     },
+     {
+      "name": "Fame",
+      "mana_cost": "{1}{R}",
+      "types": "Sorcery",
+      "oracle_text": "Aftermath (Cast this spell only from your graveyard. Then exile it.)\\nTarget creature gets +2/+0 and gains haste until end of turn."
+     }
+    ]
+   },
+   {
+    "id": 2,
+    "name": "Faith of the Devoted",
+    "mana_cost": "{2}{B}",
+    "mana_value": 3,
+    "types": "Enchantment",
+    "oracle_text": "Whenever you cycle or discard a card, you may pay {1}. If you do, each opponent loses 2 life and you gain 2 life."
+   },
+   {
+    "id": 3,
+    "name": "Fling",
+    "mana_cost": "{1}{R}",
+    "mana_value": 2,
+    "types": "Instant",
+    "oracle_text": "As an additional cost to cast this spell, sacrifice a creature.\\nFling deals damage equal to the sacrificed creature's power to any target."
+   },
+   {
+    "id": 4,
+    "name": "Flame Lash",
+    "mana_cost": "{3}{R}",
+    "mana_value": 4,
+    "types": "Instant",
+    "oracle_text": "Flame Lash deals 4 damage to any target."
+   }
+  ],
+  "stack": [],
+  "recent_log": [],
+  "log_size": 7,
+  "known_texts": {
+   "Hollow One": "{5} [Artifact Creature - Golem 4/4] This spell costs {2} less to cast for each card you've cycled or discarded this turn.\\nCycling {2} ({2}, Discard this card: Draw a card.)",
+   "River Sneak": "{1}{U} [Creature - Merfolk Warrior 1/1] River Sneak can't be blocked.\\nWhenever another Merfolk you control enters, River Sneak gets +1/+1 until end of turn.",
+   "Vile Manifestation": "{1}{B} [Creature - Horror 0/4] Vile Manifestation gets +1/+0 for each card with cycling in your graveyard.\\nCycling {2} ({2}, Discard this card: Draw a card.)",
+   "Horror of the Broken Lands": "{4}{B} [Creature - Horror 4/4] Whenever you cycle or discard another card, Horror of the Broken Lands gets +2/+1 until end of turn.\\nCycling {B} ({B}, Discard this card: Draw a card.)"
+  }
+ },
+ "kind": {
+  "opponents": 1,
+  "their_life": {
+   "Heliod": 8
+  },
+  "won_by": [
+   "combat damage"
+  ],
+  "plays": 2,
+  "questions": 6,
+  "extra_turns": 0,
+  "shuffles": 0,
+  "attack_wins": "unopposed",
+  "forge_ai_wins_unopposed": true,
+  "random_wins_unopposed": "5/20"
+ },
+ "measure": {
+  "score": 8.8,
+  "bits": 2.6,
+  "decisions": 17,
+  "losing": 3,
+  "trapped": 2,
+  "plays": 2,
+  "forks": 1,
+  "first": [
+   5,
+   5
+  ],
+  "pages": 351
+ },
+ "proof": {
+  "book": [
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Claim (Claim // Fame) {B}",
+    "of": 5,
+    "then": 1
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Claim",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "River Sneak 1/1 (yours, Graveyard)",
+    "of": 2,
+    "then": 2
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 3
+   },
+   {
+    "ask": [
+     "choose_entity",
+     "",
+     "Choose the replacement effect to apply first",
+     "MAIN1"
+    ],
+    "say": "Kinjalli's Sunwing: Creatures your opponents control enter tapped.",
+    "of": 1,
+    "then": 4
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority (go on to the next step)",
+    "of": 4,
+    "then": 5
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Drake 2/2 [Flying]: Attack Heliod, 8 life, 4 untapped creature(s) / Drake 2/2 [Flying]: Attack Heliod, 8 life, 4 untapped creature(s) / Drake 2/2 [Flying]: Attack Heliod, 8 life, 4 untapped creature(s) / Drake 2/2 [Flying]: Attack Heliod, 8 life, 4 untapped creature(s) / Marauding Looter 4/3: Attack Heliod, 8 life, 4 untapped creature(s)",
+    "of": 10,
+    "then": 6
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 7
+   },
+   {
+    "ask": [
+     "declare_blockers",
+     "",
+     "Declare blockers: one choice for each creature that can block",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Hinterland Drake 2/3 [Flying]: Block Kess's Drake 2/2 [Flying] #1 (attacking you) / Hinterland Drake 2/3 [Flying]: Block Kess's Drake 2/2 [Flying] #1 (attacking you) / Kinjalli's Sunwing 2/3 [Flying]: Block Kess's Drake 2/2 [Flying] #1 (attacking you) / Kinjalli's Sunwing 2/3 [Flying]: Block Kess's Drake 2/2 [Flying] #1 (attacking you)": 8,
+     "Hinterland Drake 2/3 [Flying]: Block Kess's Drake 2/2 [Flying] #1 (attacking you) / Hinterland Drake 2/3 [Flying]: Block Kess's Drake 2/2 [Flying] #1 (attacking you) / Kinjalli's Sunwing 2/3 [Flying]: Block Kess's Drake 2/2 [Flying] #1 (attacking you) / Kinjalli's Sunwing 2/3 [Flying]: Block Kess's Drake 2/2 [Flying] #2 (attacking you)": 12,
+     "Hinterland Drake 2/3 [Flying]: Block Kess's Drake 2/2 [Flying] #1 (attacking you) / Hinterland Drake 2/3 [Flying]: Block Kess's Drake 2/2 [Flying] #1 (attacking you) / Kinjalli's Sunwing 2/3 [Flying]: Block Kess's Drake 2/2 [Flying] #1 (attacking you) / Kinjalli's Sunwing 2/3 [Flying]: Block Kess's Marauding Looter 4/3 (attacking you)": 15,
+     "Hinterland Drake 2/3 [Flying]: Block Kess's Drake 2/2 [Flying] #1 (attacking you) / Hinterland Drake 2/3 [Flying]: Block Kess's Drake 2/2 [Flying] #1 (attacking you) / Kinjalli's Sunwing 2/3 [Flying]: Block Kess's Drake 2/2 [Flying] #1 (attacking you) / Kinjalli's Sunwing 2/3 [Flying]: Don't block": 25,
+     "Hinterland Drake 2/3 [Flying]: Block Kess's Drake 2/2 [Flying] #1 (attacking you) / Hinterland Drake 2/3 [Flying]: Block Kess's Drake 2/2 [Flying] #2 (attacking you) / Kinjalli's Sunwing 2/3 [Flying]: Block Kess's Drake 2/2 [Flying] #1 (attacking you) / Kinjalli's Sunwing 2/3 [Flying]: Block Kess's Drake 2/2 [Flying] #1 (attacking you)": 28,
+     "Hinterland Drake 2/3 [Flying]: Block Kess's Drake 2/2 [Flying] #1 (attacking you) / Hinterland Drake 2/3 [Flying]: Block Kess's Drake 2/2 [Flying] #2 (attacking you) / Kinjalli's Sunwing 2/3 [Flying]: Block Kess's Drake 2/2 [Flying] #1 (attacking you) / Kinjalli's Sunwing 2/3 [Flying]: Block Kess's Drake 2/2 [Flying] #2 (attacking you)": 31,
+     "Hinterland Drake 2/3 [Flying]: Block Kess's Drake 2/2 [Flying] #1 (attacking you) / Hinterland Drake 2/3 [Flying]: Block Kess's Drake 2/2 [Flying] #2 (attacking you) / Kinjalli's Sunwing 2/3 [Flying]: Block Kess's Drake 2/2 [Flying] #1 (attacking you) / Kinjalli's Sunwing 2/3 [Flying]: Block Kess's Drake 2/2 [Flying] #3 (attacking you)": 34,
+     "Hinterland Drake 2/3 [Flying]: Block Kess's Drake 2/2 [Flying] #1 (attacking you) / Hinterland Drake 2/3 [Flying]: Block Kess's Drake 2/2 [Flying] #2 (attacking you) / Kinjalli's Sunwing 2/3 [Flying]: Block Kess's Drake 2/2 [Flying] #1 (attacking you) / Kinjalli's Sunwing 2/3 [Flying]: Block Kess's Marauding Looter 4/3 (attacking you)": 43,
+     "Hinterland Drake 2/3 [Flying]: Block Kess's Drake 2/2 [Flying] #1 (attacking you) / Hinterland Drake 2/3 [Flying]: Block Kess's Drake 2/2 [Flying] #2 (attacking you) / Kinjalli's Sunwing 2/3 [Flying]: Block Kess's Drake 2/2 [Flying] #1 (attacking you) / Kinjalli's Sunwing 2/3 [Flying]: Don't block": 47,
+     "Hinterland Drake 2/3 [Flying]: Block Kess's Drake 2/2 [Flying] #1 (attacking you) / Hinterland Drake 2/3 [Flying]: Block Kess's Marauding Looter 4/3 (attacking you) / Kinjalli's Sunwing 2/3 [Flying]: Block Kess's Drake 2/2 [Flying] #1 (attacking you) / Kinjalli's Sunwing 2/3 [Flying]: Block Kess's Drake 2/2 [Flying] #1 (attacking you)": 49,
+     "Hinterland Drake 2/3 [Flying]: Block Kess's Drake 2/2 [Flying] #1 (attacking you) / Hinterland Drake 2/3 [Flying]: Block Kess's Marauding Looter 4/3 (attacking you) / Kinjalli's Sunwing 2/3 [Flying]: Block Kess's Drake 2/2 [Flying] #1 (attacking you) / Kinjalli's Sunwing 2/3 [Flying]: Block Kess's Drake 2/2 [Flying] #2 (attacking you)": 59,
+     "Hinterland Drake 2/3 [Flying]: Block Kess's Drake 2/2 [Flying] #1 (attacking you) / Hinterland Drake 2/3 [Flying]: Block Kess's Marauding Looter 4/3 (attacking you) / Kinjalli's Sunwing 2/3 [Flying]: Block Kess's Drake 2/2 [Flying] #1 (attacking you) / Kinjalli's Sunwing 2/3 [Flying]: Block Kess's Marauding Looter 4/3 (attacking you)": 63,
+     "Hinterland Drake 2/3 [Flying]: Block Kess's Drake 2/2 [Flying] #1 (attacking you) / Hinterland Drake 2/3 [Flying]: Block Kess's Marauding Looter 4/3 (attacking you) / Kinjalli's Sunwing 2/3 [Flying]: Block Kess's Drake 2/2 [Flying] #1 (attacking you) / Kinjalli's Sunwing 2/3 [Flying]: Don't block": 70,
+     "Hinterland Drake 2/3 [Flying]: Block Kess's Drake 2/2 [Flying] #1 (attacking you) / Hinterland Drake 2/3 [Flying]: Don't block / Kinjalli's Sunwing 2/3 [Flying]: Block Kess's Drake 2/2 [Flying] #1 (attacking you) / Kinjalli's Sunwing 2/3 [Flying]: Block Kess's Drake 2/2 [Flying] #1 (attacking you)": 79,
+     "Hinterland Drake 2/3 [Flying]: Block Kess's Drake 2/2 [Flying] #1 (attacking you) / Hinterland Drake 2/3 [Flying]: Don't block / Kinjalli's Sunwing 2/3 [Flying]: Block Kess's Drake 2/2 [Flying] #1 (attacking you) / Kinjalli's Sunwing 2/3 [Flying]: Block Kess's Drake 2/2 [Flying] #2 (attacking you)": 82,
+     "Hinterland Drake 2/3 [Flying]: Block Kess's Drake 2/2 [Flying] #1 (attacking you) / Hinterland Drake 2/3 [Flying]: Don't block / Kinjalli's Sunwing 2/3 [Flying]: Block Kess's Drake 2/2 [Flying] #1 (attacking you) / Kinjalli's Sunwing 2/3 [Flying]: Block Kess's Marauding Looter 4/3 (attacking you)": 84,
+     "Hinterland Drake 2/3 [Flying]: Block Kess's Drake 2/2 [Flying] #1 (attacking you) / Hinterland Drake 2/3 [Flying]: Don't block / Kinjalli's Sunwing 2/3 [Flying]: Block Kess's Drake 2/2 [Flying] #1 (attacking you) / Kinjalli's Sunwing 2/3 [Flying]: Don't block": 93,
+     "Hinterland Drake 2/3 [Flying]: Block Kess's Drake 2/2 [Flying] #2 (attacking you) / Hinterland Drake 2/3 [Flying]: Block Kess's Drake 2/2 [Flying] #2 (attacking you) / Kinjalli's Sunwing 2/3 [Flying]: Block Kess's Drake 2/2 [Flying] #1 (attacking you) / Kinjalli's Sunwing 2/3 [Flying]: Block Kess's Drake 2/2 [Flying] #1 (attacking you)": 95,
+     "Hinterland Drake 2/3 [Flying]: Block Kess's Drake 2/2 [Flying] #2 (attacking you) / Hinterland Drake 2/3 [Flying]: Block Kess's Drake 2/2 [Flying] #2 (attacking you) / Kinjalli's Sunwing 2/3 [Flying]: Block Kess's Drake 2/2 [Flying] #1 (attacking you) / Kinjalli's Sunwing 2/3 [Flying]: Block Kess's Drake 2/2 [Flying] #3 (attacking you)": 98,
+     "Hinterland Drake 2/3 [Flying]: Block Kess's Drake 2/2 [Flying] #2 (attacking you) / Hinterland Drake 2/3 [Flying]: Block Kess's Drake 2/2 [Flying] #2 (attacking you) / Kinjalli's Sunwing 2/3 [Flying]: Block Kess's Drake 2/2 [Flying] #1 (attacking you) / Kinjalli's Sunwing 2/3 [Flying]: Block Kess's Marauding Looter 4/3 (attacking you)": 107,
+     "Hinterland Drake 2/3 [Flying]: Block Kess's Drake 2/2 [Flying] #2 (attacking you) / Hinterland Drake 2/3 [Flying]: Block Kess's Drake 2/2 [Flying] #2 (attacking you) / Kinjalli's Sunwing 2/3 [Flying]: Block Kess's Drake 2/2 [Flying] #1 (attacking you) / Kinjalli's Sunwing 2/3 [Flying]: Don't block": 111,
+     "Hinterland Drake 2/3 [Flying]: Block Kess's Drake 2/2 [Flying] #2 (attacking you) / Hinterland Drake 2/3 [Flying]: Block Kess's Drake 2/2 [Flying] #3 (attacking you) / Kinjalli's Sunwing 2/3 [Flying]: Block Kess's Drake 2/2 [Flying] #1 (attacking you) / Kinjalli's Sunwing 2/3 [Flying]: Block Kess's Drake 2/2 [Flying] #1 (attacking you)": 113,
+     "Hinterland Drake 2/3 [Flying]: Block Kess's Drake 2/2 [Flying] #2 (attacking you) / Hinterland Drake 2/3 [Flying]: Block Kess's Drake 2/2 [Flying] #3 (attacking you) / Kinjalli's Sunwing 2/3 [Flying]: Block Kess's Drake 2/2 [Flying] #1 (attacking you) / Kinjalli's Sunwing 2/3 [Flying]: Block Kess's Drake 2/2 [Flying] #4 (attacking you)": 115,
+     "Hinterland Drake 2/3 [Flying]: Block Kess's Drake 2/2 [Flying] #2 (attacking you) / Hinterland Drake 2/3 [Flying]: Block Kess's Drake 2/2 [Flying] #3 (attacking you) / Kinjalli's Sunwing 2/3 [Flying]: Block Kess's Drake 2/2 [Flying] #1 (attacking you) / Kinjalli's Sunwing 2/3 [Flying]: Block Kess's Marauding Looter 4/3 (attacking you)": 126,
+     "Hinterland Drake 2/3 [Flying]: Block Kess's Drake 2/2 [Flying] #2 (attacking you) / Hinterland Drake 2/3 [Flying]: Block Kess's Drake 2/2 [Flying] #3 (attacking you) / Kinjalli's Sunwing 2/3 [Flying]: Block Kess's Drake 2/2 [Flying] #1 (attacking you) / Kinjalli's Sunwing 2/3 [Flying]: Don't block": 136,
+     "Hinterland Drake 2/3 [Flying]: Block Kess's Drake 2/2 [Flying] #2 (attacking you) / Hinterland Drake 2/3 [Flying]: Block Kess's Marauding Looter 4/3 (attacking you) / Kinjalli's Sunwing 2/3 [Flying]: Block Kess's Drake 2/2 [Flying] #1 (attacking you) / Kinjalli's Sunwing 2/3 [Flying]: Block Kess's Drake 2/2 [Flying] #1 (attacking you)": 144,
+     "Hinterland Drake 2/3 [Flying]: Block Kess's Drake 2/2 [Flying] #2 (attacking you) / Hinterland Drake 2/3 [Flying]: Block Kess's Marauding Looter 4/3 (attacking you) / Kinjalli's Sunwing 2/3 [Flying]: Block Kess's Drake 2/2 [Flying] #1 (attacking you) / Kinjalli's Sunwing 2/3 [Flying]: Block Kess's Drake 2/2 [Flying] #3 (attacking you)": 148,
+     "Hinterland Drake 2/3 [Flying]: Block Kess's Drake 2/2 [Flying] #2 (attacking you) / Hinterland Drake 2/3 [Flying]: Block Kess's Marauding Looter 4/3 (attacking you) / Kinjalli's Sunwing 2/3 [Flying]: Block Kess's Drake 2/2 [Flying] #1 (attacking you) / Kinjalli's Sunwing 2/3 [Flying]: Block Kess's Marauding Looter 4/3 (attacking you)": 158,
+     "Hinterland Drake 2/3 [Flying]: Block Kess's Drake 2/2 [Flying] #2 (attacking you) / Hinterland Drake 2/3 [Flying]: Block Kess's Marauding Looter 4/3 (attacking you) / Kinjalli's Sunwing 2/3 [Flying]: Block Kess's Drake 2/2 [Flying] #1 (attacking you) / Kinjalli's Sunwing 2/3 [Flying]: Don't block": 161,
+     "Hinterland Drake 2/3 [Flying]: Block Kess's Drake 2/2 [Flying] #2 (attacking you) / Hinterland Drake 2/3 [Flying]: Don't block / Kinjalli's Sunwing 2/3 [Flying]: Block Kess's Drake 2/2 [Flying] #1 (attacking you) / Kinjalli's Sunwing 2/3 [Flying]: Block Kess's Drake 2/2 [Flying] #1 (attacking you)": 172,
+     "Hinterland Drake 2/3 [Flying]: Block Kess's Drake 2/2 [Flying] #2 (attacking you) / Hinterland Drake 2/3 [Flying]: Don't block / Kinjalli's Sunwing 2/3 [Flying]: Block Kess's Drake 2/2 [Flying] #1 (attacking you) / Kinjalli's Sunwing 2/3 [Flying]: Block Kess's Drake 2/2 [Flying] #3 (attacking you)": 174,
+     "Hinterland Drake 2/3 [Flying]: Block Kess's Drake 2/2 [Flying] #2 (attacking you) / Hinterland Drake 2/3 [Flying]: Don't block / Kinjalli's Sunwing 2/3 [Flying]: Block Kess's Drake 2/2 [Flying] #1 (attacking you) / Kinjalli's Sunwing 2/3 [Flying]: Block Kess's Marauding Looter 4/3 (attacking you)": 182,
+     "Hinterland Drake 2/3 [Flying]: Block Kess's Drake 2/2 [Flying] #2 (attacking you) / Hinterland Drake 2/3 [Flying]: Don't block / Kinjalli's Sunwing 2/3 [Flying]: Block Kess's Drake 2/2 [Flying] #1 (attacking you) / Kinjalli's Sunwing 2/3 [Flying]: Don't block": 193,
+     "Hinterland Drake 2/3 [Flying]: Block Kess's Marauding Looter 4/3 (attacking you) / Hinterland Drake 2/3 [Flying]: Block Kess's Marauding Looter 4/3 (attacking you) / Kinjalli's Sunwing 2/3 [Flying]: Block Kess's Drake 2/2 [Flying] #1 (attacking you) / Kinjalli's Sunwing 2/3 [Flying]: Block Kess's Drake 2/2 [Flying] #1 (attacking you)": 194,
+     "Hinterland Drake 2/3 [Flying]: Block Kess's Marauding Looter 4/3 (attacking you) / Hinterland Drake 2/3 [Flying]: Block Kess's Marauding Looter 4/3 (attacking you) / Kinjalli's Sunwing 2/3 [Flying]: Block Kess's Drake 2/2 [Flying] #1 (attacking you) / Kinjalli's Sunwing 2/3 [Flying]: Block Kess's Drake 2/2 [Flying] #2 (attacking you)": 201,
+     "Hinterland Drake 2/3 [Flying]: Block Kess's Marauding Looter 4/3 (attacking you) / Hinterland Drake 2/3 [Flying]: Block Kess's Marauding Looter 4/3 (attacking you) / Kinjalli's Sunwing 2/3 [Flying]: Block Kess's Drake 2/2 [Flying] #1 (attacking you) / Kinjalli's Sunwing 2/3 [Flying]: Block Kess's Marauding Looter 4/3 (attacking you)": 204,
+     "Hinterland Drake 2/3 [Flying]: Block Kess's Marauding Looter 4/3 (attacking you) / Hinterland Drake 2/3 [Flying]: Block Kess's Marauding Looter 4/3 (attacking you) / Kinjalli's Sunwing 2/3 [Flying]: Block Kess's Drake 2/2 [Flying] #1 (attacking you) / Kinjalli's Sunwing 2/3 [Flying]: Don't block": 211,
+     "Hinterland Drake 2/3 [Flying]: Block Kess's Marauding Looter 4/3 (attacking you) / Hinterland Drake 2/3 [Flying]: Don't block / Kinjalli's Sunwing 2/3 [Flying]: Block Kess's Drake 2/2 [Flying] #1 (attacking you) / Kinjalli's Sunwing 2/3 [Flying]: Block Kess's Drake 2/2 [Flying] #1 (attacking you)": 217,
+     "Hinterland Drake 2/3 [Flying]: Block Kess's Marauding Looter 4/3 (attacking you) / Hinterland Drake 2/3 [Flying]: Don't block / Kinjalli's Sunwing 2/3 [Flying]: Block Kess's Drake 2/2 [Flying] #1 (attacking you) / Kinjalli's Sunwing 2/3 [Flying]: Block Kess's Drake 2/2 [Flying] #2 (attacking you)": 226,
+     "Hinterland Drake 2/3 [Flying]: Block Kess's Marauding Looter 4/3 (attacking you) / Hinterland Drake 2/3 [Flying]: Don't block / Kinjalli's Sunwing 2/3 [Flying]: Block Kess's Drake 2/2 [Flying] #1 (attacking you) / Kinjalli's Sunwing 2/3 [Flying]: Block Kess's Marauding Looter 4/3 (attacking you)": 237,
+     "Hinterland Drake 2/3 [Flying]: Block Kess's Marauding Looter 4/3 (attacking you) / Hinterland Drake 2/3 [Flying]: Don't block / Kinjalli's Sunwing 2/3 [Flying]: Block Kess's Drake 2/2 [Flying] #1 (attacking you) / Kinjalli's Sunwing 2/3 [Flying]: Don't block": 243,
+     "Hinterland Drake 2/3 [Flying]: Don't block / Hinterland Drake 2/3 [Flying]: Don't block / Kinjalli's Sunwing 2/3 [Flying]: Block Kess's Drake 2/2 [Flying] #1 (attacking you) / Kinjalli's Sunwing 2/3 [Flying]: Block Kess's Drake 2/2 [Flying] #1 (attacking you)": 251,
+     "Hinterland Drake 2/3 [Flying]: Don't block / Hinterland Drake 2/3 [Flying]: Don't block / Kinjalli's Sunwing 2/3 [Flying]: Block Kess's Drake 2/2 [Flying] #1 (attacking you) / Kinjalli's Sunwing 2/3 [Flying]: Block Kess's Drake 2/2 [Flying] #2 (attacking you)": 253,
+     "Hinterland Drake 2/3 [Flying]: Don't block / Hinterland Drake 2/3 [Flying]: Don't block / Kinjalli's Sunwing 2/3 [Flying]: Block Kess's Drake 2/2 [Flying] #1 (attacking you) / Kinjalli's Sunwing 2/3 [Flying]: Block Kess's Marauding Looter 4/3 (attacking you)": 254,
+     "Hinterland Drake 2/3 [Flying]: Don't block / Hinterland Drake 2/3 [Flying]: Don't block / Kinjalli's Sunwing 2/3 [Flying]: Block Kess's Drake 2/2 [Flying] #1 (attacking you) / Kinjalli's Sunwing 2/3 [Flying]: Don't block": 262,
+     "Hinterland Drake 2/3 [Flying]: Block Kess's Drake 2/2 [Flying] #1 (attacking you) / Hinterland Drake 2/3 [Flying]: Block Kess's Drake 2/2 [Flying] #1 (attacking you) / Kinjalli's Sunwing 2/3 [Flying]: Block Kess's Marauding Looter 4/3 (attacking you) / Kinjalli's Sunwing 2/3 [Flying]: Block Kess's Marauding Looter 4/3 (attacking you)": 263,
+     "Hinterland Drake 2/3 [Flying]: Block Kess's Drake 2/2 [Flying] #1 (attacking you) / Hinterland Drake 2/3 [Flying]: Block Kess's Drake 2/2 [Flying] #1 (attacking you) / Kinjalli's Sunwing 2/3 [Flying]: Block Kess's Marauding Looter 4/3 (attacking you) / Kinjalli's Sunwing 2/3 [Flying]: Don't block": 270,
+     "Hinterland Drake 2/3 [Flying]: Block Kess's Drake 2/2 [Flying] #1 (attacking you) / Hinterland Drake 2/3 [Flying]: Block Kess's Drake 2/2 [Flying] #2 (attacking you) / Kinjalli's Sunwing 2/3 [Flying]: Block Kess's Marauding Looter 4/3 (attacking you) / Kinjalli's Sunwing 2/3 [Flying]: Block Kess's Marauding Looter 4/3 (attacking you)": 279,
+     "Hinterland Drake 2/3 [Flying]: Block Kess's Drake 2/2 [Flying] #1 (attacking you) / Hinterland Drake 2/3 [Flying]: Block Kess's Drake 2/2 [Flying] #2 (attacking you) / Kinjalli's Sunwing 2/3 [Flying]: Block Kess's Marauding Looter 4/3 (attacking you) / Kinjalli's Sunwing 2/3 [Flying]: Don't block": 282,
+     "Hinterland Drake 2/3 [Flying]: Block Kess's Drake 2/2 [Flying] #1 (attacking you) / Hinterland Drake 2/3 [Flying]: Block Kess's Marauding Looter 4/3 (attacking you) / Kinjalli's Sunwing 2/3 [Flying]: Block Kess's Marauding Looter 4/3 (attacking you) / Kinjalli's Sunwing 2/3 [Flying]: Block Kess's Marauding Looter 4/3 (attacking you)": 293,
+     "Hinterland Drake 2/3 [Flying]: Block Kess's Drake 2/2 [Flying] #1 (attacking you) / Hinterland Drake 2/3 [Flying]: Block Kess's Marauding Looter 4/3 (attacking you) / Kinjalli's Sunwing 2/3 [Flying]: Block Kess's Marauding Looter 4/3 (attacking you) / Kinjalli's Sunwing 2/3 [Flying]: Don't block": 300,
+     "Hinterland Drake 2/3 [Flying]: Block Kess's Drake 2/2 [Flying] #1 (attacking you) / Hinterland Drake 2/3 [Flying]: Don't block / Kinjalli's Sunwing 2/3 [Flying]: Block Kess's Marauding Looter 4/3 (attacking you) / Kinjalli's Sunwing 2/3 [Flying]: Block Kess's Marauding Looter 4/3 (attacking you)": 306,
+     "Hinterland Drake 2/3 [Flying]: Block Kess's Drake 2/2 [Flying] #1 (attacking you) / Hinterland Drake 2/3 [Flying]: Don't block / Kinjalli's Sunwing 2/3 [Flying]: Block Kess's Marauding Looter 4/3 (attacking you) / Kinjalli's Sunwing 2/3 [Flying]: Don't block": 312,
+     "Hinterland Drake 2/3 [Flying]: Block Kess's Marauding Looter 4/3 (attacking you) / Hinterland Drake 2/3 [Flying]: Block Kess's Marauding Looter 4/3 (attacking you) / Kinjalli's Sunwing 2/3 [Flying]: Block Kess's Marauding Looter 4/3 (attacking you) / Kinjalli's Sunwing 2/3 [Flying]: Block Kess's Marauding Looter 4/3 (attacking you)": 320,
+     "Hinterland Drake 2/3 [Flying]: Block Kess's Marauding Looter 4/3 (attacking you) / Hinterland Drake 2/3 [Flying]: Block Kess's Marauding Looter 4/3 (attacking you) / Kinjalli's Sunwing 2/3 [Flying]: Block Kess's Marauding Looter 4/3 (attacking you) / Kinjalli's Sunwing 2/3 [Flying]: Don't block": 324,
+     "Hinterland Drake 2/3 [Flying]: Block Kess's Marauding Looter 4/3 (attacking you) / Hinterland Drake 2/3 [Flying]: Don't block / Kinjalli's Sunwing 2/3 [Flying]: Block Kess's Marauding Looter 4/3 (attacking you) / Kinjalli's Sunwing 2/3 [Flying]: Block Kess's Marauding Looter 4/3 (attacking you)": 327,
+     "Hinterland Drake 2/3 [Flying]: Block Kess's Marauding Looter 4/3 (attacking you) / Hinterland Drake 2/3 [Flying]: Don't block / Kinjalli's Sunwing 2/3 [Flying]: Block Kess's Marauding Looter 4/3 (attacking you) / Kinjalli's Sunwing 2/3 [Flying]: Don't block": 330,
+     "Hinterland Drake 2/3 [Flying]: Don't block / Hinterland Drake 2/3 [Flying]: Don't block / Kinjalli's Sunwing 2/3 [Flying]: Block Kess's Marauding Looter 4/3 (attacking you) / Kinjalli's Sunwing 2/3 [Flying]: Block Kess's Marauding Looter 4/3 (attacking you)": 332,
+     "Hinterland Drake 2/3 [Flying]: Don't block / Hinterland Drake 2/3 [Flying]: Don't block / Kinjalli's Sunwing 2/3 [Flying]: Block Kess's Marauding Looter 4/3 (attacking you) / Kinjalli's Sunwing 2/3 [Flying]: Don't block": 334,
+     "Hinterland Drake 2/3 [Flying]: Block Kess's Drake 2/2 [Flying] #1 (attacking you) / Hinterland Drake 2/3 [Flying]: Block Kess's Drake 2/2 [Flying] #1 (attacking you) / Kinjalli's Sunwing 2/3 [Flying]: Don't block / Kinjalli's Sunwing 2/3 [Flying]: Don't block": 335,
+     "Hinterland Drake 2/3 [Flying]: Block Kess's Drake 2/2 [Flying] #1 (attacking you) / Hinterland Drake 2/3 [Flying]: Block Kess's Drake 2/2 [Flying] #2 (attacking you) / Kinjalli's Sunwing 2/3 [Flying]: Don't block / Kinjalli's Sunwing 2/3 [Flying]: Don't block": 337,
+     "Hinterland Drake 2/3 [Flying]: Block Kess's Drake 2/2 [Flying] #1 (attacking you) / Hinterland Drake 2/3 [Flying]: Block Kess's Marauding Looter 4/3 (attacking you) / Kinjalli's Sunwing 2/3 [Flying]: Don't block / Kinjalli's Sunwing 2/3 [Flying]: Don't block": 338,
+     "Hinterland Drake 2/3 [Flying]: Block Kess's Drake 2/2 [Flying] #1 (attacking you) / Hinterland Drake 2/3 [Flying]: Don't block / Kinjalli's Sunwing 2/3 [Flying]: Don't block / Kinjalli's Sunwing 2/3 [Flying]: Don't block": 346,
+     "Hinterland Drake 2/3 [Flying]: Block Kess's Marauding Looter 4/3 (attacking you) / Hinterland Drake 2/3 [Flying]: Block Kess's Marauding Looter 4/3 (attacking you) / Kinjalli's Sunwing 2/3 [Flying]: Don't block / Kinjalli's Sunwing 2/3 [Flying]: Don't block": 347,
+     "Hinterland Drake 2/3 [Flying]: Block Kess's Marauding Looter 4/3 (attacking you) / Hinterland Drake 2/3 [Flying]: Don't block / Kinjalli's Sunwing 2/3 [Flying]: Don't block / Kinjalli's Sunwing 2/3 [Flying]: Don't block": 349,
+     "Hinterland Drake 2/3 [Flying]: Don't block / Hinterland Drake 2/3 [Flying]: Don't block / Kinjalli's Sunwing 2/3 [Flying]: Don't block / Kinjalli's Sunwing 2/3 [Flying]: Don't block": 350
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 9
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Drake",
+     "Combat damage: 2 to divide among the blockers. How much to Kinjalli's Sunwing 2/3 (Heliod's, Battlefield) (lethal is 3)?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "0",
+    "of": 3,
+    "then": 10
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Drake",
+     "Combat damage: 2 to divide among the blockers. How much to Hinterland Drake 2/3 (Heliod's, Battlefield) (lethal is 3)?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "0",
+    "of": 3,
+    "then": 11
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Drake",
+     "Combat damage: 2 to divide among the blockers. How much to Hinterland Drake 2/3 (Heliod's, Battlefield) (lethal is 3)?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "0",
+    "of": 3,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 13
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Drake",
+     "Combat damage: 2 to divide among the blockers. How much to Kinjalli's Sunwing 2/3 (Heliod's, Battlefield) (lethal is 3)?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "0",
+    "of": 3,
+    "then": 14
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Drake",
+     "Combat damage: 2 to divide among the blockers. How much to Hinterland Drake 2/3 (Heliod's, Battlefield) (lethal is 3)?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "0",
+    "of": 3,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 16
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Drake",
+     "Combat damage: 2 to divide among the blockers. How much to Kinjalli's Sunwing 2/3 (Heliod's, Battlefield) (lethal is 3)?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "0",
+    "of": 3,
+    "then": 17
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Drake",
+     "Combat damage: 2 to divide among the blockers. How much to Hinterland Drake 2/3 (Heliod's, Battlefield) (lethal is 3)?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "0",
+    "of": 3,
+    "then": 18
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Pass priority (go on to the next step)",
+    "of": 4,
+    "then": 19
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "END_OF_TURN"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 20
+   },
+   {
+    "ask": [
+     "confirm",
+     "Marauding Looter",
+     "Use this optional triggered ability",
+     "END_OF_TURN"
+    ],
+    "say": "Yes: put it on the stack",
+    "of": 2,
+    "then": 21
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "Marauding Looter",
+     "Choose 1 card(s) to discard",
+     "END_OF_TURN"
+    ],
+    "say": "Flame Lash {3}{R} — Instant",
+    "of": 4,
+    "then": 22
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "",
+     "Order your simultaneous triggers: list all of them, the first to resolve first",
+     "END_OF_TURN"
+    ],
+    "say": "Faith of the Devoted (trigger) / Drake Haven (trigger)",
+    "of": 2,
+    "then": 23
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "END_OF_TURN"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 24
+   },
+   {
+    "ask": [
+     "confirm",
+     "Faith of the Devoted",
+     "Use this optional triggered ability",
+     "END_OF_TURN"
+    ],
+    "say": "Yes: put it on the stack",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 26
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Drake",
+     "Combat damage: 2 to divide among the blockers. How much to Kinjalli's Sunwing 2/3 (Heliod's, Battlefield) (lethal is 3)?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "0",
+    "of": 3,
+    "then": 27
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Drake",
+     "Combat damage: 2 to divide among the blockers. How much to Hinterland Drake 2/3 (Heliod's, Battlefield) (lethal is 3)?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "0",
+    "of": 3,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 29
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Drake",
+     "Combat damage: 2 to divide among the blockers. How much to Kinjalli's Sunwing 2/3 (Heliod's, Battlefield) (lethal is 3)?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "0",
+    "of": 3,
+    "then": 30
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Drake",
+     "Combat damage: 2 to divide among the blockers. How much to Hinterland Drake 2/3 (Heliod's, Battlefield) (lethal is 3)?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "0",
+    "of": 3,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 32
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Drake",
+     "Combat damage: 2 to divide among the blockers. How much to Kinjalli's Sunwing 2/3 (Heliod's, Battlefield) (lethal is 3)?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "0",
+    "of": 3,
+    "then": 33
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Drake",
+     "Combat damage: 2 to divide among the blockers. How much to Hinterland Drake 2/3 (Heliod's, Battlefield) (lethal is 3)?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "0",
+    "of": 3,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 35
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Drake",
+     "Combat damage: 2 to divide among the blockers. How much to Kinjalli's Sunwing 2/3 (Heliod's, Battlefield) (lethal is 3)?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "0",
+    "of": 3,
+    "then": 36
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Pass priority (go on to the next step)",
+    "of": 4,
+    "then": 37
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "END_OF_TURN"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 38
+   },
+   {
+    "ask": [
+     "confirm",
+     "Marauding Looter",
+     "Use this optional triggered ability",
+     "END_OF_TURN"
+    ],
+    "say": "Yes: put it on the stack",
+    "of": 2,
+    "then": 39
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "Marauding Looter",
+     "Choose 1 card(s) to discard",
+     "END_OF_TURN"
+    ],
+    "say": "Flame Lash {3}{R} — Instant",
+    "of": 4,
+    "then": 40
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "",
+     "Order your simultaneous triggers: list all of them, the first to resolve first",
+     "END_OF_TURN"
+    ],
+    "say": "Faith of the Devoted (trigger) / Drake Haven (trigger)",
+    "of": 2,
+    "then": 41
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "END_OF_TURN"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 42
+   },
+   {
+    "ask": [
+     "confirm",
+     "Faith of the Devoted",
+     "Use this optional triggered ability",
+     "END_OF_TURN"
+    ],
+    "say": "Yes: put it on the stack",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Cast Fling {1}{R}, Sacrifice a creature",
+    "of": 2,
+    "then": 44
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Fling",
+     "Choose targets",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Heliod, 8 life",
+    "of": 10,
+    "then": 45
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "Fling",
+     "Sacrifice 1 to pay: Sacrifice a creature",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Marauding Looter {2}{U}{R} — Creature - Human Pirate",
+    "of": 5,
+    "then": 46
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Drake",
+     "Combat damage: 2 to divide among the blockers. How much to Kinjalli's Sunwing 2/3 (Heliod's, Battlefield) (lethal is 3)?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "0",
+    "of": 3,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 48
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Drake",
+     "Combat damage: 2 to divide among the blockers. How much to Kinjalli's Sunwing 2/3 (Heliod's, Battlefield) (lethal is 3)?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "0",
+    "of": 3,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 50
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Drake",
+     "Combat damage: 2 to divide among the blockers. How much to Kinjalli's Sunwing 2/3 (Heliod's, Battlefield) (lethal is 3)?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "0",
+    "of": 3,
+    "then": 51
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Drake",
+     "Combat damage: 2 to divide among the blockers. How much to Hinterland Drake 2/3 (Heliod's, Battlefield) (lethal is 3)?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "0",
+    "of": 3,
+    "then": 52
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Pass priority (go on to the next step)",
+    "of": 4,
+    "then": 53
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "END_OF_TURN"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 54
+   },
+   {
+    "ask": [
+     "confirm",
+     "Marauding Looter",
+     "Use this optional triggered ability",
+     "END_OF_TURN"
+    ],
+    "say": "Yes: put it on the stack",
+    "of": 2,
+    "then": 55
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "Marauding Looter",
+     "Choose 1 card(s) to discard",
+     "END_OF_TURN"
+    ],
+    "say": "Flame Lash {3}{R} — Instant",
+    "of": 4,
+    "then": 56
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "",
+     "Order your simultaneous triggers: list all of them, the first to resolve first",
+     "END_OF_TURN"
+    ],
+    "say": "Faith of the Devoted (trigger) / Drake Haven (trigger)",
+    "of": 2,
+    "then": 57
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "END_OF_TURN"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 58
+   },
+   {
+    "ask": [
+     "confirm",
+     "Faith of the Devoted",
+     "Use this optional triggered ability",
+     "END_OF_TURN"
+    ],
+    "say": "Yes: put it on the stack",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Cast Fling {1}{R}, Sacrifice a creature",
+    "of": 2,
+    "then": 60
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Fling",
+     "Choose targets",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Heliod, 8 life",
+    "of": 10,
+    "then": 61
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "Fling",
+     "Sacrifice 1 to pay: Sacrifice a creature",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Marauding Looter {2}{U}{R} — Creature - Human Pirate",
+    "of": 5,
+    "then": 62
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Drake",
+     "Combat damage: 2 to divide among the blockers. How much to Kinjalli's Sunwing 2/3 (Heliod's, Battlefield) (lethal is 3)?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "0",
+    "of": 3,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 64
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Drake",
+     "Combat damage: 2 to divide among the blockers. How much to Kinjalli's Sunwing 2/3 (Heliod's, Battlefield) (lethal is 3)?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "0",
+    "of": 3,
+    "then": 65
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Marauding Looter",
+     "Combat damage: 4 to divide among the blockers. How much to Hinterland Drake 2/3 (Heliod's, Battlefield) (lethal is 3)?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "0",
+    "of": 5,
+    "then": 66
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Pass priority (go on to the next step)",
+    "of": 4,
+    "then": 67
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "END_OF_TURN"
+    ],
+    "say": "Cast Fling {1}{R}, Sacrifice a creature",
+    "of": 2,
+    "then": 68
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Fling",
+     "Choose targets",
+     "END_OF_TURN"
+    ],
+    "say": "Heliod, 2 life",
+    "of": 7,
+    "then": 69
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "Fling",
+     "Sacrifice 1 to pay: Sacrifice a creature",
+     "END_OF_TURN"
+    ],
+    "say": "Drake — Creature - Drake (3 copies)",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 71
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Drake",
+     "Combat damage: 2 to divide among the blockers. How much to Kinjalli's Sunwing 2/3 (Heliod's, Battlefield) (lethal is 3)?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "0",
+    "of": 3,
+    "then": 72
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Pass priority (go on to the next step)",
+    "of": 4,
+    "then": 73
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "END_OF_TURN"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 74
+   },
+   {
+    "ask": [
+     "confirm",
+     "Marauding Looter",
+     "Use this optional triggered ability",
+     "END_OF_TURN"
+    ],
+    "say": "Yes: put it on the stack",
+    "of": 2,
+    "then": 75
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "Marauding Looter",
+     "Choose 1 card(s) to discard",
+     "END_OF_TURN"
+    ],
+    "say": "Flame Lash {3}{R} — Instant",
+    "of": 4,
+    "then": 76
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "",
+     "Order your simultaneous triggers: list all of them, the first to resolve first",
+     "END_OF_TURN"
+    ],
+    "say": "Faith of the Devoted (trigger) / Drake Haven (trigger)",
+    "of": 2,
+    "then": 77
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "END_OF_TURN"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 78
+   },
+   {
+    "ask": [
+     "confirm",
+     "Faith of the Devoted",
+     "Use this optional triggered ability",
+     "END_OF_TURN"
+    ],
+    "say": "Yes: put it on the stack",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 80
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Drake",
+     "Combat damage: 2 to divide among the blockers. How much to Kinjalli's Sunwing 2/3 (Heliod's, Battlefield) (lethal is 3)?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "0",
+    "of": 3,
+    "then": 81
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Drake",
+     "Combat damage: 2 to divide among the blockers. How much to Hinterland Drake 2/3 (Heliod's, Battlefield) (lethal is 3)?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "0",
+    "of": 3,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 83
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Drake",
+     "Combat damage: 2 to divide among the blockers. How much to Kinjalli's Sunwing 2/3 (Heliod's, Battlefield) (lethal is 3)?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "0",
+    "of": 3,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 85
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Drake",
+     "Combat damage: 2 to divide among the blockers. How much to Kinjalli's Sunwing 2/3 (Heliod's, Battlefield) (lethal is 3)?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "0",
+    "of": 3,
+    "then": 86
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Pass priority (go on to the next step)",
+    "of": 4,
+    "then": 87
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "END_OF_TURN"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 88
+   },
+   {
+    "ask": [
+     "confirm",
+     "Marauding Looter",
+     "Use this optional triggered ability",
+     "END_OF_TURN"
+    ],
+    "say": "Yes: put it on the stack",
+    "of": 2,
+    "then": 89
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "Marauding Looter",
+     "Choose 1 card(s) to discard",
+     "END_OF_TURN"
+    ],
+    "say": "Flame Lash {3}{R} — Instant",
+    "of": 4,
+    "then": 90
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "",
+     "Order your simultaneous triggers: list all of them, the first to resolve first",
+     "END_OF_TURN"
+    ],
+    "say": "Faith of the Devoted (trigger) / Drake Haven (trigger)",
+    "of": 2,
+    "then": 91
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "END_OF_TURN"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 92
+   },
+   {
+    "ask": [
+     "confirm",
+     "Faith of the Devoted",
+     "Use this optional triggered ability",
+     "END_OF_TURN"
+    ],
+    "say": "Yes: put it on the stack",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 94
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Drake",
+     "Combat damage: 2 to divide among the blockers. How much to Kinjalli's Sunwing 2/3 (Heliod's, Battlefield) (lethal is 3)?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "0",
+    "of": 3,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 96
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Drake",
+     "Combat damage: 2 to divide among the blockers. How much to Kinjalli's Sunwing 2/3 (Heliod's, Battlefield) (lethal is 3)?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "0",
+    "of": 3,
+    "then": 97
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Drake",
+     "Combat damage: 2 to divide among the blockers. How much to Hinterland Drake 2/3 (Heliod's, Battlefield) (lethal is 3)?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "0",
+    "of": 3,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 99
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Drake",
+     "Combat damage: 2 to divide among the blockers. How much to Hinterland Drake 2/3 (Heliod's, Battlefield) (lethal is 3)?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "0",
+    "of": 3,
+    "then": 100
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Pass priority (go on to the next step)",
+    "of": 4,
+    "then": 101
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "END_OF_TURN"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 102
+   },
+   {
+    "ask": [
+     "confirm",
+     "Marauding Looter",
+     "Use this optional triggered ability",
+     "END_OF_TURN"
+    ],
+    "say": "Yes: put it on the stack",
+    "of": 2,
+    "then": 103
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "Marauding Looter",
+     "Choose 1 card(s) to discard",
+     "END_OF_TURN"
+    ],
+    "say": "Flame Lash {3}{R} — Instant",
+    "of": 4,
+    "then": 104
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "",
+     "Order your simultaneous triggers: list all of them, the first to resolve first",
+     "END_OF_TURN"
+    ],
+    "say": "Faith of the Devoted (trigger) / Drake Haven (trigger)",
+    "of": 2,
+    "then": 105
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "END_OF_TURN"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 106
+   },
+   {
+    "ask": [
+     "confirm",
+     "Faith of the Devoted",
+     "Use this optional triggered ability",
+     "END_OF_TURN"
+    ],
+    "say": "Yes: put it on the stack",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Cast Fling {1}{R}, Sacrifice a creature",
+    "of": 2,
+    "then": 108
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Fling",
+     "Choose targets",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Heliod, 8 life",
+    "of": 10,
+    "then": 109
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "Fling",
+     "Sacrifice 1 to pay: Sacrifice a creature",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Marauding Looter {2}{U}{R} — Creature - Human Pirate",
+    "of": 5,
+    "then": 110
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Drake",
+     "Combat damage: 2 to divide among the blockers. How much to Hinterland Drake 2/3 (Heliod's, Battlefield) (lethal is 3)?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "0",
+    "of": 3,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 112
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Drake",
+     "Combat damage: 2 to divide among the blockers. How much to Hinterland Drake 2/3 (Heliod's, Battlefield) (lethal is 3)?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "0",
+    "of": 3,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 114
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Drake",
+     "Combat damage: 2 to divide among the blockers. How much to Kinjalli's Sunwing 2/3 (Heliod's, Battlefield) (lethal is 3)?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "0",
+    "of": 3,
+    "then": 36
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 116
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Pass priority (go on to the next step)",
+    "of": 4,
+    "then": 117
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "END_OF_TURN"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 118
+   },
+   {
+    "ask": [
+     "confirm",
+     "Marauding Looter",
+     "Use this optional triggered ability",
+     "END_OF_TURN"
+    ],
+    "say": "Yes: put it on the stack",
+    "of": 2,
+    "then": 119
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "Marauding Looter",
+     "Choose 1 card(s) to discard",
+     "END_OF_TURN"
+    ],
+    "say": "Flame Lash {3}{R} — Instant",
+    "of": 4,
+    "then": 120
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "",
+     "Order your simultaneous triggers: list all of them, the first to resolve first",
+     "END_OF_TURN"
+    ],
+    "say": "Faith of the Devoted (trigger) / Drake Haven (trigger)",
+    "of": 2,
+    "then": 121
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "END_OF_TURN"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 122
+   },
+   {
+    "ask": [
+     "confirm",
+     "Faith of the Devoted",
+     "Use this optional triggered ability",
+     "END_OF_TURN"
+    ],
+    "say": "Yes: put it on the stack",
+    "of": 2,
+    "then": 123
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "END_OF_TURN"
+    ],
+    "say": "Cast Fling {1}{R}, Sacrifice a creature",
+    "of": 2,
+    "then": 124
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Fling",
+     "Choose targets",
+     "END_OF_TURN"
+    ],
+    "say": "Heliod, 2 life",
+    "of": 6,
+    "then": 125
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "Fling",
+     "Sacrifice 1 to pay: Sacrifice a creature",
+     "END_OF_TURN"
+    ],
+    "say": "Marauding Looter {2}{U}{R} — Creature - Human Pirate",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 127
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Pass priority (go on to the next step)",
+    "of": 4,
+    "then": 128
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "END_OF_TURN"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 129
+   },
+   {
+    "ask": [
+     "confirm",
+     "Marauding Looter",
+     "Use this optional triggered ability",
+     "END_OF_TURN"
+    ],
+    "say": "Yes: put it on the stack",
+    "of": 2,
+    "then": 130
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "Marauding Looter",
+     "Choose 1 card(s) to discard",
+     "END_OF_TURN"
+    ],
+    "say": "Flame Lash {3}{R} — Instant",
+    "of": 4,
+    "then": 131
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "",
+     "Order your simultaneous triggers: list all of them, the first to resolve first",
+     "END_OF_TURN"
+    ],
+    "say": "Faith of the Devoted (trigger) / Drake Haven (trigger)",
+    "of": 2,
+    "then": 132
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "END_OF_TURN"
+    ],
+    "say": "Cast Fling {1}{R}, Sacrifice a creature",
+    "of": 2,
+    "then": 133
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Fling",
+     "Choose targets",
+     "END_OF_TURN"
+    ],
+    "say": "Heliod, 6 life",
+    "of": 7,
+    "then": 134
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "Fling",
+     "Sacrifice 1 to pay: Sacrifice a creature",
+     "END_OF_TURN"
+    ],
+    "say": "Marauding Looter {2}{U}{R} — Creature - Human Pirate",
+    "of": 3,
+    "then": 135
+   },
+   {
+    "ask": [
+     "confirm",
+     "Faith of the Devoted",
+     "Use this optional triggered ability",
+     "END_OF_TURN"
+    ],
+    "say": "Yes: put it on the stack",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 137
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Pass priority (go on to the next step)",
+    "of": 4,
+    "then": 138
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "END_OF_TURN"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 139
+   },
+   {
+    "ask": [
+     "confirm",
+     "Marauding Looter",
+     "Use this optional triggered ability",
+     "END_OF_TURN"
+    ],
+    "say": "Yes: put it on the stack",
+    "of": 2,
+    "then": 140
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "Marauding Looter",
+     "Choose 1 card(s) to discard",
+     "END_OF_TURN"
+    ],
+    "say": "Flame Lash {3}{R} — Instant",
+    "of": 4,
+    "then": 141
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "",
+     "Order your simultaneous triggers: list all of them, the first to resolve first",
+     "END_OF_TURN"
+    ],
+    "say": "Faith of the Devoted (trigger) / Drake Haven (trigger)",
+    "of": 2,
+    "then": 142
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "END_OF_TURN"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 143
+   },
+   {
+    "ask": [
+     "confirm",
+     "Faith of the Devoted",
+     "Use this optional triggered ability",
+     "END_OF_TURN"
+    ],
+    "say": "Yes: put it on the stack",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Cast Fling {1}{R}, Sacrifice a creature",
+    "of": 2,
+    "then": 145
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Fling",
+     "Choose targets",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Heliod, 8 life",
+    "of": 10,
+    "then": 146
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "Fling",
+     "Sacrifice 1 to pay: Sacrifice a creature",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Marauding Looter {2}{U}{R} — Creature - Human Pirate",
+    "of": 5,
+    "then": 147
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Drake",
+     "Combat damage: 2 to divide among the blockers. How much to Kinjalli's Sunwing 2/3 (Heliod's, Battlefield) (lethal is 3)?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "0",
+    "of": 3,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 149
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Pass priority (go on to the next step)",
+    "of": 4,
+    "then": 150
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "END_OF_TURN"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 151
+   },
+   {
+    "ask": [
+     "confirm",
+     "Marauding Looter",
+     "Use this optional triggered ability",
+     "END_OF_TURN"
+    ],
+    "say": "Yes: put it on the stack",
+    "of": 2,
+    "then": 152
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "Marauding Looter",
+     "Choose 1 card(s) to discard",
+     "END_OF_TURN"
+    ],
+    "say": "Flame Lash {3}{R} — Instant",
+    "of": 4,
+    "then": 153
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "",
+     "Order your simultaneous triggers: list all of them, the first to resolve first",
+     "END_OF_TURN"
+    ],
+    "say": "Faith of the Devoted (trigger) / Drake Haven (trigger)",
+    "of": 2,
+    "then": 154
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "END_OF_TURN"
+    ],
+    "say": "Cast Fling {1}{R}, Sacrifice a creature",
+    "of": 2,
+    "then": 155
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Fling",
+     "Choose targets",
+     "END_OF_TURN"
+    ],
+    "say": "Heliod, 6 life",
+    "of": 7,
+    "then": 156
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "Fling",
+     "Sacrifice 1 to pay: Sacrifice a creature",
+     "END_OF_TURN"
+    ],
+    "say": "Marauding Looter {2}{U}{R} — Creature - Human Pirate",
+    "of": 3,
+    "then": 157
+   },
+   {
+    "ask": [
+     "confirm",
+     "Faith of the Devoted",
+     "Use this optional triggered ability",
+     "END_OF_TURN"
+    ],
+    "say": "Yes: put it on the stack",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Cast Fling {1}{R}, Sacrifice a creature",
+    "of": 2,
+    "then": 159
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Fling",
+     "Choose targets",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Heliod, 8 life",
+    "of": 11,
+    "then": 160
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "Fling",
+     "Sacrifice 1 to pay: Sacrifice a creature",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Marauding Looter {2}{U}{R} — Creature - Human Pirate",
+    "of": 5,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 162
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Pass priority (go on to the next step)",
+    "of": 4,
+    "then": 163
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "END_OF_TURN"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 164
+   },
+   {
+    "ask": [
+     "confirm",
+     "Marauding Looter",
+     "Use this optional triggered ability",
+     "END_OF_TURN"
+    ],
+    "say": "Yes: put it on the stack",
+    "of": 2,
+    "then": 165
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "Marauding Looter",
+     "Choose 1 card(s) to discard",
+     "END_OF_TURN"
+    ],
+    "say": "Flame Lash {3}{R} — Instant",
+    "of": 4,
+    "then": 166
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "",
+     "Order your simultaneous triggers: list all of them, the first to resolve first",
+     "END_OF_TURN"
+    ],
+    "say": "Faith of the Devoted (trigger) / Drake Haven (trigger)",
+    "of": 2,
+    "then": 167
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "END_OF_TURN"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 168
+   },
+   {
+    "ask": [
+     "confirm",
+     "Faith of the Devoted",
+     "Use this optional triggered ability",
+     "END_OF_TURN"
+    ],
+    "say": "Yes: put it on the stack",
+    "of": 2,
+    "then": 169
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "END_OF_TURN"
+    ],
+    "say": "Cast Fling {1}{R}, Sacrifice a creature",
+    "of": 2,
+    "then": 170
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Fling",
+     "Choose targets",
+     "END_OF_TURN"
+    ],
+    "say": "Heliod, 2 life",
+    "of": 8,
+    "then": 171
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "Fling",
+     "Sacrifice 1 to pay: Sacrifice a creature",
+     "END_OF_TURN"
+    ],
+    "say": "Marauding Looter {2}{U}{R} — Creature - Human Pirate",
+    "of": 3,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 173
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Drake",
+     "Combat damage: 2 to divide among the blockers. How much to Kinjalli's Sunwing 2/3 (Heliod's, Battlefield) (lethal is 3)?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "0",
+    "of": 3,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 175
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Pass priority (go on to the next step)",
+    "of": 4,
+    "then": 176
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "END_OF_TURN"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 177
+   },
+   {
+    "ask": [
+     "confirm",
+     "Marauding Looter",
+     "Use this optional triggered ability",
+     "END_OF_TURN"
+    ],
+    "say": "Yes: put it on the stack",
+    "of": 2,
+    "then": 178
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "Marauding Looter",
+     "Choose 1 card(s) to discard",
+     "END_OF_TURN"
+    ],
+    "say": "Flame Lash {3}{R} — Instant",
+    "of": 4,
+    "then": 179
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "",
+     "Order your simultaneous triggers: list all of them, the first to resolve first",
+     "END_OF_TURN"
+    ],
+    "say": "Faith of the Devoted (trigger) / Drake Haven (trigger)",
+    "of": 2,
+    "then": 180
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "END_OF_TURN"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 181
+   },
+   {
+    "ask": [
+     "confirm",
+     "Faith of the Devoted",
+     "Use this optional triggered ability",
+     "END_OF_TURN"
+    ],
+    "say": "Yes: put it on the stack",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 183
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Pass priority (go on to the next step)",
+    "of": 4,
+    "then": 184
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "END_OF_TURN"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 185
+   },
+   {
+    "ask": [
+     "confirm",
+     "Marauding Looter",
+     "Use this optional triggered ability",
+     "END_OF_TURN"
+    ],
+    "say": "Yes: put it on the stack",
+    "of": 2,
+    "then": 186
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "Marauding Looter",
+     "Choose 1 card(s) to discard",
+     "END_OF_TURN"
+    ],
+    "say": "Flame Lash {3}{R} — Instant",
+    "of": 4,
+    "then": 187
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "",
+     "Order your simultaneous triggers: list all of them, the first to resolve first",
+     "END_OF_TURN"
+    ],
+    "say": "Faith of the Devoted (trigger) / Drake Haven (trigger)",
+    "of": 2,
+    "then": 188
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "END_OF_TURN"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 189
+   },
+   {
+    "ask": [
+     "confirm",
+     "Faith of the Devoted",
+     "Use this optional triggered ability",
+     "END_OF_TURN"
+    ],
+    "say": "Yes: put it on the stack",
+    "of": 2,
+    "then": 190
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "END_OF_TURN"
+    ],
+    "say": "Cast Fling {1}{R}, Sacrifice a creature",
+    "of": 2,
+    "then": 191
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Fling",
+     "Choose targets",
+     "END_OF_TURN"
+    ],
+    "say": "Heliod, 2 life",
+    "of": 8,
+    "then": 192
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "Fling",
+     "Sacrifice 1 to pay: Sacrifice a creature",
+     "END_OF_TURN"
+    ],
+    "say": "Marauding Looter {2}{U}{R} — Creature - Human Pirate",
+    "of": 3,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 195
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Drake",
+     "Combat damage: 2 to divide among the blockers. How much to Kinjalli's Sunwing 2/3 (Heliod's, Battlefield) (lethal is 3)?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "0",
+    "of": 3,
+    "then": 196
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Marauding Looter",
+     "Combat damage: 4 to divide among the blockers. How much to Hinterland Drake 2/3 (Heliod's, Battlefield) (lethal is 3)?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "0",
+    "of": 5,
+    "then": 197
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Pass priority (go on to the next step)",
+    "of": 4,
+    "then": 198
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "END_OF_TURN"
+    ],
+    "say": "Cast Fling {1}{R}, Sacrifice a creature",
+    "of": 2,
+    "then": 199
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Fling",
+     "Choose targets",
+     "END_OF_TURN"
+    ],
+    "say": "Heliod, 2 life",
+    "of": 7,
+    "then": 200
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "Fling",
+     "Sacrifice 1 to pay: Sacrifice a creature",
+     "END_OF_TURN"
+    ],
+    "say": "Drake — Creature - Drake (3 copies)",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Cast Fling {1}{R}, Sacrifice a creature",
+    "of": 2,
+    "then": 202
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Fling",
+     "Choose targets",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Heliod, 8 life",
+    "of": 8,
+    "then": 203
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "Fling",
+     "Sacrifice 1 to pay: Sacrifice a creature",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Marauding Looter {2}{U}{R} — Creature - Human Pirate",
+    "of": 4,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 205
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Marauding Looter",
+     "Combat damage: 4 to divide among the blockers. How much to Hinterland Drake 2/3 (Heliod's, Battlefield) (lethal is 3)?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "0",
+    "of": 5,
+    "then": 206
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Marauding Looter",
+     "Combat damage: 4 to divide among the blockers. How much to Hinterland Drake 2/3 (Heliod's, Battlefield) (lethal is 3)?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "0",
+    "of": 5,
+    "then": 207
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Pass priority (go on to the next step)",
+    "of": 4,
+    "then": 208
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "END_OF_TURN"
+    ],
+    "say": "Cast Fling {1}{R}, Sacrifice a creature",
+    "of": 2,
+    "then": 209
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Fling",
+     "Choose targets",
+     "END_OF_TURN"
+    ],
+    "say": "Heliod, 2 life",
+    "of": 6,
+    "then": 210
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "Fling",
+     "Sacrifice 1 to pay: Sacrifice a creature",
+     "END_OF_TURN"
+    ],
+    "say": "Drake — Creature - Drake (3 copies)",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 212
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Marauding Looter",
+     "Combat damage: 4 to divide among the blockers. How much to Hinterland Drake 2/3 (Heliod's, Battlefield) (lethal is 3)?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "0",
+    "of": 5,
+    "then": 213
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Pass priority (go on to the next step)",
+    "of": 4,
+    "then": 214
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "END_OF_TURN"
+    ],
+    "say": "Cast Fling {1}{R}, Sacrifice a creature",
+    "of": 2,
+    "then": 215
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Fling",
+     "Choose targets",
+     "END_OF_TURN"
+    ],
+    "say": "Heliod, 2 life",
+    "of": 7,
+    "then": 216
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "Fling",
+     "Sacrifice 1 to pay: Sacrifice a creature",
+     "END_OF_TURN"
+    ],
+    "say": "Drake — Creature - Drake (3 copies)",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 218
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Drake",
+     "Combat damage: 2 to divide among the blockers. How much to Kinjalli's Sunwing 2/3 (Heliod's, Battlefield) (lethal is 3)?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "0",
+    "of": 3,
+    "then": 219
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Pass priority (go on to the next step)",
+    "of": 4,
+    "then": 220
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "END_OF_TURN"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 221
+   },
+   {
+    "ask": [
+     "confirm",
+     "Marauding Looter",
+     "Use this optional triggered ability",
+     "END_OF_TURN"
+    ],
+    "say": "Yes: put it on the stack",
+    "of": 2,
+    "then": 222
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "Marauding Looter",
+     "Choose 1 card(s) to discard",
+     "END_OF_TURN"
+    ],
+    "say": "Flame Lash {3}{R} — Instant",
+    "of": 4,
+    "then": 223
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "",
+     "Order your simultaneous triggers: list all of them, the first to resolve first",
+     "END_OF_TURN"
+    ],
+    "say": "Faith of the Devoted (trigger) / Drake Haven (trigger)",
+    "of": 2,
+    "then": 224
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "END_OF_TURN"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 225
+   },
+   {
+    "ask": [
+     "confirm",
+     "Faith of the Devoted",
+     "Use this optional triggered ability",
+     "END_OF_TURN"
+    ],
+    "say": "Yes: put it on the stack",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 227
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Pass priority (go on to the next step)",
+    "of": 4,
+    "then": 228
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "END_OF_TURN"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 229
+   },
+   {
+    "ask": [
+     "confirm",
+     "Marauding Looter",
+     "Use this optional triggered ability",
+     "END_OF_TURN"
+    ],
+    "say": "Yes: put it on the stack",
+    "of": 2,
+    "then": 230
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "Marauding Looter",
+     "Choose 1 card(s) to discard",
+     "END_OF_TURN"
+    ],
+    "say": "Flame Lash {3}{R} — Instant",
+    "of": 4,
+    "then": 231
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "",
+     "Order your simultaneous triggers: list all of them, the first to resolve first",
+     "END_OF_TURN"
+    ],
+    "say": "Faith of the Devoted (trigger) / Drake Haven (trigger)",
+    "of": 2,
+    "then": 232
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "END_OF_TURN"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 233
+   },
+   {
+    "ask": [
+     "confirm",
+     "Faith of the Devoted",
+     "Use this optional triggered ability",
+     "END_OF_TURN"
+    ],
+    "say": "Yes: put it on the stack",
+    "of": 2,
+    "then": 234
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "END_OF_TURN"
+    ],
+    "say": "Cast Fling {1}{R}, Sacrifice a creature",
+    "of": 2,
+    "then": 235
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Fling",
+     "Choose targets",
+     "END_OF_TURN"
+    ],
+    "say": "Heliod, 2 life",
+    "of": 7,
+    "then": 236
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "Fling",
+     "Sacrifice 1 to pay: Sacrifice a creature",
+     "END_OF_TURN"
+    ],
+    "say": "Marauding Looter {2}{U}{R} — Creature - Human Pirate",
+    "of": 3,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 238
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Marauding Looter",
+     "Combat damage: 4 to divide among the blockers. How much to Hinterland Drake 2/3 (Heliod's, Battlefield) (lethal is 3)?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "0",
+    "of": 5,
+    "then": 239
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Pass priority (go on to the next step)",
+    "of": 4,
+    "then": 240
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "END_OF_TURN"
+    ],
+    "say": "Cast Fling {1}{R}, Sacrifice a creature",
+    "of": 2,
+    "then": 241
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Fling",
+     "Choose targets",
+     "END_OF_TURN"
+    ],
+    "say": "Heliod, 2 life",
+    "of": 7,
+    "then": 242
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "Fling",
+     "Sacrifice 1 to pay: Sacrifice a creature",
+     "END_OF_TURN"
+    ],
+    "say": "Drake — Creature - Drake (3 copies)",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 244
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Pass priority (go on to the next step)",
+    "of": 4,
+    "then": 245
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "END_OF_TURN"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 246
+   },
+   {
+    "ask": [
+     "confirm",
+     "Marauding Looter",
+     "Use this optional triggered ability",
+     "END_OF_TURN"
+    ],
+    "say": "Yes: put it on the stack",
+    "of": 2,
+    "then": 247
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "Marauding Looter",
+     "Choose 1 card(s) to discard",
+     "END_OF_TURN"
+    ],
+    "say": "Flame Lash {3}{R} — Instant",
+    "of": 4,
+    "then": 248
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "",
+     "Order your simultaneous triggers: list all of them, the first to resolve first",
+     "END_OF_TURN"
+    ],
+    "say": "Faith of the Devoted (trigger) / Drake Haven (trigger)",
+    "of": 2,
+    "then": 249
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "END_OF_TURN"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 250
+   },
+   {
+    "ask": [
+     "confirm",
+     "Faith of the Devoted",
+     "Use this optional triggered ability",
+     "END_OF_TURN"
+    ],
+    "say": "Yes: put it on the stack",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 252
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Drake",
+     "Combat damage: 2 to divide among the blockers. How much to Kinjalli's Sunwing 2/3 (Heliod's, Battlefield) (lethal is 3)?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "0",
+    "of": 3,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 255
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Pass priority (go on to the next step)",
+    "of": 4,
+    "then": 256
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "END_OF_TURN"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 257
+   },
+   {
+    "ask": [
+     "confirm",
+     "Marauding Looter",
+     "Use this optional triggered ability",
+     "END_OF_TURN"
+    ],
+    "say": "Yes: put it on the stack",
+    "of": 2,
+    "then": 258
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "Marauding Looter",
+     "Choose 1 card(s) to discard",
+     "END_OF_TURN"
+    ],
+    "say": "Flame Lash {3}{R} — Instant",
+    "of": 4,
+    "then": 259
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "",
+     "Order your simultaneous triggers: list all of them, the first to resolve first",
+     "END_OF_TURN"
+    ],
+    "say": "Faith of the Devoted (trigger) / Drake Haven (trigger)",
+    "of": 2,
+    "then": 260
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "END_OF_TURN"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 261
+   },
+   {
+    "ask": [
+     "confirm",
+     "Faith of the Devoted",
+     "Use this optional triggered ability",
+     "END_OF_TURN"
+    ],
+    "say": "Yes: put it on the stack",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 264
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Drake",
+     "Combat damage: 2 to divide among the blockers. How much to Hinterland Drake 2/3 (Heliod's, Battlefield) (lethal is 3)?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "0",
+    "of": 3,
+    "then": 265
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Marauding Looter",
+     "Combat damage: 4 to divide among the blockers. How much to Kinjalli's Sunwing 2/3 (Heliod's, Battlefield) (lethal is 3)?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "0",
+    "of": 5,
+    "then": 266
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Pass priority (go on to the next step)",
+    "of": 4,
+    "then": 267
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "END_OF_TURN"
+    ],
+    "say": "Cast Fling {1}{R}, Sacrifice a creature",
+    "of": 2,
+    "then": 268
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Fling",
+     "Choose targets",
+     "END_OF_TURN"
+    ],
+    "say": "Heliod, 2 life",
+    "of": 7,
+    "then": 269
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "Fling",
+     "Sacrifice 1 to pay: Sacrifice a creature",
+     "END_OF_TURN"
+    ],
+    "say": "Drake — Creature - Drake (3 copies)",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 271
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Drake",
+     "Combat damage: 2 to divide among the blockers. How much to Hinterland Drake 2/3 (Heliod's, Battlefield) (lethal is 3)?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "0",
+    "of": 3,
+    "then": 272
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Pass priority (go on to the next step)",
+    "of": 4,
+    "then": 273
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "END_OF_TURN"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 274
+   },
+   {
+    "ask": [
+     "confirm",
+     "Marauding Looter",
+     "Use this optional triggered ability",
+     "END_OF_TURN"
+    ],
+    "say": "Yes: put it on the stack",
+    "of": 2,
+    "then": 275
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "Marauding Looter",
+     "Choose 1 card(s) to discard",
+     "END_OF_TURN"
+    ],
+    "say": "Flame Lash {3}{R} — Instant",
+    "of": 4,
+    "then": 276
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "",
+     "Order your simultaneous triggers: list all of them, the first to resolve first",
+     "END_OF_TURN"
+    ],
+    "say": "Faith of the Devoted (trigger) / Drake Haven (trigger)",
+    "of": 2,
+    "then": 277
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "END_OF_TURN"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 278
+   },
+   {
+    "ask": [
+     "confirm",
+     "Faith of the Devoted",
+     "Use this optional triggered ability",
+     "END_OF_TURN"
+    ],
+    "say": "Yes: put it on the stack",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Cast Fling {1}{R}, Sacrifice a creature",
+    "of": 2,
+    "then": 280
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Fling",
+     "Choose targets",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Heliod, 8 life",
+    "of": 8,
+    "then": 281
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "Fling",
+     "Sacrifice 1 to pay: Sacrifice a creature",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Marauding Looter {2}{U}{R} — Creature - Human Pirate",
+    "of": 4,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 283
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Pass priority (go on to the next step)",
+    "of": 4,
+    "then": 284
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "END_OF_TURN"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 285
+   },
+   {
+    "ask": [
+     "confirm",
+     "Marauding Looter",
+     "Use this optional triggered ability",
+     "END_OF_TURN"
+    ],
+    "say": "Yes: put it on the stack",
+    "of": 2,
+    "then": 286
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "Marauding Looter",
+     "Choose 1 card(s) to discard",
+     "END_OF_TURN"
+    ],
+    "say": "Flame Lash {3}{R} — Instant",
+    "of": 4,
+    "then": 287
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "",
+     "Order your simultaneous triggers: list all of them, the first to resolve first",
+     "END_OF_TURN"
+    ],
+    "say": "Faith of the Devoted (trigger) / Drake Haven (trigger)",
+    "of": 2,
+    "then": 288
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "END_OF_TURN"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 289
+   },
+   {
+    "ask": [
+     "confirm",
+     "Faith of the Devoted",
+     "Use this optional triggered ability",
+     "END_OF_TURN"
+    ],
+    "say": "Yes: put it on the stack",
+    "of": 2,
+    "then": 290
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "END_OF_TURN"
+    ],
+    "say": "Cast Fling {1}{R}, Sacrifice a creature",
+    "of": 2,
+    "then": 291
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Fling",
+     "Choose targets",
+     "END_OF_TURN"
+    ],
+    "say": "Heliod, 2 life",
+    "of": 7,
+    "then": 292
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "Fling",
+     "Sacrifice 1 to pay: Sacrifice a creature",
+     "END_OF_TURN"
+    ],
+    "say": "Marauding Looter {2}{U}{R} — Creature - Human Pirate",
+    "of": 3,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 294
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Marauding Looter",
+     "Combat damage: 4 to divide among the blockers. How much to Kinjalli's Sunwing 2/3 (Heliod's, Battlefield) (lethal is 3)?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "0",
+    "of": 5,
+    "then": 295
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Marauding Looter",
+     "Combat damage: 4 to divide among the blockers. How much to Hinterland Drake 2/3 (Heliod's, Battlefield) (lethal is 3)?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "0",
+    "of": 5,
+    "then": 296
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Pass priority (go on to the next step)",
+    "of": 4,
+    "then": 297
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "END_OF_TURN"
+    ],
+    "say": "Cast Fling {1}{R}, Sacrifice a creature",
+    "of": 2,
+    "then": 298
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Fling",
+     "Choose targets",
+     "END_OF_TURN"
+    ],
+    "say": "Heliod, 2 life",
+    "of": 7,
+    "then": 299
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "Fling",
+     "Sacrifice 1 to pay: Sacrifice a creature",
+     "END_OF_TURN"
+    ],
+    "say": "Drake — Creature - Drake (3 copies)",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 301
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Marauding Looter",
+     "Combat damage: 4 to divide among the blockers. How much to Kinjalli's Sunwing 2/3 (Heliod's, Battlefield) (lethal is 3)?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "0",
+    "of": 5,
+    "then": 302
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Pass priority (go on to the next step)",
+    "of": 4,
+    "then": 303
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "END_OF_TURN"
+    ],
+    "say": "Cast Fling {1}{R}, Sacrifice a creature",
+    "of": 2,
+    "then": 304
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Fling",
+     "Choose targets",
+     "END_OF_TURN"
+    ],
+    "say": "Heliod, 2 life",
+    "of": 7,
+    "then": 305
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "Fling",
+     "Sacrifice 1 to pay: Sacrifice a creature",
+     "END_OF_TURN"
+    ],
+    "say": "Drake — Creature - Drake (3 copies)",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 307
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Marauding Looter",
+     "Combat damage: 4 to divide among the blockers. How much to Kinjalli's Sunwing 2/3 (Heliod's, Battlefield) (lethal is 3)?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "0",
+    "of": 5,
+    "then": 308
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Pass priority (go on to the next step)",
+    "of": 4,
+    "then": 309
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "END_OF_TURN"
+    ],
+    "say": "Cast Fling {1}{R}, Sacrifice a creature",
+    "of": 2,
+    "then": 310
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Fling",
+     "Choose targets",
+     "END_OF_TURN"
+    ],
+    "say": "Heliod, 2 life",
+    "of": 7,
+    "then": 311
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "Fling",
+     "Sacrifice 1 to pay: Sacrifice a creature",
+     "END_OF_TURN"
+    ],
+    "say": "Drake — Creature - Drake (3 copies)",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 313
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Pass priority (go on to the next step)",
+    "of": 4,
+    "then": 314
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "END_OF_TURN"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 315
+   },
+   {
+    "ask": [
+     "confirm",
+     "Marauding Looter",
+     "Use this optional triggered ability",
+     "END_OF_TURN"
+    ],
+    "say": "Yes: put it on the stack",
+    "of": 2,
+    "then": 316
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "Marauding Looter",
+     "Choose 1 card(s) to discard",
+     "END_OF_TURN"
+    ],
+    "say": "Flame Lash {3}{R} — Instant",
+    "of": 4,
+    "then": 317
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "",
+     "Order your simultaneous triggers: list all of them, the first to resolve first",
+     "END_OF_TURN"
+    ],
+    "say": "Faith of the Devoted (trigger) / Drake Haven (trigger)",
+    "of": 2,
+    "then": 318
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "END_OF_TURN"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 319
+   },
+   {
+    "ask": [
+     "confirm",
+     "Faith of the Devoted",
+     "Use this optional triggered ability",
+     "END_OF_TURN"
+    ],
+    "say": "Yes: put it on the stack",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 321
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Marauding Looter",
+     "Combat damage: 4 to divide among the blockers. How much to Kinjalli's Sunwing 2/3 (Heliod's, Battlefield) (lethal is 3)?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "0",
+    "of": 5,
+    "then": 322
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Marauding Looter",
+     "Combat damage: 4 to divide among the blockers. How much to Hinterland Drake 2/3 (Heliod's, Battlefield) (lethal is 3)?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "0",
+    "of": 5,
+    "then": 323
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Marauding Looter",
+     "Combat damage: 4 to divide among the blockers. How much to Hinterland Drake 2/3 (Heliod's, Battlefield) (lethal is 3)?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "0",
+    "of": 5,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 325
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Marauding Looter",
+     "Combat damage: 4 to divide among the blockers. How much to Kinjalli's Sunwing 2/3 (Heliod's, Battlefield) (lethal is 3)?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "0",
+    "of": 5,
+    "then": 326
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Marauding Looter",
+     "Combat damage: 4 to divide among the blockers. How much to Hinterland Drake 2/3 (Heliod's, Battlefield) (lethal is 3)?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "0",
+    "of": 5,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 328
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Marauding Looter",
+     "Combat damage: 4 to divide among the blockers. How much to Kinjalli's Sunwing 2/3 (Heliod's, Battlefield) (lethal is 3)?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "0",
+    "of": 5,
+    "then": 329
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Marauding Looter",
+     "Combat damage: 4 to divide among the blockers. How much to Hinterland Drake 2/3 (Heliod's, Battlefield) (lethal is 3)?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "0",
+    "of": 5,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 331
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Marauding Looter",
+     "Combat damage: 4 to divide among the blockers. How much to Kinjalli's Sunwing 2/3 (Heliod's, Battlefield) (lethal is 3)?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "0",
+    "of": 5,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 333
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Marauding Looter",
+     "Combat damage: 4 to divide among the blockers. How much to Kinjalli's Sunwing 2/3 (Heliod's, Battlefield) (lethal is 3)?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "0",
+    "of": 5,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 336
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Drake",
+     "Combat damage: 2 to divide among the blockers. How much to Hinterland Drake 2/3 (Heliod's, Battlefield) (lethal is 3)?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "0",
+    "of": 3,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 339
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Pass priority (go on to the next step)",
+    "of": 4,
+    "then": 340
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "END_OF_TURN"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 341
+   },
+   {
+    "ask": [
+     "confirm",
+     "Marauding Looter",
+     "Use this optional triggered ability",
+     "END_OF_TURN"
+    ],
+    "say": "Yes: put it on the stack",
+    "of": 2,
+    "then": 342
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "Marauding Looter",
+     "Choose 1 card(s) to discard",
+     "END_OF_TURN"
+    ],
+    "say": "Flame Lash {3}{R} — Instant",
+    "of": 4,
+    "then": 343
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "",
+     "Order your simultaneous triggers: list all of them, the first to resolve first",
+     "END_OF_TURN"
+    ],
+    "say": "Faith of the Devoted (trigger) / Drake Haven (trigger)",
+    "of": 2,
+    "then": 344
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "END_OF_TURN"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 345
+   },
+   {
+    "ask": [
+     "confirm",
+     "Faith of the Devoted",
+     "Use this optional triggered ability",
+     "END_OF_TURN"
+    ],
+    "say": "Yes: put it on the stack",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 348
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Marauding Looter",
+     "Combat damage: 4 to divide among the blockers. How much to Hinterland Drake 2/3 (Heliod's, Battlefield) (lethal is 3)?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "0",
+    "of": 5,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": -1
+   }
+  ],
+  "cards": [
+   "Claim",
+   "Fling"
+  ],
+  "library": "shown",
+  "runs": 198,
+  "opponents_questions": 1,
+  "whole": true
+ },
+ "source": {
+  "published": "Possibility Storm - Ixalan #04",
+  "url": "http://www.possibilitystorm.com/034-ixalan-season-puzzle-4/"
+ },
+ "position": {
+  "names": [
+   "Kess",
+   "Heliod"
+  ],
+  "round": 6,
+  "board": [
+   "activeplayer=p0",
+   "activephase=main1",
+   "p0life=20",
+   "p1life=8",
+   "p0hand=Claim // Fame; Faith of the Devoted; Fling|Set:AKH; Flame Lash|Set:KLD;",
+   "p0precast=",
+   "p0graveyard=Hollow One; River Sneak; Vile Manifestation; Horror of the Broken Lands;",
+   "p0library=Mountain|Set:XLN;",
+   "p0battlefield=Marauding Looter; Drake Haven; Faith of the Devoted; Spirebluff Canal|Set:KLD; Spirebluff Canal|Set:KLD; Dragonskull Summit|Set:XLN; Dragonskull Summit|Set:XLN; t:Drake,P:2,T:2,Cost:no cost,Color:U,Types:Creature-Drake,Keywords:Flying,Image:u_2_2_drake_akh; t:Drake,P:2,T:2,Cost:no cost,Color:U,Types:Creature-Drake,Keywords:Flying,Image:u_2_2_drake_akh; t:Drake,P:2,T:2,Cost:no cost,Color:U,Types:Creature-Drake,Keywords:Flying,Image:u_2_2_drake_akh; t:Drake,P:2,T:2,Cost:no cost,Color:U,Types:Creature-Drake,Keywords:Flying,Image:u_2_2_drake_akh;",
+   "p1battlefield=Kinjalli's Sunwing; Hinterland Drake; Hinterland Drake; Kinjalli's Sunwing;",
+   "p1precast=",
+   "p1graveyard=",
+   "p1exile=",
+   "p1library=Plains;Island;Swamp;Mountain;Forest;Plains;Island;Swamp;Mountain;Forest",
+   "p0command=Kess, Dissident Mage|IsCommander",
+   "p1command=Heliod, Sun-Crowned|IsCommander"
+  ],
+  "copies": [],
+  "commander_damage": [],
+  "commander_casts": [
+   {
+    "owner": 0,
+    "commander": "Kess, Dissident Mage",
+    "n": 4
+   },
+   {
+    "owner": 1,
+    "commander": "Heliod, Sun-Crowned",
+    "n": 4
+   }
+  ]
+ }
+}

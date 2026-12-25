@@ -1,0 +1,3049 @@
+{
+ "id": "possibility-storm-kaldheim-33b37",
+ "scored": "won if the game is won before an opponent takes a turn, or by its draw from an empty library",
+ "to_move": "Atraxa",
+ "commander": [
+  "Atraxa, Praetors' Voice"
+ ],
+ "theme": "Possibility Storm - Kaldheim #06",
+ "shown": {
+  "hands": true,
+  "library": true
+ },
+ "view": {
+  "turn": 2,
+  "round": 6,
+  "phase": "DRAW",
+  "active_player": "Atraxa",
+  "priority_player": "Atraxa",
+  "viewer": "Atraxa",
+  "is_your_turn": true,
+  "players": [
+   {
+    "name": "Atraxa",
+    "life": 4,
+    "alive": true,
+    "hand_count": 5,
+    "library_count": 5,
+    "lands_played_this_turn": 0,
+    "max_land_plays": 1,
+    "command_zone": [
+     {
+      "id": 24,
+      "name": "Atraxa, Praetors' Voice",
+      "mana_cost": "{G}{W}{U}{B}",
+      "mana_value": 4,
+      "types": "Legendary Creature - Phyrexian Angel Horror",
+      "is_commander": true,
+      "times_cast": 4,
+      "text": "Flying, vigilance, deathtouch, lifelink\\nAt the beginning of your end step, proliferate. (Choose any number of permanents and/or players, then give each another counter of each kind already there.)"
+     }
+    ],
+    "battlefield": [
+     {
+      "id": 14,
+      "name": "Nissa of Shadowed Boughs",
+      "types": "Legendary Planeswalker - Nissa",
+      "text": "Landfall — Whenever a land you control enters, put a loyalty counter on Nissa of Shadowed Boughs.\\n[+1]: Untap target land you control. You may have it become a 3/3 Elemental creature with haste and menace until end of turn. It's still a land.\\n[-5]: You may put a creature card with mana value less than or equal to the number of lands you control onto the battlefield from your hand or graveyard with two +1/+1 counters on it.",
+      "counters": {
+       "Loyalty": 3
+      }
+     },
+     {
+      "id": 15,
+      "name": "Vorinclex, Monstrous Raider",
+      "types": "Legendary Creature - Phyrexian Praetor",
+      "text": "Trample, haste\\nIf you would put one or more counters on a permanent or player, put twice that many of each of those kinds of counters on that permanent or player instead.\\nIf an opponent would put one or more counters on a permanent or player, they put half that many of each of those kinds of counters on that permanent or player instead, rounded down.",
+      "power": 10,
+      "toughness": 10,
+      "keywords": [
+       "Trample",
+       "Haste"
+      ],
+      "counters": {
+       "+1/+1": 4
+      }
+     },
+     {
+      "id": 16,
+      "name": "The Trickster-God's Heist",
+      "types": "Enchantment - Saga",
+      "text": "(As this Saga enters and after your draw step, add a lore counter. Sacrifice after III.)\\nI — You may exchange control of two target creatures.\\nII — You may exchange control of two target nonbasic, noncreature permanents that share a card type.\\nIII — Target player loses 3 life and you gain 3 life.",
+      "counters": {
+       "Lore": 1
+      }
+     },
+     {
+      "id": 17,
+      "name": "Island",
+      "types": "Basic Land - Island",
+      "text": "({T}: Add {U}.)"
+     },
+     {
+      "id": 18,
+      "name": "Island",
+      "types": "Basic Land - Island",
+      "text": "({T}: Add {U}.)"
+     },
+     {
+      "id": 19,
+      "name": "Swamp",
+      "types": "Basic Land - Swamp",
+      "text": "({T}: Add {B}.)"
+     },
+     {
+      "id": 20,
+      "name": "Swamp",
+      "types": "Basic Land - Swamp",
+      "text": "({T}: Add {B}.)"
+     },
+     {
+      "id": 21,
+      "name": "Forest",
+      "types": "Basic Land - Forest",
+      "text": "({T}: Add {G}.)"
+     },
+     {
+      "id": 22,
+      "name": "Forest",
+      "types": "Basic Land - Forest",
+      "text": "({T}: Add {G}.)"
+     },
+     {
+      "id": 23,
+      "name": "Goldmaw Champion",
+      "types": "Creature - Dwarf Warrior",
+      "text": "Boast — {1}{W}: Tap target creature. (Activate only if this creature attacked this turn and only once each turn.)",
+      "power": 2,
+      "toughness": 3
+     }
+    ],
+    "lands_total": 6,
+    "lands_untapped": 6,
+    "mana_available": 6,
+    "mana_sources": [
+     "Island: {T}: Add {U}.",
+     "Island: {T}: Add {U}.",
+     "Swamp: {T}: Add {B}.",
+     "Swamp: {T}: Add {B}.",
+     "Forest: {T}: Add {G}.",
+     "Forest: {T}: Add {G}."
+    ],
+    "graveyard": [
+     "Demon's Disciple",
+     "Gingerbrute",
+     "Fruit of Tizerus"
+    ],
+    "graveyard_details": [
+     {
+      "name": "Demon's Disciple",
+      "types": "Creature - Human Cleric",
+      "mana_value": 3
+     },
+     {
+      "name": "Gingerbrute",
+      "types": "Artifact Creature - Food Golem",
+      "mana_value": 1
+     },
+     {
+      "name": "Fruit of Tizerus",
+      "types": "Sorcery",
+      "mana_value": 1
+     }
+    ],
+    "graveyard_count": 3,
+    "known_library": [
+     {
+      "name": "Plains",
+      "from_top": 1
+     },
+     {
+      "name": "Forest",
+      "from_bottom": 1
+     },
+     {
+      "name": "Island",
+      "from_top": 2
+     },
+     {
+      "name": "Mountain",
+      "from_bottom": 2
+     },
+     {
+      "name": "Swamp",
+      "from_top": 3
+     }
+    ]
+   },
+   {
+    "name": "Azusa",
+    "life": 7,
+    "alive": true,
+    "hand_count": 0,
+    "library_count": 10,
+    "lands_played_this_turn": 0,
+    "max_land_plays": 1,
+    "command_zone": [
+     {
+      "id": 42,
+      "name": "Azusa, Lost but Seeking",
+      "mana_cost": "{2}{G}",
+      "mana_value": 3,
+      "types": "Legendary Creature - Human Monk",
+      "is_commander": true,
+      "times_cast": 4,
+      "text": "You may play two additional lands on each of your turns."
+     }
+    ],
+    "battlefield": [
+     {
+      "id": 37,
+      "name": "Archon of Sun's Grace",
+      "types": "Creature - Archon",
+      "text": "Flying, lifelink\\nPegasus creatures you control have lifelink.\\nConstellation — Whenever an enchantment you control enters, create a 2/2 white Pegasus creature token with flying.",
+      "power": 4,
+      "toughness": 5,
+      "keywords": [
+       "Flying",
+       "Lifelink"
+      ]
+     },
+     {
+      "id": 38,
+      "name": "Basri Ket",
+      "types": "Legendary Planeswalker - Basri",
+      "text": "[+1]: Put a +1/+1 counter on up to one target creature. It gains indestructible until end of turn.\\n[-2]: Whenever one or more nontoken creatures attack this turn, create that many 1/1 white Soldier creature tokens that are tapped and attacking.\\n[-6]: You get an emblem with \"At the beginning of combat on your turn, create a 1/1 white Soldier creature token, then put a +1/+1 counter on each creature you control.\"",
+      "counters": {
+       "Loyalty": 3
+      }
+     },
+     {
+      "id": 39,
+      "name": "Nine Lives",
+      "types": "Enchantment",
+      "text": "Hexproof\\nIf a source would deal damage to you, prevent that damage and put an incarnation counter on Nine Lives.\\nWhen there are nine or more incarnation counters on Nine Lives, exile it.\\nWhen Nine Lives leaves the battlefield, you lose the game.",
+      "keywords": [
+       "Hexproof"
+      ],
+      "counters": {
+       "Incarnation": 5
+      }
+     },
+     {
+      "id": 40,
+      "name": "Valor of the Worthy",
+      "types": "Enchantment - Aura",
+      "text": "Enchant creature\\nEnchanted creature gets +1/+1.\\nWhen enchanted creature leaves the battlefield, create a 1/1 white Spirit creature token with flying.",
+      "attached_to": "Archon of Sun's Grace",
+      "attached_to_id": 37,
+      "keywords": [
+       "Enchant:Creature"
+      ]
+     },
+     {
+      "id": 41,
+      "name": "Rankle, Master of Pranks",
+      "types": "Legendary Creature - Faerie Rogue",
+      "text": "Flying, haste\\nWhenever Rankle, Master of Pranks deals combat damage to a player, choose any number —\\n• Each player discards a card.\\n• Each player loses 1 life and draws a card.\\n• Each player sacrifices a creature.",
+      "power": 3,
+      "toughness": 3,
+      "keywords": [
+       "Flying",
+       "Haste"
+      ]
+     },
+     {
+      "id": 48,
+      "name": "Soldier Token",
+      "types": "Creature - Soldier",
+      "power": 1,
+      "toughness": 1
+     },
+     {
+      "id": 49,
+      "name": "Soldier Token",
+      "types": "Creature - Soldier",
+      "power": 1,
+      "toughness": 1
+     }
+    ],
+    "lands_total": 0,
+    "lands_untapped": 0,
+    "mana_available": 0,
+    "graveyard": [],
+    "graveyard_count": 0
+   }
+  ],
+  "hand": [
+   {
+    "id": 1,
+    "name": "Liliana, Death Mage",
+    "mana_cost": "{4}{B}{B}",
+    "mana_value": 6,
+    "types": "Legendary Planeswalker - Liliana",
+    "oracle_text": "[+1]: Return up to one target creature card from your graveyard to your hand.\\n[-3]: Destroy target creature. Its controller loses 2 life.\\n[-7]: Target opponent loses 2 life for each creature card in their graveyard."
+   },
+   {
+    "id": 2,
+    "name": "Bala Ged Recovery",
+    "mana_cost": "{2}{G}",
+    "mana_value": 3,
+    "types": "Sorcery",
+    "oracle_text": "Return target card from your graveyard to your hand.",
+    "faces": [
+     {
+      "name": "Bala Ged Recovery",
+      "mana_cost": "{2}{G}",
+      "types": "Sorcery",
+      "oracle_text": "Return target card from your graveyard to your hand."
+     },
+     {
+      "name": "Bala Ged Sanctuary",
+      "mana_cost": "no cost",
+      "types": "Land",
+      "oracle_text": "Bala Ged Sanctuary enters tapped.\\n{T}: Add {G}."
+     }
+    ]
+   },
+   {
+    "id": 3,
+    "name": "Brazen Borrower",
+    "mana_cost": "{1}{U}{U}",
+    "mana_value": 3,
+    "types": "Creature - Faerie Rogue",
+    "oracle_text": "Flash\\nFlying\\nBrazen Borrower can block only creatures with flying.",
+    "faces": [
+     {
+      "name": "Brazen Borrower",
+      "mana_cost": "{1}{U}{U}",
+      "types": "Creature - Faerie Rogue",
+      "oracle_text": "Flash\\nFlying\\nBrazen Borrower can block only creatures with flying."
+     },
+     {
+      "name": "Petty Theft",
+      "mana_cost": "{1}{U}",
+      "types": "Instant - Adventure",
+      "oracle_text": "Return target nonland permanent an opponent controls to its owner's hand."
+     }
+    ],
+    "power": 3,
+    "toughness": 1
+   },
+   {
+    "id": 4,
+    "name": "Omen of the Dead",
+    "mana_cost": "{B}",
+    "mana_value": 1,
+    "types": "Enchantment",
+    "oracle_text": "Flash\\nWhen Omen of the Dead enters, return target creature card from your graveyard to your hand.\\n{2}{B}, Sacrifice Omen of the Dead: Scry 2."
+   },
+   {
+    "id": 5,
+    "name": "Thorn Mammoth",
+    "mana_cost": "{5}{G}{G}",
+    "mana_value": 7,
+    "types": "Creature - Elephant",
+    "oracle_text": "Trample\\nWhenever Thorn Mammoth or another creature you control enters, Thorn Mammoth fights up to one target creature you don't control.",
+    "power": 6,
+    "toughness": 6
+   }
+  ],
+  "stack": [],
+  "recent_log": [],
+  "log_size": 8,
+  "known_texts": {
+   "Demon's Disciple": "{2}{B} [Creature - Human Cleric 3/1] When Demon's Disciple enters, each player sacrifices a creature or planeswalker.",
+   "Gingerbrute": "{1} [Artifact Creature - Food Golem 1/1] Haste\\n{1}: Gingerbrute can't be blocked this turn except by creatures with haste.\\n{2}, {T}, Sacrifice Gingerbrute: You gain 3 life.",
+   "Fruit of Tizerus": "{B} [Sorcery] Target player loses 2 life.\\nEscape—{3}{B}, Exile three other cards from your graveyard. (You may cast this card from your graveyard for its escape cost.)"
+  }
+ },
+ "kind": {
+  "opponents": 1,
+  "their_life": {
+   "Azusa": 7
+  },
+  "won_by": [
+   "an effect"
+  ],
+  "plays": 11,
+  "questions": 16,
+  "extra_turns": 0,
+  "shuffles": 0,
+  "attack_wins": "no",
+  "forge_ai_wins_unopposed": false,
+  "random_wins_unopposed": "0/20"
+ },
+ "measure": {},
+ "proof": {
+  "book": [
+   {
+    "ask": [
+     "choose_cards",
+     "",
+     "Order your simultaneous triggers: list all of them, the first to resolve first",
+     "MAIN1"
+    ],
+    "say": "The Trickster-God's Heist (trigger): II — You may exchange control of two target nonbasic, noncreature permanents that share a card type. (Targeting: [[]]) / The Trickster-God's Heist (trigger): III — Target player loses 3 life and you gain 3 life. (Targeting: [[]])",
+    "of": 1,
+    "then": 1
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "The Trickster-God's Heist",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Azusa, 7 life",
+    "of": 2,
+    "then": 2
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "The Trickster-God's Heist",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "The Trickster-God's Heist (yours, Battlefield) / Valor of the Worthy (Azusa's, Battlefield)",
+    "of": 6,
+    "then": 3
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 7,
+    "then": 4
+   },
+   {
+    "ask": [
+     "confirm",
+     "The Trickster-God's Heist",
+     "Yes or no",
+     "MAIN1"
+    ],
+    "say": "Yes",
+    "of": 2,
+    "then": 5
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Activate Island: {T}: Add {U}.",
+    "of": 7,
+    "then": 6
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Activate Forest: {T}: Add {G}.",
+    "of": 7,
+    "then": 7
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Petty Theft (Brazen Borrower) {1}{U}",
+    "of": 7,
+    "then": 8
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Petty Theft",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "The Trickster-God's Heist (Azusa's, Battlefield)",
+    "of": 5,
+    "then": 9
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 5,
+    "then": 10
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 5,
+    "then": 11
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Activate Island: {T}: Add {U}.",
+    "of": 9,
+    "then": 12
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Activate Swamp: {T}: Add {B}.",
+    "of": 8,
+    "then": 13
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Activate Swamp: {T}: Add {B}.",
+    "of": 8,
+    "then": 14
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Activate Forest: {T}: Add {G}.",
+    "of": 7,
+    "then": 15
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Activate Nissa of Shadowed Boughs: +1: Untap target land you control. You may have it become a 3/3 Elemental creature with haste and menace until end of turn. It's still a land.",
+    "of": 6,
+    "then": 16
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Nissa of Shadowed Boughs",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Forest (yours, Battlefield) (2 copies)",
+    "of": 3,
+    "then": 17
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 18
+   },
+   {
+    "ask": [
+     "confirm",
+     "Nissa of Shadowed Boughs",
+     "Yes or no",
+     "MAIN1"
+    ],
+    "say": "Yes",
+    "of": 2,
+    "then": 19
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast The Trickster-God's Heist {2}{U}{B}",
+    "of": 6,
+    "then": 20
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "",
+     "Order your simultaneous triggers: list all of them, the first to resolve first",
+     "MAIN1"
+    ],
+    "say": "The Trickster-God's Heist (trigger): I — You may exchange control of two target creatures. (Targeting: [[]]) / The Trickster-God's Heist (trigger): II — You may exchange control of two target nonbasic, noncreature permanents that share a card type. (Targeting: [[]])",
+    "of": 1,
+    "then": 21
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "The Trickster-God's Heist",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Basri Ket (Azusa's, Battlefield) / Nissa of Shadowed Boughs (yours, Battlefield)",
+    "of": 6,
+    "then": 22
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "The Trickster-God's Heist",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Rankle, Master of Pranks 3/3 (Azusa's, Battlefield) / Vorinclex, Monstrous Raider 10/10 (yours, Battlefield)",
+    "of": 16,
+    "then": 23
+   },
+   {
+    "ask": [
+     "confirm",
+     "The Trickster-God's Heist",
+     "Yes or no",
+     "MAIN1"
+    ],
+    "say": "Yes",
+    "of": 2,
+    "then": 24
+   },
+   {
+    "ask": [
+     "confirm",
+     "The Trickster-God's Heist",
+     "Yes or no",
+     "MAIN1"
+    ],
+    "say": "Yes",
+    "of": 2,
+    "then": 25
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Activate Basri Ket: -2: Whenever one or more nontoken creatures attack this turn, create that many 1/1 white Soldier creature tokens that are tapped and attacking.",
+    "of": 5,
+    "then": 26
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority (go on to the next step)",
+    "of": 1,
+    "then": 27
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Forest 3/3 [Haste, Menace]: Attack Azusa, 4 life, 4 untapped creature(s) / Goldmaw Champion 2/3: Attack Azusa, 4 life, 4 untapped creature(s) / Rankle, Master of Pranks 3/3 [Flying, Haste]: Attack Azusa, 4 life, 4 untapped creature(s)",
+    "of": 27,
+    "then": 28
+   },
+   {
+    "ask": [
+     "choose_entity",
+     "Basri Ket (38)'s Effect",
+     "Choose which defender to attack with Soldier Token",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Azusa, 4 life",
+    "of": 2,
+    "then": 29
+   },
+   {
+    "ask": [
+     "choose_entity",
+     "Basri Ket (38)'s Effect",
+     "Choose which defender to attack with Soldier Token",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Azusa, 4 life",
+    "of": 2,
+    "then": 30
+   },
+   {
+    "ask": [
+     "choose_entity",
+     "Basri Ket (38)'s Effect",
+     "Choose which defender to attack with Soldier Token",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Azusa, 4 life",
+    "of": 2,
+    "then": 31
+   },
+   {
+    "ask": [
+     "declare_blockers",
+     "",
+     "Declare blockers: one choice for each creature that can block",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Archon of Sun's Grace 4/5 [Flying, Lifelink]: Block Atraxa's Forest 3/3 [Haste, Menace] (attacking you) / Soldier Token 1/1: Block Atraxa's Forest 3/3 [Haste, Menace] (attacking you) / Soldier Token 1/1: Block Atraxa's Forest 3/3 [Haste, Menace] (attacking you) / Vorinclex, Monstrous Raider 10/10 [Haste, Trample]: Block Atraxa's Forest 3/3 [Haste, Menace] (attacking you)": 32,
+     "Archon of Sun's Grace 4/5 [Flying, Lifelink]: Block Atraxa's Forest 3/3 [Haste, Menace] (attacking you) / Soldier Token 1/1: Block Atraxa's Forest 3/3 [Haste, Menace] (attacking you) / Soldier Token 1/1: Block Atraxa's Forest 3/3 [Haste, Menace] (attacking you) / Vorinclex, Monstrous Raider 10/10 [Haste, Trample]: Block Atraxa's Goldmaw Champion 2/3 (attacking you)": 35,
+     "Archon of Sun's Grace 4/5 [Flying, Lifelink]: Block Atraxa's Forest 3/3 [Haste, Menace] (attacking you) / Soldier Token 1/1: Block Atraxa's Forest 3/3 [Haste, Menace] (attacking you) / Soldier Token 1/1: Block Atraxa's Forest 3/3 [Haste, Menace] (attacking you) / Vorinclex, Monstrous Raider 10/10 [Haste, Trample]: Block Atraxa's Soldier Token 1/1 #1 (attacking you)": 37,
+     "Archon of Sun's Grace 4/5 [Flying, Lifelink]: Block Atraxa's Forest 3/3 [Haste, Menace] (attacking you) / Soldier Token 1/1: Block Atraxa's Forest 3/3 [Haste, Menace] (attacking you) / Soldier Token 1/1: Block Atraxa's Forest 3/3 [Haste, Menace] (attacking you) / Vorinclex, Monstrous Raider 10/10 [Haste, Trample]: Don't block": 39,
+     "Archon of Sun's Grace 4/5 [Flying, Lifelink]: Block Atraxa's Forest 3/3 [Haste, Menace] (attacking you) / Soldier Token 1/1: Block Atraxa's Forest 3/3 [Haste, Menace] (attacking you) / Soldier Token 1/1: Block Atraxa's Goldmaw Champion 2/3 (attacking you) / Vorinclex, Monstrous Raider 10/10 [Haste, Trample]: Block Atraxa's Forest 3/3 [Haste, Menace] (attacking you)": 41,
+     "Archon of Sun's Grace 4/5 [Flying, Lifelink]: Block Atraxa's Forest 3/3 [Haste, Menace] (attacking you) / Soldier Token 1/1: Block Atraxa's Forest 3/3 [Haste, Menace] (attacking you) / Soldier Token 1/1: Block Atraxa's Goldmaw Champion 2/3 (attacking you) / Vorinclex, Monstrous Raider 10/10 [Haste, Trample]: Block Atraxa's Goldmaw Champion 2/3 (attacking you)": 43,
+     "Archon of Sun's Grace 4/5 [Flying, Lifelink]: Block Atraxa's Forest 3/3 [Haste, Menace] (attacking you) / Soldier Token 1/1: Block Atraxa's Forest 3/3 [Haste, Menace] (attacking you) / Soldier Token 1/1: Block Atraxa's Goldmaw Champion 2/3 (attacking you) / Vorinclex, Monstrous Raider 10/10 [Haste, Trample]: Block Atraxa's Soldier Token 1/1 #1 (attacking you)": 45,
+     "Archon of Sun's Grace 4/5 [Flying, Lifelink]: Block Atraxa's Forest 3/3 [Haste, Menace] (attacking you) / Soldier Token 1/1: Block Atraxa's Forest 3/3 [Haste, Menace] (attacking you) / Soldier Token 1/1: Block Atraxa's Goldmaw Champion 2/3 (attacking you) / Vorinclex, Monstrous Raider 10/10 [Haste, Trample]: Don't block": 46,
+     "Archon of Sun's Grace 4/5 [Flying, Lifelink]: Block Atraxa's Forest 3/3 [Haste, Menace] (attacking you) / Soldier Token 1/1: Block Atraxa's Forest 3/3 [Haste, Menace] (attacking you) / Soldier Token 1/1: Block Atraxa's Soldier Token 1/1 #1 (attacking you) / Vorinclex, Monstrous Raider 10/10 [Haste, Trample]: Block Atraxa's Forest 3/3 [Haste, Menace] (attacking you)": 47,
+     "Archon of Sun's Grace 4/5 [Flying, Lifelink]: Block Atraxa's Forest 3/3 [Haste, Menace] (attacking you) / Soldier Token 1/1: Block Atraxa's Forest 3/3 [Haste, Menace] (attacking you) / Soldier Token 1/1: Block Atraxa's Soldier Token 1/1 #1 (attacking you) / Vorinclex, Monstrous Raider 10/10 [Haste, Trample]: Block Atraxa's Goldmaw Champion 2/3 (attacking you)": 49,
+     "Archon of Sun's Grace 4/5 [Flying, Lifelink]: Block Atraxa's Forest 3/3 [Haste, Menace] (attacking you) / Soldier Token 1/1: Block Atraxa's Forest 3/3 [Haste, Menace] (attacking you) / Soldier Token 1/1: Block Atraxa's Soldier Token 1/1 #1 (attacking you) / Vorinclex, Monstrous Raider 10/10 [Haste, Trample]: Block Atraxa's Soldier Token 1/1 #1 (attacking you)": 50,
+     "Archon of Sun's Grace 4/5 [Flying, Lifelink]: Block Atraxa's Forest 3/3 [Haste, Menace] (attacking you) / Soldier Token 1/1: Block Atraxa's Forest 3/3 [Haste, Menace] (attacking you) / Soldier Token 1/1: Block Atraxa's Soldier Token 1/1 #1 (attacking you) / Vorinclex, Monstrous Raider 10/10 [Haste, Trample]: Block Atraxa's Soldier Token 1/1 #2 (attacking you)": 52,
+     "Archon of Sun's Grace 4/5 [Flying, Lifelink]: Block Atraxa's Forest 3/3 [Haste, Menace] (attacking you) / Soldier Token 1/1: Block Atraxa's Forest 3/3 [Haste, Menace] (attacking you) / Soldier Token 1/1: Block Atraxa's Soldier Token 1/1 #1 (attacking you) / Vorinclex, Monstrous Raider 10/10 [Haste, Trample]: Don't block": 53,
+     "Archon of Sun's Grace 4/5 [Flying, Lifelink]: Block Atraxa's Forest 3/3 [Haste, Menace] (attacking you) / Soldier Token 1/1: Block Atraxa's Forest 3/3 [Haste, Menace] (attacking you) / Soldier Token 1/1: Don't block / Vorinclex, Monstrous Raider 10/10 [Haste, Trample]: Block Atraxa's Forest 3/3 [Haste, Menace] (attacking you)": 54,
+     "Archon of Sun's Grace 4/5 [Flying, Lifelink]: Block Atraxa's Forest 3/3 [Haste, Menace] (attacking you) / Soldier Token 1/1: Block Atraxa's Forest 3/3 [Haste, Menace] (attacking you) / Soldier Token 1/1: Don't block / Vorinclex, Monstrous Raider 10/10 [Haste, Trample]: Block Atraxa's Goldmaw Champion 2/3 (attacking you)": 56,
+     "Archon of Sun's Grace 4/5 [Flying, Lifelink]: Block Atraxa's Forest 3/3 [Haste, Menace] (attacking you) / Soldier Token 1/1: Block Atraxa's Forest 3/3 [Haste, Menace] (attacking you) / Soldier Token 1/1: Don't block / Vorinclex, Monstrous Raider 10/10 [Haste, Trample]: Block Atraxa's Soldier Token 1/1 #1 (attacking you)": 57,
+     "Archon of Sun's Grace 4/5 [Flying, Lifelink]: Block Atraxa's Forest 3/3 [Haste, Menace] (attacking you) / Soldier Token 1/1: Block Atraxa's Forest 3/3 [Haste, Menace] (attacking you) / Soldier Token 1/1: Don't block / Vorinclex, Monstrous Raider 10/10 [Haste, Trample]: Don't block": 58,
+     "Archon of Sun's Grace 4/5 [Flying, Lifelink]: Block Atraxa's Forest 3/3 [Haste, Menace] (attacking you) / Soldier Token 1/1: Block Atraxa's Goldmaw Champion 2/3 (attacking you) / Soldier Token 1/1: Block Atraxa's Goldmaw Champion 2/3 (attacking you) / Vorinclex, Monstrous Raider 10/10 [Haste, Trample]: Block Atraxa's Forest 3/3 [Haste, Menace] (attacking you)": 59,
+     "Archon of Sun's Grace 4/5 [Flying, Lifelink]: Block Atraxa's Forest 3/3 [Haste, Menace] (attacking you) / Soldier Token 1/1: Block Atraxa's Goldmaw Champion 2/3 (attacking you) / Soldier Token 1/1: Block Atraxa's Goldmaw Champion 2/3 (attacking you) / Vorinclex, Monstrous Raider 10/10 [Haste, Trample]: Block Atraxa's Goldmaw Champion 2/3 (attacking you)": -1,
+     "Archon of Sun's Grace 4/5 [Flying, Lifelink]: Block Atraxa's Forest 3/3 [Haste, Menace] (attacking you) / Soldier Token 1/1: Block Atraxa's Goldmaw Champion 2/3 (attacking you) / Soldier Token 1/1: Block Atraxa's Goldmaw Champion 2/3 (attacking you) / Vorinclex, Monstrous Raider 10/10 [Haste, Trample]: Block Atraxa's Soldier Token 1/1 #1 (attacking you)": -1,
+     "Archon of Sun's Grace 4/5 [Flying, Lifelink]: Block Atraxa's Forest 3/3 [Haste, Menace] (attacking you) / Soldier Token 1/1: Block Atraxa's Goldmaw Champion 2/3 (attacking you) / Soldier Token 1/1: Block Atraxa's Goldmaw Champion 2/3 (attacking you) / Vorinclex, Monstrous Raider 10/10 [Haste, Trample]: Don't block": -1,
+     "Archon of Sun's Grace 4/5 [Flying, Lifelink]: Block Atraxa's Forest 3/3 [Haste, Menace] (attacking you) / Soldier Token 1/1: Block Atraxa's Goldmaw Champion 2/3 (attacking you) / Soldier Token 1/1: Block Atraxa's Soldier Token 1/1 #1 (attacking you) / Vorinclex, Monstrous Raider 10/10 [Haste, Trample]: Block Atraxa's Forest 3/3 [Haste, Menace] (attacking you)": 61,
+     "Archon of Sun's Grace 4/5 [Flying, Lifelink]: Block Atraxa's Forest 3/3 [Haste, Menace] (attacking you) / Soldier Token 1/1: Block Atraxa's Goldmaw Champion 2/3 (attacking you) / Soldier Token 1/1: Block Atraxa's Soldier Token 1/1 #1 (attacking you) / Vorinclex, Monstrous Raider 10/10 [Haste, Trample]: Block Atraxa's Goldmaw Champion 2/3 (attacking you)": -1,
+     "Archon of Sun's Grace 4/5 [Flying, Lifelink]: Block Atraxa's Forest 3/3 [Haste, Menace] (attacking you) / Soldier Token 1/1: Block Atraxa's Goldmaw Champion 2/3 (attacking you) / Soldier Token 1/1: Block Atraxa's Soldier Token 1/1 #1 (attacking you) / Vorinclex, Monstrous Raider 10/10 [Haste, Trample]: Block Atraxa's Soldier Token 1/1 #1 (attacking you)": -1,
+     "Archon of Sun's Grace 4/5 [Flying, Lifelink]: Block Atraxa's Forest 3/3 [Haste, Menace] (attacking you) / Soldier Token 1/1: Block Atraxa's Goldmaw Champion 2/3 (attacking you) / Soldier Token 1/1: Block Atraxa's Soldier Token 1/1 #1 (attacking you) / Vorinclex, Monstrous Raider 10/10 [Haste, Trample]: Block Atraxa's Soldier Token 1/1 #2 (attacking you)": -1,
+     "Archon of Sun's Grace 4/5 [Flying, Lifelink]: Block Atraxa's Forest 3/3 [Haste, Menace] (attacking you) / Soldier Token 1/1: Block Atraxa's Goldmaw Champion 2/3 (attacking you) / Soldier Token 1/1: Block Atraxa's Soldier Token 1/1 #1 (attacking you) / Vorinclex, Monstrous Raider 10/10 [Haste, Trample]: Don't block": -1,
+     "Archon of Sun's Grace 4/5 [Flying, Lifelink]: Block Atraxa's Forest 3/3 [Haste, Menace] (attacking you) / Soldier Token 1/1: Block Atraxa's Goldmaw Champion 2/3 (attacking you) / Soldier Token 1/1: Don't block / Vorinclex, Monstrous Raider 10/10 [Haste, Trample]: Block Atraxa's Forest 3/3 [Haste, Menace] (attacking you)": 62,
+     "Archon of Sun's Grace 4/5 [Flying, Lifelink]: Block Atraxa's Forest 3/3 [Haste, Menace] (attacking you) / Soldier Token 1/1: Block Atraxa's Goldmaw Champion 2/3 (attacking you) / Soldier Token 1/1: Don't block / Vorinclex, Monstrous Raider 10/10 [Haste, Trample]: Block Atraxa's Goldmaw Champion 2/3 (attacking you)": -1,
+     "Archon of Sun's Grace 4/5 [Flying, Lifelink]: Block Atraxa's Forest 3/3 [Haste, Menace] (attacking you) / Soldier Token 1/1: Block Atraxa's Goldmaw Champion 2/3 (attacking you) / Soldier Token 1/1: Don't block / Vorinclex, Monstrous Raider 10/10 [Haste, Trample]: Block Atraxa's Soldier Token 1/1 #1 (attacking you)": -1,
+     "Archon of Sun's Grace 4/5 [Flying, Lifelink]: Block Atraxa's Forest 3/3 [Haste, Menace] (attacking you) / Soldier Token 1/1: Block Atraxa's Goldmaw Champion 2/3 (attacking you) / Soldier Token 1/1: Don't block / Vorinclex, Monstrous Raider 10/10 [Haste, Trample]: Don't block": -1,
+     "Archon of Sun's Grace 4/5 [Flying, Lifelink]: Block Atraxa's Forest 3/3 [Haste, Menace] (attacking you) / Soldier Token 1/1: Block Atraxa's Soldier Token 1/1 #1 (attacking you) / Soldier Token 1/1: Block Atraxa's Soldier Token 1/1 #1 (attacking you) / Vorinclex, Monstrous Raider 10/10 [Haste, Trample]: Block Atraxa's Forest 3/3 [Haste, Menace] (attacking you)": 63,
+     "Archon of Sun's Grace 4/5 [Flying, Lifelink]: Block Atraxa's Forest 3/3 [Haste, Menace] (attacking you) / Soldier Token 1/1: Block Atraxa's Soldier Token 1/1 #1 (attacking you) / Soldier Token 1/1: Block Atraxa's Soldier Token 1/1 #1 (attacking you) / Vorinclex, Monstrous Raider 10/10 [Haste, Trample]: Block Atraxa's Goldmaw Champion 2/3 (attacking you)": -1,
+     "Archon of Sun's Grace 4/5 [Flying, Lifelink]: Block Atraxa's Forest 3/3 [Haste, Menace] (attacking you) / Soldier Token 1/1: Block Atraxa's Soldier Token 1/1 #1 (attacking you) / Soldier Token 1/1: Block Atraxa's Soldier Token 1/1 #1 (attacking you) / Vorinclex, Monstrous Raider 10/10 [Haste, Trample]: Block Atraxa's Soldier Token 1/1 #1 (attacking you)": -1,
+     "Archon of Sun's Grace 4/5 [Flying, Lifelink]: Block Atraxa's Forest 3/3 [Haste, Menace] (attacking you) / Soldier Token 1/1: Block Atraxa's Soldier Token 1/1 #1 (attacking you) / Soldier Token 1/1: Block Atraxa's Soldier Token 1/1 #1 (attacking you) / Vorinclex, Monstrous Raider 10/10 [Haste, Trample]: Block Atraxa's Soldier Token 1/1 #2 (attacking you)": -1,
+     "Archon of Sun's Grace 4/5 [Flying, Lifelink]: Block Atraxa's Forest 3/3 [Haste, Menace] (attacking you) / Soldier Token 1/1: Block Atraxa's Soldier Token 1/1 #1 (attacking you) / Soldier Token 1/1: Block Atraxa's Soldier Token 1/1 #1 (attacking you) / Vorinclex, Monstrous Raider 10/10 [Haste, Trample]: Don't block": -1,
+     "Archon of Sun's Grace 4/5 [Flying, Lifelink]: Block Atraxa's Forest 3/3 [Haste, Menace] (attacking you) / Soldier Token 1/1: Block Atraxa's Soldier Token 1/1 #1 (attacking you) / Soldier Token 1/1: Block Atraxa's Soldier Token 1/1 #2 (attacking you) / Vorinclex, Monstrous Raider 10/10 [Haste, Trample]: Block Atraxa's Forest 3/3 [Haste, Menace] (attacking you)": 65,
+     "Archon of Sun's Grace 4/5 [Flying, Lifelink]: Block Atraxa's Forest 3/3 [Haste, Menace] (attacking you) / Soldier Token 1/1: Block Atraxa's Soldier Token 1/1 #1 (attacking you) / Soldier Token 1/1: Block Atraxa's Soldier Token 1/1 #2 (attacking you) / Vorinclex, Monstrous Raider 10/10 [Haste, Trample]: Block Atraxa's Goldmaw Champion 2/3 (attacking you)": -1,
+     "Archon of Sun's Grace 4/5 [Flying, Lifelink]: Block Atraxa's Forest 3/3 [Haste, Menace] (attacking you) / Soldier Token 1/1: Block Atraxa's Soldier Token 1/1 #1 (attacking you) / Soldier Token 1/1: Block Atraxa's Soldier Token 1/1 #2 (attacking you) / Vorinclex, Monstrous Raider 10/10 [Haste, Trample]: Block Atraxa's Soldier Token 1/1 #1 (attacking you)": -1,
+     "Archon of Sun's Grace 4/5 [Flying, Lifelink]: Block Atraxa's Forest 3/3 [Haste, Menace] (attacking you) / Soldier Token 1/1: Block Atraxa's Soldier Token 1/1 #1 (attacking you) / Soldier Token 1/1: Block Atraxa's Soldier Token 1/1 #2 (attacking you) / Vorinclex, Monstrous Raider 10/10 [Haste, Trample]: Block Atraxa's Soldier Token 1/1 #3 (attacking you)": -1,
+     "Archon of Sun's Grace 4/5 [Flying, Lifelink]: Block Atraxa's Forest 3/3 [Haste, Menace] (attacking you) / Soldier Token 1/1: Block Atraxa's Soldier Token 1/1 #1 (attacking you) / Soldier Token 1/1: Block Atraxa's Soldier Token 1/1 #2 (attacking you) / Vorinclex, Monstrous Raider 10/10 [Haste, Trample]: Don't block": -1,
+     "Archon of Sun's Grace 4/5 [Flying, Lifelink]: Block Atraxa's Forest 3/3 [Haste, Menace] (attacking you) / Soldier Token 1/1: Block Atraxa's Soldier Token 1/1 #1 (attacking you) / Soldier Token 1/1: Don't block / Vorinclex, Monstrous Raider 10/10 [Haste, Trample]: Block Atraxa's Forest 3/3 [Haste, Menace] (attacking you)": 66,
+     "Archon of Sun's Grace 4/5 [Flying, Lifelink]: Block Atraxa's Forest 3/3 [Haste, Menace] (attacking you) / Soldier Token 1/1: Block Atraxa's Soldier Token 1/1 #1 (attacking you) / Soldier Token 1/1: Don't block / Vorinclex, Monstrous Raider 10/10 [Haste, Trample]: Block Atraxa's Goldmaw Champion 2/3 (attacking you)": -1,
+     "Archon of Sun's Grace 4/5 [Flying, Lifelink]: Block Atraxa's Forest 3/3 [Haste, Menace] (attacking you) / Soldier Token 1/1: Block Atraxa's Soldier Token 1/1 #1 (attacking you) / Soldier Token 1/1: Don't block / Vorinclex, Monstrous Raider 10/10 [Haste, Trample]: Block Atraxa's Soldier Token 1/1 #1 (attacking you)": -1,
+     "Archon of Sun's Grace 4/5 [Flying, Lifelink]: Block Atraxa's Forest 3/3 [Haste, Menace] (attacking you) / Soldier Token 1/1: Block Atraxa's Soldier Token 1/1 #1 (attacking you) / Soldier Token 1/1: Don't block / Vorinclex, Monstrous Raider 10/10 [Haste, Trample]: Block Atraxa's Soldier Token 1/1 #2 (attacking you)": -1,
+     "Archon of Sun's Grace 4/5 [Flying, Lifelink]: Block Atraxa's Forest 3/3 [Haste, Menace] (attacking you) / Soldier Token 1/1: Block Atraxa's Soldier Token 1/1 #1 (attacking you) / Soldier Token 1/1: Don't block / Vorinclex, Monstrous Raider 10/10 [Haste, Trample]: Don't block": -1,
+     "Archon of Sun's Grace 4/5 [Flying, Lifelink]: Block Atraxa's Forest 3/3 [Haste, Menace] (attacking you) / Soldier Token 1/1: Don't block / Soldier Token 1/1: Don't block / Vorinclex, Monstrous Raider 10/10 [Haste, Trample]: Block Atraxa's Forest 3/3 [Haste, Menace] (attacking you)": 67,
+     "Archon of Sun's Grace 4/5 [Flying, Lifelink]: Block Atraxa's Forest 3/3 [Haste, Menace] (attacking you) / Soldier Token 1/1: Don't block / Soldier Token 1/1: Don't block / Vorinclex, Monstrous Raider 10/10 [Haste, Trample]: Block Atraxa's Goldmaw Champion 2/3 (attacking you)": -1,
+     "Archon of Sun's Grace 4/5 [Flying, Lifelink]: Block Atraxa's Forest 3/3 [Haste, Menace] (attacking you) / Soldier Token 1/1: Don't block / Soldier Token 1/1: Don't block / Vorinclex, Monstrous Raider 10/10 [Haste, Trample]: Block Atraxa's Soldier Token 1/1 #1 (attacking you)": -1,
+     "Archon of Sun's Grace 4/5 [Flying, Lifelink]: Block Atraxa's Forest 3/3 [Haste, Menace] (attacking you) / Soldier Token 1/1: Don't block / Soldier Token 1/1: Don't block / Vorinclex, Monstrous Raider 10/10 [Haste, Trample]: Don't block": -1,
+     "Archon of Sun's Grace 4/5 [Flying, Lifelink]: Block Atraxa's Goldmaw Champion 2/3 (attacking you) / Soldier Token 1/1: Block Atraxa's Forest 3/3 [Haste, Menace] (attacking you) / Soldier Token 1/1: Block Atraxa's Forest 3/3 [Haste, Menace] (attacking you) / Vorinclex, Monstrous Raider 10/10 [Haste, Trample]: Block Atraxa's Forest 3/3 [Haste, Menace] (attacking you)": 68,
+     "Archon of Sun's Grace 4/5 [Flying, Lifelink]: Block Atraxa's Goldmaw Champion 2/3 (attacking you) / Soldier Token 1/1: Block Atraxa's Forest 3/3 [Haste, Menace] (attacking you) / Soldier Token 1/1: Block Atraxa's Forest 3/3 [Haste, Menace] (attacking you) / Vorinclex, Monstrous Raider 10/10 [Haste, Trample]: Block Atraxa's Goldmaw Champion 2/3 (attacking you)": 70,
+     "Archon of Sun's Grace 4/5 [Flying, Lifelink]: Block Atraxa's Goldmaw Champion 2/3 (attacking you) / Soldier Token 1/1: Block Atraxa's Forest 3/3 [Haste, Menace] (attacking you) / Soldier Token 1/1: Block Atraxa's Forest 3/3 [Haste, Menace] (attacking you) / Vorinclex, Monstrous Raider 10/10 [Haste, Trample]: Block Atraxa's Soldier Token 1/1 #1 (attacking you)": 72,
+     "Archon of Sun's Grace 4/5 [Flying, Lifelink]: Block Atraxa's Goldmaw Champion 2/3 (attacking you) / Soldier Token 1/1: Block Atraxa's Forest 3/3 [Haste, Menace] (attacking you) / Soldier Token 1/1: Block Atraxa's Forest 3/3 [Haste, Menace] (attacking you) / Vorinclex, Monstrous Raider 10/10 [Haste, Trample]: Don't block": 73,
+     "Archon of Sun's Grace 4/5 [Flying, Lifelink]: Block Atraxa's Goldmaw Champion 2/3 (attacking you) / Soldier Token 1/1: Block Atraxa's Forest 3/3 [Haste, Menace] (attacking you) / Soldier Token 1/1: Block Atraxa's Goldmaw Champion 2/3 (attacking you) / Vorinclex, Monstrous Raider 10/10 [Haste, Trample]: Block Atraxa's Forest 3/3 [Haste, Menace] (attacking you)": 74,
+     "Archon of Sun's Grace 4/5 [Flying, Lifelink]: Block Atraxa's Goldmaw Champion 2/3 (attacking you) / Soldier Token 1/1: Block Atraxa's Forest 3/3 [Haste, Menace] (attacking you) / Soldier Token 1/1: Block Atraxa's Goldmaw Champion 2/3 (attacking you) / Vorinclex, Monstrous Raider 10/10 [Haste, Trample]: Block Atraxa's Goldmaw Champion 2/3 (attacking you)": -1,
+     "Archon of Sun's Grace 4/5 [Flying, Lifelink]: Block Atraxa's Goldmaw Champion 2/3 (attacking you) / Soldier Token 1/1: Block Atraxa's Forest 3/3 [Haste, Menace] (attacking you) / Soldier Token 1/1: Block Atraxa's Goldmaw Champion 2/3 (attacking you) / Vorinclex, Monstrous Raider 10/10 [Haste, Trample]: Block Atraxa's Soldier Token 1/1 #1 (attacking you)": -1,
+     "Archon of Sun's Grace 4/5 [Flying, Lifelink]: Block Atraxa's Goldmaw Champion 2/3 (attacking you) / Soldier Token 1/1: Block Atraxa's Forest 3/3 [Haste, Menace] (attacking you) / Soldier Token 1/1: Block Atraxa's Goldmaw Champion 2/3 (attacking you) / Vorinclex, Monstrous Raider 10/10 [Haste, Trample]: Don't block": -1,
+     "Archon of Sun's Grace 4/5 [Flying, Lifelink]: Block Atraxa's Goldmaw Champion 2/3 (attacking you) / Soldier Token 1/1: Block Atraxa's Forest 3/3 [Haste, Menace] (attacking you) / Soldier Token 1/1: Block Atraxa's Soldier Token 1/1 #1 (attacking you) / Vorinclex, Monstrous Raider 10/10 [Haste, Trample]: Block Atraxa's Forest 3/3 [Haste, Menace] (attacking you)": 76,
+     "Archon of Sun's Grace 4/5 [Flying, Lifelink]: Block Atraxa's Goldmaw Champion 2/3 (attacking you) / Soldier Token 1/1: Block Atraxa's Forest 3/3 [Haste, Menace] (attacking you) / Soldier Token 1/1: Block Atraxa's Soldier Token 1/1 #1 (attacking you) / Vorinclex, Monstrous Raider 10/10 [Haste, Trample]: Block Atraxa's Goldmaw Champion 2/3 (attacking you)": -1,
+     "Archon of Sun's Grace 4/5 [Flying, Lifelink]: Block Atraxa's Goldmaw Champion 2/3 (attacking you) / Soldier Token 1/1: Block Atraxa's Forest 3/3 [Haste, Menace] (attacking you) / Soldier Token 1/1: Block Atraxa's Soldier Token 1/1 #1 (attacking you) / Vorinclex, Monstrous Raider 10/10 [Haste, Trample]: Block Atraxa's Soldier Token 1/1 #1 (attacking you)": -1,
+     "Archon of Sun's Grace 4/5 [Flying, Lifelink]: Block Atraxa's Goldmaw Champion 2/3 (attacking you) / Soldier Token 1/1: Block Atraxa's Forest 3/3 [Haste, Menace] (attacking you) / Soldier Token 1/1: Block Atraxa's Soldier Token 1/1 #1 (attacking you) / Vorinclex, Monstrous Raider 10/10 [Haste, Trample]: Block Atraxa's Soldier Token 1/1 #2 (attacking you)": -1,
+     "Archon of Sun's Grace 4/5 [Flying, Lifelink]: Block Atraxa's Goldmaw Champion 2/3 (attacking you) / Soldier Token 1/1: Block Atraxa's Forest 3/3 [Haste, Menace] (attacking you) / Soldier Token 1/1: Block Atraxa's Soldier Token 1/1 #1 (attacking you) / Vorinclex, Monstrous Raider 10/10 [Haste, Trample]: Don't block": -1,
+     "Archon of Sun's Grace 4/5 [Flying, Lifelink]: Block Atraxa's Goldmaw Champion 2/3 (attacking you) / Soldier Token 1/1: Block Atraxa's Forest 3/3 [Haste, Menace] (attacking you) / Soldier Token 1/1: Don't block / Vorinclex, Monstrous Raider 10/10 [Haste, Trample]: Block Atraxa's Forest 3/3 [Haste, Menace] (attacking you)": 77,
+     "Archon of Sun's Grace 4/5 [Flying, Lifelink]: Block Atraxa's Goldmaw Champion 2/3 (attacking you) / Soldier Token 1/1: Block Atraxa's Forest 3/3 [Haste, Menace] (attacking you) / Soldier Token 1/1: Don't block / Vorinclex, Monstrous Raider 10/10 [Haste, Trample]: Block Atraxa's Goldmaw Champion 2/3 (attacking you)": -1,
+     "Archon of Sun's Grace 4/5 [Flying, Lifelink]: Block Atraxa's Goldmaw Champion 2/3 (attacking you) / Soldier Token 1/1: Block Atraxa's Forest 3/3 [Haste, Menace] (attacking you) / Soldier Token 1/1: Don't block / Vorinclex, Monstrous Raider 10/10 [Haste, Trample]: Block Atraxa's Soldier Token 1/1 #1 (attacking you)": -1,
+     "Archon of Sun's Grace 4/5 [Flying, Lifelink]: Block Atraxa's Goldmaw Champion 2/3 (attacking you) / Soldier Token 1/1: Block Atraxa's Forest 3/3 [Haste, Menace] (attacking you) / Soldier Token 1/1: Don't block / Vorinclex, Monstrous Raider 10/10 [Haste, Trample]: Don't block": -1,
+     "Archon of Sun's Grace 4/5 [Flying, Lifelink]: Block Atraxa's Goldmaw Champion 2/3 (attacking you) / Soldier Token 1/1: Block Atraxa's Goldmaw Champion 2/3 (attacking you) / Soldier Token 1/1: Block Atraxa's Goldmaw Champion 2/3 (attacking you) / Vorinclex, Monstrous Raider 10/10 [Haste, Trample]: Block Atraxa's Forest 3/3 [Haste, Menace] (attacking you)": -1,
+     "Archon of Sun's Grace 4/5 [Flying, Lifelink]: Block Atraxa's Goldmaw Champion 2/3 (attacking you) / Soldier Token 1/1: Block Atraxa's Goldmaw Champion 2/3 (attacking you) / Soldier Token 1/1: Block Atraxa's Goldmaw Champion 2/3 (attacking you) / Vorinclex, Monstrous Raider 10/10 [Haste, Trample]: Block Atraxa's Goldmaw Champion 2/3 (attacking you)": 78,
+     "Archon of Sun's Grace 4/5 [Flying, Lifelink]: Block Atraxa's Goldmaw Champion 2/3 (attacking you) / Soldier Token 1/1: Block Atraxa's Goldmaw Champion 2/3 (attacking you) / Soldier Token 1/1: Block Atraxa's Goldmaw Champion 2/3 (attacking you) / Vorinclex, Monstrous Raider 10/10 [Haste, Trample]: Block Atraxa's Soldier Token 1/1 #1 (attacking you)": 81,
+     "Archon of Sun's Grace 4/5 [Flying, Lifelink]: Block Atraxa's Goldmaw Champion 2/3 (attacking you) / Soldier Token 1/1: Block Atraxa's Goldmaw Champion 2/3 (attacking you) / Soldier Token 1/1: Block Atraxa's Goldmaw Champion 2/3 (attacking you) / Vorinclex, Monstrous Raider 10/10 [Haste, Trample]: Don't block": 83,
+     "Archon of Sun's Grace 4/5 [Flying, Lifelink]: Block Atraxa's Goldmaw Champion 2/3 (attacking you) / Soldier Token 1/1: Block Atraxa's Goldmaw Champion 2/3 (attacking you) / Soldier Token 1/1: Block Atraxa's Soldier Token 1/1 #1 (attacking you) / Vorinclex, Monstrous Raider 10/10 [Haste, Trample]: Block Atraxa's Forest 3/3 [Haste, Menace] (attacking you)": -1,
+     "Archon of Sun's Grace 4/5 [Flying, Lifelink]: Block Atraxa's Goldmaw Champion 2/3 (attacking you) / Soldier Token 1/1: Block Atraxa's Goldmaw Champion 2/3 (attacking you) / Soldier Token 1/1: Block Atraxa's Soldier Token 1/1 #1 (attacking you) / Vorinclex, Monstrous Raider 10/10 [Haste, Trample]: Block Atraxa's Goldmaw Champion 2/3 (attacking you)": 85,
+     "Archon of Sun's Grace 4/5 [Flying, Lifelink]: Block Atraxa's Goldmaw Champion 2/3 (attacking you) / Soldier Token 1/1: Block Atraxa's Goldmaw Champion 2/3 (attacking you) / Soldier Token 1/1: Block Atraxa's Soldier Token 1/1 #1 (attacking you) / Vorinclex, Monstrous Raider 10/10 [Haste, Trample]: Block Atraxa's Soldier Token 1/1 #1 (attacking you)": 87,
+     "Archon of Sun's Grace 4/5 [Flying, Lifelink]: Block Atraxa's Goldmaw Champion 2/3 (attacking you) / Soldier Token 1/1: Block Atraxa's Goldmaw Champion 2/3 (attacking you) / Soldier Token 1/1: Block Atraxa's Soldier Token 1/1 #1 (attacking you) / Vorinclex, Monstrous Raider 10/10 [Haste, Trample]: Block Atraxa's Soldier Token 1/1 #2 (attacking you)": 89,
+     "Archon of Sun's Grace 4/5 [Flying, Lifelink]: Block Atraxa's Goldmaw Champion 2/3 (attacking you) / Soldier Token 1/1: Block Atraxa's Goldmaw Champion 2/3 (attacking you) / Soldier Token 1/1: Block Atraxa's Soldier Token 1/1 #1 (attacking you) / Vorinclex, Monstrous Raider 10/10 [Haste, Trample]: Don't block": 90,
+     "Archon of Sun's Grace 4/5 [Flying, Lifelink]: Block Atraxa's Goldmaw Champion 2/3 (attacking you) / Soldier Token 1/1: Block Atraxa's Goldmaw Champion 2/3 (attacking you) / Soldier Token 1/1: Don't block / Vorinclex, Monstrous Raider 10/10 [Haste, Trample]: Block Atraxa's Forest 3/3 [Haste, Menace] (attacking you)": -1,
+     "Archon of Sun's Grace 4/5 [Flying, Lifelink]: Block Atraxa's Goldmaw Champion 2/3 (attacking you) / Soldier Token 1/1: Block Atraxa's Goldmaw Champion 2/3 (attacking you) / Soldier Token 1/1: Don't block / Vorinclex, Monstrous Raider 10/10 [Haste, Trample]: Block Atraxa's Goldmaw Champion 2/3 (attacking you)": 91,
+     "Archon of Sun's Grace 4/5 [Flying, Lifelink]: Block Atraxa's Goldmaw Champion 2/3 (attacking you) / Soldier Token 1/1: Block Atraxa's Goldmaw Champion 2/3 (attacking you) / Soldier Token 1/1: Don't block / Vorinclex, Monstrous Raider 10/10 [Haste, Trample]: Block Atraxa's Soldier Token 1/1 #1 (attacking you)": 93,
+     "Archon of Sun's Grace 4/5 [Flying, Lifelink]: Block Atraxa's Goldmaw Champion 2/3 (attacking you) / Soldier Token 1/1: Block Atraxa's Goldmaw Champion 2/3 (attacking you) / Soldier Token 1/1: Don't block / Vorinclex, Monstrous Raider 10/10 [Haste, Trample]: Don't block": 94,
+     "Archon of Sun's Grace 4/5 [Flying, Lifelink]: Block Atraxa's Goldmaw Champion 2/3 (attacking you) / Soldier Token 1/1: Block Atraxa's Soldier Token 1/1 #1 (attacking you) / Soldier Token 1/1: Block Atraxa's Soldier Token 1/1 #1 (attacking you) / Vorinclex, Monstrous Raider 10/10 [Haste, Trample]: Block Atraxa's Forest 3/3 [Haste, Menace] (attacking you)": -1,
+     "Archon of Sun's Grace 4/5 [Flying, Lifelink]: Block Atraxa's Goldmaw Champion 2/3 (attacking you) / Soldier Token 1/1: Block Atraxa's Soldier Token 1/1 #1 (attacking you) / Soldier Token 1/1: Block Atraxa's Soldier Token 1/1 #1 (attacking you) / Vorinclex, Monstrous Raider 10/10 [Haste, Trample]: Block Atraxa's Goldmaw Champion 2/3 (attacking you)": 95,
+     "Archon of Sun's Grace 4/5 [Flying, Lifelink]: Block Atraxa's Goldmaw Champion 2/3 (attacking you) / Soldier Token 1/1: Block Atraxa's Soldier Token 1/1 #1 (attacking you) / Soldier Token 1/1: Block Atraxa's Soldier Token 1/1 #1 (attacking you) / Vorinclex, Monstrous Raider 10/10 [Haste, Trample]: Block Atraxa's Soldier Token 1/1 #1 (attacking you)": 97,
+     "Archon of Sun's Grace 4/5 [Flying, Lifelink]: Block Atraxa's Goldmaw Champion 2/3 (attacking you) / Soldier Token 1/1: Block Atraxa's Soldier Token 1/1 #1 (attacking you) / Soldier Token 1/1: Block Atraxa's Soldier Token 1/1 #1 (attacking you) / Vorinclex, Monstrous Raider 10/10 [Haste, Trample]: Block Atraxa's Soldier Token 1/1 #2 (attacking you)": 99,
+     "Archon of Sun's Grace 4/5 [Flying, Lifelink]: Block Atraxa's Goldmaw Champion 2/3 (attacking you) / Soldier Token 1/1: Block Atraxa's Soldier Token 1/1 #1 (attacking you) / Soldier Token 1/1: Block Atraxa's Soldier Token 1/1 #1 (attacking you) / Vorinclex, Monstrous Raider 10/10 [Haste, Trample]: Don't block": 100,
+     "Archon of Sun's Grace 4/5 [Flying, Lifelink]: Block Atraxa's Goldmaw Champion 2/3 (attacking you) / Soldier Token 1/1: Block Atraxa's Soldier Token 1/1 #1 (attacking you) / Soldier Token 1/1: Block Atraxa's Soldier Token 1/1 #2 (attacking you) / Vorinclex, Monstrous Raider 10/10 [Haste, Trample]: Block Atraxa's Forest 3/3 [Haste, Menace] (attacking you)": -1,
+     "Archon of Sun's Grace 4/5 [Flying, Lifelink]: Block Atraxa's Goldmaw Champion 2/3 (attacking you) / Soldier Token 1/1: Block Atraxa's Soldier Token 1/1 #1 (attacking you) / Soldier Token 1/1: Block Atraxa's Soldier Token 1/1 #2 (attacking you) / Vorinclex, Monstrous Raider 10/10 [Haste, Trample]: Block Atraxa's Goldmaw Champion 2/3 (attacking you)": 101,
+     "Archon of Sun's Grace 4/5 [Flying, Lifelink]: Block Atraxa's Goldmaw Champion 2/3 (attacking you) / Soldier Token 1/1: Block Atraxa's Soldier Token 1/1 #1 (attacking you) / Soldier Token 1/1: Block Atraxa's Soldier Token 1/1 #2 (attacking you) / Vorinclex, Monstrous Raider 10/10 [Haste, Trample]: Block Atraxa's Soldier Token 1/1 #1 (attacking you)": 102,
+     "Archon of Sun's Grace 4/5 [Flying, Lifelink]: Block Atraxa's Goldmaw Champion 2/3 (attacking you) / Soldier Token 1/1: Block Atraxa's Soldier Token 1/1 #1 (attacking you) / Soldier Token 1/1: Block Atraxa's Soldier Token 1/1 #2 (attacking you) / Vorinclex, Monstrous Raider 10/10 [Haste, Trample]: Block Atraxa's Soldier Token 1/1 #3 (attacking you)": -1,
+     "Archon of Sun's Grace 4/5 [Flying, Lifelink]: Block Atraxa's Goldmaw Champion 2/3 (attacking you) / Soldier Token 1/1: Block Atraxa's Soldier Token 1/1 #1 (attacking you) / Soldier Token 1/1: Block Atraxa's Soldier Token 1/1 #2 (attacking you) / Vorinclex, Monstrous Raider 10/10 [Haste, Trample]: Don't block": -1,
+     "Archon of Sun's Grace 4/5 [Flying, Lifelink]: Block Atraxa's Goldmaw Champion 2/3 (attacking you) / Soldier Token 1/1: Block Atraxa's Soldier Token 1/1 #1 (attacking you) / Soldier Token 1/1: Don't block / Vorinclex, Monstrous Raider 10/10 [Haste, Trample]: Block Atraxa's Forest 3/3 [Haste, Menace] (attacking you)": -1,
+     "Archon of Sun's Grace 4/5 [Flying, Lifelink]: Block Atraxa's Goldmaw Champion 2/3 (attacking you) / Soldier Token 1/1: Block Atraxa's Soldier Token 1/1 #1 (attacking you) / Soldier Token 1/1: Don't block / Vorinclex, Monstrous Raider 10/10 [Haste, Trample]: Block Atraxa's Goldmaw Champion 2/3 (attacking you)": 103,
+     "Archon of Sun's Grace 4/5 [Flying, Lifelink]: Block Atraxa's Goldmaw Champion 2/3 (attacking you) / Soldier Token 1/1: Block Atraxa's Soldier Token 1/1 #1 (attacking you) / Soldier Token 1/1: Don't block / Vorinclex, Monstrous Raider 10/10 [Haste, Trample]: Block Atraxa's Soldier Token 1/1 #1 (attacking you)": 104,
+     "Archon of Sun's Grace 4/5 [Flying, Lifelink]: Block Atraxa's Goldmaw Champion 2/3 (attacking you) / Soldier Token 1/1: Block Atraxa's Soldier Token 1/1 #1 (attacking you) / Soldier Token 1/1: Don't block / Vorinclex, Monstrous Raider 10/10 [Haste, Trample]: Block Atraxa's Soldier Token 1/1 #2 (attacking you)": -1,
+     "Archon of Sun's Grace 4/5 [Flying, Lifelink]: Block Atraxa's Goldmaw Champion 2/3 (attacking you) / Soldier Token 1/1: Block Atraxa's Soldier Token 1/1 #1 (attacking you) / Soldier Token 1/1: Don't block / Vorinclex, Monstrous Raider 10/10 [Haste, Trample]: Don't block": -1,
+     "Archon of Sun's Grace 4/5 [Flying, Lifelink]: Block Atraxa's Goldmaw Champion 2/3 (attacking you) / Soldier Token 1/1: Don't block / Soldier Token 1/1: Don't block / Vorinclex, Monstrous Raider 10/10 [Haste, Trample]: Block Atraxa's Forest 3/3 [Haste, Menace] (attacking you)": -1,
+     "Archon of Sun's Grace 4/5 [Flying, Lifelink]: Block Atraxa's Goldmaw Champion 2/3 (attacking you) / Soldier Token 1/1: Don't block / Soldier Token 1/1: Don't block / Vorinclex, Monstrous Raider 10/10 [Haste, Trample]: Block Atraxa's Goldmaw Champion 2/3 (attacking you)": 105,
+     "Archon of Sun's Grace 4/5 [Flying, Lifelink]: Block Atraxa's Goldmaw Champion 2/3 (attacking you) / Soldier Token 1/1: Don't block / Soldier Token 1/1: Don't block / Vorinclex, Monstrous Raider 10/10 [Haste, Trample]: Block Atraxa's Soldier Token 1/1 #1 (attacking you)": -1,
+     "Archon of Sun's Grace 4/5 [Flying, Lifelink]: Block Atraxa's Goldmaw Champion 2/3 (attacking you) / Soldier Token 1/1: Don't block / Soldier Token 1/1: Don't block / Vorinclex, Monstrous Raider 10/10 [Haste, Trample]: Don't block": -1,
+     "Archon of Sun's Grace 4/5 [Flying, Lifelink]: Block Atraxa's Rankle, Master of Pranks 3/3 [Flying, Haste] (attacking you) / Soldier Token 1/1: Block Atraxa's Forest 3/3 [Haste, Menace] (attacking you) / Soldier Token 1/1: Block Atraxa's Forest 3/3 [Haste, Menace] (attacking you) / Vorinclex, Monstrous Raider 10/10 [Haste, Trample]: Block Atraxa's Forest 3/3 [Haste, Menace] (attacking you)": 106,
+     "Archon of Sun's Grace 4/5 [Flying, Lifelink]: Block Atraxa's Rankle, Master of Pranks 3/3 [Flying, Haste] (attacking you) / Soldier Token 1/1: Block Atraxa's Forest 3/3 [Haste, Menace] (attacking you) / Soldier Token 1/1: Block Atraxa's Forest 3/3 [Haste, Menace] (attacking you) / Vorinclex, Monstrous Raider 10/10 [Haste, Trample]: Block Atraxa's Goldmaw Champion 2/3 (attacking you)": 108,
+     "Archon of Sun's Grace 4/5 [Flying, Lifelink]: Block Atraxa's Rankle, Master of Pranks 3/3 [Flying, Haste] (attacking you) / Soldier Token 1/1: Block Atraxa's Forest 3/3 [Haste, Menace] (attacking you) / Soldier Token 1/1: Block Atraxa's Forest 3/3 [Haste, Menace] (attacking you) / Vorinclex, Monstrous Raider 10/10 [Haste, Trample]: Block Atraxa's Soldier Token 1/1 #1 (attacking you)": 109,
+     "Archon of Sun's Grace 4/5 [Flying, Lifelink]: Block Atraxa's Rankle, Master of Pranks 3/3 [Flying, Haste] (attacking you) / Soldier Token 1/1: Block Atraxa's Forest 3/3 [Haste, Menace] (attacking you) / Soldier Token 1/1: Block Atraxa's Forest 3/3 [Haste, Menace] (attacking you) / Vorinclex, Monstrous Raider 10/10 [Haste, Trample]: Don't block": 110,
+     "Archon of Sun's Grace 4/5 [Flying, Lifelink]: Block Atraxa's Rankle, Master of Pranks 3/3 [Flying, Haste] (attacking you) / Soldier Token 1/1: Block Atraxa's Forest 3/3 [Haste, Menace] (attacking you) / Soldier Token 1/1: Block Atraxa's Goldmaw Champion 2/3 (attacking you) / Vorinclex, Monstrous Raider 10/10 [Haste, Trample]: Block Atraxa's Forest 3/3 [Haste, Menace] (attacking you)": 111,
+     "Archon of Sun's Grace 4/5 [Flying, Lifelink]: Block Atraxa's Rankle, Master of Pranks 3/3 [Flying, Haste] (attacking you) / Soldier Token 1/1: Block Atraxa's Forest 3/3 [Haste, Menace] (attacking you) / Soldier Token 1/1: Block Atraxa's Goldmaw Champion 2/3 (attacking you) / Vorinclex, Monstrous Raider 10/10 [Haste, Trample]: Block Atraxa's Goldmaw Champion 2/3 (attacking you)": -1,
+     "Archon of Sun's Grace 4/5 [Flying, Lifelink]: Block Atraxa's Rankle, Master of Pranks 3/3 [Flying, Haste] (attacking you) / Soldier Token 1/1: Block Atraxa's Forest 3/3 [Haste, Menace] (attacking you) / Soldier Token 1/1: Block Atraxa's Goldmaw Champion 2/3 (attacking you) / Vorinclex, Monstrous Raider 10/10 [Haste, Trample]: Block Atraxa's Soldier Token 1/1 #1 (attacking you)": -1,
+     "Archon of Sun's Grace 4/5 [Flying, Lifelink]: Block Atraxa's Rankle, Master of Pranks 3/3 [Flying, Haste] (attacking you) / Soldier Token 1/1: Block Atraxa's Forest 3/3 [Haste, Menace] (attacking you) / Soldier Token 1/1: Block Atraxa's Goldmaw Champion 2/3 (attacking you) / Vorinclex, Monstrous Raider 10/10 [Haste, Trample]: Don't block": -1,
+     "Archon of Sun's Grace 4/5 [Flying, Lifelink]: Block Atraxa's Rankle, Master of Pranks 3/3 [Flying, Haste] (attacking you) / Soldier Token 1/1: Block Atraxa's Forest 3/3 [Haste, Menace] (attacking you) / Soldier Token 1/1: Block Atraxa's Soldier Token 1/1 #1 (attacking you) / Vorinclex, Monstrous Raider 10/10 [Haste, Trample]: Block Atraxa's Forest 3/3 [Haste, Menace] (attacking you)": 112,
+     "Archon of Sun's Grace 4/5 [Flying, Lifelink]: Block Atraxa's Rankle, Master of Pranks 3/3 [Flying, Haste] (attacking you) / Soldier Token 1/1: Block Atraxa's Forest 3/3 [Haste, Menace] (attacking you) / Soldier Token 1/1: Block Atraxa's Soldier Token 1/1 #1 (attacking you) / Vorinclex, Monstrous Raider 10/10 [Haste, Trample]: Block Atraxa's Goldmaw Champion 2/3 (attacking you)": -1,
+     "Archon of Sun's Grace 4/5 [Flying, Lifelink]: Block Atraxa's Rankle, Master of Pranks 3/3 [Flying, Haste] (attacking you) / Soldier Token 1/1: Block Atraxa's Forest 3/3 [Haste, Menace] (attacking you) / Soldier Token 1/1: Block Atraxa's Soldier Token 1/1 #1 (attacking you) / Vorinclex, Monstrous Raider 10/10 [Haste, Trample]: Block Atraxa's Soldier Token 1/1 #1 (attacking you)": -1,
+     "Archon of Sun's Grace 4/5 [Flying, Lifelink]: Block Atraxa's Rankle, Master of Pranks 3/3 [Flying, Haste] (attacking you) / Soldier Token 1/1: Block Atraxa's Forest 3/3 [Haste, Menace] (attacking you) / Soldier Token 1/1: Block Atraxa's Soldier Token 1/1 #1 (attacking you) / Vorinclex, Monstrous Raider 10/10 [Haste, Trample]: Block Atraxa's Soldier Token 1/1 #2 (attacking you)": -1,
+     "Archon of Sun's Grace 4/5 [Flying, Lifelink]: Block Atraxa's Rankle, Master of Pranks 3/3 [Flying, Haste] (attacking you) / Soldier Token 1/1: Block Atraxa's Forest 3/3 [Haste, Menace] (attacking you) / Soldier Token 1/1: Block Atraxa's Soldier Token 1/1 #1 (attacking you) / Vorinclex, Monstrous Raider 10/10 [Haste, Trample]: Don't block": -1,
+     "Archon of Sun's Grace 4/5 [Flying, Lifelink]: Block Atraxa's Rankle, Master of Pranks 3/3 [Flying, Haste] (attacking you) / Soldier Token 1/1: Block Atraxa's Forest 3/3 [Haste, Menace] (attacking you) / Soldier Token 1/1: Don't block / Vorinclex, Monstrous Raider 10/10 [Haste, Trample]: Block Atraxa's Forest 3/3 [Haste, Menace] (attacking you)": 113,
+     "Archon of Sun's Grace 4/5 [Flying, Lifelink]: Block Atraxa's Rankle, Master of Pranks 3/3 [Flying, Haste] (attacking you) / Soldier Token 1/1: Block Atraxa's Forest 3/3 [Haste, Menace] (attacking you) / Soldier Token 1/1: Don't block / Vorinclex, Monstrous Raider 10/10 [Haste, Trample]: Block Atraxa's Goldmaw Champion 2/3 (attacking you)": -1,
+     "Archon of Sun's Grace 4/5 [Flying, Lifelink]: Block Atraxa's Rankle, Master of Pranks 3/3 [Flying, Haste] (attacking you) / Soldier Token 1/1: Block Atraxa's Forest 3/3 [Haste, Menace] (attacking you) / Soldier Token 1/1: Don't block / Vorinclex, Monstrous Raider 10/10 [Haste, Trample]: Block Atraxa's Soldier Token 1/1 #1 (attacking you)": -1,
+     "Archon of Sun's Grace 4/5 [Flying, Lifelink]: Block Atraxa's Rankle, Master of Pranks 3/3 [Flying, Haste] (attacking you) / Soldier Token 1/1: Block Atraxa's Forest 3/3 [Haste, Menace] (attacking you) / Soldier Token 1/1: Don't block / Vorinclex, Monstrous Raider 10/10 [Haste, Trample]: Don't block": -1,
+     "Archon of Sun's Grace 4/5 [Flying, Lifelink]: Block Atraxa's Rankle, Master of Pranks 3/3 [Flying, Haste] (attacking you) / Soldier Token 1/1: Block Atraxa's Goldmaw Champion 2/3 (attacking you) / Soldier Token 1/1: Block Atraxa's Goldmaw Champion 2/3 (attacking you) / Vorinclex, Monstrous Raider 10/10 [Haste, Trample]: Block Atraxa's Forest 3/3 [Haste, Menace] (attacking you)": -1,
+     "Archon of Sun's Grace 4/5 [Flying, Lifelink]: Block Atraxa's Rankle, Master of Pranks 3/3 [Flying, Haste] (attacking you) / Soldier Token 1/1: Block Atraxa's Goldmaw Champion 2/3 (attacking you) / Soldier Token 1/1: Block Atraxa's Goldmaw Champion 2/3 (attacking you) / Vorinclex, Monstrous Raider 10/10 [Haste, Trample]: Block Atraxa's Goldmaw Champion 2/3 (attacking you)": 114,
+     "Archon of Sun's Grace 4/5 [Flying, Lifelink]: Block Atraxa's Rankle, Master of Pranks 3/3 [Flying, Haste] (attacking you) / Soldier Token 1/1: Block Atraxa's Goldmaw Champion 2/3 (attacking you) / Soldier Token 1/1: Block Atraxa's Goldmaw Champion 2/3 (attacking you) / Vorinclex, Monstrous Raider 10/10 [Haste, Trample]: Block Atraxa's Soldier Token 1/1 #1 (attacking you)": 116,
+     "Archon of Sun's Grace 4/5 [Flying, Lifelink]: Block Atraxa's Rankle, Master of Pranks 3/3 [Flying, Haste] (attacking you) / Soldier Token 1/1: Block Atraxa's Goldmaw Champion 2/3 (attacking you) / Soldier Token 1/1: Block Atraxa's Goldmaw Champion 2/3 (attacking you) / Vorinclex, Monstrous Raider 10/10 [Haste, Trample]: Don't block": 117,
+     "Archon of Sun's Grace 4/5 [Flying, Lifelink]: Block Atraxa's Rankle, Master of Pranks 3/3 [Flying, Haste] (attacking you) / Soldier Token 1/1: Block Atraxa's Goldmaw Champion 2/3 (attacking you) / Soldier Token 1/1: Block Atraxa's Soldier Token 1/1 #1 (attacking you) / Vorinclex, Monstrous Raider 10/10 [Haste, Trample]: Block Atraxa's Forest 3/3 [Haste, Menace] (attacking you)": -1,
+     "Archon of Sun's Grace 4/5 [Flying, Lifelink]: Block Atraxa's Rankle, Master of Pranks 3/3 [Flying, Haste] (attacking you) / Soldier Token 1/1: Block Atraxa's Goldmaw Champion 2/3 (attacking you) / Soldier Token 1/1: Block Atraxa's Soldier Token 1/1 #1 (attacking you) / Vorinclex, Monstrous Raider 10/10 [Haste, Trample]: Block Atraxa's Goldmaw Champion 2/3 (attacking you)": 118,
+     "Archon of Sun's Grace 4/5 [Flying, Lifelink]: Block Atraxa's Rankle, Master of Pranks 3/3 [Flying, Haste] (attacking you) / Soldier Token 1/1: Block Atraxa's Goldmaw Champion 2/3 (attacking you) / Soldier Token 1/1: Block Atraxa's Soldier Token 1/1 #1 (attacking you) / Vorinclex, Monstrous Raider 10/10 [Haste, Trample]: Block Atraxa's Soldier Token 1/1 #1 (attacking you)": 119,
+     "Archon of Sun's Grace 4/5 [Flying, Lifelink]: Block Atraxa's Rankle, Master of Pranks 3/3 [Flying, Haste] (attacking you) / Soldier Token 1/1: Block Atraxa's Goldmaw Champion 2/3 (attacking you) / Soldier Token 1/1: Block Atraxa's Soldier Token 1/1 #1 (attacking you) / Vorinclex, Monstrous Raider 10/10 [Haste, Trample]: Block Atraxa's Soldier Token 1/1 #2 (attacking you)": -1,
+     "Archon of Sun's Grace 4/5 [Flying, Lifelink]: Block Atraxa's Rankle, Master of Pranks 3/3 [Flying, Haste] (attacking you) / Soldier Token 1/1: Block Atraxa's Goldmaw Champion 2/3 (attacking you) / Soldier Token 1/1: Block Atraxa's Soldier Token 1/1 #1 (attacking you) / Vorinclex, Monstrous Raider 10/10 [Haste, Trample]: Don't block": -1,
+     "Archon of Sun's Grace 4/5 [Flying, Lifelink]: Block Atraxa's Rankle, Master of Pranks 3/3 [Flying, Haste] (attacking you) / Soldier Token 1/1: Block Atraxa's Goldmaw Champion 2/3 (attacking you) / Soldier Token 1/1: Don't block / Vorinclex, Monstrous Raider 10/10 [Haste, Trample]: Block Atraxa's Forest 3/3 [Haste, Menace] (attacking you)": -1,
+     "Archon of Sun's Grace 4/5 [Flying, Lifelink]: Block Atraxa's Rankle, Master of Pranks 3/3 [Flying, Haste] (attacking you) / Soldier Token 1/1: Block Atraxa's Goldmaw Champion 2/3 (attacking you) / Soldier Token 1/1: Don't block / Vorinclex, Monstrous Raider 10/10 [Haste, Trample]: Block Atraxa's Goldmaw Champion 2/3 (attacking you)": 120,
+     "Archon of Sun's Grace 4/5 [Flying, Lifelink]: Block Atraxa's Rankle, Master of Pranks 3/3 [Flying, Haste] (attacking you) / Soldier Token 1/1: Block Atraxa's Goldmaw Champion 2/3 (attacking you) / Soldier Token 1/1: Don't block / Vorinclex, Monstrous Raider 10/10 [Haste, Trample]: Block Atraxa's Soldier Token 1/1 #1 (attacking you)": -1,
+     "Archon of Sun's Grace 4/5 [Flying, Lifelink]: Block Atraxa's Rankle, Master of Pranks 3/3 [Flying, Haste] (attacking you) / Soldier Token 1/1: Block Atraxa's Goldmaw Champion 2/3 (attacking you) / Soldier Token 1/1: Don't block / Vorinclex, Monstrous Raider 10/10 [Haste, Trample]: Don't block": -1,
+     "Archon of Sun's Grace 4/5 [Flying, Lifelink]: Block Atraxa's Rankle, Master of Pranks 3/3 [Flying, Haste] (attacking you) / Soldier Token 1/1: Block Atraxa's Soldier Token 1/1 #1 (attacking you) / Soldier Token 1/1: Block Atraxa's Soldier Token 1/1 #1 (attacking you) / Vorinclex, Monstrous Raider 10/10 [Haste, Trample]: Block Atraxa's Forest 3/3 [Haste, Menace] (attacking you)": -1,
+     "Archon of Sun's Grace 4/5 [Flying, Lifelink]: Block Atraxa's Rankle, Master of Pranks 3/3 [Flying, Haste] (attacking you) / Soldier Token 1/1: Block Atraxa's Soldier Token 1/1 #1 (attacking you) / Soldier Token 1/1: Block Atraxa's Soldier Token 1/1 #1 (attacking you) / Vorinclex, Monstrous Raider 10/10 [Haste, Trample]: Block Atraxa's Goldmaw Champion 2/3 (attacking you)": 121,
+     "Archon of Sun's Grace 4/5 [Flying, Lifelink]: Block Atraxa's Rankle, Master of Pranks 3/3 [Flying, Haste] (attacking you) / Soldier Token 1/1: Block Atraxa's Soldier Token 1/1 #1 (attacking you) / Soldier Token 1/1: Block Atraxa's Soldier Token 1/1 #1 (attacking you) / Vorinclex, Monstrous Raider 10/10 [Haste, Trample]: Block Atraxa's Soldier Token 1/1 #1 (attacking you)": 122,
+     "Archon of Sun's Grace 4/5 [Flying, Lifelink]: Block Atraxa's Rankle, Master of Pranks 3/3 [Flying, Haste] (attacking you) / Soldier Token 1/1: Block Atraxa's Soldier Token 1/1 #1 (attacking you) / Soldier Token 1/1: Block Atraxa's Soldier Token 1/1 #1 (attacking you) / Vorinclex, Monstrous Raider 10/10 [Haste, Trample]: Block Atraxa's Soldier Token 1/1 #2 (attacking you)": 124,
+     "Archon of Sun's Grace 4/5 [Flying, Lifelink]: Block Atraxa's Rankle, Master of Pranks 3/3 [Flying, Haste] (attacking you) / Soldier Token 1/1: Block Atraxa's Soldier Token 1/1 #1 (attacking you) / Soldier Token 1/1: Block Atraxa's Soldier Token 1/1 #1 (attacking you) / Vorinclex, Monstrous Raider 10/10 [Haste, Trample]: Don't block": 125,
+     "Archon of Sun's Grace 4/5 [Flying, Lifelink]: Block Atraxa's Rankle, Master of Pranks 3/3 [Flying, Haste] (attacking you) / Soldier Token 1/1: Block Atraxa's Soldier Token 1/1 #1 (attacking you) / Soldier Token 1/1: Block Atraxa's Soldier Token 1/1 #2 (attacking you) / Vorinclex, Monstrous Raider 10/10 [Haste, Trample]: Block Atraxa's Forest 3/3 [Haste, Menace] (attacking you)": -1,
+     "Archon of Sun's Grace 4/5 [Flying, Lifelink]: Block Atraxa's Rankle, Master of Pranks 3/3 [Flying, Haste] (attacking you) / Soldier Token 1/1: Block Atraxa's Soldier Token 1/1 #1 (attacking you) / Soldier Token 1/1: Block Atraxa's Soldier Token 1/1 #2 (attacking you) / Vorinclex, Monstrous Raider 10/10 [Haste, Trample]: Block Atraxa's Goldmaw Champion 2/3 (attacking you)": -1,
+     "Archon of Sun's Grace 4/5 [Flying, Lifelink]: Block Atraxa's Rankle, Master of Pranks 3/3 [Flying, Haste] (attacking you) / Soldier Token 1/1: Block Atraxa's Soldier Token 1/1 #1 (attacking you) / Soldier Token 1/1: Block Atraxa's Soldier Token 1/1 #2 (attacking you) / Vorinclex, Monstrous Raider 10/10 [Haste, Trample]: Block Atraxa's Soldier Token 1/1 #1 (attacking you)": 126,
+     "Archon of Sun's Grace 4/5 [Flying, Lifelink]: Block Atraxa's Rankle, Master of Pranks 3/3 [Flying, Haste] (attacking you) / Soldier Token 1/1: Block Atraxa's Soldier Token 1/1 #1 (attacking you) / Soldier Token 1/1: Block Atraxa's Soldier Token 1/1 #2 (attacking you) / Vorinclex, Monstrous Raider 10/10 [Haste, Trample]: Block Atraxa's Soldier Token 1/1 #3 (attacking you)": -1,
+     "Archon of Sun's Grace 4/5 [Flying, Lifelink]: Block Atraxa's Rankle, Master of Pranks 3/3 [Flying, Haste] (attacking you) / Soldier Token 1/1: Block Atraxa's Soldier Token 1/1 #1 (attacking you) / Soldier Token 1/1: Block Atraxa's Soldier Token 1/1 #2 (attacking you) / Vorinclex, Monstrous Raider 10/10 [Haste, Trample]: Don't block": -1,
+     "Archon of Sun's Grace 4/5 [Flying, Lifelink]: Block Atraxa's Rankle, Master of Pranks 3/3 [Flying, Haste] (attacking you) / Soldier Token 1/1: Block Atraxa's Soldier Token 1/1 #1 (attacking you) / Soldier Token 1/1: Don't block / Vorinclex, Monstrous Raider 10/10 [Haste, Trample]: Block Atraxa's Forest 3/3 [Haste, Menace] (attacking you)": -1,
+     "Archon of Sun's Grace 4/5 [Flying, Lifelink]: Block Atraxa's Rankle, Master of Pranks 3/3 [Flying, Haste] (attacking you) / Soldier Token 1/1: Block Atraxa's Soldier Token 1/1 #1 (attacking you) / Soldier Token 1/1: Don't block / Vorinclex, Monstrous Raider 10/10 [Haste, Trample]: Block Atraxa's Goldmaw Champion 2/3 (attacking you)": -1,
+     "Archon of Sun's Grace 4/5 [Flying, Lifelink]: Block Atraxa's Rankle, Master of Pranks 3/3 [Flying, Haste] (attacking you) / Soldier Token 1/1: Block Atraxa's Soldier Token 1/1 #1 (attacking you) / Soldier Token 1/1: Don't block / Vorinclex, Monstrous Raider 10/10 [Haste, Trample]: Block Atraxa's Soldier Token 1/1 #1 (attacking you)": 127,
+     "Archon of Sun's Grace 4/5 [Flying, Lifelink]: Block Atraxa's Rankle, Master of Pranks 3/3 [Flying, Haste] (attacking you) / Soldier Token 1/1: Block Atraxa's Soldier Token 1/1 #1 (attacking you) / Soldier Token 1/1: Don't block / Vorinclex, Monstrous Raider 10/10 [Haste, Trample]: Block Atraxa's Soldier Token 1/1 #2 (attacking you)": -1,
+     "Archon of Sun's Grace 4/5 [Flying, Lifelink]: Block Atraxa's Rankle, Master of Pranks 3/3 [Flying, Haste] (attacking you) / Soldier Token 1/1: Block Atraxa's Soldier Token 1/1 #1 (attacking you) / Soldier Token 1/1: Don't block / Vorinclex, Monstrous Raider 10/10 [Haste, Trample]: Don't block": -1,
+     "Archon of Sun's Grace 4/5 [Flying, Lifelink]: Block Atraxa's Rankle, Master of Pranks 3/3 [Flying, Haste] (attacking you) / Soldier Token 1/1: Don't block / Soldier Token 1/1: Don't block / Vorinclex, Monstrous Raider 10/10 [Haste, Trample]: Block Atraxa's Forest 3/3 [Haste, Menace] (attacking you)": -1,
+     "Archon of Sun's Grace 4/5 [Flying, Lifelink]: Block Atraxa's Rankle, Master of Pranks 3/3 [Flying, Haste] (attacking you) / Soldier Token 1/1: Don't block / Soldier Token 1/1: Don't block / Vorinclex, Monstrous Raider 10/10 [Haste, Trample]: Block Atraxa's Goldmaw Champion 2/3 (attacking you)": -1,
+     "Archon of Sun's Grace 4/5 [Flying, Lifelink]: Block Atraxa's Rankle, Master of Pranks 3/3 [Flying, Haste] (attacking you) / Soldier Token 1/1: Don't block / Soldier Token 1/1: Don't block / Vorinclex, Monstrous Raider 10/10 [Haste, Trample]: Block Atraxa's Soldier Token 1/1 #1 (attacking you)": -1,
+     "Archon of Sun's Grace 4/5 [Flying, Lifelink]: Block Atraxa's Rankle, Master of Pranks 3/3 [Flying, Haste] (attacking you) / Soldier Token 1/1: Don't block / Soldier Token 1/1: Don't block / Vorinclex, Monstrous Raider 10/10 [Haste, Trample]: Don't block": -1,
+     "Archon of Sun's Grace 4/5 [Flying, Lifelink]: Block Atraxa's Soldier Token 1/1 #1 (attacking you) / Soldier Token 1/1: Block Atraxa's Forest 3/3 [Haste, Menace] (attacking you) / Soldier Token 1/1: Block Atraxa's Forest 3/3 [Haste, Menace] (attacking you) / Vorinclex, Monstrous Raider 10/10 [Haste, Trample]: Block Atraxa's Forest 3/3 [Haste, Menace] (attacking you)": 128,
+     "Archon of Sun's Grace 4/5 [Flying, Lifelink]: Block Atraxa's Soldier Token 1/1 #1 (attacking you) / Soldier Token 1/1: Block Atraxa's Forest 3/3 [Haste, Menace] (attacking you) / Soldier Token 1/1: Block Atraxa's Forest 3/3 [Haste, Menace] (attacking you) / Vorinclex, Monstrous Raider 10/10 [Haste, Trample]: Block Atraxa's Goldmaw Champion 2/3 (attacking you)": 130,
+     "Archon of Sun's Grace 4/5 [Flying, Lifelink]: Block Atraxa's Soldier Token 1/1 #1 (attacking you) / Soldier Token 1/1: Block Atraxa's Forest 3/3 [Haste, Menace] (attacking you) / Soldier Token 1/1: Block Atraxa's Forest 3/3 [Haste, Menace] (attacking you) / Vorinclex, Monstrous Raider 10/10 [Haste, Trample]: Block Atraxa's Soldier Token 1/1 #1 (attacking you)": 131,
+     "Archon of Sun's Grace 4/5 [Flying, Lifelink]: Block Atraxa's Soldier Token 1/1 #1 (attacking you) / Soldier Token 1/1: Block Atraxa's Forest 3/3 [Haste, Menace] (attacking you) / Soldier Token 1/1: Block Atraxa's Forest 3/3 [Haste, Menace] (attacking you) / Vorinclex, Monstrous Raider 10/10 [Haste, Trample]: Block Atraxa's Soldier Token 1/1 #2 (attacking you)": 133,
+     "Archon of Sun's Grace 4/5 [Flying, Lifelink]: Block Atraxa's Soldier Token 1/1 #1 (attacking you) / Soldier Token 1/1: Block Atraxa's Forest 3/3 [Haste, Menace] (attacking you) / Soldier Token 1/1: Block Atraxa's Forest 3/3 [Haste, Menace] (attacking you) / Vorinclex, Monstrous Raider 10/10 [Haste, Trample]: Don't block": 134,
+     "Archon of Sun's Grace 4/5 [Flying, Lifelink]: Block Atraxa's Soldier Token 1/1 #1 (attacking you) / Soldier Token 1/1: Block Atraxa's Forest 3/3 [Haste, Menace] (attacking you) / Soldier Token 1/1: Block Atraxa's Goldmaw Champion 2/3 (attacking you) / Vorinclex, Monstrous Raider 10/10 [Haste, Trample]: Block Atraxa's Forest 3/3 [Haste, Menace] (attacking you)": 135,
+     "Archon of Sun's Grace 4/5 [Flying, Lifelink]: Block Atraxa's Soldier Token 1/1 #1 (attacking you) / Soldier Token 1/1: Block Atraxa's Forest 3/3 [Haste, Menace] (attacking you) / Soldier Token 1/1: Block Atraxa's Goldmaw Champion 2/3 (attacking you) / Vorinclex, Monstrous Raider 10/10 [Haste, Trample]: Block Atraxa's Goldmaw Champion 2/3 (attacking you)": -1,
+     "Archon of Sun's Grace 4/5 [Flying, Lifelink]: Block Atraxa's Soldier Token 1/1 #1 (attacking you) / Soldier Token 1/1: Block Atraxa's Forest 3/3 [Haste, Menace] (attacking you) / Soldier Token 1/1: Block Atraxa's Goldmaw Champion 2/3 (attacking you) / Vorinclex, Monstrous Raider 10/10 [Haste, Trample]: Block Atraxa's Soldier Token 1/1 #1 (attacking you)": -1,
+     "Archon of Sun's Grace 4/5 [Flying, Lifelink]: Block Atraxa's Soldier Token 1/1 #1 (attacking you) / Soldier Token 1/1: Block Atraxa's Forest 3/3 [Haste, Menace] (attacking you) / Soldier Token 1/1: Block Atraxa's Goldmaw Champion 2/3 (attacking you) / Vorinclex, Monstrous Raider 10/10 [Haste, Trample]: Block Atraxa's Soldier Token 1/1 #2 (attacking you)": -1,
+     "Archon of Sun's Grace 4/5 [Flying, Lifelink]: Block Atraxa's Soldier Token 1/1 #1 (attacking you) / Soldier Token 1/1: Block Atraxa's Forest 3/3 [Haste, Menace] (attacking you) / Soldier Token 1/1: Block Atraxa's Goldmaw Champion 2/3 (attacking you) / Vorinclex, Monstrous Raider 10/10 [Haste, Trample]: Don't block": -1,
+     "Archon of Sun's Grace 4/5 [Flying, Lifelink]: Block Atraxa's Soldier Token 1/1 #1 (attacking you) / Soldier Token 1/1: Block Atraxa's Forest 3/3 [Haste, Menace] (attacking you) / Soldier Token 1/1: Block Atraxa's Soldier Token 1/1 #1 (attacking you) / Vorinclex, Monstrous Raider 10/10 [Haste, Trample]: Block Atraxa's Forest 3/3 [Haste, Menace] (attacking you)": 136,
+     "Archon of Sun's Grace 4/5 [Flying, Lifelink]: Block Atraxa's Soldier Token 1/1 #1 (attacking you) / Soldier Token 1/1: Block Atraxa's Forest 3/3 [Haste, Menace] (attacking you) / Soldier Token 1/1: Block Atraxa's Soldier Token 1/1 #1 (attacking you) / Vorinclex, Monstrous Raider 10/10 [Haste, Trample]: Block Atraxa's Goldmaw Champion 2/3 (attacking you)": -1,
+     "Archon of Sun's Grace 4/5 [Flying, Lifelink]: Block Atraxa's Soldier Token 1/1 #1 (attacking you) / Soldier Token 1/1: Block Atraxa's Forest 3/3 [Haste, Menace] (attacking you) / Soldier Token 1/1: Block Atraxa's Soldier Token 1/1 #1 (attacking you) / Vorinclex, Monstrous Raider 10/10 [Haste, Trample]: Block Atraxa's Soldier Token 1/1 #1 (attacking you)": -1,
+     "Archon of Sun's Grace 4/5 [Flying, Lifelink]: Block Atraxa's Soldier Token 1/1 #1 (attacking you) / Soldier Token 1/1: Block Atraxa's Forest 3/3 [Haste, Menace] (attacking you) / Soldier Token 1/1: Block Atraxa's Soldier Token 1/1 #1 (attacking you) / Vorinclex, Monstrous Raider 10/10 [Haste, Trample]: Block Atraxa's Soldier Token 1/1 #2 (attacking you)": -1,
+     "Archon of Sun's Grace 4/5 [Flying, Lifelink]: Block Atraxa's Soldier Token 1/1 #1 (attacking you) / Soldier Token 1/1: Block Atraxa's Forest 3/3 [Haste, Menace] (attacking you) / Soldier Token 1/1: Block Atraxa's Soldier Token 1/1 #1 (attacking you) / Vorinclex, Monstrous Raider 10/10 [Haste, Trample]: Don't block": -1,
+     "Archon of Sun's Grace 4/5 [Flying, Lifelink]: Block Atraxa's Soldier Token 1/1 #1 (attacking you) / Soldier Token 1/1: Block Atraxa's Forest 3/3 [Haste, Menace] (attacking you) / Soldier Token 1/1: Block Atraxa's Soldier Token 1/1 #2 (attacking you) / Vorinclex, Monstrous Raider 10/10 [Haste, Trample]: Block Atraxa's Forest 3/3 [Haste, Menace] (attacking you)": 138,
+     "Archon of Sun's Grace 4/5 [Flying, Lifelink]: Block Atraxa's Soldier Token 1/1 #1 (attacking you) / Soldier Token 1/1: Block Atraxa's Forest 3/3 [Haste, Menace] (attacking you) / Soldier Token 1/1: Block Atraxa's Soldier Token 1/1 #2 (attacking you) / Vorinclex, Monstrous Raider 10/10 [Haste, Trample]: Block Atraxa's Goldmaw Champion 2/3 (attacking you)": -1,
+     "Archon of Sun's Grace 4/5 [Flying, Lifelink]: Block Atraxa's Soldier Token 1/1 #1 (attacking you) / Soldier Token 1/1: Block Atraxa's Forest 3/3 [Haste, Menace] (attacking you) / Soldier Token 1/1: Block Atraxa's Soldier Token 1/1 #2 (attacking you) / Vorinclex, Monstrous Raider 10/10 [Haste, Trample]: Block Atraxa's Soldier Token 1/1 #1 (attacking you)": -1,
+     "Archon of Sun's Grace 4/5 [Flying, Lifelink]: Block Atraxa's Soldier Token 1/1 #1 (attacking you) / Soldier Token 1/1: Block Atraxa's Forest 3/3 [Haste, Menace] (attacking you) / Soldier Token 1/1: Block Atraxa's Soldier Token 1/1 #2 (attacking you) / Vorinclex, Monstrous Raider 10/10 [Haste, Trample]: Block Atraxa's Soldier Token 1/1 #2 (attacking you)": -1,
+     "Archon of Sun's Grace 4/5 [Flying, Lifelink]: Block Atraxa's Soldier Token 1/1 #1 (attacking you) / Soldier Token 1/1: Block Atraxa's Forest 3/3 [Haste, Menace] (attacking you) / Soldier Token 1/1: Block Atraxa's Soldier Token 1/1 #2 (attacking you) / Vorinclex, Monstrous Raider 10/10 [Haste, Trample]: Block Atraxa's Soldier Token 1/1 #3 (attacking you)": -1,
+     "Archon of Sun's Grace 4/5 [Flying, Lifelink]: Block Atraxa's Soldier Token 1/1 #1 (attacking you) / Soldier Token 1/1: Block Atraxa's Forest 3/3 [Haste, Menace] (attacking you) / Soldier Token 1/1: Block Atraxa's Soldier Token 1/1 #2 (attacking you) / Vorinclex, Monstrous Raider 10/10 [Haste, Trample]: Don't block": -1,
+     "Archon of Sun's Grace 4/5 [Flying, Lifelink]: Block Atraxa's Soldier Token 1/1 #1 (attacking you) / Soldier Token 1/1: Block Atraxa's Forest 3/3 [Haste, Menace] (attacking you) / Soldier Token 1/1: Don't block / Vorinclex, Monstrous Raider 10/10 [Haste, Trample]: Block Atraxa's Forest 3/3 [Haste, Menace] (attacking you)": 139,
+     "Archon of Sun's Grace 4/5 [Flying, Lifelink]: Block Atraxa's Soldier Token 1/1 #1 (attacking you) / Soldier Token 1/1: Block Atraxa's Forest 3/3 [Haste, Menace] (attacking you) / Soldier Token 1/1: Don't block / Vorinclex, Monstrous Raider 10/10 [Haste, Trample]: Block Atraxa's Goldmaw Champion 2/3 (attacking you)": -1,
+     "Archon of Sun's Grace 4/5 [Flying, Lifelink]: Block Atraxa's Soldier Token 1/1 #1 (attacking you) / Soldier Token 1/1: Block Atraxa's Forest 3/3 [Haste, Menace] (attacking you) / Soldier Token 1/1: Don't block / Vorinclex, Monstrous Raider 10/10 [Haste, Trample]: Block Atraxa's Soldier Token 1/1 #1 (attacking you)": -1,
+     "Archon of Sun's Grace 4/5 [Flying, Lifelink]: Block Atraxa's Soldier Token 1/1 #1 (attacking you) / Soldier Token 1/1: Block Atraxa's Forest 3/3 [Haste, Menace] (attacking you) / Soldier Token 1/1: Don't block / Vorinclex, Monstrous Raider 10/10 [Haste, Trample]: Block Atraxa's Soldier Token 1/1 #2 (attacking you)": -1,
+     "Archon of Sun's Grace 4/5 [Flying, Lifelink]: Block Atraxa's Soldier Token 1/1 #1 (attacking you) / Soldier Token 1/1: Block Atraxa's Forest 3/3 [Haste, Menace] (attacking you) / Soldier Token 1/1: Don't block / Vorinclex, Monstrous Raider 10/10 [Haste, Trample]: Don't block": -1,
+     "Archon of Sun's Grace 4/5 [Flying, Lifelink]: Block Atraxa's Soldier Token 1/1 #1 (attacking you) / Soldier Token 1/1: Block Atraxa's Goldmaw Champion 2/3 (attacking you) / Soldier Token 1/1: Block Atraxa's Goldmaw Champion 2/3 (attacking you) / Vorinclex, Monstrous Raider 10/10 [Haste, Trample]: Block Atraxa's Forest 3/3 [Haste, Menace] (attacking you)": -1,
+     "Archon of Sun's Grace 4/5 [Flying, Lifelink]: Block Atraxa's Soldier Token 1/1 #1 (attacking you) / Soldier Token 1/1: Block Atraxa's Goldmaw Champion 2/3 (attacking you) / Soldier Token 1/1: Block Atraxa's Goldmaw Champion 2/3 (attacking you) / Vorinclex, Monstrous Raider 10/10 [Haste, Trample]: Block Atraxa's Goldmaw Champion 2/3 (attacking you)": 140,
+     "Archon of Sun's Grace 4/5 [Flying, Lifelink]: Block Atraxa's Soldier Token 1/1 #1 (attacking you) / Soldier Token 1/1: Block Atraxa's Goldmaw Champion 2/3 (attacking you) / Soldier Token 1/1: Block Atraxa's Goldmaw Champion 2/3 (attacking you) / Vorinclex, Monstrous Raider 10/10 [Haste, Trample]: Block Atraxa's Soldier Token 1/1 #1 (attacking you)": 142,
+     "Archon of Sun's Grace 4/5 [Flying, Lifelink]: Block Atraxa's Soldier Token 1/1 #1 (attacking you) / Soldier Token 1/1: Block Atraxa's Goldmaw Champion 2/3 (attacking you) / Soldier Token 1/1: Block Atraxa's Goldmaw Champion 2/3 (attacking you) / Vorinclex, Monstrous Raider 10/10 [Haste, Trample]: Block Atraxa's Soldier Token 1/1 #2 (attacking you)": 144,
+     "Archon of Sun's Grace 4/5 [Flying, Lifelink]: Block Atraxa's Soldier Token 1/1 #1 (attacking you) / Soldier Token 1/1: Block Atraxa's Goldmaw Champion 2/3 (attacking you) / Soldier Token 1/1: Block Atraxa's Goldmaw Champion 2/3 (attacking you) / Vorinclex, Monstrous Raider 10/10 [Haste, Trample]: Don't block": 145,
+     "Archon of Sun's Grace 4/5 [Flying, Lifelink]: Block Atraxa's Soldier Token 1/1 #1 (attacking you) / Soldier Token 1/1: Block Atraxa's Goldmaw Champion 2/3 (attacking you) / Soldier Token 1/1: Block Atraxa's Soldier Token 1/1 #1 (attacking you) / Vorinclex, Monstrous Raider 10/10 [Haste, Trample]: Block Atraxa's Forest 3/3 [Haste, Menace] (attacking you)": -1,
+     "Archon of Sun's Grace 4/5 [Flying, Lifelink]: Block Atraxa's Soldier Token 1/1 #1 (attacking you) / Soldier Token 1/1: Block Atraxa's Goldmaw Champion 2/3 (attacking you) / Soldier Token 1/1: Block Atraxa's Soldier Token 1/1 #1 (attacking you) / Vorinclex, Monstrous Raider 10/10 [Haste, Trample]: Block Atraxa's Goldmaw Champion 2/3 (attacking you)": 146,
+     "Archon of Sun's Grace 4/5 [Flying, Lifelink]: Block Atraxa's Soldier Token 1/1 #1 (attacking you) / Soldier Token 1/1: Block Atraxa's Goldmaw Champion 2/3 (attacking you) / Soldier Token 1/1: Block Atraxa's Soldier Token 1/1 #1 (attacking you) / Vorinclex, Monstrous Raider 10/10 [Haste, Trample]: Block Atraxa's Soldier Token 1/1 #1 (attacking you)": 148,
+     "Archon of Sun's Grace 4/5 [Flying, Lifelink]: Block Atraxa's Soldier Token 1/1 #1 (attacking you) / Soldier Token 1/1: Block Atraxa's Goldmaw Champion 2/3 (attacking you) / Soldier Token 1/1: Block Atraxa's Soldier Token 1/1 #1 (attacking you) / Vorinclex, Monstrous Raider 10/10 [Haste, Trample]: Block Atraxa's Soldier Token 1/1 #2 (attacking you)": 150,
+     "Archon of Sun's Grace 4/5 [Flying, Lifelink]: Block Atraxa's Soldier Token 1/1 #1 (attacking you) / Soldier Token 1/1: Block Atraxa's Goldmaw Champion 2/3 (attacking you) / Soldier Token 1/1: Block Atraxa's Soldier Token 1/1 #1 (attacking you) / Vorinclex, Monstrous Raider 10/10 [Haste, Trample]: Don't block": 151,
+     "Archon of Sun's Grace 4/5 [Flying, Lifelink]: Block Atraxa's Soldier Token 1/1 #1 (attacking you) / Soldier Token 1/1: Block Atraxa's Goldmaw Champion 2/3 (attacking you) / Soldier Token 1/1: Block Atraxa's Soldier Token 1/1 #2 (attacking you) / Vorinclex, Monstrous Raider 10/10 [Haste, Trample]: Block Atraxa's Forest 3/3 [Haste, Menace] (attacking you)": -1,
+     "Archon of Sun's Grace 4/5 [Flying, Lifelink]: Block Atraxa's Soldier Token 1/1 #1 (attacking you) / Soldier Token 1/1: Block Atraxa's Goldmaw Champion 2/3 (attacking you) / Soldier Token 1/1: Block Atraxa's Soldier Token 1/1 #2 (attacking you) / Vorinclex, Monstrous Raider 10/10 [Haste, Trample]: Block Atraxa's Goldmaw Champion 2/3 (attacking you)": 152,
+     "Archon of Sun's Grace 4/5 [Flying, Lifelink]: Block Atraxa's Soldier Token 1/1 #1 (attacking you) / Soldier Token 1/1: Block Atraxa's Goldmaw Champion 2/3 (attacking you) / Soldier Token 1/1: Block Atraxa's Soldier Token 1/1 #2 (attacking you) / Vorinclex, Monstrous Raider 10/10 [Haste, Trample]: Block Atraxa's Soldier Token 1/1 #1 (attacking you)": 153,
+     "Archon of Sun's Grace 4/5 [Flying, Lifelink]: Block Atraxa's Soldier Token 1/1 #1 (attacking you) / Soldier Token 1/1: Block Atraxa's Goldmaw Champion 2/3 (attacking you) / Soldier Token 1/1: Block Atraxa's Soldier Token 1/1 #2 (attacking you) / Vorinclex, Monstrous Raider 10/10 [Haste, Trample]: Block Atraxa's Soldier Token 1/1 #2 (attacking you)": 154,
+     "Archon of Sun's Grace 4/5 [Flying, Lifelink]: Block Atraxa's Soldier Token 1/1 #1 (attacking you) / Soldier Token 1/1: Block Atraxa's Goldmaw Champion 2/3 (attacking you) / Soldier Token 1/1: Block Atraxa's Soldier Token 1/1 #2 (attacking you) / Vorinclex, Monstrous Raider 10/10 [Haste, Trample]: Block Atraxa's Soldier Token 1/1 #3 (attacking you)": -1,
+     "Archon of Sun's Grace 4/5 [Flying, Lifelink]: Block Atraxa's Soldier Token 1/1 #1 (attacking you) / Soldier Token 1/1: Block Atraxa's Goldmaw Champion 2/3 (attacking you) / Soldier Token 1/1: Block Atraxa's Soldier Token 1/1 #2 (attacking you) / Vorinclex, Monstrous Raider 10/10 [Haste, Trample]: Don't block": -1,
+     "Archon of Sun's Grace 4/5 [Flying, Lifelink]: Block Atraxa's Soldier Token 1/1 #1 (attacking you) / Soldier Token 1/1: Block Atraxa's Goldmaw Champion 2/3 (attacking you) / Soldier Token 1/1: Don't block / Vorinclex, Monstrous Raider 10/10 [Haste, Trample]: Block Atraxa's Forest 3/3 [Haste, Menace] (attacking you)": -1,
+     "Archon of Sun's Grace 4/5 [Flying, Lifelink]: Block Atraxa's Soldier Token 1/1 #1 (attacking you) / Soldier Token 1/1: Block Atraxa's Goldmaw Champion 2/3 (attacking you) / Soldier Token 1/1: Don't block / Vorinclex, Monstrous Raider 10/10 [Haste, Trample]: Block Atraxa's Goldmaw Champion 2/3 (attacking you)": 155,
+     "Archon of Sun's Grace 4/5 [Flying, Lifelink]: Block Atraxa's Soldier Token 1/1 #1 (attacking you) / Soldier Token 1/1: Block Atraxa's Goldmaw Champion 2/3 (attacking you) / Soldier Token 1/1: Don't block / Vorinclex, Monstrous Raider 10/10 [Haste, Trample]: Block Atraxa's Soldier Token 1/1 #1 (attacking you)": 156,
+     "Archon of Sun's Grace 4/5 [Flying, Lifelink]: Block Atraxa's Soldier Token 1/1 #1 (attacking you) / Soldier Token 1/1: Block Atraxa's Goldmaw Champion 2/3 (attacking you) / Soldier Token 1/1: Don't block / Vorinclex, Monstrous Raider 10/10 [Haste, Trample]: Block Atraxa's Soldier Token 1/1 #2 (attacking you)": -1,
+     "Archon of Sun's Grace 4/5 [Flying, Lifelink]: Block Atraxa's Soldier Token 1/1 #1 (attacking you) / Soldier Token 1/1: Block Atraxa's Goldmaw Champion 2/3 (attacking you) / Soldier Token 1/1: Don't block / Vorinclex, Monstrous Raider 10/10 [Haste, Trample]: Don't block": -1,
+     "Archon of Sun's Grace 4/5 [Flying, Lifelink]: Block Atraxa's Soldier Token 1/1 #1 (attacking you) / Soldier Token 1/1: Block Atraxa's Soldier Token 1/1 #1 (attacking you) / Soldier Token 1/1: Block Atraxa's Soldier Token 1/1 #1 (attacking you) / Vorinclex, Monstrous Raider 10/10 [Haste, Trample]: Block Atraxa's Forest 3/3 [Haste, Menace] (attacking you)": -1,
+     "Archon of Sun's Grace 4/5 [Flying, Lifelink]: Block Atraxa's Soldier Token 1/1 #1 (attacking you) / Soldier Token 1/1: Block Atraxa's Soldier Token 1/1 #1 (attacking you) / Soldier Token 1/1: Block Atraxa's Soldier Token 1/1 #1 (attacking you) / Vorinclex, Monstrous Raider 10/10 [Haste, Trample]: Block Atraxa's Goldmaw Champion 2/3 (attacking you)": 157,
+     "Archon of Sun's Grace 4/5 [Flying, Lifelink]: Block Atraxa's Soldier Token 1/1 #1 (attacking you) / Soldier Token 1/1: Block Atraxa's Soldier Token 1/1 #1 (attacking you) / Soldier Token 1/1: Block Atraxa's Soldier Token 1/1 #1 (attacking you) / Vorinclex, Monstrous Raider 10/10 [Haste, Trample]: Block Atraxa's Soldier Token 1/1 #1 (attacking you)": 159,
+     "Archon of Sun's Grace 4/5 [Flying, Lifelink]: Block Atraxa's Soldier Token 1/1 #1 (attacking you) / Soldier Token 1/1: Block Atraxa's Soldier Token 1/1 #1 (attacking you) / Soldier Token 1/1: Block Atraxa's Soldier Token 1/1 #1 (attacking you) / Vorinclex, Monstrous Raider 10/10 [Haste, Trample]: Block Atraxa's Soldier Token 1/1 #2 (attacking you)": 162,
+     "Archon of Sun's Grace 4/5 [Flying, Lifelink]: Block Atraxa's Soldier Token 1/1 #1 (attacking you) / Soldier Token 1/1: Block Atraxa's Soldier Token 1/1 #1 (attacking you) / Soldier Token 1/1: Block Atraxa's Soldier Token 1/1 #1 (attacking you) / Vorinclex, Monstrous Raider 10/10 [Haste, Trample]: Don't block": 164,
+     "Archon of Sun's Grace 4/5 [Flying, Lifelink]: Block Atraxa's Soldier Token 1/1 #1 (attacking you) / Soldier Token 1/1: Block Atraxa's Soldier Token 1/1 #1 (attacking you) / Soldier Token 1/1: Block Atraxa's Soldier Token 1/1 #2 (attacking you) / Vorinclex, Monstrous Raider 10/10 [Haste, Trample]: Block Atraxa's Forest 3/3 [Haste, Menace] (attacking you)": -1,
+     "Archon of Sun's Grace 4/5 [Flying, Lifelink]: Block Atraxa's Soldier Token 1/1 #1 (attacking you) / Soldier Token 1/1: Block Atraxa's Soldier Token 1/1 #1 (attacking you) / Soldier Token 1/1: Block Atraxa's Soldier Token 1/1 #2 (attacking you) / Vorinclex, Monstrous Raider 10/10 [Haste, Trample]: Block Atraxa's Goldmaw Champion 2/3 (attacking you)": 166,
+     "Archon of Sun's Grace 4/5 [Flying, Lifelink]: Block Atraxa's Soldier Token 1/1 #1 (attacking you) / Soldier Token 1/1: Block Atraxa's Soldier Token 1/1 #1 (attacking you) / Soldier Token 1/1: Block Atraxa's Soldier Token 1/1 #2 (attacking you) / Vorinclex, Monstrous Raider 10/10 [Haste, Trample]: Block Atraxa's Soldier Token 1/1 #1 (attacking you)": 167,
+     "Archon of Sun's Grace 4/5 [Flying, Lifelink]: Block Atraxa's Soldier Token 1/1 #1 (attacking you) / Soldier Token 1/1: Block Atraxa's Soldier Token 1/1 #1 (attacking you) / Soldier Token 1/1: Block Atraxa's Soldier Token 1/1 #2 (attacking you) / Vorinclex, Monstrous Raider 10/10 [Haste, Trample]: Block Atraxa's Soldier Token 1/1 #2 (attacking you)": 169,
+     "Archon of Sun's Grace 4/5 [Flying, Lifelink]: Block Atraxa's Soldier Token 1/1 #1 (attacking you) / Soldier Token 1/1: Block Atraxa's Soldier Token 1/1 #1 (attacking you) / Soldier Token 1/1: Block Atraxa's Soldier Token 1/1 #2 (attacking you) / Vorinclex, Monstrous Raider 10/10 [Haste, Trample]: Block Atraxa's Soldier Token 1/1 #3 (attacking you)": 171,
+     "Archon of Sun's Grace 4/5 [Flying, Lifelink]: Block Atraxa's Soldier Token 1/1 #1 (attacking you) / Soldier Token 1/1: Block Atraxa's Soldier Token 1/1 #1 (attacking you) / Soldier Token 1/1: Block Atraxa's Soldier Token 1/1 #2 (attacking you) / Vorinclex, Monstrous Raider 10/10 [Haste, Trample]: Don't block": 172,
+     "Archon of Sun's Grace 4/5 [Flying, Lifelink]: Block Atraxa's Soldier Token 1/1 #1 (attacking you) / Soldier Token 1/1: Block Atraxa's Soldier Token 1/1 #1 (attacking you) / Soldier Token 1/1: Don't block / Vorinclex, Monstrous Raider 10/10 [Haste, Trample]: Block Atraxa's Forest 3/3 [Haste, Menace] (attacking you)": -1,
+     "Archon of Sun's Grace 4/5 [Flying, Lifelink]: Block Atraxa's Soldier Token 1/1 #1 (attacking you) / Soldier Token 1/1: Block Atraxa's Soldier Token 1/1 #1 (attacking you) / Soldier Token 1/1: Don't block / Vorinclex, Monstrous Raider 10/10 [Haste, Trample]: Block Atraxa's Goldmaw Champion 2/3 (attacking you)": 173,
+     "Archon of Sun's Grace 4/5 [Flying, Lifelink]: Block Atraxa's Soldier Token 1/1 #1 (attacking you) / Soldier Token 1/1: Block Atraxa's Soldier Token 1/1 #1 (attacking you) / Soldier Token 1/1: Don't block / Vorinclex, Monstrous Raider 10/10 [Haste, Trample]: Block Atraxa's Soldier Token 1/1 #1 (attacking you)": 174,
+     "Archon of Sun's Grace 4/5 [Flying, Lifelink]: Block Atraxa's Soldier Token 1/1 #1 (attacking you) / Soldier Token 1/1: Block Atraxa's Soldier Token 1/1 #1 (attacking you) / Soldier Token 1/1: Don't block / Vorinclex, Monstrous Raider 10/10 [Haste, Trample]: Block Atraxa's Soldier Token 1/1 #2 (attacking you)": 176,
+     "Archon of Sun's Grace 4/5 [Flying, Lifelink]: Block Atraxa's Soldier Token 1/1 #1 (attacking you) / Soldier Token 1/1: Block Atraxa's Soldier Token 1/1 #1 (attacking you) / Soldier Token 1/1: Don't block / Vorinclex, Monstrous Raider 10/10 [Haste, Trample]: Don't block": 177,
+     "Archon of Sun's Grace 4/5 [Flying, Lifelink]: Block Atraxa's Soldier Token 1/1 #1 (attacking you) / Soldier Token 1/1: Block Atraxa's Soldier Token 1/1 #2 (attacking you) / Soldier Token 1/1: Block Atraxa's Soldier Token 1/1 #2 (attacking you) / Vorinclex, Monstrous Raider 10/10 [Haste, Trample]: Block Atraxa's Forest 3/3 [Haste, Menace] (attacking you)": -1,
+     "Archon of Sun's Grace 4/5 [Flying, Lifelink]: Block Atraxa's Soldier Token 1/1 #1 (attacking you) / Soldier Token 1/1: Block Atraxa's Soldier Token 1/1 #2 (attacking you) / Soldier Token 1/1: Block Atraxa's Soldier Token 1/1 #2 (attacking you) / Vorinclex, Monstrous Raider 10/10 [Haste, Trample]: Block Atraxa's Goldmaw Champion 2/3 (attacking you)": 178,
+     "Archon of Sun's Grace 4/5 [Flying, Lifelink]: Block Atraxa's Soldier Token 1/1 #1 (attacking you) / Soldier Token 1/1: Block Atraxa's Soldier Token 1/1 #2 (attacking you) / Soldier Token 1/1: Block Atraxa's Soldier Token 1/1 #2 (attacking you) / Vorinclex, Monstrous Raider 10/10 [Haste, Trample]: Block Atraxa's Soldier Token 1/1 #1 (attacking you)": 179,
+     "Archon of Sun's Grace 4/5 [Flying, Lifelink]: Block Atraxa's Soldier Token 1/1 #1 (attacking you) / Soldier Token 1/1: Block Atraxa's Soldier Token 1/1 #2 (attacking you) / Soldier Token 1/1: Block Atraxa's Soldier Token 1/1 #2 (attacking you) / Vorinclex, Monstrous Raider 10/10 [Haste, Trample]: Block Atraxa's Soldier Token 1/1 #2 (attacking you)": 181,
+     "Archon of Sun's Grace 4/5 [Flying, Lifelink]: Block Atraxa's Soldier Token 1/1 #1 (attacking you) / Soldier Token 1/1: Block Atraxa's Soldier Token 1/1 #2 (attacking you) / Soldier Token 1/1: Block Atraxa's Soldier Token 1/1 #2 (attacking you) / Vorinclex, Monstrous Raider 10/10 [Haste, Trample]: Block Atraxa's Soldier Token 1/1 #3 (attacking you)": 183,
+     "Archon of Sun's Grace 4/5 [Flying, Lifelink]: Block Atraxa's Soldier Token 1/1 #1 (attacking you) / Soldier Token 1/1: Block Atraxa's Soldier Token 1/1 #2 (attacking you) / Soldier Token 1/1: Block Atraxa's Soldier Token 1/1 #2 (attacking you) / Vorinclex, Monstrous Raider 10/10 [Haste, Trample]: Don't block": 184,
+     "Archon of Sun's Grace 4/5 [Flying, Lifelink]: Block Atraxa's Soldier Token 1/1 #1 (attacking you) / Soldier Token 1/1: Block Atraxa's Soldier Token 1/1 #2 (attacking you) / Soldier Token 1/1: Block Atraxa's Soldier Token 1/1 #3 (attacking you) / Vorinclex, Monstrous Raider 10/10 [Haste, Trample]: Block Atraxa's Forest 3/3 [Haste, Menace] (attacking you)": -1,
+     "Archon of Sun's Grace 4/5 [Flying, Lifelink]: Block Atraxa's Soldier Token 1/1 #1 (attacking you) / Soldier Token 1/1: Block Atraxa's Soldier Token 1/1 #2 (attacking you) / Soldier Token 1/1: Block Atraxa's Soldier Token 1/1 #3 (attacking you) / Vorinclex, Monstrous Raider 10/10 [Haste, Trample]: Block Atraxa's Goldmaw Champion 2/3 (attacking you)": -1,
+     "Archon of Sun's Grace 4/5 [Flying, Lifelink]: Block Atraxa's Soldier Token 1/1 #1 (attacking you) / Soldier Token 1/1: Block Atraxa's Soldier Token 1/1 #2 (attacking you) / Soldier Token 1/1: Block Atraxa's Soldier Token 1/1 #3 (attacking you) / Vorinclex, Monstrous Raider 10/10 [Haste, Trample]: Block Atraxa's Soldier Token 1/1 #1 (attacking you)": 185,
+     "Archon of Sun's Grace 4/5 [Flying, Lifelink]: Block Atraxa's Soldier Token 1/1 #1 (attacking you) / Soldier Token 1/1: Block Atraxa's Soldier Token 1/1 #2 (attacking you) / Soldier Token 1/1: Block Atraxa's Soldier Token 1/1 #3 (attacking you) / Vorinclex, Monstrous Raider 10/10 [Haste, Trample]: Block Atraxa's Soldier Token 1/1 #2 (attacking you)": 186,
+     "Archon of Sun's Grace 4/5 [Flying, Lifelink]: Block Atraxa's Soldier Token 1/1 #1 (attacking you) / Soldier Token 1/1: Block Atraxa's Soldier Token 1/1 #2 (attacking you) / Soldier Token 1/1: Block Atraxa's Soldier Token 1/1 #3 (attacking you) / Vorinclex, Monstrous Raider 10/10 [Haste, Trample]: Don't block": -1,
+     "Archon of Sun's Grace 4/5 [Flying, Lifelink]: Block Atraxa's Soldier Token 1/1 #1 (attacking you) / Soldier Token 1/1: Block Atraxa's Soldier Token 1/1 #2 (attacking you) / Soldier Token 1/1: Don't block / Vorinclex, Monstrous Raider 10/10 [Haste, Trample]: Block Atraxa's Forest 3/3 [Haste, Menace] (attacking you)": -1,
+     "Archon of Sun's Grace 4/5 [Flying, Lifelink]: Block Atraxa's Soldier Token 1/1 #1 (attacking you) / Soldier Token 1/1: Block Atraxa's Soldier Token 1/1 #2 (attacking you) / Soldier Token 1/1: Don't block / Vorinclex, Monstrous Raider 10/10 [Haste, Trample]: Block Atraxa's Goldmaw Champion 2/3 (attacking you)": -1,
+     "Archon of Sun's Grace 4/5 [Flying, Lifelink]: Block Atraxa's Soldier Token 1/1 #1 (attacking you) / Soldier Token 1/1: Block Atraxa's Soldier Token 1/1 #2 (attacking you) / Soldier Token 1/1: Don't block / Vorinclex, Monstrous Raider 10/10 [Haste, Trample]: Block Atraxa's Soldier Token 1/1 #1 (attacking you)": 187,
+     "Archon of Sun's Grace 4/5 [Flying, Lifelink]: Block Atraxa's Soldier Token 1/1 #1 (attacking you) / Soldier Token 1/1: Block Atraxa's Soldier Token 1/1 #2 (attacking you) / Soldier Token 1/1: Don't block / Vorinclex, Monstrous Raider 10/10 [Haste, Trample]: Block Atraxa's Soldier Token 1/1 #2 (attacking you)": 188,
+     "Archon of Sun's Grace 4/5 [Flying, Lifelink]: Block Atraxa's Soldier Token 1/1 #1 (attacking you) / Soldier Token 1/1: Block Atraxa's Soldier Token 1/1 #2 (attacking you) / Soldier Token 1/1: Don't block / Vorinclex, Monstrous Raider 10/10 [Haste, Trample]: Block Atraxa's Soldier Token 1/1 #3 (attacking you)": -1,
+     "Archon of Sun's Grace 4/5 [Flying, Lifelink]: Block Atraxa's Soldier Token 1/1 #1 (attacking you) / Soldier Token 1/1: Block Atraxa's Soldier Token 1/1 #2 (attacking you) / Soldier Token 1/1: Don't block / Vorinclex, Monstrous Raider 10/10 [Haste, Trample]: Don't block": -1,
+     "Archon of Sun's Grace 4/5 [Flying, Lifelink]: Block Atraxa's Soldier Token 1/1 #1 (attacking you) / Soldier Token 1/1: Don't block / Soldier Token 1/1: Don't block / Vorinclex, Monstrous Raider 10/10 [Haste, Trample]: Block Atraxa's Forest 3/3 [Haste, Menace] (attacking you)": -1,
+     "Archon of Sun's Grace 4/5 [Flying, Lifelink]: Block Atraxa's Soldier Token 1/1 #1 (attacking you) / Soldier Token 1/1: Don't block / Soldier Token 1/1: Don't block / Vorinclex, Monstrous Raider 10/10 [Haste, Trample]: Block Atraxa's Goldmaw Champion 2/3 (attacking you)": -1,
+     "Archon of Sun's Grace 4/5 [Flying, Lifelink]: Block Atraxa's Soldier Token 1/1 #1 (attacking you) / Soldier Token 1/1: Don't block / Soldier Token 1/1: Don't block / Vorinclex, Monstrous Raider 10/10 [Haste, Trample]: Block Atraxa's Soldier Token 1/1 #1 (attacking you)": 189,
+     "Archon of Sun's Grace 4/5 [Flying, Lifelink]: Block Atraxa's Soldier Token 1/1 #1 (attacking you) / Soldier Token 1/1: Don't block / Soldier Token 1/1: Don't block / Vorinclex, Monstrous Raider 10/10 [Haste, Trample]: Block Atraxa's Soldier Token 1/1 #2 (attacking you)": -1,
+     "Archon of Sun's Grace 4/5 [Flying, Lifelink]: Block Atraxa's Soldier Token 1/1 #1 (attacking you) / Soldier Token 1/1: Don't block / Soldier Token 1/1: Don't block / Vorinclex, Monstrous Raider 10/10 [Haste, Trample]: Don't block": -1,
+     "Archon of Sun's Grace 4/5 [Flying, Lifelink]: Don't block / Soldier Token 1/1: Block Atraxa's Forest 3/3 [Haste, Menace] (attacking you) / Soldier Token 1/1: Block Atraxa's Forest 3/3 [Haste, Menace] (attacking you) / Vorinclex, Monstrous Raider 10/10 [Haste, Trample]: Block Atraxa's Forest 3/3 [Haste, Menace] (attacking you)": 190,
+     "Archon of Sun's Grace 4/5 [Flying, Lifelink]: Don't block / Soldier Token 1/1: Block Atraxa's Forest 3/3 [Haste, Menace] (attacking you) / Soldier Token 1/1: Block Atraxa's Forest 3/3 [Haste, Menace] (attacking you) / Vorinclex, Monstrous Raider 10/10 [Haste, Trample]: Block Atraxa's Goldmaw Champion 2/3 (attacking you)": 192,
+     "Archon of Sun's Grace 4/5 [Flying, Lifelink]: Don't block / Soldier Token 1/1: Block Atraxa's Forest 3/3 [Haste, Menace] (attacking you) / Soldier Token 1/1: Block Atraxa's Forest 3/3 [Haste, Menace] (attacking you) / Vorinclex, Monstrous Raider 10/10 [Haste, Trample]: Block Atraxa's Soldier Token 1/1 #1 (attacking you)": 193,
+     "Archon of Sun's Grace 4/5 [Flying, Lifelink]: Don't block / Soldier Token 1/1: Block Atraxa's Forest 3/3 [Haste, Menace] (attacking you) / Soldier Token 1/1: Block Atraxa's Forest 3/3 [Haste, Menace] (attacking you) / Vorinclex, Monstrous Raider 10/10 [Haste, Trample]: Don't block": 194,
+     "Archon of Sun's Grace 4/5 [Flying, Lifelink]: Don't block / Soldier Token 1/1: Block Atraxa's Forest 3/3 [Haste, Menace] (attacking you) / Soldier Token 1/1: Block Atraxa's Goldmaw Champion 2/3 (attacking you) / Vorinclex, Monstrous Raider 10/10 [Haste, Trample]: Block Atraxa's Forest 3/3 [Haste, Menace] (attacking you)": 195,
+     "Archon of Sun's Grace 4/5 [Flying, Lifelink]: Don't block / Soldier Token 1/1: Block Atraxa's Forest 3/3 [Haste, Menace] (attacking you) / Soldier Token 1/1: Block Atraxa's Goldmaw Champion 2/3 (attacking you) / Vorinclex, Monstrous Raider 10/10 [Haste, Trample]: Block Atraxa's Goldmaw Champion 2/3 (attacking you)": -1,
+     "Archon of Sun's Grace 4/5 [Flying, Lifelink]: Don't block / Soldier Token 1/1: Block Atraxa's Forest 3/3 [Haste, Menace] (attacking you) / Soldier Token 1/1: Block Atraxa's Goldmaw Champion 2/3 (attacking you) / Vorinclex, Monstrous Raider 10/10 [Haste, Trample]: Block Atraxa's Soldier Token 1/1 #1 (attacking you)": -1,
+     "Archon of Sun's Grace 4/5 [Flying, Lifelink]: Don't block / Soldier Token 1/1: Block Atraxa's Forest 3/3 [Haste, Menace] (attacking you) / Soldier Token 1/1: Block Atraxa's Goldmaw Champion 2/3 (attacking you) / Vorinclex, Monstrous Raider 10/10 [Haste, Trample]: Don't block": -1,
+     "Archon of Sun's Grace 4/5 [Flying, Lifelink]: Don't block / Soldier Token 1/1: Block Atraxa's Forest 3/3 [Haste, Menace] (attacking you) / Soldier Token 1/1: Block Atraxa's Soldier Token 1/1 #1 (attacking you) / Vorinclex, Monstrous Raider 10/10 [Haste, Trample]: Block Atraxa's Forest 3/3 [Haste, Menace] (attacking you)": 196,
+     "Archon of Sun's Grace 4/5 [Flying, Lifelink]: Don't block / Soldier Token 1/1: Block Atraxa's Forest 3/3 [Haste, Menace] (attacking you) / Soldier Token 1/1: Block Atraxa's Soldier Token 1/1 #1 (attacking you) / Vorinclex, Monstrous Raider 10/10 [Haste, Trample]: Block Atraxa's Goldmaw Champion 2/3 (attacking you)": -1,
+     "Archon of Sun's Grace 4/5 [Flying, Lifelink]: Don't block / Soldier Token 1/1: Block Atraxa's Forest 3/3 [Haste, Menace] (attacking you) / Soldier Token 1/1: Block Atraxa's Soldier Token 1/1 #1 (attacking you) / Vorinclex, Monstrous Raider 10/10 [Haste, Trample]: Block Atraxa's Soldier Token 1/1 #1 (attacking you)": -1,
+     "Archon of Sun's Grace 4/5 [Flying, Lifelink]: Don't block / Soldier Token 1/1: Block Atraxa's Forest 3/3 [Haste, Menace] (attacking you) / Soldier Token 1/1: Block Atraxa's Soldier Token 1/1 #1 (attacking you) / Vorinclex, Monstrous Raider 10/10 [Haste, Trample]: Block Atraxa's Soldier Token 1/1 #2 (attacking you)": -1,
+     "Archon of Sun's Grace 4/5 [Flying, Lifelink]: Don't block / Soldier Token 1/1: Block Atraxa's Forest 3/3 [Haste, Menace] (attacking you) / Soldier Token 1/1: Block Atraxa's Soldier Token 1/1 #1 (attacking you) / Vorinclex, Monstrous Raider 10/10 [Haste, Trample]: Don't block": -1,
+     "Archon of Sun's Grace 4/5 [Flying, Lifelink]: Don't block / Soldier Token 1/1: Block Atraxa's Forest 3/3 [Haste, Menace] (attacking you) / Soldier Token 1/1: Don't block / Vorinclex, Monstrous Raider 10/10 [Haste, Trample]: Block Atraxa's Forest 3/3 [Haste, Menace] (attacking you)": 197,
+     "Archon of Sun's Grace 4/5 [Flying, Lifelink]: Don't block / Soldier Token 1/1: Block Atraxa's Forest 3/3 [Haste, Menace] (attacking you) / Soldier Token 1/1: Don't block / Vorinclex, Monstrous Raider 10/10 [Haste, Trample]: Block Atraxa's Goldmaw Champion 2/3 (attacking you)": -1,
+     "Archon of Sun's Grace 4/5 [Flying, Lifelink]: Don't block / Soldier Token 1/1: Block Atraxa's Forest 3/3 [Haste, Menace] (attacking you) / Soldier Token 1/1: Don't block / Vorinclex, Monstrous Raider 10/10 [Haste, Trample]: Block Atraxa's Soldier Token 1/1 #1 (attacking you)": -1,
+     "Archon of Sun's Grace 4/5 [Flying, Lifelink]: Don't block / Soldier Token 1/1: Block Atraxa's Forest 3/3 [Haste, Menace] (attacking you) / Soldier Token 1/1: Don't block / Vorinclex, Monstrous Raider 10/10 [Haste, Trample]: Don't block": -1,
+     "Archon of Sun's Grace 4/5 [Flying, Lifelink]: Don't block / Soldier Token 1/1: Block Atraxa's Goldmaw Champion 2/3 (attacking you) / Soldier Token 1/1: Block Atraxa's Goldmaw Champion 2/3 (attacking you) / Vorinclex, Monstrous Raider 10/10 [Haste, Trample]: Block Atraxa's Forest 3/3 [Haste, Menace] (attacking you)": -1,
+     "Archon of Sun's Grace 4/5 [Flying, Lifelink]: Don't block / Soldier Token 1/1: Block Atraxa's Goldmaw Champion 2/3 (attacking you) / Soldier Token 1/1: Block Atraxa's Goldmaw Champion 2/3 (attacking you) / Vorinclex, Monstrous Raider 10/10 [Haste, Trample]: Block Atraxa's Goldmaw Champion 2/3 (attacking you)": 198,
+     "Archon of Sun's Grace 4/5 [Flying, Lifelink]: Don't block / Soldier Token 1/1: Block Atraxa's Goldmaw Champion 2/3 (attacking you) / Soldier Token 1/1: Block Atraxa's Goldmaw Champion 2/3 (attacking you) / Vorinclex, Monstrous Raider 10/10 [Haste, Trample]: Block Atraxa's Soldier Token 1/1 #1 (attacking you)": 200,
+     "Archon of Sun's Grace 4/5 [Flying, Lifelink]: Don't block / Soldier Token 1/1: Block Atraxa's Goldmaw Champion 2/3 (attacking you) / Soldier Token 1/1: Block Atraxa's Goldmaw Champion 2/3 (attacking you) / Vorinclex, Monstrous Raider 10/10 [Haste, Trample]: Don't block": 201,
+     "Archon of Sun's Grace 4/5 [Flying, Lifelink]: Don't block / Soldier Token 1/1: Block Atraxa's Goldmaw Champion 2/3 (attacking you) / Soldier Token 1/1: Block Atraxa's Soldier Token 1/1 #1 (attacking you) / Vorinclex, Monstrous Raider 10/10 [Haste, Trample]: Block Atraxa's Forest 3/3 [Haste, Menace] (attacking you)": -1,
+     "Archon of Sun's Grace 4/5 [Flying, Lifelink]: Don't block / Soldier Token 1/1: Block Atraxa's Goldmaw Champion 2/3 (attacking you) / Soldier Token 1/1: Block Atraxa's Soldier Token 1/1 #1 (attacking you) / Vorinclex, Monstrous Raider 10/10 [Haste, Trample]: Block Atraxa's Goldmaw Champion 2/3 (attacking you)": 202,
+     "Archon of Sun's Grace 4/5 [Flying, Lifelink]: Don't block / Soldier Token 1/1: Block Atraxa's Goldmaw Champion 2/3 (attacking you) / Soldier Token 1/1: Block Atraxa's Soldier Token 1/1 #1 (attacking you) / Vorinclex, Monstrous Raider 10/10 [Haste, Trample]: Block Atraxa's Soldier Token 1/1 #1 (attacking you)": 203,
+     "Archon of Sun's Grace 4/5 [Flying, Lifelink]: Don't block / Soldier Token 1/1: Block Atraxa's Goldmaw Champion 2/3 (attacking you) / Soldier Token 1/1: Block Atraxa's Soldier Token 1/1 #1 (attacking you) / Vorinclex, Monstrous Raider 10/10 [Haste, Trample]: Block Atraxa's Soldier Token 1/1 #2 (attacking you)": -1,
+     "Archon of Sun's Grace 4/5 [Flying, Lifelink]: Don't block / Soldier Token 1/1: Block Atraxa's Goldmaw Champion 2/3 (attacking you) / Soldier Token 1/1: Block Atraxa's Soldier Token 1/1 #1 (attacking you) / Vorinclex, Monstrous Raider 10/10 [Haste, Trample]: Don't block": -1,
+     "Archon of Sun's Grace 4/5 [Flying, Lifelink]: Don't block / Soldier Token 1/1: Block Atraxa's Goldmaw Champion 2/3 (attacking you) / Soldier Token 1/1: Don't block / Vorinclex, Monstrous Raider 10/10 [Haste, Trample]: Block Atraxa's Forest 3/3 [Haste, Menace] (attacking you)": -1,
+     "Archon of Sun's Grace 4/5 [Flying, Lifelink]: Don't block / Soldier Token 1/1: Block Atraxa's Goldmaw Champion 2/3 (attacking you) / Soldier Token 1/1: Don't block / Vorinclex, Monstrous Raider 10/10 [Haste, Trample]: Block Atraxa's Goldmaw Champion 2/3 (attacking you)": 204,
+     "Archon of Sun's Grace 4/5 [Flying, Lifelink]: Don't block / Soldier Token 1/1: Block Atraxa's Goldmaw Champion 2/3 (attacking you) / Soldier Token 1/1: Don't block / Vorinclex, Monstrous Raider 10/10 [Haste, Trample]: Block Atraxa's Soldier Token 1/1 #1 (attacking you)": -1,
+     "Archon of Sun's Grace 4/5 [Flying, Lifelink]: Don't block / Soldier Token 1/1: Block Atraxa's Goldmaw Champion 2/3 (attacking you) / Soldier Token 1/1: Don't block / Vorinclex, Monstrous Raider 10/10 [Haste, Trample]: Don't block": -1,
+     "Archon of Sun's Grace 4/5 [Flying, Lifelink]: Don't block / Soldier Token 1/1: Block Atraxa's Soldier Token 1/1 #1 (attacking you) / Soldier Token 1/1: Block Atraxa's Soldier Token 1/1 #1 (attacking you) / Vorinclex, Monstrous Raider 10/10 [Haste, Trample]: Block Atraxa's Forest 3/3 [Haste, Menace] (attacking you)": -1,
+     "Archon of Sun's Grace 4/5 [Flying, Lifelink]: Don't block / Soldier Token 1/1: Block Atraxa's Soldier Token 1/1 #1 (attacking you) / Soldier Token 1/1: Block Atraxa's Soldier Token 1/1 #1 (attacking you) / Vorinclex, Monstrous Raider 10/10 [Haste, Trample]: Block Atraxa's Goldmaw Champion 2/3 (attacking you)": 205,
+     "Archon of Sun's Grace 4/5 [Flying, Lifelink]: Don't block / Soldier Token 1/1: Block Atraxa's Soldier Token 1/1 #1 (attacking you) / Soldier Token 1/1: Block Atraxa's Soldier Token 1/1 #1 (attacking you) / Vorinclex, Monstrous Raider 10/10 [Haste, Trample]: Block Atraxa's Soldier Token 1/1 #1 (attacking you)": 206,
+     "Archon of Sun's Grace 4/5 [Flying, Lifelink]: Don't block / Soldier Token 1/1: Block Atraxa's Soldier Token 1/1 #1 (attacking you) / Soldier Token 1/1: Block Atraxa's Soldier Token 1/1 #1 (attacking you) / Vorinclex, Monstrous Raider 10/10 [Haste, Trample]: Block Atraxa's Soldier Token 1/1 #2 (attacking you)": 208,
+     "Archon of Sun's Grace 4/5 [Flying, Lifelink]: Don't block / Soldier Token 1/1: Block Atraxa's Soldier Token 1/1 #1 (attacking you) / Soldier Token 1/1: Block Atraxa's Soldier Token 1/1 #1 (attacking you) / Vorinclex, Monstrous Raider 10/10 [Haste, Trample]: Don't block": 209,
+     "Archon of Sun's Grace 4/5 [Flying, Lifelink]: Don't block / Soldier Token 1/1: Block Atraxa's Soldier Token 1/1 #1 (attacking you) / Soldier Token 1/1: Block Atraxa's Soldier Token 1/1 #2 (attacking you) / Vorinclex, Monstrous Raider 10/10 [Haste, Trample]: Block Atraxa's Forest 3/3 [Haste, Menace] (attacking you)": -1,
+     "Archon of Sun's Grace 4/5 [Flying, Lifelink]: Don't block / Soldier Token 1/1: Block Atraxa's Soldier Token 1/1 #1 (attacking you) / Soldier Token 1/1: Block Atraxa's Soldier Token 1/1 #2 (attacking you) / Vorinclex, Monstrous Raider 10/10 [Haste, Trample]: Block Atraxa's Goldmaw Champion 2/3 (attacking you)": -1,
+     "Archon of Sun's Grace 4/5 [Flying, Lifelink]: Don't block / Soldier Token 1/1: Block Atraxa's Soldier Token 1/1 #1 (attacking you) / Soldier Token 1/1: Block Atraxa's Soldier Token 1/1 #2 (attacking you) / Vorinclex, Monstrous Raider 10/10 [Haste, Trample]: Block Atraxa's Soldier Token 1/1 #1 (attacking you)": 210,
+     "Archon of Sun's Grace 4/5 [Flying, Lifelink]: Don't block / Soldier Token 1/1: Block Atraxa's Soldier Token 1/1 #1 (attacking you) / Soldier Token 1/1: Block Atraxa's Soldier Token 1/1 #2 (attacking you) / Vorinclex, Monstrous Raider 10/10 [Haste, Trample]: Block Atraxa's Soldier Token 1/1 #3 (attacking you)": -1,
+     "Archon of Sun's Grace 4/5 [Flying, Lifelink]: Don't block / Soldier Token 1/1: Block Atraxa's Soldier Token 1/1 #1 (attacking you) / Soldier Token 1/1: Block Atraxa's Soldier Token 1/1 #2 (attacking you) / Vorinclex, Monstrous Raider 10/10 [Haste, Trample]: Don't block": -1,
+     "Archon of Sun's Grace 4/5 [Flying, Lifelink]: Don't block / Soldier Token 1/1: Block Atraxa's Soldier Token 1/1 #1 (attacking you) / Soldier Token 1/1: Don't block / Vorinclex, Monstrous Raider 10/10 [Haste, Trample]: Block Atraxa's Forest 3/3 [Haste, Menace] (attacking you)": -1,
+     "Archon of Sun's Grace 4/5 [Flying, Lifelink]: Don't block / Soldier Token 1/1: Block Atraxa's Soldier Token 1/1 #1 (attacking you) / Soldier Token 1/1: Don't block / Vorinclex, Monstrous Raider 10/10 [Haste, Trample]: Block Atraxa's Goldmaw Champion 2/3 (attacking you)": -1,
+     "Archon of Sun's Grace 4/5 [Flying, Lifelink]: Don't block / Soldier Token 1/1: Block Atraxa's Soldier Token 1/1 #1 (attacking you) / Soldier Token 1/1: Don't block / Vorinclex, Monstrous Raider 10/10 [Haste, Trample]: Block Atraxa's Soldier Token 1/1 #1 (attacking you)": 211,
+     "Archon of Sun's Grace 4/5 [Flying, Lifelink]: Don't block / Soldier Token 1/1: Block Atraxa's Soldier Token 1/1 #1 (attacking you) / Soldier Token 1/1: Don't block / Vorinclex, Monstrous Raider 10/10 [Haste, Trample]: Block Atraxa's Soldier Token 1/1 #2 (attacking you)": -1,
+     "Archon of Sun's Grace 4/5 [Flying, Lifelink]: Don't block / Soldier Token 1/1: Block Atraxa's Soldier Token 1/1 #1 (attacking you) / Soldier Token 1/1: Don't block / Vorinclex, Monstrous Raider 10/10 [Haste, Trample]: Don't block": -1,
+     "Archon of Sun's Grace 4/5 [Flying, Lifelink]: Don't block / Soldier Token 1/1: Don't block / Soldier Token 1/1: Don't block / Vorinclex, Monstrous Raider 10/10 [Haste, Trample]: Block Atraxa's Forest 3/3 [Haste, Menace] (attacking you)": -1,
+     "Archon of Sun's Grace 4/5 [Flying, Lifelink]: Don't block / Soldier Token 1/1: Don't block / Soldier Token 1/1: Don't block / Vorinclex, Monstrous Raider 10/10 [Haste, Trample]: Block Atraxa's Goldmaw Champion 2/3 (attacking you)": -1,
+     "Archon of Sun's Grace 4/5 [Flying, Lifelink]: Don't block / Soldier Token 1/1: Don't block / Soldier Token 1/1: Don't block / Vorinclex, Monstrous Raider 10/10 [Haste, Trample]: Block Atraxa's Soldier Token 1/1 #1 (attacking you)": -1,
+     "Archon of Sun's Grace 4/5 [Flying, Lifelink]: Don't block / Soldier Token 1/1: Don't block / Soldier Token 1/1: Don't block / Vorinclex, Monstrous Raider 10/10 [Haste, Trample]: Don't block": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Forest",
+     "Combat damage: 3 to divide among the blockers. How much to Archon of Sun's Grace 4/5 (Azusa's, Battlefield) (lethal is 5)?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "0",
+    "of": 4,
+    "then": 33
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Forest",
+     "Combat damage: 3 to divide among the blockers. How much to Soldier Token 1/1 (Azusa's, Battlefield) (lethal is 1)?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "0",
+    "of": 4,
+    "then": 34
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Forest",
+     "Combat damage: 3 to divide among the blockers. How much to Soldier Token 1/1 (Azusa's, Battlefield) (lethal is 1)?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "0",
+    "of": 4,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Forest",
+     "Combat damage: 3 to divide among the blockers. How much to Archon of Sun's Grace 4/5 (Azusa's, Battlefield) (lethal is 5)?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "0",
+    "of": 4,
+    "then": 36
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Forest",
+     "Combat damage: 3 to divide among the blockers. How much to Soldier Token 1/1 (Azusa's, Battlefield) (lethal is 1)?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "0",
+    "of": 4,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Forest",
+     "Combat damage: 3 to divide among the blockers. How much to Archon of Sun's Grace 4/5 (Azusa's, Battlefield) (lethal is 5)?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "0",
+    "of": 4,
+    "then": 38
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Forest",
+     "Combat damage: 3 to divide among the blockers. How much to Soldier Token 1/1 (Azusa's, Battlefield) (lethal is 1)?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "0",
+    "of": 4,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Forest",
+     "Combat damage: 3 to divide among the blockers. How much to Archon of Sun's Grace 4/5 (Azusa's, Battlefield) (lethal is 5)?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "0",
+    "of": 4,
+    "then": 40
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Forest",
+     "Combat damage: 3 to divide among the blockers. How much to Soldier Token 1/1 (Azusa's, Battlefield) (lethal is 1)?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "0",
+    "of": 4,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Forest",
+     "Combat damage: 3 to divide among the blockers. How much to Archon of Sun's Grace 4/5 (Azusa's, Battlefield) (lethal is 5)?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "0",
+    "of": 4,
+    "then": 42
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Forest",
+     "Combat damage: 3 to divide among the blockers. How much to Soldier Token 1/1 (Azusa's, Battlefield) (lethal is 1)?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "0",
+    "of": 4,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Forest",
+     "Combat damage: 3 to divide among the blockers. How much to Archon of Sun's Grace 4/5 (Azusa's, Battlefield) (lethal is 5)?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "0",
+    "of": 4,
+    "then": 44
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Goldmaw Champion",
+     "Combat damage: 2 to divide among the blockers. How much to Soldier Token 1/1 (Azusa's, Battlefield) (lethal is 1)?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "0",
+    "of": 3,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Forest",
+     "Combat damage: 3 to divide among the blockers. How much to Archon of Sun's Grace 4/5 (Azusa's, Battlefield) (lethal is 5)?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "0",
+    "of": 4,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Forest",
+     "Combat damage: 3 to divide among the blockers. How much to Archon of Sun's Grace 4/5 (Azusa's, Battlefield) (lethal is 5)?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "0",
+    "of": 4,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Forest",
+     "Combat damage: 3 to divide among the blockers. How much to Archon of Sun's Grace 4/5 (Azusa's, Battlefield) (lethal is 5)?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "0",
+    "of": 4,
+    "then": 48
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Forest",
+     "Combat damage: 3 to divide among the blockers. How much to Soldier Token 1/1 (Azusa's, Battlefield) (lethal is 1)?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "0",
+    "of": 4,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Forest",
+     "Combat damage: 3 to divide among the blockers. How much to Archon of Sun's Grace 4/5 (Azusa's, Battlefield) (lethal is 5)?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "0",
+    "of": 4,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Forest",
+     "Combat damage: 3 to divide among the blockers. How much to Archon of Sun's Grace 4/5 (Azusa's, Battlefield) (lethal is 5)?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "0",
+    "of": 4,
+    "then": 51
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Soldier Token",
+     "Combat damage: 1 to divide among the blockers. How much to Soldier Token 1/1 (Azusa's, Battlefield) (lethal is 1)?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "0",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Forest",
+     "Combat damage: 3 to divide among the blockers. How much to Archon of Sun's Grace 4/5 (Azusa's, Battlefield) (lethal is 5)?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "0",
+    "of": 4,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Forest",
+     "Combat damage: 3 to divide among the blockers. How much to Archon of Sun's Grace 4/5 (Azusa's, Battlefield) (lethal is 5)?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "0",
+    "of": 4,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Forest",
+     "Combat damage: 3 to divide among the blockers. How much to Archon of Sun's Grace 4/5 (Azusa's, Battlefield) (lethal is 5)?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "0",
+    "of": 4,
+    "then": 55
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Forest",
+     "Combat damage: 3 to divide among the blockers. How much to Soldier Token 1/1 (Azusa's, Battlefield) (lethal is 1)?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "0",
+    "of": 4,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Forest",
+     "Combat damage: 3 to divide among the blockers. How much to Archon of Sun's Grace 4/5 (Azusa's, Battlefield) (lethal is 5)?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "0",
+    "of": 4,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Forest",
+     "Combat damage: 3 to divide among the blockers. How much to Archon of Sun's Grace 4/5 (Azusa's, Battlefield) (lethal is 5)?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "0",
+    "of": 4,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Forest",
+     "Combat damage: 3 to divide among the blockers. How much to Archon of Sun's Grace 4/5 (Azusa's, Battlefield) (lethal is 5)?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "0",
+    "of": 4,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Forest",
+     "Combat damage: 3 to divide among the blockers. How much to Archon of Sun's Grace 4/5 (Azusa's, Battlefield) (lethal is 5)?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "0",
+    "of": 4,
+    "then": 60
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Goldmaw Champion",
+     "Combat damage: 2 to divide among the blockers. How much to Soldier Token 1/1 (Azusa's, Battlefield) (lethal is 1)?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "0",
+    "of": 3,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Forest",
+     "Combat damage: 3 to divide among the blockers. How much to Archon of Sun's Grace 4/5 (Azusa's, Battlefield) (lethal is 5)?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "0",
+    "of": 4,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Forest",
+     "Combat damage: 3 to divide among the blockers. How much to Archon of Sun's Grace 4/5 (Azusa's, Battlefield) (lethal is 5)?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "0",
+    "of": 4,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Forest",
+     "Combat damage: 3 to divide among the blockers. How much to Archon of Sun's Grace 4/5 (Azusa's, Battlefield) (lethal is 5)?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "0",
+    "of": 4,
+    "then": 64
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Soldier Token",
+     "Combat damage: 1 to divide among the blockers. How much to Soldier Token 1/1 (Azusa's, Battlefield) (lethal is 1)?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "0",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Forest",
+     "Combat damage: 3 to divide among the blockers. How much to Archon of Sun's Grace 4/5 (Azusa's, Battlefield) (lethal is 5)?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "0",
+    "of": 4,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Forest",
+     "Combat damage: 3 to divide among the blockers. How much to Archon of Sun's Grace 4/5 (Azusa's, Battlefield) (lethal is 5)?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "0",
+    "of": 4,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Forest",
+     "Combat damage: 3 to divide among the blockers. How much to Archon of Sun's Grace 4/5 (Azusa's, Battlefield) (lethal is 5)?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "0",
+    "of": 4,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Forest",
+     "Combat damage: 3 to divide among the blockers. How much to Soldier Token 1/1 (Azusa's, Battlefield) (lethal is 1)?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "0",
+    "of": 4,
+    "then": 69
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Forest",
+     "Combat damage: 3 to divide among the blockers. How much to Soldier Token 1/1 (Azusa's, Battlefield) (lethal is 1)?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "0",
+    "of": 4,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Forest",
+     "Combat damage: 3 to divide among the blockers. How much to Soldier Token 1/1 (Azusa's, Battlefield) (lethal is 1)?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "0",
+    "of": 4,
+    "then": 71
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Goldmaw Champion",
+     "Combat damage: 2 to divide among the blockers. How much to Archon of Sun's Grace 4/5 (Azusa's, Battlefield) (lethal is 5)?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "0",
+    "of": 3,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Forest",
+     "Combat damage: 3 to divide among the blockers. How much to Soldier Token 1/1 (Azusa's, Battlefield) (lethal is 1)?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "0",
+    "of": 4,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Forest",
+     "Combat damage: 3 to divide among the blockers. How much to Soldier Token 1/1 (Azusa's, Battlefield) (lethal is 1)?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "0",
+    "of": 4,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Forest",
+     "Combat damage: 3 to divide among the blockers. How much to Soldier Token 1/1 (Azusa's, Battlefield) (lethal is 1)?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "0",
+    "of": 4,
+    "then": 75
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Goldmaw Champion",
+     "Combat damage: 2 to divide among the blockers. How much to Archon of Sun's Grace 4/5 (Azusa's, Battlefield) (lethal is 5)?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "0",
+    "of": 3,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Forest",
+     "Combat damage: 3 to divide among the blockers. How much to Soldier Token 1/1 (Azusa's, Battlefield) (lethal is 1)?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "0",
+    "of": 4,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Forest",
+     "Combat damage: 3 to divide among the blockers. How much to Soldier Token 1/1 (Azusa's, Battlefield) (lethal is 1)?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "0",
+    "of": 4,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Goldmaw Champion",
+     "Combat damage: 2 to divide among the blockers. How much to Archon of Sun's Grace 4/5 (Azusa's, Battlefield) (lethal is 5)?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "0",
+    "of": 3,
+    "then": 79
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Goldmaw Champion",
+     "Combat damage: 2 to divide among the blockers. How much to Soldier Token 1/1 (Azusa's, Battlefield) (lethal is 1)?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "0",
+    "of": 3,
+    "then": 80
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Goldmaw Champion",
+     "Combat damage: 2 to divide among the blockers. How much to Soldier Token 1/1 (Azusa's, Battlefield) (lethal is 1)?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "0",
+    "of": 3,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Goldmaw Champion",
+     "Combat damage: 2 to divide among the blockers. How much to Archon of Sun's Grace 4/5 (Azusa's, Battlefield) (lethal is 5)?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "0",
+    "of": 3,
+    "then": 82
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Goldmaw Champion",
+     "Combat damage: 2 to divide among the blockers. How much to Soldier Token 1/1 (Azusa's, Battlefield) (lethal is 1)?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "0",
+    "of": 3,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Goldmaw Champion",
+     "Combat damage: 2 to divide among the blockers. How much to Archon of Sun's Grace 4/5 (Azusa's, Battlefield) (lethal is 5)?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "0",
+    "of": 3,
+    "then": 84
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Goldmaw Champion",
+     "Combat damage: 2 to divide among the blockers. How much to Soldier Token 1/1 (Azusa's, Battlefield) (lethal is 1)?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "0",
+    "of": 3,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Goldmaw Champion",
+     "Combat damage: 2 to divide among the blockers. How much to Archon of Sun's Grace 4/5 (Azusa's, Battlefield) (lethal is 5)?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "0",
+    "of": 3,
+    "then": 86
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Goldmaw Champion",
+     "Combat damage: 2 to divide among the blockers. How much to Soldier Token 1/1 (Azusa's, Battlefield) (lethal is 1)?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "0",
+    "of": 3,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Goldmaw Champion",
+     "Combat damage: 2 to divide among the blockers. How much to Archon of Sun's Grace 4/5 (Azusa's, Battlefield) (lethal is 5)?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "0",
+    "of": 3,
+    "then": 88
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Soldier Token",
+     "Combat damage: 1 to divide among the blockers. How much to Soldier Token 1/1 (Azusa's, Battlefield) (lethal is 1)?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "0",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Goldmaw Champion",
+     "Combat damage: 2 to divide among the blockers. How much to Archon of Sun's Grace 4/5 (Azusa's, Battlefield) (lethal is 5)?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "0",
+    "of": 3,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Goldmaw Champion",
+     "Combat damage: 2 to divide among the blockers. How much to Archon of Sun's Grace 4/5 (Azusa's, Battlefield) (lethal is 5)?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "0",
+    "of": 3,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Goldmaw Champion",
+     "Combat damage: 2 to divide among the blockers. How much to Archon of Sun's Grace 4/5 (Azusa's, Battlefield) (lethal is 5)?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "0",
+    "of": 3,
+    "then": 92
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Goldmaw Champion",
+     "Combat damage: 2 to divide among the blockers. How much to Soldier Token 1/1 (Azusa's, Battlefield) (lethal is 1)?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "0",
+    "of": 3,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Goldmaw Champion",
+     "Combat damage: 2 to divide among the blockers. How much to Archon of Sun's Grace 4/5 (Azusa's, Battlefield) (lethal is 5)?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "0",
+    "of": 3,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Goldmaw Champion",
+     "Combat damage: 2 to divide among the blockers. How much to Archon of Sun's Grace 4/5 (Azusa's, Battlefield) (lethal is 5)?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "0",
+    "of": 3,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Goldmaw Champion",
+     "Combat damage: 2 to divide among the blockers. How much to Archon of Sun's Grace 4/5 (Azusa's, Battlefield) (lethal is 5)?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "0",
+    "of": 3,
+    "then": 96
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Soldier Token",
+     "Combat damage: 1 to divide among the blockers. How much to Soldier Token 1/1 (Azusa's, Battlefield) (lethal is 1)?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "0",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Soldier Token",
+     "Combat damage: 1 to divide among the blockers. How much to Soldier Token 1/1 (Azusa's, Battlefield) (lethal is 1)?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "0",
+    "of": 2,
+    "then": 98
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Soldier Token",
+     "Combat damage: 1 to divide among the blockers. How much to Soldier Token 1/1 (Azusa's, Battlefield) (lethal is 1)?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "0",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Soldier Token",
+     "Combat damage: 1 to divide among the blockers. How much to Soldier Token 1/1 (Azusa's, Battlefield) (lethal is 1)?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "0",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Soldier Token",
+     "Combat damage: 1 to divide among the blockers. How much to Soldier Token 1/1 (Azusa's, Battlefield) (lethal is 1)?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "0",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Goldmaw Champion",
+     "Combat damage: 2 to divide among the blockers. How much to Archon of Sun's Grace 4/5 (Azusa's, Battlefield) (lethal is 5)?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "0",
+    "of": 3,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Soldier Token",
+     "Combat damage: 1 to divide among the blockers. How much to Soldier Token 1/1 (Azusa's, Battlefield) (lethal is 1)?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "0",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Goldmaw Champion",
+     "Combat damage: 2 to divide among the blockers. How much to Archon of Sun's Grace 4/5 (Azusa's, Battlefield) (lethal is 5)?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "0",
+    "of": 3,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Soldier Token",
+     "Combat damage: 1 to divide among the blockers. How much to Soldier Token 1/1 (Azusa's, Battlefield) (lethal is 1)?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "0",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Goldmaw Champion",
+     "Combat damage: 2 to divide among the blockers. How much to Archon of Sun's Grace 4/5 (Azusa's, Battlefield) (lethal is 5)?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "0",
+    "of": 3,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Forest",
+     "Combat damage: 3 to divide among the blockers. How much to Soldier Token 1/1 (Azusa's, Battlefield) (lethal is 1)?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "0",
+    "of": 4,
+    "then": 107
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Forest",
+     "Combat damage: 3 to divide among the blockers. How much to Soldier Token 1/1 (Azusa's, Battlefield) (lethal is 1)?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "0",
+    "of": 4,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Forest",
+     "Combat damage: 3 to divide among the blockers. How much to Soldier Token 1/1 (Azusa's, Battlefield) (lethal is 1)?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "0",
+    "of": 4,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Forest",
+     "Combat damage: 3 to divide among the blockers. How much to Soldier Token 1/1 (Azusa's, Battlefield) (lethal is 1)?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "0",
+    "of": 4,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Forest",
+     "Combat damage: 3 to divide among the blockers. How much to Soldier Token 1/1 (Azusa's, Battlefield) (lethal is 1)?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "0",
+    "of": 4,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Forest",
+     "Combat damage: 3 to divide among the blockers. How much to Soldier Token 1/1 (Azusa's, Battlefield) (lethal is 1)?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "0",
+    "of": 4,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Forest",
+     "Combat damage: 3 to divide among the blockers. How much to Soldier Token 1/1 (Azusa's, Battlefield) (lethal is 1)?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "0",
+    "of": 4,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Forest",
+     "Combat damage: 3 to divide among the blockers. How much to Soldier Token 1/1 (Azusa's, Battlefield) (lethal is 1)?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "0",
+    "of": 4,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Goldmaw Champion",
+     "Combat damage: 2 to divide among the blockers. How much to Soldier Token 1/1 (Azusa's, Battlefield) (lethal is 1)?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "0",
+    "of": 3,
+    "then": 115
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Goldmaw Champion",
+     "Combat damage: 2 to divide among the blockers. How much to Soldier Token 1/1 (Azusa's, Battlefield) (lethal is 1)?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "0",
+    "of": 3,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Goldmaw Champion",
+     "Combat damage: 2 to divide among the blockers. How much to Soldier Token 1/1 (Azusa's, Battlefield) (lethal is 1)?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "0",
+    "of": 3,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Goldmaw Champion",
+     "Combat damage: 2 to divide among the blockers. How much to Soldier Token 1/1 (Azusa's, Battlefield) (lethal is 1)?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "0",
+    "of": 3,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Goldmaw Champion",
+     "Combat damage: 2 to divide among the blockers. How much to Soldier Token 1/1 (Azusa's, Battlefield) (lethal is 1)?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "0",
+    "of": 3,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Soldier Token",
+     "Combat damage: 1 to divide among the blockers. How much to Soldier Token 1/1 (Azusa's, Battlefield) (lethal is 1)?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "0",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Goldmaw Champion",
+     "Combat damage: 2 to divide among the blockers. How much to Soldier Token 1/1 (Azusa's, Battlefield) (lethal is 1)?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "0",
+    "of": 3,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Soldier Token",
+     "Combat damage: 1 to divide among the blockers. How much to Soldier Token 1/1 (Azusa's, Battlefield) (lethal is 1)?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "0",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Soldier Token",
+     "Combat damage: 1 to divide among the blockers. How much to Soldier Token 1/1 (Azusa's, Battlefield) (lethal is 1)?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "0",
+    "of": 2,
+    "then": 123
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Soldier Token",
+     "Combat damage: 1 to divide among the blockers. How much to Soldier Token 1/1 (Azusa's, Battlefield) (lethal is 1)?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "0",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Soldier Token",
+     "Combat damage: 1 to divide among the blockers. How much to Soldier Token 1/1 (Azusa's, Battlefield) (lethal is 1)?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "0",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Soldier Token",
+     "Combat damage: 1 to divide among the blockers. How much to Soldier Token 1/1 (Azusa's, Battlefield) (lethal is 1)?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "0",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Soldier Token",
+     "Combat damage: 1 to divide among the blockers. How much to Soldier Token 1/1 (Azusa's, Battlefield) (lethal is 1)?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "0",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Soldier Token",
+     "Combat damage: 1 to divide among the blockers. How much to Soldier Token 1/1 (Azusa's, Battlefield) (lethal is 1)?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "0",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Forest",
+     "Combat damage: 3 to divide among the blockers. How much to Soldier Token 1/1 (Azusa's, Battlefield) (lethal is 1)?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "0",
+    "of": 4,
+    "then": 129
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Forest",
+     "Combat damage: 3 to divide among the blockers. How much to Soldier Token 1/1 (Azusa's, Battlefield) (lethal is 1)?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "0",
+    "of": 4,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Forest",
+     "Combat damage: 3 to divide among the blockers. How much to Soldier Token 1/1 (Azusa's, Battlefield) (lethal is 1)?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "0",
+    "of": 4,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Forest",
+     "Combat damage: 3 to divide among the blockers. How much to Soldier Token 1/1 (Azusa's, Battlefield) (lethal is 1)?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "0",
+    "of": 4,
+    "then": 132
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Soldier Token",
+     "Combat damage: 1 to divide among the blockers. How much to Archon of Sun's Grace 4/5 (Azusa's, Battlefield) (lethal is 5)?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "0",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Forest",
+     "Combat damage: 3 to divide among the blockers. How much to Soldier Token 1/1 (Azusa's, Battlefield) (lethal is 1)?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "0",
+    "of": 4,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Forest",
+     "Combat damage: 3 to divide among the blockers. How much to Soldier Token 1/1 (Azusa's, Battlefield) (lethal is 1)?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "0",
+    "of": 4,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Forest",
+     "Combat damage: 3 to divide among the blockers. How much to Soldier Token 1/1 (Azusa's, Battlefield) (lethal is 1)?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "0",
+    "of": 4,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Forest",
+     "Combat damage: 3 to divide among the blockers. How much to Soldier Token 1/1 (Azusa's, Battlefield) (lethal is 1)?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "0",
+    "of": 4,
+    "then": 137
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Soldier Token",
+     "Combat damage: 1 to divide among the blockers. How much to Archon of Sun's Grace 4/5 (Azusa's, Battlefield) (lethal is 5)?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "0",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Forest",
+     "Combat damage: 3 to divide among the blockers. How much to Soldier Token 1/1 (Azusa's, Battlefield) (lethal is 1)?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "0",
+    "of": 4,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Forest",
+     "Combat damage: 3 to divide among the blockers. How much to Soldier Token 1/1 (Azusa's, Battlefield) (lethal is 1)?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "0",
+    "of": 4,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Goldmaw Champion",
+     "Combat damage: 2 to divide among the blockers. How much to Soldier Token 1/1 (Azusa's, Battlefield) (lethal is 1)?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "0",
+    "of": 3,
+    "then": 141
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Goldmaw Champion",
+     "Combat damage: 2 to divide among the blockers. How much to Soldier Token 1/1 (Azusa's, Battlefield) (lethal is 1)?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "0",
+    "of": 3,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Goldmaw Champion",
+     "Combat damage: 2 to divide among the blockers. How much to Soldier Token 1/1 (Azusa's, Battlefield) (lethal is 1)?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "0",
+    "of": 3,
+    "then": 143
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Soldier Token",
+     "Combat damage: 1 to divide among the blockers. How much to Archon of Sun's Grace 4/5 (Azusa's, Battlefield) (lethal is 5)?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "0",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Goldmaw Champion",
+     "Combat damage: 2 to divide among the blockers. How much to Soldier Token 1/1 (Azusa's, Battlefield) (lethal is 1)?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "0",
+    "of": 3,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Goldmaw Champion",
+     "Combat damage: 2 to divide among the blockers. How much to Soldier Token 1/1 (Azusa's, Battlefield) (lethal is 1)?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "0",
+    "of": 3,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Goldmaw Champion",
+     "Combat damage: 2 to divide among the blockers. How much to Soldier Token 1/1 (Azusa's, Battlefield) (lethal is 1)?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "0",
+    "of": 3,
+    "then": 147
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Soldier Token",
+     "Combat damage: 1 to divide among the blockers. How much to Archon of Sun's Grace 4/5 (Azusa's, Battlefield) (lethal is 5)?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "0",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Soldier Token",
+     "Combat damage: 1 to divide among the blockers. How much to Archon of Sun's Grace 4/5 (Azusa's, Battlefield) (lethal is 5)?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "0",
+    "of": 2,
+    "then": 149
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Soldier Token",
+     "Combat damage: 1 to divide among the blockers. How much to Soldier Token 1/1 (Azusa's, Battlefield) (lethal is 1)?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "0",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Soldier Token",
+     "Combat damage: 1 to divide among the blockers. How much to Archon of Sun's Grace 4/5 (Azusa's, Battlefield) (lethal is 5)?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "0",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Soldier Token",
+     "Combat damage: 1 to divide among the blockers. How much to Archon of Sun's Grace 4/5 (Azusa's, Battlefield) (lethal is 5)?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "0",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Goldmaw Champion",
+     "Combat damage: 2 to divide among the blockers. How much to Soldier Token 1/1 (Azusa's, Battlefield) (lethal is 1)?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "0",
+    "of": 3,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Soldier Token",
+     "Combat damage: 1 to divide among the blockers. How much to Archon of Sun's Grace 4/5 (Azusa's, Battlefield) (lethal is 5)?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "0",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Soldier Token",
+     "Combat damage: 1 to divide among the blockers. How much to Soldier Token 1/1 (Azusa's, Battlefield) (lethal is 1)?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "0",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Goldmaw Champion",
+     "Combat damage: 2 to divide among the blockers. How much to Soldier Token 1/1 (Azusa's, Battlefield) (lethal is 1)?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "0",
+    "of": 3,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Soldier Token",
+     "Combat damage: 1 to divide among the blockers. How much to Archon of Sun's Grace 4/5 (Azusa's, Battlefield) (lethal is 5)?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "0",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Soldier Token",
+     "Combat damage: 1 to divide among the blockers. How much to Archon of Sun's Grace 4/5 (Azusa's, Battlefield) (lethal is 5)?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "0",
+    "of": 2,
+    "then": 158
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Soldier Token",
+     "Combat damage: 1 to divide among the blockers. How much to Soldier Token 1/1 (Azusa's, Battlefield) (lethal is 1)?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "0",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Soldier Token",
+     "Combat damage: 1 to divide among the blockers. How much to Archon of Sun's Grace 4/5 (Azusa's, Battlefield) (lethal is 5)?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "0",
+    "of": 2,
+    "then": 160
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Soldier Token",
+     "Combat damage: 1 to divide among the blockers. How much to Soldier Token 1/1 (Azusa's, Battlefield) (lethal is 1)?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "0",
+    "of": 2,
+    "then": 161
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Soldier Token",
+     "Combat damage: 1 to divide among the blockers. How much to Soldier Token 1/1 (Azusa's, Battlefield) (lethal is 1)?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "0",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Soldier Token",
+     "Combat damage: 1 to divide among the blockers. How much to Archon of Sun's Grace 4/5 (Azusa's, Battlefield) (lethal is 5)?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "0",
+    "of": 2,
+    "then": 163
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Soldier Token",
+     "Combat damage: 1 to divide among the blockers. How much to Soldier Token 1/1 (Azusa's, Battlefield) (lethal is 1)?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "0",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Soldier Token",
+     "Combat damage: 1 to divide among the blockers. How much to Archon of Sun's Grace 4/5 (Azusa's, Battlefield) (lethal is 5)?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "0",
+    "of": 2,
+    "then": 165
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Soldier Token",
+     "Combat damage: 1 to divide among the blockers. How much to Soldier Token 1/1 (Azusa's, Battlefield) (lethal is 1)?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "0",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Soldier Token",
+     "Combat damage: 1 to divide among the blockers. How much to Archon of Sun's Grace 4/5 (Azusa's, Battlefield) (lethal is 5)?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "0",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Soldier Token",
+     "Combat damage: 1 to divide among the blockers. How much to Archon of Sun's Grace 4/5 (Azusa's, Battlefield) (lethal is 5)?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "0",
+    "of": 2,
+    "then": 168
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Soldier Token",
+     "Combat damage: 1 to divide among the blockers. How much to Soldier Token 1/1 (Azusa's, Battlefield) (lethal is 1)?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "0",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Soldier Token",
+     "Combat damage: 1 to divide among the blockers. How much to Archon of Sun's Grace 4/5 (Azusa's, Battlefield) (lethal is 5)?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "0",
+    "of": 2,
+    "then": 170
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Soldier Token",
+     "Combat damage: 1 to divide among the blockers. How much to Soldier Token 1/1 (Azusa's, Battlefield) (lethal is 1)?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "0",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Soldier Token",
+     "Combat damage: 1 to divide among the blockers. How much to Archon of Sun's Grace 4/5 (Azusa's, Battlefield) (lethal is 5)?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "0",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Soldier Token",
+     "Combat damage: 1 to divide among the blockers. How much to Archon of Sun's Grace 4/5 (Azusa's, Battlefield) (lethal is 5)?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "0",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Soldier Token",
+     "Combat damage: 1 to divide among the blockers. How much to Archon of Sun's Grace 4/5 (Azusa's, Battlefield) (lethal is 5)?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "0",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Soldier Token",
+     "Combat damage: 1 to divide among the blockers. How much to Archon of Sun's Grace 4/5 (Azusa's, Battlefield) (lethal is 5)?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "0",
+    "of": 2,
+    "then": 175
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Soldier Token",
+     "Combat damage: 1 to divide among the blockers. How much to Soldier Token 1/1 (Azusa's, Battlefield) (lethal is 1)?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "0",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Soldier Token",
+     "Combat damage: 1 to divide among the blockers. How much to Archon of Sun's Grace 4/5 (Azusa's, Battlefield) (lethal is 5)?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "0",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Soldier Token",
+     "Combat damage: 1 to divide among the blockers. How much to Archon of Sun's Grace 4/5 (Azusa's, Battlefield) (lethal is 5)?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "0",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Soldier Token",
+     "Combat damage: 1 to divide among the blockers. How much to Soldier Token 1/1 (Azusa's, Battlefield) (lethal is 1)?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "0",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Soldier Token",
+     "Combat damage: 1 to divide among the blockers. How much to Archon of Sun's Grace 4/5 (Azusa's, Battlefield) (lethal is 5)?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "0",
+    "of": 2,
+    "then": 180
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Soldier Token",
+     "Combat damage: 1 to divide among the blockers. How much to Soldier Token 1/1 (Azusa's, Battlefield) (lethal is 1)?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "0",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Soldier Token",
+     "Combat damage: 1 to divide among the blockers. How much to Soldier Token 1/1 (Azusa's, Battlefield) (lethal is 1)?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "0",
+    "of": 2,
+    "then": 182
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Soldier Token",
+     "Combat damage: 1 to divide among the blockers. How much to Soldier Token 1/1 (Azusa's, Battlefield) (lethal is 1)?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "0",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Soldier Token",
+     "Combat damage: 1 to divide among the blockers. How much to Soldier Token 1/1 (Azusa's, Battlefield) (lethal is 1)?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "0",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Soldier Token",
+     "Combat damage: 1 to divide among the blockers. How much to Soldier Token 1/1 (Azusa's, Battlefield) (lethal is 1)?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "0",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Soldier Token",
+     "Combat damage: 1 to divide among the blockers. How much to Archon of Sun's Grace 4/5 (Azusa's, Battlefield) (lethal is 5)?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "0",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Soldier Token",
+     "Combat damage: 1 to divide among the blockers. How much to Soldier Token 1/1 (Azusa's, Battlefield) (lethal is 1)?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "0",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Soldier Token",
+     "Combat damage: 1 to divide among the blockers. How much to Archon of Sun's Grace 4/5 (Azusa's, Battlefield) (lethal is 5)?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "0",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Soldier Token",
+     "Combat damage: 1 to divide among the blockers. How much to Soldier Token 1/1 (Azusa's, Battlefield) (lethal is 1)?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "0",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Soldier Token",
+     "Combat damage: 1 to divide among the blockers. How much to Archon of Sun's Grace 4/5 (Azusa's, Battlefield) (lethal is 5)?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "0",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Forest",
+     "Combat damage: 3 to divide among the blockers. How much to Soldier Token 1/1 (Azusa's, Battlefield) (lethal is 1)?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "0",
+    "of": 4,
+    "then": 191
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Forest",
+     "Combat damage: 3 to divide among the blockers. How much to Soldier Token 1/1 (Azusa's, Battlefield) (lethal is 1)?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "0",
+    "of": 4,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Forest",
+     "Combat damage: 3 to divide among the blockers. How much to Soldier Token 1/1 (Azusa's, Battlefield) (lethal is 1)?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "0",
+    "of": 4,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Forest",
+     "Combat damage: 3 to divide among the blockers. How much to Soldier Token 1/1 (Azusa's, Battlefield) (lethal is 1)?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "0",
+    "of": 4,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Forest",
+     "Combat damage: 3 to divide among the blockers. How much to Soldier Token 1/1 (Azusa's, Battlefield) (lethal is 1)?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "0",
+    "of": 4,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Forest",
+     "Combat damage: 3 to divide among the blockers. How much to Soldier Token 1/1 (Azusa's, Battlefield) (lethal is 1)?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "0",
+    "of": 4,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Forest",
+     "Combat damage: 3 to divide among the blockers. How much to Soldier Token 1/1 (Azusa's, Battlefield) (lethal is 1)?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "0",
+    "of": 4,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Forest",
+     "Combat damage: 3 to divide among the blockers. How much to Soldier Token 1/1 (Azusa's, Battlefield) (lethal is 1)?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "0",
+    "of": 4,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Goldmaw Champion",
+     "Combat damage: 2 to divide among the blockers. How much to Soldier Token 1/1 (Azusa's, Battlefield) (lethal is 1)?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "0",
+    "of": 3,
+    "then": 199
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Goldmaw Champion",
+     "Combat damage: 2 to divide among the blockers. How much to Soldier Token 1/1 (Azusa's, Battlefield) (lethal is 1)?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "0",
+    "of": 3,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Goldmaw Champion",
+     "Combat damage: 2 to divide among the blockers. How much to Soldier Token 1/1 (Azusa's, Battlefield) (lethal is 1)?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "0",
+    "of": 3,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Goldmaw Champion",
+     "Combat damage: 2 to divide among the blockers. How much to Soldier Token 1/1 (Azusa's, Battlefield) (lethal is 1)?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "0",
+    "of": 3,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Goldmaw Champion",
+     "Combat damage: 2 to divide among the blockers. How much to Soldier Token 1/1 (Azusa's, Battlefield) (lethal is 1)?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "0",
+    "of": 3,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Soldier Token",
+     "Combat damage: 1 to divide among the blockers. How much to Soldier Token 1/1 (Azusa's, Battlefield) (lethal is 1)?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "0",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Goldmaw Champion",
+     "Combat damage: 2 to divide among the blockers. How much to Soldier Token 1/1 (Azusa's, Battlefield) (lethal is 1)?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "0",
+    "of": 3,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Soldier Token",
+     "Combat damage: 1 to divide among the blockers. How much to Soldier Token 1/1 (Azusa's, Battlefield) (lethal is 1)?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "0",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Soldier Token",
+     "Combat damage: 1 to divide among the blockers. How much to Soldier Token 1/1 (Azusa's, Battlefield) (lethal is 1)?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "0",
+    "of": 2,
+    "then": 207
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Soldier Token",
+     "Combat damage: 1 to divide among the blockers. How much to Soldier Token 1/1 (Azusa's, Battlefield) (lethal is 1)?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "0",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Soldier Token",
+     "Combat damage: 1 to divide among the blockers. How much to Soldier Token 1/1 (Azusa's, Battlefield) (lethal is 1)?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "0",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Soldier Token",
+     "Combat damage: 1 to divide among the blockers. How much to Soldier Token 1/1 (Azusa's, Battlefield) (lethal is 1)?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "0",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Soldier Token",
+     "Combat damage: 1 to divide among the blockers. How much to Soldier Token 1/1 (Azusa's, Battlefield) (lethal is 1)?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "0",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Soldier Token",
+     "Combat damage: 1 to divide among the blockers. How much to Soldier Token 1/1 (Azusa's, Battlefield) (lethal is 1)?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "0",
+    "of": 2,
+    "then": -1
+   }
+  ],
+  "cards": [
+   "Basri Ket",
+   "Forest",
+   "Island",
+   "Nissa of Shadowed Boughs",
+   "Petty Theft",
+   "Swamp",
+   "The Trickster-God's Heist"
+  ],
+  "library": "shown",
+  "runs": 441,
+  "opponents_questions": 1,
+  "whole": true
+ },
+ "source": {
+  "published": "Possibility Storm - Kaldheim #06",
+  "url": "https://i2.wp.com/www.possibilitystorm.com/wp-content/uploads/2021/03/170.-KHM6-scaled.jpg"
+ },
+ "position": {
+  "names": [
+   "Atraxa",
+   "Azusa"
+  ],
+  "round": 6,
+  "board": [
+   "p0life=4",
+   "p1life=7",
+   "turn=2",
+   "activeplayer=p0",
+   "activephase=DRAW",
+   "p0hand=Liliana, Death Mage;Bala Ged Recovery;Brazen Borrower;Omen of the Dead;Thorn Mammoth",
+   "p0graveyard=Demon's Disciple;Gingerbrute;Fruit of Tizerus",
+   "p0battlefield=Nissa of Shadowed Boughs|Counters:LOYALTY=3;Vorinclex, Monstrous Raider|Counters:P1P1=4;The Trickster-God's Heist|Counters:LORE=1;Island;Island;Swamp;Swamp;Forest;Forest;Goldmaw Champion|Owner:AI",
+   "p1battlefield=Archon of Sun's Grace|Id:100;Basri Ket|Counters:LOYALTY=3;Nine Lives|Counters:INCARNATION=5;Valor of the Worthy|AttachedTo:100;Rankle, Master of Pranks|Owner:Human",
+   "p1precast=Basri Ket:CustomScript:DB$ Token | TokenOwner$ You | TokenAmount$ 2 | TokenScript$ w_1_1_soldier",
+   "removesummoningsickness=true",
+   "p0library=Plains;Island;Swamp;Mountain;Forest",
+   "p1library=Plains;Island;Swamp;Mountain;Forest;Plains;Island;Swamp;Mountain;Forest",
+   "p0command=Atraxa, Praetors' Voice|IsCommander",
+   "p1command=Azusa, Lost but Seeking|IsCommander"
+  ],
+  "copies": [],
+  "commander_damage": [],
+  "commander_casts": [
+   {
+    "owner": 0,
+    "commander": "Atraxa, Praetors' Voice",
+    "n": 4
+   },
+   {
+    "owner": 1,
+    "commander": "Azusa, Lost but Seeking",
+    "n": 4
+   }
+  ],
+  "tap_by_hand": true
+ }
+}

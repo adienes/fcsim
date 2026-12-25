@@ -1,0 +1,439 @@
+{
+ "id": "caged-66829",
+ "scored": "won if the game is won before an opponent takes a turn, or by its draw from an empty library",
+ "to_move": "Lazav",
+ "commander": [
+  "Lazav, Dimir Mastermind"
+ ],
+ "theme": "Caged",
+ "shown": {
+  "hands": true,
+  "library": true
+ },
+ "view": {
+  "turn": 1,
+  "round": 6,
+  "phase": "END_OF_TURN",
+  "active_player": "Sisay",
+  "priority_player": "Sisay",
+  "viewer": "Lazav",
+  "is_your_turn": false,
+  "players": [
+   {
+    "name": "Lazav",
+    "life": 3,
+    "alive": true,
+    "hand_count": 4,
+    "library_count": 1,
+    "lands_played_this_turn": 0,
+    "max_land_plays": 1,
+    "command_zone": [
+     {
+      "id": 18,
+      "name": "Lazav, Dimir Mastermind",
+      "mana_cost": "{U}{U}{B}{B}",
+      "mana_value": 4,
+      "types": "Legendary Creature - Shapeshifter",
+      "is_commander": true,
+      "times_cast": 4,
+      "text": "Hexproof\\nWhenever a creature card is put into an opponent's graveyard from anywhere, you may have Lazav, Dimir Mastermind become a copy of that card, except its name is Lazav, Dimir Mastermind, it's legendary in addition to its other types, and it has hexproof and this ability."
+     }
+    ],
+    "battlefield": [
+     {
+      "id": 6,
+      "name": "Swamp",
+      "types": "Basic Land - Swamp",
+      "text": "({T}: Add {B}.)"
+     },
+     {
+      "id": 7,
+      "name": "Swamp",
+      "types": "Basic Land - Swamp",
+      "text": "({T}: Add {B}.)"
+     },
+     {
+      "id": 8,
+      "name": "Swamp",
+      "types": "Basic Land - Swamp",
+      "text": "({T}: Add {B}.)"
+     },
+     {
+      "id": 9,
+      "name": "Island",
+      "types": "Basic Land - Island",
+      "text": "({T}: Add {U}.)"
+     },
+     {
+      "id": 10,
+      "name": "Island",
+      "types": "Basic Land - Island",
+      "text": "({T}: Add {U}.)"
+     },
+     {
+      "id": 11,
+      "name": "Island",
+      "types": "Basic Land - Island",
+      "text": "({T}: Add {U}.)"
+     },
+     {
+      "id": 12,
+      "name": "Island",
+      "types": "Basic Land - Island",
+      "text": "({T}: Add {U}.)",
+      "tapped": true
+     },
+     {
+      "id": 13,
+      "name": "Island",
+      "types": "Basic Land - Island",
+      "text": "({T}: Add {U}.)",
+      "tapped": true
+     },
+     {
+      "id": 14,
+      "name": "Dark Impostor",
+      "types": "Creature - Vampire Assassin",
+      "text": "{4}{B}{B}: Exile target creature and put a +1/+1 counter on Dark Impostor.\\nDark Impostor has all activated abilities of all creature cards exiled with it.",
+      "power": 3,
+      "toughness": 3,
+      "counters": {
+       "+1/+1": 1
+      }
+     },
+     {
+      "id": 15,
+      "name": "Fettergeist",
+      "types": "Creature - Spirit",
+      "text": "Flying\\nAt the beginning of your upkeep, sacrifice Fettergeist unless you pay {1} for each other creature you control.",
+      "power": 3,
+      "toughness": 4,
+      "keywords": [
+       "Flying"
+      ]
+     },
+     {
+      "id": 16,
+      "name": "Soulcage Fiend",
+      "types": "Creature - Demon",
+      "text": "When Soulcage Fiend dies, each player loses 3 life.",
+      "power": 5,
+      "toughness": 3
+     },
+     {
+      "id": 17,
+      "name": "Predator's Gambit",
+      "types": "Enchantment - Aura",
+      "text": "Enchant creature\\nEnchanted creature gets +2/+1.\\nEnchanted creature has intimidate as long as its controller controls no other creatures. (It can't be blocked except by artifact creatures and/or creatures that share a color with it.)",
+      "attached_to": "Soulcage Fiend",
+      "attached_to_id": 16,
+      "keywords": [
+       "Enchant:Creature"
+      ]
+     }
+    ],
+    "lands_total": 8,
+    "lands_untapped": 6,
+    "mana_available": 6,
+    "mana_sources": [
+     "Swamp: {T}: Add {B}.",
+     "Swamp: {T}: Add {B}.",
+     "Swamp: {T}: Add {B}.",
+     "Island: {T}: Add {U}.",
+     "Island: {T}: Add {U}.",
+     "Island: {T}: Add {U}."
+    ],
+    "graveyard": [],
+    "graveyard_count": 0,
+    "known_library": [
+     {
+      "name": "Swamp",
+      "from_top": 1
+     }
+    ]
+   },
+   {
+    "name": "Sisay",
+    "life": 10,
+    "alive": true,
+    "hand_count": 0,
+    "library_count": 10,
+    "lands_played_this_turn": 0,
+    "max_land_plays": 1,
+    "command_zone": [
+     {
+      "id": 36,
+      "name": "Sisay, Weatherlight Captain",
+      "mana_cost": "{2}{W}",
+      "mana_value": 3,
+      "types": "Legendary Creature - Human Soldier",
+      "is_commander": true,
+      "times_cast": 4,
+      "text": "Sisay, Weatherlight Captain gets +1/+1 for each color among other legendary permanents you control.\\n{W}{U}{B}{R}{G}: Search your library for a legendary permanent card with mana value less than Sisay's power, put that card onto the battlefield, then shuffle."
+     }
+    ],
+    "battlefield": [
+     {
+      "id": 32,
+      "name": "Vorstclaw",
+      "types": "Creature - Elemental Horror",
+      "power": 7,
+      "toughness": 7
+     },
+     {
+      "id": 33,
+      "name": "Geist Trappers",
+      "types": "Creature - Human Warrior",
+      "text": "Soulbond (You may pair this creature with another unpaired creature when either enters. They remain paired for as long as you control both of them.)\\nAs long as Geist Trappers is paired with another creature, both creatures have reach.",
+      "power": 3,
+      "toughness": 5,
+      "keywords": [
+       "Soulbond"
+      ]
+     },
+     {
+      "id": 34,
+      "name": "Gloomwidow",
+      "types": "Creature - Spider",
+      "text": "Reach\\nGloomwidow can block only creatures with flying.",
+      "power": 3,
+      "toughness": 3,
+      "keywords": [
+       "Reach"
+      ]
+     }
+    ],
+    "lands_total": 0,
+    "lands_untapped": 0,
+    "mana_available": 0,
+    "graveyard": [],
+    "graveyard_count": 0,
+    "exile": [
+     "Stern Mentor"
+    ]
+   }
+  ],
+  "hand": [
+   {
+    "id": 1,
+    "name": "Barter in Blood",
+    "mana_cost": "{2}{B}{B}",
+    "mana_value": 4,
+    "types": "Sorcery",
+    "oracle_text": "Each player sacrifices two creatures."
+   },
+   {
+    "id": 2,
+    "name": "Homicidal Seclusion",
+    "mana_cost": "{4}{B}",
+    "mana_value": 5,
+    "types": "Enchantment",
+    "oracle_text": "As long as you control exactly one creature, that creature gets +3/+1 and has lifelink."
+   },
+   {
+    "id": 3,
+    "name": "Human Frailty",
+    "mana_cost": "{B}",
+    "mana_value": 1,
+    "types": "Instant",
+    "oracle_text": "Destroy target Human creature."
+   },
+   {
+    "id": 4,
+    "name": "Peel from Reality",
+    "mana_cost": "{1}{U}",
+    "mana_value": 2,
+    "types": "Instant",
+    "oracle_text": "Return target creature you control and target creature you don't control to their owners' hands."
+   }
+  ],
+  "stack": [],
+  "recent_log": [],
+  "log_size": 3
+ },
+ "kind": {
+  "opponents": 1,
+  "their_life": {
+   "Sisay": 10
+  },
+  "won_by": [
+   "combat damage"
+  ],
+  "plays": 5,
+  "questions": 7,
+  "extra_turns": 0,
+  "shuffles": 0,
+  "attack_wins": "unopposed",
+  "forge_ai_wins_unopposed": true,
+  "random_wins_unopposed": "2/20"
+ },
+ "measure": {},
+ "proof": {
+  "book": [
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Sisay's turn: choose a play or pass",
+     "END_OF_TURN"
+    ],
+    "say": "Activate Dark Impostor: {4}{B}{B}: Exile target creature and put a +1/+1 counter on CARDNAME.",
+    "of": 4,
+    "then": 1
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Dark Impostor",
+     "Choose targets",
+     "END_OF_TURN"
+    ],
+    "say": "Vorstclaw 7/7 (Sisay's, Battlefield)",
+    "of": 6,
+    "then": 2
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "UPKEEP"
+    ],
+    "say": "Pass priority",
+    "of": 4,
+    "then": 3
+   },
+   {
+    "ask": [
+     "confirm",
+     "Fettergeist",
+     "Pay to prevent an effect",
+     "UPKEEP"
+    ],
+    "say": "Pay {2}",
+    "of": 2,
+    "then": 4
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Play Swamp",
+    "of": 7,
+    "then": 5
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Human Frailty {B}",
+    "of": 6,
+    "then": 6
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 7
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Activate Dark Impostor: {4}{B}{B}: Exile target creature and put a +1/+1 counter on CARDNAME.",
+    "of": 5,
+    "then": 8
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Dark Impostor",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Gloomwidow 3/3 (Sisay's, Battlefield)",
+    "of": 4,
+    "then": 9
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Dark Impostor 5/5: Attack Sisay, 10 life, 0 untapped creature(s) / Fettergeist 3/4 [Flying]: Attack Sisay, 10 life, 0 untapped creature(s) / Soulcage Fiend 5/3: Attack Sisay, 10 life, 0 untapped creature(s)",
+    "of": 8,
+    "then": -1
+   }
+  ],
+  "cards": [
+   "Dark Impostor",
+   "Human Frailty",
+   "Swamp"
+  ],
+  "library": "shown",
+  "runs": 3,
+  "opponents_questions": 0,
+  "whole": true
+ },
+ "source": {
+  "published": "Star City Games 30: Caged",
+  "url": "https://articles.starcitygames.com/articles/mind-twists-1/",
+  "changed": "the soulbond creatures begin unpaired"
+ },
+ "position": {
+  "names": [
+   "Lazav",
+   "Sisay"
+  ],
+  "round": 6,
+  "board": [
+   "activeplayer=p1",
+   "activephase=END_OF_TURN",
+   "p0life=3",
+   "p0battlefield=Swamp;Swamp;Swamp;Island;Island;Island;Island|Tapped;Island|Tapped;Dark Impostor|Id:1|Counters:P1P1=1;Fettergeist;Soulcage Fiend|Id:2;Predator's Gambit|AttachedTo:2",
+   "p0hand=Barter in Blood;Homicidal Seclusion;Human Frailty;Peel from Reality",
+   "p0graveyard=",
+   "p0library=Swamp",
+   "p0exile=",
+   "p1life=10",
+   "p1battlefield=Vorstclaw;Geist Trappers;Gloomwidow",
+   "p1hand=",
+   "p1graveyard=",
+   "p1library=Plains;Island;Swamp;Mountain;Forest;Plains;Island;Swamp;Mountain;Forest",
+   "p1exile=Stern Mentor|ExiledWith:1",
+   "p0command=Lazav, Dimir Mastermind|IsCommander",
+   "p1command=Sisay, Weatherlight Captain|IsCommander"
+  ],
+  "copies": [],
+  "commander_damage": [],
+  "commander_casts": [
+   {
+    "owner": 0,
+    "commander": "Lazav, Dimir Mastermind",
+    "n": 4
+   },
+   {
+    "owner": 1,
+    "commander": "Sisay, Weatherlight Captain",
+    "n": 4
+   }
+  ],
+  "opening": []
+ }
+}

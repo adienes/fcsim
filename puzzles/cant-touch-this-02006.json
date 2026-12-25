@@ -1,0 +1,449 @@
+{
+ "id": "cant-touch-this-02006",
+ "scored": "won if the game is won before an opponent takes a turn, or by its draw from an empty library",
+ "to_move": "Kess",
+ "commander": [
+  "Kess, Dissident Mage"
+ ],
+ "theme": "cant touch this",
+ "shown": {
+  "hands": true,
+  "library": true
+ },
+ "view": {
+  "turn": 1,
+  "round": 6,
+  "phase": "MAIN1",
+  "active_player": "Kess",
+  "priority_player": "Kess",
+  "viewer": "Kess",
+  "is_your_turn": true,
+  "players": [
+   {
+    "name": "Kess",
+    "life": 2,
+    "alive": true,
+    "hand_count": 4,
+    "library_count": 5,
+    "lands_played_this_turn": 0,
+    "max_land_plays": 1,
+    "command_zone": [
+     {
+      "id": 21,
+      "name": "Kess, Dissident Mage",
+      "mana_cost": "{1}{U}{B}{R}",
+      "mana_value": 4,
+      "types": "Legendary Creature - Human Wizard",
+      "is_commander": true,
+      "times_cast": 4,
+      "text": "Flying\\nDuring each of your turns, you may cast an instant or sorcery spell from your graveyard. If a spell cast this way would be put into your graveyard, exile it instead."
+     }
+    ],
+    "battlefield": [
+     {
+      "id": 10,
+      "name": "Thornbow Archer",
+      "types": "Creature - Elf Archer",
+      "text": "Whenever Thornbow Archer attacks, each opponent who doesn't control an Elf loses 1 life.",
+      "power": 3,
+      "toughness": 1
+     },
+     {
+      "id": 11,
+      "name": "Crown of Suspicion",
+      "types": "Enchantment - Aura",
+      "text": "Enchant creature\\nEnchanted creature gets +2/-1.\\nSacrifice Crown of Suspicion: Enchanted creature and other creatures that share a creature type with it get +2/-1 until end of turn.",
+      "attached_to": "Thornbow Archer",
+      "attached_to_id": 10,
+      "keywords": [
+       "Enchant:Creature"
+      ]
+     },
+     {
+      "id": 12,
+      "name": "Plague Witch",
+      "types": "Creature - Elf Spellshaper",
+      "text": "{B}, {T}, Discard a card: Target creature gets -1/-1 until end of turn.",
+      "power": 1,
+      "toughness": 1
+     },
+     {
+      "id": 13,
+      "name": "Scarred Vinebreeder",
+      "types": "Creature - Elf Shaman",
+      "text": "{2}{B}, Exile an Elf card from your graveyard: Scarred Vinebreeder gets +3/+3 until end of turn.",
+      "power": 1,
+      "toughness": 1
+     },
+     {
+      "id": 14,
+      "name": "Mountain",
+      "types": "Basic Land - Mountain",
+      "text": "({T}: Add {R}.)"
+     },
+     {
+      "id": 15,
+      "name": "Mountain",
+      "types": "Basic Land - Mountain",
+      "text": "({T}: Add {R}.)"
+     },
+     {
+      "id": 16,
+      "name": "Island",
+      "types": "Basic Land - Island",
+      "text": "({T}: Add {U}.)"
+     },
+     {
+      "id": 17,
+      "name": "Island",
+      "types": "Basic Land - Island",
+      "text": "({T}: Add {U}.)"
+     },
+     {
+      "id": 18,
+      "name": "Swamp",
+      "types": "Basic Land - Swamp",
+      "text": "({T}: Add {B}.)"
+     },
+     {
+      "id": 19,
+      "name": "Swamp",
+      "types": "Basic Land - Swamp",
+      "text": "({T}: Add {B}.)"
+     },
+     {
+      "id": 20,
+      "name": "Swamp",
+      "types": "Basic Land - Swamp",
+      "text": "({T}: Add {B}.)"
+     }
+    ],
+    "lands_total": 7,
+    "lands_untapped": 7,
+    "mana_available": 7,
+    "mana_sources": [
+     "Mountain: {T}: Add {R}.",
+     "Mountain: {T}: Add {R}.",
+     "Island: {T}: Add {U}.",
+     "Island: {T}: Add {U}.",
+     "Swamp: {T}: Add {B}.",
+     "Swamp: {T}: Add {B}.",
+     "Swamp: {T}: Add {B}."
+    ],
+    "graveyard": [],
+    "graveyard_count": 0,
+    "known_library": [
+     {
+      "name": "Plains",
+      "from_top": 1
+     },
+     {
+      "name": "Forest",
+      "from_bottom": 1
+     },
+     {
+      "name": "Island",
+      "from_top": 2
+     },
+     {
+      "name": "Mountain",
+      "from_bottom": 2
+     },
+     {
+      "name": "Swamp",
+      "from_top": 3
+     }
+    ]
+   },
+   {
+    "name": "Urza",
+    "life": 14,
+    "alive": true,
+    "hand_count": 0,
+    "library_count": 10,
+    "lands_played_this_turn": 0,
+    "max_land_plays": 1,
+    "command_zone": [
+     {
+      "id": 39,
+      "name": "Urza, Lord High Artificer",
+      "mana_cost": "{2}{U}{U}",
+      "mana_value": 4,
+      "types": "Legendary Creature - Human Artificer",
+      "is_commander": true,
+      "times_cast": 4,
+      "text": "When Urza, Lord High Artificer enters, create a 0/0 colorless Construct artifact creature token with \"This token gets +1/+1 for each artifact you control.\"\\nTap an untapped artifact you control: Add {U}.\\n{5}: Shuffle your library, then exile the top card. Until end of turn, you may play that card without paying its mana cost."
+     }
+    ],
+    "battlefield": [
+     {
+      "id": 37,
+      "name": "Plant Token",
+      "types": "Creature - Plant",
+      "power": 0,
+      "toughness": 1
+     },
+     {
+      "id": 35,
+      "name": "Slippery Bogle",
+      "types": "Creature - Beast",
+      "text": "Hexproof (This creature can't be the target of spells or abilities your opponents control.)",
+      "power": 1,
+      "toughness": 1,
+      "keywords": [
+       "Hexproof"
+      ]
+     },
+     {
+      "id": 36,
+      "name": "Silhana Ledgewalker",
+      "types": "Creature - Elf Rogue",
+      "text": "Hexproof (This creature can't be the target of spells or abilities your opponents control.)\\nSilhana Ledgewalker can't be blocked except by creatures with flying.",
+      "power": 1,
+      "toughness": 1,
+      "keywords": [
+       "Hexproof"
+      ]
+     },
+     {
+      "id": 38,
+      "name": "Valeron Outlander",
+      "types": "Creature - Human Scout",
+      "text": "Protection from black",
+      "power": 2,
+      "toughness": 2,
+      "keywords": [
+       "Protection from black"
+      ]
+     }
+    ],
+    "lands_total": 0,
+    "lands_untapped": 0,
+    "mana_available": 0,
+    "graveyard": [],
+    "graveyard_count": 0
+   }
+  ],
+  "hand": [
+   {
+    "id": 1,
+    "name": "Wings of Velis Vel",
+    "mana_cost": "{1}{U}",
+    "mana_value": 2,
+    "types": "Kindred Instant - Shapeshifter (All)",
+    "oracle_text": "Changeling (This card is every creature type.)\\nUntil end of turn, target creature has base power and toughness 4/4, gains all creature types, and gains flying."
+   },
+   {
+    "id": 2,
+    "name": "Ebony Charm",
+    "mana_cost": "{B}",
+    "mana_value": 1,
+    "types": "Instant",
+    "oracle_text": "Choose one —\\n• Target opponent loses 1 life and you gain 1 life.\\n• Exile up to three target cards from a single graveyard.\\n• Target creature gains fear until end of turn. (It can't be blocked except by artifact creatures and/or black creatures.)"
+   },
+   {
+    "id": 3,
+    "name": "Shrivel",
+    "mana_cost": "{1}{B}",
+    "mana_value": 2,
+    "types": "Sorcery",
+    "oracle_text": "All creatures get -1/-1 until end of turn."
+   },
+   {
+    "id": 4,
+    "name": "Twin Bolt",
+    "mana_cost": "{1}{R}",
+    "mana_value": 2,
+    "types": "Instant",
+    "oracle_text": "Twin Bolt deals 2 damage divided as you choose among one or two targets."
+   }
+  ],
+  "stack": [],
+  "recent_log": [],
+  "log_size": 3
+ },
+ "kind": {
+  "opponents": 1,
+  "their_life": {
+   "Urza": 14
+  },
+  "won_by": [
+   "combat damage"
+  ],
+  "plays": 5,
+  "questions": 8,
+  "extra_turns": 0,
+  "shuffles": 0,
+  "attack_wins": "no",
+  "forge_ai_wins_unopposed": false,
+  "random_wins_unopposed": "0/20"
+ },
+ "measure": {},
+ "proof": {
+  "book": [
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Wings of Velis Vel {1}{U}",
+    "of": 7,
+    "then": 1
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Wings of Velis Vel",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Thornbow Archer 3/1 (yours, Battlefield)",
+    "of": 5,
+    "then": 2
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 5,
+    "then": 3
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Activate Scarred Vinebreeder: {2}{B}, Exile an Elf card from your graveyard: CARDNAME gets +3/+3 until end of turn.",
+    "of": 7,
+    "then": 4
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 5,
+    "then": 5
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Activate Crown of Suspicion: Sacrifice CARDNAME: Enchanted creature and other creatures that share a creature type with it get +2/-1 until end of turn.",
+    "of": 6,
+    "then": 6
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 4,
+    "then": 7
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Twin Bolt {1}{R}",
+    "of": 4,
+    "then": 8
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Twin Bolt",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Urza, 14 life / Valeron Outlander 4/1 (Urza's, Battlefield)",
+    "of": 15,
+    "then": 9
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Scarred Vinebreeder 6/3: Attack Urza, 13 life, 0 untapped creature(s) / Thornbow Archer 6/3 [Flying]: Attack Urza, 13 life, 0 untapped creature(s)",
+    "of": 4,
+    "then": -1
+   }
+  ],
+  "cards": [
+   "Crown of Suspicion",
+   "Scarred Vinebreeder",
+   "Twin Bolt",
+   "Wings of Velis Vel"
+  ],
+  "library": "shown",
+  "runs": 3,
+  "opponents_questions": 0,
+  "whole": true
+ },
+ "source": {
+  "published": "Pauper Puzzles 22: cant touch this",
+  "url": "https://pauperpuzzles.wordpress.com/"
+ },
+ "position": {
+  "names": [
+   "Kess",
+   "Urza"
+  ],
+  "round": 6,
+  "board": [
+   "activeplayer=p0",
+   "activephase=MAIN1",
+   "p0life=2",
+   "p0battlefield=Thornbow Archer|Id:5;Crown of Suspicion|AttachedTo:5;Plague Witch;Scarred Vinebreeder;Mountain;Mountain;Island;Island;Swamp;Swamp;Swamp",
+   "p0hand=Wings of Velis Vel;Ebony Charm;Shrivel;Twin Bolt",
+   "p0graveyard=",
+   "p0library=Plains;Island;Swamp;Mountain;Forest",
+   "p0exile=",
+   "p1life=14",
+   "p1battlefield=Slippery Bogle;Silhana Ledgewalker;T:g_0_1_plant;Valeron Outlander",
+   "p1hand=",
+   "p1graveyard=",
+   "p1library=Plains;Island;Swamp;Mountain;Forest;Plains;Island;Swamp;Mountain;Forest",
+   "p1exile=",
+   "p0command=Kess, Dissident Mage|IsCommander",
+   "p1command=Urza, Lord High Artificer|IsCommander"
+  ],
+  "copies": [],
+  "commander_damage": [],
+  "commander_casts": [
+   {
+    "owner": 0,
+    "commander": "Kess, Dissident Mage",
+    "n": 4
+   },
+   {
+    "owner": 1,
+    "commander": "Urza, Lord High Artificer",
+    "n": 4
+   }
+  ]
+ }
+}

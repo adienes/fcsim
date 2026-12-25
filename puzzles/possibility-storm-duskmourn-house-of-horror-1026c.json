@@ -1,0 +1,515 @@
+{
+ "id": "possibility-storm-duskmourn-house-of-horror-1026c",
+ "scored": "won if the game is won before an opponent takes a turn, or by its draw from an empty library",
+ "to_move": "Kenrith",
+ "commander": [
+  "Kenrith, the Returned King"
+ ],
+ "theme": "Possibility Storm - Duskmourn: House of Horror #03",
+ "shown": {
+  "hands": true,
+  "library": true
+ },
+ "view": {
+  "turn": 1,
+  "round": 6,
+  "phase": "MAIN1",
+  "active_player": "Kenrith",
+  "priority_player": "Kenrith",
+  "viewer": "Kenrith",
+  "is_your_turn": true,
+  "players": [
+   {
+    "name": "Kenrith",
+    "life": 20,
+    "alive": true,
+    "hand_count": 4,
+    "library_count": 5,
+    "lands_played_this_turn": 0,
+    "max_land_plays": 1,
+    "command_zone": [
+     {
+      "id": 18,
+      "name": "Kenrith, the Returned King",
+      "mana_cost": "{4}{W}",
+      "mana_value": 5,
+      "types": "Legendary Creature - Human Noble",
+      "is_commander": true,
+      "times_cast": 4,
+      "text": "{R}: All creatures gain trample and haste until end of turn.\\n{1}{G}: Put a +1/+1 counter on target creature.\\n{2}{W}: Target player gains 5 life.\\n{3}{U}: Target player draws a card.\\n{4}{B}: Put target creature card from a graveyard onto the battlefield under its owner's control."
+     }
+    ],
+    "battlefield": [
+     {
+      "id": 11,
+      "name": "Everywhere",
+      "types": "Land - Plains Island Swamp Mountain Forest"
+     },
+     {
+      "id": 12,
+      "name": "Everywhere",
+      "types": "Land - Plains Island Swamp Mountain Forest"
+     },
+     {
+      "id": 13,
+      "name": "Everywhere",
+      "types": "Land - Plains Island Swamp Mountain Forest"
+     },
+     {
+      "id": 14,
+      "name": "Everywhere",
+      "types": "Land - Plains Island Swamp Mountain Forest"
+     },
+     {
+      "id": 15,
+      "name": "Everywhere",
+      "types": "Land - Plains Island Swamp Mountain Forest"
+     },
+     {
+      "id": 16,
+      "name": "Everywhere",
+      "types": "Land - Plains Island Swamp Mountain Forest"
+     },
+     {
+      "id": 10,
+      "name": "Marina Vendrell",
+      "types": "Legendary Creature - Human Warlock",
+      "text": "When Marina Vendrell enters, reveal the top seven cards of your library. Put all enchantment cards from among them into your hand and the rest on the bottom of your library in a random order.\\n{T}: Lock or unlock a door of target Room you control. Activate only as a sorcery.",
+      "power": 3,
+      "toughness": 5
+     },
+     {
+      "id": 17,
+      "name": "Smoky Lounge",
+      "types": "Enchantment - Room",
+      "text": "(You may cast either half. That door unlocks on the battlefield. As a sorcery, you may pay the mana cost of a locked door to unlock it.)\\nAt the beginning of your first main phase, add {R}{R}. Spend this mana only to cast Room spells and unlock doors."
+     }
+    ],
+    "lands_total": 6,
+    "lands_untapped": 6,
+    "mana_available": 6,
+    "mana_sources": [
+     "Everywhere: {T}: Add {W}. / {T}: Add {U}. / {T}: Add {B}. / {T}: Add {R}. / {T}: Add {G}.",
+     "Everywhere: {T}: Add {W}. / {T}: Add {U}. / {T}: Add {B}. / {T}: Add {R}. / {T}: Add {G}.",
+     "Everywhere: {T}: Add {W}. / {T}: Add {U}. / {T}: Add {B}. / {T}: Add {R}. / {T}: Add {G}.",
+     "Everywhere: {T}: Add {W}. / {T}: Add {U}. / {T}: Add {B}. / {T}: Add {R}. / {T}: Add {G}.",
+     "Everywhere: {T}: Add {W}. / {T}: Add {U}. / {T}: Add {B}. / {T}: Add {R}. / {T}: Add {G}.",
+     "Everywhere: {T}: Add {W}. / {T}: Add {U}. / {T}: Add {B}. / {T}: Add {R}. / {T}: Add {G}."
+    ],
+    "graveyard": [],
+    "graveyard_count": 0,
+    "known_library": [
+     {
+      "name": "Plains",
+      "from_top": 1
+     },
+     {
+      "name": "Forest",
+      "from_bottom": 1
+     },
+     {
+      "name": "Island",
+      "from_top": 2
+     },
+     {
+      "name": "Mountain",
+      "from_bottom": 2
+     },
+     {
+      "name": "Swamp",
+      "from_top": 3
+     }
+    ]
+   },
+   {
+    "name": "Wrexial",
+    "life": 12,
+    "alive": true,
+    "hand_count": 0,
+    "library_count": 10,
+    "lands_played_this_turn": 0,
+    "max_land_plays": 1,
+    "command_zone": [
+     {
+      "id": 33,
+      "name": "Wrexial, the Risen Deep",
+      "mana_cost": "{3}{U}{U}{B}",
+      "mana_value": 6,
+      "types": "Legendary Creature - Kraken",
+      "is_commander": true,
+      "times_cast": 4,
+      "text": "Islandwalk, swampwalk (This creature can't be blocked as long as defending player controls an Island or a Swamp.)\\nWhenever Wrexial, the Risen Deep deals combat damage to a player, you may cast target instant or sorcery card from that player's graveyard without paying its mana cost. If that spell would be put into a graveyard this turn, exile it instead."
+     }
+    ],
+    "battlefield": [
+     {
+      "id": 31,
+      "name": "Miasma Demon",
+      "types": "Creature - Demon",
+      "text": "Flying\\nWhen Miasma Demon enters, you may discard any number of cards. When you do, up to that many target creatures each get -2/-2 until end of turn.",
+      "power": 5,
+      "toughness": 4,
+      "keywords": [
+       "Flying"
+      ]
+     },
+     {
+      "id": 32,
+      "name": "Miasma Demon",
+      "types": "Creature - Demon",
+      "text": "Flying\\nWhen Miasma Demon enters, you may discard any number of cards. When you do, up to that many target creatures each get -2/-2 until end of turn.",
+      "power": 5,
+      "toughness": 4,
+      "keywords": [
+       "Flying"
+      ]
+     }
+    ],
+    "lands_total": 0,
+    "lands_untapped": 0,
+    "mana_available": 0,
+    "graveyard": [],
+    "graveyard_count": 0
+   }
+  ],
+  "hand": [
+   {
+    "id": 1,
+    "name": "Painter's Studio // Defaced Gallery",
+    "mana_cost": "{2}{R} // {1}{R}",
+    "mana_value": 5,
+    "types": "Enchantment - Room",
+    "oracle_text": "(Painter's Studio) When you unlock this door, exile the top two cards of your library. You may play them until the end of your next turn.\\n(You may cast either half. That door unlocks on the battlefield. As a sorcery, you may pay the mana cost of a locked door to unlock it.)\n\n(Defaced Gallery) Whenever you attack, attacking creatures you control get +1/+0 until end of turn.\\n(You may cast either half. That door unlocks on the battlefield. As a sorcery, you may pay the mana cost of a locked door to unlock it.)",
+    "faces": [
+     {
+      "name": "Painter's Studio",
+      "mana_cost": "{2}{R}",
+      "types": "Enchantment - Room",
+      "oracle_text": "When you unlock this door, exile the top two cards of your library. You may play them until the end of your next turn.\\n(You may cast either half. That door unlocks on the battlefield. As a sorcery, you may pay the mana cost of a locked door to unlock it.)"
+     },
+     {
+      "name": "Defaced Gallery",
+      "mana_cost": "{1}{R}",
+      "types": "Enchantment - Room",
+      "oracle_text": "Whenever you attack, attacking creatures you control get +1/+0 until end of turn.\\n(You may cast either half. That door unlocks on the battlefield. As a sorcery, you may pay the mana cost of a locked door to unlock it.)"
+     }
+    ]
+   },
+   {
+    "id": 2,
+    "name": "Song of Totentanz",
+    "mana_cost": "{X}{R}",
+    "mana_value": 1,
+    "types": "Sorcery",
+    "oracle_text": "Create X 1/1 black Rat creature tokens with \"This creature can't block.\" Creatures you control gain haste until end of turn."
+   },
+   {
+    "id": 3,
+    "name": "Ghostly Dancers",
+    "mana_cost": "{3}{W}{W}",
+    "mana_value": 5,
+    "types": "Creature - Spirit",
+    "oracle_text": "Flying\\nWhen Ghostly Dancers enters, return an enchantment card from your graveyard to your hand or unlock a locked door of a Room you control.\\nEerie — Whenever an enchantment you control enters and whenever you fully unlock a Room, create a 3/1 white Spirit creature token with flying.",
+    "power": 2,
+    "toughness": 5
+   },
+   {
+    "id": 4,
+    "name": "Dollmaker's Shop // Porcelain Gallery",
+    "mana_cost": "{1}{W} // {4}{W}{W}",
+    "mana_value": 8,
+    "types": "Enchantment - Room",
+    "oracle_text": "(Dollmaker's Shop) (You may cast either half. That door unlocks on the battlefield. As a sorcery, you may pay the mana cost of a locked door to unlock it.)\\nWhenever one or more non-Toy creatures you control attack a player, create a 1/1 white Toy artifact creature token.\n\n(Porcelain Gallery) (You may cast either half. That door unlocks on the battlefield. As a sorcery, you may pay the mana cost of a locked door to unlock it.)\\nCreatures you control have base power and toughness each equal to the number of creatures you control.",
+    "faces": [
+     {
+      "name": "Dollmaker's Shop",
+      "mana_cost": "{1}{W}",
+      "types": "Enchantment - Room",
+      "oracle_text": "(You may cast either half. That door unlocks on the battlefield. As a sorcery, you may pay the mana cost of a locked door to unlock it.)\\nWhenever one or more non-Toy creatures you control attack a player, create a 1/1 white Toy artifact creature token."
+     },
+     {
+      "name": "Porcelain Gallery",
+      "mana_cost": "{4}{W}{W}",
+      "types": "Enchantment - Room",
+      "oracle_text": "(You may cast either half. That door unlocks on the battlefield. As a sorcery, you may pay the mana cost of a locked door to unlock it.)\\nCreatures you control have base power and toughness each equal to the number of creatures you control."
+     }
+    ]
+   }
+  ],
+  "stack": [
+   {
+    "id": 567516,
+    "source": "Smoky Lounge",
+    "controller": "Kenrith",
+    "is_spell": false,
+    "is_trigger": true,
+    "description": "At the beginning of your first main phase, add {R}{R}. Spend this mana only to cast Room spells and unlock doors. [Phase: Kenrith]"
+   }
+  ],
+  "recent_log": [],
+  "log_size": 6
+ },
+ "kind": {
+  "opponents": 1,
+  "their_life": {
+   "Wrexial": 12
+  },
+  "won_by": [
+   "combat damage"
+  ],
+  "plays": 6,
+  "questions": 6,
+  "extra_turns": 0,
+  "shuffles": 0,
+  "attack_wins": "no",
+  "forge_ai_wins_unopposed": false,
+  "random_wins_unopposed": "0/20"
+ },
+ "measure": {},
+ "proof": {
+  "book": [
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Ghostly Dancers {3}{W}{W}",
+    "of": 9,
+    "then": 1
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "",
+     "Order your simultaneous triggers: list all of them, the first to resolve first",
+     "MAIN1"
+    ],
+    "say": "Smoky Lounge // Misty Salon (trigger) / Ghostly Dancers (trigger)",
+    "of": 1,
+    "then": 2
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Defaced Gallery (Painter's Studio // Defaced Gallery) {1}{R}",
+    "of": 6,
+    "then": 3
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Activate Marina Vendrell: {T}: Lock or unlock a door of target Room you control. Activate only as a sorcery.",
+    "of": 3,
+    "then": 4
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Marina Vendrell",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Defaced Gallery (yours, Battlefield)",
+    "of": 2,
+    "then": 5
+   },
+   {
+    "ask": [
+     "choose_entity",
+     "Marina Vendrell",
+     "Choose Room to lock or unlock",
+     "MAIN1"
+    ],
+    "say": "Painter's Studio",
+    "of": 2,
+    "then": 6
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "",
+     "Order your simultaneous triggers: list all of them, the first to resolve first",
+     "MAIN1"
+    ],
+    "say": "Painter's Studio // Defaced Gallery (trigger) / Ghostly Dancers (trigger)",
+    "of": 1,
+    "then": 7
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Play Plains from exile",
+    "of": 4,
+    "then": 8
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Song of Totentanz {X}{R}",
+    "of": 3,
+    "then": 9
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Song of Totentanz",
+     "Choose X",
+     "MAIN1"
+    ],
+    "say": "1",
+    "of": 2,
+    "then": 10
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Ghostly Dancers 2/5 [Flying, Haste]: Attack Wrexial, 12 life, 2 untapped creature(s) / Rat Token 1/1 [Haste]: Attack Wrexial, 12 life, 2 untapped creature(s) / Spirit Token 2/2 [Flying, Haste]: Attack Wrexial, 12 life, 2 untapped creature(s) / Spirit Token 3/1 [Flying, Haste]: Attack Wrexial, 12 life, 2 untapped creature(s) / Spirit Token 3/1 [Flying, Haste]: Attack Wrexial, 12 life, 2 untapped creature(s) / Spirit Token 3/1 [Flying, Haste]: Attack Wrexial, 12 life, 2 untapped creature(s)",
+    "of": 32,
+    "then": 11
+   },
+   {
+    "ask": [
+     "declare_blockers",
+     "",
+     "Declare blockers: one choice for each creature that can block",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Miasma Demon 5/4 [Flying]: Block Kenrith's Ghostly Dancers 3/5 [Flying, Haste] (attacking you) / Miasma Demon 5/4 [Flying]: Block Kenrith's Ghostly Dancers 3/5 [Flying, Haste] (attacking you)": 12,
+     "Miasma Demon 5/4 [Flying]: Block Kenrith's Ghostly Dancers 3/5 [Flying, Haste] (attacking you) / Miasma Demon 5/4 [Flying]: Block Kenrith's Spirit Token 3/2 [Flying, Haste] (attacking you)": -1,
+     "Miasma Demon 5/4 [Flying]: Block Kenrith's Ghostly Dancers 3/5 [Flying, Haste] (attacking you) / Miasma Demon 5/4 [Flying]: Block Kenrith's Spirit Token 4/1 [Flying, Haste] #1 (attacking you)": -1,
+     "Miasma Demon 5/4 [Flying]: Block Kenrith's Ghostly Dancers 3/5 [Flying, Haste] (attacking you) / Miasma Demon 5/4 [Flying]: Block Kenrith's Rat Token 2/1 [Haste] (attacking you)": -1,
+     "Miasma Demon 5/4 [Flying]: Block Kenrith's Ghostly Dancers 3/5 [Flying, Haste] (attacking you) / Miasma Demon 5/4 [Flying]: Don't block": -1,
+     "Miasma Demon 5/4 [Flying]: Block Kenrith's Spirit Token 3/2 [Flying, Haste] (attacking you) / Miasma Demon 5/4 [Flying]: Block Kenrith's Spirit Token 3/2 [Flying, Haste] (attacking you)": 13,
+     "Miasma Demon 5/4 [Flying]: Block Kenrith's Spirit Token 3/2 [Flying, Haste] (attacking you) / Miasma Demon 5/4 [Flying]: Block Kenrith's Spirit Token 4/1 [Flying, Haste] #1 (attacking you)": -1,
+     "Miasma Demon 5/4 [Flying]: Block Kenrith's Rat Token 2/1 [Haste] (attacking you) / Miasma Demon 5/4 [Flying]: Block Kenrith's Spirit Token 3/2 [Flying, Haste] (attacking you)": -1,
+     "Miasma Demon 5/4 [Flying]: Block Kenrith's Spirit Token 3/2 [Flying, Haste] (attacking you) / Miasma Demon 5/4 [Flying]: Don't block": -1,
+     "Miasma Demon 5/4 [Flying]: Block Kenrith's Spirit Token 4/1 [Flying, Haste] #1 (attacking you) / Miasma Demon 5/4 [Flying]: Block Kenrith's Spirit Token 4/1 [Flying, Haste] #1 (attacking you)": 14,
+     "Miasma Demon 5/4 [Flying]: Block Kenrith's Spirit Token 4/1 [Flying, Haste] #1 (attacking you) / Miasma Demon 5/4 [Flying]: Block Kenrith's Spirit Token 4/1 [Flying, Haste] #2 (attacking you)": -1,
+     "Miasma Demon 5/4 [Flying]: Block Kenrith's Rat Token 2/1 [Haste] (attacking you) / Miasma Demon 5/4 [Flying]: Block Kenrith's Spirit Token 4/1 [Flying, Haste] #1 (attacking you)": -1,
+     "Miasma Demon 5/4 [Flying]: Block Kenrith's Spirit Token 4/1 [Flying, Haste] #1 (attacking you) / Miasma Demon 5/4 [Flying]: Don't block": -1,
+     "Miasma Demon 5/4 [Flying]: Block Kenrith's Rat Token 2/1 [Haste] (attacking you) / Miasma Demon 5/4 [Flying]: Block Kenrith's Rat Token 2/1 [Haste] (attacking you)": 15,
+     "Miasma Demon 5/4 [Flying]: Block Kenrith's Rat Token 2/1 [Haste] (attacking you) / Miasma Demon 5/4 [Flying]: Don't block": -1,
+     "Miasma Demon 5/4 [Flying]: Don't block / Miasma Demon 5/4 [Flying]: Don't block": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Ghostly Dancers",
+     "Combat damage: 3 to divide among the blockers. How much to Miasma Demon 5/4 (Wrexial's, Battlefield) (lethal is 4)?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "0",
+    "of": 4,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Spirit Token",
+     "Combat damage: 3 to divide among the blockers. How much to Miasma Demon 5/4 (Wrexial's, Battlefield) (lethal is 4)?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "0",
+    "of": 4,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Spirit Token",
+     "Combat damage: 4 to divide among the blockers. How much to Miasma Demon 5/4 (Wrexial's, Battlefield) (lethal is 4)?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "0",
+    "of": 5,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Rat Token",
+     "Combat damage: 2 to divide among the blockers. How much to Miasma Demon 5/4 (Wrexial's, Battlefield) (lethal is 4)?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "0",
+    "of": 3,
+    "then": -1
+   }
+  ],
+  "cards": [
+   "Defaced Gallery",
+   "Ghostly Dancers",
+   "Marina Vendrell",
+   "Plains",
+   "Song of Totentanz"
+  ],
+  "library": "shown",
+  "runs": 48,
+  "opponents_questions": 1,
+  "whole": true
+ },
+ "source": {
+  "published": "Possibility Storm - Duskmourn: House of Horror #03",
+  "url": "https://i0.wp.com/www.possibilitystorm.com/wp-content/uploads/2024/10/latest-scaled.jpg?ssl=1"
+ },
+ "position": {
+  "names": [
+   "Kenrith",
+   "Wrexial"
+  ],
+  "round": 6,
+  "board": [
+   "turn=1",
+   "activeplayer=p0",
+   "activephase=DRAW",
+   "activephaseadvance=MAIN1",
+   "p0life=20",
+   "p0hand=Painter's Studio // Defaced Gallery;Song of Totentanz;Ghostly Dancers;Dollmaker's Shop // Porcelain Gallery",
+   "p0battlefield=Marina Vendrell;T:everywhere;T:everywhere;T:everywhere;T:everywhere;T:everywhere;T:everywhere;Smoky Lounge // Misty Salon|UnlockedRoom:LeftSplit",
+   "p1life=12",
+   "p1battlefield=Miasma Demon;Miasma Demon",
+   "p0library=Plains;Island;Swamp;Mountain;Forest",
+   "p1library=Plains;Island;Swamp;Mountain;Forest;Plains;Island;Swamp;Mountain;Forest",
+   "p0command=Kenrith, the Returned King|IsCommander",
+   "p1command=Wrexial, the Risen Deep|IsCommander"
+  ],
+  "copies": [],
+  "commander_damage": [],
+  "commander_casts": [
+   {
+    "owner": 0,
+    "commander": "Kenrith, the Returned King",
+    "n": 4
+   },
+   {
+    "owner": 1,
+    "commander": "Wrexial, the Risen Deep",
+    "n": 4
+   }
+  ]
+ }
+}

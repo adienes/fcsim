@@ -1,0 +1,554 @@
+{
+ "id": "possibility-storm-innistrad-midnight-hunt-c28a3",
+ "scored": "won if the game is won before an opponent takes a turn, or by its draw from an empty library",
+ "to_move": "Muldrotha",
+ "commander": [
+  "Muldrotha, the Gravetide"
+ ],
+ "theme": "Possibility Storm - Innistrad: Midnight Hunt #02",
+ "shown": {
+  "hands": true,
+  "library": true
+ },
+ "view": {
+  "turn": 2,
+  "round": 6,
+  "phase": "MAIN1",
+  "active_player": "Muldrotha",
+  "priority_player": "Muldrotha",
+  "viewer": "Muldrotha",
+  "is_your_turn": true,
+  "players": [
+   {
+    "name": "Muldrotha",
+    "life": 20,
+    "alive": true,
+    "hand_count": 3,
+    "library_count": 40,
+    "lands_played_this_turn": 0,
+    "max_land_plays": 1,
+    "command_zone": [
+     {
+      "id": 52,
+      "name": "Muldrotha, the Gravetide",
+      "mana_cost": "{3}{B}{G}{U}",
+      "mana_value": 6,
+      "types": "Legendary Creature - Elemental Avatar",
+      "is_commander": true,
+      "times_cast": 4,
+      "text": "During each of your turns, you may play a land and cast a permanent spell of each permanent type from your graveyard. (If a card has multiple permanent types, choose one as you play it.)"
+     }
+    ],
+    "battlefield": [
+     {
+      "id": 44,
+      "name": "Relic Golem",
+      "types": "Artifact Creature - Golem",
+      "text": "Relic Golem can't attack or block unless an opponent has eight or more cards in their graveyard.\\n{2}, {T}: Target player mills two cards. (They put the top two cards of their library into their graveyard.)",
+      "power": 3,
+      "toughness": 3,
+      "equipped_by": [
+       "Runed Crown"
+      ],
+      "keywords": [
+       "Deathtouch"
+      ],
+      "counters": {
+       "Slime": 1
+      }
+     },
+     {
+      "id": 45,
+      "name": "Runed Crown",
+      "types": "Artifact - Equipment",
+      "text": "When Runed Crown enters, you may search your library, hand, and/or graveyard for a Rune card and put it onto the battlefield attached to Runed Crown. If you search your library this way, shuffle.\\nEquipped creature gets +1/+1.\\nEquip {2}",
+      "attached_to": "Relic Golem",
+      "attached_to_id": 44,
+      "keywords": [
+       "Equip:2"
+      ]
+     },
+     {
+      "id": 46,
+      "name": "Rune of Mortality",
+      "types": "Enchantment - Aura Rune",
+      "text": "Enchant permanent\\nWhen Rune of Mortality enters, draw a card.\\nAs long as enchanted permanent is a creature, it has deathtouch.\\nAs long as enchanted permanent is an Equipment, it has \"Equipped creature has deathtouch.\"",
+      "attached_to": "Runed Crown",
+      "attached_to_id": 45,
+      "keywords": [
+       "Enchant:Permanent"
+      ]
+     },
+     {
+      "id": 47,
+      "name": "Relic Golem",
+      "types": "Artifact Creature - Golem",
+      "text": "Relic Golem can't attack or block unless an opponent has eight or more cards in their graveyard.\\n{2}, {T}: Target player mills two cards. (They put the top two cards of their library into their graveyard.)",
+      "lost_abilities": true,
+      "power": 3,
+      "toughness": 3,
+      "counters": {
+       "Slime": 1,
+       "+1/+1": 1
+      }
+     },
+     {
+      "id": 48,
+      "name": "Forest",
+      "types": "Basic Land - Forest",
+      "text": "({T}: Add {G}.)"
+     },
+     {
+      "id": 49,
+      "name": "Forest",
+      "types": "Basic Land - Forest",
+      "text": "({T}: Add {G}.)"
+     },
+     {
+      "id": 50,
+      "name": "Forest",
+      "types": "Basic Land - Forest",
+      "text": "({T}: Add {G}.)"
+     },
+     {
+      "id": 51,
+      "name": "Forest",
+      "types": "Basic Land - Forest",
+      "text": "({T}: Add {G}.)"
+     }
+    ],
+    "lands_total": 4,
+    "lands_untapped": 4,
+    "mana_available": 4,
+    "mana_sources": [
+     "Forest: {T}: Add {G}.",
+     "Forest: {T}: Add {G}.",
+     "Forest: {T}: Add {G}.",
+     "Forest: {T}: Add {G}."
+    ],
+    "graveyard": [],
+    "graveyard_count": 0,
+    "known_library": [
+     {
+      "name": "Opt",
+      "from_top": 1
+     },
+     {
+      "name": "Opt",
+      "from_bottom": 1
+     },
+     {
+      "name": "Opt",
+      "from_top": 2
+     },
+     {
+      "name": "Opt",
+      "from_bottom": 2
+     },
+     {
+      "name": "Opt",
+      "from_top": 3
+     },
+     {
+      "name": "Opt",
+      "from_bottom": 3
+     },
+     {
+      "name": "Opt",
+      "from_top": 4
+     },
+     {
+      "name": "Opt",
+      "from_bottom": 4
+     },
+     {
+      "name": "Opt",
+      "from_top": 5
+     },
+     {
+      "name": "Opt",
+      "from_bottom": 5
+     },
+     {
+      "name": "Opt",
+      "from_top": 6
+     },
+     {
+      "name": "Opt",
+      "from_bottom": 6
+     },
+     {
+      "name": "Opt",
+      "from_top": 7
+     },
+     {
+      "name": "Opt",
+      "from_bottom": 7
+     },
+     {
+      "name": "Opt",
+      "from_top": 8
+     },
+     {
+      "name": "Opt",
+      "from_bottom": 8
+     },
+     {
+      "name": "Opt",
+      "from_top": 9
+     },
+     {
+      "name": "Opt",
+      "from_bottom": 9
+     },
+     {
+      "name": "Opt",
+      "from_top": 10
+     },
+     {
+      "name": "Opt",
+      "from_bottom": 10
+     },
+     {
+      "name": "Opt",
+      "from_top": 11
+     },
+     {
+      "name": "Opt",
+      "from_bottom": 11
+     },
+     {
+      "name": "Opt",
+      "from_top": 12
+     },
+     {
+      "name": "Opt",
+      "from_bottom": 12
+     },
+     {
+      "name": "Opt",
+      "from_top": 13
+     },
+     {
+      "name": "Opt",
+      "from_bottom": 13
+     },
+     {
+      "name": "Opt",
+      "from_top": 14
+     },
+     {
+      "name": "Opt",
+      "from_bottom": 14
+     },
+     {
+      "name": "Opt",
+      "from_top": 15
+     },
+     {
+      "name": "Opt",
+      "from_bottom": 15
+     },
+     {
+      "name": "Opt",
+      "from_top": 16
+     },
+     {
+      "name": "Opt",
+      "from_bottom": 16
+     },
+     {
+      "name": "Opt",
+      "from_top": 17
+     },
+     {
+      "name": "Opt",
+      "from_bottom": 17
+     },
+     {
+      "name": "Opt",
+      "from_top": 18
+     },
+     {
+      "name": "Opt",
+      "from_bottom": 18
+     },
+     {
+      "name": "Opt",
+      "from_top": 19
+     },
+     {
+      "name": "Opt",
+      "from_bottom": 19
+     },
+     {
+      "name": "Opt",
+      "from_top": 20
+     },
+     {
+      "name": "Opt",
+      "from_bottom": 20
+     }
+    ]
+   },
+   {
+    "name": "Prosper",
+    "life": 5,
+    "alive": true,
+    "hand_count": 0,
+    "library_count": 10,
+    "lands_played_this_turn": 0,
+    "max_land_plays": 1,
+    "command_zone": [
+     {
+      "id": 73,
+      "name": "Prosper, Tome-Bound",
+      "mana_cost": "{2}{B}{R}",
+      "mana_value": 4,
+      "types": "Legendary Creature - Tiefling Warlock",
+      "is_commander": true,
+      "times_cast": 4,
+      "text": "Deathtouch\\nMystic Arcanum — At the beginning of your end step, exile the top card of your library. Until the end of your next turn, you may play that card.\\nPact Boon — Whenever you play a card from exile, create a Treasure token."
+     }
+    ],
+    "battlefield": [
+     {
+      "id": 72,
+      "name": "Sludge Monster",
+      "types": "Creature - Horror",
+      "text": "Whenever Sludge Monster enters or attacks, put a slime counter on up to one other target creature.\\nNon-Horror creatures with slime counters on them lose all abilities and have base power and toughness 2/2.",
+      "power": 6,
+      "toughness": 6,
+      "counters": {
+       "+1/+1": 1
+      }
+     }
+    ],
+    "lands_total": 0,
+    "lands_untapped": 0,
+    "mana_available": 0,
+    "graveyard": [
+     "Opt",
+     "Opt",
+     "Opt",
+     "Opt",
+     "Opt",
+     "Opt"
+    ],
+    "graveyard_details": [
+     {
+      "name": "Opt",
+      "types": "Instant",
+      "mana_value": 1
+     },
+     {
+      "name": "Opt",
+      "types": "Instant",
+      "mana_value": 1
+     },
+     {
+      "name": "Opt",
+      "types": "Instant",
+      "mana_value": 1
+     },
+     {
+      "name": "Opt",
+      "types": "Instant",
+      "mana_value": 1
+     },
+     {
+      "name": "Opt",
+      "types": "Instant",
+      "mana_value": 1
+     },
+     {
+      "name": "Opt",
+      "types": "Instant",
+      "mana_value": 1
+     }
+    ],
+    "graveyard_count": 6
+   }
+  ],
+  "hand": [
+   {
+    "id": 1,
+    "name": "Compelled Duel",
+    "mana_cost": "{1}{G}",
+    "mana_value": 2,
+    "types": "Sorcery",
+    "oracle_text": "Target creature gets +3/+3 until end of turn and must be blocked this turn if able."
+   },
+   {
+    "id": 2,
+    "name": "Rune of Might",
+    "mana_cost": "{1}{G}",
+    "mana_value": 2,
+    "types": "Enchantment - Aura Rune",
+    "oracle_text": "Enchant permanent\\nWhen Rune of Might enters, draw a card.\\nAs long as enchanted permanent is a creature, it gets +1/+1 and has trample.\\nAs long as enchanted permanent is an Equipment, it has \"Equipped creature gets +1/+1 and has trample.\""
+   },
+   {
+    "id": 3,
+    "name": "Arachnoform",
+    "mana_cost": "{1}{G}",
+    "mana_value": 2,
+    "types": "Enchantment - Aura",
+    "oracle_text": "Enchant creature\\nEnchanted creature gets +2/+2, has reach, and is every creature type."
+   }
+  ],
+  "stack": [],
+  "recent_log": [],
+  "log_size": 3,
+  "known_texts": {
+   "Opt": "{U} [Instant] Scry 1.\\nDraw a card."
+  }
+ },
+ "kind": {
+  "opponents": 1,
+  "their_life": {
+   "Prosper": 5
+  },
+  "won_by": [
+   "combat damage"
+  ],
+  "plays": 3,
+  "questions": 3,
+  "extra_turns": 0,
+  "shuffles": 0,
+  "attack_wins": "unopposed",
+  "forge_ai_wins_unopposed": true,
+  "random_wins_unopposed": "4/20"
+ },
+ "measure": {},
+ "proof": {
+  "book": [
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Rune of Might {1}{G}",
+    "of": 5,
+    "then": 1
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Rune of Might",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Runed Crown (yours, Battlefield)",
+    "of": 5,
+    "then": 2
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Activate Runed Crown: Equip {2} ({2}: Attach to target creature you control. Equip only as a sorcery.)",
+    "of": 4,
+    "then": 3
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Runed Crown",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Relic Golem 3/3 (yours, Battlefield)",
+    "of": 2,
+    "then": 4
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Relic Golem 2/2: Attack Prosper, 5 life, 1 untapped creature(s) / Relic Golem 5/5 [Deathtouch, Trample]: Attack Prosper, 5 life, 1 untapped creature(s)",
+    "of": 4,
+    "then": 5
+   },
+   {
+    "ask": [
+     "declare_blockers",
+     "",
+     "Declare blockers: one choice for each creature that can block",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Sludge Monster 6/6: Block Muldrotha's Relic Golem 2/2 (attacking you)": -1,
+     "Sludge Monster 6/6: Block Muldrotha's Relic Golem 5/5 [Deathtouch, Trample] (attacking you)": 6,
+     "Sludge Monster 6/6: Don't block": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Relic Golem",
+     "Combat damage: 5 to divide. How much tramples over to Prosper, 5 life?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "4",
+    "of": 5,
+    "then": -1
+   }
+  ],
+  "cards": [
+   "Rune of Might",
+   "Runed Crown"
+  ],
+  "library": "shown",
+  "runs": 9,
+  "opponents_questions": 1,
+  "whole": true
+ },
+ "source": {
+  "published": "Possibility Storm - Innistrad: Midnight Hunt #02",
+  "url": "https://i0.wp.com/www.possibilitystorm.com/wp-content/uploads/2021/10/latest-scaled.jpg"
+ },
+ "position": {
+  "names": [
+   "Muldrotha",
+   "Prosper"
+  ],
+  "round": 6,
+  "board": [
+   "p0life=20",
+   "p1life=5",
+   "turn=2",
+   "activeplayer=p0",
+   "activephase=MAIN1",
+   "p0hand=Compelled Duel;Rune of Might;Arachnoform",
+   "p0library=Opt;Opt;Opt;Opt;Opt;Opt;Opt;Opt;Opt;Opt;Opt;Opt;Opt;Opt;Opt;Opt;Opt;Opt;Opt;Opt;Opt;Opt;Opt;Opt;Opt;Opt;Opt;Opt;Opt;Opt;Opt;Opt;Opt;Opt;Opt;Opt;Opt;Opt;Opt;Opt",
+   "p0battlefield=Relic Golem|Id:2|Counters:SLIME=1;Runed Crown|Id:3|AttachedTo:2;Rune of Mortality|AttachedTo:3;Relic Golem|Counters:SLIME=1,P1P1=1;Forest|Set:MID;Forest|Set:MID;Forest|Set:MID;Forest|Set:MID",
+   "p1graveyard=Opt;Opt;Opt;Opt;Opt;Opt",
+   "p1battlefield=Sludge Monster|Counters:P1P1=1",
+   "p1library=Plains;Island;Swamp;Mountain;Forest;Plains;Island;Swamp;Mountain;Forest",
+   "p0command=Muldrotha, the Gravetide|IsCommander",
+   "p1command=Prosper, Tome-Bound|IsCommander"
+  ],
+  "copies": [],
+  "commander_damage": [],
+  "commander_casts": [
+   {
+    "owner": 0,
+    "commander": "Muldrotha, the Gravetide",
+    "n": 4
+   },
+   {
+    "owner": 1,
+    "commander": "Prosper, Tome-Bound",
+    "n": 4
+   }
+  ]
+ }
+}

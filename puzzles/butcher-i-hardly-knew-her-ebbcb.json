@@ -1,0 +1,562 @@
+{
+ "id": "butcher-i-hardly-knew-her-ebbcb",
+ "scored": "won if the game is won before an opponent takes a turn, or by its draw from an empty library",
+ "to_move": "Kess",
+ "commander": [
+  "Kess, Dissident Mage"
+ ],
+ "theme": "butcher i hardly knew her",
+ "shown": {
+  "hands": true,
+  "library": true
+ },
+ "view": {
+  "turn": 1,
+  "round": 6,
+  "phase": "MAIN1",
+  "active_player": "Kess",
+  "priority_player": "Kess",
+  "viewer": "Kess",
+  "is_your_turn": true,
+  "players": [
+   {
+    "name": "Kess",
+    "life": 3,
+    "alive": true,
+    "hand_count": 4,
+    "library_count": 5,
+    "lands_played_this_turn": 0,
+    "max_land_plays": 1,
+    "command_zone": [
+     {
+      "id": 19,
+      "name": "Kess, Dissident Mage",
+      "mana_cost": "{1}{U}{B}{R}",
+      "mana_value": 4,
+      "types": "Legendary Creature - Human Wizard",
+      "is_commander": true,
+      "times_cast": 4,
+      "text": "Flying\\nDuring each of your turns, you may cast an instant or sorcery spell from your graveyard. If a spell cast this way would be put into your graveyard, exile it instead."
+     }
+    ],
+    "battlefield": [
+     {
+      "id": 10,
+      "name": "Mountain",
+      "types": "Basic Land - Mountain",
+      "text": "({T}: Add {R}.)"
+     },
+     {
+      "id": 11,
+      "name": "Swamp",
+      "types": "Basic Land - Swamp",
+      "text": "({T}: Add {B}.)"
+     },
+     {
+      "id": 12,
+      "name": "Swamp",
+      "types": "Basic Land - Swamp",
+      "text": "({T}: Add {B}.)"
+     },
+     {
+      "id": 13,
+      "name": "Island",
+      "types": "Basic Land - Island",
+      "text": "({T}: Add {U}.)"
+     },
+     {
+      "id": 14,
+      "name": "Island",
+      "types": "Basic Land - Island",
+      "text": "({T}: Add {U}.)"
+     },
+     {
+      "id": 15,
+      "name": "Faceless Butcher",
+      "types": "Creature - Nightmare Horror",
+      "text": "When Faceless Butcher enters, exile target creature other than Faceless Butcher.\\nWhen Faceless Butcher leaves the battlefield, return the exiled card to the battlefield under its owner's control.",
+      "power": 2,
+      "toughness": 3
+     },
+     {
+      "id": 16,
+      "name": "Murk Strider",
+      "types": "Creature - Eldrazi Processor",
+      "text": "Devoid (This card has no color.)\\nWhen Murk Strider enters, you may put a card an opponent owns from exile into that player's graveyard. If you do, return target creature to its owner's hand.",
+      "power": 3,
+      "toughness": 2,
+      "keywords": [
+       "Devoid"
+      ]
+     },
+     {
+      "id": 17,
+      "name": "Nightscape Familiar",
+      "types": "Creature - Zombie",
+      "text": "Blue spells and red spells you cast cost {1} less to cast.\\n{1}{B}: Regenerate Nightscape Familiar.",
+      "power": 1,
+      "toughness": 1
+     },
+     {
+      "id": 18,
+      "name": "Crossway Vampire",
+      "types": "Creature - Vampire",
+      "text": "When Crossway Vampire enters, target creature can't block this turn.",
+      "power": 3,
+      "toughness": 2
+     }
+    ],
+    "lands_total": 5,
+    "lands_untapped": 5,
+    "mana_available": 5,
+    "mana_sources": [
+     "Mountain: {T}: Add {R}.",
+     "Swamp: {T}: Add {B}.",
+     "Swamp: {T}: Add {B}.",
+     "Island: {T}: Add {U}.",
+     "Island: {T}: Add {U}."
+    ],
+    "graveyard": [],
+    "graveyard_count": 0,
+    "known_library": [
+     {
+      "name": "Plains",
+      "from_top": 1
+     },
+     {
+      "name": "Forest",
+      "from_bottom": 1
+     },
+     {
+      "name": "Island",
+      "from_top": 2
+     },
+     {
+      "name": "Mountain",
+      "from_bottom": 2
+     },
+     {
+      "name": "Swamp",
+      "from_top": 3
+     }
+    ]
+   },
+   {
+    "name": "Heliod",
+    "life": 7,
+    "alive": true,
+    "hand_count": 2,
+    "library_count": 10,
+    "lands_played_this_turn": 0,
+    "max_land_plays": 1,
+    "command_zone": [
+     {
+      "id": 41,
+      "name": "Heliod, Sun-Crowned",
+      "mana_cost": "{2}{W}",
+      "mana_value": 3,
+      "types": "Legendary Enchantment Creature - God",
+      "is_commander": true,
+      "times_cast": 4,
+      "text": "Indestructible\\nAs long as your devotion to white is less than five, Heliod isn't a creature.\\nWhenever you gain life, put a +1/+1 counter on target creature or enchantment you control.\\n{1}{W}: Another target creature gains lifelink until end of turn."
+     }
+    ],
+    "battlefield": [
+     {
+      "id": 34,
+      "name": "Mountain",
+      "types": "Basic Land - Mountain",
+      "text": "({T}: Add {R}.)"
+     },
+     {
+      "id": 35,
+      "name": "Forest",
+      "types": "Basic Land - Forest",
+      "text": "({T}: Add {G}.)",
+      "tapped": true
+     },
+     {
+      "id": 36,
+      "name": "Forest",
+      "types": "Basic Land - Forest",
+      "text": "({T}: Add {G}.)",
+      "tapped": true
+     },
+     {
+      "id": 37,
+      "name": "Gathan Raiders",
+      "types": "Creature - Human Warrior",
+      "text": "Hellbent — Gathan Raiders gets +2/+2 as long as you have no cards in hand.\\nMorph—Discard a card. (You may cast this card face down as a 2/2 creature for {3}. Turn it face up any time for its morph cost.)",
+      "power": 3,
+      "toughness": 3,
+      "keywords": [
+       "Morph:Discard<1/Card>"
+      ]
+     },
+     {
+      "id": 38,
+      "name": "Basking Rootwalla",
+      "types": "Creature - Lizard",
+      "text": "{1}{G}: Basking Rootwalla gets +2/+2 until end of turn. Activate only once each turn.\\nMadness {0} (If you discard this card, discard it into exile. When you do, cast it for its madness cost or put it into your graveyard.)",
+      "power": 1,
+      "toughness": 1,
+      "keywords": [
+       "Madness:0"
+      ]
+     },
+     {
+      "id": 39,
+      "name": "Arrogant Wurm",
+      "types": "Creature - Wurm",
+      "text": "Trample\\nMadness {2}{G} (If you discard this card, discard it into exile. When you do, cast it for its madness cost or put it into your graveyard.)",
+      "power": 4,
+      "toughness": 4,
+      "keywords": [
+       "Trample",
+       "Madness:2 G"
+      ]
+     }
+    ],
+    "lands_total": 3,
+    "lands_untapped": 1,
+    "mana_available": 1,
+    "graveyard": [],
+    "graveyard_count": 0,
+    "exile": [
+     "Wild Mongrel"
+    ],
+    "known_hand": [
+     "Fiery Temper",
+     "Sandstorm"
+    ]
+   }
+  ],
+  "hand": [
+   {
+    "id": 1,
+    "name": "Pillar of Flame",
+    "mana_cost": "{R}",
+    "mana_value": 1,
+    "types": "Sorcery",
+    "oracle_text": "Pillar of Flame deals 2 damage to any target. If a creature dealt damage this way would die this turn, exile it instead."
+   },
+   {
+    "id": 2,
+    "name": "Blightning",
+    "mana_cost": "{1}{B}{R}",
+    "mana_value": 3,
+    "types": "Sorcery",
+    "oracle_text": "Blightning deals 3 damage to target player or planeswalker. That player or that planeswalker's controller discards two cards."
+   },
+   {
+    "id": 3,
+    "name": "Ghostly Flicker",
+    "mana_cost": "{2}{U}",
+    "mana_value": 3,
+    "types": "Instant",
+    "oracle_text": "Exile two target artifacts, creatures, and/or lands you control, then return those cards to the battlefield under your control."
+   },
+   {
+    "id": 4,
+    "name": "Ghostly Flicker",
+    "mana_cost": "{2}{U}",
+    "mana_value": 3,
+    "types": "Instant",
+    "oracle_text": "Exile two target artifacts, creatures, and/or lands you control, then return those cards to the battlefield under your control."
+   }
+  ],
+  "stack": [],
+  "recent_log": [],
+  "log_size": 3,
+  "known_texts": {
+   "Fiery Temper": "{1}{R}{R} [Instant] Fiery Temper deals 3 damage to any target.\\nMadness {R} (If you discard this card, discard it into exile. When you do, cast it for its madness cost or put it into your graveyard.)",
+   "Sandstorm": "{G} [Instant] Sandstorm deals 1 damage to each attacking creature."
+  }
+ },
+ "kind": {
+  "opponents": 1,
+  "their_life": {
+   "Heliod": 7
+  },
+  "won_by": [
+   "combat damage"
+  ],
+  "plays": 4,
+  "questions": 8,
+  "extra_turns": 0,
+  "shuffles": 0,
+  "attack_wins": "unopposed",
+  "forge_ai_wins_unopposed": false,
+  "random_wins_unopposed": "4/20"
+ },
+ "measure": {},
+ "proof": {
+  "book": [
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Blightning {1}{B}{R}",
+    "of": 6,
+    "then": 1
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Blightning",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Heliod, 7 life",
+    "of": 2,
+    "then": 2
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 4,
+    "then": 3
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Ghostly Flicker {2}{U}",
+    "of": 4,
+    "then": 4
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Ghostly Flicker",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Island (yours, Battlefield) (2 copies) / Murk Strider 3/2 (yours, Battlefield)",
+    "of": 29,
+    "then": 5
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Murk Strider",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Gathan Raiders 5/5 (Heliod's, Battlefield)",
+    "of": 7,
+    "then": 6
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 7
+   },
+   {
+    "ask": [
+     "confirm",
+     "Murk Strider",
+     "Use this optional triggered ability",
+     "MAIN1"
+    ],
+    "say": "Yes: put it on the stack",
+    "of": 2,
+    "then": 8
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "Murk Strider",
+     "Put into the graveyard 1 to pay: Put a card an opponent owns from exile into that player's graveyard",
+     "MAIN1"
+    ],
+    "say": "Fiery Temper {1}{R}{R} — Instant",
+    "of": 2,
+    "then": 9
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 10
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Ghostly Flicker {2}{U}",
+    "of": 3,
+    "then": 11
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Ghostly Flicker",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Mountain (yours, Battlefield) / Murk Strider 3/2 (yours, Battlefield)",
+    "of": 36,
+    "then": 12
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Murk Strider",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Arrogant Wurm 4/4 (Heliod's, Battlefield)",
+    "of": 6,
+    "then": 13
+   },
+   {
+    "ask": [
+     "confirm",
+     "Murk Strider",
+     "Use this optional triggered ability",
+     "MAIN1"
+    ],
+    "say": "Yes: put it on the stack",
+    "of": 2,
+    "then": 14
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority (go on to the next step)",
+    "of": 2,
+    "then": 15
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Crossway Vampire 3/2: Attack Heliod, 4 life, 1 untapped creature(s) / Faceless Butcher 2/3: Attack Heliod, 4 life, 1 untapped creature(s) / Nightscape Familiar 1/1: Attack Heliod, 4 life, 1 untapped creature(s)",
+    "of": 8,
+    "then": 16
+   },
+   {
+    "ask": [
+     "declare_blockers",
+     "",
+     "Declare blockers: one choice for each creature that can block",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Basking Rootwalla 1/1 [Madness:0]: Block Kess's Faceless Butcher 2/3 (attacking you)": -1,
+     "Basking Rootwalla 1/1 [Madness:0]: Block Kess's Nightscape Familiar 1/1 (attacking you)": -1,
+     "Basking Rootwalla 1/1 [Madness:0]: Block Kess's Crossway Vampire 3/2 (attacking you)": 17,
+     "Basking Rootwalla 1/1 [Madness:0]: Don't block": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Cast Pillar of Flame {R}",
+    "of": 2,
+    "then": 18
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Pillar of Flame",
+     "Choose targets",
+     "MAIN2"
+    ],
+    "say": "Heliod, 1 life",
+    "of": 6,
+    "then": -1
+   }
+  ],
+  "cards": [
+   "Blightning",
+   "Ghostly Flicker",
+   "Pillar of Flame"
+  ],
+  "library": "shown",
+  "runs": 12,
+  "opponents_questions": 1,
+  "whole": true
+ },
+ "source": {
+  "published": "Pauper Puzzles 27: butcher i hardly knew her",
+  "url": "https://pauperpuzzles.wordpress.com/",
+  "changed": "the opponent's Forests are tapped"
+ },
+ "position": {
+  "names": [
+   "Kess",
+   "Heliod"
+  ],
+  "round": 6,
+  "board": [
+   "activeplayer=p0",
+   "activephase=MAIN1",
+   "p0life=3",
+   "p0battlefield=Mountain;Swamp;Swamp;Island;Island;Faceless Butcher|Id:21|RememberedCards:22;Murk Strider;Nightscape Familiar;Crossway Vampire",
+   "p0hand=Pillar of Flame;Blightning;Ghostly Flicker;Ghostly Flicker",
+   "p0graveyard=",
+   "p0library=Plains;Island;Swamp;Mountain;Forest",
+   "p0exile=",
+   "p1life=7",
+   "p1battlefield=Mountain;Forest|Tapped;Forest|Tapped;Gathan Raiders;Basking Rootwalla;Arrogant Wurm",
+   "p1hand=Fiery Temper;Sandstorm",
+   "p1graveyard=",
+   "p1library=Plains;Island;Swamp;Mountain;Forest;Plains;Island;Swamp;Mountain;Forest",
+   "p1exile=Wild Mongrel|Id:22|ExiledWith:21",
+   "p0command=Kess, Dissident Mage|IsCommander",
+   "p1command=Heliod, Sun-Crowned|IsCommander"
+  ],
+  "copies": [],
+  "commander_damage": [],
+  "commander_casts": [
+   {
+    "owner": 0,
+    "commander": "Kess, Dissident Mage",
+    "n": 4
+   },
+   {
+    "owner": 1,
+    "commander": "Heliod, Sun-Crowned",
+    "n": 4
+   }
+  ]
+ }
+}

@@ -1,0 +1,558 @@
+{
+ "id": "pauper-puzzles-let-it-snow-2dab3",
+ "scored": "won if the game is won before an opponent takes a turn, or by its draw from an empty library",
+ "to_move": "Korvold",
+ "commander": [
+  "Korvold, Fae-Cursed King"
+ ],
+ "theme": "Pauper Puzzles #06 - Let It Snow",
+ "shown": {
+  "hands": true,
+  "library": true
+ },
+ "view": {
+  "turn": 1,
+  "round": 6,
+  "phase": "MAIN1",
+  "active_player": "Korvold",
+  "priority_player": "Korvold",
+  "viewer": "Korvold",
+  "is_your_turn": true,
+  "players": [
+   {
+    "name": "Korvold",
+    "life": 1,
+    "alive": true,
+    "hand_count": 6,
+    "library_count": 1,
+    "lands_played_this_turn": 0,
+    "max_land_plays": 1,
+    "command_zone": [
+     {
+      "id": 19,
+      "name": "Korvold, Fae-Cursed King",
+      "mana_cost": "{2}{B}{R}{G}",
+      "mana_value": 5,
+      "types": "Legendary Creature - Dragon Noble",
+      "is_commander": true,
+      "times_cast": 4,
+      "text": "Flying\\nWhenever Korvold, Fae-Cursed King enters or attacks, sacrifice another permanent.\\nWhenever you sacrifice a permanent, put a +1/+1 counter on Korvold and draw a card."
+     }
+    ],
+    "battlefield": [
+     {
+      "id": 10,
+      "name": "Snow-Covered Forest",
+      "types": "Basic Snow Land - Forest",
+      "text": "({T}: Add {G}.)"
+     },
+     {
+      "id": 11,
+      "name": "Snow-Covered Forest",
+      "types": "Basic Snow Land - Forest",
+      "text": "({T}: Add {G}.)"
+     },
+     {
+      "id": 12,
+      "name": "Snow-Covered Forest",
+      "types": "Basic Snow Land - Forest",
+      "text": "({T}: Add {G}.)"
+     },
+     {
+      "id": 13,
+      "name": "Snow-Covered Mountain",
+      "types": "Basic Snow Land - Mountain",
+      "text": "({T}: Add {R}.)"
+     },
+     {
+      "id": 14,
+      "name": "Snow-Covered Mountain",
+      "types": "Basic Snow Land - Mountain",
+      "text": "({T}: Add {R}.)"
+     },
+     {
+      "id": 15,
+      "name": "Snow-Covered Mountain",
+      "types": "Basic Snow Land - Mountain",
+      "text": "({T}: Add {R}.)"
+     },
+     {
+      "id": 16,
+      "name": "Snow-Covered Mountain",
+      "types": "Basic Snow Land - Mountain",
+      "text": "({T}: Add {R}.)"
+     },
+     {
+      "id": 17,
+      "name": "Snow-Covered Swamp",
+      "types": "Basic Snow Land - Swamp",
+      "text": "({T}: Add {B}.)"
+     },
+     {
+      "id": 18,
+      "name": "Aurochs Herd",
+      "types": "Creature - Aurochs",
+      "text": "Trample\\nWhen Aurochs Herd enters, you may search your library for an Aurochs card, reveal it, put it into your hand, then shuffle.\\nWhenever Aurochs Herd attacks, it gets +1/+0 until end of turn for each other attacking Aurochs.",
+      "power": 4,
+      "toughness": 4,
+      "keywords": [
+       "Trample"
+      ]
+     }
+    ],
+    "lands_total": 8,
+    "lands_untapped": 8,
+    "mana_available": 8,
+    "mana_sources": [
+     "Snow-Covered Forest: {T}: Add {G}.",
+     "Snow-Covered Forest: {T}: Add {G}.",
+     "Snow-Covered Forest: {T}: Add {G}.",
+     "Snow-Covered Mountain: {T}: Add {R}.",
+     "Snow-Covered Mountain: {T}: Add {R}.",
+     "Snow-Covered Mountain: {T}: Add {R}.",
+     "Snow-Covered Mountain: {T}: Add {R}.",
+     "Snow-Covered Swamp: {T}: Add {B}."
+    ],
+    "graveyard": [
+     "Aurochs Herd",
+     "Fume Spitter"
+    ],
+    "graveyard_details": [
+     {
+      "name": "Aurochs Herd",
+      "types": "Creature - Aurochs",
+      "mana_value": 6
+     },
+     {
+      "name": "Fume Spitter",
+      "types": "Creature - Phyrexian Horror",
+      "mana_value": 1
+     }
+    ],
+    "graveyard_count": 2,
+    "known_library": [
+     {
+      "name": "Skred",
+      "from_top": 1
+     }
+    ]
+   },
+   {
+    "name": "Tymna the Weaver",
+    "life": 10,
+    "alive": true,
+    "hand_count": 0,
+    "library_count": 10,
+    "lands_played_this_turn": 0,
+    "max_land_plays": 1,
+    "command_zone": [
+     {
+      "id": 42,
+      "name": "Tymna the Weaver",
+      "mana_cost": "{1}{W}{B}",
+      "mana_value": 3,
+      "types": "Legendary Creature - Human Cleric",
+      "is_commander": true,
+      "times_cast": 4,
+      "text": "Lifelink\\nAt the beginning of each of your postcombat main phases, you may pay X life, where X is the number of opponents that were dealt combat damage this turn. If you do, draw X cards.\\nPartner (You can have two commanders if both have partner.)"
+     }
+    ],
+    "battlefield": [
+     {
+      "id": 34,
+      "name": "Aurochs Herd",
+      "types": "Creature - Aurochs",
+      "text": "Trample\\nWhen Aurochs Herd enters, you may search your library for an Aurochs card, reveal it, put it into your hand, then shuffle.\\nWhenever Aurochs Herd attacks, it gets +1/+0 until end of turn for each other attacking Aurochs.",
+      "power": 3,
+      "toughness": 3,
+      "keywords": [
+       "Trample"
+      ],
+      "counters": {
+       "-1/-1": 1
+      }
+     },
+     {
+      "id": 35,
+      "name": "Night Soil",
+      "types": "Enchantment",
+      "text": "{1}, Exile two creature cards from a single graveyard: Create a 1/1 green Saproling creature token."
+     },
+     {
+      "id": 36,
+      "name": "Snow-Covered Forest",
+      "types": "Basic Snow Land - Forest",
+      "text": "({T}: Add {G}.)",
+      "tapped": true
+     },
+     {
+      "id": 37,
+      "name": "Snow-Covered Forest",
+      "types": "Basic Snow Land - Forest",
+      "text": "({T}: Add {G}.)",
+      "tapped": true
+     },
+     {
+      "id": 38,
+      "name": "Snow-Covered Forest",
+      "types": "Basic Snow Land - Forest",
+      "text": "({T}: Add {G}.)",
+      "tapped": true
+     },
+     {
+      "id": 39,
+      "name": "Snow-Covered Forest",
+      "types": "Basic Snow Land - Forest",
+      "text": "({T}: Add {G}.)",
+      "tapped": true
+     },
+     {
+      "id": 40,
+      "name": "Snow-Covered Forest",
+      "types": "Basic Snow Land - Forest",
+      "text": "({T}: Add {G}.)",
+      "tapped": true
+     },
+     {
+      "id": 41,
+      "name": "Snow-Covered Forest",
+      "types": "Basic Snow Land - Forest",
+      "text": "({T}: Add {G}.)",
+      "tapped": true
+     }
+    ],
+    "lands_total": 6,
+    "lands_untapped": 0,
+    "mana_available": 0,
+    "graveyard": [
+     "Nylea's Disciple",
+     "Snow-Covered Swamp"
+    ],
+    "graveyard_details": [
+     {
+      "name": "Nylea's Disciple",
+      "types": "Creature - Centaur Archer",
+      "mana_value": 4
+     },
+     {
+      "name": "Snow-Covered Swamp",
+      "types": "Basic Snow Land - Swamp",
+      "mana_value": 0
+     }
+    ],
+    "graveyard_count": 2
+   }
+  ],
+  "hand": [
+   {
+    "id": 1,
+    "name": "Appetite for the Unnatural",
+    "mana_cost": "{2}{G}",
+    "mana_value": 3,
+    "types": "Instant",
+    "oracle_text": "Destroy target artifact or enchantment. You gain 2 life."
+   },
+   {
+    "id": 2,
+    "name": "Aurochs Herd",
+    "mana_cost": "{5}{G}",
+    "mana_value": 6,
+    "types": "Creature - Aurochs",
+    "oracle_text": "Trample\\nWhen Aurochs Herd enters, you may search your library for an Aurochs card, reveal it, put it into your hand, then shuffle.\\nWhenever Aurochs Herd attacks, it gets +1/+0 until end of turn for each other attacking Aurochs.",
+    "power": 4,
+    "toughness": 4
+   },
+   {
+    "id": 3,
+    "name": "Relic of Progenitus",
+    "mana_cost": "{1}",
+    "mana_value": 1,
+    "types": "Artifact",
+    "oracle_text": "{T}: Target player exiles a card from their graveyard.\\n{1}, Exile Relic of Progenitus: Exile all graveyards. Draw a card."
+   },
+   {
+    "id": 4,
+    "name": "Exhume",
+    "mana_cost": "{1}{B}",
+    "mana_value": 2,
+    "types": "Sorcery",
+    "oracle_text": "Each player puts a creature card from their graveyard onto the battlefield."
+   },
+   {
+    "id": 5,
+    "name": "Act of Treason",
+    "mana_cost": "{2}{R}",
+    "mana_value": 3,
+    "types": "Sorcery",
+    "oracle_text": "Gain control of target creature until end of turn. Untap that creature. It gains haste until end of turn. (It can attack and {T} this turn.)"
+   },
+   {
+    "id": 6,
+    "name": "Burst of Speed",
+    "mana_cost": "{R}",
+    "mana_value": 1,
+    "types": "Sorcery",
+    "oracle_text": "Creatures you control gain haste until end of turn. (They can attack and {T} even if they just came under your control.)"
+   }
+  ],
+  "stack": [],
+  "recent_log": [],
+  "log_size": 3,
+  "known_texts": {
+   "Skred": "{R} [Instant] Skred deals damage to target creature equal to the number of snow permanents you control.",
+   "Aurochs Herd": "{5}{G} [Creature - Aurochs 4/4] Trample\\nWhen Aurochs Herd enters, you may search your library for an Aurochs card, reveal it, put it into your hand, then shuffle.\\nWhenever Aurochs Herd attacks, it gets +1/+0 until end of turn for each other attacking Aurochs.",
+   "Fume Spitter": "{B} [Creature - Phyrexian Horror 1/1] Sacrifice Fume Spitter: Put a -1/-1 counter on target creature.",
+   "Nylea's Disciple": "{2}{G}{G} [Creature - Centaur Archer 3/3] When Nylea's Disciple enters, you gain life equal to your devotion to green. (Each {G} in the mana costs of permanents you control counts toward your devotion to green.)"
+  }
+ },
+ "kind": {
+  "opponents": 1,
+  "their_life": {
+   "Tymna the Weaver": 10
+  },
+  "won_by": [
+   "combat damage"
+  ],
+  "plays": 4,
+  "questions": 9,
+  "extra_turns": 0,
+  "shuffles": 0,
+  "attack_wins": "no",
+  "forge_ai_wins_unopposed": false,
+  "random_wins_unopposed": "0/20"
+ },
+ "measure": {
+  "score": 15.0,
+  "bits": 8.0,
+  "decisions": 13,
+  "losing": 6,
+  "trapped": 0,
+  "plays": 3,
+  "forks": 1,
+  "first": [
+   7,
+   7
+  ],
+  "pages": 15
+ },
+ "proof": {
+  "book": [
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Act of Treason {2}{R}",
+    "of": 7,
+    "then": 1
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Act of Treason",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Aurochs Herd 3/3 (Tymna the Weaver's, Battlefield)",
+    "of": 2,
+    "then": 2
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 3
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Exhume {1}{B}",
+    "of": 5,
+    "then": 4
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 5
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "Exhume",
+     "Select a card from your graveyard",
+     "MAIN1"
+    ],
+    "say": "Aurochs Herd {5}{G} — Creature - Aurochs",
+    "of": 2,
+    "then": 6
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 7
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 8
+   },
+   {
+    "ask": [
+     "confirm",
+     "Aurochs Herd",
+     "Use this optional triggered ability",
+     "MAIN1"
+    ],
+    "say": "No: skip it",
+    "of": 2,
+    "then": 9
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Burst of Speed {R}",
+    "of": 4,
+    "then": 10
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority (go on to the next step)",
+    "of": 2,
+    "then": 11
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Aurochs Herd 3/3 [Haste, Trample]: Attack Tymna the Weaver, 14 life, 1 untapped creature(s) / Aurochs Herd 4/4 [Haste, Trample]: Attack Tymna the Weaver, 14 life, 1 untapped creature(s) / Aurochs Herd 4/4 [Haste, Trample]: Attack Tymna the Weaver, 14 life, 1 untapped creature(s)",
+    "of": 6,
+    "then": 12
+   },
+   {
+    "ask": [
+     "declare_blockers",
+     "",
+     "Declare blockers: one choice for each creature that can block",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Nylea's Disciple 3/3: Block Korvold's Aurochs Herd 6/4 [Haste, Trample] #1 (attacking you)": 13,
+     "Nylea's Disciple 3/3: Block Korvold's Aurochs Herd 5/3 [Haste, Trample] (attacking you)": 14,
+     "Nylea's Disciple 3/3: Don't block": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Aurochs Herd",
+     "Combat damage: 6 to divide. How much tramples over to Tymna the Weaver, 14 life?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "3",
+    "of": 4,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Aurochs Herd",
+     "Combat damage: 5 to divide. How much tramples over to Tymna the Weaver, 14 life?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "2",
+    "of": 3,
+    "then": -1
+   }
+  ],
+  "cards": [
+   "Act of Treason",
+   "Burst of Speed",
+   "Exhume"
+  ],
+  "library": "shown",
+  "runs": 9,
+  "opponents_questions": 1,
+  "whole": true
+ },
+ "source": {
+  "published": "Pauper Puzzles #06 - Let It Snow",
+  "url": "https://www.reddit.com/r/Pauper/comments/5k460d/pauper_puzzles_6_let_it_snow_ft_new_visual_design"
+ },
+ "position": {
+  "names": [
+   "Korvold",
+   "Tymna the Weaver"
+  ],
+  "round": 6,
+  "board": [
+   "activeplayer=p0",
+   "activephase=Main1",
+   "p0life=1",
+   "p1life=10",
+   "p0hand=Appetite for the Unnatural;Aurochs Herd;Relic of Progenitus;Exhume;Act of Treason;Burst of Speed",
+   "p0battlefield=Snow-Covered Forest;Snow-Covered Forest;Snow-Covered Forest;Snow-Covered Mountain;Snow-Covered Mountain;Snow-Covered Mountain;Snow-Covered Mountain;Snow-Covered Swamp;Aurochs Herd",
+   "p0library=Skred",
+   "p0graveyard=Aurochs Herd;Fume Spitter",
+   "p1battlefield=Aurochs Herd|Counters:M1M1=1;Night Soil;Snow-Covered Forest|Tapped;Snow-Covered Forest|Tapped;Snow-Covered Forest|Tapped;Snow-Covered Forest|Tapped;Snow-Covered Forest|Tapped;Snow-Covered Forest|Tapped",
+   "p1graveyard=Nylea's Disciple;Snow-Covered Swamp",
+   "p1library=Plains;Island;Swamp;Mountain;Forest;Plains;Island;Swamp;Mountain;Forest",
+   "p0command=Korvold, Fae-Cursed King|IsCommander",
+   "p1command=Tymna the Weaver|IsCommander"
+  ],
+  "copies": [],
+  "commander_damage": [],
+  "commander_casts": [
+   {
+    "owner": 0,
+    "commander": "Korvold, Fae-Cursed King",
+    "n": 4
+   },
+   {
+    "owner": 1,
+    "commander": "Tymna the Weaver",
+    "n": 4
+   }
+  ]
+ }
+}
