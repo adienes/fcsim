@@ -1099,6 +1099,15 @@ def test_what_is_forbidden_is_not_offered(worker, tmp_path):
         assert Search(worker, position_of(tmp_path, mine, {"life": life, "battlefield": [theirs, "Horned Turtle"]}), 0, max_seconds=60).solve() is won, (theirs, life)
 
 
+def test_flash_that_depends_on_the_target_is_not_for_every_target(worker, tmp_path):
+    """Timely Ward has flash if it targets a commander. It was offered at instant speed and then aimed at anything (2026-12-24)."""
+    from fcsim.forge.solve import Search
+
+    for hound, won in (("Isamaru, Hound of Konda", False), ("Isamaru, Hound of Konda|IsCommander", True)):
+        mine = {"battlefield": ["Plains"] * 3 + [hound], "hand": ["Timely Ward"]}
+        assert Search(worker, position_of(tmp_path, mine, {"life": 2, "battlefield": ["Mountain"], "hand": ["Shock"]}), 0, max_seconds=60).solve() is won, hound
+
+
 def test_a_storage_land_gives_what_it_stored(worker, tmp_path):
     """Calciform Pools' "Remove X storage counters" was never offered, so what it had stored was lost (2026-12-24)."""
     from fcsim.forge.solve import Search
