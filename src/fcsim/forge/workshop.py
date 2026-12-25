@@ -252,8 +252,13 @@ class Script:
                 return len(each) == len(only) and all(who.startswith(only) for who, _, _ in each)
             return all(does.startswith(("attack", "don't attack")) and does.startswith("attack") == who.startswith(only) for who, _, does in each)
         life = re.search(r", -?\d+ life$", word)
-        return all(bool(life) and ("(you)" in word) == (part == "me") if part in ("me", "opponent") else part in (word.lower() if "[" in part else self.plain(word))
-                   for part in self.todo[0][1])
+        return all(bool(life) and ("(you)" in word) == (part == "me") if part in ("me", "opponent") else self.has(word, part) for part in self.todo[0][1])
+
+    def has(self, word: str, part: str) -> bool:
+        """"untapped Angel Token" is one of several that is not "[tapped]"."""
+        if part.startswith("untapped "):
+            return "[tapped]" not in word and self.has(word, part.removeprefix("untapped "))
+        return part in (word.lower() if "[" in part else self.plain(word))
 
     def in_order(self, word: str) -> bool:
         at = [(word.lower() if "[" in part else self.plain(word)).find(part) for part in self.todo[0][1]]
@@ -305,7 +310,7 @@ def rehearsed(worker: ForgeWorker, design: Mapping, line: Mapping | None = None)
     stack is empty, "in answer" until something is on it, "to theirs" until they have done all that "they" says, "after
     blocks" and "after combat" for those moments. "only Bear Cub + Giant Spider attack": of the creatures that can attack, those; without
     "attack", of the cards that can be chosen. "still a land. [Land" is the Mutavault that is no creature yet, as the option tells it
-    from the others. What no item speaks of is passed, not paid, or answered with the first there is.
+    from the others, and "untapped Angel Token" one that is not tapped. What no item speaks of is passed, not paid, or answered with the first there is.
 
     A designer mostly knows the line, and a search that has to stumble on seven plays in a row does not get there (2026-12-24)."""
     line = Line(line or design, design["position"]["names"])

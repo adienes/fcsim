@@ -797,6 +797,16 @@ def test_a_line_puts_its_triggers_in_the_order_it_names():
         assert Script([line], ["Me", "You"]).says(frame, words, True) == at, line
 
 
+def test_a_line_names_the_untapped_one_of_several():
+    """Once one Angel token was tapped, a line had no way to name one of the others (Star City Games 12, 2026-12-25)."""
+    from fcsim.forge.workshop import Script
+
+    words = ["Angel Token 4/4 (You's, Battlefield) [tapped] (2 copies)", "Angel Token 4/4 (You's, Battlefield)"]
+    frame = {"decision": "choose_targets", "options": [{"label": word} for word in words]}
+    for line, at in (("Angel Token", 0), ("untapped Angel Token", 1), ("Angel Token + [tapped]", 0)):
+        assert Script([line], ["Me", "You"]).says(frame, words, True) == at, line
+
+
 def test_a_design_says_what_wins_against_each_defence(worker, tmp_path):
     """The line against a passive opponent, and the answer to one who does something; the search begins with both games (2026-12-24)."""
     from fcsim.forge import workshop
