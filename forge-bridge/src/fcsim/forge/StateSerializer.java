@@ -405,6 +405,18 @@ public final class StateSerializer {
         return o;
     }
 
+    /** A card's keywords as a card would print them: until 2026-12-25 a pilot read "Disturb:3 W W" and "Backup:2:BackupAbility". */
+    static List<String> keywords(Card c) {
+        List<String> told = new ArrayList<>();
+        for (KeywordInterface kw : c.getKeywords()) {
+            String s = kw.getTitle();
+            if (s != null && !s.isEmpty() && s.length() <= 32 && s.indexOf(':') < 0) { // what Forge has only for itself keeps its colons
+                told.add(s);
+            }
+        }
+        return told;
+    }
+
     /** A card's counters, "time 3, +1/+1 2", or "". */
     static String countersOf(Card c) {
         List<String> out = new ArrayList<>();
@@ -566,12 +578,7 @@ public final class StateSerializer {
             o.addProperty("attached_to_id", attachedTo.getId());
         }
         JsonArray kwArr = new JsonArray();
-        for (KeywordInterface kw : c.getKeywords()) {
-            String s = kw.getOriginal();
-            if (s != null && !s.isEmpty() && s.length() <= 32) {
-                kwArr.add(s);
-            }
-        }
+        keywords(c).forEach(kwArr::add);
         if (kwArr.size() > 0) o.add("keywords", kwArr);
 
         JsonObject cnts = new JsonObject();

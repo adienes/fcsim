@@ -50,6 +50,11 @@ KEYWORDS = frozenset("flying,first strike,double strike,deathtouch,haste,hexproo
                      "infect,defender,horsemanship,fear,intimidate,shadow,skulk,wither,toxic,prowess,annihilator,exalted,undying,persist,flash".split(","))
 
 
+def keyword(title: str) -> str:
+    """Of "Protection from Vampires" or "Ward {2}", the keyword."""
+    return re.match(r"(double |first )?[a-z]*", title.casefold())[0]
+
+
 def plain(text: str | None) -> str:
     return (text or "").replace("\\n", "\n").strip()
 
@@ -107,7 +112,7 @@ class Pictures:
         cards, name = self._index(), card["name"]
         if found := cards.get(normalize_name(name)):
             return found
-        given = {k.split(":")[0].casefold() for k in card.get("keywords", [])}
+        given = {word for k in card.get("keywords", []) for word in (keyword(k), k.casefold())}
         named = [t for t in self._tokens.get(normalize_name(name.removesuffix(" Token")), []) if t["url"]]
         if len(named) == 1 and not name.endswith(" Token"):  # a name of its own, as "Everywhere"
             return named[0]
@@ -169,7 +174,7 @@ class Board:
         if address:
             face = f'<div class="face {self.picture(address)}"></div>'
         else:
-            text = html.escape(plain(card.get("text") or card.get("oracle_text")) or ", ".join(k.split(":")[0] for k in card.get("keywords", []))).replace("\n", "<br>")
+            text = html.escape(plain(card.get("text") or card.get("oracle_text")) or ", ".join(card.get("keywords", []))).replace("\n", "<br>")
             face = (f'<div class="face drawn"><b>{html.escape(card["name"])}</b> <span>{html.escape(card.get("mana_cost", ""))}</span>'
                     f'<i>{html.escape(card.get("types", ""))}</i><p>{text}</p></div>')
         marks = "".join(f'<div class="label">{html.escape(text)}</div>' for text in labels)
@@ -203,8 +208,7 @@ class Board:
             if now != then:
                 said.append("Now: " + " ".join(sorted(now)))
             text = f"{words(printed['text'])} {words(card.get('text'))}"
-            given = [k.split(":")[0] for k in card.get("keywords", [])]
-            said += [f"Has {k.casefold()}" for k in dict.fromkeys(given) if k.casefold() in KEYWORDS and k.casefold() not in text]
+            said += [f"Has {k}" for k in dict.fromkeys(k.casefold() for k in card.get("keywords", [])) if keyword(k) in KEYWORDS and k not in text]
         return said
 
     def row(self, cards: list[dict], room: int, most: int) -> str:

@@ -105,6 +105,8 @@ def compare(job: tuple) -> dict:
 
         def answer(frame: dict) -> dict:
             words = [str(o["label"]) for o in frame.get("options") or []]
+            if not begun and frame["decision"] != "choose_action":
+                return player(frame)  # something is asked before the first play, by one of the builds or by both
             if not choose:
                 told.append(words)
             elif not begun:

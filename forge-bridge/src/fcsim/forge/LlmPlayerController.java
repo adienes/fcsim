@@ -793,14 +793,8 @@ public final class LlmPlayerController extends PlayerControllerAi {
     }
 
     private static String keywordsText(Card c) {
-        List<String> kws = new ArrayList<>();
-        for (KeywordInterface kw : c.getKeywords()) {
-            String s = kw.getOriginal();
-            if (s != null && !s.isEmpty() && s.length() <= 32 && kws.size() < 5) {
-                kws.add(s);
-            }
-        }
-        return kws.isEmpty() ? "" : " [" + String.join(", ", kws) + "]";
+        List<String> kws = StateSerializer.keywords(c);
+        return kws.isEmpty() ? "" : " [" + String.join(", ", kws.subList(0, Math.min(5, kws.size()))) + "]";
     }
 
     /** A creature in combat: name, power/toughness and keywords. */
@@ -2519,12 +2513,14 @@ public final class LlmPlayerController extends PlayerControllerAi {
             return super.playChosenSpellAbility(sa);
         }
         casting = sa.getHostCard();
+        givenUp = null;
         try {
             if (!playWithRollback(sa, this::aimChain)) {
                 undone = true;
             }
         } finally {
             casting = null;
+            givenUp = null;
         }
         return true;
     }
@@ -3221,9 +3217,16 @@ public final class LlmPlayerController extends PlayerControllerAi {
         }
     }
 
+    /** What mana a play costs, worked out without leaving a mark on what would be sacrificed for it. */
+    private ManaCostBeingPaid priceOf(SpellAbility sa) {
+        ManaCostBeingPaid price = ComputerUtilMana.calculateManaCost(sa.getPayCosts(), sa, player, true, 0, false);
+        CostPayment.handleOfferings(sa, true, false);
+        return price;
+    }
+
     /** The mana a cast costs now, as Forge charges it: its cost or alternative cost with every increase and reduction. */
     private String costNow(SpellAbility sa) {
-        ManaCostBeingPaid due = ComputerUtilMana.calculateManaCost(sa.getPayCosts(), sa, player, true, 0, false);
+        ManaCostBeingPaid due = priceOf(sa);
         return due.isPaid() ? "{0}" : due.toString();
     }
 
@@ -3440,6 +3443,17 @@ public final class LlmPlayerController extends PlayerControllerAi {
 
     /** Whether a play can be paid for, with some target where they set its price. */
     private boolean payableInSomeWay(SpellAbility sa) {
+        if (sa.isEmerge() || sa.isOffering()) {
+            Set<String> tried = new HashSet<>();
+            try {
+                return player.getCardsIn(ZoneType.Battlefield).stream().filter(c -> tried.add(sameKey(c))).anyMatch(c -> {
+                    givenUp = c;
+                    return ComputerUtilCost.canPayCost(sa, player, false);
+                });
+            } finally {
+                givenUp = null;
+            }
+        }
         if (!pricedByTarget(sa)) {
             return ComputerUtilCost.canPayCost(sa, player, false) || paysAsItIsCast(sa);
         }
@@ -4615,9 +4629,39 @@ public final class LlmPlayerController extends PlayerControllerAi {
         return super.chooseEntitiesForEffect(optionList, min, max, delayedReveal, sa, title, targetedPlayer, params);
     }
 
+    /** In a cast with emerge or an offering, or in working out whether it could be paid for: what is sacrificed for it. */
+    private Card givenUp;
+
+    /**
+     * What an emerge spell or an offering takes. Forge asks each time it works out what such a spell costs, so until
+     * 2026-12-25 a pilot with one in hand was asked for a sacrifice at every turn, and several times as it was cast.
+     */
+    private Card sacrificeToCast(SpellAbility sa, CardCollectionView valid) {
+        if (givenUp != null && valid.contains(givenUp)) {
+            return givenUp;
+        }
+        Card dearest = valid.stream().max(Comparator.comparingInt(Card::getCMC)).get();
+        if (casting == null) {
+            return dearest;
+        }
+        List<Card> payable = new ArrayList<>();
+        for (Card c : valid) {
+            givenUp = c;
+            if (ComputerUtilCost.canPayCost(sa, player, false)) {
+                payable.add(c);
+            }
+        }
+        List<Card> chosen = payable.size() < 2 ? payable
+                : askLlmChooseCardsFromList(payable, sa, "Sacrifice this to cast the spell, which then costs less by what it cost", 1, 1, false);
+        return givenUp = chosen == null || chosen.isEmpty() ? dearest : chosen.get(0);
+    }
+
     @Override
     public CardCollectionView choosePermanentsToSacrifice(SpellAbility sa, int min, int max,
                                                           CardCollectionView valid, String message) {
+        if (!bypassLlm() && sa != null && sa.isSpell() && (sa.isEmerge() || sa.isOffering()) && valid != null && !valid.isEmpty()) {
+            return new CardCollection(sacrificeToCast(sa, valid));
+        }
         if (!bypassLlm() && forced(valid, min)) {
             return new CardCollection(valid);
         }
@@ -4878,7 +4922,7 @@ public final class LlmPlayerController extends PlayerControllerAi {
         }
         Card host = sa.getHostCard();
         return (host.isInstant() || host.isSorcery()) && host.getType().isLegendary()
-                || ComputerUtilMana.calculateManaCost(sa.getPayCosts(), sa, player, true, 0, false).getConvertedManaCost() < sa.getPayCosts().getTotalMana().getCMC();
+                || priceOf(sa).getConvertedManaCost() < sa.getPayCosts().getTotalMana().getCMC();
     }
 
     /** Whether a spell the mana at hand does not pay for can be paid for with what is sacrificed for mana as it is cast (CR
@@ -4889,7 +4933,7 @@ public final class LlmPlayerController extends PlayerControllerAi {
         if (more == 0) {
             return false;
         }
-        ManaCostBeingPaid rest = ComputerUtilMana.calculateManaCost(sa.getPayCosts(), sa, player, true, 0, false);
+        ManaCostBeingPaid rest = priceOf(sa);
         for (ManaCostShard shard : new ArrayList<>(rest.getUnpaidShards())) {
             if (more-- > 0 && shard != ManaCostShard.X) {
                 rest.decreaseShard(shard, 1);

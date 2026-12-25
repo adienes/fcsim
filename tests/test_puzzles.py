@@ -2037,6 +2037,34 @@ def test_a_play_is_offered_with_the_targets_that_make_it_payable(worker, mine, t
         assert asked[1]["decision"] != "choose_targets" and not asked[1].get("undone")
 
 
+@pytest.mark.parametrize("spell, land, creatures, lands, way, asked_for", [
+    ("Mockery of Nature", "Forest", "Hill Giant;Grizzly Bears", 3, "Cast Mockery", None),
+    ("Mockery of Nature", "Forest", "Hill Giant;Grizzly Bears", 4, "Cast Mockery", []),
+    ("Mockery of Nature", "Forest", "Hill Giant;Grizzly Bears", 6, "Cast Mockery", ["Hill Giant", "Grizzly Bears"]),
+    ("Patron of the Moon", "Island", "Moonbow Illusionist;Moonring Mirror;Floodbringer", 5, "Cast Patron", ["Moonbow Illusionist", "Floodbringer"]),
+])
+def test_what_is_sacrificed_to_cast_a_spell_is_asked_once_and_the_spell_is_cast(worker, spell, land, creatures, lands, way, asked_for):
+    """Forge asks each time it works out the cost, so a pilot with Mockery of Nature in hand was asked before every play; and the cast was
+    always taken back, the choice forgotten in the trial before the payment (AKH 3, 2026-12-25)."""
+    from fcsim.forge.solve import Search
+
+    position = _position({"battlefield": creatures + f";{land}" * lands, "hand": spell}, {"life": 30}) | {"round": 6}
+    asked = []
+
+    def answer(frame):
+        asked.append(frame)
+        labels = [o["label"] for o in frame["options"]]
+        if frame["decision"] == "choose_action":
+            return {"choices": [next((i for i, label in enumerate(labels) if label.startswith(way)), next(i for i, label in enumerate(labels) if label.startswith("Pass")))]}
+        return {"choices": [0]}
+
+    Search(worker, position, 0, max_seconds=20).play(answer, answer)
+    offered = [o["label"] for frame in asked for o in frame["options"] if o["label"].startswith(way)]
+    assert len(offered) == (asked_for is not None) and not any(frame.get("undone") for frame in asked)
+    about = [[o["label"].split(" {")[0] for o in frame["options"]] for frame in asked if "acrifice" in frame.get("title", "")]
+    assert about == ([asked_for] if asked_for else [])
+
+
 def test_cards_that_go_under_an_empty_library_are_put_in_order(worker):
     """Battlefield Scrounger's cost put them there as they lay in the graveyard, the oldest on top (Pauper Puzzles 10, 2026-12-25)."""
     from fcsim.forge.solve import Search
