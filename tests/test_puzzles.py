@@ -1594,6 +1594,40 @@ def test_only_modes_that_can_be_chosen_and_paid_for_are_offered(worker, tmp_path
     assert (asked if offered else None) == modes
 
 
+@pytest.mark.parametrize(("phase", "offered"), [("MAIN1", False), ("COMBAT_DECLARE_ATTACKERS", True)])
+def test_a_spell_whose_later_part_has_no_target_is_not_offered(worker, tmp_path, phase, offered):
+    """Judge Unworthy scries, and then damages an attacking or blocking creature: it was offered in the main phase (2026-12-25)."""
+    position = position_of(tmp_path, {"battlefield": ["Plains", "Plains", "Bear Cub|Attacking|Tapped"], "hand": ["Judge Unworthy"]}, {"life": 20}, phase)
+    seen = []
+
+    def answer(frame):
+        seen.extend(o["label"] for o in frame["options"])
+        return {"end_game": True}
+
+    worker.run_puzzle({"state": position, "solver": 0, "seed": 1}, answer)
+    assert ("Cast Judge Unworthy {1}{W}" in seen) == offered, seen
+
+
+@pytest.mark.parametrize(("lands", "card", "most"), [(["Island"] * 7, "Sicarian Infiltrator", 2), (["Island"] * 4, "Sicarian Infiltrator", None),
+                                                     (["Island"], "Memory Sluice", 1), (["Island"] * 5 + ["Swamp"], "Voyager Drake", 2)])
+def test_a_repeated_cost_is_counted_with_the_spells_own(worker, tmp_path, lands, card, most):
+    """Squad {2} was offered three times with seven lands, the {2}{U} of the spell itself forgotten (2026-12-25)."""
+    position = position_of(tmp_path, {"battlefield": [*lands, "Coral Merfolk", "Merfolk of the Pearl Trident"], "hand": [card]}, {"life": 20, "battlefield": ["Ornithopter"]})
+    asked = []
+
+    def answer(frame):
+        words = [str(o["label"]) for o in frame["options"]]
+        if str(frame.get("title")).startswith("How many times"):
+            asked.append(int(words[-1]))
+            return {"choices": [len(words) - 1]}
+        assert not frame.get("undone")
+        hit = [i for i, w in enumerate(words) if w.startswith("Cast")]
+        return {"choices": hit[:1]} if hit else first_answer(frame)
+
+    worker.run_puzzle({"state": position, "solver": 0, "seed": 1, "lean": True}, answer)
+    assert asked == ([] if most is None else [most])
+
+
 @pytest.mark.parametrize(("lands", "offered"), [(["Island"], False), (["Island"] * 2, True)])
 def test_an_x_that_cannot_be_zero_is_paid_for_or_not_offered(worker, tmp_path, lands, offered):
     """Gogo's {X}{X}, {T} was offered with one land, for an X of 1 (2026-12-25)."""

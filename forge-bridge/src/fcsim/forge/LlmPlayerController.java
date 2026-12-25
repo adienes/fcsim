@@ -1611,7 +1611,7 @@ public final class LlmPlayerController extends PlayerControllerAi {
                 if (!sa.canPlay() || sa.isForbidden(player)) {
                     continue;
                 }
-                if (!ComputerUtilCost.canPayCost(sa, player, false) || lacksModeOrX(sa)) {
+                if (!ComputerUtilCost.canPayCost(sa, player, false) || lacksModeOrX(sa) || lacksLaterTarget(sa)) {
                     continue;
                 }
                 // If spell requires targets, verify at least one legal target exists (handles both stack & non-stack targets)
@@ -1896,15 +1896,18 @@ public final class LlmPlayerController extends PlayerControllerAi {
             return super.chooseNumberForKeywordCost(sa, cost, keyword, prompt, max);
         }
         String what = keyword != null ? keyword.getOriginal().split(":")[0] : "the cost";
-        // Forge passes no real limit (Integer.MAX_VALUE): a mana cost can be paid at most as often as the mana there is allows
-        if (cost != null && cost.hasOnlySpecificCostType(CostPartMana.class) && cost.getTotalMana().getCMC() > 0) {
-            max = Math.min(max, ComputerUtilMana.getAvailableManaEstimate(player, true) / cost.getTotalMana().getCMC());
-            if (max == 0) {
-                return 0;  // nothing to choose: not once
-            }
+        // Forge passes no real limit (Integer.MAX_VALUE). Until 2026-12-25 the limit was all the mana there is, the spell's own
+        // cost not counted, and a squad too large took the cast back
+        Cost total = sa.getPayCosts().copy();
+        int most = 0;
+        while (most < Math.min(max, 99) && ComputerUtilCost.canPayCost(total.add(cost), sa, player, false)) {
+            most++;
+        }
+        if (most == 0) {
+            return 0; // nothing to choose: not once
         }
         Integer n = chooseNumberIn(sourceName(sa), "How many times to pay " + what + " (" + cost.toSimpleString() + " each)",
-                prompt != null ? StateSerializer.clip(prompt, 260) : spellText(sa), 0, max);
+                prompt != null ? StateSerializer.clip(prompt, 260) : spellText(sa), 0, most);
         return n != null ? n : super.chooseNumberForKeywordCost(sa, cost, keyword, prompt, max);
     }
 
@@ -3419,6 +3422,27 @@ public final class LlmPlayerController extends PlayerControllerAi {
         return least > 0 && (possible.size() < least || payableModes(sa, possible, least, most).modes().isEmpty());
     }
 
+    /** Of a later target's description: it says something of the earlier ones, of X, or of what is known only as it resolves. */
+    private static final Pattern SEEN_LATER = Pattern.compile("Target|Remembered|Chosen|Imprinted|Triggered|Defined|(EQ|LE|GE|LT|GT|NE)\\D");
+
+    /** Whether a later part of the play needs a target and there is none: Judge Unworthy scries first and then damages an
+     *  attacking or blocking creature. It was offered in the main phase until 2026-12-25. */
+    private boolean lacksLaterTarget(SpellAbility sa) {
+        for (SpellAbility part = sa.getSubAbility(); part != null; part = part.getSubAbility()) {
+            TargetRestrictions tgt = part.usesTargeting() ? part.getTargetRestrictions() : null;
+            if (tgt == null || part.hasParam("TargetingPlayer") || !part.getParamOrDefault("TargetMin", "1").matches("[1-9]\\d*")
+                    || part.getMapParams().entrySet().stream().anyMatch(p -> p.getKey().startsWith("Targets"))
+                    || SEEN_LATER.matcher(String.join(",", tgt.getValidTgts())).find()) {
+                continue;
+            }
+            part.setActivatingPlayer(player);
+            if (onlyStackTargets(tgt) ? getLegalStackTargets(part).isEmpty() : tgt.getAllCandidates(part, false).isEmpty()) {
+                return true;
+            }
+        }
+        return false;
+    }
+
     @Override
     public List<AbilitySub> chooseModeForAbility(SpellAbility sa, List<AbilitySub> possible, int min, int num, boolean allowRepeat) {
         if (!bypassLlm() && possible != null) {
@@ -4143,8 +4167,9 @@ public final class LlmPlayerController extends PlayerControllerAi {
                     }
                 }
             }
-            int least = Math.max(0, cpm.getXMin());
-            for (int x = least; x <= byMana + helpers / cpm.getAmountOfX(); x++) {
+            Integer byCards = sa.getPayCosts().getMaxForNonManaX(sa, player, false); // Necron Overlord: {X}, {T}, tap X artifacts
+            int most = byMana + helpers / cpm.getAmountOfX();
+            for (int x = Math.max(0, cpm.getXMin()); x <= (byCards == null ? most : Math.min(most, byCards)); x++) {
                 values.add(x);
             }
         } else {
