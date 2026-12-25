@@ -8,6 +8,13 @@ from concurrent.futures import ThreadPoolExecutor
 from common import DATA, FORGE, ask, filled, quota, rows
 from fcsim.forge import workshop
 
+# Set-ups held against the picture they were published as (2026-12-25), after a solver called each of them unwinnable; eight had
+# lost lands, a hand, tokens or life totals on their way into Forge and are put right in its files.
+COMPARED = """PS_LCI2 PS_HOU3 PS_HOU7 PS_RVR2 PS_ECL1 PS_WAR9 PS_M194 PS_DMU4 PS_SOS3 PS_MOM3 PS_GRN5 PS_KHM3 PS_MH31 PS_RNA1
+PS_DOM9 PS_XLN9 PS_UMA PS_AER1 PS_AFR1 PS_DOM8 PS_RNA2 PS_RNA9""".split()
+SURE = """The set-up was compared with the published picture and is right, and people have solved it: if it looks unwinnable, a card does
+something you have not thought of. An earlier attempt gave up saying that the numbers fall short."""
+
 BRIEF = """Solve a published Magic: The Gathering puzzle, and prove the solution in a rules engine.
 
 You are the player to move ("me"), at the start of the phase given. Win before the opponent takes a turn, whatever the opponent does: they
@@ -19,7 +26,7 @@ What was published with it: @TOLD@
 The position, as the engine deals it ("p0" is you, "p1" the opponent; Forge's notation: "|Counters:P1P1=2", "|Attaching:3" with "|Id:3", and so on):
 @BOARD@
 Libraries that
-were not described hold filler cards that do not matter.
+were not described hold filler cards that do not matter. @SURE@
 
 @TOOLS@
 
@@ -53,7 +60,7 @@ def one(name: str) -> None:
     d = workshop.published_design(name)
     board = "\n".join(line for line in d["position"]["board"] if "command=" not in line and not (line.startswith(("p0library", "p1library")) and "Opt" in line and len(set(line.split("=")[1].split(";"))) < 8))
     began = time.time()
-    told = ask(filled(BRIEF, TOLD=d["idea"] or "nothing", BOARD=board).replace("@NAME@", name), "pub", name, 100)
+    told = ask(filled(BRIEF, TOLD=d["idea"] or "nothing", BOARD=board, SURE=SURE if name in COMPARED else "").replace("@NAME@", name), "pub", name, 100)
     if isinstance(told, str):
         return print(time.strftime("%H:%M"), f"{name}: {told}", flush=True)
     out.write_text(json.dumps(told, indent=1))
