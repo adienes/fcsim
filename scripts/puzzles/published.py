@@ -49,7 +49,7 @@ When you are done, answer with one JSON object and nothing else:
 
 
 def proven() -> set[str]:
-    old = {r["key"] for r in rows("published.jsonl") if r["won"] and (r.get("checked") or [0])[0]}
+    old = {r["key"] for r in rows("published.jsonl") if r.get("won") and (r.get("checked") or [0])[0]}
     return old | {r["name"] for r in rows("tested.jsonl") if r["by"] == "pub"}
 
 

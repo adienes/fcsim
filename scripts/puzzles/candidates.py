@@ -34,7 +34,7 @@ def published() -> list[dict]:
             out[path.stem] = candidate(path.stem, about["title"], tested[said["key"]], {"published": f"{COLUMNS[column]} {int(n)}: {about['title']}", "url": about["url"]}
                                        | ({"changed": changed[path.stem]} if path.stem in changed else {}))
     twice = {about["forge"] for key, about in told.items() if "forge" in about and key in out}
-    for row in (*(r for r in read("published.jsonl") if r["won"] and r.get("book")), *(r for r in tested.values() if r["by"] == "pub")):
+    for row in (*(r for r in read("published.jsonl") if r.get("won") and r.get("book")), *(r for r in tested.values() if r["by"] == "pub")):
         if row["name"] not in twice:
             title = re.search(r"^Name:(.*)", (PUZZLES / f"{row['name']}.pzl").read_text(errors="replace"), re.M)[1].strip()
             url = re.search(r"^URL:(.*)", (PUZZLES / f"{row['name']}.pzl").read_text(errors="replace"), re.M)

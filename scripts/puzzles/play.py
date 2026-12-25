@@ -31,13 +31,13 @@ def rows() -> dict[str, dict]:
             if "name" in r and (name == "designed.jsonl" or r["by"] in ("claude", "pub", "column") or handed(r)):
                 last[f"{r.get('by')}/{r['name']}"] = r
     for r in read("published.jsonl"):
-        if r["won"] and r.get("book"):
+        if r.get("won") and r.get("book"):
             last.setdefault(f"pub/{r['name']}", r | {"by": "pub", "result": ", won"})
     for r in read("counts.jsonl"):  # composed, a theme with its seed
         if "puzzle" in r:
             last[f"composed/{r['theme']} {r['seed']}"] = r["puzzle"] | {"by": "composed", "name": f"{r['theme']} {r['seed']}", "result": ", won"}
     for r in read("older_books.jsonl"):  # ends of our own games that have a whole strategy
-        if r["won"] and r["checked"][0]:
+        if r.get("won") and r["checked"][0]:
             last[f"game/{r['key']}"] = r | {"by": "game", "name": r["key"], "result": ", won"}
     return {k: r for k, r in last.items() if ", won" in r["result"] and r.get("book") and r.get("checked")}
 
