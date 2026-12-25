@@ -77,7 +77,7 @@ def _puzzles(args: argparse.Namespace) -> int:
         workshop.compose_many(Path(args.journal), hours=args.hours, minutes=args.minutes, workers=args.workers, tag=args.tag, only=args.themes)
         return 0
     if args.puzzles_action == "published":
-        workshop.prove_published(Path(args.journal), max_seconds=args.max_seconds, workers=args.workers)
+        workshop.prove_published(Path(args.journal), args.names, max_seconds=args.max_seconds, workers=args.workers)
         return 0
     if args.puzzles_action == "design":
         workshop.prove_designed([Path(f) for f in args.files], Path(args.journal), max_seconds=args.max_seconds, workers=args.workers, hours=args.hours)
@@ -326,6 +326,7 @@ def parsers(commands) -> None:
     comp.add_argument("--minutes", type=float, default=5.0, help="Time for each (default 5)")
     comp.add_argument("--tag", default="r", help="Names the seeds: another tag gives other puzzles (default r)")
     publ = steps.add_parser("published", help="Solve the puzzles that come with Forge, whose solutions are not given")
+    publ.add_argument("names", nargs="*", help="These only, in this order, as the files are called (default: all)")
     publ.add_argument("--max-seconds", type=float, default=240.0, help="Give one up after this long (default 240)")
     desi = steps.add_parser("design", help="Say of positions somebody thought up whether each is won against every defence, how, and how hard it is")
     desi.add_argument("files", nargs="+", help='JSON lists of {"name", "idea", "me", "them"}, each side with "life" and its zones as lists of cards')

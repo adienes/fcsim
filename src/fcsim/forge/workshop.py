@@ -129,8 +129,9 @@ def seated(board: list[str], names: list[str] | None = None) -> dict:
             "commander_damage": [], "commander_casts": [{"owner": seat, "commander": n, "n": 4} for seat, n in enumerate(names)]} | ({"starting_life": 20} if from_twenty else {})
 
 
-def prove_published(journal: Path, *, max_seconds: float = 240.0, workers: int = 3, echo: Callable[[str], None] = _say) -> None:
-    """Solves the one-turn wins among the puzzles that come with Forge, which are published without their solutions."""
+def prove_published(journal: Path, names: Iterable[str] = (), *, max_seconds: float = 240.0, workers: int = 3, echo: Callable[[str], None] = _say) -> None:
+    """Solves the one-turn wins among the puzzles that come with Forge, which are published without their solutions: by search
+    alone, one in five in four minutes. `names`: these, in this order."""
     _end_if_it_grows()
     files = []
     for path in sorted((forge_dir() / "forge-gui/res/puzzle").glob("*.pzl")):
@@ -138,6 +139,8 @@ def prove_published(journal: Path, *, max_seconds: float = 240.0, workers: int =
         if about.get("Goal") == "Win" and about.get("Turns") == "1" and "HumanControl" not in about:
             files.append(path)
     random.Random(11).shuffle(files)
+    if names:
+        files = [path for name in names for path in files if path.stem == name]
 
     def work(worker: ForgeWorker, path: Path) -> dict:
         about, position = read_published(path)
