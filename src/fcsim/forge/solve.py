@@ -208,11 +208,11 @@ class Node:
 
 
 class Search:
-    def __init__(self, worker: ForgeWorker, position: Mapping, solver: int, *, goal: str = "win", max_runs: int = 40_000,
+    def __init__(self, worker: ForgeWorker, position: Mapping, solver: int, *, max_runs: int = 40_000,
                  max_seconds: float = 600.0, **options: object) -> None:
         self.by_hand = bool(position.get("tap_by_hand"))  # a position whose win needs mana that floats says so
-        self.options = options | ({"tap_by_hand": True} if self.by_hand else {})  # of every game, beside the goal: `seed`, `tap_by_hand`
-        self.worker, self.position, self.solver, self.goal = worker, position, solver, goal
+        self.options = options | ({"tap_by_hand": True} if self.by_hand else {})  # of every game: `seed`, `tap_by_hand`
+        self.worker, self.position, self.solver = worker, position, solver
         self.max_runs, self.deadline = max_runs, time.monotonic() + max_seconds
         self.nodes: dict[str, Node] = {}
         self.runs = 0
@@ -242,7 +242,7 @@ class Search:
         self.runs += 1
         if self.runs > self.max_runs or time.monotonic() > self.deadline:
             raise OutOfBudget(f"{self.runs - 1} games")
-        cmd = {"state": self.position, "solver": self.solver, "goal": self.goal, "seed": 1, "timeout_seconds": 20, "show_hands": True, **self.options, **options}
+        cmd = {"state": self.position, "solver": self.solver, "seed": 1, "timeout_seconds": 20, "show_hands": True, **self.options, **options}
         if lean:
             cmd["lean"] = True
         return self.worker.run_puzzle(cmd, lambda frame: (solver if frame["seat"] == self.solver else others)(frame), watchdog_seconds=30)
@@ -573,7 +573,7 @@ def is_play(frame: Mapping, word: str) -> bool:
     return frame["decision"] == "choose_action" and not word.startswith("Pass")
 
 
-def fewest_plays(worker: ForgeWorker, position: Mapping, solver: int, *, goal: str = "win", up_to: int = 8, max_seconds: float = 60.0,
+def fewest_plays(worker: ForgeWorker, position: Mapping, solver: int, *, up_to: int = 8, max_seconds: float = 60.0,
                  combats: int = MOST_COMBATS) -> tuple[int, Search | None]:
     """The fewest plays the player to move needs to win against the best defence, and the search that won with them. Where time
     runs out first, the number no win is as short as, and None.
@@ -582,7 +582,7 @@ def fewest_plays(worker: ForgeWorker, position: Mapping, solver: int, *, goal: s
     opponent being at 1 life (2026-12-23)."""
     end = time.monotonic() + max_seconds
     for n in range(up_to + 1):
-        search = Search(worker, position, solver, goal=goal, max_seconds=max(0.0, end - time.monotonic()))
+        search = Search(worker, position, solver, max_seconds=max(0.0, end - time.monotonic()))
         search.plays, search.combats = n, combats
         try:
             if search.solve():
@@ -660,7 +660,7 @@ class Along:
 def scouted(search: Search, seconds: float) -> bool | None:
     """Looks for a win with no one resisting first, so the search knows which plays tend to be part of one. False: there is
     none even so; None: none was found in the time."""
-    scout = Unopposed(search.worker, search.position, search.solver, goal=search.goal, max_seconds=seconds, **search.options)
+    scout = Unopposed(search.worker, search.position, search.solver, max_seconds=seconds, **search.options)
     scout.hints = search.hints
     try:
         found: bool | None = scout.solve()
@@ -707,12 +707,12 @@ class Follower:
                 self.lost_its_place = f"page {self.at}: no answer to {word}"
 
 
-def check_book(worker: ForgeWorker, position: Mapping, solver: int, book: list[dict], *, goal: str = "win", most: int = 3000,
+def check_book(worker: ForgeWorker, position: Mapping, solver: int, book: list[dict], *, most: int = 3000,
                max_seconds: float = 600.0, seed: int = 1, taken_back: set[str] | None = None) -> tuple[bool, str, int]:
     """Plays the book out to the end against the opponents' answers, all of them if they are at most `most` games, else that
     many drawn at random: (whether it always won, why not, the games played). `taken_back` gets the opponents' plays that Forge
     took back, each with what was said before it, to be looked over: a legal one would be a defence nobody tried."""
-    search = Search(worker, position, solver, goal=goal, max_runs=most + 1, max_seconds=max_seconds, seed=seed)
+    search = Search(worker, position, solver, max_runs=most + 1, max_seconds=max_seconds, seed=seed)
     todo: list[tuple[int, ...]] = [()]
     games = 0
     rng = random.Random(1)

@@ -20,6 +20,7 @@ import forge.card.mana.ManaCostShard;
 import forge.game.Game;
 import forge.game.GameActionUtil;
 import forge.game.GameEntity;
+import forge.game.GameEntityCounterTable;
 import forge.game.GameObject;
 import forge.game.ability.AbilityUtils;
 import forge.game.ability.ApiType;
@@ -41,22 +42,32 @@ import forge.game.combat.Combat;
 import forge.game.combat.CombatUtil;
 import forge.game.combat.GlobalAttackRestrictions;
 import forge.game.cost.Cost;
+import forge.game.cost.CostBehold;
+import forge.game.cost.CostBeholdExile;
+import forge.game.cost.CostCollectEvidence;
 import forge.game.cost.CostDecisionMakerBase;
 import forge.game.cost.CostDiscard;
 import forge.game.cost.CostEnlist;
+import forge.game.cost.CostExert;
 import forge.game.cost.CostExile;
+import forge.game.cost.CostExiledMoveToGrave;
+import forge.game.cost.CostForage;
+import forge.game.cost.CostGainControl;
 import forge.game.cost.CostPart;
 import forge.game.cost.CostPartMana;
 import forge.game.cost.CostPartWithList;
 import forge.game.cost.CostPayLife;
 import forge.game.cost.CostPayment;
 import forge.game.cost.CostPutCardToLib;
+import forge.game.cost.CostPutCounter;
+import forge.game.cost.CostRemoveAnyCounter;
 import forge.game.cost.CostRemoveCounter;
 import forge.game.cost.CostReturn;
 import forge.game.cost.CostReveal;
 import forge.game.cost.CostSacrifice;
 import forge.game.cost.CostTap;
 import forge.game.cost.CostTapType;
+import forge.game.cost.CostUnattach;
 import forge.game.cost.CostUntapType;
 import forge.game.cost.PaymentDecision;
 import forge.game.keyword.KeywordInterface;
@@ -65,6 +76,7 @@ import forge.game.player.DelayedReveal;
 import forge.game.player.Player;
 import forge.game.player.PlayerActionConfirmMode;
 import forge.game.player.PlayerCollection;
+import forge.game.player.PlayerController;
 import forge.game.replacement.ReplacementEffect;
 import forge.game.spellability.AbilitySub;
 import forge.game.spellability.OptionalCost;
@@ -204,6 +216,31 @@ public final class LlmPlayerController extends PlayerControllerAi {
         this.protocol = protocol;
         this.seatIndex = seatIndex;
         this.memory = new SeatMemory(player);
+        this.seat = this;
+    }
+
+    /** Whose pilot this asks: its own player's, or that of the player who controls it for a turn (Mindslaver). */
+    private final LlmPlayerController seat;
+
+    private LlmPlayerController(LlmPlayerController seat, Player controlled) {
+        super(seat.game, controlled, seat.getLobbyPlayer());
+        this.game = seat.game;
+        this.protocol = seat.protocol;
+        this.seatIndex = seat.seatIndex;
+        this.seat = seat;
+        PlayerController own = controlled.getController();
+        this.memory = seat.memory.lookingAs(controlled, own instanceof LlmPlayerController llm ? llm.memory : null);
+        this.muted = seat.muted;
+        this.offersEveryMana = seat.offersEveryMana;
+        this.lean = seat.lean;
+        this.withBoard = seat.withBoard;
+        this.replay = seat.replay;
+        this.tapsByHand = seat.tapsByHand;
+    }
+
+    /** What makes another player's decisions for this seat: its questions are about that player, and go to this seat's pilot. */
+    LlmPlayerController decidingFor(Player controlled) {
+        return new LlmPlayerController(seat, controlled);
     }
 
     /** The hidden cards this seat knows, shown with every question whatever the pilot's model keeps of its conversation. */
@@ -232,23 +269,23 @@ public final class LlmPlayerController extends PlayerControllerAi {
 
     private void dropped(String why) {
         String key = why.length() > 160 ? why.substring(0, 160) : why;
-        if (droppedCasts.size() >= 50 && !droppedCasts.containsKey(key)) {
+        if (seat.droppedCasts.size() >= 50 && !seat.droppedCasts.containsKey(key)) {
             key = "other";
         }
-        droppedCasts.merge(key, 1, Integer::sum);
+        seat.droppedCasts.merge(key, 1, Integer::sum);
     }
 
     /** Forge's AI answers this one; `why` is null when the pilot asked for it. */
     private void fallback(String why) {
-        aiFallbacks++;
+        seat.aiFallbacks++;
         if (why == null) {
             return;
         }
         String key = why.length() > 160 ? why.substring(0, 160) : why;
-        if (fallbackReasons.size() >= 50 && !fallbackReasons.containsKey(key)) {
+        if (seat.fallbackReasons.size() >= 50 && !seat.fallbackReasons.containsKey(key)) {
             key = "other";
         }
-        fallbackReasons.merge(key, 1, Integer::sum);
+        seat.fallbackReasons.merge(key, 1, Integer::sum);
     }
     public int getAutoPasses() { return autoPasses; }
 
@@ -397,13 +434,16 @@ public final class LlmPlayerController extends PlayerControllerAi {
         // of two permanents with one name, whose ability is it that asks
         StringBuilder triggers = new StringBuilder(); // they are not on the stack yet: until 2026-12-24 a creature died with the power of another game
         waiting.forEach(sa -> triggers.append(sourceName(sa)).append(PositionKey.setOff(sa)));
-        return PositionKey.of(game) + "|" + tried + (casting == null ? "" : PositionKey.permanent(casting)) + (triggers.isEmpty() ? "" : java.util.UUID.nameUUIDFromBytes(triggers.toString().getBytes(java.nio.charset.StandardCharsets.UTF_8)));
+        return PositionKey.of(game) + (seat == this ? "" : "|for " + player.getName()) + "|" + tried + (casting == null ? "" : PositionKey.permanent(casting)) + (triggers.isEmpty() ? "" : java.util.UUID.nameUUIDFromBytes(triggers.toString().getBytes(java.nio.charset.StandardCharsets.UTF_8)));
     }
 
     private JsonObject askLlm(String decisionType, JsonObject extra) {
         JsonObject req = new JsonObject();
         req.addProperty("seat", seatIndex);
-        req.addProperty("seat_name", player.getName());
+        req.addProperty("seat_name", seat.player.getName());
+        if (seat != this) {
+            req.addProperty("acting_for", player.getName());
+        }
         req.addProperty("decision", decisionType);
         StateSerializer.watch(game);
         if (lean) {
@@ -420,11 +460,11 @@ public final class LlmPlayerController extends PlayerControllerAi {
             memory.attach(game);
             memory.observe(game);
             memory.observeOptions(game, extra);
-            JsonObject state = StateSerializer.serialize(game, player, lastLogIndex);
+            JsonObject state = StateSerializer.serialize(game, player, seat.lastLogIndex);
             memory.addTo(state, game);
             req.add("state", state);
             if (state.has("log_size")) {
-                lastLogIndex = state.get("log_size").getAsInt();
+                seat.lastLogIndex = state.get("log_size").getAsInt();
             }
         }
         if (extra != null) {
@@ -432,7 +472,7 @@ public final class LlmPlayerController extends PlayerControllerAi {
                 req.add(e.getKey(), e.getValue());
             }
         }
-        llmCalls++;
+        seat.llmCalls++;
         JsonObject resp = protocol.request(req);
         if (resp != null && resp.has("save")) { // the board as it is now, for a puzzle: the same question comes again with it
             req.add("saved", BridgePuzzle.save(game));
@@ -521,11 +561,53 @@ public final class LlmPlayerController extends PlayerControllerAi {
         return sa != null && sa.getHostCard() != null ? sa.getHostCard().getName() : "";
     }
 
-    /** The pilot's choices, checked against the frame's own rules; null when there are none to carry out (counted). */
     /** The card name that came with the last answer, for the option that says to write one. */
     private String written = "";
 
+    /**
+     * The one whose turn it is as a puzzle begins, until another is asked anything: it does what is left of `opening`, each a
+     * part of the label to choose, and then passes.
+     */
+    static LlmPlayerController opener;
+
+    private final java.util.Deque<String> opening = new java.util.ArrayDeque<>();
+
+    void opens(List<String> plays) {
+        opener = this;
+        opening.addAll(plays);
+    }
+
+    /** What could not be done of it, and then the puzzle is not the one that was written; or null. */
+    String unopened() { return opening.isEmpty() ? null : String.join("; ", opening); }
+
+    private List<Integer> open(JsonObject f) {
+        String[] parts = opening.isEmpty() ? new String[] {"Pass priority"} : opening.peek().split(" \\+ ");
+        List<String> labels = new ArrayList<>();
+        f.getAsJsonArray("options").forEach(o -> labels.add(o.getAsJsonObject().get("label").getAsString()));
+        List<Integer> picked = new ArrayList<>();
+        for (String part : parts) {
+            for (int i = 0; i < labels.size(); i++) {
+                if (!picked.contains(i) && labels.get(i).toLowerCase().contains(part.toLowerCase())) {
+                    picked.add(i);
+                    break;
+                }
+            }
+        }
+        if (picked.size() < parts.length) {
+            opening.addFirst("of " + labels + " none is");
+            game.setGameOver(forge.game.GameEndReason.Draw);
+            return null;
+        }
+        opening.poll();
+        return picked;
+    }
+
+    /** The pilot's choices, checked against the frame's own rules; null when there are none to carry out (counted). */
     private List<Integer> choose(String kind, JsonObject f) {
+        if (opener == this && (!opening.isEmpty() || kind.equals("choose_action"))) {
+            return open(f);
+        }
+        opener = null;
         bounded(f);
         JsonObject resp = askLlm(kind, f);
         if (resp == null) {
@@ -541,7 +623,7 @@ public final class LlmPlayerController extends PlayerControllerAi {
             out.add(el.getAsInt());
         }
         written = resp.has("name") && resp.get("name").isJsonPrimitive() ? resp.get("name").getAsString().trim() : "";
-        llmAnswers++;
+        seat.llmAnswers++;
         return out;
     }
 
@@ -629,7 +711,7 @@ public final class LlmPlayerController extends PlayerControllerAi {
             fallback("bridge: choose_number: " + v + " is outside " + min + " to " + max);
             return null;
         }
-        llmAnswers++;
+        seat.llmAnswers++;
         return v;
     }
 
@@ -852,11 +934,21 @@ public final class LlmPlayerController extends PlayerControllerAi {
             for (int i : same) {
                 marks.add(items.get(i) instanceof Card c ? marks(c) : List.of(ENGINE_TAG.matcher(texts.get(i)).replaceFirst("").replaceAll(" ?\\(\\d+\\)", "").trim()));
             }
+            Map<List<String>, List<String>> kinds = new HashMap<>(); // the cards of the same marks, by what they are
             for (int n = 0; n < same.size(); n++) {
                 List<String> own = new ArrayList<>(marks.get(n));
                 own.removeIf(m -> marks.stream().allMatch(other -> other.contains(m)));
                 String said = String.join(", ", own);
-                out.set(same.get(n), said.isEmpty() ? "" : items.get(same.get(n)) instanceof Card ? " [" + said + "]" : ": " + said);
+                String number = "";
+                if (items.get(same.get(n)) instanceof Card c) {
+                    List<String> kind = kinds.computeIfAbsent(marks.get(n), k -> new ArrayList<>());
+                    if (!kind.contains(sameKey(c))) {
+                        kind.add(sameKey(c));
+                    }
+                    // two face-down creatures read the same and are not: until 2026-12-24 a search aimed at the first only
+                    number = kind.size() > 1 ? " #" + (kind.indexOf(sameKey(c)) + 1) : "";
+                }
+                out.set(same.get(n), (said.isEmpty() ? "" : items.get(same.get(n)) instanceof Card ? " [" + said + "]" : ": " + said) + number);
             }
         }
         return out;
@@ -1996,7 +2088,7 @@ public final class LlmPlayerController extends PlayerControllerAi {
         }
         // Let our own loop step / trigger resolve on the stack before starting the next step
         if (game.getStack().size() > activeLoop.baseStackSize) {
-            autoPasses++;
+            seat.autoPasses++;
             return Collections.emptyList();
         }
         // Top of a loop iteration: float safe painless {T} mana sources
@@ -2053,7 +2145,7 @@ public final class LlmPlayerController extends PlayerControllerAi {
 
         // Guard against runaway activation loops on one turn
         if (actionsTakenThisTurn >= MAX_ACTIONS_PER_TURN) {
-            autoPasses++;
+            seat.autoPasses++;
             return null;
         }
 
@@ -2074,7 +2166,7 @@ public final class LlmPlayerController extends PlayerControllerAi {
                     && topSi.isSpell() && !player.equals(topSi.getActivatingPlayer())
                     && oppCasts >= Math.max(3, passUntilOppCastsSnapshot + 1);
             if (!newThreat && !newBigSpell) {
-                autoPasses++;
+                seat.autoPasses++;
                 return null;
             }
             // Keep latch armed across pass/pass_stack; advance snapshots so we only wake again on a NEW threat/spell.
@@ -2101,7 +2193,7 @@ public final class LlmPlayerController extends PlayerControllerAi {
                 }
             }
             if (!oppActed && !blockersDeclared) {
-                autoPasses++;
+                seat.autoPasses++;
                 return null;
             }
             if (blockersDeclared) {
@@ -2114,7 +2206,7 @@ public final class LlmPlayerController extends PlayerControllerAi {
 
         // Respect stack-pass latch
         if (passingStack()) {
-            autoPasses++;
+            seat.autoPasses++;
             return null;
         }
 
@@ -2128,7 +2220,7 @@ public final class LlmPlayerController extends PlayerControllerAi {
                         + topSi.getSourceCard().getName() + "|"
                         + StateSerializer.clip(topSi.getStackDescription(), 80);
                 if (passedTriggerKeys.contains(topTriggerKey) && !offersEveryMana) {
-                    autoPasses++;
+                    seat.autoPasses++;
                     return null;
                 }
             }
@@ -2136,7 +2228,7 @@ public final class LlmPlayerController extends PlayerControllerAi {
 
         // Already passed in this exact state
         if (passedStateKeys.contains(lastStateKey)) {
-            autoPasses++;
+            seat.autoPasses++;
             return null;
         }
 
@@ -2145,14 +2237,14 @@ public final class LlmPlayerController extends PlayerControllerAi {
         // Savage Beating after blocks or flash in Venser on an opponent's main phase.
         List<SpellAbility> options = collectPlayableOptions();
         if (options.isEmpty()) {
-            autoPasses++;
+            seat.autoPasses++;
             return null;
         }
 
         // Auto-pass holding priority on our own stack when no opponent is on the stack and we have no stack-targeting play.
         // In a puzzle to answer one's own spell may be what wins (Blasphemous Act, and in answer to it the end of one's own elf).
         if (isMyTurn && !game.getStack().isEmpty() && !offersEveryMana && shouldAutoPassOwnStack(phase, options)) {
-            autoPasses++;
+            seat.autoPasses++;
             return null;
         }
 
@@ -2164,18 +2256,18 @@ public final class LlmPlayerController extends PlayerControllerAi {
                     || phase == PhaseType.COMBAT_FIRST_STRIKE_DAMAGE && !offersEveryMana
                     || phase == PhaseType.COMBAT_DAMAGE
                     || phase == PhaseType.COMBAT_END) {
-                autoPasses++;
+                seat.autoPasses++;
                 return null;
             }
             // with no card left to draw, this is the last the seat gets to do
             if (phase == PhaseType.UPKEEP && !hasPreDrawLibraryPlay(options) && !player.getCardsIn(ZoneType.Library).isEmpty()) {
-                autoPasses++;
+                seat.autoPasses++;
                 return null;
             }
             // where something was done in this step the seat may answer to what came of it: Peacekeeper was brought back here,
             // and it was not asked again before attackers (2026-12-24)
             if (phase == PhaseType.COMBAT_BEGIN && !hasCrewPlay(options) && stackUsedAtBegin != game.getPhaseHandler().getTurn()) {
-                autoPasses++;
+                seat.autoPasses++;
                 return null;
             }
         }
@@ -2352,6 +2444,29 @@ public final class LlmPlayerController extends PlayerControllerAi {
     /** In a search: a play could not be made after all and was taken back, since the last question. */
     static boolean undone;
 
+    /** What is spliced onto a spell: Forge's AI added all that it liked of what could be paid for, unasked, until 2026-12-24. */
+    @Override
+    public List<Card> chooseCardsForSplice(SpellAbility sa, List<Card> cards) {
+        if (bypassLlm() || casting == null || inLoop("what to splice")) {
+            return super.chooseCardsForSplice(sa, cards);
+        }
+        List<Card> payable = new ArrayList<>();
+        for (Card c : cards) {
+            SpellAbility with = sa.copy();
+            forge.game.ability.AbilityUtils.addSpliceEffect(with, c);
+            with.setActivatingPlayer(player);
+            if (ComputerUtilCost.canPayCost(with, player, false)) {
+                payable.add(c);
+            }
+        }
+        if (payable.isEmpty()) {
+            return List.of();
+        }
+        List<Card> chosen = pickCards(sa.getHostCard().getName(), "Splice: reveal any number of these cards, pay their splice costs too and "
+                + "add their effects to the spell; they stay in your hand", null, payable, 0, payable.size(), false);
+        return chosen == null ? List.of() : chosen;
+    }
+
     /** Delve: which cards of the graveyard pay for generic mana, and how many (the rest is paid with mana). */
     @Override
     public CardCollectionView chooseCardsToDelve(int genericAmount, CardCollection grave) {
@@ -2374,6 +2489,83 @@ public final class LlmPlayerController extends PlayerControllerAi {
             fallback("bridge: chooseCardsToDelve: " + e);
         }
         return ai;
+    }
+
+    /**
+     * Convoke, improvise, waterbend: which creatures or artifacts are tapped to pay, and how many. Forge's AI chose them until
+     * 2026-12-24, after the lands, and kept its likely blockers out, so that a spell they could pay for was not offered.
+     */
+    @Override
+    public Map<Card, ManaCostShard> chooseCardsForConvokeOrImprovise(SpellAbility sa, ManaCost cost, CardCollectionView untapped, boolean artifacts,
+                                                                     boolean creatures, Integer most) {
+        if (bypassLlm() || casting != null && inLoop("what to tap for the cost")) {
+            return super.chooseCardsForConvokeOrImprovise(sa, cost, untapped, artifacts, creatures, most);
+        }
+        boolean colors = creatures && !artifacts;
+        int limit = most != null ? most : Integer.MAX_VALUE;
+        if (casting == null) { // could it be paid for? With everything that does not make mana anyway
+            return tapped(cost, CardLists.filter(untapped, c -> c.getManaAbilities().stream().noneMatch(SpellAbility::canPlay)), colors, limit);
+        }
+        int max = Math.min(limit, tapped(cost, untapped, colors, limit).size());
+        if (max == 0) {
+            return new HashMap<>();
+        }
+        try {
+            String how = colors ? "Convoke: tap up to " + max + " of your creatures, each paying {1} or one mana of its color"
+                    : (creatures ? "Tap up to " + max + " of your artifacts and creatures" : "Improvise: tap up to " + max + " of your artifacts") + ", each paying {1}";
+            List<Card> chosen = pickCards(casting.getName(), how, "The cost is " + cost + ". What you do not pay this way is paid with mana, of which you "
+                    + "can make about " + ComputerUtilMana.getAvailableManaEstimate(player, true) + "; if that is too little, the spell is not cast.",
+                    untapped, 0, max, false);
+            if (chosen != null) {
+                return tapped(cost, chosen, colors, limit);
+            }
+        } catch (Exception e) {
+            System.err.println("[fcsim-bridge] chooseCardsForConvokeOrImprovise fallback: " + e);
+            fallback("bridge: chooseCardsForConvokeOrImprovise: " + e);
+        }
+        return super.chooseCardsForConvokeOrImprovise(sa, cost, untapped, artifacts, creatures, most);
+    }
+
+    /** What each of these pays: colored mana first, as many of them as can, and {1} with the others. */
+    private static Map<Card, ManaCostShard> tapped(ManaCost cost, Iterable<Card> cards, boolean colors, int most) {
+        List<ManaCostShard> colored = new ArrayList<>();
+        if (colors) {
+            for (ManaCostShard shard : cost) {
+                if (!shard.isSnow() && !shard.isColorless() && shard.getColorMask() != 0) {
+                    colored.add(shard);
+                }
+            }
+        }
+        Card[] payer = new Card[colored.size()];
+        List<Card> others = new ArrayList<>();
+        int paying = 0;
+        for (Card c : cards) {
+            if (paying < most && pays(c, colored, payer, new HashSet<>())) {
+                paying++;
+            } else {
+                others.add(c);
+            }
+        }
+        Map<Card, ManaCostShard> pays = new LinkedHashMap<>();
+        for (int i = 0; i < payer.length; i++) {
+            if (payer[i] != null) {
+                pays.put(payer[i], colored.get(i));
+            }
+        }
+        others.stream().limit(Math.max(0, Math.min(cost.getGenericCost(), most - paying))).forEach(c -> pays.put(c, ManaCostShard.GENERIC));
+        return pays;
+    }
+
+    /** Finds a colored mana for a card to pay, moving those that pay already to others they can pay. */
+    private static boolean pays(Card c, List<ManaCostShard> colored, Card[] payer, Set<Integer> tried) {
+        for (int i = 0; i < payer.length; i++) {
+            if ((c.getColor().getColor() & colored.get(i).getColorMask()) != 0 && tried.add(i)
+                    && (payer[i] == null || pays(payer[i], colored, payer, tried))) {
+                payer[i] = c;
+                return true;
+            }
+        }
+        return false;
     }
 
     /** Whether some part of the ability (or of the ability a trigger wraps) has targets. */
@@ -2537,7 +2729,7 @@ public final class LlmPlayerController extends PlayerControllerAi {
             }
         }
         if (legalAttackers.isEmpty()) {
-            autoPasses++;
+            seat.autoPasses++;
             return;
         }
 
@@ -2604,6 +2796,7 @@ public final class LlmPlayerController extends PlayerControllerAi {
             for (int ask = 0; ask <= COMBAT_REASKS; ask++) {
                 String again = err == null ? null : "Your last answer, " + StateSerializer.clip(declared(combat), 1500)
                         + ", was not allowed: " + err + " Choose again.";
+                undone |= err != null;
                 combat.clearAttackers();
                 JsonObject f = frame("", "Declare attackers: one choice for each creature that can attack",
                         joined(rules, again), opts, groups.size(), groups.size());
@@ -2764,7 +2957,7 @@ public final class LlmPlayerController extends PlayerControllerAi {
             }
         }
         if (eligibleBlockers.isEmpty()) {
-            autoPasses++;
+            seat.autoPasses++;
             return;
         }
 
@@ -2837,6 +3030,7 @@ public final class LlmPlayerController extends PlayerControllerAi {
             String last = null;
             for (int ask = 0; ask <= COMBAT_REASKS; ask++) {
                 String again = err == null ? null : "Your last answer, " + last + ", was not allowed: " + err + " Choose again.";
+                undone |= err != null; // for a search, a block that is not allowed is none
                 JsonObject f = frame("", "Declare blockers: one choice for each creature that can block",
                         joined(rules, again), opts, groups.size(), groups.size());
                 f.add("groups", groups);
@@ -4267,37 +4461,92 @@ public final class LlmPlayerController extends PlayerControllerAi {
         return super.chooseNumber(sa, title, values, targetedPlayer);
     }
 
-    /** Of floating mana that would pay equally well, the colour that the hand and the permanents ask for least; Forge's AI takes
-     *  the first in the pool, and trying whether a spell can be paid for changes that order, so that the same plays left blue
-     *  in one game and white in another (2026-12-24). A spell being paid for counts as in hand, as it does when it is tried. */
+    /** What the pilot said goes ({@link #staysOf}); else the first by colour and source: Forge's AI takes the first in the pool,
+     *  and trying whether a spell can be paid for changes that order (2026-12-24). */
     @Override
     public Mana chooseManaFromPool(List<Mana> choices) {
-        List<SpellAbility> uses = new ArrayList<>();
-        player.getCardsIn(List.of(ZoneType.Hand, ZoneType.Stack, ZoneType.Command)).forEach(c -> c.getSpellAbilities().forEach(uses::add));
-        player.getCardsIn(ZoneType.Battlefield).forEach(c -> c.getNonManaAbilities().forEach(uses::add));
-        return Collections.min(choices, Comparator.comparingInt((Mana m) -> asked(uses, m.getColor()))
-                .thenComparingInt(m -> -player.getManaPool().getAmountOfColor(m.getColor()))
-                .thenComparingInt(Mana::getColor).thenComparing(m -> m.getSourceCard().getName()));
-    }
-
-    /** How many symbols of a colour these cost. */
-    private static int asked(List<SpellAbility> uses, byte color) {
-        int n = 0;
-        for (SpellAbility sa : uses) {
-            if (sa.getPayCosts() != null && sa.getPayCosts().hasManaCost()) {
-                for (ManaCostShard s : sa.getPayCosts().getTotalMana()) {
-                    n += (s.getColorMask() & color) != 0 ? 1 : 0;
-                }
-            }
+        List<Mana> goes = new ArrayList<>(choices);
+        if (stays != null) {
+            goes.removeIf(m -> player.getManaPool().getAmountOfColor(m.getColor()) <= stays.getOrDefault(m.getColor(), 0));
         }
-        return n;
+        return Collections.min(goes.isEmpty() ? choices : goes, Comparator.comparingInt(Mana::getColor).thenComparing(m -> m.getSourceCard().getName()));
     }
 
     /** Nothing is paid once the game is over: a sacrifice does nothing then, and Forge's AI went on sacrificing the same
      *  creature for mana for ever, the game having been ended at the question whether to pay for Mana Leak (2026-12-24). */
     @Override
     public boolean payManaCost(ManaCost toPay, CostPartMana costPartMana, SpellAbility sa, String prompt, ManaConversionMatrix matrix, boolean effect) {
-        return !game.isGameOver() && super.payManaCost(toPay, costPartMana, sa, prompt, matrix, effect);
+        if (game.isGameOver()) {
+            return false;
+        }
+        Map<Byte, Integer> before = stays;
+        stays = staysOf(toPay, sa, effect);
+        try {
+            return super.payManaCost(toPay, costPartMana, sa, prompt, matrix, effect);
+        } finally {
+            stays = before;
+        }
+    }
+
+    /** What the pilot keeps, by colour, of more floating mana than the cost being paid needs; null where it was not asked. */
+    private Map<Byte, Integer> stays;
+
+    /**
+     * Asks what of the floating mana is to stay, where there is more than the cost takes and it can be paid in different
+     * colours. Until 2026-12-24 a rule of thumb always decided, and with blue, green and red floating a generic mana took the
+     * red one that Grapeshot was to be cast with.
+     */
+    private Map<Byte, Integer> staysOf(ManaCost toPay, SpellAbility sa, boolean effect) {
+        forge.game.mana.ManaPool pool = player.getManaPool();
+        if (bypassLlm() || pool.totalMana() < 2) {
+            return null;
+        }
+        Map<Byte, Integer> floats = new java.util.TreeMap<>();
+        pool.forEach(m -> floats.merge(m.getColor(), 1, Integer::sum));
+        if (floats.size() < 2) {
+            return null;
+        }
+        List<ManaCostShard> shards = new ArrayList<>();
+        ComputerUtilMana.calculateManaCost(new Cost(toPay, effect), sa, player, false, 0, effect).getUnpaidShards().forEach(s -> {
+            if (s != ManaCostShard.X) {
+                shards.add(s);
+            }
+        });
+        if (shards.size() >= pool.totalMana()) {
+            return null; // all of it goes
+        }
+        Set<Map<Byte, Integer>> left = new java.util.LinkedHashSet<>(List.of(floats));
+        for (ManaCostShard shard : shards) {
+            Set<Map<Byte, Integer>> then = new java.util.LinkedHashSet<>();
+            for (Map<Byte, Integer> of : left) {
+                for (Byte color : of.keySet()) {
+                    if (pool.canPayForShardWithColor(shard, color)) {
+                        Map<Byte, Integer> less = new java.util.TreeMap<>(of);
+                        less.computeIfPresent(color, (c, n) -> n > 1 ? n - 1 : null);
+                        then.add(less);
+                    }
+                }
+            }
+            left = then;
+        }
+        if (left.size() < 2) {
+            return null;
+        }
+        List<Map<Byte, Integer>> ways = new ArrayList<>(left);
+        JsonArray opts = new JsonArray();
+        for (Map<Byte, Integer> way : ways) {
+            Map<Byte, Integer> goes = new java.util.TreeMap<>(floats);
+            way.forEach((c, n) -> goes.computeIfPresent(c, (k, all) -> all > n ? all - n : null));
+            option(opts, "Pay with " + symbols(goes) + ", keep " + symbols(way));
+        }
+        List<Integer> picked = choose("choose_modes", frame(sourceName(sa), "Which of your floating mana pays " + toPay, null, opts, 1, 1));
+        return picked == null ? null : ways.get(picked.get(0));
+    }
+
+    private static String symbols(Map<Byte, Integer> mana) {
+        StringBuilder out = new StringBuilder();
+        mana.forEach((color, n) -> out.append(("{" + forge.card.MagicColor.toShortString(color) + "}").repeat(n)));
+        return out.toString();
     }
 
     @Override
@@ -4486,6 +4735,153 @@ public final class LlmPlayerController extends PlayerControllerAi {
                 return super.visit(part);
             }
             return pilotPays(part, super.visit(part), pool(part, part.getRevealFrom(), false), "Reveal");
+        }
+
+        // Those below were Forge's AI's until 2026-12-24, unasked: Murk Strider took the largest card out of exile.
+
+        @Override
+        public PaymentDecision visit(CostBehold part) {
+            return pilotPays(part, super.visit(part), pool(part, part.getRevealFrom(), false), "Behold");
+        }
+
+        @Override
+        public PaymentDecision visit(CostBeholdExile part) {
+            return pilotPays(part, super.visit(part), pool(part, part.getRevealFrom(), false), "Behold and exile");
+        }
+
+        @Override
+        public PaymentDecision visit(CostExiledMoveToGrave part) {
+            return pilotPays(part, super.visit(part), pool(part, List.of(ZoneType.Exile), true), "Put into the graveyard");
+        }
+
+        @Override
+        public PaymentDecision visit(CostExert part) {
+            return pilotPays(part, super.visit(part), pool(part, List.of(ZoneType.Battlefield), true), "Exert");
+        }
+
+        @Override
+        public PaymentDecision visit(CostGainControl part) {
+            return pilotPays(part, super.visit(part), CardLists.filter(pool(part, List.of(ZoneType.Battlefield), true), c -> c.canBeControlledBy(player)),
+                    "Gain control of");
+        }
+
+        @Override
+        public PaymentDecision visit(CostPutCounter part) {
+            if (part.payCostFromSource()) {
+                return super.visit(part);
+            }
+            return pilotPays(part, super.visit(part), CardLists.filter(pool(part, List.of(ZoneType.Battlefield), true),
+                    CardPredicates.canReceiveCounters(part.getCounter())), "Put the counter on");
+        }
+
+        @Override
+        public PaymentDecision visit(CostUnattach part) {
+            return pilotPays(part, super.visit(part), part.findCardToUnattach(source, player, ability), "Unattach");
+        }
+
+        @Override
+        public PaymentDecision visit(CostForage part) {
+            CardCollectionView food = CardLists.filter(player.getCardsIn(ZoneType.Battlefield), CardPredicates.isType("Food"),
+                    CardPredicates.canBeSacrificedBy(ability, isEffect()));
+            CardCollectionView dead = CardLists.filter(player.getCardsIn(ZoneType.Graveyard), CardPredicates.canExiledBy(ability, isEffect()));
+            boolean eats = !food.isEmpty();
+            if (eats && dead.size() >= 3 && !inLoop("how to forage")) {
+                Integer way = chooseLabel(sourceName(ability), "Forage", List.of("Sacrifice a Food", "Exile three cards from your graveyard"), false);
+                eats = way == null || way == 0;
+            }
+            return eats ? pilotPays(part, PaymentDecision.card(food.get(0)), food, "Sacrifice")
+                    : dead.size() < 3 ? null : pilotPays(part, PaymentDecision.card(new CardCollection(dead.subList(0, 3))), dead, "Exile");
+        }
+
+        @Override
+        public PaymentDecision visit(CostCollectEvidence part) {
+            PaymentDecision ai = super.visit(part);
+            CardCollectionView dead = CardLists.filter(player.getCardsIn(ZoneType.Graveyard), CardPredicates.canExiledBy(ability, isEffect()));
+            int least = part.getAbilityAmount(ability);
+            if (ai == null || dead.size() == ai.cards.size() || inLoop("the evidence collected")) {
+                return ai;
+            }
+            List<Card> chosen = pickCards(sourceName(ability), "Exile cards from your graveyard to pay: " + part, "Their mana values must add up to "
+                    + least + " or more.", dead, 1, dead.size(), false);
+            if (chosen != null && chosen.stream().mapToInt(Card::getCMC).sum() >= least) {
+                return PaymentDecision.card(chosen);
+            }
+            fallback("cost: the evidence chosen was less than " + least);
+            return ai;
+        }
+
+        @Override
+        public PaymentDecision visit(CostRemoveCounter part) {
+            PaymentDecision ai = super.visit(part);
+            if (ai == null || part.payCostFromSource() || part.getType().equals("OriginalHost")) {
+                return ai;
+            }
+            // all of them from one card, as Forge has it
+            int n = ai.counterTable.values().stream().mapToInt(java.util.Collection::size).sum();
+            List<Card> have = CardLists.filter(CardLists.getValidCards(player.getCardsIn(part.zone), part.getType().split(";"), player, source, ability),
+                    c -> c.getCounters(part.counter) >= n);
+            if (n == 0 || have.size() < 2 || inLoop("the counters a cost is paid with")) {
+                return ai;
+            }
+            List<Card> chosen = pickCards(sourceName(ability), "Choose where to remove " + n + " " + part.counter.getName() + " counter(s) to pay", spellText(ability),
+                    have, 1, 1, false);
+            return chosen == null || chosen.isEmpty() ? ai : PaymentDecision.counters(table(Map.of(chosen.get(0), Map.of(part.counter, n))));
+        }
+
+        @Override
+        public PaymentDecision visit(CostRemoveAnyCounter part) {
+            PaymentDecision ai = super.visit(part);
+            int n = part.getAbilityAmount(ability);
+            CardCollectionView from = part.payCostFromSource() ? new CardCollection(ability.getHostCard())
+                    : CardLists.getValidCards(player.getCardsIn(ZoneType.Battlefield), part.getType().split(";"), player, source, ability);
+            JsonArray opts = new JsonArray();
+            List<Map.Entry<Card, CounterType>> all = new ArrayList<>();
+            int have = 0;
+            for (Card c : from) {
+                List<CounterType> types = new ArrayList<>(c.getCounters().elementSet());
+                types.sort(java.util.Comparator.comparing(CounterType::getName)); // the same order every time
+                for (CounterType type : types) {
+                    if (part.counter == null || part.counter.equals(type)) {
+                        JsonObject o = option(opts, type.getName() + " counter of " + c.getName() + " (it has " + c.getCounters(type) + ")");
+                        o.addProperty("id", c.getId());
+                        o.addProperty("copies", c.getCounters(type));
+                        all.add(Map.entry(c, type));
+                        have += c.getCounters(type);
+                    }
+                }
+            }
+            if (n <= 0 || have < n) {
+                return ai;
+            }
+            if (all.size() > 1 && have > n && inLoop("the counters a cost is paid with") && ai != null) {
+                return ai;
+            }
+            List<Integer> picked = null;
+            if (all.size() > 1 && have > n) {
+                tellApart(opts, all.stream().map(Map.Entry::getKey).toList());
+                JsonObject f = frame(sourceName(ability), "Remove " + n + " counter(s) to pay: " + part, spellText(ability), opts, n, n);
+                f.addProperty("repeats", true);
+                picked = choose("choose_cards", f);
+                if (picked == null && ai != null) {
+                    return ai;
+                }
+            }
+            Map<Card, Map<CounterType, Integer>> taken = new LinkedHashMap<>();
+            for (int i = 0, left = n; picked == null && i < all.size() && left > 0; i++) { // no choice, or no answer: the first there are
+                int take = Math.min(left, opts.get(i).getAsJsonObject().get("copies").getAsInt());
+                taken.computeIfAbsent(all.get(i).getKey(), c -> new LinkedHashMap<>()).put(all.get(i).getValue(), take);
+                left -= take;
+            }
+            if (picked != null) {
+                picked.forEach(i -> taken.computeIfAbsent(all.get(i).getKey(), c -> new LinkedHashMap<>()).merge(all.get(i).getValue(), 1, Integer::sum));
+            }
+            return PaymentDecision.counters(table(taken));
+        }
+
+        private static GameEntityCounterTable table(Map<Card, Map<CounterType, Integer>> taken) {
+            GameEntityCounterTable table = new GameEntityCounterTable();
+            taken.forEach((c, counters) -> counters.forEach((type, n) -> table.put(null, c, type, n)));
+            return table;
         }
     }
 

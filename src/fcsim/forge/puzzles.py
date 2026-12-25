@@ -44,7 +44,7 @@ from fcsim.forge.solve import as_done
 
 T = TypeVar("T")
 
-BOARD = ("names", "round", "board", "copies", "commander_damage", "commander_casts", "turns")  # what the bridge deals a position from
+BOARD = ("names", "round", "board", "copies", "commander_damage", "commander_casts", "turns", "goal", "opening")  # what the bridge deals a position from
 
 
 def _board(position: Mapping) -> dict:

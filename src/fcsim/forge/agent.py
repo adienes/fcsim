@@ -461,6 +461,10 @@ def format_decision_prompt(frame: dict, card_text: dict[str, str] | None = None,
     """The user prompt for one decision: the state, the seat's latest plan, then the engine's options by index and how many
     to choose."""
     lines = [format_state(frame.get("state") or {}, card_text), ""]
+    if frame.get("acting_for"):
+        other, own = frame["acting_for"], frame["seat_name"]
+        lines[0] = (f"YOU ARE {own}, AND YOU CONTROL {other}: you make {other}'s decisions for now. Below, \"you\" and \"your\" are {other}, "
+                    f"as {other} sees the game; your own hand is under {own}. Choose what is best for {own}.\n\n") + lines[0]
     if plan and plan.get("text"):
         lines += [f"YOUR PLAN (as you wrote it in round {plan.get('round', '?')}): {plan['text']}", ""]
     name = frame.get("source") or ""

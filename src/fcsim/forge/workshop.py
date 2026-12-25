@@ -113,8 +113,9 @@ def seated(board: list[str], names: list[str] | None = None) -> dict:
     cards = [card.split("|")[0] for line in board if re.match(r"p0(hand|battlefield|graveyard|library|exile)=", line) for card in line.split("=", 1)[1].split(";")]
     colors = frozenset().union(*identities(CardDatabase(), sorted(set(cards) - set(FILLER))).values())
     mine = COMMANDERS[min((c for c in COMMANDERS if colors <= set(c)), key=len)]
-    theirs = OPPONENTS[sum(map(ord, "".join(board))) % len(OPPONENTS)]
-    names = names or [mine, theirs]
+    others = max(int(m[1]) for line in board if (m := re.match(r"p(\d)life=", line)))
+    first = sum(map(ord, "".join(board)))
+    names = names or [mine, *(OPPONENTS[(first + n) % len(OPPONENTS)] for n in range(others))]
     return {"names": [n.split(",")[0] for n in names], "round": 6, "board": board + [f"p{seat}command={n}|IsCommander" for seat, n in enumerate(names)], "copies": [],
             "commander_damage": [], "commander_casts": [{"owner": seat, "commander": n, "n": 4} for seat, n in enumerate(names)]}
 
@@ -152,30 +153,48 @@ def prove_published(journal: Path, *, max_seconds: float = 240.0, workers: int =
 ZONES = ("battlefield", "hand", "graveyard", "library", "exile")
 
 
+def sides(design: Mapping) -> list[dict]:
+    """The player to move, and the opponents: "them" is a list where there is more than one."""
+    return [design["me"], *(design["them"] if isinstance(design["them"], list) else [design["them"]])]
+
+
 def read_designs(path: Path) -> list[dict]:
-    """Positions thought up by a person or a model: a JSON list of {"name", "idea", "me", "them"}, each side with its "life", its
-    zones as lists of cards (as in Forge's state files: "Bear Cub|Tapped", "Walking Ballista|Counters:P1P1=2"), and "poison". "play": the winning line, and "answers": what wins against other defences, as `rehearsed` reads them. "tap_by_hand": the win needs lands tapped for mana that
-    floats, which a search otherwise does not try. "loose": "play" is only where to look first. "phase": "MAIN2" where combat is over. "turns": how many of its own
-    turns the player to move has, where that is more than this one.
-    "commanders": those of the position it is made from, where a strategy for that one is to be followed."""
+    """Positions thought up by a person or a model: a JSON list of {"name", "idea", "me", "them"}, "them" a list where there is
+    more than one opponent. Each side has its "life", its zones as lists of cards (as in Forge's state files: "Bear Cub|Tapped",
+    "Walking Ballista|Counters:P1P1=2"), "poison", "mana" that floats as it begins ("G G G"), and "empty_library": true where
+    it has no card to draw: a library that is not given is filled.
+
+    "play": the winning line, and "answers": what wins against other defences, as `rehearsed` reads them. "loose": "play" is
+    only where to look first. "tap_by_hand": the win needs lands tapped for mana that floats, which a search otherwise does
+    not try. "phase": "MAIN2" where combat is over. "turns": how many of its own turns the player to move has, where that is
+    more than this one. "goal": "survive" where it has to live to its next turn instead. "turn": "theirs" where it is the
+    opponent's: "opening" is what the opponent does before it passes, each a part of the label to choose ("Cast Distress",
+    then its target; "me" is the player to move). "commanders": those of the position it is made from, where a strategy for
+    that one is to be followed."""
     designs = json.loads(path.read_text(encoding="utf-8"))
     for design in designs:
-        board = ["activeplayer=p0", f"activephase={design.get('phase', 'MAIN1')}"]
-        for seat, side in enumerate((design["me"], design["them"])):
+        theirs = design.get("turn") == "theirs"
+        board = [f"activeplayer=p{int(theirs)}", f"activephase={design.get('phase', 'MAIN1')}"]
+        for seat, side in enumerate(sides(design)):
             board.append(f"p{seat}life={side.get('life', 20)}")
             if side.get("poison"):
                 board.append(f"p{seat}counters=POISON={side['poison']}")
+            if side.get("mana"):
+                board.append(f"p{seat}manapool={side['mana']}")
             for zone in ZONES:
-                cards = side.get(zone) or (FILLER * (seat + 1) if zone == "library" else [])
+                cards = side.get(zone) or (FILLER * (seat + 1) if zone == "library" and not side.get("empty_library") else [])
                 board.append(f"p{seat}{zone}={';'.join(cards)}")
-        design["position"] = seated(board, design.get("commanders")) | {key: design[key] for key in ("tap_by_hand", "turns") if design.get(key)}
+        design["position"] = seated(board, design.get("commanders")) | {key: design[key] for key in ("tap_by_hand", "turns", "goal") if design.get(key)}
+        if theirs:
+            players = dict(zip(("me", "opponent", "opponent 2", "opponent 3"), design["position"]["names"]))
+            design["position"]["opening"] = [" + ".join(players.get(part, part) for part in item.split(" + ")) for item in design.get("opening", ())]
     return designs
 
 
 def unknown_cards(design: Mapping, database: CardDatabase, known: frozenset[str]) -> list[str]:
     """What it names that is no card legal in Commander, or none that Forge can play."""
     wrong = []
-    for side in (design["me"], design["them"]):
+    for side in sides(design):
         for name in dict.fromkeys(c.split("|")[0] for zone in ZONES for c in side.get(zone) or []):
             card = None if name.startswith(("t:", "T:")) else database.find(name)
             if not name.startswith(("t:", "T:")) and (card is None or card.legality != "legal" or card.front.name not in known):
@@ -188,7 +207,7 @@ def hinted(design: Mapping) -> frozenset[str]:
     if design.get("line"):
         return frozenset(design["line"])
     told = re.split(r"winning line", design.get("idea") or "", flags=re.IGNORECASE)[-1]
-    return frozenset(name for side in (design["me"], design["them"]) for zone in ZONES for c in side.get(zone) or () if (name := c.split("|")[0]) in told and name not in FILLER)
+    return frozenset(name for side in sides(design) for zone in ZONES for c in side.get(zone) or () if (name := c.split("|")[0]) in told and name not in FILLER)
 
 
 class Rehearsal(NamedTuple):
@@ -206,6 +225,7 @@ class Script:
     WHEN = re.compile("^(then|after blocks|after combat|in answer|to theirs) ")
 
     def __init__(self, items: list[str], names: list[str]) -> None:
+        items = [re.sub(r"\bopponent (\d)\b", lambda m: names[int(m[1])], item) for item in items]
         self.whose = re.compile(rf" \[[^\]]*\]|\b(?:{'|'.join(map(re.escape, names))})'s ")
         self.todo = [((m := self.WHEN.match(item)) and m.group(1) or "", self.parts(item[m.end():] if m else item)) for item in items]
 
@@ -275,7 +295,7 @@ class Line:
 def rehearsed(worker: ForgeWorker, design: Mapping, line: Mapping | None = None) -> Rehearsal:
     """Plays one line out: a design's "play" against an opponent who does nothing, or one of its "answers", {"they": [...],
     "play": [...]}, against one who does what "they" says. Each item is part of an option's text, "+" between the parts where
-    several things are chosen at once; "opponent" and "me" are the players as targets. Before an item, "then" waits until the
+    several things are chosen at once; "opponent" ("opponent 2" for the second) and "me" are the players as targets. Before an item, "then" waits until the
     stack is empty, "in answer" until something is on it, "to theirs" until they have done all that "they" says, "after
     blocks" and "after combat" for those moments. "only Bear Cub + Giant Spider attack": of the creatures that can attack, those; without
     "attack", of the cards that can be chosen. "still a land. [Land" is the Mutavault that is no creature yet, as the option tells it
@@ -444,7 +464,7 @@ def _candidates(composed: Iterable[Path], published: Path, designed: Path) -> li
     for row in (*read_journal(published), *verdicts(designed).values()):
         if "checked" in row and "book" in row:
             source = {"published": row["name"], "url": row["url"]} if "url" in row else {"designed": row["name"], "by": row["by"]}
-            found.append((row["key"], {"theme": row["name"], "seed": "", "commander": row["position"]["commander_casts"][0]["commander"], "goal": "win", "position": row["position"], "book": row["book"],
+            found.append((row["key"], {"theme": row["name"], "seed": "", "commander": row["position"]["commander_casts"][0]["commander"], "position": row["position"], "book": row["book"],
                                        "checked": row["checked"][-2:], "source": source}))
     return found
 
@@ -452,7 +472,7 @@ def _candidates(composed: Iterable[Path], published: Path, designed: Path) -> li
 def measured(worker: ForgeWorker, made: Mapping, *, seconds: float = 90.0) -> dict:
     """How hard a solved position is, by the same means whoever found it: solved again along its shortest win, then every answer
     on the way looked into."""
-    search = shortest(worker, made["position"], made["goal"], seconds, made["book"])
+    search = shortest(worker, made["position"], seconds, made["book"])
     search.deadline = time.monotonic() + seconds
     m = measure(search, None)
     return m.told() | {"book": m.book, "looked": m.looked}

@@ -96,7 +96,7 @@ class Draft:
             zones["command"] = [f"{self.names[seat]}|IsCommander"]
             lines += [f"p{seat}{zone}={';'.join(zones.get(zone, []))}" for zone in ("battlefield", "hand", "graveyard", "library", "exile", "command")]
         return {"names": [n.split(",")[0] for n in self.names], "round": self.round, "board": lines, "copies": [], "commander_damage": [],
-                "commander_casts": [{"owner": seat, "commander": n, "n": 4} for seat, n in enumerate(self.names)]}
+                "commander_casts": [{"owner": seat, "commander": n, "n": 4} for seat, n in enumerate(self.names)]} | ({"goal": "survive"} if survive else {})
 
 
 def draw(theme: Theme, rng: random.Random, identity: Mapping[str, frozenset[str]], junk: Sequence[str] = ()) -> Draft:
@@ -246,7 +246,7 @@ def measure(search: Search, key: Collection[str] | None, most: int = 40, looked:
         losing = [i for i, v in enumerate(values) if v is False]
         traps = 0
         if n < looked and losing:
-            free = Unopposed(search.worker, search.position, search.solver, goal=search.goal, max_runs=len(losing) * 25)
+            free = Unopposed(search.worker, search.position, search.solver, max_runs=len(losing) * 25)
             free.deadline = search.deadline
             try:
                 for i in losing:
@@ -269,12 +269,12 @@ class Solved:
     measure: Measure
 
 
-def shortest(worker: ForgeWorker, position: Mapping, goal: str, seconds: float, book: list[dict] | None = None) -> Search:
+def shortest(worker: ForgeWorker, position: Mapping, seconds: float, book: list[dict] | None = None) -> Search:
     """A won search along the shortest win found in half the time, else along `book` or its own; raises where it is not won.
 
     A search's first win may be a long way round, and what there is to see on it is not what a player has to see."""
-    _, quick = fewest_plays(worker, position, 0, goal=goal, up_to=4, max_seconds=seconds / 2, combats=COMBATS)
-    search = Search(worker, position, 0, goal=goal, max_seconds=seconds)
+    _, quick = fewest_plays(worker, position, 0, up_to=4, max_seconds=seconds / 2, combats=COMBATS)
+    search = Search(worker, position, 0, max_seconds=seconds)
     search.combats = COMBATS
     if quick or book:
         search.steered(quick.book() if quick else book)
@@ -286,7 +286,7 @@ def shortest(worker: ForgeWorker, position: Mapping, goal: str, seconds: float, 
 def won(worker: ForgeWorker, draft: Draft, seconds: float, like: Search | None = None) -> Search:
     """The won search of a draft; raises where it is not won, or not in the time. `like`: the search of a draft much like it,
     which knows what tends to win here."""
-    search = Search(worker, draft.position(), 0, goal=draft.theme.goal, max_seconds=seconds)
+    search = Search(worker, draft.position(), 0, max_seconds=seconds)
     search.combats = COMBATS
     if like:
         search.luck = {k: list(v) for k, v in like.luck.items()}
@@ -298,7 +298,7 @@ def won(worker: ForgeWorker, draft: Draft, seconds: float, like: Search | None =
 def solved(worker: ForgeWorker, draft: Draft, seconds: float, like: Search | None = None) -> Solved:
     """The draft won, its number then turned as far as that stays so, and measured: what is left over is what makes a short
     cut. Raises where it is not won in `seconds`. The measure is a quick one."""
-    if not Unopposed(worker, draft.position(), 0, goal=draft.theme.goal, max_seconds=0.7).solve():
+    if not Unopposed(worker, draft.position(), 0, max_seconds=0.7).solve():
         raise ValueError("not won")  # not even against no one
     search = won(worker, draft, seconds, like)
     way, step = TIGHTER[draft.theme.tight], 4 if like is None and draft.theme.tight in ("life", "library") else 1
@@ -367,7 +367,7 @@ def compose(worker: ForgeWorker, theme: Theme, seed: str, identity: Mapping[str,
         draft = draw(theme, rng, identity, junk)
         for _ in range(3):  # a number at which it is won against no one, at least
             draft = draft.turned(rng.randint(lo, hi))
-            if Unopposed(worker, draft.position(), 0, goal=theme.goal, max_seconds=0.5).solve():
+            if Unopposed(worker, draft.position(), 0, max_seconds=0.5).solve():
                 return draft
         return None
 
@@ -429,7 +429,7 @@ def compose(worker: ForgeWorker, theme: Theme, seed: str, identity: Mapping[str,
     if not best.measure.on_theme or best.measure.score < WORTH_KEEPING:
         return None, f"dull: {best.measure.score:.0f} after {tries} changes" + ("" if best.measure.on_theme else ", its own cards idle")
     try:  # by the shortest win there is, and with every answer looked into
-        best.search = shortest(worker, best.position, theme.goal, 40, best.search.book())
+        best.search = shortest(worker, best.position, 40, best.search.book())
         best.search.deadline = time.monotonic() + 60
         best.measure = measure(best.search, best.draft.key())
     except (OutOfBudget, TooWide, ValueError) as exc:
@@ -439,12 +439,12 @@ def compose(worker: ForgeWorker, theme: Theme, seed: str, identity: Mapping[str,
     note = f"best of {draws} draws {began:.0f}, to {best.measure.score:.0f} in {kept} of {tries} changes"
     book = best.search.book()
     try:
-        sure, how, games = check_book(worker, best.position, 0, book, goal=theme.goal, most=1500, max_seconds=30)
+        sure, how, games = check_book(worker, best.position, 0, book, most=1500, max_seconds=30)
     except OutOfBudget:
         return None, f"too deep to check ({note})"
     if not sure:
         return None, f"the book fails: {how[:160]} ({note})"
-    return {"theme": theme.name, "seed": seed, "commander": best.draft.commander, "goal": theme.goal, "position": best.position, "book": book,
+    return {"theme": theme.name, "seed": seed, "commander": best.draft.commander, "position": best.position, "book": book,
             "measure": best.measure.told(), "checked": [how, games]}, note
 
 
@@ -466,11 +466,12 @@ def alike(one: Mapping, other: Mapping) -> float:
 def admit(worker: ForgeWorker, made: Mapping) -> tuple[dict | None, str]:
     """A composed position as a puzzle of the library, or why it is not one: its strategy has to win every game with other
     shuffles too, and to have something in it."""
-    position, book, goal = made["position"], made["book"], made["goal"]
+    position, book = made["position"], made["book"]
+    survive = position.get("goal") == "survive"
     games = 0
     for seed, most in ((1, 1500), (2, 80), (3, 80)):
         try:
-            sure, why, n = check_book(worker, position, 0, book, goal=goal, most=most, max_seconds=60, seed=seed)
+            sure, why, n = check_book(worker, position, 0, book, most=most, max_seconds=60, seed=seed)
         except OutOfBudget:
             return None, "too deep to check"
         games += n
@@ -492,22 +493,22 @@ def admit(worker: ForgeWorker, made: Mapping) -> tuple[dict | None, str]:
         follow.heard(frame, reply)
         return reply
 
-    lean = Search(worker, position, 0, goal=goal).play(mine, theirs)
-    shown = worker.run_puzzle({"state": position, "solver": 0, "goal": goal, "seed": 1, "show_hands": True, "show_library": True}, lambda _: {"end_game": True})
+    lean = Search(worker, position, 0).play(mine, theirs)
+    shown = worker.run_puzzle({"state": position, "solver": 0, "seed": 1, "show_hands": True, "show_library": True}, lambda _: {"end_game": True})
     if not lean["won"] or "views" not in shown:
         return None, f"does not play through: {lean.get('error') or shown.get('error') or follow.lost_its_place}"
     names = position["names"]
     view = shown["views"][0]
-    naive = naive_wins(worker, position, 0, goal=goal)
+    naive = naive_wins(worker, position, 0)
     cards = sorted(played_cards(book))
     slug = re.sub(r"[^a-z]+", "-", made["theme"].lower()).strip("-")
     return {
         "id": f"{slug}-{hashlib.sha1(json.dumps(position).encode()).hexdigest()[:5]}",
-        "scored": "won if the player to move is alive when its next turn begins" if goal == "survive" else
+        "scored": "won if the player to move is alive when its next turn begins" if survive else
                   "won if the game is won before an opponent takes a turn, or by its draw from an empty library" if position.get("turns", 1) == 1 else f"won if the game is won within {position['turns']} turns of the player to move",
-        "goal": goal, "to_move": names[0], "commander": [made["commander"]], "theme": made["theme"], "shown": {"hands": True, "library": True}, "view": view,
+        "to_move": names[0], "commander": [made["commander"]], "theme": made["theme"], "shown": {"hands": True, "library": True}, "view": view,
         "kind": {"opponents": len(names) - 1, "their_life": {p["name"]: p["life"] for p in view["players"] if p["name"] != names[0]},
-                 "won_by": ["living through their turn"] if goal == "survive" else how_won(lean, names[0]),
+                 "won_by": ["living through their turn"] if survive else how_won(lean, names[0]),
                  "plays": sum(not w.startswith("Pass") for _, w in line), "questions": len(line), "extra_turns": lean["extra_turns"], "shuffles": lean["shuffles"],
                  "attack_wins": "unopposed" if naive["attack_with_everything"] else "no", "forge_ai_wins_unopposed": naive["forge_ai"], "random_wins_unopposed": naive["random"]},
         "measure": made["measure"],

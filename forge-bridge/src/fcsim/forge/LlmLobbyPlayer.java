@@ -5,6 +5,7 @@ import forge.ai.LobbyPlayerAi;
 import forge.ai.PlayerControllerAi;
 import forge.game.Game;
 import forge.game.player.Player;
+import forge.game.player.PlayerController;
 
 import java.util.Set;
 
@@ -39,6 +40,13 @@ public final class LlmLobbyPlayer extends LobbyPlayerAi {
         this.lastController = ctrl;
         p.setFirstController(ctrl);
         return p;
+    }
+
+    /** Mindslaver, Emrakul, Sorin Markov, Word of Command: whoever controls a player makes that player's decisions. Until
+     *  2026-12-24 Forge's AI made them. */
+    @Override
+    public PlayerController createMindSlaveController(Player master, Player slave) {
+        return slave.getGame() == realGame ? lastController.decidingFor(slave) : super.createMindSlaveController(master, slave);
     }
 
     public LlmPlayerController getLastController() {

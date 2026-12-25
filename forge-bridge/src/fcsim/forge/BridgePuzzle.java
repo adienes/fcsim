@@ -372,6 +372,8 @@ final class BridgePuzzle {
         private String stopped;
         private int shuffles;
         private int extraTurns;
+        /** Whose turn it is. */
+        private Player turnOf;
         private boolean live;
         /** The opponent whose turn it is has no card left to draw: it gets as far as its draw, which loses it the game. */
         private boolean drawing;
@@ -402,14 +404,14 @@ final class BridgePuzzle {
             if (!live) {
                 return;
             }
-            Player now = game.getPhaseHandler().getPlayerTurn();
+            Player before = turnOf, now = turnOf = game.getPhaseHandler().getPlayerTurn();
             if (survive) {
                 if (now == solver) {
                     survived = !solver.hasLost();
                     stop("the solver's turn began");
                 }
             } else if (now == solver) {
-                extraTurns++;
+                extraTurns += before == solver ? 1 : 0;
             } else if (now.getCardsIn(ZoneType.Library).isEmpty()) {
                 drawing = true; // until 2026-12-23 it stopped here, and a player who had emptied the library had not won
             } else if (--turns <= 0) {
@@ -457,9 +459,12 @@ final class BridgePuzzle {
     /**
      * Plays a saved position. "state": what {@link #save} wrote (its "views" are not read); "solver": the seat to move, by
      * place in "names"; "seed": the shuffles and coin flips from here on. "shuffle": "all" libraries are shuffled first, by
-     * the seed, or those of the "others". "goal": "win" before an opponent's turn begins, or at its draw from an empty library, or "survive" to the solver's
-     * next turn. "lean": questions carry a key of the position instead of the board, for a search. "tap_by_hand": the
-     * solver may tap its lands for mana one by one. "show_hands", "show_library": the solver is told the opponents' hands and the order of its own library.
+     * the seed, or those of the "others". The state may say more than a saved one: "goal": "survive" to the solver's next turn,
+     * where a puzzle is otherwise to win before an opponent's turn begins, or at its draw from an empty library; "turns"
+     * ({@link Loader#turns}); "opening", what the player whose turn it is does first, unasked, before it passes (a spell
+     * of theirs is on the stack as the puzzle begins). "lean": questions carry a key of the position instead
+     * of the board, for a search. "tap_by_hand": the solver may tap its lands for mana one by one. "show_hands",
+     * "show_library": the solver is told the opponents' hands and the order of its own library.
      */
     static JsonObject run(JsonObject cmd, BridgeProtocol protocol) {
         JsonObject saved = cmd.getAsJsonObject("state");
@@ -487,7 +492,7 @@ final class BridgePuzzle {
         Player solver = seats.get(solverSeat);
         long limitMs = 1000L * (cmd.has("timeout_seconds") ? cmd.get("timeout_seconds").getAsInt() : 120);
         long waitedAtStart = protocol.waitedMillis();
-        boolean survive = cmd.has("goal") && "survive".equals(cmd.get("goal").getAsString());
+        boolean survive = saved.has("goal") && "survive".equals(saved.get("goal").getAsString());
         Referee referee = new Referee(game, solver, survive, Loader.turns(saved), GameTracker.clockMs() + limitMs, () -> protocol.waitedMillis() - waitedAtStart);
         game.subscribeToEvents(referee);
         lobbies.forEach(lp -> lp.getLastController().setMuted(true)); // what is asked while the cards are put back
@@ -495,6 +500,7 @@ final class BridgePuzzle {
         PuzzleReplay earlier = cmd.has("lean") && cmd.get("lean").getAsBoolean() && !cmd.has("no_replay") ? PuzzleReplay.of(cmd.toString()) : null;
 
         LlmPlayerController.undone = false;
+        LlmPlayerController.opener = null;
         JsonObject res = new JsonObject();
         res.addProperty("kind", "puzzle_result");
         String error = null;
@@ -538,6 +544,12 @@ final class BridgePuzzle {
                     res.add("views", views);
                 }
                 lobbies.forEach(lp -> lp.getLastController().skipLog());
+                if (saved.has("opening")) {
+                    List<String> plays = new ArrayList<>();
+                    saved.getAsJsonArray("opening").forEach(play -> plays.add(play.getAsString()));
+                    lobbies.get(seats.indexOf(game.getPhaseHandler().getPlayerTurn())).getLastController().opens(plays);
+                }
+                referee.turnOf = game.getPhaseHandler().getPlayerTurn();
                 referee.live = true;
             });
         } catch (Throwable t) {
@@ -546,6 +558,11 @@ final class BridgePuzzle {
         }
         GameTracker.forget(game);
         forge.ai.AiCache.clear();
+        for (LlmLobbyPlayer lp : lobbies) {
+            if (error == null && lp.getLastController().unopened() != null) {
+                error = "the opening was not played: " + lp.getLastController().unopened();
+            }
+        }
         if (error != null) {
             res.addProperty("error", error);
         }

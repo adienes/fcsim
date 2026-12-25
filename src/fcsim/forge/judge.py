@@ -24,7 +24,7 @@ class Defender:
     (`Sorted`), not in the one it was asked in. Until 2026-12-24 it was told the latter, and searched another game."""
 
     def __init__(self, worker: ForgeWorker, puzzle: Mapping, *, games: int = 400, seconds: float = 60.0) -> None:
-        self.search = Search(worker, _board(puzzle["position"]), puzzle["position"]["names"].index(puzzle["to_move"]), goal=puzzle.get("goal", "win"),
+        self.search = Search(worker, _board(puzzle["position"]), puzzle["position"]["names"].index(puzzle["to_move"]),
                              max_runs=10**9, max_seconds=10**9, tap_by_hand=True)
         self.search.by_hand = bool(puzzle["position"].get("tap_by_hand"))
         self.games, self.seconds = games, seconds
@@ -134,7 +134,7 @@ def attempt(worker: ForgeWorker, helper: ForgeWorker, puzzle: Mapping, new_runne
             return reply
 
         try:
-            result = worker.run_puzzle({"state": _board(puzzle["position"]), "solver": seat, "goal": puzzle.get("goal", "win"), "seed": 1, "timeout_seconds": 900,
+            result = worker.run_puzzle({"state": _board(puzzle["position"]), "solver": seat, "seed": 1, "timeout_seconds": 900,
                                         "tap_by_hand": True, "show_hands": puzzle["shown"]["hands"], "show_library": puzzle["shown"]["library"]}, answer,
                                        watchdog_seconds=None)
         finally:

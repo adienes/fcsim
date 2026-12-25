@@ -30,12 +30,29 @@ final class SeatMemory {
     static final int MAX_SHOWN = 12;
 
     private final Player viewer;
-    private final Set<Integer> seen = new HashSet<>();
+    private final Set<Integer> seen;
     private Game subscribed;
     private int shown = MAX_SHOWN;
 
     SeatMemory(Player viewer) {
+        this(viewer, new HashSet<>());
+    }
+
+    private SeatMemory(Player viewer, Set<Integer> seen) {
         this.viewer = viewer;
+        this.seen = seen;
+    }
+
+    /** The memory of whoever decides for another player: what either has seen, and kept when the turn is over. */
+    SeatMemory lookingAs(Player other, SeatMemory others) {
+        if (others != null) {
+            seen.addAll(others.seen);
+        }
+        saw(viewer.getCardsIn(ZoneType.Hand));
+        SeatMemory both = new SeatMemory(other, seen);
+        both.shown = shown;
+        both.graveyards = graveyards;
+        return both;
     }
 
     /** Watches the game's shuffles from now on (once per game). */
