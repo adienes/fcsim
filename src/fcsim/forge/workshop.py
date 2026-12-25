@@ -109,9 +109,13 @@ def published_design(name: str) -> dict:
 def seated(board: list[str], names: list[str] | None = None) -> dict:
     """A published board as a table of ours: each side with a commander's name, and that commander in the command zone, too dear
     to cast, as in composed puzzles. The players were "You" and "Opponent", which reads oddly in a prompt. `names`: the commanders
-    of the table this one is made from, or else a strategy for it says nothing that is said here."""
+    of the table this one is made from, or else a strategy for it says nothing that is said here. A table of ours starts at 40
+    life and what was published at 20, which is said where a card counts from it (Torgaar, Famine Incarnate)."""
+    database = CardDatabase()
+    named = {card.split("|")[0] for line in board if re.match(rf"p\d({'|'.join(ZONES)})=", line) for card in line.split("=", 1)[1].split(";")}
+    from_twenty = any((card := database.find(name)) and "starting life total" in card.text for name in named)
     cards = [card.split("|")[0] for line in board if re.match(r"p0(hand|battlefield|graveyard|library|exile)=", line) for card in line.split("=", 1)[1].split(";")]
-    colors = frozenset().union(*identities(CardDatabase(), sorted(set(cards) - set(FILLER))).values())
+    colors = frozenset().union(*identities(database, sorted(set(cards) - set(FILLER))).values())
     mine = COMMANDERS[min((c for c in COMMANDERS if colors <= set(c)), key=len)]
     others = max(int(m[1]) for line in board if (m := re.match(r"p(\d)life=", line)))
     first = sum(map(ord, "".join(board)))
@@ -122,7 +126,7 @@ def seated(board: list[str], names: list[str] | None = None) -> dict:
         copies += [{"player": int(seat), "token": token, "place": sum(t == token for t, _, _ in each[:i]), "of": of[1]} for i, (token, _, of) in enumerate(each) if of]
         board = [*board[:n], f"p{seat}battlefield=" + ";".join(card.replace(of[0], "") if of else card for _, card, of in each), *board[n + 1:]]
     return {"names": [n.split(",")[0] for n in names], "round": 6, "board": board + [f"p{seat}command={n}|IsCommander" for seat, n in enumerate(names)], "copies": copies,
-            "commander_damage": [], "commander_casts": [{"owner": seat, "commander": n, "n": 4} for seat, n in enumerate(names)]}
+            "commander_damage": [], "commander_casts": [{"owner": seat, "commander": n, "n": 4} for seat, n in enumerate(names)]} | ({"starting_life": 20} if from_twenty else {})
 
 
 def prove_published(journal: Path, *, max_seconds: float = 240.0, workers: int = 3, echo: Callable[[str], None] = _say) -> None:
@@ -176,7 +180,7 @@ def read_designs(path: Path) -> list[dict]:
     cards with "|Attacking" have just been declared to attack. "turns": how many of its own turns the player to move has, where
     that is more than this one. "goal": "survive" where it has to live to its next turn instead. "turn": "theirs" where it is
     the opponent's: "opening" is what the opponent does before it passes, each a part of the label to choose ("Cast Distress",
-    then its target; "me" is the player to move). "commanders": those of the position it is made from, where a strategy for
+    then its target; "me" is the player to move). "starting_life": where a card counts from it and it was not 20. "commanders": those of the position it is made from, where a strategy for
     that one is to be followed."""
     designs = json.loads(path.read_text(encoding="utf-8"))
     for design in designs:
@@ -195,7 +199,7 @@ def read_designs(path: Path) -> list[dict]:
             for zone in ZONES:
                 cards = side.get(zone) or (FILLER * (seat + 1) if zone == "library" and not side.get("empty_library") else [])
                 board.append(f"p{seat}{zone}={';'.join(cards)}")
-        design["position"] = seated(board, design.get("commanders")) | {key: design[key] for key in ("tap_by_hand", "turns", "goal") if design.get(key)}
+        design["position"] = seated(board, design.get("commanders")) | {key: design[key] for key in ("tap_by_hand", "turns", "goal", "starting_life") if design.get(key)}
         if theirs:
             players = dict(zip(("me", "opponent", "opponent 2", "opponent 3"), design["position"]["names"]))
             design["position"]["opening"] = [" + ".join(players.get(part, part) for part in item.split(" + ")) for item in design.get("opening", ())]

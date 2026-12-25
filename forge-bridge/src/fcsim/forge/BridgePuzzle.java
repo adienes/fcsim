@@ -351,7 +351,7 @@ final class BridgePuzzle {
     /**
      * Plays a position. "state": the position; "solver": the seat to move, by place in "names"; "seed": the shuffles and coin
      * flips from here on. The state may say more: "goal": "survive" to the solver's next turn, where a puzzle is otherwise to
-     * win before an opponent's turn begins, or at its draw from an empty library; "turns" ({@link Loader#turns}); "opening",
+     * win before an opponent's turn begins, or at its draw from an empty library; "turns" ({@link Loader#turns}); "starting_life", if not 40; "opening",
      * what the player whose turn it is does first, unasked, before it passes (a spell of theirs is on the stack as the puzzle
      * begins). "lean": questions carry a key of the position instead of the board, for a search; "whole_keys": the text it is
      * made from. "tap_by_hand": the solver may tap its lands for mana one by one. "show_hands", "show_library": the solver is
@@ -368,7 +368,7 @@ final class BridgePuzzle {
         for (JsonElement name : saved.getAsJsonArray("names")) {
             LlmLobbyPlayer lp = new LlmLobbyPlayer(name.getAsString(), Collections.emptySet(), protocol, players.size());
             RegisteredPlayer rp = new RegisteredPlayer(new Deck(name.getAsString()));
-            rp.setStartingLife(40);
+            rp.setStartingLife(saved.has("starting_life") ? saved.get("starting_life").getAsInt() : 40);
             rp.setStartingHand(0); // no cards to draw: the position brings them
             rp.setPlayer(lp);
             lobbies.add(lp);

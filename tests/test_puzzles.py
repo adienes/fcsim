@@ -202,7 +202,7 @@ def test_every_order_an_opponent_can_put_its_triggers_in_is_a_defence():
 def test_a_puzzle_in_the_library_says_what_it_is(path):
     puzzle = read_puzzle(path)
     # "turns" is there only where the solver has more than one
-    assert puzzle["id"] == path.stem and set(BOARD) - {"turns", "goal", "opening"} <= set(puzzle["position"])
+    assert puzzle["id"] == path.stem and set(BOARD) - {"turns", "goal", "opening", "starting_life"} <= set(puzzle["position"])
     assert puzzle["to_move"] in puzzle["position"]["names"] and len(puzzle["position"]["names"]) == puzzle["kind"]["opponents"] + 1
     assert puzzle["proof"]["book"]
     assert puzzle["proof"]["library"] in ("any", "shown")
@@ -1521,6 +1521,34 @@ def test_a_puzzle_can_begin_with_an_ability_on_the_stack(worker, tmp_path):
     (_, study), (seat, dead) = asked
     assert "study counter" in study and "all creature cards" not in study
     assert seat == 0 and "Put all creature cards in all graveyards onto the battlefield" in dead
+
+
+def test_torgaar_is_cast_for_its_sacrifices_and_halves_twenty(worker, tmp_path):
+    """It costs {2} less for each creature sacrificed, which was asked for only once {6}{B}{B} could be paid; and "half their
+    starting life total" was 20 of Commander's 40, in a puzzle published for a game that starts at 20 (PS_GRN9, 2026-12-25)."""
+    from fcsim.forge.agent import format_state
+
+    seen, numbers = [], []
+
+    def answer(frame):
+        words = [str(o["label"]) for o in frame.get("options", ())]
+        seen.append(frame)
+        if "number_min" in frame or frame["decision"] == "choose_number":
+            numbers.append((frame.get("number_min"), words))
+            return {"number": 3, "why": ""} if "number_min" in frame else {"choices": [next(i for i, w in enumerate(words) if w.split()[0] == "3")], "why": ""}
+        if any(p["life"] == 10 for p in frame["state"]["players"]):
+            return {"end_game": True}
+        wanted = [i for i, w in enumerate(words) if "Torgaar" in w and frame["decision"] == "choose_action" or w.startswith(names[1])]
+        return {"choices": wanted[:1]} if wanted else first_answer(frame)
+
+    position = position_of(tmp_path, {"life": 5, "battlefield": ["Swamp", "Swamp", *["Grizzly Bears"] * 4], "hand": ["Torgaar, Famine Incarnate"]}, {"life": 15})
+    names = position["names"]
+    worker.run_puzzle({"state": position, "solver": 0, "seed": 1}, answer)
+    assert "starting life total was 20" in format_state(seen[0]["state"])
+    assert numbers and "2" not in {w.split()[0] for w in numbers[0][1]} and numbers[0][0] in (None, 3)
+    assert [p["life"] for p in seen[-1]["state"]["players"]] == [5, 10]
+    usual = position_of(tmp_path, {"life": 5, "battlefield": ["Swamp"]}, {"life": 15})
+    assert "starting_life" not in usual
 
 
 def test_the_pilot_says_which_floating_mana_pays(worker, tmp_path):

@@ -293,6 +293,8 @@ def format_state(state: dict, card_text: dict[str, str] | None = None) -> str:
         status = "ALIVE" if p.get("alive") else "OUT"
         you = " (YOU)" if p["name"] == state.get("viewer") else ""
         extra = []
+        if "starting_life" in p:
+            extra.append(f"starting life total was {p['starting_life']}")
         if p.get("counters"):
             extra.append("counters=" + ",".join(f"{k}:{v}" for k, v in p["counters"].items()))
         if p.get("commander_damage_taken"):

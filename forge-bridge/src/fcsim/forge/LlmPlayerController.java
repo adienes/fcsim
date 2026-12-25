@@ -4073,6 +4073,7 @@ public final class LlmPlayerController extends PlayerControllerAi {
                 if (sa.getPayCosts().hasSpecificCostType(CostPayLife.class)) {
                     maxX = Math.min(maxX, Math.max(0, player.getLife() - 1));
                 }
+                minX = Math.max(0, ComputerUtilCost.leastPayableX(sa, player)); // Torgaar: too few sacrificed, and it costs too much
             }
         }
         while (minX <= maxX && !hasTargetsWith(sa, minX)) {

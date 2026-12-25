@@ -203,6 +203,9 @@ public final class StateSerializer {
         JsonObject po = new JsonObject();
         po.addProperty("name", p.getName());
         po.addProperty("life", p.getLife());
+        if (p.getStartingLife() != 40) {
+            po.addProperty("starting_life", p.getStartingLife()); // what nobody expects of Commander is told
+        }
         po.addProperty("alive", !p.hasLost());
         po.addProperty("hand_count", p.getCardsIn(ZoneType.Hand).size());
         po.addProperty("library_count", p.getCardsIn(ZoneType.Library).size());
