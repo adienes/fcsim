@@ -1,0 +1,585 @@
+{
+ "id": "possibility-storm-dominaria-united-35d9e",
+ "scored": "won if the game is won before an opponent takes a turn, or by its draw from an empty library",
+ "to_move": "Xenagos",
+ "commander": [
+  "Xenagos, God of Revels"
+ ],
+ "theme": "Possibility Storm - Dominaria United #01",
+ "shown": {
+  "hands": true,
+  "library": true
+ },
+ "view": {
+  "turn": 1,
+  "round": 6,
+  "phase": "MAIN1",
+  "active_player": "Xenagos",
+  "priority_player": "Xenagos",
+  "viewer": "Xenagos",
+  "is_your_turn": true,
+  "players": [
+   {
+    "name": "Xenagos",
+    "life": 20,
+    "alive": true,
+    "hand_count": 5,
+    "library_count": 5,
+    "lands_played_this_turn": 0,
+    "max_land_plays": 1,
+    "command_zone": [
+     {
+      "id": 18,
+      "name": "Xenagos, God of Revels",
+      "mana_cost": "{3}{R}{G}",
+      "mana_value": 5,
+      "types": "Legendary Enchantment Creature - God",
+      "is_commander": true,
+      "times_cast": 4,
+      "text": "Indestructible\\nAs long as your devotion to red and green is less than seven, Xenagos isn't a creature.\\nAt the beginning of combat on your turn, another target creature you control gains haste and gets +X/+X until end of turn, where X is that creature's power."
+     }
+    ],
+    "battlefield": [
+     {
+      "id": 11,
+      "name": "Nishoba Brawler",
+      "types": "Creature - Cat Warrior",
+      "text": "Trample\\nDomain — Nishoba Brawler's power is equal to the number of basic land types among lands you control.",
+      "power": 2,
+      "toughness": 3,
+      "keywords": [
+       "Trample"
+      ]
+     },
+     {
+      "id": 12,
+      "name": "Llanowar Loamspeaker",
+      "types": "Creature - Elf Druid",
+      "text": "{T}: Add one mana of any color.\\n{T}: Target land you control becomes a 3/3 Elemental creature with haste until end of turn. It's still a land. Activate only as a sorcery.",
+      "power": 1,
+      "toughness": 3
+     },
+     {
+      "id": 13,
+      "name": "Mountain",
+      "types": "Basic Land - Mountain",
+      "text": "({T}: Add {R}.)"
+     },
+     {
+      "id": 14,
+      "name": "Mountain",
+      "types": "Basic Land - Mountain",
+      "text": "({T}: Add {R}.)"
+     },
+     {
+      "id": 15,
+      "name": "Forest",
+      "types": "Basic Land - Forest",
+      "text": "({T}: Add {G}.)"
+     },
+     {
+      "id": 16,
+      "name": "Forest",
+      "types": "Basic Land - Forest",
+      "text": "({T}: Add {G}.)"
+     }
+    ],
+    "lands_total": 4,
+    "lands_untapped": 4,
+    "mana_available": 5,
+    "mana_sources": [
+     "Llanowar Loamspeaker: {T}: Add one mana of any color.",
+     "Mountain: {T}: Add {R}.",
+     "Mountain: {T}: Add {R}.",
+     "Forest: {T}: Add {G}.",
+     "Forest: {T}: Add {G}."
+    ],
+    "graveyard": [],
+    "graveyard_count": 0,
+    "known_library": [
+     {
+      "name": "Mountain",
+      "from_top": 1
+     },
+     {
+      "name": "Swamp",
+      "from_bottom": 1
+     },
+     {
+      "name": "Forest",
+      "from_top": 2
+     },
+     {
+      "name": "Island",
+      "from_bottom": 2
+     },
+     {
+      "name": "Plains",
+      "from_top": 3
+     }
+    ]
+   },
+   {
+    "name": "Lathril",
+    "life": 5,
+    "alive": true,
+    "hand_count": 0,
+    "library_count": 20,
+    "lands_played_this_turn": 0,
+    "max_land_plays": 1,
+    "command_zone": [
+     {
+      "id": 43,
+      "name": "Lathril, Blade of the Elves",
+      "mana_cost": "{2}{B}{G}",
+      "mana_value": 4,
+      "types": "Legendary Creature - Elf Noble",
+      "is_commander": true,
+      "times_cast": 4,
+      "text": "Menace\\nWhenever Lathril, Blade of the Elves deals combat damage to a player, create that many 1/1 green Elf Warrior creature tokens.\\n{T}, Tap ten untapped Elves you control: Each opponent loses 10 life and you gain 10 life."
+     }
+    ],
+    "battlefield": [
+     {
+      "id": 41,
+      "name": "Raffine, Scheming Seer",
+      "types": "Legendary Creature - Sphinx Demon",
+      "text": "Flying, ward {1}\\nWhenever you attack, target attacking creature connives X, where X is the number of attacking creatures. (Draw X cards, then discard X cards. Put a +1/+1 counter on that creature for each nonland card discarded this way.)",
+      "power": 1,
+      "toughness": 4,
+      "keywords": [
+       "Flying",
+       "Ward {1}"
+      ]
+     },
+     {
+      "id": 42,
+      "name": "Grafted Identity",
+      "types": "Enchantment - Aura",
+      "text": "As an additional cost to cast this spell, sacrifice a creature.\\nEnchant creature\\nYou control enchanted creature.\\nEnchanted creature gets +1/+1.",
+      "attached_to": "Devilish Valet",
+      "attached_to_id": 17,
+      "keywords": [
+       "Enchant creature"
+      ]
+     },
+     {
+      "id": 17,
+      "name": "Devilish Valet",
+      "types": "Creature - Devil Warrior",
+      "text": "Trample, haste\\nAlliance — Whenever another creature you control enters, double Devilish Valet's power until end of turn.",
+      "power": 2,
+      "toughness": 4,
+      "keywords": [
+       "Trample",
+       "Haste"
+      ]
+     }
+    ],
+    "lands_total": 0,
+    "lands_untapped": 0,
+    "mana_available": 0,
+    "graveyard": [],
+    "graveyard_count": 0
+   }
+  ],
+  "hand": [
+   {
+    "id": 1,
+    "name": "Roaring Earth",
+    "mana_cost": "{1}{G}",
+    "mana_value": 2,
+    "types": "Enchantment",
+    "oracle_text": "Landfall — Whenever a land you control enters, put a +1/+1 counter on target creature or Vehicle you control.\\nChannel — {X}{G}{G}, Discard Roaring Earth: Put X +1/+1 counters on target land you control. It becomes a 0/0 green Spirit creature with haste. It's still a land."
+   },
+   {
+    "id": 2,
+    "name": "Dire-Strain Rampage",
+    "mana_cost": "{1}{R}{G}",
+    "mana_value": 3,
+    "types": "Sorcery",
+    "oracle_text": "Destroy target artifact, enchantment, or land. If a land was destroyed this way, its controller may search their library for up to two basic land cards, put them onto the battlefield tapped, then shuffle. Otherwise, its controller may search their library for a basic land card, put it onto the battlefield tapped, then shuffle.\\nFlashback {3}{R}{G}"
+   },
+   {
+    "id": 3,
+    "name": "Tiller Engine",
+    "mana_cost": "{2}",
+    "mana_value": 2,
+    "types": "Artifact Creature - Construct",
+    "oracle_text": "Whenever a land you control enters tapped, choose one —\\n• Untap that land.\\n• Tap target nonland permanent an opponent controls.",
+    "power": 1,
+    "toughness": 3
+   },
+   {
+    "id": 4,
+    "name": "Yavimaya Iconoclast",
+    "mana_cost": "{1}{G}",
+    "mana_value": 2,
+    "types": "Creature - Elf",
+    "oracle_text": "Kicker {R} (You may pay an additional {R} as you cast this spell.)\\nTrample\\nWhen Yavimaya Iconoclast enters, if it was kicked, it gets +1/+1 and gains haste until end of turn.",
+    "power": 3,
+    "toughness": 2
+   },
+   {
+    "id": 5,
+    "name": "Thran Portal",
+    "mana_cost": "no cost",
+    "mana_value": 0,
+    "types": "Land - Gate",
+    "oracle_text": "Thran Portal enters tapped unless you control two or fewer other lands.\\nAs Thran Portal enters, choose a basic land type.\\nThran Portal is the chosen type in addition to its other types.\\nMana abilities of Thran Portal cost an additional 1 life to activate."
+   }
+  ],
+  "stack": [],
+  "recent_log": [],
+  "log_size": 3
+ },
+ "kind": {
+  "opponents": 1,
+  "their_life": {
+   "Lathril": 5
+  },
+  "won_by": [
+   "combat damage"
+  ],
+  "plays": 9,
+  "questions": 12,
+  "extra_turns": 0,
+  "shuffles": 1,
+  "attack_wins": "no",
+  "forge_ai_wins_unopposed": false,
+  "random_wins_unopposed": "1/20"
+ },
+ "measure": {},
+ "proof": {
+  "book": [
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Activate Mountain: {T}: Add {R}.",
+    "of": 12,
+    "then": 1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Activate Llanowar Loamspeaker: {T}: Add one mana of any color.",
+    "of": 12,
+    "then": 2
+   },
+   {
+    "ask": [
+     "choose_entity",
+     "Llanowar Loamspeaker",
+     "Select Mana to Produce",
+     "MAIN1"
+    ],
+    "say": "red",
+    "of": 5,
+    "then": 3
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Tiller Engine {2}",
+    "of": 10,
+    "then": 4
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 4,
+    "then": 5
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Play Thran Portal",
+    "of": 9,
+    "then": 6
+   },
+   {
+    "ask": [
+     "choose_entity",
+     "",
+     "Choose the replacement effect to apply first",
+     "MAIN1"
+    ],
+    "say": "Thran Portal: Thran Portal enters tapped unless you control two or fewer other lands.",
+    "of": 2,
+    "then": 7
+   },
+   {
+    "ask": [
+     "choose_entity",
+     "Thran Portal",
+     "Choose a Basic Land",
+     "MAIN1"
+    ],
+    "say": "Swamp",
+    "of": 5,
+    "then": 8
+   },
+   {
+    "ask": [
+     "choose_modes",
+     "Tiller Engine",
+     "Choose modes",
+     "MAIN1"
+    ],
+    "say": "Untap that land.",
+    "of": 2,
+    "then": 9
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 4,
+    "then": 10
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Activate Mountain: {T}: Add {R}.",
+    "of": 9,
+    "then": 11
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Activate Forest: {T}: Add {G}.",
+    "of": 8,
+    "then": 12
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Activate Forest: {T}: Add {G}.",
+    "of": 8,
+    "then": 13
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Dire-Strain Rampage {1}{R}{G}",
+    "of": 7,
+    "then": 14
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Dire-Strain Rampage",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Mountain (yours, Battlefield) (2 copies)",
+    "of": 5,
+    "then": 15
+   },
+   {
+    "ask": [
+     "confirm",
+     "Dire-Strain Rampage",
+     "Yes or no",
+     "MAIN1"
+    ],
+    "say": "Yes",
+    "of": 2,
+    "then": 16
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "Dire-Strain Rampage",
+     "Select a card from your library (1 / 2)",
+     "MAIN1"
+    ],
+    "say": "Island — Basic Land - Island",
+    "of": 6,
+    "then": 17
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "Dire-Strain Rampage",
+     "Select a card from your library (2 / 2)",
+     "MAIN1"
+    ],
+    "say": "Plains — Basic Land - Plains",
+    "of": 5,
+    "then": 18
+   },
+   {
+    "ask": [
+     "choose_modes",
+     "Tiller Engine",
+     "Choose modes",
+     "MAIN1"
+    ],
+    "say": "Tap target nonland permanent an opponent controls.",
+    "of": 2,
+    "then": 19
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Tiller Engine",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Raffine, Scheming Seer 1/4 (Lathril's, Battlefield)",
+    "of": 3,
+    "then": 20
+   },
+   {
+    "ask": [
+     "choose_modes",
+     "Tiller Engine",
+     "Choose modes",
+     "MAIN1"
+    ],
+    "say": "Tap target nonland permanent an opponent controls.",
+    "of": 2,
+    "then": 21
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Tiller Engine",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Devilish Valet 2/4 (Lathril's, Battlefield)",
+    "of": 3,
+    "then": 22
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 1,
+    "then": 23
+   },
+   {
+    "ask": [
+     "confirm",
+     "Raffine, Scheming Seer",
+     "Pay to prevent an effect",
+     "MAIN1"
+    ],
+    "say": "Pay {1}",
+    "of": 2,
+    "then": 24
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Nishoba Brawler 5/3 [Trample]: Attack Lathril, 5 life, 0 untapped creature(s)",
+    "of": 2,
+    "then": -1
+   }
+  ],
+  "cards": [
+   "Dire-Strain Rampage",
+   "Forest",
+   "Llanowar Loamspeaker",
+   "Mountain",
+   "Thran Portal",
+   "Tiller Engine"
+  ],
+  "library": "shown",
+  "runs": 3,
+  "opponents_questions": 0,
+  "whole": true
+ },
+ "source": {
+  "published": "Possibility Storm - Dominaria United #01",
+  "url": "https://i0.wp.com/www.possibilitystorm.com/wp-content/uploads/2022/08/latest-scaled.jpg?ssl=1"
+ },
+ "position": {
+  "names": [
+   "Xenagos",
+   "Lathril"
+  ],
+  "round": 6,
+  "board": [
+   "p0life=20",
+   "p1life=5",
+   "turn=1",
+   "activeplayer=p0",
+   "activephase=MAIN1",
+   "p0hand=Roaring Earth;Dire-Strain Rampage;Tiller Engine;Yavimaya Iconoclast;Thran Portal",
+   "p0library=Forest;Mountain;Swamp;Plains;Island",
+   "p0battlefield=Nishoba Brawler;Llanowar Loamspeaker;Mountain;Mountain;Forest;Forest;Devilish Valet|Id:2",
+   "p1battlefield=Raffine, Scheming Seer;Grafted Identity|AttachedTo:2",
+   "p0precast=Ancestral Knowledge:TrigShuffle",
+   "p1library=Plains;Island;Swamp;Mountain;Forest;Plains;Island;Swamp;Mountain;Forest;Plains;Island;Swamp;Mountain;Forest;Plains;Island;Swamp;Mountain;Forest",
+   "p0command=Xenagos, God of Revels|IsCommander",
+   "p1command=Lathril, Blade of the Elves|IsCommander"
+  ],
+  "copies": [],
+  "commander_damage": [],
+  "commander_casts": [
+   {
+    "owner": 0,
+    "commander": "Xenagos, God of Revels",
+    "n": 4
+   },
+   {
+    "owner": 1,
+    "commander": "Lathril, Blade of the Elves",
+    "n": 4
+   }
+  ],
+  "tap_by_hand": true
+ }
+}

@@ -65,7 +65,7 @@
       "attached_to": "Relic Golem",
       "attached_to_id": 44,
       "keywords": [
-       "Equip:2"
+       "Equip {2}"
       ]
      },
      {
@@ -76,7 +76,7 @@
       "attached_to": "Runed Crown",
       "attached_to_id": 45,
       "keywords": [
-       "Enchant:Permanent"
+       "Enchant permanent"
       ]
      },
      {

@@ -58,7 +58,7 @@
       "keywords": [
        "Flying",
        "First Strike",
-       "Soulshift:5"
+       "Soulshift 5"
       ]
      },
      {
@@ -267,7 +267,7 @@
       "power": 1,
       "toughness": 1,
       "keywords": [
-       "Bushido:1"
+       "Bushido 1"
       ]
      },
      {
@@ -278,7 +278,7 @@
       "power": 1,
       "toughness": 1,
       "keywords": [
-       "Bushido:1"
+       "Bushido 1"
       ]
      },
      {
@@ -301,7 +301,7 @@
       "toughness": 1,
       "keywords": [
        "Flying",
-       "Soulshift:5"
+       "Soulshift 5"
       ]
      },
      {
@@ -424,7 +424,20 @@
   "forge_ai_wins_unopposed": false,
   "random_wins_unopposed": "0/20"
  },
- "measure": {},
+ "measure": {
+  "score": 0.0,
+  "bits": 0.0,
+  "decisions": 37,
+  "losing": 0,
+  "trapped": 0,
+  "plays": 15,
+  "forks": 3,
+  "first": [
+   10,
+   10
+  ],
+  "pages": 139
+ },
  "proof": {
   "book": [
    {
@@ -758,7 +771,7 @@
      "Declare attackers: one choice for each creature that can attack",
      "COMBAT_DECLARE_ATTACKERS"
     ],
-    "say": "Kabuto Moth 1/2 [Flying, Vigilance]: Attack Krenko, 5 life, 2 untapped creature(s) / Kami of the Palace Fields 3/2 [First Strike, Flying, Soulshift:5]: Attack Krenko, 5 life, 2 untapped creature(s)",
+    "say": "Kabuto Moth 1/2 [Flying, Vigilance]: Attack Krenko, 5 life, 2 untapped creature(s) / Kami of the Palace Fields 3/2 [First Strike, Flying, Soulshift 5]: Attack Krenko, 5 life, 2 untapped creature(s)",
     "of": 4,
     "then": 30
    },
@@ -1055,7 +1068,7 @@
      "Declare attackers: one choice for each creature that can attack",
      "COMBAT_DECLARE_ATTACKERS"
     ],
-    "say": "Kabuto Moth 2/4 [Flying, Vigilance]: Attack Krenko, 6 life, 2 untapped creature(s) / Kami of the Palace Fields 3/2 [First Strike, Flying, Soulshift:5]: Attack Krenko, 6 life, 2 untapped creature(s)",
+    "say": "Kabuto Moth 2/4 [Flying, Vigilance]: Attack Krenko, 6 life, 2 untapped creature(s) / Kami of the Palace Fields 3/2 [First Strike, Flying, Soulshift 5]: Attack Krenko, 6 life, 2 untapped creature(s)",
     "of": 4,
     "then": 57
    },
@@ -1242,7 +1255,7 @@
      "Declare attackers: one choice for each creature that can attack",
      "COMBAT_DECLARE_ATTACKERS"
     ],
-    "say": "Kabuto Moth 1/2 [Flying, Vigilance]: Attack Krenko, 5 life, 2 untapped creature(s) / Kami of the Palace Fields 3/2 [First Strike, Flying, Soulshift:5]: Attack Krenko, 5 life, 2 untapped creature(s)",
+    "say": "Kabuto Moth 1/2 [Flying, Vigilance]: Attack Krenko, 5 life, 2 untapped creature(s) / Kami of the Palace Fields 3/2 [First Strike, Flying, Soulshift 5]: Attack Krenko, 5 life, 2 untapped creature(s)",
     "of": 4,
     "then": 74
    },
@@ -1497,7 +1510,7 @@
      "Declare attackers: one choice for each creature that can attack",
      "COMBAT_DECLARE_ATTACKERS"
     ],
-    "say": "Innocence Kami 2/3 [Protection from black]: Attack Krenko, 6 life, 2 untapped creature(s) / Kabuto Moth 1/2 [Flying]: Attack Krenko, 6 life, 2 untapped creature(s) / Kami of the Palace Fields 3/2 [First Strike, Flying, Soulshift:5]: Attack Krenko, 6 life, 2 untapped creature(s)",
+    "say": "Innocence Kami 2/3 [Protection from from black]: Attack Krenko, 6 life, 2 untapped creature(s) / Kabuto Moth 1/2 [Flying]: Attack Krenko, 6 life, 2 untapped creature(s) / Kami of the Palace Fields 3/2 [First Strike, Flying, Soulshift 5]: Attack Krenko, 6 life, 2 untapped creature(s)",
     "of": 8,
     "then": -1
    },
@@ -1717,7 +1730,7 @@
      "Declare attackers: one choice for each creature that can attack",
      "COMBAT_DECLARE_ATTACKERS"
     ],
-    "say": "Innocence Kami 2/3 [Protection from black]: Attack Krenko, 6 life, 2 untapped creature(s) / Kabuto Moth 1/2 [Flying]: Attack Krenko, 6 life, 2 untapped creature(s) / Kami of the Palace Fields 3/2 [First Strike, Flying, Soulshift:5]: Attack Krenko, 6 life, 2 untapped creature(s)",
+    "say": "Innocence Kami 2/3 [Protection from from black]: Attack Krenko, 6 life, 2 untapped creature(s) / Kabuto Moth 1/2 [Flying]: Attack Krenko, 6 life, 2 untapped creature(s) / Kami of the Palace Fields 3/2 [First Strike, Flying, Soulshift 5]: Attack Krenko, 6 life, 2 untapped creature(s)",
     "of": 8,
     "then": -1
    },
@@ -1950,7 +1963,7 @@
      "Declare attackers: one choice for each creature that can attack",
      "COMBAT_DECLARE_ATTACKERS"
     ],
-    "say": "Innocence Kami 2/3 [Protection from black]: Attack Krenko, 6 life, 2 untapped creature(s) / Kabuto Moth 1/2 [Flying]: Attack Krenko, 6 life, 2 untapped creature(s) / Kami of the Palace Fields 3/2 [First Strike, Flying, Soulshift:5]: Attack Krenko, 6 life, 2 untapped creature(s)",
+    "say": "Innocence Kami 2/3 [Protection from from black]: Attack Krenko, 6 life, 2 untapped creature(s) / Kabuto Moth 1/2 [Flying]: Attack Krenko, 6 life, 2 untapped creature(s) / Kami of the Palace Fields 3/2 [First Strike, Flying, Soulshift 5]: Attack Krenko, 6 life, 2 untapped creature(s)",
     "of": 8,
     "then": -1
    },

@@ -1,0 +1,538 @@
+{
+ "id": "possibility-storm-the-brothers-war-b4382",
+ "scored": "won if the game is won before an opponent takes a turn, or by its draw from an empty library",
+ "to_move": "Xenagos",
+ "commander": [
+  "Xenagos, God of Revels"
+ ],
+ "theme": "Possibility Storm - The Brothers' War #02",
+ "shown": {
+  "hands": true,
+  "library": true
+ },
+ "view": {
+  "turn": 1,
+  "round": 6,
+  "phase": "MAIN1",
+  "active_player": "Xenagos",
+  "priority_player": "Xenagos",
+  "viewer": "Xenagos",
+  "is_your_turn": true,
+  "players": [
+   {
+    "name": "Xenagos",
+    "life": 20,
+    "alive": true,
+    "hand_count": 4,
+    "library_count": 20,
+    "lands_played_this_turn": 0,
+    "max_land_plays": 1,
+    "command_zone": [
+     {
+      "id": 33,
+      "name": "Xenagos, God of Revels",
+      "mana_cost": "{3}{R}{G}",
+      "mana_value": 5,
+      "types": "Legendary Enchantment Creature - God",
+      "is_commander": true,
+      "times_cast": 4,
+      "text": "Indestructible\\nAs long as your devotion to red and green is less than seven, Xenagos isn't a creature.\\nAt the beginning of combat on your turn, another target creature you control gains haste and gets +X/+X until end of turn, where X is that creature's power."
+     }
+    ],
+    "battlefield": [
+     {
+      "id": 25,
+      "name": "Rootwire Amalgam",
+      "types": "Artifact Creature - Golem",
+      "text": "Prototype {1}{G} — 2/3 (You may cast this spell with different mana cost, color, and size. It keeps its abilities and types.)\\n{3}{G}{G}, Sacrifice Rootwire Amalgam: Create an X/X colorless Golem artifact creature token, where X is three times Rootwire Amalgam's power. It gains haste until end of turn. Activate only as a sorcery.",
+      "power": 5,
+      "toughness": 5,
+      "keywords": [
+       "Prototype {1}{G}"
+      ]
+     },
+     {
+      "id": 26,
+      "name": "Cradle Clearcutter",
+      "types": "Artifact Creature - Golem",
+      "text": "Prototype {2}{G} — 1/3 (You may cast this spell with different mana cost, color, and size. It keeps its abilities and types.)\\n{T}: Add an amount of {G} equal to Cradle Clearcutter's power.",
+      "power": 3,
+      "toughness": 6,
+      "keywords": [
+       "Prototype {2}{G}"
+      ]
+     },
+     {
+      "id": 27,
+      "name": "Hurler Cyclops",
+      "types": "Creature - Cyclops",
+      "text": "{1}, Sacrifice another creature: Hurler Cyclops deals 1 damage to any target.",
+      "power": 5,
+      "toughness": 4
+     },
+     {
+      "id": 28,
+      "name": "Rockfall Vale",
+      "types": "Land",
+      "text": "Rockfall Vale enters tapped unless you control two or more other lands.\\n{T}: Add {R} or {G}."
+     },
+     {
+      "id": 29,
+      "name": "Rockfall Vale",
+      "types": "Land",
+      "text": "Rockfall Vale enters tapped unless you control two or more other lands.\\n{T}: Add {R} or {G}."
+     },
+     {
+      "id": 30,
+      "name": "Mountain",
+      "types": "Basic Land - Mountain",
+      "text": "({T}: Add {R}.)"
+     },
+     {
+      "id": 31,
+      "name": "Mountain",
+      "types": "Basic Land - Mountain",
+      "text": "({T}: Add {R}.)"
+     },
+     {
+      "id": 32,
+      "name": "Forest",
+      "types": "Basic Land - Forest",
+      "text": "({T}: Add {G}.)"
+     }
+    ],
+    "lands_total": 5,
+    "lands_untapped": 5,
+    "mana_available": 8,
+    "mana_sources": [
+     "Cradle Clearcutter: {T}: Add an amount of {G} equal to Cradle Clearcutter's power.",
+     "Rockfall Vale: {T}: Add {R} or {G}.",
+     "Rockfall Vale: {T}: Add {R} or {G}.",
+     "Mountain: {T}: Add {R}.",
+     "Mountain: {T}: Add {R}.",
+     "Forest: {T}: Add {G}."
+    ],
+    "graveyard": [],
+    "graveyard_count": 0,
+    "known_library": [
+     {
+      "name": "Plains",
+      "from_top": 1
+     },
+     {
+      "name": "Forest",
+      "from_bottom": 1
+     },
+     {
+      "name": "Island",
+      "from_top": 2
+     },
+     {
+      "name": "Mountain",
+      "from_bottom": 2
+     },
+     {
+      "name": "Swamp",
+      "from_top": 3
+     },
+     {
+      "name": "Swamp",
+      "from_bottom": 3
+     },
+     {
+      "name": "Mountain",
+      "from_top": 4
+     },
+     {
+      "name": "Island",
+      "from_bottom": 4
+     },
+     {
+      "name": "Forest",
+      "from_top": 5
+     },
+     {
+      "name": "Plains",
+      "from_bottom": 5
+     },
+     {
+      "name": "Plains",
+      "from_top": 6
+     },
+     {
+      "name": "Forest",
+      "from_bottom": 6
+     },
+     {
+      "name": "Island",
+      "from_top": 7
+     },
+     {
+      "name": "Mountain",
+      "from_bottom": 7
+     },
+     {
+      "name": "Swamp",
+      "from_top": 8
+     },
+     {
+      "name": "Swamp",
+      "from_bottom": 8
+     },
+     {
+      "name": "Mountain",
+      "from_top": 9
+     },
+     {
+      "name": "Island",
+      "from_bottom": 9
+     },
+     {
+      "name": "Forest",
+      "from_top": 10
+     },
+     {
+      "name": "Plains",
+      "from_bottom": 10
+     }
+    ]
+   },
+   {
+    "name": "Tymna the Weaver",
+    "life": 26,
+    "alive": true,
+    "hand_count": 0,
+    "library_count": 20,
+    "lands_played_this_turn": 0,
+    "max_land_plays": 1,
+    "command_zone": [
+     {
+      "id": 57,
+      "name": "Tymna the Weaver",
+      "mana_cost": "{1}{W}{B}",
+      "mana_value": 3,
+      "types": "Legendary Creature - Human Cleric",
+      "is_commander": true,
+      "times_cast": 4,
+      "text": "Lifelink\\nAt the beginning of each of your postcombat main phases, you may pay X life, where X is the number of opponents that were dealt combat damage this turn. If you do, draw X cards.\\nPartner (You can have two commanders if both have partner.)"
+     }
+    ],
+    "battlefield": [
+     {
+      "id": 56,
+      "name": "Ivy, Gleeful Spellthief",
+      "types": "Legendary Creature - Faerie Rogue",
+      "text": "Flying\\nWhenever a player casts a spell that targets only a single creature other than Ivy, Gleeful Spellthief, you may copy that spell. The copy targets Ivy. (A copy of an Aura spell becomes a token.)",
+      "power": 3,
+      "toughness": 2,
+      "keywords": [
+       "Flying"
+      ],
+      "counters": {
+       "+1/+1": 1
+      }
+     }
+    ],
+    "lands_total": 0,
+    "lands_untapped": 0,
+    "mana_available": 0,
+    "graveyard": [],
+    "graveyard_count": 0
+   }
+  ],
+  "hand": [
+   {
+    "id": 1,
+    "name": "Giant Growth",
+    "mana_cost": "{G}",
+    "mana_value": 1,
+    "types": "Instant",
+    "oracle_text": "Target creature gets +3/+3 until end of turn."
+   },
+   {
+    "id": 2,
+    "name": "Mishra's Command",
+    "mana_cost": "{X}{R}",
+    "mana_value": 1,
+    "types": "Sorcery",
+    "oracle_text": "Choose two —\\n• Choose target player. They may discard up to X cards. Then they draw a card for each card discarded this way.\\n• This spell deals X damage to target creature.\\n• This spell deals X damage to target planeswalker.\\n• Target creature gets +X/+0 and gains haste until end of turn."
+   },
+   {
+    "id": 3,
+    "name": "Audacity",
+    "mana_cost": "{G}",
+    "mana_value": 1,
+    "types": "Enchantment - Aura",
+    "oracle_text": "Enchant creature\\nEnchanted creature gets +2/+0 and has trample.\\nWhen Audacity is put into a graveyard from the battlefield, draw a card."
+   },
+   {
+    "id": 4,
+    "name": "Sibling Rivalry",
+    "mana_cost": "{3}{R}",
+    "mana_value": 4,
+    "types": "Sorcery",
+    "oracle_text": "Gain control of target artifact or creature until end of turn. Untap it. It gains haste until end of turn. Create a tapped Powerstone token. (It's an artifact with \"{T}: Add {C}. This mana can't be spent to cast a nonartifact spell.\")"
+   }
+  ],
+  "stack": [],
+  "recent_log": [],
+  "log_size": 5
+ },
+ "kind": {
+  "opponents": 1,
+  "their_life": {
+   "Tymna the Weaver": 26
+  },
+  "won_by": [
+   "combat damage"
+  ],
+  "plays": 5,
+  "questions": 12,
+  "extra_turns": 0,
+  "shuffles": 0,
+  "attack_wins": "no",
+  "forge_ai_wins_unopposed": false,
+  "random_wins_unopposed": "0/20"
+ },
+ "measure": {},
+ "proof": {
+  "book": [
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Sibling Rivalry {3}{R}",
+    "of": 7,
+    "then": 1
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Sibling Rivalry",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Ivy, Gleeful Spellthief 3/2 (Tymna the Weaver's, Battlefield)",
+    "of": 4,
+    "then": 2
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 3
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Giant Growth {G}",
+    "of": 5,
+    "then": 4
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Giant Growth",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Cradle Clearcutter 3/6 (yours, Battlefield)",
+    "of": 4,
+    "then": 5
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 6
+   },
+   {
+    "ask": [
+     "confirm",
+     "Ivy, Gleeful Spellthief",
+     "Use this optional triggered ability",
+     "MAIN1"
+    ],
+    "say": "Yes: put it on the stack",
+    "of": 2,
+    "then": 7
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 8
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 9
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Audacity {G}",
+    "of": 4,
+    "then": 10
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Audacity",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Hurler Cyclops 5/4 (yours, Battlefield)",
+    "of": 4,
+    "then": 11
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 12
+   },
+   {
+    "ask": [
+     "confirm",
+     "Ivy, Gleeful Spellthief",
+     "Use this optional triggered ability",
+     "MAIN1"
+    ],
+    "say": "Yes: put it on the stack",
+    "of": 2,
+    "then": 13
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 14
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 15
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Activate Rootwire Amalgam: {3}{G}{G}, Sacrifice CARDNAME: Create an X/X colorless Golem artifact creature token, where X is three times CARDNAME's power. It gains haste until end of turn. Activate only as a sorcery.",
+    "of": 3,
+    "then": 16
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Golem Token 15/15 [Haste]: Attack Tymna the Weaver, 26 life, 0 untapped creature(s) / Hurler Cyclops 7/4 [Trample]: Attack Tymna the Weaver, 26 life, 0 untapped creature(s) / Ivy, Gleeful Spellthief 8/5 [Flying, Haste, Trample]: Attack Tymna the Weaver, 26 life, 0 untapped creature(s)",
+    "of": 8,
+    "then": -1
+   }
+  ],
+  "cards": [
+   "Audacity",
+   "Giant Growth",
+   "Rootwire Amalgam",
+   "Sibling Rivalry"
+  ],
+  "library": "shown",
+  "runs": 3,
+  "opponents_questions": 0,
+  "whole": true
+ },
+ "source": {
+  "published": "Possibility Storm - The Brothers' War #02",
+  "url": "https://i2.wp.com/www.possibilitystorm.com/wp-content/uploads/2022/12/213.-BRO2-scaled.jpg?ssl=1"
+ },
+ "position": {
+  "names": [
+   "Xenagos",
+   "Tymna the Weaver"
+  ],
+  "round": 6,
+  "board": [
+   "turn=1",
+   "activeplayer=p0",
+   "activephase=MAIN1",
+   "p0life=20",
+   "p0hand=Giant Growth;Mishra's Command;Audacity;Sibling Rivalry",
+   "p0battlefield=Rootwire Amalgam;Cradle Clearcutter;Hurler Cyclops;Rockfall Vale;Rockfall Vale;Mountain;Mountain;Forest",
+   "p1life=26",
+   "p1battlefield=Ivy, Gleeful Spellthief|Counters:P1P1=1",
+   "p0library=Plains;Island;Swamp;Mountain;Forest;Plains;Island;Swamp;Mountain;Forest;Plains;Island;Swamp;Mountain;Forest;Plains;Island;Swamp;Mountain;Forest",
+   "p1library=Plains;Island;Swamp;Mountain;Forest;Plains;Island;Swamp;Mountain;Forest;Plains;Island;Swamp;Mountain;Forest;Plains;Island;Swamp;Mountain;Forest",
+   "p0command=Xenagos, God of Revels|IsCommander",
+   "p1command=Tymna the Weaver|IsCommander"
+  ],
+  "copies": [],
+  "commander_damage": [],
+  "commander_casts": [
+   {
+    "owner": 0,
+    "commander": "Xenagos, God of Revels",
+    "n": 4
+   },
+   {
+    "owner": 1,
+    "commander": "Tymna the Weaver",
+    "n": 4
+   }
+  ]
+ }
+}

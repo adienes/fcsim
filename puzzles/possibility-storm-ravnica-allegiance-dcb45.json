@@ -1,0 +1,749 @@
+{
+ "id": "possibility-storm-ravnica-allegiance-dcb45",
+ "scored": "won if the game is won before an opponent takes a turn, or by its draw from an empty library",
+ "to_move": "Kynaios and Tiro of Meletis",
+ "commander": [
+  "Kynaios and Tiro of Meletis"
+ ],
+ "theme": "Possibility Storm - Ravnica Allegiance #01",
+ "shown": {
+  "hands": true,
+  "library": true
+ },
+ "view": {
+  "turn": 1,
+  "round": 6,
+  "phase": "MAIN1",
+  "active_player": "Kynaios and Tiro of Meletis",
+  "priority_player": "Kynaios and Tiro of Meletis",
+  "viewer": "Kynaios and Tiro of Meletis",
+  "is_your_turn": true,
+  "players": [
+   {
+    "name": "Kynaios and Tiro of Meletis",
+    "life": 20,
+    "alive": true,
+    "hand_count": 5,
+    "library_count": 20,
+    "lands_played_this_turn": 0,
+    "max_land_plays": 1,
+    "command_zone": [
+     {
+      "id": 36,
+      "name": "Kynaios and Tiro of Meletis",
+      "mana_cost": "{R}{G}{W}{U}",
+      "mana_value": 4,
+      "types": "Legendary Creature - Human Soldier",
+      "is_commander": true,
+      "times_cast": 4,
+      "text": "At the beginning of your end step, draw a card. Each player may put a land card from their hand onto the battlefield, then each opponent who didn't draws a card."
+     }
+    ],
+    "battlefield": [
+     {
+      "id": 26,
+      "name": "Atzocan Seer",
+      "types": "Creature - Human Druid",
+      "text": "{T}: Add one mana of any color.\\nSacrifice Atzocan Seer: Return target Dinosaur card from your graveyard to your hand.",
+      "power": 2,
+      "toughness": 3
+     },
+     {
+      "id": 27,
+      "name": "Draconic Disciple",
+      "types": "Creature - Human Shaman",
+      "text": "{T}: Add one mana of any color.\\n{7}, {T}, Sacrifice Draconic Disciple: Create a 5/5 red Dragon creature token with flying.",
+      "power": 2,
+      "toughness": 2
+     },
+     {
+      "id": 28,
+      "name": "Arboretum Elemental",
+      "types": "Creature - Elemental",
+      "text": "Convoke (Your creatures can help cast this spell. Each creature you tap while casting this spell pays for {1} or one mana of that creature's color.)\\nHexproof (This creature can't be the target of spells or abilities your opponents control.)",
+      "power": 7,
+      "toughness": 5,
+      "keywords": [
+       "Convoke",
+       "Hexproof"
+      ]
+     },
+     {
+      "id": 29,
+      "name": "Incubation Druid",
+      "types": "Creature - Elf Druid",
+      "text": "{T}: Add one mana of any type that a land you control could produce. If Incubation Druid has a +1/+1 counter on it, add three mana of that type instead.\\n{3}{G}{G}: Adapt 3. (If this creature has no +1/+1 counters on it, put three +1/+1 counters on it.)",
+      "power": 0,
+      "toughness": 2
+     },
+     {
+      "id": 30,
+      "name": "Sacred Foundry",
+      "types": "Land - Mountain Plains",
+      "text": "({T}: Add {R} or {W}.)\\nAs Sacred Foundry enters, you may pay 2 life. If you don't, it enters tapped."
+     },
+     {
+      "id": 31,
+      "name": "Sacred Foundry",
+      "types": "Land - Mountain Plains",
+      "text": "({T}: Add {R} or {W}.)\\nAs Sacred Foundry enters, you may pay 2 life. If you don't, it enters tapped."
+     },
+     {
+      "id": 32,
+      "name": "Breeding Pool",
+      "types": "Land - Forest Island",
+      "text": "({T}: Add {G} or {U}.)\\nAs Breeding Pool enters, you may pay 2 life. If you don't, it enters tapped."
+     },
+     {
+      "id": 33,
+      "name": "Breeding Pool",
+      "types": "Land - Forest Island",
+      "text": "({T}: Add {G} or {U}.)\\nAs Breeding Pool enters, you may pay 2 life. If you don't, it enters tapped."
+     },
+     {
+      "id": 34,
+      "name": "Breeding Pool",
+      "types": "Land - Forest Island",
+      "text": "({T}: Add {G} or {U}.)\\nAs Breeding Pool enters, you may pay 2 life. If you don't, it enters tapped."
+     },
+     {
+      "id": 35,
+      "name": "Breeding Pool",
+      "types": "Land - Forest Island",
+      "text": "({T}: Add {G} or {U}.)\\nAs Breeding Pool enters, you may pay 2 life. If you don't, it enters tapped."
+     }
+    ],
+    "lands_total": 6,
+    "lands_untapped": 6,
+    "mana_available": 9,
+    "mana_sources": [
+     "Atzocan Seer: {T}: Add one mana of any color.",
+     "Draconic Disciple: {T}: Add one mana of any color.",
+     "Incubation Druid: {T}: Add one mana of any type that a land you control could produce. If Incubation Druid has a +1/+1 counter on it, add three mana of that …",
+     "Sacred Foundry: {T}: Add {W}. / {T}: Add {R}.",
+     "Sacred Foundry: {T}: Add {W}. / {T}: Add {R}.",
+     "Breeding Pool: {T}: Add {U}. / {T}: Add {G}.",
+     "Breeding Pool: {T}: Add {U}. / {T}: Add {G}.",
+     "Breeding Pool: {T}: Add {U}. / {T}: Add {G}.",
+     "Breeding Pool: {T}: Add {U}. / {T}: Add {G}."
+    ],
+    "graveyard": [],
+    "graveyard_count": 0,
+    "known_library": [
+     {
+      "name": "Plains",
+      "from_top": 1
+     },
+     {
+      "name": "Forest",
+      "from_bottom": 1
+     },
+     {
+      "name": "Island",
+      "from_top": 2
+     },
+     {
+      "name": "Mountain",
+      "from_bottom": 2
+     },
+     {
+      "name": "Swamp",
+      "from_top": 3
+     },
+     {
+      "name": "Swamp",
+      "from_bottom": 3
+     },
+     {
+      "name": "Mountain",
+      "from_top": 4
+     },
+     {
+      "name": "Island",
+      "from_bottom": 4
+     },
+     {
+      "name": "Forest",
+      "from_top": 5
+     },
+     {
+      "name": "Plains",
+      "from_bottom": 5
+     },
+     {
+      "name": "Plains",
+      "from_top": 6
+     },
+     {
+      "name": "Forest",
+      "from_bottom": 6
+     },
+     {
+      "name": "Island",
+      "from_top": 7
+     },
+     {
+      "name": "Mountain",
+      "from_bottom": 7
+     },
+     {
+      "name": "Swamp",
+      "from_top": 8
+     },
+     {
+      "name": "Swamp",
+      "from_bottom": 8
+     },
+     {
+      "name": "Mountain",
+      "from_top": 9
+     },
+     {
+      "name": "Island",
+      "from_bottom": 9
+     },
+     {
+      "name": "Forest",
+      "from_top": 10
+     },
+     {
+      "name": "Plains",
+      "from_bottom": 10
+     }
+    ]
+   },
+   {
+    "name": "Heliod",
+    "life": 9,
+    "alive": true,
+    "hand_count": 0,
+    "library_count": 20,
+    "lands_played_this_turn": 0,
+    "max_land_plays": 1,
+    "command_zone": [
+     {
+      "id": 63,
+      "name": "Heliod, Sun-Crowned",
+      "mana_cost": "{2}{W}",
+      "mana_value": 3,
+      "types": "Legendary Enchantment Creature - God",
+      "is_commander": true,
+      "times_cast": 4,
+      "text": "Indestructible\\nAs long as your devotion to white is less than five, Heliod isn't a creature.\\nWhenever you gain life, put a +1/+1 counter on target creature or enchantment you control.\\n{1}{W}: Another target creature gains lifelink until end of turn."
+     }
+    ],
+    "battlefield": [
+     {
+      "id": 59,
+      "name": "Garna, the Bloodflame",
+      "types": "Legendary Creature - Human Warrior",
+      "text": "Flash\\nWhen Garna, the Bloodflame enters, return to your hand all creature cards in your graveyard that were put there from anywhere this turn.\\nOther creatures you control have haste.",
+      "power": 3,
+      "toughness": 3,
+      "keywords": [
+       "Flash"
+      ]
+     },
+     {
+      "id": 60,
+      "name": "Belligerent Brontodon",
+      "types": "Creature - Dinosaur",
+      "text": "Each creature you control assigns combat damage equal to its toughness rather than its power.",
+      "power": 4,
+      "toughness": 6,
+      "keywords": [
+       "Haste"
+      ]
+     },
+     {
+      "id": 61,
+      "name": "Lyra Dawnbringer",
+      "types": "Legendary Creature - Angel",
+      "text": "Flying, first strike, lifelink\\nOther Angels you control get +1/+1 and have lifelink.",
+      "power": 5,
+      "toughness": 5,
+      "keywords": [
+       "Flying",
+       "First Strike",
+       "Lifelink",
+       "Haste"
+      ]
+     },
+     {
+      "id": 62,
+      "name": "Demanding Dragon",
+      "types": "Creature - Dragon",
+      "text": "Flying\\nWhen Demanding Dragon enters, it deals 5 damage to target opponent unless that player sacrifices a creature.",
+      "power": 5,
+      "toughness": 5,
+      "keywords": [
+       "Flying",
+       "Haste"
+      ]
+     }
+    ],
+    "lands_total": 0,
+    "lands_untapped": 0,
+    "mana_available": 0,
+    "graveyard": [],
+    "graveyard_count": 0
+   }
+  ],
+  "hand": [
+   {
+    "id": 1,
+    "name": "Ghalta, Primal Hunger",
+    "mana_cost": "{10}{G}{G}",
+    "mana_value": 12,
+    "types": "Legendary Creature - Elder Dinosaur",
+    "oracle_text": "This spell costs {X} less to cast, where X is the total power of creatures you control.\\nTrample",
+    "power": 12,
+    "toughness": 12
+   },
+   {
+    "id": 2,
+    "name": "Electrodominance",
+    "mana_cost": "{X}{R}{R}",
+    "mana_value": 2,
+    "types": "Instant",
+    "oracle_text": "Electrodominance deals X damage to any target. You may cast a spell with mana value X or less from your hand without paying its mana cost."
+   },
+   {
+    "id": 3,
+    "name": "Metamorphic Alteration",
+    "mana_cost": "{1}{U}",
+    "mana_value": 2,
+    "types": "Enchantment - Aura",
+    "oracle_text": "Enchant creature\\nAs Metamorphic Alteration enters, choose a creature.\\nEnchanted creature is a copy of the chosen creature."
+   },
+   {
+    "id": 4,
+    "name": "Slaughter the Strong",
+    "mana_cost": "{1}{W}{W}",
+    "mana_value": 3,
+    "types": "Sorcery",
+    "oracle_text": "Each player chooses any number of creatures they control with total power 4 or less, then sacrifices all other creatures they control."
+   },
+   {
+    "id": 5,
+    "name": "Lawmage's Binding",
+    "mana_cost": "{1}{W}{U}",
+    "mana_value": 3,
+    "types": "Enchantment - Aura",
+    "oracle_text": "Flash\\nEnchant creature\\nEnchanted creature can't attack or block, and its activated abilities can't be activated."
+   }
+  ],
+  "stack": [],
+  "recent_log": [],
+  "log_size": 3
+ },
+ "kind": {
+  "opponents": 1,
+  "their_life": {
+   "Heliod": 9
+  },
+  "won_by": [
+   "combat damage"
+  ],
+  "plays": 13,
+  "questions": 14,
+  "extra_turns": 0,
+  "shuffles": 0,
+  "attack_wins": "unopposed",
+  "forge_ai_wins_unopposed": false,
+  "random_wins_unopposed": "3/20"
+ },
+ "measure": {},
+ "proof": {
+  "book": [
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Activate Incubation Druid: {T}: Add one mana of any type that a land you control could produce. If CARDNAME has a +1/+1 counter on it, add three mana of that type instead.",
+    "of": 15,
+    "then": 1
+   },
+   {
+    "ask": [
+     "choose_entity",
+     "Incubation Druid",
+     "Select Mana to Produce",
+     "MAIN1"
+    ],
+    "say": "blue",
+    "of": 4,
+    "then": 2
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Activate Breeding Pool: {T}: Add {U}.",
+    "of": 14,
+    "then": 3
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Metamorphic Alteration {1}{U}",
+    "of": 14,
+    "then": 4
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Metamorphic Alteration",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Incubation Druid 0/2 (yours, Battlefield)",
+    "of": 8,
+    "then": 5
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 10,
+    "then": 6
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "Metamorphic Alteration",
+     "Choose a card ",
+     "MAIN1"
+    ],
+    "say": "Garna, the Bloodflame {3}{B}{R} — Legendary Creature - Human Warrior",
+    "of": 8,
+    "then": 7
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Activate Breeding Pool: {T}: Add {G}.",
+    "of": 11,
+    "then": 8
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Activate Breeding Pool: {T}: Add {G}.",
+    "of": 11,
+    "then": 9
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Ghalta, Primal Hunger {10}{G}{G}",
+    "of": 11,
+    "then": 10
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Activate Sacred Foundry: {T}: Add {R}.",
+    "of": 9,
+    "then": 11
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Activate Sacred Foundry: {T}: Add {R}.",
+    "of": 9,
+    "then": 12
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Activate Breeding Pool: {T}: Add {G}.",
+    "of": 7,
+    "then": 13
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Activate Atzocan Seer: {T}: Add one mana of any color.",
+    "of": 5,
+    "then": 14
+   },
+   {
+    "ask": [
+     "choose_entity",
+     "Atzocan Seer",
+     "Select Mana to Produce",
+     "MAIN1"
+    ],
+    "say": "green",
+    "of": 5,
+    "then": 15
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Activate Draconic Disciple: {T}: Add one mana of any color.",
+    "of": 3,
+    "then": 16
+   },
+   {
+    "ask": [
+     "choose_entity",
+     "Draconic Disciple",
+     "Select Mana to Produce",
+     "MAIN1"
+    ],
+    "say": "green",
+    "of": 5,
+    "then": 17
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Electrodominance {X}{R}{R}",
+    "of": 2,
+    "then": 18
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Electrodominance",
+     "Choose X",
+     "MAIN1"
+    ],
+    "say": "3",
+    "of": 4,
+    "then": 19
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Electrodominance",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Heliod, 9 life",
+    "of": 10,
+    "then": 20
+   },
+   {
+    "ask": [
+     "choose_entity",
+     "Electrodominance",
+     "Select a card to play",
+     "MAIN1"
+    ],
+    "say": "Cast Slaughter the Strong without paying its mana cost",
+    "of": 3,
+    "then": 21
+   },
+   {
+    "ask": [
+     "choose_entity",
+     "Slaughter the Strong",
+     "Select creature(s) with total power less than or equal to 4\r\n(Selected:[])\r\n(Total Power: 0)",
+     "MAIN1"
+    ],
+    "say": "Garna, the Bloodflame 3/3 (yours, Battlefield)",
+    "of": 4,
+    "then": 22
+   },
+   {
+    "ask": [
+     "choose_entity",
+     "Slaughter the Strong",
+     "Select creature(s) with total power less than or equal to 4\r\n(Selected:[])\r\n(Total Power: 0)",
+     "MAIN1"
+    ],
+    "if": {
+     "Garna, the Bloodflame 3/3 (yours, Battlefield)": 23,
+     "Belligerent Brontodon 4/6 (yours, Battlefield)": 26,
+     "Choose none": 29
+    }
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Ghalta, Primal Hunger 12/12 [Haste, Trample]: Attack Heliod, 6 life, 1 untapped creature(s)",
+    "of": 2,
+    "then": 24
+   },
+   {
+    "ask": [
+     "declare_blockers",
+     "",
+     "Declare blockers: one choice for each creature that can block",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Garna, the Bloodflame 3/3 [Flash]: Block Kynaios and Tiro of Meletis's Ghalta, Primal Hunger 12/12 [Haste, Trample] (attacking you)": 25,
+     "Garna, the Bloodflame 3/3 [Flash]: Don't block": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Ghalta, Primal Hunger",
+     "Combat damage: 12 to divide. How much tramples over to Heliod, 6 life?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "6",
+    "of": 10,
+    "then": -1
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Ghalta, Primal Hunger 12/12 [Haste, Trample]: Attack Heliod, 6 life, 1 untapped creature(s)",
+    "of": 2,
+    "then": 27
+   },
+   {
+    "ask": [
+     "declare_blockers",
+     "",
+     "Declare blockers: one choice for each creature that can block",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Belligerent Brontodon 4/6: Block Kynaios and Tiro of Meletis's Ghalta, Primal Hunger 12/12 [Haste, Trample] (attacking you)": 28,
+     "Belligerent Brontodon 4/6: Don't block": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Ghalta, Primal Hunger",
+     "Combat damage: 12 to divide. How much tramples over to Heliod, 6 life?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "6",
+    "of": 7,
+    "then": -1
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Ghalta, Primal Hunger 12/12 [Haste, Trample]: Attack Heliod, 6 life, 0 untapped creature(s)",
+    "of": 2,
+    "then": -1
+   }
+  ],
+  "cards": [
+   "Atzocan Seer",
+   "Breeding Pool",
+   "Draconic Disciple",
+   "Electrodominance",
+   "Ghalta, Primal Hunger",
+   "Incubation Druid",
+   "Metamorphic Alteration",
+   "Sacred Foundry"
+  ],
+  "library": "shown",
+  "runs": 15,
+  "opponents_questions": 3,
+  "whole": true
+ },
+ "source": {
+  "published": "Possibility Storm - Ravnica Allegiance #01",
+  "url": "http://www.possibilitystorm.com/wp-content/uploads/2019/01/098.-RNA1.jpg"
+ },
+ "position": {
+  "names": [
+   "Kynaios and Tiro of Meletis",
+   "Heliod"
+  ],
+  "round": 6,
+  "board": [
+   "p0life=20",
+   "p1life=9",
+   "turn=1",
+   "activeplayer=p0",
+   "activephase=MAIN1",
+   "p0hand=Ghalta, Primal Hunger;Electrodominance;Metamorphic Alteration;Slaughter the Strong;Lawmage's Binding",
+   "p0battlefield=Atzocan Seer;Draconic Disciple;Arboretum Elemental;Incubation Druid;Sacred Foundry|NoETBTrigs;Sacred Foundry|NoETBTrigs;Breeding Pool|NoETBTrigs;Breeding Pool|NoETBTrigs;Breeding Pool|NoETBTrigs;Breeding Pool|NoETBTrigs",
+   "p1battlefield=Garna, the Bloodflame;Belligerent Brontodon;Lyra Dawnbringer;Demanding Dragon",
+   "p0library=Plains;Island;Swamp;Mountain;Forest;Plains;Island;Swamp;Mountain;Forest;Plains;Island;Swamp;Mountain;Forest;Plains;Island;Swamp;Mountain;Forest",
+   "p1library=Plains;Island;Swamp;Mountain;Forest;Plains;Island;Swamp;Mountain;Forest;Plains;Island;Swamp;Mountain;Forest;Plains;Island;Swamp;Mountain;Forest",
+   "p0command=Kynaios and Tiro of Meletis|IsCommander",
+   "p1command=Heliod, Sun-Crowned|IsCommander"
+  ],
+  "copies": [],
+  "commander_damage": [],
+  "commander_casts": [
+   {
+    "owner": 0,
+    "commander": "Kynaios and Tiro of Meletis",
+    "n": 4
+   },
+   {
+    "owner": 1,
+    "commander": "Heliod, Sun-Crowned",
+    "n": 4
+   }
+  ],
+  "tap_by_hand": true
+ }
+}

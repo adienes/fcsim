@@ -1,0 +1,533 @@
+{
+ "id": "possibility-storm-kaldheim-0fd36",
+ "scored": "won if the game is won before an opponent takes a turn, or by its draw from an empty library",
+ "to_move": "Riku of Two Reflections",
+ "commander": [
+  "Riku of Two Reflections"
+ ],
+ "theme": "Possibility Storm - Kaldheim #05",
+ "shown": {
+  "hands": true,
+  "library": true
+ },
+ "view": {
+  "turn": 1,
+  "round": 6,
+  "phase": "MAIN1",
+  "active_player": "Riku of Two Reflections",
+  "priority_player": "Riku of Two Reflections",
+  "viewer": "Riku of Two Reflections",
+  "is_your_turn": true,
+  "players": [
+   {
+    "name": "Riku of Two Reflections",
+    "life": 4,
+    "alive": true,
+    "hand_count": 4,
+    "library_count": 20,
+    "lands_played_this_turn": 0,
+    "max_land_plays": 1,
+    "command_zone": [
+     {
+      "id": 33,
+      "name": "Riku of Two Reflections",
+      "mana_cost": "{2}{G}{U}{R}",
+      "mana_value": 5,
+      "types": "Legendary Creature - Human Wizard",
+      "is_commander": true,
+      "times_cast": 4,
+      "text": "Whenever you cast an instant or sorcery spell, you may pay {U}{R}. If you do, copy that spell. You may choose new targets for the copy.\\nWhenever another nontoken creature you control enters, you may pay {G}{U}. If you do, create a token that's a copy of that creature."
+     }
+    ],
+    "battlefield": [
+     {
+      "id": 25,
+      "name": "Ilysian Caryatid",
+      "types": "Creature - Plant",
+      "text": "{T}: Add one mana of any color. If you control a creature with power 4 or greater, add two mana of any one color instead.",
+      "power": 1,
+      "toughness": 1
+     },
+     {
+      "id": 26,
+      "name": "Toralf, God of Fury",
+      "types": "Legendary Creature - God",
+      "text": "Trample\\nWhenever a creature or planeswalker an opponent controls is dealt excess noncombat damage, Toralf deals damage equal to the excess to any target other than that permanent.",
+      "power": 5,
+      "toughness": 4,
+      "keywords": [
+       "Trample"
+      ]
+     },
+     {
+      "id": 27,
+      "name": "Calamity Bearer",
+      "types": "Creature - Giant Berserker",
+      "text": "If a Giant source you control would deal damage to a permanent or player, it deals double that damage to that permanent or player instead.",
+      "power": 3,
+      "toughness": 4
+     },
+     {
+      "id": 28,
+      "name": "Temple of Abandon",
+      "types": "Land",
+      "text": "Temple of Abandon enters tapped.\\nWhen Temple of Abandon enters, scry 1. (Look at the top card of your library. You may put that card on the bottom.)\\n{T}: Add {R} or {G}."
+     },
+     {
+      "id": 29,
+      "name": "Temple of Abandon",
+      "types": "Land",
+      "text": "Temple of Abandon enters tapped.\\nWhen Temple of Abandon enters, scry 1. (Look at the top card of your library. You may put that card on the bottom.)\\n{T}: Add {R} or {G}."
+     },
+     {
+      "id": 30,
+      "name": "Temple of Abandon",
+      "types": "Land",
+      "text": "Temple of Abandon enters tapped.\\nWhen Temple of Abandon enters, scry 1. (Look at the top card of your library. You may put that card on the bottom.)\\n{T}: Add {R} or {G}."
+     },
+     {
+      "id": 31,
+      "name": "Temple of Epiphany",
+      "types": "Land",
+      "text": "Temple of Epiphany enters tapped.\\nWhen Temple of Epiphany enters, scry 1.\\n{T}: Add {U} or {R}."
+     },
+     {
+      "id": 32,
+      "name": "Temple of Epiphany",
+      "types": "Land",
+      "text": "Temple of Epiphany enters tapped.\\nWhen Temple of Epiphany enters, scry 1.\\n{T}: Add {U} or {R}."
+     }
+    ],
+    "lands_total": 5,
+    "lands_untapped": 5,
+    "mana_available": 7,
+    "mana_sources": [
+     "Ilysian Caryatid: {T}: Add one mana of any color. If you control a creature with power 4 or greater, add two mana of any one color instead.",
+     "Temple of Abandon: {T}: Add {R} or {G}.",
+     "Temple of Abandon: {T}: Add {R} or {G}.",
+     "Temple of Abandon: {T}: Add {R} or {G}.",
+     "Temple of Epiphany: {T}: Add {U} or {R}.",
+     "Temple of Epiphany: {T}: Add {U} or {R}."
+    ],
+    "graveyard": [],
+    "graveyard_count": 0,
+    "known_library": [
+     {
+      "name": "Plains",
+      "from_top": 1
+     },
+     {
+      "name": "Forest",
+      "from_bottom": 1
+     },
+     {
+      "name": "Island",
+      "from_top": 2
+     },
+     {
+      "name": "Mountain",
+      "from_bottom": 2
+     },
+     {
+      "name": "Swamp",
+      "from_top": 3
+     },
+     {
+      "name": "Swamp",
+      "from_bottom": 3
+     },
+     {
+      "name": "Mountain",
+      "from_top": 4
+     },
+     {
+      "name": "Island",
+      "from_bottom": 4
+     },
+     {
+      "name": "Forest",
+      "from_top": 5
+     },
+     {
+      "name": "Plains",
+      "from_bottom": 5
+     },
+     {
+      "name": "Plains",
+      "from_top": 6
+     },
+     {
+      "name": "Forest",
+      "from_bottom": 6
+     },
+     {
+      "name": "Island",
+      "from_top": 7
+     },
+     {
+      "name": "Mountain",
+      "from_bottom": 7
+     },
+     {
+      "name": "Swamp",
+      "from_top": 8
+     },
+     {
+      "name": "Swamp",
+      "from_bottom": 8
+     },
+     {
+      "name": "Mountain",
+      "from_top": 9
+     },
+     {
+      "name": "Island",
+      "from_bottom": 9
+     },
+     {
+      "name": "Forest",
+      "from_top": 10
+     },
+     {
+      "name": "Plains",
+      "from_bottom": 10
+     }
+    ]
+   },
+   {
+    "name": "Sisay",
+    "life": 56,
+    "alive": true,
+    "hand_count": 0,
+    "library_count": 20,
+    "lands_played_this_turn": 0,
+    "max_land_plays": 1,
+    "command_zone": [
+     {
+      "id": 59,
+      "name": "Sisay, Weatherlight Captain",
+      "mana_cost": "{2}{W}",
+      "mana_value": 3,
+      "types": "Legendary Creature - Human Soldier",
+      "is_commander": true,
+      "times_cast": 4,
+      "text": "Sisay, Weatherlight Captain gets +1/+1 for each color among other legendary permanents you control.\\n{W}{U}{B}{R}{G}: Search your library for a legendary permanent card with mana value less than Sisay's power, put that card onto the battlefield, then shuffle."
+     }
+    ],
+    "battlefield": [
+     {
+      "id": 56,
+      "name": "Charix, the Raging Isle",
+      "types": "Legendary Creature - Leviathan Crab",
+      "text": "Spells your opponents cast that target Charix, the Raging Isle cost {2} more to cast.\\n{3}: Charix gets +X/-X until end of turn, where X is the number of Islands you control.",
+      "power": 0,
+      "toughness": 17
+     },
+     {
+      "id": 57,
+      "name": "Syr Elenora, the Discerning",
+      "types": "Legendary Creature - Human Knight",
+      "text": "Syr Elenora, the Discerning's power is equal to the number of cards in your hand.\\nWhen Syr Elenora enters, draw a card.\\nSpells your opponents cast that target Syr Elenora cost {2} more to cast.",
+      "power": 0,
+      "toughness": 4
+     },
+     {
+      "id": 58,
+      "name": "Valkyrie Harbinger",
+      "types": "Creature - Angel Cleric",
+      "text": "Flying, lifelink\\nAt the beginning of each end step, if you gained 4 or more life this turn, create a 4/4 white Angel creature token with flying and vigilance.",
+      "power": 4,
+      "toughness": 5,
+      "keywords": [
+       "Flying",
+       "Lifelink"
+      ]
+     }
+    ],
+    "lands_total": 0,
+    "lands_untapped": 0,
+    "mana_available": 0,
+    "graveyard": [],
+    "graveyard_count": 0
+   }
+  ],
+  "hand": [
+   {
+    "id": 1,
+    "name": "Shatterskull Smashing",
+    "mana_cost": "{X}{R}{R}",
+    "mana_value": 2,
+    "types": "Sorcery",
+    "oracle_text": "Shatterskull Smashing deals X damage divided as you choose among up to two target creatures and/or planeswalkers. If X is 6 or more, Shatterskull Smashing deals twice X damage divided as you choose among them instead.",
+    "faces": [
+     {
+      "name": "Shatterskull Smashing",
+      "mana_cost": "{X}{R}{R}",
+      "types": "Sorcery",
+      "oracle_text": "Shatterskull Smashing deals X damage divided as you choose among up to two target creatures and/or planeswalkers. If X is 6 or more, Shatterskull Smashing deals twice X damage divided as you choose among them instead."
+     },
+     {
+      "name": "Shatterskull, the Hammer Pass",
+      "mana_cost": "no cost",
+      "types": "Land",
+      "oracle_text": "As Shatterskull, the Hammer Pass enters, you may pay 3 life. If you don't, it enters tapped.\\n{T}: Add {R}."
+     }
+    ]
+   },
+   {
+    "id": 2,
+    "name": "Moritte of the Frost",
+    "mana_cost": "{2}{G}{U}{U}",
+    "mana_value": 5,
+    "types": "Legendary Snow Creature - Shapeshifter (All)",
+    "oracle_text": "Changeling (This card is every creature type.)\\nYou may have Moritte of the Frost enter as a copy of a permanent you control, except it's legendary and snow in addition to its other types and, if it's a creature, it enters with two additional +1/+1 counters on it and has changeling.",
+    "power": 0,
+    "toughness": 0
+   },
+   {
+    "id": 3,
+    "name": "Primal Might",
+    "mana_cost": "{X}{G}",
+    "mana_value": 1,
+    "types": "Sorcery",
+    "oracle_text": "Target creature you control gets +X/+X until end of turn. Then it fights up to one target creature you don't control."
+   },
+   {
+    "id": 4,
+    "name": "Chandra's Incinerator",
+    "mana_cost": "{5}{R}",
+    "mana_value": 6,
+    "types": "Creature - Elemental",
+    "oracle_text": "This spell costs {X} less to cast, where X is the total amount of noncombat damage dealt to your opponents this turn.\\nTrample\\nWhenever a source you control deals noncombat damage to an opponent, Chandra's Incinerator deals that much damage to target creature or planeswalker that player controls.",
+    "power": 6,
+    "toughness": 6
+   }
+  ],
+  "stack": [],
+  "recent_log": [],
+  "log_size": 3
+ },
+ "kind": {
+  "opponents": 1,
+  "their_life": {
+   "Sisay": 56
+  },
+  "won_by": [
+   "damage from spells and abilities"
+  ],
+  "plays": 4,
+  "questions": 4,
+  "extra_turns": 0,
+  "shuffles": 0,
+  "attack_wins": "no",
+  "forge_ai_wins_unopposed": false,
+  "random_wins_unopposed": "0/20"
+ },
+ "measure": {},
+ "proof": {
+  "book": [
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Play Shatterskull, the Hammer Pass (Shatterskull Smashing)",
+    "of": 6,
+    "then": 1
+   },
+   {
+    "ask": [
+     "confirm",
+     "Shatterskull, the Hammer Pass",
+     "Pay to prevent an effect",
+     "MAIN1"
+    ],
+    "say": "Pay 3 life",
+    "of": 2,
+    "then": 2
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Moritte of the Frost {2}{G}{U}{U}",
+    "of": 4,
+    "then": 3
+   },
+   {
+    "ask": [
+     "confirm",
+     "Moritte of the Frost",
+     "Apply this replacement effect?",
+     "MAIN1"
+    ],
+    "say": "Yes",
+    "of": 2,
+    "then": 4
+   },
+   {
+    "ask": [
+     "choose_entity",
+     "Moritte of the Frost",
+     "Choose a card ",
+     "MAIN1"
+    ],
+    "say": "Toralf, God of Fury 5/4 (yours, Battlefield)",
+    "of": 7,
+    "then": 5
+   },
+   {
+    "ask": [
+     "choose_entity",
+     "",
+     "You have multiple legendary permanents named \"Toralf, God of Fury\" in play.\n\nChoose the one to stay on battlefield (the rest will be moved to graveyard)",
+     "MAIN1"
+    ],
+    "say": "Toralf, God of Fury 7/6 (yours, Battlefield)",
+    "of": 2,
+    "then": 6
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Primal Might {X}{G}",
+    "of": 2,
+    "then": 7
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Primal Might",
+     "Choose X",
+     "MAIN1"
+    ],
+    "say": "2",
+    "of": 3,
+    "then": 8
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Primal Might",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Toralf, God of Fury 7/6 (yours, Battlefield)",
+    "of": 3,
+    "then": 9
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Primal Might",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Valkyrie Harbinger 4/5 (Sisay's, Battlefield)",
+    "of": 2,
+    "then": 10
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Toralf, God of Fury",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Syr Elenora, the Discerning 0/4 (Sisay's, Battlefield)",
+    "of": 7,
+    "then": 11
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Toralf, God of Fury",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Charix, the Raging Isle 0/17 (Sisay's, Battlefield)",
+    "of": 6,
+    "then": 12
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Toralf, God of Fury",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Sisay, 60 life",
+    "of": 5,
+    "then": 13
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Calamity Bearer 3/4: Attack Sisay, 6 life, 0 untapped creature(s)",
+    "of": 2,
+    "then": -1
+   }
+  ],
+  "cards": [
+   "Moritte of the Frost",
+   "Primal Might",
+   "Shatterskull, the Hammer Pass"
+  ],
+  "library": "shown",
+  "runs": 3,
+  "opponents_questions": 0,
+  "whole": true
+ },
+ "source": {
+  "published": "Possibility Storm - Kaldheim #05",
+  "url": "https://i1.wp.com/www.possibilitystorm.com/wp-content/uploads/2021/03/169.-KHM5-scaled.jpg"
+ },
+ "position": {
+  "names": [
+   "Riku of Two Reflections",
+   "Sisay"
+  ],
+  "round": 6,
+  "board": [
+   "p0life=4",
+   "p1life=56",
+   "turn=1",
+   "activeplayer=p0",
+   "activephase=MAIN1",
+   "p0hand=Shatterskull Smashing;Moritte of the Frost;Primal Might;Chandra's Incinerator",
+   "p0battlefield=Ilysian Caryatid;Toralf, God of Fury;Calamity Bearer;Temple of Abandon|NoETBTrigs;Temple of Abandon|NoETBTrigs;Temple of Abandon|NoETBTrigs;Temple of Epiphany|NoETBTrigs;Temple of Epiphany|NoETBTrigs",
+   "p1battlefield=Charix, the Raging Isle;Syr Elenora, the Discerning;Valkyrie Harbinger",
+   "p0library=Plains;Island;Swamp;Mountain;Forest;Plains;Island;Swamp;Mountain;Forest;Plains;Island;Swamp;Mountain;Forest;Plains;Island;Swamp;Mountain;Forest",
+   "p1library=Plains;Island;Swamp;Mountain;Forest;Plains;Island;Swamp;Mountain;Forest;Plains;Island;Swamp;Mountain;Forest;Plains;Island;Swamp;Mountain;Forest",
+   "p0command=Riku of Two Reflections|IsCommander",
+   "p1command=Sisay, Weatherlight Captain|IsCommander"
+  ],
+  "copies": [],
+  "commander_damage": [],
+  "commander_casts": [
+   {
+    "owner": 0,
+    "commander": "Riku of Two Reflections",
+    "n": 4
+   },
+   {
+    "owner": 1,
+    "commander": "Sisay, Weatherlight Captain",
+    "n": 4
+   }
+  ]
+ }
+}

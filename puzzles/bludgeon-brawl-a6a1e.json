@@ -86,7 +86,7 @@
       "attached_to": "Symbiotic Wurm",
       "attached_to_id": 11,
       "keywords": [
-       "Equip:0"
+       "Equip {0}"
       ]
      },
      {
@@ -95,7 +95,7 @@
       "types": "Artifact - Equipment",
       "text": "{T}: Target permanent becomes an artifact in addition to its other types until end of turn.",
       "keywords": [
-       "Equip:X:::XAlternative$ Number$2"
+       "Equip {X}"
       ]
      },
      {

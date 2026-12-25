@@ -62,7 +62,7 @@
       "attached_to": "Perilous Myr",
       "attached_to_id": 7,
       "keywords": [
-       "Equip:2"
+       "Equip {2}"
       ]
      },
      {
@@ -214,7 +214,7 @@
       "attached_to_id": 31,
       "keywords": [
        "Indestructible",
-       "Equip:2"
+       "Equip {2}"
       ]
      },
      {
@@ -254,7 +254,7 @@
       "attached_to": "Core Prowler",
       "attached_to_id": 11,
       "keywords": [
-       "Enchant:Creature"
+       "Enchant creature"
       ]
      },
      {

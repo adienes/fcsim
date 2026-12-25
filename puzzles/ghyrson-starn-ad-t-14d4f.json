@@ -95,7 +95,7 @@
       "power": 3,
       "toughness": 2,
       "keywords": [
-       "Ward:2"
+       "Ward {2}"
       ]
      }
     ],
@@ -519,7 +519,7 @@
        "Indestructible",
        "Double Strike",
        "Flying",
-       "Ward:4"
+       "Ward {4}"
       ],
       "counters": {
        "+1/+1": 6
@@ -533,7 +533,7 @@
       "attached_to": "Kotis, the Fangkeeper",
       "attached_to_id": 193,
       "keywords": [
-       "Enchant:Creature"
+       "Enchant creature"
       ]
      },
      {
@@ -551,7 +551,7 @@
       "attached_to": "Kotis, the Fangkeeper",
       "attached_to_id": 193,
       "keywords": [
-       "Equip:2"
+       "Equip {2}"
       ]
      },
      {
@@ -562,7 +562,7 @@
       "attached_to": "Kotis, the Fangkeeper",
       "attached_to_id": 193,
       "keywords": [
-       "Equip:1"
+       "Equip {1}"
       ]
      },
      {

@@ -1,0 +1,804 @@
+{
+ "id": "possibility-storm-innistrad-crimson-vow-5db36",
+ "scored": "won if the game is won before an opponent takes a turn, or by its draw from an empty library",
+ "to_move": "Riku of Two Reflections",
+ "commander": [
+  "Riku of Two Reflections"
+ ],
+ "theme": "Possibility Storm - Innistrad: Crimson Vow #02",
+ "shown": {
+  "hands": true,
+  "library": true
+ },
+ "view": {
+  "turn": 1,
+  "round": 6,
+  "phase": "MAIN1",
+  "active_player": "Riku of Two Reflections",
+  "priority_player": "Riku of Two Reflections",
+  "viewer": "Riku of Two Reflections",
+  "is_your_turn": true,
+  "players": [
+   {
+    "name": "Riku of Two Reflections",
+    "life": 20,
+    "alive": true,
+    "hand_count": 2,
+    "library_count": 30,
+    "lands_played_this_turn": 0,
+    "max_land_plays": 1,
+    "command_zone": [
+     {
+      "id": 41,
+      "name": "Riku of Two Reflections",
+      "mana_cost": "{2}{G}{U}{R}",
+      "mana_value": 5,
+      "types": "Legendary Creature - Human Wizard",
+      "is_commander": true,
+      "times_cast": 4,
+      "text": "Whenever you cast an instant or sorcery spell, you may pay {U}{R}. If you do, copy that spell. You may choose new targets for the copy.\\nWhenever another nontoken creature you control enters, you may pay {G}{U}. If you do, create a token that's a copy of that creature."
+     }
+    ],
+    "battlefield": [
+     {
+      "id": 33,
+      "name": "Stensia Uprising",
+      "types": "Enchantment",
+      "text": "At the beginning of your end step, create a 1/1 red Human creature token. Then if you control exactly thirteen permanents, you may sacrifice Stensia Uprising. When you do, it deals 7 damage to any target."
+     },
+     {
+      "id": 34,
+      "name": "Olivia's Attendants",
+      "types": "Creature - Vampire",
+      "text": "Menace\\nWhenever Olivia's Attendants deals damage, create that many Blood tokens. (They're artifacts with \"{1}, {T}, Discard a card, Sacrifice this token: Draw a card.\")\\n{2}{R}: Olivia's Attendants deals 1 damage to any target.",
+      "power": 6,
+      "toughness": 6,
+      "keywords": [
+       "Menace"
+      ]
+     },
+     {
+      "id": 35,
+      "name": "Mountain",
+      "types": "Basic Land - Mountain",
+      "text": "({T}: Add {R}.)"
+     },
+     {
+      "id": 36,
+      "name": "Mountain",
+      "types": "Basic Land - Mountain",
+      "text": "({T}: Add {R}.)"
+     },
+     {
+      "id": 37,
+      "name": "Mountain",
+      "types": "Basic Land - Mountain",
+      "text": "({T}: Add {R}.)"
+     },
+     {
+      "id": 38,
+      "name": "Mountain",
+      "types": "Basic Land - Mountain",
+      "text": "({T}: Add {R}.)"
+     },
+     {
+      "id": 39,
+      "name": "Forest",
+      "types": "Basic Land - Forest",
+      "text": "({T}: Add {G}.)"
+     },
+     {
+      "id": 40,
+      "name": "The Celestus",
+      "types": "Legendary Artifact",
+      "text": "If it's neither day nor night, it becomes day as The Celestus enters.\\n{T}: Add one mana of any color.\\n{3}, {T}: If it's night, it becomes day. Otherwise, it becomes night. Activate only as a sorcery.\\nWhenever day becomes night or night becomes day, you gain 1 life. You may draw a card. If you do, discard a card."
+     }
+    ],
+    "lands_total": 5,
+    "lands_untapped": 5,
+    "mana_available": 6,
+    "mana_sources": [
+     "Mountain: {T}: Add {R}.",
+     "Mountain: {T}: Add {R}.",
+     "Mountain: {T}: Add {R}.",
+     "Mountain: {T}: Add {R}.",
+     "Forest: {T}: Add {G}.",
+     "The Celestus: {T}: Add one mana of any color."
+    ],
+    "graveyard": [],
+    "graveyard_count": 0,
+    "known_library": [
+     {
+      "name": "Opt",
+      "from_top": 1
+     },
+     {
+      "name": "Opt",
+      "from_bottom": 1
+     },
+     {
+      "name": "Opt",
+      "from_top": 2
+     },
+     {
+      "name": "Opt",
+      "from_bottom": 2
+     },
+     {
+      "name": "Opt",
+      "from_top": 3
+     },
+     {
+      "name": "Opt",
+      "from_bottom": 3
+     },
+     {
+      "name": "Opt",
+      "from_top": 4
+     },
+     {
+      "name": "Opt",
+      "from_bottom": 4
+     },
+     {
+      "name": "Opt",
+      "from_top": 5
+     },
+     {
+      "name": "Opt",
+      "from_bottom": 5
+     },
+     {
+      "name": "Opt",
+      "from_top": 6
+     },
+     {
+      "name": "Opt",
+      "from_bottom": 6
+     },
+     {
+      "name": "Opt",
+      "from_top": 7
+     },
+     {
+      "name": "Opt",
+      "from_bottom": 7
+     },
+     {
+      "name": "Opt",
+      "from_top": 8
+     },
+     {
+      "name": "Opt",
+      "from_bottom": 8
+     },
+     {
+      "name": "Opt",
+      "from_top": 9
+     },
+     {
+      "name": "Opt",
+      "from_bottom": 9
+     },
+     {
+      "name": "Opt",
+      "from_top": 10
+     },
+     {
+      "name": "Opt",
+      "from_bottom": 10
+     },
+     {
+      "name": "Opt",
+      "from_top": 11
+     },
+     {
+      "name": "Opt",
+      "from_bottom": 11
+     },
+     {
+      "name": "Opt",
+      "from_top": 12
+     },
+     {
+      "name": "Opt",
+      "from_bottom": 12
+     },
+     {
+      "name": "Opt",
+      "from_top": 13
+     },
+     {
+      "name": "Opt",
+      "from_bottom": 13
+     },
+     {
+      "name": "Opt",
+      "from_top": 14
+     },
+     {
+      "name": "Opt",
+      "from_bottom": 14
+     },
+     {
+      "name": "Opt",
+      "from_top": 15
+     },
+     {
+      "name": "Opt",
+      "from_bottom": 15
+     }
+    ]
+   },
+   {
+    "name": "Urza",
+    "life": 7,
+    "alive": true,
+    "hand_count": 0,
+    "library_count": 20,
+    "lands_played_this_turn": 0,
+    "max_land_plays": 1,
+    "command_zone": [
+     {
+      "id": 67,
+      "name": "Urza, Lord High Artificer",
+      "mana_cost": "{2}{U}{U}",
+      "mana_value": 4,
+      "types": "Legendary Creature - Human Artificer",
+      "is_commander": true,
+      "times_cast": 4,
+      "text": "When Urza, Lord High Artificer enters, create a 0/0 colorless Construct artifact creature token with \"This token gets +1/+1 for each artifact you control.\"\\nTap an untapped artifact you control: Add {U}.\\n{5}: Shuffle your library, then exile the top card. Until end of turn, you may play that card without paying its mana cost."
+     }
+    ],
+    "battlefield": [
+     {
+      "id": 64,
+      "name": "Katilda, Dawnhart Martyr",
+      "types": "Legendary Creature - Spirit Warlock",
+      "text": "Flying, lifelink, protection from Vampires\\nKatilda, Dawnhart Martyr's power and toughness are each equal to the number of permanents you control that are Spirits and/or enchantments.\\nDisturb {3}{W}{W} (You may cast this card from your graveyard transformed for its disturb cost.)",
+      "power": 2,
+      "toughness": 2,
+      "keywords": [
+       "Flying",
+       "Lifelink",
+       "Protection from Vampire",
+       "Disturb {3}{W}{W}"
+      ]
+     },
+     {
+      "id": 65,
+      "name": "Yasharn, Implacable Earth",
+      "types": "Legendary Creature - Elemental Boar",
+      "text": "When Yasharn enters, search your library for a basic Forest card and a basic Plains card, reveal those cards, put them into your hand, then shuffle.\\nPlayers can't pay life or sacrifice nonland permanents to cast spells or activate abilities.",
+      "power": 4,
+      "toughness": 4
+     },
+     {
+      "id": 66,
+      "name": "Voice of the Blessed",
+      "types": "Creature - Spirit Cleric",
+      "text": "Whenever you gain life, put a +1/+1 counter on Voice of the Blessed.\\nAs long as Voice of the Blessed has four or more +1/+1 counters on it, it has flying and vigilance.\\nAs long as Voice of the Blessed has ten or more +1/+1 counters on it, it has indestructible.",
+      "power": 2,
+      "toughness": 2
+     }
+    ],
+    "lands_total": 0,
+    "lands_untapped": 0,
+    "mana_available": 0,
+    "graveyard": [],
+    "graveyard_count": 0
+   }
+  ],
+  "hand": [
+   {
+    "id": 1,
+    "name": "Goldspan Dragon",
+    "mana_cost": "{3}{R}{R}",
+    "mana_value": 5,
+    "types": "Creature - Dragon",
+    "oracle_text": "Flying, haste\\nWhenever Goldspan Dragon attacks or becomes the target of a spell, create a Treasure token.\\nTreasures you control have \"{T}, Sacrifice this artifact: Add two mana of any one color.\"",
+    "power": 4,
+    "toughness": 4
+   },
+   {
+    "id": 2,
+    "name": "Wolf Strike",
+    "mana_cost": "{2}{G}",
+    "mana_value": 3,
+    "types": "Instant",
+    "oracle_text": "Target creature you control gets +2/+0 until end of turn if it's night. Then it deals damage equal to its power to target creature you don't control."
+   }
+  ],
+  "stack": [],
+  "recent_log": [],
+  "log_size": 4,
+  "known_texts": {
+   "Opt": "{U} [Instant] Scry 1.\\nDraw a card."
+  }
+ },
+ "kind": {
+  "opponents": 1,
+  "their_life": {
+   "Urza": 7
+  },
+  "won_by": [
+   "damage from spells and abilities"
+  ],
+  "plays": 3,
+  "questions": 5,
+  "extra_turns": 0,
+  "shuffles": 0,
+  "attack_wins": "no",
+  "forge_ai_wins_unopposed": false,
+  "random_wins_unopposed": "4/20"
+ },
+ "measure": {
+  "score": 20.9,
+  "bits": 8.9,
+  "decisions": 12,
+  "losing": 7,
+  "trapped": 1,
+  "plays": 1,
+  "forks": 1,
+  "first": [
+   3,
+   5
+  ],
+  "pages": 36
+ },
+ "proof": {
+  "book": [
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority (go on to the next step)",
+    "of": 5,
+    "then": 1
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Olivia's Attendants 6/6 [Menace]: Attack Urza, 7 life, 3 untapped creature(s)",
+    "of": 2,
+    "then": 2
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 3
+   },
+   {
+    "ask": [
+     "declare_blockers",
+     "",
+     "Declare blockers: one choice for each creature that can block",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Katilda, Dawnhart Martyr 2/2 [Disturb {3}{W}{W}, Flying, Lifelink, Protection from Vampire]: Block Riku of Two Reflections's Olivia's Attendants 6/6 [Menace] (attacking you) / Voice of the Blessed 2/2: Block Riku of Two Reflections's Olivia's Attendants 6/6 [Menace] (attacking you) / Yasharn, Implacable Earth 4/4: Block Riku of Two Reflections's Olivia's Attendants 6/6 [Menace] (attacking you)": 4,
+     "Katilda, Dawnhart Martyr 2/2 [Disturb {3}{W}{W}, Flying, Lifelink, Protection from Vampire]: Block Riku of Two Reflections's Olivia's Attendants 6/6 [Menace] (attacking you) / Voice of the Blessed 2/2: Don't block / Yasharn, Implacable Earth 4/4: Block Riku of Two Reflections's Olivia's Attendants 6/6 [Menace] (attacking you)": 11,
+     "Katilda, Dawnhart Martyr 2/2 [Disturb {3}{W}{W}, Flying, Lifelink, Protection from Vampire]: Block Riku of Two Reflections's Olivia's Attendants 6/6 [Menace] (attacking you) / Voice of the Blessed 2/2: Block Riku of Two Reflections's Olivia's Attendants 6/6 [Menace] (attacking you) / Yasharn, Implacable Earth 4/4: Don't block": 17,
+     "Katilda, Dawnhart Martyr 2/2 [Disturb {3}{W}{W}, Flying, Lifelink, Protection from Vampire]: Block Riku of Two Reflections's Olivia's Attendants 6/6 [Menace] (attacking you) / Voice of the Blessed 2/2: Don't block / Yasharn, Implacable Earth 4/4: Don't block": -1,
+     "Katilda, Dawnhart Martyr 2/2 [Disturb {3}{W}{W}, Flying, Lifelink, Protection from Vampire]: Don't block / Voice of the Blessed 2/2: Block Riku of Two Reflections's Olivia's Attendants 6/6 [Menace] (attacking you) / Yasharn, Implacable Earth 4/4: Block Riku of Two Reflections's Olivia's Attendants 6/6 [Menace] (attacking you)": 23,
+     "Katilda, Dawnhart Martyr 2/2 [Disturb {3}{W}{W}, Flying, Lifelink, Protection from Vampire]: Don't block / Voice of the Blessed 2/2: Don't block / Yasharn, Implacable Earth 4/4: Block Riku of Two Reflections's Olivia's Attendants 6/6 [Menace] (attacking you)": -1,
+     "Katilda, Dawnhart Martyr 2/2 [Disturb {3}{W}{W}, Flying, Lifelink, Protection from Vampire]: Don't block / Voice of the Blessed 2/2: Block Riku of Two Reflections's Olivia's Attendants 6/6 [Menace] (attacking you) / Yasharn, Implacable Earth 4/4: Don't block": -1,
+     "Katilda, Dawnhart Martyr 2/2 [Disturb {3}{W}{W}, Flying, Lifelink, Protection from Vampire]: Don't block / Voice of the Blessed 2/2: Don't block / Yasharn, Implacable Earth 4/4: Don't block": 32
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Activate Olivia's Attendants: {2}{R}: CARDNAME deals 1 damage to any target.",
+    "of": 3,
+    "then": 5
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Olivia's Attendants",
+     "Choose targets",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Urza, 7 life",
+    "of": 5,
+    "then": 6
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Activate Olivia's Attendants: {2}{R}: CARDNAME deals 1 damage to any target.",
+    "of": 3,
+    "then": 7
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Olivia's Attendants",
+     "Choose targets",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Urza, 7 life",
+    "of": 5,
+    "then": 8
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Olivia's Attendants",
+     "Combat damage: 6 to divide among the blockers. How much to Katilda, Dawnhart Martyr 2/2 (Urza's, Battlefield) (lethal is 2)?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "3",
+    "of": 7,
+    "then": 9
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Olivia's Attendants",
+     "Combat damage: 6 to divide among the blockers. How much to Voice of the Blessed 2/2 (Urza's, Battlefield) (lethal is 2)?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "2",
+    "of": 4,
+    "then": 10
+   },
+   {
+    "ask": [
+     "confirm",
+     "Stensia Uprising",
+     "Yes or no",
+     "END_OF_TURN"
+    ],
+    "say": "Yes",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Activate Olivia's Attendants: {2}{R}: CARDNAME deals 1 damage to any target.",
+    "of": 3,
+    "then": 12
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Olivia's Attendants",
+     "Choose targets",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Urza, 7 life",
+    "of": 5,
+    "then": 13
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Activate Olivia's Attendants: {2}{R}: CARDNAME deals 1 damage to any target.",
+    "of": 3,
+    "then": 14
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Olivia's Attendants",
+     "Choose targets",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Urza, 7 life",
+    "of": 5,
+    "then": 15
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Olivia's Attendants",
+     "Combat damage: 6 to divide among the blockers. How much to Katilda, Dawnhart Martyr 2/2 (Urza's, Battlefield) (lethal is 2)?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "3",
+    "of": 7,
+    "then": 16
+   },
+   {
+    "ask": [
+     "confirm",
+     "Stensia Uprising",
+     "Yes or no",
+     "END_OF_TURN"
+    ],
+    "say": "Yes",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Activate Olivia's Attendants: {2}{R}: CARDNAME deals 1 damage to any target.",
+    "of": 3,
+    "then": 18
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Olivia's Attendants",
+     "Choose targets",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Urza, 7 life",
+    "of": 5,
+    "then": 19
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Activate Olivia's Attendants: {2}{R}: CARDNAME deals 1 damage to any target.",
+    "of": 3,
+    "then": 20
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Olivia's Attendants",
+     "Choose targets",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Urza, 7 life",
+    "of": 5,
+    "then": 21
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Olivia's Attendants",
+     "Combat damage: 6 to divide among the blockers. How much to Katilda, Dawnhart Martyr 2/2 (Urza's, Battlefield) (lethal is 2)?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "4",
+    "of": 7,
+    "then": 22
+   },
+   {
+    "ask": [
+     "confirm",
+     "Stensia Uprising",
+     "Yes or no",
+     "END_OF_TURN"
+    ],
+    "say": "Yes",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 24
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Olivia's Attendants",
+     "Combat damage: 6 to divide among the blockers. How much to Voice of the Blessed 2/2 (Urza's, Battlefield) (lethal is 2)?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "2",
+    "of": 7,
+    "then": 25
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Activate Blood Token: {1}, {T}, Discard a card, Sacrifice this token: Draw a card.",
+    "of": 9,
+    "then": 26
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "Blood Token",
+     "Discard 1 to pay: Discard a card",
+     "MAIN2"
+    ],
+    "say": "Goldspan Dragon {3}{R}{R} — Creature - Dragon",
+    "of": 2,
+    "then": 27
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Pass priority",
+    "of": 6,
+    "then": 28
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Pass priority (go on to the next step)",
+    "of": 8,
+    "then": 29
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "END_OF_TURN"
+    ],
+    "say": "Pass priority",
+    "of": 7,
+    "then": 30
+   },
+   {
+    "ask": [
+     "confirm",
+     "Stensia Uprising",
+     "Yes or no",
+     "END_OF_TURN"
+    ],
+    "say": "Yes",
+    "of": 2,
+    "then": 31
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "END_OF_TURN"
+    ],
+    "say": "Pass priority",
+    "of": 8,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Activate Olivia's Attendants: {2}{R}: CARDNAME deals 1 damage to any target.",
+    "of": 3,
+    "then": 33
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Olivia's Attendants",
+     "Choose targets",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Urza, 7 life",
+    "of": 5,
+    "then": 34
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Activate Olivia's Attendants: {2}{R}: CARDNAME deals 1 damage to any target.",
+    "of": 3,
+    "then": 35
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Olivia's Attendants",
+     "Choose targets",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Urza, 7 life",
+    "of": 5,
+    "then": -1
+   }
+  ],
+  "cards": [
+   "Blood Token",
+   "Olivia's Attendants"
+  ],
+  "library": "shown",
+  "runs": 24,
+  "opponents_questions": 1,
+  "whole": true
+ },
+ "source": {
+  "published": "Possibility Storm - Innistrad: Crimson Vow #02",
+  "url": "https://i1.wp.com/www.possibilitystorm.com/wp-content/uploads/2021/12/189.-VOW2-scaled.jpg"
+ },
+ "position": {
+  "names": [
+   "Riku of Two Reflections",
+   "Urza"
+  ],
+  "round": 6,
+  "board": [
+   "p0life=20",
+   "p1life=7",
+   "turn=1",
+   "activeplayer=p0",
+   "activephase=MAIN1",
+   "p0hand=Goldspan Dragon;Wolf Strike",
+   "p0library=Opt;Opt;Opt;Opt;Opt;Opt;Opt;Opt;Opt;Opt;Opt;Opt;Opt;Opt;Opt;Opt;Opt;Opt;Opt;Opt;Opt;Opt;Opt;Opt;Opt;Opt;Opt;Opt;Opt;Opt",
+   "p0battlefield=Stensia Uprising;Olivia's Attendants;Mountain;Mountain;Mountain;Mountain;Forest;The Celestus",
+   "p1battlefield=Katilda, Dawnhart Martyr;Yasharn, Implacable Earth;Voice of the Blessed",
+   "p0precast=The Celestus:CustomScript:DB$ DayTime | Value$ Night",
+   "p1library=Plains;Island;Swamp;Mountain;Forest;Plains;Island;Swamp;Mountain;Forest;Plains;Island;Swamp;Mountain;Forest;Plains;Island;Swamp;Mountain;Forest",
+   "p0command=Riku of Two Reflections|IsCommander",
+   "p1command=Urza, Lord High Artificer|IsCommander"
+  ],
+  "copies": [],
+  "commander_damage": [],
+  "commander_casts": [
+   {
+    "owner": 0,
+    "commander": "Riku of Two Reflections",
+    "n": 4
+   },
+   {
+    "owner": 1,
+    "commander": "Urza, Lord High Artificer",
+    "n": 4
+   }
+  ]
+ }
+}

@@ -1,0 +1,372 @@
+{
+ "id": "mtg-puzzles-gaining-experience-bb751",
+ "scored": "won if the game is won before an opponent takes a turn, or by its draw from an empty library",
+ "to_move": "Mizzix of the Izmagnus",
+ "commander": [
+  "Mizzix of the Izmagnus"
+ ],
+ "theme": "MTG Puzzles #01 - Gaining Experience",
+ "shown": {
+  "hands": true,
+  "library": true
+ },
+ "view": {
+  "turn": 1,
+  "round": 6,
+  "phase": "MAIN1",
+  "active_player": "Mizzix of the Izmagnus",
+  "priority_player": "Mizzix of the Izmagnus",
+  "viewer": "Mizzix of the Izmagnus",
+  "is_your_turn": true,
+  "players": [
+   {
+    "name": "Mizzix of the Izmagnus",
+    "life": 5,
+    "alive": true,
+    "hand_count": 3,
+    "library_count": 5,
+    "lands_played_this_turn": 0,
+    "max_land_plays": 1,
+    "command_zone": [
+     {
+      "id": 16,
+      "name": "Mizzix of the Izmagnus",
+      "mana_cost": "{2}{U}{R}",
+      "mana_value": 4,
+      "types": "Legendary Creature - Goblin Wizard",
+      "is_commander": true,
+      "times_cast": 4,
+      "text": "Whenever you cast an instant or sorcery spell with mana value greater than the number of experience counters you have, you get an experience counter.\\nInstant and sorcery spells you cast cost {1} less to cast for each experience counter you have."
+     }
+    ],
+    "battlefield": [
+     {
+      "id": 11,
+      "name": "Mizzix of the Izmagnus",
+      "types": "Legendary Creature - Goblin Wizard",
+      "text": "Whenever you cast an instant or sorcery spell with mana value greater than the number of experience counters you have, you get an experience counter.\\nInstant and sorcery spells you cast cost {1} less to cast for each experience counter you have.",
+      "tapped": true,
+      "power": 2,
+      "toughness": 2
+     },
+     {
+      "id": 12,
+      "name": "Mountain",
+      "types": "Basic Land - Mountain",
+      "text": "({T}: Add {R}.)"
+     },
+     {
+      "id": 13,
+      "name": "Mountain",
+      "types": "Basic Land - Mountain",
+      "text": "({T}: Add {R}.)"
+     },
+     {
+      "id": 14,
+      "name": "Sulfur Falls",
+      "types": "Land",
+      "text": "Sulfur Falls enters tapped unless you control an Island or a Mountain.\\n{T}: Add {U} or {R}."
+     },
+     {
+      "id": 15,
+      "name": "Sulfur Falls",
+      "types": "Land",
+      "text": "Sulfur Falls enters tapped unless you control an Island or a Mountain.\\n{T}: Add {U} or {R}."
+     }
+    ],
+    "lands_total": 4,
+    "lands_untapped": 4,
+    "mana_available": 4,
+    "mana_sources": [
+     "Mountain: {T}: Add {R}.",
+     "Mountain: {T}: Add {R}.",
+     "Sulfur Falls: {T}: Add {U} or {R}.",
+     "Sulfur Falls: {T}: Add {U} or {R}."
+    ],
+    "graveyard": [
+     "Opt",
+     "Volcanic Spray"
+    ],
+    "graveyard_details": [
+     {
+      "name": "Opt",
+      "types": "Instant",
+      "mana_value": 1
+     },
+     {
+      "name": "Volcanic Spray",
+      "types": "Sorcery",
+      "mana_value": 2
+     }
+    ],
+    "graveyard_count": 2,
+    "known_library": [
+     {
+      "name": "Plains",
+      "from_top": 1
+     },
+     {
+      "name": "Forest",
+      "from_bottom": 1
+     },
+     {
+      "name": "Island",
+      "from_top": 2
+     },
+     {
+      "name": "Mountain",
+      "from_bottom": 2
+     },
+     {
+      "name": "Swamp",
+      "from_top": 3
+     }
+    ]
+   },
+   {
+    "name": "Lathril",
+    "life": 4,
+    "alive": true,
+    "hand_count": 0,
+    "library_count": 10,
+    "lands_played_this_turn": 0,
+    "max_land_plays": 1,
+    "command_zone": [
+     {
+      "id": 31,
+      "name": "Lathril, Blade of the Elves",
+      "mana_cost": "{2}{B}{G}",
+      "mana_value": 4,
+      "types": "Legendary Creature - Elf Noble",
+      "is_commander": true,
+      "times_cast": 4,
+      "text": "Menace\\nWhenever Lathril, Blade of the Elves deals combat damage to a player, create that many 1/1 green Elf Warrior creature tokens.\\n{T}, Tap ten untapped Elves you control: Each opponent loses 10 life and you gain 10 life."
+     }
+    ],
+    "battlefield": [
+     {
+      "id": 29,
+      "name": "Nebelgast Herald",
+      "types": "Creature - Spirit",
+      "text": "Flash (You may cast this spell any time you could cast an instant.)\\nFlying\\nWhenever Nebelgast Herald or another Spirit you control enters, tap target creature an opponent controls.",
+      "power": 2,
+      "toughness": 1,
+      "keywords": [
+       "Flash",
+       "Flying"
+      ]
+     },
+     {
+      "id": 30,
+      "name": "Treetop Ambusher",
+      "types": "Creature - Elf Berserker",
+      "text": "Dash {1}{G} (You may cast this spell for its dash cost. If you do, it gains haste, and it's returned from the battlefield to its owner's hand at the beginning of the next end step.)\\nWhenever Treetop Ambusher attacks, target creature you control gets +1/+1 until end of turn.",
+      "power": 2,
+      "toughness": 1,
+      "keywords": [
+       "Dash {1}{G}"
+      ]
+     }
+    ],
+    "lands_total": 0,
+    "lands_untapped": 0,
+    "mana_available": 0,
+    "graveyard": [],
+    "graveyard_count": 0
+   }
+  ],
+  "hand": [
+   {
+    "id": 1,
+    "name": "Banners Raised",
+    "mana_cost": "{R}",
+    "mana_value": 1,
+    "types": "Instant",
+    "oracle_text": "Creatures you control get +1/+0 until end of turn."
+   },
+   {
+    "id": 2,
+    "name": "Electrickery",
+    "mana_cost": "{R}",
+    "mana_value": 1,
+    "types": "Instant",
+    "oracle_text": "Electrickery deals 1 damage to target creature you don't control.\\nOverload {1}{R} (You may cast this spell for its overload cost. If you do, change \"target\" in its text to \"each.\")"
+   },
+   {
+    "id": 3,
+    "name": "Temporary Insanity",
+    "mana_cost": "{3}{R}",
+    "mana_value": 4,
+    "types": "Instant",
+    "oracle_text": "Untap target creature with power less than the number of cards in your graveyard and gain control of it until end of turn. That creature gains haste until end of turn."
+   }
+  ],
+  "stack": [],
+  "recent_log": [],
+  "log_size": 3,
+  "known_texts": {
+   "Opt": "{U} [Instant] Scry 1.\\nDraw a card.",
+   "Volcanic Spray": "{1}{R} [Sorcery] Volcanic Spray deals 1 damage to each creature without flying and each player.\\nFlashback {1}{R} (You may cast this card from your graveyard for its flashback cost. Then exile it.)"
+  }
+ },
+ "kind": {
+  "opponents": 1,
+  "their_life": {
+   "Lathril": 4
+  },
+  "won_by": [
+   "combat damage"
+  ],
+  "plays": 4,
+  "questions": 4,
+  "extra_turns": 0,
+  "shuffles": 0,
+  "attack_wins": "no",
+  "forge_ai_wins_unopposed": false,
+  "random_wins_unopposed": "0/20"
+ },
+ "measure": {
+  "score": 14.4,
+  "bits": 7.9,
+  "decisions": 7,
+  "losing": 7,
+  "trapped": 0,
+  "plays": 3,
+  "forks": 0,
+  "first": [
+   2,
+   5
+  ],
+  "pages": 7
+ },
+ "proof": {
+  "book": [
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Banners Raised {R}",
+    "of": 5,
+    "then": 1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Electrickery {R}",
+    "of": 3,
+    "then": 2
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Electrickery",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Nebelgast Herald 2/1 (Lathril's, Battlefield)",
+    "of": 2,
+    "then": 3
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Temporary Insanity {3}{R}",
+    "of": 2,
+    "then": 4
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Temporary Insanity",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Treetop Ambusher 2/1 (Lathril's, Battlefield)",
+    "of": 2,
+    "then": 5
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Treetop Ambusher 3/1 [Dash {1}{G}, Haste]: Attack Lathril, 4 life, 0 untapped creature(s)",
+    "of": 2,
+    "then": 6
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Treetop Ambusher",
+     "Choose targets",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Treetop Ambusher 3/1 (yours, Battlefield)",
+    "of": 2,
+    "then": -1
+   }
+  ],
+  "cards": [
+   "Banners Raised",
+   "Electrickery",
+   "Temporary Insanity"
+  ],
+  "library": "shown",
+  "runs": 3,
+  "opponents_questions": 0,
+  "whole": true
+ },
+ "source": {
+  "published": "MTG Puzzles #01 - Gaining Experience",
+  "url": "https://mtgpuzzles.com/puzzle/1"
+ },
+ "position": {
+  "names": [
+   "Mizzix of the Izmagnus",
+   "Lathril"
+  ],
+  "round": 6,
+  "board": [
+   "turn=1",
+   "activeplayer=p0",
+   "activephase=MAIN1",
+   "p0life=5",
+   "p0hand=Banners Raised;Electrickery;Temporary Insanity",
+   "p0graveyard=Opt;Volcanic Spray",
+   "p0battlefield=Mizzix of the Izmagnus|Tapped;Mountain;Mountain;Sulfur Falls|NoETBTrigs;Sulfur Falls|NoETBTrigs",
+   "p1life=4",
+   "p1battlefield=Nebelgast Herald;Treetop Ambusher",
+   "p0library=Plains;Island;Swamp;Mountain;Forest",
+   "p1library=Plains;Island;Swamp;Mountain;Forest;Plains;Island;Swamp;Mountain;Forest",
+   "p0command=Mizzix of the Izmagnus|IsCommander",
+   "p1command=Lathril, Blade of the Elves|IsCommander"
+  ],
+  "copies": [],
+  "commander_damage": [],
+  "commander_casts": [
+   {
+    "owner": 0,
+    "commander": "Mizzix of the Izmagnus",
+    "n": 4
+   },
+   {
+    "owner": 1,
+    "commander": "Lathril, Blade of the Elves",
+    "n": 4
+   }
+  ]
+ }
+}

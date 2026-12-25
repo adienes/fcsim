@@ -265,7 +265,7 @@
    "combat damage"
   ],
   "plays": 4,
-  "questions": 15,
+  "questions": 12,
   "extra_turns": 0,
   "shuffles": 0,
   "attack_wins": "no",
@@ -381,7 +381,7 @@
      "Choose targets",
      "END_OF_TURN"
     ],
-    "say": "Geralf's Messenger 3/2 (yours, Battlefield) [Creature - Zombie Illusion]",
+    "say": "Geralf's Messenger 3/2 (yours, Battlefield) [Creature - Zombie Illusion, has: When this creature becomes the target of a spell or ability…]",
     "of": 3,
     "then": 10
    },
@@ -403,9 +403,20 @@
      "You have priority on Wrexial's turn: choose a play or pass",
      "END_OF_TURN"
     ],
-    "say": "Pass priority",
+    "say": "Cast Tragic Slip {B}",
     "of": 2,
     "then": 12
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Tragic Slip",
+     "Choose targets",
+     "END_OF_TURN"
+    ],
+    "say": "Geralf's Messenger 3/2 (yours, Battlefield)",
+    "of": 2,
+    "then": 13
    },
    {
     "ask": [
@@ -416,7 +427,7 @@
     ],
     "say": "Yes",
     "of": 2,
-    "then": 13
+    "then": 14
    },
    {
     "ask": [
@@ -425,53 +436,9 @@
      "Choose a card ",
      "END_OF_TURN"
     ],
-    "say": "Geralf's Messenger 3/2 (yours, Battlefield)",
+    "say": "Geralf's Messenger 4/3 (yours, Battlefield)",
     "of": 3,
-    "then": 14
-   },
-   {
-    "ask": [
-     "choose_action",
-     "",
-     "You have priority on Wrexial's turn: choose a play or pass",
-     "END_OF_TURN"
-    ],
-    "say": "Pass priority",
-    "of": 2,
     "then": 15
-   },
-   {
-    "ask": [
-     "choose_action",
-     "",
-     "You have priority on Wrexial's turn: choose a play or pass",
-     "END_OF_TURN"
-    ],
-    "say": "Pass priority",
-    "of": 2,
-    "then": 16
-   },
-   {
-    "ask": [
-     "choose_action",
-     "",
-     "You have priority on Wrexial's turn: choose a play or pass",
-     "END_OF_TURN"
-    ],
-    "say": "Cast Tragic Slip {B}",
-    "of": 2,
-    "then": 17
-   },
-   {
-    "ask": [
-     "choose_targets",
-     "Tragic Slip",
-     "Choose targets",
-     "END_OF_TURN"
-    ],
-    "say": "Geralf's Messenger 3/2 (yours, Battlefield)",
-    "of": 3,
-    "then": 18
    },
    {
     "ask": [
@@ -481,8 +448,8 @@
      "MAIN1"
     ],
     "say": "Pass priority (go on to the next step)",
-    "of": 1,
-    "then": 19
+    "of": 2,
+    "then": 16
    },
    {
     "ask": [
@@ -491,7 +458,7 @@
      "Declare attackers: one choice for each creature that can attack",
      "COMBAT_DECLARE_ATTACKERS"
     ],
-    "say": "Geralf's Messenger 4/3 [Undying] [Creature - Zombie Illusion]: Attack Wrexial, 7 life, 0 untapped creature(s) / Geralf's Messenger 4/3 [Undying] [Creature - Zombie]: Attack Wrexial, 7 life, 0 untapped creature(s)",
+    "say": "Geralf's Messenger 4/3 [Undying] [Creature - Zombie Illusion, has: When this creature becomes the target of a spell or ability…]: Attack Wrexial, 7 life, 0 untapped creature(s) / Geralf's Messenger 4/3 [Undying] [Creature - Zombie]: Attack Wrexial, 7 life, 0 untapped creature(s)",
     "of": 4,
     "then": -1
    }

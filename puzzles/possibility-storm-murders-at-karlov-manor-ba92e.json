@@ -1,0 +1,2340 @@
+{
+ "id": "possibility-storm-murders-at-karlov-manor-ba92e",
+ "scored": "won if the game is won before an opponent takes a turn, or by its draw from an empty library",
+ "to_move": "Muldrotha",
+ "commander": [
+  "Muldrotha, the Gravetide"
+ ],
+ "theme": "Possibility Storm - Murders at Karlov Manor #03",
+ "shown": {
+  "hands": true,
+  "library": true
+ },
+ "view": {
+  "turn": 1,
+  "round": 6,
+  "phase": "MAIN1",
+  "active_player": "Muldrotha",
+  "priority_player": "Muldrotha",
+  "viewer": "Muldrotha",
+  "is_your_turn": true,
+  "players": [
+   {
+    "name": "Muldrotha",
+    "life": 5,
+    "alive": true,
+    "hand_count": 5,
+    "library_count": 18,
+    "lands_played_this_turn": 0,
+    "max_land_plays": 1,
+    "command_zone": [
+     {
+      "id": 34,
+      "name": "Muldrotha, the Gravetide",
+      "mana_cost": "{3}{B}{G}{U}",
+      "mana_value": 6,
+      "types": "Legendary Creature - Elemental Avatar",
+      "is_commander": true,
+      "times_cast": 4,
+      "text": "During each of your turns, you may play a land and cast a permanent spell of each permanent type from your graveyard. (If a card has multiple permanent types, choose one as you play it.)"
+     }
+    ],
+    "battlefield": [
+     {
+      "id": 25,
+      "name": "Plant Token",
+      "types": "Creature - Plant",
+      "power": 1,
+      "toughness": 2,
+      "counters": {
+       "+1/+1": 1
+      }
+     },
+     {
+      "id": 24,
+      "name": "Insidious Roots",
+      "types": "Enchantment",
+      "text": "Creature tokens you control have \"{T}: Add one mana of any color.\"\\nWhenever one or more creature cards leave your graveyard, create a 0/1 green Plant creature token, then put a +1/+1 counter on each Plant you control."
+     },
+     {
+      "id": 26,
+      "name": "Tyvar, Jubilant Brawler",
+      "types": "Legendary Planeswalker - Tyvar",
+      "text": "You may activate abilities of creatures you control as though those creatures had haste.\\n[+1]: Untap up to one target creature.\\n[-2]: Mill three cards, then you may return a creature card with mana value 2 or less from your graveyard to the battlefield.",
+      "counters": {
+       "Loyalty": 1
+      }
+     },
+     {
+      "id": 27,
+      "name": "Agatha's Soul Cauldron",
+      "types": "Legendary Artifact",
+      "text": "You may spend mana as though it were mana of any color to activate abilities of creatures you control.\\nCreatures you control with +1/+1 counters on them have all activated abilities of all creature cards exiled with Agatha's Soul Cauldron.\\n{T}: Exile target card from a graveyard. When a creature card is exiled this way, put a +1/+1 counter on target creature you control."
+     },
+     {
+      "id": 28,
+      "name": "Restless Cottage",
+      "types": "Land",
+      "text": "Restless Cottage enters tapped.\\n{T}: Add {B} or {G}.\\n{2}{B}{G}: Restless Cottage becomes a 4/4 black and green Horror creature until end of turn. It's still a land.\\nWhenever Restless Cottage attacks, create a Food token and exile up to one target card from a graveyard."
+     },
+     {
+      "id": 29,
+      "name": "Restless Cottage",
+      "types": "Land",
+      "text": "Restless Cottage enters tapped.\\n{T}: Add {B} or {G}.\\n{2}{B}{G}: Restless Cottage becomes a 4/4 black and green Horror creature until end of turn. It's still a land.\\nWhenever Restless Cottage attacks, create a Food token and exile up to one target card from a graveyard."
+     },
+     {
+      "id": 30,
+      "name": "Restless Cottage",
+      "types": "Land",
+      "text": "Restless Cottage enters tapped.\\n{T}: Add {B} or {G}.\\n{2}{B}{G}: Restless Cottage becomes a 4/4 black and green Horror creature until end of turn. It's still a land.\\nWhenever Restless Cottage attacks, create a Food token and exile up to one target card from a graveyard."
+     },
+     {
+      "id": 31,
+      "name": "Restless Vinestalk",
+      "types": "Land",
+      "text": "Restless Vinestalk enters tapped.\\n{T}: Add {G} or {U}.\\n{3}{G}{U}:Until end of turn, Restless Vinestalk becomes a 5/5 green and blue Plant creature with trample. It's still a land.\\nWhenever Restless Vinestalk attacks, up to one other target creature has base power and toughness 3/3 until end of turn."
+     },
+     {
+      "id": 32,
+      "name": "Restless Vinestalk",
+      "types": "Land",
+      "text": "Restless Vinestalk enters tapped.\\n{T}: Add {G} or {U}.\\n{3}{G}{U}:Until end of turn, Restless Vinestalk becomes a 5/5 green and blue Plant creature with trample. It's still a land.\\nWhenever Restless Vinestalk attacks, up to one other target creature has base power and toughness 3/3 until end of turn."
+     },
+     {
+      "id": 33,
+      "name": "Restless Vinestalk",
+      "types": "Land",
+      "text": "Restless Vinestalk enters tapped.\\n{T}: Add {G} or {U}.\\n{3}{G}{U}:Until end of turn, Restless Vinestalk becomes a 5/5 green and blue Plant creature with trample. It's still a land.\\nWhenever Restless Vinestalk attacks, up to one other target creature has base power and toughness 3/3 until end of turn."
+     }
+    ],
+    "lands_total": 6,
+    "lands_untapped": 6,
+    "mana_available": 7,
+    "mana_sources": [
+     "Plant Token: {T}: Add one mana of any color.",
+     "Restless Cottage: {T}: Add {B} or {G}.",
+     "Restless Cottage: {T}: Add {B} or {G}.",
+     "Restless Cottage: {T}: Add {B} or {G}.",
+     "Restless Vinestalk: {T}: Add {G} or {U}.",
+     "Restless Vinestalk: {T}: Add {G} or {U}.",
+     "Restless Vinestalk: {T}: Add {G} or {U}."
+    ],
+    "graveyard": [],
+    "graveyard_count": 0,
+    "known_library": [
+     {
+      "name": "Forensic Researcher",
+      "from_top": 1
+     },
+     {
+      "name": "Opt",
+      "from_bottom": 1
+     },
+     {
+      "name": "Kami of Whispered Hopes",
+      "from_top": 2
+     },
+     {
+      "name": "Opt",
+      "from_bottom": 2
+     },
+     {
+      "name": "Opt",
+      "from_top": 3
+     },
+     {
+      "name": "Fauna Shaman",
+      "from_bottom": 3
+     },
+     {
+      "name": "Forensic Researcher",
+      "from_top": 4
+     },
+     {
+      "name": "Placid Rottentail",
+      "from_bottom": 4
+     },
+     {
+      "name": "Kami of Whispered Hopes",
+      "from_top": 5
+     },
+     {
+      "name": "Fauna Shaman",
+      "from_bottom": 5
+     },
+     {
+      "name": "Kami of Whispered Hopes",
+      "from_top": 6
+     },
+     {
+      "name": "Opt",
+      "from_bottom": 6
+     },
+     {
+      "name": "Placid Rottentail",
+      "from_top": 7
+     },
+     {
+      "name": "Opt",
+      "from_bottom": 7
+     },
+     {
+      "name": "Placid Rottentail",
+      "from_top": 8
+     },
+     {
+      "name": "Opt",
+      "from_bottom": 8
+     },
+     {
+      "name": "Forensic Researcher",
+      "from_top": 9
+     },
+     {
+      "name": "Fauna Shaman",
+      "from_bottom": 9
+     }
+    ]
+   },
+   {
+    "name": "Wrexial",
+    "life": 43,
+    "alive": true,
+    "hand_count": 0,
+    "library_count": 10,
+    "lands_played_this_turn": 0,
+    "max_land_plays": 1,
+    "command_zone": [
+     {
+      "id": 50,
+      "name": "Wrexial, the Risen Deep",
+      "mana_cost": "{3}{U}{U}{B}",
+      "mana_value": 6,
+      "types": "Legendary Creature - Kraken",
+      "is_commander": true,
+      "times_cast": 4,
+      "text": "Islandwalk, swampwalk (This creature can't be blocked as long as defending player controls an Island or a Swamp.)\\nWhenever Wrexial, the Risen Deep deals combat damage to a player, you may cast target instant or sorcery card from that player's graveyard without paying its mana cost. If that spell would be put into a graveyard this turn, exile it instead."
+     }
+    ],
+    "battlefield": [
+     {
+      "id": 48,
+      "name": "Voja Fenstalker",
+      "types": "Legendary Creature - Wolf",
+      "text": "Trample",
+      "power": 5,
+      "toughness": 5,
+      "keywords": [
+       "Trample"
+      ]
+     },
+     {
+      "id": 47,
+      "name": "Tolsimir, Midnight's Light",
+      "types": "Legendary Creature - Elf Scout",
+      "text": "Lifelink\\nWhen Tolsimir, Midnight's Light enters, create Voja Fenstalker, a legendary 5/5 green and white Wolf creature token with trample.\\nWhenever a Wolf you control attacks, if Tolsimir attacked this combat, target creature an opponent controls blocks that Wolf this combat if able.",
+      "power": 3,
+      "toughness": 2,
+      "keywords": [
+       "Lifelink"
+      ]
+     },
+     {
+      "id": 49,
+      "name": "Axebane Ferox",
+      "types": "Creature - Beast",
+      "text": "Deathtouch, haste\\nWard—Collect evidence 4. (Whenever this creature becomes the target of a spell or ability an opponent controls, counter it unless that player exiles cards with total mana value 4 or greater from their graveyard.)",
+      "power": 4,
+      "toughness": 4,
+      "keywords": [
+       "Deathtouch",
+       "Haste",
+       "Ward—Collect evidence 4."
+      ]
+     }
+    ],
+    "lands_total": 0,
+    "lands_untapped": 0,
+    "mana_available": 0,
+    "graveyard": [],
+    "graveyard_count": 0
+   }
+  ],
+  "hand": [
+   {
+    "id": 1,
+    "name": "Rankle's Prank",
+    "mana_cost": "{2}{B}{B}",
+    "mana_value": 4,
+    "types": "Sorcery",
+    "oracle_text": "Choose one or more —\\n• Each player discards two cards.\\n• Each player loses 4 life.\\n• Each player sacrifices two creatures."
+   },
+   {
+    "id": 2,
+    "name": "Fauna Shaman",
+    "mana_cost": "{1}{G}",
+    "mana_value": 2,
+    "types": "Creature - Elf Shaman",
+    "oracle_text": "{G}, {T}, Discard a creature card: Search your library for a creature card, reveal it, put it into your hand, then shuffle.",
+    "power": 2,
+    "toughness": 2
+   },
+   {
+    "id": 3,
+    "name": "Placid Rottentail",
+    "mana_cost": "{G}",
+    "mana_value": 1,
+    "types": "Creature - Fungus Rabbit",
+    "oracle_text": "Vigilance\\n{2}{G}, Exile Placid Rottentail from your graveyard: Put two +1/+1 counters on target creature. Activate only as a sorcery.",
+    "power": 1,
+    "toughness": 1
+   },
+   {
+    "id": 4,
+    "name": "Kami of Whispered Hopes",
+    "mana_cost": "{2}{G}",
+    "mana_value": 3,
+    "types": "Creature - Spirit",
+    "oracle_text": "If one or more +1/+1 counters would be put on a permanent you control, that many plus one +1/+1 counters are put on that permanent instead.\\n{T}: Add X mana of any one color, where X is Kami of Whispered Hopes's power.",
+    "power": 1,
+    "toughness": 1
+   },
+   {
+    "id": 5,
+    "name": "Forensic Researcher",
+    "mana_cost": "{2}{U}",
+    "mana_value": 3,
+    "types": "Creature - Merfolk Detective",
+    "oracle_text": "{T}: Untap another target permanent you control.\\n{T}, Collect evidence 3: Tap target creature you don't control. (To collect evidence 3, exile cards with total mana value 3 or greater from your graveyard.)",
+    "power": 1,
+    "toughness": 3
+   }
+  ],
+  "stack": [],
+  "recent_log": [],
+  "log_size": 10,
+  "known_texts": {
+   "Forensic Researcher": "{2}{U} [Creature - Merfolk Detective 1/3] {T}: Untap another target permanent you control.\\n{T}, Collect evidence 3: Tap target creature you don't control. (To collect evidence 3, exile cards with total mana value 3 or greater from your graveyard.)",
+   "Kami of Whispered Hopes": "{2}{G} [Creature - Spirit 1/1] If one or more +1/+1 counters would be put on a permanent you control, that many plus one +1/+1 counters are put on that permanent instead.\\n{T}: Add X mana of any one color, where X is Kami of Whispered Hopes's power.",
+   "Opt": "{U} [Instant] Scry 1.\\nDraw a card.",
+   "Placid Rottentail": "{G} [Creature - Fungus Rabbit 1/1] Vigilance\\n{2}{G}, Exile Placid Rottentail from your graveyard: Put two +1/+1 counters on target creature. Activate only as a sorcery.",
+   "Fauna Shaman": "{1}{G} [Creature - Elf Shaman 2/2] {G}, {T}, Discard a creature card: Search your library for a creature card, reveal it, put it into your hand, then shuffle."
+  }
+ },
+ "kind": {
+  "opponents": 1,
+  "their_life": {
+   "Wrexial": 43
+  },
+  "won_by": [
+   "combat damage"
+  ],
+  "plays": 39,
+  "questions": 74,
+  "extra_turns": 0,
+  "shuffles": 5,
+  "attack_wins": "no",
+  "forge_ai_wins_unopposed": false,
+  "random_wins_unopposed": "0/20"
+ },
+ "measure": {},
+ "proof": {
+  "book": [
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Activate Restless Cottage: {T}: Add {B} or {G}.",
+    "of": 16,
+    "then": 1
+   },
+   {
+    "ask": [
+     "choose_entity",
+     "Restless Cottage",
+     "Select Mana to Produce",
+     "MAIN1"
+    ],
+    "say": "green",
+    "of": 2,
+    "then": 2
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Activate Restless Cottage: {T}: Add {B} or {G}.",
+    "of": 16,
+    "then": 3
+   },
+   {
+    "ask": [
+     "choose_entity",
+     "Restless Cottage",
+     "Select Mana to Produce",
+     "MAIN1"
+    ],
+    "say": "green",
+    "of": 2,
+    "then": 4
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Fauna Shaman {1}{G}",
+    "of": 16,
+    "then": 5
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 7,
+    "then": 6
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Activate Restless Cottage: {T}: Add {B} or {G}.",
+    "of": 13,
+    "then": 7
+   },
+   {
+    "ask": [
+     "choose_entity",
+     "Restless Cottage",
+     "Select Mana to Produce",
+     "MAIN1"
+    ],
+    "say": "green",
+    "of": 2,
+    "then": 8
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Activate Fauna Shaman: {G}, {T}, Discard a creature card: Search your library for a Creature card and put it into your hand. Then shuffle.",
+    "of": 11,
+    "then": 9
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "Fauna Shaman",
+     "Discard 1 to pay: Discard a creature card",
+     "MAIN1"
+    ],
+    "say": "Forensic Researcher {2}{U} — Creature - Merfolk Detective",
+    "of": 3,
+    "then": 10
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 7,
+    "then": 11
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "Fauna Shaman",
+     "Select a card from your library",
+     "MAIN1"
+    ],
+    "say": "Kami of Whispered Hopes {2}{G} — Creature - Spirit (3 copies)",
+    "of": 5,
+    "then": 12
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Activate Restless Vinestalk: {T}: Add {G} or {U}.",
+    "of": 11,
+    "then": 13
+   },
+   {
+    "ask": [
+     "choose_entity",
+     "Restless Vinestalk",
+     "Select Mana to Produce",
+     "MAIN1"
+    ],
+    "say": "green",
+    "of": 2,
+    "then": 14
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Activate Restless Vinestalk: {T}: Add {G} or {U}.",
+    "of": 11,
+    "then": 15
+   },
+   {
+    "ask": [
+     "choose_entity",
+     "Restless Vinestalk",
+     "Select Mana to Produce",
+     "MAIN1"
+    ],
+    "say": "green",
+    "of": 2,
+    "then": 16
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Activate Restless Vinestalk: {T}: Add {G} or {U}.",
+    "of": 11,
+    "then": 17
+   },
+   {
+    "ask": [
+     "choose_entity",
+     "Restless Vinestalk",
+     "Select Mana to Produce",
+     "MAIN1"
+    ],
+    "say": "green",
+    "of": 2,
+    "then": 18
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Kami of Whispered Hopes {2}{G}",
+    "of": 10,
+    "then": 19
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 20
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Activate Agatha's Soul Cauldron: {T}: Exile target card from a graveyard. When a creature card is exiled this way, put a +1/+1 counter on target creature you control.",
+    "of": 6,
+    "then": 21
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "",
+     "Order your simultaneous triggers: list all of them, the first to resolve first",
+     "MAIN1"
+    ],
+    "say": "Agatha's Soul Cauldron (trigger) / Insidious Roots (trigger)",
+    "of": 1,
+    "then": 22
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Agatha's Soul Cauldron",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Kami of Whispered Hopes 1/1 (yours, Battlefield)",
+    "of": 3,
+    "then": 23
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 4,
+    "then": 24
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 8,
+    "then": 25
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Activate Forensic Researcher (Plant Token): {T}: Untap another target permanent you control. [+1/+1 3]",
+    "of": 17,
+    "then": 26
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Plant Token",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Fauna Shaman 2/2 (yours, Battlefield)",
+    "of": 8,
+    "then": 27
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 8,
+    "then": 28
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Activate Kami of Whispered Hopes: {T}: Add X mana of any one color, where X is CARDNAME's power.",
+    "of": 13,
+    "then": 29
+   },
+   {
+    "ask": [
+     "choose_entity",
+     "Kami of Whispered Hopes",
+     "Select Mana to Produce",
+     "MAIN1"
+    ],
+    "say": "blue",
+    "of": 5,
+    "then": 30
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Activate Fauna Shaman: {G}, {T}, Discard a creature card: Search your library for a Creature card and put it into your hand. Then shuffle.",
+    "of": 7,
+    "then": 31
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "Fauna Shaman",
+     "Discard 1 to pay: Discard a creature card",
+     "MAIN1"
+    ],
+    "say": "Kami of Whispered Hopes {2}{G} — Creature - Spirit",
+    "of": 2,
+    "then": 32
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 4,
+    "then": 33
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "Fauna Shaman",
+     "Select a card from your library",
+     "MAIN1"
+    ],
+    "say": "Kami of Whispered Hopes {2}{G} — Creature - Spirit (2 copies)",
+    "of": 5,
+    "then": 34
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Activate Forensic Researcher (Plant Token): {T}: Untap another target permanent you control.",
+    "of": 7,
+    "then": 35
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Plant Token",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Agatha's Soul Cauldron (yours, Battlefield)",
+    "of": 8,
+    "then": 36
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Activate Tyvar, Jubilant Brawler: +1: Untap up to one target creature.",
+    "of": 3,
+    "then": 37
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Tyvar, Jubilant Brawler",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Plant Token 3/4 (yours, Battlefield)",
+    "of": 8,
+    "then": 38
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 39
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Activate Agatha's Soul Cauldron: {T}: Exile target card from a graveyard. When a creature card is exiled this way, put a +1/+1 counter on target creature you control.",
+    "of": 7,
+    "then": 40
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 4,
+    "then": 41
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "",
+     "Order your simultaneous triggers: list all of them, the first to resolve first",
+     "MAIN1"
+    ],
+    "say": "Agatha's Soul Cauldron (trigger) / Insidious Roots (trigger)",
+    "of": 1,
+    "then": 42
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Agatha's Soul Cauldron",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Plant Token 3/4 (yours, Battlefield)",
+    "of": 4,
+    "then": 43
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 7,
+    "then": 44
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 7,
+    "then": 45
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Activate Kami of Whispered Hopes (Plant Token): {T}: Add X mana of any one color, where X is CARDNAME's power. [+1/+1 7]",
+    "of": 16,
+    "then": 46
+   },
+   {
+    "ask": [
+     "choose_entity",
+     "Plant Token",
+     "Select Mana to Produce",
+     "MAIN1"
+    ],
+    "say": "green",
+    "of": 5,
+    "then": 47
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Kami of Whispered Hopes {2}{G}",
+    "of": 13,
+    "then": 48
+   },
+   {
+    "ask": [
+     "choose_modes",
+     "Kami of Whispered Hopes",
+     "Which of your floating mana pays {2}{G}",
+     "MAIN1"
+    ],
+    "say": "Pay with {G}{G}{G}, keep {U}{U}{G}{G}{G}{G}",
+    "of": 3,
+    "then": 49
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 10,
+    "then": 50
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Activate Forensic Researcher (Plant Token): {T}: Untap another target permanent you control.",
+    "of": 13,
+    "then": 51
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Plant Token",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Fauna Shaman 2/2 (yours, Battlefield)",
+    "of": 10,
+    "then": 52
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 8,
+    "then": 53
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Activate Fauna Shaman: {G}, {T}, Discard a creature card: Search your library for a Creature card and put it into your hand. Then shuffle.",
+    "of": 10,
+    "then": 54
+   },
+   {
+    "ask": [
+     "choose_modes",
+     "Fauna Shaman",
+     "Which of your floating mana pays {G}",
+     "MAIN1"
+    ],
+    "say": "Pay with {G}, keep {U}{U}{G}{G}{G}",
+    "of": 2,
+    "then": 55
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 8,
+    "then": 56
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "Fauna Shaman",
+     "Select a card from your library",
+     "MAIN1"
+    ],
+    "say": "Placid Rottentail {G} — Creature - Fungus Rabbit (3 copies)",
+    "of": 5,
+    "then": 57
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Activate Placid Rottentail from graveyard: {2}{G}, Exile CARDNAME from your graveyard: Put two +1/+1 counters on target creature. Activate only as a sorcery.",
+    "of": 10,
+    "then": 58
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Placid Rottentail",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Kami of Whispered Hopes 1/1 (yours, Battlefield)",
+    "of": 9,
+    "then": 59
+   },
+   {
+    "ask": [
+     "choose_modes",
+     "Placid Rottentail",
+     "Which of your floating mana pays {2}{G}",
+     "MAIN1"
+    ],
+    "say": "Pay with {G}{G}{G}, keep {U}{U}",
+    "of": 3,
+    "then": 60
+   },
+   {
+    "ask": [
+     "choose_entity",
+     "",
+     "Choose the replacement effect to apply first",
+     "MAIN1"
+    ],
+    "say": "Kami of Whispered Hopes: If one or more +1/+1 counters would be put on a permanent you control, that many plus one +1/+1 counters are put on that permanent instead.",
+    "of": 1,
+    "then": 61
+   },
+   {
+    "ask": [
+     "choose_entity",
+     "",
+     "Choose the replacement effect to apply first",
+     "MAIN1"
+    ],
+    "say": "Kami of Whispered Hopes: If one or more +1/+1 counters would be put on a permanent you control, that many plus one +1/+1 counters are put on that permanent instead.",
+    "of": 1,
+    "then": 62
+   },
+   {
+    "ask": [
+     "choose_entity",
+     "",
+     "Choose the replacement effect to apply first",
+     "MAIN1"
+    ],
+    "say": "Kami of Whispered Hopes: If one or more +1/+1 counters would be put on a permanent you control, that many plus one +1/+1 counters are put on that permanent instead.",
+    "of": 1,
+    "then": 63
+   },
+   {
+    "ask": [
+     "choose_entity",
+     "",
+     "Choose the replacement effect to apply first",
+     "MAIN1"
+    ],
+    "say": "Kami of Whispered Hopes: If one or more +1/+1 counters would be put on a permanent you control, that many plus one +1/+1 counters are put on that permanent instead.",
+    "of": 1,
+    "then": 64
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 11,
+    "then": 65
+   },
+   {
+    "ask": [
+     "choose_entity",
+     "",
+     "Choose the replacement effect to apply first",
+     "MAIN1"
+    ],
+    "say": "Kami of Whispered Hopes: If one or more +1/+1 counters would be put on a permanent you control, that many plus one +1/+1 counters are put on that permanent instead.",
+    "of": 1,
+    "then": 66
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Activate Forensic Researcher (Kami of Whispered Hopes): {T}: Untap another target permanent you control.",
+    "of": 14,
+    "then": 67
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Kami of Whispered Hopes",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Plant Token 10/11 (yours, Battlefield)",
+    "of": 11,
+    "then": 68
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 7,
+    "then": 69
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Activate Kami of Whispered Hopes (Plant Token): {T}: Add X mana of any one color, where X is CARDNAME's power. [+1/+1 10]",
+    "of": 16,
+    "then": 70
+   },
+   {
+    "ask": [
+     "choose_entity",
+     "Plant Token",
+     "Select Mana to Produce",
+     "MAIN1"
+    ],
+    "say": "green",
+    "of": 5,
+    "then": 71
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Activate Forensic Researcher (Plant Token): {T}: Untap another target permanent you control.",
+    "of": 13,
+    "then": 72
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Plant Token",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Fauna Shaman 2/2 (yours, Battlefield)",
+    "of": 11,
+    "then": 73
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 4,
+    "then": 74
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Activate Fauna Shaman: {G}, {T}, Discard a creature card: Search your library for a Creature card and put it into your hand. Then shuffle.",
+    "of": 6,
+    "then": 75
+   },
+   {
+    "ask": [
+     "choose_modes",
+     "Fauna Shaman",
+     "Which of your floating mana pays {G}",
+     "MAIN1"
+    ],
+    "say": "Pay with {U}, keep {U}{G}{G}{G}{G}{G}{G}{G}{G}{G}{G}",
+    "of": 2,
+    "then": 76
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 4,
+    "then": 77
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "Fauna Shaman",
+     "Select a card from your library",
+     "MAIN1"
+    ],
+    "say": "Placid Rottentail {G} — Creature - Fungus Rabbit (2 copies)",
+    "of": 5,
+    "then": 78
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Activate Placid Rottentail from graveyard: {2}{G}, Exile CARDNAME from your graveyard: Put two +1/+1 counters on target creature. Activate only as a sorcery.",
+    "of": 6,
+    "then": 79
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Placid Rottentail",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Plant Token 10/11 (yours, Battlefield)",
+    "of": 10,
+    "then": 80
+   },
+   {
+    "ask": [
+     "choose_modes",
+     "Placid Rottentail",
+     "Which of your floating mana pays {2}{G}",
+     "MAIN1"
+    ],
+    "say": "Pay with {G}{G}{G}, keep {U}{G}{G}{G}{G}{G}{G}{G}",
+    "of": 2,
+    "then": 81
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 4,
+    "then": 82
+   },
+   {
+    "ask": [
+     "choose_entity",
+     "",
+     "Choose the replacement effect to apply first",
+     "MAIN1"
+    ],
+    "say": "Kami of Whispered Hopes: If one or more +1/+1 counters would be put on a permanent you control, that many plus one +1/+1 counters are put on that permanent instead.",
+    "of": 1,
+    "then": 83
+   },
+   {
+    "ask": [
+     "choose_entity",
+     "",
+     "Choose the replacement effect to apply first",
+     "MAIN1"
+    ],
+    "say": "Kami of Whispered Hopes: If one or more +1/+1 counters would be put on a permanent you control, that many plus one +1/+1 counters are put on that permanent instead.",
+    "of": 1,
+    "then": 84
+   },
+   {
+    "ask": [
+     "choose_entity",
+     "",
+     "Choose the replacement effect to apply first",
+     "MAIN1"
+    ],
+    "say": "Kami of Whispered Hopes: If one or more +1/+1 counters would be put on a permanent you control, that many plus one +1/+1 counters are put on that permanent instead.",
+    "of": 1,
+    "then": 85
+   },
+   {
+    "ask": [
+     "choose_entity",
+     "",
+     "Choose the replacement effect to apply first",
+     "MAIN1"
+    ],
+    "say": "Kami of Whispered Hopes: If one or more +1/+1 counters would be put on a permanent you control, that many plus one +1/+1 counters are put on that permanent instead.",
+    "of": 1,
+    "then": 86
+   },
+   {
+    "ask": [
+     "choose_entity",
+     "",
+     "Choose the replacement effect to apply first",
+     "MAIN1"
+    ],
+    "say": "Kami of Whispered Hopes: If one or more +1/+1 counters would be put on a permanent you control, that many plus one +1/+1 counters are put on that permanent instead.",
+    "of": 1,
+    "then": 87
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 10,
+    "then": 88
+   },
+   {
+    "ask": [
+     "choose_entity",
+     "",
+     "Choose the replacement effect to apply first",
+     "MAIN1"
+    ],
+    "say": "Kami of Whispered Hopes: If one or more +1/+1 counters would be put on a permanent you control, that many plus one +1/+1 counters are put on that permanent instead.",
+    "of": 1,
+    "then": 89
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Activate Forensic Researcher (Plant Token): {T}: Untap another target permanent you control.",
+    "of": 12,
+    "then": 90
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Plant Token",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Fauna Shaman 2/2 (yours, Battlefield)",
+    "of": 12,
+    "then": 91
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 4,
+    "then": 92
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Activate Fauna Shaman: {G}, {T}, Discard a creature card: Search your library for a Creature card and put it into your hand. Then shuffle.",
+    "of": 6,
+    "then": 93
+   },
+   {
+    "ask": [
+     "choose_modes",
+     "Fauna Shaman",
+     "Which of your floating mana pays {G}",
+     "MAIN1"
+    ],
+    "say": "Pay with {G}, keep {U}{G}{G}{G}{G}{G}{G}",
+    "of": 2,
+    "then": 94
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 4,
+    "then": 95
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "Fauna Shaman",
+     "Select a card from your library",
+     "MAIN1"
+    ],
+    "say": "Placid Rottentail {G} — Creature - Fungus Rabbit",
+    "of": 5,
+    "then": 96
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Placid Rottentail {G}",
+    "of": 6,
+    "then": 97
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 4,
+    "then": 98
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Activate Placid Rottentail from graveyard: {2}{G}, Exile CARDNAME from your graveyard: Put two +1/+1 counters on target creature. Activate only as a sorcery.",
+    "of": 5,
+    "then": 99
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Placid Rottentail",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Placid Rottentail 1/1 (yours, Battlefield)",
+    "of": 12,
+    "then": 100
+   },
+   {
+    "ask": [
+     "choose_modes",
+     "Placid Rottentail",
+     "Which of your floating mana pays {2}{G}",
+     "MAIN1"
+    ],
+    "say": "Pay with {G}{G}{G}, keep {U}{G}{G}",
+    "of": 2,
+    "then": 101
+   },
+   {
+    "ask": [
+     "choose_entity",
+     "",
+     "Choose the replacement effect to apply first",
+     "MAIN1"
+    ],
+    "say": "Kami of Whispered Hopes: If one or more +1/+1 counters would be put on a permanent you control, that many plus one +1/+1 counters are put on that permanent instead.",
+    "of": 1,
+    "then": 102
+   },
+   {
+    "ask": [
+     "choose_entity",
+     "",
+     "Choose the replacement effect to apply first",
+     "MAIN1"
+    ],
+    "say": "Kami of Whispered Hopes: If one or more +1/+1 counters would be put on a permanent you control, that many plus one +1/+1 counters are put on that permanent instead.",
+    "of": 1,
+    "then": 103
+   },
+   {
+    "ask": [
+     "choose_entity",
+     "",
+     "Choose the replacement effect to apply first",
+     "MAIN1"
+    ],
+    "say": "Kami of Whispered Hopes: If one or more +1/+1 counters would be put on a permanent you control, that many plus one +1/+1 counters are put on that permanent instead.",
+    "of": 1,
+    "then": 104
+   },
+   {
+    "ask": [
+     "choose_entity",
+     "",
+     "Choose the replacement effect to apply first",
+     "MAIN1"
+    ],
+    "say": "Kami of Whispered Hopes: If one or more +1/+1 counters would be put on a permanent you control, that many plus one +1/+1 counters are put on that permanent instead.",
+    "of": 1,
+    "then": 105
+   },
+   {
+    "ask": [
+     "choose_entity",
+     "",
+     "Choose the replacement effect to apply first",
+     "MAIN1"
+    ],
+    "say": "Kami of Whispered Hopes: If one or more +1/+1 counters would be put on a permanent you control, that many plus one +1/+1 counters are put on that permanent instead.",
+    "of": 1,
+    "then": 106
+   },
+   {
+    "ask": [
+     "choose_entity",
+     "",
+     "Choose the replacement effect to apply first",
+     "MAIN1"
+    ],
+    "say": "Kami of Whispered Hopes: If one or more +1/+1 counters would be put on a permanent you control, that many plus one +1/+1 counters are put on that permanent instead.",
+    "of": 1,
+    "then": 107
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 10,
+    "then": 108
+   },
+   {
+    "ask": [
+     "choose_entity",
+     "",
+     "Choose the replacement effect to apply first",
+     "MAIN1"
+    ],
+    "say": "Kami of Whispered Hopes: If one or more +1/+1 counters would be put on a permanent you control, that many plus one +1/+1 counters are put on that permanent instead.",
+    "of": 1,
+    "then": 109
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Activate Forensic Researcher (Placid Rottentail): {T}: Untap another target permanent you control.",
+    "of": 13,
+    "then": 110
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Placid Rottentail",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Plant Token 20/21 (yours, Battlefield)",
+    "of": 14,
+    "then": 111
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 10,
+    "then": 112
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Activate Kami of Whispered Hopes (Plant Token): {T}: Add X mana of any one color, where X is CARDNAME's power. [+1/+1 20]",
+    "of": 15,
+    "then": 113
+   },
+   {
+    "ask": [
+     "choose_entity",
+     "Plant Token",
+     "Select Mana to Produce",
+     "MAIN1"
+    ],
+    "say": "black",
+    "of": 5,
+    "then": 114
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Activate Restless Vinestalk: {3}{G}{U}: Until end of turn, CARDNAME becomes a 5/5 green and blue Plant creature with trample. It's still a land.",
+    "of": 12,
+    "then": 115
+   },
+   {
+    "ask": [
+     "choose_modes",
+     "Restless Vinestalk",
+     "Which of your floating mana pays {3}{G}{U}",
+     "MAIN1"
+    ],
+    "say": "Pay with {U}{B}{B}{B}{G}, keep {B}{B}{B}{B}{B}{B}{B}{B}{B}{B}{B}{B}{B}{B}{B}{B}{B}{G}",
+    "of": 2,
+    "then": 116
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 10,
+    "then": 117
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Rankle's Prank {2}{B}{B}",
+    "of": 12,
+    "then": 118
+   },
+   {
+    "ask": [
+     "choose_modes",
+     "Rankle's Prank",
+     "Choose modes",
+     "MAIN1"
+    ],
+    "say": "Each player loses 4 life. / Each player sacrifices two creatures.",
+    "of": 7,
+    "then": 119
+   },
+   {
+    "ask": [
+     "choose_modes",
+     "Rankle's Prank",
+     "Which of your floating mana pays {2}{B}{B}",
+     "MAIN1"
+    ],
+    "say": "Pay with {B}{B}{B}{B}, keep {B}{B}{B}{B}{B}{B}{B}{B}{B}{B}{B}{B}{B}{G}",
+    "of": 2,
+    "then": 120
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 10,
+    "then": 121
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "Rankle's Prank",
+     "Sacrifice 2 creature",
+     "MAIN1"
+    ],
+    "say": "Kami of Whispered Hopes {2}{G} — Creature - Spirit [+1/+1 2] / Placid Rottentail {G} — Creature - Fungus Rabbit",
+    "of": 55,
+    "then": 122
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "Rankle's Prank",
+     "Sacrifice 2 creature",
+     "MAIN1"
+    ],
+    "if": {
+     "Tolsimir, Midnight's Light {2}{G}{W}{W} — Legendary Creature - Elf Scout / Voja Fenstalker — Legendary Creature - Wolf": 123,
+     "Axebane Ferox {2}{G}{G} — Creature - Beast / Voja Fenstalker — Legendary Creature - Wolf": 142,
+     "Axebane Ferox {2}{G}{G} — Creature - Beast / Tolsimir, Midnight's Light {2}{G}{W}{W} — Legendary Creature - Elf Scout": 159
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Activate Placid Rottentail from graveyard: {2}{G}, Exile CARDNAME from your graveyard: Put two +1/+1 counters on target creature. Activate only as a sorcery.",
+    "of": 13,
+    "then": 124
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Placid Rottentail",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Plant Token 20/21 (yours, Battlefield)",
+    "of": 10,
+    "then": 125
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 9,
+    "then": 126
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 15,
+    "then": 127
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Activate Forensic Researcher (Plant Token): {T}, Collect evidence 3: Tap target creature you don't control. [+1/+1 5]",
+    "of": 16,
+    "then": 128
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "Plant Token",
+     "Exile cards from your graveyard to pay: Collect evidence 3",
+     "MAIN1"
+    ],
+    "say": "Kami of Whispered Hopes {2}{G} — Creature - Spirit, mana value 3",
+    "of": 3,
+    "then": 129
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 9,
+    "then": 130
+   },
+   {
+    "ask": [
+     "confirm",
+     "Axebane Ferox",
+     "Pay to prevent an effect",
+     "MAIN1"
+    ],
+    "say": "Collect evidence 4",
+    "of": 2,
+    "then": 131
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 8,
+    "then": 132
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 13,
+    "then": 133
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Activate Forensic Researcher (Plant Token): {T}: Untap another target permanent you control. [+1/+1 4]",
+    "of": 14,
+    "then": 134
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Plant Token",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Restless Vinestalk 9/9 (yours, Battlefield)",
+    "of": 15,
+    "then": 135
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 8,
+    "then": 136
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Activate Forensic Researcher (Plant Token): {T}: Untap another target permanent you control.",
+    "of": 14,
+    "then": 137
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Plant Token",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Plant Token 27/28 (yours, Battlefield)",
+    "of": 15,
+    "then": 138
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 1,
+    "then": 139
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority (go on to the next step)",
+    "of": 1,
+    "then": 140
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Plant Token 27/28: Attack Wrexial, 39 life, 0 untapped creature(s) / Restless Vinestalk 9/9 [Trample]: Attack Wrexial, 39 life, 0 untapped creature(s)",
+    "of": 4,
+    "then": 141
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Restless Vinestalk",
+     "Choose targets",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Plant Token 27/28 (yours, Battlefield)",
+    "of": 12,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Activate Placid Rottentail from graveyard: {2}{G}, Exile CARDNAME from your graveyard: Put two +1/+1 counters on target creature. Activate only as a sorcery.",
+    "of": 13,
+    "then": 143
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Placid Rottentail",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Plant Token 20/21 (yours, Battlefield)",
+    "of": 10,
+    "then": 144
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 9,
+    "then": 145
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 15,
+    "then": 146
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Activate Forensic Researcher (Plant Token): {T}, Collect evidence 3: Tap target creature you don't control. [+1/+1 5]",
+    "of": 16,
+    "then": 147
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "Plant Token",
+     "Exile cards from your graveyard to pay: Collect evidence 3",
+     "MAIN1"
+    ],
+    "say": "Kami of Whispered Hopes {2}{G} — Creature - Spirit, mana value 3",
+    "of": 3,
+    "then": 148
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 9,
+    "then": 149
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 15,
+    "then": 150
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Activate Forensic Researcher (Plant Token): {T}: Untap another target permanent you control. [+1/+1 4]",
+    "of": 16,
+    "then": 151
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Plant Token",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Restless Vinestalk 9/9 (yours, Battlefield)",
+    "of": 15,
+    "then": 152
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 9,
+    "then": 153
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Activate Forensic Researcher (Plant Token): {T}: Untap another target permanent you control.",
+    "of": 16,
+    "then": 154
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Plant Token",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Plant Token 27/28 (yours, Battlefield)",
+    "of": 15,
+    "then": 155
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 1,
+    "then": 156
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority (go on to the next step)",
+    "of": 1,
+    "then": 157
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Plant Token 27/28: Attack Wrexial, 39 life, 0 untapped creature(s) / Restless Vinestalk 9/9 [Trample]: Attack Wrexial, 39 life, 0 untapped creature(s)",
+    "of": 4,
+    "then": 158
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Restless Vinestalk",
+     "Choose targets",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Plant Token 27/28 (yours, Battlefield)",
+    "of": 12,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Activate Placid Rottentail from graveyard: {2}{G}, Exile CARDNAME from your graveyard: Put two +1/+1 counters on target creature. Activate only as a sorcery.",
+    "of": 13,
+    "then": 160
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Placid Rottentail",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Plant Token 20/21 (yours, Battlefield)",
+    "of": 10,
+    "then": 161
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 9,
+    "then": 162
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 15,
+    "then": 163
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Activate Forensic Researcher (Plant Token): {T}, Collect evidence 3: Tap target creature you don't control. [+1/+1 5]",
+    "of": 16,
+    "then": 164
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "Plant Token",
+     "Exile cards from your graveyard to pay: Collect evidence 3",
+     "MAIN1"
+    ],
+    "say": "Kami of Whispered Hopes {2}{G} — Creature - Spirit, mana value 3",
+    "of": 3,
+    "then": 165
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 9,
+    "then": 166
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 15,
+    "then": 167
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Activate Forensic Researcher (Plant Token): {T}: Untap another target permanent you control. [+1/+1 4]",
+    "of": 16,
+    "then": 168
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Plant Token",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Restless Vinestalk 9/9 (yours, Battlefield)",
+    "of": 15,
+    "then": 169
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 9,
+    "then": 170
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Activate Forensic Researcher (Plant Token): {T}: Untap another target permanent you control.",
+    "of": 16,
+    "then": 171
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Plant Token",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Plant Token 27/28 (yours, Battlefield)",
+    "of": 15,
+    "then": 172
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 1,
+    "then": 173
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority (go on to the next step)",
+    "of": 1,
+    "then": 174
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Plant Token 27/28: Attack Wrexial, 39 life, 0 untapped creature(s) / Restless Vinestalk 9/9 [Trample]: Attack Wrexial, 39 life, 0 untapped creature(s)",
+    "of": 4,
+    "then": 175
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Restless Vinestalk",
+     "Choose targets",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Plant Token 27/28 (yours, Battlefield)",
+    "of": 12,
+    "then": -1
+   }
+  ],
+  "cards": [
+   "Agatha's Soul Cauldron",
+   "Fauna Shaman",
+   "Forensic Researcher",
+   "Kami of Whispered Hopes",
+   "Placid Rottentail",
+   "Rankle's Prank",
+   "Restless Cottage",
+   "Restless Vinestalk",
+   "Tyvar, Jubilant Brawler"
+  ],
+  "library": "shown",
+  "runs": 9,
+  "opponents_questions": 1,
+  "whole": true
+ },
+ "source": {
+  "published": "Possibility Storm - Murders at Karlov Manor #03",
+  "url": "https://i1.wp.com/www.possibilitystorm.com/wp-content/uploads/2024/03/latest-scaled.jpg?ssl=1"
+ },
+ "position": {
+  "names": [
+   "Muldrotha",
+   "Wrexial"
+  ],
+  "round": 6,
+  "board": [
+   "turn=1",
+   "activeplayer=p0",
+   "activephase=MAIN1",
+   "p0life=5",
+   "p0hand=Rankle's Prank;Fauna Shaman;Placid Rottentail;Kami of Whispered Hopes;Forensic Researcher",
+   "p0library=Forensic Researcher;Forensic Researcher;Forensic Researcher;Kami of Whispered Hopes;Kami of Whispered Hopes;Kami of Whispered Hopes;Placid Rottentail;Placid Rottentail;Placid Rottentail;Fauna Shaman;Fauna Shaman;Fauna Shaman;Opt;Opt;Opt;Opt;Opt;Opt",
+   "p0battlefield=Insidious Roots;T:g_0_1_plant|Counters:P1P1=1;Tyvar, Jubilant Brawler|Counters:LOYALTY=1;Agatha's Soul Cauldron;Restless Cottage;Restless Cottage;Restless Cottage;Restless Vinestalk;Restless Vinestalk;Restless Vinestalk",
+   "p1life=43",
+   "p1battlefield=Tolsimir, Midnight's Light;T:voja_fenstalker;Axebane Ferox",
+   "p0precast=Ancestral Knowledge:TrigShuffle",
+   "p1library=Plains;Island;Swamp;Mountain;Forest;Plains;Island;Swamp;Mountain;Forest",
+   "p0command=Muldrotha, the Gravetide|IsCommander",
+   "p1command=Wrexial, the Risen Deep|IsCommander"
+  ],
+  "copies": [],
+  "commander_damage": [],
+  "commander_casts": [
+   {
+    "owner": 0,
+    "commander": "Muldrotha, the Gravetide",
+    "n": 4
+   },
+   {
+    "owner": 1,
+    "commander": "Wrexial, the Risen Deep",
+    "n": 4
+   }
+  ],
+  "tap_by_hand": true
+ }
+}

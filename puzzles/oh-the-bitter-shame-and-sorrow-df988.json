@@ -259,8 +259,8 @@
       "attached_to": "Kemba, Kha Regent",
       "attached_to_id": 32,
       "keywords": [
-       "Equip:0",
-       "Equip:0"
+       "Equip {0}",
+       "Equip {0}"
       ]
      },
      {
@@ -271,8 +271,8 @@
       "attached_to": "Kemba, Kha Regent",
       "attached_to_id": 32,
       "keywords": [
-       "Equip:2",
-       "Equip:0"
+       "Equip {2}",
+       "Equip {0}"
       ]
      },
      {
@@ -283,8 +283,8 @@
       "attached_to": "Kemba, Kha Regent",
       "attached_to_id": 32,
       "keywords": [
-       "Equip:2",
-       "Equip:0"
+       "Equip {2}",
+       "Equip {0}"
       ]
      },
      {
@@ -295,8 +295,8 @@
       "attached_to": "Kemba, Kha Regent",
       "attached_to_id": 32,
       "keywords": [
-       "Equip:1",
-       "Equip:0"
+       "Equip {1}",
+       "Equip {0}"
       ]
      },
      {
@@ -445,7 +445,7 @@
       "attached_to": "Invisible Stalker",
       "attached_to_id": 60,
       "keywords": [
-       "Enchant:Creature"
+       "Enchant creature"
       ]
      },
      {

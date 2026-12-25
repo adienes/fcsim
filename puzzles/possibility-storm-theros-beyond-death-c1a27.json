@@ -1,0 +1,879 @@
+{
+ "id": "possibility-storm-theros-beyond-death-c1a27",
+ "scored": "won if the game is won before an opponent takes a turn, or by its draw from an empty library",
+ "to_move": "Kess",
+ "commander": [
+  "Kess, Dissident Mage"
+ ],
+ "theme": "Possibility Storm - Theros Beyond Death #03",
+ "shown": {
+  "hands": true,
+  "library": true
+ },
+ "view": {
+  "turn": 1,
+  "round": 6,
+  "phase": "MAIN1",
+  "active_player": "Kess",
+  "priority_player": "Kess",
+  "viewer": "Kess",
+  "is_your_turn": true,
+  "players": [
+   {
+    "name": "Kess",
+    "life": 20,
+    "alive": true,
+    "hand_count": 5,
+    "library_count": 30,
+    "lands_played_this_turn": 0,
+    "max_land_plays": 1,
+    "command_zone": [
+     {
+      "id": 51,
+      "name": "Kess, Dissident Mage",
+      "mana_cost": "{1}{U}{B}{R}",
+      "mana_value": 4,
+      "types": "Legendary Creature - Human Wizard",
+      "is_commander": true,
+      "times_cast": 4,
+      "text": "Flying\\nDuring each of your turns, you may cast an instant or sorcery spell from your graveyard. If a spell cast this way would be put into your graveyard, exile it instead."
+     }
+    ],
+    "battlefield": [
+     {
+      "id": 39,
+      "name": "Lazav, the Multifarious",
+      "types": "Legendary Creature - Shapeshifter",
+      "text": "When Lazav, the Multifarious enters, surveil 1. (Look at the top card of your library. You may put it into your graveyard.)\\n{X}: Lazav, the Multifarious becomes a copy of target creature card in your graveyard with mana value X, except its name is Lazav, the Multifarious, it's legendary in addition to its other types, and it has this ability.",
+      "power": 1,
+      "toughness": 3
+     },
+     {
+      "id": 40,
+      "name": "Protean Thaumaturge",
+      "types": "Creature - Human Wizard",
+      "text": "Constellation — Whenever an enchantment you control enters, you may have Protean Thaumaturge become a copy of another target creature, except it has this ability.",
+      "power": 1,
+      "toughness": 1
+     },
+     {
+      "id": 41,
+      "name": "Bloodmist Infiltrator",
+      "types": "Creature - Vampire",
+      "text": "Whenever Bloodmist Infiltrator attacks, you may sacrifice another creature. If you do, Bloodmist Infiltrator can't be blocked this turn.",
+      "power": 3,
+      "toughness": 1
+     },
+     {
+      "id": 42,
+      "name": "The Royal Scions",
+      "types": "Legendary Planeswalker - Will Rowan",
+      "text": "[+1]: Draw a card, then discard a card.\\n[+1]: Target creature gets +2/+0 and gains first strike and trample until end of turn.\\n[-8]: Draw four cards. When you do, The Royal Scions deals damage to any target equal to the number of cards in your hand.",
+      "counters": {
+       "Loyalty": 3
+      }
+     },
+     {
+      "id": 43,
+      "name": "Blood Crypt",
+      "types": "Land - Swamp Mountain",
+      "text": "({T}: Add {B} or {R}.)\\nAs Blood Crypt enters, you may pay 2 life. If you don't, it enters tapped."
+     },
+     {
+      "id": 44,
+      "name": "Blood Crypt",
+      "types": "Land - Swamp Mountain",
+      "text": "({T}: Add {B} or {R}.)\\nAs Blood Crypt enters, you may pay 2 life. If you don't, it enters tapped."
+     },
+     {
+      "id": 45,
+      "name": "Blood Crypt",
+      "types": "Land - Swamp Mountain",
+      "text": "({T}: Add {B} or {R}.)\\nAs Blood Crypt enters, you may pay 2 life. If you don't, it enters tapped."
+     },
+     {
+      "id": 46,
+      "name": "Blood Crypt",
+      "types": "Land - Swamp Mountain",
+      "text": "({T}: Add {B} or {R}.)\\nAs Blood Crypt enters, you may pay 2 life. If you don't, it enters tapped."
+     },
+     {
+      "id": 47,
+      "name": "Watery Grave",
+      "types": "Land - Island Swamp",
+      "text": "({T}: Add {U} or {B}.)\\nAs Watery Grave enters, you may pay 2 life. If you don't, it enters tapped."
+     },
+     {
+      "id": 48,
+      "name": "Watery Grave",
+      "types": "Land - Island Swamp",
+      "text": "({T}: Add {U} or {B}.)\\nAs Watery Grave enters, you may pay 2 life. If you don't, it enters tapped."
+     },
+     {
+      "id": 49,
+      "name": "Watery Grave",
+      "types": "Land - Island Swamp",
+      "text": "({T}: Add {U} or {B}.)\\nAs Watery Grave enters, you may pay 2 life. If you don't, it enters tapped."
+     },
+     {
+      "id": 50,
+      "name": "Watery Grave",
+      "types": "Land - Island Swamp",
+      "text": "({T}: Add {U} or {B}.)\\nAs Watery Grave enters, you may pay 2 life. If you don't, it enters tapped."
+     }
+    ],
+    "lands_total": 8,
+    "lands_untapped": 8,
+    "mana_available": 8,
+    "mana_sources": [
+     "Blood Crypt: {T}: Add {B}. / {T}: Add {R}.",
+     "Blood Crypt: {T}: Add {B}. / {T}: Add {R}.",
+     "Blood Crypt: {T}: Add {B}. / {T}: Add {R}.",
+     "Blood Crypt: {T}: Add {B}. / {T}: Add {R}.",
+     "Watery Grave: {T}: Add {U}. / {T}: Add {B}.",
+     "Watery Grave: {T}: Add {U}. / {T}: Add {B}.",
+     "Watery Grave: {T}: Add {U}. / {T}: Add {B}.",
+     "Watery Grave: {T}: Add {U}. / {T}: Add {B}."
+    ],
+    "graveyard": [
+     "Rotting Regisaur",
+     "Erebos, Bleak-Hearted",
+     "Kroxa, Titan of Death's Hunger"
+    ],
+    "graveyard_details": [
+     {
+      "name": "Rotting Regisaur",
+      "types": "Creature - Zombie Dinosaur",
+      "mana_value": 3
+     },
+     {
+      "name": "Erebos, Bleak-Hearted",
+      "types": "Legendary Enchantment Creature - God",
+      "mana_value": 4
+     },
+     {
+      "name": "Kroxa, Titan of Death's Hunger",
+      "types": "Legendary Creature - Elder Giant",
+      "mana_value": 2
+     }
+    ],
+    "graveyard_count": 3,
+    "known_library": [
+     {
+      "name": "Opt",
+      "from_top": 1
+     },
+     {
+      "name": "Opt",
+      "from_bottom": 1
+     },
+     {
+      "name": "Opt",
+      "from_top": 2
+     },
+     {
+      "name": "Opt",
+      "from_bottom": 2
+     },
+     {
+      "name": "Opt",
+      "from_top": 3
+     },
+     {
+      "name": "Opt",
+      "from_bottom": 3
+     },
+     {
+      "name": "Opt",
+      "from_top": 4
+     },
+     {
+      "name": "Opt",
+      "from_bottom": 4
+     },
+     {
+      "name": "Opt",
+      "from_top": 5
+     },
+     {
+      "name": "Opt",
+      "from_bottom": 5
+     },
+     {
+      "name": "Opt",
+      "from_top": 6
+     },
+     {
+      "name": "Opt",
+      "from_bottom": 6
+     },
+     {
+      "name": "Opt",
+      "from_top": 7
+     },
+     {
+      "name": "Opt",
+      "from_bottom": 7
+     },
+     {
+      "name": "Opt",
+      "from_top": 8
+     },
+     {
+      "name": "Opt",
+      "from_bottom": 8
+     },
+     {
+      "name": "Opt",
+      "from_top": 9
+     },
+     {
+      "name": "Opt",
+      "from_bottom": 9
+     },
+     {
+      "name": "Opt",
+      "from_top": 10
+     },
+     {
+      "name": "Opt",
+      "from_bottom": 10
+     },
+     {
+      "name": "Opt",
+      "from_top": 11
+     },
+     {
+      "name": "Opt",
+      "from_bottom": 11
+     },
+     {
+      "name": "Opt",
+      "from_top": 12
+     },
+     {
+      "name": "Opt",
+      "from_bottom": 12
+     },
+     {
+      "name": "Opt",
+      "from_top": 13
+     },
+     {
+      "name": "Opt",
+      "from_bottom": 13
+     },
+     {
+      "name": "Opt",
+      "from_top": 14
+     },
+     {
+      "name": "Opt",
+      "from_bottom": 14
+     },
+     {
+      "name": "Opt",
+      "from_top": 15
+     },
+     {
+      "name": "Opt",
+      "from_bottom": 15
+     }
+    ]
+   },
+   {
+    "name": "Prosper",
+    "life": 17,
+    "alive": true,
+    "hand_count": 0,
+    "library_count": 10,
+    "lands_played_this_turn": 0,
+    "max_land_plays": 1,
+    "command_zone": [
+     {
+      "id": 67,
+      "name": "Prosper, Tome-Bound",
+      "mana_cost": "{2}{B}{R}",
+      "mana_value": 4,
+      "types": "Legendary Creature - Tiefling Warlock",
+      "is_commander": true,
+      "times_cast": 4,
+      "text": "Deathtouch\\nMystic Arcanum — At the beginning of your end step, exile the top card of your library. Until the end of your next turn, you may play that card.\\nPact Boon — Whenever you play a card from exile, create a Treasure token."
+     }
+    ],
+    "battlefield": [
+     {
+      "id": 64,
+      "name": "Cerulean Drake",
+      "types": "Creature - Drake",
+      "text": "Flying\\nProtection from red (This creature can't be blocked, targeted, dealt damage, enchanted, or equipped by anything red.)\\nSacrifice Cerulean Drake: Counter target spell that targets you.",
+      "power": 1,
+      "toughness": 1,
+      "keywords": [
+       "Flying",
+       "Protection from from red"
+      ]
+     },
+     {
+      "id": 65,
+      "name": "Cerulean Drake",
+      "types": "Creature - Drake",
+      "text": "Flying\\nProtection from red (This creature can't be blocked, targeted, dealt damage, enchanted, or equipped by anything red.)\\nSacrifice Cerulean Drake: Counter target spell that targets you.",
+      "power": 1,
+      "toughness": 1,
+      "keywords": [
+       "Flying",
+       "Protection from from red"
+      ]
+     },
+     {
+      "id": 66,
+      "name": "Archon of Sun's Grace",
+      "types": "Creature - Archon",
+      "text": "Flying, lifelink\\nPegasus creatures you control have lifelink.\\nConstellation — Whenever an enchantment you control enters, create a 2/2 white Pegasus creature token with flying.",
+      "power": 3,
+      "toughness": 4,
+      "keywords": [
+       "Flying",
+       "Lifelink"
+      ]
+     },
+     {
+      "id": 72,
+      "name": "Pegasus Token",
+      "types": "Creature - Pegasus",
+      "text": "Flying",
+      "power": 2,
+      "toughness": 2,
+      "keywords": [
+       "Flying",
+       "Lifelink"
+      ]
+     },
+     {
+      "id": 75,
+      "name": "Pegasus Token",
+      "types": "Creature - Pegasus",
+      "text": "Flying",
+      "power": 2,
+      "toughness": 2,
+      "keywords": [
+       "Flying",
+       "Lifelink"
+      ]
+     }
+    ],
+    "lands_total": 0,
+    "lands_untapped": 0,
+    "mana_available": 0,
+    "graveyard": [],
+    "graveyard_count": 0
+   }
+  ],
+  "hand": [
+   {
+    "id": 1,
+    "name": "Gingerbrute",
+    "mana_cost": "{1}",
+    "mana_value": 1,
+    "types": "Artifact Creature - Food Golem",
+    "oracle_text": "Haste\\n{1}: Gingerbrute can't be blocked this turn except by creatures with haste.\\n{2}, {T}, Sacrifice Gingerbrute: You gain 3 life.",
+    "power": 1,
+    "toughness": 1
+   },
+   {
+    "id": 2,
+    "name": "Purphoros, Bronze-Blooded",
+    "mana_cost": "{4}{R}",
+    "mana_value": 5,
+    "types": "Legendary Enchantment Creature - God",
+    "oracle_text": "Indestructible\\nAs long as your devotion to red is less than five, Purphoros isn't a creature.\\nOther creatures you control have haste.\\n{2}{R}: You may put a red creature card or an artifact creature card from your hand onto the battlefield. Sacrifice it at the beginning of the next end step.",
+    "power": 7,
+    "toughness": 6
+   },
+   {
+    "id": 3,
+    "name": "Nyxborn Brute",
+    "mana_cost": "{3}{R}{R}",
+    "mana_value": 5,
+    "types": "Enchantment Creature - Cyclops",
+    "oracle_text": "",
+    "power": 7,
+    "toughness": 3
+   },
+   {
+    "id": 4,
+    "name": "Mire's Grasp",
+    "mana_cost": "{1}{B}",
+    "mana_value": 2,
+    "types": "Enchantment - Aura",
+    "oracle_text": "Enchant creature\\nEnchanted creature gets -3/-3."
+   },
+   {
+    "id": 5,
+    "name": "Omen of the Dead",
+    "mana_cost": "{B}",
+    "mana_value": 1,
+    "types": "Enchantment",
+    "oracle_text": "Flash\\nWhen Omen of the Dead enters, return target creature card from your graveyard to your hand.\\n{2}{B}, Sacrifice Omen of the Dead: Scry 2."
+   }
+  ],
+  "stack": [],
+  "recent_log": [],
+  "log_size": 4,
+  "known_texts": {
+   "Opt": "{U} [Instant] Scry 1.\\nDraw a card.",
+   "Rotting Regisaur": "{2}{B} [Creature - Zombie Dinosaur 7/6] At the beginning of your upkeep, discard a card.",
+   "Erebos, Bleak-Hearted": "{3}{B} [Legendary Enchantment Creature - God 5/6] Indestructible\\nAs long as your devotion to black is less than five, Erebos isn't a creature.\\nWhenever another creature you control dies, you may pay 2 life. If you do, draw a card.\\n{1}{B}, Sacrifice another creature: Target creature gets -2/-1 until end of turn.",
+   "Kroxa, Titan of Death's Hunger": "{B}{R} [Legendary Creature - Elder Giant 6/6] When Kroxa enters, sacrifice it unless it escaped.\\nWhenever Kroxa enters or attacks, each opponent discards a card, then each opponent who didn't discard a nonland card this way loses 3 life.\\nEscape—{B}{B}{R}{R}, Exile five other cards from your graveyard. (You may cast this card from your graveyard for its escape cost.)"
+  }
+ },
+ "kind": {
+  "opponents": 1,
+  "their_life": {
+   "Prosper": 17
+  },
+  "won_by": [
+   "combat damage"
+  ],
+  "plays": 8,
+  "questions": 20,
+  "extra_turns": 0,
+  "shuffles": 0,
+  "attack_wins": "no",
+  "forge_ai_wins_unopposed": false,
+  "random_wins_unopposed": "0/20"
+ },
+ "measure": {},
+ "proof": {
+  "book": [
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Gingerbrute {1}",
+    "of": 9,
+    "then": 1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 2
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Mire's Grasp {1}{B}",
+    "of": 10,
+    "then": 3
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Mire's Grasp",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Gingerbrute 1/1 (yours, Battlefield)",
+    "of": 7,
+    "then": 4
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 5,
+    "then": 5
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Protean Thaumaturge",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Bloodmist Infiltrator 3/1 (yours, Battlefield)",
+    "of": 5,
+    "then": 6
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 7
+   },
+   {
+    "ask": [
+     "confirm",
+     "Protean Thaumaturge",
+     "Yes or no",
+     "MAIN1"
+    ],
+    "say": "Yes",
+    "of": 2,
+    "then": 8
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Activate Lazav, the Multifarious: {X}: CARDNAME becomes a copy of target creature card in your graveyard with mana value X, except its name is Lazav, the Multifarious, it's legendary in addition to its other types, and it has this ability.",
+    "of": 7,
+    "then": 9
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Lazav, the Multifarious",
+     "Choose X",
+     "MAIN1"
+    ],
+    "say": "1",
+    "of": 4,
+    "then": 10
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 11
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Activate Gingerbrute (Lazav, the Multifarious): {1}: CARDNAME can't be blocked this turn except by creatures with haste.",
+    "of": 7,
+    "then": 12
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 5,
+    "then": 13
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Activate Lazav, the Multifarious: {X}: CARDNAME becomes a copy of target creature card in your graveyard with mana value X, except its name is Lazav, the Multifarious, it's legendary in addition to its other types, and it has this ability.",
+    "of": 7,
+    "then": 14
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Lazav, the Multifarious",
+     "Choose X",
+     "MAIN1"
+    ],
+    "say": "2",
+    "of": 3,
+    "then": 15
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 4,
+    "then": 16
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Activate The Royal Scions: +1: Target creature gets +2/+0 and gains first strike and trample until end of turn.",
+    "of": 4,
+    "then": 17
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "The Royal Scions",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Lazav, the Multifarious 6/6 (yours, Battlefield)",
+    "of": 5,
+    "then": 18
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 19
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority (go on to the next step)",
+    "of": 2,
+    "then": 20
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Bloodmist Infiltrator 3/1 [has: Constellation — Whenever an enchantment you control enters,…]: Attack Prosper, 17 life, 5 untapped creature(s) / Bloodmist Infiltrator 3/1: Don't attack / Lazav, the Multifarious 8/6 [First Strike, Trample]: Attack Prosper, 17 life, 5 untapped creature(s)",
+    "of": 8,
+    "then": 21
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "",
+     "Order your simultaneous triggers: list all of them, the first to resolve first",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Bloodmist Infiltrator (trigger) / Lazav, the Multifarious (trigger)",
+    "of": 2,
+    "then": 22
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 23
+   },
+   {
+    "ask": [
+     "confirm",
+     "Bloodmist Infiltrator",
+     "Use this optional triggered ability",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Yes: put it on the stack",
+    "of": 2,
+    "then": 24
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "Bloodmist Infiltrator",
+     "Sacrifice 1 to pay: Sacrifice another creature",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Bloodmist Infiltrator {2}{B} — Creature - Vampire",
+    "of": 2,
+    "then": 25
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 26
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 27
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 28
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_FIRST_STRIKE_DAMAGE"
+    ],
+    "say": "Cast Omen of the Dead {B}",
+    "of": 2,
+    "then": 29
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "",
+     "Order your simultaneous triggers: list all of them, the first to resolve first",
+     "COMBAT_FIRST_STRIKE_DAMAGE"
+    ],
+    "say": "Bloodmist Infiltrator (trigger) / Omen of the Dead (trigger)",
+    "of": 2,
+    "then": 30
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Omen of the Dead",
+     "Choose targets",
+     "COMBAT_FIRST_STRIKE_DAMAGE"
+    ],
+    "say": "Rotting Regisaur 7/6 (yours, Graveyard)",
+    "of": 5,
+    "then": 31
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Bloodmist Infiltrator",
+     "Choose targets",
+     "COMBAT_FIRST_STRIKE_DAMAGE"
+    ],
+    "say": "Lazav, the Multifarious 8/6 (yours, Battlefield)",
+    "of": 4,
+    "then": 32
+   },
+   {
+    "ask": [
+     "confirm",
+     "Bloodmist Infiltrator",
+     "Yes or no",
+     "COMBAT_FIRST_STRIKE_DAMAGE"
+    ],
+    "say": "Yes",
+    "of": 2,
+    "then": 33
+   },
+   {
+    "ask": [
+     "choose_entity",
+     "",
+     "You have multiple legendary permanents named \"Lazav, the Multifarious\" in play.\n\nChoose the one to stay on battlefield (the rest will be moved to graveyard)",
+     "COMBAT_FIRST_STRIKE_DAMAGE"
+    ],
+    "say": "Lazav, the Multifarious 6/6 (yours, Battlefield)",
+    "of": 2,
+    "then": -1
+   }
+  ],
+  "cards": [
+   "Gingerbrute",
+   "Lazav, the Multifarious",
+   "Mire's Grasp",
+   "Omen of the Dead",
+   "The Royal Scions"
+  ],
+  "library": "shown",
+  "runs": 3,
+  "opponents_questions": 0,
+  "whole": true
+ },
+ "source": {
+  "published": "Possibility Storm - Theros Beyond Death #03",
+  "url": "https://i0.wp.com/www.possibilitystorm.com/wp-content/uploads/2020/02/146.-THB3-1-scaled.jpg"
+ },
+ "position": {
+  "names": [
+   "Kess",
+   "Prosper"
+  ],
+  "round": 6,
+  "board": [
+   "p0life=20",
+   "p1life=17",
+   "turn=1",
+   "activeplayer=p0",
+   "activephase=MAIN1",
+   "p0hand=Gingerbrute;Purphoros, Bronze-Blooded;Nyxborn Brute;Mire's Grasp;Omen of the Dead",
+   "p0library=Opt;Opt;Opt;Opt;Opt;Opt;Opt;Opt;Opt;Opt;Opt;Opt;Opt;Opt;Opt;Opt;Opt;Opt;Opt;Opt;Opt;Opt;Opt;Opt;Opt;Opt;Opt;Opt;Opt;Opt",
+   "p0graveyard=Rotting Regisaur;Erebos, Bleak-Hearted;Kroxa, Titan of Death's Hunger",
+   "p0battlefield=Lazav, the Multifarious;Protean Thaumaturge;Bloodmist Infiltrator;The Royal Scions|Counters:LOYALTY=3;Blood Crypt|NoETBTrigs;Blood Crypt|NoETBTrigs;Blood Crypt|NoETBTrigs;Blood Crypt|NoETBTrigs;Watery Grave|NoETBTrigs;Watery Grave|NoETBTrigs;Watery Grave|NoETBTrigs;Watery Grave|NoETBTrigs",
+   "p1battlefield=Cerulean Drake;Cerulean Drake;Archon of Sun's Grace",
+   "p1precast=Archon of Sun's Grace:TrigToken;Archon of Sun's Grace:TrigToken",
+   "removesummoningsickness=true",
+   "p1library=Plains;Island;Swamp;Mountain;Forest;Plains;Island;Swamp;Mountain;Forest",
+   "p0command=Kess, Dissident Mage|IsCommander",
+   "p1command=Prosper, Tome-Bound|IsCommander"
+  ],
+  "copies": [],
+  "commander_damage": [],
+  "commander_casts": [
+   {
+    "owner": 0,
+    "commander": "Kess, Dissident Mage",
+    "n": 4
+   },
+   {
+    "owner": 1,
+    "commander": "Prosper, Tome-Bound",
+    "n": 4
+   }
+  ]
+ }
+}

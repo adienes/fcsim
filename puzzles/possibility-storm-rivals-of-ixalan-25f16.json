@@ -1,0 +1,958 @@
+{
+ "id": "possibility-storm-rivals-of-ixalan-25f16",
+ "scored": "won if the game is won before an opponent takes a turn, or by its draw from an empty library",
+ "to_move": "Kaalia of the Vast",
+ "commander": [
+  "Kaalia of the Vast"
+ ],
+ "theme": "Possibility Storm - Rivals of Ixalan #02",
+ "shown": {
+  "hands": true,
+  "library": true
+ },
+ "view": {
+  "turn": 1,
+  "round": 6,
+  "phase": "MAIN1",
+  "active_player": "Kaalia of the Vast",
+  "priority_player": "Kaalia of the Vast",
+  "viewer": "Kaalia of the Vast",
+  "is_your_turn": true,
+  "players": [
+   {
+    "name": "Kaalia of the Vast",
+    "life": 2,
+    "alive": true,
+    "hand_count": 5,
+    "library_count": 5,
+    "lands_played_this_turn": 0,
+    "max_land_plays": 1,
+    "command_zone": [
+     {
+      "id": 18,
+      "name": "Kaalia of the Vast",
+      "mana_cost": "{1}{R}{W}{B}",
+      "mana_value": 4,
+      "types": "Legendary Creature - Human Cleric",
+      "is_commander": true,
+      "times_cast": 4,
+      "text": "Flying\\nWhenever Kaalia of the Vast attacks an opponent, you may put an Angel, Demon, or Dragon creature card from your hand onto the battlefield tapped and attacking that opponent."
+     }
+    ],
+    "battlefield": [
+     {
+      "id": 11,
+      "name": "Sanctum of the Sun",
+      "types": "Legendary Land",
+      "text": "(Transforms from Azor's Gateway.)\\n{T}: Add X mana of any one color, where X is your life total."
+     },
+     {
+      "id": 12,
+      "name": "Aetherflux Reservoir",
+      "types": "Artifact",
+      "text": "Whenever you cast a spell, you gain 1 life for each spell you've cast this turn.\\nPay 50 life: Aetherflux Reservoir deals 50 damage to any target."
+     },
+     {
+      "id": 13,
+      "name": "Anointer Priest",
+      "types": "Creature - Human Cleric",
+      "text": "Whenever a creature token you control enters, you gain 1 life.\\nEmbalm {3}{W} ({3}{W}, Exile this card from your graveyard: Create a token that's a copy of it, except it's a white Zombie Human Cleric with no mana cost. Embalm only as a sorcery.)",
+      "power": 1,
+      "toughness": 3,
+      "keywords": [
+       "Embalm {3}{W}"
+      ]
+     },
+     {
+      "id": 14,
+      "name": "Solemn Recruit",
+      "types": "Creature - Dwarf Warrior",
+      "text": "Double strike\\nRevolt — At the beginning of your end step, if a permanent you controlled left the battlefield this turn, put a +1/+1 counter on Solemn Recruit.",
+      "power": 2,
+      "toughness": 2,
+      "keywords": [
+       "Double Strike"
+      ]
+     },
+     {
+      "id": 15,
+      "name": "Inspiring Vantage",
+      "types": "Land",
+      "text": "Inspiring Vantage enters tapped unless you control two or fewer other lands.\\n{T}: Add {R} or {W}."
+     },
+     {
+      "id": 16,
+      "name": "Concealed Courtyard",
+      "types": "Land",
+      "text": "Concealed Courtyard enters tapped unless you control two or fewer other lands.\\n{T}: Add {W} or {B}."
+     },
+     {
+      "id": 17,
+      "name": "Concealed Courtyard",
+      "types": "Land",
+      "text": "Concealed Courtyard enters tapped unless you control two or fewer other lands.\\n{T}: Add {W} or {B}."
+     },
+     {
+      "id": 41,
+      "name": "Treasure Token",
+      "types": "Artifact - Treasure",
+      "text": "{T}, Sacrifice this token: Add one mana of any color."
+     }
+    ],
+    "lands_total": 4,
+    "lands_untapped": 4,
+    "mana_available": 6,
+    "mana_sources": [
+     "Sanctum of the Sun: {T}: Add X mana of any one color, where X is your life total.",
+     "Inspiring Vantage: {T}: Add {R} or {W}.",
+     "Concealed Courtyard: {T}: Add {W} or {B}.",
+     "Concealed Courtyard: {T}: Add {W} or {B}.",
+     "Treasure Token: {T}, Sacrifice this token: Add one mana of any color."
+    ],
+    "graveyard": [],
+    "graveyard_count": 0,
+    "known_library": [
+     {
+      "name": "Plains",
+      "from_top": 1
+     },
+     {
+      "name": "Forest",
+      "from_bottom": 1
+     },
+     {
+      "name": "Island",
+      "from_top": 2
+     },
+     {
+      "name": "Mountain",
+      "from_bottom": 2
+     },
+     {
+      "name": "Swamp",
+      "from_top": 3
+     }
+    ]
+   },
+   {
+    "name": "Azusa",
+    "life": 9,
+    "alive": true,
+    "hand_count": 0,
+    "library_count": 10,
+    "lands_played_this_turn": 0,
+    "max_land_plays": 1,
+    "command_zone": [
+     {
+      "id": 36,
+      "name": "Azusa, Lost but Seeking",
+      "mana_cost": "{2}{G}",
+      "mana_value": 3,
+      "types": "Legendary Creature - Human Monk",
+      "is_commander": true,
+      "times_cast": 4,
+      "text": "You may play two additional lands on each of your turns."
+     }
+    ],
+    "battlefield": [
+     {
+      "id": 32,
+      "name": "Servo",
+      "types": "Artifact Creature - Servo",
+      "power": 1,
+      "toughness": 1
+     },
+     {
+      "id": 33,
+      "name": "Servo",
+      "types": "Artifact Creature - Servo",
+      "power": 1,
+      "toughness": 1
+     },
+     {
+      "id": 34,
+      "name": "Servo",
+      "types": "Artifact Creature - Servo",
+      "power": 1,
+      "toughness": 1
+     },
+     {
+      "id": 31,
+      "name": "Marionette Master",
+      "types": "Creature - Human Artificer",
+      "text": "Fabricate 3 (When this creature enters, put three +1/+1 counters on it or create three 1/1 colorless Servo artifact creature tokens.)\\nWhenever an artifact you control is put into a graveyard from the battlefield, target opponent loses life equal to Marionette Master's power.",
+      "power": 1,
+      "toughness": 3,
+      "keywords": [
+       "Fabricate 3"
+      ]
+     },
+     {
+      "id": 35,
+      "name": "Emissary of Sunrise",
+      "types": "Creature - Human Cleric",
+      "text": "First strike\\nWhen Emissary of Sunrise enters, it explores. (Reveal the top card of your library. Put that card into your hand if it's a land. Otherwise, put a +1/+1 counter on this creature, then put the card back or put it into your graveyard.)",
+      "power": 3,
+      "toughness": 2,
+      "keywords": [
+       "First Strike"
+      ],
+      "counters": {
+       "+1/+1": 1
+      }
+     }
+    ],
+    "lands_total": 0,
+    "lands_untapped": 0,
+    "mana_available": 0,
+    "graveyard": [],
+    "graveyard_count": 0
+   }
+  ],
+  "hand": [
+   {
+    "id": 1,
+    "name": "Invigorated Rampage",
+    "mana_cost": "{1}{R}",
+    "mana_value": 2,
+    "types": "Instant",
+    "oracle_text": "Choose one —\\n• Target creature gets +4/+0 and gains trample until end of turn.\\n• Two target creatures each get +2/+0 and gain trample until end of turn."
+   },
+   {
+    "id": 2,
+    "name": "Queen's Commission",
+    "mana_cost": "{2}{W}",
+    "mana_value": 3,
+    "types": "Sorcery",
+    "oracle_text": "Create two 1/1 white Vampire creature tokens with lifelink."
+   },
+   {
+    "id": 3,
+    "name": "Vona's Hunger",
+    "mana_cost": "{2}{B}",
+    "mana_value": 3,
+    "types": "Instant",
+    "oracle_text": "Ascend (If you control ten or more permanents, you get the city's blessing for the rest of the game.)\\nEach opponent sacrifices a creature. If you have the city's blessing, instead each opponent sacrifices half the creatures they control, rounded up."
+   },
+   {
+    "id": 4,
+    "name": "Heart-Piercer Manticore",
+    "mana_cost": "{2}{R}{R}",
+    "mana_value": 4,
+    "types": "Creature - Manticore",
+    "oracle_text": "When Heart-Piercer Manticore enters, you may sacrifice another creature. When you do, Heart-Piercer Manticore deals damage equal to that creature's power to any target.\\nEmbalm {5}{R} ({5}{R}, Exile this card from your graveyard: Create a token that's a copy of it, except it's a white Zombie Manticore with no mana cost. Embalm only as a sorcery.)",
+    "power": 4,
+    "toughness": 3
+   },
+   {
+    "id": 5,
+    "name": "Cartouche of Solidarity",
+    "mana_cost": "{W}",
+    "mana_value": 1,
+    "types": "Enchantment - Aura Cartouche",
+    "oracle_text": "Enchant creature you control\\nWhen Cartouche of Solidarity enters, create a 1/1 white Warrior creature token with vigilance.\\nEnchanted creature gets +1/+1 and has first strike."
+   }
+  ],
+  "stack": [],
+  "recent_log": [],
+  "log_size": 6
+ },
+ "kind": {
+  "opponents": 1,
+  "their_life": {
+   "Azusa": 9
+  },
+  "won_by": [
+   "combat damage"
+  ],
+  "plays": 10,
+  "questions": 18,
+  "extra_turns": 0,
+  "shuffles": 0,
+  "attack_wins": "no",
+  "forge_ai_wins_unopposed": false,
+  "random_wins_unopposed": "1/20"
+ },
+ "measure": {},
+ "proof": {
+  "book": [
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Activate Concealed Courtyard: {T}: Add {W} or {B}.",
+    "of": 10,
+    "then": 1
+   },
+   {
+    "ask": [
+     "choose_entity",
+     "Concealed Courtyard",
+     "Select Mana to Produce",
+     "MAIN1"
+    ],
+    "say": "white",
+    "of": 2,
+    "then": 2
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Cartouche of Solidarity {W}",
+    "of": 10,
+    "then": 3
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Cartouche of Solidarity",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Anointer Priest 1/3 (yours, Battlefield)",
+    "of": 2,
+    "then": 4
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 7,
+    "then": 5
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 7,
+    "then": 6
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 7,
+    "then": 7
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 7,
+    "then": 8
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Activate Inspiring Vantage: {T}: Add {R} or {W}.",
+    "of": 9,
+    "then": 9
+   },
+   {
+    "ask": [
+     "choose_entity",
+     "Inspiring Vantage",
+     "Select Mana to Produce",
+     "MAIN1"
+    ],
+    "say": "red",
+    "of": 2,
+    "then": 10
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Activate Treasure Token: {T}, Sacrifice this token: Add one mana of any color.",
+    "of": 8,
+    "then": 11
+   },
+   {
+    "ask": [
+     "choose_entity",
+     "Treasure Token",
+     "Select Mana to Produce",
+     "MAIN1"
+    ],
+    "say": "red",
+    "of": 5,
+    "then": 12
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Invigorated Rampage {1}{R}",
+    "of": 7,
+    "then": 13
+   },
+   {
+    "ask": [
+     "choose_modes",
+     "Invigorated Rampage",
+     "Choose modes",
+     "MAIN1"
+    ],
+    "say": "Target creature gets +4/+0 and gains trample until end of turn.",
+    "of": 2,
+    "then": 14
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Invigorated Rampage",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Solemn Recruit 2/2 (yours, Battlefield)",
+    "of": 6,
+    "then": 15
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 4,
+    "then": 16
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 4,
+    "then": 17
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Activate Sanctum of the Sun: {T}: Add X mana of any one color, where X is your life total.",
+    "of": 6,
+    "then": 18
+   },
+   {
+    "ask": [
+     "choose_entity",
+     "Sanctum of the Sun",
+     "Select Mana to Produce",
+     "MAIN1"
+    ],
+    "say": "red",
+    "of": 5,
+    "then": 19
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Heart-Piercer Manticore {2}{R}{R}",
+    "of": 5,
+    "then": 20
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 21
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 22
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Activate Concealed Courtyard: {T}: Add {W} or {B}.",
+    "of": 3,
+    "then": 23
+   },
+   {
+    "ask": [
+     "choose_entity",
+     "Concealed Courtyard",
+     "Select Mana to Produce",
+     "MAIN1"
+    ],
+    "say": "black",
+    "of": 2,
+    "then": 24
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Vona's Hunger {2}{B}",
+    "of": 2,
+    "then": 25
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "Vona's Hunger",
+     "Sacrifice 3 creature",
+     "MAIN1"
+    ],
+    "if": {
+     "Servo — Artifact Creature - Servo (3 copies) / Servo — Artifact Creature - Servo (3 copies) / Servo — Artifact Creature - Servo (3 copies)": 26,
+     "Marionette Master {4}{B}{B} — Creature - Human Artificer / Servo — Artifact Creature - Servo (3 copies) / Servo — Artifact Creature - Servo (3 copies)": 32,
+     "Emissary of Sunrise {2}{W} — Creature - Human Cleric / Servo — Artifact Creature - Servo (3 copies) / Servo — Artifact Creature - Servo (3 copies)": 38,
+     "Emissary of Sunrise {2}{W} — Creature - Human Cleric / Marionette Master {4}{B}{B} — Creature - Human Artificer / Servo — Artifact Creature - Servo (3 copies)": 47
+    }
+   },
+   {
+    "ask": [
+     "confirm",
+     "Heart-Piercer Manticore",
+     "Use this optional triggered ability",
+     "MAIN1"
+    ],
+    "say": "Yes: put it on the stack",
+    "of": 2,
+    "then": 27
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "Heart-Piercer Manticore",
+     "Sacrifice 1 to pay: Sacrifice another creature",
+     "MAIN1"
+    ],
+    "say": "Anointer Priest {1}{W} — Creature - Human Cleric",
+    "of": 3,
+    "then": 28
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Heart-Piercer Manticore",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Emissary of Sunrise 3/2 (Azusa's, Battlefield)",
+    "of": 7,
+    "then": 29
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Solemn Recruit 6/2 [Double Strike, Trample]: Attack Azusa, 9 life, 1 untapped creature(s)",
+    "of": 2,
+    "then": 30
+   },
+   {
+    "ask": [
+     "declare_blockers",
+     "",
+     "Declare blockers: one choice for each creature that can block",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Marionette Master 1/3 [Fabricate:3]: Block Kaalia of the Vast's Solemn Recruit 6/2 [Double Strike, Trample] (attacking you)": 31,
+     "Marionette Master 1/3 [Fabricate:3]: Don't block": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Solemn Recruit",
+     "Combat damage: 6 to divide. How much tramples over to Azusa, 9 life?",
+     "COMBAT_FIRST_STRIKE_DAMAGE"
+    ],
+    "say": "3",
+    "of": 4,
+    "then": -1
+   },
+   {
+    "ask": [
+     "confirm",
+     "Heart-Piercer Manticore",
+     "Use this optional triggered ability",
+     "MAIN1"
+    ],
+    "say": "Yes: put it on the stack",
+    "of": 2,
+    "then": 33
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "Heart-Piercer Manticore",
+     "Sacrifice 1 to pay: Sacrifice another creature",
+     "MAIN1"
+    ],
+    "say": "Anointer Priest {1}{W} — Creature - Human Cleric",
+    "of": 3,
+    "then": 34
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Heart-Piercer Manticore",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Emissary of Sunrise 3/2 (Azusa's, Battlefield)",
+    "of": 7,
+    "then": 35
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Solemn Recruit 6/2 [Double Strike, Trample]: Attack Azusa, 9 life, 1 untapped creature(s)",
+    "of": 2,
+    "then": 36
+   },
+   {
+    "ask": [
+     "declare_blockers",
+     "",
+     "Declare blockers: one choice for each creature that can block",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Servo 1/1: Block Kaalia of the Vast's Solemn Recruit 6/2 [Double Strike, Trample] (attacking you)": 37,
+     "Servo 1/1: Don't block": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Solemn Recruit",
+     "Combat damage: 6 to divide. How much tramples over to Azusa, 9 life?",
+     "COMBAT_FIRST_STRIKE_DAMAGE"
+    ],
+    "say": "3",
+    "of": 6,
+    "then": -1
+   },
+   {
+    "ask": [
+     "confirm",
+     "Heart-Piercer Manticore",
+     "Use this optional triggered ability",
+     "MAIN1"
+    ],
+    "say": "Yes: put it on the stack",
+    "of": 2,
+    "then": 39
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "Heart-Piercer Manticore",
+     "Sacrifice 1 to pay: Sacrifice another creature",
+     "MAIN1"
+    ],
+    "say": "Anointer Priest {1}{W} — Creature - Human Cleric",
+    "of": 3,
+    "then": 40
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Heart-Piercer Manticore",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Azusa, 9 life",
+    "of": 7,
+    "then": 41
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Solemn Recruit 6/2 [Double Strike, Trample]: Attack Azusa, 7 life, 2 untapped creature(s)",
+    "of": 2,
+    "then": 42
+   },
+   {
+    "ask": [
+     "declare_blockers",
+     "",
+     "Declare blockers: one choice for each creature that can block",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Marionette Master 1/3 [Fabricate:3]: Block Kaalia of the Vast's Solemn Recruit 6/2 [Double Strike, Trample] (attacking you) / Servo 1/1: Block Kaalia of the Vast's Solemn Recruit 6/2 [Double Strike, Trample] (attacking you)": 43,
+     "Marionette Master 1/3 [Fabricate:3]: Don't block / Servo 1/1: Block Kaalia of the Vast's Solemn Recruit 6/2 [Double Strike, Trample] (attacking you)": 45,
+     "Marionette Master 1/3 [Fabricate:3]: Block Kaalia of the Vast's Solemn Recruit 6/2 [Double Strike, Trample] (attacking you) / Servo 1/1: Don't block": 46,
+     "Marionette Master 1/3 [Fabricate:3]: Don't block / Servo 1/1: Don't block": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Solemn Recruit",
+     "Combat damage: 6 to divide. How much tramples over to Azusa, 7 life?",
+     "COMBAT_FIRST_STRIKE_DAMAGE"
+    ],
+    "say": "1",
+    "of": 3,
+    "then": 44
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Solemn Recruit",
+     "Combat damage: 5 to divide among the blockers. How much to Servo 1/1 (Azusa's, Battlefield) (lethal is 1)?",
+     "COMBAT_FIRST_STRIKE_DAMAGE"
+    ],
+    "say": "1",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Solemn Recruit",
+     "Combat damage: 6 to divide. How much tramples over to Azusa, 7 life?",
+     "COMBAT_FIRST_STRIKE_DAMAGE"
+    ],
+    "say": "3",
+    "of": 6,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Solemn Recruit",
+     "Combat damage: 6 to divide. How much tramples over to Azusa, 7 life?",
+     "COMBAT_FIRST_STRIKE_DAMAGE"
+    ],
+    "say": "1",
+    "of": 4,
+    "then": -1
+   },
+   {
+    "ask": [
+     "confirm",
+     "Heart-Piercer Manticore",
+     "Use this optional triggered ability",
+     "MAIN1"
+    ],
+    "say": "Yes: put it on the stack",
+    "of": 2,
+    "then": 48
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "Heart-Piercer Manticore",
+     "Sacrifice 1 to pay: Sacrifice another creature",
+     "MAIN1"
+    ],
+    "say": "Anointer Priest {1}{W} — Creature - Human Cleric",
+    "of": 3,
+    "then": 49
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Heart-Piercer Manticore",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Azusa, 9 life",
+    "of": 6,
+    "then": 50
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Solemn Recruit 6/2 [Double Strike, Trample]: Attack Azusa, 7 life, 2 untapped creature(s)",
+    "of": 2,
+    "then": 51
+   },
+   {
+    "ask": [
+     "declare_blockers",
+     "",
+     "Declare blockers: one choice for each creature that can block",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Servo 1/1: Block Kaalia of the Vast's Solemn Recruit 6/2 [Double Strike, Trample] (attacking you) / Servo 1/1: Block Kaalia of the Vast's Solemn Recruit 6/2 [Double Strike, Trample] (attacking you)": 52,
+     "Servo 1/1: Block Kaalia of the Vast's Solemn Recruit 6/2 [Double Strike, Trample] (attacking you) / Servo 1/1: Don't block": 54,
+     "Servo 1/1: Don't block / Servo 1/1: Don't block": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Solemn Recruit",
+     "Combat damage: 6 to divide. How much tramples over to Azusa, 7 life?",
+     "COMBAT_FIRST_STRIKE_DAMAGE"
+    ],
+    "say": "3",
+    "of": 5,
+    "then": 53
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Solemn Recruit",
+     "Combat damage: 3 to divide among the blockers. How much to Servo 1/1 (Azusa's, Battlefield) (lethal is 1)?",
+     "COMBAT_FIRST_STRIKE_DAMAGE"
+    ],
+    "say": "1",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Solemn Recruit",
+     "Combat damage: 6 to divide. How much tramples over to Azusa, 7 life?",
+     "COMBAT_FIRST_STRIKE_DAMAGE"
+    ],
+    "say": "3",
+    "of": 6,
+    "then": -1
+   }
+  ],
+  "cards": [
+   "Cartouche of Solidarity",
+   "Concealed Courtyard",
+   "Heart-Piercer Manticore",
+   "Inspiring Vantage",
+   "Invigorated Rampage",
+   "Sanctum of the Sun",
+   "Treasure Token",
+   "Vona's Hunger"
+  ],
+  "library": "shown",
+  "runs": 33,
+  "opponents_questions": 5,
+  "whole": true
+ },
+ "source": {
+  "published": "Possibility Storm - Rivals of Ixalan #02",
+  "url": "http://www.possibilitystorm.com/wp-content/uploads/2018/01/RIX2-Jan-29.jpg"
+ },
+ "position": {
+  "names": [
+   "Kaalia of the Vast",
+   "Azusa"
+  ],
+  "round": 6,
+  "board": [
+   "p0life=2",
+   "p1life=9",
+   "turn=1",
+   "activeplayer=p0",
+   "activephase=MAIN1",
+   "p0hand=Invigorated Rampage;Queen's Commission;Vona's Hunger;Heart-Piercer Manticore;Cartouche of Solidarity",
+   "p0graveyard=",
+   "p0battlefield=Azor's Gateway|Transformed;Aetherflux Reservoir;Anointer Priest;Solemn Recruit;Inspiring Vantage;Concealed Courtyard;Concealed Courtyard",
+   "p0exile=",
+   "p0command=",
+   "p0precast=Pirate's Prize:DBTreasure",
+   "p1hand=",
+   "p1graveyard=",
+   "p1battlefield=Marionette Master;t:Servo,P:1,T:1,Cost:no cost,Types:Artifact-Creature-Servo,Keywords:,Image:c_1_1_servo;t:Servo,P:1,T:1,Cost:no cost,Types:Artifact-Creature-Servo,Keywords:,Image:c_1_1_servo;t:Servo,P:1,T:1,Cost:no cost,Types:Artifact-Creature-Servo,Keywords:,Image:c_1_1_servo;Emissary of Sunrise|Counters:P1P1=1",
+   "p1exile=",
+   "p1command=",
+   "p0library=Plains;Island;Swamp;Mountain;Forest",
+   "p1library=Plains;Island;Swamp;Mountain;Forest;Plains;Island;Swamp;Mountain;Forest",
+   "p0command=Kaalia of the Vast|IsCommander",
+   "p1command=Azusa, Lost but Seeking|IsCommander"
+  ],
+  "copies": [],
+  "commander_damage": [],
+  "commander_casts": [
+   {
+    "owner": 0,
+    "commander": "Kaalia of the Vast",
+    "n": 4
+   },
+   {
+    "owner": 1,
+    "commander": "Azusa, Lost but Seeking",
+    "n": 4
+   }
+  ],
+  "tap_by_hand": true
+ }
+}

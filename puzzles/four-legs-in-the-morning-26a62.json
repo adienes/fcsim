@@ -230,7 +230,7 @@
       "attached_to": "Killer Whale",
       "attached_to_id": 36,
       "keywords": [
-       "Enchant:Creature",
+       "Enchant creature",
        "Shroud"
       ]
      },
@@ -302,7 +302,7 @@
       "attached_to": "Arbiter of the Ideal",
       "attached_to_id": 9,
       "keywords": [
-       "Enchant:Creature"
+       "Enchant creature"
       ]
      }
     ],

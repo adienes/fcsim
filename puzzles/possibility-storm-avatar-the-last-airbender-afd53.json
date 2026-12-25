@@ -1,0 +1,529 @@
+{
+ "id": "possibility-storm-avatar-the-last-airbender-afd53",
+ "scored": "won if the game is won before an opponent takes a turn, or by its draw from an empty library",
+ "to_move": "Mizzix of the Izmagnus",
+ "commander": [
+  "Mizzix of the Izmagnus"
+ ],
+ "theme": "Possibility Storm - Avatar: The Last Airbender #04",
+ "shown": {
+  "hands": true,
+  "library": true
+ },
+ "view": {
+  "turn": 1,
+  "round": 6,
+  "phase": "MAIN1",
+  "active_player": "Mizzix of the Izmagnus",
+  "priority_player": "Mizzix of the Izmagnus",
+  "viewer": "Mizzix of the Izmagnus",
+  "is_your_turn": true,
+  "players": [
+   {
+    "name": "Mizzix of the Izmagnus",
+    "life": 20,
+    "alive": true,
+    "hand_count": 5,
+    "library_count": 16,
+    "lands_played_this_turn": 0,
+    "max_land_plays": 1,
+    "command_zone": [
+     {
+      "id": 29,
+      "name": "Mizzix of the Izmagnus",
+      "mana_cost": "{2}{U}{R}",
+      "mana_value": 4,
+      "types": "Legendary Creature - Goblin Wizard",
+      "is_commander": true,
+      "times_cast": 4,
+      "text": "Whenever you cast an instant or sorcery spell with mana value greater than the number of experience counters you have, you get an experience counter.\\nInstant and sorcery spells you cast cost {1} less to cast for each experience counter you have."
+     }
+    ],
+    "battlefield": [
+     {
+      "id": 23,
+      "name": "Melek, Reforged Researcher",
+      "types": "Legendary Creature - Weird Detective",
+      "text": "Melek, Reforged Researcher's power and toughness are each equal to twice the number of instant and sorcery cards in your graveyard.\\nThe first instant or sorcery spell you cast each turn costs {3} less to cast.",
+      "power": 2,
+      "toughness": 2
+     },
+     {
+      "id": 24,
+      "name": "Fire Nation Palace",
+      "types": "Land",
+      "text": "This land enters tapped unless you control a basic land.\\n{T}: Add {R}.\\n{1}{R}, {T}: Target creature you control gains firebending 4 until end of turn. (Whenever it attacks, add {R}{R}{R}{R}. This mana lasts until end of combat.)"
+     },
+     {
+      "id": 25,
+      "name": "Island",
+      "types": "Basic Land - Island",
+      "text": "({T}: Add {U}.)"
+     },
+     {
+      "id": 26,
+      "name": "Island",
+      "types": "Basic Land - Island",
+      "text": "({T}: Add {U}.)"
+     },
+     {
+      "id": 27,
+      "name": "Mountain",
+      "types": "Basic Land - Mountain",
+      "text": "({T}: Add {R}.)"
+     },
+     {
+      "id": 28,
+      "name": "Mountain",
+      "types": "Basic Land - Mountain",
+      "text": "({T}: Add {R}.)"
+     }
+    ],
+    "lands_total": 5,
+    "lands_untapped": 5,
+    "mana_available": 5,
+    "mana_sources": [
+     "Fire Nation Palace: {T}: Add {R}.",
+     "Island: {T}: Add {U}.",
+     "Island: {T}: Add {U}.",
+     "Mountain: {T}: Add {R}.",
+     "Mountain: {T}: Add {R}."
+    ],
+    "graveyard": [
+     "How to Start a Riot"
+    ],
+    "graveyard_details": [
+     {
+      "name": "How to Start a Riot",
+      "types": "Instant - Lesson",
+      "mana_value": 3
+     }
+    ],
+    "graveyard_count": 1,
+    "known_library": [
+     {
+      "name": "Island",
+      "from_top": 1
+     },
+     {
+      "name": "Mountain",
+      "from_bottom": 1
+     },
+     {
+      "name": "Island",
+      "from_top": 2
+     },
+     {
+      "name": "Island",
+      "from_bottom": 2
+     },
+     {
+      "name": "Island",
+      "from_top": 3
+     },
+     {
+      "name": "Mountain",
+      "from_bottom": 3
+     },
+     {
+      "name": "Mountain",
+      "from_top": 4
+     },
+     {
+      "name": "Island",
+      "from_bottom": 4
+     },
+     {
+      "name": "Mountain",
+      "from_top": 5
+     },
+     {
+      "name": "Mountain",
+      "from_bottom": 5
+     },
+     {
+      "name": "Mountain",
+      "from_top": 6
+     },
+     {
+      "name": "Island",
+      "from_bottom": 6
+     },
+     {
+      "name": "Island",
+      "from_top": 7
+     },
+     {
+      "name": "Mountain",
+      "from_bottom": 7
+     },
+     {
+      "name": "Mountain",
+      "from_top": 8
+     },
+     {
+      "name": "Island",
+      "from_bottom": 8
+     }
+    ]
+   },
+   {
+    "name": "Talrand",
+    "life": 22,
+    "alive": true,
+    "hand_count": 0,
+    "library_count": 10,
+    "lands_played_this_turn": 0,
+    "max_land_plays": 1,
+    "command_zone": [
+     {
+      "id": 45,
+      "name": "Talrand, Sky Summoner",
+      "mana_cost": "{2}{U}{U}",
+      "mana_value": 4,
+      "types": "Legendary Creature - Merfolk Wizard",
+      "is_commander": true,
+      "times_cast": 4,
+      "text": "Whenever you cast an instant or sorcery spell, create a 2/2 blue Drake creature token with flying."
+     }
+    ],
+    "battlefield": [
+     {
+      "id": 43,
+      "name": "Spirit Token",
+      "types": "Creature - Spirit",
+      "text": "This token can't block or be blocked by non-Spirit creatures.",
+      "power": 1,
+      "toughness": 1
+     },
+     {
+      "id": 44,
+      "name": "Spirit Token",
+      "types": "Creature - Spirit",
+      "text": "This token can't block or be blocked by non-Spirit creatures.",
+      "power": 1,
+      "toughness": 1
+     },
+     {
+      "id": 42,
+      "name": "Foggy Swamp Spirit Keeper",
+      "types": "Creature - Human Druid Ally",
+      "text": "Lifelink\\nWhenever you draw your second card each turn, create a 1/1 colorless Spirit creature token with \"This token can't block or be blocked by non-Spirit creatures.\"",
+      "power": 3,
+      "toughness": 5,
+      "keywords": [
+       "Lifelink"
+      ],
+      "counters": {
+       "+1/+1": 1
+      }
+     }
+    ],
+    "lands_total": 0,
+    "lands_untapped": 0,
+    "mana_available": 0,
+    "graveyard": [],
+    "graveyard_count": 0
+   }
+  ],
+  "hand": [
+   {
+    "id": 1,
+    "name": "Lost Days",
+    "mana_cost": "{4}{U}",
+    "mana_value": 5,
+    "types": "Instant - Lesson",
+    "oracle_text": "The owner of target creature or enchantment puts it into their library second from the top or on the bottom. You create a Clue token. (It's an artifact with \"{2}, Sacrifice this token: Draw a card.\")"
+   },
+   {
+    "id": 2,
+    "name": "Aang's Journey",
+    "mana_cost": "{2}",
+    "mana_value": 2,
+    "types": "Sorcery - Lesson",
+    "oracle_text": "Kicker {2} (You may pay an additional {2} as you cast this spell.)\\nSearch your library for a basic land card. If this spell was kicked, instead search your library for a basic land card and a Shrine card. Reveal those cards, put them into your hand, then shuffle.\\nYou gain 2 life."
+   },
+   {
+    "id": 3,
+    "name": "Self-Destruct",
+    "mana_cost": "{1}{R}",
+    "mana_value": 2,
+    "types": "Instant",
+    "oracle_text": "Target creature you control deals X damage to any other target and X damage to itself, where X is its power."
+   },
+   {
+    "id": 4,
+    "name": "Abandon Attachments",
+    "mana_cost": "{1}{U/R}",
+    "mana_value": 2,
+    "types": "Instant - Lesson",
+    "oracle_text": "You may discard a card. If you do, draw two cards."
+   },
+   {
+    "id": 5,
+    "name": "Twin Blades",
+    "mana_cost": "{2}{R}",
+    "mana_value": 3,
+    "types": "Artifact - Equipment",
+    "oracle_text": "Flash\\nWhen this Equipment enters, attach it to target creature you control. That creature gains double strike until end of turn.\\nEquipped creature gets +1/+1.\\nEquip {2} ({2}: Attach to target creature you control. Equip only as a sorcery.)"
+   }
+  ],
+  "stack": [],
+  "recent_log": [],
+  "log_size": 4,
+  "known_texts": {
+   "How to Start a Riot": "{2}{R} [Instant - Lesson] Target creature gains menace until end of turn. (It can't be blocked except by two or more creatures.)\\nCreatures target player controls get +2/+0 until end of turn."
+  }
+ },
+ "kind": {
+  "opponents": 1,
+  "their_life": {
+   "Talrand": 22
+  },
+  "won_by": [
+   "combat damage"
+  ],
+  "plays": 7,
+  "questions": 11,
+  "extra_turns": 0,
+  "shuffles": 1,
+  "attack_wins": "no",
+  "forge_ai_wins_unopposed": false,
+  "random_wins_unopposed": "0/20"
+ },
+ "measure": {
+  "score": 19.6,
+  "bits": 7.3,
+  "decisions": 15,
+  "losing": 8,
+  "trapped": 1,
+  "plays": 6,
+  "forks": 0,
+  "first": [
+   8,
+   8
+  ],
+  "pages": 15
+ },
+ "proof": {
+  "book": [
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Aang's Journey {2}",
+    "of": 8,
+    "then": 1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Activate Fire Nation Palace: {1}{R}, {T}: Target creature you control gains firebending 4 until end of turn. (Whenever it attacks, add {R}{R}{R}{R}. This mana lasts until end of combat.)",
+    "of": 6,
+    "then": 2
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 3
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 4
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "Aang's Journey",
+     "Select a card from your library",
+     "MAIN1"
+    ],
+    "say": "Island — Basic Land - Island (8 copies)",
+    "of": 3,
+    "then": 5
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Abandon Attachments {1}{U/R}",
+    "of": 4,
+    "then": 6
+   },
+   {
+    "ask": [
+     "confirm",
+     "Abandon Attachments",
+     "Pay to prevent an effect",
+     "MAIN1"
+    ],
+    "say": "Discard a card",
+    "of": 2,
+    "then": 7
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "Abandon Attachments",
+     "Discard 1 to pay: Discard a card",
+     "MAIN1"
+    ],
+    "say": "Lost Days {4}{U} — Instant - Lesson",
+    "of": 4,
+    "then": 8
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Play Island",
+    "of": 4,
+    "then": 9
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Melek, Reforged Researcher 8/8 [Firebending 4]: Attack Talrand, 22 life, 3 untapped creature(s)",
+    "of": 2,
+    "then": 10
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Cast Twin Blades {2}{R}",
+    "of": 3,
+    "then": 11
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 12
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 13
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Cast Self-Destruct {1}{R}",
+    "of": 2,
+    "then": 14
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Self-Destruct",
+     "Choose targets",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Foggy Swamp Spirit Keeper 3/5 (Talrand's, Battlefield)",
+    "of": 4,
+    "then": -1
+   }
+  ],
+  "cards": [
+   "Aang's Journey",
+   "Abandon Attachments",
+   "Fire Nation Palace",
+   "Island",
+   "Self-Destruct",
+   "Twin Blades"
+  ],
+  "library": "shown",
+  "runs": 3,
+  "opponents_questions": 0,
+  "whole": true
+ },
+ "source": {
+  "published": "Possibility Storm - Avatar: The Last Airbender #04",
+  "url": "https://i0.wp.com/www.possibilitystorm.com/wp-content/uploads/2025/12/latest-scaled.jpg?ssl=1"
+ },
+ "position": {
+  "names": [
+   "Mizzix of the Izmagnus",
+   "Talrand"
+  ],
+  "round": 6,
+  "board": [
+   "turn=1",
+   "activeplayer=p0",
+   "activephase=MAIN1",
+   "p0life=20",
+   "p0hand=Lost Days;Aang's Journey;Self-Destruct;Abandon Attachments;Twin Blades",
+   "p0battlefield=Melek, Reforged Researcher;Fire Nation Palace;Island;Island;Mountain;Mountain",
+   "p0library=Island;Island;Island;Mountain;Mountain;Mountain;Island;Mountain;Island;Mountain;Island;Mountain;Island;Mountain;Island;Mountain",
+   "p0graveyard=How to Start a Riot",
+   "p1life=22",
+   "p1battlefield=Foggy Swamp Spirit Keeper|Counters:P1P1=1;T:c_1_1_spirit_spiritshadow;T:c_1_1_spirit_spiritshadow",
+   "p1library=Plains;Island;Swamp;Mountain;Forest;Plains;Island;Swamp;Mountain;Forest",
+   "p0command=Mizzix of the Izmagnus|IsCommander",
+   "p1command=Talrand, Sky Summoner|IsCommander"
+  ],
+  "copies": [],
+  "commander_damage": [],
+  "commander_casts": [
+   {
+    "owner": 0,
+    "commander": "Mizzix of the Izmagnus",
+    "n": 4
+   },
+   {
+    "owner": 1,
+    "commander": "Talrand, Sky Summoner",
+    "n": 4
+   }
+  ]
+ }
+}

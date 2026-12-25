@@ -1,0 +1,585 @@
+{
+ "id": "mtg-puzzles-aqua-regia-f6957",
+ "scored": "won if the game is won before an opponent takes a turn, or by its draw from an empty library",
+ "to_move": "Kenrith",
+ "commander": [
+  "Kenrith, the Returned King"
+ ],
+ "theme": "MTG Puzzles #09 - Aqua Regia",
+ "shown": {
+  "hands": true,
+  "library": true
+ },
+ "view": {
+  "turn": 1,
+  "round": 6,
+  "phase": "MAIN1",
+  "active_player": "Kenrith",
+  "priority_player": "Kenrith",
+  "viewer": "Kenrith",
+  "is_your_turn": true,
+  "players": [
+   {
+    "name": "Kenrith",
+    "life": 3,
+    "alive": true,
+    "hand_count": 3,
+    "library_count": 20,
+    "lands_played_this_turn": 0,
+    "max_land_plays": 1,
+    "command_zone": [
+     {
+      "id": 30,
+      "name": "Kenrith, the Returned King",
+      "mana_cost": "{4}{W}",
+      "mana_value": 5,
+      "types": "Legendary Creature - Human Noble",
+      "is_commander": true,
+      "times_cast": 4,
+      "text": "{R}: All creatures gain trample and haste until end of turn.\\n{1}{G}: Put a +1/+1 counter on target creature.\\n{2}{W}: Target player gains 5 life.\\n{3}{U}: Target player draws a card.\\n{4}{B}: Put target creature card from a graveyard onto the battlefield under its owner's control."
+     }
+    ],
+    "battlefield": [
+     {
+      "id": 24,
+      "name": "Legacy Weapon",
+      "types": "Legendary Artifact",
+      "text": "{W}{U}{B}{R}{G}: Exile target permanent.\\nIf Legacy Weapon would be put into a graveyard from anywhere, reveal Legacy Weapon and shuffle it into its owner's library instead."
+     },
+     {
+      "id": 25,
+      "name": "Nimbus Maze",
+      "types": "Land",
+      "text": "{T}: Add {C}.\\n{T}: Add {W}. Activate only if you control an Island.\\n{T}: Add {U}. Activate only if you control a Plains."
+     },
+     {
+      "id": 26,
+      "name": "City of Traitors",
+      "types": "Land",
+      "text": "When you play another land, sacrifice City of Traitors.\\n{T}: Add {C}{C}."
+     },
+     {
+      "id": 27,
+      "name": "Fungal Reaches",
+      "types": "Land",
+      "text": "{T}: Add {C}.\\n{1}, {T}: Put a storage counter on Fungal Reaches.\\n{1}, Remove X storage counters from Fungal Reaches: Add X mana in any combination of {R} and/or {G}."
+     },
+     {
+      "id": 28,
+      "name": "River of Tears",
+      "types": "Land",
+      "text": "{T}: Add {U}. If you played a land this turn, add {B} instead."
+     },
+     {
+      "id": 29,
+      "name": "Caves of Koilos",
+      "types": "Land",
+      "text": "{T}: Add {C}.\\n{T}: Add {W} or {B}. Caves of Koilos deals 1 damage to you."
+     }
+    ],
+    "lands_total": 5,
+    "lands_untapped": 5,
+    "mana_available": 6,
+    "mana_sources": [
+     "Nimbus Maze: {T}: Add {C}.",
+     "City of Traitors: {T}: Add {C}{C}.",
+     "Fungal Reaches: {T}: Add {C}. / {1}, Remove X storage counters from Fungal Reaches: Add X mana in any combination of {R} and/or {G}.",
+     "River of Tears: {T}: Add {U}. If you played a land this turn, add {B} instead.",
+     "Caves of Koilos: {T}: Add {C}. / {T}: Add {W} or {B}. Caves of Koilos deals 1 damage to you."
+    ],
+    "graveyard": [],
+    "graveyard_count": 0,
+    "known_library": [
+     {
+      "name": "Plains",
+      "from_top": 1
+     },
+     {
+      "name": "Forest",
+      "from_bottom": 1
+     },
+     {
+      "name": "Island",
+      "from_top": 2
+     },
+     {
+      "name": "Mountain",
+      "from_bottom": 2
+     },
+     {
+      "name": "Swamp",
+      "from_top": 3
+     },
+     {
+      "name": "Swamp",
+      "from_bottom": 3
+     },
+     {
+      "name": "Mountain",
+      "from_top": 4
+     },
+     {
+      "name": "Island",
+      "from_bottom": 4
+     },
+     {
+      "name": "Forest",
+      "from_top": 5
+     },
+     {
+      "name": "Plains",
+      "from_bottom": 5
+     },
+     {
+      "name": "Plains",
+      "from_top": 6
+     },
+     {
+      "name": "Forest",
+      "from_bottom": 6
+     },
+     {
+      "name": "Island",
+      "from_top": 7
+     },
+     {
+      "name": "Mountain",
+      "from_bottom": 7
+     },
+     {
+      "name": "Swamp",
+      "from_top": 8
+     },
+     {
+      "name": "Swamp",
+      "from_bottom": 8
+     },
+     {
+      "name": "Mountain",
+      "from_top": 9
+     },
+     {
+      "name": "Island",
+      "from_bottom": 9
+     },
+     {
+      "name": "Forest",
+      "from_top": 10
+     },
+     {
+      "name": "Plains",
+      "from_bottom": 10
+     }
+    ]
+   },
+   {
+    "name": "Wrexial",
+    "life": -1,
+    "alive": true,
+    "hand_count": 0,
+    "library_count": 20,
+    "lands_played_this_turn": 0,
+    "max_land_plays": 1,
+    "command_zone": [
+     {
+      "id": 54,
+      "name": "Wrexial, the Risen Deep",
+      "mana_cost": "{3}{U}{U}{B}",
+      "mana_value": 6,
+      "types": "Legendary Creature - Kraken",
+      "is_commander": true,
+      "times_cast": 4,
+      "text": "Islandwalk, swampwalk (This creature can't be blocked as long as defending player controls an Island or a Swamp.)\\nWhenever Wrexial, the Risen Deep deals combat damage to a player, you may cast target instant or sorcery card from that player's graveyard without paying its mana cost. If that spell would be put into a graveyard this turn, exile it instead."
+     }
+    ],
+    "battlefield": [
+     {
+      "id": 53,
+      "name": "Platinum Angel",
+      "types": "Artifact Creature - Angel",
+      "text": "Flying\\nYou can't lose the game and your opponents can't win the game.",
+      "power": 4,
+      "toughness": 4,
+      "keywords": [
+       "Flying"
+      ]
+     }
+    ],
+    "lands_total": 0,
+    "lands_untapped": 0,
+    "mana_available": 0,
+    "graveyard": [],
+    "graveyard_count": 0
+   }
+  ],
+  "hand": [
+   {
+    "id": 1,
+    "name": "Watery Grave",
+    "mana_cost": "no cost",
+    "mana_value": 0,
+    "types": "Land - Island Swamp",
+    "oracle_text": "({T}: Add {U} or {B}.)\\nAs Watery Grave enters, you may pay 2 life. If you don't, it enters tapped."
+   },
+   {
+    "id": 2,
+    "name": "Talisman of Impulse",
+    "mana_cost": "{2}",
+    "mana_value": 2,
+    "types": "Artifact",
+    "oracle_text": "{T}: Add {C}.\\n{T}: Add {R} or {G}. Talisman of Impulse deals 1 damage to you."
+   },
+   {
+    "id": 3,
+    "name": "Mana Crypt",
+    "mana_cost": "{0}",
+    "mana_value": 0,
+    "types": "Artifact",
+    "oracle_text": "At the beginning of your upkeep, flip a coin. If you lose the flip, Mana Crypt deals 3 damage to you.\\n{T}: Add {C}{C}."
+   }
+  ],
+  "stack": [],
+  "recent_log": [],
+  "log_size": 3
+ },
+ "kind": {
+  "opponents": 1,
+  "their_life": {
+   "Wrexial": -1
+  },
+  "won_by": [
+   "life loss"
+  ],
+  "plays": 12,
+  "questions": 15,
+  "extra_turns": 0,
+  "shuffles": 0,
+  "attack_wins": "no",
+  "forge_ai_wins_unopposed": false,
+  "random_wins_unopposed": "0/20"
+ },
+ "measure": {},
+ "proof": {
+  "book": [
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Activate River of Tears: {T}: Add {U}. If you played a land this turn, add {B} instead.",
+    "of": 12,
+    "then": 1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Activate City of Traitors: {T}: Add {C}{C}.",
+    "of": 11,
+    "then": 2
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Mana Crypt {0}",
+    "of": 10,
+    "then": 3
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 7,
+    "then": 4
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Activate Mana Crypt: {T}: Add {C}{C}.",
+    "of": 10,
+    "then": 5
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Talisman of Impulse {2}",
+    "of": 9,
+    "then": 6
+   },
+   {
+    "ask": [
+     "choose_modes",
+     "Talisman of Impulse",
+     "Which of your floating mana pays {2}",
+     "MAIN1"
+    ],
+    "say": "Pay with {C}{C}, keep {U}{C}{C}",
+    "of": 2,
+    "then": 7
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 7,
+    "then": 8
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Activate Fungal Reaches: {1}, {T}: Put a storage counter on CARDNAME.",
+    "of": 10,
+    "then": 9
+   },
+   {
+    "ask": [
+     "choose_modes",
+     "Fungal Reaches",
+     "Which of your floating mana pays {1}",
+     "MAIN1"
+    ],
+    "say": "Pay with {C}, keep {U}{C}",
+    "of": 2,
+    "then": 10
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 4,
+    "then": 11
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Activate Fungal Reaches: {1}, Remove X storage counters from CARDNAME: Add X mana in any combination of {R} and/or {G}.",
+    "of": 8,
+    "then": 12
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Fungal Reaches",
+     "Choose X",
+     "MAIN1"
+    ],
+    "say": "1",
+    "of": 2,
+    "then": 13
+   },
+   {
+    "ask": [
+     "choose_modes",
+     "Fungal Reaches",
+     "Which of your floating mana pays {1}",
+     "MAIN1"
+    ],
+    "say": "Pay with {C}, keep {U}",
+    "of": 2,
+    "then": 14
+   },
+   {
+    "ask": [
+     "choose_entity",
+     "Fungal Reaches",
+     "Select Mana to Produce",
+     "MAIN1"
+    ],
+    "say": "red",
+    "of": 2,
+    "then": 15
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Play Watery Grave",
+    "of": 8,
+    "then": 16
+   },
+   {
+    "ask": [
+     "confirm",
+     "Watery Grave",
+     "Pay to prevent an effect",
+     "MAIN1"
+    ],
+    "say": "Don't pay",
+    "of": 2,
+    "then": 17
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Activate Nimbus Maze: {T}: Add {W}. Activate only if you control an Island.",
+    "of": 9,
+    "then": 18
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Activate Caves of Koilos: {T}: Add {W} or {B}. CARDNAME deals 1 damage to you.",
+    "of": 7,
+    "then": 19
+   },
+   {
+    "ask": [
+     "choose_entity",
+     "Caves of Koilos",
+     "Select Mana to Produce",
+     "MAIN1"
+    ],
+    "say": "black",
+    "of": 2,
+    "then": 20
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Activate Talisman of Impulse: {T}: Add {R} or {G}. CARDNAME deals 1 damage to you.",
+    "of": 5,
+    "then": 21
+   },
+   {
+    "ask": [
+     "choose_entity",
+     "Talisman of Impulse",
+     "Select Mana to Produce",
+     "MAIN1"
+    ],
+    "say": "green",
+    "of": 2,
+    "then": 22
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Activate Legacy Weapon: {W}{U}{B}{R}{G}: Exile target permanent.",
+    "of": 3,
+    "then": 23
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Legacy Weapon",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Platinum Angel 4/4 (Wrexial's, Battlefield)",
+    "of": 10,
+    "then": -1
+   }
+  ],
+  "cards": [
+   "Caves of Koilos",
+   "City of Traitors",
+   "Fungal Reaches",
+   "Legacy Weapon",
+   "Mana Crypt",
+   "Nimbus Maze",
+   "River of Tears",
+   "Talisman of Impulse",
+   "Watery Grave"
+  ],
+  "library": "shown",
+  "runs": 3,
+  "opponents_questions": 0,
+  "whole": true
+ },
+ "source": {
+  "published": "MTG Puzzles #09 - Aqua Regia",
+  "url": "https://mtgpuzzles.com/puzzle/9"
+ },
+ "position": {
+  "names": [
+   "Kenrith",
+   "Wrexial"
+  ],
+  "round": 6,
+  "board": [
+   "turn=1",
+   "activeplayer=p0",
+   "activephase=MAIN1",
+   "p0life=3",
+   "p0hand=Watery Grave;Talisman of Impulse;Mana Crypt",
+   "p0battlefield=Legacy Weapon;Nimbus Maze;City of Traitors;Fungal Reaches;River of Tears;Caves of Koilos",
+   "p1life=-1",
+   "p1battlefield=Platinum Angel",
+   "p0library=Plains;Island;Swamp;Mountain;Forest;Plains;Island;Swamp;Mountain;Forest;Plains;Island;Swamp;Mountain;Forest;Plains;Island;Swamp;Mountain;Forest",
+   "p1library=Plains;Island;Swamp;Mountain;Forest;Plains;Island;Swamp;Mountain;Forest;Plains;Island;Swamp;Mountain;Forest;Plains;Island;Swamp;Mountain;Forest",
+   "p0command=Kenrith, the Returned King|IsCommander",
+   "p1command=Wrexial, the Risen Deep|IsCommander"
+  ],
+  "copies": [],
+  "commander_damage": [],
+  "commander_casts": [
+   {
+    "owner": 0,
+    "commander": "Kenrith, the Returned King",
+    "n": 4
+   },
+   {
+    "owner": 1,
+    "commander": "Wrexial, the Risen Deep",
+    "n": 4
+   }
+  ],
+  "tap_by_hand": true
+ }
+}

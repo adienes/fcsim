@@ -207,19 +207,13 @@
       "id": 42,
       "name": "Chalice of the Void",
       "types": "Artifact",
-      "text": "Chalice of the Void enters with X charge counters on it.\\nWhenever a player casts a spell with mana value equal to the number of charge counters on Chalice of the Void, counter that spell.",
-      "keywords": [
-       "etbCounter:CHARGE:X"
-      ]
+      "text": "Chalice of the Void enters with X charge counters on it.\\nWhenever a player casts a spell with mana value equal to the number of charge counters on Chalice of the Void, counter that spell."
      },
      {
       "id": 43,
       "name": "Chalice of the Void",
       "types": "Artifact",
       "text": "Chalice of the Void enters with X charge counters on it.\\nWhenever a player casts a spell with mana value equal to the number of charge counters on Chalice of the Void, counter that spell.",
-      "keywords": [
-       "etbCounter:CHARGE:X"
-      ],
       "counters": {
        "Charge": 2
       }
@@ -229,9 +223,6 @@
       "name": "Chalice of the Void",
       "types": "Artifact",
       "text": "Chalice of the Void enters with X charge counters on it.\\nWhenever a player casts a spell with mana value equal to the number of charge counters on Chalice of the Void, counter that spell.",
-      "keywords": [
-       "etbCounter:CHARGE:X"
-      ],
       "counters": {
        "Charge": 6
       }
@@ -334,7 +325,20 @@
   "forge_ai_wins_unopposed": false,
   "random_wins_unopposed": "0/20"
  },
- "measure": {},
+ "measure": {
+  "score": 30.6,
+  "bits": 12.2,
+  "decisions": 9,
+  "losing": 7,
+  "trapped": 1,
+  "plays": 5,
+  "forks": 13,
+  "first": [
+   7,
+   7
+  ],
+  "pages": 38
+ },
  "proof": {
   "book": [
    {
@@ -456,7 +460,7 @@
      "Declare attackers: one choice for each creature that can attack",
      "COMBAT_DECLARE_ATTACKERS"
     ],
-    "say": "Goblin Striker 1/1 [First Strike, Haste]: Attack Lathril, 4 life, 0 untapped creature(s) / Oxidda Golem 3/2 [Affinity:Mountain, Haste]: Attack Lathril, 4 life, 0 untapped creature(s)",
+    "say": "Goblin Striker 1/1 [First Strike, Haste]: Attack Lathril, 4 life, 0 untapped creature(s) / Oxidda Golem 3/2 [Affinity for Mountains, Haste]: Attack Lathril, 4 life, 0 untapped creature(s)",
     "of": 4,
     "then": -1
    },
@@ -642,7 +646,7 @@
      "Declare attackers: one choice for each creature that can attack",
      "COMBAT_DECLARE_ATTACKERS"
     ],
-    "say": "Goblin Striker 1/1 [First Strike, Haste]: Attack Lathril, 4 life, 0 untapped creature(s) / Oxidda Golem 3/2 [Affinity:Mountain, Haste]: Attack Lathril, 4 life, 0 untapped creature(s)",
+    "say": "Goblin Striker 1/1 [First Strike, Haste]: Attack Lathril, 4 life, 0 untapped creature(s) / Oxidda Golem 3/2 [Affinity for Mountains, Haste]: Attack Lathril, 4 life, 0 untapped creature(s)",
     "of": 4,
     "then": -1
    },
@@ -701,7 +705,7 @@
      "Declare attackers: one choice for each creature that can attack",
      "COMBAT_DECLARE_ATTACKERS"
     ],
-    "say": "Goblin Striker 1/1 [First Strike, Haste]: Attack Lathril, 4 life, 0 untapped creature(s) / Oxidda Golem 3/2 [Affinity:Mountain, Haste]: Attack Lathril, 4 life, 0 untapped creature(s)",
+    "say": "Goblin Striker 1/1 [First Strike, Haste]: Attack Lathril, 4 life, 0 untapped creature(s) / Oxidda Golem 3/2 [Affinity for Mountains, Haste]: Attack Lathril, 4 life, 0 untapped creature(s)",
     "of": 4,
     "then": 32
    },

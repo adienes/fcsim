@@ -115,7 +115,7 @@
       "power": 2,
       "toughness": 3,
       "keywords": [
-       "Kicker:W"
+       "Kicker {W}"
       ]
      },
      {
@@ -134,7 +134,7 @@
       "attached_to": "Aura Gnarlid",
       "attached_to_id": 33,
       "keywords": [
-       "Enchant:Creature"
+       "Enchant creature"
       ]
      }
     ],
@@ -210,7 +210,7 @@
       "attached_to": "Slippery Bogle",
       "attached_to_id": 34,
       "keywords": [
-       "Enchant:Creature"
+       "Enchant creature"
       ]
      },
      {
@@ -221,7 +221,7 @@
       "attached_to": "Slippery Bogle",
       "attached_to_id": 34,
       "keywords": [
-       "Enchant:Creature"
+       "Enchant creature"
       ]
      },
      {
@@ -232,7 +232,7 @@
       "attached_to": "Slippery Bogle",
       "attached_to_id": 34,
       "keywords": [
-       "Enchant:Creature"
+       "Enchant creature"
       ]
      },
      {
@@ -310,7 +310,20 @@
   "forge_ai_wins_unopposed": false,
   "random_wins_unopposed": "0/20"
  },
- "measure": {},
+ "measure": {
+  "score": 0.0,
+  "bits": 0.0,
+  "decisions": 15,
+  "losing": 0,
+  "trapped": 0,
+  "plays": 3,
+  "forks": 1,
+  "first": [
+   5,
+   5
+  ],
+  "pages": 48
+ },
  "proof": {
   "book": [
    {
@@ -486,7 +499,7 @@
      "Declare attackers: one choice for each creature that can attack",
      "COMBAT_DECLARE_ATTACKERS"
     ],
-    "say": "Foundry Screecher 2/1 [Flying]: Attack Talrand, 5 life, 1 untapped creature(s) / Kor Sanctifiers 2/3 [Kicker:W]: Attack Talrand, 5 life, 1 untapped creature(s) / Lone Missionary 2/1: Attack Talrand, 5 life, 1 untapped creature(s) / Thraben Inspector 1/2: Attack Talrand, 5 life, 1 untapped creature(s)",
+    "say": "Foundry Screecher 2/1 [Flying]: Attack Talrand, 5 life, 1 untapped creature(s) / Kor Sanctifiers 2/3 [Kicker {W}]: Attack Talrand, 5 life, 1 untapped creature(s) / Lone Missionary 2/1: Attack Talrand, 5 life, 1 untapped creature(s) / Thraben Inspector 1/2: Attack Talrand, 5 life, 1 untapped creature(s)",
     "of": 16,
     "then": -1
    },
@@ -711,7 +724,7 @@
      "Declare attackers: one choice for each creature that can attack",
      "COMBAT_DECLARE_ATTACKERS"
     ],
-    "say": "Foundry Screecher 2/1 [Flying]: Attack Talrand, 5 life, 1 untapped creature(s) / Kor Sanctifiers 2/3 [Kicker:W]: Attack Talrand, 5 life, 1 untapped creature(s) / Lone Missionary 2/1: Attack Talrand, 5 life, 1 untapped creature(s) / Thraben Inspector 1/2: Attack Talrand, 5 life, 1 untapped creature(s)",
+    "say": "Foundry Screecher 2/1 [Flying]: Attack Talrand, 5 life, 1 untapped creature(s) / Kor Sanctifiers 2/3 [Kicker {W}]: Attack Talrand, 5 life, 1 untapped creature(s) / Lone Missionary 2/1: Attack Talrand, 5 life, 1 untapped creature(s) / Thraben Inspector 1/2: Attack Talrand, 5 life, 1 untapped creature(s)",
     "of": 16,
     "then": -1
    },
@@ -745,7 +758,7 @@
      "Declare attackers: one choice for each creature that can attack",
      "COMBAT_DECLARE_ATTACKERS"
     ],
-    "say": "Foundry Screecher 2/1 [Flying]: Attack Talrand, 5 life, 1 untapped creature(s) / Kor Sanctifiers 2/3 [Kicker:W]: Attack Talrand, 5 life, 1 untapped creature(s) / Lone Missionary 2/1: Attack Talrand, 5 life, 1 untapped creature(s) / Thraben Inspector 1/2: Attack Talrand, 5 life, 1 untapped creature(s)",
+    "say": "Foundry Screecher 2/1 [Flying]: Attack Talrand, 5 life, 1 untapped creature(s) / Kor Sanctifiers 2/3 [Kicker {W}]: Attack Talrand, 5 life, 1 untapped creature(s) / Lone Missionary 2/1: Attack Talrand, 5 life, 1 untapped creature(s) / Thraben Inspector 1/2: Attack Talrand, 5 life, 1 untapped creature(s)",
     "of": 16,
     "then": -1
    },
@@ -780,7 +793,7 @@
      "Declare attackers: one choice for each creature that can attack",
      "COMBAT_DECLARE_ATTACKERS"
     ],
-    "say": "Foundry Screecher 2/1 [Flying]: Attack Talrand, 5 life, 2 untapped creature(s) / Kor Sanctifiers 2/3 [Kicker:W]: Attack Talrand, 5 life, 2 untapped creature(s) / Lone Missionary 2/1: Attack Talrand, 5 life, 2 untapped creature(s) / Thraben Inspector 1/2: Attack Talrand, 5 life, 2 untapped creature(s)",
+    "say": "Foundry Screecher 2/1 [Flying]: Attack Talrand, 5 life, 2 untapped creature(s) / Kor Sanctifiers 2/3 [Kicker {W}]: Attack Talrand, 5 life, 2 untapped creature(s) / Lone Missionary 2/1: Attack Talrand, 5 life, 2 untapped creature(s) / Thraben Inspector 1/2: Attack Talrand, 5 life, 2 untapped creature(s)",
     "of": 16,
     "then": 42
    },
@@ -805,7 +818,7 @@
     ],
     "if": {
      "Children of Korlis 1/1: Block Teysa Karlov's Thraben Inspector 1/2 (attacking you)": 44,
-     "Children of Korlis 1/1: Block Teysa Karlov's Kor Sanctifiers 2/3 [Kicker:W] (attacking you)": 45,
+     "Children of Korlis 1/1: Block Teysa Karlov's Kor Sanctifiers 2/3 [Kicker {W}] (attacking you)": 45,
      "Children of Korlis 1/1: Block Teysa Karlov's Lone Missionary 2/1 (attacking you)": 46,
      "Children of Korlis 1/1: Don't block": 47
     }

@@ -78,7 +78,6 @@
       "power": 4,
       "toughness": 4,
       "keywords": [
-       "etbCounter:M1M1:1",
        "Flying"
       ]
      },
@@ -385,7 +384,20 @@
   "forge_ai_wins_unopposed": false,
   "random_wins_unopposed": "0/20"
  },
- "measure": {},
+ "measure": {
+  "score": 0.0,
+  "bits": 0.0,
+  "decisions": 15,
+  "losing": 0,
+  "trapped": 0,
+  "plays": 4,
+  "forks": 0,
+  "first": [
+   5,
+   5
+  ],
+  "pages": 16
+ },
  "proof": {
   "book": [
    {
@@ -483,7 +495,7 @@
      "Declare attackers: one choice for each creature that can attack",
      "COMBAT_DECLARE_ATTACKERS"
     ],
-    "say": "Noble Hierarch 0/1 [Exalted]: Don't attack / Ulvenwald Tracker 1/1: Don't attack / Wickerbough Elder 4/4 [Flying, etbCounter:M1M1:1]: Don't attack / Wingcrafter 3/3 [Flying, Soulbond]: Attack Tymna the Weaver, 8 life, 2 untapped creature(s)",
+    "say": "Noble Hierarch 0/1 [Exalted]: Don't attack / Ulvenwald Tracker 1/1: Don't attack / Wickerbough Elder 4/4 [Flying]: Don't attack / Wingcrafter 3/3 [Flying, Soulbond]: Attack Tymna the Weaver, 8 life, 2 untapped creature(s)",
     "of": 16,
     "then": 9
    },

@@ -73,7 +73,7 @@
       "toughness": 4,
       "keywords": [
        "Flying",
-       "Emerge:5 U"
+       "Emerge {5}{U}"
       ]
      },
      {
@@ -85,7 +85,7 @@
       "toughness": 4,
       "keywords": [
        "Flying",
-       "Emerge:5 U"
+       "Emerge {5}{U}"
       ]
      },
      {
@@ -97,7 +97,7 @@
       "toughness": 2,
       "keywords": [
        "Flying",
-       "Evoke:2 U"
+       "Evoke {2}{U}"
       ]
      },
      {
@@ -665,7 +665,7 @@
      "Declare attackers: one choice for each creature that can attack",
      "COMBAT_DECLARE_ATTACKERS"
     ],
-    "say": "Mulldrifter 2/2 [Evoke:2 U, Flying]: Attack Tymna the Weaver, 8 life, 0 untapped creature(s) / Wretched Gryff 3/4 [Emerge:5 U, Flying]: Attack Tymna the Weaver, 8 life, 0 untapped creature(s) / Wretched Gryff 3/4 [Emerge:5 U, Flying]: Attack Tymna the Weaver, 8 life, 0 untapped creature(s)",
+    "say": "Mulldrifter 2/2 [Evoke {2}{U}, Flying]: Attack Tymna the Weaver, 8 life, 0 untapped creature(s) / Wretched Gryff 3/4 [Emerge {5}{U}, Flying]: Attack Tymna the Weaver, 8 life, 0 untapped creature(s) / Wretched Gryff 3/4 [Emerge {5}{U}, Flying]: Attack Tymna the Weaver, 8 life, 0 untapped creature(s)",
     "of": 6,
     "then": -1
    }

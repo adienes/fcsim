@@ -73,7 +73,7 @@
       "power": 1,
       "toughness": 2,
       "keywords": [
-       "Fabricate:1"
+       "Fabricate 1"
       ]
      },
      {
@@ -94,7 +94,7 @@
       "types": "Artifact - Equipment",
       "text": "Equipped creature gets +2/+2, has intimidate, and is a black Zombie. (A creature with intimidate can't be blocked except by artifact creatures and/or creatures that share a color with it.)\\nWhenever a nontoken creature is put into your graveyard from the battlefield, you may pay {4}. If you do, return that card to the battlefield and attach Nim Deathmantle to it.\\nEquip {4}",
       "keywords": [
-       "Equip:4"
+       "Equip {4}"
       ]
      },
      {
@@ -119,7 +119,7 @@
       "power": 1,
       "toughness": 2,
       "keywords": [
-       "Affinity:Artifact"
+       "Affinity for artifacts"
       ]
      },
      {
@@ -156,7 +156,7 @@
       "attached_to": "Esper Sentinel",
       "attached_to_id": 98,
       "keywords": [
-       "Equip:2"
+       "Equip {2}"
       ]
      }
     ],

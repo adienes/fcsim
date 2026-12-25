@@ -1,0 +1,674 @@
+{
+ "id": "mtg-puzzles-crews-control-968b8",
+ "scored": "won if the game is won before an opponent takes a turn, or by its draw from an empty library",
+ "to_move": "Marath",
+ "commander": [
+  "Marath, Will of the Wild"
+ ],
+ "theme": "MTG Puzzles #03 - Crews Control",
+ "shown": {
+  "hands": true,
+  "library": true
+ },
+ "view": {
+  "turn": 1,
+  "round": 6,
+  "phase": "MAIN1",
+  "active_player": "Marath",
+  "priority_player": "Marath",
+  "viewer": "Marath",
+  "is_your_turn": true,
+  "players": [
+   {
+    "name": "Marath",
+    "life": 3,
+    "alive": true,
+    "hand_count": 2,
+    "library_count": 20,
+    "lands_played_this_turn": 0,
+    "max_land_plays": 1,
+    "command_zone": [
+     {
+      "id": 31,
+      "name": "Marath, Will of the Wild",
+      "mana_cost": "{R}{G}{W}",
+      "mana_value": 3,
+      "types": "Legendary Creature - Elemental Beast",
+      "is_commander": true,
+      "times_cast": 4,
+      "text": "Marath, Will of the Wild enters with a number of +1/+1 counters on it equal to the amount of mana spent to cast it.\\n{X}, Remove X +1/+1 counters from Marath: Choose one —\\n• Put X +1/+1 counters on target creature. X can't be 0.\\n• Marath deals X damage to any target. X can't be 0.\\n• Create an X/X green Elemental creature token. X can't be 0."
+     }
+    ],
+    "battlefield": [
+     {
+      "id": 23,
+      "name": "Mobile Garrison",
+      "types": "Artifact - Vehicle",
+      "text": "Whenever Mobile Garrison attacks, untap another target artifact or creature you control.\\nCrew 2 (Tap any number of creatures you control with total power 2 or more: This Vehicle becomes an artifact creature until end of turn.)",
+      "keywords": [
+       "Crew 2"
+      ]
+     },
+     {
+      "id": 24,
+      "name": "Granger Guildmage",
+      "types": "Creature - Human Wizard",
+      "text": "{R}, {T}: Granger Guildmage deals 1 damage to any target and 1 damage to you.\\n{W}, {T}: Target creature gains first strike until end of turn.",
+      "power": 1,
+      "toughness": 1
+     },
+     {
+      "id": 25,
+      "name": "Knotvine Paladin",
+      "types": "Creature - Human Knight",
+      "text": "Whenever Knotvine Paladin attacks, it gets +1/+1 until end of turn for each untapped creature you control.",
+      "power": 2,
+      "toughness": 2
+     },
+     {
+      "id": 26,
+      "name": "Mountain",
+      "types": "Basic Land - Mountain",
+      "text": "({T}: Add {R}.)"
+     },
+     {
+      "id": 27,
+      "name": "Mountain",
+      "types": "Basic Land - Mountain",
+      "text": "({T}: Add {R}.)"
+     },
+     {
+      "id": 28,
+      "name": "Mountain",
+      "types": "Basic Land - Mountain",
+      "text": "({T}: Add {R}.)"
+     },
+     {
+      "id": 29,
+      "name": "Temple Garden",
+      "types": "Land - Forest Plains",
+      "text": "({T}: Add {G} or {W}.)\\nAs Temple Garden enters, you may pay 2 life. If you don't, it enters tapped."
+     },
+     {
+      "id": 30,
+      "name": "Temple Garden",
+      "types": "Land - Forest Plains",
+      "text": "({T}: Add {G} or {W}.)\\nAs Temple Garden enters, you may pay 2 life. If you don't, it enters tapped."
+     }
+    ],
+    "lands_total": 5,
+    "lands_untapped": 5,
+    "mana_available": 5,
+    "mana_sources": [
+     "Mountain: {T}: Add {R}.",
+     "Mountain: {T}: Add {R}.",
+     "Mountain: {T}: Add {R}.",
+     "Temple Garden: {T}: Add {W}. / {T}: Add {G}.",
+     "Temple Garden: {T}: Add {W}. / {T}: Add {G}."
+    ],
+    "graveyard": [],
+    "graveyard_count": 0,
+    "known_library": [
+     {
+      "name": "Plains",
+      "from_top": 1
+     },
+     {
+      "name": "Forest",
+      "from_bottom": 1
+     },
+     {
+      "name": "Island",
+      "from_top": 2
+     },
+     {
+      "name": "Mountain",
+      "from_bottom": 2
+     },
+     {
+      "name": "Swamp",
+      "from_top": 3
+     },
+     {
+      "name": "Swamp",
+      "from_bottom": 3
+     },
+     {
+      "name": "Mountain",
+      "from_top": 4
+     },
+     {
+      "name": "Island",
+      "from_bottom": 4
+     },
+     {
+      "name": "Forest",
+      "from_top": 5
+     },
+     {
+      "name": "Plains",
+      "from_bottom": 5
+     },
+     {
+      "name": "Plains",
+      "from_top": 6
+     },
+     {
+      "name": "Forest",
+      "from_bottom": 6
+     },
+     {
+      "name": "Island",
+      "from_top": 7
+     },
+     {
+      "name": "Mountain",
+      "from_bottom": 7
+     },
+     {
+      "name": "Swamp",
+      "from_top": 8
+     },
+     {
+      "name": "Swamp",
+      "from_bottom": 8
+     },
+     {
+      "name": "Mountain",
+      "from_top": 9
+     },
+     {
+      "name": "Island",
+      "from_bottom": 9
+     },
+     {
+      "name": "Forest",
+      "from_top": 10
+     },
+     {
+      "name": "Plains",
+      "from_bottom": 10
+     }
+    ]
+   },
+   {
+    "name": "Heliod",
+    "life": 8,
+    "alive": true,
+    "hand_count": 0,
+    "library_count": 20,
+    "lands_played_this_turn": 0,
+    "max_land_plays": 1,
+    "command_zone": [
+     {
+      "id": 57,
+      "name": "Heliod, Sun-Crowned",
+      "mana_cost": "{2}{W}",
+      "mana_value": 3,
+      "types": "Legendary Enchantment Creature - God",
+      "is_commander": true,
+      "times_cast": 4,
+      "text": "Indestructible\\nAs long as your devotion to white is less than five, Heliod isn't a creature.\\nWhenever you gain life, put a +1/+1 counter on target creature or enchantment you control.\\n{1}{W}: Another target creature gains lifelink until end of turn."
+     }
+    ],
+    "battlefield": [
+     {
+      "id": 54,
+      "name": "Illusion Token",
+      "types": "Creature - Illusion",
+      "text": "Flying",
+      "power": 1,
+      "toughness": 1,
+      "keywords": [
+       "Flying"
+      ]
+     },
+     {
+      "id": 55,
+      "name": "Illusion Token",
+      "types": "Creature - Illusion",
+      "text": "Flying",
+      "power": 1,
+      "toughness": 1,
+      "keywords": [
+       "Flying"
+      ]
+     },
+     {
+      "id": 56,
+      "name": "Illusion Token",
+      "types": "Creature - Illusion",
+      "text": "Flying",
+      "power": 1,
+      "toughness": 1,
+      "keywords": [
+       "Flying"
+      ]
+     }
+    ],
+    "lands_total": 0,
+    "lands_untapped": 0,
+    "mana_available": 0,
+    "graveyard": [],
+    "graveyard_count": 0
+   }
+  ],
+  "hand": [
+   {
+    "id": 1,
+    "name": "Renegade Wheelsmith",
+    "mana_cost": "{1}{R}{W}",
+    "mana_value": 3,
+    "types": "Creature - Dwarf Pilot",
+    "oracle_text": "Whenever Renegade Wheelsmith becomes tapped, target creature can't block this turn.",
+    "power": 3,
+    "toughness": 2
+   },
+   {
+    "id": 2,
+    "name": "Chaos Charm",
+    "mana_cost": "{R}",
+    "mana_value": 1,
+    "types": "Instant",
+    "oracle_text": "Choose one —\\n• Destroy target Wall.\\n• Chaos Charm deals 1 damage to target creature.\\n• Target creature gains haste until end of turn."
+   }
+  ],
+  "stack": [],
+  "recent_log": [],
+  "log_size": 3
+ },
+ "kind": {
+  "opponents": 1,
+  "their_life": {
+   "Heliod": 8
+  },
+  "won_by": [
+   "combat damage"
+  ],
+  "plays": 9,
+  "questions": 19,
+  "extra_turns": 0,
+  "shuffles": 0,
+  "attack_wins": "no",
+  "forge_ai_wins_unopposed": false,
+  "random_wins_unopposed": "0/20"
+ },
+ "measure": {
+  "score": 0.0,
+  "bits": 0.0,
+  "decisions": 28,
+  "losing": 0,
+  "trapped": 0,
+  "plays": 8,
+  "forks": 0,
+  "first": [
+   9,
+   9
+  ],
+  "pages": 28
+ },
+ "proof": {
+  "book": [
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Activate Temple Garden: {T}: Add {W}.",
+    "of": 9,
+    "then": 1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Activate Temple Garden: {T}: Add {W}.",
+    "of": 9,
+    "then": 2
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Activate Mountain: {T}: Add {R}.",
+    "of": 7,
+    "then": 3
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Renegade Wheelsmith {1}{R}{W}",
+    "of": 7,
+    "then": 4
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 5,
+    "then": 5
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Activate Mobile Garrison: Crew 2 (Tap any number of creatures you control with total power 2 or more: CARDNAME becomes an artifact creature until end of turn.)",
+    "of": 5,
+    "then": 6
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "Mobile Garrison",
+     "Tap creatures to pay: Crew 2",
+     "MAIN1"
+    ],
+    "say": "Renegade Wheelsmith {1}{R}{W} — Creature - Dwarf Pilot, power 3",
+    "of": 3,
+    "then": 7
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Renegade Wheelsmith",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Illusion Token 1/1 (Heliod's, Battlefield) (3 copies)",
+    "of": 4,
+    "then": 8
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 5,
+    "then": 9
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 5,
+    "then": 10
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority (go on to the next step)",
+    "of": 5,
+    "then": 11
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_BEGIN"
+    ],
+    "say": "Pass priority",
+    "of": 5,
+    "then": 12
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Granger Guildmage 1/1: Don't attack / Knotvine Paladin 2/2: Attack Heliod, 8 life, 3 untapped creature(s) / Mobile Garrison 3/4 [Crew 2]: Attack Heliod, 8 life, 3 untapped creature(s)",
+    "of": 8,
+    "then": 13
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "",
+     "Order your simultaneous triggers: list all of them, the first to resolve first",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Mobile Garrison (trigger) / Knotvine Paladin (trigger)",
+    "of": 2,
+    "then": 14
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Mobile Garrison",
+     "Choose targets",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Renegade Wheelsmith 3/2 (yours, Battlefield)",
+    "of": 3,
+    "then": 15
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Pass priority",
+    "of": 4,
+    "then": 16
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Pass priority",
+    "of": 5,
+    "then": 17
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Activate Mobile Garrison: Crew 2 (Tap any number of creatures you control with total power 2 or more: CARDNAME becomes an artifact creature until end of turn.)",
+    "of": 5,
+    "then": 18
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "Mobile Garrison",
+     "Tap creatures to pay: Crew 2",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Renegade Wheelsmith {1}{R}{W} — Creature - Dwarf Pilot, power 3",
+    "of": 2,
+    "then": 19
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Renegade Wheelsmith",
+     "Choose targets",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Illusion Token 1/1 (Heliod's, Battlefield) (2 copies)",
+    "of": 6,
+    "then": 20
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Pass priority",
+    "of": 4,
+    "then": 21
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Pass priority",
+    "of": 4,
+    "then": 22
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Cast Chaos Charm {R}",
+    "of": 4,
+    "then": 23
+   },
+   {
+    "ask": [
+     "choose_modes",
+     "Chaos Charm",
+     "Choose modes",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "CARDNAME deals 1 damage to target creature.",
+    "of": 2,
+    "then": 24
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Chaos Charm",
+     "Choose targets",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Illusion Token 1/1 (Heliod's, Battlefield)",
+    "of": 6,
+    "then": 25
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 26
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Activate Granger Guildmage: {R}, {T}: CARDNAME deals 1 damage to any target and 1 damage to you.",
+    "of": 3,
+    "then": 27
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Granger Guildmage",
+     "Choose targets",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Heliod, 8 life",
+    "of": 7,
+    "then": -1
+   }
+  ],
+  "cards": [
+   "Chaos Charm",
+   "Granger Guildmage",
+   "Mobile Garrison",
+   "Mountain",
+   "Renegade Wheelsmith",
+   "Temple Garden"
+  ],
+  "library": "shown",
+  "runs": 3,
+  "opponents_questions": 0,
+  "whole": true
+ },
+ "source": {
+  "published": "MTG Puzzles #03 - Crews Control",
+  "url": "https://mtgpuzzles.com/puzzle/3"
+ },
+ "position": {
+  "names": [
+   "Marath",
+   "Heliod"
+  ],
+  "round": 6,
+  "board": [
+   "turn=1",
+   "activeplayer=p0",
+   "activephase=MAIN1",
+   "p0life=3",
+   "p0hand=Renegade Wheelsmith;Chaos Charm",
+   "p0battlefield=Mobile Garrison;Granger Guildmage;Knotvine Paladin;Mountain;Mountain;Mountain;Temple Garden|NoETBTrigs;Temple Garden|NoETBTrigs",
+   "p1life=8",
+   "p1battlefield=T:u_1_1_illusion_flying;T:u_1_1_illusion_flying;T:u_1_1_illusion_flying",
+   "p0library=Plains;Island;Swamp;Mountain;Forest;Plains;Island;Swamp;Mountain;Forest;Plains;Island;Swamp;Mountain;Forest;Plains;Island;Swamp;Mountain;Forest",
+   "p1library=Plains;Island;Swamp;Mountain;Forest;Plains;Island;Swamp;Mountain;Forest;Plains;Island;Swamp;Mountain;Forest;Plains;Island;Swamp;Mountain;Forest",
+   "p0command=Marath, Will of the Wild|IsCommander",
+   "p1command=Heliod, Sun-Crowned|IsCommander"
+  ],
+  "copies": [],
+  "commander_damage": [],
+  "commander_casts": [
+   {
+    "owner": 0,
+    "commander": "Marath, Will of the Wild",
+    "n": 4
+   },
+   {
+    "owner": 1,
+    "commander": "Heliod, Sun-Crowned",
+    "n": 4
+   }
+  ],
+  "tap_by_hand": true
+ }
+}

@@ -1,0 +1,794 @@
+{
+ "id": "possibility-storm-kaldheim-b0a05",
+ "scored": "won if the game is won before an opponent takes a turn, or by its draw from an empty library",
+ "to_move": "Meren of Clan Nel Toth",
+ "commander": [
+  "Meren of Clan Nel Toth"
+ ],
+ "theme": "Possibility Storm - Kaldheim #02",
+ "shown": {
+  "hands": true,
+  "library": true
+ },
+ "view": {
+  "turn": 1,
+  "round": 6,
+  "phase": "MAIN1",
+  "active_player": "Meren of Clan Nel Toth",
+  "priority_player": "Meren of Clan Nel Toth",
+  "viewer": "Meren of Clan Nel Toth",
+  "is_your_turn": true,
+  "players": [
+   {
+    "name": "Meren of Clan Nel Toth",
+    "life": 20,
+    "alive": true,
+    "hand_count": 1,
+    "library_count": 20,
+    "lands_played_this_turn": 0,
+    "max_land_plays": 1,
+    "command_zone": [
+     {
+      "id": 31,
+      "name": "Meren of Clan Nel Toth",
+      "mana_cost": "{2}{B}{G}",
+      "mana_value": 4,
+      "types": "Legendary Creature - Human Shaman",
+      "is_commander": true,
+      "times_cast": 4,
+      "text": "Whenever another creature you control dies, you get an experience counter.\\nAt the beginning of your end step, choose target creature card in your graveyard. If that card's mana value is less than or equal to the number of experience counters you have, return it to the battlefield. Otherwise, put it into your hand."
+     }
+    ],
+    "battlefield": [
+     {
+      "id": 22,
+      "name": "Grim Draugr",
+      "types": "Snow Creature - Zombie Berserker",
+      "text": "{1}{S}: Grim Draugr gets +1/+0 and gains menace until end of turn. (It can't be blocked except by two or more creatures. {S} can be paid with one mana from a snow source.)",
+      "power": 3,
+      "toughness": 2
+     },
+     {
+      "id": 23,
+      "name": "Grim Draugr",
+      "types": "Snow Creature - Zombie Berserker",
+      "text": "{1}{S}: Grim Draugr gets +1/+0 and gains menace until end of turn. (It can't be blocked except by two or more creatures. {S} can be paid with one mana from a snow source.)",
+      "power": 3,
+      "toughness": 2
+     },
+     {
+      "id": 24,
+      "name": "Sculptor of Winter",
+      "types": "Snow Creature - Elf Rogue",
+      "text": "{T}: Untap target snow land.",
+      "power": 2,
+      "toughness": 2
+     },
+     {
+      "id": 25,
+      "name": "Sculptor of Winter",
+      "types": "Snow Creature - Elf Rogue",
+      "text": "{T}: Untap target snow land.",
+      "power": 2,
+      "toughness": 2
+     },
+     {
+      "id": 26,
+      "name": "Faceless Haven",
+      "types": "Snow Land",
+      "text": "{T}: Add {C}.\\n{S}{S}{S}: Faceless Haven becomes a 4/3 creature with vigilance and all creature types until end of turn. It's still a land. ({S} can be paid with one mana from a snow source.)"
+     },
+     {
+      "id": 27,
+      "name": "Snow-Covered Forest",
+      "types": "Basic Snow Land - Forest",
+      "text": "({T}: Add {G}.)"
+     },
+     {
+      "id": 28,
+      "name": "Snow-Covered Forest",
+      "types": "Basic Snow Land - Forest",
+      "text": "({T}: Add {G}.)"
+     },
+     {
+      "id": 29,
+      "name": "Snow-Covered Swamp",
+      "types": "Basic Snow Land - Swamp",
+      "text": "({T}: Add {B}.)"
+     },
+     {
+      "id": 30,
+      "name": "Snow-Covered Swamp",
+      "types": "Basic Snow Land - Swamp",
+      "text": "({T}: Add {B}.)"
+     }
+    ],
+    "lands_total": 5,
+    "lands_untapped": 5,
+    "mana_available": 5,
+    "mana_sources": [
+     "Faceless Haven: {T}: Add {C}.",
+     "Snow-Covered Forest: {T}: Add {G}.",
+     "Snow-Covered Forest: {T}: Add {G}.",
+     "Snow-Covered Swamp: {T}: Add {B}.",
+     "Snow-Covered Swamp: {T}: Add {B}."
+    ],
+    "graveyard": [],
+    "graveyard_count": 0,
+    "known_library": [
+     {
+      "name": "Plains",
+      "from_top": 1
+     },
+     {
+      "name": "Forest",
+      "from_bottom": 1
+     },
+     {
+      "name": "Island",
+      "from_top": 2
+     },
+     {
+      "name": "Mountain",
+      "from_bottom": 2
+     },
+     {
+      "name": "Swamp",
+      "from_top": 3
+     },
+     {
+      "name": "Swamp",
+      "from_bottom": 3
+     },
+     {
+      "name": "Mountain",
+      "from_top": 4
+     },
+     {
+      "name": "Island",
+      "from_bottom": 4
+     },
+     {
+      "name": "Forest",
+      "from_top": 5
+     },
+     {
+      "name": "Plains",
+      "from_bottom": 5
+     },
+     {
+      "name": "Plains",
+      "from_top": 6
+     },
+     {
+      "name": "Forest",
+      "from_bottom": 6
+     },
+     {
+      "name": "Island",
+      "from_top": 7
+     },
+     {
+      "name": "Mountain",
+      "from_bottom": 7
+     },
+     {
+      "name": "Swamp",
+      "from_top": 8
+     },
+     {
+      "name": "Swamp",
+      "from_bottom": 8
+     },
+     {
+      "name": "Mountain",
+      "from_top": 9
+     },
+     {
+      "name": "Island",
+      "from_bottom": 9
+     },
+     {
+      "name": "Forest",
+      "from_top": 10
+     },
+     {
+      "name": "Plains",
+      "from_bottom": 10
+     }
+    ]
+   },
+   {
+    "name": "Sisay",
+    "life": 6,
+    "alive": true,
+    "hand_count": 0,
+    "library_count": 20,
+    "lands_played_this_turn": 0,
+    "max_land_plays": 1,
+    "command_zone": [
+     {
+      "id": 57,
+      "name": "Sisay, Weatherlight Captain",
+      "mana_cost": "{2}{W}",
+      "mana_value": 3,
+      "types": "Legendary Creature - Human Soldier",
+      "is_commander": true,
+      "times_cast": 4,
+      "text": "Sisay, Weatherlight Captain gets +1/+1 for each color among other legendary permanents you control.\\n{W}{U}{B}{R}{G}: Search your library for a legendary permanent card with mana value less than Sisay's power, put that card onto the battlefield, then shuffle."
+     }
+    ],
+    "battlefield": [
+     {
+      "id": 54,
+      "name": "Fireborn Knight",
+      "types": "Creature - Human Knight",
+      "text": "Double strike\\n{R/W}{R/W}{R/W}{R/W}: Fireborn Knight gets +1/+1 until end of turn.",
+      "power": 2,
+      "toughness": 3,
+      "keywords": [
+       "Double Strike"
+      ]
+     },
+     {
+      "id": 55,
+      "name": "Phoenix of Ash",
+      "types": "Creature - Phoenix",
+      "text": "Flying, haste\\n{2}{R}: Phoenix of Ash gets +2/+0 until end of turn.\\nEscape—{2}{R}{R}, Exile three other cards from your graveyard. (You may cast this card from your graveyard for its escape cost.)\\nPhoenix of Ash escapes with a +1/+1 counter on it.",
+      "power": 2,
+      "toughness": 2,
+      "keywords": [
+       "Flying",
+       "Haste"
+      ]
+     },
+     {
+      "id": 56,
+      "name": "Reidane, God of the Worthy",
+      "types": "Legendary Creature - God",
+      "text": "Flying, vigilance\\nSnow lands your opponents control enter tapped.\\nNoncreature spells your opponents cast with mana value 4 or greater cost {2} more to cast.",
+      "power": 2,
+      "toughness": 3,
+      "keywords": [
+       "Flying",
+       "Vigilance"
+      ]
+     }
+    ],
+    "lands_total": 0,
+    "lands_untapped": 0,
+    "mana_available": 0,
+    "graveyard": [],
+    "graveyard_count": 0
+   }
+  ],
+  "hand": [
+   {
+    "id": 1,
+    "name": "Binding the Old Gods",
+    "mana_cost": "{2}{B}{G}",
+    "mana_value": 4,
+    "types": "Enchantment - Saga",
+    "oracle_text": "(As this Saga enters and after your draw step, add a lore counter. Sacrifice after III.)\\nI — Destroy target nonland permanent an opponent controls.\\nII — Search your library for a Forest card, put it onto the battlefield tapped, then shuffle.\\nIII — Creatures you control gain deathtouch until end of turn."
+   }
+  ],
+  "stack": [],
+  "recent_log": [],
+  "log_size": 3
+ },
+ "kind": {
+  "opponents": 1,
+  "their_life": {
+   "Sisay": 6
+  },
+  "won_by": [
+   "combat damage"
+  ],
+  "plays": 3,
+  "questions": 5,
+  "extra_turns": 0,
+  "shuffles": 0,
+  "attack_wins": "unopposed",
+  "forge_ai_wins_unopposed": false,
+  "random_wins_unopposed": "4/20"
+ },
+ "measure": {},
+ "proof": {
+  "book": [
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Activate Faceless Haven: {S}{S}{S}: CARDNAME becomes a 4/3 creature with vigilance and all creature types until end of turn. It's still a land. ({S} can be paid with one mana from a snow source.)",
+    "of": 6,
+    "then": 1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 5,
+    "then": 2
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority (go on to the next step)",
+    "of": 5,
+    "then": 3
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Faceless Haven 4/3 [Vigilance]: Attack Sisay, 6 life, 3 untapped creature(s) / Grim Draugr 3/2: Attack Sisay, 6 life, 3 untapped creature(s) / Grim Draugr 3/2: Attack Sisay, 6 life, 3 untapped creature(s) / Sculptor of Winter 2/2: Attack Sisay, 6 life, 3 untapped creature(s) / Sculptor of Winter 2/2: Attack Sisay, 6 life, 3 untapped creature(s)",
+    "of": 18,
+    "then": 4
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Activate Grim Draugr: {1}{S}: CARDNAME gets +1/+0 and gains menace until end of turn.",
+    "of": 3,
+    "then": 5
+   },
+   {
+    "ask": [
+     "declare_blockers",
+     "",
+     "Declare blockers: one choice for each creature that can block",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Fireborn Knight 2/3 [Double Strike]: Block Meren of Clan Nel Toth's Grim Draugr 4/2 [Menace] (attacking you) / Phoenix of Ash 2/2 [Flying, Haste]: Block Meren of Clan Nel Toth's Grim Draugr 4/2 [Menace] (attacking you) / Reidane, God of the Worthy 2/3 [Flying, Vigilance]: Block Meren of Clan Nel Toth's Grim Draugr 4/2 [Menace] (attacking you)": -1,
+     "Fireborn Knight 2/3 [Double Strike]: Block Meren of Clan Nel Toth's Grim Draugr 4/2 [Menace] (attacking you) / Phoenix of Ash 2/2 [Flying, Haste]: Block Meren of Clan Nel Toth's Grim Draugr 4/2 [Menace] (attacking you) / Reidane, God of the Worthy 2/3 [Flying, Vigilance]: Block Meren of Clan Nel Toth's Grim Draugr 3/2 (attacking you)": -1,
+     "Fireborn Knight 2/3 [Double Strike]: Block Meren of Clan Nel Toth's Grim Draugr 4/2 [Menace] (attacking you) / Phoenix of Ash 2/2 [Flying, Haste]: Block Meren of Clan Nel Toth's Grim Draugr 4/2 [Menace] (attacking you) / Reidane, God of the Worthy 2/3 [Flying, Vigilance]: Block Meren of Clan Nel Toth's Sculptor of Winter 2/2 #1 (attacking you)": -1,
+     "Fireborn Knight 2/3 [Double Strike]: Block Meren of Clan Nel Toth's Grim Draugr 4/2 [Menace] (attacking you) / Phoenix of Ash 2/2 [Flying, Haste]: Block Meren of Clan Nel Toth's Grim Draugr 4/2 [Menace] (attacking you) / Reidane, God of the Worthy 2/3 [Flying, Vigilance]: Block Meren of Clan Nel Toth's Faceless Haven 4/3 [Vigilance] (attacking you)": -1,
+     "Fireborn Knight 2/3 [Double Strike]: Block Meren of Clan Nel Toth's Grim Draugr 4/2 [Menace] (attacking you) / Phoenix of Ash 2/2 [Flying, Haste]: Block Meren of Clan Nel Toth's Grim Draugr 4/2 [Menace] (attacking you) / Reidane, God of the Worthy 2/3 [Flying, Vigilance]: Don't block": -1,
+     "Fireborn Knight 2/3 [Double Strike]: Block Meren of Clan Nel Toth's Grim Draugr 4/2 [Menace] (attacking you) / Phoenix of Ash 2/2 [Flying, Haste]: Block Meren of Clan Nel Toth's Grim Draugr 3/2 (attacking you) / Reidane, God of the Worthy 2/3 [Flying, Vigilance]: Block Meren of Clan Nel Toth's Grim Draugr 4/2 [Menace] (attacking you)": -1,
+     "Fireborn Knight 2/3 [Double Strike]: Block Meren of Clan Nel Toth's Grim Draugr 4/2 [Menace] (attacking you) / Phoenix of Ash 2/2 [Flying, Haste]: Block Meren of Clan Nel Toth's Grim Draugr 3/2 (attacking you) / Reidane, God of the Worthy 2/3 [Flying, Vigilance]: Block Meren of Clan Nel Toth's Grim Draugr 3/2 (attacking you)": -1,
+     "Fireborn Knight 2/3 [Double Strike]: Block Meren of Clan Nel Toth's Grim Draugr 4/2 [Menace] (attacking you) / Phoenix of Ash 2/2 [Flying, Haste]: Block Meren of Clan Nel Toth's Grim Draugr 3/2 (attacking you) / Reidane, God of the Worthy 2/3 [Flying, Vigilance]: Block Meren of Clan Nel Toth's Sculptor of Winter 2/2 #1 (attacking you)": -1,
+     "Fireborn Knight 2/3 [Double Strike]: Block Meren of Clan Nel Toth's Grim Draugr 4/2 [Menace] (attacking you) / Phoenix of Ash 2/2 [Flying, Haste]: Block Meren of Clan Nel Toth's Grim Draugr 3/2 (attacking you) / Reidane, God of the Worthy 2/3 [Flying, Vigilance]: Block Meren of Clan Nel Toth's Faceless Haven 4/3 [Vigilance] (attacking you)": -1,
+     "Fireborn Knight 2/3 [Double Strike]: Block Meren of Clan Nel Toth's Grim Draugr 4/2 [Menace] (attacking you) / Phoenix of Ash 2/2 [Flying, Haste]: Block Meren of Clan Nel Toth's Grim Draugr 3/2 (attacking you) / Reidane, God of the Worthy 2/3 [Flying, Vigilance]: Don't block": -1,
+     "Fireborn Knight 2/3 [Double Strike]: Block Meren of Clan Nel Toth's Grim Draugr 4/2 [Menace] (attacking you) / Phoenix of Ash 2/2 [Flying, Haste]: Block Meren of Clan Nel Toth's Sculptor of Winter 2/2 #1 (attacking you) / Reidane, God of the Worthy 2/3 [Flying, Vigilance]: Block Meren of Clan Nel Toth's Grim Draugr 4/2 [Menace] (attacking you)": -1,
+     "Fireborn Knight 2/3 [Double Strike]: Block Meren of Clan Nel Toth's Grim Draugr 4/2 [Menace] (attacking you) / Phoenix of Ash 2/2 [Flying, Haste]: Block Meren of Clan Nel Toth's Sculptor of Winter 2/2 #1 (attacking you) / Reidane, God of the Worthy 2/3 [Flying, Vigilance]: Block Meren of Clan Nel Toth's Grim Draugr 3/2 (attacking you)": -1,
+     "Fireborn Knight 2/3 [Double Strike]: Block Meren of Clan Nel Toth's Grim Draugr 4/2 [Menace] (attacking you) / Phoenix of Ash 2/2 [Flying, Haste]: Block Meren of Clan Nel Toth's Sculptor of Winter 2/2 #1 (attacking you) / Reidane, God of the Worthy 2/3 [Flying, Vigilance]: Block Meren of Clan Nel Toth's Sculptor of Winter 2/2 #1 (attacking you)": -1,
+     "Fireborn Knight 2/3 [Double Strike]: Block Meren of Clan Nel Toth's Grim Draugr 4/2 [Menace] (attacking you) / Phoenix of Ash 2/2 [Flying, Haste]: Block Meren of Clan Nel Toth's Sculptor of Winter 2/2 #1 (attacking you) / Reidane, God of the Worthy 2/3 [Flying, Vigilance]: Block Meren of Clan Nel Toth's Sculptor of Winter 2/2 #2 (attacking you)": -1,
+     "Fireborn Knight 2/3 [Double Strike]: Block Meren of Clan Nel Toth's Grim Draugr 4/2 [Menace] (attacking you) / Phoenix of Ash 2/2 [Flying, Haste]: Block Meren of Clan Nel Toth's Sculptor of Winter 2/2 #1 (attacking you) / Reidane, God of the Worthy 2/3 [Flying, Vigilance]: Block Meren of Clan Nel Toth's Faceless Haven 4/3 [Vigilance] (attacking you)": -1,
+     "Fireborn Knight 2/3 [Double Strike]: Block Meren of Clan Nel Toth's Grim Draugr 4/2 [Menace] (attacking you) / Phoenix of Ash 2/2 [Flying, Haste]: Block Meren of Clan Nel Toth's Sculptor of Winter 2/2 #1 (attacking you) / Reidane, God of the Worthy 2/3 [Flying, Vigilance]: Don't block": -1,
+     "Fireborn Knight 2/3 [Double Strike]: Block Meren of Clan Nel Toth's Grim Draugr 4/2 [Menace] (attacking you) / Phoenix of Ash 2/2 [Flying, Haste]: Block Meren of Clan Nel Toth's Faceless Haven 4/3 [Vigilance] (attacking you) / Reidane, God of the Worthy 2/3 [Flying, Vigilance]: Block Meren of Clan Nel Toth's Grim Draugr 4/2 [Menace] (attacking you)": -1,
+     "Fireborn Knight 2/3 [Double Strike]: Block Meren of Clan Nel Toth's Grim Draugr 4/2 [Menace] (attacking you) / Phoenix of Ash 2/2 [Flying, Haste]: Block Meren of Clan Nel Toth's Faceless Haven 4/3 [Vigilance] (attacking you) / Reidane, God of the Worthy 2/3 [Flying, Vigilance]: Block Meren of Clan Nel Toth's Grim Draugr 3/2 (attacking you)": -1,
+     "Fireborn Knight 2/3 [Double Strike]: Block Meren of Clan Nel Toth's Grim Draugr 4/2 [Menace] (attacking you) / Phoenix of Ash 2/2 [Flying, Haste]: Block Meren of Clan Nel Toth's Faceless Haven 4/3 [Vigilance] (attacking you) / Reidane, God of the Worthy 2/3 [Flying, Vigilance]: Block Meren of Clan Nel Toth's Sculptor of Winter 2/2 #1 (attacking you)": -1,
+     "Fireborn Knight 2/3 [Double Strike]: Block Meren of Clan Nel Toth's Grim Draugr 4/2 [Menace] (attacking you) / Phoenix of Ash 2/2 [Flying, Haste]: Block Meren of Clan Nel Toth's Faceless Haven 4/3 [Vigilance] (attacking you) / Reidane, God of the Worthy 2/3 [Flying, Vigilance]: Block Meren of Clan Nel Toth's Faceless Haven 4/3 [Vigilance] (attacking you)": -1,
+     "Fireborn Knight 2/3 [Double Strike]: Block Meren of Clan Nel Toth's Grim Draugr 4/2 [Menace] (attacking you) / Phoenix of Ash 2/2 [Flying, Haste]: Block Meren of Clan Nel Toth's Faceless Haven 4/3 [Vigilance] (attacking you) / Reidane, God of the Worthy 2/3 [Flying, Vigilance]: Don't block": -1,
+     "Fireborn Knight 2/3 [Double Strike]: Block Meren of Clan Nel Toth's Grim Draugr 4/2 [Menace] (attacking you) / Phoenix of Ash 2/2 [Flying, Haste]: Don't block / Reidane, God of the Worthy 2/3 [Flying, Vigilance]: Block Meren of Clan Nel Toth's Grim Draugr 4/2 [Menace] (attacking you)": -1,
+     "Fireborn Knight 2/3 [Double Strike]: Block Meren of Clan Nel Toth's Grim Draugr 4/2 [Menace] (attacking you) / Phoenix of Ash 2/2 [Flying, Haste]: Don't block / Reidane, God of the Worthy 2/3 [Flying, Vigilance]: Block Meren of Clan Nel Toth's Grim Draugr 3/2 (attacking you)": -1,
+     "Fireborn Knight 2/3 [Double Strike]: Block Meren of Clan Nel Toth's Grim Draugr 4/2 [Menace] (attacking you) / Phoenix of Ash 2/2 [Flying, Haste]: Don't block / Reidane, God of the Worthy 2/3 [Flying, Vigilance]: Block Meren of Clan Nel Toth's Sculptor of Winter 2/2 #1 (attacking you)": -1,
+     "Fireborn Knight 2/3 [Double Strike]: Block Meren of Clan Nel Toth's Grim Draugr 4/2 [Menace] (attacking you) / Phoenix of Ash 2/2 [Flying, Haste]: Don't block / Reidane, God of the Worthy 2/3 [Flying, Vigilance]: Block Meren of Clan Nel Toth's Faceless Haven 4/3 [Vigilance] (attacking you)": -1,
+     "Fireborn Knight 2/3 [Double Strike]: Block Meren of Clan Nel Toth's Grim Draugr 4/2 [Menace] (attacking you) / Phoenix of Ash 2/2 [Flying, Haste]: Don't block / Reidane, God of the Worthy 2/3 [Flying, Vigilance]: Don't block": -1,
+     "Fireborn Knight 2/3 [Double Strike]: Block Meren of Clan Nel Toth's Grim Draugr 3/2 (attacking you) / Phoenix of Ash 2/2 [Flying, Haste]: Block Meren of Clan Nel Toth's Grim Draugr 4/2 [Menace] (attacking you) / Reidane, God of the Worthy 2/3 [Flying, Vigilance]: Block Meren of Clan Nel Toth's Grim Draugr 4/2 [Menace] (attacking you)": 6,
+     "Fireborn Knight 2/3 [Double Strike]: Block Meren of Clan Nel Toth's Grim Draugr 3/2 (attacking you) / Phoenix of Ash 2/2 [Flying, Haste]: Block Meren of Clan Nel Toth's Grim Draugr 4/2 [Menace] (attacking you) / Reidane, God of the Worthy 2/3 [Flying, Vigilance]: Block Meren of Clan Nel Toth's Grim Draugr 3/2 (attacking you)": -1,
+     "Fireborn Knight 2/3 [Double Strike]: Block Meren of Clan Nel Toth's Grim Draugr 3/2 (attacking you) / Phoenix of Ash 2/2 [Flying, Haste]: Block Meren of Clan Nel Toth's Grim Draugr 4/2 [Menace] (attacking you) / Reidane, God of the Worthy 2/3 [Flying, Vigilance]: Block Meren of Clan Nel Toth's Sculptor of Winter 2/2 #1 (attacking you)": -1,
+     "Fireborn Knight 2/3 [Double Strike]: Block Meren of Clan Nel Toth's Grim Draugr 3/2 (attacking you) / Phoenix of Ash 2/2 [Flying, Haste]: Block Meren of Clan Nel Toth's Grim Draugr 4/2 [Menace] (attacking you) / Reidane, God of the Worthy 2/3 [Flying, Vigilance]: Block Meren of Clan Nel Toth's Faceless Haven 4/3 [Vigilance] (attacking you)": -1,
+     "Fireborn Knight 2/3 [Double Strike]: Block Meren of Clan Nel Toth's Grim Draugr 3/2 (attacking you) / Phoenix of Ash 2/2 [Flying, Haste]: Block Meren of Clan Nel Toth's Grim Draugr 4/2 [Menace] (attacking you) / Reidane, God of the Worthy 2/3 [Flying, Vigilance]: Don't block": -1,
+     "Fireborn Knight 2/3 [Double Strike]: Block Meren of Clan Nel Toth's Grim Draugr 3/2 (attacking you) / Phoenix of Ash 2/2 [Flying, Haste]: Block Meren of Clan Nel Toth's Grim Draugr 3/2 (attacking you) / Reidane, God of the Worthy 2/3 [Flying, Vigilance]: Block Meren of Clan Nel Toth's Grim Draugr 4/2 [Menace] (attacking you)": -1,
+     "Fireborn Knight 2/3 [Double Strike]: Block Meren of Clan Nel Toth's Grim Draugr 3/2 (attacking you) / Phoenix of Ash 2/2 [Flying, Haste]: Block Meren of Clan Nel Toth's Grim Draugr 3/2 (attacking you) / Reidane, God of the Worthy 2/3 [Flying, Vigilance]: Block Meren of Clan Nel Toth's Grim Draugr 3/2 (attacking you)": -1,
+     "Fireborn Knight 2/3 [Double Strike]: Block Meren of Clan Nel Toth's Grim Draugr 3/2 (attacking you) / Phoenix of Ash 2/2 [Flying, Haste]: Block Meren of Clan Nel Toth's Grim Draugr 3/2 (attacking you) / Reidane, God of the Worthy 2/3 [Flying, Vigilance]: Block Meren of Clan Nel Toth's Sculptor of Winter 2/2 #1 (attacking you)": -1,
+     "Fireborn Knight 2/3 [Double Strike]: Block Meren of Clan Nel Toth's Grim Draugr 3/2 (attacking you) / Phoenix of Ash 2/2 [Flying, Haste]: Block Meren of Clan Nel Toth's Grim Draugr 3/2 (attacking you) / Reidane, God of the Worthy 2/3 [Flying, Vigilance]: Block Meren of Clan Nel Toth's Faceless Haven 4/3 [Vigilance] (attacking you)": -1,
+     "Fireborn Knight 2/3 [Double Strike]: Block Meren of Clan Nel Toth's Grim Draugr 3/2 (attacking you) / Phoenix of Ash 2/2 [Flying, Haste]: Block Meren of Clan Nel Toth's Grim Draugr 3/2 (attacking you) / Reidane, God of the Worthy 2/3 [Flying, Vigilance]: Don't block": -1,
+     "Fireborn Knight 2/3 [Double Strike]: Block Meren of Clan Nel Toth's Grim Draugr 3/2 (attacking you) / Phoenix of Ash 2/2 [Flying, Haste]: Block Meren of Clan Nel Toth's Sculptor of Winter 2/2 #1 (attacking you) / Reidane, God of the Worthy 2/3 [Flying, Vigilance]: Block Meren of Clan Nel Toth's Grim Draugr 4/2 [Menace] (attacking you)": -1,
+     "Fireborn Knight 2/3 [Double Strike]: Block Meren of Clan Nel Toth's Grim Draugr 3/2 (attacking you) / Phoenix of Ash 2/2 [Flying, Haste]: Block Meren of Clan Nel Toth's Sculptor of Winter 2/2 #1 (attacking you) / Reidane, God of the Worthy 2/3 [Flying, Vigilance]: Block Meren of Clan Nel Toth's Grim Draugr 3/2 (attacking you)": -1,
+     "Fireborn Knight 2/3 [Double Strike]: Block Meren of Clan Nel Toth's Grim Draugr 3/2 (attacking you) / Phoenix of Ash 2/2 [Flying, Haste]: Block Meren of Clan Nel Toth's Sculptor of Winter 2/2 #1 (attacking you) / Reidane, God of the Worthy 2/3 [Flying, Vigilance]: Block Meren of Clan Nel Toth's Sculptor of Winter 2/2 #1 (attacking you)": 7,
+     "Fireborn Knight 2/3 [Double Strike]: Block Meren of Clan Nel Toth's Grim Draugr 3/2 (attacking you) / Phoenix of Ash 2/2 [Flying, Haste]: Block Meren of Clan Nel Toth's Sculptor of Winter 2/2 #1 (attacking you) / Reidane, God of the Worthy 2/3 [Flying, Vigilance]: Block Meren of Clan Nel Toth's Sculptor of Winter 2/2 #2 (attacking you)": -1,
+     "Fireborn Knight 2/3 [Double Strike]: Block Meren of Clan Nel Toth's Grim Draugr 3/2 (attacking you) / Phoenix of Ash 2/2 [Flying, Haste]: Block Meren of Clan Nel Toth's Sculptor of Winter 2/2 #1 (attacking you) / Reidane, God of the Worthy 2/3 [Flying, Vigilance]: Block Meren of Clan Nel Toth's Faceless Haven 4/3 [Vigilance] (attacking you)": -1,
+     "Fireborn Knight 2/3 [Double Strike]: Block Meren of Clan Nel Toth's Grim Draugr 3/2 (attacking you) / Phoenix of Ash 2/2 [Flying, Haste]: Block Meren of Clan Nel Toth's Sculptor of Winter 2/2 #1 (attacking you) / Reidane, God of the Worthy 2/3 [Flying, Vigilance]: Don't block": -1,
+     "Fireborn Knight 2/3 [Double Strike]: Block Meren of Clan Nel Toth's Grim Draugr 3/2 (attacking you) / Phoenix of Ash 2/2 [Flying, Haste]: Block Meren of Clan Nel Toth's Faceless Haven 4/3 [Vigilance] (attacking you) / Reidane, God of the Worthy 2/3 [Flying, Vigilance]: Block Meren of Clan Nel Toth's Grim Draugr 4/2 [Menace] (attacking you)": -1,
+     "Fireborn Knight 2/3 [Double Strike]: Block Meren of Clan Nel Toth's Grim Draugr 3/2 (attacking you) / Phoenix of Ash 2/2 [Flying, Haste]: Block Meren of Clan Nel Toth's Faceless Haven 4/3 [Vigilance] (attacking you) / Reidane, God of the Worthy 2/3 [Flying, Vigilance]: Block Meren of Clan Nel Toth's Grim Draugr 3/2 (attacking you)": -1,
+     "Fireborn Knight 2/3 [Double Strike]: Block Meren of Clan Nel Toth's Grim Draugr 3/2 (attacking you) / Phoenix of Ash 2/2 [Flying, Haste]: Block Meren of Clan Nel Toth's Faceless Haven 4/3 [Vigilance] (attacking you) / Reidane, God of the Worthy 2/3 [Flying, Vigilance]: Block Meren of Clan Nel Toth's Sculptor of Winter 2/2 #1 (attacking you)": -1,
+     "Fireborn Knight 2/3 [Double Strike]: Block Meren of Clan Nel Toth's Grim Draugr 3/2 (attacking you) / Phoenix of Ash 2/2 [Flying, Haste]: Block Meren of Clan Nel Toth's Faceless Haven 4/3 [Vigilance] (attacking you) / Reidane, God of the Worthy 2/3 [Flying, Vigilance]: Block Meren of Clan Nel Toth's Faceless Haven 4/3 [Vigilance] (attacking you)": 8,
+     "Fireborn Knight 2/3 [Double Strike]: Block Meren of Clan Nel Toth's Grim Draugr 3/2 (attacking you) / Phoenix of Ash 2/2 [Flying, Haste]: Block Meren of Clan Nel Toth's Faceless Haven 4/3 [Vigilance] (attacking you) / Reidane, God of the Worthy 2/3 [Flying, Vigilance]: Don't block": -1,
+     "Fireborn Knight 2/3 [Double Strike]: Block Meren of Clan Nel Toth's Grim Draugr 3/2 (attacking you) / Phoenix of Ash 2/2 [Flying, Haste]: Don't block / Reidane, God of the Worthy 2/3 [Flying, Vigilance]: Block Meren of Clan Nel Toth's Grim Draugr 4/2 [Menace] (attacking you)": -1,
+     "Fireborn Knight 2/3 [Double Strike]: Block Meren of Clan Nel Toth's Grim Draugr 3/2 (attacking you) / Phoenix of Ash 2/2 [Flying, Haste]: Don't block / Reidane, God of the Worthy 2/3 [Flying, Vigilance]: Block Meren of Clan Nel Toth's Grim Draugr 3/2 (attacking you)": -1,
+     "Fireborn Knight 2/3 [Double Strike]: Block Meren of Clan Nel Toth's Grim Draugr 3/2 (attacking you) / Phoenix of Ash 2/2 [Flying, Haste]: Don't block / Reidane, God of the Worthy 2/3 [Flying, Vigilance]: Block Meren of Clan Nel Toth's Sculptor of Winter 2/2 #1 (attacking you)": -1,
+     "Fireborn Knight 2/3 [Double Strike]: Block Meren of Clan Nel Toth's Grim Draugr 3/2 (attacking you) / Phoenix of Ash 2/2 [Flying, Haste]: Don't block / Reidane, God of the Worthy 2/3 [Flying, Vigilance]: Block Meren of Clan Nel Toth's Faceless Haven 4/3 [Vigilance] (attacking you)": -1,
+     "Fireborn Knight 2/3 [Double Strike]: Block Meren of Clan Nel Toth's Grim Draugr 3/2 (attacking you) / Phoenix of Ash 2/2 [Flying, Haste]: Don't block / Reidane, God of the Worthy 2/3 [Flying, Vigilance]: Don't block": -1,
+     "Fireborn Knight 2/3 [Double Strike]: Block Meren of Clan Nel Toth's Sculptor of Winter 2/2 #1 (attacking you) / Phoenix of Ash 2/2 [Flying, Haste]: Block Meren of Clan Nel Toth's Grim Draugr 4/2 [Menace] (attacking you) / Reidane, God of the Worthy 2/3 [Flying, Vigilance]: Block Meren of Clan Nel Toth's Grim Draugr 4/2 [Menace] (attacking you)": 9,
+     "Fireborn Knight 2/3 [Double Strike]: Block Meren of Clan Nel Toth's Sculptor of Winter 2/2 #1 (attacking you) / Phoenix of Ash 2/2 [Flying, Haste]: Block Meren of Clan Nel Toth's Grim Draugr 4/2 [Menace] (attacking you) / Reidane, God of the Worthy 2/3 [Flying, Vigilance]: Block Meren of Clan Nel Toth's Grim Draugr 3/2 (attacking you)": -1,
+     "Fireborn Knight 2/3 [Double Strike]: Block Meren of Clan Nel Toth's Sculptor of Winter 2/2 #1 (attacking you) / Phoenix of Ash 2/2 [Flying, Haste]: Block Meren of Clan Nel Toth's Grim Draugr 4/2 [Menace] (attacking you) / Reidane, God of the Worthy 2/3 [Flying, Vigilance]: Block Meren of Clan Nel Toth's Sculptor of Winter 2/2 #1 (attacking you)": -1,
+     "Fireborn Knight 2/3 [Double Strike]: Block Meren of Clan Nel Toth's Sculptor of Winter 2/2 #1 (attacking you) / Phoenix of Ash 2/2 [Flying, Haste]: Block Meren of Clan Nel Toth's Grim Draugr 4/2 [Menace] (attacking you) / Reidane, God of the Worthy 2/3 [Flying, Vigilance]: Block Meren of Clan Nel Toth's Sculptor of Winter 2/2 #2 (attacking you)": -1,
+     "Fireborn Knight 2/3 [Double Strike]: Block Meren of Clan Nel Toth's Sculptor of Winter 2/2 #1 (attacking you) / Phoenix of Ash 2/2 [Flying, Haste]: Block Meren of Clan Nel Toth's Grim Draugr 4/2 [Menace] (attacking you) / Reidane, God of the Worthy 2/3 [Flying, Vigilance]: Block Meren of Clan Nel Toth's Faceless Haven 4/3 [Vigilance] (attacking you)": -1,
+     "Fireborn Knight 2/3 [Double Strike]: Block Meren of Clan Nel Toth's Sculptor of Winter 2/2 #1 (attacking you) / Phoenix of Ash 2/2 [Flying, Haste]: Block Meren of Clan Nel Toth's Grim Draugr 4/2 [Menace] (attacking you) / Reidane, God of the Worthy 2/3 [Flying, Vigilance]: Don't block": -1,
+     "Fireborn Knight 2/3 [Double Strike]: Block Meren of Clan Nel Toth's Sculptor of Winter 2/2 #1 (attacking you) / Phoenix of Ash 2/2 [Flying, Haste]: Block Meren of Clan Nel Toth's Grim Draugr 3/2 (attacking you) / Reidane, God of the Worthy 2/3 [Flying, Vigilance]: Block Meren of Clan Nel Toth's Grim Draugr 4/2 [Menace] (attacking you)": -1,
+     "Fireborn Knight 2/3 [Double Strike]: Block Meren of Clan Nel Toth's Sculptor of Winter 2/2 #1 (attacking you) / Phoenix of Ash 2/2 [Flying, Haste]: Block Meren of Clan Nel Toth's Grim Draugr 3/2 (attacking you) / Reidane, God of the Worthy 2/3 [Flying, Vigilance]: Block Meren of Clan Nel Toth's Grim Draugr 3/2 (attacking you)": 10,
+     "Fireborn Knight 2/3 [Double Strike]: Block Meren of Clan Nel Toth's Sculptor of Winter 2/2 #1 (attacking you) / Phoenix of Ash 2/2 [Flying, Haste]: Block Meren of Clan Nel Toth's Grim Draugr 3/2 (attacking you) / Reidane, God of the Worthy 2/3 [Flying, Vigilance]: Block Meren of Clan Nel Toth's Sculptor of Winter 2/2 #1 (attacking you)": -1,
+     "Fireborn Knight 2/3 [Double Strike]: Block Meren of Clan Nel Toth's Sculptor of Winter 2/2 #1 (attacking you) / Phoenix of Ash 2/2 [Flying, Haste]: Block Meren of Clan Nel Toth's Grim Draugr 3/2 (attacking you) / Reidane, God of the Worthy 2/3 [Flying, Vigilance]: Block Meren of Clan Nel Toth's Sculptor of Winter 2/2 #2 (attacking you)": -1,
+     "Fireborn Knight 2/3 [Double Strike]: Block Meren of Clan Nel Toth's Sculptor of Winter 2/2 #1 (attacking you) / Phoenix of Ash 2/2 [Flying, Haste]: Block Meren of Clan Nel Toth's Grim Draugr 3/2 (attacking you) / Reidane, God of the Worthy 2/3 [Flying, Vigilance]: Block Meren of Clan Nel Toth's Faceless Haven 4/3 [Vigilance] (attacking you)": -1,
+     "Fireborn Knight 2/3 [Double Strike]: Block Meren of Clan Nel Toth's Sculptor of Winter 2/2 #1 (attacking you) / Phoenix of Ash 2/2 [Flying, Haste]: Block Meren of Clan Nel Toth's Grim Draugr 3/2 (attacking you) / Reidane, God of the Worthy 2/3 [Flying, Vigilance]: Don't block": -1,
+     "Fireborn Knight 2/3 [Double Strike]: Block Meren of Clan Nel Toth's Sculptor of Winter 2/2 #1 (attacking you) / Phoenix of Ash 2/2 [Flying, Haste]: Block Meren of Clan Nel Toth's Sculptor of Winter 2/2 #1 (attacking you) / Reidane, God of the Worthy 2/3 [Flying, Vigilance]: Block Meren of Clan Nel Toth's Grim Draugr 4/2 [Menace] (attacking you)": -1,
+     "Fireborn Knight 2/3 [Double Strike]: Block Meren of Clan Nel Toth's Sculptor of Winter 2/2 #1 (attacking you) / Phoenix of Ash 2/2 [Flying, Haste]: Block Meren of Clan Nel Toth's Sculptor of Winter 2/2 #1 (attacking you) / Reidane, God of the Worthy 2/3 [Flying, Vigilance]: Block Meren of Clan Nel Toth's Grim Draugr 3/2 (attacking you)": -1,
+     "Fireborn Knight 2/3 [Double Strike]: Block Meren of Clan Nel Toth's Sculptor of Winter 2/2 #1 (attacking you) / Phoenix of Ash 2/2 [Flying, Haste]: Block Meren of Clan Nel Toth's Sculptor of Winter 2/2 #1 (attacking you) / Reidane, God of the Worthy 2/3 [Flying, Vigilance]: Block Meren of Clan Nel Toth's Sculptor of Winter 2/2 #1 (attacking you)": -1,
+     "Fireborn Knight 2/3 [Double Strike]: Block Meren of Clan Nel Toth's Sculptor of Winter 2/2 #1 (attacking you) / Phoenix of Ash 2/2 [Flying, Haste]: Block Meren of Clan Nel Toth's Sculptor of Winter 2/2 #1 (attacking you) / Reidane, God of the Worthy 2/3 [Flying, Vigilance]: Block Meren of Clan Nel Toth's Sculptor of Winter 2/2 #2 (attacking you)": -1,
+     "Fireborn Knight 2/3 [Double Strike]: Block Meren of Clan Nel Toth's Sculptor of Winter 2/2 #1 (attacking you) / Phoenix of Ash 2/2 [Flying, Haste]: Block Meren of Clan Nel Toth's Sculptor of Winter 2/2 #1 (attacking you) / Reidane, God of the Worthy 2/3 [Flying, Vigilance]: Block Meren of Clan Nel Toth's Faceless Haven 4/3 [Vigilance] (attacking you)": -1,
+     "Fireborn Knight 2/3 [Double Strike]: Block Meren of Clan Nel Toth's Sculptor of Winter 2/2 #1 (attacking you) / Phoenix of Ash 2/2 [Flying, Haste]: Block Meren of Clan Nel Toth's Sculptor of Winter 2/2 #1 (attacking you) / Reidane, God of the Worthy 2/3 [Flying, Vigilance]: Don't block": -1,
+     "Fireborn Knight 2/3 [Double Strike]: Block Meren of Clan Nel Toth's Sculptor of Winter 2/2 #1 (attacking you) / Phoenix of Ash 2/2 [Flying, Haste]: Block Meren of Clan Nel Toth's Sculptor of Winter 2/2 #2 (attacking you) / Reidane, God of the Worthy 2/3 [Flying, Vigilance]: Block Meren of Clan Nel Toth's Grim Draugr 4/2 [Menace] (attacking you)": -1,
+     "Fireborn Knight 2/3 [Double Strike]: Block Meren of Clan Nel Toth's Sculptor of Winter 2/2 #1 (attacking you) / Phoenix of Ash 2/2 [Flying, Haste]: Block Meren of Clan Nel Toth's Sculptor of Winter 2/2 #2 (attacking you) / Reidane, God of the Worthy 2/3 [Flying, Vigilance]: Block Meren of Clan Nel Toth's Grim Draugr 3/2 (attacking you)": -1,
+     "Fireborn Knight 2/3 [Double Strike]: Block Meren of Clan Nel Toth's Sculptor of Winter 2/2 #1 (attacking you) / Phoenix of Ash 2/2 [Flying, Haste]: Block Meren of Clan Nel Toth's Sculptor of Winter 2/2 #2 (attacking you) / Reidane, God of the Worthy 2/3 [Flying, Vigilance]: Block Meren of Clan Nel Toth's Sculptor of Winter 2/2 #1 (attacking you)": -1,
+     "Fireborn Knight 2/3 [Double Strike]: Block Meren of Clan Nel Toth's Sculptor of Winter 2/2 #1 (attacking you) / Phoenix of Ash 2/2 [Flying, Haste]: Block Meren of Clan Nel Toth's Sculptor of Winter 2/2 #2 (attacking you) / Reidane, God of the Worthy 2/3 [Flying, Vigilance]: Block Meren of Clan Nel Toth's Sculptor of Winter 2/2 #2 (attacking you)": 11,
+     "Fireborn Knight 2/3 [Double Strike]: Block Meren of Clan Nel Toth's Sculptor of Winter 2/2 #1 (attacking you) / Phoenix of Ash 2/2 [Flying, Haste]: Block Meren of Clan Nel Toth's Sculptor of Winter 2/2 #2 (attacking you) / Reidane, God of the Worthy 2/3 [Flying, Vigilance]: Block Meren of Clan Nel Toth's Faceless Haven 4/3 [Vigilance] (attacking you)": -1,
+     "Fireborn Knight 2/3 [Double Strike]: Block Meren of Clan Nel Toth's Sculptor of Winter 2/2 #1 (attacking you) / Phoenix of Ash 2/2 [Flying, Haste]: Block Meren of Clan Nel Toth's Sculptor of Winter 2/2 #2 (attacking you) / Reidane, God of the Worthy 2/3 [Flying, Vigilance]: Don't block": -1,
+     "Fireborn Knight 2/3 [Double Strike]: Block Meren of Clan Nel Toth's Sculptor of Winter 2/2 #1 (attacking you) / Phoenix of Ash 2/2 [Flying, Haste]: Block Meren of Clan Nel Toth's Faceless Haven 4/3 [Vigilance] (attacking you) / Reidane, God of the Worthy 2/3 [Flying, Vigilance]: Block Meren of Clan Nel Toth's Grim Draugr 4/2 [Menace] (attacking you)": -1,
+     "Fireborn Knight 2/3 [Double Strike]: Block Meren of Clan Nel Toth's Sculptor of Winter 2/2 #1 (attacking you) / Phoenix of Ash 2/2 [Flying, Haste]: Block Meren of Clan Nel Toth's Faceless Haven 4/3 [Vigilance] (attacking you) / Reidane, God of the Worthy 2/3 [Flying, Vigilance]: Block Meren of Clan Nel Toth's Grim Draugr 3/2 (attacking you)": -1,
+     "Fireborn Knight 2/3 [Double Strike]: Block Meren of Clan Nel Toth's Sculptor of Winter 2/2 #1 (attacking you) / Phoenix of Ash 2/2 [Flying, Haste]: Block Meren of Clan Nel Toth's Faceless Haven 4/3 [Vigilance] (attacking you) / Reidane, God of the Worthy 2/3 [Flying, Vigilance]: Block Meren of Clan Nel Toth's Sculptor of Winter 2/2 #1 (attacking you)": -1,
+     "Fireborn Knight 2/3 [Double Strike]: Block Meren of Clan Nel Toth's Sculptor of Winter 2/2 #1 (attacking you) / Phoenix of Ash 2/2 [Flying, Haste]: Block Meren of Clan Nel Toth's Faceless Haven 4/3 [Vigilance] (attacking you) / Reidane, God of the Worthy 2/3 [Flying, Vigilance]: Block Meren of Clan Nel Toth's Sculptor of Winter 2/2 #2 (attacking you)": -1,
+     "Fireborn Knight 2/3 [Double Strike]: Block Meren of Clan Nel Toth's Sculptor of Winter 2/2 #1 (attacking you) / Phoenix of Ash 2/2 [Flying, Haste]: Block Meren of Clan Nel Toth's Faceless Haven 4/3 [Vigilance] (attacking you) / Reidane, God of the Worthy 2/3 [Flying, Vigilance]: Block Meren of Clan Nel Toth's Faceless Haven 4/3 [Vigilance] (attacking you)": 12,
+     "Fireborn Knight 2/3 [Double Strike]: Block Meren of Clan Nel Toth's Sculptor of Winter 2/2 #1 (attacking you) / Phoenix of Ash 2/2 [Flying, Haste]: Block Meren of Clan Nel Toth's Faceless Haven 4/3 [Vigilance] (attacking you) / Reidane, God of the Worthy 2/3 [Flying, Vigilance]: Don't block": -1,
+     "Fireborn Knight 2/3 [Double Strike]: Block Meren of Clan Nel Toth's Sculptor of Winter 2/2 #1 (attacking you) / Phoenix of Ash 2/2 [Flying, Haste]: Don't block / Reidane, God of the Worthy 2/3 [Flying, Vigilance]: Block Meren of Clan Nel Toth's Grim Draugr 4/2 [Menace] (attacking you)": -1,
+     "Fireborn Knight 2/3 [Double Strike]: Block Meren of Clan Nel Toth's Sculptor of Winter 2/2 #1 (attacking you) / Phoenix of Ash 2/2 [Flying, Haste]: Don't block / Reidane, God of the Worthy 2/3 [Flying, Vigilance]: Block Meren of Clan Nel Toth's Grim Draugr 3/2 (attacking you)": -1,
+     "Fireborn Knight 2/3 [Double Strike]: Block Meren of Clan Nel Toth's Sculptor of Winter 2/2 #1 (attacking you) / Phoenix of Ash 2/2 [Flying, Haste]: Don't block / Reidane, God of the Worthy 2/3 [Flying, Vigilance]: Block Meren of Clan Nel Toth's Sculptor of Winter 2/2 #1 (attacking you)": -1,
+     "Fireborn Knight 2/3 [Double Strike]: Block Meren of Clan Nel Toth's Sculptor of Winter 2/2 #1 (attacking you) / Phoenix of Ash 2/2 [Flying, Haste]: Don't block / Reidane, God of the Worthy 2/3 [Flying, Vigilance]: Block Meren of Clan Nel Toth's Sculptor of Winter 2/2 #2 (attacking you)": -1,
+     "Fireborn Knight 2/3 [Double Strike]: Block Meren of Clan Nel Toth's Sculptor of Winter 2/2 #1 (attacking you) / Phoenix of Ash 2/2 [Flying, Haste]: Don't block / Reidane, God of the Worthy 2/3 [Flying, Vigilance]: Block Meren of Clan Nel Toth's Faceless Haven 4/3 [Vigilance] (attacking you)": -1,
+     "Fireborn Knight 2/3 [Double Strike]: Block Meren of Clan Nel Toth's Sculptor of Winter 2/2 #1 (attacking you) / Phoenix of Ash 2/2 [Flying, Haste]: Don't block / Reidane, God of the Worthy 2/3 [Flying, Vigilance]: Don't block": -1,
+     "Fireborn Knight 2/3 [Double Strike]: Block Meren of Clan Nel Toth's Faceless Haven 4/3 [Vigilance] (attacking you) / Phoenix of Ash 2/2 [Flying, Haste]: Block Meren of Clan Nel Toth's Grim Draugr 4/2 [Menace] (attacking you) / Reidane, God of the Worthy 2/3 [Flying, Vigilance]: Block Meren of Clan Nel Toth's Grim Draugr 4/2 [Menace] (attacking you)": 13,
+     "Fireborn Knight 2/3 [Double Strike]: Block Meren of Clan Nel Toth's Faceless Haven 4/3 [Vigilance] (attacking you) / Phoenix of Ash 2/2 [Flying, Haste]: Block Meren of Clan Nel Toth's Grim Draugr 4/2 [Menace] (attacking you) / Reidane, God of the Worthy 2/3 [Flying, Vigilance]: Block Meren of Clan Nel Toth's Grim Draugr 3/2 (attacking you)": -1,
+     "Fireborn Knight 2/3 [Double Strike]: Block Meren of Clan Nel Toth's Faceless Haven 4/3 [Vigilance] (attacking you) / Phoenix of Ash 2/2 [Flying, Haste]: Block Meren of Clan Nel Toth's Grim Draugr 4/2 [Menace] (attacking you) / Reidane, God of the Worthy 2/3 [Flying, Vigilance]: Block Meren of Clan Nel Toth's Sculptor of Winter 2/2 #1 (attacking you)": -1,
+     "Fireborn Knight 2/3 [Double Strike]: Block Meren of Clan Nel Toth's Faceless Haven 4/3 [Vigilance] (attacking you) / Phoenix of Ash 2/2 [Flying, Haste]: Block Meren of Clan Nel Toth's Grim Draugr 4/2 [Menace] (attacking you) / Reidane, God of the Worthy 2/3 [Flying, Vigilance]: Block Meren of Clan Nel Toth's Faceless Haven 4/3 [Vigilance] (attacking you)": -1,
+     "Fireborn Knight 2/3 [Double Strike]: Block Meren of Clan Nel Toth's Faceless Haven 4/3 [Vigilance] (attacking you) / Phoenix of Ash 2/2 [Flying, Haste]: Block Meren of Clan Nel Toth's Grim Draugr 4/2 [Menace] (attacking you) / Reidane, God of the Worthy 2/3 [Flying, Vigilance]: Don't block": -1,
+     "Fireborn Knight 2/3 [Double Strike]: Block Meren of Clan Nel Toth's Faceless Haven 4/3 [Vigilance] (attacking you) / Phoenix of Ash 2/2 [Flying, Haste]: Block Meren of Clan Nel Toth's Grim Draugr 3/2 (attacking you) / Reidane, God of the Worthy 2/3 [Flying, Vigilance]: Block Meren of Clan Nel Toth's Grim Draugr 4/2 [Menace] (attacking you)": -1,
+     "Fireborn Knight 2/3 [Double Strike]: Block Meren of Clan Nel Toth's Faceless Haven 4/3 [Vigilance] (attacking you) / Phoenix of Ash 2/2 [Flying, Haste]: Block Meren of Clan Nel Toth's Grim Draugr 3/2 (attacking you) / Reidane, God of the Worthy 2/3 [Flying, Vigilance]: Block Meren of Clan Nel Toth's Grim Draugr 3/2 (attacking you)": 14,
+     "Fireborn Knight 2/3 [Double Strike]: Block Meren of Clan Nel Toth's Faceless Haven 4/3 [Vigilance] (attacking you) / Phoenix of Ash 2/2 [Flying, Haste]: Block Meren of Clan Nel Toth's Grim Draugr 3/2 (attacking you) / Reidane, God of the Worthy 2/3 [Flying, Vigilance]: Block Meren of Clan Nel Toth's Sculptor of Winter 2/2 #1 (attacking you)": -1,
+     "Fireborn Knight 2/3 [Double Strike]: Block Meren of Clan Nel Toth's Faceless Haven 4/3 [Vigilance] (attacking you) / Phoenix of Ash 2/2 [Flying, Haste]: Block Meren of Clan Nel Toth's Grim Draugr 3/2 (attacking you) / Reidane, God of the Worthy 2/3 [Flying, Vigilance]: Block Meren of Clan Nel Toth's Faceless Haven 4/3 [Vigilance] (attacking you)": 15,
+     "Fireborn Knight 2/3 [Double Strike]: Block Meren of Clan Nel Toth's Faceless Haven 4/3 [Vigilance] (attacking you) / Phoenix of Ash 2/2 [Flying, Haste]: Block Meren of Clan Nel Toth's Grim Draugr 3/2 (attacking you) / Reidane, God of the Worthy 2/3 [Flying, Vigilance]: Don't block": -1,
+     "Fireborn Knight 2/3 [Double Strike]: Block Meren of Clan Nel Toth's Faceless Haven 4/3 [Vigilance] (attacking you) / Phoenix of Ash 2/2 [Flying, Haste]: Block Meren of Clan Nel Toth's Sculptor of Winter 2/2 #1 (attacking you) / Reidane, God of the Worthy 2/3 [Flying, Vigilance]: Block Meren of Clan Nel Toth's Grim Draugr 4/2 [Menace] (attacking you)": -1,
+     "Fireborn Knight 2/3 [Double Strike]: Block Meren of Clan Nel Toth's Faceless Haven 4/3 [Vigilance] (attacking you) / Phoenix of Ash 2/2 [Flying, Haste]: Block Meren of Clan Nel Toth's Sculptor of Winter 2/2 #1 (attacking you) / Reidane, God of the Worthy 2/3 [Flying, Vigilance]: Block Meren of Clan Nel Toth's Grim Draugr 3/2 (attacking you)": -1,
+     "Fireborn Knight 2/3 [Double Strike]: Block Meren of Clan Nel Toth's Faceless Haven 4/3 [Vigilance] (attacking you) / Phoenix of Ash 2/2 [Flying, Haste]: Block Meren of Clan Nel Toth's Sculptor of Winter 2/2 #1 (attacking you) / Reidane, God of the Worthy 2/3 [Flying, Vigilance]: Block Meren of Clan Nel Toth's Sculptor of Winter 2/2 #1 (attacking you)": 16,
+     "Fireborn Knight 2/3 [Double Strike]: Block Meren of Clan Nel Toth's Faceless Haven 4/3 [Vigilance] (attacking you) / Phoenix of Ash 2/2 [Flying, Haste]: Block Meren of Clan Nel Toth's Sculptor of Winter 2/2 #1 (attacking you) / Reidane, God of the Worthy 2/3 [Flying, Vigilance]: Block Meren of Clan Nel Toth's Sculptor of Winter 2/2 #2 (attacking you)": -1,
+     "Fireborn Knight 2/3 [Double Strike]: Block Meren of Clan Nel Toth's Faceless Haven 4/3 [Vigilance] (attacking you) / Phoenix of Ash 2/2 [Flying, Haste]: Block Meren of Clan Nel Toth's Sculptor of Winter 2/2 #1 (attacking you) / Reidane, God of the Worthy 2/3 [Flying, Vigilance]: Block Meren of Clan Nel Toth's Faceless Haven 4/3 [Vigilance] (attacking you)": 17,
+     "Fireborn Knight 2/3 [Double Strike]: Block Meren of Clan Nel Toth's Faceless Haven 4/3 [Vigilance] (attacking you) / Phoenix of Ash 2/2 [Flying, Haste]: Block Meren of Clan Nel Toth's Sculptor of Winter 2/2 #1 (attacking you) / Reidane, God of the Worthy 2/3 [Flying, Vigilance]: Don't block": -1,
+     "Fireborn Knight 2/3 [Double Strike]: Block Meren of Clan Nel Toth's Faceless Haven 4/3 [Vigilance] (attacking you) / Phoenix of Ash 2/2 [Flying, Haste]: Block Meren of Clan Nel Toth's Faceless Haven 4/3 [Vigilance] (attacking you) / Reidane, God of the Worthy 2/3 [Flying, Vigilance]: Block Meren of Clan Nel Toth's Grim Draugr 4/2 [Menace] (attacking you)": -1,
+     "Fireborn Knight 2/3 [Double Strike]: Block Meren of Clan Nel Toth's Faceless Haven 4/3 [Vigilance] (attacking you) / Phoenix of Ash 2/2 [Flying, Haste]: Block Meren of Clan Nel Toth's Faceless Haven 4/3 [Vigilance] (attacking you) / Reidane, God of the Worthy 2/3 [Flying, Vigilance]: Block Meren of Clan Nel Toth's Grim Draugr 3/2 (attacking you)": 18,
+     "Fireborn Knight 2/3 [Double Strike]: Block Meren of Clan Nel Toth's Faceless Haven 4/3 [Vigilance] (attacking you) / Phoenix of Ash 2/2 [Flying, Haste]: Block Meren of Clan Nel Toth's Faceless Haven 4/3 [Vigilance] (attacking you) / Reidane, God of the Worthy 2/3 [Flying, Vigilance]: Block Meren of Clan Nel Toth's Sculptor of Winter 2/2 #1 (attacking you)": 19,
+     "Fireborn Knight 2/3 [Double Strike]: Block Meren of Clan Nel Toth's Faceless Haven 4/3 [Vigilance] (attacking you) / Phoenix of Ash 2/2 [Flying, Haste]: Block Meren of Clan Nel Toth's Faceless Haven 4/3 [Vigilance] (attacking you) / Reidane, God of the Worthy 2/3 [Flying, Vigilance]: Block Meren of Clan Nel Toth's Faceless Haven 4/3 [Vigilance] (attacking you)": 20,
+     "Fireborn Knight 2/3 [Double Strike]: Block Meren of Clan Nel Toth's Faceless Haven 4/3 [Vigilance] (attacking you) / Phoenix of Ash 2/2 [Flying, Haste]: Block Meren of Clan Nel Toth's Faceless Haven 4/3 [Vigilance] (attacking you) / Reidane, God of the Worthy 2/3 [Flying, Vigilance]: Don't block": 22,
+     "Fireborn Knight 2/3 [Double Strike]: Block Meren of Clan Nel Toth's Faceless Haven 4/3 [Vigilance] (attacking you) / Phoenix of Ash 2/2 [Flying, Haste]: Don't block / Reidane, God of the Worthy 2/3 [Flying, Vigilance]: Block Meren of Clan Nel Toth's Grim Draugr 4/2 [Menace] (attacking you)": -1,
+     "Fireborn Knight 2/3 [Double Strike]: Block Meren of Clan Nel Toth's Faceless Haven 4/3 [Vigilance] (attacking you) / Phoenix of Ash 2/2 [Flying, Haste]: Don't block / Reidane, God of the Worthy 2/3 [Flying, Vigilance]: Block Meren of Clan Nel Toth's Grim Draugr 3/2 (attacking you)": -1,
+     "Fireborn Knight 2/3 [Double Strike]: Block Meren of Clan Nel Toth's Faceless Haven 4/3 [Vigilance] (attacking you) / Phoenix of Ash 2/2 [Flying, Haste]: Don't block / Reidane, God of the Worthy 2/3 [Flying, Vigilance]: Block Meren of Clan Nel Toth's Sculptor of Winter 2/2 #1 (attacking you)": -1,
+     "Fireborn Knight 2/3 [Double Strike]: Block Meren of Clan Nel Toth's Faceless Haven 4/3 [Vigilance] (attacking you) / Phoenix of Ash 2/2 [Flying, Haste]: Don't block / Reidane, God of the Worthy 2/3 [Flying, Vigilance]: Block Meren of Clan Nel Toth's Faceless Haven 4/3 [Vigilance] (attacking you)": 23,
+     "Fireborn Knight 2/3 [Double Strike]: Block Meren of Clan Nel Toth's Faceless Haven 4/3 [Vigilance] (attacking you) / Phoenix of Ash 2/2 [Flying, Haste]: Don't block / Reidane, God of the Worthy 2/3 [Flying, Vigilance]: Don't block": -1,
+     "Fireborn Knight 2/3 [Double Strike]: Don't block / Phoenix of Ash 2/2 [Flying, Haste]: Block Meren of Clan Nel Toth's Grim Draugr 4/2 [Menace] (attacking you) / Reidane, God of the Worthy 2/3 [Flying, Vigilance]: Block Meren of Clan Nel Toth's Grim Draugr 4/2 [Menace] (attacking you)": 24,
+     "Fireborn Knight 2/3 [Double Strike]: Don't block / Phoenix of Ash 2/2 [Flying, Haste]: Block Meren of Clan Nel Toth's Grim Draugr 4/2 [Menace] (attacking you) / Reidane, God of the Worthy 2/3 [Flying, Vigilance]: Block Meren of Clan Nel Toth's Grim Draugr 3/2 (attacking you)": -1,
+     "Fireborn Knight 2/3 [Double Strike]: Don't block / Phoenix of Ash 2/2 [Flying, Haste]: Block Meren of Clan Nel Toth's Grim Draugr 4/2 [Menace] (attacking you) / Reidane, God of the Worthy 2/3 [Flying, Vigilance]: Block Meren of Clan Nel Toth's Sculptor of Winter 2/2 #1 (attacking you)": -1,
+     "Fireborn Knight 2/3 [Double Strike]: Don't block / Phoenix of Ash 2/2 [Flying, Haste]: Block Meren of Clan Nel Toth's Grim Draugr 4/2 [Menace] (attacking you) / Reidane, God of the Worthy 2/3 [Flying, Vigilance]: Block Meren of Clan Nel Toth's Faceless Haven 4/3 [Vigilance] (attacking you)": -1,
+     "Fireborn Knight 2/3 [Double Strike]: Don't block / Phoenix of Ash 2/2 [Flying, Haste]: Block Meren of Clan Nel Toth's Grim Draugr 4/2 [Menace] (attacking you) / Reidane, God of the Worthy 2/3 [Flying, Vigilance]: Don't block": -1,
+     "Fireborn Knight 2/3 [Double Strike]: Don't block / Phoenix of Ash 2/2 [Flying, Haste]: Block Meren of Clan Nel Toth's Grim Draugr 3/2 (attacking you) / Reidane, God of the Worthy 2/3 [Flying, Vigilance]: Block Meren of Clan Nel Toth's Grim Draugr 4/2 [Menace] (attacking you)": -1,
+     "Fireborn Knight 2/3 [Double Strike]: Don't block / Phoenix of Ash 2/2 [Flying, Haste]: Block Meren of Clan Nel Toth's Grim Draugr 3/2 (attacking you) / Reidane, God of the Worthy 2/3 [Flying, Vigilance]: Block Meren of Clan Nel Toth's Grim Draugr 3/2 (attacking you)": 25,
+     "Fireborn Knight 2/3 [Double Strike]: Don't block / Phoenix of Ash 2/2 [Flying, Haste]: Block Meren of Clan Nel Toth's Grim Draugr 3/2 (attacking you) / Reidane, God of the Worthy 2/3 [Flying, Vigilance]: Block Meren of Clan Nel Toth's Sculptor of Winter 2/2 #1 (attacking you)": -1,
+     "Fireborn Knight 2/3 [Double Strike]: Don't block / Phoenix of Ash 2/2 [Flying, Haste]: Block Meren of Clan Nel Toth's Grim Draugr 3/2 (attacking you) / Reidane, God of the Worthy 2/3 [Flying, Vigilance]: Block Meren of Clan Nel Toth's Faceless Haven 4/3 [Vigilance] (attacking you)": -1,
+     "Fireborn Knight 2/3 [Double Strike]: Don't block / Phoenix of Ash 2/2 [Flying, Haste]: Block Meren of Clan Nel Toth's Grim Draugr 3/2 (attacking you) / Reidane, God of the Worthy 2/3 [Flying, Vigilance]: Don't block": -1,
+     "Fireborn Knight 2/3 [Double Strike]: Don't block / Phoenix of Ash 2/2 [Flying, Haste]: Block Meren of Clan Nel Toth's Sculptor of Winter 2/2 #1 (attacking you) / Reidane, God of the Worthy 2/3 [Flying, Vigilance]: Block Meren of Clan Nel Toth's Grim Draugr 4/2 [Menace] (attacking you)": -1,
+     "Fireborn Knight 2/3 [Double Strike]: Don't block / Phoenix of Ash 2/2 [Flying, Haste]: Block Meren of Clan Nel Toth's Sculptor of Winter 2/2 #1 (attacking you) / Reidane, God of the Worthy 2/3 [Flying, Vigilance]: Block Meren of Clan Nel Toth's Grim Draugr 3/2 (attacking you)": -1,
+     "Fireborn Knight 2/3 [Double Strike]: Don't block / Phoenix of Ash 2/2 [Flying, Haste]: Block Meren of Clan Nel Toth's Sculptor of Winter 2/2 #1 (attacking you) / Reidane, God of the Worthy 2/3 [Flying, Vigilance]: Block Meren of Clan Nel Toth's Sculptor of Winter 2/2 #1 (attacking you)": 26,
+     "Fireborn Knight 2/3 [Double Strike]: Don't block / Phoenix of Ash 2/2 [Flying, Haste]: Block Meren of Clan Nel Toth's Sculptor of Winter 2/2 #1 (attacking you) / Reidane, God of the Worthy 2/3 [Flying, Vigilance]: Block Meren of Clan Nel Toth's Sculptor of Winter 2/2 #2 (attacking you)": -1,
+     "Fireborn Knight 2/3 [Double Strike]: Don't block / Phoenix of Ash 2/2 [Flying, Haste]: Block Meren of Clan Nel Toth's Sculptor of Winter 2/2 #1 (attacking you) / Reidane, God of the Worthy 2/3 [Flying, Vigilance]: Block Meren of Clan Nel Toth's Faceless Haven 4/3 [Vigilance] (attacking you)": -1,
+     "Fireborn Knight 2/3 [Double Strike]: Don't block / Phoenix of Ash 2/2 [Flying, Haste]: Block Meren of Clan Nel Toth's Sculptor of Winter 2/2 #1 (attacking you) / Reidane, God of the Worthy 2/3 [Flying, Vigilance]: Don't block": -1,
+     "Fireborn Knight 2/3 [Double Strike]: Don't block / Phoenix of Ash 2/2 [Flying, Haste]: Block Meren of Clan Nel Toth's Faceless Haven 4/3 [Vigilance] (attacking you) / Reidane, God of the Worthy 2/3 [Flying, Vigilance]: Block Meren of Clan Nel Toth's Grim Draugr 4/2 [Menace] (attacking you)": -1,
+     "Fireborn Knight 2/3 [Double Strike]: Don't block / Phoenix of Ash 2/2 [Flying, Haste]: Block Meren of Clan Nel Toth's Faceless Haven 4/3 [Vigilance] (attacking you) / Reidane, God of the Worthy 2/3 [Flying, Vigilance]: Block Meren of Clan Nel Toth's Grim Draugr 3/2 (attacking you)": -1,
+     "Fireborn Knight 2/3 [Double Strike]: Don't block / Phoenix of Ash 2/2 [Flying, Haste]: Block Meren of Clan Nel Toth's Faceless Haven 4/3 [Vigilance] (attacking you) / Reidane, God of the Worthy 2/3 [Flying, Vigilance]: Block Meren of Clan Nel Toth's Sculptor of Winter 2/2 #1 (attacking you)": -1,
+     "Fireborn Knight 2/3 [Double Strike]: Don't block / Phoenix of Ash 2/2 [Flying, Haste]: Block Meren of Clan Nel Toth's Faceless Haven 4/3 [Vigilance] (attacking you) / Reidane, God of the Worthy 2/3 [Flying, Vigilance]: Block Meren of Clan Nel Toth's Faceless Haven 4/3 [Vigilance] (attacking you)": 27,
+     "Fireborn Knight 2/3 [Double Strike]: Don't block / Phoenix of Ash 2/2 [Flying, Haste]: Block Meren of Clan Nel Toth's Faceless Haven 4/3 [Vigilance] (attacking you) / Reidane, God of the Worthy 2/3 [Flying, Vigilance]: Don't block": -1,
+     "Fireborn Knight 2/3 [Double Strike]: Don't block / Phoenix of Ash 2/2 [Flying, Haste]: Don't block / Reidane, God of the Worthy 2/3 [Flying, Vigilance]: Block Meren of Clan Nel Toth's Grim Draugr 4/2 [Menace] (attacking you)": -1,
+     "Fireborn Knight 2/3 [Double Strike]: Don't block / Phoenix of Ash 2/2 [Flying, Haste]: Don't block / Reidane, God of the Worthy 2/3 [Flying, Vigilance]: Block Meren of Clan Nel Toth's Grim Draugr 3/2 (attacking you)": -1,
+     "Fireborn Knight 2/3 [Double Strike]: Don't block / Phoenix of Ash 2/2 [Flying, Haste]: Don't block / Reidane, God of the Worthy 2/3 [Flying, Vigilance]: Block Meren of Clan Nel Toth's Sculptor of Winter 2/2 #1 (attacking you)": -1,
+     "Fireborn Knight 2/3 [Double Strike]: Don't block / Phoenix of Ash 2/2 [Flying, Haste]: Don't block / Reidane, God of the Worthy 2/3 [Flying, Vigilance]: Block Meren of Clan Nel Toth's Faceless Haven 4/3 [Vigilance] (attacking you)": -1,
+     "Fireborn Knight 2/3 [Double Strike]: Don't block / Phoenix of Ash 2/2 [Flying, Haste]: Don't block / Reidane, God of the Worthy 2/3 [Flying, Vigilance]: Don't block": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Grim Draugr",
+     "Combat damage: 4 to divide among the blockers. How much to Phoenix of Ash 2/2 (Sisay's, Battlefield) (lethal is 2)?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "0",
+    "of": 5,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Sculptor of Winter",
+     "Combat damage: 2 to divide among the blockers. How much to Phoenix of Ash 2/2 (Sisay's, Battlefield) (lethal is 2)?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "0",
+    "of": 3,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Faceless Haven",
+     "Combat damage: 4 to divide among the blockers. How much to Phoenix of Ash 2/2 (Sisay's, Battlefield) (lethal is 2)?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "0",
+    "of": 5,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Grim Draugr",
+     "Combat damage: 4 to divide among the blockers. How much to Phoenix of Ash 2/2 (Sisay's, Battlefield) (lethal is 2)?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "0",
+    "of": 5,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Grim Draugr",
+     "Combat damage: 3 to divide among the blockers. How much to Phoenix of Ash 2/2 (Sisay's, Battlefield) (lethal is 2)?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "0",
+    "of": 4,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Sculptor of Winter",
+     "Combat damage: 2 to divide among the blockers. How much to Phoenix of Ash 2/2 (Sisay's, Battlefield) (lethal is 2)?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "0",
+    "of": 3,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Faceless Haven",
+     "Combat damage: 4 to divide among the blockers. How much to Phoenix of Ash 2/2 (Sisay's, Battlefield) (lethal is 2)?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "0",
+    "of": 5,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Grim Draugr",
+     "Combat damage: 4 to divide among the blockers. How much to Phoenix of Ash 2/2 (Sisay's, Battlefield) (lethal is 2)?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "0",
+    "of": 5,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Grim Draugr",
+     "Combat damage: 3 to divide among the blockers. How much to Phoenix of Ash 2/2 (Sisay's, Battlefield) (lethal is 2)?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "0",
+    "of": 4,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Faceless Haven",
+     "Combat damage: 4 to divide among the blockers. How much to Fireborn Knight 2/3 (Sisay's, Battlefield) (lethal is 3)?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "0",
+    "of": 5,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Sculptor of Winter",
+     "Combat damage: 2 to divide among the blockers. How much to Phoenix of Ash 2/2 (Sisay's, Battlefield) (lethal is 2)?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "0",
+    "of": 3,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Faceless Haven",
+     "Combat damage: 4 to divide among the blockers. How much to Fireborn Knight 2/3 (Sisay's, Battlefield) (lethal is 3)?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "0",
+    "of": 5,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Faceless Haven",
+     "Combat damage: 4 to divide among the blockers. How much to Fireborn Knight 2/3 (Sisay's, Battlefield) (lethal is 3)?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "0",
+    "of": 5,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Faceless Haven",
+     "Combat damage: 4 to divide among the blockers. How much to Fireborn Knight 2/3 (Sisay's, Battlefield) (lethal is 3)?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "0",
+    "of": 5,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Faceless Haven",
+     "Combat damage: 4 to divide among the blockers. How much to Fireborn Knight 2/3 (Sisay's, Battlefield) (lethal is 3)?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "0",
+    "of": 5,
+    "then": 21
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Faceless Haven",
+     "Combat damage: 4 to divide among the blockers. How much to Phoenix of Ash 2/2 (Sisay's, Battlefield) (lethal is 2)?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "0",
+    "of": 5,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Faceless Haven",
+     "Combat damage: 4 to divide among the blockers. How much to Fireborn Knight 2/3 (Sisay's, Battlefield) (lethal is 3)?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "0",
+    "of": 5,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Faceless Haven",
+     "Combat damage: 4 to divide among the blockers. How much to Fireborn Knight 2/3 (Sisay's, Battlefield) (lethal is 3)?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "0",
+    "of": 5,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Grim Draugr",
+     "Combat damage: 4 to divide among the blockers. How much to Phoenix of Ash 2/2 (Sisay's, Battlefield) (lethal is 2)?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "0",
+    "of": 5,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Grim Draugr",
+     "Combat damage: 3 to divide among the blockers. How much to Phoenix of Ash 2/2 (Sisay's, Battlefield) (lethal is 2)?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "0",
+    "of": 4,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Sculptor of Winter",
+     "Combat damage: 2 to divide among the blockers. How much to Phoenix of Ash 2/2 (Sisay's, Battlefield) (lethal is 2)?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "0",
+    "of": 3,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Faceless Haven",
+     "Combat damage: 4 to divide among the blockers. How much to Phoenix of Ash 2/2 (Sisay's, Battlefield) (lethal is 2)?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "0",
+    "of": 5,
+    "then": -1
+   }
+  ],
+  "cards": [
+   "Faceless Haven",
+   "Grim Draugr"
+  ],
+  "library": "shown",
+  "runs": 300,
+  "opponents_questions": 1,
+  "whole": true
+ },
+ "source": {
+  "published": "Possibility Storm - Kaldheim #02",
+  "url": "https://i2.wp.com/www.possibilitystorm.com/wp-content/uploads/2021/01/165.-KHM2-scaled.jpg"
+ },
+ "position": {
+  "names": [
+   "Meren of Clan Nel Toth",
+   "Sisay"
+  ],
+  "round": 6,
+  "board": [
+   "p0life=20",
+   "p1life=6",
+   "turn=1",
+   "activeplayer=p0",
+   "activephase=MAIN1",
+   "p0hand=Binding the Old Gods|Set:KHM",
+   "p0battlefield=Grim Draugr|Set:KHM;Grim Draugr|Set:KHM;Sculptor of Winter|Set:KHM;Sculptor of Winter|Set:KHM;Faceless Haven|Set:KHM;Snow-Covered Forest|Set:KHM;Snow-Covered Forest|Set:KHM;Snow-Covered Swamp|Set:KHM;Snow-Covered Swamp|Set:KHM",
+   "p1battlefield=Fireborn Knight;Phoenix of Ash;Reidane, God of the Worthy|Set:KHM",
+   "p0library=Plains;Island;Swamp;Mountain;Forest;Plains;Island;Swamp;Mountain;Forest;Plains;Island;Swamp;Mountain;Forest;Plains;Island;Swamp;Mountain;Forest",
+   "p1library=Plains;Island;Swamp;Mountain;Forest;Plains;Island;Swamp;Mountain;Forest;Plains;Island;Swamp;Mountain;Forest;Plains;Island;Swamp;Mountain;Forest",
+   "p0command=Meren of Clan Nel Toth|IsCommander",
+   "p1command=Sisay, Weatherlight Captain|IsCommander"
+  ],
+  "copies": [],
+  "commander_damage": [],
+  "commander_casts": [
+   {
+    "owner": 0,
+    "commander": "Meren of Clan Nel Toth",
+    "n": 4
+   },
+   {
+    "owner": 1,
+    "commander": "Sisay, Weatherlight Captain",
+    "n": 4
+   }
+  ]
+ }
+}

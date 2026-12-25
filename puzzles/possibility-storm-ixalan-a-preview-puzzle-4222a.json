@@ -1,0 +1,488 @@
+{
+ "id": "possibility-storm-ixalan-a-preview-puzzle-4222a",
+ "scored": "won if the game is won before an opponent takes a turn, or by its draw from an empty library",
+ "to_move": "Lazav",
+ "commander": [
+  "Lazav, Dimir Mastermind"
+ ],
+ "theme": "Possibility Storm - Ixalan #00a (Preview Puzzle 1)",
+ "shown": {
+  "hands": true,
+  "library": true
+ },
+ "view": {
+  "turn": 1,
+  "round": 6,
+  "phase": "MAIN1",
+  "active_player": "Lazav",
+  "priority_player": "Lazav",
+  "viewer": "Lazav",
+  "is_your_turn": true,
+  "players": [
+   {
+    "name": "Lazav",
+    "life": 20,
+    "alive": true,
+    "hand_count": 3,
+    "library_count": 5,
+    "lands_played_this_turn": 0,
+    "max_land_plays": 1,
+    "command_zone": [
+     {
+      "id": 21,
+      "name": "Lazav, Dimir Mastermind",
+      "mana_cost": "{U}{U}{B}{B}",
+      "mana_value": 4,
+      "types": "Legendary Creature - Shapeshifter",
+      "is_commander": true,
+      "times_cast": 4,
+      "text": "Hexproof\\nWhenever a creature card is put into an opponent's graveyard from anywhere, you may have Lazav, Dimir Mastermind become a copy of that card, except its name is Lazav, Dimir Mastermind, it's legendary in addition to its other types, and it has hexproof and this ability."
+     }
+    ],
+    "effects": [
+     "Gonti, Lord of Luxury (9)'s Effect: You may cast that card for as long as it remains exiled, and mana of any type can be spent to cast that spell."
+    ],
+    "battlefield": [
+     {
+      "id": 9,
+      "name": "Gonti, Lord of Luxury",
+      "types": "Legendary Creature - Aetherborn Rogue",
+      "text": "Deathtouch\\nWhen Gonti, Lord of Luxury enters, look at the top four cards of target opponent's library, exile one of them face down, then put the rest on the bottom of that library in a random order. You may cast that card for as long as it remains exiled, and mana of any type can be spent to cast that spell.",
+      "power": 2,
+      "toughness": 3,
+      "keywords": [
+       "Deathtouch"
+      ]
+     },
+     {
+      "id": 10,
+      "name": "Herald of Secret Streams",
+      "types": "Creature - Merfolk Warrior",
+      "text": "Creatures you control with +1/+1 counters on them can't be blocked.",
+      "power": 2,
+      "toughness": 3
+     },
+     {
+      "id": 11,
+      "name": "Bontu's Monument",
+      "types": "Legendary Artifact",
+      "text": "Black creature spells you cast cost {1} less to cast.\\nWhenever you cast a creature spell, each opponent loses 1 life and you gain 1 life."
+     },
+     {
+      "id": 12,
+      "name": "Kefnet's Monument",
+      "types": "Legendary Artifact",
+      "text": "Blue creature spells you cast cost {1} less to cast.\\nWhenever you cast a creature spell, target creature an opponent controls doesn't untap during its controller's next untap step."
+     },
+     {
+      "id": 13,
+      "name": "Drowned Catacomb",
+      "types": "Land",
+      "text": "Drowned Catacomb enters tapped unless you control an Island or a Swamp.\\n{T}: Add {U} or {B}."
+     },
+     {
+      "id": 14,
+      "name": "Drowned Catacomb",
+      "types": "Land",
+      "text": "Drowned Catacomb enters tapped unless you control an Island or a Swamp.\\n{T}: Add {U} or {B}."
+     },
+     {
+      "id": 15,
+      "name": "Drowned Catacomb",
+      "types": "Land",
+      "text": "Drowned Catacomb enters tapped unless you control an Island or a Swamp.\\n{T}: Add {U} or {B}."
+     },
+     {
+      "id": 16,
+      "name": "Drowned Catacomb",
+      "types": "Land",
+      "text": "Drowned Catacomb enters tapped unless you control an Island or a Swamp.\\n{T}: Add {U} or {B}."
+     },
+     {
+      "id": 17,
+      "name": "Island",
+      "types": "Basic Land - Island",
+      "text": "({T}: Add {U}.)"
+     },
+     {
+      "id": 18,
+      "name": "Island",
+      "types": "Basic Land - Island",
+      "text": "({T}: Add {U}.)"
+     },
+     {
+      "id": 19,
+      "name": "Island",
+      "types": "Basic Land - Island",
+      "text": "({T}: Add {U}.)"
+     }
+    ],
+    "lands_total": 7,
+    "lands_untapped": 7,
+    "mana_available": 7,
+    "mana_sources": [
+     "Drowned Catacomb: {T}: Add {U} or {B}.",
+     "Drowned Catacomb: {T}: Add {U} or {B}.",
+     "Drowned Catacomb: {T}: Add {U} or {B}.",
+     "Drowned Catacomb: {T}: Add {U} or {B}.",
+     "Island: {T}: Add {U}.",
+     "Island: {T}: Add {U}.",
+     "Island: {T}: Add {U}."
+    ],
+    "graveyard": [],
+    "graveyard_count": 0,
+    "exile": [
+     "Hostage Taker"
+    ],
+    "known_library": [
+     {
+      "name": "Plains",
+      "from_top": 1
+     },
+     {
+      "name": "Forest",
+      "from_bottom": 1
+     },
+     {
+      "name": "Island",
+      "from_top": 2
+     },
+     {
+      "name": "Mountain",
+      "from_bottom": 2
+     },
+     {
+      "name": "Swamp",
+      "from_top": 3
+     }
+    ]
+   },
+   {
+    "name": "Olivia Voldaren",
+    "life": 8,
+    "alive": true,
+    "hand_count": 0,
+    "library_count": 0,
+    "lands_played_this_turn": 0,
+    "max_land_plays": 1,
+    "command_zone": [
+     {
+      "id": 28,
+      "name": "Olivia Voldaren",
+      "mana_cost": "{2}{B}{R}",
+      "mana_value": 4,
+      "types": "Legendary Creature - Vampire",
+      "is_commander": true,
+      "times_cast": 4,
+      "text": "Flying\\n{1}{R}: Olivia Voldaren deals 1 damage to another target creature. That creature becomes a Vampire in addition to its other types. Put a +1/+1 counter on Olivia Voldaren.\\n{3}{B}{B}: Gain control of target Vampire for as long as you control Olivia Voldaren."
+     }
+    ],
+    "battlefield": [
+     {
+      "id": 25,
+      "name": "Bishop of Rebirth",
+      "types": "Creature - Vampire Cleric",
+      "text": "Vigilance\\nWhenever Bishop of Rebirth attacks, you may return target creature card with mana value 3 or less from your graveyard to the battlefield.",
+      "power": 3,
+      "toughness": 4,
+      "keywords": [
+       "Vigilance"
+      ]
+     },
+     {
+      "id": 26,
+      "name": "Kujar Seedsculptor",
+      "types": "Creature - Elf Druid",
+      "text": "When Kujar Seedsculptor enters, put a +1/+1 counter on target creature you control.",
+      "power": 1,
+      "toughness": 2
+     },
+     {
+      "id": 27,
+      "name": "Fairgrounds Warden",
+      "types": "Creature - Dwarf Soldier",
+      "text": "When Fairgrounds Warden enters, exile target creature an opponent controls until Fairgrounds Warden leaves the battlefield.",
+      "power": 1,
+      "toughness": 3
+     }
+    ],
+    "lands_total": 0,
+    "lands_untapped": 0,
+    "mana_available": 0,
+    "graveyard": [],
+    "graveyard_count": 0,
+    "exile": [
+     "Waker of the Wilds (face down)"
+    ]
+   }
+  ],
+  "hand": [
+   {
+    "id": 1,
+    "name": "Never // Return",
+    "mana_cost": "{1}{B}{B} // {3}{B}",
+    "mana_value": 7,
+    "types": "Sorcery",
+    "oracle_text": "(Never) Destroy target creature or planeswalker.\n\n(Return) Aftermath (Cast this spell only from your graveyard. Then exile it.)\\nExile target card from a graveyard. Create a 2/2 black Zombie creature token.",
+    "faces": [
+     {
+      "name": "Never",
+      "mana_cost": "{1}{B}{B}",
+      "types": "Sorcery",
+      "oracle_text": "Destroy target creature or planeswalker."
+     },
+     {
+      "name": "Return",
+      "mana_cost": "{3}{B}",
+      "types": "Sorcery",
+      "oracle_text": "Aftermath (Cast this spell only from your graveyard. Then exile it.)\\nExile target card from a graveyard. Create a 2/2 black Zombie creature token."
+     }
+    ]
+   },
+   {
+    "id": 2,
+    "name": "Tattered Mummy",
+    "mana_cost": "{1}{B}",
+    "mana_value": 2,
+    "types": "Creature - Zombie Jackal",
+    "oracle_text": "When Tattered Mummy dies, each opponent loses 2 life.",
+    "power": 1,
+    "toughness": 2
+   },
+   {
+    "id": 3,
+    "name": "Hostage Taker",
+    "mana_cost": "{2}{U}{B}",
+    "mana_value": 4,
+    "types": "Creature - Human Pirate",
+    "oracle_text": "When Hostage Taker enters, exile another target creature or artifact until Hostage Taker leaves the battlefield. You may cast that card for as long as it remains exiled, and you may spend mana as though it were mana of any type to cast that spell.",
+    "power": 2,
+    "toughness": 3
+   }
+  ],
+  "playable_exile": [
+   {
+    "id": 24,
+    "name": "Waker of the Wilds (face down)",
+    "mana_cost": "{2}{G}{G}",
+    "mana_value": 4,
+    "types": "Creature - Merfolk Shaman",
+    "oracle_text": "{X}{G}{G}: Put X +1/+1 counters on target land you control. That land becomes a 0/0 Elemental creature with haste. It's still a land.",
+    "power": 3,
+    "toughness": 3,
+    "owner": "Olivia Voldaren"
+   }
+  ],
+  "stack": [],
+  "recent_log": [],
+  "log_size": 8
+ },
+ "kind": {
+  "opponents": 1,
+  "their_life": {
+   "Olivia Voldaren": 8
+  },
+  "won_by": [
+   "an empty library"
+  ],
+  "plays": 4,
+  "questions": 4,
+  "extra_turns": 0,
+  "shuffles": 0,
+  "attack_wins": "unopposed",
+  "forge_ai_wins_unopposed": true,
+  "random_wins_unopposed": "20/20"
+ },
+ "measure": {},
+ "proof": {
+  "book": [
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Tattered Mummy {1}{B}",
+    "of": 5,
+    "then": 1
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "",
+     "Order your simultaneous triggers: list all of them, the first to resolve first",
+     "MAIN1"
+    ],
+    "say": "Bontu's Monument (trigger) / Kefnet's Monument (trigger)",
+    "of": 2,
+    "then": 2
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Kefnet's Monument",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Bishop of Rebirth 3/4 (Olivia Voldaren's, Battlefield)",
+    "of": 3,
+    "then": 3
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Never (Never // Return) {1}{B}{B}",
+    "of": 4,
+    "then": 4
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Never",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Bishop of Rebirth 3/4 (Olivia Voldaren's, Battlefield)",
+    "of": 6,
+    "then": 5
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Hostage Taker {2}{U}{B}",
+    "of": 2,
+    "then": 6
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "",
+     "Order your simultaneous triggers: list all of them, the first to resolve first",
+     "MAIN1"
+    ],
+    "say": "Bontu's Monument (trigger) / Kefnet's Monument (trigger)",
+    "of": 2,
+    "then": 7
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Kefnet's Monument",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Kujar Seedsculptor 1/2 (Olivia Voldaren's, Battlefield)",
+    "of": 2,
+    "then": 8
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Hostage Taker",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Kujar Seedsculptor 1/2 (Olivia Voldaren's, Battlefield)",
+    "of": 7,
+    "then": 9
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Gonti, Lord of Luxury 2/3 [Deathtouch]: Attack Olivia Voldaren, 6 life, 1 untapped creature(s) / Herald of Secret Streams 2/3: Don't attack",
+    "of": 4,
+    "then": 10
+   },
+   {
+    "ask": [
+     "declare_blockers",
+     "",
+     "Declare blockers: one choice for each creature that can block",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Fairgrounds Warden 1/3: Block Lazav's Gonti, Lord of Luxury 2/3 [Deathtouch] (attacking you)": 11,
+     "Fairgrounds Warden 1/3: Don't block": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Hostage Taker",
+     "Choose targets",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "Gonti, Lord of Luxury 2/3 (yours, Battlefield)",
+    "of": 6,
+    "then": -1
+   }
+  ],
+  "cards": [
+   "Hostage Taker",
+   "Never",
+   "Tattered Mummy"
+  ],
+  "library": "shown",
+  "runs": 6,
+  "opponents_questions": 1,
+  "whole": true
+ },
+ "source": {
+  "published": "Possibility Storm - Ixalan #00a (Preview Puzzle 1)",
+  "url": "https://images1.mtggoldfish.com/uploads/bf8fe028-cc5a-49be-9649-d43086c8a821/possibility-storm-1-ixalan.jpg"
+ },
+ "position": {
+  "names": [
+   "Lazav",
+   "Olivia Voldaren"
+  ],
+  "round": 6,
+  "board": [
+   "p0life=20",
+   "p1life=8",
+   "activeplayer=p0",
+   "activephase=MAIN1",
+   "p0hand=Never // Return;Tattered Mummy;Hostage Taker",
+   "p0graveyard=",
+   "p0battlefield=Gonti, Lord of Luxury|Id:7|ExecuteScript:TrigDig->AI;Herald of Secret Streams;Bontu's Monument;Kefnet's Monument;Drowned Catacomb|Set:XLN;Drowned Catacomb|Set:XLN;Drowned Catacomb|Set:XLN;Drowned Catacomb|Set:XLN;Island|Set:XLN;Island|Set:XLN;Island|Set:XLN;Hostage Taker|Id:6",
+   "p0exile=",
+   "p0command=",
+   "p1hand=",
+   "p1library=Waker of the Wilds",
+   "p1graveyard=",
+   "p1battlefield=Bishop of Rebirth;Kujar Seedsculptor;Fairgrounds Warden|Id:4|ExecuteScript:TrigExile->6",
+   "p1exile=",
+   "p1command=",
+   "p0library=Plains;Island;Swamp;Mountain;Forest",
+   "p0command=Lazav, Dimir Mastermind|IsCommander",
+   "p1command=Olivia Voldaren|IsCommander"
+  ],
+  "copies": [],
+  "commander_damage": [],
+  "commander_casts": [
+   {
+    "owner": 0,
+    "commander": "Lazav, Dimir Mastermind",
+    "n": 4
+   },
+   {
+    "owner": 1,
+    "commander": "Olivia Voldaren",
+    "n": 4
+   }
+  ]
+ }
+}

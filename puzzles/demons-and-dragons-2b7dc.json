@@ -70,7 +70,7 @@
       "types": "Artifact",
       "text": "Multikicker {2}\\nEverflowing Chalice enters with a charge counter on it for each time it was kicked.\\n{T}: Add {C} for each charge counter on Everflowing Chalice.",
       "keywords": [
-       "Multikicker:2"
+       "Multikicker {2}"
       ],
       "counters": {
        "Charge": 3
@@ -218,7 +218,7 @@
       "power": 3,
       "toughness": 2,
       "keywords": [
-       "Morph:B"
+       "Morph {B}"
       ]
      },
      {

@@ -1,0 +1,517 @@
+{
+ "id": "possibility-storm-guilds-of-ravnica-883d6",
+ "scored": "won if the game is won before an opponent takes a turn, or by its draw from an empty library",
+ "to_move": "Mizzix of the Izmagnus",
+ "commander": [
+  "Mizzix of the Izmagnus"
+ ],
+ "theme": "Possibility Storm - Guilds of Ravnica #05",
+ "shown": {
+  "hands": true,
+  "library": true
+ },
+ "view": {
+  "turn": 1,
+  "round": 6,
+  "phase": "MAIN1",
+  "active_player": "Mizzix of the Izmagnus",
+  "priority_player": "Mizzix of the Izmagnus",
+  "viewer": "Mizzix of the Izmagnus",
+  "is_your_turn": true,
+  "players": [
+   {
+    "name": "Mizzix of the Izmagnus",
+    "life": 20,
+    "alive": true,
+    "hand_count": 5,
+    "library_count": 2,
+    "lands_played_this_turn": 0,
+    "max_land_plays": 1,
+    "command_zone": [
+     {
+      "id": 17,
+      "name": "Mizzix of the Izmagnus",
+      "mana_cost": "{2}{U}{R}",
+      "mana_value": 4,
+      "types": "Legendary Creature - Goblin Wizard",
+      "is_commander": true,
+      "times_cast": 4,
+      "text": "Whenever you cast an instant or sorcery spell with mana value greater than the number of experience counters you have, you get an experience counter.\\nInstant and sorcery spells you cast cost {1} less to cast for each experience counter you have."
+     }
+    ],
+    "battlefield": [
+     {
+      "id": 8,
+      "name": "Sparring Construct",
+      "types": "Artifact Creature - Construct",
+      "text": "When Sparring Construct dies, put a +1/+1 counter on target creature you control.",
+      "power": 1,
+      "toughness": 1
+     },
+     {
+      "id": 9,
+      "name": "Dream Eater",
+      "types": "Creature - Nightmare Sphinx",
+      "text": "Flash\\nFlying\\nWhen Dream Eater enters, surveil 4. When you do, you may return target nonland permanent an opponent controls to its owner's hand. (To surveil 4, look at the top four cards of your library, then put any number of them into your graveyard and the rest on top of your library in any order.)",
+      "power": 4,
+      "toughness": 3,
+      "keywords": [
+       "Flash",
+       "Flying"
+      ]
+     },
+     {
+      "id": 10,
+      "name": "Ral, Izzet Viceroy",
+      "types": "Legendary Planeswalker - Ral",
+      "text": "[+1]: Look at the top two cards of your library. Put one of them into your hand and the other into your graveyard.\\n[-3]: Ral, Izzet Viceroy deals damage to target creature equal to the total number of instant and sorcery cards you own in exile and in your graveyard.\\n[-8]: You get an emblem with \"Whenever you cast an instant or sorcery spell, this emblem deals 4 damage to any target and you draw two cards.\"",
+      "counters": {
+       "Loyalty": 3
+      }
+     },
+     {
+      "id": 11,
+      "name": "Mountain",
+      "types": "Basic Land - Mountain",
+      "text": "({T}: Add {R}.)"
+     },
+     {
+      "id": 12,
+      "name": "Mountain",
+      "types": "Basic Land - Mountain",
+      "text": "({T}: Add {R}.)"
+     },
+     {
+      "id": 13,
+      "name": "Island",
+      "types": "Basic Land - Island",
+      "text": "({T}: Add {U}.)"
+     },
+     {
+      "id": 14,
+      "name": "Island",
+      "types": "Basic Land - Island",
+      "text": "({T}: Add {U}.)"
+     },
+     {
+      "id": 15,
+      "name": "Island",
+      "types": "Basic Land - Island",
+      "text": "({T}: Add {U}.)"
+     },
+     {
+      "id": 16,
+      "name": "Island",
+      "types": "Basic Land - Island",
+      "text": "({T}: Add {U}.)"
+     }
+    ],
+    "lands_total": 6,
+    "lands_untapped": 6,
+    "mana_available": 6,
+    "mana_sources": [
+     "Mountain: {T}: Add {R}.",
+     "Mountain: {T}: Add {R}.",
+     "Island: {T}: Add {U}.",
+     "Island: {T}: Add {U}.",
+     "Island: {T}: Add {U}.",
+     "Island: {T}: Add {U}."
+    ],
+    "graveyard": [],
+    "graveyard_count": 0,
+    "known_library": [
+     {
+      "name": "Ghitu Lavarunner",
+      "from_top": 1
+     },
+     {
+      "name": "Academy Journeymage",
+      "from_bottom": 1
+     }
+    ]
+   },
+   {
+    "name": "Krenko",
+    "life": 7,
+    "alive": true,
+    "hand_count": 0,
+    "library_count": 20,
+    "lands_played_this_turn": 0,
+    "max_land_plays": 1,
+    "command_zone": [
+     {
+      "id": 44,
+      "name": "Krenko, Mob Boss",
+      "mana_cost": "{2}{R}{R}",
+      "mana_value": 4,
+      "types": "Legendary Creature - Goblin Warrior",
+      "is_commander": true,
+      "times_cast": 4,
+      "text": "{T}: Create X 1/1 red Goblin creature tokens, where X is the number of Goblins you control."
+     }
+    ],
+    "battlefield": [
+     {
+      "id": 40,
+      "name": "Nullhide Ferox",
+      "types": "Creature - Beast",
+      "text": "Hexproof\\nYou can't cast noncreature spells.\\n{2}: Nullhide Ferox loses all abilities until end of turn. Any player may activate this ability.\\nIf a spell or ability an opponent controls causes you to discard Nullhide Ferox, put it onto the battlefield instead of putting it into your graveyard.",
+      "power": 6,
+      "toughness": 6,
+      "keywords": [
+       "Hexproof",
+       "Trample"
+      ]
+     },
+     {
+      "id": 41,
+      "name": "Muldrotha, the Gravetide",
+      "types": "Legendary Creature - Elemental Avatar",
+      "text": "During each of your turns, you may play a land and cast a permanent spell of each permanent type from your graveyard. (If a card has multiple permanent types, choose one as you play it.)",
+      "power": 6,
+      "toughness": 6,
+      "keywords": [
+       "Trample"
+      ]
+     },
+     {
+      "id": 42,
+      "name": "Aggressive Mammoth",
+      "types": "Creature - Elephant",
+      "text": "Trample (This creature can deal excess combat damage to the player or planeswalker it's attacking.)\\nOther creatures you control have trample.",
+      "power": 10,
+      "toughness": 10,
+      "keywords": [
+       "Trample",
+       "Flying"
+      ]
+     },
+     {
+      "id": 43,
+      "name": "One With the Wind",
+      "types": "Enchantment - Aura",
+      "text": "Enchant creature\\nEnchanted creature gets +2/+2 and has flying.",
+      "attached_to": "Aggressive Mammoth",
+      "attached_to_id": 42,
+      "keywords": [
+       "Enchant creature"
+      ]
+     }
+    ],
+    "lands_total": 0,
+    "lands_untapped": 0,
+    "mana_available": 0,
+    "graveyard": [],
+    "graveyard_count": 0
+   }
+  ],
+  "hand": [
+   {
+    "id": 1,
+    "name": "Mutiny",
+    "mana_cost": "{R}",
+    "mana_value": 1,
+    "types": "Sorcery",
+    "oracle_text": "Target creature an opponent controls deals damage equal to its power to another target creature that player controls."
+   },
+   {
+    "id": 2,
+    "name": "Metamorphic Alteration",
+    "mana_cost": "{1}{U}",
+    "mana_value": 2,
+    "types": "Enchantment - Aura",
+    "oracle_text": "Enchant creature\\nAs Metamorphic Alteration enters, choose a creature.\\nEnchanted creature is a copy of the chosen creature."
+   },
+   {
+    "id": 3,
+    "name": "Direct Current",
+    "mana_cost": "{1}{R}{R}",
+    "mana_value": 3,
+    "types": "Sorcery",
+    "oracle_text": "Direct Current deals 2 damage to any target.\\nJump-start (You may cast this card from your graveyard by discarding a card in addition to paying its other costs. Then exile this card.)"
+   },
+   {
+    "id": 4,
+    "name": "Maximize Velocity",
+    "mana_cost": "{R}",
+    "mana_value": 1,
+    "types": "Sorcery",
+    "oracle_text": "Target creature gets +1/+1 and gains haste until end of turn.\\nJump-start (You may cast this card from your graveyard by discarding a card in addition to paying its other costs. Then exile this card.)"
+   },
+   {
+    "id": 5,
+    "name": "Enigma Drake",
+    "mana_cost": "{1}{U}{R}",
+    "mana_value": 3,
+    "types": "Creature - Drake",
+    "oracle_text": "Flying\\nEnigma Drake's power is equal to the number of instant and sorcery cards in your graveyard.",
+    "power": 0,
+    "toughness": 4
+   }
+  ],
+  "stack": [],
+  "recent_log": [],
+  "log_size": 4,
+  "known_texts": {
+   "Ghitu Lavarunner": "{R} [Creature - Human Wizard 1/2] As long as there are two or more instant and/or sorcery cards in your graveyard, Ghitu Lavarunner gets +1/+0 and has haste.",
+   "Academy Journeymage": "{4}{U} [Creature - Human Wizard 3/2] This spell costs {1} less to cast if you control a Wizard.\\nWhen Academy Journeymage enters, return target creature an opponent controls to its owner's hand."
+  }
+ },
+ "kind": {
+  "opponents": 1,
+  "their_life": {
+   "Krenko": 7
+  },
+  "won_by": [
+   "combat damage"
+  ],
+  "plays": 6,
+  "questions": 11,
+  "extra_turns": 0,
+  "shuffles": 0,
+  "attack_wins": "no",
+  "forge_ai_wins_unopposed": false,
+  "random_wins_unopposed": "0/20"
+ },
+ "measure": {},
+ "proof": {
+  "book": [
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Maximize Velocity {R}",
+    "of": 9,
+    "then": 1
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Maximize Velocity",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Dream Eater 4/3 (yours, Battlefield)",
+    "of": 4,
+    "then": 2
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 3
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Maximize Velocity with Jump-start {R}, Discard a card from graveyard",
+    "of": 8,
+    "then": 4
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Maximize Velocity",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Dream Eater 5/4 (yours, Battlefield)",
+    "of": 4,
+    "then": 5
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "Maximize Velocity",
+     "Discard 1 to pay: Discard a card",
+     "MAIN1"
+    ],
+    "say": "Direct Current {1}{R}{R} — Sorcery",
+    "of": 4,
+    "then": 6
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 7
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Activate Ral, Izzet Viceroy: -3: CARDNAME deals damage to target creature equal to the total number of instant and sorcery cards you own in exile and in your graveyard.",
+    "of": 5,
+    "then": 8
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Ral, Izzet Viceroy",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Sparring Construct 1/1 (yours, Battlefield)",
+    "of": 4,
+    "then": 9
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 10
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 11
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Metamorphic Alteration {1}{U}",
+    "of": 3,
+    "then": 12
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Metamorphic Alteration",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Aggressive Mammoth 10/10 (Krenko's, Battlefield)",
+    "of": 3,
+    "then": 13
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 14
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "Metamorphic Alteration",
+     "Choose a card ",
+     "MAIN1"
+    ],
+    "say": "Nullhide Ferox {2}{G}{G} — Creature - Beast",
+    "of": 4,
+    "then": 15
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Activate Nullhide Ferox: {2}: CARDNAME loses all abilities until end of turn. Any player may activate this ability. [Flying, with Metamorphic Alteration, with One With the Wind]",
+    "of": 3,
+    "then": 16
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Dream Eater 7/6 [Flash, Flying, Haste]: Attack Krenko, 7 life, 3 untapped creature(s)",
+    "of": 2,
+    "then": -1
+   }
+  ],
+  "cards": [
+   "Maximize Velocity",
+   "Metamorphic Alteration",
+   "Nullhide Ferox",
+   "Ral, Izzet Viceroy"
+  ],
+  "library": "shown",
+  "runs": 3,
+  "opponents_questions": 0,
+  "whole": true
+ },
+ "source": {
+  "published": "Possibility Storm - Guilds of Ravnica #05",
+  "url": "https://i1.wp.com/www.possibilitystorm.com/wp-content/uploads/2018/11/087.-GRN5.jpg"
+ },
+ "position": {
+  "names": [
+   "Mizzix of the Izmagnus",
+   "Krenko"
+  ],
+  "round": 6,
+  "board": [
+   "p0life=20",
+   "p1life=7",
+   "turn=1",
+   "activeplayer=p0",
+   "activephase=MAIN1",
+   "p0hand=Mutiny;Metamorphic Alteration;Direct Current;Maximize Velocity;Enigma Drake",
+   "p0library=Ghitu Lavarunner;Academy Journeymage",
+   "p0battlefield=Sparring Construct;Dream Eater;Ral, Izzet Viceroy|Counters:LOYALTY=3;Mountain|Set:GRN;Mountain|Set:GRN;Island|Set:GRN;Island|Set:GRN;Island|Set:GRN;Island|Set:GRN",
+   "p1battlefield=Nullhide Ferox;Muldrotha, the Gravetide;Aggressive Mammoth|Id:1;One With the Wind|AttachedTo:1",
+   "p1library=Plains;Island;Swamp;Mountain;Forest;Plains;Island;Swamp;Mountain;Forest;Plains;Island;Swamp;Mountain;Forest;Plains;Island;Swamp;Mountain;Forest",
+   "p0command=Mizzix of the Izmagnus|IsCommander",
+   "p1command=Krenko, Mob Boss|IsCommander"
+  ],
+  "copies": [],
+  "commander_damage": [],
+  "commander_casts": [
+   {
+    "owner": 0,
+    "commander": "Mizzix of the Izmagnus",
+    "n": 4
+   },
+   {
+    "owner": 1,
+    "commander": "Krenko, Mob Boss",
+    "n": 4
+   }
+  ]
+ }
+}

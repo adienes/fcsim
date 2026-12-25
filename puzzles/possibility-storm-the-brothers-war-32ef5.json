@@ -62,7 +62,7 @@
       "power": 7,
       "toughness": 5,
       "keywords": [
-       "Prototype:1 B B:3:3",
+       "Prototype {1}{B}{B}",
        "Menace",
        "Lifelink"
       ]
@@ -436,7 +436,7 @@
      "Declare attackers: one choice for each creature that can attack",
      "COMBAT_DECLARE_ATTACKERS"
     ],
-    "say": "Devilish Valet 4/4 [Haste, Trample]: Attack Prosper, 10 life, 0 untapped creature(s) / Phyrexian Fleshgorger 7/5 [Lifelink, Menace, Prototype:1 B B:3:3]: Attack Prosper, 10 life, 0 untapped creature(s)",
+    "say": "Devilish Valet 4/4 [Haste, Trample]: Attack Prosper, 10 life, 0 untapped creature(s) / Phyrexian Fleshgorger 7/5 [Lifelink, Menace, Prototype {1}{B}{B}]: Attack Prosper, 10 life, 0 untapped creature(s)",
     "of": 4,
     "then": -1
    }

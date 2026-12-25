@@ -48,7 +48,7 @@
       "power": 1,
       "toughness": 2,
       "keywords": [
-       "Protection from blue",
+       "Protection from from blue",
        "Haste"
       ]
      },
@@ -167,7 +167,7 @@
       "power": 4,
       "toughness": 5,
       "keywords": [
-       "Affinity:Artifact"
+       "Affinity for artifacts"
       ],
       "counters": {
        "+0/+1": 1
@@ -181,7 +181,7 @@
       "power": 4,
       "toughness": 4,
       "keywords": [
-       "Affinity:Artifact"
+       "Affinity for artifacts"
       ]
      },
      {
@@ -203,7 +203,7 @@
       "tapped": true,
       "keywords": [
        "Flash",
-       "Affinity:Artifact"
+       "Affinity for artifacts"
       ]
      },
      {
@@ -214,7 +214,7 @@
       "power": 8,
       "toughness": 8,
       "keywords": [
-       "Affinity:Artifact",
+       "Affinity for artifacts",
        "Flying"
       ]
      },
@@ -300,9 +300,22 @@
   "shuffles": 0,
   "attack_wins": "no",
   "forge_ai_wins_unopposed": false,
-  "random_wins_unopposed": "0/20"
+  "random_wins_unopposed": "1/20"
  },
- "measure": {},
+ "measure": {
+  "score": 0.0,
+  "bits": 0.0,
+  "decisions": 31,
+  "losing": 0,
+  "trapped": 0,
+  "plays": 11,
+  "forks": 0,
+  "first": [
+   7,
+   7
+  ],
+  "pages": 31
+ },
  "proof": {
   "book": [
    {
@@ -313,7 +326,7 @@
      "MAIN1"
     ],
     "say": "Play City of Brass",
-    "of": 6,
+    "of": 7,
     "then": 1
    },
    {
@@ -477,7 +490,7 @@
      "Declare attackers: one choice for each creature that can attack",
      "COMBAT_DECLARE_ATTACKERS"
     ],
-    "say": "Goblin Piledriver 1/2 [Haste, Protection from blue]: Attack Tymna the Weaver, 13 life, 2 untapped creature(s) / Goblin Token 1/1 [Haste]: Attack Tymna the Weaver, 13 life, 2 untapped creature(s) / Goblin Token 1/1 [Haste]: Attack Tymna the Weaver, 13 life, 2 untapped creature(s) / Goblin Token 1/1 [Haste]: Attack Tymna the Weaver, 13 life, 2 untapped creature(s) / Goblin Warchief 2/2 [Haste]: Attack Tymna the Weaver, 13 life, 2 untapped creature(s) / Siege-Gang Commander 2/2 [Haste]: Attack Tymna the Weaver, 13 life, 2 untapped creature(s) / Skirk Prospector 1/1 [Haste]: Attack Tymna the Weaver, 13 life, 2 untapped creature(s)",
+    "say": "Goblin Piledriver 1/2 [Haste, Protection from from blue]: Attack Tymna the Weaver, 13 life, 2 untapped creature(s) / Goblin Token 1/1 [Haste]: Attack Tymna the Weaver, 13 life, 2 untapped creature(s) / Goblin Token 1/1 [Haste]: Attack Tymna the Weaver, 13 life, 2 untapped creature(s) / Goblin Token 1/1 [Haste]: Attack Tymna the Weaver, 13 life, 2 untapped creature(s) / Goblin Warchief 2/2 [Haste]: Attack Tymna the Weaver, 13 life, 2 untapped creature(s) / Siege-Gang Commander 2/2 [Haste]: Attack Tymna the Weaver, 13 life, 2 untapped creature(s) / Skirk Prospector 1/1 [Haste]: Attack Tymna the Weaver, 13 life, 2 untapped creature(s)",
     "of": 60,
     "then": 16
    },

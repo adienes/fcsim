@@ -1,0 +1,663 @@
+{
+ "id": "possibility-storm-theros-beyond-death-b-preseason-puzzle-1277a",
+ "scored": "won if the game is won before an opponent takes a turn, or by its draw from an empty library",
+ "to_move": "Kaalia of the Vast",
+ "commander": [
+  "Kaalia of the Vast"
+ ],
+ "theme": "Possibility Storm - Theros Beyond Death #00b (Preseason Puzzle 2)",
+ "shown": {
+  "hands": true,
+  "library": true
+ },
+ "view": {
+  "turn": 1,
+  "round": 6,
+  "phase": "MAIN1",
+  "active_player": "Kaalia of the Vast",
+  "priority_player": "Kaalia of the Vast",
+  "viewer": "Kaalia of the Vast",
+  "is_your_turn": true,
+  "players": [
+   {
+    "name": "Kaalia of the Vast",
+    "life": 20,
+    "alive": true,
+    "hand_count": 4,
+    "library_count": 5,
+    "lands_played_this_turn": 0,
+    "max_land_plays": 1,
+    "command_zone": [
+     {
+      "id": 20,
+      "name": "Kaalia of the Vast",
+      "mana_cost": "{1}{R}{W}{B}",
+      "mana_value": 4,
+      "types": "Legendary Creature - Human Cleric",
+      "is_commander": true,
+      "times_cast": 4,
+      "text": "Flying\\nWhenever Kaalia of the Vast attacks an opponent, you may put an Angel, Demon, or Dragon creature card from your hand onto the battlefield tapped and attacking that opponent."
+     }
+    ],
+    "battlefield": [
+     {
+      "id": 10,
+      "name": "Athreos, Shroud-Veiled",
+      "types": "Legendary Enchantment",
+      "text": "Indestructible\\nAs long as your devotion to white and black is less than seven, Athreos isn't a creature.\\nAt the beginning of your end step, put a coin counter on another target creature.\\nWhenever a creature with a coin counter on it dies or is put into exile, return that card to the battlefield under your control.",
+      "keywords": [
+       "Indestructible"
+      ]
+     },
+     {
+      "id": 11,
+      "name": "Harmonious Archon",
+      "types": "Creature - Archon",
+      "text": "Flying\\nNon-Archon creatures have base power and toughness 3/3.\\nWhen Harmonious Archon enters, create two 1/1 white Human creature tokens.",
+      "power": 5,
+      "toughness": 6,
+      "keywords": [
+       "Flying"
+      ]
+     },
+     {
+      "id": 12,
+      "name": "Weapon Rack",
+      "types": "Artifact",
+      "text": "Weapon Rack enters with three +1/+1 counters on it.\\n{T}: Move a +1/+1 counter from Weapon Rack onto target creature. Activate only as a sorcery.",
+      "counters": {
+       "+1/+1": 2
+      }
+     },
+     {
+      "id": 13,
+      "name": "Ethereal Absolution",
+      "types": "Enchantment",
+      "text": "Creatures you control get +1/+1.\\nCreatures your opponents control get -1/-1.\\n{2}{W}{B}: Exile target card from an opponent's graveyard. If it was a creature card, you create a 1/1 white and black Spirit creature token with flying."
+     },
+     {
+      "id": 14,
+      "name": "Plains",
+      "types": "Basic Land - Plains",
+      "text": "({T}: Add {W}.)"
+     },
+     {
+      "id": 15,
+      "name": "Plains",
+      "types": "Basic Land - Plains",
+      "text": "({T}: Add {W}.)"
+     },
+     {
+      "id": 16,
+      "name": "Swamp",
+      "types": "Basic Land - Swamp",
+      "text": "({T}: Add {B}.)"
+     },
+     {
+      "id": 17,
+      "name": "Swamp",
+      "types": "Basic Land - Swamp",
+      "text": "({T}: Add {B}.)"
+     },
+     {
+      "id": 18,
+      "name": "Mountain",
+      "types": "Basic Land - Mountain",
+      "text": "({T}: Add {R}.)"
+     },
+     {
+      "id": 19,
+      "name": "Mountain",
+      "types": "Basic Land - Mountain",
+      "text": "({T}: Add {R}.)"
+     }
+    ],
+    "lands_total": 6,
+    "lands_untapped": 6,
+    "mana_available": 6,
+    "mana_sources": [
+     "Plains: {T}: Add {W}.",
+     "Plains: {T}: Add {W}.",
+     "Swamp: {T}: Add {B}.",
+     "Swamp: {T}: Add {B}.",
+     "Mountain: {T}: Add {R}.",
+     "Mountain: {T}: Add {R}."
+    ],
+    "graveyard": [],
+    "graveyard_count": 0,
+    "known_library": [
+     {
+      "name": "Plains",
+      "from_top": 1
+     },
+     {
+      "name": "Forest",
+      "from_bottom": 1
+     },
+     {
+      "name": "Island",
+      "from_top": 2
+     },
+     {
+      "name": "Mountain",
+      "from_bottom": 2
+     },
+     {
+      "name": "Swamp",
+      "from_top": 3
+     }
+    ]
+   },
+   {
+    "name": "Urza",
+    "life": 5,
+    "alive": true,
+    "hand_count": 0,
+    "library_count": 10,
+    "lands_played_this_turn": 0,
+    "max_land_plays": 1,
+    "command_zone": [
+     {
+      "id": 37,
+      "name": "Urza, Lord High Artificer",
+      "mana_cost": "{2}{U}{U}",
+      "mana_value": 4,
+      "types": "Legendary Creature - Human Artificer",
+      "is_commander": true,
+      "times_cast": 4,
+      "text": "When Urza, Lord High Artificer enters, create a 0/0 colorless Construct artifact creature token with \"This token gets +1/+1 for each artifact you control.\"\\nTap an untapped artifact you control: Add {U}.\\n{5}: Shuffle your library, then exile the top card. Until end of turn, you may play that card without paying its mana cost."
+     }
+    ],
+    "battlefield": [
+     {
+      "id": 33,
+      "name": "Sphinx of the Guildpact",
+      "types": "Artifact Creature - Sphinx",
+      "text": "Sphinx of the Guildpact is all colors.\\nFlying\\nHexproof from monocolored (This creature can't be the target of monocolored spells or abilities your opponents control.)",
+      "power": 2,
+      "toughness": 2,
+      "keywords": [
+       "Flying",
+       "Hexproof from monocolored"
+      ]
+     },
+     {
+      "id": 34,
+      "name": "Cauldron Familiar",
+      "types": "Creature - Cat",
+      "text": "When Cauldron Familiar enters, each opponent loses 1 life and you gain 1 life.\\nSacrifice a Food: Return Cauldron Familiar from your graveyard to the battlefield.",
+      "power": 2,
+      "toughness": 2
+     },
+     {
+      "id": 35,
+      "name": "Cerulean Drake",
+      "types": "Creature - Drake",
+      "text": "Flying\\nProtection from red (This creature can't be blocked, targeted, dealt damage, enchanted, or equipped by anything red.)\\nSacrifice Cerulean Drake: Counter target spell that targets you.",
+      "power": 2,
+      "toughness": 2,
+      "keywords": [
+       "Flying",
+       "Protection from from red"
+      ]
+     },
+     {
+      "id": 36,
+      "name": "Sphinx of the Guildpact",
+      "types": "Artifact Creature - Sphinx",
+      "text": "Sphinx of the Guildpact is all colors.\\nFlying\\nHexproof from monocolored (This creature can't be the target of monocolored spells or abilities your opponents control.)",
+      "tapped": true,
+      "power": 2,
+      "toughness": 2,
+      "keywords": [
+       "Flying",
+       "Hexproof from monocolored"
+      ]
+     }
+    ],
+    "lands_total": 0,
+    "lands_untapped": 0,
+    "mana_available": 0,
+    "graveyard": [],
+    "graveyard_count": 0
+   }
+  ],
+  "hand": [
+   {
+    "id": 1,
+    "name": "Act of Treason",
+    "mana_cost": "{2}{R}",
+    "mana_value": 3,
+    "types": "Sorcery",
+    "oracle_text": "Gain control of target creature until end of turn. Untap that creature. It gains haste until end of turn. (It can attack and {T} this turn.)"
+   },
+   {
+    "id": 2,
+    "name": "Rankle, Master of Pranks",
+    "mana_cost": "{2}{B}{B}",
+    "mana_value": 4,
+    "types": "Legendary Creature - Faerie Rogue",
+    "oracle_text": "Flying, haste\\nWhenever Rankle, Master of Pranks deals combat damage to a player, choose any number —\\n• Each player discards a card.\\n• Each player loses 1 life and draws a card.\\n• Each player sacrifices a creature.",
+    "power": 3,
+    "toughness": 3
+   },
+   {
+    "id": 3,
+    "name": "Disenchant",
+    "mana_cost": "{1}{W}",
+    "mana_value": 2,
+    "types": "Instant",
+    "oracle_text": "Destroy target artifact or enchantment."
+   },
+   {
+    "id": 4,
+    "name": "Angrath's Rampage",
+    "mana_cost": "{B}{R}",
+    "mana_value": 2,
+    "types": "Sorcery",
+    "oracle_text": "Choose one —\\n• Target player sacrifices an artifact.\\n• Target player sacrifices a creature.\\n• Target player sacrifices a planeswalker."
+   }
+  ],
+  "stack": [],
+  "recent_log": [],
+  "log_size": 4
+ },
+ "kind": {
+  "opponents": 1,
+  "their_life": {
+   "Urza": 5
+  },
+  "won_by": [
+   "combat damage"
+  ],
+  "plays": 6,
+  "questions": 7,
+  "extra_turns": 0,
+  "shuffles": 0,
+  "attack_wins": "unopposed",
+  "forge_ai_wins_unopposed": true,
+  "random_wins_unopposed": "9/20"
+ },
+ "measure": {
+  "score": 0.0,
+  "bits": 0.0,
+  "decisions": 16,
+  "losing": 0,
+  "trapped": 0,
+  "plays": 8,
+  "forks": 1,
+  "first": [
+   9,
+   9
+  ],
+  "pages": 27
+ },
+ "proof": {
+  "book": [
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Activate Plains: {T}: Add {W}.",
+    "of": 9,
+    "then": 1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Activate Plains: {T}: Add {W}.",
+    "of": 9,
+    "then": 2
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Activate Mountain: {T}: Add {R}.",
+    "of": 8,
+    "then": 3
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Act of Treason {2}{R}",
+    "of": 8,
+    "then": 4
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Act of Treason",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Cauldron Familiar 2/2 (Urza's, Battlefield)",
+    "of": 2,
+    "then": 5
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Activate Weapon Rack: {T}: Move a +1/+1 counter from CARDNAME onto target creature. Activate only as a sorcery.",
+    "of": 5,
+    "then": 6
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Weapon Rack",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Athreos, Shroud-Veiled 4/4 (yours, Battlefield)",
+    "of": 6,
+    "then": 7
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority (go on to the next step)",
+    "of": 4,
+    "then": 8
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Athreos, Shroud-Veiled 5/5 [Indestructible]: Attack Urza, 5 life, 2 untapped creature(s) / Cauldron Familiar 4/4 [Haste]: Attack Urza, 5 life, 2 untapped creature(s) / Harmonious Archon 5/6 [Flying]: Attack Urza, 5 life, 2 untapped creature(s)",
+    "of": 8,
+    "then": 9
+   },
+   {
+    "ask": [
+     "declare_blockers",
+     "",
+     "Declare blockers: one choice for each creature that can block",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Cerulean Drake 2/2 [Flying, Protection from from red]: Block Kaalia of the Vast's Athreos, Shroud-Veiled 5/5 [Indestructible] (attacking you) / Sphinx of the Guildpact 2/2 [Flying, Hexproof from monocolored]: Block Kaalia of the Vast's Athreos, Shroud-Veiled 5/5 [Indestructible] (attacking you)": 10,
+     "Cerulean Drake 2/2 [Flying, Protection from from red]: Block Kaalia of the Vast's Harmonious Archon 5/6 [Flying] (attacking you) / Sphinx of the Guildpact 2/2 [Flying, Hexproof from monocolored]: Block Kaalia of the Vast's Athreos, Shroud-Veiled 5/5 [Indestructible] (attacking you)": 11,
+     "Cerulean Drake 2/2 [Flying, Protection from from red]: Block Kaalia of the Vast's Cauldron Familiar 4/4 [Haste] (attacking you) / Sphinx of the Guildpact 2/2 [Flying, Hexproof from monocolored]: Block Kaalia of the Vast's Athreos, Shroud-Veiled 5/5 [Indestructible] (attacking you)": -1,
+     "Cerulean Drake 2/2 [Flying, Protection from from red]: Don't block / Sphinx of the Guildpact 2/2 [Flying, Hexproof from monocolored]: Block Kaalia of the Vast's Athreos, Shroud-Veiled 5/5 [Indestructible] (attacking you)": -1,
+     "Cerulean Drake 2/2 [Flying, Protection from from red]: Block Kaalia of the Vast's Athreos, Shroud-Veiled 5/5 [Indestructible] (attacking you) / Sphinx of the Guildpact 2/2 [Flying, Hexproof from monocolored]: Block Kaalia of the Vast's Harmonious Archon 5/6 [Flying] (attacking you)": 18,
+     "Cerulean Drake 2/2 [Flying, Protection from from red]: Block Kaalia of the Vast's Harmonious Archon 5/6 [Flying] (attacking you) / Sphinx of the Guildpact 2/2 [Flying, Hexproof from monocolored]: Block Kaalia of the Vast's Harmonious Archon 5/6 [Flying] (attacking you)": 25,
+     "Cerulean Drake 2/2 [Flying, Protection from from red]: Block Kaalia of the Vast's Cauldron Familiar 4/4 [Haste] (attacking you) / Sphinx of the Guildpact 2/2 [Flying, Hexproof from monocolored]: Block Kaalia of the Vast's Harmonious Archon 5/6 [Flying] (attacking you)": -1,
+     "Cerulean Drake 2/2 [Flying, Protection from from red]: Don't block / Sphinx of the Guildpact 2/2 [Flying, Hexproof from monocolored]: Block Kaalia of the Vast's Harmonious Archon 5/6 [Flying] (attacking you)": -1,
+     "Cerulean Drake 2/2 [Flying, Protection from from red]: Block Kaalia of the Vast's Athreos, Shroud-Veiled 5/5 [Indestructible] (attacking you) / Sphinx of the Guildpact 2/2 [Flying, Hexproof from monocolored]: Block Kaalia of the Vast's Cauldron Familiar 4/4 [Haste] (attacking you)": -1,
+     "Cerulean Drake 2/2 [Flying, Protection from from red]: Block Kaalia of the Vast's Harmonious Archon 5/6 [Flying] (attacking you) / Sphinx of the Guildpact 2/2 [Flying, Hexproof from monocolored]: Block Kaalia of the Vast's Cauldron Familiar 4/4 [Haste] (attacking you)": -1,
+     "Cerulean Drake 2/2 [Flying, Protection from from red]: Block Kaalia of the Vast's Cauldron Familiar 4/4 [Haste] (attacking you) / Sphinx of the Guildpact 2/2 [Flying, Hexproof from monocolored]: Block Kaalia of the Vast's Cauldron Familiar 4/4 [Haste] (attacking you)": 26,
+     "Cerulean Drake 2/2 [Flying, Protection from from red]: Don't block / Sphinx of the Guildpact 2/2 [Flying, Hexproof from monocolored]: Block Kaalia of the Vast's Cauldron Familiar 4/4 [Haste] (attacking you)": -1,
+     "Cerulean Drake 2/2 [Flying, Protection from from red]: Block Kaalia of the Vast's Athreos, Shroud-Veiled 5/5 [Indestructible] (attacking you) / Sphinx of the Guildpact 2/2 [Flying, Hexproof from monocolored]: Don't block": -1,
+     "Cerulean Drake 2/2 [Flying, Protection from from red]: Block Kaalia of the Vast's Harmonious Archon 5/6 [Flying] (attacking you) / Sphinx of the Guildpact 2/2 [Flying, Hexproof from monocolored]: Don't block": -1,
+     "Cerulean Drake 2/2 [Flying, Protection from from red]: Block Kaalia of the Vast's Cauldron Familiar 4/4 [Haste] (attacking you) / Sphinx of the Guildpact 2/2 [Flying, Hexproof from monocolored]: Don't block": -1,
+     "Cerulean Drake 2/2 [Flying, Protection from from red]: Don't block / Sphinx of the Guildpact 2/2 [Flying, Hexproof from monocolored]: Don't block": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Athreos, Shroud-Veiled",
+     "Combat damage: 5 to divide among the blockers. How much to Cerulean Drake 2/2 (Urza's, Battlefield) (lethal is 2)?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "0",
+    "of": 6,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Activate Swamp: {T}: Add {B}.",
+    "of": 4,
+    "then": 12
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Activate Mountain: {T}: Add {R}.",
+    "of": 4,
+    "then": 13
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Cast Angrath's Rampage {B}{R}",
+    "of": 3,
+    "then": 14
+   },
+   {
+    "ask": [
+     "choose_modes",
+     "Angrath's Rampage",
+     "Choose modes",
+     "MAIN2"
+    ],
+    "say": "Target player sacrifices a creature.",
+    "of": 3,
+    "then": 15
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Angrath's Rampage",
+     "Choose targets",
+     "MAIN2"
+    ],
+    "say": "Kaalia of the Vast (you), 20 life",
+    "of": 2,
+    "then": 16
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "Angrath's Rampage",
+     "Sacrifice 1 creature",
+     "MAIN2"
+    ],
+    "say": "Harmonious Archon {4}{W}{W} — Creature - Archon",
+    "of": 3,
+    "then": 17
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Athreos, Shroud-Veiled",
+     "Choose targets",
+     "END_OF_TURN"
+    ],
+    "say": "Cauldron Familiar 2/2 (yours, Battlefield)",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Activate Swamp: {T}: Add {B}.",
+    "of": 4,
+    "then": 19
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Activate Mountain: {T}: Add {R}.",
+    "of": 4,
+    "then": 20
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Cast Angrath's Rampage {B}{R}",
+    "of": 3,
+    "then": 21
+   },
+   {
+    "ask": [
+     "choose_modes",
+     "Angrath's Rampage",
+     "Choose modes",
+     "MAIN2"
+    ],
+    "say": "Target player sacrifices a creature.",
+    "of": 3,
+    "then": 22
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Angrath's Rampage",
+     "Choose targets",
+     "MAIN2"
+    ],
+    "say": "Kaalia of the Vast (you), 20 life",
+    "of": 2,
+    "then": 23
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "Angrath's Rampage",
+     "Sacrifice 1 creature",
+     "MAIN2"
+    ],
+    "say": "Harmonious Archon {4}{W}{W} — Creature - Archon",
+    "of": 3,
+    "then": 24
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Athreos, Shroud-Veiled",
+     "Choose targets",
+     "END_OF_TURN"
+    ],
+    "say": "Cauldron Familiar 2/2 (yours, Battlefield)",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Harmonious Archon",
+     "Combat damage: 5 to divide among the blockers. How much to Cerulean Drake 2/2 (Urza's, Battlefield) (lethal is 2)?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "0",
+    "of": 6,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Cauldron Familiar",
+     "Combat damage: 4 to divide among the blockers. How much to Cerulean Drake 2/2 (Urza's, Battlefield) (lethal is 2)?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "0",
+    "of": 5,
+    "then": -1
+   }
+  ],
+  "cards": [
+   "Act of Treason",
+   "Angrath's Rampage",
+   "Mountain",
+   "Plains",
+   "Swamp",
+   "Weapon Rack"
+  ],
+  "library": "shown",
+  "runs": 48,
+  "opponents_questions": 1,
+  "whole": true
+ },
+ "source": {
+  "published": "Possibility Storm - Theros Beyond Death #00b (Preseason Puzzle 2)",
+  "url": "https://i1.wp.com/www.possibilitystorm.com/wp-content/uploads/2020/01/143.-THB002-scaled.jpg"
+ },
+ "position": {
+  "names": [
+   "Kaalia of the Vast",
+   "Urza"
+  ],
+  "round": 6,
+  "board": [
+   "p0life=20",
+   "p1life=5",
+   "turn=1",
+   "activeplayer=p0",
+   "activephase=MAIN1",
+   "p0hand=Act of Treason;Rankle, Master of Pranks;Disenchant;Angrath's Rampage",
+   "p0battlefield=Athreos, Shroud-Veiled;Harmonious Archon;Weapon Rack|Counters:P1P1=2;Ethereal Absolution;Plains;Plains;Swamp;Swamp;Mountain;Mountain",
+   "p1battlefield=Sphinx of the Guildpact;Cauldron Familiar;Cerulean Drake;Sphinx of the Guildpact|Tapped",
+   "p0library=Plains;Island;Swamp;Mountain;Forest",
+   "p1library=Plains;Island;Swamp;Mountain;Forest;Plains;Island;Swamp;Mountain;Forest",
+   "p0command=Kaalia of the Vast|IsCommander",
+   "p1command=Urza, Lord High Artificer|IsCommander"
+  ],
+  "copies": [],
+  "commander_damage": [],
+  "commander_casts": [
+   {
+    "owner": 0,
+    "commander": "Kaalia of the Vast",
+    "n": 4
+   },
+   {
+    "owner": 1,
+    "commander": "Urza, Lord High Artificer",
+    "n": 4
+   }
+  ],
+  "tap_by_hand": true
+ }
+}

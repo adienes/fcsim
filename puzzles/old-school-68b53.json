@@ -68,7 +68,7 @@
       "toughness": 2,
       "keywords": [
        "First Strike",
-       "Protection from white"
+       "Protection from from white"
       ]
      },
      {
@@ -277,7 +277,20 @@
   "forge_ai_wins_unopposed": true,
   "random_wins_unopposed": "6/20"
  },
- "measure": {},
+ "measure": {
+  "score": 0.0,
+  "bits": 0.0,
+  "decisions": 10,
+  "losing": 0,
+  "trapped": 0,
+  "plays": 2,
+  "forks": 2,
+  "first": [
+   3,
+   3
+  ],
+  "pages": 35
+ },
  "proof": {
   "book": [
    {
@@ -333,7 +346,7 @@
      "Declare attackers: one choice for each creature that can attack",
      "COMBAT_DECLARE_ATTACKERS"
     ],
-    "say": "Black Knight 2/2 [First Strike, Protection from white]: Don't attack / Fallen Angel 3/3 [Flying]: Attack Olivia Voldaren, 5 life, 5 untapped creature(s) / Skulking Ghost 2/1 [Flying]: Attack Olivia Voldaren, 5 life, 5 untapped creature(s) / Soldevi Adnate 1/2: Don't attack / Tar Pit Warrior 3/4: Don't attack",
+    "say": "Black Knight 2/2 [First Strike, Protection from from white]: Don't attack / Fallen Angel 3/3 [Flying]: Attack Olivia Voldaren, 5 life, 5 untapped creature(s) / Skulking Ghost 2/1 [Flying]: Attack Olivia Voldaren, 5 life, 5 untapped creature(s) / Soldevi Adnate 1/2: Don't attack / Tar Pit Warrior 3/4: Don't attack",
     "of": 32,
     "then": 5
    },
@@ -401,7 +414,7 @@
      "Declare attackers: one choice for each creature that can attack",
      "COMBAT_DECLARE_ATTACKERS"
     ],
-    "say": "Black Knight 2/2 [First Strike, Protection from white]: Don't attack / Fallen Angel 3/3 [Flying]: Attack Olivia Voldaren, 5 life, 5 untapped creature(s) / Skulking Ghost 2/1 [Flying]: Attack Olivia Voldaren, 5 life, 5 untapped creature(s) / Soldevi Adnate 1/2: Don't attack / Tar Pit Warrior 3/4: Don't attack",
+    "say": "Black Knight 2/2 [First Strike, Protection from from white]: Don't attack / Fallen Angel 3/3 [Flying]: Attack Olivia Voldaren, 5 life, 5 untapped creature(s) / Skulking Ghost 2/1 [Flying]: Attack Olivia Voldaren, 5 life, 5 untapped creature(s) / Soldevi Adnate 1/2: Don't attack / Tar Pit Warrior 3/4: Don't attack",
     "of": 32,
     "then": 5
    },
@@ -412,7 +425,7 @@
      "Declare attackers: one choice for each creature that can attack",
      "COMBAT_DECLARE_ATTACKERS"
     ],
-    "say": "Black Knight 2/2 [First Strike, Protection from white]: Don't attack / Fallen Angel 3/3 [Flying]: Attack Olivia Voldaren, 5 life, 5 untapped creature(s) / Skulking Ghost 2/1 [Flying]: Attack Olivia Voldaren, 5 life, 5 untapped creature(s) / Soldevi Adnate 1/2: Don't attack / Tar Pit Warrior 3/4: Don't attack",
+    "say": "Black Knight 2/2 [First Strike, Protection from from white]: Don't attack / Fallen Angel 3/3 [Flying]: Attack Olivia Voldaren, 5 life, 5 untapped creature(s) / Skulking Ghost 2/1 [Flying]: Attack Olivia Voldaren, 5 life, 5 untapped creature(s) / Soldevi Adnate 1/2: Don't attack / Tar Pit Warrior 3/4: Don't attack",
     "of": 32,
     "then": 5
    },
@@ -423,7 +436,7 @@
      "Declare attackers: one choice for each creature that can attack",
      "COMBAT_DECLARE_ATTACKERS"
     ],
-    "say": "Black Knight 2/2 [First Strike, Protection from white]: Don't attack / Fallen Angel 3/3 [Flying]: Attack Olivia Voldaren, 6 life, 5 untapped creature(s) / Skulking Ghost 2/1 [Flying]: Attack Olivia Voldaren, 6 life, 5 untapped creature(s) / Soldevi Adnate 1/2: Don't attack / Tar Pit Warrior 3/4: Don't attack",
+    "say": "Black Knight 2/2 [First Strike, Protection from from white]: Don't attack / Fallen Angel 3/3 [Flying]: Attack Olivia Voldaren, 6 life, 5 untapped creature(s) / Skulking Ghost 2/1 [Flying]: Attack Olivia Voldaren, 6 life, 5 untapped creature(s) / Soldevi Adnate 1/2: Don't attack / Tar Pit Warrior 3/4: Don't attack",
     "of": 32,
     "then": 13
    },
@@ -652,7 +665,7 @@
      "MAIN2"
     ],
     "say": "Pass priority",
-    "of": 1,
+    "of": 2,
     "then": 33
    },
    {

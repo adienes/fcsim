@@ -326,7 +326,7 @@
       "attached_to": "Destructor Dragon",
       "attached_to_id": 83,
       "keywords": [
-       "Enchant:Creature"
+       "Enchant creature"
       ]
      },
      {
@@ -648,8 +648,8 @@
     "if": {
      "Destructor Dragon 6/8 [Flying]: Block Kaalia of the Vast's Mardu Blazebringer 4/4 [Vigilance] (attacking you) / Summit Prowler 4/3: Block Kaalia of the Vast's Mardu Blazebringer 4/4 [Vigilance] (attacking you)": 13,
      "Destructor Dragon 6/8 [Flying]: Don't block / Summit Prowler 4/3: Block Kaalia of the Vast's Mardu Blazebringer 4/4 [Vigilance] (attacking you)": 38,
-     "Destructor Dragon 6/8 [Flying]: Block Kaalia of the Vast's Mardu Blazebringer 4/4 [Vigilance] (attacking you) / Summit Prowler 4/3: Don't block": 62,
-     "Destructor Dragon 6/8 [Flying]: Don't block / Summit Prowler 4/3: Don't block": 63
+     "Destructor Dragon 6/8 [Flying]: Block Kaalia of the Vast's Mardu Blazebringer 4/4 [Vigilance] (attacking you) / Summit Prowler 4/3: Don't block": 51,
+     "Destructor Dragon 6/8 [Flying]: Don't block / Summit Prowler 4/3: Don't block": 75
     }
    },
    {
@@ -667,7 +667,7 @@
     "ask": [
      "choose_number",
      "Mardu Blazebringer",
-     "Combat damage: 4 to divide among the blockers. How much to Summit Prowler 4/3 (Tymna the Weaver's, Battlefield) (lethal is 3)?",
+     "Combat damage: 4 to divide among the blockers. How much to Destructor Dragon 6/8 (Tymna the Weaver's, Battlefield) (lethal is 8)?",
      "COMBAT_DAMAGE"
     ],
     "say": "0",
@@ -1067,7 +1067,7 @@
     ],
     "if": {
      "Fruit of the First Tree (trigger) / Destructor Dragon (trigger)": 49,
-     "Destructor Dragon (trigger) / Fruit of the First Tree (trigger)": 61
+     "Destructor Dragon (trigger) / Fruit of the First Tree (trigger)": 50
     }
    },
    {
@@ -1078,139 +1078,18 @@
      "MAIN2"
     ],
     "if": {
-     "Island (yours, Battlefield) (2 copies)": 50,
-     "Mountain (yours, Battlefield) (2 copies)": 51,
-     "Forest (yours, Battlefield) (2 copies)": 52,
-     "Swiftwater Cliffs (yours, Battlefield)": 53,
-     "Frontier Bivouac (yours, Battlefield)": 54,
-     "Brave the Sands (Kaalia of the Vast's, Battlefield)": 55,
-     "Plains (Kaalia of the Vast's, Battlefield) (2 copies)": 56,
-     "Mountain (Kaalia of the Vast's, Battlefield) (2 copies)": 57,
-     "Swamp (Kaalia of the Vast's, Battlefield) (3 copies)": 58,
-     "Bloodfell Caves (Kaalia of the Vast's, Battlefield)": 59,
-     "Wind-Scarred Crag (Kaalia of the Vast's, Battlefield)": 60
+     "Island (yours, Battlefield) (2 copies)": 26,
+     "Mountain (yours, Battlefield) (2 copies)": 27,
+     "Forest (yours, Battlefield) (2 copies)": 28,
+     "Swiftwater Cliffs (yours, Battlefield)": 29,
+     "Frontier Bivouac (yours, Battlefield)": 30,
+     "Brave the Sands (Kaalia of the Vast's, Battlefield)": 31,
+     "Plains (Kaalia of the Vast's, Battlefield) (2 copies)": 32,
+     "Mountain (Kaalia of the Vast's, Battlefield) (2 copies)": 33,
+     "Swamp (Kaalia of the Vast's, Battlefield) (3 copies)": 34,
+     "Bloodfell Caves (Kaalia of the Vast's, Battlefield)": 35,
+     "Wind-Scarred Crag (Kaalia of the Vast's, Battlefield)": 36
     }
-   },
-   {
-    "ask": [
-     "choose_action",
-     "",
-     "Your main phase, the stack is empty: choose a play or pass",
-     "MAIN2"
-    ],
-    "say": "Cast Dark Deal {2}{B}",
-    "of": 3,
-    "then": -1
-   },
-   {
-    "ask": [
-     "choose_action",
-     "",
-     "Your main phase, the stack is empty: choose a play or pass",
-     "MAIN2"
-    ],
-    "say": "Cast Dark Deal {2}{B}",
-    "of": 3,
-    "then": -1
-   },
-   {
-    "ask": [
-     "choose_action",
-     "",
-     "Your main phase, the stack is empty: choose a play or pass",
-     "MAIN2"
-    ],
-    "say": "Cast Dark Deal {2}{B}",
-    "of": 3,
-    "then": -1
-   },
-   {
-    "ask": [
-     "choose_action",
-     "",
-     "Your main phase, the stack is empty: choose a play or pass",
-     "MAIN2"
-    ],
-    "say": "Cast Dark Deal {2}{B}",
-    "of": 3,
-    "then": -1
-   },
-   {
-    "ask": [
-     "choose_action",
-     "",
-     "Your main phase, the stack is empty: choose a play or pass",
-     "MAIN2"
-    ],
-    "say": "Cast Dark Deal {2}{B}",
-    "of": 3,
-    "then": -1
-   },
-   {
-    "ask": [
-     "choose_action",
-     "",
-     "Your main phase, the stack is empty: choose a play or pass",
-     "MAIN2"
-    ],
-    "say": "Cast Dark Deal {2}{B}",
-    "of": 3,
-    "then": -1
-   },
-   {
-    "ask": [
-     "choose_action",
-     "",
-     "Your main phase, the stack is empty: choose a play or pass",
-     "MAIN2"
-    ],
-    "say": "Cast Dark Deal {2}{B}",
-    "of": 3,
-    "then": -1
-   },
-   {
-    "ask": [
-     "choose_action",
-     "",
-     "Your main phase, the stack is empty: choose a play or pass",
-     "MAIN2"
-    ],
-    "say": "Cast Dark Deal {2}{B}",
-    "of": 3,
-    "then": -1
-   },
-   {
-    "ask": [
-     "choose_action",
-     "",
-     "Your main phase, the stack is empty: choose a play or pass",
-     "MAIN2"
-    ],
-    "say": "Cast Dark Deal {2}{B}",
-    "of": 3,
-    "then": -1
-   },
-   {
-    "ask": [
-     "choose_action",
-     "",
-     "Your main phase, the stack is empty: choose a play or pass",
-     "MAIN2"
-    ],
-    "say": "Cast Dark Deal {2}{B}",
-    "of": 3,
-    "then": -1
-   },
-   {
-    "ask": [
-     "choose_action",
-     "",
-     "Your main phase, the stack is empty: choose a play or pass",
-     "MAIN2"
-    ],
-    "say": "Cast Dark Deal {2}{B}",
-    "of": 3,
-    "then": -1
    },
    {
     "ask": [
@@ -1220,17 +1099,17 @@
      "MAIN2"
     ],
     "if": {
-     "Island (yours, Battlefield) (2 copies)": 50,
-     "Mountain (yours, Battlefield) (2 copies)": 51,
-     "Forest (yours, Battlefield) (2 copies)": 52,
-     "Swiftwater Cliffs (yours, Battlefield)": 53,
-     "Frontier Bivouac (yours, Battlefield)": 54,
-     "Brave the Sands (Kaalia of the Vast's, Battlefield)": 55,
-     "Plains (Kaalia of the Vast's, Battlefield) (2 copies)": 56,
-     "Mountain (Kaalia of the Vast's, Battlefield) (2 copies)": 57,
-     "Swamp (Kaalia of the Vast's, Battlefield) (3 copies)": 58,
-     "Bloodfell Caves (Kaalia of the Vast's, Battlefield)": 59,
-     "Wind-Scarred Crag (Kaalia of the Vast's, Battlefield)": 60
+     "Island (yours, Battlefield) (2 copies)": 26,
+     "Mountain (yours, Battlefield) (2 copies)": 27,
+     "Forest (yours, Battlefield) (2 copies)": 28,
+     "Swiftwater Cliffs (yours, Battlefield)": 29,
+     "Frontier Bivouac (yours, Battlefield)": 30,
+     "Brave the Sands (Kaalia of the Vast's, Battlefield)": 31,
+     "Plains (Kaalia of the Vast's, Battlefield) (2 copies)": 32,
+     "Mountain (Kaalia of the Vast's, Battlefield) (2 copies)": 33,
+     "Swamp (Kaalia of the Vast's, Battlefield) (3 copies)": 34,
+     "Bloodfell Caves (Kaalia of the Vast's, Battlefield)": 35,
+     "Wind-Scarred Crag (Kaalia of the Vast's, Battlefield)": 36
     }
    },
    {
@@ -1242,18 +1121,7 @@
     ],
     "say": "Pass priority",
     "of": 4,
-    "then": 15
-   },
-   {
-    "ask": [
-     "choose_action",
-     "",
-     "You have priority on your turn: choose a play or pass",
-     "COMBAT_DECLARE_BLOCKERS"
-    ],
-    "say": "Pass priority",
-    "of": 4,
-    "then": 64
+    "then": 52
    },
    {
     "ask": [
@@ -1264,7 +1132,7 @@
     ],
     "say": "Pass priority",
     "of": 4,
-    "then": 65
+    "then": 53
    },
    {
     "ask": [
@@ -1275,7 +1143,7 @@
     ],
     "say": "Activate Swamp: {T}: Add {B}.",
     "of": 9,
-    "then": 66
+    "then": 54
    },
    {
     "ask": [
@@ -1286,7 +1154,7 @@
     ],
     "say": "Activate Swamp: {T}: Add {B}.",
     "of": 9,
-    "then": 67
+    "then": 55
    },
    {
     "ask": [
@@ -1297,7 +1165,7 @@
     ],
     "say": "Activate Swamp: {T}: Add {B}.",
     "of": 9,
-    "then": 68
+    "then": 56
    },
    {
     "ask": [
@@ -1308,7 +1176,7 @@
     ],
     "say": "Activate Bloodfell Caves: {T}: Add {B} or {R}.",
     "of": 8,
-    "then": 69
+    "then": 57
    },
    {
     "ask": [
@@ -1319,7 +1187,7 @@
     ],
     "say": "black",
     "of": 2,
-    "then": 70
+    "then": 58
    },
    {
     "ask": [
@@ -1330,7 +1198,7 @@
     ],
     "say": "Cast Dead Drop {9}{B}",
     "of": 4,
-    "then": 71
+    "then": 59
    },
    {
     "ask": [
@@ -1339,9 +1207,9 @@
      "Choose targets",
      "MAIN2"
     ],
-    "say": "Tymna the Weaver, 11 life",
+    "say": "Tymna the Weaver, 15 life",
     "of": 2,
-    "then": 72
+    "then": 60
    },
    {
     "ask": [
@@ -1352,7 +1220,7 @@
     ],
     "say": "Alabaster Kirin {3}{W} — Creature - Kirin / Collateral Damage {R} — Instant / Debilitating Injury {1}{B} — Enchantment - Aura / Goblin Boom Keg {4} — Artifact / Gore Swine {2}{R} — Creature - Boar / Mardu Blazebringer {2}{R} — Creature - Ogre Warrior / Pyrotechnics {4}{R} — Sorcery / Rotting Mastodon {4}{B} — Creature - Zombie Elephant / Sidisi's Pet {3}{B} — Creature - Zombie Ape",
     "of": 60,
-    "then": 73
+    "then": 61
    },
    {
     "ask": [
@@ -1362,8 +1230,8 @@
      "MAIN2"
     ],
     "if": {
-     "Fruit of the First Tree (trigger) / Destructor Dragon (trigger)": 74,
-     "Destructor Dragon (trigger) / Fruit of the First Tree (trigger)": 86
+     "Fruit of the First Tree (trigger) / Destructor Dragon (trigger)": 62,
+     "Destructor Dragon (trigger) / Fruit of the First Tree (trigger)": 74
     }
    },
    {
@@ -1374,17 +1242,17 @@
      "MAIN2"
     ],
     "if": {
-     "Island (yours, Battlefield) (2 copies)": 75,
-     "Mountain (yours, Battlefield) (2 copies)": 76,
-     "Forest (yours, Battlefield) (2 copies)": 77,
-     "Swiftwater Cliffs (yours, Battlefield)": 78,
-     "Frontier Bivouac (yours, Battlefield)": 79,
-     "Brave the Sands (Kaalia of the Vast's, Battlefield)": 80,
-     "Plains (Kaalia of the Vast's, Battlefield) (2 copies)": 81,
-     "Mountain (Kaalia of the Vast's, Battlefield) (2 copies)": 82,
-     "Swamp (Kaalia of the Vast's, Battlefield) (3 copies)": 83,
-     "Bloodfell Caves (Kaalia of the Vast's, Battlefield)": 84,
-     "Wind-Scarred Crag (Kaalia of the Vast's, Battlefield)": 85
+     "Island (yours, Battlefield) (2 copies)": 63,
+     "Mountain (yours, Battlefield) (2 copies)": 64,
+     "Forest (yours, Battlefield) (2 copies)": 65,
+     "Swiftwater Cliffs (yours, Battlefield)": 66,
+     "Frontier Bivouac (yours, Battlefield)": 67,
+     "Brave the Sands (Kaalia of the Vast's, Battlefield)": 68,
+     "Plains (Kaalia of the Vast's, Battlefield) (2 copies)": 69,
+     "Mountain (Kaalia of the Vast's, Battlefield) (2 copies)": 70,
+     "Swamp (Kaalia of the Vast's, Battlefield) (3 copies)": 71,
+     "Bloodfell Caves (Kaalia of the Vast's, Battlefield)": 72,
+     "Wind-Scarred Crag (Kaalia of the Vast's, Battlefield)": 73
     }
    },
    {
@@ -1516,17 +1384,302 @@
      "MAIN2"
     ],
     "if": {
-     "Island (yours, Battlefield) (2 copies)": 75,
-     "Mountain (yours, Battlefield) (2 copies)": 76,
-     "Forest (yours, Battlefield) (2 copies)": 77,
-     "Swiftwater Cliffs (yours, Battlefield)": 78,
-     "Frontier Bivouac (yours, Battlefield)": 79,
-     "Brave the Sands (Kaalia of the Vast's, Battlefield)": 80,
-     "Plains (Kaalia of the Vast's, Battlefield) (2 copies)": 81,
-     "Mountain (Kaalia of the Vast's, Battlefield) (2 copies)": 82,
-     "Swamp (Kaalia of the Vast's, Battlefield) (3 copies)": 83,
-     "Bloodfell Caves (Kaalia of the Vast's, Battlefield)": 84,
-     "Wind-Scarred Crag (Kaalia of the Vast's, Battlefield)": 85
+     "Island (yours, Battlefield) (2 copies)": 63,
+     "Mountain (yours, Battlefield) (2 copies)": 64,
+     "Forest (yours, Battlefield) (2 copies)": 65,
+     "Swiftwater Cliffs (yours, Battlefield)": 66,
+     "Frontier Bivouac (yours, Battlefield)": 67,
+     "Brave the Sands (Kaalia of the Vast's, Battlefield)": 68,
+     "Plains (Kaalia of the Vast's, Battlefield) (2 copies)": 69,
+     "Mountain (Kaalia of the Vast's, Battlefield) (2 copies)": 70,
+     "Swamp (Kaalia of the Vast's, Battlefield) (3 copies)": 71,
+     "Bloodfell Caves (Kaalia of the Vast's, Battlefield)": 72,
+     "Wind-Scarred Crag (Kaalia of the Vast's, Battlefield)": 73
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pass priority",
+    "of": 4,
+    "then": 76
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_END"
+    ],
+    "say": "Pass priority",
+    "of": 4,
+    "then": 77
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Activate Swamp: {T}: Add {B}.",
+    "of": 9,
+    "then": 78
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Activate Swamp: {T}: Add {B}.",
+    "of": 9,
+    "then": 79
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Activate Swamp: {T}: Add {B}.",
+    "of": 9,
+    "then": 80
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Activate Bloodfell Caves: {T}: Add {B} or {R}.",
+    "of": 8,
+    "then": 81
+   },
+   {
+    "ask": [
+     "choose_entity",
+     "Bloodfell Caves",
+     "Select Mana to Produce",
+     "MAIN2"
+    ],
+    "say": "black",
+    "of": 2,
+    "then": 82
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Cast Dead Drop {9}{B}",
+    "of": 4,
+    "then": 83
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Dead Drop",
+     "Choose targets",
+     "MAIN2"
+    ],
+    "say": "Tymna the Weaver, 11 life",
+    "of": 2,
+    "then": 84
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "Dead Drop",
+     "Delve: exile up to 9 card(s) from your graveyard, each paying {1}",
+     "MAIN2"
+    ],
+    "say": "Alabaster Kirin {3}{W} — Creature - Kirin / Collateral Damage {R} — Instant / Debilitating Injury {1}{B} — Enchantment - Aura / Goblin Boom Keg {4} — Artifact / Gore Swine {2}{R} — Creature - Boar / Mardu Blazebringer {2}{R} — Creature - Ogre Warrior / Pyrotechnics {4}{R} — Sorcery / Rotting Mastodon {4}{B} — Creature - Zombie Elephant / Sidisi's Pet {3}{B} — Creature - Zombie Ape",
+    "of": 60,
+    "then": 85
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "",
+     "Order your simultaneous triggers: list all of them, the first to resolve first",
+     "MAIN2"
+    ],
+    "if": {
+     "Fruit of the First Tree (trigger) / Destructor Dragon (trigger)": 86,
+     "Destructor Dragon (trigger) / Fruit of the First Tree (trigger)": 98
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Destructor Dragon",
+     "Choose targets",
+     "MAIN2"
+    ],
+    "if": {
+     "Island (yours, Battlefield) (2 copies)": 87,
+     "Mountain (yours, Battlefield) (2 copies)": 88,
+     "Forest (yours, Battlefield) (2 copies)": 89,
+     "Swiftwater Cliffs (yours, Battlefield)": 90,
+     "Frontier Bivouac (yours, Battlefield)": 91,
+     "Brave the Sands (Kaalia of the Vast's, Battlefield)": 92,
+     "Plains (Kaalia of the Vast's, Battlefield) (2 copies)": 93,
+     "Mountain (Kaalia of the Vast's, Battlefield) (2 copies)": 94,
+     "Swamp (Kaalia of the Vast's, Battlefield) (3 copies)": 95,
+     "Bloodfell Caves (Kaalia of the Vast's, Battlefield)": 96,
+     "Wind-Scarred Crag (Kaalia of the Vast's, Battlefield)": 97
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Cast Dark Deal {2}{B}",
+    "of": 3,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Cast Dark Deal {2}{B}",
+    "of": 3,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Cast Dark Deal {2}{B}",
+    "of": 3,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Cast Dark Deal {2}{B}",
+    "of": 3,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Cast Dark Deal {2}{B}",
+    "of": 3,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Cast Dark Deal {2}{B}",
+    "of": 3,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Cast Dark Deal {2}{B}",
+    "of": 3,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Cast Dark Deal {2}{B}",
+    "of": 3,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Cast Dark Deal {2}{B}",
+    "of": 3,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Cast Dark Deal {2}{B}",
+    "of": 3,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Cast Dark Deal {2}{B}",
+    "of": 3,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Destructor Dragon",
+     "Choose targets",
+     "MAIN2"
+    ],
+    "if": {
+     "Island (yours, Battlefield) (2 copies)": 87,
+     "Mountain (yours, Battlefield) (2 copies)": 88,
+     "Forest (yours, Battlefield) (2 copies)": 89,
+     "Swiftwater Cliffs (yours, Battlefield)": 90,
+     "Frontier Bivouac (yours, Battlefield)": 91,
+     "Brave the Sands (Kaalia of the Vast's, Battlefield)": 92,
+     "Plains (Kaalia of the Vast's, Battlefield) (2 copies)": 93,
+     "Mountain (Kaalia of the Vast's, Battlefield) (2 copies)": 94,
+     "Swamp (Kaalia of the Vast's, Battlefield) (3 copies)": 95,
+     "Bloodfell Caves (Kaalia of the Vast's, Battlefield)": 96,
+     "Wind-Scarred Crag (Kaalia of the Vast's, Battlefield)": 97
     }
    }
   ],
@@ -1540,7 +1693,7 @@
   ],
   "library": "shown",
   "runs": 248,
-  "opponents_questions": 10,
+  "opponents_questions": 13,
   "whole": true
  },
  "source": {

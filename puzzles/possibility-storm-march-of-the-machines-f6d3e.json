@@ -1,0 +1,485 @@
+{
+ "id": "possibility-storm-march-of-the-machines-f6d3e",
+ "scored": "won if the game is won before an opponent takes a turn, or by its draw from an empty library",
+ "to_move": "Alela",
+ "commander": [
+  "Alela, Artful Provocateur"
+ ],
+ "theme": "Possibility Storm - March of the Machines #01",
+ "shown": {
+  "hands": true,
+  "library": true
+ },
+ "view": {
+  "turn": 1,
+  "round": 6,
+  "phase": "MAIN1",
+  "active_player": "Alela",
+  "priority_player": "Alela",
+  "viewer": "Alela",
+  "is_your_turn": true,
+  "players": [
+   {
+    "name": "Alela",
+    "life": 20,
+    "alive": true,
+    "hand_count": 3,
+    "library_count": 20,
+    "lands_played_this_turn": 0,
+    "max_land_plays": 1,
+    "command_zone": [
+     {
+      "id": 31,
+      "name": "Alela, Artful Provocateur",
+      "mana_cost": "{1}{W}{U}{B}",
+      "mana_value": 4,
+      "types": "Legendary Creature - Faerie Warlock",
+      "is_commander": true,
+      "times_cast": 4,
+      "text": "Flying, deathtouch, lifelink\\nOther creatures you control with flying get +1/+0.\\nWhenever you cast an artifact or enchantment spell, create a 1/1 blue Faerie creature token with flying."
+     }
+    ],
+    "battlefield": [
+     {
+      "id": 24,
+      "name": "Drana and Linvala",
+      "types": "Legendary Creature - Vampire Angel",
+      "text": "Flying, vigilance\\nActivated abilities of creatures your opponents control can't be activated.\\nDrana and Linvala has all activated abilities of all creatures your opponents control. You may spend mana as though it were mana of any color to activate those abilities.",
+      "power": 3,
+      "toughness": 4,
+      "keywords": [
+       "Flying",
+       "Vigilance"
+      ]
+     },
+     {
+      "id": 25,
+      "name": "Knight of Dusk's Shadow",
+      "types": "Creature - Human Knight",
+      "text": "Menace (This creature can't be blocked except by two or more creatures.)\\nYour opponents can't gain life.\\n{1}{B}: Knight of Dusk's Shadow gets +1/+1 until end of turn.",
+      "power": 2,
+      "toughness": 2,
+      "keywords": [
+       "Menace"
+      ]
+     },
+     {
+      "id": 26,
+      "name": "Swamp",
+      "types": "Basic Land - Swamp",
+      "text": "({T}: Add {B}.)"
+     },
+     {
+      "id": 27,
+      "name": "Swamp",
+      "types": "Basic Land - Swamp",
+      "text": "({T}: Add {B}.)"
+     },
+     {
+      "id": 28,
+      "name": "Swamp",
+      "types": "Basic Land - Swamp",
+      "text": "({T}: Add {B}.)"
+     },
+     {
+      "id": 29,
+      "name": "Shattered Sanctum",
+      "types": "Land",
+      "text": "Shattered Sanctum enters tapped unless you control two or more other lands.\\n{T}: Add {W} or {B}."
+     },
+     {
+      "id": 30,
+      "name": "Shattered Sanctum",
+      "types": "Land",
+      "text": "Shattered Sanctum enters tapped unless you control two or more other lands.\\n{T}: Add {W} or {B}."
+     }
+    ],
+    "lands_total": 5,
+    "lands_untapped": 5,
+    "mana_available": 5,
+    "mana_sources": [
+     "Swamp: {T}: Add {B}.",
+     "Swamp: {T}: Add {B}.",
+     "Swamp: {T}: Add {B}.",
+     "Shattered Sanctum: {T}: Add {W} or {B}.",
+     "Shattered Sanctum: {T}: Add {W} or {B}."
+    ],
+    "graveyard": [],
+    "graveyard_count": 0,
+    "known_library": [
+     {
+      "name": "Opt",
+      "from_top": 1
+     },
+     {
+      "name": "Opt",
+      "from_bottom": 1
+     },
+     {
+      "name": "Opt",
+      "from_top": 2
+     },
+     {
+      "name": "Opt",
+      "from_bottom": 2
+     },
+     {
+      "name": "Opt",
+      "from_top": 3
+     },
+     {
+      "name": "Opt",
+      "from_bottom": 3
+     },
+     {
+      "name": "Opt",
+      "from_top": 4
+     },
+     {
+      "name": "Opt",
+      "from_bottom": 4
+     },
+     {
+      "name": "Opt",
+      "from_top": 5
+     },
+     {
+      "name": "Opt",
+      "from_bottom": 5
+     },
+     {
+      "name": "Opt",
+      "from_top": 6
+     },
+     {
+      "name": "Opt",
+      "from_bottom": 6
+     },
+     {
+      "name": "Opt",
+      "from_top": 7
+     },
+     {
+      "name": "Opt",
+      "from_bottom": 7
+     },
+     {
+      "name": "Opt",
+      "from_top": 8
+     },
+     {
+      "name": "Opt",
+      "from_bottom": 8
+     },
+     {
+      "name": "Opt",
+      "from_top": 9
+     },
+     {
+      "name": "Opt",
+      "from_bottom": 9
+     },
+     {
+      "name": "Opt",
+      "from_top": 10
+     },
+     {
+      "name": "Opt",
+      "from_bottom": 10
+     }
+    ]
+   },
+   {
+    "name": "Lathril",
+    "life": 10,
+    "alive": true,
+    "hand_count": 0,
+    "library_count": 10,
+    "lands_played_this_turn": 0,
+    "max_land_plays": 1,
+    "command_zone": [
+     {
+      "id": 47,
+      "name": "Lathril, Blade of the Elves",
+      "mana_cost": "{2}{B}{G}",
+      "mana_value": 4,
+      "types": "Legendary Creature - Elf Noble",
+      "is_commander": true,
+      "times_cast": 4,
+      "text": "Menace\\nWhenever Lathril, Blade of the Elves deals combat damage to a player, create that many 1/1 green Elf Warrior creature tokens.\\n{T}, Tap ten untapped Elves you control: Each opponent loses 10 life and you gain 10 life."
+     }
+    ],
+    "battlefield": [
+     {
+      "id": 44,
+      "name": "Cutthroat Centurion",
+      "types": "Artifact Creature - Phyrexian Warrior",
+      "text": "Sacrifice another artifact or creature: Cutthroat Centurion gets +2/+2 until end of turn. Activate only once each turn.",
+      "power": 2,
+      "toughness": 2
+     },
+     {
+      "id": 45,
+      "name": "Cutthroat Centurion",
+      "types": "Artifact Creature - Phyrexian Warrior",
+      "text": "Sacrifice another artifact or creature: Cutthroat Centurion gets +2/+2 until end of turn. Activate only once each turn.",
+      "power": 2,
+      "toughness": 2
+     },
+     {
+      "id": 46,
+      "name": "Mandible Justiciar",
+      "types": "Artifact Creature - Phyrexian Cleric",
+      "text": "Lifelink\\nWhenever another artifact you control enters, Mandible Justiciar gets +1/+1 until end of turn.",
+      "power": 2,
+      "toughness": 1,
+      "keywords": [
+       "Lifelink"
+      ]
+     }
+    ],
+    "lands_total": 0,
+    "lands_untapped": 0,
+    "mana_available": 0,
+    "graveyard": [],
+    "graveyard_count": 0
+   }
+  ],
+  "hand": [
+   {
+    "id": 1,
+    "name": "Annihilating Glare",
+    "mana_cost": "{B}",
+    "mana_value": 1,
+    "types": "Sorcery",
+    "oracle_text": "As an additional cost to cast this spell, pay {4} or sacrifice an artifact or creature.\\nDestroy target creature or planeswalker."
+   },
+   {
+    "id": 2,
+    "name": "Boon-Bringer Valkyrie",
+    "mana_cost": "{3}{W}{W}",
+    "mana_value": 5,
+    "types": "Creature - Angel Warrior",
+    "oracle_text": "Backup 1 (When this creature enters, put a +1/+1 counter on target creature. If that's another creature, it gains the following abilities until end of turn.)\\nFlying, first strike, lifelink",
+    "power": 4,
+    "toughness": 4
+   },
+   {
+    "id": 3,
+    "name": "Night Clubber",
+    "mana_cost": "{1}{B}{B}",
+    "mana_value": 3,
+    "types": "Creature - Human Warrior",
+    "oracle_text": "When Night Clubber enters, creatures your opponents control get -1/-1 until end of turn.\\nBlitz {2}{B} (If you cast this spell for its blitz cost, it gains haste and \"When this creature dies, draw a card.\" Sacrifice it at the beginning of the next end step.)",
+    "power": 2,
+    "toughness": 2
+   }
+  ],
+  "stack": [],
+  "recent_log": [],
+  "log_size": 5,
+  "known_texts": {
+   "Opt": "{U} [Instant] Scry 1.\\nDraw a card."
+  }
+ },
+ "kind": {
+  "opponents": 1,
+  "their_life": {
+   "Lathril": 10
+  },
+  "won_by": [
+   "combat damage"
+  ],
+  "plays": 4,
+  "questions": 10,
+  "extra_turns": 0,
+  "shuffles": 0,
+  "attack_wins": "no",
+  "forge_ai_wins_unopposed": false,
+  "random_wins_unopposed": "0/20"
+ },
+ "measure": {},
+ "proof": {
+  "book": [
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Boon-Bringer Valkyrie {3}{W}{W}",
+    "of": 8,
+    "then": 1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 2
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Boon-Bringer Valkyrie",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Knight of Dusk's Shadow 2/2 (yours, Battlefield)",
+    "of": 5,
+    "then": 3
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Activate Cutthroat Centurion (Drana and Linvala): Sacrifice another creature or artifact: CARDNAME gets +2/+2 until end of turn. Activate only once each turn.",
+    "of": 2,
+    "then": 4
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "Drana and Linvala",
+     "Sacrifice 1 to pay: Sacrifice another creature or artifact",
+     "MAIN1"
+    ],
+    "say": "Boon-Bringer Valkyrie {3}{W}{W} — Creature - Angel Warrior",
+    "of": 2,
+    "then": 5
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 6
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 7
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority (go on to the next step)",
+    "of": 2,
+    "then": 8
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Drana and Linvala 5/6 [Flying, Vigilance]: Attack Lathril, 10 life, 3 untapped creature(s) / Knight of Dusk's Shadow 3/3 [First Strike, Flying, Lifelink, Menace]: Attack Lathril, 10 life, 3 untapped creature(s)",
+    "of": 4,
+    "then": 9
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 10
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 11
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_FIRST_STRIKE_DAMAGE"
+    ],
+    "say": "Activate Cutthroat Centurion (Drana and Linvala): Sacrifice another creature or artifact: CARDNAME gets +2/+2 until end of turn. Activate only once each turn.",
+    "of": 2,
+    "then": -1
+   }
+  ],
+  "cards": [
+   "Boon-Bringer Valkyrie",
+   "Cutthroat Centurion"
+  ],
+  "library": "shown",
+  "runs": 3,
+  "opponents_questions": 0,
+  "whole": true
+ },
+ "source": {
+  "published": "Possibility Storm - March of the Machines #01",
+  "url": "https://twitter.com/mtgpuzzles/status/1648895487607554054/photo/1"
+ },
+ "position": {
+  "names": [
+   "Alela",
+   "Lathril"
+  ],
+  "round": 6,
+  "board": [
+   "turn=1",
+   "activeplayer=p0",
+   "activephase=MAIN1",
+   "p0life=20",
+   "p0hand=Annihilating Glare;Boon-Bringer Valkyrie;Night Clubber",
+   "p0library=Opt;Opt;Opt;Opt;Opt;Opt;Opt;Opt;Opt;Opt;Opt;Opt;Opt;Opt;Opt;Opt;Opt;Opt;Opt;Opt",
+   "p0battlefield=Drana and Linvala;Knight of Dusk's Shadow;Swamp;Swamp;Swamp;Shattered Sanctum;Shattered Sanctum",
+   "p1life=10",
+   "p1battlefield=Cutthroat Centurion;Cutthroat Centurion;Mandible Justiciar",
+   "p1library=Plains;Island;Swamp;Mountain;Forest;Plains;Island;Swamp;Mountain;Forest",
+   "p0command=Alela, Artful Provocateur|IsCommander",
+   "p1command=Lathril, Blade of the Elves|IsCommander"
+  ],
+  "copies": [],
+  "commander_damage": [],
+  "commander_casts": [
+   {
+    "owner": 0,
+    "commander": "Alela, Artful Provocateur",
+    "n": 4
+   },
+   {
+    "owner": 1,
+    "commander": "Lathril, Blade of the Elves",
+    "n": 4
+   }
+  ]
+ }
+}

@@ -1,0 +1,354 @@
+{
+ "id": "possibility-storm-innistrad-midnight-hunt-a7d39",
+ "scored": "won if the game is won before an opponent takes a turn, or by its draw from an empty library",
+ "to_move": "Brago",
+ "commander": [
+  "Brago, King Eternal"
+ ],
+ "theme": "Possibility Storm - Innistrad: Midnight Hunt #04",
+ "shown": {
+  "hands": true,
+  "library": true
+ },
+ "view": {
+  "turn": 1,
+  "round": 6,
+  "phase": "MAIN1",
+  "active_player": "Brago",
+  "priority_player": "Brago",
+  "viewer": "Brago",
+  "is_your_turn": true,
+  "players": [
+   {
+    "name": "Brago",
+    "life": 20,
+    "alive": true,
+    "hand_count": 4,
+    "library_count": 5,
+    "lands_played_this_turn": 0,
+    "max_land_plays": 1,
+    "command_zone": [
+     {
+      "id": 18,
+      "name": "Brago, King Eternal",
+      "mana_cost": "{2}{W}{U}",
+      "mana_value": 4,
+      "types": "Legendary Creature - Spirit Noble",
+      "is_commander": true,
+      "times_cast": 4,
+      "text": "Flying\\nWhenever Brago, King Eternal deals combat damage to a player, exile any number of target nonland permanents you control, then return those cards to the battlefield under their owner's control."
+     }
+    ],
+    "battlefield": [
+     {
+      "id": 10,
+      "name": "Enduring Angel",
+      "types": "Creature - Angel",
+      "text": "Flying, double strike\\nYou have hexproof.\\nIf your life total would be reduced to 0 or less, instead transform Enduring Angel and your life total becomes 3. Then if Enduring Angel didn't transform this way, you lose the game.",
+      "power": 3,
+      "toughness": 3,
+      "keywords": [
+       "Flying",
+       "Double Strike"
+      ]
+     },
+     {
+      "id": 11,
+      "name": "Valkyrie Harbinger",
+      "types": "Creature - Angel Cleric",
+      "text": "Flying, lifelink\\nAt the beginning of each end step, if you gained 4 or more life this turn, create a 4/4 white Angel creature token with flying and vigilance.",
+      "power": 4,
+      "toughness": 5,
+      "keywords": [
+       "Flying",
+       "Lifelink"
+      ]
+     },
+     {
+      "id": 12,
+      "name": "Plains",
+      "types": "Basic Land - Plains",
+      "text": "({T}: Add {W}.)"
+     },
+     {
+      "id": 13,
+      "name": "Plains",
+      "types": "Basic Land - Plains",
+      "text": "({T}: Add {W}.)"
+     },
+     {
+      "id": 14,
+      "name": "Island",
+      "types": "Basic Land - Island",
+      "text": "({T}: Add {U}.)"
+     },
+     {
+      "id": 15,
+      "name": "Island",
+      "types": "Basic Land - Island",
+      "text": "({T}: Add {U}.)"
+     },
+     {
+      "id": 16,
+      "name": "Deserted Beach",
+      "types": "Land",
+      "text": "Deserted Beach enters tapped unless you control two or more other lands.\\n{T}: Add {W} or {U}."
+     },
+     {
+      "id": 17,
+      "name": "Deserted Beach",
+      "types": "Land",
+      "text": "Deserted Beach enters tapped unless you control two or more other lands.\\n{T}: Add {W} or {U}."
+     }
+    ],
+    "lands_total": 6,
+    "lands_untapped": 6,
+    "mana_available": 6,
+    "mana_sources": [
+     "Plains: {T}: Add {W}.",
+     "Plains: {T}: Add {W}.",
+     "Island: {T}: Add {U}.",
+     "Island: {T}: Add {U}.",
+     "Deserted Beach: {T}: Add {W} or {U}.",
+     "Deserted Beach: {T}: Add {W} or {U}."
+    ],
+    "graveyard": [],
+    "graveyard_count": 0,
+    "known_library": [
+     {
+      "name": "Plains",
+      "from_top": 1
+     },
+     {
+      "name": "Forest",
+      "from_bottom": 1
+     },
+     {
+      "name": "Island",
+      "from_top": 2
+     },
+     {
+      "name": "Mountain",
+      "from_bottom": 2
+     },
+     {
+      "name": "Swamp",
+      "from_top": 3
+     }
+    ]
+   },
+   {
+    "name": "Sisay",
+    "life": 4,
+    "alive": true,
+    "hand_count": 0,
+    "library_count": 10,
+    "lands_played_this_turn": 0,
+    "max_land_plays": 1,
+    "command_zone": [
+     {
+      "id": 34,
+      "name": "Sisay, Weatherlight Captain",
+      "mana_cost": "{2}{W}",
+      "mana_value": 3,
+      "types": "Legendary Creature - Human Soldier",
+      "is_commander": true,
+      "times_cast": 4,
+      "text": "Sisay, Weatherlight Captain gets +1/+1 for each color among other legendary permanents you control.\\n{W}{U}{B}{R}{G}: Search your library for a legendary permanent card with mana value less than Sisay's power, put that card onto the battlefield, then shuffle."
+     }
+    ],
+    "battlefield": [
+     {
+      "id": 32,
+      "name": "Liesa, Forgotten Archangel",
+      "types": "Legendary Creature - Angel",
+      "text": "Flying, lifelink\\nWhenever another nontoken creature you control dies, return that card to its owner's hand at the beginning of the next end step.\\nIf a creature an opponent controls would die, exile it instead.",
+      "power": 4,
+      "toughness": 5,
+      "keywords": [
+       "Flying",
+       "Lifelink"
+      ]
+     },
+     {
+      "id": 33,
+      "name": "Myriad Construct",
+      "types": "Artifact Creature - Construct",
+      "text": "Kicker {3}\\nIf Myriad Construct was kicked, it enters with a +1/+1 counter on it for each nonbasic land your opponents control.\\nWhen Myriad Construct becomes the target of a spell, sacrifice it and create a number of 1/1 colorless Construct artifact creature tokens equal to its power.",
+      "power": 4,
+      "toughness": 4,
+      "keywords": [
+       "Kicker {3}"
+      ]
+     }
+    ],
+    "lands_total": 0,
+    "lands_untapped": 0,
+    "mana_available": 0,
+    "graveyard": [],
+    "graveyard_count": 0
+   }
+  ],
+  "hand": [
+   {
+    "id": 1,
+    "name": "True Polymorph",
+    "mana_cost": "{4}{U}{U}",
+    "mana_value": 6,
+    "types": "Instant",
+    "oracle_text": "Target artifact or creature becomes a copy of another target artifact or creature."
+   },
+   {
+    "id": 2,
+    "name": "Silver Bolt",
+    "mana_cost": "{1}",
+    "mana_value": 1,
+    "types": "Artifact",
+    "oracle_text": "{3}, {T}, Sacrifice Silver Bolt: It deals 3 damage to target creature. If a Werewolf is dealt damage this way, destroy it."
+   },
+   {
+    "id": 3,
+    "name": "Team Pennant",
+    "mana_cost": "{1}",
+    "mana_value": 1,
+    "types": "Artifact - Equipment",
+    "oracle_text": "Equipped creature gets +1/+1 and has vigilance and trample.\\nEquip creature token {1}\\nEquip {3}"
+   },
+   {
+    "id": 4,
+    "name": "Hallowed Respite",
+    "mana_cost": "{W}{U}",
+    "mana_value": 2,
+    "types": "Sorcery",
+    "oracle_text": "Exile target nonlegendary creature, then return it to the battlefield under its owner's control. If it entered under your control, put a +1/+1 counter on it. Otherwise, tap it.\\nFlashback {1}{W}{U} (You may cast this card from your graveyard for its flashback cost. Then exile it.)"
+   }
+  ],
+  "stack": [],
+  "recent_log": [],
+  "log_size": 3
+ },
+ "kind": {
+  "opponents": 1,
+  "their_life": {
+   "Sisay": 4
+  },
+  "won_by": [
+   "combat damage"
+  ],
+  "plays": 2,
+  "questions": 2,
+  "extra_turns": 0,
+  "shuffles": 0,
+  "attack_wins": "unopposed",
+  "forge_ai_wins_unopposed": true,
+  "random_wins_unopposed": "14/20"
+ },
+ "measure": {},
+ "proof": {
+  "book": [
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast True Polymorph {4}{U}{U}",
+    "of": 5,
+    "then": 1
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "True Polymorph",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Liesa, Forgotten Archangel 4/5 (Sisay's, Battlefield)",
+    "of": 4,
+    "then": 2
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "True Polymorph",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Enduring Angel 3/3 (yours, Battlefield)",
+    "of": 3,
+    "then": 3
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Enduring Angel 3/3 [Double Strike, Flying]: Attack Sisay, 4 life, 2 untapped creature(s) / Valkyrie Harbinger 4/5 [Flying, Lifelink]: Attack Sisay, 4 life, 2 untapped creature(s)",
+    "of": 4,
+    "then": 4
+   },
+   {
+    "ask": [
+     "declare_blockers",
+     "",
+     "Declare blockers: one choice for each creature that can block",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Enduring Angel 3/3 [Double Strike, Flying]: Block Brago's Enduring Angel 3/3 [Double Strike, Flying] (attacking you)": -1,
+     "Enduring Angel 3/3 [Double Strike, Flying]: Block Brago's Valkyrie Harbinger 4/5 [Flying, Lifelink] (attacking you)": -1,
+     "Enduring Angel 3/3 [Double Strike, Flying]: Don't block": -1
+    }
+   }
+  ],
+  "cards": [
+   "True Polymorph"
+  ],
+  "library": "shown",
+  "runs": 9,
+  "opponents_questions": 1,
+  "whole": true
+ },
+ "source": {
+  "published": "Possibility Storm - Innistrad: Midnight Hunt #04",
+  "url": "https://i2.wp.com/www.possibilitystorm.com/wp-content/uploads/2021/11/187.-MID4-scaled.jpg"
+ },
+ "position": {
+  "names": [
+   "Brago",
+   "Sisay"
+  ],
+  "round": 6,
+  "board": [
+   "p0life=20",
+   "p1life=4",
+   "turn=1",
+   "activeplayer=p0",
+   "activephase=MAIN1",
+   "p0hand=True Polymorph;Silver Bolt;Team Pennant;Hallowed Respite",
+   "p0battlefield=Enduring Angel;Valkyrie Harbinger;Plains;Plains;Island;Island;Deserted Beach|NoETBTrigs;Deserted Beach|NoETBTrigs",
+   "p1battlefield=Liesa, Forgotten Archangel;Myriad Construct",
+   "p0library=Plains;Island;Swamp;Mountain;Forest",
+   "p1library=Plains;Island;Swamp;Mountain;Forest;Plains;Island;Swamp;Mountain;Forest",
+   "p0command=Brago, King Eternal|IsCommander",
+   "p1command=Sisay, Weatherlight Captain|IsCommander"
+  ],
+  "copies": [],
+  "commander_damage": [],
+  "commander_casts": [
+   {
+    "owner": 0,
+    "commander": "Brago, King Eternal",
+    "n": 4
+   },
+   {
+    "owner": 1,
+    "commander": "Sisay, Weatherlight Captain",
+    "n": 4
+   }
+  ]
+ }
+}

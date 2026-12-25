@@ -1,0 +1,2488 @@
+{
+ "id": "possibility-storm-adventures-in-the-forgotten-realms-7e8a1",
+ "scored": "won if the game is won before an opponent takes a turn, or by its draw from an empty library",
+ "to_move": "Xenagos",
+ "commander": [
+  "Xenagos, God of Revels"
+ ],
+ "theme": "Possibility Storm - Adventures in the Forgotten Realms #01",
+ "shown": {
+  "hands": true,
+  "library": true
+ },
+ "view": {
+  "turn": 1,
+  "round": 6,
+  "phase": "MAIN1",
+  "active_player": "Xenagos",
+  "priority_player": "Xenagos",
+  "viewer": "Xenagos",
+  "is_your_turn": true,
+  "players": [
+   {
+    "name": "Xenagos",
+    "life": 20,
+    "alive": true,
+    "hand_count": 4,
+    "library_count": 20,
+    "lands_played_this_turn": 0,
+    "max_land_plays": 1,
+    "command_zone": [
+     {
+      "id": 33,
+      "name": "Xenagos, God of Revels",
+      "mana_cost": "{3}{R}{G}",
+      "mana_value": 5,
+      "types": "Legendary Enchantment Creature - God",
+      "is_commander": true,
+      "times_cast": 4,
+      "text": "Indestructible\\nAs long as your devotion to red and green is less than seven, Xenagos isn't a creature.\\nAt the beginning of combat on your turn, another target creature you control gains haste and gets +X/+X until end of turn, where X is that creature's power."
+     }
+    ],
+    "battlefield": [
+     {
+      "id": 25,
+      "name": "Minion of the Mighty",
+      "types": "Creature - Kobold",
+      "text": "Menace\\nPack tactics — Whenever Minion of the Mighty attacks, if you attacked with creatures with total power 6 or greater this combat, you may put a Dragon creature card from your hand onto the battlefield tapped and attacking.",
+      "power": 2,
+      "toughness": 3,
+      "keywords": [
+       "Menace"
+      ],
+      "counters": {
+       "+1/+1": 2
+      }
+     },
+     {
+      "id": 26,
+      "name": "Leafkin Avenger",
+      "types": "Creature - Elemental Druid",
+      "text": "{T}: Add {G} for each creature with power 4 or greater you control.\\n{7}{R}: Leafkin Avenger deals damage equal to its power to target player or planeswalker.",
+      "power": 4,
+      "toughness": 3
+     },
+     {
+      "id": 27,
+      "name": "Belt of Giant Strength",
+      "types": "Artifact - Equipment",
+      "text": "Equipped creature has base power and toughness 10/10.\\nEquip {10}. This ability costs {X} less to activate, where X is the power of the creature it targets.",
+      "keywords": [
+       "Equip {10}"
+      ]
+     },
+     {
+      "id": 28,
+      "name": "Forest",
+      "types": "Basic Land - Forest",
+      "text": "({T}: Add {G}.)"
+     },
+     {
+      "id": 29,
+      "name": "Forest",
+      "types": "Basic Land - Forest",
+      "text": "({T}: Add {G}.)"
+     },
+     {
+      "id": 30,
+      "name": "Mountain",
+      "types": "Basic Land - Mountain",
+      "text": "({T}: Add {R}.)"
+     },
+     {
+      "id": 31,
+      "name": "Mountain",
+      "types": "Basic Land - Mountain",
+      "text": "({T}: Add {R}.)"
+     },
+     {
+      "id": 32,
+      "name": "Mountain",
+      "types": "Basic Land - Mountain",
+      "text": "({T}: Add {R}.)"
+     }
+    ],
+    "lands_total": 5,
+    "lands_untapped": 5,
+    "mana_available": 6,
+    "mana_sources": [
+     "Leafkin Avenger: {T}: Add {G} for each creature you control with power 4 or greater.",
+     "Forest: {T}: Add {G}.",
+     "Forest: {T}: Add {G}.",
+     "Mountain: {T}: Add {R}.",
+     "Mountain: {T}: Add {R}.",
+     "Mountain: {T}: Add {R}."
+    ],
+    "graveyard": [],
+    "graveyard_count": 0,
+    "known_library": [
+     {
+      "name": "Plains",
+      "from_top": 1
+     },
+     {
+      "name": "Forest",
+      "from_bottom": 1
+     },
+     {
+      "name": "Island",
+      "from_top": 2
+     },
+     {
+      "name": "Mountain",
+      "from_bottom": 2
+     },
+     {
+      "name": "Swamp",
+      "from_top": 3
+     },
+     {
+      "name": "Swamp",
+      "from_bottom": 3
+     },
+     {
+      "name": "Mountain",
+      "from_top": 4
+     },
+     {
+      "name": "Island",
+      "from_bottom": 4
+     },
+     {
+      "name": "Forest",
+      "from_top": 5
+     },
+     {
+      "name": "Plains",
+      "from_bottom": 5
+     },
+     {
+      "name": "Plains",
+      "from_top": 6
+     },
+     {
+      "name": "Forest",
+      "from_bottom": 6
+     },
+     {
+      "name": "Island",
+      "from_top": 7
+     },
+     {
+      "name": "Mountain",
+      "from_bottom": 7
+     },
+     {
+      "name": "Swamp",
+      "from_top": 8
+     },
+     {
+      "name": "Swamp",
+      "from_bottom": 8
+     },
+     {
+      "name": "Mountain",
+      "from_top": 9
+     },
+     {
+      "name": "Island",
+      "from_bottom": 9
+     },
+     {
+      "name": "Forest",
+      "from_top": 10
+     },
+     {
+      "name": "Plains",
+      "from_bottom": 10
+     }
+    ]
+   },
+   {
+    "name": "Prosper",
+    "life": 20,
+    "alive": true,
+    "hand_count": 0,
+    "library_count": 20,
+    "lands_played_this_turn": 0,
+    "max_land_plays": 1,
+    "command_zone": [
+     {
+      "id": 57,
+      "name": "Prosper, Tome-Bound",
+      "mana_cost": "{2}{B}{R}",
+      "mana_value": 4,
+      "types": "Legendary Creature - Tiefling Warlock",
+      "is_commander": true,
+      "times_cast": 4,
+      "text": "Deathtouch\\nMystic Arcanum — At the beginning of your end step, exile the top card of your library. Until the end of your next turn, you may play that card.\\nPact Boon — Whenever you play a card from exile, create a Treasure token."
+     }
+    ],
+    "battlefield": [
+     {
+      "id": 56,
+      "name": "Faerie Formation",
+      "types": "Creature - Faerie",
+      "text": "Flying\\n{3}{U}: Create a 1/1 blue Faerie creature token with flying. Draw a card.",
+      "power": 5,
+      "toughness": 4,
+      "keywords": [
+       "Flying"
+      ]
+     },
+     {
+      "id": 62,
+      "name": "Faerie Token",
+      "types": "Creature - Faerie",
+      "text": "Flying",
+      "power": 1,
+      "toughness": 1,
+      "keywords": [
+       "Flying"
+      ]
+     },
+     {
+      "id": 65,
+      "name": "Faerie Token",
+      "types": "Creature - Faerie",
+      "text": "Flying",
+      "power": 1,
+      "toughness": 1,
+      "keywords": [
+       "Flying"
+      ]
+     }
+    ],
+    "lands_total": 0,
+    "lands_untapped": 0,
+    "mana_available": 0,
+    "graveyard": [],
+    "graveyard_count": 0
+   }
+  ],
+  "hand": [
+   {
+    "id": 1,
+    "name": "Choose Your Weapon",
+    "mana_cost": "{2}{G}",
+    "mana_value": 3,
+    "types": "Instant",
+    "oracle_text": "Choose one —\\n• Two-Weapon Fighting — Double target creature's power and toughness until end of turn.\\n• Archery — This spell deals 5 damage to target creature with flying."
+   },
+   {
+    "id": 2,
+    "name": "Old Gnawbone",
+    "mana_cost": "{5}{G}{G}",
+    "mana_value": 7,
+    "types": "Legendary Creature - Dragon",
+    "oracle_text": "Flying\\nWhenever a creature you control deals combat damage to a player, create that many Treasure tokens.",
+    "power": 7,
+    "toughness": 7
+   },
+   {
+    "id": 3,
+    "name": "Inferno of the Star Mounts",
+    "mana_cost": "{4}{R}{R}",
+    "mana_value": 6,
+    "types": "Legendary Creature - Dragon",
+    "oracle_text": "This spell can't be countered.\\nFlying, haste\\n{R}: Inferno of the Star Mounts gets +1/+0 until end of turn. When its power becomes 20 this way, it deals 20 damage to any target.",
+    "power": 6,
+    "toughness": 6
+   },
+   {
+    "id": 4,
+    "name": "Titanic Growth",
+    "mana_cost": "{1}{G}",
+    "mana_value": 2,
+    "types": "Instant",
+    "oracle_text": "Target creature gets +4/+4 until end of turn."
+   }
+  ],
+  "stack": [],
+  "recent_log": [],
+  "log_size": 3
+ },
+ "kind": {
+  "opponents": 1,
+  "their_life": {
+   "Prosper": 20
+  },
+  "won_by": [
+   "damage from spells and abilities"
+  ],
+  "plays": 12,
+  "questions": 21,
+  "extra_turns": 0,
+  "shuffles": 0,
+  "attack_wins": "no",
+  "forge_ai_wins_unopposed": false,
+  "random_wins_unopposed": "0/20"
+ },
+ "measure": {},
+ "proof": {
+  "book": [
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Activate Forest: {T}: Add {G}.",
+    "of": 8,
+    "then": 1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Activate Forest: {T}: Add {G}.",
+    "of": 8,
+    "then": 2
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Titanic Growth {1}{G}",
+    "of": 7,
+    "then": 3
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Titanic Growth",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Minion of the Mighty 2/3 (yours, Battlefield)",
+    "of": 4,
+    "then": 4
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 4,
+    "then": 5
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority (go on to the next step)",
+    "of": 5,
+    "then": 6
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Leafkin Avenger 4/3: Don't attack / Minion of the Mighty 6/7 [Menace]: Attack Prosper, 20 life, 3 untapped creature(s)",
+    "of": 4,
+    "then": 7
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Pass priority",
+    "of": 4,
+    "then": 8
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "Minion of the Mighty",
+     "Select a card from your hand",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Inferno of the Star Mounts {4}{R}{R} — Legendary Creature - Dragon",
+    "of": 3,
+    "then": 9
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Pass priority",
+    "of": 5,
+    "then": 10
+   },
+   {
+    "ask": [
+     "declare_blockers",
+     "",
+     "Declare blockers: one choice for each creature that can block",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Faerie Formation 5/4 [Flying]: Block Xenagos's Minion of the Mighty 6/7 [Menace] (attacking you) / Faerie Token 1/1 [Flying]: Block Xenagos's Minion of the Mighty 6/7 [Menace] (attacking you) / Faerie Token 1/1 [Flying]: Block Xenagos's Minion of the Mighty 6/7 [Menace] (attacking you)": 11,
+     "Faerie Formation 5/4 [Flying]: Block Xenagos's Minion of the Mighty 6/7 [Menace] (attacking you) / Faerie Token 1/1 [Flying]: Block Xenagos's Inferno of the Star Mounts 6/6 [Flying, Haste] (attacking you) / Faerie Token 1/1 [Flying]: Block Xenagos's Minion of the Mighty 6/7 [Menace] (attacking you)": 29,
+     "Faerie Formation 5/4 [Flying]: Block Xenagos's Minion of the Mighty 6/7 [Menace] (attacking you) / Faerie Token 1/1 [Flying]: Block Xenagos's Minion of the Mighty 6/7 [Menace] (attacking you) / Faerie Token 1/1 [Flying]: Don't block": 46,
+     "Faerie Formation 5/4 [Flying]: Block Xenagos's Minion of the Mighty 6/7 [Menace] (attacking you) / Faerie Token 1/1 [Flying]: Block Xenagos's Inferno of the Star Mounts 6/6 [Flying, Haste] (attacking you) / Faerie Token 1/1 [Flying]: Block Xenagos's Inferno of the Star Mounts 6/6 [Flying, Haste] (attacking you)": -1,
+     "Faerie Formation 5/4 [Flying]: Block Xenagos's Minion of the Mighty 6/7 [Menace] (attacking you) / Faerie Token 1/1 [Flying]: Block Xenagos's Inferno of the Star Mounts 6/6 [Flying, Haste] (attacking you) / Faerie Token 1/1 [Flying]: Don't block": -1,
+     "Faerie Formation 5/4 [Flying]: Block Xenagos's Minion of the Mighty 6/7 [Menace] (attacking you) / Faerie Token 1/1 [Flying]: Don't block / Faerie Token 1/1 [Flying]: Don't block": -1,
+     "Faerie Formation 5/4 [Flying]: Block Xenagos's Inferno of the Star Mounts 6/6 [Flying, Haste] (attacking you) / Faerie Token 1/1 [Flying]: Block Xenagos's Minion of the Mighty 6/7 [Menace] (attacking you) / Faerie Token 1/1 [Flying]: Block Xenagos's Minion of the Mighty 6/7 [Menace] (attacking you)": 63,
+     "Faerie Formation 5/4 [Flying]: Block Xenagos's Inferno of the Star Mounts 6/6 [Flying, Haste] (attacking you) / Faerie Token 1/1 [Flying]: Block Xenagos's Inferno of the Star Mounts 6/6 [Flying, Haste] (attacking you) / Faerie Token 1/1 [Flying]: Block Xenagos's Minion of the Mighty 6/7 [Menace] (attacking you)": -1,
+     "Faerie Formation 5/4 [Flying]: Block Xenagos's Inferno of the Star Mounts 6/6 [Flying, Haste] (attacking you) / Faerie Token 1/1 [Flying]: Block Xenagos's Minion of the Mighty 6/7 [Menace] (attacking you) / Faerie Token 1/1 [Flying]: Don't block": -1,
+     "Faerie Formation 5/4 [Flying]: Block Xenagos's Inferno of the Star Mounts 6/6 [Flying, Haste] (attacking you) / Faerie Token 1/1 [Flying]: Block Xenagos's Inferno of the Star Mounts 6/6 [Flying, Haste] (attacking you) / Faerie Token 1/1 [Flying]: Block Xenagos's Inferno of the Star Mounts 6/6 [Flying, Haste] (attacking you)": 80,
+     "Faerie Formation 5/4 [Flying]: Block Xenagos's Inferno of the Star Mounts 6/6 [Flying, Haste] (attacking you) / Faerie Token 1/1 [Flying]: Block Xenagos's Inferno of the Star Mounts 6/6 [Flying, Haste] (attacking you) / Faerie Token 1/1 [Flying]: Don't block": 98,
+     "Faerie Formation 5/4 [Flying]: Block Xenagos's Inferno of the Star Mounts 6/6 [Flying, Haste] (attacking you) / Faerie Token 1/1 [Flying]: Don't block / Faerie Token 1/1 [Flying]: Don't block": 115,
+     "Faerie Formation 5/4 [Flying]: Don't block / Faerie Token 1/1 [Flying]: Block Xenagos's Minion of the Mighty 6/7 [Menace] (attacking you) / Faerie Token 1/1 [Flying]: Block Xenagos's Minion of the Mighty 6/7 [Menace] (attacking you)": 131,
+     "Faerie Formation 5/4 [Flying]: Don't block / Faerie Token 1/1 [Flying]: Block Xenagos's Inferno of the Star Mounts 6/6 [Flying, Haste] (attacking you) / Faerie Token 1/1 [Flying]: Block Xenagos's Minion of the Mighty 6/7 [Menace] (attacking you)": -1,
+     "Faerie Formation 5/4 [Flying]: Don't block / Faerie Token 1/1 [Flying]: Block Xenagos's Minion of the Mighty 6/7 [Menace] (attacking you) / Faerie Token 1/1 [Flying]: Don't block": -1,
+     "Faerie Formation 5/4 [Flying]: Don't block / Faerie Token 1/1 [Flying]: Block Xenagos's Inferno of the Star Mounts 6/6 [Flying, Haste] (attacking you) / Faerie Token 1/1 [Flying]: Block Xenagos's Inferno of the Star Mounts 6/6 [Flying, Haste] (attacking you)": 148,
+     "Faerie Formation 5/4 [Flying]: Don't block / Faerie Token 1/1 [Flying]: Block Xenagos's Inferno of the Star Mounts 6/6 [Flying, Haste] (attacking you) / Faerie Token 1/1 [Flying]: Don't block": 165,
+     "Faerie Formation 5/4 [Flying]: Don't block / Faerie Token 1/1 [Flying]: Don't block / Faerie Token 1/1 [Flying]: Don't block": 181
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Activate Mountain: {T}: Add {R}.",
+    "of": 5,
+    "then": 12
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Activate Inferno of the Star Mounts: {R}: CARDNAME gets +1/+0 until end of turn.",
+    "of": 5,
+    "then": 13
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pass priority",
+    "of": 5,
+    "then": 14
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Activate Leafkin Avenger: {T}: Add {G} for each creature you control with power 4 or greater.",
+    "of": 5,
+    "then": 15
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Cast Choose Your Weapon {2}{G}",
+    "of": 4,
+    "then": 16
+   },
+   {
+    "ask": [
+     "choose_modes",
+     "Choose Your Weapon",
+     "Choose modes",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Two-Weapon Fighting — Double target creature's power and toughness until end of turn.",
+    "of": 2,
+    "then": 17
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Choose Your Weapon",
+     "Choose targets",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Inferno of the Star Mounts 7/6 (yours, Battlefield)",
+    "of": 5,
+    "then": 18
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 19
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 20
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Minion of the Mighty",
+     "Combat damage: 6 to divide among the blockers. How much to Faerie Formation 5/4 (Prosper's, Battlefield) (lethal is 4)?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "0",
+    "of": 7,
+    "then": 21
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Minion of the Mighty",
+     "Combat damage: 6 to divide among the blockers. How much to Faerie Token 1/1 (Prosper's, Battlefield) (lethal is 1)?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "0",
+    "of": 7,
+    "then": 22
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Activate Belt of Giant Strength: Equip {10} . This ability costs {X} less to activate, where X is the power of the creature it targets. ({10}: Attach to target creature you control. Equip only as a sorcery.)",
+    "of": 4,
+    "then": 23
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Activate Inferno of the Star Mounts: {R}: CARDNAME gets +1/+0 until end of turn.",
+    "of": 3,
+    "then": 24
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 25
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 26
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Activate Mountain: {T}: Add {R}.",
+    "of": 4,
+    "then": 27
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Activate Inferno of the Star Mounts: {R}: CARDNAME gets +1/+0 until end of turn.",
+    "of": 3,
+    "then": 28
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Inferno of the Star Mounts",
+     "Choose targets",
+     "MAIN2"
+    ],
+    "say": "Prosper, 6 life",
+    "of": 6,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Activate Mountain: {T}: Add {R}.",
+    "of": 5,
+    "then": 30
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Activate Inferno of the Star Mounts: {R}: CARDNAME gets +1/+0 until end of turn.",
+    "of": 5,
+    "then": 31
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pass priority",
+    "of": 5,
+    "then": 32
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Activate Leafkin Avenger: {T}: Add {G} for each creature you control with power 4 or greater.",
+    "of": 5,
+    "then": 33
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Cast Choose Your Weapon {2}{G}",
+    "of": 4,
+    "then": 34
+   },
+   {
+    "ask": [
+     "choose_modes",
+     "Choose Your Weapon",
+     "Choose modes",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Two-Weapon Fighting — Double target creature's power and toughness until end of turn.",
+    "of": 2,
+    "then": 35
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Choose Your Weapon",
+     "Choose targets",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Inferno of the Star Mounts 7/6 (yours, Battlefield)",
+    "of": 6,
+    "then": 36
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 37
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 38
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Minion of the Mighty",
+     "Combat damage: 6 to divide among the blockers. How much to Faerie Formation 5/4 (Prosper's, Battlefield) (lethal is 4)?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "0",
+    "of": 7,
+    "then": 39
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Activate Belt of Giant Strength: Equip {10} . This ability costs {X} less to activate, where X is the power of the creature it targets. ({10}: Attach to target creature you control. Equip only as a sorcery.)",
+    "of": 4,
+    "then": 40
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Activate Inferno of the Star Mounts: {R}: CARDNAME gets +1/+0 until end of turn.",
+    "of": 3,
+    "then": 41
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 42
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 43
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Activate Mountain: {T}: Add {R}.",
+    "of": 4,
+    "then": 44
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Activate Inferno of the Star Mounts: {R}: CARDNAME gets +1/+0 until end of turn.",
+    "of": 3,
+    "then": 45
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Inferno of the Star Mounts",
+     "Choose targets",
+     "MAIN2"
+    ],
+    "say": "Prosper, 20 life",
+    "of": 6,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Activate Mountain: {T}: Add {R}.",
+    "of": 5,
+    "then": 47
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Activate Inferno of the Star Mounts: {R}: CARDNAME gets +1/+0 until end of turn.",
+    "of": 5,
+    "then": 48
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pass priority",
+    "of": 5,
+    "then": 49
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Activate Leafkin Avenger: {T}: Add {G} for each creature you control with power 4 or greater.",
+    "of": 5,
+    "then": 50
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Cast Choose Your Weapon {2}{G}",
+    "of": 4,
+    "then": 51
+   },
+   {
+    "ask": [
+     "choose_modes",
+     "Choose Your Weapon",
+     "Choose modes",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Two-Weapon Fighting — Double target creature's power and toughness until end of turn.",
+    "of": 2,
+    "then": 52
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Choose Your Weapon",
+     "Choose targets",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Inferno of the Star Mounts 7/6 (yours, Battlefield)",
+    "of": 6,
+    "then": 53
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 54
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 55
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Minion of the Mighty",
+     "Combat damage: 6 to divide among the blockers. How much to Faerie Formation 5/4 (Prosper's, Battlefield) (lethal is 4)?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "0",
+    "of": 7,
+    "then": 56
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Activate Belt of Giant Strength: Equip {10} . This ability costs {X} less to activate, where X is the power of the creature it targets. ({10}: Attach to target creature you control. Equip only as a sorcery.)",
+    "of": 4,
+    "then": 57
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Activate Inferno of the Star Mounts: {R}: CARDNAME gets +1/+0 until end of turn.",
+    "of": 3,
+    "then": 58
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 59
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 60
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Activate Mountain: {T}: Add {R}.",
+    "of": 4,
+    "then": 61
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Activate Inferno of the Star Mounts: {R}: CARDNAME gets +1/+0 until end of turn.",
+    "of": 3,
+    "then": 62
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Inferno of the Star Mounts",
+     "Choose targets",
+     "MAIN2"
+    ],
+    "say": "Prosper, 6 life",
+    "of": 7,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Activate Mountain: {T}: Add {R}.",
+    "of": 5,
+    "then": 64
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Activate Inferno of the Star Mounts: {R}: CARDNAME gets +1/+0 until end of turn.",
+    "of": 5,
+    "then": 65
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pass priority",
+    "of": 5,
+    "then": 66
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Activate Leafkin Avenger: {T}: Add {G} for each creature you control with power 4 or greater.",
+    "of": 5,
+    "then": 67
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Cast Choose Your Weapon {2}{G}",
+    "of": 4,
+    "then": 68
+   },
+   {
+    "ask": [
+     "choose_modes",
+     "Choose Your Weapon",
+     "Choose modes",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Two-Weapon Fighting — Double target creature's power and toughness until end of turn.",
+    "of": 2,
+    "then": 69
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Choose Your Weapon",
+     "Choose targets",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Inferno of the Star Mounts 7/6 (yours, Battlefield)",
+    "of": 5,
+    "then": 70
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 71
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 72
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Minion of the Mighty",
+     "Combat damage: 6 to divide among the blockers. How much to Faerie Token 1/1 (Prosper's, Battlefield) (lethal is 1)?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "0",
+    "of": 7,
+    "then": 73
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Activate Belt of Giant Strength: Equip {10} . This ability costs {X} less to activate, where X is the power of the creature it targets. ({10}: Attach to target creature you control. Equip only as a sorcery.)",
+    "of": 4,
+    "then": 74
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Activate Inferno of the Star Mounts: {R}: CARDNAME gets +1/+0 until end of turn.",
+    "of": 3,
+    "then": 75
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 76
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 77
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Activate Mountain: {T}: Add {R}.",
+    "of": 4,
+    "then": 78
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Activate Inferno of the Star Mounts: {R}: CARDNAME gets +1/+0 until end of turn.",
+    "of": 3,
+    "then": 79
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Inferno of the Star Mounts",
+     "Choose targets",
+     "MAIN2"
+    ],
+    "say": "Prosper, 20 life",
+    "of": 6,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Activate Mountain: {T}: Add {R}.",
+    "of": 5,
+    "then": 81
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Activate Inferno of the Star Mounts: {R}: CARDNAME gets +1/+0 until end of turn.",
+    "of": 5,
+    "then": 82
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pass priority",
+    "of": 5,
+    "then": 83
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Activate Leafkin Avenger: {T}: Add {G} for each creature you control with power 4 or greater.",
+    "of": 5,
+    "then": 84
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Cast Choose Your Weapon {2}{G}",
+    "of": 4,
+    "then": 85
+   },
+   {
+    "ask": [
+     "choose_modes",
+     "Choose Your Weapon",
+     "Choose modes",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Two-Weapon Fighting — Double target creature's power and toughness until end of turn.",
+    "of": 2,
+    "then": 86
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Choose Your Weapon",
+     "Choose targets",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Inferno of the Star Mounts 7/6 (yours, Battlefield)",
+    "of": 5,
+    "then": 87
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 88
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 89
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Inferno of the Star Mounts",
+     "Combat damage: 14 to divide among the blockers. How much to Faerie Formation 5/4 (Prosper's, Battlefield) (lethal is 4)?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "0",
+    "of": 15,
+    "then": 90
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Inferno of the Star Mounts",
+     "Combat damage: 14 to divide among the blockers. How much to Faerie Token 1/1 (Prosper's, Battlefield) (lethal is 1)?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "0",
+    "of": 15,
+    "then": 91
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Activate Belt of Giant Strength: Equip {10} . This ability costs {X} less to activate, where X is the power of the creature it targets. ({10}: Attach to target creature you control. Equip only as a sorcery.)",
+    "of": 4,
+    "then": 92
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Activate Inferno of the Star Mounts: {R}: CARDNAME gets +1/+0 until end of turn.",
+    "of": 3,
+    "then": 93
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 94
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 95
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Activate Mountain: {T}: Add {R}.",
+    "of": 4,
+    "then": 96
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Activate Inferno of the Star Mounts: {R}: CARDNAME gets +1/+0 until end of turn.",
+    "of": 3,
+    "then": 97
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Inferno of the Star Mounts",
+     "Choose targets",
+     "MAIN2"
+    ],
+    "say": "Prosper, 14 life",
+    "of": 7,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Activate Mountain: {T}: Add {R}.",
+    "of": 5,
+    "then": 99
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Activate Inferno of the Star Mounts: {R}: CARDNAME gets +1/+0 until end of turn.",
+    "of": 5,
+    "then": 100
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pass priority",
+    "of": 5,
+    "then": 101
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Activate Leafkin Avenger: {T}: Add {G} for each creature you control with power 4 or greater.",
+    "of": 5,
+    "then": 102
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Cast Choose Your Weapon {2}{G}",
+    "of": 4,
+    "then": 103
+   },
+   {
+    "ask": [
+     "choose_modes",
+     "Choose Your Weapon",
+     "Choose modes",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Two-Weapon Fighting — Double target creature's power and toughness until end of turn.",
+    "of": 2,
+    "then": 104
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Choose Your Weapon",
+     "Choose targets",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Inferno of the Star Mounts 7/6 (yours, Battlefield)",
+    "of": 6,
+    "then": 105
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 106
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 107
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Inferno of the Star Mounts",
+     "Combat damage: 14 to divide among the blockers. How much to Faerie Formation 5/4 (Prosper's, Battlefield) (lethal is 4)?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "0",
+    "of": 15,
+    "then": 108
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Activate Belt of Giant Strength: Equip {10} . This ability costs {X} less to activate, where X is the power of the creature it targets. ({10}: Attach to target creature you control. Equip only as a sorcery.)",
+    "of": 4,
+    "then": 109
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Activate Inferno of the Star Mounts: {R}: CARDNAME gets +1/+0 until end of turn.",
+    "of": 3,
+    "then": 110
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 111
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 112
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Activate Mountain: {T}: Add {R}.",
+    "of": 4,
+    "then": 113
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Activate Inferno of the Star Mounts: {R}: CARDNAME gets +1/+0 until end of turn.",
+    "of": 3,
+    "then": 114
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Inferno of the Star Mounts",
+     "Choose targets",
+     "MAIN2"
+    ],
+    "say": "Prosper, 14 life",
+    "of": 7,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Activate Mountain: {T}: Add {R}.",
+    "of": 5,
+    "then": 116
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Activate Inferno of the Star Mounts: {R}: CARDNAME gets +1/+0 until end of turn.",
+    "of": 5,
+    "then": 117
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pass priority",
+    "of": 5,
+    "then": 118
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Activate Leafkin Avenger: {T}: Add {G} for each creature you control with power 4 or greater.",
+    "of": 5,
+    "then": 119
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Cast Choose Your Weapon {2}{G}",
+    "of": 4,
+    "then": 120
+   },
+   {
+    "ask": [
+     "choose_modes",
+     "Choose Your Weapon",
+     "Choose modes",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Two-Weapon Fighting — Double target creature's power and toughness until end of turn.",
+    "of": 2,
+    "then": 121
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Choose Your Weapon",
+     "Choose targets",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Inferno of the Star Mounts 7/6 (yours, Battlefield)",
+    "of": 5,
+    "then": 122
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 123
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 124
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Activate Belt of Giant Strength: Equip {10} . This ability costs {X} less to activate, where X is the power of the creature it targets. ({10}: Attach to target creature you control. Equip only as a sorcery.)",
+    "of": 4,
+    "then": 125
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Activate Inferno of the Star Mounts: {R}: CARDNAME gets +1/+0 until end of turn.",
+    "of": 3,
+    "then": 126
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 127
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 128
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Activate Mountain: {T}: Add {R}.",
+    "of": 4,
+    "then": 129
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Activate Inferno of the Star Mounts: {R}: CARDNAME gets +1/+0 until end of turn.",
+    "of": 3,
+    "then": 130
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Inferno of the Star Mounts",
+     "Choose targets",
+     "MAIN2"
+    ],
+    "say": "Prosper, 14 life",
+    "of": 6,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Activate Mountain: {T}: Add {R}.",
+    "of": 5,
+    "then": 132
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Activate Inferno of the Star Mounts: {R}: CARDNAME gets +1/+0 until end of turn.",
+    "of": 5,
+    "then": 133
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pass priority",
+    "of": 5,
+    "then": 134
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Activate Leafkin Avenger: {T}: Add {G} for each creature you control with power 4 or greater.",
+    "of": 5,
+    "then": 135
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Cast Choose Your Weapon {2}{G}",
+    "of": 4,
+    "then": 136
+   },
+   {
+    "ask": [
+     "choose_modes",
+     "Choose Your Weapon",
+     "Choose modes",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Two-Weapon Fighting — Double target creature's power and toughness until end of turn.",
+    "of": 2,
+    "then": 137
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Choose Your Weapon",
+     "Choose targets",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Inferno of the Star Mounts 7/6 (yours, Battlefield)",
+    "of": 5,
+    "then": 138
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 139
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 140
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Minion of the Mighty",
+     "Combat damage: 6 to divide among the blockers. How much to Faerie Token 1/1 (Prosper's, Battlefield) (lethal is 1)?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "0",
+    "of": 7,
+    "then": 141
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Activate Belt of Giant Strength: Equip {10} . This ability costs {X} less to activate, where X is the power of the creature it targets. ({10}: Attach to target creature you control. Equip only as a sorcery.)",
+    "of": 4,
+    "then": 142
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Activate Inferno of the Star Mounts: {R}: CARDNAME gets +1/+0 until end of turn.",
+    "of": 3,
+    "then": 143
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 144
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 145
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Activate Mountain: {T}: Add {R}.",
+    "of": 4,
+    "then": 146
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Activate Inferno of the Star Mounts: {R}: CARDNAME gets +1/+0 until end of turn.",
+    "of": 3,
+    "then": 147
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Inferno of the Star Mounts",
+     "Choose targets",
+     "MAIN2"
+    ],
+    "say": "Prosper, 6 life",
+    "of": 7,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Activate Mountain: {T}: Add {R}.",
+    "of": 5,
+    "then": 149
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Activate Inferno of the Star Mounts: {R}: CARDNAME gets +1/+0 until end of turn.",
+    "of": 5,
+    "then": 150
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pass priority",
+    "of": 5,
+    "then": 151
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Activate Leafkin Avenger: {T}: Add {G} for each creature you control with power 4 or greater.",
+    "of": 5,
+    "then": 152
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Cast Choose Your Weapon {2}{G}",
+    "of": 4,
+    "then": 153
+   },
+   {
+    "ask": [
+     "choose_modes",
+     "Choose Your Weapon",
+     "Choose modes",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Two-Weapon Fighting — Double target creature's power and toughness until end of turn.",
+    "of": 2,
+    "then": 154
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Choose Your Weapon",
+     "Choose targets",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Inferno of the Star Mounts 7/6 (yours, Battlefield)",
+    "of": 5,
+    "then": 155
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 156
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 157
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Inferno of the Star Mounts",
+     "Combat damage: 14 to divide among the blockers. How much to Faerie Token 1/1 (Prosper's, Battlefield) (lethal is 1)?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "0",
+    "of": 15,
+    "then": 158
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Activate Belt of Giant Strength: Equip {10} . This ability costs {X} less to activate, where X is the power of the creature it targets. ({10}: Attach to target creature you control. Equip only as a sorcery.)",
+    "of": 4,
+    "then": 159
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Activate Inferno of the Star Mounts: {R}: CARDNAME gets +1/+0 until end of turn.",
+    "of": 3,
+    "then": 160
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 161
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 162
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Activate Mountain: {T}: Add {R}.",
+    "of": 4,
+    "then": 163
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Activate Inferno of the Star Mounts: {R}: CARDNAME gets +1/+0 until end of turn.",
+    "of": 3,
+    "then": 164
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Inferno of the Star Mounts",
+     "Choose targets",
+     "MAIN2"
+    ],
+    "say": "Prosper, 14 life",
+    "of": 7,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Activate Mountain: {T}: Add {R}.",
+    "of": 5,
+    "then": 166
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Activate Inferno of the Star Mounts: {R}: CARDNAME gets +1/+0 until end of turn.",
+    "of": 5,
+    "then": 167
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pass priority",
+    "of": 5,
+    "then": 168
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Activate Leafkin Avenger: {T}: Add {G} for each creature you control with power 4 or greater.",
+    "of": 5,
+    "then": 169
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Cast Choose Your Weapon {2}{G}",
+    "of": 4,
+    "then": 170
+   },
+   {
+    "ask": [
+     "choose_modes",
+     "Choose Your Weapon",
+     "Choose modes",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Two-Weapon Fighting — Double target creature's power and toughness until end of turn.",
+    "of": 2,
+    "then": 171
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Choose Your Weapon",
+     "Choose targets",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Inferno of the Star Mounts 7/6 (yours, Battlefield)",
+    "of": 6,
+    "then": 172
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 173
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 174
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Activate Belt of Giant Strength: Equip {10} . This ability costs {X} less to activate, where X is the power of the creature it targets. ({10}: Attach to target creature you control. Equip only as a sorcery.)",
+    "of": 4,
+    "then": 175
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Activate Inferno of the Star Mounts: {R}: CARDNAME gets +1/+0 until end of turn.",
+    "of": 3,
+    "then": 176
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 177
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 178
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Activate Mountain: {T}: Add {R}.",
+    "of": 4,
+    "then": 179
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Activate Inferno of the Star Mounts: {R}: CARDNAME gets +1/+0 until end of turn.",
+    "of": 3,
+    "then": 180
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Inferno of the Star Mounts",
+     "Choose targets",
+     "MAIN2"
+    ],
+    "say": "Prosper, 14 life",
+    "of": 7,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Activate Mountain: {T}: Add {R}.",
+    "of": 5,
+    "then": 182
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Activate Inferno of the Star Mounts: {R}: CARDNAME gets +1/+0 until end of turn.",
+    "of": 5,
+    "then": 183
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pass priority",
+    "of": 5,
+    "then": 184
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Activate Leafkin Avenger: {T}: Add {G} for each creature you control with power 4 or greater.",
+    "of": 5,
+    "then": 185
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Cast Choose Your Weapon {2}{G}",
+    "of": 4,
+    "then": 186
+   },
+   {
+    "ask": [
+     "choose_modes",
+     "Choose Your Weapon",
+     "Choose modes",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Two-Weapon Fighting — Double target creature's power and toughness until end of turn.",
+    "of": 2,
+    "then": 187
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Choose Your Weapon",
+     "Choose targets",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Inferno of the Star Mounts 7/6 (yours, Battlefield)",
+    "of": 5,
+    "then": 188
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 189
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": -1
+   }
+  ],
+  "cards": [
+   "Belt of Giant Strength",
+   "Choose Your Weapon",
+   "Forest",
+   "Inferno of the Star Mounts",
+   "Leafkin Avenger",
+   "Mountain",
+   "Titanic Growth"
+  ],
+  "library": "shown",
+  "runs": 54,
+  "opponents_questions": 1,
+  "whole": true
+ },
+ "source": {
+  "published": "Possibility Storm - Adventures in the Forgotten Realms #01",
+  "url": "https://i1.wp.com/www.possibilitystorm.com/wp-content/uploads/2021/07/179.-AFR1-scaled.jpg"
+ },
+ "position": {
+  "names": [
+   "Xenagos",
+   "Prosper"
+  ],
+  "round": 6,
+  "board": [
+   "p0life=20",
+   "p1life=20",
+   "turn=1",
+   "activeplayer=p0",
+   "activephase=MAIN1",
+   "p0hand=Choose Your Weapon;Old Gnawbone;Inferno of the Star Mounts;Titanic Growth",
+   "p0battlefield=Minion of the Mighty|Counters:P1P1=2;Leafkin Avenger;Belt of Giant Strength;Forest;Forest;Mountain;Mountain;Mountain",
+   "p1battlefield=Faerie Formation",
+   "p1precast=Faerie Formation:CustomScript:DB$ Token | TokenScript$ u_1_1_faerie_flying;Faerie Formation:CustomScript:DB$ Token | TokenScript$ u_1_1_faerie_flying",
+   "removesummoningsickness=true",
+   "p0library=Plains;Island;Swamp;Mountain;Forest;Plains;Island;Swamp;Mountain;Forest;Plains;Island;Swamp;Mountain;Forest;Plains;Island;Swamp;Mountain;Forest",
+   "p1library=Plains;Island;Swamp;Mountain;Forest;Plains;Island;Swamp;Mountain;Forest;Plains;Island;Swamp;Mountain;Forest;Plains;Island;Swamp;Mountain;Forest",
+   "p0command=Xenagos, God of Revels|IsCommander",
+   "p1command=Prosper, Tome-Bound|IsCommander"
+  ],
+  "copies": [],
+  "commander_damage": [],
+  "commander_casts": [
+   {
+    "owner": 0,
+    "commander": "Xenagos, God of Revels",
+    "n": 4
+   },
+   {
+    "owner": 1,
+    "commander": "Prosper, Tome-Bound",
+    "n": 4
+   }
+  ],
+  "tap_by_hand": true
+ }
+}

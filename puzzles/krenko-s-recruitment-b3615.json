@@ -62,7 +62,7 @@
       "power": 3,
       "toughness": 3,
       "keywords": [
-       "Echo:4 R R"
+       "Echo {4}{R}{R}"
       ]
      },
      {
@@ -685,7 +685,20 @@
   "forge_ai_wins_unopposed": false,
   "random_wins_unopposed": "0/20"
  },
- "measure": {},
+ "measure": {
+  "score": 0.0,
+  "bits": 0.0,
+  "decisions": 88,
+  "losing": 0,
+  "trapped": 0,
+  "plays": 18,
+  "forks": 0,
+  "first": [
+   8,
+   8
+  ],
+  "pages": 88
+ },
  "proof": {
   "book": [
    {
@@ -1444,7 +1457,7 @@
      "MAIN1"
     ],
     "say": "Activate Krenko, Mob Boss: {T}: Create X 1/1 red Goblin creature tokens, where X is the number of Goblins you control.",
-    "of": 4,
+    "of": 5,
     "then": 69
    },
    {
@@ -1587,7 +1600,7 @@
      "MAIN1"
     ],
     "say": "Pass priority",
-    "of": 1,
+    "of": 2,
     "then": 82
    },
    {
@@ -1598,7 +1611,7 @@
      "MAIN1"
     ],
     "say": "Pass priority",
-    "of": 1,
+    "of": 2,
     "then": 83
    },
    {
@@ -1609,7 +1622,7 @@
      "MAIN1"
     ],
     "say": "Pass priority (go on to the next step)",
-    "of": 1,
+    "of": 2,
     "then": 84
    },
    {
@@ -1619,7 +1632,7 @@
      "Declare attackers: one choice for each creature that can attack",
      "COMBAT_DECLARE_ATTACKERS"
     ],
-    "say": "Goblin Piledriver 4/2 [Haste, Protection from blue]: Attack Wrexial, 40 life, 0 untapped creature(s) / Goblin Pyromancer 5/2 [Haste]: Attack Wrexial, 40 life, 0 untapped creature(s) / Goblin Recruiter 4/1 [Haste]: Attack Wrexial, 40 life, 0 untapped creature(s) / Goblin Ringleader 5/2 [Haste]: Attack Wrexial, 40 life, 0 untapped creature(s) / Goblin Token 4/1 [Haste]: Attack Wrexial, 40 life, 0 untapped creature(s) / Goblin Token 4/1 [Haste]: Attack Wrexial, 40 life, 0 untapped creature(s) / Goblin Token 4/1 [Haste]: Attack Wrexial, 40 life, 0 untapped creature(s) / Goblin Token 4/1 [Haste]: Attack Wrexial, 40 life, 0 untapped creature(s) / Goblin Token 4/1 [Haste]: Attack Wrexial, 40 life, 0 untapped creature(s) / Goblin Warchief 5/2 [Haste]: Attack Wrexial, 40 life, 0 untapped creature(s) / Skirk Prospector 4/1 [Haste]: Attack Wrexial, 40 life, 0 untapped creature(s)",
+    "say": "Goblin Piledriver 4/2 [Haste, Protection from from blue]: Attack Wrexial, 40 life, 0 untapped creature(s) / Goblin Pyromancer 5/2 [Haste]: Attack Wrexial, 40 life, 0 untapped creature(s) / Goblin Recruiter 4/1 [Haste]: Attack Wrexial, 40 life, 0 untapped creature(s) / Goblin Ringleader 5/2 [Haste]: Attack Wrexial, 40 life, 0 untapped creature(s) / Goblin Token 4/1 [Haste]: Attack Wrexial, 40 life, 0 untapped creature(s) / Goblin Token 4/1 [Haste]: Attack Wrexial, 40 life, 0 untapped creature(s) / Goblin Token 4/1 [Haste]: Attack Wrexial, 40 life, 0 untapped creature(s) / Goblin Token 4/1 [Haste]: Attack Wrexial, 40 life, 0 untapped creature(s) / Goblin Token 4/1 [Haste]: Attack Wrexial, 40 life, 0 untapped creature(s) / Goblin Warchief 5/2 [Haste]: Attack Wrexial, 40 life, 0 untapped creature(s) / Skirk Prospector 4/1 [Haste]: Attack Wrexial, 40 life, 0 untapped creature(s)",
     "of": 60,
     "then": 85
    },
@@ -1631,7 +1644,7 @@
      "COMBAT_DECLARE_ATTACKERS"
     ],
     "say": "Pass priority",
-    "of": 1,
+    "of": 2,
     "then": 86
    },
    {
@@ -1642,7 +1655,7 @@
      "COMBAT_DECLARE_ATTACKERS"
     ],
     "say": "Pass priority",
-    "of": 1,
+    "of": 2,
     "then": 87
    },
    {
@@ -1653,7 +1666,7 @@
      "COMBAT_DECLARE_BLOCKERS"
     ],
     "say": "Pass priority",
-    "of": 1,
+    "of": 2,
     "then": -1
    }
   ],

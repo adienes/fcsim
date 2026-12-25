@@ -81,7 +81,10 @@
       "types": "Enchantment - Aura",
       "text": "Enchant creature you control\\nEnchanted creature has \"{T}: This creature deals 1 damage to any target.\"\\nSacrifice Fire Whip: Fire Whip deals 1 damage to any target.",
       "attached_to": "Ashcoat Bear",
-      "attached_to_id": 10
+      "attached_to_id": 10,
+      "keywords": [
+       "Enchant creature you control"
+      ]
      },
      {
       "id": 12,
@@ -91,7 +94,7 @@
       "power": 5,
       "toughness": 5,
       "keywords": [
-       "Suspend:5:G"
+       "Suspend 5—{G}"
       ]
      }
     ],
@@ -223,7 +226,20 @@
   "forge_ai_wins_unopposed": true,
   "random_wins_unopposed": "9/20"
  },
- "measure": {},
+ "measure": {
+  "score": 38.9,
+  "bits": 8.8,
+  "decisions": 7,
+  "losing": 7,
+  "trapped": 7,
+  "plays": 2,
+  "forks": 0,
+  "first": [
+   2,
+   3
+  ],
+  "pages": 7
+ },
  "proof": {
   "book": [
    {
@@ -244,7 +260,7 @@
      "Declare attackers: one choice for each creature that can attack",
      "COMBAT_DECLARE_ATTACKERS"
     ],
-    "say": "Ashcoat Bear 2/2 [Flash]: Don't attack / Durkwood Baloth 5/5 [Suspend:5:G]: Attack Heliod, 4 life, 1 untapped creature(s)",
+    "say": "Ashcoat Bear 2/2 [Flash]: Don't attack / Durkwood Baloth 5/5 [Suspend 5—{G}]: Attack Heliod, 4 life, 1 untapped creature(s)",
     "of": 4,
     "then": 2
    },

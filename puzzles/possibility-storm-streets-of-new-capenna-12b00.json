@@ -58,7 +58,7 @@
       "toughness": 5,
       "keywords": [
        "Flying",
-       "Ward:1"
+       "Ward {1}"
       ],
       "counters": {
        "+1/+1": 1
@@ -81,7 +81,7 @@
       "types": "Artifact - Vehicle",
       "text": "{5}, Exile Mechtitan Core and four other artifact creatures and/or Vehicles you control: Create Mechtitan, a legendary 10/10 Construct artifact creature token with flying, vigilance, trample, lifelink, and haste that's all colors. When that token leaves the battlefield, return all cards exiled with Mechtitan Core except Mechtitan Core to the battlefield tapped under their owners' control.\\nCrew 2",
       "keywords": [
-       "Crew:2"
+       "Crew 2"
       ]
      },
      {
@@ -91,7 +91,7 @@
       "text": "Menace\\nWhen Surgehacker Mech enters, it deals damage equal to twice the number of Vehicles you control to target creature or planeswalker an opponent controls.\\nCrew 4",
       "keywords": [
        "Menace",
-       "Crew:4"
+       "Crew 4"
       ]
      },
      {
@@ -241,7 +241,7 @@
       "toughness": 5,
       "keywords": [
        "Flying",
-       "Ward:4"
+       "Ward {4}"
       ]
      },
      {
@@ -661,7 +661,7 @@
      "Declare attackers: one choice for each creature that can attack",
      "COMBAT_DECLARE_ATTACKERS"
     ],
-    "say": "Getaway Car 4/3 [Crew:1, Haste]: Attack Urza, 14 life, 2 untapped creature(s) / Oswald Fiddlebender 3/3: Attack Urza, 14 life, 2 untapped creature(s) / Raffine, Scheming Seer 2/5 [Flying, Ward:1]: Attack Urza, 14 life, 2 untapped creature(s) / Surgehacker Mech 5/5 [Crew:4, Menace]: Attack Urza, 14 life, 2 untapped creature(s)",
+    "say": "Getaway Car 4/3 [Crew 1, Haste]: Attack Urza, 14 life, 2 untapped creature(s) / Oswald Fiddlebender 3/3: Attack Urza, 14 life, 2 untapped creature(s) / Raffine, Scheming Seer 2/5 [Flying, Ward {1}]: Attack Urza, 14 life, 2 untapped creature(s) / Surgehacker Mech 5/5 [Crew 4, Menace]: Attack Urza, 14 life, 2 untapped creature(s)",
     "of": 16,
     "then": 27
    },
@@ -706,7 +706,7 @@
      "COMBAT_DECLARE_ATTACKERS"
     ],
     "say": "Getaway Car {3} — Artifact - Vehicle / Murder {1}{B}{B} — Instant / Raffine, Scheming Seer {W}{U}{B} — Legendary Creature - Sphinx Demon / Vampire's Kiss {1}{B} — Sorcery",
-    "of": 36,
+    "of": 35,
     "then": 31
    },
    {
@@ -739,11 +739,11 @@
      "COMBAT_DECLARE_BLOCKERS"
     ],
     "if": {
-     "Iymrith, Desert Doom 5/5 [Flying, Ward:4]: Block Alela's Raffine, Scheming Seer 2/5 [Flying, Ward:1] (attacking you)": -1,
-     "Iymrith, Desert Doom 5/5 [Flying, Ward:4]: Block Alela's Oswald Fiddlebender 3/3 (attacking you)": -1,
-     "Iymrith, Desert Doom 5/5 [Flying, Ward:4]: Block Alela's Surgehacker Mech 9/9 [Crew:4, Menace] (attacking you)": -1,
-     "Iymrith, Desert Doom 5/5 [Flying, Ward:4]: Block Alela's Getaway Car 4/3 [Crew:1, Haste] (attacking you)": -1,
-     "Iymrith, Desert Doom 5/5 [Flying, Ward:4]: Don't block": -1
+     "Iymrith, Desert Doom 5/5 [Flying, Ward {4}]: Block Alela's Raffine, Scheming Seer 2/5 [Flying, Ward {1}] (attacking you)": -1,
+     "Iymrith, Desert Doom 5/5 [Flying, Ward {4}]: Block Alela's Oswald Fiddlebender 3/3 (attacking you)": -1,
+     "Iymrith, Desert Doom 5/5 [Flying, Ward {4}]: Block Alela's Surgehacker Mech 9/9 [Crew 4, Menace] (attacking you)": -1,
+     "Iymrith, Desert Doom 5/5 [Flying, Ward {4}]: Block Alela's Getaway Car 4/3 [Crew 1, Haste] (attacking you)": -1,
+     "Iymrith, Desert Doom 5/5 [Flying, Ward {4}]: Don't block": -1
     }
    }
   ],
@@ -1054,7 +1054,7 @@
       "Declare attackers: one choice for each creature that can attack",
       "COMBAT_DECLARE_ATTACKERS"
      ],
-     "say": "Getaway Car 4/3 [Crew:1, Haste]: Attack Urza, 14 life, 2 untapped creature(s) / Oswald Fiddlebender 3/3: Attack Urza, 14 life, 2 untapped creature(s) / Raffine, Scheming Seer 2/5 [Flying, Ward:1]: Attack Urza, 14 life, 2 untapped creature(s) / Surgehacker Mech 5/5 [Crew:4, Menace]: Attack Urza, 14 life, 2 untapped creature(s)",
+     "say": "Getaway Car 4/3 [Crew 1, Haste]: Attack Urza, 14 life, 2 untapped creature(s) / Oswald Fiddlebender 3/3: Attack Urza, 14 life, 2 untapped creature(s) / Raffine, Scheming Seer 2/5 [Flying, Ward {1}]: Attack Urza, 14 life, 2 untapped creature(s) / Surgehacker Mech 5/5 [Crew 4, Menace]: Attack Urza, 14 life, 2 untapped creature(s)",
      "of": 16,
      "then": 27
     },
@@ -1132,11 +1132,11 @@
       "COMBAT_DECLARE_BLOCKERS"
      ],
      "if": {
-      "Iymrith, Desert Doom 5/5 [Flying, Ward:4]: Block Alela's Raffine, Scheming Seer 2/5 [Flying, Ward:1] (attacking you)": -1,
-      "Iymrith, Desert Doom 5/5 [Flying, Ward:4]: Block Alela's Oswald Fiddlebender 3/3 (attacking you)": -1,
-      "Iymrith, Desert Doom 5/5 [Flying, Ward:4]: Block Alela's Surgehacker Mech 9/9 [Crew:4, Menace] (attacking you)": -1,
-      "Iymrith, Desert Doom 5/5 [Flying, Ward:4]: Block Alela's Getaway Car 4/3 [Crew:1, Haste] (attacking you)": -1,
-      "Iymrith, Desert Doom 5/5 [Flying, Ward:4]: Don't block": -1
+      "Iymrith, Desert Doom 5/5 [Flying, Ward {4}]: Block Alela's Raffine, Scheming Seer 2/5 [Flying, Ward {1}] (attacking you)": -1,
+      "Iymrith, Desert Doom 5/5 [Flying, Ward {4}]: Block Alela's Oswald Fiddlebender 3/3 (attacking you)": -1,
+      "Iymrith, Desert Doom 5/5 [Flying, Ward {4}]: Block Alela's Surgehacker Mech 9/9 [Crew 4, Menace] (attacking you)": -1,
+      "Iymrith, Desert Doom 5/5 [Flying, Ward {4}]: Block Alela's Getaway Car 4/3 [Crew 1, Haste] (attacking you)": -1,
+      "Iymrith, Desert Doom 5/5 [Flying, Ward {4}]: Don't block": -1
      }
     }
    ]

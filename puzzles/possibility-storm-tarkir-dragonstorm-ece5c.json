@@ -1,0 +1,1822 @@
+{
+ "id": "possibility-storm-tarkir-dragonstorm-ece5c",
+ "scored": "won if the game is won before an opponent takes a turn, or by its draw from an empty library",
+ "to_move": "Atraxa",
+ "commander": [
+  "Atraxa, Praetors' Voice"
+ ],
+ "theme": "Possibility Storm - Tarkir: Dragonstorm #04",
+ "shown": {
+  "hands": true,
+  "library": true
+ },
+ "view": {
+  "turn": 1,
+  "round": 6,
+  "phase": "MAIN1",
+  "active_player": "Atraxa",
+  "priority_player": "Atraxa",
+  "viewer": "Atraxa",
+  "is_your_turn": true,
+  "players": [
+   {
+    "name": "Atraxa",
+    "life": 20,
+    "alive": true,
+    "hand_count": 5,
+    "library_count": 30,
+    "lands_played_this_turn": 0,
+    "max_land_plays": 1,
+    "command_zone": [
+     {
+      "id": 44,
+      "name": "Atraxa, Praetors' Voice",
+      "mana_cost": "{G}{W}{U}{B}",
+      "mana_value": 4,
+      "types": "Legendary Creature - Phyrexian Angel Horror",
+      "is_commander": true,
+      "times_cast": 4,
+      "text": "Flying, vigilance, deathtouch, lifelink\\nAt the beginning of your end step, proliferate. (Choose any number of permanents and/or players, then give each another counter of each kind already there.)"
+     }
+    ],
+    "battlefield": [
+     {
+      "id": 36,
+      "name": "Warden of the Grove",
+      "types": "Creature - Hydra",
+      "text": "At the beginning of your end step, put a +1/+1 counter on this creature.\\nWhenever another nontoken creature you control enters, it endures X, where X is the number of counters on this creature. (Put X +1/+1 counters on the creature that entered or create an X/X white Spirit creature token.)",
+      "power": 3,
+      "toughness": 3,
+      "keywords": [
+       "Trample"
+      ],
+      "counters": {
+       "+1/+1": 1
+      }
+     },
+     {
+      "id": 37,
+      "name": "Surrak and Goreclaw",
+      "types": "Legendary Creature - Human Bear",
+      "text": "Trample\\nOther creatures you control have trample.\\nWhenever another nontoken creature you control enters, put a +1/+1 counter on it. It gains haste until end of turn.",
+      "power": 6,
+      "toughness": 5,
+      "keywords": [
+       "Trample"
+      ]
+     },
+     {
+      "id": 38,
+      "name": "Swamp",
+      "types": "Basic Land - Swamp",
+      "text": "({T}: Add {B}.)"
+     },
+     {
+      "id": 39,
+      "name": "Swamp",
+      "types": "Basic Land - Swamp",
+      "text": "({T}: Add {B}.)"
+     },
+     {
+      "id": 40,
+      "name": "Swamp",
+      "types": "Basic Land - Swamp",
+      "text": "({T}: Add {B}.)"
+     },
+     {
+      "id": 41,
+      "name": "Sandsteppe Citadel",
+      "types": "Land",
+      "text": "Sandsteppe Citadel enters tapped.\\n{T}: Add {W}, {B}, or {G}."
+     },
+     {
+      "id": 42,
+      "name": "Sandsteppe Citadel",
+      "types": "Land",
+      "text": "Sandsteppe Citadel enters tapped.\\n{T}: Add {W}, {B}, or {G}."
+     },
+     {
+      "id": 43,
+      "name": "Sandsteppe Citadel",
+      "types": "Land",
+      "text": "Sandsteppe Citadel enters tapped.\\n{T}: Add {W}, {B}, or {G}."
+     }
+    ],
+    "lands_total": 6,
+    "lands_untapped": 6,
+    "mana_available": 6,
+    "mana_sources": [
+     "Swamp: {T}: Add {B}.",
+     "Swamp: {T}: Add {B}.",
+     "Swamp: {T}: Add {B}.",
+     "Sandsteppe Citadel: {T}: Add {W}, {B}, or {G}.",
+     "Sandsteppe Citadel: {T}: Add {W}, {B}, or {G}.",
+     "Sandsteppe Citadel: {T}: Add {W}, {B}, or {G}."
+    ],
+    "graveyard": [],
+    "graveyard_count": 0,
+    "known_library": [
+     {
+      "name": "Opt",
+      "from_top": 1
+     },
+     {
+      "name": "Opt",
+      "from_bottom": 1
+     },
+     {
+      "name": "Opt",
+      "from_top": 2
+     },
+     {
+      "name": "Opt",
+      "from_bottom": 2
+     },
+     {
+      "name": "Opt",
+      "from_top": 3
+     },
+     {
+      "name": "Opt",
+      "from_bottom": 3
+     },
+     {
+      "name": "Opt",
+      "from_top": 4
+     },
+     {
+      "name": "Opt",
+      "from_bottom": 4
+     },
+     {
+      "name": "Opt",
+      "from_top": 5
+     },
+     {
+      "name": "Opt",
+      "from_bottom": 5
+     },
+     {
+      "name": "Opt",
+      "from_top": 6
+     },
+     {
+      "name": "Opt",
+      "from_bottom": 6
+     },
+     {
+      "name": "Opt",
+      "from_top": 7
+     },
+     {
+      "name": "Opt",
+      "from_bottom": 7
+     },
+     {
+      "name": "Opt",
+      "from_top": 8
+     },
+     {
+      "name": "Opt",
+      "from_bottom": 8
+     },
+     {
+      "name": "Opt",
+      "from_top": 9
+     },
+     {
+      "name": "Opt",
+      "from_bottom": 9
+     },
+     {
+      "name": "Opt",
+      "from_top": 10
+     },
+     {
+      "name": "Opt",
+      "from_bottom": 10
+     },
+     {
+      "name": "Opt",
+      "from_top": 11
+     },
+     {
+      "name": "Opt",
+      "from_bottom": 11
+     },
+     {
+      "name": "Opt",
+      "from_top": 12
+     },
+     {
+      "name": "Opt",
+      "from_bottom": 12
+     },
+     {
+      "name": "Opt",
+      "from_top": 13
+     },
+     {
+      "name": "Opt",
+      "from_bottom": 13
+     },
+     {
+      "name": "Opt",
+      "from_top": 14
+     },
+     {
+      "name": "Opt",
+      "from_bottom": 14
+     },
+     {
+      "name": "Opt",
+      "from_top": 15
+     },
+     {
+      "name": "Opt",
+      "from_bottom": 15
+     }
+    ]
+   },
+   {
+    "name": "Krenko",
+    "life": 16,
+    "alive": true,
+    "hand_count": 0,
+    "library_count": 20,
+    "lands_played_this_turn": 0,
+    "max_land_plays": 1,
+    "command_zone": [
+     {
+      "id": 68,
+      "name": "Krenko, Mob Boss",
+      "mana_cost": "{2}{R}{R}",
+      "mana_value": 4,
+      "types": "Legendary Creature - Goblin Warrior",
+      "is_commander": true,
+      "times_cast": 4,
+      "text": "{T}: Create X 1/1 red Goblin creature tokens, where X is the number of Goblins you control."
+     }
+    ],
+    "battlefield": [
+     {
+      "id": 67,
+      "name": "Inspirited Vanguard",
+      "types": "Creature - Human Soldier",
+      "text": "Whenever this creature enters or attacks, it endures 2. (Put two +1/+1 counters on it or create a 2/2 white Spirit creature token.)",
+      "power": 3,
+      "toughness": 2
+     },
+     {
+      "id": 73,
+      "name": "Spirit Token",
+      "types": "Creature - Spirit",
+      "power": 2,
+      "toughness": 2
+     },
+     {
+      "id": 76,
+      "name": "Spirit Token",
+      "types": "Creature - Spirit",
+      "power": 2,
+      "toughness": 2
+     }
+    ],
+    "lands_total": 0,
+    "lands_untapped": 0,
+    "mana_available": 0,
+    "graveyard": [],
+    "graveyard_count": 0
+   }
+  ],
+  "hand": [
+   {
+    "id": 1,
+    "name": "Caustic Exhale",
+    "mana_cost": "{B}",
+    "mana_value": 1,
+    "types": "Instant",
+    "oracle_text": "As an additional cost to cast this spell, behold a Dragon or pay {1}. (To behold a Dragon, choose a Dragon you control or reveal a Dragon card from your hand.)\\nTarget creature gets -3/-3 until end of turn."
+   },
+   {
+    "id": 2,
+    "name": "Hollowmurk Siege",
+    "mana_cost": "{B}{G}",
+    "mana_value": 2,
+    "types": "Enchantment",
+    "oracle_text": "As this enchantment enters, choose Sultai or Abzan.\\n• Sultai — Whenever a counter is put on a creature you control, draw a card. This ability triggers only once each turn.\\n• Abzan — Whenever you attack, put a +1/+1 counter on target attacking creature. It gains menace until end of turn."
+   },
+   {
+    "id": 3,
+    "name": "Stalwart Successor",
+    "mana_cost": "{1}{B}{G}",
+    "mana_value": 3,
+    "types": "Creature - Human Warrior",
+    "oracle_text": "Menace (This creature can't be blocked except by two or more creatures.)\\nWhenever one or more counters are put on a creature you control, if it's the first time counters have been put on that creature this turn, put a +1/+1 counter on that creature.",
+    "power": 3,
+    "toughness": 2
+   },
+   {
+    "id": 4,
+    "name": "Armament Dragon",
+    "mana_cost": "{3}{W}{B}{G}",
+    "mana_value": 6,
+    "types": "Creature - Dragon",
+    "oracle_text": "Flying\\nWhen this creature enters, distribute three +1/+1 counters among one, two, or three target creatures you control.",
+    "power": 3,
+    "toughness": 4
+   },
+   {
+    "id": 5,
+    "name": "Reputable Merchant",
+    "mana_cost": "{2/W}{2/B}{2/G}",
+    "mana_value": 6,
+    "types": "Creature - Human Citizen",
+    "oracle_text": "When this creature enters or dies, put a +1/+1 counter on target creature you control.",
+    "power": 2,
+    "toughness": 2
+   }
+  ],
+  "stack": [],
+  "recent_log": [],
+  "log_size": 6,
+  "known_texts": {
+   "Opt": "{U} [Instant] Scry 1.\\nDraw a card."
+  }
+ },
+ "kind": {
+  "opponents": 1,
+  "their_life": {
+   "Krenko": 16
+  },
+  "won_by": [
+   "combat damage"
+  ],
+  "plays": 3,
+  "questions": 7,
+  "extra_turns": 0,
+  "shuffles": 0,
+  "attack_wins": "no",
+  "forge_ai_wins_unopposed": false,
+  "random_wins_unopposed": "1/20"
+ },
+ "measure": {},
+ "proof": {
+  "book": [
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Stalwart Successor {1}{B}{G}",
+    "of": 7,
+    "then": 1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 2
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "",
+     "Order your simultaneous triggers: list all of them, the first to resolve first",
+     "MAIN1"
+    ],
+    "say": "Warden of the Grove (trigger) / Surrak and Goreclaw (trigger)",
+    "of": 1,
+    "then": 3
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 4
+   },
+   {
+    "ask": [
+     "confirm",
+     "Warden of the Grove",
+     "Yes or no",
+     "MAIN1"
+    ],
+    "say": "Yes",
+    "of": 2,
+    "then": 5
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 6
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 7
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Reputable Merchant {2/W}{2/B}{2/G}",
+    "of": 5,
+    "then": 8
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "",
+     "Order your simultaneous triggers: list all of them, the first to resolve first",
+     "MAIN1"
+    ],
+    "say": "Reputable Merchant (trigger) / Warden of the Grove (trigger) / Surrak and Goreclaw (trigger)",
+    "of": 2,
+    "then": 9
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Reputable Merchant",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Warden of the Grove 3/3 (yours, Battlefield)",
+    "of": 4,
+    "then": 10
+   },
+   {
+    "ask": [
+     "confirm",
+     "Warden of the Grove",
+     "Yes or no",
+     "MAIN1"
+    ],
+    "say": "Yes",
+    "of": 2,
+    "then": 11
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Reputable Merchant 7/7 [Haste, Trample]: Attack Krenko, 16 life, 3 untapped creature(s) / Stalwart Successor 6/5 [Haste, Menace, Trample]: Attack Krenko, 16 life, 3 untapped creature(s) / Surrak and Goreclaw 6/5 [Trample]: Attack Krenko, 16 life, 3 untapped creature(s) / Warden of the Grove 5/5 [Trample]: Attack Krenko, 16 life, 3 untapped creature(s)",
+    "of": 16,
+    "then": 12
+   },
+   {
+    "ask": [
+     "declare_blockers",
+     "",
+     "Declare blockers: one choice for each creature that can block",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Inspirited Vanguard 3/2: Block Atraxa's Warden of the Grove 5/5 [Trample] (attacking you) / Spirit Token 2/2: Block Atraxa's Warden of the Grove 5/5 [Trample] (attacking you) / Spirit Token 2/2: Block Atraxa's Warden of the Grove 5/5 [Trample] (attacking you)": 13,
+     "Inspirited Vanguard 3/2: Block Atraxa's Warden of the Grove 5/5 [Trample] (attacking you) / Spirit Token 2/2: Block Atraxa's Surrak and Goreclaw 6/5 [Trample] (attacking you) / Spirit Token 2/2: Block Atraxa's Warden of the Grove 5/5 [Trample] (attacking you)": 15,
+     "Inspirited Vanguard 3/2: Block Atraxa's Warden of the Grove 5/5 [Trample] (attacking you) / Spirit Token 2/2: Block Atraxa's Stalwart Successor 6/5 [Haste, Menace, Trample] (attacking you) / Spirit Token 2/2: Block Atraxa's Warden of the Grove 5/5 [Trample] (attacking you)": -1,
+     "Inspirited Vanguard 3/2: Block Atraxa's Warden of the Grove 5/5 [Trample] (attacking you) / Spirit Token 2/2: Block Atraxa's Reputable Merchant 7/7 [Haste, Trample] (attacking you) / Spirit Token 2/2: Block Atraxa's Warden of the Grove 5/5 [Trample] (attacking you)": 18,
+     "Inspirited Vanguard 3/2: Block Atraxa's Warden of the Grove 5/5 [Trample] (attacking you) / Spirit Token 2/2: Block Atraxa's Warden of the Grove 5/5 [Trample] (attacking you) / Spirit Token 2/2: Don't block": 21,
+     "Inspirited Vanguard 3/2: Block Atraxa's Warden of the Grove 5/5 [Trample] (attacking you) / Spirit Token 2/2: Block Atraxa's Surrak and Goreclaw 6/5 [Trample] (attacking you) / Spirit Token 2/2: Block Atraxa's Surrak and Goreclaw 6/5 [Trample] (attacking you)": 23,
+     "Inspirited Vanguard 3/2: Block Atraxa's Warden of the Grove 5/5 [Trample] (attacking you) / Spirit Token 2/2: Block Atraxa's Stalwart Successor 6/5 [Haste, Menace, Trample] (attacking you) / Spirit Token 2/2: Block Atraxa's Surrak and Goreclaw 6/5 [Trample] (attacking you)": -1,
+     "Inspirited Vanguard 3/2: Block Atraxa's Warden of the Grove 5/5 [Trample] (attacking you) / Spirit Token 2/2: Block Atraxa's Reputable Merchant 7/7 [Haste, Trample] (attacking you) / Spirit Token 2/2: Block Atraxa's Surrak and Goreclaw 6/5 [Trample] (attacking you)": 26,
+     "Inspirited Vanguard 3/2: Block Atraxa's Warden of the Grove 5/5 [Trample] (attacking you) / Spirit Token 2/2: Block Atraxa's Surrak and Goreclaw 6/5 [Trample] (attacking you) / Spirit Token 2/2: Don't block": 29,
+     "Inspirited Vanguard 3/2: Block Atraxa's Warden of the Grove 5/5 [Trample] (attacking you) / Spirit Token 2/2: Block Atraxa's Stalwart Successor 6/5 [Haste, Menace, Trample] (attacking you) / Spirit Token 2/2: Block Atraxa's Stalwart Successor 6/5 [Haste, Menace, Trample] (attacking you)": 31,
+     "Inspirited Vanguard 3/2: Block Atraxa's Warden of the Grove 5/5 [Trample] (attacking you) / Spirit Token 2/2: Block Atraxa's Reputable Merchant 7/7 [Haste, Trample] (attacking you) / Spirit Token 2/2: Block Atraxa's Stalwart Successor 6/5 [Haste, Menace, Trample] (attacking you)": -1,
+     "Inspirited Vanguard 3/2: Block Atraxa's Warden of the Grove 5/5 [Trample] (attacking you) / Spirit Token 2/2: Block Atraxa's Stalwart Successor 6/5 [Haste, Menace, Trample] (attacking you) / Spirit Token 2/2: Don't block": -1,
+     "Inspirited Vanguard 3/2: Block Atraxa's Warden of the Grove 5/5 [Trample] (attacking you) / Spirit Token 2/2: Block Atraxa's Reputable Merchant 7/7 [Haste, Trample] (attacking you) / Spirit Token 2/2: Block Atraxa's Reputable Merchant 7/7 [Haste, Trample] (attacking you)": 34,
+     "Inspirited Vanguard 3/2: Block Atraxa's Warden of the Grove 5/5 [Trample] (attacking you) / Spirit Token 2/2: Block Atraxa's Reputable Merchant 7/7 [Haste, Trample] (attacking you) / Spirit Token 2/2: Don't block": 36,
+     "Inspirited Vanguard 3/2: Block Atraxa's Warden of the Grove 5/5 [Trample] (attacking you) / Spirit Token 2/2: Don't block / Spirit Token 2/2: Don't block": 38,
+     "Inspirited Vanguard 3/2: Block Atraxa's Surrak and Goreclaw 6/5 [Trample] (attacking you) / Spirit Token 2/2: Block Atraxa's Warden of the Grove 5/5 [Trample] (attacking you) / Spirit Token 2/2: Block Atraxa's Warden of the Grove 5/5 [Trample] (attacking you)": 39,
+     "Inspirited Vanguard 3/2: Block Atraxa's Surrak and Goreclaw 6/5 [Trample] (attacking you) / Spirit Token 2/2: Block Atraxa's Surrak and Goreclaw 6/5 [Trample] (attacking you) / Spirit Token 2/2: Block Atraxa's Warden of the Grove 5/5 [Trample] (attacking you)": 42,
+     "Inspirited Vanguard 3/2: Block Atraxa's Surrak and Goreclaw 6/5 [Trample] (attacking you) / Spirit Token 2/2: Block Atraxa's Stalwart Successor 6/5 [Haste, Menace, Trample] (attacking you) / Spirit Token 2/2: Block Atraxa's Warden of the Grove 5/5 [Trample] (attacking you)": -1,
+     "Inspirited Vanguard 3/2: Block Atraxa's Surrak and Goreclaw 6/5 [Trample] (attacking you) / Spirit Token 2/2: Block Atraxa's Reputable Merchant 7/7 [Haste, Trample] (attacking you) / Spirit Token 2/2: Block Atraxa's Warden of the Grove 5/5 [Trample] (attacking you)": 45,
+     "Inspirited Vanguard 3/2: Block Atraxa's Surrak and Goreclaw 6/5 [Trample] (attacking you) / Spirit Token 2/2: Block Atraxa's Warden of the Grove 5/5 [Trample] (attacking you) / Spirit Token 2/2: Don't block": 48,
+     "Inspirited Vanguard 3/2: Block Atraxa's Surrak and Goreclaw 6/5 [Trample] (attacking you) / Spirit Token 2/2: Block Atraxa's Surrak and Goreclaw 6/5 [Trample] (attacking you) / Spirit Token 2/2: Block Atraxa's Surrak and Goreclaw 6/5 [Trample] (attacking you)": 50,
+     "Inspirited Vanguard 3/2: Block Atraxa's Surrak and Goreclaw 6/5 [Trample] (attacking you) / Spirit Token 2/2: Block Atraxa's Stalwart Successor 6/5 [Haste, Menace, Trample] (attacking you) / Spirit Token 2/2: Block Atraxa's Surrak and Goreclaw 6/5 [Trample] (attacking you)": -1,
+     "Inspirited Vanguard 3/2: Block Atraxa's Surrak and Goreclaw 6/5 [Trample] (attacking you) / Spirit Token 2/2: Block Atraxa's Reputable Merchant 7/7 [Haste, Trample] (attacking you) / Spirit Token 2/2: Block Atraxa's Surrak and Goreclaw 6/5 [Trample] (attacking you)": 52,
+     "Inspirited Vanguard 3/2: Block Atraxa's Surrak and Goreclaw 6/5 [Trample] (attacking you) / Spirit Token 2/2: Block Atraxa's Surrak and Goreclaw 6/5 [Trample] (attacking you) / Spirit Token 2/2: Don't block": 55,
+     "Inspirited Vanguard 3/2: Block Atraxa's Surrak and Goreclaw 6/5 [Trample] (attacking you) / Spirit Token 2/2: Block Atraxa's Stalwart Successor 6/5 [Haste, Menace, Trample] (attacking you) / Spirit Token 2/2: Block Atraxa's Stalwart Successor 6/5 [Haste, Menace, Trample] (attacking you)": 57,
+     "Inspirited Vanguard 3/2: Block Atraxa's Surrak and Goreclaw 6/5 [Trample] (attacking you) / Spirit Token 2/2: Block Atraxa's Reputable Merchant 7/7 [Haste, Trample] (attacking you) / Spirit Token 2/2: Block Atraxa's Stalwart Successor 6/5 [Haste, Menace, Trample] (attacking you)": -1,
+     "Inspirited Vanguard 3/2: Block Atraxa's Surrak and Goreclaw 6/5 [Trample] (attacking you) / Spirit Token 2/2: Block Atraxa's Stalwart Successor 6/5 [Haste, Menace, Trample] (attacking you) / Spirit Token 2/2: Don't block": -1,
+     "Inspirited Vanguard 3/2: Block Atraxa's Surrak and Goreclaw 6/5 [Trample] (attacking you) / Spirit Token 2/2: Block Atraxa's Reputable Merchant 7/7 [Haste, Trample] (attacking you) / Spirit Token 2/2: Block Atraxa's Reputable Merchant 7/7 [Haste, Trample] (attacking you)": 60,
+     "Inspirited Vanguard 3/2: Block Atraxa's Surrak and Goreclaw 6/5 [Trample] (attacking you) / Spirit Token 2/2: Block Atraxa's Reputable Merchant 7/7 [Haste, Trample] (attacking you) / Spirit Token 2/2: Don't block": 62,
+     "Inspirited Vanguard 3/2: Block Atraxa's Surrak and Goreclaw 6/5 [Trample] (attacking you) / Spirit Token 2/2: Don't block / Spirit Token 2/2: Don't block": 64,
+     "Inspirited Vanguard 3/2: Block Atraxa's Stalwart Successor 6/5 [Haste, Menace, Trample] (attacking you) / Spirit Token 2/2: Block Atraxa's Warden of the Grove 5/5 [Trample] (attacking you) / Spirit Token 2/2: Block Atraxa's Warden of the Grove 5/5 [Trample] (attacking you)": -1,
+     "Inspirited Vanguard 3/2: Block Atraxa's Stalwart Successor 6/5 [Haste, Menace, Trample] (attacking you) / Spirit Token 2/2: Block Atraxa's Surrak and Goreclaw 6/5 [Trample] (attacking you) / Spirit Token 2/2: Block Atraxa's Warden of the Grove 5/5 [Trample] (attacking you)": -1,
+     "Inspirited Vanguard 3/2: Block Atraxa's Stalwart Successor 6/5 [Haste, Menace, Trample] (attacking you) / Spirit Token 2/2: Block Atraxa's Stalwart Successor 6/5 [Haste, Menace, Trample] (attacking you) / Spirit Token 2/2: Block Atraxa's Warden of the Grove 5/5 [Trample] (attacking you)": 65,
+     "Inspirited Vanguard 3/2: Block Atraxa's Stalwart Successor 6/5 [Haste, Menace, Trample] (attacking you) / Spirit Token 2/2: Block Atraxa's Reputable Merchant 7/7 [Haste, Trample] (attacking you) / Spirit Token 2/2: Block Atraxa's Warden of the Grove 5/5 [Trample] (attacking you)": -1,
+     "Inspirited Vanguard 3/2: Block Atraxa's Stalwart Successor 6/5 [Haste, Menace, Trample] (attacking you) / Spirit Token 2/2: Block Atraxa's Warden of the Grove 5/5 [Trample] (attacking you) / Spirit Token 2/2: Don't block": -1,
+     "Inspirited Vanguard 3/2: Block Atraxa's Stalwart Successor 6/5 [Haste, Menace, Trample] (attacking you) / Spirit Token 2/2: Block Atraxa's Surrak and Goreclaw 6/5 [Trample] (attacking you) / Spirit Token 2/2: Block Atraxa's Surrak and Goreclaw 6/5 [Trample] (attacking you)": -1,
+     "Inspirited Vanguard 3/2: Block Atraxa's Stalwart Successor 6/5 [Haste, Menace, Trample] (attacking you) / Spirit Token 2/2: Block Atraxa's Stalwart Successor 6/5 [Haste, Menace, Trample] (attacking you) / Spirit Token 2/2: Block Atraxa's Surrak and Goreclaw 6/5 [Trample] (attacking you)": 68,
+     "Inspirited Vanguard 3/2: Block Atraxa's Stalwart Successor 6/5 [Haste, Menace, Trample] (attacking you) / Spirit Token 2/2: Block Atraxa's Reputable Merchant 7/7 [Haste, Trample] (attacking you) / Spirit Token 2/2: Block Atraxa's Surrak and Goreclaw 6/5 [Trample] (attacking you)": -1,
+     "Inspirited Vanguard 3/2: Block Atraxa's Stalwart Successor 6/5 [Haste, Menace, Trample] (attacking you) / Spirit Token 2/2: Block Atraxa's Surrak and Goreclaw 6/5 [Trample] (attacking you) / Spirit Token 2/2: Don't block": -1,
+     "Inspirited Vanguard 3/2: Block Atraxa's Stalwart Successor 6/5 [Haste, Menace, Trample] (attacking you) / Spirit Token 2/2: Block Atraxa's Stalwart Successor 6/5 [Haste, Menace, Trample] (attacking you) / Spirit Token 2/2: Block Atraxa's Stalwart Successor 6/5 [Haste, Menace, Trample] (attacking you)": 71,
+     "Inspirited Vanguard 3/2: Block Atraxa's Stalwart Successor 6/5 [Haste, Menace, Trample] (attacking you) / Spirit Token 2/2: Block Atraxa's Reputable Merchant 7/7 [Haste, Trample] (attacking you) / Spirit Token 2/2: Block Atraxa's Stalwart Successor 6/5 [Haste, Menace, Trample] (attacking you)": 73,
+     "Inspirited Vanguard 3/2: Block Atraxa's Stalwart Successor 6/5 [Haste, Menace, Trample] (attacking you) / Spirit Token 2/2: Block Atraxa's Stalwart Successor 6/5 [Haste, Menace, Trample] (attacking you) / Spirit Token 2/2: Don't block": 76,
+     "Inspirited Vanguard 3/2: Block Atraxa's Stalwart Successor 6/5 [Haste, Menace, Trample] (attacking you) / Spirit Token 2/2: Block Atraxa's Reputable Merchant 7/7 [Haste, Trample] (attacking you) / Spirit Token 2/2: Block Atraxa's Reputable Merchant 7/7 [Haste, Trample] (attacking you)": -1,
+     "Inspirited Vanguard 3/2: Block Atraxa's Stalwart Successor 6/5 [Haste, Menace, Trample] (attacking you) / Spirit Token 2/2: Block Atraxa's Reputable Merchant 7/7 [Haste, Trample] (attacking you) / Spirit Token 2/2: Don't block": -1,
+     "Inspirited Vanguard 3/2: Block Atraxa's Stalwart Successor 6/5 [Haste, Menace, Trample] (attacking you) / Spirit Token 2/2: Don't block / Spirit Token 2/2: Don't block": -1,
+     "Inspirited Vanguard 3/2: Block Atraxa's Reputable Merchant 7/7 [Haste, Trample] (attacking you) / Spirit Token 2/2: Block Atraxa's Warden of the Grove 5/5 [Trample] (attacking you) / Spirit Token 2/2: Block Atraxa's Warden of the Grove 5/5 [Trample] (attacking you)": 78,
+     "Inspirited Vanguard 3/2: Block Atraxa's Reputable Merchant 7/7 [Haste, Trample] (attacking you) / Spirit Token 2/2: Block Atraxa's Surrak and Goreclaw 6/5 [Trample] (attacking you) / Spirit Token 2/2: Block Atraxa's Warden of the Grove 5/5 [Trample] (attacking you)": 81,
+     "Inspirited Vanguard 3/2: Block Atraxa's Reputable Merchant 7/7 [Haste, Trample] (attacking you) / Spirit Token 2/2: Block Atraxa's Stalwart Successor 6/5 [Haste, Menace, Trample] (attacking you) / Spirit Token 2/2: Block Atraxa's Warden of the Grove 5/5 [Trample] (attacking you)": -1,
+     "Inspirited Vanguard 3/2: Block Atraxa's Reputable Merchant 7/7 [Haste, Trample] (attacking you) / Spirit Token 2/2: Block Atraxa's Reputable Merchant 7/7 [Haste, Trample] (attacking you) / Spirit Token 2/2: Block Atraxa's Warden of the Grove 5/5 [Trample] (attacking you)": 84,
+     "Inspirited Vanguard 3/2: Block Atraxa's Reputable Merchant 7/7 [Haste, Trample] (attacking you) / Spirit Token 2/2: Block Atraxa's Warden of the Grove 5/5 [Trample] (attacking you) / Spirit Token 2/2: Don't block": 86,
+     "Inspirited Vanguard 3/2: Block Atraxa's Reputable Merchant 7/7 [Haste, Trample] (attacking you) / Spirit Token 2/2: Block Atraxa's Surrak and Goreclaw 6/5 [Trample] (attacking you) / Spirit Token 2/2: Block Atraxa's Surrak and Goreclaw 6/5 [Trample] (attacking you)": 88,
+     "Inspirited Vanguard 3/2: Block Atraxa's Reputable Merchant 7/7 [Haste, Trample] (attacking you) / Spirit Token 2/2: Block Atraxa's Stalwart Successor 6/5 [Haste, Menace, Trample] (attacking you) / Spirit Token 2/2: Block Atraxa's Surrak and Goreclaw 6/5 [Trample] (attacking you)": -1,
+     "Inspirited Vanguard 3/2: Block Atraxa's Reputable Merchant 7/7 [Haste, Trample] (attacking you) / Spirit Token 2/2: Block Atraxa's Reputable Merchant 7/7 [Haste, Trample] (attacking you) / Spirit Token 2/2: Block Atraxa's Surrak and Goreclaw 6/5 [Trample] (attacking you)": 91,
+     "Inspirited Vanguard 3/2: Block Atraxa's Reputable Merchant 7/7 [Haste, Trample] (attacking you) / Spirit Token 2/2: Block Atraxa's Surrak and Goreclaw 6/5 [Trample] (attacking you) / Spirit Token 2/2: Don't block": 93,
+     "Inspirited Vanguard 3/2: Block Atraxa's Reputable Merchant 7/7 [Haste, Trample] (attacking you) / Spirit Token 2/2: Block Atraxa's Stalwart Successor 6/5 [Haste, Menace, Trample] (attacking you) / Spirit Token 2/2: Block Atraxa's Stalwart Successor 6/5 [Haste, Menace, Trample] (attacking you)": 95,
+     "Inspirited Vanguard 3/2: Block Atraxa's Reputable Merchant 7/7 [Haste, Trample] (attacking you) / Spirit Token 2/2: Block Atraxa's Reputable Merchant 7/7 [Haste, Trample] (attacking you) / Spirit Token 2/2: Block Atraxa's Stalwart Successor 6/5 [Haste, Menace, Trample] (attacking you)": -1,
+     "Inspirited Vanguard 3/2: Block Atraxa's Reputable Merchant 7/7 [Haste, Trample] (attacking you) / Spirit Token 2/2: Block Atraxa's Stalwart Successor 6/5 [Haste, Menace, Trample] (attacking you) / Spirit Token 2/2: Don't block": -1,
+     "Inspirited Vanguard 3/2: Block Atraxa's Reputable Merchant 7/7 [Haste, Trample] (attacking you) / Spirit Token 2/2: Block Atraxa's Reputable Merchant 7/7 [Haste, Trample] (attacking you) / Spirit Token 2/2: Block Atraxa's Reputable Merchant 7/7 [Haste, Trample] (attacking you)": 98,
+     "Inspirited Vanguard 3/2: Block Atraxa's Reputable Merchant 7/7 [Haste, Trample] (attacking you) / Spirit Token 2/2: Block Atraxa's Reputable Merchant 7/7 [Haste, Trample] (attacking you) / Spirit Token 2/2: Don't block": 101,
+     "Inspirited Vanguard 3/2: Block Atraxa's Reputable Merchant 7/7 [Haste, Trample] (attacking you) / Spirit Token 2/2: Don't block / Spirit Token 2/2: Don't block": 103,
+     "Inspirited Vanguard 3/2: Don't block / Spirit Token 2/2: Block Atraxa's Warden of the Grove 5/5 [Trample] (attacking you) / Spirit Token 2/2: Block Atraxa's Warden of the Grove 5/5 [Trample] (attacking you)": 104,
+     "Inspirited Vanguard 3/2: Don't block / Spirit Token 2/2: Block Atraxa's Surrak and Goreclaw 6/5 [Trample] (attacking you) / Spirit Token 2/2: Block Atraxa's Warden of the Grove 5/5 [Trample] (attacking you)": 106,
+     "Inspirited Vanguard 3/2: Don't block / Spirit Token 2/2: Block Atraxa's Stalwart Successor 6/5 [Haste, Menace, Trample] (attacking you) / Spirit Token 2/2: Block Atraxa's Warden of the Grove 5/5 [Trample] (attacking you)": -1,
+     "Inspirited Vanguard 3/2: Don't block / Spirit Token 2/2: Block Atraxa's Reputable Merchant 7/7 [Haste, Trample] (attacking you) / Spirit Token 2/2: Block Atraxa's Warden of the Grove 5/5 [Trample] (attacking you)": 108,
+     "Inspirited Vanguard 3/2: Don't block / Spirit Token 2/2: Block Atraxa's Warden of the Grove 5/5 [Trample] (attacking you) / Spirit Token 2/2: Don't block": 110,
+     "Inspirited Vanguard 3/2: Don't block / Spirit Token 2/2: Block Atraxa's Surrak and Goreclaw 6/5 [Trample] (attacking you) / Spirit Token 2/2: Block Atraxa's Surrak and Goreclaw 6/5 [Trample] (attacking you)": 111,
+     "Inspirited Vanguard 3/2: Don't block / Spirit Token 2/2: Block Atraxa's Stalwart Successor 6/5 [Haste, Menace, Trample] (attacking you) / Spirit Token 2/2: Block Atraxa's Surrak and Goreclaw 6/5 [Trample] (attacking you)": -1,
+     "Inspirited Vanguard 3/2: Don't block / Spirit Token 2/2: Block Atraxa's Reputable Merchant 7/7 [Haste, Trample] (attacking you) / Spirit Token 2/2: Block Atraxa's Surrak and Goreclaw 6/5 [Trample] (attacking you)": 113,
+     "Inspirited Vanguard 3/2: Don't block / Spirit Token 2/2: Block Atraxa's Surrak and Goreclaw 6/5 [Trample] (attacking you) / Spirit Token 2/2: Don't block": 115,
+     "Inspirited Vanguard 3/2: Don't block / Spirit Token 2/2: Block Atraxa's Stalwart Successor 6/5 [Haste, Menace, Trample] (attacking you) / Spirit Token 2/2: Block Atraxa's Stalwart Successor 6/5 [Haste, Menace, Trample] (attacking you)": 116,
+     "Inspirited Vanguard 3/2: Don't block / Spirit Token 2/2: Block Atraxa's Reputable Merchant 7/7 [Haste, Trample] (attacking you) / Spirit Token 2/2: Block Atraxa's Stalwart Successor 6/5 [Haste, Menace, Trample] (attacking you)": -1,
+     "Inspirited Vanguard 3/2: Don't block / Spirit Token 2/2: Block Atraxa's Stalwart Successor 6/5 [Haste, Menace, Trample] (attacking you) / Spirit Token 2/2: Don't block": -1,
+     "Inspirited Vanguard 3/2: Don't block / Spirit Token 2/2: Block Atraxa's Reputable Merchant 7/7 [Haste, Trample] (attacking you) / Spirit Token 2/2: Block Atraxa's Reputable Merchant 7/7 [Haste, Trample] (attacking you)": 118,
+     "Inspirited Vanguard 3/2: Don't block / Spirit Token 2/2: Block Atraxa's Reputable Merchant 7/7 [Haste, Trample] (attacking you) / Spirit Token 2/2: Don't block": 120,
+     "Inspirited Vanguard 3/2: Don't block / Spirit Token 2/2: Don't block / Spirit Token 2/2: Don't block": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Warden of the Grove",
+     "Combat damage: 5 to divide among the blockers. How much to Inspirited Vanguard 3/2 (Krenko's, Battlefield) (lethal is 2)?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "0",
+    "of": 6,
+    "then": 14
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Warden of the Grove",
+     "Combat damage: 5 to divide among the blockers. How much to Spirit Token 2/2 (Krenko's, Battlefield) (lethal is 2)?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "0",
+    "of": 6,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Warden of the Grove",
+     "Combat damage: 5 to divide. How much tramples over to Krenko, 16 life?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "0",
+    "of": 2,
+    "then": 16
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Warden of the Grove",
+     "Combat damage: 5 to divide among the blockers. How much to Inspirited Vanguard 3/2 (Krenko's, Battlefield) (lethal is 2)?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "0",
+    "of": 6,
+    "then": 17
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Surrak and Goreclaw",
+     "Combat damage: 6 to divide. How much tramples over to Krenko, 16 life?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "4",
+    "of": 5,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Warden of the Grove",
+     "Combat damage: 5 to divide. How much tramples over to Krenko, 16 life?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "0",
+    "of": 2,
+    "then": 19
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Warden of the Grove",
+     "Combat damage: 5 to divide among the blockers. How much to Inspirited Vanguard 3/2 (Krenko's, Battlefield) (lethal is 2)?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "0",
+    "of": 6,
+    "then": 20
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Reputable Merchant",
+     "Combat damage: 7 to divide. How much tramples over to Krenko, 16 life?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "5",
+    "of": 6,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Warden of the Grove",
+     "Combat damage: 5 to divide. How much tramples over to Krenko, 16 life?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "0",
+    "of": 2,
+    "then": 22
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Warden of the Grove",
+     "Combat damage: 5 to divide among the blockers. How much to Inspirited Vanguard 3/2 (Krenko's, Battlefield) (lethal is 2)?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "0",
+    "of": 6,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Warden of the Grove",
+     "Combat damage: 5 to divide. How much tramples over to Krenko, 16 life?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "3",
+    "of": 4,
+    "then": 24
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Surrak and Goreclaw",
+     "Combat damage: 6 to divide. How much tramples over to Krenko, 16 life?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "0",
+    "of": 3,
+    "then": 25
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Surrak and Goreclaw",
+     "Combat damage: 6 to divide among the blockers. How much to Spirit Token 2/2 (Krenko's, Battlefield) (lethal is 2)?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "0",
+    "of": 7,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Warden of the Grove",
+     "Combat damage: 5 to divide. How much tramples over to Krenko, 16 life?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "3",
+    "of": 4,
+    "then": 27
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Surrak and Goreclaw",
+     "Combat damage: 6 to divide. How much tramples over to Krenko, 16 life?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "4",
+    "of": 5,
+    "then": 28
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Reputable Merchant",
+     "Combat damage: 7 to divide. How much tramples over to Krenko, 16 life?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "5",
+    "of": 6,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Warden of the Grove",
+     "Combat damage: 5 to divide. How much tramples over to Krenko, 16 life?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "0",
+    "of": 4,
+    "then": 30
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Surrak and Goreclaw",
+     "Combat damage: 6 to divide. How much tramples over to Krenko, 16 life?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "3",
+    "of": 5,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Warden of the Grove",
+     "Combat damage: 5 to divide. How much tramples over to Krenko, 16 life?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "3",
+    "of": 4,
+    "then": 32
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Stalwart Successor",
+     "Combat damage: 6 to divide. How much tramples over to Krenko, 16 life?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "0",
+    "of": 3,
+    "then": 33
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Stalwart Successor",
+     "Combat damage: 6 to divide among the blockers. How much to Spirit Token 2/2 (Krenko's, Battlefield) (lethal is 2)?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "0",
+    "of": 7,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Warden of the Grove",
+     "Combat damage: 5 to divide. How much tramples over to Krenko, 16 life?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "3",
+    "of": 4,
+    "then": 35
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Reputable Merchant",
+     "Combat damage: 7 to divide. How much tramples over to Krenko, 16 life?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "3",
+    "of": 4,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Warden of the Grove",
+     "Combat damage: 5 to divide. How much tramples over to Krenko, 16 life?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "0",
+    "of": 4,
+    "then": 37
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Reputable Merchant",
+     "Combat damage: 7 to divide. How much tramples over to Krenko, 16 life?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "4",
+    "of": 6,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Warden of the Grove",
+     "Combat damage: 5 to divide. How much tramples over to Krenko, 16 life?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "0",
+    "of": 4,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Warden of the Grove",
+     "Combat damage: 5 to divide. How much tramples over to Krenko, 16 life?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "0",
+    "of": 2,
+    "then": 40
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Warden of the Grove",
+     "Combat damage: 5 to divide among the blockers. How much to Spirit Token 2/2 (Krenko's, Battlefield) (lethal is 2)?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "0",
+    "of": 6,
+    "then": 41
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Surrak and Goreclaw",
+     "Combat damage: 6 to divide. How much tramples over to Krenko, 16 life?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "4",
+    "of": 5,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Warden of the Grove",
+     "Combat damage: 5 to divide. How much tramples over to Krenko, 16 life?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "3",
+    "of": 4,
+    "then": 43
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Surrak and Goreclaw",
+     "Combat damage: 6 to divide. How much tramples over to Krenko, 16 life?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "0",
+    "of": 3,
+    "then": 44
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Surrak and Goreclaw",
+     "Combat damage: 6 to divide among the blockers. How much to Inspirited Vanguard 3/2 (Krenko's, Battlefield) (lethal is 2)?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "0",
+    "of": 7,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Warden of the Grove",
+     "Combat damage: 5 to divide. How much tramples over to Krenko, 16 life?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "3",
+    "of": 4,
+    "then": 46
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Surrak and Goreclaw",
+     "Combat damage: 6 to divide. How much tramples over to Krenko, 16 life?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "4",
+    "of": 5,
+    "then": 47
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Reputable Merchant",
+     "Combat damage: 7 to divide. How much tramples over to Krenko, 16 life?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "5",
+    "of": 6,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Warden of the Grove",
+     "Combat damage: 5 to divide. How much tramples over to Krenko, 16 life?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "0",
+    "of": 4,
+    "then": 49
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Surrak and Goreclaw",
+     "Combat damage: 6 to divide. How much tramples over to Krenko, 16 life?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "3",
+    "of": 5,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Surrak and Goreclaw",
+     "Combat damage: 6 to divide among the blockers. How much to Inspirited Vanguard 3/2 (Krenko's, Battlefield) (lethal is 2)?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "0",
+    "of": 7,
+    "then": 51
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Surrak and Goreclaw",
+     "Combat damage: 6 to divide among the blockers. How much to Spirit Token 2/2 (Krenko's, Battlefield) (lethal is 2)?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "0",
+    "of": 7,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Surrak and Goreclaw",
+     "Combat damage: 6 to divide. How much tramples over to Krenko, 16 life?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "0",
+    "of": 3,
+    "then": 53
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Surrak and Goreclaw",
+     "Combat damage: 6 to divide among the blockers. How much to Inspirited Vanguard 3/2 (Krenko's, Battlefield) (lethal is 2)?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "0",
+    "of": 7,
+    "then": 54
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Reputable Merchant",
+     "Combat damage: 7 to divide. How much tramples over to Krenko, 16 life?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "5",
+    "of": 6,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Surrak and Goreclaw",
+     "Combat damage: 6 to divide. How much tramples over to Krenko, 16 life?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "0",
+    "of": 3,
+    "then": 56
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Surrak and Goreclaw",
+     "Combat damage: 6 to divide among the blockers. How much to Inspirited Vanguard 3/2 (Krenko's, Battlefield) (lethal is 2)?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "0",
+    "of": 7,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Surrak and Goreclaw",
+     "Combat damage: 6 to divide. How much tramples over to Krenko, 16 life?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "4",
+    "of": 5,
+    "then": 58
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Stalwart Successor",
+     "Combat damage: 6 to divide. How much tramples over to Krenko, 16 life?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "0",
+    "of": 3,
+    "then": 59
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Stalwart Successor",
+     "Combat damage: 6 to divide among the blockers. How much to Spirit Token 2/2 (Krenko's, Battlefield) (lethal is 2)?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "0",
+    "of": 7,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Surrak and Goreclaw",
+     "Combat damage: 6 to divide. How much tramples over to Krenko, 16 life?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "4",
+    "of": 5,
+    "then": 61
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Reputable Merchant",
+     "Combat damage: 7 to divide. How much tramples over to Krenko, 16 life?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "3",
+    "of": 4,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Surrak and Goreclaw",
+     "Combat damage: 6 to divide. How much tramples over to Krenko, 16 life?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "0",
+    "of": 5,
+    "then": 63
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Reputable Merchant",
+     "Combat damage: 7 to divide. How much tramples over to Krenko, 16 life?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "5",
+    "of": 6,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Surrak and Goreclaw",
+     "Combat damage: 6 to divide. How much tramples over to Krenko, 16 life?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "0",
+    "of": 5,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Warden of the Grove",
+     "Combat damage: 5 to divide. How much tramples over to Krenko, 16 life?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "3",
+    "of": 4,
+    "then": 66
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Stalwart Successor",
+     "Combat damage: 6 to divide. How much tramples over to Krenko, 16 life?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "0",
+    "of": 3,
+    "then": 67
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Stalwart Successor",
+     "Combat damage: 6 to divide among the blockers. How much to Inspirited Vanguard 3/2 (Krenko's, Battlefield) (lethal is 2)?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "0",
+    "of": 7,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Surrak and Goreclaw",
+     "Combat damage: 6 to divide. How much tramples over to Krenko, 16 life?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "4",
+    "of": 5,
+    "then": 69
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Stalwart Successor",
+     "Combat damage: 6 to divide. How much tramples over to Krenko, 16 life?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "0",
+    "of": 3,
+    "then": 70
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Stalwart Successor",
+     "Combat damage: 6 to divide among the blockers. How much to Inspirited Vanguard 3/2 (Krenko's, Battlefield) (lethal is 2)?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "0",
+    "of": 7,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Stalwart Successor",
+     "Combat damage: 6 to divide among the blockers. How much to Inspirited Vanguard 3/2 (Krenko's, Battlefield) (lethal is 2)?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "0",
+    "of": 7,
+    "then": 72
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Stalwart Successor",
+     "Combat damage: 6 to divide among the blockers. How much to Spirit Token 2/2 (Krenko's, Battlefield) (lethal is 2)?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "0",
+    "of": 7,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Stalwart Successor",
+     "Combat damage: 6 to divide. How much tramples over to Krenko, 16 life?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "0",
+    "of": 3,
+    "then": 74
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Stalwart Successor",
+     "Combat damage: 6 to divide among the blockers. How much to Inspirited Vanguard 3/2 (Krenko's, Battlefield) (lethal is 2)?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "0",
+    "of": 7,
+    "then": 75
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Reputable Merchant",
+     "Combat damage: 7 to divide. How much tramples over to Krenko, 16 life?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "5",
+    "of": 6,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Stalwart Successor",
+     "Combat damage: 6 to divide. How much tramples over to Krenko, 16 life?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "0",
+    "of": 3,
+    "then": 77
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Stalwart Successor",
+     "Combat damage: 6 to divide among the blockers. How much to Inspirited Vanguard 3/2 (Krenko's, Battlefield) (lethal is 2)?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "0",
+    "of": 7,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Warden of the Grove",
+     "Combat damage: 5 to divide. How much tramples over to Krenko, 16 life?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "0",
+    "of": 2,
+    "then": 79
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Warden of the Grove",
+     "Combat damage: 5 to divide among the blockers. How much to Spirit Token 2/2 (Krenko's, Battlefield) (lethal is 2)?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "0",
+    "of": 6,
+    "then": 80
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Reputable Merchant",
+     "Combat damage: 7 to divide. How much tramples over to Krenko, 16 life?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "5",
+    "of": 6,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Warden of the Grove",
+     "Combat damage: 5 to divide. How much tramples over to Krenko, 16 life?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "3",
+    "of": 4,
+    "then": 82
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Surrak and Goreclaw",
+     "Combat damage: 6 to divide. How much tramples over to Krenko, 16 life?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "4",
+    "of": 5,
+    "then": 83
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Reputable Merchant",
+     "Combat damage: 7 to divide. How much tramples over to Krenko, 16 life?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "5",
+    "of": 6,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Warden of the Grove",
+     "Combat damage: 5 to divide. How much tramples over to Krenko, 16 life?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "3",
+    "of": 4,
+    "then": 85
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Reputable Merchant",
+     "Combat damage: 7 to divide. How much tramples over to Krenko, 16 life?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "3",
+    "of": 4,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Warden of the Grove",
+     "Combat damage: 5 to divide. How much tramples over to Krenko, 16 life?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "0",
+    "of": 4,
+    "then": 87
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Reputable Merchant",
+     "Combat damage: 7 to divide. How much tramples over to Krenko, 16 life?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "4",
+    "of": 6,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Surrak and Goreclaw",
+     "Combat damage: 6 to divide. How much tramples over to Krenko, 16 life?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "0",
+    "of": 3,
+    "then": 89
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Surrak and Goreclaw",
+     "Combat damage: 6 to divide among the blockers. How much to Spirit Token 2/2 (Krenko's, Battlefield) (lethal is 2)?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "0",
+    "of": 7,
+    "then": 90
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Reputable Merchant",
+     "Combat damage: 7 to divide. How much tramples over to Krenko, 16 life?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "5",
+    "of": 6,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Surrak and Goreclaw",
+     "Combat damage: 6 to divide. How much tramples over to Krenko, 16 life?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "4",
+    "of": 5,
+    "then": 92
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Reputable Merchant",
+     "Combat damage: 7 to divide. How much tramples over to Krenko, 16 life?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "3",
+    "of": 4,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Surrak and Goreclaw",
+     "Combat damage: 6 to divide. How much tramples over to Krenko, 16 life?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "0",
+    "of": 5,
+    "then": 94
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Reputable Merchant",
+     "Combat damage: 7 to divide. How much tramples over to Krenko, 16 life?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "5",
+    "of": 6,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Stalwart Successor",
+     "Combat damage: 6 to divide. How much tramples over to Krenko, 16 life?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "0",
+    "of": 3,
+    "then": 96
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Stalwart Successor",
+     "Combat damage: 6 to divide among the blockers. How much to Spirit Token 2/2 (Krenko's, Battlefield) (lethal is 2)?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "0",
+    "of": 7,
+    "then": 97
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Reputable Merchant",
+     "Combat damage: 7 to divide. How much tramples over to Krenko, 16 life?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "5",
+    "of": 6,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Reputable Merchant",
+     "Combat damage: 7 to divide. How much tramples over to Krenko, 16 life?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "0",
+    "of": 2,
+    "then": 99
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Reputable Merchant",
+     "Combat damage: 7 to divide among the blockers. How much to Inspirited Vanguard 3/2 (Krenko's, Battlefield) (lethal is 2)?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "0",
+    "of": 8,
+    "then": 100
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Reputable Merchant",
+     "Combat damage: 7 to divide among the blockers. How much to Spirit Token 2/2 (Krenko's, Battlefield) (lethal is 2)?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "0",
+    "of": 8,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Reputable Merchant",
+     "Combat damage: 7 to divide. How much tramples over to Krenko, 16 life?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "0",
+    "of": 4,
+    "then": 102
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Reputable Merchant",
+     "Combat damage: 7 to divide among the blockers. How much to Inspirited Vanguard 3/2 (Krenko's, Battlefield) (lethal is 2)?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "0",
+    "of": 8,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Reputable Merchant",
+     "Combat damage: 7 to divide. How much tramples over to Krenko, 16 life?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "0",
+    "of": 6,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Warden of the Grove",
+     "Combat damage: 5 to divide. How much tramples over to Krenko, 16 life?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "0",
+    "of": 2,
+    "then": 105
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Warden of the Grove",
+     "Combat damage: 5 to divide among the blockers. How much to Spirit Token 2/2 (Krenko's, Battlefield) (lethal is 2)?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "0",
+    "of": 6,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Warden of the Grove",
+     "Combat damage: 5 to divide. How much tramples over to Krenko, 16 life?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "0",
+    "of": 4,
+    "then": 107
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Surrak and Goreclaw",
+     "Combat damage: 6 to divide. How much tramples over to Krenko, 16 life?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "3",
+    "of": 5,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Warden of the Grove",
+     "Combat damage: 5 to divide. How much tramples over to Krenko, 16 life?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "0",
+    "of": 4,
+    "then": 109
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Reputable Merchant",
+     "Combat damage: 7 to divide. How much tramples over to Krenko, 16 life?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "4",
+    "of": 6,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Warden of the Grove",
+     "Combat damage: 5 to divide. How much tramples over to Krenko, 16 life?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "0",
+    "of": 4,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Surrak and Goreclaw",
+     "Combat damage: 6 to divide. How much tramples over to Krenko, 16 life?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "0",
+    "of": 3,
+    "then": 112
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Surrak and Goreclaw",
+     "Combat damage: 6 to divide among the blockers. How much to Spirit Token 2/2 (Krenko's, Battlefield) (lethal is 2)?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "0",
+    "of": 7,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Surrak and Goreclaw",
+     "Combat damage: 6 to divide. How much tramples over to Krenko, 16 life?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "0",
+    "of": 5,
+    "then": 114
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Reputable Merchant",
+     "Combat damage: 7 to divide. How much tramples over to Krenko, 16 life?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "5",
+    "of": 6,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Surrak and Goreclaw",
+     "Combat damage: 6 to divide. How much tramples over to Krenko, 16 life?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "0",
+    "of": 5,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Stalwart Successor",
+     "Combat damage: 6 to divide. How much tramples over to Krenko, 16 life?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "0",
+    "of": 3,
+    "then": 117
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Stalwart Successor",
+     "Combat damage: 6 to divide among the blockers. How much to Spirit Token 2/2 (Krenko's, Battlefield) (lethal is 2)?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "0",
+    "of": 7,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Reputable Merchant",
+     "Combat damage: 7 to divide. How much tramples over to Krenko, 16 life?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "0",
+    "of": 4,
+    "then": 119
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Reputable Merchant",
+     "Combat damage: 7 to divide among the blockers. How much to Spirit Token 2/2 (Krenko's, Battlefield) (lethal is 2)?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "0",
+    "of": 8,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Reputable Merchant",
+     "Combat damage: 7 to divide. How much tramples over to Krenko, 16 life?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "0",
+    "of": 6,
+    "then": -1
+   }
+  ],
+  "cards": [
+   "Reputable Merchant",
+   "Stalwart Successor"
+  ],
+  "library": "shown",
+  "runs": 225,
+  "opponents_questions": 1,
+  "whole": true
+ },
+ "source": {
+  "published": "Possibility Storm - Tarkir: Dragonstorm #04",
+  "url": "https://i0.wp.com/www.possibilitystorm.com/wp-content/uploads/2025/04/latest-3-scaled.jpg?ssl=1"
+ },
+ "position": {
+  "names": [
+   "Atraxa",
+   "Krenko"
+  ],
+  "round": 6,
+  "board": [
+   "turn=1",
+   "activeplayer=p0",
+   "activephase=MAIN1",
+   "p0life=20",
+   "p0hand=Caustic Exhale;Hollowmurk Siege;Stalwart Successor;Armament Dragon;Reputable Merchant",
+   "p0library=Opt;Opt;Opt;Opt;Opt;Opt;Opt;Opt;Opt;Opt;Opt;Opt;Opt;Opt;Opt;Opt;Opt;Opt;Opt;Opt;Opt;Opt;Opt;Opt;Opt;Opt;Opt;Opt;Opt;Opt",
+   "p0battlefield=Warden of the Grove|Counters:P1P1=1;Surrak and Goreclaw;Swamp;Swamp;Swamp;Sandsteppe Citadel;Sandsteppe Citadel;Sandsteppe Citadel",
+   "p1life=16",
+   "p1battlefield=Inspirited Vanguard",
+   "p1precast=Inspirited Vanguard:CustomScript:DB$ Endure|Num$ 2;Inspirited Vanguard:CustomScript:DB$ Endure|Num$ 2",
+   "removesummoningsickness=true",
+   "p1library=Plains;Island;Swamp;Mountain;Forest;Plains;Island;Swamp;Mountain;Forest;Plains;Island;Swamp;Mountain;Forest;Plains;Island;Swamp;Mountain;Forest",
+   "p0command=Atraxa, Praetors' Voice|IsCommander",
+   "p1command=Krenko, Mob Boss|IsCommander"
+  ],
+  "copies": [],
+  "commander_damage": [],
+  "commander_casts": [
+   {
+    "owner": 0,
+    "commander": "Atraxa, Praetors' Voice",
+    "n": 4
+   },
+   {
+    "owner": 1,
+    "commander": "Krenko, Mob Boss",
+    "n": 4
+   }
+  ]
+ }
+}

@@ -1,0 +1,533 @@
+{
+ "id": "possibility-storm-outlaws-of-thunder-junction-2d1a2",
+ "scored": "won if the game is won before an opponent takes a turn, or by its draw from an empty library",
+ "to_move": "Kynaios and Tiro of Meletis",
+ "commander": [
+  "Kynaios and Tiro of Meletis"
+ ],
+ "theme": "Possibility Storm - Outlaws of Thunder Junction #02",
+ "shown": {
+  "hands": true,
+  "library": true
+ },
+ "view": {
+  "turn": 1,
+  "round": 6,
+  "phase": "MAIN1",
+  "active_player": "Kynaios and Tiro of Meletis",
+  "priority_player": "Kynaios and Tiro of Meletis",
+  "viewer": "Kynaios and Tiro of Meletis",
+  "is_your_turn": true,
+  "players": [
+   {
+    "name": "Kynaios and Tiro of Meletis",
+    "life": 3,
+    "alive": true,
+    "hand_count": 4,
+    "library_count": 30,
+    "lands_played_this_turn": 0,
+    "max_land_plays": 1,
+    "command_zone": [
+     {
+      "id": 43,
+      "name": "Kynaios and Tiro of Meletis",
+      "mana_cost": "{R}{G}{W}{U}",
+      "mana_value": 4,
+      "types": "Legendary Creature - Human Soldier",
+      "is_commander": true,
+      "times_cast": 4,
+      "text": "At the beginning of your end step, draw a card. Each player may put a land card from their hand onto the battlefield, then each opponent who didn't draws a card."
+     }
+    ],
+    "battlefield": [
+     {
+      "id": 35,
+      "name": "Hellspur Brute",
+      "types": "Creature - Minotaur Mercenary",
+      "text": "Affinity for outlaws (This spell costs {1} less to cast for each Assassin, Mercenary, Pirate, Rogue, and/or Warlock you control.)\\nTrample",
+      "power": 5,
+      "toughness": 4,
+      "keywords": [
+       "Affinity for outlaws",
+       "Trample"
+      ]
+     },
+     {
+      "id": 36,
+      "name": "Illuminator Virtuoso",
+      "types": "Creature - Human Rogue",
+      "text": "Double strike\\nWhenever Illuminator Virtuoso becomes the target of a spell you control, it connives. (Draw a card, then discard a card. If you discarded a nonland card, put a +1/+1 counter on this creature.)",
+      "power": 1,
+      "toughness": 1,
+      "keywords": [
+       "Double Strike"
+      ]
+     },
+     {
+      "id": 37,
+      "name": "Mountain",
+      "types": "Basic Land - Mountain",
+      "text": "({T}: Add {R}.)"
+     },
+     {
+      "id": 38,
+      "name": "Mountain",
+      "types": "Basic Land - Mountain",
+      "text": "({T}: Add {R}.)"
+     },
+     {
+      "id": 39,
+      "name": "Mountain",
+      "types": "Basic Land - Mountain",
+      "text": "({T}: Add {R}.)"
+     },
+     {
+      "id": 40,
+      "name": "Jetmir's Garden",
+      "types": "Land - Mountain Forest Plains",
+      "text": "({T}: Add {R}, {G}, or {W}.)\\nJetmir's Garden enters tapped.\\nCycling {3} ({3}, Discard this card: Draw a card.)",
+      "keywords": [
+       "Cycling {3}"
+      ]
+     },
+     {
+      "id": 41,
+      "name": "Jetmir's Garden",
+      "types": "Land - Mountain Forest Plains",
+      "text": "({T}: Add {R}, {G}, or {W}.)\\nJetmir's Garden enters tapped.\\nCycling {3} ({3}, Discard this card: Draw a card.)",
+      "keywords": [
+       "Cycling {3}"
+      ]
+     },
+     {
+      "id": 42,
+      "name": "Jetmir's Garden",
+      "types": "Land - Mountain Forest Plains",
+      "text": "({T}: Add {R}, {G}, or {W}.)\\nJetmir's Garden enters tapped.\\nCycling {3} ({3}, Discard this card: Draw a card.)",
+      "keywords": [
+       "Cycling {3}"
+      ]
+     }
+    ],
+    "lands_total": 6,
+    "lands_untapped": 6,
+    "mana_available": 6,
+    "mana_sources": [
+     "Mountain: {T}: Add {R}.",
+     "Mountain: {T}: Add {R}.",
+     "Mountain: {T}: Add {R}.",
+     "Jetmir's Garden: {T}: Add {W}. / {T}: Add {R}. / {T}: Add {G}.",
+     "Jetmir's Garden: {T}: Add {W}. / {T}: Add {R}. / {T}: Add {G}.",
+     "Jetmir's Garden: {T}: Add {W}. / {T}: Add {R}. / {T}: Add {G}."
+    ],
+    "graveyard": [],
+    "graveyard_count": 0,
+    "known_library": [
+     {
+      "name": "Opt",
+      "from_top": 1
+     },
+     {
+      "name": "Opt",
+      "from_bottom": 1
+     },
+     {
+      "name": "Opt",
+      "from_top": 2
+     },
+     {
+      "name": "Opt",
+      "from_bottom": 2
+     },
+     {
+      "name": "Opt",
+      "from_top": 3
+     },
+     {
+      "name": "Opt",
+      "from_bottom": 3
+     },
+     {
+      "name": "Opt",
+      "from_top": 4
+     },
+     {
+      "name": "Opt",
+      "from_bottom": 4
+     },
+     {
+      "name": "Opt",
+      "from_top": 5
+     },
+     {
+      "name": "Opt",
+      "from_bottom": 5
+     },
+     {
+      "name": "Opt",
+      "from_top": 6
+     },
+     {
+      "name": "Opt",
+      "from_bottom": 6
+     },
+     {
+      "name": "Opt",
+      "from_top": 7
+     },
+     {
+      "name": "Opt",
+      "from_bottom": 7
+     },
+     {
+      "name": "Opt",
+      "from_top": 8
+     },
+     {
+      "name": "Opt",
+      "from_bottom": 8
+     },
+     {
+      "name": "Opt",
+      "from_top": 9
+     },
+     {
+      "name": "Opt",
+      "from_bottom": 9
+     },
+     {
+      "name": "Opt",
+      "from_top": 10
+     },
+     {
+      "name": "Opt",
+      "from_bottom": 10
+     },
+     {
+      "name": "Opt",
+      "from_top": 11
+     },
+     {
+      "name": "Opt",
+      "from_bottom": 11
+     },
+     {
+      "name": "Opt",
+      "from_top": 12
+     },
+     {
+      "name": "Opt",
+      "from_bottom": 12
+     },
+     {
+      "name": "Opt",
+      "from_top": 13
+     },
+     {
+      "name": "Opt",
+      "from_bottom": 13
+     },
+     {
+      "name": "Opt",
+      "from_top": 14
+     },
+     {
+      "name": "Opt",
+      "from_bottom": 14
+     },
+     {
+      "name": "Opt",
+      "from_top": 15
+     },
+     {
+      "name": "Opt",
+      "from_bottom": 15
+     }
+    ]
+   },
+   {
+    "name": "Azusa",
+    "life": 9,
+    "alive": true,
+    "hand_count": 0,
+    "library_count": 10,
+    "lands_played_this_turn": 0,
+    "max_land_plays": 1,
+    "command_zone": [
+     {
+      "id": 58,
+      "name": "Azusa, Lost but Seeking",
+      "mana_cost": "{2}{G}",
+      "mana_value": 3,
+      "types": "Legendary Creature - Human Monk",
+      "is_commander": true,
+      "times_cast": 4,
+      "text": "You may play two additional lands on each of your turns."
+     }
+    ],
+    "battlefield": [
+     {
+      "id": 56,
+      "name": "Desperate Bloodseeker",
+      "types": "Creature - Vampire",
+      "text": "Lifelink\\nWhen Desperate Bloodseeker enters, target player mills two cards. (They put the top two cards of their library into their graveyard.)",
+      "power": 2,
+      "toughness": 2,
+      "keywords": [
+       "Lifelink"
+      ]
+     },
+     {
+      "id": 57,
+      "name": "Terror of the Peaks",
+      "types": "Creature - Dragon",
+      "text": "Flying\\nSpells your opponents cast that target Terror of the Peaks cost an additional 3 life to cast.\\nWhenever another creature you control enters, Terror of the Peaks deals damage equal to that creature's power to any target.",
+      "power": 5,
+      "toughness": 4,
+      "keywords": [
+       "Flying"
+      ]
+     }
+    ],
+    "lands_total": 0,
+    "lands_untapped": 0,
+    "mana_available": 0,
+    "graveyard": [],
+    "graveyard_count": 0
+   }
+  ],
+  "hand": [
+   {
+    "id": 1,
+    "name": "Curse of the Werefox",
+    "mana_cost": "{2}{G}",
+    "mana_value": 3,
+    "types": "Sorcery",
+    "oracle_text": "Create a Monster Role token attached to target creature you control. When you do, that creature fights up to one target creature you don't control. (If you control another Role on it, put that one into the graveyard. Enchanted creature gets +1/+1 and has trample. Creatures that fight each deal damage equal to their power to the other.)"
+   },
+   {
+    "id": 2,
+    "name": "Thunder Salvo",
+    "mana_cost": "{1}{R}",
+    "mana_value": 2,
+    "types": "Instant",
+    "oracle_text": "Thunder Salvo deals X damage to target creature, where X is 2 plus the number of other spells you've cast this turn."
+   },
+   {
+    "id": 3,
+    "name": "Slickshot Show-Off",
+    "mana_cost": "{1}{R}",
+    "mana_value": 2,
+    "types": "Creature - Bird Wizard",
+    "oracle_text": "Flying, haste\\nWhenever you cast a noncreature spell, Slickshot Show-Off gets +2/+0 until end of turn.\\nPlot {1}{R} (You may pay {1}{R} and exile this card from your hand. Cast it as a sorcery on a later turn without paying its mana cost. Plot only as a sorcery.)",
+    "power": 1,
+    "toughness": 2
+   },
+   {
+    "id": 4,
+    "name": "Return the Favor",
+    "mana_cost": "{R}{R}",
+    "mana_value": 2,
+    "types": "Instant",
+    "oracle_text": "Spree (Choose one or more additional costs.)\\n+ {1} — Copy target instant spell, sorcery spell, activated ability, or triggered ability. You may choose new targets for the copy.\\n+ {1} — Change the target of target spell or ability with a single target."
+   }
+  ],
+  "stack": [],
+  "recent_log": [],
+  "log_size": 6,
+  "known_texts": {
+   "Opt": "{U} [Instant] Scry 1.\\nDraw a card."
+  }
+ },
+ "kind": {
+  "opponents": 1,
+  "their_life": {
+   "Azusa": 9
+  },
+  "won_by": [
+   "combat damage"
+  ],
+  "plays": 3,
+  "questions": 4,
+  "extra_turns": 0,
+  "shuffles": 0,
+  "attack_wins": "no",
+  "forge_ai_wins_unopposed": false,
+  "random_wins_unopposed": "0/20"
+ },
+ "measure": {
+  "score": 23.3,
+  "bits": 7.6,
+  "decisions": 10,
+  "losing": 5,
+  "trapped": 3,
+  "plays": 2,
+  "forks": 0,
+  "first": [
+   5,
+   5
+  ],
+  "pages": 10
+ },
+ "proof": {
+  "book": [
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority (go on to the next step)",
+    "of": 5,
+    "then": 1
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Hellspur Brute 5/4 [Affinity for outlaws, Trample]: Attack Azusa, 9 life, 2 untapped creature(s) / Illuminator Virtuoso 1/1 [Double Strike]: Attack Azusa, 9 life, 2 untapped creature(s)",
+    "of": 4,
+    "then": 2
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Cast Thunder Salvo {1}{R}",
+    "of": 2,
+    "then": 3
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Thunder Salvo",
+     "Choose targets",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Illuminator Virtuoso 1/1 (yours, Battlefield)",
+    "of": 4,
+    "then": 4
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Cast Return the Favor {R}{R}",
+    "of": 2,
+    "then": 5
+   },
+   {
+    "ask": [
+     "choose_modes",
+     "Return the Favor",
+     "Choose modes",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Change the target of target spell or ability with a single target. / Copy target instant spell, sorcery spell, activated ability, or triggered ability. You may choose new targets for the copy.",
+    "of": 3,
+    "then": 6
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Return the Favor",
+     "Choose targets",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Kynaios and Tiro of Meletis's Thunder Salvo on the stack",
+    "of": 2,
+    "then": 7
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Thunder Salvo",
+     "Choose the targets (you may keep the current ones)",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Terror of the Peaks 5/4 (Azusa's, Battlefield)",
+    "of": 4,
+    "then": 8
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Thunder Salvo",
+     "Choose new targets",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Desperate Bloodseeker 2/2 (Azusa's, Battlefield)",
+    "of": 4,
+    "then": 9
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "Illuminator Virtuoso",
+     "Choose 1 card(s) to discard",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Curse of the Werefox {2}{G} — Sorcery",
+    "of": 3,
+    "then": -1
+   }
+  ],
+  "cards": [
+   "Return the Favor",
+   "Thunder Salvo"
+  ],
+  "library": "shown",
+  "runs": 3,
+  "opponents_questions": 0,
+  "whole": true
+ },
+ "source": {
+  "published": "Possibility Storm - Outlaws of Thunder Junction #02",
+  "url": "https://i0.wp.com/www.possibilitystorm.com/wp-content/uploads/2024/04/latest-3-scaled.jpg?ssl=1"
+ },
+ "position": {
+  "names": [
+   "Kynaios and Tiro of Meletis",
+   "Azusa"
+  ],
+  "round": 6,
+  "board": [
+   "turn=1",
+   "activeplayer=p0",
+   "activephase=MAIN1",
+   "p0life=3",
+   "p0hand=Curse of the Werefox;Thunder Salvo;Slickshot Show-Off;Return the Favor",
+   "p0library=Opt;Opt;Opt;Opt;Opt;Opt;Opt;Opt;Opt;Opt;Opt;Opt;Opt;Opt;Opt;Opt;Opt;Opt;Opt;Opt;Opt;Opt;Opt;Opt;Opt;Opt;Opt;Opt;Opt;Opt",
+   "p0battlefield=Hellspur Brute;Illuminator Virtuoso;Mountain;Mountain;Mountain;Jetmir's Garden;Jetmir's Garden;Jetmir's Garden",
+   "p1life=9",
+   "p1battlefield=Desperate Bloodseeker;Terror of the Peaks",
+   "p1library=Plains;Island;Swamp;Mountain;Forest;Plains;Island;Swamp;Mountain;Forest",
+   "p0command=Kynaios and Tiro of Meletis|IsCommander",
+   "p1command=Azusa, Lost but Seeking|IsCommander"
+  ],
+  "copies": [],
+  "commander_damage": [],
+  "commander_casts": [
+   {
+    "owner": 0,
+    "commander": "Kynaios and Tiro of Meletis",
+    "n": 4
+   },
+   {
+    "owner": 1,
+    "commander": "Azusa, Lost but Seeking",
+    "n": 4
+   }
+  ]
+ }
+}

@@ -157,7 +157,7 @@
       "power": 1,
       "toughness": 2,
       "keywords": [
-       "Toxic:1"
+       "Toxic 1"
       ]
      },
      {
@@ -240,7 +240,20 @@
   "forge_ai_wins_unopposed": false,
   "random_wins_unopposed": "0/20"
  },
- "measure": {},
+ "measure": {
+  "score": 0.0,
+  "bits": 0.0,
+  "decisions": 53,
+  "losing": 0,
+  "trapped": 0,
+  "plays": 15,
+  "forks": 0,
+  "first": [
+   9,
+   9
+  ],
+  "pages": 2343
+ },
  "proof": {
   "book": [
    {
@@ -649,7 +662,7 @@
      "Declare attackers: one choice for each creature that can attack",
      "COMBAT_DECLARE_ATTACKERS"
     ],
-    "say": "Spellskite 0/4 [Haste]: Attack Zur the Enchanter, 1 life, 0 untapped creature(s) / Venerated Rotpriest 1/2 [Haste, Toxic:1]: Attack Zur the Enchanter, 1 life, 0 untapped creature(s)",
+    "say": "Spellskite 0/4 [Haste]: Attack Zur the Enchanter, 1 life, 0 untapped creature(s) / Venerated Rotpriest 1/2 [Haste, Toxic 1]: Attack Zur the Enchanter, 1 life, 0 untapped creature(s)",
     "of": 4,
     "then": -1
    },
@@ -880,7 +893,7 @@
      "Declare attackers: one choice for each creature that can attack",
      "COMBAT_DECLARE_ATTACKERS"
     ],
-    "say": "Spellskite 0/4 [Haste]: Attack Zur the Enchanter, 1 life, 0 untapped creature(s) / Venerated Rotpriest 1/2 [Haste, Toxic:1]: Attack Zur the Enchanter, 1 life, 0 untapped creature(s)",
+    "say": "Spellskite 0/4 [Haste]: Attack Zur the Enchanter, 1 life, 0 untapped creature(s) / Venerated Rotpriest 1/2 [Haste, Toxic 1]: Attack Zur the Enchanter, 1 life, 0 untapped creature(s)",
     "of": 4,
     "then": -1
    },
@@ -1332,7 +1345,7 @@
      "Declare attackers: one choice for each creature that can attack",
      "COMBAT_DECLARE_ATTACKERS"
     ],
-    "say": "Spellskite 0/4 [Haste]: Attack Zur the Enchanter, 3 life, 0 untapped creature(s) / Venerated Rotpriest 1/2 [Haste, Toxic:1]: Attack Zur the Enchanter, 3 life, 0 untapped creature(s)",
+    "say": "Spellskite 0/4 [Haste]: Attack Zur the Enchanter, 3 life, 0 untapped creature(s) / Venerated Rotpriest 1/2 [Haste, Toxic 1]: Attack Zur the Enchanter, 3 life, 0 untapped creature(s)",
     "of": 4,
     "then": 97
    },
@@ -1976,7 +1989,7 @@
      "Declare attackers: one choice for each creature that can attack",
      "COMBAT_DECLARE_ATTACKERS"
     ],
-    "say": "Spellskite 0/4 [Haste]: Attack Zur the Enchanter, 1 life, 0 untapped creature(s) / Venerated Rotpriest 1/2 [Haste, Toxic:1]: Attack Zur the Enchanter, 1 life, 0 untapped creature(s)",
+    "say": "Spellskite 0/4 [Haste]: Attack Zur the Enchanter, 1 life, 0 untapped creature(s) / Venerated Rotpriest 1/2 [Haste, Toxic 1]: Attack Zur the Enchanter, 1 life, 0 untapped creature(s)",
     "of": 4,
     "then": -1
    },
@@ -2428,7 +2441,7 @@
      "Declare attackers: one choice for each creature that can attack",
      "COMBAT_DECLARE_ATTACKERS"
     ],
-    "say": "Spellskite 0/4 [Haste]: Attack Zur the Enchanter, 3 life, 0 untapped creature(s) / Venerated Rotpriest 1/2 [Haste, Toxic:1]: Attack Zur the Enchanter, 3 life, 0 untapped creature(s)",
+    "say": "Spellskite 0/4 [Haste]: Attack Zur the Enchanter, 3 life, 0 untapped creature(s) / Venerated Rotpriest 1/2 [Haste, Toxic 1]: Attack Zur the Enchanter, 3 life, 0 untapped creature(s)",
     "of": 4,
     "then": 195
    },
@@ -3629,7 +3642,7 @@
      "Declare attackers: one choice for each creature that can attack",
      "COMBAT_DECLARE_ATTACKERS"
     ],
-    "say": "Spellskite 0/4 [Haste]: Attack Zur the Enchanter, 5 life, 0 untapped creature(s) / Venerated Rotpriest 1/2 [Haste, Toxic:1]: Attack Zur the Enchanter, 5 life, 0 untapped creature(s)",
+    "say": "Spellskite 0/4 [Haste]: Attack Zur the Enchanter, 5 life, 0 untapped creature(s) / Venerated Rotpriest 1/2 [Haste, Toxic 1]: Attack Zur the Enchanter, 5 life, 0 untapped creature(s)",
     "of": 4,
     "then": 301
    },
@@ -4850,7 +4863,7 @@
      "Declare attackers: one choice for each creature that can attack",
      "COMBAT_DECLARE_ATTACKERS"
     ],
-    "say": "Spellskite 0/4 [Haste]: Attack Zur the Enchanter, 1 life, 0 untapped creature(s) / Venerated Rotpriest 1/2 [Haste, Toxic:1]: Attack Zur the Enchanter, 1 life, 0 untapped creature(s)",
+    "say": "Spellskite 0/4 [Haste]: Attack Zur the Enchanter, 1 life, 0 untapped creature(s) / Venerated Rotpriest 1/2 [Haste, Toxic 1]: Attack Zur the Enchanter, 1 life, 0 untapped creature(s)",
     "of": 4,
     "then": -1
    },
@@ -5302,7 +5315,7 @@
      "Declare attackers: one choice for each creature that can attack",
      "COMBAT_DECLARE_ATTACKERS"
     ],
-    "say": "Spellskite 0/4 [Haste]: Attack Zur the Enchanter, 3 life, 0 untapped creature(s) / Venerated Rotpriest 1/2 [Haste, Toxic:1]: Attack Zur the Enchanter, 3 life, 0 untapped creature(s)",
+    "say": "Spellskite 0/4 [Haste]: Attack Zur the Enchanter, 3 life, 0 untapped creature(s) / Venerated Rotpriest 1/2 [Haste, Toxic 1]: Attack Zur the Enchanter, 3 life, 0 untapped creature(s)",
     "of": 4,
     "then": 449
    },
@@ -6349,7 +6362,7 @@
      "Declare attackers: one choice for each creature that can attack",
      "COMBAT_DECLARE_ATTACKERS"
     ],
-    "say": "Spellskite 0/4 [Haste]: Attack Zur the Enchanter, 5 life, 0 untapped creature(s) / Venerated Rotpriest 1/2 [Haste, Toxic:1]: Attack Zur the Enchanter, 5 life, 0 untapped creature(s)",
+    "say": "Spellskite 0/4 [Haste]: Attack Zur the Enchanter, 5 life, 0 untapped creature(s) / Venerated Rotpriest 1/2 [Haste, Toxic 1]: Attack Zur the Enchanter, 5 life, 0 untapped creature(s)",
     "of": 4,
     "then": 541
    },
@@ -8350,7 +8363,7 @@
      "Declare attackers: one choice for each creature that can attack",
      "COMBAT_DECLARE_ATTACKERS"
     ],
-    "say": "Spellskite 0/4 [Haste]: Attack Zur the Enchanter, 7 life, 0 untapped creature(s) / Venerated Rotpriest 1/2 [Haste, Toxic:1]: Attack Zur the Enchanter, 7 life, 0 untapped creature(s)",
+    "say": "Spellskite 0/4 [Haste]: Attack Zur the Enchanter, 7 life, 0 untapped creature(s) / Venerated Rotpriest 1/2 [Haste, Toxic 1]: Attack Zur the Enchanter, 7 life, 0 untapped creature(s)",
     "of": 4,
     "then": 716
    },
@@ -11628,7 +11641,7 @@
      "Declare attackers: one choice for each creature that can attack",
      "COMBAT_DECLARE_ATTACKERS"
     ],
-    "say": "Spellskite 0/4 [Haste]: Attack Zur the Enchanter, 1 life, 0 untapped creature(s) / Venerated Rotpriest 1/2 [Haste, Toxic:1]: Attack Zur the Enchanter, 1 life, 0 untapped creature(s)",
+    "say": "Spellskite 0/4 [Haste]: Attack Zur the Enchanter, 1 life, 0 untapped creature(s) / Venerated Rotpriest 1/2 [Haste, Toxic 1]: Attack Zur the Enchanter, 1 life, 0 untapped creature(s)",
     "of": 4,
     "then": -1
    },
@@ -12080,7 +12093,7 @@
      "Declare attackers: one choice for each creature that can attack",
      "COMBAT_DECLARE_ATTACKERS"
     ],
-    "say": "Spellskite 0/4 [Haste]: Attack Zur the Enchanter, 3 life, 0 untapped creature(s) / Venerated Rotpriest 1/2 [Haste, Toxic:1]: Attack Zur the Enchanter, 3 life, 0 untapped creature(s)",
+    "say": "Spellskite 0/4 [Haste]: Attack Zur the Enchanter, 3 life, 0 untapped creature(s) / Venerated Rotpriest 1/2 [Haste, Toxic 1]: Attack Zur the Enchanter, 3 life, 0 untapped creature(s)",
     "of": 4,
     "then": 1042
    },
@@ -13039,7 +13052,7 @@
      "Declare attackers: one choice for each creature that can attack",
      "COMBAT_DECLARE_ATTACKERS"
     ],
-    "say": "Spellskite 0/4 [Haste]: Attack Zur the Enchanter, 5 life, 0 untapped creature(s) / Venerated Rotpriest 1/2 [Haste, Toxic:1]: Attack Zur the Enchanter, 5 life, 0 untapped creature(s)",
+    "say": "Spellskite 0/4 [Haste]: Attack Zur the Enchanter, 5 life, 0 untapped creature(s) / Venerated Rotpriest 1/2 [Haste, Toxic 1]: Attack Zur the Enchanter, 5 life, 0 untapped creature(s)",
     "of": 4,
     "then": 1126
    },
@@ -14224,7 +14237,7 @@
      "Declare attackers: one choice for each creature that can attack",
      "COMBAT_DECLARE_ATTACKERS"
     ],
-    "say": "Spellskite 0/4 [Haste]: Attack Zur the Enchanter, 7 life, 0 untapped creature(s) / Venerated Rotpriest 1/2 [Haste, Toxic:1]: Attack Zur the Enchanter, 7 life, 0 untapped creature(s)",
+    "say": "Spellskite 0/4 [Haste]: Attack Zur the Enchanter, 7 life, 0 untapped creature(s) / Venerated Rotpriest 1/2 [Haste, Toxic 1]: Attack Zur the Enchanter, 7 life, 0 untapped creature(s)",
     "of": 4,
     "then": 1230
    },
@@ -16629,7 +16642,7 @@
      "Declare attackers: one choice for each creature that can attack",
      "COMBAT_DECLARE_ATTACKERS"
     ],
-    "say": "Spellskite 0/4 [Haste]: Attack Zur the Enchanter, 9 life, 0 untapped creature(s) / Venerated Rotpriest 1/2 [Haste, Toxic:1]: Attack Zur the Enchanter, 9 life, 0 untapped creature(s)",
+    "say": "Spellskite 0/4 [Haste]: Attack Zur the Enchanter, 9 life, 0 untapped creature(s) / Venerated Rotpriest 1/2 [Haste, Toxic 1]: Attack Zur the Enchanter, 9 life, 0 untapped creature(s)",
     "of": 4,
     "then": 1440
    },
@@ -21539,7 +21552,7 @@
      "Declare attackers: one choice for each creature that can attack",
      "COMBAT_DECLARE_ATTACKERS"
     ],
-    "say": "Spellskite 0/4 [Haste]: Attack Zur the Enchanter, 1 life, 0 untapped creature(s) / Venerated Rotpriest 1/2 [Haste, Toxic:1]: Attack Zur the Enchanter, 1 life, 0 untapped creature(s)",
+    "say": "Spellskite 0/4 [Haste]: Attack Zur the Enchanter, 1 life, 0 untapped creature(s) / Venerated Rotpriest 1/2 [Haste, Toxic 1]: Attack Zur the Enchanter, 1 life, 0 untapped creature(s)",
     "of": 4,
     "then": -1
    },
@@ -21991,7 +22004,7 @@
      "Declare attackers: one choice for each creature that can attack",
      "COMBAT_DECLARE_ATTACKERS"
     ],
-    "say": "Spellskite 0/4 [Haste]: Attack Zur the Enchanter, 3 life, 0 untapped creature(s) / Venerated Rotpriest 1/2 [Haste, Toxic:1]: Attack Zur the Enchanter, 3 life, 0 untapped creature(s)",
+    "say": "Spellskite 0/4 [Haste]: Attack Zur the Enchanter, 3 life, 0 untapped creature(s) / Venerated Rotpriest 1/2 [Haste, Toxic 1]: Attack Zur the Enchanter, 3 life, 0 untapped creature(s)",
     "of": 4,
     "then": 1907
    },
@@ -22906,7 +22919,7 @@
      "Declare attackers: one choice for each creature that can attack",
      "COMBAT_DECLARE_ATTACKERS"
     ],
-    "say": "Spellskite 0/4 [Haste]: Attack Zur the Enchanter, 5 life, 0 untapped creature(s) / Venerated Rotpriest 1/2 [Haste, Toxic:1]: Attack Zur the Enchanter, 5 life, 0 untapped creature(s)",
+    "say": "Spellskite 0/4 [Haste]: Attack Zur the Enchanter, 5 life, 0 untapped creature(s) / Venerated Rotpriest 1/2 [Haste, Toxic 1]: Attack Zur the Enchanter, 5 life, 0 untapped creature(s)",
     "of": 4,
     "then": 1987
    },
@@ -23815,7 +23828,7 @@
      "Declare attackers: one choice for each creature that can attack",
      "COMBAT_DECLARE_ATTACKERS"
     ],
-    "say": "Spellskite 0/4 [Haste]: Attack Zur the Enchanter, 7 life, 0 untapped creature(s) / Venerated Rotpriest 1/2 [Haste, Toxic:1]: Attack Zur the Enchanter, 7 life, 0 untapped creature(s)",
+    "say": "Spellskite 0/4 [Haste]: Attack Zur the Enchanter, 7 life, 0 untapped creature(s) / Venerated Rotpriest 1/2 [Haste, Toxic 1]: Attack Zur the Enchanter, 7 life, 0 untapped creature(s)",
     "of": 4,
     "then": 2067
    },
@@ -24856,7 +24869,7 @@
      "Declare attackers: one choice for each creature that can attack",
      "COMBAT_DECLARE_ATTACKERS"
     ],
-    "say": "Spellskite 0/4 [Haste]: Attack Zur the Enchanter, 9 life, 0 untapped creature(s) / Venerated Rotpriest 1/2 [Haste, Toxic:1]: Attack Zur the Enchanter, 9 life, 0 untapped creature(s)",
+    "say": "Spellskite 0/4 [Haste]: Attack Zur the Enchanter, 9 life, 0 untapped creature(s) / Venerated Rotpriest 1/2 [Haste, Toxic 1]: Attack Zur the Enchanter, 9 life, 0 untapped creature(s)",
     "of": 4,
     "then": 2159
    },
@@ -26664,7 +26677,7 @@
      "Declare attackers: one choice for each creature that can attack",
      "COMBAT_DECLARE_ATTACKERS"
     ],
-    "say": "Spellskite 0/4 [Haste]: Attack Zur the Enchanter, 11 life, 0 untapped creature(s) / Venerated Rotpriest 1/2 [Haste, Toxic:1]: Attack Zur the Enchanter, 11 life, 0 untapped creature(s)",
+    "say": "Spellskite 0/4 [Haste]: Attack Zur the Enchanter, 11 life, 0 untapped creature(s) / Venerated Rotpriest 1/2 [Haste, Toxic 1]: Attack Zur the Enchanter, 11 life, 0 untapped creature(s)",
     "of": 4,
     "then": 2318
    },

@@ -84,7 +84,7 @@
       "text": "Living weapon (When this Equipment enters, create a 0/0 black Phyrexian Germ creature token, then attach this to it.)\\nEquipped creature gets +0/+1 and has \"Sacrifice this creature: This creature deals 1 damage to any target.\"\\nEquip {2}",
       "keywords": [
        "Living Weapon",
-       "Equip:2"
+       "Equip {2}"
       ]
      },
      {
@@ -222,7 +222,7 @@
       "attached_to": "Silent Arbiter",
       "attached_to_id": 36,
       "keywords": [
-       "Enchant:Creature"
+       "Enchant creature"
       ]
      },
      {
@@ -233,8 +233,7 @@
       "power": 9,
       "toughness": 6,
       "keywords": [
-       "Flying",
-       "ETBReplacement:Other:ChooseEach"
+       "Flying"
       ]
      }
     ],

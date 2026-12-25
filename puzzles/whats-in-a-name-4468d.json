@@ -45,9 +45,6 @@
       "name": "Celestial Convergence",
       "types": "Enchantment",
       "text": "Celestial Convergence enters with seven omen counters on it.\\nAt the beginning of your upkeep, remove an omen counter from Celestial Convergence. If there are no omen counters on Celestial Convergence, the player with the highest life total wins the game. If two or more players are tied for highest life total, the game is a draw.",
-      "keywords": [
-       "etbCounter:OMEN:7"
-      ],
       "counters": {
        "Omen": 1
       }
@@ -215,8 +212,8 @@
        "Flying",
        "First Strike",
        "Lifelink",
-       "Protection:Demon",
-       "Protection:Dragon"
+       "Protection from Demon",
+       "Protection from Dragon"
       ]
      },
      {
@@ -397,7 +394,7 @@
    "Celestial Convergence wins the game"
   ],
   "plays": 8,
-  "questions": 25,
+  "questions": 33,
   "extra_turns": 0,
   "shuffles": 0,
   "attack_wins": "no",

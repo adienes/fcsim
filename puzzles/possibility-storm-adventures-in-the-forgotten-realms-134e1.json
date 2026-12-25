@@ -47,7 +47,7 @@
       "types": "Artifact - Equipment",
       "text": "Equipped creature gets +1/+0 and has \"Whenever this creature attacks, you may sacrifice Spare Dagger. When you do, this creature deals 1 damage to any target.\"\\nEquip {1} ({1}: Attach to target creature you control. Equip only as a sorcery.)",
       "keywords": [
-       "Equip:1"
+       "Equip {1}"
       ]
      },
      {
@@ -220,7 +220,7 @@
   ],
   "stack": [
    {
-    "id": 871863,
+    "id": 1352974,
     "source": "Elspeth's Nightmare",
     "controller": "Lazav",
     "is_spell": false,
@@ -246,12 +246,12 @@
    "an effect"
   ],
   "plays": 4,
-  "questions": 5,
+  "questions": 6,
   "extra_turns": 0,
   "shuffles": 0,
   "attack_wins": "no",
   "forge_ai_wins_unopposed": false,
-  "random_wins_unopposed": "1/20"
+  "random_wins_unopposed": "0/20"
  },
  "measure": {},
  "proof": {
@@ -282,12 +282,23 @@
     "ask": [
      "choose_action",
      "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 4,
+    "then": 3
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
      "Your main phase, the stack is empty: choose a play or pass",
      "MAIN1"
     ],
     "say": "Activate Spare Dagger: Equip {1} ({1}: Attach to target creature you control. Equip only as a sorcery.)",
-    "of": 2,
-    "then": 3
+    "of": 5,
+    "then": 4
    },
    {
     "ask": [
@@ -298,7 +309,7 @@
     ],
     "say": "Hive of the Eye Tyrant 4/3 [Menace]: Don't attack",
     "of": 2,
-    "then": 4
+    "then": 5
    },
    {
     "ask": [
@@ -309,7 +320,7 @@
     ],
     "say": "Cast Pharika's Libation {2}{B}",
     "of": 2,
-    "then": 5
+    "then": 6
    },
    {
     "ask": [

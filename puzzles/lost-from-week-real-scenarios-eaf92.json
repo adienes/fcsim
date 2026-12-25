@@ -226,7 +226,7 @@
       "power": 3,
       "toughness": 2,
       "keywords": [
-       "Suspend:1:2 G G"
+       "Suspend 1—{2}{G}{G}"
       ]
      },
      {
@@ -239,7 +239,7 @@
       "toughness": 3,
       "keywords": [
        "Flying",
-       "Suspend:4:1 G"
+       "Suspend 4—{1}{G}"
       ]
      },
      {
@@ -252,7 +252,7 @@
       "toughness": 3,
       "keywords": [
        "Flying",
-       "Suspend:4:1 G"
+       "Suspend 4—{1}{G}"
       ]
      },
      {
@@ -263,7 +263,7 @@
       "attached_to": "Prodigal Pyromancer",
       "attached_to_id": 17,
       "keywords": [
-       "Enchant:Creature"
+       "Enchant creature"
       ]
      }
     ],

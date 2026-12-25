@@ -1,0 +1,868 @@
+{
+ "id": "possibility-storm-innistrad-crimson-vow-60f56",
+ "scored": "won if the game is won before an opponent takes a turn, or by its draw from an empty library",
+ "to_move": "Lazav",
+ "commander": [
+  "Lazav, Dimir Mastermind"
+ ],
+ "theme": "Possibility Storm - Innistrad: Crimson Vow #03",
+ "shown": {
+  "hands": true,
+  "library": true
+ },
+ "view": {
+  "turn": 1,
+  "round": 6,
+  "phase": "MAIN1",
+  "active_player": "Lazav",
+  "priority_player": "Lazav",
+  "viewer": "Lazav",
+  "is_your_turn": true,
+  "players": [
+   {
+    "name": "Lazav",
+    "life": 20,
+    "alive": true,
+    "hand_count": 5,
+    "library_count": 5,
+    "lands_played_this_turn": 0,
+    "max_land_plays": 1,
+    "command_zone": [
+     {
+      "id": 23,
+      "name": "Lazav, Dimir Mastermind",
+      "mana_cost": "{U}{U}{B}{B}",
+      "mana_value": 4,
+      "types": "Legendary Creature - Shapeshifter",
+      "is_commander": true,
+      "times_cast": 4,
+      "text": "Hexproof\\nWhenever a creature card is put into an opponent's graveyard from anywhere, you may have Lazav, Dimir Mastermind become a copy of that card, except its name is Lazav, Dimir Mastermind, it's legendary in addition to its other types, and it has hexproof and this ability."
+     }
+    ],
+    "battlefield": [
+     {
+      "id": 12,
+      "name": "Rot-Tide Gargantua",
+      "types": "Creature - Zombie Kraken",
+      "text": "Exploit (When this creature enters, you may sacrifice a creature.)\\nWhen Rot-Tide Gargantua exploits a creature, each opponent sacrifices a creature.",
+      "power": 5,
+      "toughness": 4,
+      "keywords": [
+       "Exploit"
+      ]
+     },
+     {
+      "id": 13,
+      "name": "Skull Skaab",
+      "types": "Creature - Zombie",
+      "text": "Exploit (When this creature enters, you may sacrifice a creature.)\\nWhenever a creature you control exploits a nontoken creature, create a 2/2 black Zombie creature token.",
+      "power": 2,
+      "toughness": 2,
+      "keywords": [
+       "Exploit"
+      ]
+     },
+     {
+      "id": 14,
+      "name": "Champion of the Perished",
+      "types": "Creature - Zombie",
+      "text": "Whenever another Zombie you control enters, put a +1/+1 counter on Champion of the Perished.",
+      "power": 1,
+      "toughness": 1
+     },
+     {
+      "id": 15,
+      "name": "Island",
+      "types": "Basic Land - Island",
+      "text": "({T}: Add {U}.)"
+     },
+     {
+      "id": 16,
+      "name": "Island",
+      "types": "Basic Land - Island",
+      "text": "({T}: Add {U}.)"
+     },
+     {
+      "id": 17,
+      "name": "Island",
+      "types": "Basic Land - Island",
+      "text": "({T}: Add {U}.)"
+     },
+     {
+      "id": 18,
+      "name": "Island",
+      "types": "Basic Land - Island",
+      "text": "({T}: Add {U}.)"
+     },
+     {
+      "id": 19,
+      "name": "Swamp",
+      "types": "Basic Land - Swamp",
+      "text": "({T}: Add {B}.)"
+     },
+     {
+      "id": 20,
+      "name": "Swamp",
+      "types": "Basic Land - Swamp",
+      "text": "({T}: Add {B}.)"
+     },
+     {
+      "id": 21,
+      "name": "Swamp",
+      "types": "Basic Land - Swamp",
+      "text": "({T}: Add {B}.)"
+     },
+     {
+      "id": 22,
+      "name": "Swamp",
+      "types": "Basic Land - Swamp",
+      "text": "({T}: Add {B}.)"
+     }
+    ],
+    "lands_total": 8,
+    "lands_untapped": 8,
+    "mana_available": 8,
+    "mana_sources": [
+     "Island: {T}: Add {U}.",
+     "Island: {T}: Add {U}.",
+     "Island: {T}: Add {U}.",
+     "Island: {T}: Add {U}.",
+     "Swamp: {T}: Add {B}.",
+     "Swamp: {T}: Add {B}.",
+     "Swamp: {T}: Add {B}.",
+     "Swamp: {T}: Add {B}."
+    ],
+    "graveyard": [
+     "Defenestrate"
+    ],
+    "graveyard_details": [
+     {
+      "name": "Defenestrate",
+      "types": "Instant",
+      "mana_value": 3
+     }
+    ],
+    "graveyard_count": 1,
+    "known_library": [
+     {
+      "name": "Plains",
+      "from_top": 1
+     },
+     {
+      "name": "Forest",
+      "from_bottom": 1
+     },
+     {
+      "name": "Island",
+      "from_top": 2
+     },
+     {
+      "name": "Mountain",
+      "from_bottom": 2
+     },
+     {
+      "name": "Swamp",
+      "from_top": 3
+     }
+    ]
+   },
+   {
+    "name": "Sisay",
+    "life": 13,
+    "alive": true,
+    "hand_count": 0,
+    "library_count": 10,
+    "lands_played_this_turn": 0,
+    "max_land_plays": 1,
+    "command_zone": [
+     {
+      "id": 38,
+      "name": "Sisay, Weatherlight Captain",
+      "mana_cost": "{2}{W}",
+      "mana_value": 3,
+      "types": "Legendary Creature - Human Soldier",
+      "is_commander": true,
+      "times_cast": 4,
+      "text": "Sisay, Weatherlight Captain gets +1/+1 for each color among other legendary permanents you control.\\n{W}{U}{B}{R}{G}: Search your library for a legendary permanent card with mana value less than Sisay's power, put that card onto the battlefield, then shuffle."
+     }
+    ],
+    "battlefield": [
+     {
+      "id": 36,
+      "name": "Vampire Socialite",
+      "types": "Creature - Vampire Noble",
+      "text": "Menace (This creature can't be blocked except by two or more creatures.)\\nWhen Vampire Socialite enters, if an opponent lost life this turn, put a +1/+1 counter on each other Vampire you control.\\nAs long as an opponent lost life this turn, each other Vampire you control enters with an additional +1/+1 counter on it.",
+      "power": 2,
+      "toughness": 2,
+      "keywords": [
+       "Menace"
+      ]
+     },
+     {
+      "id": 37,
+      "name": "Florian, Voldaren Scion",
+      "types": "Legendary Creature - Vampire Noble",
+      "text": "First strike\\nAt the beginning of each of your postcombat main phases, look at the top X cards of your library, where X is the total amount of life your opponents lost this turn. Exile one of those cards and put the rest on the bottom of your library in a random order. You may play the exiled card this turn.",
+      "power": 4,
+      "toughness": 4,
+      "keywords": [
+       "First Strike"
+      ],
+      "counters": {
+       "+1/+1": 1
+      }
+     }
+    ],
+    "lands_total": 0,
+    "lands_untapped": 0,
+    "mana_available": 0,
+    "graveyard": [],
+    "graveyard_count": 0
+   }
+  ],
+  "hand": [
+   {
+    "id": 1,
+    "name": "Skaab Wrangler",
+    "mana_cost": "{1}{U}",
+    "mana_value": 2,
+    "types": "Creature - Human Wizard",
+    "oracle_text": "Tap three untapped creatures you control: Tap target creature.",
+    "power": 2,
+    "toughness": 1
+   },
+   {
+    "id": 2,
+    "name": "Bladestitched Skaab",
+    "mana_cost": "{U}{B}",
+    "mana_value": 2,
+    "types": "Creature - Zombie Soldier",
+    "oracle_text": "Other Zombies you control get +1/+0.",
+    "power": 2,
+    "toughness": 3
+   },
+   {
+    "id": 3,
+    "name": "Lithoform Engine",
+    "mana_cost": "{4}",
+    "mana_value": 4,
+    "types": "Legendary Artifact",
+    "oracle_text": "{2}, {T}: Copy target activated or triggered ability you control. You may choose new targets for the copy.\\n{3}, {T}: Copy target instant or sorcery spell you control. You may choose new targets for the copy.\\n{4}, {T}: Copy target permanent spell you control. (The copy becomes a token.)"
+   },
+   {
+    "id": 4,
+    "name": "Repository Skaab",
+    "mana_cost": "{3}{U}",
+    "mana_value": 4,
+    "types": "Creature - Zombie",
+    "oracle_text": "Exploit (When this creature enters, you may sacrifice a creature.)\\nWhen Repository Skaab exploits a creature, return target instant or sorcery card from your graveyard to your hand.",
+    "power": 3,
+    "toughness": 3
+   },
+   {
+    "id": 5,
+    "name": "Undying Malice",
+    "mana_cost": "{B}",
+    "mana_value": 1,
+    "types": "Instant",
+    "oracle_text": "Until end of turn, target creature gains \"When this creature dies, return it to the battlefield tapped under its owner's control with a +1/+1 counter on it.\""
+   }
+  ],
+  "stack": [],
+  "recent_log": [],
+  "log_size": 4,
+  "known_texts": {
+   "Defenestrate": "{2}{B} [Instant] Destroy target creature without flying."
+  }
+ },
+ "kind": {
+  "opponents": 1,
+  "their_life": {
+   "Sisay": 13
+  },
+  "won_by": [
+   "combat damage"
+  ],
+  "plays": 14,
+  "questions": 18,
+  "extra_turns": 0,
+  "shuffles": 0,
+  "attack_wins": "no",
+  "forge_ai_wins_unopposed": false,
+  "random_wins_unopposed": "0/20"
+ },
+ "measure": {},
+ "proof": {
+  "book": [
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Activate Island: {T}: Add {U}.",
+    "of": 8,
+    "then": 1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Activate Island: {T}: Add {U}.",
+    "of": 8,
+    "then": 2
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Activate Island: {T}: Add {U}.",
+    "of": 8,
+    "then": 3
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Activate Island: {T}: Add {U}.",
+    "of": 8,
+    "then": 4
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Repository Skaab {3}{U}",
+    "of": 7,
+    "then": 5
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 6
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "",
+     "Order your simultaneous triggers: list all of them, the first to resolve first",
+     "MAIN1"
+    ],
+    "say": "Champion of the Perished (trigger) / Repository Skaab (trigger)",
+    "of": 1,
+    "then": 7
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Activate Swamp: {T}: Add {B}.",
+    "of": 3,
+    "then": 8
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Activate Swamp: {T}: Add {B}.",
+    "of": 3,
+    "then": 9
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Activate Swamp: {T}: Add {B}.",
+    "of": 3,
+    "then": 10
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Activate Swamp: {T}: Add {B}.",
+    "of": 3,
+    "then": 11
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Undying Malice {B}",
+    "of": 2,
+    "then": 12
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Undying Malice",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Repository Skaab 3/3 (yours, Battlefield)",
+    "of": 6,
+    "then": 13
+   },
+   {
+    "ask": [
+     "confirm",
+     "Repository Skaab",
+     "Yes or no",
+     "MAIN1"
+    ],
+    "say": "Yes",
+    "of": 2,
+    "then": 14
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "Repository Skaab",
+     "Sacrifice 0 to 1 creature",
+     "MAIN1"
+    ],
+    "say": "Repository Skaab {3}{U} — Creature - Zombie",
+    "of": 5,
+    "then": 15
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "",
+     "Order your simultaneous triggers: list all of them, the first to resolve first",
+     "MAIN1"
+    ],
+    "say": "Repository Skaab (trigger): When Repository Skaab exploits a creature, return target instant or sorcery card from your graveyard to your hand. (Targeting: [[]]) / Repository Skaab (trigger): When this creature dies, return it to the battlefield tapped under its owner's control with a +1/+1 counter on it. / Skull Skaab (trigger)",
+    "of": 2,
+    "then": 16
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Repository Skaab",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Undying Malice (yours, Graveyard)",
+    "of": 2,
+    "then": 17
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 18
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "",
+     "Order your simultaneous triggers: list all of them, the first to resolve first",
+     "MAIN1"
+    ],
+    "say": "Champion of the Perished (trigger) / Repository Skaab (trigger)",
+    "of": 1,
+    "then": 19
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Undying Malice {B}",
+    "of": 2,
+    "then": 20
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Undying Malice",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Repository Skaab 4/4 (yours, Battlefield)",
+    "of": 6,
+    "then": 21
+   },
+   {
+    "ask": [
+     "confirm",
+     "Repository Skaab",
+     "Yes or no",
+     "MAIN1"
+    ],
+    "say": "Yes",
+    "of": 2,
+    "then": 22
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "Repository Skaab",
+     "Sacrifice 0 to 1 creature",
+     "MAIN1"
+    ],
+    "say": "Repository Skaab {3}{U} — Creature - Zombie",
+    "of": 5,
+    "then": 23
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "",
+     "Order your simultaneous triggers: list all of them, the first to resolve first",
+     "MAIN1"
+    ],
+    "say": "Repository Skaab (trigger): When Repository Skaab exploits a creature, return target instant or sorcery card from your graveyard to your hand. (Targeting: [[]]) / Repository Skaab (trigger): When this creature dies, return it to the battlefield tapped under its owner's control with a +1/+1 counter on it. / Skull Skaab (trigger)",
+    "of": 2,
+    "then": 24
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Repository Skaab",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Undying Malice (yours, Graveyard)",
+    "of": 2,
+    "then": 25
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 26
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "",
+     "Order your simultaneous triggers: list all of them, the first to resolve first",
+     "MAIN1"
+    ],
+    "say": "Champion of the Perished (trigger) / Repository Skaab (trigger)",
+    "of": 1,
+    "then": 27
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Undying Malice {B}",
+    "of": 2,
+    "then": 28
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Undying Malice",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Rot-Tide Gargantua 5/4 (yours, Battlefield)",
+    "of": 6,
+    "then": 29
+   },
+   {
+    "ask": [
+     "confirm",
+     "Repository Skaab",
+     "Yes or no",
+     "MAIN1"
+    ],
+    "say": "Yes",
+    "of": 2,
+    "then": 30
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "Repository Skaab",
+     "Sacrifice 0 to 1 creature",
+     "MAIN1"
+    ],
+    "say": "Rot-Tide Gargantua {3}{B}{B} — Creature - Zombie Kraken",
+    "of": 5,
+    "then": 31
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "",
+     "Order your simultaneous triggers: list all of them, the first to resolve first",
+     "MAIN1"
+    ],
+    "say": "Repository Skaab (trigger) / Rot-Tide Gargantua (trigger) / Skull Skaab (trigger)",
+    "of": 2,
+    "then": 32
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Repository Skaab",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Undying Malice (yours, Graveyard)",
+    "of": 2,
+    "then": 33
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 34
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "",
+     "Order your simultaneous triggers: list all of them, the first to resolve first",
+     "MAIN1"
+    ],
+    "say": "Champion of the Perished (trigger) / Rot-Tide Gargantua (trigger)",
+    "of": 1,
+    "then": 35
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Undying Malice {B}",
+    "of": 2,
+    "then": 36
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Undying Malice",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Rot-Tide Gargantua 6/5 (yours, Battlefield)",
+    "of": 6,
+    "then": 37
+   },
+   {
+    "ask": [
+     "confirm",
+     "Rot-Tide Gargantua",
+     "Yes or no",
+     "MAIN1"
+    ],
+    "say": "Yes",
+    "of": 2,
+    "then": 38
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "Rot-Tide Gargantua",
+     "Sacrifice 0 to 1 creature",
+     "MAIN1"
+    ],
+    "say": "Rot-Tide Gargantua {3}{B}{B} — Creature - Zombie Kraken",
+    "of": 5,
+    "then": 39
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "",
+     "Order your simultaneous triggers: list all of them, the first to resolve first",
+     "MAIN1"
+    ],
+    "say": "Rot-Tide Gargantua (trigger): When this creature dies, return it to the battlefield tapped under its owner's control with a +1/+1 counter on it. / Skull Skaab (trigger) / Rot-Tide Gargantua (trigger): When Rot-Tide Gargantua exploits a creature, each opponent sacrifices a creature.",
+    "of": 1,
+    "then": 40
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "",
+     "Order your simultaneous triggers: list all of them, the first to resolve first",
+     "MAIN1"
+    ],
+    "say": "Champion of the Perished (trigger) / Rot-Tide Gargantua (trigger)",
+    "of": 1,
+    "then": 41
+   },
+   {
+    "ask": [
+     "confirm",
+     "Rot-Tide Gargantua",
+     "Yes or no",
+     "MAIN1"
+    ],
+    "say": "Yes",
+    "of": 2,
+    "then": 42
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "Rot-Tide Gargantua",
+     "Sacrifice 0 to 1 creature",
+     "MAIN1"
+    ],
+    "say": "Repository Skaab {3}{U} — Creature - Zombie",
+    "of": 5,
+    "then": 43
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "",
+     "Order your simultaneous triggers: list all of them, the first to resolve first",
+     "MAIN1"
+    ],
+    "say": "Skull Skaab (trigger) / Rot-Tide Gargantua (trigger)",
+    "of": 1,
+    "then": 44
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "Rot-Tide Gargantua",
+     "Sacrifice 1 creature",
+     "MAIN1"
+    ],
+    "if": {
+     "Vampire Socialite {B}{R} — Creature - Vampire Noble": 45,
+     "Florian, Voldaren Scion {1}{B}{R} — Legendary Creature - Vampire Noble": 46
+    }
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Champion of the Perished 11/11: Attack Sisay, 13 life, 0 untapped creature(s) / Skull Skaab 2/2 [Exploit]: Attack Sisay, 13 life, 0 untapped creature(s)",
+    "of": 4,
+    "then": -1
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Champion of the Perished 11/11: Attack Sisay, 13 life, 0 untapped creature(s) / Skull Skaab 2/2 [Exploit]: Attack Sisay, 13 life, 0 untapped creature(s)",
+    "of": 4,
+    "then": -1
+   }
+  ],
+  "cards": [
+   "Island",
+   "Repository Skaab",
+   "Swamp",
+   "Undying Malice"
+  ],
+  "library": "shown",
+  "runs": 6,
+  "opponents_questions": 1,
+  "whole": true
+ },
+ "source": {
+  "published": "Possibility Storm - Innistrad: Crimson Vow #03",
+  "url": "https://i1.wp.com/www.possibilitystorm.com/wp-content/uploads/2021/12/latest-1-scaled.jpg"
+ },
+ "position": {
+  "names": [
+   "Lazav",
+   "Sisay"
+  ],
+  "round": 6,
+  "board": [
+   "p0life=20",
+   "p1life=13",
+   "turn=1",
+   "activeplayer=p0",
+   "activephase=MAIN1",
+   "p0hand=Skaab Wrangler;Bladestitched Skaab;Lithoform Engine;Repository Skaab;Undying Malice",
+   "p0graveyard=Defenestrate",
+   "p0battlefield=Rot-Tide Gargantua;Skull Skaab;Champion of the Perished;Island;Island;Island;Island;Swamp;Swamp;Swamp;Swamp",
+   "p1battlefield=Vampire Socialite;Florian, Voldaren Scion|Counters:P1P1=1",
+   "p0library=Plains;Island;Swamp;Mountain;Forest",
+   "p1library=Plains;Island;Swamp;Mountain;Forest;Plains;Island;Swamp;Mountain;Forest",
+   "p0command=Lazav, Dimir Mastermind|IsCommander",
+   "p1command=Sisay, Weatherlight Captain|IsCommander"
+  ],
+  "copies": [],
+  "commander_damage": [],
+  "commander_casts": [
+   {
+    "owner": 0,
+    "commander": "Lazav, Dimir Mastermind",
+    "n": 4
+   },
+   {
+    "owner": 1,
+    "commander": "Sisay, Weatherlight Captain",
+    "n": 4
+   }
+  ],
+  "tap_by_hand": true
+ }
+}

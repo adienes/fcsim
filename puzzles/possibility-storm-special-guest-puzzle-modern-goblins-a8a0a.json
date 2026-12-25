@@ -171,7 +171,6 @@
       ],
       "keywords": [
        "Deathtouch",
-       "ETBReplacement:Other:ChooseCT",
        "Vigilance"
       ],
       "chosen_type": "Goblin"
@@ -184,7 +183,7 @@
       "attached_to": "Plague Engineer",
       "attached_to_id": 33,
       "keywords": [
-       "Equip:1"
+       "Equip {1}"
       ]
      },
      {
@@ -195,7 +194,7 @@
       "attached_to": "Plague Engineer",
       "attached_to_id": 33,
       "keywords": [
-       "Equip:1"
+       "Equip {1}"
       ]
      },
      {
@@ -206,7 +205,7 @@
       "attached_to": "Plague Engineer",
       "attached_to_id": 33,
       "keywords": [
-       "Equip:3"
+       "Equip {3}"
       ]
      }
     ],
@@ -299,7 +298,20 @@
   "forge_ai_wins_unopposed": false,
   "random_wins_unopposed": "0/20"
  },
- "measure": {},
+ "measure": {
+  "score": 0.0,
+  "bits": 0.0,
+  "decisions": 58,
+  "losing": 0,
+  "trapped": 0,
+  "plays": 19,
+  "forks": 1,
+  "first": [
+   9,
+   9
+  ],
+  "pages": 74
+ },
  "proof": {
   "book": [
    {
@@ -386,7 +398,7 @@
      "Declare attackers: one choice for each creature that can attack",
      "COMBAT_DECLARE_ATTACKERS"
     ],
-    "say": "Goblin Guide 1/1 [Haste]: Attack Sisay, 19 life, 1 untapped creature(s) / Goblin Piledriver 0/1 [Haste, Protection from blue] [token]: Attack Sisay, 19 life, 1 untapped creature(s) / Goblin Piledriver 0/1 [Haste, Protection from blue]: Attack Sisay, 19 life, 1 untapped creature(s) / Goblin Warchief 1/1 [Haste]: Attack Sisay, 19 life, 1 untapped creature(s) / Pashalik Mons 1/1 [Haste]: Attack Sisay, 19 life, 1 untapped creature(s)",
+    "say": "Goblin Guide 1/1 [Haste]: Attack Sisay, 19 life, 1 untapped creature(s) / Goblin Piledriver 0/1 [Haste, Protection from from blue] [token]: Attack Sisay, 19 life, 1 untapped creature(s) / Goblin Piledriver 0/1 [Haste, Protection from from blue]: Attack Sisay, 19 life, 1 untapped creature(s) / Goblin Warchief 1/1 [Haste]: Attack Sisay, 19 life, 1 untapped creature(s) / Pashalik Mons 1/1 [Haste]: Attack Sisay, 19 life, 1 untapped creature(s)",
     "of": 32,
     "then": 8
    },
@@ -409,12 +421,12 @@
      "COMBAT_DECLARE_BLOCKERS"
     ],
     "if": {
-     "Plague Engineer 4/5 [Deathtouch, ETBReplacement:Other:ChooseCT, Vigilance]: Block Rakdos's Pashalik Mons 1/1 [Haste] (attacking you)": 10,
-     "Plague Engineer 4/5 [Deathtouch, ETBReplacement:Other:ChooseCT, Vigilance]: Block Rakdos's Goblin Guide 1/1 [Haste] (attacking you)": 11,
-     "Plague Engineer 4/5 [Deathtouch, ETBReplacement:Other:ChooseCT, Vigilance]: Block Rakdos's Goblin Warchief 1/1 [Haste] (attacking you)": 12,
-     "Plague Engineer 4/5 [Deathtouch, ETBReplacement:Other:ChooseCT, Vigilance]: Block Rakdos's Goblin Piledriver 8/1 [Haste, Protection from blue] (attacking you)": 13,
-     "Plague Engineer 4/5 [Deathtouch, ETBReplacement:Other:ChooseCT, Vigilance]: Block Rakdos's Goblin Piledriver 8/1 [Haste, Protection from blue] [token] (attacking you)": 62,
-     "Plague Engineer 4/5 [Deathtouch, ETBReplacement:Other:ChooseCT, Vigilance]: Don't block": -1
+     "Plague Engineer 4/5 [Deathtouch, Vigilance]: Block Rakdos's Pashalik Mons 1/1 [Haste] (attacking you)": 10,
+     "Plague Engineer 4/5 [Deathtouch, Vigilance]: Block Rakdos's Goblin Guide 1/1 [Haste] (attacking you)": 11,
+     "Plague Engineer 4/5 [Deathtouch, Vigilance]: Block Rakdos's Goblin Warchief 1/1 [Haste] (attacking you)": 12,
+     "Plague Engineer 4/5 [Deathtouch, Vigilance]: Block Rakdos's Goblin Piledriver 8/1 [Haste, Protection from from blue] (attacking you)": 13,
+     "Plague Engineer 4/5 [Deathtouch, Vigilance]: Block Rakdos's Goblin Piledriver 8/1 [Haste, Protection from from blue] [token] (attacking you)": 62,
+     "Plague Engineer 4/5 [Deathtouch, Vigilance]: Don't block": -1
     }
    },
    {
@@ -480,7 +492,7 @@
      "MAIN2"
     ],
     "say": "Activate Skirk Prospector: Sacrifice a Goblin: Add {R}.",
-    "of": 2,
+    "of": 4,
     "then": 16
    },
    {
@@ -612,7 +624,7 @@
      "MAIN2"
     ],
     "say": "Cast Krenko, Mob Boss {2}{R}{R}",
-    "of": 3,
+    "of": 4,
     "then": 28
    },
    {
@@ -634,7 +646,7 @@
      "MAIN2"
     ],
     "say": "Activate Krenko, Mob Boss: {T}: Create X 1/1 red Goblin creature tokens, where X is the number of Goblins you control.",
-    "of": 3,
+    "of": 4,
     "then": 30
    },
    {
@@ -656,7 +668,7 @@
      "MAIN2"
     ],
     "say": "Activate Skirk Prospector: Sacrifice a Goblin: Add {R}.",
-    "of": 2,
+    "of": 3,
     "then": 32
    },
    {
@@ -1019,7 +1031,7 @@
      "MAIN2"
     ],
     "say": "Activate Skirk Prospector: Sacrifice a Goblin: Add {R}.",
-    "of": 2,
+    "of": 4,
     "then": 65
    },
    {

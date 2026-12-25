@@ -1,0 +1,575 @@
+{
+ "id": "possibility-storm-marvel-super-heroes-7525d",
+ "scored": "won if the game is won before an opponent takes a turn, or by its draw from an empty library",
+ "to_move": "Kenrith",
+ "commander": [
+  "Kenrith, the Returned King"
+ ],
+ "theme": "Possibility Storm - Marvel Super Heroes #04",
+ "shown": {
+  "hands": true,
+  "library": true
+ },
+ "view": {
+  "turn": 1,
+  "round": 6,
+  "phase": "UPKEEP",
+  "active_player": "Kenrith",
+  "priority_player": "Kenrith",
+  "viewer": "Kenrith",
+  "is_your_turn": true,
+  "players": [
+   {
+    "name": "Kenrith",
+    "life": 20,
+    "alive": true,
+    "hand_count": 6,
+    "library_count": 20,
+    "lands_played_this_turn": 0,
+    "max_land_plays": 1,
+    "command_zone": [
+     {
+      "id": 33,
+      "name": "Kenrith, the Returned King",
+      "mana_cost": "{4}{W}",
+      "mana_value": 5,
+      "types": "Legendary Creature - Human Noble",
+      "is_commander": true,
+      "times_cast": 4,
+      "text": "{R}: All creatures gain trample and haste until end of turn.\\n{1}{G}: Put a +1/+1 counter on target creature.\\n{2}{W}: Target player gains 5 life.\\n{3}{U}: Target player draws a card.\\n{4}{B}: Put target creature card from a graveyard onto the battlefield under its owner's control."
+     }
+    ],
+    "battlefield": [
+     {
+      "id": 27,
+      "name": "Taskmaster, Mercenary Mimic",
+      "types": "Legendary Creature - Human Mercenary Villain",
+      "text": "Photographic Reflexes — At the beginning of your first main phase, until your next turn, Taskmaster becomes a copy of up to one target creature on the battlefield or creature card in a graveyard, except his name is Taskmaster, Mercenary Mimic and he's a legendary Human Mercenary Villain creature.",
+      "power": 3,
+      "toughness": 5
+     },
+     {
+      "id": 28,
+      "name": "Undercover Skrull",
+      "types": "Creature - Skrull Shapeshifter Villain",
+      "text": "As long as there are two or more creature cards in your graveyard, this creature gets +2/+2 and is all creature types.\\n{T}: Add one mana of any color.",
+      "power": 1,
+      "toughness": 1
+     },
+     {
+      "id": 29,
+      "name": "Island",
+      "types": "Basic Land - Island",
+      "text": "({T}: Add {U}.)"
+     },
+     {
+      "id": 30,
+      "name": "Island",
+      "types": "Basic Land - Island",
+      "text": "({T}: Add {U}.)"
+     },
+     {
+      "id": 31,
+      "name": "Swamp",
+      "types": "Basic Land - Swamp",
+      "text": "({T}: Add {B}.)"
+     },
+     {
+      "id": 32,
+      "name": "Forest",
+      "types": "Basic Land - Forest",
+      "text": "({T}: Add {G}.)"
+     }
+    ],
+    "lands_total": 4,
+    "lands_untapped": 4,
+    "mana_available": 5,
+    "mana_sources": [
+     "Undercover Skrull: {T}: Add one mana of any color.",
+     "Island: {T}: Add {U}.",
+     "Island: {T}: Add {U}.",
+     "Swamp: {T}: Add {B}.",
+     "Forest: {T}: Add {G}."
+    ],
+    "graveyard": [],
+    "graveyard_count": 0,
+    "known_library": [
+     {
+      "name": "Opt",
+      "from_top": 1
+     },
+     {
+      "name": "Opt",
+      "from_bottom": 1
+     },
+     {
+      "name": "Opt",
+      "from_top": 2
+     },
+     {
+      "name": "Opt",
+      "from_bottom": 2
+     },
+     {
+      "name": "Opt",
+      "from_top": 3
+     },
+     {
+      "name": "Opt",
+      "from_bottom": 3
+     },
+     {
+      "name": "Opt",
+      "from_top": 4
+     },
+     {
+      "name": "Opt",
+      "from_bottom": 4
+     },
+     {
+      "name": "Opt",
+      "from_top": 5
+     },
+     {
+      "name": "Opt",
+      "from_bottom": 5
+     },
+     {
+      "name": "Opt",
+      "from_top": 6
+     },
+     {
+      "name": "Opt",
+      "from_bottom": 6
+     },
+     {
+      "name": "Opt",
+      "from_top": 7
+     },
+     {
+      "name": "Opt",
+      "from_bottom": 7
+     },
+     {
+      "name": "Opt",
+      "from_top": 8
+     },
+     {
+      "name": "Opt",
+      "from_bottom": 8
+     },
+     {
+      "name": "Opt",
+      "from_top": 9
+     },
+     {
+      "name": "Opt",
+      "from_bottom": 9
+     },
+     {
+      "name": "Opt",
+      "from_top": 10
+     },
+     {
+      "name": "Opt",
+      "from_bottom": 10
+     }
+    ]
+   },
+   {
+    "name": "Azusa",
+    "life": 10,
+    "alive": true,
+    "hand_count": 0,
+    "library_count": 20,
+    "lands_played_this_turn": 0,
+    "max_land_plays": 1,
+    "command_zone": [
+     {
+      "id": 58,
+      "name": "Azusa, Lost but Seeking",
+      "mana_cost": "{2}{G}",
+      "mana_value": 3,
+      "types": "Legendary Creature - Human Monk",
+      "is_commander": true,
+      "times_cast": 4,
+      "text": "You may play two additional lands on each of your turns."
+     }
+    ],
+    "battlefield": [
+     {
+      "id": 56,
+      "name": "Speedball, New Warrior",
+      "types": "Legendary Creature - Human Hero",
+      "text": "Whenever a player casts a spell that targets Speedball, he gets +2/+2 until end of turn. You may choose new targets for that spell.",
+      "power": 2,
+      "toughness": 2
+     },
+     {
+      "id": 57,
+      "name": "Iron Fist, Living Weapon",
+      "types": "Legendary Creature - Human Warrior Hero",
+      "text": "Whenever you cast a spell that targets a creature you control, Iron Fist gains \"{T}: Iron Fist deals damage equal to his power to any other target\" until end of turn.",
+      "power": 2,
+      "toughness": 3
+     }
+    ],
+    "lands_total": 0,
+    "lands_untapped": 0,
+    "mana_available": 0,
+    "graveyard": [],
+    "graveyard_count": 0
+   }
+  ],
+  "hand": [
+   {
+    "id": 1,
+    "name": "Go Nuts!",
+    "mana_cost": "{G}",
+    "mana_value": 1,
+    "types": "Sorcery",
+    "oracle_text": "Teamwork 3 (As an additional cost to cast this spell, you may tap any number of creatures you control with total power 3 or more.)\\nChoose one. If this spell was cast using teamwork, choose both instead.\\n• Put a +1/+1 counter on target creature.\\n• Target creature you control fights target creature an opponent controls."
+   },
+   {
+    "id": 2,
+    "name": "Unstable Experiment",
+    "mana_cost": "{1}{U}",
+    "mana_value": 2,
+    "types": "Instant",
+    "oracle_text": "Target player draws a card, then up to one target creature you control connives. (Draw a card, then discard a card. If you discarded a nonland card, put a +1/+1 counter on that creature.)"
+   },
+   {
+    "id": 3,
+    "name": "Super Suit",
+    "mana_cost": "{1}{U}",
+    "mana_value": 2,
+    "types": "Artifact - Equipment",
+    "oracle_text": "Flash\\nWhen this Equipment enters, attach it to target creature you control. Untap that creature.\\nEquipped creature gets +1/+2.\\nEquip {2} ({2}: Attach to target creature you control. Equip only as a sorcery.)"
+   },
+   {
+    "id": 4,
+    "name": "Widow's Bite",
+    "mana_cost": "{1}{B}",
+    "mana_value": 2,
+    "types": "Instant",
+    "oracle_text": "Teamwork 3 (As an additional cost to cast this spell, you may tap any number of creatures you control with total power 3 or more.)\\nChoose one. If this spell was cast using teamwork, choose both instead.\\n• Target creature gains deathtouch until end of turn.\\n• Target creature gets -2/-2 until end of turn."
+   },
+   {
+    "id": 5,
+    "name": "Roxxon Brutes",
+    "mana_cost": "{4}{B}",
+    "mana_value": 5,
+    "types": "Creature - Human Berserker Villain",
+    "oracle_text": "Menace (This creature can't be blocked except by two or more creatures.)\\nWhenever you draw your second card each turn, put a +1/+1 counter on target creature.\\nBasic landcycling {2} ({2}, Discard this card: Search your library for a basic land card, reveal it, put it into your hand, then shuffle.)",
+    "power": 4,
+    "toughness": 4
+   },
+   {
+    "id": 6,
+    "name": "Super-Skrull",
+    "mana_cost": "{1}{B}{B}{B}",
+    "mana_value": 4,
+    "types": "Legendary Creature - Skrull Shapeshifter Villain",
+    "oracle_text": "Flying\\n{2}{W}: Create a 0/4 colorless Wall creature token with defender.\\n{3}{G}: Super-Skrull gets +4/+4 until end of turn.\\n{4}{R}: Super-Skrull deals 4 damage to target creature.\\n{5}{U}: Target player draws four cards.",
+    "power": 4,
+    "toughness": 5
+   }
+  ],
+  "stack": [],
+  "recent_log": [],
+  "log_size": 3,
+  "known_texts": {
+   "Opt": "{U} [Instant] Scry 1.\\nDraw a card."
+  }
+ },
+ "kind": {
+  "opponents": 1,
+  "their_life": {
+   "Azusa": 10
+  },
+  "won_by": [
+   "damage from spells and abilities"
+  ],
+  "plays": 5,
+  "questions": 11,
+  "extra_turns": 0,
+  "shuffles": 0,
+  "attack_wins": "no",
+  "forge_ai_wins_unopposed": false,
+  "random_wins_unopposed": "0/20"
+ },
+ "measure": {},
+ "proof": {
+  "book": [
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "UPKEEP"
+    ],
+    "say": "Pass priority",
+    "of": 6,
+    "then": 1
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Taskmaster, Mercenary Mimic",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Iron Fist, Living Weapon 2/3 (Azusa's, Battlefield)",
+    "of": 5,
+    "then": 2
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 6,
+    "then": 3
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Go Nuts! {G}",
+    "of": 9,
+    "then": 4
+   },
+   {
+    "ask": [
+     "choose_modes",
+     "Go Nuts!",
+     "Choose modes",
+     "MAIN1"
+    ],
+    "say": "Put a +1/+1 counter on target creature.",
+    "of": 2,
+    "then": 5
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Go Nuts!",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Taskmaster, Mercenary Mimic 2/3 (yours, Battlefield)",
+    "of": 4,
+    "then": 6
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 6,
+    "then": 7
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 7,
+    "then": 8
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Activate Iron Fist, Living Weapon (Taskmaster, Mercenary Mimic): {T}: NICKNAME deals damage equal to his power to any other target.",
+    "of": 7,
+    "then": 9
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Taskmaster, Mercenary Mimic",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Azusa, 10 life",
+    "of": 5,
+    "then": 10
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Unstable Experiment {1}{U}",
+    "of": 5,
+    "then": 11
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Unstable Experiment",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Kenrith (you), 20 life",
+    "of": 2,
+    "then": 12
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Unstable Experiment",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Taskmaster, Mercenary Mimic 3/4 (yours, Battlefield)",
+    "of": 3,
+    "then": 13
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 4,
+    "then": 14
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 4,
+    "then": 15
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "Unstable Experiment",
+     "Choose 1 card(s) to discard",
+     "MAIN1"
+    ],
+    "say": "Opt {U} — Instant (2 copies)",
+    "of": 5,
+    "then": 16
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Super Suit {1}{U}",
+    "of": 5,
+    "then": 17
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Super Suit",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Taskmaster, Mercenary Mimic 4/5 (yours, Battlefield)",
+    "of": 2,
+    "then": 18
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Activate Iron Fist, Living Weapon (Taskmaster, Mercenary Mimic): {T}: NICKNAME deals damage equal to his power to any other target.",
+    "of": 2,
+    "then": 19
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Taskmaster, Mercenary Mimic",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Azusa, 10 life",
+    "of": 5,
+    "then": -1
+   }
+  ],
+  "cards": [
+   "Go Nuts!",
+   "Iron Fist, Living Weapon",
+   "Super Suit",
+   "Unstable Experiment"
+  ],
+  "library": "shown",
+  "runs": 3,
+  "opponents_questions": 0,
+  "whole": true
+ },
+ "source": {
+  "published": "Possibility Storm - Marvel Super Heroes #04",
+  "url": "https://i2.wp.com/www.possibilitystorm.com/wp-content/uploads/2026/06/latest-4-scaled.jpg?ssl=1"
+ },
+ "position": {
+  "names": [
+   "Kenrith",
+   "Azusa"
+  ],
+  "round": 6,
+  "board": [
+   "turn=1",
+   "activeplayer=p0",
+   "activephase=UPKEEP",
+   "p0life=20",
+   "p0hand=Go Nuts!;Unstable Experiment;Super Suit;Widow's Bite;Roxxon Brutes;Super-Skrull",
+   "p0library=Opt;Opt;Opt;Opt;Opt;Opt;Opt;Opt;Opt;Opt;Opt;Opt;Opt;Opt;Opt;Opt;Opt;Opt;Opt;Opt",
+   "p0battlefield=Taskmaster, Mercenary Mimic;Undercover Skrull;Island;Island;Swamp;Forest",
+   "p1life=10",
+   "p1battlefield=Speedball, New Warrior;Iron Fist, Living Weapon",
+   "p1library=Plains;Island;Swamp;Mountain;Forest;Plains;Island;Swamp;Mountain;Forest;Plains;Island;Swamp;Mountain;Forest;Plains;Island;Swamp;Mountain;Forest",
+   "p0command=Kenrith, the Returned King|IsCommander",
+   "p1command=Azusa, Lost but Seeking|IsCommander"
+  ],
+  "copies": [],
+  "commander_damage": [],
+  "commander_casts": [
+   {
+    "owner": 0,
+    "commander": "Kenrith, the Returned King",
+    "n": 4
+   },
+   {
+    "owner": 1,
+    "commander": "Azusa, Lost but Seeking",
+    "n": 4
+   }
+  ]
+ }
+}

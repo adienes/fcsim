@@ -1,0 +1,1437 @@
+{
+ "id": "possibility-storm-guilds-of-ravnica-91429",
+ "scored": "won if the game is won before an opponent takes a turn, or by its draw from an empty library",
+ "to_move": "Yidris",
+ "commander": [
+  "Yidris, Maelstrom Wielder"
+ ],
+ "theme": "Possibility Storm - Guilds of Ravnica #09",
+ "shown": {
+  "hands": true,
+  "library": true
+ },
+ "view": {
+  "turn": 1,
+  "round": 6,
+  "phase": "MAIN1",
+  "active_player": "Yidris",
+  "priority_player": "Yidris",
+  "viewer": "Yidris",
+  "is_your_turn": true,
+  "players": [
+   {
+    "name": "Yidris",
+    "life": 20,
+    "starting_life": 20,
+    "alive": true,
+    "hand_count": 6,
+    "library_count": 5,
+    "lands_played_this_turn": 0,
+    "max_land_plays": 1,
+    "command_zone": [
+     {
+      "id": 29,
+      "name": "Yidris, Maelstrom Wielder",
+      "mana_cost": "{U}{B}{R}{G}",
+      "mana_value": 4,
+      "types": "Legendary Creature - Ogre Wizard",
+      "is_commander": true,
+      "times_cast": 4,
+      "text": "Trample\\nWhenever Yidris, Maelstrom Wielder deals combat damage to a player, as you cast spells from your hand this turn, they gain cascade. (When you cast the spell, exile cards from the top of your library until you exile a nonland card that costs less. You may cast it without paying its mana cost. Put the exiled cards on the bottom in a random order.)"
+     }
+    ],
+    "battlefield": [
+     {
+      "id": 12,
+      "name": "Thousand-Year Storm",
+      "types": "Enchantment",
+      "text": "Whenever you cast an instant or sorcery spell, copy it for each other instant and sorcery spell you've cast before it this turn. You may choose new targets for the copies."
+     },
+     {
+      "id": 13,
+      "name": "Adeliz, the Cinder Wind",
+      "types": "Legendary Creature - Human Wizard",
+      "text": "Flying, haste\\nWhenever you cast an instant or sorcery spell, Wizards you control get +1/+1 until end of turn.",
+      "power": 4,
+      "toughness": 4,
+      "keywords": [
+       "Flying",
+       "Haste"
+      ]
+     },
+     {
+      "id": 14,
+      "name": "Maniacal Rage",
+      "types": "Enchantment - Aura",
+      "text": "Enchant creature\\nEnchanted creature gets +2/+2 and can't block.",
+      "attached_to": "Adeliz, the Cinder Wind",
+      "attached_to_id": 13,
+      "keywords": [
+       "Enchant creature"
+      ]
+     },
+     {
+      "id": 15,
+      "name": "Atzocan Archer",
+      "types": "Creature - Human Archer",
+      "text": "Reach\\nWhen Atzocan Archer enters, you may have it fight another target creature. (Each deals damage equal to its power to the other.)",
+      "power": 1,
+      "toughness": 4,
+      "keywords": [
+       "Reach"
+      ]
+     },
+     {
+      "id": 16,
+      "name": "Primal Amulet",
+      "types": "Artifact",
+      "text": "Instant and sorcery spells you cast cost {1} less to cast.\\nWhenever you cast an instant or sorcery spell, put a charge counter on Primal Amulet. Then if there are four or more charge counters on it, you may remove those counters and transform it."
+     },
+     {
+      "id": 17,
+      "name": "Submerged Boneyard",
+      "types": "Land",
+      "text": "Submerged Boneyard enters tapped.\\n{T}: Add {U} or {B}."
+     },
+     {
+      "id": 18,
+      "name": "Submerged Boneyard",
+      "types": "Land",
+      "text": "Submerged Boneyard enters tapped.\\n{T}: Add {U} or {B}."
+     },
+     {
+      "id": 19,
+      "name": "Submerged Boneyard",
+      "types": "Land",
+      "text": "Submerged Boneyard enters tapped.\\n{T}: Add {U} or {B}."
+     },
+     {
+      "id": 20,
+      "name": "Submerged Boneyard",
+      "types": "Land",
+      "text": "Submerged Boneyard enters tapped.\\n{T}: Add {U} or {B}."
+     },
+     {
+      "id": 21,
+      "name": "Highland Lake",
+      "types": "Land",
+      "text": "Highland Lake enters tapped.\\n{T}: Add {U} or {R}."
+     },
+     {
+      "id": 22,
+      "name": "Highland Lake",
+      "types": "Land",
+      "text": "Highland Lake enters tapped.\\n{T}: Add {U} or {R}."
+     },
+     {
+      "id": 23,
+      "name": "Highland Lake",
+      "types": "Land",
+      "text": "Highland Lake enters tapped.\\n{T}: Add {U} or {R}."
+     },
+     {
+      "id": 24,
+      "name": "Highland Lake",
+      "types": "Land",
+      "text": "Highland Lake enters tapped.\\n{T}: Add {U} or {R}."
+     },
+     {
+      "id": 25,
+      "name": "Timber Gorge",
+      "types": "Land",
+      "text": "Timber Gorge enters tapped.\\n{T}: Add {R} or {G}."
+     },
+     {
+      "id": 26,
+      "name": "Timber Gorge",
+      "types": "Land",
+      "text": "Timber Gorge enters tapped.\\n{T}: Add {R} or {G}."
+     },
+     {
+      "id": 27,
+      "name": "Timber Gorge",
+      "types": "Land",
+      "text": "Timber Gorge enters tapped.\\n{T}: Add {R} or {G}."
+     },
+     {
+      "id": 28,
+      "name": "Timber Gorge",
+      "types": "Land",
+      "text": "Timber Gorge enters tapped.\\n{T}: Add {R} or {G}."
+     }
+    ],
+    "lands_total": 12,
+    "lands_untapped": 12,
+    "mana_available": 12,
+    "mana_sources": [
+     "Submerged Boneyard: {T}: Add {U} or {B}.",
+     "Submerged Boneyard: {T}: Add {U} or {B}.",
+     "Submerged Boneyard: {T}: Add {U} or {B}.",
+     "Submerged Boneyard: {T}: Add {U} or {B}.",
+     "Highland Lake: {T}: Add {U} or {R}.",
+     "Highland Lake: {T}: Add {U} or {R}.",
+     "Highland Lake: {T}: Add {U} or {R}.",
+     "Highland Lake: {T}: Add {U} or {R}.",
+     "Timber Gorge: {T}: Add {R} or {G}.",
+     "Timber Gorge: {T}: Add {R} or {G}.",
+     "Timber Gorge: {T}: Add {R} or {G}.",
+     "Timber Gorge: {T}: Add {R} or {G}."
+    ],
+    "graveyard": [],
+    "graveyard_count": 0,
+    "known_library": [
+     {
+      "name": "Plains",
+      "from_top": 1
+     },
+     {
+      "name": "Forest",
+      "from_bottom": 1
+     },
+     {
+      "name": "Island",
+      "from_top": 2
+     },
+     {
+      "name": "Mountain",
+      "from_bottom": 2
+     },
+     {
+      "name": "Swamp",
+      "from_top": 3
+     }
+    ]
+   },
+   {
+    "name": "Chulane",
+    "life": 12,
+    "starting_life": 20,
+    "alive": true,
+    "hand_count": 0,
+    "library_count": 10,
+    "lands_played_this_turn": 0,
+    "max_land_plays": 1,
+    "command_zone": [
+     {
+      "id": 51,
+      "name": "Chulane, Teller of Tales",
+      "mana_cost": "{2}{G}{W}{U}",
+      "mana_value": 5,
+      "types": "Legendary Creature - Human Druid",
+      "is_commander": true,
+      "times_cast": 4,
+      "text": "Vigilance\\nWhenever you cast a creature spell, draw a card, then you may put a land card from your hand onto the battlefield.\\n{3}, {T}: Return target creature you control to its owner's hand."
+     }
+    ],
+    "battlefield": [
+     {
+      "id": 43,
+      "name": "Angel",
+      "types": "Creature - Angel",
+      "power": 5,
+      "toughness": 5,
+      "keywords": [
+       "Flying",
+       "Vigilance",
+       "Lifelink",
+       "Hexproof"
+      ]
+     },
+     {
+      "id": 44,
+      "name": "Angel",
+      "types": "Creature - Angel",
+      "power": 5,
+      "toughness": 5,
+      "keywords": [
+       "Flying",
+       "Vigilance",
+       "Lifelink",
+       "Hexproof"
+      ]
+     },
+     {
+      "id": 45,
+      "name": "Angel",
+      "types": "Creature - Angel",
+      "power": 5,
+      "toughness": 5,
+      "keywords": [
+       "Flying",
+       "Vigilance",
+       "Lifelink",
+       "Hexproof"
+      ]
+     },
+     {
+      "id": 46,
+      "name": "Kopala, Warden of Waves",
+      "types": "Legendary Creature - Merfolk Wizard",
+      "text": "Spells your opponents cast that target a Merfolk you control cost {2} more to cast.\\nAbilities your opponents activate that target a Merfolk you control cost {2} more to activate.",
+      "power": 4,
+      "toughness": 4,
+      "keywords": [
+       "Hexproof"
+      ]
+     },
+     {
+      "id": 47,
+      "name": "Merfolk Mistbinder",
+      "types": "Creature - Merfolk Shaman",
+      "text": "Other Merfolk you control get +1/+1.",
+      "power": 3,
+      "toughness": 3,
+      "keywords": [
+       "Hexproof"
+      ]
+     },
+     {
+      "id": 48,
+      "name": "Merfolk Mistbinder",
+      "types": "Creature - Merfolk Shaman",
+      "text": "Other Merfolk you control get +1/+1.",
+      "power": 4,
+      "toughness": 4,
+      "keywords": [
+       "Hexproof"
+      ],
+      "counters": {
+       "+1/+1": 1
+      }
+     },
+     {
+      "id": 49,
+      "name": "Lyra Dawnbringer",
+      "types": "Legendary Creature - Angel",
+      "text": "Flying, first strike, lifelink\\nOther Angels you control get +1/+1 and have lifelink.",
+      "power": 5,
+      "toughness": 5,
+      "keywords": [
+       "Flying",
+       "First Strike",
+       "Lifelink",
+       "Hexproof"
+      ]
+     },
+     {
+      "id": 50,
+      "name": "Shalai, Voice of Plenty",
+      "types": "Legendary Creature - Angel",
+      "text": "Flying\\nYou, planeswalkers you control, and other creatures you control have hexproof.\\n{4}{G}{G}: Put a +1/+1 counter on each creature you control.",
+      "power": 4,
+      "toughness": 5,
+      "keywords": [
+       "Flying",
+       "Lifelink"
+      ]
+     }
+    ],
+    "lands_total": 0,
+    "lands_untapped": 0,
+    "mana_available": 0,
+    "graveyard": [],
+    "graveyard_count": 0
+   }
+  ],
+  "hand": [
+   {
+    "id": 1,
+    "name": "Plummet",
+    "mana_cost": "{1}{G}",
+    "mana_value": 2,
+    "types": "Instant",
+    "oracle_text": "Destroy target creature with flying."
+   },
+   {
+    "id": 2,
+    "name": "Torgaar, Famine Incarnate",
+    "mana_cost": "{6}{B}{B}",
+    "mana_value": 8,
+    "types": "Legendary Creature - Avatar",
+    "oracle_text": "As an additional cost to cast this spell, you may sacrifice any number of creatures. This spell costs {2} less to cast for each creature sacrificed this way.\\nWhen Torgaar, Famine Incarnate enters, up to one target player's life total becomes half their starting life total, rounded down.",
+    "power": 7,
+    "toughness": 6
+   },
+   {
+    "id": 3,
+    "name": "Quasiduplicate",
+    "mana_cost": "{1}{U}{U}",
+    "mana_value": 3,
+    "types": "Sorcery",
+    "oracle_text": "Create a token that's a copy of target creature you control.\\nJump-start (You may cast this card from your graveyard by discarding a card in addition to paying its other costs. Then exile this card.)"
+   },
+   {
+    "id": 4,
+    "name": "Doublecast",
+    "mana_cost": "{R}{R}",
+    "mana_value": 2,
+    "types": "Sorcery",
+    "oracle_text": "When you cast your next instant or sorcery spell this turn, copy that spell. You may choose new targets for the copy."
+   },
+   {
+    "id": 5,
+    "name": "Undercity Uprising",
+    "mana_cost": "{2}{B}{G}",
+    "mana_value": 4,
+    "types": "Sorcery",
+    "oracle_text": "Creatures you control gain deathtouch until end of turn. Then target creature you control fights target creature you don't control. (Each deals damage equal to its power to the other.)"
+   },
+   {
+    "id": 6,
+    "name": "Waterknot",
+    "mana_cost": "{1}{U}{U}",
+    "mana_value": 3,
+    "types": "Enchantment - Aura",
+    "oracle_text": "Enchant creature\\nWhen Waterknot enters, tap enchanted creature.\\nEnchanted creature doesn't untap during its controller's untap step."
+   }
+  ],
+  "stack": [],
+  "recent_log": [],
+  "log_size": 15
+ },
+ "kind": {
+  "opponents": 1,
+  "their_life": {
+   "Chulane": 12
+  },
+  "won_by": [
+   "combat damage"
+  ],
+  "plays": 20,
+  "questions": 30,
+  "extra_turns": 0,
+  "shuffles": 0,
+  "attack_wins": "no",
+  "forge_ai_wins_unopposed": false,
+  "random_wins_unopposed": "0/20"
+ },
+ "measure": {},
+ "proof": {
+  "book": [
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Activate Highland Lake: {T}: Add {U} or {R}.",
+    "of": 11,
+    "then": 1
+   },
+   {
+    "ask": [
+     "choose_entity",
+     "Highland Lake",
+     "Select Mana to Produce",
+     "MAIN1"
+    ],
+    "say": "blue",
+    "of": 2,
+    "then": 2
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Activate Highland Lake: {T}: Add {U} or {R}.",
+    "of": 11,
+    "then": 3
+   },
+   {
+    "ask": [
+     "choose_entity",
+     "Highland Lake",
+     "Select Mana to Produce",
+     "MAIN1"
+    ],
+    "say": "blue",
+    "of": 2,
+    "then": 4
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Quasiduplicate {1}{U}{U}",
+    "of": 11,
+    "then": 5
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Quasiduplicate",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Atzocan Archer 1/4 (yours, Battlefield)",
+    "of": 2,
+    "then": 6
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "",
+     "Order your simultaneous triggers: list all of them, the first to resolve first",
+     "MAIN1"
+    ],
+    "say": "Thousand-Year Storm (trigger) / Adeliz, the Cinder Wind (trigger) / Primal Amulet (trigger)",
+    "of": 2,
+    "then": 7
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 5,
+    "then": 8
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 5,
+    "then": 9
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 5,
+    "then": 10
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 5,
+    "then": 11
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Atzocan Archer",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Adeliz, the Cinder Wind 5/5 (yours, Battlefield)",
+    "of": 3,
+    "then": 12
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 5,
+    "then": 13
+   },
+   {
+    "ask": [
+     "confirm",
+     "Atzocan Archer",
+     "Use this optional triggered ability",
+     "MAIN1"
+    ],
+    "say": "No: skip it",
+    "of": 2,
+    "then": 14
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Activate Highland Lake: {T}: Add {U} or {R}.",
+    "of": 10,
+    "then": 15
+   },
+   {
+    "ask": [
+     "choose_entity",
+     "Highland Lake",
+     "Select Mana to Produce",
+     "MAIN1"
+    ],
+    "say": "red",
+    "of": 2,
+    "then": 16
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Activate Timber Gorge: {T}: Add {R} or {G}.",
+    "of": 10,
+    "then": 17
+   },
+   {
+    "ask": [
+     "choose_entity",
+     "Timber Gorge",
+     "Select Mana to Produce",
+     "MAIN1"
+    ],
+    "say": "red",
+    "of": 2,
+    "then": 18
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Doublecast {R}{R}",
+    "of": 10,
+    "then": 19
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "",
+     "Order your simultaneous triggers: list all of them, the first to resolve first",
+     "MAIN1"
+    ],
+    "say": "Thousand-Year Storm (trigger) / Adeliz, the Cinder Wind (trigger) / Primal Amulet (trigger)",
+    "of": 2,
+    "then": 20
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 5,
+    "then": 21
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 5,
+    "then": 22
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 5,
+    "then": 23
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 5,
+    "then": 24
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 5,
+    "then": 25
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Activate Timber Gorge: {T}: Add {R} or {G}.",
+    "of": 9,
+    "then": 26
+   },
+   {
+    "ask": [
+     "choose_entity",
+     "Timber Gorge",
+     "Select Mana to Produce",
+     "MAIN1"
+    ],
+    "say": "green",
+    "of": 2,
+    "then": 27
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Plummet {1}{G}",
+    "of": 9,
+    "then": 28
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Plummet",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Shalai, Voice of Plenty 4/5 (Chulane's, Battlefield)",
+    "of": 2,
+    "then": 29
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "",
+     "Order your simultaneous triggers: list all of them, the first to resolve first",
+     "MAIN1"
+    ],
+    "say": "Doublecast (trigger) (2 copies) / Thousand-Year Storm (trigger) / Adeliz, the Cinder Wind (trigger) / Primal Amulet (trigger) / Doublecast (trigger) (2 copies)",
+    "of": 7,
+    "then": 30
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Plummet",
+     "Choose the targets (you may keep the current ones)",
+     "MAIN1"
+    ],
+    "say": "Shalai, Voice of Plenty 4/5 (Chulane's, Battlefield)",
+    "of": 2,
+    "then": 31
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "",
+     "Order your simultaneous triggers: list all of them, the first to resolve first",
+     "MAIN1"
+    ],
+    "say": "Plummet (a copy) / Plummet (a copy)",
+    "of": 1,
+    "then": 32
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Plummet",
+     "Choose the targets (you may keep the current ones)",
+     "MAIN1"
+    ],
+    "say": "Lyra Dawnbringer 5/5 (Chulane's, Battlefield)",
+    "of": 3,
+    "then": 33
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Plummet",
+     "Choose the targets (you may keep the current ones)",
+     "MAIN1"
+    ],
+    "say": "Angel 5/5 (Chulane's, Battlefield) (3 copies)",
+    "of": 3,
+    "then": 34
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Plummet",
+     "Choose the targets (you may keep the current ones)",
+     "MAIN1"
+    ],
+    "say": "Angel 4/4 (Chulane's, Battlefield) (2 copies)",
+    "of": 2,
+    "then": 35
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Activate Highland Lake: {T}: Add {U} or {R}.",
+    "of": 8,
+    "then": 36
+   },
+   {
+    "ask": [
+     "choose_entity",
+     "Highland Lake",
+     "Select Mana to Produce",
+     "MAIN1"
+    ],
+    "say": "blue",
+    "of": 2,
+    "then": 37
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Activate Submerged Boneyard: {T}: Add {U} or {B}.",
+    "of": 7,
+    "then": 38
+   },
+   {
+    "ask": [
+     "choose_entity",
+     "Submerged Boneyard",
+     "Select Mana to Produce",
+     "MAIN1"
+    ],
+    "say": "blue",
+    "of": 2,
+    "then": 39
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Quasiduplicate with Jump-start {1}{U}{U}, Discard a card from graveyard",
+    "of": 7,
+    "then": 40
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Quasiduplicate",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Atzocan Archer 1/4 (yours, Battlefield)",
+    "of": 3,
+    "then": 41
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "Quasiduplicate",
+     "Discard 1 to pay: Discard a card",
+     "MAIN1"
+    ],
+    "say": "Waterknot {1}{U}{U} — Enchantment - Aura",
+    "of": 3,
+    "then": 42
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "",
+     "Order your simultaneous triggers: list all of them, the first to resolve first",
+     "MAIN1"
+    ],
+    "say": "Adeliz, the Cinder Wind (trigger) / Primal Amulet (trigger) / Thousand-Year Storm (trigger)",
+    "of": 2,
+    "then": 43
+   },
+   {
+    "ask": [
+     "confirm",
+     "Primal Amulet",
+     "Yes or no",
+     "MAIN1"
+    ],
+    "say": "Yes",
+    "of": 2,
+    "then": 44
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "",
+     "Order your simultaneous triggers: list all of them, the first to resolve first",
+     "MAIN1"
+    ],
+    "say": "Quasiduplicate (a copy) / Quasiduplicate (a copy) / Quasiduplicate (a copy)",
+    "of": 1,
+    "then": 45
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Quasiduplicate",
+     "Choose the targets (you may keep the current ones)",
+     "MAIN1"
+    ],
+    "say": "Atzocan Archer 1/4 (yours, Battlefield) [summoning sick, token]",
+    "of": 3,
+    "then": 46
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Quasiduplicate",
+     "Choose the targets (you may keep the current ones)",
+     "MAIN1"
+    ],
+    "say": "Atzocan Archer 1/4 (yours, Battlefield)",
+    "of": 3,
+    "then": 47
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Quasiduplicate",
+     "Choose the targets (you may keep the current ones)",
+     "MAIN1"
+    ],
+    "say": "Atzocan Archer 1/4 (yours, Battlefield)",
+    "of": 3,
+    "then": 48
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Atzocan Archer",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Merfolk Mistbinder 3/3 (Chulane's, Battlefield)",
+    "of": 7,
+    "then": 49
+   },
+   {
+    "ask": [
+     "confirm",
+     "Atzocan Archer",
+     "Use this optional triggered ability",
+     "MAIN1"
+    ],
+    "say": "Yes: put it on the stack",
+    "of": 2,
+    "then": 50
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Atzocan Archer",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Merfolk Mistbinder 3/3 (Chulane's, Battlefield)",
+    "of": 8,
+    "then": 51
+   },
+   {
+    "ask": [
+     "confirm",
+     "Atzocan Archer",
+     "Use this optional triggered ability",
+     "MAIN1"
+    ],
+    "say": "Yes: put it on the stack",
+    "of": 2,
+    "then": 52
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Atzocan Archer",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Merfolk Mistbinder 3/3 (Chulane's, Battlefield)",
+    "of": 8,
+    "then": 53
+   },
+   {
+    "ask": [
+     "confirm",
+     "Atzocan Archer",
+     "Use this optional triggered ability",
+     "MAIN1"
+    ],
+    "say": "Yes: put it on the stack",
+    "of": 2,
+    "then": 54
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Atzocan Archer",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Adeliz, the Cinder Wind 8/8 (yours, Battlefield)",
+    "of": 7,
+    "then": 55
+   },
+   {
+    "ask": [
+     "confirm",
+     "Atzocan Archer",
+     "Use this optional triggered ability",
+     "MAIN1"
+    ],
+    "say": "No: skip it",
+    "of": 2,
+    "then": 56
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Activate Primal Wellspring: {T}: Add one mana of any color. When that mana is spent to cast an instant or sorcery spell, copy that spell and you may choose new targets for the copy.",
+    "of": 6,
+    "then": 57
+   },
+   {
+    "ask": [
+     "choose_entity",
+     "Primal Wellspring",
+     "Select Mana to Produce",
+     "MAIN1"
+    ],
+    "say": "black",
+    "of": 5,
+    "then": 58
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Activate Submerged Boneyard: {T}: Add {U} or {B}.",
+    "of": 5,
+    "then": 59
+   },
+   {
+    "ask": [
+     "choose_entity",
+     "Submerged Boneyard",
+     "Select Mana to Produce",
+     "MAIN1"
+    ],
+    "say": "black",
+    "of": 2,
+    "then": 60
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Activate Timber Gorge: {T}: Add {R} or {G}.",
+    "of": 5,
+    "then": 61
+   },
+   {
+    "ask": [
+     "choose_entity",
+     "Timber Gorge",
+     "Select Mana to Produce",
+     "MAIN1"
+    ],
+    "say": "green",
+    "of": 2,
+    "then": 62
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Activate Timber Gorge: {T}: Add {R} or {G}.",
+    "of": 5,
+    "then": 63
+   },
+   {
+    "ask": [
+     "choose_entity",
+     "Timber Gorge",
+     "Select Mana to Produce",
+     "MAIN1"
+    ],
+    "say": "red",
+    "of": 2,
+    "then": 64
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Undercity Uprising {2}{B}{G}",
+    "of": 4,
+    "then": 65
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Undercity Uprising",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Adeliz, the Cinder Wind 8/8 (yours, Battlefield)",
+    "of": 4,
+    "then": 66
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Undercity Uprising",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Angel 4/4 (Chulane's, Battlefield)",
+    "of": 3,
+    "then": 67
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "",
+     "Order your simultaneous triggers: list all of them, the first to resolve first",
+     "MAIN1"
+    ],
+    "say": "Adeliz, the Cinder Wind (trigger) / Primal Wellspring (trigger) / Thousand-Year Storm (trigger)",
+    "of": 2,
+    "then": 68
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Undercity Uprising",
+     "Choose the targets (you may keep the current ones)",
+     "MAIN1"
+    ],
+    "say": "Adeliz, the Cinder Wind 9/9 (yours, Battlefield)",
+    "of": 4,
+    "then": 69
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Undercity Uprising",
+     "Choose the targets (you may keep the current ones)",
+     "MAIN1"
+    ],
+    "say": "Merfolk Mistbinder 3/3 (Chulane's, Battlefield)",
+    "of": 3,
+    "then": 70
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "",
+     "Order your simultaneous triggers: list all of them, the first to resolve first",
+     "MAIN1"
+    ],
+    "say": "Undercity Uprising (a copy) / Undercity Uprising (a copy) / Undercity Uprising (a copy) / Undercity Uprising (a copy)",
+    "of": 1,
+    "then": 71
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Undercity Uprising",
+     "Choose the targets (you may keep the current ones)",
+     "MAIN1"
+    ],
+    "say": "Adeliz, the Cinder Wind 9/9 (yours, Battlefield)",
+    "of": 4,
+    "then": 72
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Undercity Uprising",
+     "Choose the targets (you may keep the current ones)",
+     "MAIN1"
+    ],
+    "say": "Angel 4/4 (Chulane's, Battlefield)",
+    "of": 2,
+    "then": 73
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Undercity Uprising",
+     "Choose the targets (you may keep the current ones)",
+     "MAIN1"
+    ],
+    "say": "Atzocan Archer 1/4 (yours, Battlefield)",
+    "of": 4,
+    "then": 74
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Undercity Uprising",
+     "Choose the targets (you may keep the current ones)",
+     "MAIN1"
+    ],
+    "say": "Kopala, Warden of Waves 2/2 (Chulane's, Battlefield)",
+    "of": 2,
+    "then": 75
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Undercity Uprising",
+     "Choose the targets (you may keep the current ones)",
+     "MAIN1"
+    ],
+    "say": "Adeliz, the Cinder Wind 9/9 (yours, Battlefield)",
+    "of": 4,
+    "then": 76
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Undercity Uprising",
+     "Choose the targets (you may keep the current ones)",
+     "MAIN1"
+    ],
+    "say": "Angel 4/4 (Chulane's, Battlefield)",
+    "of": 2,
+    "then": 77
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Undercity Uprising",
+     "Choose the targets (you may keep the current ones)",
+     "MAIN1"
+    ],
+    "say": "Adeliz, the Cinder Wind 9/9 (yours, Battlefield)",
+    "of": 4,
+    "then": 78
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Undercity Uprising",
+     "Choose the targets (you may keep the current ones)",
+     "MAIN1"
+    ],
+    "say": "Angel 4/4 (Chulane's, Battlefield)",
+    "of": 2,
+    "then": 79
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Activate Submerged Boneyard: {T}: Add {U} or {B}.",
+    "of": 3,
+    "then": 80
+   },
+   {
+    "ask": [
+     "choose_entity",
+     "Submerged Boneyard",
+     "Select Mana to Produce",
+     "MAIN1"
+    ],
+    "say": "black",
+    "of": 2,
+    "then": 81
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Activate Submerged Boneyard: {T}: Add {U} or {B}.",
+    "of": 3,
+    "then": 82
+   },
+   {
+    "ask": [
+     "choose_entity",
+     "Submerged Boneyard",
+     "Select Mana to Produce",
+     "MAIN1"
+    ],
+    "say": "black",
+    "of": 2,
+    "then": 83
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Torgaar, Famine Incarnate {6}{B}{B}, You may sacrifice any number of creatures",
+    "of": 2,
+    "then": 84
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Torgaar, Famine Incarnate",
+     "Choose X",
+     "MAIN1"
+    ],
+    "say": "3",
+    "of": 5,
+    "then": 85
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "Torgaar, Famine Incarnate",
+     "Sacrifice 3 to pay: You may sacrifice any number of creatures",
+     "MAIN1"
+    ],
+    "say": "Atzocan Archer {2}{G} — Creature - Human Archer [3 damage, summoning sick, token] (3 copies) / Atzocan Archer {2}{G} — Creature - Human Archer [3 damage, summoning sick, token] (3 copies) / Atzocan Archer {2}{G} — Creature - Human Archer [3 damage, summoning sick, token] (3 copies)",
+    "of": 11,
+    "then": 86
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Torgaar, Famine Incarnate",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Chulane, 12 life",
+    "of": 3,
+    "then": 87
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Adeliz, the Cinder Wind 9/9 [Deathtouch, Flying, Haste]: Attack Chulane, 10 life, 0 untapped creature(s) / Atzocan Archer 1/4 [Deathtouch, Reach]: Attack Chulane, 10 life, 0 untapped creature(s)",
+    "of": 4,
+    "then": -1
+   }
+  ],
+  "cards": [
+   "Doublecast",
+   "Highland Lake",
+   "Plummet",
+   "Primal Wellspring",
+   "Quasiduplicate",
+   "Submerged Boneyard",
+   "Timber Gorge",
+   "Torgaar, Famine Incarnate",
+   "Undercity Uprising"
+  ],
+  "library": "shown",
+  "runs": 3,
+  "opponents_questions": 0,
+  "whole": true
+ },
+ "source": {
+  "published": "Possibility Storm - Guilds of Ravnica #09",
+  "url": "http://www.possibilitystorm.com/091-guilds-of-ravnica-season-puzzle-9/"
+ },
+ "position": {
+  "names": [
+   "Yidris",
+   "Chulane"
+  ],
+  "round": 6,
+  "board": [
+   "p0life=20",
+   "p1life=12",
+   "turn=1",
+   "activeplayer=p0",
+   "activephase=MAIN1",
+   "p0hand=Plummet;Torgaar, Famine Incarnate;Quasiduplicate;Doublecast;Undercity Uprising;Waterknot",
+   "p0battlefield=Thousand-Year Storm;Adeliz, the Cinder Wind|Id:13;Maniacal Rage|AttachedTo:13;Atzocan Archer;Primal Amulet;Submerged Boneyard;Submerged Boneyard;Submerged Boneyard;Submerged Boneyard;Highland Lake;Highland Lake;Highland Lake;Highland Lake;Timber Gorge;Timber Gorge;Timber Gorge;Timber Gorge",
+   "p1battlefield=t:Angel,P:4,T:4,Cost:no cost,Color:W,Types:Creature-Angel,Keywords:Flying-Vigilance,Image:w_4_4_angel_flying_vigilance_grn;t:Angel,P:4,T:4,Cost:no cost,Color:W,Types:Creature-Angel,Keywords:Flying-Vigilance,Image:w_4_4_angel_flying_vigilance_grn;t:Angel,P:4,T:4,Cost:no cost,Color:W,Types:Creature-Angel,Keywords:Flying-Vigilance,Image:w_4_4_angel_flying_vigilance_grn;Kopala, Warden of Waves;Merfolk Mistbinder;Merfolk Mistbinder|Counters:P1P1=1;Lyra Dawnbringer;Shalai, Voice of Plenty",
+   "p0library=Plains;Island;Swamp;Mountain;Forest",
+   "p1library=Plains;Island;Swamp;Mountain;Forest;Plains;Island;Swamp;Mountain;Forest",
+   "p0command=Yidris, Maelstrom Wielder|IsCommander",
+   "p1command=Chulane, Teller of Tales|IsCommander"
+  ],
+  "copies": [],
+  "commander_damage": [],
+  "commander_casts": [
+   {
+    "owner": 0,
+    "commander": "Yidris, Maelstrom Wielder",
+    "n": 4
+   },
+   {
+    "owner": 1,
+    "commander": "Chulane, Teller of Tales",
+    "n": 4
+   }
+  ],
+  "starting_life": 20,
+  "tap_by_hand": true
+ }
+}

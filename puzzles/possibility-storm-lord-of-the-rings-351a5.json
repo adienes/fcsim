@@ -57,7 +57,7 @@
       "toughness": 8,
       "keywords": [
        "Deathtouch",
-       "Ward:2"
+       "Ward {2}"
       ]
      },
      {
@@ -227,7 +227,7 @@
       "power": 7,
       "toughness": 5,
       "keywords": [
-       "Prototype:1 B B:3:3",
+       "Prototype {1}{B}{B}",
        "Menace",
        "Lifelink"
       ]
@@ -286,7 +286,7 @@
   ],
   "stack": [
    {
-    "id": 746721,
+    "id": 1187920,
     "source": "Fall of Gil-galad",
     "controller": "Meren of Clan Nel Toth",
     "is_spell": false,

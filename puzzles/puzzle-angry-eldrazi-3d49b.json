@@ -177,7 +177,7 @@
       "toughness": 10,
       "keywords": [
        "Indestructible",
-       "Annihilator:4"
+       "Annihilator 4"
       ]
      },
      {
@@ -188,7 +188,7 @@
       "power": 10,
       "toughness": 9,
       "keywords": [
-       "Annihilator:2"
+       "Annihilator 2"
       ]
      },
      {
@@ -199,7 +199,7 @@
       "power": 8,
       "toughness": 8,
       "keywords": [
-       "Annihilator:2"
+       "Annihilator 2"
       ]
      },
      {
@@ -210,7 +210,7 @@
       "power": 9,
       "toughness": 9,
       "keywords": [
-       "Annihilator:3"
+       "Annihilator 3"
       ]
      },
      {
@@ -221,7 +221,7 @@
       "power": 7,
       "toughness": 11,
       "keywords": [
-       "Annihilator:1"
+       "Annihilator 1"
       ]
      },
      {
@@ -309,7 +309,20 @@
   "forge_ai_wins_unopposed": false,
   "random_wins_unopposed": "0/20"
  },
- "measure": {},
+ "measure": {
+  "score": 0.3,
+  "bits": 0.3,
+  "decisions": 28,
+  "losing": 2,
+  "trapped": 0,
+  "plays": 11,
+  "forks": 0,
+  "first": [
+   8,
+   9
+  ],
+  "pages": 29
+ },
  "proof": {
   "book": [
    {
@@ -616,7 +629,7 @@
      "Declare attackers: one choice for each creature that can attack",
      "COMBAT_DECLARE_ATTACKERS"
     ],
-    "say": "Kozilek, Butcher of Truth 12/12 [Annihilator:4, Haste]: Attack Urza, 20 life, 4 untapped creature(s) / Ulamog, the Infinite Gyre 10/10 [Annihilator:4, Haste, Indestructible]: Attack Urza, 20 life, 4 untapped creature(s)",
+    "say": "Kozilek, Butcher of Truth 12/12 [Annihilator 4, Haste]: Attack Urza, 20 life, 4 untapped creature(s) / Ulamog, the Infinite Gyre 10/10 [Annihilator 4, Haste, Indestructible]: Attack Urza, 20 life, 4 untapped creature(s)",
     "of": 4,
     "then": 28
    },

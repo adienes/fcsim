@@ -80,7 +80,7 @@
       "attached_to": "Mountain",
       "attached_to_id": 12,
       "keywords": [
-       "Enchant:Land"
+       "Enchant land"
       ]
      },
      {
@@ -99,7 +99,7 @@
       "power": 3,
       "toughness": 1,
       "keywords": [
-       "Dredge:3"
+       "Dredge 3"
       ]
      },
      {
@@ -121,7 +121,7 @@
       "attached_to": "Aerie Ouphes",
       "attached_to_id": 16,
       "keywords": [
-       "Enchant:Creature"
+       "Enchant creature"
       ]
      },
      {
@@ -251,7 +251,7 @@
       "attached_to": "Veteran Cathar",
       "attached_to_id": 38,
       "keywords": [
-       "Equip:1"
+       "Equip {1}"
       ]
      },
      {
@@ -262,7 +262,7 @@
       "attached_to": "Veteran Cathar",
       "attached_to_id": 38,
       "keywords": [
-       "Enchant:Creature"
+       "Enchant creature"
       ]
      }
     ],
@@ -377,7 +377,20 @@
   "forge_ai_wins_unopposed": false,
   "random_wins_unopposed": "0/20"
  },
- "measure": {},
+ "measure": {
+  "score": 0.0,
+  "bits": 0.0,
+  "decisions": 33,
+  "losing": 0,
+  "trapped": 0,
+  "plays": 13,
+  "forks": 0,
+  "first": [
+   8,
+   8
+  ],
+  "pages": 33
+ },
  "proof": {
   "book": [
    {
@@ -519,7 +532,7 @@
      "Declare blockers: one choice for each creature that can block",
      "COMBAT_DECLARE_BLOCKERS"
     ],
-    "say": "Aerie Ouphes 3/3 [Persist]: Block Chulane's Daru Cavalier 2/2 [First Strike] (attacking you) / Auramancer 2/2: Block Chulane's Veteran Cathar 2/2 [Lifelink] (attacking you) / Shambling Shell 3/1 [Dredge:3]: Don't block",
+    "say": "Aerie Ouphes 3/3 [Persist]: Block Chulane's Daru Cavalier 2/2 [First Strike] (attacking you) / Auramancer 2/2: Block Chulane's Veteran Cathar 2/2 [Lifelink] (attacking you) / Shambling Shell 3/1 [Dredge 3]: Don't block",
     "of": 27,
     "then": 13
    },
@@ -707,7 +720,7 @@
      "MAIN1"
     ],
     "say": "Pass priority",
-    "of": 1,
+    "of": 4,
     "then": 30
    },
    {
@@ -729,7 +742,7 @@
      "MAIN1"
     ],
     "say": "Pass priority (go on to the next step)",
-    "of": 1,
+    "of": 4,
     "then": 32
    },
    {
@@ -739,7 +752,7 @@
      "Declare attackers: one choice for each creature that can attack",
      "COMBAT_DECLARE_ATTACKERS"
     ],
-    "say": "Aerie Ouphes 5/3 [Persist]: Attack Chulane, 7 life, 0 untapped creature(s) / Vithian Stinger 2/1 [Haste, Unearth:1 R]: Attack Chulane, 7 life, 0 untapped creature(s)",
+    "say": "Aerie Ouphes 5/3 [Persist]: Attack Chulane, 7 life, 0 untapped creature(s) / Vithian Stinger 2/1 [Haste, Unearth {1}{R}]: Attack Chulane, 7 life, 0 untapped creature(s)",
     "of": 4,
     "then": -1
    }

@@ -1,0 +1,531 @@
+{
+ "id": "possibility-storm-amonkhet-072e1",
+ "scored": "won if the game is won before an opponent takes a turn, or by its draw from an empty library",
+ "to_move": "Muldrotha",
+ "commander": [
+  "Muldrotha, the Gravetide"
+ ],
+ "theme": "Possibility Storm - Amonkhet #03",
+ "shown": {
+  "hands": true,
+  "library": true
+ },
+ "view": {
+  "turn": 1,
+  "round": 6,
+  "phase": "MAIN1",
+  "active_player": "Muldrotha",
+  "priority_player": "Muldrotha",
+  "viewer": "Muldrotha",
+  "is_your_turn": true,
+  "players": [
+   {
+    "name": "Muldrotha",
+    "life": 20,
+    "alive": true,
+    "hand_count": 4,
+    "library_count": 10,
+    "lands_played_this_turn": 0,
+    "max_land_plays": 1,
+    "command_zone": [
+     {
+      "id": 23,
+      "name": "Muldrotha, the Gravetide",
+      "mana_cost": "{3}{B}{G}{U}",
+      "mana_value": 6,
+      "types": "Legendary Creature - Elemental Avatar",
+      "is_commander": true,
+      "times_cast": 4,
+      "text": "During each of your turns, you may play a land and cast a permanent spell of each permanent type from your graveyard. (If a card has multiple permanent types, choose one as you play it.)"
+     }
+    ],
+    "battlefield": [
+     {
+      "id": 15,
+      "name": "Fetid Pools",
+      "types": "Land - Island Swamp",
+      "text": "({T}: Add {U} or {B}.)\\nFetid Pools enters tapped.\\nCycling {2} ({2}, Discard this card: Draw a card.)",
+      "keywords": [
+       "Cycling {2}"
+      ]
+     },
+     {
+      "id": 16,
+      "name": "Fetid Pools",
+      "types": "Land - Island Swamp",
+      "text": "({T}: Add {U} or {B}.)\\nFetid Pools enters tapped.\\nCycling {2} ({2}, Discard this card: Draw a card.)",
+      "keywords": [
+       "Cycling {2}"
+      ]
+     },
+     {
+      "id": 17,
+      "name": "Forest",
+      "types": "Basic Land - Forest",
+      "text": "({T}: Add {G}.)"
+     },
+     {
+      "id": 18,
+      "name": "Forest",
+      "types": "Basic Land - Forest",
+      "text": "({T}: Add {G}.)"
+     },
+     {
+      "id": 19,
+      "name": "Kiora, Master of the Depths",
+      "types": "Legendary Planeswalker - Kiora",
+      "text": "[+1]: Untap up to one target creature and up to one target land.\\n[-2]: Reveal the top four cards of your library. You may put a creature card and/or a land card from among them into your hand. Put the rest into your graveyard.\\n[-8]: You get an emblem with \"Whenever a creature you control enters, you may have it fight target creature.\" Then create three 8/8 blue Octopus creature tokens.",
+      "counters": {
+       "Loyalty": 7
+      }
+     },
+     {
+      "id": 20,
+      "name": "Festering Mummy",
+      "types": "Creature - Zombie",
+      "text": "When Festering Mummy dies, you may put a -1/-1 counter on target creature.",
+      "power": 1,
+      "toughness": 1
+     },
+     {
+      "id": 21,
+      "name": "Hapatra, Vizier of Poisons",
+      "types": "Legendary Creature - Human Cleric",
+      "text": "Whenever Hapatra, Vizier of Poisons deals combat damage to a player, you may put a -1/-1 counter on target creature.\\nWhenever you put one or more -1/-1 counters on a creature, create a 1/1 green Snake creature token with deathtouch.",
+      "power": 2,
+      "toughness": 2
+     },
+     {
+      "id": 22,
+      "name": "Weaver of Currents",
+      "types": "Creature - Snake Druid",
+      "text": "{T}: Add {C}{C}.",
+      "power": 2,
+      "toughness": 2
+     }
+    ],
+    "lands_total": 4,
+    "lands_untapped": 4,
+    "mana_available": 6,
+    "mana_sources": [
+     "Fetid Pools: {T}: Add {U}. / {T}: Add {B}.",
+     "Fetid Pools: {T}: Add {U}. / {T}: Add {B}.",
+     "Forest: {T}: Add {G}.",
+     "Forest: {T}: Add {G}.",
+     "Weaver of Currents: {T}: Add {C}{C}."
+    ],
+    "graveyard": [],
+    "graveyard_count": 0,
+    "known_library": [
+     {
+      "name": "Forest",
+      "from_top": 1
+     },
+     {
+      "name": "Forest",
+      "from_bottom": 1
+     },
+     {
+      "name": "Forest",
+      "from_top": 2
+     },
+     {
+      "name": "Forest",
+      "from_bottom": 2
+     },
+     {
+      "name": "Forest",
+      "from_top": 3
+     },
+     {
+      "name": "Forest",
+      "from_bottom": 3
+     },
+     {
+      "name": "Forest",
+      "from_top": 4
+     },
+     {
+      "name": "Forest",
+      "from_bottom": 4
+     },
+     {
+      "name": "Forest",
+      "from_top": 5
+     },
+     {
+      "name": "Forest",
+      "from_bottom": 5
+     }
+    ]
+   },
+   {
+    "name": "Tymna the Weaver",
+    "life": 4,
+    "alive": true,
+    "hand_count": 0,
+    "library_count": 20,
+    "lands_played_this_turn": 0,
+    "max_land_plays": 1,
+    "command_zone": [
+     {
+      "id": 48,
+      "name": "Tymna the Weaver",
+      "mana_cost": "{1}{W}{B}",
+      "mana_value": 3,
+      "types": "Legendary Creature - Human Cleric",
+      "is_commander": true,
+      "times_cast": 4,
+      "text": "Lifelink\\nAt the beginning of each of your postcombat main phases, you may pay X life, where X is the number of opponents that were dealt combat damage this turn. If you do, draw X cards.\\nPartner (You can have two commanders if both have partner.)"
+     }
+    ],
+    "battlefield": [
+     {
+      "id": 46,
+      "name": "Metalwork Colossus",
+      "types": "Artifact Creature - Construct",
+      "text": "This spell costs {X} less to cast, where X is the total mana value of noncreature artifacts you control.\\nSacrifice two artifacts: Return Metalwork Colossus from your graveyard to your hand.",
+      "power": 10,
+      "toughness": 10
+     },
+     {
+      "id": 47,
+      "name": "Metalwork Colossus",
+      "types": "Artifact Creature - Construct",
+      "text": "This spell costs {X} less to cast, where X is the total mana value of noncreature artifacts you control.\\nSacrifice two artifacts: Return Metalwork Colossus from your graveyard to your hand.",
+      "power": 10,
+      "toughness": 10
+     }
+    ],
+    "lands_total": 0,
+    "lands_untapped": 0,
+    "mana_available": 0,
+    "graveyard": [],
+    "graveyard_count": 0
+   }
+  ],
+  "hand": [
+   {
+    "id": 1,
+    "name": "Commit // Memory",
+    "mana_cost": "{3}{U} // {4}{U}{U}",
+    "mana_value": 10,
+    "types": "Instant Sorcery",
+    "oracle_text": "(Commit) Put target spell or nonland permanent into its owner's library second from the top.\n\n(Memory) Aftermath (Cast this spell only from your graveyard. Then exile it.)\\nEach player shuffles their hand and graveyard into their library, then draws seven cards.",
+    "faces": [
+     {
+      "name": "Commit",
+      "mana_cost": "{3}{U}",
+      "types": "Instant",
+      "oracle_text": "Put target spell or nonland permanent into its owner's library second from the top."
+     },
+     {
+      "name": "Memory",
+      "mana_cost": "{4}{U}{U}",
+      "types": "Sorcery",
+      "oracle_text": "Aftermath (Cast this spell only from your graveyard. Then exile it.)\\nEach player shuffles their hand and graveyard into their library, then draws seven cards."
+     }
+    ]
+   },
+   {
+    "id": 2,
+    "name": "Quarry Hauler",
+    "mana_cost": "{3}{G}",
+    "mana_value": 4,
+    "types": "Creature - Camel",
+    "oracle_text": "When Quarry Hauler enters, for each kind of counter on target permanent, put another counter of that kind on it or remove one from it.",
+    "power": 4,
+    "toughness": 3
+   },
+   {
+    "id": 3,
+    "name": "Splendid Agony",
+    "mana_cost": "{2}{B}",
+    "mana_value": 3,
+    "types": "Instant",
+    "oracle_text": "Distribute two -1/-1 counters among one or two target creatures."
+   },
+   {
+    "id": 4,
+    "name": "Mockery of Nature",
+    "mana_cost": "{9}",
+    "mana_value": 9,
+    "types": "Creature - Eldrazi Beast",
+    "oracle_text": "Emerge {7}{G} (You may cast this spell by sacrificing a creature and paying the emerge cost reduced by that creature's mana value.)\\nWhen you cast this spell, you may destroy target artifact or enchantment.",
+    "power": 6,
+    "toughness": 5
+   }
+  ],
+  "stack": [],
+  "recent_log": [],
+  "log_size": 6
+ },
+ "kind": {
+  "opponents": 1,
+  "their_life": {
+   "Tymna the Weaver": 4
+  },
+  "won_by": [
+   "combat damage"
+  ],
+  "plays": 7,
+  "questions": 7,
+  "extra_turns": 0,
+  "shuffles": 0,
+  "attack_wins": "unopposed",
+  "forge_ai_wins_unopposed": false,
+  "random_wins_unopposed": "3/20"
+ },
+ "measure": {},
+ "proof": {
+  "book": [
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Activate Forest: {T}: Add {G}.",
+    "of": 11,
+    "then": 1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Activate Forest: {T}: Add {G}.",
+    "of": 11,
+    "then": 2
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Activate Fetid Pools: {T}: Add {U}.",
+    "of": 10,
+    "then": 3
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Activate Fetid Pools: {T}: Add {U}.",
+    "of": 10,
+    "then": 4
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Quarry Hauler {3}{G}",
+    "of": 7,
+    "then": 5
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Quarry Hauler",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Kiora, Master of the Depths (yours, Battlefield)",
+    "of": 8,
+    "then": 6
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Activate Kiora, Master of the Depths: -8: You get an emblem with \"Whenever a creature you control enters, you may have it fight target creature.\" Then create three 8/8 blue Octopus creature tokens.",
+    "of": 5,
+    "then": 7
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Emblem — Kiora, Master of the Depths",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Festering Mummy 1/1 (yours, Battlefield)",
+    "of": 6,
+    "then": 8
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Emblem — Kiora, Master of the Depths",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Metalwork Colossus 10/10 (Tymna the Weaver's, Battlefield) (2 copies)",
+    "of": 6,
+    "then": 9
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Emblem — Kiora, Master of the Depths",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Metalwork Colossus 10/10 (Tymna the Weaver's, Battlefield) [Master of the Depths, targeted by Emblem — Kiora]",
+    "of": 7,
+    "then": 10
+   },
+   {
+    "ask": [
+     "confirm",
+     "Emblem — Kiora, Master of the Depths",
+     "Use this optional triggered ability",
+     "MAIN1"
+    ],
+    "say": "Yes: put it on the stack",
+    "of": 2,
+    "then": 11
+   },
+   {
+    "ask": [
+     "confirm",
+     "Emblem — Kiora, Master of the Depths",
+     "Use this optional triggered ability",
+     "MAIN1"
+    ],
+    "say": "Yes: put it on the stack",
+    "of": 2,
+    "then": 12
+   },
+   {
+    "ask": [
+     "confirm",
+     "Emblem — Kiora, Master of the Depths",
+     "Use this optional triggered ability",
+     "MAIN1"
+    ],
+    "say": "Yes: put it on the stack",
+    "of": 2,
+    "then": 13
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Festering Mummy",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Metalwork Colossus 10/10 (Tymna the Weaver's, Battlefield)",
+    "of": 5,
+    "then": 14
+   },
+   {
+    "ask": [
+     "confirm",
+     "Festering Mummy",
+     "Use this optional triggered ability",
+     "MAIN1"
+    ],
+    "say": "Yes: put it on the stack",
+    "of": 2,
+    "then": 15
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Emblem — Kiora, Master of the Depths",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Metalwork Colossus 9/9 (Tymna the Weaver's, Battlefield)",
+    "of": 6,
+    "then": 16
+   },
+   {
+    "ask": [
+     "confirm",
+     "Emblem — Kiora, Master of the Depths",
+     "Use this optional triggered ability",
+     "MAIN1"
+    ],
+    "say": "Yes: put it on the stack",
+    "of": 2,
+    "then": 17
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Hapatra, Vizier of Poisons 2/2: Attack Tymna the Weaver, 4 life, 0 untapped creature(s) / Weaver of Currents 2/2: Attack Tymna the Weaver, 4 life, 0 untapped creature(s)",
+    "of": 4,
+    "then": -1
+   }
+  ],
+  "cards": [
+   "Fetid Pools",
+   "Forest",
+   "Kiora, Master of the Depths",
+   "Quarry Hauler"
+  ],
+  "library": "shown",
+  "runs": 3,
+  "opponents_questions": 0,
+  "whole": true
+ },
+ "source": {
+  "published": "Possibility Storm - Amonkhet #03",
+  "url": "https://i.redd.it/93lkzs6y53yy.png"
+ },
+ "position": {
+  "names": [
+   "Muldrotha",
+   "Tymna the Weaver"
+  ],
+  "round": 6,
+  "board": [
+   "activeplayer=p0",
+   "activephase=Main1",
+   "p0life=20",
+   "p1life=4",
+   "p0hand=Commit // Memory;Quarry Hauler;Splendid Agony;Mockery of Nature",
+   "p0battlefield=Fetid Pools;Fetid Pools;Forest;Forest;Kiora, Master of the Depths|Counters:LOYALTY=7;Festering Mummy;Hapatra, Vizier of Poisons;Weaver of Currents",
+   "p0library=Forest;Forest;Forest;Forest;Forest;Forest;Forest;Forest;Forest;Forest",
+   "p1battlefield=Metalwork Colossus;Metalwork Colossus",
+   "p1library=Plains;Island;Swamp;Mountain;Forest;Plains;Island;Swamp;Mountain;Forest;Plains;Island;Swamp;Mountain;Forest;Plains;Island;Swamp;Mountain;Forest",
+   "p0command=Muldrotha, the Gravetide|IsCommander",
+   "p1command=Tymna the Weaver|IsCommander"
+  ],
+  "copies": [],
+  "commander_damage": [],
+  "commander_casts": [
+   {
+    "owner": 0,
+    "commander": "Muldrotha, the Gravetide",
+    "n": 4
+   },
+   {
+    "owner": 1,
+    "commander": "Tymna the Weaver",
+    "n": 4
+   }
+  ],
+  "tap_by_hand": true
+ }
+}

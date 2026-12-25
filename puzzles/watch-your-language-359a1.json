@@ -78,7 +78,7 @@
       "power": 2,
       "toughness": 2,
       "keywords": [
-       "Dash:3 B"
+       "Dash {3}{B}"
       ]
      },
      {
@@ -259,7 +259,7 @@
       "toughness": 3,
       "keywords": [
        "Trample",
-       "Dash:2 R"
+       "Dash {2}{R}"
       ]
      },
      {
@@ -271,7 +271,7 @@
       "toughness": 4,
       "keywords": [
        "Reach",
-       "Megamorph:5 G"
+       "Megamorph {5}{G}"
       ]
      },
      {
@@ -411,9 +411,22 @@
   "shuffles": 0,
   "attack_wins": "unopposed",
   "forge_ai_wins_unopposed": false,
-  "random_wins_unopposed": "0/20"
+  "random_wins_unopposed": "1/20"
  },
- "measure": {},
+ "measure": {
+  "score": 0.0,
+  "bits": 0.0,
+  "decisions": 17,
+  "losing": 0,
+  "trapped": 0,
+  "plays": 3,
+  "forks": 0,
+  "first": [
+   5,
+   5
+  ],
+  "pages": 18
+ },
  "proof": {
   "book": [
    {
@@ -446,7 +459,7 @@
      "MAIN1"
     ],
     "say": "Ambuscade Shaman (trigger) / Ancestral Statue (trigger)",
-    "of": 1,
+    "of": 2,
     "then": 3
    },
    {
@@ -512,7 +525,7 @@
      "MAIN1"
     ],
     "say": "Ambuscade Shaman (trigger) / Profaner of the Dead (trigger)",
-    "of": 1,
+    "of": 2,
     "then": 9
    },
    {
@@ -588,7 +601,7 @@
      "Declare attackers: one choice for each creature that can attack",
      "COMBAT_DECLARE_ATTACKERS"
     ],
-    "say": "Ambuscade Shaman 2/2 [Dash:3 B]: Attack Urza, 7 life, 1 untapped creature(s) / Dutiful Attendant 1/2: Attack Urza, 7 life, 1 untapped creature(s) / Hand of Silumgar 2/1 [Deathtouch]: Attack Urza, 7 life, 1 untapped creature(s) / Sidisi's Faithful 0/4 [Exploit]: Attack Urza, 7 life, 1 untapped creature(s)",
+    "say": "Ambuscade Shaman 2/2 [Dash {3}{B}]: Attack Urza, 7 life, 1 untapped creature(s) / Dutiful Attendant 1/2: Attack Urza, 7 life, 1 untapped creature(s) / Hand of Silumgar 2/1 [Deathtouch]: Attack Urza, 7 life, 1 untapped creature(s) / Sidisi's Faithful 0/4 [Exploit]: Attack Urza, 7 life, 1 untapped creature(s)",
     "of": 16,
     "then": 16
    },
@@ -614,7 +627,7 @@
      "Dragonlord Atarka 8/8 [Flying, Trample]: Block Lazav's Sidisi's Faithful 0/4 [Exploit] (attacking you)": -1,
      "Dragonlord Atarka 8/8 [Flying, Trample]: Block Lazav's Hand of Silumgar 2/1 [Deathtouch] (attacking you)": -1,
      "Dragonlord Atarka 8/8 [Flying, Trample]: Block Lazav's Dutiful Attendant 1/2 (attacking you)": -1,
-     "Dragonlord Atarka 8/8 [Flying, Trample]: Block Lazav's Ambuscade Shaman 2/2 [Dash:3 B] (attacking you)": -1,
+     "Dragonlord Atarka 8/8 [Flying, Trample]: Block Lazav's Ambuscade Shaman 2/2 [Dash {3}{B}] (attacking you)": -1,
      "Dragonlord Atarka 8/8 [Flying, Trample]: Don't block": -1
     }
    }

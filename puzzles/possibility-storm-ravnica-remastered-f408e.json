@@ -1,0 +1,952 @@
+{
+ "id": "possibility-storm-ravnica-remastered-f408e",
+ "scored": "won if the game is won before an opponent takes a turn, or by its draw from an empty library",
+ "to_move": "Yidris",
+ "commander": [
+  "Yidris, Maelstrom Wielder"
+ ],
+ "theme": "Possibility Storm - Ravnica Remastered #02",
+ "shown": {
+  "hands": true,
+  "library": true
+ },
+ "view": {
+  "turn": 1,
+  "round": 6,
+  "phase": "MAIN1",
+  "active_player": "Yidris",
+  "priority_player": "Yidris",
+  "viewer": "Yidris",
+  "is_your_turn": true,
+  "players": [
+   {
+    "name": "Yidris",
+    "life": 5,
+    "alive": true,
+    "hand_count": 5,
+    "library_count": 12,
+    "lands_played_this_turn": 0,
+    "max_land_plays": 1,
+    "command_zone": [
+     {
+      "id": 30,
+      "name": "Yidris, Maelstrom Wielder",
+      "mana_cost": "{U}{B}{R}{G}",
+      "mana_value": 4,
+      "types": "Legendary Creature - Ogre Wizard",
+      "is_commander": true,
+      "times_cast": 4,
+      "text": "Trample\\nWhenever Yidris, Maelstrom Wielder deals combat damage to a player, as you cast spells from your hand this turn, they gain cascade. (When you cast the spell, exile cards from the top of your library until you exile a nonland card that costs less. You may cast it without paying its mana cost. Put the exiled cards on the bottom in a random order.)"
+     }
+    ],
+    "battlefield": [
+     {
+      "id": 18,
+      "name": "Priest of Forgotten Gods",
+      "types": "Creature - Human Cleric",
+      "text": "{T}, Sacrifice two other creatures: Any number of target players each lose 2 life and sacrifice a creature. You add {B}{B} and draw a card.",
+      "power": 1,
+      "toughness": 2,
+      "keywords": [
+       "Riot"
+      ]
+     },
+     {
+      "id": 19,
+      "name": "Priest of Forgotten Gods",
+      "types": "Creature - Human Cleric",
+      "text": "{T}, Sacrifice two other creatures: Any number of target players each lose 2 life and sacrifice a creature. You add {B}{B} and draw a card.",
+      "power": 1,
+      "toughness": 2,
+      "keywords": [
+       "Riot"
+      ]
+     },
+     {
+      "id": 20,
+      "name": "Golgari Thug",
+      "types": "Creature - Human Warrior",
+      "text": "When Golgari Thug dies, put target creature card from your graveyard on top of your library.\\nDredge 4 (If you would draw a card, you may mill four cards instead. If you do, return this card from your graveyard to your hand.)",
+      "power": 1,
+      "toughness": 1,
+      "keywords": [
+       "Dredge 4",
+       "Riot"
+      ]
+     },
+     {
+      "id": 21,
+      "name": "Birds of Paradise",
+      "types": "Creature - Bird",
+      "text": "Flying\\n{T}: Add one mana of any color.",
+      "power": 0,
+      "toughness": 1,
+      "keywords": [
+       "Flying",
+       "Riot"
+      ]
+     },
+     {
+      "id": 22,
+      "name": "Swamp",
+      "types": "Basic Land - Swamp",
+      "text": "({T}: Add {B}.)"
+     },
+     {
+      "id": 23,
+      "name": "Swamp",
+      "types": "Basic Land - Swamp",
+      "text": "({T}: Add {B}.)"
+     },
+     {
+      "id": 24,
+      "name": "Swamp",
+      "types": "Basic Land - Swamp",
+      "text": "({T}: Add {B}.)"
+     },
+     {
+      "id": 25,
+      "name": "Mountain",
+      "types": "Basic Land - Mountain",
+      "text": "({T}: Add {R}.)"
+     },
+     {
+      "id": 26,
+      "name": "Mountain",
+      "types": "Basic Land - Mountain",
+      "text": "({T}: Add {R}.)"
+     },
+     {
+      "id": 27,
+      "name": "Forest",
+      "types": "Basic Land - Forest",
+      "text": "({T}: Add {G}.)"
+     },
+     {
+      "id": 28,
+      "name": "Forest",
+      "types": "Basic Land - Forest",
+      "text": "({T}: Add {G}.)"
+     },
+     {
+      "id": 29,
+      "name": "Rhythm of the Wild",
+      "types": "Enchantment",
+      "text": "Creature spells you control can't be countered.\\nNontoken creatures you control have riot. (They enter with your choice of a +1/+1 counter or haste.)"
+     }
+    ],
+    "lands_total": 7,
+    "lands_untapped": 7,
+    "mana_available": 8,
+    "mana_sources": [
+     "Birds of Paradise: {T}: Add one mana of any color.",
+     "Swamp: {T}: Add {B}.",
+     "Swamp: {T}: Add {B}.",
+     "Swamp: {T}: Add {B}.",
+     "Mountain: {T}: Add {R}.",
+     "Mountain: {T}: Add {R}.",
+     "Forest: {T}: Add {G}.",
+     "Forest: {T}: Add {G}."
+    ],
+    "graveyard": [],
+    "graveyard_count": 0,
+    "known_library": [
+     {
+      "name": "Opt",
+      "from_top": 1
+     },
+     {
+      "name": "Opt",
+      "from_bottom": 1
+     },
+     {
+      "name": "Opt",
+      "from_top": 2
+     },
+     {
+      "name": "Opt",
+      "from_bottom": 2
+     },
+     {
+      "name": "Opt",
+      "from_top": 3
+     },
+     {
+      "name": "Opt",
+      "from_bottom": 3
+     },
+     {
+      "name": "Opt",
+      "from_top": 4
+     },
+     {
+      "name": "Opt",
+      "from_bottom": 4
+     },
+     {
+      "name": "Opt",
+      "from_top": 5
+     },
+     {
+      "name": "Opt",
+      "from_bottom": 5
+     },
+     {
+      "name": "Opt",
+      "from_top": 6
+     },
+     {
+      "name": "Opt",
+      "from_bottom": 6
+     }
+    ]
+   },
+   {
+    "name": "Prosper",
+    "life": 17,
+    "alive": true,
+    "hand_count": 0,
+    "library_count": 20,
+    "lands_played_this_turn": 0,
+    "max_land_plays": 1,
+    "command_zone": [
+     {
+      "id": 57,
+      "name": "Prosper, Tome-Bound",
+      "mana_cost": "{2}{B}{R}",
+      "mana_value": 4,
+      "types": "Legendary Creature - Tiefling Warlock",
+      "is_commander": true,
+      "times_cast": 4,
+      "text": "Deathtouch\\nMystic Arcanum — At the beginning of your end step, exile the top card of your library. Until the end of your next turn, you may play that card.\\nPact Boon — Whenever you play a card from exile, create a Treasure token."
+     }
+    ],
+    "battlefield": [
+     {
+      "id": 53,
+      "name": "Elf Knight Token",
+      "types": "Creature - Elf Knight",
+      "text": "Vigilance",
+      "power": 2,
+      "toughness": 2,
+      "keywords": [
+       "Vigilance"
+      ]
+     },
+     {
+      "id": 54,
+      "name": "Elf Knight Token",
+      "types": "Creature - Elf Knight",
+      "text": "Vigilance",
+      "power": 2,
+      "toughness": 2,
+      "keywords": [
+       "Vigilance"
+      ]
+     },
+     {
+      "id": 55,
+      "name": "Elf Knight Token",
+      "types": "Creature - Elf Knight",
+      "text": "Vigilance",
+      "power": 2,
+      "toughness": 2,
+      "keywords": [
+       "Vigilance"
+      ]
+     },
+     {
+      "id": 56,
+      "name": "Elf Knight Token",
+      "types": "Creature - Elf Knight",
+      "text": "Vigilance",
+      "power": 2,
+      "toughness": 2,
+      "keywords": [
+       "Vigilance"
+      ]
+     }
+    ],
+    "lands_total": 0,
+    "lands_untapped": 0,
+    "mana_available": 0,
+    "graveyard": [],
+    "graveyard_count": 0
+   }
+  ],
+  "hand": [
+   {
+    "id": 1,
+    "name": "Rubblebelt Maaka",
+    "mana_cost": "{3}{R}",
+    "mana_value": 4,
+    "types": "Creature - Cat",
+    "oracle_text": "Bloodrush — {R}, Discard Rubblebelt Maaka: Target attacking creature gets +3/+3 until end of turn.",
+    "power": 3,
+    "toughness": 3
+   },
+   {
+    "id": 2,
+    "name": "Loaming Shaman",
+    "mana_cost": "{2}{G}",
+    "mana_value": 3,
+    "types": "Creature - Centaur Shaman",
+    "oracle_text": "When Loaming Shaman enters, target player shuffles any number of target cards from their graveyard into their library.",
+    "power": 3,
+    "toughness": 2
+   },
+   {
+    "id": 3,
+    "name": "Protean Hulk",
+    "mana_cost": "{5}{G}{G}",
+    "mana_value": 7,
+    "types": "Creature - Beast",
+    "oracle_text": "When Protean Hulk dies, search your library for any number of creature cards with total mana value 6 or less, put them onto the battlefield, then shuffle.",
+    "power": 6,
+    "toughness": 6
+   },
+   {
+    "id": 4,
+    "name": "Orzhov Enforcer",
+    "mana_cost": "{1}{B}",
+    "mana_value": 2,
+    "types": "Creature - Human Rogue",
+    "oracle_text": "Deathtouch\\nAfterlife 1 (When this creature dies, create a 1/1 white and black Spirit creature token with flying.)",
+    "power": 1,
+    "toughness": 2
+   },
+   {
+    "id": 5,
+    "name": "Midnight Reaper",
+    "mana_cost": "{2}{B}",
+    "mana_value": 3,
+    "types": "Creature - Zombie Knight",
+    "oracle_text": "Whenever a nontoken creature you control dies, Midnight Reaper deals 1 damage to you and you draw a card.",
+    "power": 3,
+    "toughness": 2
+   }
+  ],
+  "stack": [],
+  "recent_log": [],
+  "log_size": 3,
+  "known_texts": {
+   "Opt": "{U} [Instant] Scry 1.\\nDraw a card."
+  }
+ },
+ "kind": {
+  "opponents": 1,
+  "their_life": {
+   "Prosper": 17
+  },
+  "won_by": [
+   "combat damage"
+  ],
+  "plays": 19,
+  "questions": 24,
+  "extra_turns": 0,
+  "shuffles": 1,
+  "attack_wins": "no",
+  "forge_ai_wins_unopposed": false,
+  "random_wins_unopposed": "0/20"
+ },
+ "measure": {},
+ "proof": {
+  "book": [
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Activate Birds of Paradise: {T}: Add one mana of any color.",
+    "of": 12,
+    "then": 1
+   },
+   {
+    "ask": [
+     "choose_entity",
+     "Birds of Paradise",
+     "Select Mana to Produce",
+     "MAIN1"
+    ],
+    "say": "green",
+    "of": 5,
+    "then": 2
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Activate Swamp: {T}: Add {B}.",
+    "of": 11,
+    "then": 3
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Orzhov Enforcer {1}{B}",
+    "of": 11,
+    "then": 4
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 6,
+    "then": 5
+   },
+   {
+    "ask": [
+     "confirm",
+     "Orzhov Enforcer",
+     "Pay to prevent an effect",
+     "MAIN1"
+    ],
+    "say": "Don't pay",
+    "of": 2,
+    "then": 6
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Activate Priest of Forgotten Gods: {T}, Sacrifice two other creatures: Any number of target players each lose 2 life and sacrifice a creature. You add {B}{B} and draw a card.",
+    "of": 9,
+    "then": 7
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Priest of Forgotten Gods",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Prosper, 17 life",
+    "of": 4,
+    "then": 8
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "Priest of Forgotten Gods",
+     "Sacrifice 2 to pay: Sacrifice two other creatures",
+     "MAIN1"
+    ],
+    "say": "Birds of Paradise {G} — Creature - Bird / Orzhov Enforcer {1}{B} — Creature - Human Rogue",
+    "of": 6,
+    "then": 9
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 5,
+    "then": 10
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Activate Priest of Forgotten Gods: {T}, Sacrifice two other creatures: Any number of target players each lose 2 life and sacrifice a creature. You add {B}{B} and draw a card.",
+    "of": 5,
+    "then": 11
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Priest of Forgotten Gods",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Prosper, 17 life",
+    "of": 4,
+    "then": 12
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "Priest of Forgotten Gods",
+     "Sacrifice 2 to pay: Sacrifice two other creatures",
+     "MAIN1"
+    ],
+    "say": "Golgari Thug {1}{B} — Creature - Human Warrior / Priest of Forgotten Gods {1}{B} — Creature - Human Cleric",
+    "of": 3,
+    "then": 13
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Golgari Thug",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Priest of Forgotten Gods 1/2 (yours, Graveyard)",
+    "of": 4,
+    "then": 14
+   },
+   {
+    "ask": [
+     "confirm",
+     "Golgari Thug",
+     "Apply this replacement effect?",
+     "MAIN1"
+    ],
+    "say": "No",
+    "of": 2,
+    "then": 15
+   },
+   {
+    "ask": [
+     "confirm",
+     "Golgari Thug",
+     "Apply this replacement effect?",
+     "MAIN1"
+    ],
+    "say": "Yes",
+    "of": 2,
+    "then": 16
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Priest of Forgotten Gods {1}{B}",
+    "of": 10,
+    "then": 17
+   },
+   {
+    "ask": [
+     "confirm",
+     "Priest of Forgotten Gods",
+     "Pay to prevent an effect",
+     "MAIN1"
+    ],
+    "say": "Don't pay",
+    "of": 2,
+    "then": 18
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Golgari Thug {1}{B}",
+    "of": 10,
+    "then": 19
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 5,
+    "then": 20
+   },
+   {
+    "ask": [
+     "confirm",
+     "Golgari Thug",
+     "Pay to prevent an effect",
+     "MAIN1"
+    ],
+    "say": "Don't pay",
+    "of": 2,
+    "then": 21
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Activate Swamp: {T}: Add {B}.",
+    "of": 8,
+    "then": 22
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Activate Swamp: {T}: Add {B}.",
+    "of": 8,
+    "then": 23
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Activate Forest: {T}: Add {G}.",
+    "of": 7,
+    "then": 24
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Midnight Reaper {2}{B}",
+    "of": 7,
+    "then": 25
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 4,
+    "then": 26
+   },
+   {
+    "ask": [
+     "confirm",
+     "Midnight Reaper",
+     "Pay to prevent an effect",
+     "MAIN1"
+    ],
+    "say": "Don't pay",
+    "of": 2,
+    "then": 27
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Activate Priest of Forgotten Gods: {T}, Sacrifice two other creatures: Any number of target players each lose 2 life and sacrifice a creature. You add {B}{B} and draw a card.",
+    "of": 5,
+    "then": 28
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Priest of Forgotten Gods",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Prosper, 13 life",
+    "of": 4,
+    "then": 29
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "Priest of Forgotten Gods",
+     "Sacrifice 2 to pay: Sacrifice two other creatures",
+     "MAIN1"
+    ],
+    "say": "Golgari Thug {1}{B} — Creature - Human Warrior / Priest of Forgotten Gods {1}{B} — Creature - Human Cleric",
+    "of": 6,
+    "then": 30
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "",
+     "Order your simultaneous triggers: list all of them, the first to resolve first",
+     "MAIN1"
+    ],
+    "say": "Golgari Thug (trigger) / Midnight Reaper (trigger) (2 copies) / Midnight Reaper (trigger) (2 copies)",
+    "of": 3,
+    "then": 31
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Golgari Thug",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Priest of Forgotten Gods 1/2 (yours, Graveyard)",
+    "of": 4,
+    "then": 32
+   },
+   {
+    "ask": [
+     "confirm",
+     "Golgari Thug",
+     "Apply this replacement effect?",
+     "MAIN1"
+    ],
+    "say": "No",
+    "of": 2,
+    "then": 33
+   },
+   {
+    "ask": [
+     "confirm",
+     "Golgari Thug",
+     "Apply this replacement effect?",
+     "MAIN1"
+    ],
+    "say": "Yes",
+    "of": 2,
+    "then": 34
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Priest of Forgotten Gods {1}{B}",
+    "of": 7,
+    "then": 35
+   },
+   {
+    "ask": [
+     "confirm",
+     "Priest of Forgotten Gods",
+     "Pay to prevent an effect",
+     "MAIN1"
+    ],
+    "say": "Don't pay",
+    "of": 2,
+    "then": 36
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Activate Priest of Forgotten Gods: {T}, Sacrifice two other creatures: Any number of target players each lose 2 life and sacrifice a creature. You add {B}{B} and draw a card.",
+    "of": 5,
+    "then": 37
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Priest of Forgotten Gods",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Prosper, 11 life",
+    "of": 4,
+    "then": 38
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "Priest of Forgotten Gods",
+     "Sacrifice 2 to pay: Sacrifice two other creatures",
+     "MAIN1"
+    ],
+    "say": "Priest of Forgotten Gods {1}{B} — Creature - Human Cleric / Spirit Token — Creature - Spirit",
+    "of": 3,
+    "then": 39
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Activate Forest: {T}: Add {G}.",
+    "of": 6,
+    "then": 40
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Loaming Shaman {2}{G}",
+    "of": 5,
+    "then": 41
+   },
+   {
+    "ask": [
+     "confirm",
+     "Loaming Shaman",
+     "Pay to prevent an effect",
+     "MAIN1"
+    ],
+    "say": "Don't pay",
+    "of": 2,
+    "then": 42
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Loaming Shaman",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Yidris (you), 2 life",
+    "of": 2,
+    "then": 43
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Loaming Shaman",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Birds of Paradise 0/1 (yours, Graveyard)",
+    "of": 60,
+    "then": 44
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Loaming Shaman 3/2 [Haste, Riot]: Attack Prosper, 9 life, 0 untapped creature(s) / Midnight Reaper 3/2 [Haste, Riot]: Attack Prosper, 9 life, 0 untapped creature(s)",
+    "of": 4,
+    "then": 45
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 46
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Activate Mountain: {T}: Add {R}.",
+    "of": 3,
+    "then": 47
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Activate Rubblebelt Maaka: Bloodrush — {R}, Discard CARDNAME: Target attacking creature gets +3/+3 until end of turn.",
+    "of": 3,
+    "then": 48
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Rubblebelt Maaka",
+     "Choose targets",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Midnight Reaper 3/2 (yours, Battlefield)",
+    "of": 2,
+    "then": -1
+   }
+  ],
+  "cards": [
+   "Birds of Paradise",
+   "Forest",
+   "Golgari Thug",
+   "Loaming Shaman",
+   "Midnight Reaper",
+   "Mountain",
+   "Orzhov Enforcer",
+   "Priest of Forgotten Gods",
+   "Rubblebelt Maaka",
+   "Swamp"
+  ],
+  "library": "shown",
+  "runs": 3,
+  "opponents_questions": 0,
+  "whole": true
+ },
+ "source": {
+  "published": "Possibility Storm - Ravnica Remastered #02",
+  "url": "https://i2.wp.com/www.possibilitystorm.com/wp-content/uploads/2024/01/242.-RVR2-scaled.jpg?ssl=1"
+ },
+ "position": {
+  "names": [
+   "Yidris",
+   "Prosper"
+  ],
+  "round": 6,
+  "board": [
+   "turn=1",
+   "activeplayer=p0",
+   "activephase=MAIN1",
+   "p0life=5",
+   "p0hand=Rubblebelt Maaka;Loaming Shaman;Protean Hulk;Orzhov Enforcer;Midnight Reaper",
+   "p0library=Opt;Opt;Opt;Opt;Opt;Opt;Opt;Opt;Opt;Opt;Opt;Opt",
+   "p0battlefield=Priest of Forgotten Gods;Priest of Forgotten Gods;Golgari Thug;Birds of Paradise;Swamp;Swamp;Swamp;Mountain;Mountain;Forest;Forest;Rhythm of the Wild",
+   "p1life=17",
+   "p1battlefield=T:gw_2_2_elf_knight_vigilance;T:gw_2_2_elf_knight_vigilance;T:gw_2_2_elf_knight_vigilance;T:gw_2_2_elf_knight_vigilance",
+   "p1library=Plains;Island;Swamp;Mountain;Forest;Plains;Island;Swamp;Mountain;Forest;Plains;Island;Swamp;Mountain;Forest;Plains;Island;Swamp;Mountain;Forest",
+   "p0command=Yidris, Maelstrom Wielder|IsCommander",
+   "p1command=Prosper, Tome-Bound|IsCommander"
+  ],
+  "copies": [],
+  "commander_damage": [],
+  "commander_casts": [
+   {
+    "owner": 0,
+    "commander": "Yidris, Maelstrom Wielder",
+    "n": 4
+   },
+   {
+    "owner": 1,
+    "commander": "Prosper, Tome-Bound",
+    "n": 4
+   }
+  ],
+  "tap_by_hand": true
+ }
+}

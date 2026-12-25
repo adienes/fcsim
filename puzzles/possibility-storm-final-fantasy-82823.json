@@ -114,9 +114,6 @@
       "name": "Tarnation Vista",
       "types": "Land",
       "text": "Tarnation Vista enters tapped. As it enters, choose a color.\\n{T}: Add one mana of the chosen color.\\n{1}, {T}: For each color among monocolored permanents you control, add one mana of that color.",
-      "keywords": [
-       "ETBReplacement:Other:ChooseColor"
-      ],
       "chosen_color": "red"
      }
     ],

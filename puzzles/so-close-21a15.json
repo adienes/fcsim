@@ -64,7 +64,7 @@
       "types": "Land",
       "text": "Secluded Steppe enters tapped.\\n{T}: Add {W}.\\nCycling {W} ({W}, Discard this card: Draw a card.)",
       "keywords": [
-       "Cycling:W"
+       "Cycling {W}"
       ]
      },
      {
@@ -130,7 +130,7 @@
       "power": 2,
       "toughness": 3,
       "keywords": [
-       "Vanishing:3",
+       "Vanishing 3",
        "Flying"
       ],
       "counters": {

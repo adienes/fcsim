@@ -1,0 +1,1722 @@
+{
+ "id": "possibility-storm-war-of-the-spark-cf323",
+ "scored": "won if the game is won before an opponent takes a turn, or by its draw from an empty library",
+ "to_move": "Yidris",
+ "commander": [
+  "Yidris, Maelstrom Wielder"
+ ],
+ "theme": "Possibility Storm - War of the Spark #04",
+ "shown": {
+  "hands": true,
+  "library": true
+ },
+ "view": {
+  "turn": 1,
+  "round": 6,
+  "phase": "MAIN1",
+  "active_player": "Yidris",
+  "priority_player": "Yidris",
+  "viewer": "Yidris",
+  "is_your_turn": true,
+  "players": [
+   {
+    "name": "Yidris",
+    "life": 20,
+    "alive": true,
+    "hand_count": 5,
+    "library_count": 10,
+    "lands_played_this_turn": 0,
+    "max_land_plays": 1,
+    "command_zone": [
+     {
+      "id": 25,
+      "name": "Yidris, Maelstrom Wielder",
+      "mana_cost": "{U}{B}{R}{G}",
+      "mana_value": 4,
+      "types": "Legendary Creature - Ogre Wizard",
+      "is_commander": true,
+      "times_cast": 4,
+      "text": "Trample\\nWhenever Yidris, Maelstrom Wielder deals combat damage to a player, as you cast spells from your hand this turn, they gain cascade. (When you cast the spell, exile cards from the top of your library until you exile a nonland card that costs less. You may cast it without paying its mana cost. Put the exiled cards on the bottom in a random order.)"
+     }
+    ],
+    "battlefield": [
+     {
+      "id": 16,
+      "name": "Evolution Sage",
+      "types": "Creature - Elf Druid",
+      "text": "Landfall — Whenever a land you control enters, proliferate. (Choose any number of permanents and/or players, then give each another counter of each kind already there.)",
+      "power": 3,
+      "toughness": 2
+     },
+     {
+      "id": 17,
+      "name": "Angrath, the Flame-Chained",
+      "types": "Legendary Planeswalker - Angrath",
+      "text": "[+1]: Each opponent discards a card and loses 2 life.\\n[-3]: Gain control of target creature until end of turn. Untap it. It gains haste until end of turn. Sacrifice it at the beginning of the next end step if it has mana value 3 or less.\\n[-8]: Each opponent loses life equal to the number of cards in their graveyard.",
+      "counters": {
+       "Loyalty": 4
+      }
+     },
+     {
+      "id": 18,
+      "name": "Vraska, Relic Seeker",
+      "types": "Legendary Planeswalker - Vraska",
+      "text": "[+2]: Create a 2/2 black Pirate creature token with menace.\\n[-3]: Destroy target artifact, creature, or enchantment. Create a Treasure token. (It's an artifact with \"{T}, Sacrifice this token: Add one mana of any color.\")\\n[-10]: Target player's life total becomes 1.",
+      "counters": {
+       "Loyalty": 1
+      }
+     },
+     {
+      "id": 19,
+      "name": "Marwyn, the Nurturer",
+      "types": "Legendary Creature - Elf Druid",
+      "text": "Whenever another Elf you control enters, put a +1/+1 counter on Marwyn, the Nurturer.\\n{T}: Add an amount of {G} equal to Marwyn's power.",
+      "power": 2,
+      "toughness": 2,
+      "counters": {
+       "+1/+1": 1
+      }
+     },
+     {
+      "id": 20,
+      "name": "Overgrown Tomb",
+      "types": "Land - Swamp Forest",
+      "text": "({T}: Add {B} or {G}.)\\nAs Overgrown Tomb enters, you may pay 2 life. If you don't, it enters tapped."
+     },
+     {
+      "id": 21,
+      "name": "Overgrown Tomb",
+      "types": "Land - Swamp Forest",
+      "text": "({T}: Add {B} or {G}.)\\nAs Overgrown Tomb enters, you may pay 2 life. If you don't, it enters tapped."
+     },
+     {
+      "id": 22,
+      "name": "Overgrown Tomb",
+      "types": "Land - Swamp Forest",
+      "text": "({T}: Add {B} or {G}.)\\nAs Overgrown Tomb enters, you may pay 2 life. If you don't, it enters tapped."
+     },
+     {
+      "id": 23,
+      "name": "Stomping Ground",
+      "types": "Land - Mountain Forest",
+      "text": "({T}: Add {R} or {G}.)\\nAs Stomping Ground enters, you may pay 2 life. If you don't, it enters tapped."
+     },
+     {
+      "id": 24,
+      "name": "Stomping Ground",
+      "types": "Land - Mountain Forest",
+      "text": "({T}: Add {R} or {G}.)\\nAs Stomping Ground enters, you may pay 2 life. If you don't, it enters tapped."
+     }
+    ],
+    "lands_total": 5,
+    "lands_untapped": 5,
+    "mana_available": 7,
+    "mana_sources": [
+     "Marwyn, the Nurturer: {T}: Add an amount of {G} equal to NICKNAME's power.",
+     "Overgrown Tomb: {T}: Add {B}. / {T}: Add {G}.",
+     "Overgrown Tomb: {T}: Add {B}. / {T}: Add {G}.",
+     "Overgrown Tomb: {T}: Add {B}. / {T}: Add {G}.",
+     "Stomping Ground: {T}: Add {R}. / {T}: Add {G}.",
+     "Stomping Ground: {T}: Add {R}. / {T}: Add {G}."
+    ],
+    "graveyard": [],
+    "graveyard_count": 0,
+    "known_library": [
+     {
+      "name": "Swamp",
+      "from_top": 1
+     },
+     {
+      "name": "No Escape",
+      "from_bottom": 1
+     },
+     {
+      "name": "Swamp",
+      "from_top": 2
+     },
+     {
+      "name": "No Escape",
+      "from_bottom": 2
+     },
+     {
+      "name": "Mountain",
+      "from_top": 3
+     },
+     {
+      "name": "No Escape",
+      "from_bottom": 3
+     },
+     {
+      "name": "Mountain",
+      "from_top": 4
+     },
+     {
+      "name": "No Escape",
+      "from_bottom": 4
+     },
+     {
+      "name": "Forest",
+      "from_top": 5
+     },
+     {
+      "name": "Forest",
+      "from_bottom": 5
+     }
+    ]
+   },
+   {
+    "name": "Urza",
+    "life": 19,
+    "alive": true,
+    "hand_count": 0,
+    "library_count": 10,
+    "lands_played_this_turn": 0,
+    "max_land_plays": 1,
+    "command_zone": [
+     {
+      "id": 42,
+      "name": "Urza, Lord High Artificer",
+      "mana_cost": "{2}{U}{U}",
+      "mana_value": 4,
+      "types": "Legendary Creature - Human Artificer",
+      "is_commander": true,
+      "times_cast": 4,
+      "text": "When Urza, Lord High Artificer enters, create a 0/0 colorless Construct artifact creature token with \"This token gets +1/+1 for each artifact you control.\"\\nTap an untapped artifact you control: Add {U}.\\n{5}: Shuffle your library, then exile the top card. Until end of turn, you may play that card without paying its mana cost."
+     }
+    ],
+    "battlefield": [
+     {
+      "id": 38,
+      "name": "World Shaper",
+      "types": "Creature - Merfolk Shaman",
+      "text": "Whenever World Shaper attacks, you may mill three cards.\\nWhen World Shaper dies, return all land cards from your graveyard to the battlefield tapped.",
+      "power": 4,
+      "toughness": 4
+     },
+     {
+      "id": 39,
+      "name": "Benalish Marshal",
+      "types": "Creature - Human Knight",
+      "text": "Other creatures you control get +1/+1.",
+      "power": 3,
+      "toughness": 3
+     },
+     {
+      "id": 40,
+      "name": "Pelt Collector",
+      "types": "Creature - Elf Warrior",
+      "text": "Whenever another creature you control enters or dies, if that creature's power is greater than Pelt Collector's, put a +1/+1 counter on Pelt Collector.\\nAs long as Pelt Collector has three or more +1/+1 counters on it, it has trample.",
+      "power": 2,
+      "toughness": 2
+     },
+     {
+      "id": 41,
+      "name": "Siegehorn Ceratops",
+      "types": "Creature - Dinosaur",
+      "text": "Enrage — Whenever Siegehorn Ceratops is dealt damage, put two +1/+1 counters on it. (It must survive the damage to get the counters.)",
+      "power": 3,
+      "toughness": 3
+     }
+    ],
+    "lands_total": 0,
+    "lands_untapped": 0,
+    "mana_available": 0,
+    "graveyard": [],
+    "graveyard_count": 0
+   }
+  ],
+  "hand": [
+   {
+    "id": 1,
+    "name": "Vivien Reid",
+    "mana_cost": "{3}{G}{G}",
+    "mana_value": 5,
+    "types": "Legendary Planeswalker - Vivien",
+    "oracle_text": "[+1]: Look at the top four cards of your library. You may reveal a creature or land card from among them and put it into your hand. Put the rest on the bottom of your library in a random order.\\n[-3]: Destroy target artifact, enchantment, or creature with flying.\\n[-8]: You get an emblem with \"Creatures you control get +2/+2 and have vigilance, trample, and indestructible.\""
+   },
+   {
+    "id": 2,
+    "name": "Forest",
+    "mana_cost": "no cost",
+    "mana_value": 0,
+    "types": "Basic Land - Forest",
+    "oracle_text": "({T}: Add {G}.)"
+   },
+   {
+    "id": 3,
+    "name": "Sylvan Awakening",
+    "mana_cost": "{2}{G}",
+    "mana_value": 3,
+    "types": "Sorcery",
+    "oracle_text": "Until your next turn, all lands you control become 2/2 Elemental creatures with reach, indestructible, and haste. They're still lands."
+   },
+   {
+    "id": 4,
+    "name": "Scapeshift",
+    "mana_cost": "{2}{G}{G}",
+    "mana_value": 4,
+    "types": "Sorcery",
+    "oracle_text": "Sacrifice any number of lands. Search your library for up to that many land cards, put them onto the battlefield tapped, then shuffle."
+   },
+   {
+    "id": 5,
+    "name": "Kaya's Ghostform",
+    "mana_cost": "{B}",
+    "mana_value": 1,
+    "types": "Enchantment - Aura",
+    "oracle_text": "Enchant creature or planeswalker you control\\nWhen enchanted permanent dies or is put into exile, return that card to the battlefield under your control."
+   }
+  ],
+  "stack": [],
+  "recent_log": [],
+  "log_size": 5,
+  "known_texts": {
+   "No Escape": "{2}{U} [Instant] Counter target creature or planeswalker spell. If that spell is countered this way, exile it instead of putting it into its owner's graveyard.\\nScry 1."
+  }
+ },
+ "kind": {
+  "opponents": 1,
+  "their_life": {
+   "Urza": 19
+  },
+  "won_by": [
+   "combat damage"
+  ],
+  "plays": 16,
+  "questions": 28,
+  "extra_turns": 0,
+  "shuffles": 1,
+  "attack_wins": "no",
+  "forge_ai_wins_unopposed": false,
+  "random_wins_unopposed": "0/20"
+ },
+ "measure": {},
+ "proof": {
+  "book": [
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Activate Overgrown Tomb: {T}: Add {B}.",
+    "of": 14,
+    "then": 1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Kaya's Ghostform {B}",
+    "of": 14,
+    "then": 2
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Kaya's Ghostform",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Vraska, Relic Seeker (yours, Battlefield)",
+    "of": 4,
+    "then": 3
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Activate Overgrown Tomb: {T}: Add {G}.",
+    "of": 13,
+    "then": 4
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Activate Overgrown Tomb: {T}: Add {G}.",
+    "of": 13,
+    "then": 5
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Activate Stomping Ground: {T}: Add {G}.",
+    "of": 11,
+    "then": 6
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Activate Stomping Ground: {T}: Add {G}.",
+    "of": 11,
+    "then": 7
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Scapeshift {2}{G}{G}",
+    "of": 9,
+    "then": 8
+   },
+   {
+    "ask": [
+     "confirm",
+     "Scapeshift",
+     "Yes or no",
+     "MAIN1"
+    ],
+    "say": "Yes",
+    "of": 2,
+    "then": 9
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "Scapeshift",
+     "Sacrifice 0 to 5 land",
+     "MAIN1"
+    ],
+    "say": "Overgrown Tomb — Land - Swamp Forest (3 copies) / Overgrown Tomb — Land - Swamp Forest (3 copies) / Overgrown Tomb — Land - Swamp Forest (3 copies) / Stomping Ground — Land - Mountain Forest (2 copies) / Stomping Ground — Land - Mountain Forest (2 copies)",
+    "of": 12,
+    "then": 10
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "Scapeshift",
+     "Select a card from your library (1 / 5)",
+     "MAIN1"
+    ],
+    "say": "Forest — Basic Land - Forest (2 copies)",
+    "of": 4,
+    "then": 11
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "Scapeshift",
+     "Select a card from your library (2 / 5)",
+     "MAIN1"
+    ],
+    "say": "Forest — Basic Land - Forest",
+    "of": 4,
+    "then": 12
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "Scapeshift",
+     "Select a card from your library (3 / 5)",
+     "MAIN1"
+    ],
+    "say": "Mountain — Basic Land - Mountain (2 copies)",
+    "of": 3,
+    "then": 13
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "Scapeshift",
+     "Select a card from your library (4 / 5)",
+     "MAIN1"
+    ],
+    "say": "Mountain — Basic Land - Mountain",
+    "of": 3,
+    "then": 14
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "Scapeshift",
+     "Select a card from your library (5 / 5)",
+     "MAIN1"
+    ],
+    "say": "Swamp — Basic Land - Swamp (2 copies)",
+    "of": 2,
+    "then": 15
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "Evolution Sage",
+     "Choose any number of permanents and/or players for proliferate",
+     "MAIN1"
+    ],
+    "say": "Marwyn, the Nurturer {2}{G} — Legendary Creature - Elf Druid / Vraska, Relic Seeker {4}{B}{G} — Legendary Planeswalker - Vraska",
+    "of": 8,
+    "then": 16
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "Evolution Sage",
+     "Choose any number of permanents and/or players for proliferate",
+     "MAIN1"
+    ],
+    "say": "Marwyn, the Nurturer {2}{G} — Legendary Creature - Elf Druid / Vraska, Relic Seeker {4}{B}{G} — Legendary Planeswalker - Vraska",
+    "of": 8,
+    "then": 17
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "Evolution Sage",
+     "Choose any number of permanents and/or players for proliferate",
+     "MAIN1"
+    ],
+    "say": "Marwyn, the Nurturer {2}{G} — Legendary Creature - Elf Druid",
+    "of": 8,
+    "then": 18
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "Evolution Sage",
+     "Choose any number of permanents and/or players for proliferate",
+     "MAIN1"
+    ],
+    "say": "Marwyn, the Nurturer {2}{G} — Legendary Creature - Elf Druid",
+    "of": 8,
+    "then": 19
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "Evolution Sage",
+     "Choose any number of permanents and/or players for proliferate",
+     "MAIN1"
+    ],
+    "say": "Marwyn, the Nurturer {2}{G} — Legendary Creature - Elf Druid",
+    "of": 8,
+    "then": 20
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Play Forest",
+    "of": 9,
+    "then": 21
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "Evolution Sage",
+     "Choose any number of permanents and/or players for proliferate",
+     "MAIN1"
+    ],
+    "say": "Marwyn, the Nurturer {2}{G} — Legendary Creature - Elf Druid",
+    "of": 8,
+    "then": 22
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Activate Marwyn, the Nurturer: {T}: Add an amount of {G} equal to NICKNAME's power.",
+    "of": 9,
+    "then": 23
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Vivien Reid {3}{G}{G}",
+    "of": 8,
+    "then": 24
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Activate Angrath, the Flame-Chained: -3: Gain control of target creature until end of turn. Untap it. It gains haste until end of turn. Sacrifice it at the beginning of the next end step if it has mana value 3 or less.",
+    "of": 9,
+    "then": 25
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Angrath, the Flame-Chained",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "World Shaper 4/4 (Urza's, Battlefield)",
+    "of": 6,
+    "then": 26
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Activate Vraska, Relic Seeker: -3: Destroy target artifact, creature, or enchantment. Create a Treasure token. (It's an artifact with \"{T}, Sacrifice this token: Add one mana of any color.\")",
+    "of": 7,
+    "then": 27
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Vraska, Relic Seeker",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "World Shaper 3/3 (yours, Battlefield)",
+    "of": 7,
+    "then": 28
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 29
+   },
+   {
+    "ask": [
+     "confirm",
+     "Overgrown Tomb",
+     "Pay to prevent an effect",
+     "MAIN1"
+    ],
+    "say": "Don't pay",
+    "of": 2,
+    "then": 30
+   },
+   {
+    "ask": [
+     "confirm",
+     "Overgrown Tomb",
+     "Pay to prevent an effect",
+     "MAIN1"
+    ],
+    "say": "Don't pay",
+    "of": 2,
+    "then": 31
+   },
+   {
+    "ask": [
+     "confirm",
+     "Overgrown Tomb",
+     "Pay to prevent an effect",
+     "MAIN1"
+    ],
+    "say": "Don't pay",
+    "of": 2,
+    "then": 32
+   },
+   {
+    "ask": [
+     "confirm",
+     "Stomping Ground",
+     "Pay to prevent an effect",
+     "MAIN1"
+    ],
+    "say": "Don't pay",
+    "of": 2,
+    "then": 33
+   },
+   {
+    "ask": [
+     "confirm",
+     "Stomping Ground",
+     "Pay to prevent an effect",
+     "MAIN1"
+    ],
+    "say": "Don't pay",
+    "of": 2,
+    "then": 34
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 35
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "Evolution Sage",
+     "Choose any number of permanents and/or players for proliferate",
+     "MAIN1"
+    ],
+    "say": "Vivien Reid {3}{G}{G} — Legendary Planeswalker - Vivien / Vraska, Relic Seeker {4}{B}{G} — Legendary Planeswalker - Vraska",
+    "of": 16,
+    "then": 36
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 37
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "Evolution Sage",
+     "Choose any number of permanents and/or players for proliferate",
+     "MAIN1"
+    ],
+    "say": "Vivien Reid {3}{G}{G} — Legendary Planeswalker - Vivien / Vraska, Relic Seeker {4}{B}{G} — Legendary Planeswalker - Vraska",
+    "of": 16,
+    "then": 38
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 39
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "Evolution Sage",
+     "Choose any number of permanents and/or players for proliferate",
+     "MAIN1"
+    ],
+    "say": "Vivien Reid {3}{G}{G} — Legendary Planeswalker - Vivien / Vraska, Relic Seeker {4}{B}{G} — Legendary Planeswalker - Vraska",
+    "of": 16,
+    "then": 40
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 41
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "Evolution Sage",
+     "Choose any number of permanents and/or players for proliferate",
+     "MAIN1"
+    ],
+    "say": "Vivien Reid {3}{G}{G} — Legendary Planeswalker - Vivien / Vraska, Relic Seeker {4}{B}{G} — Legendary Planeswalker - Vraska",
+    "of": 16,
+    "then": 42
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 43
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "Evolution Sage",
+     "Choose any number of permanents and/or players for proliferate",
+     "MAIN1"
+    ],
+    "say": "Vivien Reid {3}{G}{G} — Legendary Planeswalker - Vivien / Vraska, Relic Seeker {4}{B}{G} — Legendary Planeswalker - Vraska",
+    "of": 16,
+    "then": 44
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Activate Vraska, Relic Seeker: -10: Target player's life total becomes 1.",
+    "of": 10,
+    "then": 45
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Vraska, Relic Seeker",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Urza, 19 life",
+    "of": 2,
+    "then": 46
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 47
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Activate Vivien Reid: -8: You get an emblem with \"Creatures you control get +2/+2 and have vigilance, trample, and indestructible.\"",
+    "of": 7,
+    "then": 48
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 49
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Sylvan Awakening {2}{G}",
+    "of": 4,
+    "then": 50
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 1,
+    "then": 51
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority (go on to the next step)",
+    "of": 1,
+    "then": 52
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Evolution Sage 5/4 [Indestructible, Trample, Vigilance]: Attack Urza, 1 life, 3 untapped creature(s) / Forest 4/4 [Haste, Indestructible, Reach, Trample, Vigilance]: Attack Urza, 1 life, 3 untapped creature(s)",
+    "of": 4,
+    "then": 53
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Pass priority",
+    "of": 1,
+    "then": 54
+   },
+   {
+    "ask": [
+     "declare_blockers",
+     "",
+     "Declare blockers: one choice for each creature that can block",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Benalish Marshal 3/3: Block Yidris's Evolution Sage 5/4 [Indestructible, Trample, Vigilance] (attacking you) / Pelt Collector 2/2: Block Yidris's Evolution Sage 5/4 [Indestructible, Trample, Vigilance] (attacking you) / Siegehorn Ceratops 3/3: Block Yidris's Evolution Sage 5/4 [Indestructible, Trample, Vigilance] (attacking you)": 55,
+     "Benalish Marshal 3/3: Block Yidris's Evolution Sage 5/4 [Indestructible, Trample, Vigilance] (attacking you) / Pelt Collector 2/2: Block Yidris's Evolution Sage 5/4 [Indestructible, Trample, Vigilance] (attacking you) / Siegehorn Ceratops 3/3: Block Yidris's Forest 4/4 [Haste, Indestructible, Reach, Trample, Vigilance] (attacking you)": 58,
+     "Benalish Marshal 3/3: Block Yidris's Evolution Sage 5/4 [Indestructible, Trample, Vigilance] (attacking you) / Pelt Collector 2/2: Block Yidris's Evolution Sage 5/4 [Indestructible, Trample, Vigilance] (attacking you) / Siegehorn Ceratops 3/3: Don't block": 61,
+     "Benalish Marshal 3/3: Block Yidris's Evolution Sage 5/4 [Indestructible, Trample, Vigilance] (attacking you) / Pelt Collector 2/2: Block Yidris's Forest 4/4 [Haste, Indestructible, Reach, Trample, Vigilance] (attacking you) / Siegehorn Ceratops 3/3: Block Yidris's Evolution Sage 5/4 [Indestructible, Trample, Vigilance] (attacking you)": 63,
+     "Benalish Marshal 3/3: Block Yidris's Evolution Sage 5/4 [Indestructible, Trample, Vigilance] (attacking you) / Pelt Collector 2/2: Block Yidris's Forest 4/4 [Haste, Indestructible, Reach, Trample, Vigilance] (attacking you) / Siegehorn Ceratops 3/3: Block Yidris's Forest 4/4 [Haste, Indestructible, Reach, Trample, Vigilance] (attacking you)": 66,
+     "Benalish Marshal 3/3: Block Yidris's Evolution Sage 5/4 [Indestructible, Trample, Vigilance] (attacking you) / Pelt Collector 2/2: Block Yidris's Forest 4/4 [Haste, Indestructible, Reach, Trample, Vigilance] (attacking you) / Siegehorn Ceratops 3/3: Don't block": 69,
+     "Benalish Marshal 3/3: Block Yidris's Evolution Sage 5/4 [Indestructible, Trample, Vigilance] (attacking you) / Pelt Collector 2/2: Don't block / Siegehorn Ceratops 3/3: Block Yidris's Evolution Sage 5/4 [Indestructible, Trample, Vigilance] (attacking you)": 72,
+     "Benalish Marshal 3/3: Block Yidris's Evolution Sage 5/4 [Indestructible, Trample, Vigilance] (attacking you) / Pelt Collector 2/2: Don't block / Siegehorn Ceratops 3/3: Block Yidris's Forest 4/4 [Haste, Indestructible, Reach, Trample, Vigilance] (attacking you)": 74,
+     "Benalish Marshal 3/3: Block Yidris's Evolution Sage 5/4 [Indestructible, Trample, Vigilance] (attacking you) / Pelt Collector 2/2: Don't block / Siegehorn Ceratops 3/3: Don't block": 77,
+     "Benalish Marshal 3/3: Block Yidris's Forest 4/4 [Haste, Indestructible, Reach, Trample, Vigilance] (attacking you) / Pelt Collector 2/2: Block Yidris's Evolution Sage 5/4 [Indestructible, Trample, Vigilance] (attacking you) / Siegehorn Ceratops 3/3: Block Yidris's Evolution Sage 5/4 [Indestructible, Trample, Vigilance] (attacking you)": 79,
+     "Benalish Marshal 3/3: Block Yidris's Forest 4/4 [Haste, Indestructible, Reach, Trample, Vigilance] (attacking you) / Pelt Collector 2/2: Block Yidris's Evolution Sage 5/4 [Indestructible, Trample, Vigilance] (attacking you) / Siegehorn Ceratops 3/3: Block Yidris's Forest 4/4 [Haste, Indestructible, Reach, Trample, Vigilance] (attacking you)": 82,
+     "Benalish Marshal 3/3: Block Yidris's Forest 4/4 [Haste, Indestructible, Reach, Trample, Vigilance] (attacking you) / Pelt Collector 2/2: Block Yidris's Evolution Sage 5/4 [Indestructible, Trample, Vigilance] (attacking you) / Siegehorn Ceratops 3/3: Don't block": 85,
+     "Benalish Marshal 3/3: Block Yidris's Forest 4/4 [Haste, Indestructible, Reach, Trample, Vigilance] (attacking you) / Pelt Collector 2/2: Block Yidris's Forest 4/4 [Haste, Indestructible, Reach, Trample, Vigilance] (attacking you) / Siegehorn Ceratops 3/3: Block Yidris's Evolution Sage 5/4 [Indestructible, Trample, Vigilance] (attacking you)": 88,
+     "Benalish Marshal 3/3: Block Yidris's Forest 4/4 [Haste, Indestructible, Reach, Trample, Vigilance] (attacking you) / Pelt Collector 2/2: Block Yidris's Forest 4/4 [Haste, Indestructible, Reach, Trample, Vigilance] (attacking you) / Siegehorn Ceratops 3/3: Block Yidris's Forest 4/4 [Haste, Indestructible, Reach, Trample, Vigilance] (attacking you)": 91,
+     "Benalish Marshal 3/3: Block Yidris's Forest 4/4 [Haste, Indestructible, Reach, Trample, Vigilance] (attacking you) / Pelt Collector 2/2: Block Yidris's Forest 4/4 [Haste, Indestructible, Reach, Trample, Vigilance] (attacking you) / Siegehorn Ceratops 3/3: Don't block": 94,
+     "Benalish Marshal 3/3: Block Yidris's Forest 4/4 [Haste, Indestructible, Reach, Trample, Vigilance] (attacking you) / Pelt Collector 2/2: Don't block / Siegehorn Ceratops 3/3: Block Yidris's Evolution Sage 5/4 [Indestructible, Trample, Vigilance] (attacking you)": 96,
+     "Benalish Marshal 3/3: Block Yidris's Forest 4/4 [Haste, Indestructible, Reach, Trample, Vigilance] (attacking you) / Pelt Collector 2/2: Don't block / Siegehorn Ceratops 3/3: Block Yidris's Forest 4/4 [Haste, Indestructible, Reach, Trample, Vigilance] (attacking you)": 99,
+     "Benalish Marshal 3/3: Block Yidris's Forest 4/4 [Haste, Indestructible, Reach, Trample, Vigilance] (attacking you) / Pelt Collector 2/2: Don't block / Siegehorn Ceratops 3/3: Don't block": 101,
+     "Benalish Marshal 3/3: Don't block / Pelt Collector 2/2: Block Yidris's Evolution Sage 5/4 [Indestructible, Trample, Vigilance] (attacking you) / Siegehorn Ceratops 3/3: Block Yidris's Evolution Sage 5/4 [Indestructible, Trample, Vigilance] (attacking you)": 103,
+     "Benalish Marshal 3/3: Don't block / Pelt Collector 2/2: Block Yidris's Evolution Sage 5/4 [Indestructible, Trample, Vigilance] (attacking you) / Siegehorn Ceratops 3/3: Block Yidris's Forest 4/4 [Haste, Indestructible, Reach, Trample, Vigilance] (attacking you)": 105,
+     "Benalish Marshal 3/3: Don't block / Pelt Collector 2/2: Block Yidris's Evolution Sage 5/4 [Indestructible, Trample, Vigilance] (attacking you) / Siegehorn Ceratops 3/3: Don't block": 108,
+     "Benalish Marshal 3/3: Don't block / Pelt Collector 2/2: Block Yidris's Forest 4/4 [Haste, Indestructible, Reach, Trample, Vigilance] (attacking you) / Siegehorn Ceratops 3/3: Block Yidris's Evolution Sage 5/4 [Indestructible, Trample, Vigilance] (attacking you)": 110,
+     "Benalish Marshal 3/3: Don't block / Pelt Collector 2/2: Block Yidris's Forest 4/4 [Haste, Indestructible, Reach, Trample, Vigilance] (attacking you) / Siegehorn Ceratops 3/3: Block Yidris's Forest 4/4 [Haste, Indestructible, Reach, Trample, Vigilance] (attacking you)": 113,
+     "Benalish Marshal 3/3: Don't block / Pelt Collector 2/2: Block Yidris's Forest 4/4 [Haste, Indestructible, Reach, Trample, Vigilance] (attacking you) / Siegehorn Ceratops 3/3: Don't block": 115,
+     "Benalish Marshal 3/3: Don't block / Pelt Collector 2/2: Don't block / Siegehorn Ceratops 3/3: Block Yidris's Evolution Sage 5/4 [Indestructible, Trample, Vigilance] (attacking you)": 117,
+     "Benalish Marshal 3/3: Don't block / Pelt Collector 2/2: Don't block / Siegehorn Ceratops 3/3: Block Yidris's Forest 4/4 [Haste, Indestructible, Reach, Trample, Vigilance] (attacking you)": 119,
+     "Benalish Marshal 3/3: Don't block / Pelt Collector 2/2: Don't block / Siegehorn Ceratops 3/3: Don't block": 121
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pass priority",
+    "of": 1,
+    "then": 56
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Evolution Sage",
+     "Combat damage: 5 to divide among the blockers. How much to Benalish Marshal 3/3 (Urza's, Battlefield) (lethal is 3)?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "0",
+    "of": 6,
+    "then": 57
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Evolution Sage",
+     "Combat damage: 5 to divide among the blockers. How much to Pelt Collector 2/2 (Urza's, Battlefield) (lethal is 2)?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "0",
+    "of": 6,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pass priority",
+    "of": 1,
+    "then": 59
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Evolution Sage",
+     "Combat damage: 5 to divide among the blockers. How much to Benalish Marshal 3/3 (Urza's, Battlefield) (lethal is 3)?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "0",
+    "of": 6,
+    "then": 60
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Forest",
+     "Combat damage: 4 to divide. How much tramples over to Urza, 1 life?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "1",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pass priority",
+    "of": 1,
+    "then": 62
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Evolution Sage",
+     "Combat damage: 5 to divide among the blockers. How much to Benalish Marshal 3/3 (Urza's, Battlefield) (lethal is 3)?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "0",
+    "of": 6,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pass priority",
+    "of": 1,
+    "then": 64
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Evolution Sage",
+     "Combat damage: 5 to divide among the blockers. How much to Benalish Marshal 3/3 (Urza's, Battlefield) (lethal is 3)?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "0",
+    "of": 6,
+    "then": 65
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Forest",
+     "Combat damage: 4 to divide. How much tramples over to Urza, 1 life?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "1",
+    "of": 3,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pass priority",
+    "of": 1,
+    "then": 67
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Evolution Sage",
+     "Combat damage: 5 to divide. How much tramples over to Urza, 1 life?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "1",
+    "of": 3,
+    "then": 68
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Forest",
+     "Combat damage: 4 to divide among the blockers. How much to Pelt Collector 2/2 (Urza's, Battlefield) (lethal is 2)?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "0",
+    "of": 5,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pass priority",
+    "of": 1,
+    "then": 70
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Evolution Sage",
+     "Combat damage: 5 to divide. How much tramples over to Urza, 1 life?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "0",
+    "of": 3,
+    "then": 71
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Forest",
+     "Combat damage: 4 to divide. How much tramples over to Urza, 1 life?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "1",
+    "of": 3,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pass priority",
+    "of": 1,
+    "then": 73
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Evolution Sage",
+     "Combat damage: 5 to divide among the blockers. How much to Benalish Marshal 3/3 (Urza's, Battlefield) (lethal is 3)?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "0",
+    "of": 6,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pass priority",
+    "of": 1,
+    "then": 75
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Evolution Sage",
+     "Combat damage: 5 to divide. How much tramples over to Urza, 1 life?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "0",
+    "of": 3,
+    "then": 76
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Forest",
+     "Combat damage: 4 to divide. How much tramples over to Urza, 1 life?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "1",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pass priority",
+    "of": 1,
+    "then": 78
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Evolution Sage",
+     "Combat damage: 5 to divide. How much tramples over to Urza, 1 life?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "0",
+    "of": 3,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pass priority",
+    "of": 1,
+    "then": 80
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Evolution Sage",
+     "Combat damage: 5 to divide among the blockers. How much to Pelt Collector 2/2 (Urza's, Battlefield) (lethal is 2)?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "0",
+    "of": 6,
+    "then": 81
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Forest",
+     "Combat damage: 4 to divide. How much tramples over to Urza, 1 life?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "1",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pass priority",
+    "of": 1,
+    "then": 83
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Evolution Sage",
+     "Combat damage: 5 to divide. How much tramples over to Urza, 1 life?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "1",
+    "of": 4,
+    "then": 84
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Forest",
+     "Combat damage: 4 to divide among the blockers. How much to Benalish Marshal 3/3 (Urza's, Battlefield) (lethal is 3)?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "0",
+    "of": 5,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pass priority",
+    "of": 1,
+    "then": 86
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Evolution Sage",
+     "Combat damage: 5 to divide. How much tramples over to Urza, 1 life?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "0",
+    "of": 4,
+    "then": 87
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Forest",
+     "Combat damage: 4 to divide. How much tramples over to Urza, 1 life?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "1",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pass priority",
+    "of": 1,
+    "then": 89
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Evolution Sage",
+     "Combat damage: 5 to divide. How much tramples over to Urza, 1 life?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "1",
+    "of": 3,
+    "then": 90
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Forest",
+     "Combat damage: 4 to divide among the blockers. How much to Benalish Marshal 3/3 (Urza's, Battlefield) (lethal is 3)?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "0",
+    "of": 5,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pass priority",
+    "of": 1,
+    "then": 92
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Forest",
+     "Combat damage: 4 to divide among the blockers. How much to Benalish Marshal 3/3 (Urza's, Battlefield) (lethal is 3)?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "0",
+    "of": 5,
+    "then": 93
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Forest",
+     "Combat damage: 4 to divide among the blockers. How much to Pelt Collector 2/2 (Urza's, Battlefield) (lethal is 2)?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "0",
+    "of": 5,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pass priority",
+    "of": 1,
+    "then": 95
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Forest",
+     "Combat damage: 4 to divide among the blockers. How much to Benalish Marshal 3/3 (Urza's, Battlefield) (lethal is 3)?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "0",
+    "of": 5,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pass priority",
+    "of": 1,
+    "then": 97
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Evolution Sage",
+     "Combat damage: 5 to divide. How much tramples over to Urza, 1 life?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "0",
+    "of": 3,
+    "then": 98
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Forest",
+     "Combat damage: 4 to divide. How much tramples over to Urza, 1 life?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "1",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pass priority",
+    "of": 1,
+    "then": 100
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Forest",
+     "Combat damage: 4 to divide among the blockers. How much to Benalish Marshal 3/3 (Urza's, Battlefield) (lethal is 3)?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "0",
+    "of": 5,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pass priority",
+    "of": 1,
+    "then": 102
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Forest",
+     "Combat damage: 4 to divide. How much tramples over to Urza, 1 life?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "0",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pass priority",
+    "of": 1,
+    "then": 104
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Evolution Sage",
+     "Combat damage: 5 to divide among the blockers. How much to Pelt Collector 2/2 (Urza's, Battlefield) (lethal is 2)?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "0",
+    "of": 6,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pass priority",
+    "of": 1,
+    "then": 106
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Evolution Sage",
+     "Combat damage: 5 to divide. How much tramples over to Urza, 1 life?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "0",
+    "of": 4,
+    "then": 107
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Forest",
+     "Combat damage: 4 to divide. How much tramples over to Urza, 1 life?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "1",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pass priority",
+    "of": 1,
+    "then": 109
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Evolution Sage",
+     "Combat damage: 5 to divide. How much tramples over to Urza, 1 life?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "0",
+    "of": 4,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pass priority",
+    "of": 1,
+    "then": 111
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Evolution Sage",
+     "Combat damage: 5 to divide. How much tramples over to Urza, 1 life?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "0",
+    "of": 3,
+    "then": 112
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Forest",
+     "Combat damage: 4 to divide. How much tramples over to Urza, 1 life?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "1",
+    "of": 3,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pass priority",
+    "of": 1,
+    "then": 114
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Forest",
+     "Combat damage: 4 to divide among the blockers. How much to Pelt Collector 2/2 (Urza's, Battlefield) (lethal is 2)?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "0",
+    "of": 5,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pass priority",
+    "of": 1,
+    "then": 116
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Forest",
+     "Combat damage: 4 to divide. How much tramples over to Urza, 1 life?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "0",
+    "of": 3,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pass priority",
+    "of": 1,
+    "then": 118
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Evolution Sage",
+     "Combat damage: 5 to divide. How much tramples over to Urza, 1 life?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "0",
+    "of": 3,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pass priority",
+    "of": 1,
+    "then": 120
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Forest",
+     "Combat damage: 4 to divide. How much tramples over to Urza, 1 life?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "0",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pass priority",
+    "of": 1,
+    "then": -1
+   }
+  ],
+  "cards": [
+   "Angrath, the Flame-Chained",
+   "Forest",
+   "Kaya's Ghostform",
+   "Marwyn, the Nurturer",
+   "Overgrown Tomb",
+   "Scapeshift",
+   "Stomping Ground",
+   "Sylvan Awakening",
+   "Vivien Reid",
+   "Vraska, Relic Seeker"
+  ],
+  "library": "shown",
+  "runs": 81,
+  "opponents_questions": 1,
+  "whole": true
+ },
+ "source": {
+  "published": "Possibility Storm - War of the Spark #04",
+  "url": "http://www.possibilitystorm.com/wp-content/uploads/2019/05/114.-WAR4.jpg"
+ },
+ "position": {
+  "names": [
+   "Yidris",
+   "Urza"
+  ],
+  "round": 6,
+  "board": [
+   "p0life=20",
+   "p1life=19",
+   "turn=1",
+   "activeplayer=p0",
+   "activephase=MAIN1",
+   "p0hand=Vivien Reid;Forest;Sylvan Awakening;Scapeshift;Kaya's Ghostform",
+   "p0library=Swamp;Swamp;Mountain;Mountain;Forest;Forest;No Escape;No Escape;No Escape;No Escape",
+   "p0battlefield=Evolution Sage;Angrath, the Flame-Chained|Counters:LOYALTY=4;Vraska, Relic Seeker|Counters:LOYALTY=1;Marwyn, the Nurturer|Counters:P1P1=1;Overgrown Tomb|NoETBTrigs;Overgrown Tomb|NoETBTrigs;Overgrown Tomb|NoETBTrigs;Stomping Ground|NoETBTrigs;Stomping Ground|NoETBTrigs",
+   "p1battlefield=World Shaper;Benalish Marshal;Pelt Collector;Siegehorn Ceratops",
+   "p1library=Plains;Island;Swamp;Mountain;Forest;Plains;Island;Swamp;Mountain;Forest",
+   "p0command=Yidris, Maelstrom Wielder|IsCommander",
+   "p1command=Urza, Lord High Artificer|IsCommander"
+  ],
+  "copies": [],
+  "commander_damage": [],
+  "commander_casts": [
+   {
+    "owner": 0,
+    "commander": "Yidris, Maelstrom Wielder",
+    "n": 4
+   },
+   {
+    "owner": 1,
+    "commander": "Urza, Lord High Artificer",
+    "n": 4
+   }
+  ],
+  "tap_by_hand": true
+ }
+}

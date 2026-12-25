@@ -46,7 +46,10 @@
       "types": "Enchantment - Aura",
       "text": "Enchant artifact you control\\nAt the beginning of your upkeep, create a token that's a copy of enchanted artifact. Then if you control eight or more artifacts with the same name as one another, you win the game.",
       "attached_to": "God-Pharaoh's Gift",
-      "attached_to_id": 15
+      "attached_to_id": 15,
+      "keywords": [
+       "Enchant artifact you control"
+      ]
      },
      {
       "id": 15,
@@ -219,7 +222,7 @@
       "power": 2,
       "toughness": 2,
       "keywords": [
-       "Embalm:2 W"
+       "Embalm {2}{W}"
       ]
      },
      {
@@ -230,7 +233,7 @@
       "power": 2,
       "toughness": 2,
       "keywords": [
-       "Embalm:2 W"
+       "Embalm {2}{W}"
       ]
      },
      {
@@ -241,7 +244,7 @@
       "power": 2,
       "toughness": 2,
       "keywords": [
-       "Embalm:2 W"
+       "Embalm {2}{W}"
       ]
      },
      {
@@ -252,7 +255,7 @@
       "power": 2,
       "toughness": 2,
       "keywords": [
-       "Embalm:2 W"
+       "Embalm {2}{W}"
       ]
      },
      {

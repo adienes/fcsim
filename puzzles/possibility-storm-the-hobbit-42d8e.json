@@ -1,0 +1,2880 @@
+{
+ "id": "possibility-storm-the-hobbit-42d8e",
+ "scored": "won if the game is won before an opponent takes a turn, or by its draw from an empty library",
+ "to_move": "Winota",
+ "commander": [
+  "Winota, Joiner of Forces"
+ ],
+ "theme": "Possibility Storm - The Hobbit #02",
+ "shown": {
+  "hands": true,
+  "library": true
+ },
+ "view": {
+  "turn": 1,
+  "round": 6,
+  "phase": "MAIN1",
+  "active_player": "Winota",
+  "priority_player": "Winota",
+  "viewer": "Winota",
+  "is_your_turn": true,
+  "players": [
+   {
+    "name": "Winota",
+    "life": 5,
+    "alive": true,
+    "hand_count": 5,
+    "library_count": 20,
+    "lands_played_this_turn": 0,
+    "max_land_plays": 1,
+    "command_zone": [
+     {
+      "id": 34,
+      "name": "Winota, Joiner of Forces",
+      "mana_cost": "{2}{R}{W}",
+      "mana_value": 4,
+      "types": "Legendary Creature - Human Warrior",
+      "is_commander": true,
+      "times_cast": 4,
+      "text": "Whenever a non-Human creature you control attacks, look at the top six cards of your library. You may put a Human creature card from among them onto the battlefield tapped and attacking. It gains indestructible until end of turn. Put the rest of the cards on the bottom of your library in a random order."
+     }
+    ],
+    "battlefield": [
+     {
+      "id": 26,
+      "name": "Bifur, Melodic Rider",
+      "types": "Legendary Creature - Dwarf Bard",
+      "text": "Storied (If you control three or more artifacts, legendaries, and/or Sagas, you have an enduring story for the rest of the game.)\\nWhenever Bifur enters or attacks, put a +1/+1 counter on target creature.\\nAs long as you have an enduring story, if an ability of a Dwarf you control triggers, that ability triggers an additional time.",
+      "power": 4,
+      "toughness": 5,
+      "keywords": [
+       "Storied"
+      ]
+     },
+     {
+      "id": 27,
+      "name": "Balin, Loremaster",
+      "types": "Legendary Creature - Dwarf Bard",
+      "text": "Storied (If you control three or more artifacts, legendaries, and/or Sagas, you have an enduring story for the rest of the game.)\\nWhenever Balin or another Dwarf you control enters, you may discard your hand. Draw X cards, where X is the number of cards discarded this way. If you have an enduring story, Balin deals X damage to each opponent.",
+      "power": 5,
+      "toughness": 5,
+      "keywords": [
+       "Storied"
+      ],
+      "counters": {
+       "+1/+1": 1
+      }
+     },
+     {
+      "id": 28,
+      "name": "Plains",
+      "types": "Basic Land - Plains",
+      "text": "({T}: Add {W}.)"
+     },
+     {
+      "id": 29,
+      "name": "Plains",
+      "types": "Basic Land - Plains",
+      "text": "({T}: Add {W}.)"
+     },
+     {
+      "id": 30,
+      "name": "Mountain",
+      "types": "Basic Land - Mountain",
+      "text": "({T}: Add {R}.)"
+     },
+     {
+      "id": 31,
+      "name": "Mountain",
+      "types": "Basic Land - Mountain",
+      "text": "({T}: Add {R}.)"
+     },
+     {
+      "id": 32,
+      "name": "Mountain",
+      "types": "Basic Land - Mountain",
+      "text": "({T}: Add {R}.)"
+     },
+     {
+      "id": 33,
+      "name": "Mountain",
+      "types": "Basic Land - Mountain",
+      "text": "({T}: Add {R}.)"
+     }
+    ],
+    "lands_total": 6,
+    "lands_untapped": 6,
+    "mana_available": 6,
+    "mana_sources": [
+     "Plains: {T}: Add {W}.",
+     "Plains: {T}: Add {W}.",
+     "Mountain: {T}: Add {R}.",
+     "Mountain: {T}: Add {R}.",
+     "Mountain: {T}: Add {R}.",
+     "Mountain: {T}: Add {R}."
+    ],
+    "graveyard": [],
+    "graveyard_count": 0,
+    "known_library": [
+     {
+      "name": "Plains",
+      "from_top": 1
+     },
+     {
+      "name": "Forest",
+      "from_bottom": 1
+     },
+     {
+      "name": "Island",
+      "from_top": 2
+     },
+     {
+      "name": "Mountain",
+      "from_bottom": 2
+     },
+     {
+      "name": "Swamp",
+      "from_top": 3
+     },
+     {
+      "name": "Swamp",
+      "from_bottom": 3
+     },
+     {
+      "name": "Mountain",
+      "from_top": 4
+     },
+     {
+      "name": "Island",
+      "from_bottom": 4
+     },
+     {
+      "name": "Forest",
+      "from_top": 5
+     },
+     {
+      "name": "Plains",
+      "from_bottom": 5
+     },
+     {
+      "name": "Plains",
+      "from_top": 6
+     },
+     {
+      "name": "Forest",
+      "from_bottom": 6
+     },
+     {
+      "name": "Island",
+      "from_top": 7
+     },
+     {
+      "name": "Mountain",
+      "from_bottom": 7
+     },
+     {
+      "name": "Swamp",
+      "from_top": 8
+     },
+     {
+      "name": "Swamp",
+      "from_bottom": 8
+     },
+     {
+      "name": "Mountain",
+      "from_top": 9
+     },
+     {
+      "name": "Island",
+      "from_bottom": 9
+     },
+     {
+      "name": "Forest",
+      "from_top": 10
+     },
+     {
+      "name": "Plains",
+      "from_bottom": 10
+     }
+    ]
+   },
+   {
+    "name": "Olivia Voldaren",
+    "life": 12,
+    "alive": true,
+    "hand_count": 0,
+    "library_count": 20,
+    "lands_played_this_turn": 0,
+    "max_land_plays": 1,
+    "command_zone": [
+     {
+      "id": 60,
+      "name": "Olivia Voldaren",
+      "mana_cost": "{2}{B}{R}",
+      "mana_value": 4,
+      "types": "Legendary Creature - Vampire",
+      "is_commander": true,
+      "times_cast": 4,
+      "text": "Flying\\n{1}{R}: Olivia Voldaren deals 1 damage to another target creature. That creature becomes a Vampire in addition to its other types. Put a +1/+1 counter on Olivia Voldaren.\\n{3}{B}{B}: Gain control of target Vampire for as long as you control Olivia Voldaren."
+     }
+    ],
+    "battlefield": [
+     {
+      "id": 57,
+      "name": "Bifur, Melodic Rider",
+      "types": "Legendary Creature - Dwarf Bard",
+      "text": "Storied (If you control three or more artifacts, legendaries, and/or Sagas, you have an enduring story for the rest of the game.)\\nWhenever Bifur enters or attacks, put a +1/+1 counter on target creature.\\nAs long as you have an enduring story, if an ability of a Dwarf you control triggers, that ability triggers an additional time.",
+      "power": 6,
+      "toughness": 7,
+      "keywords": [
+       "Storied",
+       "Ward {1}"
+      ],
+      "counters": {
+       "+1/+1": 2
+      }
+     },
+     {
+      "id": 58,
+      "name": "Thorin Oakenshield",
+      "types": "Legendary Creature - Dwarf Noble",
+      "text": "Trample\\nStoried (If you control three or more artifacts, legendaries, and/or Sagas, you have an enduring story for the rest of the game.)\\nAs long as you have an enduring story, artifacts and creatures you control have ward {1}.",
+      "power": 3,
+      "toughness": 2,
+      "keywords": [
+       "Trample",
+       "Storied",
+       "Ward {1}"
+      ]
+     },
+     {
+      "id": 59,
+      "name": "Weather Maker",
+      "types": "Artifact",
+      "text": "Landfall — Whenever a land you control enters, put a charge counter on this artifact.\\n{T}: Add one mana of any color.\\n{T}, Remove two charge counters from this artifact: Add {C}{C}.\\n{T}, Remove three charge counters from this artifact: It deals 3 damage to any target.",
+      "keywords": [
+       "Ward {1}"
+      ],
+      "counters": {
+       "Charge": 3
+      }
+     }
+    ],
+    "lands_total": 0,
+    "lands_untapped": 0,
+    "mana_available": 2,
+    "graveyard": [],
+    "graveyard_count": 0
+   }
+  ],
+  "hand": [
+   {
+    "id": 1,
+    "name": "Ball Lightning",
+    "mana_cost": "{R}{R}{R}",
+    "mana_value": 3,
+    "types": "Creature - Elemental",
+    "oracle_text": "Trample (This creature can deal excess combat damage to the player or planeswalker it's attacking.)\\nHaste (This creature can attack and {T} as soon as it comes under your control.)\\nAt the beginning of the end step, sacrifice Ball Lightning.",
+    "power": 6,
+    "toughness": 1
+   },
+   {
+    "id": 2,
+    "name": "Samurai's Katana",
+    "mana_cost": "{2}{R}",
+    "mana_value": 3,
+    "types": "Artifact - Equipment",
+    "oracle_text": "Job select (When this Equipment enters, create a 1/1 colorless Hero creature token, then attach this to it.)\\nEquipped creature gets +2/+2, has trample and haste, and is a Samurai in addition to its other types.\\nMurasame — Equip {5}"
+   },
+   {
+    "id": 3,
+    "name": "Goatnap",
+    "mana_cost": "{2}{R}",
+    "mana_value": 3,
+    "types": "Sorcery",
+    "oracle_text": "Gain control of target creature until end of turn. Untap that creature. It gains haste until end of turn. If that creature is a Goat, it also gets +3/+0 until end of turn."
+   },
+   {
+    "id": 4,
+    "name": "Crumb and Get It",
+    "mana_cost": "{W}",
+    "mana_value": 1,
+    "types": "Instant",
+    "oracle_text": "Gift a Food (You may promise an opponent a gift as you cast this spell. If you do, they create a Food token before its other effects. It's an artifact with \"{2}, {T}, Sacrifice this token: You gain 3 life.\")\\nTarget creature you control gets +2/+2 until end of turn. If the gift was promised, that creature also gains indestructible until end of turn."
+   },
+   {
+    "id": 5,
+    "name": "Dwarven Mauler",
+    "mana_cost": "{R}",
+    "mana_value": 1,
+    "types": "Creature - Dwarf Warrior",
+    "oracle_text": "Equip abilities you activate that target this creature cost {2} less to activate.",
+    "power": 2,
+    "toughness": 1
+   }
+  ],
+  "stack": [],
+  "recent_log": [],
+  "log_size": 3
+ },
+ "kind": {
+  "opponents": 1,
+  "their_life": {
+   "Olivia Voldaren": 12
+  },
+  "won_by": [
+   "damage from spells and abilities"
+  ],
+  "plays": 9,
+  "questions": 14,
+  "extra_turns": 0,
+  "shuffles": 0,
+  "attack_wins": "no",
+  "forge_ai_wins_unopposed": false,
+  "random_wins_unopposed": "1/20"
+ },
+ "measure": {},
+ "proof": {
+  "book": [
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Activate Plains: {T}: Add {W}.",
+    "of": 9,
+    "then": 1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Activate Plains: {T}: Add {W}.",
+    "of": 9,
+    "then": 2
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Activate Mountain: {T}: Add {R}.",
+    "of": 8,
+    "then": 3
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Activate Mountain: {T}: Add {R}.",
+    "of": 8,
+    "then": 4
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Activate Mountain: {T}: Add {R}.",
+    "of": 8,
+    "then": 5
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Goatnap {2}{R}",
+    "of": 8,
+    "then": 6
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Goatnap",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Bifur, Melodic Rider 6/7 (Olivia Voldaren's, Battlefield)",
+    "of": 4,
+    "then": 7
+   },
+   {
+    "ask": [
+     "choose_modes",
+     "Goatnap",
+     "Which of your floating mana pays {2}{R}",
+     "MAIN1"
+    ],
+    "say": "Pay with {W}{W}{R}, keep {R}{R}",
+    "of": 3,
+    "then": 8
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 9
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Winota's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Activate Weather Maker: {T}, Remove three charge counters from CARDNAME: It deals 3 damage to any target.": 10,
+     "Pass priority": 100
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Weather Maker",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "if": {
+     "Olivia Voldaren (you), 12 life": 11,
+     "Winota, 5 life": 26,
+     "Bifur, Melodic Rider 6/7 (yours, Battlefield)": 41,
+     "Thorin Oakenshield 3/2 (yours, Battlefield)": 56,
+     "Bifur, Melodic Rider 4/5 (Winota's, Battlefield)": 70,
+     "Balin, Loremaster 5/5 (Winota's, Battlefield)": 85
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 12
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 13
+   },
+   {
+    "ask": [
+     "confirm",
+     "Bifur, Melodic Rider",
+     "Pay to prevent an effect",
+     "MAIN1"
+    ],
+    "say": "Pay {1}",
+    "of": 2,
+    "then": 14
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 15
+   },
+   {
+    "ask": [
+     "confirm",
+     "Bifur, Melodic Rider",
+     "Pay to prevent an effect",
+     "MAIN1"
+    ],
+    "say": "Pay {1}",
+    "of": 2,
+    "then": 16
+   },
+   {
+    "ask": [
+     "choose_entity",
+     "",
+     "You have multiple legendary permanents named \"Bifur, Melodic Rider\" in play.\n\nChoose the one to stay on battlefield (the rest will be moved to graveyard)",
+     "MAIN1"
+    ],
+    "say": "Bifur, Melodic Rider 6/7 (yours, Battlefield)",
+    "of": 2,
+    "then": 17
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Activate Mountain: {T}: Add {R}.",
+    "of": 3,
+    "then": 18
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Dwarven Mauler {R}",
+    "of": 2,
+    "then": 19
+   },
+   {
+    "ask": [
+     "confirm",
+     "Balin, Loremaster",
+     "Use this optional triggered ability",
+     "MAIN1"
+    ],
+    "say": "Yes: put it on the stack",
+    "of": 2,
+    "then": 20
+   },
+   {
+    "ask": [
+     "confirm",
+     "Balin, Loremaster",
+     "Use this optional triggered ability",
+     "MAIN1"
+    ],
+    "say": "Yes: put it on the stack",
+    "of": 2,
+    "then": 21
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority (go on to the next step)",
+    "of": 1,
+    "then": 22
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Balin, Loremaster 5/5 [Storied]: Attack Olivia Voldaren, 3 life, 1 untapped creature(s) / Bifur, Melodic Rider 6/7 [Haste, Storied]: Attack Olivia Voldaren, 3 life, 1 untapped creature(s)",
+    "of": 4,
+    "then": 23
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Bifur, Melodic Rider",
+     "Choose targets",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Balin, Loremaster 5/5 (yours, Battlefield)",
+    "of": 4,
+    "then": 24
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Bifur, Melodic Rider",
+     "Choose targets",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Balin, Loremaster 5/5 (yours, Battlefield)",
+    "of": 4,
+    "then": 25
+   },
+   {
+    "ask": [
+     "declare_blockers",
+     "",
+     "Declare blockers: one choice for each creature that can block",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Thorin Oakenshield 3/2 [Storied, Trample, Ward:1]: Block Winota's Balin, Loremaster 7/7 [Storied] (attacking you)": -1,
+     "Thorin Oakenshield 3/2 [Storied, Trample, Ward:1]: Block Winota's Bifur, Melodic Rider 6/7 [Haste, Storied] (attacking you)": -1,
+     "Thorin Oakenshield 3/2 [Storied, Trample, Ward:1]: Don't block": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 27
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 28
+   },
+   {
+    "ask": [
+     "confirm",
+     "Bifur, Melodic Rider",
+     "Pay to prevent an effect",
+     "MAIN1"
+    ],
+    "say": "Pay {1}",
+    "of": 2,
+    "then": 29
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 30
+   },
+   {
+    "ask": [
+     "confirm",
+     "Bifur, Melodic Rider",
+     "Pay to prevent an effect",
+     "MAIN1"
+    ],
+    "say": "Pay {1}",
+    "of": 2,
+    "then": 31
+   },
+   {
+    "ask": [
+     "choose_entity",
+     "",
+     "You have multiple legendary permanents named \"Bifur, Melodic Rider\" in play.\n\nChoose the one to stay on battlefield (the rest will be moved to graveyard)",
+     "MAIN1"
+    ],
+    "say": "Bifur, Melodic Rider 6/7 (yours, Battlefield)",
+    "of": 2,
+    "then": 32
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Activate Mountain: {T}: Add {R}.",
+    "of": 3,
+    "then": 33
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Dwarven Mauler {R}",
+    "of": 2,
+    "then": 34
+   },
+   {
+    "ask": [
+     "confirm",
+     "Balin, Loremaster",
+     "Use this optional triggered ability",
+     "MAIN1"
+    ],
+    "say": "Yes: put it on the stack",
+    "of": 2,
+    "then": 35
+   },
+   {
+    "ask": [
+     "confirm",
+     "Balin, Loremaster",
+     "Use this optional triggered ability",
+     "MAIN1"
+    ],
+    "say": "Yes: put it on the stack",
+    "of": 2,
+    "then": 36
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority (go on to the next step)",
+    "of": 1,
+    "then": 37
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Balin, Loremaster 5/5 [Storied]: Attack Olivia Voldaren, 6 life, 1 untapped creature(s) / Bifur, Melodic Rider 6/7 [Haste, Storied]: Attack Olivia Voldaren, 6 life, 1 untapped creature(s)",
+    "of": 4,
+    "then": 38
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Bifur, Melodic Rider",
+     "Choose targets",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Balin, Loremaster 5/5 (yours, Battlefield)",
+    "of": 4,
+    "then": 39
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Bifur, Melodic Rider",
+     "Choose targets",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Balin, Loremaster 5/5 (yours, Battlefield)",
+    "of": 4,
+    "then": 40
+   },
+   {
+    "ask": [
+     "declare_blockers",
+     "",
+     "Declare blockers: one choice for each creature that can block",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Thorin Oakenshield 3/2 [Storied, Trample, Ward:1]: Block Winota's Balin, Loremaster 7/7 [Storied] (attacking you)": -1,
+     "Thorin Oakenshield 3/2 [Storied, Trample, Ward:1]: Block Winota's Bifur, Melodic Rider 6/7 [Haste, Storied] (attacking you)": -1,
+     "Thorin Oakenshield 3/2 [Storied, Trample, Ward:1]: Don't block": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 42
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 43
+   },
+   {
+    "ask": [
+     "confirm",
+     "Bifur, Melodic Rider",
+     "Pay to prevent an effect",
+     "MAIN1"
+    ],
+    "say": "Pay {1}",
+    "of": 2,
+    "then": 44
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 45
+   },
+   {
+    "ask": [
+     "confirm",
+     "Bifur, Melodic Rider",
+     "Pay to prevent an effect",
+     "MAIN1"
+    ],
+    "say": "Pay {1}",
+    "of": 2,
+    "then": 46
+   },
+   {
+    "ask": [
+     "choose_entity",
+     "",
+     "You have multiple legendary permanents named \"Bifur, Melodic Rider\" in play.\n\nChoose the one to stay on battlefield (the rest will be moved to graveyard)",
+     "MAIN1"
+    ],
+    "say": "Bifur, Melodic Rider 6/7 (yours, Battlefield)",
+    "of": 2,
+    "then": 47
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Activate Mountain: {T}: Add {R}.",
+    "of": 3,
+    "then": 48
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Dwarven Mauler {R}",
+    "of": 2,
+    "then": 49
+   },
+   {
+    "ask": [
+     "confirm",
+     "Balin, Loremaster",
+     "Use this optional triggered ability",
+     "MAIN1"
+    ],
+    "say": "Yes: put it on the stack",
+    "of": 2,
+    "then": 50
+   },
+   {
+    "ask": [
+     "confirm",
+     "Balin, Loremaster",
+     "Use this optional triggered ability",
+     "MAIN1"
+    ],
+    "say": "Yes: put it on the stack",
+    "of": 2,
+    "then": 51
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority (go on to the next step)",
+    "of": 1,
+    "then": 52
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Balin, Loremaster 5/5 [Storied]: Attack Olivia Voldaren, 6 life, 1 untapped creature(s) / Bifur, Melodic Rider 6/7 [Haste, Storied]: Attack Olivia Voldaren, 6 life, 1 untapped creature(s)",
+    "of": 4,
+    "then": 53
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Bifur, Melodic Rider",
+     "Choose targets",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Balin, Loremaster 5/5 (yours, Battlefield)",
+    "of": 4,
+    "then": 54
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Bifur, Melodic Rider",
+     "Choose targets",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Balin, Loremaster 5/5 (yours, Battlefield)",
+    "of": 4,
+    "then": 55
+   },
+   {
+    "ask": [
+     "declare_blockers",
+     "",
+     "Declare blockers: one choice for each creature that can block",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Thorin Oakenshield 3/2 [Storied, Trample, Ward:1]: Block Winota's Balin, Loremaster 7/7 [Storied] (attacking you)": -1,
+     "Thorin Oakenshield 3/2 [Storied, Trample, Ward:1]: Block Winota's Bifur, Melodic Rider 6/7 [Haste, Storied] (attacking you)": -1,
+     "Thorin Oakenshield 3/2 [Storied, Trample, Ward:1]: Don't block": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 57
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 58
+   },
+   {
+    "ask": [
+     "confirm",
+     "Bifur, Melodic Rider",
+     "Pay to prevent an effect",
+     "MAIN1"
+    ],
+    "say": "Pay {1}",
+    "of": 2,
+    "then": 59
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 60
+   },
+   {
+    "ask": [
+     "confirm",
+     "Bifur, Melodic Rider",
+     "Pay to prevent an effect",
+     "MAIN1"
+    ],
+    "say": "Pay {1}",
+    "of": 2,
+    "then": 61
+   },
+   {
+    "ask": [
+     "choose_entity",
+     "",
+     "You have multiple legendary permanents named \"Bifur, Melodic Rider\" in play.\n\nChoose the one to stay on battlefield (the rest will be moved to graveyard)",
+     "MAIN1"
+    ],
+    "say": "Bifur, Melodic Rider 6/7 (yours, Battlefield)",
+    "of": 2,
+    "then": 62
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Activate Mountain: {T}: Add {R}.",
+    "of": 3,
+    "then": 63
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Dwarven Mauler {R}",
+    "of": 2,
+    "then": 64
+   },
+   {
+    "ask": [
+     "confirm",
+     "Balin, Loremaster",
+     "Use this optional triggered ability",
+     "MAIN1"
+    ],
+    "say": "Yes: put it on the stack",
+    "of": 2,
+    "then": 65
+   },
+   {
+    "ask": [
+     "confirm",
+     "Balin, Loremaster",
+     "Use this optional triggered ability",
+     "MAIN1"
+    ],
+    "say": "Yes: put it on the stack",
+    "of": 2,
+    "then": 66
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority (go on to the next step)",
+    "of": 1,
+    "then": 67
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Balin, Loremaster 5/5 [Storied]: Attack Olivia Voldaren, 6 life, 0 untapped creature(s) / Bifur, Melodic Rider 6/7 [Haste, Storied]: Attack Olivia Voldaren, 6 life, 0 untapped creature(s)",
+    "of": 4,
+    "then": 68
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Bifur, Melodic Rider",
+     "Choose targets",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Balin, Loremaster 5/5 (yours, Battlefield)",
+    "of": 3,
+    "then": 69
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Bifur, Melodic Rider",
+     "Choose targets",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Balin, Loremaster 5/5 (yours, Battlefield)",
+    "of": 3,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 71
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 72
+   },
+   {
+    "ask": [
+     "confirm",
+     "Bifur, Melodic Rider",
+     "Pay to prevent an effect",
+     "MAIN1"
+    ],
+    "say": "Pay {1}",
+    "of": 2,
+    "then": 73
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 74
+   },
+   {
+    "ask": [
+     "confirm",
+     "Bifur, Melodic Rider",
+     "Pay to prevent an effect",
+     "MAIN1"
+    ],
+    "say": "Pay {1}",
+    "of": 2,
+    "then": 75
+   },
+   {
+    "ask": [
+     "choose_entity",
+     "",
+     "You have multiple legendary permanents named \"Bifur, Melodic Rider\" in play.\n\nChoose the one to stay on battlefield (the rest will be moved to graveyard)",
+     "MAIN1"
+    ],
+    "say": "Bifur, Melodic Rider 6/7 (yours, Battlefield)",
+    "of": 2,
+    "then": 76
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Activate Mountain: {T}: Add {R}.",
+    "of": 3,
+    "then": 77
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Dwarven Mauler {R}",
+    "of": 2,
+    "then": 78
+   },
+   {
+    "ask": [
+     "confirm",
+     "Balin, Loremaster",
+     "Use this optional triggered ability",
+     "MAIN1"
+    ],
+    "say": "Yes: put it on the stack",
+    "of": 2,
+    "then": 79
+   },
+   {
+    "ask": [
+     "confirm",
+     "Balin, Loremaster",
+     "Use this optional triggered ability",
+     "MAIN1"
+    ],
+    "say": "Yes: put it on the stack",
+    "of": 2,
+    "then": 80
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority (go on to the next step)",
+    "of": 1,
+    "then": 81
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Balin, Loremaster 5/5 [Storied]: Attack Olivia Voldaren, 6 life, 1 untapped creature(s) / Bifur, Melodic Rider 6/7 [Haste, Storied]: Attack Olivia Voldaren, 6 life, 1 untapped creature(s)",
+    "of": 4,
+    "then": 82
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Bifur, Melodic Rider",
+     "Choose targets",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Balin, Loremaster 5/5 (yours, Battlefield)",
+    "of": 4,
+    "then": 83
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Bifur, Melodic Rider",
+     "Choose targets",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Balin, Loremaster 5/5 (yours, Battlefield)",
+    "of": 4,
+    "then": 84
+   },
+   {
+    "ask": [
+     "declare_blockers",
+     "",
+     "Declare blockers: one choice for each creature that can block",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Thorin Oakenshield 3/2 [Storied, Trample, Ward:1]: Block Winota's Balin, Loremaster 7/7 [Storied] (attacking you)": -1,
+     "Thorin Oakenshield 3/2 [Storied, Trample, Ward:1]: Block Winota's Bifur, Melodic Rider 6/7 [Haste, Storied] (attacking you)": -1,
+     "Thorin Oakenshield 3/2 [Storied, Trample, Ward:1]: Don't block": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 86
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 87
+   },
+   {
+    "ask": [
+     "confirm",
+     "Bifur, Melodic Rider",
+     "Pay to prevent an effect",
+     "MAIN1"
+    ],
+    "say": "Pay {1}",
+    "of": 2,
+    "then": 88
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 89
+   },
+   {
+    "ask": [
+     "confirm",
+     "Bifur, Melodic Rider",
+     "Pay to prevent an effect",
+     "MAIN1"
+    ],
+    "say": "Pay {1}",
+    "of": 2,
+    "then": 90
+   },
+   {
+    "ask": [
+     "choose_entity",
+     "",
+     "You have multiple legendary permanents named \"Bifur, Melodic Rider\" in play.\n\nChoose the one to stay on battlefield (the rest will be moved to graveyard)",
+     "MAIN1"
+    ],
+    "say": "Bifur, Melodic Rider 6/7 (yours, Battlefield)",
+    "of": 2,
+    "then": 91
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Activate Mountain: {T}: Add {R}.",
+    "of": 3,
+    "then": 92
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Dwarven Mauler {R}",
+    "of": 2,
+    "then": 93
+   },
+   {
+    "ask": [
+     "confirm",
+     "Balin, Loremaster",
+     "Use this optional triggered ability",
+     "MAIN1"
+    ],
+    "say": "Yes: put it on the stack",
+    "of": 2,
+    "then": 94
+   },
+   {
+    "ask": [
+     "confirm",
+     "Balin, Loremaster",
+     "Use this optional triggered ability",
+     "MAIN1"
+    ],
+    "say": "Yes: put it on the stack",
+    "of": 2,
+    "then": 95
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority (go on to the next step)",
+    "of": 1,
+    "then": 96
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Balin, Loremaster 5/5 [Storied]: Attack Olivia Voldaren, 6 life, 1 untapped creature(s) / Bifur, Melodic Rider 6/7 [Haste, Storied]: Attack Olivia Voldaren, 6 life, 1 untapped creature(s)",
+    "of": 4,
+    "then": 97
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Bifur, Melodic Rider",
+     "Choose targets",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Balin, Loremaster 5/5 (yours, Battlefield)",
+    "of": 4,
+    "then": 98
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Bifur, Melodic Rider",
+     "Choose targets",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Balin, Loremaster 5/5 (yours, Battlefield)",
+    "of": 4,
+    "then": 99
+   },
+   {
+    "ask": [
+     "declare_blockers",
+     "",
+     "Declare blockers: one choice for each creature that can block",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Thorin Oakenshield 3/2 [Storied, Trample, Ward:1]: Block Winota's Balin, Loremaster 7/7 [Storied] (attacking you)": -1,
+     "Thorin Oakenshield 3/2 [Storied, Trample, Ward:1]: Block Winota's Bifur, Melodic Rider 6/7 [Haste, Storied] (attacking you)": -1,
+     "Thorin Oakenshield 3/2 [Storied, Trample, Ward:1]: Don't block": -1
+    }
+   },
+   {
+    "ask": [
+     "confirm",
+     "Bifur, Melodic Rider",
+     "Pay to prevent an effect",
+     "MAIN1"
+    ],
+    "say": "Pay {1}",
+    "of": 2,
+    "then": 101
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 102
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Winota's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Activate Weather Maker: {T}, Remove three charge counters from CARDNAME: It deals 3 damage to any target.": 103,
+     "Pass priority": 110
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Weather Maker",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "if": {
+     "Olivia Voldaren (you), 12 life": 104,
+     "Winota, 5 life": 105,
+     "Bifur, Melodic Rider 6/7 (yours, Battlefield)": 106,
+     "Thorin Oakenshield 3/2 (yours, Battlefield)": 107,
+     "Bifur, Melodic Rider 4/5 (Winota's, Battlefield)": 108,
+     "Balin, Loremaster 5/5 (Winota's, Battlefield)": 109
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 14
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 29
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 44
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 59
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 73
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 88
+   },
+   {
+    "ask": [
+     "confirm",
+     "Bifur, Melodic Rider",
+     "Pay to prevent an effect",
+     "MAIN1"
+    ],
+    "say": "Pay {1}",
+    "of": 2,
+    "then": 111
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Winota's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Activate Weather Maker: {T}, Remove three charge counters from CARDNAME: It deals 3 damage to any target.": 112,
+     "Pass priority": 125
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Weather Maker",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "if": {
+     "Olivia Voldaren (you), 12 life": 113,
+     "Winota, 5 life": 115,
+     "Bifur, Melodic Rider 6/7 (yours, Battlefield)": 117,
+     "Thorin Oakenshield 3/2 (yours, Battlefield)": 119,
+     "Bifur, Melodic Rider 4/5 (Winota's, Battlefield)": 121,
+     "Balin, Loremaster 5/5 (Winota's, Battlefield)": 123
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 114
+   },
+   {
+    "ask": [
+     "choose_entity",
+     "",
+     "You have multiple legendary permanents named \"Bifur, Melodic Rider\" in play.\n\nChoose the one to stay on battlefield (the rest will be moved to graveyard)",
+     "MAIN1"
+    ],
+    "say": "Bifur, Melodic Rider 6/7 (yours, Battlefield)",
+    "of": 2,
+    "then": 17
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 116
+   },
+   {
+    "ask": [
+     "choose_entity",
+     "",
+     "You have multiple legendary permanents named \"Bifur, Melodic Rider\" in play.\n\nChoose the one to stay on battlefield (the rest will be moved to graveyard)",
+     "MAIN1"
+    ],
+    "say": "Bifur, Melodic Rider 6/7 (yours, Battlefield)",
+    "of": 2,
+    "then": 32
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 118
+   },
+   {
+    "ask": [
+     "choose_entity",
+     "",
+     "You have multiple legendary permanents named \"Bifur, Melodic Rider\" in play.\n\nChoose the one to stay on battlefield (the rest will be moved to graveyard)",
+     "MAIN1"
+    ],
+    "say": "Bifur, Melodic Rider 6/7 (yours, Battlefield)",
+    "of": 2,
+    "then": 47
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 120
+   },
+   {
+    "ask": [
+     "choose_entity",
+     "",
+     "You have multiple legendary permanents named \"Bifur, Melodic Rider\" in play.\n\nChoose the one to stay on battlefield (the rest will be moved to graveyard)",
+     "MAIN1"
+    ],
+    "say": "Bifur, Melodic Rider 6/7 (yours, Battlefield)",
+    "of": 2,
+    "then": 62
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 122
+   },
+   {
+    "ask": [
+     "choose_entity",
+     "",
+     "You have multiple legendary permanents named \"Bifur, Melodic Rider\" in play.\n\nChoose the one to stay on battlefield (the rest will be moved to graveyard)",
+     "MAIN1"
+    ],
+    "say": "Bifur, Melodic Rider 6/7 (yours, Battlefield)",
+    "of": 2,
+    "then": 76
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 124
+   },
+   {
+    "ask": [
+     "choose_entity",
+     "",
+     "You have multiple legendary permanents named \"Bifur, Melodic Rider\" in play.\n\nChoose the one to stay on battlefield (the rest will be moved to graveyard)",
+     "MAIN1"
+    ],
+    "say": "Bifur, Melodic Rider 6/7 (yours, Battlefield)",
+    "of": 2,
+    "then": 91
+   },
+   {
+    "ask": [
+     "choose_entity",
+     "",
+     "You have multiple legendary permanents named \"Bifur, Melodic Rider\" in play.\n\nChoose the one to stay on battlefield (the rest will be moved to graveyard)",
+     "MAIN1"
+    ],
+    "say": "Bifur, Melodic Rider 6/7 (yours, Battlefield)",
+    "of": 2,
+    "then": 126
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Activate Mountain: {T}: Add {R}.",
+    "of": 3,
+    "then": 127
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Dwarven Mauler {R}",
+    "of": 2,
+    "then": 128
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Winota's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Activate Weather Maker: {T}, Remove three charge counters from CARDNAME: It deals 3 damage to any target.": 129,
+     "Pass priority": 145
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Weather Maker",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "if": {
+     "Olivia Voldaren (you), 12 life": 130,
+     "Winota, 5 life": 132,
+     "Thorin Oakenshield 3/2 (yours, Battlefield)": 134,
+     "Balin, Loremaster 5/5 (Winota's, Battlefield)": 136,
+     "Bifur, Melodic Rider 6/7 (Winota's, Battlefield)": 138
+    }
+   },
+   {
+    "ask": [
+     "confirm",
+     "Balin, Loremaster",
+     "Use this optional triggered ability",
+     "MAIN1"
+    ],
+    "say": "Yes: put it on the stack",
+    "of": 2,
+    "then": 131
+   },
+   {
+    "ask": [
+     "confirm",
+     "Balin, Loremaster",
+     "Use this optional triggered ability",
+     "MAIN1"
+    ],
+    "say": "Yes: put it on the stack",
+    "of": 2,
+    "then": 21
+   },
+   {
+    "ask": [
+     "confirm",
+     "Balin, Loremaster",
+     "Use this optional triggered ability",
+     "MAIN1"
+    ],
+    "say": "Yes: put it on the stack",
+    "of": 2,
+    "then": 133
+   },
+   {
+    "ask": [
+     "confirm",
+     "Balin, Loremaster",
+     "Use this optional triggered ability",
+     "MAIN1"
+    ],
+    "say": "Yes: put it on the stack",
+    "of": 2,
+    "then": 36
+   },
+   {
+    "ask": [
+     "confirm",
+     "Balin, Loremaster",
+     "Use this optional triggered ability",
+     "MAIN1"
+    ],
+    "say": "Yes: put it on the stack",
+    "of": 2,
+    "then": 135
+   },
+   {
+    "ask": [
+     "confirm",
+     "Balin, Loremaster",
+     "Use this optional triggered ability",
+     "MAIN1"
+    ],
+    "say": "Yes: put it on the stack",
+    "of": 2,
+    "then": 66
+   },
+   {
+    "ask": [
+     "confirm",
+     "Balin, Loremaster",
+     "Use this optional triggered ability",
+     "MAIN1"
+    ],
+    "say": "Yes: put it on the stack",
+    "of": 2,
+    "then": 137
+   },
+   {
+    "ask": [
+     "confirm",
+     "Balin, Loremaster",
+     "Use this optional triggered ability",
+     "MAIN1"
+    ],
+    "say": "Yes: put it on the stack",
+    "of": 2,
+    "then": 95
+   },
+   {
+    "ask": [
+     "confirm",
+     "Balin, Loremaster",
+     "Use this optional triggered ability",
+     "MAIN1"
+    ],
+    "say": "Yes: put it on the stack",
+    "of": 2,
+    "then": 139
+   },
+   {
+    "ask": [
+     "confirm",
+     "Balin, Loremaster",
+     "Use this optional triggered ability",
+     "MAIN1"
+    ],
+    "say": "Yes: put it on the stack",
+    "of": 2,
+    "then": 140
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority (go on to the next step)",
+    "of": 1,
+    "then": 141
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Balin, Loremaster 5/5 [Storied]: Attack Olivia Voldaren, 6 life, 1 untapped creature(s) / Bifur, Melodic Rider 6/7 [Haste, Storied]: Attack Olivia Voldaren, 6 life, 1 untapped creature(s)",
+    "of": 4,
+    "then": 142
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Bifur, Melodic Rider",
+     "Choose targets",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Balin, Loremaster 5/5 (yours, Battlefield)",
+    "of": 4,
+    "then": 143
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Bifur, Melodic Rider",
+     "Choose targets",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Balin, Loremaster 5/5 (yours, Battlefield)",
+    "of": 4,
+    "then": 144
+   },
+   {
+    "ask": [
+     "declare_blockers",
+     "",
+     "Declare blockers: one choice for each creature that can block",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Thorin Oakenshield 3/2 [Storied, Trample, Ward:1]: Block Winota's Balin, Loremaster 7/7 [Storied] (attacking you)": -1,
+     "Thorin Oakenshield 3/2 [Storied, Trample, Ward:1]: Block Winota's Bifur, Melodic Rider 6/7 [Haste, Storied] (attacking you)": -1,
+     "Thorin Oakenshield 3/2 [Storied, Trample, Ward:1]: Don't block": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Winota's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Activate Weather Maker: {T}, Remove three charge counters from CARDNAME: It deals 3 damage to any target.": 146,
+     "Pass priority": 154
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Weather Maker",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "if": {
+     "Olivia Voldaren (you), 12 life": 130,
+     "Winota, 5 life": 132,
+     "Thorin Oakenshield 3/2 (yours, Battlefield)": 134,
+     "Balin, Loremaster 5/5 (Winota's, Battlefield)": 136,
+     "Bifur, Melodic Rider 6/7 (Winota's, Battlefield)": 138,
+     "Dwarven Mauler 2/1 (Winota's, Battlefield)": 147
+    }
+   },
+   {
+    "ask": [
+     "confirm",
+     "Balin, Loremaster",
+     "Use this optional triggered ability",
+     "MAIN1"
+    ],
+    "say": "Yes: put it on the stack",
+    "of": 2,
+    "then": 148
+   },
+   {
+    "ask": [
+     "confirm",
+     "Balin, Loremaster",
+     "Use this optional triggered ability",
+     "MAIN1"
+    ],
+    "say": "Yes: put it on the stack",
+    "of": 2,
+    "then": 149
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority (go on to the next step)",
+    "of": 1,
+    "then": 150
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Balin, Loremaster 5/5 [Storied]: Attack Olivia Voldaren, 6 life, 1 untapped creature(s) / Bifur, Melodic Rider 6/7 [Haste, Storied]: Attack Olivia Voldaren, 6 life, 1 untapped creature(s)",
+    "of": 4,
+    "then": 151
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Bifur, Melodic Rider",
+     "Choose targets",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Balin, Loremaster 5/5 (yours, Battlefield)",
+    "of": 3,
+    "then": 152
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Bifur, Melodic Rider",
+     "Choose targets",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Balin, Loremaster 5/5 (yours, Battlefield)",
+    "of": 3,
+    "then": 153
+   },
+   {
+    "ask": [
+     "declare_blockers",
+     "",
+     "Declare blockers: one choice for each creature that can block",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Thorin Oakenshield 3/2 [Storied, Trample, Ward:1]: Block Winota's Balin, Loremaster 7/7 [Storied] (attacking you)": -1,
+     "Thorin Oakenshield 3/2 [Storied, Trample, Ward:1]: Block Winota's Bifur, Melodic Rider 6/7 [Haste, Storied] (attacking you)": -1,
+     "Thorin Oakenshield 3/2 [Storied, Trample, Ward:1]: Don't block": -1
+    }
+   },
+   {
+    "ask": [
+     "confirm",
+     "Balin, Loremaster",
+     "Use this optional triggered ability",
+     "MAIN1"
+    ],
+    "say": "Yes: put it on the stack",
+    "of": 2,
+    "then": 155
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Winota's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Activate Weather Maker: {T}, Remove three charge counters from CARDNAME: It deals 3 damage to any target.": 156,
+     "Pass priority": 163
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Weather Maker",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "if": {
+     "Olivia Voldaren (you), 9 life": 157,
+     "Winota, 5 life": 158,
+     "Thorin Oakenshield 3/2 (yours, Battlefield)": 159,
+     "Balin, Loremaster 5/5 (Winota's, Battlefield)": 160,
+     "Bifur, Melodic Rider 6/7 (Winota's, Battlefield)": 161,
+     "Dwarven Mauler 2/1 (Winota's, Battlefield)": 162
+    }
+   },
+   {
+    "ask": [
+     "confirm",
+     "Balin, Loremaster",
+     "Use this optional triggered ability",
+     "MAIN1"
+    ],
+    "say": "Yes: put it on the stack",
+    "of": 2,
+    "then": 21
+   },
+   {
+    "ask": [
+     "confirm",
+     "Balin, Loremaster",
+     "Use this optional triggered ability",
+     "MAIN1"
+    ],
+    "say": "Yes: put it on the stack",
+    "of": 2,
+    "then": 36
+   },
+   {
+    "ask": [
+     "confirm",
+     "Balin, Loremaster",
+     "Use this optional triggered ability",
+     "MAIN1"
+    ],
+    "say": "Yes: put it on the stack",
+    "of": 2,
+    "then": 66
+   },
+   {
+    "ask": [
+     "confirm",
+     "Balin, Loremaster",
+     "Use this optional triggered ability",
+     "MAIN1"
+    ],
+    "say": "Yes: put it on the stack",
+    "of": 2,
+    "then": 95
+   },
+   {
+    "ask": [
+     "confirm",
+     "Balin, Loremaster",
+     "Use this optional triggered ability",
+     "MAIN1"
+    ],
+    "say": "Yes: put it on the stack",
+    "of": 2,
+    "then": 140
+   },
+   {
+    "ask": [
+     "confirm",
+     "Balin, Loremaster",
+     "Use this optional triggered ability",
+     "MAIN1"
+    ],
+    "say": "Yes: put it on the stack",
+    "of": 2,
+    "then": 149
+   },
+   {
+    "ask": [
+     "confirm",
+     "Balin, Loremaster",
+     "Use this optional triggered ability",
+     "MAIN1"
+    ],
+    "say": "Yes: put it on the stack",
+    "of": 2,
+    "then": 164
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority (go on to the next step)",
+    "of": 1,
+    "then": 165
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Winota's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Activate Weather Maker: {T}, Remove three charge counters from CARDNAME: It deals 3 damage to any target.": 166,
+     "Pass priority": 167
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Weather Maker",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "if": {
+     "Olivia Voldaren (you), 6 life": 21,
+     "Winota, 5 life": 36,
+     "Thorin Oakenshield 3/2 (yours, Battlefield)": 66,
+     "Balin, Loremaster 5/5 (Winota's, Battlefield)": 95,
+     "Bifur, Melodic Rider 6/7 (Winota's, Battlefield)": 140,
+     "Dwarven Mauler 2/1 (Winota's, Battlefield)": 149
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Winota's turn: choose a play or pass",
+     "COMBAT_BEGIN"
+    ],
+    "if": {
+     "Activate Weather Maker: {T}, Remove three charge counters from CARDNAME: It deals 3 damage to any target.": 168,
+     "Pass priority": 192
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Weather Maker",
+     "Choose targets",
+     "COMBAT_BEGIN"
+    ],
+    "if": {
+     "Olivia Voldaren (you), 6 life": 169,
+     "Winota, 5 life": 173,
+     "Thorin Oakenshield 3/2 (yours, Battlefield)": 177,
+     "Balin, Loremaster 5/5 (Winota's, Battlefield)": 180,
+     "Bifur, Melodic Rider 6/7 (Winota's, Battlefield)": 184,
+     "Dwarven Mauler 2/1 (Winota's, Battlefield)": 188
+    }
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Balin, Loremaster 5/5 [Storied]: Attack Olivia Voldaren, 3 life, 1 untapped creature(s) / Bifur, Melodic Rider 6/7 [Haste, Storied]: Attack Olivia Voldaren, 3 life, 1 untapped creature(s)",
+    "of": 4,
+    "then": 170
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Bifur, Melodic Rider",
+     "Choose targets",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Balin, Loremaster 5/5 (yours, Battlefield)",
+    "of": 4,
+    "then": 171
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Bifur, Melodic Rider",
+     "Choose targets",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Balin, Loremaster 5/5 (yours, Battlefield)",
+    "of": 4,
+    "then": 172
+   },
+   {
+    "ask": [
+     "declare_blockers",
+     "",
+     "Declare blockers: one choice for each creature that can block",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Thorin Oakenshield 3/2 [Storied, Trample, Ward:1]: Block Winota's Balin, Loremaster 7/7 [Storied] (attacking you)": -1,
+     "Thorin Oakenshield 3/2 [Storied, Trample, Ward:1]: Block Winota's Bifur, Melodic Rider 6/7 [Haste, Storied] (attacking you)": -1,
+     "Thorin Oakenshield 3/2 [Storied, Trample, Ward:1]: Don't block": -1
+    }
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Balin, Loremaster 5/5 [Storied]: Attack Olivia Voldaren, 6 life, 1 untapped creature(s) / Bifur, Melodic Rider 6/7 [Haste, Storied]: Attack Olivia Voldaren, 6 life, 1 untapped creature(s)",
+    "of": 4,
+    "then": 174
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Bifur, Melodic Rider",
+     "Choose targets",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Balin, Loremaster 5/5 (yours, Battlefield)",
+    "of": 4,
+    "then": 175
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Bifur, Melodic Rider",
+     "Choose targets",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Balin, Loremaster 5/5 (yours, Battlefield)",
+    "of": 4,
+    "then": 176
+   },
+   {
+    "ask": [
+     "declare_blockers",
+     "",
+     "Declare blockers: one choice for each creature that can block",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Thorin Oakenshield 3/2 [Storied, Trample, Ward:1]: Block Winota's Balin, Loremaster 7/7 [Storied] (attacking you)": -1,
+     "Thorin Oakenshield 3/2 [Storied, Trample, Ward:1]: Block Winota's Bifur, Melodic Rider 6/7 [Haste, Storied] (attacking you)": -1,
+     "Thorin Oakenshield 3/2 [Storied, Trample, Ward:1]: Don't block": -1
+    }
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Balin, Loremaster 5/5 [Storied]: Attack Olivia Voldaren, 6 life, 0 untapped creature(s) / Bifur, Melodic Rider 6/7 [Haste, Storied]: Attack Olivia Voldaren, 6 life, 0 untapped creature(s)",
+    "of": 4,
+    "then": 178
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Bifur, Melodic Rider",
+     "Choose targets",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Balin, Loremaster 5/5 (yours, Battlefield)",
+    "of": 3,
+    "then": 179
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Bifur, Melodic Rider",
+     "Choose targets",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Balin, Loremaster 5/5 (yours, Battlefield)",
+    "of": 3,
+    "then": -1
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Balin, Loremaster 5/5 [Storied]: Attack Olivia Voldaren, 6 life, 1 untapped creature(s) / Bifur, Melodic Rider 6/7 [Haste, Storied]: Attack Olivia Voldaren, 6 life, 1 untapped creature(s)",
+    "of": 4,
+    "then": 181
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Bifur, Melodic Rider",
+     "Choose targets",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Balin, Loremaster 5/5 (yours, Battlefield)",
+    "of": 4,
+    "then": 182
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Bifur, Melodic Rider",
+     "Choose targets",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Balin, Loremaster 5/5 (yours, Battlefield)",
+    "of": 4,
+    "then": 183
+   },
+   {
+    "ask": [
+     "declare_blockers",
+     "",
+     "Declare blockers: one choice for each creature that can block",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Thorin Oakenshield 3/2 [Storied, Trample, Ward:1]: Block Winota's Balin, Loremaster 7/7 [Storied] (attacking you)": -1,
+     "Thorin Oakenshield 3/2 [Storied, Trample, Ward:1]: Block Winota's Bifur, Melodic Rider 6/7 [Haste, Storied] (attacking you)": -1,
+     "Thorin Oakenshield 3/2 [Storied, Trample, Ward:1]: Don't block": -1
+    }
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Balin, Loremaster 5/5 [Storied]: Attack Olivia Voldaren, 6 life, 1 untapped creature(s) / Bifur, Melodic Rider 6/7 [Haste, Storied]: Attack Olivia Voldaren, 6 life, 1 untapped creature(s)",
+    "of": 4,
+    "then": 185
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Bifur, Melodic Rider",
+     "Choose targets",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Balin, Loremaster 5/5 (yours, Battlefield)",
+    "of": 4,
+    "then": 186
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Bifur, Melodic Rider",
+     "Choose targets",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Balin, Loremaster 5/5 (yours, Battlefield)",
+    "of": 4,
+    "then": 187
+   },
+   {
+    "ask": [
+     "declare_blockers",
+     "",
+     "Declare blockers: one choice for each creature that can block",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Thorin Oakenshield 3/2 [Storied, Trample, Ward:1]: Block Winota's Balin, Loremaster 7/7 [Storied] (attacking you)": -1,
+     "Thorin Oakenshield 3/2 [Storied, Trample, Ward:1]: Block Winota's Bifur, Melodic Rider 6/7 [Haste, Storied] (attacking you)": -1,
+     "Thorin Oakenshield 3/2 [Storied, Trample, Ward:1]: Don't block": -1
+    }
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Balin, Loremaster 5/5 [Storied]: Attack Olivia Voldaren, 6 life, 1 untapped creature(s) / Bifur, Melodic Rider 6/7 [Haste, Storied]: Attack Olivia Voldaren, 6 life, 1 untapped creature(s)",
+    "of": 4,
+    "then": 189
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Bifur, Melodic Rider",
+     "Choose targets",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Balin, Loremaster 5/5 (yours, Battlefield)",
+    "of": 3,
+    "then": 190
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Bifur, Melodic Rider",
+     "Choose targets",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Balin, Loremaster 5/5 (yours, Battlefield)",
+    "of": 3,
+    "then": 191
+   },
+   {
+    "ask": [
+     "declare_blockers",
+     "",
+     "Declare blockers: one choice for each creature that can block",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Thorin Oakenshield 3/2 [Storied, Trample, Ward:1]: Block Winota's Balin, Loremaster 7/7 [Storied] (attacking you)": -1,
+     "Thorin Oakenshield 3/2 [Storied, Trample, Ward:1]: Block Winota's Bifur, Melodic Rider 6/7 [Haste, Storied] (attacking you)": -1,
+     "Thorin Oakenshield 3/2 [Storied, Trample, Ward:1]: Don't block": -1
+    }
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Balin, Loremaster 5/5 [Storied]: Attack Olivia Voldaren, 6 life, 1 untapped creature(s) / Bifur, Melodic Rider 6/7 [Haste, Storied]: Attack Olivia Voldaren, 6 life, 1 untapped creature(s)",
+    "of": 4,
+    "then": 193
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Bifur, Melodic Rider",
+     "Choose targets",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Balin, Loremaster 5/5 (yours, Battlefield)",
+    "of": 4,
+    "then": 194
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Bifur, Melodic Rider",
+     "Choose targets",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Balin, Loremaster 5/5 (yours, Battlefield)",
+    "of": 4,
+    "then": 195
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Winota's turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "if": {
+     "Activate Weather Maker: {T}, Remove three charge counters from CARDNAME: It deals 3 damage to any target.": 196,
+     "Pass priority": 202
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Weather Maker",
+     "Choose targets",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "if": {
+     "Olivia Voldaren (you), 6 life": 197,
+     "Winota, 5 life": 198,
+     "Thorin Oakenshield 3/2 (yours, Battlefield)": -1,
+     "Balin, Loremaster 5/5 (Winota's, Battlefield)": 199,
+     "Bifur, Melodic Rider 6/7 (Winota's, Battlefield)": 200,
+     "Dwarven Mauler 2/1 (Winota's, Battlefield)": 201
+    }
+   },
+   {
+    "ask": [
+     "declare_blockers",
+     "",
+     "Declare blockers: one choice for each creature that can block",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Thorin Oakenshield 3/2 [Storied, Trample, Ward:1]: Block Winota's Balin, Loremaster 7/7 [Storied] (attacking you)": -1,
+     "Thorin Oakenshield 3/2 [Storied, Trample, Ward:1]: Block Winota's Bifur, Melodic Rider 6/7 [Haste, Storied] (attacking you)": -1,
+     "Thorin Oakenshield 3/2 [Storied, Trample, Ward:1]: Don't block": -1
+    }
+   },
+   {
+    "ask": [
+     "declare_blockers",
+     "",
+     "Declare blockers: one choice for each creature that can block",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Thorin Oakenshield 3/2 [Storied, Trample, Ward:1]: Block Winota's Balin, Loremaster 7/7 [Storied] (attacking you)": -1,
+     "Thorin Oakenshield 3/2 [Storied, Trample, Ward:1]: Block Winota's Bifur, Melodic Rider 6/7 [Haste, Storied] (attacking you)": -1,
+     "Thorin Oakenshield 3/2 [Storied, Trample, Ward:1]: Don't block": -1
+    }
+   },
+   {
+    "ask": [
+     "declare_blockers",
+     "",
+     "Declare blockers: one choice for each creature that can block",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Thorin Oakenshield 3/2 [Storied, Trample, Ward:1]: Block Winota's Balin, Loremaster 7/7 [Storied] (attacking you)": -1,
+     "Thorin Oakenshield 3/2 [Storied, Trample, Ward:1]: Block Winota's Bifur, Melodic Rider 6/7 [Haste, Storied] (attacking you)": -1,
+     "Thorin Oakenshield 3/2 [Storied, Trample, Ward:1]: Don't block": -1
+    }
+   },
+   {
+    "ask": [
+     "declare_blockers",
+     "",
+     "Declare blockers: one choice for each creature that can block",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Thorin Oakenshield 3/2 [Storied, Trample, Ward:1]: Block Winota's Balin, Loremaster 7/7 [Storied] (attacking you)": -1,
+     "Thorin Oakenshield 3/2 [Storied, Trample, Ward:1]: Block Winota's Bifur, Melodic Rider 6/7 [Haste, Storied] (attacking you)": -1,
+     "Thorin Oakenshield 3/2 [Storied, Trample, Ward:1]: Don't block": -1
+    }
+   },
+   {
+    "ask": [
+     "declare_blockers",
+     "",
+     "Declare blockers: one choice for each creature that can block",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Thorin Oakenshield 3/2 [Storied, Trample, Ward:1]: Block Winota's Balin, Loremaster 7/7 [Storied] (attacking you)": -1,
+     "Thorin Oakenshield 3/2 [Storied, Trample, Ward:1]: Block Winota's Bifur, Melodic Rider 6/7 [Haste, Storied] (attacking you)": -1,
+     "Thorin Oakenshield 3/2 [Storied, Trample, Ward:1]: Don't block": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Winota's turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "if": {
+     "Activate Weather Maker: {T}, Remove three charge counters from CARDNAME: It deals 3 damage to any target.": 203,
+     "Pass priority": 205
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Weather Maker",
+     "Choose targets",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "if": {
+     "Olivia Voldaren (you), 6 life": 197,
+     "Winota, 5 life": 198,
+     "Thorin Oakenshield 3/2 (yours, Battlefield)": -1,
+     "Balin, Loremaster 6/6 (Winota's, Battlefield)": 204,
+     "Bifur, Melodic Rider 6/7 (Winota's, Battlefield)": 200,
+     "Dwarven Mauler 2/1 (Winota's, Battlefield)": 201
+    }
+   },
+   {
+    "ask": [
+     "declare_blockers",
+     "",
+     "Declare blockers: one choice for each creature that can block",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Thorin Oakenshield 3/2 [Storied, Trample, Ward:1]: Block Winota's Balin, Loremaster 7/7 [Storied] (attacking you)": -1,
+     "Thorin Oakenshield 3/2 [Storied, Trample, Ward:1]: Block Winota's Bifur, Melodic Rider 6/7 [Haste, Storied] (attacking you)": -1,
+     "Thorin Oakenshield 3/2 [Storied, Trample, Ward:1]: Don't block": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Winota's turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "if": {
+     "Activate Weather Maker: {T}, Remove three charge counters from CARDNAME: It deals 3 damage to any target.": 206,
+     "Pass priority": 208
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Weather Maker",
+     "Choose targets",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "if": {
+     "Olivia Voldaren (you), 6 life": 197,
+     "Winota, 5 life": 198,
+     "Thorin Oakenshield 3/2 (yours, Battlefield)": -1,
+     "Balin, Loremaster 7/7 (Winota's, Battlefield)": 207,
+     "Bifur, Melodic Rider 6/7 (Winota's, Battlefield)": 200,
+     "Dwarven Mauler 2/1 (Winota's, Battlefield)": 201
+    }
+   },
+   {
+    "ask": [
+     "declare_blockers",
+     "",
+     "Declare blockers: one choice for each creature that can block",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Thorin Oakenshield 3/2 [Storied, Trample, Ward:1]: Block Winota's Balin, Loremaster 7/7 [Storied] (attacking you)": -1,
+     "Thorin Oakenshield 3/2 [Storied, Trample, Ward:1]: Block Winota's Bifur, Melodic Rider 6/7 [Haste, Storied] (attacking you)": -1,
+     "Thorin Oakenshield 3/2 [Storied, Trample, Ward:1]: Don't block": -1
+    }
+   },
+   {
+    "ask": [
+     "declare_blockers",
+     "",
+     "Declare blockers: one choice for each creature that can block",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Thorin Oakenshield 3/2 [Storied, Trample, Ward:1]: Block Winota's Balin, Loremaster 7/7 [Storied] (attacking you)": 209,
+     "Thorin Oakenshield 3/2 [Storied, Trample, Ward:1]: Block Winota's Bifur, Melodic Rider 6/7 [Haste, Storied] (attacking you)": 211,
+     "Thorin Oakenshield 3/2 [Storied, Trample, Ward:1]: Don't block": 213
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Winota's turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Activate Weather Maker: {T}, Remove three charge counters from CARDNAME: It deals 3 damage to any target.": 210,
+     "Pass priority": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Weather Maker",
+     "Choose targets",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Olivia Voldaren (you), 6 life": -1,
+     "Winota, 5 life": -1,
+     "Thorin Oakenshield 3/2 (yours, Battlefield)": -1,
+     "Balin, Loremaster 7/7 (Winota's, Battlefield)": -1,
+     "Bifur, Melodic Rider 6/7 (Winota's, Battlefield)": -1,
+     "Dwarven Mauler 2/1 (Winota's, Battlefield)": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Winota's turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Activate Weather Maker: {T}, Remove three charge counters from CARDNAME: It deals 3 damage to any target.": 212,
+     "Pass priority": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Weather Maker",
+     "Choose targets",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Olivia Voldaren (you), 6 life": -1,
+     "Winota, 5 life": -1,
+     "Thorin Oakenshield 3/2 (yours, Battlefield)": -1,
+     "Balin, Loremaster 7/7 (Winota's, Battlefield)": -1,
+     "Bifur, Melodic Rider 6/7 (Winota's, Battlefield)": -1,
+     "Dwarven Mauler 2/1 (Winota's, Battlefield)": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Winota's turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Activate Weather Maker: {T}, Remove three charge counters from CARDNAME: It deals 3 damage to any target.": 214,
+     "Pass priority": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Weather Maker",
+     "Choose targets",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Olivia Voldaren (you), 6 life": -1,
+     "Winota, 5 life": -1,
+     "Thorin Oakenshield 3/2 (yours, Battlefield)": -1,
+     "Balin, Loremaster 7/7 (Winota's, Battlefield)": -1,
+     "Bifur, Melodic Rider 6/7 (Winota's, Battlefield)": -1,
+     "Dwarven Mauler 2/1 (Winota's, Battlefield)": -1
+    }
+   }
+  ],
+  "cards": [
+   "Dwarven Mauler",
+   "Goatnap",
+   "Mountain",
+   "Plains",
+   "Weather Maker"
+  ],
+  "library": "shown",
+  "runs": 354,
+  "opponents_questions": 48,
+  "whole": true
+ },
+ "source": {
+  "published": "Possibility Storm - The Hobbit #02",
+  "url": "https://i1.wp.com/www.possibilitystorm.com/wp-content/uploads/2026/08/latest-4-scaled.jpg?ssl=1"
+ },
+ "position": {
+  "names": [
+   "Winota",
+   "Olivia Voldaren"
+  ],
+  "round": 6,
+  "board": [
+   "turn=1",
+   "activeplayer=p0",
+   "activephase=MAIN1",
+   "p0life=5",
+   "p0hand=Ball Lightning;Samurai's Katana;Goatnap;Crumb and Get It;Dwarven Mauler",
+   "p0battlefield=Bifur, Melodic Rider;Balin, Loremaster|Counters:P1P1=1;Plains;Plains;Mountain;Mountain;Mountain;Mountain",
+   "p1life=12",
+   "p1battlefield=Bifur, Melodic Rider|Counters:P1P1=2;Thorin Oakenshield;Weather Maker|Counters:CHARGE=3",
+   "p0library=Plains;Island;Swamp;Mountain;Forest;Plains;Island;Swamp;Mountain;Forest;Plains;Island;Swamp;Mountain;Forest;Plains;Island;Swamp;Mountain;Forest",
+   "p1library=Plains;Island;Swamp;Mountain;Forest;Plains;Island;Swamp;Mountain;Forest;Plains;Island;Swamp;Mountain;Forest;Plains;Island;Swamp;Mountain;Forest",
+   "p0command=Winota, Joiner of Forces|IsCommander",
+   "p1command=Olivia Voldaren|IsCommander"
+  ],
+  "copies": [],
+  "commander_damage": [],
+  "commander_casts": [
+   {
+    "owner": 0,
+    "commander": "Winota, Joiner of Forces",
+    "n": 4
+   },
+   {
+    "owner": 1,
+    "commander": "Olivia Voldaren",
+    "n": 4
+   }
+  ],
+  "tap_by_hand": true
+ }
+}

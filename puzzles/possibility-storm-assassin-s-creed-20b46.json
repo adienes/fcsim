@@ -54,8 +54,8 @@
       "types": "Legendary Artifact - Vehicle",
       "text": "Islandwalk (This creature can't be blocked as long as defending player controls an Island.)\\nWhenever Adrestia attacks, if an Assassin crewed it this turn, draw a card. Adrestia becomes an Assassin in addition to its other types until end of turn.\\nCrew 1",
       "keywords": [
-       "Landwalk:Island",
-       "Crew:1"
+       "Islandwalk",
+       "Crew 1"
       ]
      },
      {
@@ -64,7 +64,7 @@
       "types": "Artifact - Equipment",
       "text": "Equipped creature gets +2/+2 and has protection from black and from green.\\nWhenever equipped creature deals combat damage to a player, that player discards a card and you untap all lands you control.\\nEquip {2}",
       "keywords": [
-       "Equip:2"
+       "Equip {2}"
       ]
      },
      {
@@ -277,7 +277,20 @@
   "forge_ai_wins_unopposed": true,
   "random_wins_unopposed": "3/20"
  },
- "measure": {},
+ "measure": {
+  "score": 0.0,
+  "bits": 0.0,
+  "decisions": 44,
+  "losing": 0,
+  "trapped": 0,
+  "plays": 12,
+  "forks": 1,
+  "first": [
+   7,
+   7
+  ],
+  "pages": 55
+ },
  "proof": {
   "book": [
    {
@@ -409,7 +422,7 @@
      "Declare attackers: one choice for each creature that can attack",
      "COMBAT_DECLARE_ATTACKERS"
     ],
-    "say": "Adrestia 6/5 [Crew:1, Landwalk:Island, Protection from black, Protection from green]: Attack Sisay, 5 life, 0 untapped creature(s)",
+    "say": "Adrestia 6/5 [Crew 1, Islandwalk, Protection from from black, Protection from from green]: Attack Sisay, 5 life, 0 untapped creature(s)",
     "of": 2,
     "then": 12
    },
@@ -421,7 +434,7 @@
      "COMBAT_DAMAGE"
     ],
     "say": "Edward Kenway (trigger) / Sword of Feast and Famine (trigger)",
-    "of": 1,
+    "of": 2,
     "then": 13
    },
    {
@@ -553,7 +566,7 @@
      "END_OF_TURN"
     ],
     "say": "Edward Kenway (trigger) / Apple of Eden, Isu Relic (trigger)",
-    "of": 1,
+    "of": 2,
     "then": 25
    },
    {
@@ -707,7 +720,7 @@
      "CLEANUP"
     ],
     "say": "Pass priority",
-    "of": 1,
+    "of": 3,
     "then": 39
    },
    {
@@ -718,7 +731,7 @@
      "CLEANUP"
     ],
     "say": "Pass priority",
-    "of": 1,
+    "of": 3,
     "then": 40
    },
    {
@@ -729,7 +742,7 @@
      "CLEANUP"
     ],
     "say": "Pass priority",
-    "of": 1,
+    "of": 3,
     "then": 41
    },
    {
@@ -740,7 +753,7 @@
      "CLEANUP"
     ],
     "say": "Pass priority",
-    "of": 1,
+    "of": 3,
     "then": 42
    },
    {
@@ -751,7 +764,7 @@
      "CLEANUP"
     ],
     "say": "Pass priority",
-    "of": 1,
+    "of": 3,
     "then": 43
    },
    {
@@ -762,7 +775,7 @@
      "CLEANUP"
     ],
     "say": "Pass priority",
-    "of": 1,
+    "of": 3,
     "then": 44
    },
    {
@@ -773,7 +786,7 @@
      "CLEANUP"
     ],
     "say": "Pass priority",
-    "of": 1,
+    "of": 3,
     "then": -1
    },
    {

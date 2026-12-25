@@ -46,7 +46,7 @@
       "types": "Artifact - Equipment",
       "text": "Whenever equipped creature attacks, Heart-Piercer Bow deals 1 damage to target creature defending player controls.\\nEquip {1} ({1}: Attach to target creature you control. Equip only as a sorcery.)",
       "keywords": [
-       "Equip:1"
+       "Equip {1}"
       ]
      },
      {
@@ -213,7 +213,7 @@
       "power": 3,
       "toughness": 3,
       "keywords": [
-       "Outlast:1 G"
+       "Outlast {1}{G}"
       ]
      },
      {
@@ -310,7 +310,20 @@
   "forge_ai_wins_unopposed": false,
   "random_wins_unopposed": "0/20"
  },
- "measure": {},
+ "measure": {
+  "score": 0.0,
+  "bits": 0.0,
+  "decisions": 27,
+  "losing": 0,
+  "trapped": 0,
+  "plays": 12,
+  "forks": 1,
+  "first": [
+   9,
+   9
+  ],
+  "pages": 81
+ },
  "proof": {
   "book": [
    {
@@ -497,7 +510,7 @@
      "Declare attackers: one choice for each creature that can attack",
      "COMBAT_DECLARE_ATTACKERS"
     ],
-    "say": "Destructor Dragon 4/4 [Flying]: Attack Wrexial, 12 life, 3 untapped creature(s) / Highland Game 2/1: Don't attack / Rattleclaw Mystic 2/1 [Morph:2]: Don't attack",
+    "say": "Destructor Dragon 4/4 [Flying]: Attack Wrexial, 12 life, 3 untapped creature(s) / Highland Game 2/1: Don't attack / Rattleclaw Mystic 2/1 [Morph {2}]: Don't attack",
     "of": 8,
     "then": 17
    },
@@ -809,7 +822,7 @@
      "Declare attackers: one choice for each creature that can attack",
      "COMBAT_DECLARE_ATTACKERS"
     ],
-    "say": "Destructor Dragon 4/4 [Flying]: Attack Wrexial, 12 life, 3 untapped creature(s) / Highland Game 2/1: Don't attack / Rattleclaw Mystic 2/1 [Morph:2]: Don't attack",
+    "say": "Destructor Dragon 4/4 [Flying]: Attack Wrexial, 12 life, 3 untapped creature(s) / Highland Game 2/1: Don't attack / Rattleclaw Mystic 2/1 [Morph {2}]: Don't attack",
     "of": 8,
     "then": 45
    },
@@ -831,7 +844,7 @@
      "Declare attackers: one choice for each creature that can attack",
      "COMBAT_DECLARE_ATTACKERS"
     ],
-    "say": "Destructor Dragon 4/4 [Flying]: Attack Wrexial, 12 life, 3 untapped creature(s) / Highland Game 2/1: Don't attack / Rattleclaw Mystic 2/1 [Morph:2]: Don't attack",
+    "say": "Destructor Dragon 4/4 [Flying]: Attack Wrexial, 12 life, 3 untapped creature(s) / Highland Game 2/1: Don't attack / Rattleclaw Mystic 2/1 [Morph {2}]: Don't attack",
     "of": 8,
     "then": 47
    },

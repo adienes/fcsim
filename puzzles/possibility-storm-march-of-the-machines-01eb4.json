@@ -1,0 +1,696 @@
+{
+ "id": "possibility-storm-march-of-the-machines-01eb4",
+ "scored": "won if the game is won before an opponent takes a turn, or by its draw from an empty library",
+ "to_move": "Winota",
+ "commander": [
+  "Winota, Joiner of Forces"
+ ],
+ "theme": "Possibility Storm - March of the Machines #04",
+ "shown": {
+  "hands": true,
+  "library": true
+ },
+ "view": {
+  "turn": 1,
+  "round": 6,
+  "phase": "MAIN1",
+  "active_player": "Winota",
+  "priority_player": "Winota",
+  "viewer": "Winota",
+  "is_your_turn": true,
+  "players": [
+   {
+    "name": "Winota",
+    "life": 20,
+    "alive": true,
+    "hand_count": 5,
+    "library_count": 20,
+    "lands_played_this_turn": 0,
+    "max_land_plays": 1,
+    "command_zone": [
+     {
+      "id": 33,
+      "name": "Winota, Joiner of Forces",
+      "mana_cost": "{2}{R}{W}",
+      "mana_value": 4,
+      "types": "Legendary Creature - Human Warrior",
+      "is_commander": true,
+      "times_cast": 4,
+      "text": "Whenever a non-Human creature you control attacks, look at the top six cards of your library. You may put a Human creature card from among them onto the battlefield tapped and attacking. It gains indestructible until end of turn. Put the rest of the cards on the bottom of your library in a random order."
+     }
+    ],
+    "battlefield": [
+     {
+      "id": 26,
+      "name": "Trailblazing Historian",
+      "types": "Creature - Human Shaman",
+      "text": "Haste\\n{T}: Another target creature gains haste until end of turn.",
+      "power": 1,
+      "toughness": 3,
+      "keywords": [
+       "Haste"
+      ]
+     },
+     {
+      "id": 27,
+      "name": "Mirror-Shield Hoplite",
+      "types": "Creature - Human Soldier",
+      "text": "Vigilance\\nWhenever a creature you control becomes the target of a backup ability, copy that ability. You may choose new targets for the copy. This ability triggers only once each turn.",
+      "power": 2,
+      "toughness": 2,
+      "keywords": [
+       "Vigilance"
+      ]
+     },
+     {
+      "id": 28,
+      "name": "Plains",
+      "types": "Basic Land - Plains",
+      "text": "({T}: Add {W}.)"
+     },
+     {
+      "id": 29,
+      "name": "Plains",
+      "types": "Basic Land - Plains",
+      "text": "({T}: Add {W}.)"
+     },
+     {
+      "id": 30,
+      "name": "Mountain",
+      "types": "Basic Land - Mountain",
+      "text": "({T}: Add {R}.)"
+     },
+     {
+      "id": 31,
+      "name": "Mountain",
+      "types": "Basic Land - Mountain",
+      "text": "({T}: Add {R}.)"
+     },
+     {
+      "id": 32,
+      "name": "Wind-Scarred Crag",
+      "types": "Land",
+      "text": "Wind-Scarred Crag enters tapped.\\nWhen Wind-Scarred Crag enters, you gain 1 life.\\n{T}: Add {R} or {W}."
+     }
+    ],
+    "lands_total": 5,
+    "lands_untapped": 5,
+    "mana_available": 5,
+    "mana_sources": [
+     "Plains: {T}: Add {W}.",
+     "Plains: {T}: Add {W}.",
+     "Mountain: {T}: Add {R}.",
+     "Mountain: {T}: Add {R}.",
+     "Wind-Scarred Crag: {T}: Add {R} or {W}."
+    ],
+    "graveyard": [],
+    "graveyard_count": 0,
+    "known_library": [
+     {
+      "name": "Plains",
+      "from_top": 1
+     },
+     {
+      "name": "Forest",
+      "from_bottom": 1
+     },
+     {
+      "name": "Island",
+      "from_top": 2
+     },
+     {
+      "name": "Mountain",
+      "from_bottom": 2
+     },
+     {
+      "name": "Swamp",
+      "from_top": 3
+     },
+     {
+      "name": "Swamp",
+      "from_bottom": 3
+     },
+     {
+      "name": "Mountain",
+      "from_top": 4
+     },
+     {
+      "name": "Island",
+      "from_bottom": 4
+     },
+     {
+      "name": "Forest",
+      "from_top": 5
+     },
+     {
+      "name": "Plains",
+      "from_bottom": 5
+     },
+     {
+      "name": "Plains",
+      "from_top": 6
+     },
+     {
+      "name": "Forest",
+      "from_bottom": 6
+     },
+     {
+      "name": "Island",
+      "from_top": 7
+     },
+     {
+      "name": "Mountain",
+      "from_bottom": 7
+     },
+     {
+      "name": "Swamp",
+      "from_top": 8
+     },
+     {
+      "name": "Swamp",
+      "from_bottom": 8
+     },
+     {
+      "name": "Mountain",
+      "from_top": 9
+     },
+     {
+      "name": "Island",
+      "from_bottom": 9
+     },
+     {
+      "name": "Forest",
+      "from_top": 10
+     },
+     {
+      "name": "Plains",
+      "from_bottom": 10
+     }
+    ]
+   },
+   {
+    "name": "Wrexial",
+    "life": 14,
+    "alive": true,
+    "hand_count": 0,
+    "library_count": 20,
+    "lands_played_this_turn": 0,
+    "max_land_plays": 1,
+    "command_zone": [
+     {
+      "id": 57,
+      "name": "Wrexial, the Risen Deep",
+      "mana_cost": "{3}{U}{U}{B}",
+      "mana_value": 6,
+      "types": "Legendary Creature - Kraken",
+      "is_commander": true,
+      "times_cast": 4,
+      "text": "Islandwalk, swampwalk (This creature can't be blocked as long as defending player controls an Island or a Swamp.)\\nWhenever Wrexial, the Risen Deep deals combat damage to a player, you may cast target instant or sorcery card from that player's graveyard without paying its mana cost. If that spell would be put into a graveyard this turn, exile it instead."
+     }
+    ],
+    "battlefield": [
+     {
+      "id": 56,
+      "name": "Phyrexian Token",
+      "types": "Artifact Creature - Phyrexian",
+      "power": 3,
+      "toughness": 3,
+      "counters": {
+       "+1/+1": 3
+      }
+     }
+    ],
+    "lands_total": 0,
+    "lands_untapped": 0,
+    "mana_available": 0,
+    "graveyard": [],
+    "graveyard_count": 0
+   }
+  ],
+  "hand": [
+   {
+    "id": 1,
+    "name": "Furnace Reins",
+    "mana_cost": "{2}{R}",
+    "mana_value": 3,
+    "types": "Sorcery",
+    "oracle_text": "Gain control of target creature until end of turn. Untap that creature. Until end of turn, it gains haste and \"Whenever this creature deals combat damage to a player or battle, create a Treasure token.\" (It's an artifact with \"{T}, Sacrifice this token: Add one mana of any color.\")"
+   },
+   {
+    "id": 2,
+    "name": "Mirran Banesplitter",
+    "mana_cost": "{R}",
+    "mana_value": 1,
+    "types": "Artifact - Equipment",
+    "oracle_text": "Flash\\nWhen Mirran Banesplitter enters, attach it to target creature you control.\\nEquipped creature gets +2/+0.\\nEquip {3} ({3}: Attach to target creature you control. Equip only as a sorcery.)"
+   },
+   {
+    "id": 3,
+    "name": "Voldaren Thrillseeker",
+    "mana_cost": "{2}{R}",
+    "mana_value": 3,
+    "types": "Creature - Vampire Warrior",
+    "oracle_text": "Backup 2 (When this creature enters, put two +1/+1 counters on target creature. If that's another creature, it gains the following ability until end of turn.)\\n{1}, Sacrifice this creature: It deals damage equal to its power to any target.",
+    "power": 1,
+    "toughness": 1
+   },
+   {
+    "id": 4,
+    "name": "Enduring Bondwarden",
+    "mana_cost": "{W}",
+    "mana_value": 1,
+    "types": "Creature - Human Scout",
+    "oracle_text": "Backup 1 (When this creature enters, put a +1/+1 counter on target creature. If that's another creature, it gains the following ability until end of turn.)\\nWhen this creature dies, put its counters on target creature you control.",
+    "power": 0,
+    "toughness": 1
+   },
+   {
+    "id": 5,
+    "name": "Boon-Bringer Valkyrie",
+    "mana_cost": "{3}{W}{W}",
+    "mana_value": 5,
+    "types": "Creature - Angel Warrior",
+    "oracle_text": "Backup 1 (When this creature enters, put a +1/+1 counter on target creature. If that's another creature, it gains the following abilities until end of turn.)\\nFlying, first strike, lifelink",
+    "power": 4,
+    "toughness": 4
+   }
+  ],
+  "stack": [],
+  "recent_log": [],
+  "log_size": 3
+ },
+ "kind": {
+  "opponents": 1,
+  "their_life": {
+   "Wrexial": 14
+  },
+  "won_by": [
+   "combat damage"
+  ],
+  "plays": 5,
+  "questions": 14,
+  "extra_turns": 0,
+  "shuffles": 0,
+  "attack_wins": "no",
+  "forge_ai_wins_unopposed": false,
+  "random_wins_unopposed": "0/20"
+ },
+ "measure": {
+  "score": 0.0,
+  "bits": 0.0,
+  "decisions": 21,
+  "losing": 0,
+  "trapped": 0,
+  "plays": 4,
+  "forks": 0,
+  "first": [
+   7,
+   7
+  ],
+  "pages": 30
+ },
+ "proof": {
+  "book": [
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Enduring Bondwarden {W}",
+    "of": 7,
+    "then": 1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 2
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Enduring Bondwarden",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Trailblazing Historian 1/3 (yours, Battlefield)",
+    "of": 4,
+    "then": 3
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 4
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Enduring Bondwarden",
+     "Choose the targets (you may keep the current ones)",
+     "MAIN1"
+    ],
+    "say": "Trailblazing Historian 1/3 (yours, Battlefield)",
+    "of": 4,
+    "then": 5
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 6
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 7
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Voldaren Thrillseeker {2}{R}",
+    "of": 5,
+    "then": 8
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 9
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Voldaren Thrillseeker",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Trailblazing Historian 3/5 (yours, Battlefield)",
+    "of": 5,
+    "then": 10
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 4,
+    "then": 11
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Activate Trailblazing Historian: {T}: Another target creature gains haste until end of turn.",
+    "of": 5,
+    "then": 12
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Trailblazing Historian",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Voldaren Thrillseeker 1/1 (yours, Battlefield)",
+    "of": 4,
+    "then": 13
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 4,
+    "then": 14
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority (go on to the next step)",
+    "of": 4,
+    "then": 15
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Mirror-Shield Hoplite 2/2 [Vigilance]: Attack Wrexial, 14 life, 1 untapped creature(s) / Voldaren Thrillseeker 1/1 [Backup 2, Haste]: Attack Wrexial, 14 life, 1 untapped creature(s)",
+    "of": 4,
+    "then": 16
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Pass priority",
+    "of": 4,
+    "then": 17
+   },
+   {
+    "ask": [
+     "declare_blockers",
+     "",
+     "Declare blockers: one choice for each creature that can block",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Phyrexian Token 3/3: Block Winota's Mirror-Shield Hoplite 2/2 [Vigilance] (attacking you)": 18,
+     "Phyrexian Token 3/3: Block Winota's Voldaren Thrillseeker 1/1 [Backup 2, Haste] (attacking you)": 22,
+     "Phyrexian Token 3/3: Don't block": 26
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Activate Voldaren Thrillseeker (Trailblazing Historian): {1}, Sacrifice this creature: It deals damage equal to its power to any target.",
+    "of": 4,
+    "then": 19
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Trailblazing Historian",
+     "Choose targets",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Wrexial, 14 life",
+    "of": 7,
+    "then": 20
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Trailblazing Historian",
+     "Choose targets",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Voldaren Thrillseeker 1/1 (yours, Battlefield)",
+    "of": 3,
+    "then": 21
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Trailblazing Historian",
+     "Choose targets",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Voldaren Thrillseeker 1/1 (yours, Battlefield)",
+    "of": 3,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Activate Voldaren Thrillseeker (Trailblazing Historian): {1}, Sacrifice this creature: It deals damage equal to its power to any target.",
+    "of": 4,
+    "then": 23
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Trailblazing Historian",
+     "Choose targets",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Wrexial, 14 life",
+    "of": 7,
+    "then": 24
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Trailblazing Historian",
+     "Choose targets",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Mirror-Shield Hoplite 2/2 (yours, Battlefield)",
+    "of": 3,
+    "then": 25
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Trailblazing Historian",
+     "Choose targets",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Mirror-Shield Hoplite 2/2 (yours, Battlefield)",
+    "of": 3,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Activate Voldaren Thrillseeker (Trailblazing Historian): {1}, Sacrifice this creature: It deals damage equal to its power to any target.",
+    "of": 4,
+    "then": 27
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Trailblazing Historian",
+     "Choose targets",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Wrexial, 14 life",
+    "of": 7,
+    "then": 28
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Trailblazing Historian",
+     "Choose targets",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Voldaren Thrillseeker 1/1 (yours, Battlefield)",
+    "of": 3,
+    "then": 29
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Trailblazing Historian",
+     "Choose targets",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Voldaren Thrillseeker 1/1 (yours, Battlefield)",
+    "of": 3,
+    "then": -1
+   }
+  ],
+  "cards": [
+   "Enduring Bondwarden",
+   "Trailblazing Historian",
+   "Voldaren Thrillseeker"
+  ],
+  "library": "shown",
+  "runs": 9,
+  "opponents_questions": 1,
+  "whole": true
+ },
+ "source": {
+  "published": "Possibility Storm - March of the Machines #04",
+  "url": "https://twitter.com/mtgpuzzles/status/1663333448696868866/photo/1"
+ },
+ "position": {
+  "names": [
+   "Winota",
+   "Wrexial"
+  ],
+  "round": 6,
+  "board": [
+   "turn=1",
+   "activeplayer=p0",
+   "activephase=MAIN1",
+   "p0life=20",
+   "p0hand=Furnace Reins;Mirran Banesplitter;Voldaren Thrillseeker;Enduring Bondwarden;Boon-Bringer Valkyrie",
+   "p0battlefield=Trailblazing Historian;Mirror-Shield Hoplite;Plains;Plains;Mountain;Mountain;Wind-Scarred Crag|NoETBTrigs",
+   "p1life=14",
+   "p1battlefield=T:incubator_c_0_0_a_phyrexian|Transformed|Counters:P1P1=3",
+   "p0library=Plains;Island;Swamp;Mountain;Forest;Plains;Island;Swamp;Mountain;Forest;Plains;Island;Swamp;Mountain;Forest;Plains;Island;Swamp;Mountain;Forest",
+   "p1library=Plains;Island;Swamp;Mountain;Forest;Plains;Island;Swamp;Mountain;Forest;Plains;Island;Swamp;Mountain;Forest;Plains;Island;Swamp;Mountain;Forest",
+   "p0command=Winota, Joiner of Forces|IsCommander",
+   "p1command=Wrexial, the Risen Deep|IsCommander"
+  ],
+  "copies": [],
+  "commander_damage": [],
+  "commander_casts": [
+   {
+    "owner": 0,
+    "commander": "Winota, Joiner of Forces",
+    "n": 4
+   },
+   {
+    "owner": 1,
+    "commander": "Wrexial, the Risen Deep",
+    "n": 4
+   }
+  ]
+ }
+}

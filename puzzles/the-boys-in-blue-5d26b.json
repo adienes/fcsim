@@ -48,7 +48,7 @@
       "power": 1,
       "toughness": 1,
       "keywords": [
-       "Modular:1"
+       "Modular 1"
       ],
       "counters": {
        "+1/+1": 1
@@ -470,7 +470,20 @@
   "forge_ai_wins_unopposed": false,
   "random_wins_unopposed": "0/20"
  },
- "measure": {},
+ "measure": {
+  "score": 0.0,
+  "bits": 0.0,
+  "decisions": 50,
+  "losing": 0,
+  "trapped": 0,
+  "plays": 14,
+  "forks": 0,
+  "first": [
+   7,
+   7
+  ],
+  "pages": 50
+ },
  "proof": {
   "book": [
    {
@@ -481,7 +494,7 @@
      "MAIN1"
     ],
     "say": "Cast Alchemist's Apprentice {1}{U}",
-    "of": 8,
+    "of": 7,
     "then": 1
    },
    {
@@ -492,7 +505,7 @@
      "MAIN1"
     ],
     "say": "Pass priority",
-    "of": 7,
+    "of": 6,
     "then": 2
    },
    {
@@ -503,7 +516,7 @@
      "MAIN1"
     ],
     "say": "Pass priority",
-    "of": 8,
+    "of": 7,
     "then": 3
    },
    {
@@ -563,17 +576,6 @@
    },
    {
     "ask": [
-     "choose_number",
-     "Simic Manipulator",
-     "Choose X",
-     "MAIN1"
-    ],
-    "say": "1",
-    "of": 2,
-    "then": 9
-   },
-   {
-    "ask": [
      "choose_targets",
      "Simic Manipulator",
      "Choose targets",
@@ -581,7 +583,7 @@
     ],
     "say": "Laboratory Maniac 1/2 (Sisay's, Battlefield)",
     "of": 9,
-    "then": 10
+    "then": 9
    },
    {
     "ask": [
@@ -592,7 +594,7 @@
     ],
     "say": "Pass priority",
     "of": 6,
-    "then": 11
+    "then": 10
    },
    {
     "ask": [
@@ -603,7 +605,7 @@
     ],
     "say": "Activate Alchemist's Apprentice: Sacrifice CARDNAME: Draw a card.",
     "of": 7,
-    "then": 12
+    "then": 11
    },
    {
     "ask": [
@@ -614,7 +616,7 @@
     ],
     "say": "Pass priority",
     "of": 6,
-    "then": 13
+    "then": 12
    },
    {
     "ask": [
@@ -625,7 +627,7 @@
     ],
     "say": "Cast Artful Dodge {U}",
     "of": 7,
-    "then": 14
+    "then": 13
    },
    {
     "ask": [
@@ -636,7 +638,7 @@
     ],
     "say": "Kukemssa Pirates 2/2 (yours, Battlefield)",
     "of": 13,
-    "then": 15
+    "then": 14
    },
    {
     "ask": [
@@ -647,7 +649,7 @@
     ],
     "say": "Pass priority",
     "of": 6,
-    "then": 16
+    "then": 15
    },
    {
     "ask": [
@@ -658,7 +660,7 @@
     ],
     "say": "Cast Artful Dodge {U} from graveyard",
     "of": 7,
-    "then": 17
+    "then": 16
    },
    {
     "ask": [
@@ -669,7 +671,7 @@
     ],
     "say": "Arcbound Slith 1/1 (yours, Battlefield)",
     "of": 13,
-    "then": 18
+    "then": 17
    },
    {
     "ask": [
@@ -680,7 +682,7 @@
     ],
     "say": "Pass priority",
     "of": 6,
-    "then": 19
+    "then": 18
    },
    {
     "ask": [
@@ -691,7 +693,7 @@
     ],
     "say": "Pass priority (go on to the next step)",
     "of": 6,
-    "then": 20
+    "then": 19
    },
    {
     "ask": [
@@ -700,9 +702,9 @@
      "Declare attackers: one choice for each creature that can attack",
      "COMBAT_DECLARE_ATTACKERS"
     ],
-    "say": "Arcbound Slith 1/1 [Modular:1]: Attack Sisay, 12 life, 5 untapped creature(s) / Crookclaw Elder 3/2 [Flying]: Don't attack / Kukemssa Pirates 2/2: Attack Sisay, 12 life, 5 untapped creature(s) / Mindshrieker 1/1 [Flying]: Don't attack",
+    "say": "Arcbound Slith 1/1 [Modular 1]: Attack Sisay, 12 life, 5 untapped creature(s) / Crookclaw Elder 3/2 [Flying]: Don't attack / Kukemssa Pirates 2/2: Attack Sisay, 12 life, 5 untapped creature(s) / Mindshrieker 1/1 [Flying]: Don't attack",
     "of": 16,
-    "then": 21
+    "then": 20
    },
    {
     "ask": [
@@ -713,7 +715,7 @@
     ],
     "say": "Pass priority",
     "of": 6,
-    "then": 22
+    "then": 21
    },
    {
     "ask": [
@@ -724,7 +726,7 @@
     ],
     "say": "Altar of Dementia (Sisay's, Battlefield)",
     "of": 3,
-    "then": 23
+    "then": 22
    },
    {
     "ask": [
@@ -735,7 +737,7 @@
     ],
     "say": "Pass priority",
     "of": 6,
-    "then": 24
+    "then": 23
    },
    {
     "ask": [
@@ -746,7 +748,7 @@
     ],
     "say": "Yes: put it on the stack",
     "of": 2,
-    "then": 25
+    "then": 24
    },
    {
     "ask": [
@@ -757,7 +759,7 @@
     ],
     "say": "Pass priority",
     "of": 7,
-    "then": 26
+    "then": 25
    },
    {
     "ask": [
@@ -768,7 +770,7 @@
     ],
     "say": "Pass priority",
     "of": 7,
-    "then": 27
+    "then": 26
    },
    {
     "ask": [
@@ -779,7 +781,7 @@
     ],
     "say": "Activate Mindshrieker: {2}: Target player mills a card. CARDNAME gets +X/+X until end of turn, where X is the milled card's mana value.",
     "of": 7,
-    "then": 28
+    "then": 27
    },
    {
     "ask": [
@@ -790,7 +792,7 @@
     ],
     "say": "Pass priority",
     "of": 4,
-    "then": 29
+    "then": 28
    },
    {
     "ask": [
@@ -801,7 +803,7 @@
     ],
     "say": "Activate Altar of Dementia: Sacrifice a creature: Target player mills cards equal to the sacrificed creature's power.",
     "of": 4,
-    "then": 30
+    "then": 29
    },
    {
     "ask": [
@@ -812,7 +814,7 @@
     ],
     "say": "Arcbound Slith {2} — Artifact Creature - Slith",
     "of": 8,
-    "then": 31
+    "then": 30
    },
    {
     "ask": [
@@ -823,7 +825,7 @@
     ],
     "say": "Pass priority",
     "of": 4,
-    "then": 32
+    "then": 31
    },
    {
     "ask": [
@@ -834,7 +836,7 @@
     ],
     "say": "Yes: put it on the stack",
     "of": 2,
-    "then": 33
+    "then": 32
    },
    {
     "ask": [
@@ -845,7 +847,7 @@
     ],
     "say": "Pass priority",
     "of": 4,
-    "then": 34
+    "then": 33
    },
    {
     "ask": [
@@ -856,7 +858,7 @@
     ],
     "say": "Activate Altar of Dementia: Sacrifice a creature: Target player mills cards equal to the sacrificed creature's power.",
     "of": 4,
-    "then": 35
+    "then": 34
    },
    {
     "ask": [
@@ -867,7 +869,7 @@
     ],
     "say": "Neurok Transmuter {2}{U} — Creature - Human Wizard",
     "of": 7,
-    "then": 36
+    "then": 35
    },
    {
     "ask": [
@@ -878,7 +880,7 @@
     ],
     "say": "Pass priority",
     "of": 4,
-    "then": 37
+    "then": 36
    },
    {
     "ask": [
@@ -889,7 +891,7 @@
     ],
     "say": "Activate Altar of Dementia: Sacrifice a creature: Target player mills cards equal to the sacrificed creature's power.",
     "of": 4,
-    "then": 38
+    "then": 37
    },
    {
     "ask": [
@@ -900,7 +902,7 @@
     ],
     "say": "One-Eyed Scarecrow {3} — Artifact Creature - Scarecrow",
     "of": 6,
-    "then": 39
+    "then": 38
    },
    {
     "ask": [
@@ -911,7 +913,7 @@
     ],
     "say": "Pass priority",
     "of": 4,
-    "then": 40
+    "then": 39
    },
    {
     "ask": [
@@ -922,7 +924,7 @@
     ],
     "say": "Activate Altar of Dementia: Sacrifice a creature: Target player mills cards equal to the sacrificed creature's power.",
     "of": 4,
-    "then": 41
+    "then": 40
    },
    {
     "ask": [
@@ -933,7 +935,7 @@
     ],
     "say": "Kukemssa Pirates {3}{U} — Creature - Human Pirate",
     "of": 5,
-    "then": 42
+    "then": 41
    },
    {
     "ask": [
@@ -944,7 +946,7 @@
     ],
     "say": "Pass priority",
     "of": 4,
-    "then": 43
+    "then": 42
    },
    {
     "ask": [
@@ -955,7 +957,7 @@
     ],
     "say": "Activate Crookclaw Elder: Tap two untapped Birds you control: Draw a card.",
     "of": 4,
-    "then": 44
+    "then": 43
    },
    {
     "ask": [
@@ -966,7 +968,7 @@
     ],
     "say": "Activate Altar of Dementia: Sacrifice a creature: Target player mills cards equal to the sacrificed creature's power.",
     "of": 2,
-    "then": 45
+    "then": 44
    },
    {
     "ask": [
@@ -977,7 +979,7 @@
     ],
     "say": "Mindshrieker {1}{U} — Creature - Spirit Bird",
     "of": 4,
-    "then": 46
+    "then": 45
    },
    {
     "ask": [
@@ -988,7 +990,7 @@
     ],
     "say": "Activate Altar of Dementia: Sacrifice a creature: Target player mills cards equal to the sacrificed creature's power.",
     "of": 2,
-    "then": 47
+    "then": 46
    },
    {
     "ask": [
@@ -999,6 +1001,17 @@
     ],
     "say": "Crookclaw Elder {5}{U} — Creature - Bird Wizard",
     "of": 3,
+    "then": 47
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Pass priority",
+    "of": 2,
     "then": 48
    },
    {
@@ -1009,7 +1022,7 @@
      "MAIN2"
     ],
     "say": "Pass priority",
-    "of": 1,
+    "of": 2,
     "then": 49
    },
    {
@@ -1020,18 +1033,7 @@
      "MAIN2"
     ],
     "say": "Pass priority",
-    "of": 1,
-    "then": 50
-   },
-   {
-    "ask": [
-     "choose_action",
-     "",
-     "You have priority on your turn: choose a play or pass",
-     "MAIN2"
-    ],
-    "say": "Pass priority",
-    "of": 1,
+    "of": 2,
     "then": -1
    }
   ],

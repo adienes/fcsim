@@ -48,7 +48,7 @@
       "power": 2,
       "toughness": 2,
       "keywords": [
-       "Landwalk:Mountain"
+       "Mountainwalk"
       ]
      },
      {
@@ -230,7 +230,7 @@
       "power": 3,
       "toughness": 3,
       "keywords": [
-       "Landwalk:Swamp"
+       "Swampwalk"
       ]
      },
      {
@@ -381,11 +381,11 @@
   "random_wins_unopposed": "12/20"
  },
  "measure": {
-  "score": 0.0,
-  "bits": 0.0,
+  "score": 1.6,
+  "bits": 1.0,
   "decisions": 18,
-  "losing": 0,
-  "trapped": 0,
+  "losing": 1,
+  "trapped": 1,
   "plays": 10,
   "forks": 0,
   "first": [
@@ -590,7 +590,7 @@
      "Declare attackers: one choice for each creature that can attack",
      "COMBAT_DECLARE_ATTACKERS"
     ],
-    "say": "Barbarian Horde 3/3: Don't attack / Lu Bu, Master-at-Arms 4/3 [Haste, Horsemanship]: Attack Krenko, 4 life, 4 untapped creature(s) / Zodiac Dog 2/2 [Landwalk:Mountain]: Don't attack",
+    "say": "Barbarian Horde 3/3: Don't attack / Lu Bu, Master-at-Arms 4/3 [Haste, Horsemanship]: Attack Krenko, 4 life, 4 untapped creature(s) / Zodiac Dog 2/2 [Mountainwalk]: Don't attack",
     "of": 8,
     "then": -1
    }

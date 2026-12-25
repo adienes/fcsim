@@ -1,0 +1,810 @@
+{
+ "id": "possibility-storm-guilds-of-ravnica-1fe52",
+ "scored": "won if the game is won before an opponent takes a turn, or by its draw from an empty library",
+ "to_move": "Kenrith",
+ "commander": [
+  "Kenrith, the Returned King"
+ ],
+ "theme": "Possibility Storm - Guilds of Ravnica #04",
+ "shown": {
+  "hands": true,
+  "library": true
+ },
+ "view": {
+  "turn": 1,
+  "round": 6,
+  "phase": "MAIN1",
+  "active_player": "Kenrith",
+  "priority_player": "Kenrith",
+  "viewer": "Kenrith",
+  "is_your_turn": true,
+  "players": [
+   {
+    "name": "Kenrith",
+    "life": 20,
+    "alive": true,
+    "hand_count": 4,
+    "library_count": 20,
+    "lands_played_this_turn": 0,
+    "max_land_plays": 1,
+    "command_zone": [
+     {
+      "id": 44,
+      "name": "Kenrith, the Returned King",
+      "mana_cost": "{4}{W}",
+      "mana_value": 5,
+      "types": "Legendary Creature - Human Noble",
+      "is_commander": true,
+      "times_cast": 4,
+      "text": "{R}: All creatures gain trample and haste until end of turn.\\n{1}{G}: Put a +1/+1 counter on target creature.\\n{2}{W}: Target player gains 5 life.\\n{3}{U}: Target player draws a card.\\n{4}{B}: Put target creature card from a graveyard onto the battlefield under its owner's control."
+     }
+    ],
+    "battlefield": [
+     {
+      "id": 35,
+      "name": "Goblin",
+      "types": "Creature - Goblin",
+      "power": 0,
+      "toughness": 1
+     },
+     {
+      "id": 36,
+      "name": "Goblin",
+      "types": "Creature - Goblin",
+      "power": 0,
+      "toughness": 1
+     },
+     {
+      "id": 34,
+      "name": "Lazav, the Multifarious",
+      "types": "Legendary Creature - Shapeshifter",
+      "text": "When Lazav, the Multifarious enters, surveil 1. (Look at the top card of your library. You may put it into your graveyard.)\\n{X}: Lazav, the Multifarious becomes a copy of target creature card in your graveyard with mana value X, except its name is Lazav, the Multifarious, it's legendary in addition to its other types, and it has this ability.",
+      "power": 1,
+      "toughness": 3
+     },
+     {
+      "id": 37,
+      "name": "Gateway Plaza",
+      "types": "Land - Gate",
+      "text": "Gateway Plaza enters tapped.\\nWhen Gateway Plaza enters, sacrifice it unless you pay {1}.\\n{T}: Add one mana of any color."
+     },
+     {
+      "id": 38,
+      "name": "Gateway Plaza",
+      "types": "Land - Gate",
+      "text": "Gateway Plaza enters tapped.\\nWhen Gateway Plaza enters, sacrifice it unless you pay {1}.\\n{T}: Add one mana of any color."
+     },
+     {
+      "id": 39,
+      "name": "Gateway Plaza",
+      "types": "Land - Gate",
+      "text": "Gateway Plaza enters tapped.\\nWhen Gateway Plaza enters, sacrifice it unless you pay {1}.\\n{T}: Add one mana of any color."
+     },
+     {
+      "id": 40,
+      "name": "Mountain",
+      "types": "Basic Land - Mountain",
+      "text": "({T}: Add {R}.)"
+     },
+     {
+      "id": 41,
+      "name": "Mountain",
+      "types": "Basic Land - Mountain",
+      "text": "({T}: Add {R}.)"
+     },
+     {
+      "id": 42,
+      "name": "Mountain",
+      "types": "Basic Land - Mountain",
+      "text": "({T}: Add {R}.)"
+     },
+     {
+      "id": 43,
+      "name": "Mountain",
+      "types": "Basic Land - Mountain",
+      "text": "({T}: Add {R}.)"
+     }
+    ],
+    "lands_total": 7,
+    "lands_untapped": 7,
+    "mana_available": 7,
+    "mana_sources": [
+     "Gateway Plaza: {T}: Add one mana of any color.",
+     "Gateway Plaza: {T}: Add one mana of any color.",
+     "Gateway Plaza: {T}: Add one mana of any color.",
+     "Mountain: {T}: Add {R}.",
+     "Mountain: {T}: Add {R}.",
+     "Mountain: {T}: Add {R}.",
+     "Mountain: {T}: Add {R}."
+    ],
+    "graveyard": [
+     "Mist-Cloaked Herald",
+     "Isareth the Awakener",
+     "Siege-Gang Commander",
+     "Hungering Hydra",
+     "Truefire Captain",
+     "Ochran Assassin",
+     "Elenda, the Dusk Rose",
+     "Skirk Prospector",
+     "Cavalry Drillmaster"
+    ],
+    "graveyard_details": [
+     {
+      "name": "Mist-Cloaked Herald",
+      "types": "Creature - Merfolk Warrior",
+      "mana_value": 1
+     },
+     {
+      "name": "Isareth the Awakener",
+      "types": "Legendary Creature - Human Wizard",
+      "mana_value": 3
+     },
+     {
+      "name": "Siege-Gang Commander",
+      "types": "Creature - Goblin",
+      "mana_value": 5
+     },
+     {
+      "name": "Hungering Hydra",
+      "types": "Creature - Hydra",
+      "mana_value": 1
+     },
+     {
+      "name": "Truefire Captain",
+      "types": "Creature - Human Knight",
+      "mana_value": 4
+     },
+     {
+      "name": "Ochran Assassin",
+      "types": "Creature - Elf Assassin",
+      "mana_value": 3
+     },
+     {
+      "name": "Elenda, the Dusk Rose",
+      "types": "Legendary Creature - Vampire Knight",
+      "mana_value": 4
+     },
+     {
+      "name": "Skirk Prospector",
+      "types": "Creature - Goblin",
+      "mana_value": 1
+     },
+     {
+      "name": "Cavalry Drillmaster",
+      "types": "Creature - Human Knight",
+      "mana_value": 2
+     }
+    ],
+    "graveyard_count": 9,
+    "known_library": [
+     {
+      "name": "Plains",
+      "from_top": 1
+     },
+     {
+      "name": "Forest",
+      "from_bottom": 1
+     },
+     {
+      "name": "Island",
+      "from_top": 2
+     },
+     {
+      "name": "Mountain",
+      "from_bottom": 2
+     },
+     {
+      "name": "Swamp",
+      "from_top": 3
+     },
+     {
+      "name": "Swamp",
+      "from_bottom": 3
+     },
+     {
+      "name": "Mountain",
+      "from_top": 4
+     },
+     {
+      "name": "Island",
+      "from_bottom": 4
+     },
+     {
+      "name": "Forest",
+      "from_top": 5
+     },
+     {
+      "name": "Plains",
+      "from_bottom": 5
+     },
+     {
+      "name": "Plains",
+      "from_top": 6
+     },
+     {
+      "name": "Forest",
+      "from_bottom": 6
+     },
+     {
+      "name": "Island",
+      "from_top": 7
+     },
+     {
+      "name": "Mountain",
+      "from_bottom": 7
+     },
+     {
+      "name": "Swamp",
+      "from_top": 8
+     },
+     {
+      "name": "Swamp",
+      "from_bottom": 8
+     },
+     {
+      "name": "Mountain",
+      "from_top": 9
+     },
+     {
+      "name": "Island",
+      "from_bottom": 9
+     },
+     {
+      "name": "Forest",
+      "from_top": 10
+     },
+     {
+      "name": "Plains",
+      "from_bottom": 10
+     }
+    ]
+   },
+   {
+    "name": "Sisay",
+    "life": 15,
+    "alive": true,
+    "hand_count": 0,
+    "library_count": 20,
+    "lands_played_this_turn": 0,
+    "max_land_plays": 1,
+    "command_zone": [
+     {
+      "id": 72,
+      "name": "Sisay, Weatherlight Captain",
+      "mana_cost": "{2}{W}",
+      "mana_value": 3,
+      "types": "Legendary Creature - Human Soldier",
+      "is_commander": true,
+      "times_cast": 4,
+      "text": "Sisay, Weatherlight Captain gets +1/+1 for each color among other legendary permanents you control.\\n{W}{U}{B}{R}{G}: Search your library for a legendary permanent card with mana value less than Sisay's power, put that card onto the battlefield, then shuffle."
+     }
+    ],
+    "battlefield": [
+     {
+      "id": 67,
+      "name": "Amulet of Safekeeping",
+      "types": "Artifact",
+      "text": "Whenever you become the target of a spell or ability an opponent controls, counter that spell or ability unless its controller pays {1}.\\nCreature tokens get -1/-0."
+     },
+     {
+      "id": 68,
+      "name": "Windreader Sphinx",
+      "types": "Creature - Sphinx",
+      "text": "Flying\\nWhenever a creature with flying attacks, you may draw a card.",
+      "power": 3,
+      "toughness": 7,
+      "keywords": [
+       "Flying"
+      ]
+     },
+     {
+      "id": 69,
+      "name": "Demonlord Belzenlok",
+      "types": "Legendary Creature - Elder Demon",
+      "text": "Flying, trample\\nWhen Demonlord Belzenlok enters, exile cards from the top of your library until you exile a nonland card, then put that card into your hand. If the card's mana value is 4 or greater, repeat this process. Demonlord Belzenlok deals 1 damage to you for each card put into your hand this way.",
+      "power": 6,
+      "toughness": 6,
+      "keywords": [
+       "Flying",
+       "Trample"
+      ]
+     },
+     {
+      "id": 70,
+      "name": "Twilight Prophet",
+      "types": "Creature - Vampire Cleric",
+      "text": "Flying\\nAscend (If you control ten or more permanents, you get the city's blessing for the rest of the game.)\\nAt the beginning of your upkeep, if you have the city's blessing, reveal the top card of your library and put it into your hand. Each opponent loses X life and you gain X life, where X is that card's mana value.",
+      "power": 2,
+      "toughness": 4,
+      "keywords": [
+       "Flying",
+       "Ascend"
+      ]
+     },
+     {
+      "id": 71,
+      "name": "Dream Eater",
+      "types": "Creature - Nightmare Sphinx",
+      "text": "Flash\\nFlying\\nWhen Dream Eater enters, surveil 4. When you do, you may return target nonland permanent an opponent controls to its owner's hand. (To surveil 4, look at the top four cards of your library, then put any number of them into your graveyard and the rest on top of your library in any order.)",
+      "power": 4,
+      "toughness": 3,
+      "keywords": [
+       "Flash",
+       "Flying"
+      ]
+     }
+    ],
+    "lands_total": 0,
+    "lands_untapped": 0,
+    "mana_available": 0,
+    "graveyard": [],
+    "graveyard_count": 0
+   }
+  ],
+  "hand": [
+   {
+    "id": 1,
+    "name": "Legion Warboss",
+    "mana_cost": "{2}{R}",
+    "mana_value": 3,
+    "types": "Creature - Goblin Soldier",
+    "oracle_text": "Mentor (Whenever this creature attacks, put a +1/+1 counter on target attacking creature with lesser power.)\\nAt the beginning of combat on your turn, create a 1/1 red Goblin creature token. That token gains haste until end of turn and attacks this combat if able.",
+    "power": 2,
+    "toughness": 2
+   },
+   {
+    "id": 2,
+    "name": "Voracious Vampire",
+    "mana_cost": "{2}{B}",
+    "mana_value": 3,
+    "types": "Creature - Vampire Knight",
+    "oracle_text": "Menace\\nWhen Voracious Vampire enters, target Vampire you control gets +1/+1 and gains menace until end of turn.",
+    "power": 2,
+    "toughness": 2
+   },
+   {
+    "id": 3,
+    "name": "Jade Bearer",
+    "mana_cost": "{G}",
+    "mana_value": 1,
+    "types": "Creature - Merfolk Shaman",
+    "oracle_text": "When Jade Bearer enters, put a +1/+1 counter on another target Merfolk you control.",
+    "power": 1,
+    "toughness": 1
+   },
+   {
+    "id": 4,
+    "name": "Buccaneer's Bravado",
+    "mana_cost": "{1}{R}",
+    "mana_value": 2,
+    "types": "Instant",
+    "oracle_text": "Choose one —\\n• Target creature gets +1/+1 and gains first strike until end of turn.\\n• Target Pirate gets +1/+1 and gains double strike until end of turn."
+   }
+  ],
+  "stack": [],
+  "recent_log": [],
+  "log_size": 3,
+  "known_texts": {
+   "Mist-Cloaked Herald": "{U} [Creature - Merfolk Warrior 1/1] Mist-Cloaked Herald can't be blocked.",
+   "Isareth the Awakener": "{1}{B}{B} [Legendary Creature - Human Wizard 3/3] Deathtouch\\nWhenever Isareth the Awakener attacks, you may pay {X}. When you do, return target creature card with mana value X from your graveyard to the battlefield with a corpse counter on it. If that creature would leave the battlefield, exile it instead of putting it anywhere else.",
+   "Siege-Gang Commander": "{3}{R}{R} [Creature - Goblin 2/2] When Siege-Gang Commander enters, create three 1/1 red Goblin creature tokens.\\n{1}{R}, Sacrifice a Goblin: Siege-Gang Commander deals 2 damage to any target.",
+   "Hungering Hydra": "{X}{G} [Creature - Hydra 0/0] Hungering Hydra enters with X +1/+1 counters on it.\\nHungering Hydra can't be blocked by more than one creature.\\nWhenever Hungering Hydra is dealt damage, put that many +1/+1 counters on it. (It must survive the damage to get the counters.)",
+   "Truefire Captain": "{R}{R}{W}{W} [Creature - Human Knight 4/3] Mentor (Whenever this creature attacks, put a +1/+1 counter on target attacking creature with lesser power.)\\nWhenever Truefire Captain is dealt damage, it deals that much damage to target player.",
+   "Ochran Assassin": "{1}{B}{G} [Creature - Elf Assassin 1/1] Deathtouch\\nAll creatures able to block Ochran Assassin do so.",
+   "Elenda, the Dusk Rose": "{2}{W}{B} [Legendary Creature - Vampire Knight 1/1] Lifelink\\nWhenever another creature dies, put a +1/+1 counter on Elenda, the Dusk Rose.\\nWhen Elenda dies, create X 1/1 white Vampire creature tokens with lifelink, where X is Elenda's power.",
+   "Skirk Prospector": "{R} [Creature - Goblin 1/1] Sacrifice a Goblin: Add {R}.",
+   "Cavalry Drillmaster": "{1}{W} [Creature - Human Knight 2/1] When Cavalry Drillmaster enters, target creature gets +2/+0 and gains first strike until end of turn. (It deals combat damage before creatures without first strike.)"
+  }
+ },
+ "kind": {
+  "opponents": 1,
+  "their_life": {
+   "Sisay": 15
+  },
+  "won_by": [
+   "damage from spells and abilities"
+  ],
+  "plays": 6,
+  "questions": 11,
+  "extra_turns": 0,
+  "shuffles": 0,
+  "attack_wins": "no",
+  "forge_ai_wins_unopposed": false,
+  "random_wins_unopposed": "0/20"
+ },
+ "measure": {},
+ "proof": {
+  "book": [
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority (go on to the next step)",
+    "of": 6,
+    "then": 1
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Goblin 0/1: Don't attack / Goblin 0/1: Don't attack / Lazav, the Multifarious 1/3: Attack Sisay, 15 life, 4 untapped creature(s)",
+    "of": 6,
+    "then": 2
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Activate Lazav, the Multifarious: {X}: CARDNAME becomes a copy of target creature card in your graveyard with mana value X, except its name is Lazav, the Multifarious, it's legendary in addition to its other types, and it has this ability.",
+    "of": 3,
+    "then": 3
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Lazav, the Multifarious",
+     "Choose X",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "1",
+    "of": 5,
+    "then": 4
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Lazav, the Multifarious",
+     "Choose targets",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Skirk Prospector 1/1 (yours, Graveyard)",
+    "of": 3,
+    "then": 5
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 6
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Activate Skirk Prospector (Lazav, the Multifarious): Sacrifice a Goblin: Add {R}.",
+    "of": 4,
+    "then": 7
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "Lazav, the Multifarious",
+     "Sacrifice 1 to pay: Sacrifice a Goblin",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Goblin — Creature - Goblin (2 copies)",
+    "of": 2,
+    "then": 8
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Activate Skirk Prospector (Lazav, the Multifarious): Sacrifice a Goblin: Add {R}.",
+    "of": 4,
+    "then": 9
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "Lazav, the Multifarious",
+     "Sacrifice 1 to pay: Sacrifice a Goblin",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Goblin — Creature - Goblin",
+    "of": 2,
+    "then": 10
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Activate Lazav, the Multifarious: {X}: CARDNAME becomes a copy of target creature card in your graveyard with mana value X, except its name is Lazav, the Multifarious, it's legendary in addition to its other types, and it has this ability.",
+    "of": 4,
+    "then": 11
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Lazav, the Multifarious",
+     "Choose X",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "3",
+    "of": 5,
+    "then": 12
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Lazav, the Multifarious",
+     "Choose targets",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Ochran Assassin 1/1 (yours, Graveyard)",
+    "of": 2,
+    "then": 13
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Pass priority",
+    "of": 4,
+    "then": 14
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 15
+   },
+   {
+    "ask": [
+     "declare_blockers",
+     "",
+     "Declare blockers: one choice for each creature that can block",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Demonlord Belzenlok 6/6 [Flying, Trample]: Block Kenrith's Lazav, the Multifarious 1/1 [Deathtouch] (attacking you) / Dream Eater 4/3 [Flash, Flying]: Block Kenrith's Lazav, the Multifarious 1/1 [Deathtouch] (attacking you) / Twilight Prophet 2/4 [Ascend, Flying]: Block Kenrith's Lazav, the Multifarious 1/1 [Deathtouch] (attacking you) / Windreader Sphinx 3/7 [Flying]: Block Kenrith's Lazav, the Multifarious 1/1 [Deathtouch] (attacking you)": 16,
+     "Demonlord Belzenlok 6/6 [Flying, Trample]: Block Kenrith's Lazav, the Multifarious 1/1 [Deathtouch] (attacking you) / Dream Eater 4/3 [Flash, Flying]: Don't block / Twilight Prophet 2/4 [Ascend, Flying]: Block Kenrith's Lazav, the Multifarious 1/1 [Deathtouch] (attacking you) / Windreader Sphinx 3/7 [Flying]: Block Kenrith's Lazav, the Multifarious 1/1 [Deathtouch] (attacking you)": -1,
+     "Demonlord Belzenlok 6/6 [Flying, Trample]: Block Kenrith's Lazav, the Multifarious 1/1 [Deathtouch] (attacking you) / Dream Eater 4/3 [Flash, Flying]: Block Kenrith's Lazav, the Multifarious 1/1 [Deathtouch] (attacking you) / Twilight Prophet 2/4 [Ascend, Flying]: Don't block / Windreader Sphinx 3/7 [Flying]: Block Kenrith's Lazav, the Multifarious 1/1 [Deathtouch] (attacking you)": -1,
+     "Demonlord Belzenlok 6/6 [Flying, Trample]: Block Kenrith's Lazav, the Multifarious 1/1 [Deathtouch] (attacking you) / Dream Eater 4/3 [Flash, Flying]: Don't block / Twilight Prophet 2/4 [Ascend, Flying]: Don't block / Windreader Sphinx 3/7 [Flying]: Block Kenrith's Lazav, the Multifarious 1/1 [Deathtouch] (attacking you)": -1,
+     "Demonlord Belzenlok 6/6 [Flying, Trample]: Don't block / Dream Eater 4/3 [Flash, Flying]: Block Kenrith's Lazav, the Multifarious 1/1 [Deathtouch] (attacking you) / Twilight Prophet 2/4 [Ascend, Flying]: Block Kenrith's Lazav, the Multifarious 1/1 [Deathtouch] (attacking you) / Windreader Sphinx 3/7 [Flying]: Block Kenrith's Lazav, the Multifarious 1/1 [Deathtouch] (attacking you)": -1,
+     "Demonlord Belzenlok 6/6 [Flying, Trample]: Don't block / Dream Eater 4/3 [Flash, Flying]: Don't block / Twilight Prophet 2/4 [Ascend, Flying]: Block Kenrith's Lazav, the Multifarious 1/1 [Deathtouch] (attacking you) / Windreader Sphinx 3/7 [Flying]: Block Kenrith's Lazav, the Multifarious 1/1 [Deathtouch] (attacking you)": -1,
+     "Demonlord Belzenlok 6/6 [Flying, Trample]: Don't block / Dream Eater 4/3 [Flash, Flying]: Block Kenrith's Lazav, the Multifarious 1/1 [Deathtouch] (attacking you) / Twilight Prophet 2/4 [Ascend, Flying]: Don't block / Windreader Sphinx 3/7 [Flying]: Block Kenrith's Lazav, the Multifarious 1/1 [Deathtouch] (attacking you)": -1,
+     "Demonlord Belzenlok 6/6 [Flying, Trample]: Don't block / Dream Eater 4/3 [Flash, Flying]: Don't block / Twilight Prophet 2/4 [Ascend, Flying]: Don't block / Windreader Sphinx 3/7 [Flying]: Block Kenrith's Lazav, the Multifarious 1/1 [Deathtouch] (attacking you)": -1,
+     "Demonlord Belzenlok 6/6 [Flying, Trample]: Block Kenrith's Lazav, the Multifarious 1/1 [Deathtouch] (attacking you) / Dream Eater 4/3 [Flash, Flying]: Block Kenrith's Lazav, the Multifarious 1/1 [Deathtouch] (attacking you) / Twilight Prophet 2/4 [Ascend, Flying]: Block Kenrith's Lazav, the Multifarious 1/1 [Deathtouch] (attacking you) / Windreader Sphinx 3/7 [Flying]: Don't block": -1,
+     "Demonlord Belzenlok 6/6 [Flying, Trample]: Block Kenrith's Lazav, the Multifarious 1/1 [Deathtouch] (attacking you) / Dream Eater 4/3 [Flash, Flying]: Don't block / Twilight Prophet 2/4 [Ascend, Flying]: Block Kenrith's Lazav, the Multifarious 1/1 [Deathtouch] (attacking you) / Windreader Sphinx 3/7 [Flying]: Don't block": -1,
+     "Demonlord Belzenlok 6/6 [Flying, Trample]: Block Kenrith's Lazav, the Multifarious 1/1 [Deathtouch] (attacking you) / Dream Eater 4/3 [Flash, Flying]: Block Kenrith's Lazav, the Multifarious 1/1 [Deathtouch] (attacking you) / Twilight Prophet 2/4 [Ascend, Flying]: Don't block / Windreader Sphinx 3/7 [Flying]: Don't block": -1,
+     "Demonlord Belzenlok 6/6 [Flying, Trample]: Block Kenrith's Lazav, the Multifarious 1/1 [Deathtouch] (attacking you) / Dream Eater 4/3 [Flash, Flying]: Don't block / Twilight Prophet 2/4 [Ascend, Flying]: Don't block / Windreader Sphinx 3/7 [Flying]: Don't block": -1,
+     "Demonlord Belzenlok 6/6 [Flying, Trample]: Don't block / Dream Eater 4/3 [Flash, Flying]: Block Kenrith's Lazav, the Multifarious 1/1 [Deathtouch] (attacking you) / Twilight Prophet 2/4 [Ascend, Flying]: Block Kenrith's Lazav, the Multifarious 1/1 [Deathtouch] (attacking you) / Windreader Sphinx 3/7 [Flying]: Don't block": -1,
+     "Demonlord Belzenlok 6/6 [Flying, Trample]: Don't block / Dream Eater 4/3 [Flash, Flying]: Don't block / Twilight Prophet 2/4 [Ascend, Flying]: Block Kenrith's Lazav, the Multifarious 1/1 [Deathtouch] (attacking you) / Windreader Sphinx 3/7 [Flying]: Don't block": -1,
+     "Demonlord Belzenlok 6/6 [Flying, Trample]: Don't block / Dream Eater 4/3 [Flash, Flying]: Block Kenrith's Lazav, the Multifarious 1/1 [Deathtouch] (attacking you) / Twilight Prophet 2/4 [Ascend, Flying]: Don't block / Windreader Sphinx 3/7 [Flying]: Don't block": -1,
+     "Demonlord Belzenlok 6/6 [Flying, Trample]: Don't block / Dream Eater 4/3 [Flash, Flying]: Don't block / Twilight Prophet 2/4 [Ascend, Flying]: Don't block / Windreader Sphinx 3/7 [Flying]: Don't block": 25
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Activate Lazav, the Multifarious: {X}: CARDNAME becomes a copy of target creature card in your graveyard with mana value X, except its name is Lazav, the Multifarious, it's legendary in addition to its other types, and it has this ability.",
+    "of": 3,
+    "then": 17
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Lazav, the Multifarious",
+     "Choose X",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "4",
+    "of": 5,
+    "then": 18
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Lazav, the Multifarious",
+     "Choose targets",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Truefire Captain 4/3 (yours, Graveyard)",
+    "of": 2,
+    "then": 19
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pass priority",
+    "of": 1,
+    "then": 20
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Lazav, the Multifarious",
+     "Combat damage: 4 to divide among the blockers. How much to Demonlord Belzenlok 6/6 (Sisay's, Battlefield) (lethal is 6)?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "0",
+    "of": 5,
+    "then": 21
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Lazav, the Multifarious",
+     "Combat damage: 4 to divide among the blockers. How much to Dream Eater 4/3 (Sisay's, Battlefield) (lethal is 3)?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "0",
+    "of": 5,
+    "then": 22
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Lazav, the Multifarious",
+     "Combat damage: 4 to divide among the blockers. How much to Twilight Prophet 2/4 (Sisay's, Battlefield) (lethal is 4)?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "0",
+    "of": 5,
+    "then": 23
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Lazav, the Multifarious",
+     "Choose targets",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "Sisay, 15 life",
+    "of": 2,
+    "then": 24
+   },
+   {
+    "ask": [
+     "confirm",
+     "Amulet of Safekeeping",
+     "Pay to prevent an effect",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "Pay {1}",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "declare_blockers",
+     "",
+     "Declare blockers: one choice for each creature that can block",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Demonlord Belzenlok 6/6 [Flying, Trample]: Block Kenrith's Lazav, the Multifarious 1/1 [Deathtouch] (attacking you) / Dream Eater 4/3 [Flash, Flying]: Block Kenrith's Lazav, the Multifarious 1/1 [Deathtouch] (attacking you) / Twilight Prophet 2/4 [Ascend, Flying]: Block Kenrith's Lazav, the Multifarious 1/1 [Deathtouch] (attacking you) / Windreader Sphinx 3/7 [Flying]: Block Kenrith's Lazav, the Multifarious 1/1 [Deathtouch] (attacking you)": 16,
+     "Demonlord Belzenlok 6/6 [Flying, Trample]: Block Kenrith's Lazav, the Multifarious 1/1 [Deathtouch] (attacking you) / Dream Eater 4/3 [Flash, Flying]: Don't block / Twilight Prophet 2/4 [Ascend, Flying]: Block Kenrith's Lazav, the Multifarious 1/1 [Deathtouch] (attacking you) / Windreader Sphinx 3/7 [Flying]: Block Kenrith's Lazav, the Multifarious 1/1 [Deathtouch] (attacking you)": -1,
+     "Demonlord Belzenlok 6/6 [Flying, Trample]: Block Kenrith's Lazav, the Multifarious 1/1 [Deathtouch] (attacking you) / Dream Eater 4/3 [Flash, Flying]: Block Kenrith's Lazav, the Multifarious 1/1 [Deathtouch] (attacking you) / Twilight Prophet 2/4 [Ascend, Flying]: Don't block / Windreader Sphinx 3/7 [Flying]: Block Kenrith's Lazav, the Multifarious 1/1 [Deathtouch] (attacking you)": -1,
+     "Demonlord Belzenlok 6/6 [Flying, Trample]: Block Kenrith's Lazav, the Multifarious 1/1 [Deathtouch] (attacking you) / Dream Eater 4/3 [Flash, Flying]: Don't block / Twilight Prophet 2/4 [Ascend, Flying]: Don't block / Windreader Sphinx 3/7 [Flying]: Block Kenrith's Lazav, the Multifarious 1/1 [Deathtouch] (attacking you)": -1,
+     "Demonlord Belzenlok 6/6 [Flying, Trample]: Don't block / Dream Eater 4/3 [Flash, Flying]: Block Kenrith's Lazav, the Multifarious 1/1 [Deathtouch] (attacking you) / Twilight Prophet 2/4 [Ascend, Flying]: Block Kenrith's Lazav, the Multifarious 1/1 [Deathtouch] (attacking you) / Windreader Sphinx 3/7 [Flying]: Block Kenrith's Lazav, the Multifarious 1/1 [Deathtouch] (attacking you)": -1,
+     "Demonlord Belzenlok 6/6 [Flying, Trample]: Don't block / Dream Eater 4/3 [Flash, Flying]: Don't block / Twilight Prophet 2/4 [Ascend, Flying]: Block Kenrith's Lazav, the Multifarious 1/1 [Deathtouch] (attacking you) / Windreader Sphinx 3/7 [Flying]: Block Kenrith's Lazav, the Multifarious 1/1 [Deathtouch] (attacking you)": -1,
+     "Demonlord Belzenlok 6/6 [Flying, Trample]: Don't block / Dream Eater 4/3 [Flash, Flying]: Block Kenrith's Lazav, the Multifarious 1/1 [Deathtouch] (attacking you) / Twilight Prophet 2/4 [Ascend, Flying]: Don't block / Windreader Sphinx 3/7 [Flying]: Block Kenrith's Lazav, the Multifarious 1/1 [Deathtouch] (attacking you)": -1,
+     "Demonlord Belzenlok 6/6 [Flying, Trample]: Don't block / Dream Eater 4/3 [Flash, Flying]: Don't block / Twilight Prophet 2/4 [Ascend, Flying]: Don't block / Windreader Sphinx 3/7 [Flying]: Block Kenrith's Lazav, the Multifarious 1/1 [Deathtouch] (attacking you)": -1,
+     "Demonlord Belzenlok 6/6 [Flying, Trample]: Block Kenrith's Lazav, the Multifarious 1/1 [Deathtouch] (attacking you) / Dream Eater 4/3 [Flash, Flying]: Block Kenrith's Lazav, the Multifarious 1/1 [Deathtouch] (attacking you) / Twilight Prophet 2/4 [Ascend, Flying]: Block Kenrith's Lazav, the Multifarious 1/1 [Deathtouch] (attacking you) / Windreader Sphinx 3/7 [Flying]: Don't block": -1,
+     "Demonlord Belzenlok 6/6 [Flying, Trample]: Block Kenrith's Lazav, the Multifarious 1/1 [Deathtouch] (attacking you) / Dream Eater 4/3 [Flash, Flying]: Don't block / Twilight Prophet 2/4 [Ascend, Flying]: Block Kenrith's Lazav, the Multifarious 1/1 [Deathtouch] (attacking you) / Windreader Sphinx 3/7 [Flying]: Don't block": -1,
+     "Demonlord Belzenlok 6/6 [Flying, Trample]: Block Kenrith's Lazav, the Multifarious 1/1 [Deathtouch] (attacking you) / Dream Eater 4/3 [Flash, Flying]: Block Kenrith's Lazav, the Multifarious 1/1 [Deathtouch] (attacking you) / Twilight Prophet 2/4 [Ascend, Flying]: Don't block / Windreader Sphinx 3/7 [Flying]: Don't block": -1,
+     "Demonlord Belzenlok 6/6 [Flying, Trample]: Block Kenrith's Lazav, the Multifarious 1/1 [Deathtouch] (attacking you) / Dream Eater 4/3 [Flash, Flying]: Don't block / Twilight Prophet 2/4 [Ascend, Flying]: Don't block / Windreader Sphinx 3/7 [Flying]: Don't block": -1,
+     "Demonlord Belzenlok 6/6 [Flying, Trample]: Don't block / Dream Eater 4/3 [Flash, Flying]: Block Kenrith's Lazav, the Multifarious 1/1 [Deathtouch] (attacking you) / Twilight Prophet 2/4 [Ascend, Flying]: Block Kenrith's Lazav, the Multifarious 1/1 [Deathtouch] (attacking you) / Windreader Sphinx 3/7 [Flying]: Don't block": -1,
+     "Demonlord Belzenlok 6/6 [Flying, Trample]: Don't block / Dream Eater 4/3 [Flash, Flying]: Don't block / Twilight Prophet 2/4 [Ascend, Flying]: Block Kenrith's Lazav, the Multifarious 1/1 [Deathtouch] (attacking you) / Windreader Sphinx 3/7 [Flying]: Don't block": -1,
+     "Demonlord Belzenlok 6/6 [Flying, Trample]: Don't block / Dream Eater 4/3 [Flash, Flying]: Block Kenrith's Lazav, the Multifarious 1/1 [Deathtouch] (attacking you) / Twilight Prophet 2/4 [Ascend, Flying]: Don't block / Windreader Sphinx 3/7 [Flying]: Don't block": -1,
+     "Demonlord Belzenlok 6/6 [Flying, Trample]: Don't block / Dream Eater 4/3 [Flash, Flying]: Don't block / Twilight Prophet 2/4 [Ascend, Flying]: Don't block / Windreader Sphinx 3/7 [Flying]: Don't block": 26
+    }
+   },
+   {
+    "ask": [
+     "declare_blockers",
+     "",
+     "Declare blockers: one choice for each creature that can block",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Demonlord Belzenlok 6/6 [Flying, Trample]: Block Kenrith's Lazav, the Multifarious 1/1 [Deathtouch] (attacking you) / Dream Eater 4/3 [Flash, Flying]: Block Kenrith's Lazav, the Multifarious 1/1 [Deathtouch] (attacking you) / Twilight Prophet 2/4 [Ascend, Flying]: Block Kenrith's Lazav, the Multifarious 1/1 [Deathtouch] (attacking you) / Windreader Sphinx 3/7 [Flying]: Block Kenrith's Lazav, the Multifarious 1/1 [Deathtouch] (attacking you)": 16,
+     "Demonlord Belzenlok 6/6 [Flying, Trample]: Block Kenrith's Lazav, the Multifarious 1/1 [Deathtouch] (attacking you) / Dream Eater 4/3 [Flash, Flying]: Don't block / Twilight Prophet 2/4 [Ascend, Flying]: Block Kenrith's Lazav, the Multifarious 1/1 [Deathtouch] (attacking you) / Windreader Sphinx 3/7 [Flying]: Block Kenrith's Lazav, the Multifarious 1/1 [Deathtouch] (attacking you)": 16,
+     "Demonlord Belzenlok 6/6 [Flying, Trample]: Block Kenrith's Lazav, the Multifarious 1/1 [Deathtouch] (attacking you) / Dream Eater 4/3 [Flash, Flying]: Block Kenrith's Lazav, the Multifarious 1/1 [Deathtouch] (attacking you) / Twilight Prophet 2/4 [Ascend, Flying]: Don't block / Windreader Sphinx 3/7 [Flying]: Block Kenrith's Lazav, the Multifarious 1/1 [Deathtouch] (attacking you)": 16,
+     "Demonlord Belzenlok 6/6 [Flying, Trample]: Block Kenrith's Lazav, the Multifarious 1/1 [Deathtouch] (attacking you) / Dream Eater 4/3 [Flash, Flying]: Don't block / Twilight Prophet 2/4 [Ascend, Flying]: Don't block / Windreader Sphinx 3/7 [Flying]: Block Kenrith's Lazav, the Multifarious 1/1 [Deathtouch] (attacking you)": 16,
+     "Demonlord Belzenlok 6/6 [Flying, Trample]: Don't block / Dream Eater 4/3 [Flash, Flying]: Block Kenrith's Lazav, the Multifarious 1/1 [Deathtouch] (attacking you) / Twilight Prophet 2/4 [Ascend, Flying]: Block Kenrith's Lazav, the Multifarious 1/1 [Deathtouch] (attacking you) / Windreader Sphinx 3/7 [Flying]: Block Kenrith's Lazav, the Multifarious 1/1 [Deathtouch] (attacking you)": 16,
+     "Demonlord Belzenlok 6/6 [Flying, Trample]: Don't block / Dream Eater 4/3 [Flash, Flying]: Don't block / Twilight Prophet 2/4 [Ascend, Flying]: Block Kenrith's Lazav, the Multifarious 1/1 [Deathtouch] (attacking you) / Windreader Sphinx 3/7 [Flying]: Block Kenrith's Lazav, the Multifarious 1/1 [Deathtouch] (attacking you)": 16,
+     "Demonlord Belzenlok 6/6 [Flying, Trample]: Don't block / Dream Eater 4/3 [Flash, Flying]: Block Kenrith's Lazav, the Multifarious 1/1 [Deathtouch] (attacking you) / Twilight Prophet 2/4 [Ascend, Flying]: Don't block / Windreader Sphinx 3/7 [Flying]: Block Kenrith's Lazav, the Multifarious 1/1 [Deathtouch] (attacking you)": 16,
+     "Demonlord Belzenlok 6/6 [Flying, Trample]: Don't block / Dream Eater 4/3 [Flash, Flying]: Don't block / Twilight Prophet 2/4 [Ascend, Flying]: Don't block / Windreader Sphinx 3/7 [Flying]: Block Kenrith's Lazav, the Multifarious 1/1 [Deathtouch] (attacking you)": 16,
+     "Demonlord Belzenlok 6/6 [Flying, Trample]: Block Kenrith's Lazav, the Multifarious 1/1 [Deathtouch] (attacking you) / Dream Eater 4/3 [Flash, Flying]: Block Kenrith's Lazav, the Multifarious 1/1 [Deathtouch] (attacking you) / Twilight Prophet 2/4 [Ascend, Flying]: Block Kenrith's Lazav, the Multifarious 1/1 [Deathtouch] (attacking you) / Windreader Sphinx 3/7 [Flying]: Don't block": 16,
+     "Demonlord Belzenlok 6/6 [Flying, Trample]: Block Kenrith's Lazav, the Multifarious 1/1 [Deathtouch] (attacking you) / Dream Eater 4/3 [Flash, Flying]: Don't block / Twilight Prophet 2/4 [Ascend, Flying]: Block Kenrith's Lazav, the Multifarious 1/1 [Deathtouch] (attacking you) / Windreader Sphinx 3/7 [Flying]: Don't block": 16,
+     "Demonlord Belzenlok 6/6 [Flying, Trample]: Block Kenrith's Lazav, the Multifarious 1/1 [Deathtouch] (attacking you) / Dream Eater 4/3 [Flash, Flying]: Block Kenrith's Lazav, the Multifarious 1/1 [Deathtouch] (attacking you) / Twilight Prophet 2/4 [Ascend, Flying]: Don't block / Windreader Sphinx 3/7 [Flying]: Don't block": 16,
+     "Demonlord Belzenlok 6/6 [Flying, Trample]: Block Kenrith's Lazav, the Multifarious 1/1 [Deathtouch] (attacking you) / Dream Eater 4/3 [Flash, Flying]: Don't block / Twilight Prophet 2/4 [Ascend, Flying]: Don't block / Windreader Sphinx 3/7 [Flying]: Don't block": 16,
+     "Demonlord Belzenlok 6/6 [Flying, Trample]: Don't block / Dream Eater 4/3 [Flash, Flying]: Block Kenrith's Lazav, the Multifarious 1/1 [Deathtouch] (attacking you) / Twilight Prophet 2/4 [Ascend, Flying]: Block Kenrith's Lazav, the Multifarious 1/1 [Deathtouch] (attacking you) / Windreader Sphinx 3/7 [Flying]: Don't block": 16,
+     "Demonlord Belzenlok 6/6 [Flying, Trample]: Don't block / Dream Eater 4/3 [Flash, Flying]: Don't block / Twilight Prophet 2/4 [Ascend, Flying]: Block Kenrith's Lazav, the Multifarious 1/1 [Deathtouch] (attacking you) / Windreader Sphinx 3/7 [Flying]: Don't block": 16,
+     "Demonlord Belzenlok 6/6 [Flying, Trample]: Don't block / Dream Eater 4/3 [Flash, Flying]: Block Kenrith's Lazav, the Multifarious 1/1 [Deathtouch] (attacking you) / Twilight Prophet 2/4 [Ascend, Flying]: Don't block / Windreader Sphinx 3/7 [Flying]: Don't block": 16,
+     "Demonlord Belzenlok 6/6 [Flying, Trample]: Don't block / Dream Eater 4/3 [Flash, Flying]: Don't block / Twilight Prophet 2/4 [Ascend, Flying]: Don't block / Windreader Sphinx 3/7 [Flying]: Don't block": 16
+    }
+   }
+  ],
+  "cards": [
+   "Lazav, the Multifarious",
+   "Skirk Prospector"
+  ],
+  "library": "shown",
+  "runs": 48,
+  "opponents_questions": 3,
+  "whole": true
+ },
+ "source": {
+  "published": "Possibility Storm - Guilds of Ravnica #04",
+  "url": "https://i2.wp.com/www.possibilitystorm.com/wp-content/uploads/2018/10/086.-GRN4.jpg"
+ },
+ "position": {
+  "names": [
+   "Kenrith",
+   "Sisay"
+  ],
+  "round": 6,
+  "board": [
+   "p0life=20",
+   "p1life=15",
+   "turn=1",
+   "activeplayer=p0",
+   "activephase=MAIN1",
+   "p0hand=Legion Warboss;Voracious Vampire;Jade Bearer;Buccaneer's Bravado",
+   "p0graveyard=Mist-Cloaked Herald;Isareth the Awakener;Siege-Gang Commander;Hungering Hydra;Truefire Captain;Ochran Assassin;Elenda, the Dusk Rose;Skirk Prospector;Cavalry Drillmaster",
+   "p0battlefield=Lazav, the Multifarious;t:Goblin,P:1,T:1,Cost:no cost,Color:R,Types:Creature-Goblin,Keywords:,Image:r_1_1_goblin_grn;t:Goblin,P:1,T:1,Cost:no cost,Color:R,Types:Creature-Goblin,Keywords:,Image:r_1_1_goblin_grn;Gateway Plaza|NoETBTrigs;Gateway Plaza|NoETBTrigs;Gateway Plaza|NoETBTrigs;Mountain|Set:GRN;Mountain|Set:GRN;Mountain|Set:GRN;Mountain|Set:GRN",
+   "p1battlefield=Amulet of Safekeeping;Windreader Sphinx;Demonlord Belzenlok;Twilight Prophet;Dream Eater",
+   "p0library=Plains;Island;Swamp;Mountain;Forest;Plains;Island;Swamp;Mountain;Forest;Plains;Island;Swamp;Mountain;Forest;Plains;Island;Swamp;Mountain;Forest",
+   "p1library=Plains;Island;Swamp;Mountain;Forest;Plains;Island;Swamp;Mountain;Forest;Plains;Island;Swamp;Mountain;Forest;Plains;Island;Swamp;Mountain;Forest",
+   "p0command=Kenrith, the Returned King|IsCommander",
+   "p1command=Sisay, Weatherlight Captain|IsCommander"
+  ],
+  "copies": [],
+  "commander_damage": [],
+  "commander_casts": [
+   {
+    "owner": 0,
+    "commander": "Kenrith, the Returned King",
+    "n": 4
+   },
+   {
+    "owner": 1,
+    "commander": "Sisay, Weatherlight Captain",
+    "n": 4
+   }
+  ]
+ }
+}

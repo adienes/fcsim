@@ -1,0 +1,731 @@
+{
+ "id": "possibility-storm-hour-of-devastation-62c1a",
+ "scored": "won if the game is won before an opponent takes a turn, or by its draw from an empty library",
+ "to_move": "Riku of Two Reflections",
+ "commander": [
+  "Riku of Two Reflections"
+ ],
+ "theme": "Possibility Storm - Hour of Devastation #03",
+ "shown": {
+  "hands": true,
+  "library": true
+ },
+ "view": {
+  "turn": 1,
+  "round": 6,
+  "phase": "MAIN1",
+  "active_player": "Riku of Two Reflections",
+  "priority_player": "Riku of Two Reflections",
+  "viewer": "Riku of Two Reflections",
+  "is_your_turn": true,
+  "players": [
+   {
+    "name": "Riku of Two Reflections",
+    "life": 20,
+    "alive": true,
+    "hand_count": 4,
+    "library_count": 41,
+    "lands_played_this_turn": 0,
+    "max_land_plays": 1,
+    "command_zone": [
+     {
+      "id": 59,
+      "name": "Riku of Two Reflections",
+      "mana_cost": "{2}{G}{U}{R}",
+      "mana_value": 5,
+      "types": "Legendary Creature - Human Wizard",
+      "is_commander": true,
+      "times_cast": 4,
+      "text": "Whenever you cast an instant or sorcery spell, you may pay {U}{R}. If you do, copy that spell. You may choose new targets for the copy.\\nWhenever another nontoken creature you control enters, you may pay {G}{U}. If you do, create a token that's a copy of that creature."
+     }
+    ],
+    "battlefield": [
+     {
+      "id": 46,
+      "name": "Lumbering Falls",
+      "types": "Land",
+      "text": "This land enters tapped.\\n{T}: Add {G} or {U}.\\n{2}{G}{U}: Until end of turn, this land becomes a 3/3 green and blue Elemental creature with hexproof. It's still a land."
+     },
+     {
+      "id": 47,
+      "name": "Lumbering Falls",
+      "types": "Land",
+      "text": "This land enters tapped.\\n{T}: Add {G} or {U}.\\n{2}{G}{U}: Until end of turn, this land becomes a 3/3 green and blue Elemental creature with hexproof. It's still a land."
+     },
+     {
+      "id": 48,
+      "name": "Lumbering Falls",
+      "types": "Land",
+      "text": "This land enters tapped.\\n{T}: Add {G} or {U}.\\n{2}{G}{U}: Until end of turn, this land becomes a 3/3 green and blue Elemental creature with hexproof. It's still a land."
+     },
+     {
+      "id": 49,
+      "name": "Lumbering Falls",
+      "types": "Land",
+      "text": "This land enters tapped.\\n{T}: Add {G} or {U}.\\n{2}{G}{U}: Until end of turn, this land becomes a 3/3 green and blue Elemental creature with hexproof. It's still a land."
+     },
+     {
+      "id": 50,
+      "name": "Spirebluff Canal",
+      "types": "Land",
+      "text": "Spirebluff Canal enters tapped unless you control two or fewer other lands.\\n{T}: Add {U} or {R}."
+     },
+     {
+      "id": 51,
+      "name": "Spirebluff Canal",
+      "types": "Land",
+      "text": "Spirebluff Canal enters tapped unless you control two or fewer other lands.\\n{T}: Add {U} or {R}."
+     },
+     {
+      "id": 52,
+      "name": "Spirebluff Canal",
+      "types": "Land",
+      "text": "Spirebluff Canal enters tapped unless you control two or fewer other lands.\\n{T}: Add {U} or {R}."
+     },
+     {
+      "id": 53,
+      "name": "Shrine of the Forsaken Gods",
+      "types": "Land",
+      "text": "{T}: Add {C}.\\n{T}: Add {C}{C}. Spend this mana only to cast colorless spells. Activate only if you control seven or more lands."
+     },
+     {
+      "id": 54,
+      "name": "Shrine of the Forsaken Gods",
+      "types": "Land",
+      "text": "{T}: Add {C}.\\n{T}: Add {C}{C}. Spend this mana only to cast colorless spells. Activate only if you control seven or more lands."
+     },
+     {
+      "id": 55,
+      "name": "Chandra, Flamecaller",
+      "types": "Legendary Planeswalker - Chandra",
+      "text": "[+1]: Create two 3/1 red Elemental creature tokens with haste. Exile them at the beginning of the next end step.\\n[0]: Discard all the cards in your hand, then draw that many cards plus one.\\n[-X]: Chandra, Flamecaller deals X damage to each creature.",
+      "counters": {
+       "Loyalty": 3
+      }
+     },
+     {
+      "id": 56,
+      "name": "Nissa, Vital Force",
+      "types": "Legendary Planeswalker - Nissa",
+      "text": "[+1]: Untap target land you control. Until your next turn, it becomes a 5/5 Elemental creature with haste. It's still a land.\\n[-3]: Return target permanent card from your graveyard to your hand.\\n[-6]: You get an emblem with \"Whenever a land you control enters, you may draw a card.\"",
+      "counters": {
+       "Loyalty": 6
+      }
+     },
+     {
+      "id": 57,
+      "name": "Vizier of the Menagerie",
+      "types": "Creature - Snake Cleric",
+      "text": "You may look at the top card of your library any time.\\nYou may cast creature spells from the top of your library.\\nYou may spend mana as though it were mana of any type to cast creature spells.",
+      "power": 2,
+      "toughness": 3,
+      "counters": {
+       "-1/-1": 1
+      }
+     },
+     {
+      "id": 58,
+      "name": "Cunning Survivor",
+      "types": "Creature - Human Warrior",
+      "text": "Whenever you cycle or discard a card, Cunning Survivor gets +1/+0 until end of turn and can't be blocked this turn.",
+      "power": 1,
+      "toughness": 3
+     }
+    ],
+    "lands_total": 9,
+    "lands_untapped": 9,
+    "mana_available": 11,
+    "mana_sources": [
+     "Lumbering Falls: {T}: Add {G} or {U}.",
+     "Lumbering Falls: {T}: Add {G} or {U}.",
+     "Lumbering Falls: {T}: Add {G} or {U}.",
+     "Lumbering Falls: {T}: Add {G} or {U}.",
+     "Spirebluff Canal: {T}: Add {U} or {R}.",
+     "Spirebluff Canal: {T}: Add {U} or {R}.",
+     "Spirebluff Canal: {T}: Add {U} or {R}.",
+     "Shrine of the Forsaken Gods: {T}: Add {C}. / {T}: Add {C}{C}. Spend this mana only to cast colorless spells. Activate only if you control seven or more lands.",
+     "Shrine of the Forsaken Gods: {T}: Add {C}. / {T}: Add {C}{C}. Spend this mana only to cast colorless spells. Activate only if you control seven or more lands."
+    ],
+    "graveyard": [],
+    "graveyard_count": 0,
+    "known_library": [
+     {
+      "name": "Glorybringer",
+      "from_top": 1
+     },
+     {
+      "name": "Mountain",
+      "from_bottom": 1
+     },
+     {
+      "name": "Mountain",
+      "from_top": 2
+     },
+     {
+      "name": "Mountain",
+      "from_bottom": 2
+     },
+     {
+      "name": "Mountain",
+      "from_top": 3
+     },
+     {
+      "name": "Mountain",
+      "from_bottom": 3
+     },
+     {
+      "name": "Mountain",
+      "from_top": 4
+     },
+     {
+      "name": "Mountain",
+      "from_bottom": 4
+     },
+     {
+      "name": "Mountain",
+      "from_top": 5
+     },
+     {
+      "name": "Mountain",
+      "from_bottom": 5
+     },
+     {
+      "name": "Mountain",
+      "from_top": 6
+     },
+     {
+      "name": "Mountain",
+      "from_bottom": 6
+     },
+     {
+      "name": "Mountain",
+      "from_top": 7
+     },
+     {
+      "name": "Mountain",
+      "from_bottom": 7
+     },
+     {
+      "name": "Mountain",
+      "from_top": 8
+     },
+     {
+      "name": "Mountain",
+      "from_bottom": 8
+     },
+     {
+      "name": "Mountain",
+      "from_top": 9
+     },
+     {
+      "name": "Mountain",
+      "from_bottom": 9
+     },
+     {
+      "name": "Mountain",
+      "from_top": 10
+     },
+     {
+      "name": "Mountain",
+      "from_bottom": 10
+     },
+     {
+      "name": "Mountain",
+      "from_top": 11
+     },
+     {
+      "name": "Mountain",
+      "from_bottom": 11
+     },
+     {
+      "name": "Mountain",
+      "from_top": 12
+     },
+     {
+      "name": "Mountain",
+      "from_bottom": 12
+     },
+     {
+      "name": "Mountain",
+      "from_top": 13
+     },
+     {
+      "name": "Mountain",
+      "from_bottom": 13
+     },
+     {
+      "name": "Mountain",
+      "from_top": 14
+     },
+     {
+      "name": "Mountain",
+      "from_bottom": 14
+     },
+     {
+      "name": "Mountain",
+      "from_top": 15
+     },
+     {
+      "name": "Mountain",
+      "from_bottom": 15
+     },
+     {
+      "name": "Mountain",
+      "from_top": 16
+     },
+     {
+      "name": "Mountain",
+      "from_bottom": 16
+     },
+     {
+      "name": "Mountain",
+      "from_top": 17
+     },
+     {
+      "name": "Mountain",
+      "from_bottom": 17
+     },
+     {
+      "name": "Mountain",
+      "from_top": 18
+     },
+     {
+      "name": "Mountain",
+      "from_bottom": 18
+     },
+     {
+      "name": "Mountain",
+      "from_top": 19
+     },
+     {
+      "name": "Mountain",
+      "from_bottom": 19
+     },
+     {
+      "name": "Mountain",
+      "from_top": 20
+     },
+     {
+      "name": "Mountain",
+      "from_bottom": 20
+     },
+     {
+      "name": "Mountain",
+      "from_top": 21
+     }
+    ]
+   },
+   {
+    "name": "Wrexial",
+    "life": 17,
+    "alive": true,
+    "hand_count": 0,
+    "library_count": 20,
+    "lands_played_this_turn": 0,
+    "max_land_plays": 1,
+    "command_zone": [
+     {
+      "id": 85,
+      "name": "Wrexial, the Risen Deep",
+      "mana_cost": "{3}{U}{U}{B}",
+      "mana_value": 6,
+      "types": "Legendary Creature - Kraken",
+      "is_commander": true,
+      "times_cast": 4,
+      "text": "Islandwalk, swampwalk (This creature can't be blocked as long as defending player controls an Island or a Swamp.)\\nWhenever Wrexial, the Risen Deep deals combat damage to a player, you may cast target instant or sorcery card from that player's graveyard without paying its mana cost. If that spell would be put into a graveyard this turn, exile it instead."
+     }
+    ],
+    "battlefield": [
+     {
+      "id": 82,
+      "name": "Decimator Beetle",
+      "types": "Creature - Insect",
+      "text": "When Decimator Beetle enters, put a -1/-1 counter on target creature you control.\\nWhenever Decimator Beetle attacks, remove a -1/-1 counter from target creature you control and put a -1/-1 counter on up to one target creature defending player controls.",
+      "power": 4,
+      "toughness": 5
+     },
+     {
+      "id": 83,
+      "name": "Glyph Keeper",
+      "types": "Creature - Sphinx",
+      "text": "Flying\\nWhenever Glyph Keeper becomes the target of a spell or ability for the first time each turn, counter that spell or ability.\\nEmbalm {5}{U}{U} ({5}{U}{U}, Exile this card from your graveyard: Create a token that's a copy of it, except it's a white Zombie Sphinx with no mana cost. Embalm only as a sorcery.)",
+      "power": 5,
+      "toughness": 3,
+      "keywords": [
+       "Flying",
+       "Embalm {5}{U}{U}"
+      ]
+     },
+     {
+      "id": 84,
+      "name": "Blisterpod",
+      "types": "Creature - Eldrazi Drone",
+      "text": "Devoid (This card has no color.)\\nWhen Blisterpod dies, create a 1/1 colorless Eldrazi Scion creature token. It has \"Sacrifice this creature: Add {C}.\"",
+      "power": 1,
+      "toughness": 1,
+      "keywords": [
+       "Devoid"
+      ]
+     }
+    ],
+    "lands_total": 0,
+    "lands_untapped": 0,
+    "mana_available": 0,
+    "graveyard": [],
+    "graveyard_count": 0
+   }
+  ],
+  "hand": [
+   {
+    "id": 1,
+    "name": "Kozilek, the Great Distortion",
+    "mana_cost": "{8}{C}{C}",
+    "mana_value": 10,
+    "types": "Legendary Creature - Eldrazi",
+    "oracle_text": "When you cast this spell, if you have fewer than seven cards in hand, draw cards equal to the difference.\\nMenace\\nDiscard a card with mana value X: Counter target spell with mana value X.",
+    "power": 12,
+    "toughness": 12
+   },
+   {
+    "id": 2,
+    "name": "Prophetic Ravings",
+    "mana_cost": "{R}",
+    "mana_value": 1,
+    "types": "Enchantment - Aura",
+    "oracle_text": "Enchant creature\\nEnchanted creature has haste and \"{T}, Discard a card: Draw a card.\""
+   },
+   {
+    "id": 3,
+    "name": "Sweltering Suns",
+    "mana_cost": "{1}{R}{R}",
+    "mana_value": 3,
+    "types": "Sorcery",
+    "oracle_text": "Sweltering Suns deals 3 damage to each creature.\\nCycling {3} ({3}, Discard this card: Draw a card.)"
+   },
+   {
+    "id": 4,
+    "name": "Walking Ballista",
+    "mana_cost": "{X}{X}",
+    "mana_value": 0,
+    "types": "Artifact Creature - Construct",
+    "oracle_text": "Walking Ballista enters with X +1/+1 counters on it.\\n{4}: Put a +1/+1 counter on Walking Ballista.\\nRemove a +1/+1 counter from Walking Ballista: It deals 1 damage to any target.",
+    "power": 0,
+    "toughness": 0
+   }
+  ],
+  "stack": [],
+  "recent_log": [],
+  "log_size": 12,
+  "known_texts": {
+   "Glorybringer": "{3}{R}{R} [Creature - Dragon 4/4] Flying, haste\\nYou may exert Glorybringer as it attacks. When you do, it deals 4 damage to target non-Dragon creature an opponent controls. (An exerted creature won't untap during your next untap step.)"
+  }
+ },
+ "kind": {
+  "opponents": 1,
+  "their_life": {
+   "Wrexial": 17
+  },
+  "won_by": [
+   "combat damage"
+  ],
+  "plays": 15,
+  "questions": 18,
+  "extra_turns": 0,
+  "shuffles": 0,
+  "attack_wins": "no",
+  "forge_ai_wins_unopposed": false,
+  "random_wins_unopposed": "0/20"
+ },
+ "measure": {},
+ "proof": {
+  "book": [
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Prophetic Ravings {R}",
+    "of": 16,
+    "then": 1
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Prophetic Ravings",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Vizier of the Menagerie 2/3 (yours, Battlefield)",
+    "of": 5,
+    "then": 2
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 6,
+    "then": 3
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Activate Prophetic Ravings (Vizier of the Menagerie): {T}, Discard a card: Draw a card.",
+    "of": 16,
+    "then": 4
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "Vizier of the Menagerie",
+     "Discard 1 to pay: Discard a card",
+     "MAIN1"
+    ],
+    "say": "Sweltering Suns {1}{R}{R} — Sorcery",
+    "of": 3,
+    "then": 5
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 5,
+    "then": 6
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 5,
+    "then": 7
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Kozilek, the Great Distortion {8}{C}{C}",
+    "of": 13,
+    "then": 8
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Activate Chandra, Flamecaller: 0: Discard all the cards in your hand, then draw that many cards plus one.",
+    "of": 12,
+    "then": 9
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Activate Nissa, Vital Force: -3: Return target permanent card from your graveyard to your hand.",
+    "of": 12,
+    "then": 10
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Nissa, Vital Force",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Walking Ballista 0/0 (yours, Graveyard)",
+    "of": 3,
+    "then": 11
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Walking Ballista {X}{X}",
+    "of": 10,
+    "then": 12
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Activate Kozilek, the Great Distortion: Discard a card with mana value X card: Counter target spell with mana value X.",
+    "of": 2,
+    "then": 13
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Activate Kozilek, the Great Distortion: Discard a card with mana value X card: Counter target spell with mana value X.",
+    "of": 2,
+    "then": 14
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Activate Kozilek, the Great Distortion: Discard a card with mana value X card: Counter target spell with mana value X.",
+    "of": 2,
+    "then": 15
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Activate Kozilek, the Great Distortion: Discard a card with mana value X card: Counter target spell with mana value X.",
+    "of": 2,
+    "then": 16
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Activate Kozilek, the Great Distortion: Discard a card with mana value X card: Counter target spell with mana value X.",
+    "of": 2,
+    "then": 17
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Activate Kozilek, the Great Distortion: Discard a card with mana value X card: Counter target spell with mana value X.",
+    "of": 2,
+    "then": 18
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Activate Kozilek, the Great Distortion: Discard a card with mana value X card: Counter target spell with mana value X.",
+    "of": 2,
+    "then": 19
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Activate Kozilek, the Great Distortion: Discard a card with mana value X card: Counter target spell with mana value X.",
+    "of": 2,
+    "then": 20
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Cunning Survivor 17/3: Attack Wrexial, 17 life, 3 untapped creature(s)",
+    "of": 2,
+    "then": -1
+   }
+  ],
+  "cards": [
+   "Chandra, Flamecaller",
+   "Kozilek, the Great Distortion",
+   "Nissa, Vital Force",
+   "Prophetic Ravings",
+   "Walking Ballista"
+  ],
+  "library": "shown",
+  "runs": 3,
+  "opponents_questions": 0,
+  "whole": true
+ },
+ "source": {
+  "published": "Possibility Storm - Hour of Devastation #03",
+  "url": "http://www.possibilitystorm.com/wp-content/uploads/2017/08/HOU3.jpg"
+ },
+ "position": {
+  "names": [
+   "Riku of Two Reflections",
+   "Wrexial"
+  ],
+  "round": 6,
+  "board": [
+   "p0life=20",
+   "p1life=17",
+   "activeplayer=p0",
+   "activephase=MAIN1",
+   "p0hand=Kozilek, the Great Distortion;Prophetic Ravings;Sweltering Suns;Walking Ballista",
+   "p0library=Glorybringer;Mountain;Mountain;Mountain;Mountain;Mountain;Mountain;Mountain;Mountain;Mountain;Mountain;Mountain;Mountain;Mountain;Mountain;Mountain;Mountain;Mountain;Mountain;Mountain;Mountain;Mountain;Mountain;Mountain;Mountain;Mountain;Mountain;Mountain;Mountain;Mountain;Mountain;Mountain;Mountain;Mountain;Mountain;Mountain;Mountain;Mountain;Mountain;Mountain;Mountain",
+   "p0graveyard=",
+   "p0battlefield=Lumbering Falls;Lumbering Falls;Lumbering Falls;Lumbering Falls;Spirebluff Canal;Spirebluff Canal;Spirebluff Canal;Shrine of the Forsaken Gods;Shrine of the Forsaken Gods;Chandra, Flamecaller|Counters:LOYALTY=3;Nissa, Vital Force|Counters:LOYALTY=6;Vizier of the Menagerie|Counters:M1M1=1;Cunning Survivor",
+   "p0exile=",
+   "p0command=",
+   "p1hand=",
+   "p1graveyard=",
+   "p1battlefield=Decimator Beetle;Glyph Keeper;Blisterpod",
+   "p1exile=",
+   "p1command=",
+   "p1library=Plains;Island;Swamp;Mountain;Forest;Plains;Island;Swamp;Mountain;Forest;Plains;Island;Swamp;Mountain;Forest;Plains;Island;Swamp;Mountain;Forest",
+   "p0command=Riku of Two Reflections|IsCommander",
+   "p1command=Wrexial, the Risen Deep|IsCommander"
+  ],
+  "copies": [],
+  "commander_damage": [],
+  "commander_casts": [
+   {
+    "owner": 0,
+    "commander": "Riku of Two Reflections",
+    "n": 4
+   },
+   {
+    "owner": 1,
+    "commander": "Wrexial, the Risen Deep",
+    "n": 4
+   }
+  ]
+ }
+}

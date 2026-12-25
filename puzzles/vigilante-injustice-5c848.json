@@ -78,7 +78,7 @@
       "attached_to": "Driver of the Dead",
       "attached_to_id": 18,
       "keywords": [
-       "Enchant:Creature"
+       "Enchant creature"
       ]
      },
      {
@@ -275,7 +275,7 @@
       "attached_to": "Seraph of Dawn",
       "attached_to_id": 52,
       "keywords": [
-       "Equip:2"
+       "Equip {2}"
       ]
      },
      {

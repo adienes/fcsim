@@ -81,7 +81,7 @@
       "types": "Land - Mountain Forest",
       "text": "({T}: Add {R} or {G}.)\\nSheltered Thicket enters tapped.\\nCycling {2} ({2}, Discard this card: Draw a card.)",
       "keywords": [
-       "Cycling:2"
+       "Cycling {2}"
       ]
      },
      {
@@ -90,7 +90,7 @@
       "types": "Land - Mountain Forest",
       "text": "({T}: Add {R} or {G}.)\\nSheltered Thicket enters tapped.\\nCycling {2} ({2}, Discard this card: Draw a card.)",
       "keywords": [
-       "Cycling:2"
+       "Cycling {2}"
       ]
      },
      {
@@ -99,7 +99,7 @@
       "types": "Land - Mountain Forest",
       "text": "({T}: Add {R} or {G}.)\\nSheltered Thicket enters tapped.\\nCycling {2} ({2}, Discard this card: Draw a card.)",
       "keywords": [
-       "Cycling:2"
+       "Cycling {2}"
       ]
      },
      {

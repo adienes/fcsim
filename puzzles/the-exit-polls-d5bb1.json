@@ -64,7 +64,7 @@
       "attached_to": "Cogwork Spy",
       "attached_to_id": 5,
       "keywords": [
-       "Equip:1"
+       "Equip {1}"
       ]
      },
      {
@@ -87,7 +87,7 @@
       "power": 2,
       "toughness": 2,
       "keywords": [
-       "Multikicker:1 G",
+       "Multikicker {1}{G}",
        "Haste"
       ]
      },
@@ -113,7 +113,7 @@
       "attached_to": "Runed Servitor",
       "attached_to_id": 9,
       "keywords": [
-       "Equip:2"
+       "Equip {2}"
       ]
      },
      {
@@ -136,7 +136,7 @@
       "attached_to": "Cinder Wall",
       "attached_to_id": 11,
       "keywords": [
-       "Enchant:Creature"
+       "Enchant creature"
       ]
      },
      {

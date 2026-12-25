@@ -59,7 +59,7 @@
        "Bonesplitter"
       ],
       "keywords": [
-       "Bloodthirst:1"
+       "Bloodthirst 1"
       ]
      },
      {
@@ -70,7 +70,7 @@
       "attached_to": "Skarrgan Pit-Skulk",
       "attached_to_id": 11,
       "keywords": [
-       "Equip:1"
+       "Equip {1}"
       ]
      },
      {
@@ -94,7 +94,7 @@
       "attached_to": "Vault Skirge",
       "attached_to_id": 13,
       "keywords": [
-       "Enchant:Creature"
+       "Enchant creature"
       ]
      },
      {
@@ -178,7 +178,7 @@
       "power": 5,
       "toughness": 3,
       "keywords": [
-       "TypeCycling:Swamp:2"
+       "Swampcycling {2}"
       ]
      },
      {
@@ -275,8 +275,8 @@
   "plays": 8,
   "forks": 0,
   "first": [
-   7,
-   7
+   8,
+   8
   ],
   "pages": 31
  },
@@ -290,7 +290,7 @@
      "MAIN1"
     ],
     "say": "Activate Forest: {T}: Add {G}.",
-    "of": 7,
+    "of": 8,
     "then": 1
    },
    {
@@ -301,7 +301,7 @@
      "MAIN1"
     ],
     "say": "Activate Forest: {T}: Add {G}.",
-    "of": 7,
+    "of": 8,
     "then": 2
    },
    {
@@ -312,7 +312,7 @@
      "MAIN1"
     ],
     "say": "Cast Elemental Uprising {1}{G}",
-    "of": 7,
+    "of": 8,
     "then": 3
    },
    {
@@ -334,7 +334,7 @@
      "MAIN1"
     ],
     "say": "Pass priority",
-    "of": 3,
+    "of": 4,
     "then": 5
    },
    {
@@ -532,7 +532,7 @@
      "Declare attackers: one choice for each creature that can attack",
      "COMBAT_DECLARE_ATTACKERS"
     ],
-    "say": "Quirion Ranger 1/1: Don't attack / Skarrgan Pit-Skulk 7/3 [Bloodthirst:1, Trample]: Attack Azusa, 6 life, 3 untapped creature(s)",
+    "say": "Quirion Ranger 1/1: Don't attack / Skarrgan Pit-Skulk 7/3 [Bloodthirst 1, Trample]: Attack Azusa, 6 life, 3 untapped creature(s)",
     "of": 4,
     "then": -1
    },
@@ -620,7 +620,7 @@
      "Declare attackers: one choice for each creature that can attack",
      "COMBAT_DECLARE_ATTACKERS"
     ],
-    "say": "Quirion Ranger 1/1: Don't attack / Skarrgan Pit-Skulk 7/3 [Bloodthirst:1, Trample]: Attack Azusa, 7 life, 3 untapped creature(s)",
+    "say": "Quirion Ranger 1/1: Don't attack / Skarrgan Pit-Skulk 7/3 [Bloodthirst 1, Trample]: Attack Azusa, 7 life, 3 untapped creature(s)",
     "of": 4,
     "then": -1
    }

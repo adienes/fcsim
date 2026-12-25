@@ -91,9 +91,6 @@
       "name": "Belbe's Portal",
       "types": "Artifact",
       "text": "As Belbe's Portal enters, choose a creature type.\\n{3}, {T}: You may put a creature card of the chosen type from your hand onto the battlefield.",
-      "keywords": [
-       "ETBReplacement:Other:ChooseCT"
-      ],
       "chosen_type": "Dog"
      },
      {
@@ -231,7 +228,7 @@
       "power": 2,
       "toughness": 2,
       "keywords": [
-       "Landwalk:Forest"
+       "Forestwalk"
       ]
      },
      {
@@ -265,7 +262,6 @@
       "power": 7,
       "toughness": 7,
       "keywords": [
-       "etbCounter:P1P1:7",
        "Trample"
       ],
       "counters": {

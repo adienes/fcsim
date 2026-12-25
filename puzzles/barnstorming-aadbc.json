@@ -46,10 +46,7 @@
       "types": "Creature - Horse",
       "text": "Morph—Reveal a green card in your hand. (You may cast this card face down as a 2/2 creature for {3}. Turn it face up any time for its morph cost.)\\nWhen Temur Charger is turned face up, target creature gains trample until end of turn.",
       "power": 3,
-      "toughness": 1,
-      "keywords": [
-       "Morph:Reveal<1/Card.Green/green>"
-      ]
+      "toughness": 1
      },
      {
       "id": 12,
@@ -203,7 +200,7 @@
       "toughness": 2,
       "keywords": [
        "Flying",
-       "Morph:1 G U"
+       "Morph {1}{G}{U}"
       ]
      },
      {
@@ -360,7 +357,7 @@
      "Declare attackers: one choice for each creature that can attack",
      "COMBAT_DECLARE_ATTACKERS"
     ],
-    "say": "Riverwheel Aerialists 4/5 [Flying, Prowess]: Attack Olivia Voldaren, 9 life, 3 untapped creature(s) / Snowhorn Rider (face down) 2/2: Attack Olivia Voldaren, 9 life, 3 untapped creature(s) / Temur Charger 3/1 [Morph:Reveal<1/Card.Green/green>]: Attack Olivia Voldaren, 9 life, 3 untapped creature(s)",
+    "say": "Riverwheel Aerialists 4/5 [Flying, Prowess]: Attack Olivia Voldaren, 9 life, 3 untapped creature(s) / Snowhorn Rider (face down) 2/2: Attack Olivia Voldaren, 9 life, 3 untapped creature(s) / Temur Charger 3/1: Attack Olivia Voldaren, 9 life, 3 untapped creature(s)",
     "of": 8,
     "then": 2
    },
@@ -504,10 +501,10 @@
      "COMBAT_DECLARE_BLOCKERS"
     ],
     "if": {
-     "Archers of Qarsi 5/2 [Defender, Reach]: Block Riku of Two Reflections's Riverwheel Aerialists 13/14 [Flying, Prowess, Trample] (attacking you) / Icefeather Aven 2/2 [Flying, Morph:1 G U]: Block Riku of Two Reflections's Riverwheel Aerialists 13/14 [Flying, Prowess, Trample] (attacking you)": 15,
-     "Archers of Qarsi 5/2 [Defender, Reach]: Don't block / Icefeather Aven 2/2 [Flying, Morph:1 G U]: Block Riku of Two Reflections's Riverwheel Aerialists 13/14 [Flying, Prowess, Trample] (attacking you)": 16,
-     "Archers of Qarsi 5/2 [Defender, Reach]: Block Riku of Two Reflections's Riverwheel Aerialists 13/14 [Flying, Prowess, Trample] (attacking you) / Icefeather Aven 2/2 [Flying, Morph:1 G U]: Don't block": 17,
-     "Archers of Qarsi 5/2 [Defender, Reach]: Don't block / Icefeather Aven 2/2 [Flying, Morph:1 G U]: Don't block": -1
+     "Archers of Qarsi 5/2 [Defender, Reach]: Block Riku of Two Reflections's Riverwheel Aerialists 13/14 [Flying, Prowess, Trample] (attacking you) / Icefeather Aven 2/2 [Flying, Morph {1}{G}{U}]: Block Riku of Two Reflections's Riverwheel Aerialists 13/14 [Flying, Prowess, Trample] (attacking you)": 15,
+     "Archers of Qarsi 5/2 [Defender, Reach]: Don't block / Icefeather Aven 2/2 [Flying, Morph {1}{G}{U}]: Block Riku of Two Reflections's Riverwheel Aerialists 13/14 [Flying, Prowess, Trample] (attacking you)": 16,
+     "Archers of Qarsi 5/2 [Defender, Reach]: Block Riku of Two Reflections's Riverwheel Aerialists 13/14 [Flying, Prowess, Trample] (attacking you) / Icefeather Aven 2/2 [Flying, Morph {1}{G}{U}]: Don't block": 17,
+     "Archers of Qarsi 5/2 [Defender, Reach]: Don't block / Icefeather Aven 2/2 [Flying, Morph {1}{G}{U}]: Don't block": -1
     }
    },
    {

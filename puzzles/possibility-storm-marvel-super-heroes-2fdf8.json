@@ -46,7 +46,7 @@
       "types": "Artifact - Equipment",
       "text": "When this Equipment enters, attach it to target creature you control.\\nEquipped creature gets +2/+1 and has flying.\\n{2}: If this Equipment isn't a creature, it becomes a 0/0 Construct Hero artifact creature with flying and \"This creature gets +1/+1 for each artifact you control\" until end of turn.\\nEquip {2}",
       "keywords": [
-       "Equip:2"
+       "Equip {2}"
       ]
      },
      {
@@ -56,7 +56,7 @@
       "text": "Flying\\nWhen this Vehicle enters, draw two cards.\\nCrew 3 (Tap any number of creatures you control with total power 3 or more: This Vehicle becomes an artifact creature until end of turn.)",
       "keywords": [
        "Flying",
-       "Crew:3"
+       "Crew 3"
       ]
      },
      {
@@ -271,7 +271,20 @@
   "forge_ai_wins_unopposed": false,
   "random_wins_unopposed": "0/20"
  },
- "measure": {},
+ "measure": {
+  "score": 0.0,
+  "bits": 0.0,
+  "decisions": 33,
+  "losing": 0,
+  "trapped": 0,
+  "plays": 13,
+  "forks": 11,
+  "first": [
+   12,
+   12
+  ],
+  "pages": 531
+ },
  "proof": {
   "book": [
    {
@@ -317,7 +330,7 @@
     "if": {
      "Cast HULK SMASH! {1}{R}": 4,
      "Cast HULK SMASH! with Teamwork {1}{R}, Tap any number of untapped creatures you control other than CARDNAME with total power 4 or greater": 72,
-     "Pass priority": 96
+     "Pass priority": 118
     }
    },
    {
@@ -549,7 +562,7 @@
      "Declare attackers: one choice for each creature that can attack",
      "COMBAT_DECLARE_ATTACKERS"
     ],
-    "say": "Hulldrifter 3/2 [Crew:3, Flying]: Attack Tymna the Weaver, 11 life, 1 untapped creature(s) / Iron Man Armor 8/7 [Equip:2, Flying]: Attack Tymna the Weaver, 11 life, 1 untapped creature(s)",
+    "say": "Hulldrifter 3/2 [Crew 3, Flying]: Attack Tymna the Weaver, 11 life, 1 untapped creature(s) / Iron Man Armor 8/7 [Equip {2}, Flying]: Attack Tymna the Weaver, 11 life, 1 untapped creature(s)",
     "of": 4,
     "then": 25
    },
@@ -769,7 +782,7 @@
      "Declare attackers: one choice for each creature that can attack",
      "COMBAT_DECLARE_ATTACKERS"
     ],
-    "say": "Hulldrifter 3/2 [Crew:3, Flying]: Attack Tymna the Weaver, 11 life, 1 untapped creature(s) / Iron Man Armor 8/7 [Equip:2, Flying]: Attack Tymna the Weaver, 11 life, 1 untapped creature(s)",
+    "say": "Hulldrifter 3/2 [Crew 3, Flying]: Attack Tymna the Weaver, 11 life, 1 untapped creature(s) / Iron Man Armor 8/7 [Equip {2}, Flying]: Attack Tymna the Weaver, 11 life, 1 untapped creature(s)",
     "of": 4,
     "then": 45
    },
@@ -1044,7 +1057,7 @@
      "Declare attackers: one choice for each creature that can attack",
      "COMBAT_DECLARE_ATTACKERS"
     ],
-    "say": "Hulldrifter 3/2 [Crew:3, Flying]: Attack Tymna the Weaver, 11 life, 1 untapped creature(s) / Iron Man Armor 8/7 [Equip:2, Flying]: Attack Tymna the Weaver, 11 life, 1 untapped creature(s)",
+    "say": "Hulldrifter 3/2 [Crew 3, Flying]: Attack Tymna the Weaver, 11 life, 1 untapped creature(s) / Iron Man Armor 8/7 [Equip {2}, Flying]: Attack Tymna the Weaver, 11 life, 1 untapped creature(s)",
     "of": 4,
     "then": 70
    },
@@ -1072,6 +1085,29 @@
    },
    {
     "ask": [
+     "choose_targets",
+     "HULK SMASH!",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "if": {
+     "Iron Man Armor (Lazav's, Battlefield)": 73,
+     "Hulldrifter (Lazav's, Battlefield)": 103
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "HULK SMASH!",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "if": {
+     "Hydraulic Helper 2/3 (Lazav's, Battlefield) (2 copies)": 74
+    }
+   },
+   {
+    "ask": [
      "choose_action",
      "",
      "You have priority on your turn: choose a play or pass",
@@ -1079,7 +1115,7 @@
     ],
     "say": "Activate Hulldrifter: Crew 3 (Tap any number of creatures you control with total power 3 or more: CARDNAME becomes an artifact creature until end of turn.)",
     "of": 9,
-    "then": 73
+    "then": 75
    },
    {
     "ask": [
@@ -1090,7 +1126,7 @@
     ],
     "say": "Activate Island: {T}: Add {U}.",
     "of": 6,
-    "then": 74
+    "then": 76
    },
    {
     "ask": [
@@ -1101,7 +1137,7 @@
     ],
     "say": "Cast Shore Up {U}",
     "of": 6,
-    "then": 75
+    "then": 77
    },
    {
     "ask": [
@@ -1110,9 +1146,9 @@
      "Choose targets",
      "MAIN1"
     ],
-    "say": "Hydraulic Helper 2/3 (yours, Battlefield) [targeted by HULK SMASH!, targeted by HULK SMASH!]",
+    "say": "Hydraulic Helper 2/3 (yours, Battlefield) [targeted by HULK SMASH!]",
     "of": 2,
-    "then": 76
+    "then": 78
    },
    {
     "ask": [
@@ -1123,28 +1159,6 @@
     ],
     "say": "Activate Swamp: {T}: Add {B}.",
     "of": 5,
-    "then": 77
-   },
-   {
-    "ask": [
-     "choose_action",
-     "",
-     "You have priority on your turn: choose a play or pass",
-     "MAIN1"
-    ],
-    "say": "Pass priority",
-    "of": 4,
-    "then": 78
-   },
-   {
-    "ask": [
-     "choose_action",
-     "",
-     "You have priority on your turn: choose a play or pass",
-     "MAIN1"
-    ],
-    "say": "Pass priority",
-    "of": 6,
     "then": 79
    },
    {
@@ -1154,8 +1168,8 @@
      "You have priority on your turn: choose a play or pass",
      "MAIN1"
     ],
-    "say": "Pass priority",
-    "of": 6,
+    "say": "Activate Island: {T}: Add {U}.",
+    "of": 4,
     "then": 80
    },
    {
@@ -1165,53 +1179,9 @@
      "You have priority on your turn: choose a play or pass",
      "MAIN1"
     ],
-    "say": "Pass priority",
-    "of": 6,
-    "then": 81
-   },
-   {
-    "ask": [
-     "choose_action",
-     "",
-     "Your main phase, the stack is empty: choose a play or pass",
-     "MAIN1"
-    ],
-    "say": "Cast Bloodthorn Flail {B}",
-    "of": 9,
-    "then": 82
-   },
-   {
-    "ask": [
-     "choose_action",
-     "",
-     "You have priority on your turn: choose a play or pass",
-     "MAIN1"
-    ],
     "say": "Activate Island: {T}: Add {U}.",
-    "of": 5,
-    "then": 83
-   },
-   {
-    "ask": [
-     "choose_action",
-     "",
-     "You have priority on your turn: choose a play or pass",
-     "MAIN1"
-    ],
-    "say": "Activate Island: {T}: Add {U}.",
-    "of": 5,
-    "then": 84
-   },
-   {
-    "ask": [
-     "choose_action",
-     "",
-     "You have priority on your turn: choose a play or pass",
-     "MAIN1"
-    ],
-    "say": "Activate Iron Man Armor: {2}: If this Equipment isn't a creature, it becomes a 0/0 Construct Hero artifact creature with flying and \"This creature gets +1/+1 for each artifact you control\" until end of turn.",
     "of": 4,
-    "then": 85
+    "then": 81
    },
    {
     "ask": [
@@ -1222,6 +1192,50 @@
     ],
     "say": "Pass priority",
     "of": 3,
+    "then": 82
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Activate Hydraulic Helper: {T}: Add {U}. This mana can't be spent to cast a nonartifact spell.",
+    "of": 5,
+    "then": 83
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Activate Iron Man Armor: {2}: If this Equipment isn't a creature, it becomes a 0/0 Construct Hero artifact creature with flying and \"This creature gets +1/+1 for each artifact you control\" until end of turn.",
+    "of": 3,
+    "then": 84
+   },
+   {
+    "ask": [
+     "choose_modes",
+     "Iron Man Armor",
+     "Which of your floating mana pays {2}",
+     "MAIN1"
+    ],
+    "say": "Pay with {U}{U}, keep {U}{B}",
+    "of": 2,
+    "then": 85
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
     "then": 86
    },
    {
@@ -1239,33 +1253,33 @@
     "ask": [
      "choose_action",
      "",
-     "Your main phase, the stack is empty: choose a play or pass",
+     "You have priority on your turn: choose a play or pass",
      "MAIN1"
     ],
-    "say": "Activate Bloodthorn Flail: Equip— Discard a card",
-    "of": 4,
+    "say": "Pass priority",
+    "of": 3,
     "then": 88
    },
    {
     "ask": [
-     "choose_targets",
-     "Bloodthorn Flail",
-     "Choose targets",
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
      "MAIN1"
     ],
-    "say": "Iron Man Armor 6/6 (yours, Battlefield)",
-    "of": 5,
+    "say": "Pass priority",
+    "of": 3,
     "then": 89
    },
    {
     "ask": [
-     "choose_cards",
-     "Bloodthorn Flail",
-     "Discard 1 to pay: Discard a card",
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
      "MAIN1"
     ],
-    "say": "Shredder's Revenge {2}{B} — Sorcery",
-    "of": 2,
+    "say": "Cast Bloodthorn Flail {B}",
+    "of": 5,
     "then": 90
    },
    {
@@ -1276,7 +1290,7 @@
      "MAIN1"
     ],
     "say": "Pass priority",
-    "of": 3,
+    "of": 2,
     "then": 91
    },
    {
@@ -1286,9 +1300,86 @@
      "Your main phase, the stack is empty: choose a play or pass",
      "MAIN1"
     ],
-    "say": "Pass priority (go on to the next step)",
-    "of": 4,
+    "say": "Activate Bloodthorn Flail: Equip— Discard a card",
+    "of": 3,
     "then": 92
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Bloodthorn Flail",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Iron Man Armor 6/6 (yours, Battlefield)",
+    "of": 5,
+    "then": 93
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "Bloodthorn Flail",
+     "Discard 1 to pay: Discard a card",
+     "MAIN1"
+    ],
+    "say": "Shredder's Revenge {2}{B} — Sorcery",
+    "of": 2,
+    "then": 94
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 95
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Activate Bloodthorn Flail: Equip— Discard a card",
+    "of": 3,
+    "then": 96
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Bloodthorn Flail",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Hulldrifter 3/2 (yours, Battlefield)",
+    "of": 5,
+    "then": 97
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 98
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority (go on to the next step)",
+    "of": 2,
+    "then": 99
    },
    {
     "ask": [
@@ -1298,8 +1389,8 @@
      "COMBAT_BEGIN"
     ],
     "say": "Pass priority",
-    "of": 3,
-    "then": 93
+    "of": 2,
+    "then": 100
    },
    {
     "ask": [
@@ -1308,9 +1399,9 @@
      "Declare attackers: one choice for each creature that can attack",
      "COMBAT_DECLARE_ATTACKERS"
     ],
-    "say": "Hulldrifter 3/2 [Crew:3, Flying]: Attack Tymna the Weaver, 11 life, 0 untapped creature(s) / Iron Man Armor 8/7 [Equip:2, Flying]: Attack Tymna the Weaver, 11 life, 0 untapped creature(s)",
+    "say": "Hulldrifter 5/3 [Crew 3, Flying]: Attack Tymna the Weaver, 11 life, 0 untapped creature(s) / Iron Man Armor 6/6 [Equip {2}, Flying]: Attack Tymna the Weaver, 11 life, 0 untapped creature(s)",
     "of": 4,
-    "then": 94
+    "then": 101
    },
    {
     "ask": [
@@ -1320,8 +1411,8 @@
      "COMBAT_DECLARE_ATTACKERS"
     ],
     "say": "Pass priority",
-    "of": 3,
-    "then": 95
+    "of": 2,
+    "then": 102
    },
    {
     "ask": [
@@ -1331,66 +1422,8 @@
      "COMBAT_DECLARE_BLOCKERS"
     ],
     "say": "Pass priority",
-    "of": 3,
+    "of": 2,
     "then": -1
-   },
-   {
-    "ask": [
-     "choose_action",
-     "",
-     "Your main phase, the stack is empty: choose a play or pass",
-     "MAIN1"
-    ],
-    "say": "Activate Hulldrifter: Crew 3 (Tap any number of creatures you control with total power 3 or more: CARDNAME becomes an artifact creature until end of turn.)",
-    "of": 11,
-    "then": 97
-   },
-   {
-    "ask": [
-     "choose_cards",
-     "Hulldrifter",
-     "Tap creatures to pay: Crew 3",
-     "MAIN1"
-    ],
-    "say": "Monoist Sentry {B} — Artifact Creature - Robot, power 4",
-    "of": 3,
-    "then": 98
-   },
-   {
-    "ask": [
-     "choose_action",
-     "",
-     "You have priority on your turn: choose a play or pass",
-     "MAIN1"
-    ],
-    "say": "Pass priority",
-    "of": 8,
-    "then": 99
-   },
-   {
-    "ask": [
-     "choose_action",
-     "",
-     "You have priority on Lazav's turn: choose a play or pass",
-     "MAIN1"
-    ],
-    "if": {
-     "Cast HULK SMASH! {1}{R}": 100,
-     "Cast HULK SMASH! with Teamwork {1}{R}, Tap any number of untapped creatures you control other than CARDNAME with total power 4 or greater": 175,
-     "Pass priority": 195
-    }
-   },
-   {
-    "ask": [
-     "choose_modes",
-     "HULK SMASH!",
-     "Choose modes",
-     "MAIN1"
-    ],
-    "if": {
-     "Destroy target noncreature artifact.": 101,
-     "Target creature you control deals damage equal to its power to target creature an opponent controls.": 130
-    }
    },
    {
     "ask": [
@@ -1400,8 +1433,7 @@
      "MAIN1"
     ],
     "if": {
-     "Iron Man Armor (Lazav's, Battlefield)": 102,
-     "Hulldrifter (Lazav's, Battlefield)": 110
+     "Hydraulic Helper 2/3 (Lazav's, Battlefield) (2 copies)": 104
     }
    },
    {
@@ -1411,30 +1443,8 @@
      "You have priority on your turn: choose a play or pass",
      "MAIN1"
     ],
-    "say": "Activate Hydraulic Helper: {T}: Add {U}. This mana can't be spent to cast a nonartifact spell.",
-    "of": 8,
-    "then": 103
-   },
-   {
-    "ask": [
-     "choose_action",
-     "",
-     "You have priority on your turn: choose a play or pass",
-     "MAIN1"
-    ],
-    "say": "Activate Hydraulic Helper: {T}: Add {U}. This mana can't be spent to cast a nonartifact spell.",
-    "of": 7,
-    "then": 104
-   },
-   {
-    "ask": [
-     "choose_action",
-     "",
-     "You have priority on your turn: choose a play or pass",
-     "MAIN1"
-    ],
-    "say": "Activate Iron Man Armor: {2}: If this Equipment isn't a creature, it becomes a 0/0 Construct Hero artifact creature with flying and \"This creature gets +1/+1 for each artifact you control\" until end of turn.",
-    "of": 6,
+    "say": "Activate Hulldrifter: Crew 3 (Tap any number of creatures you control with total power 3 or more: CARDNAME becomes an artifact creature until end of turn.)",
+    "of": 9,
     "then": 105
    },
    {
@@ -1444,7 +1454,7 @@
      "You have priority on your turn: choose a play or pass",
      "MAIN1"
     ],
-    "say": "Activate Swamp: {T}: Add {B}.",
+    "say": "Activate Island: {T}: Add {U}.",
     "of": 6,
     "then": 106
    },
@@ -1455,19 +1465,19 @@
      "You have priority on your turn: choose a play or pass",
      "MAIN1"
     ],
-    "say": "Pass priority",
-    "of": 5,
+    "say": "Cast Shore Up {U}",
+    "of": 6,
     "then": 107
    },
    {
     "ask": [
-     "choose_action",
-     "",
-     "You have priority on your turn: choose a play or pass",
+     "choose_targets",
+     "Shore Up",
+     "Choose targets",
      "MAIN1"
     ],
-    "say": "Pass priority",
-    "of": 6,
+    "say": "Hydraulic Helper 2/3 (yours, Battlefield) [targeted by HULK SMASH!]",
+    "of": 2,
     "then": 108
    },
    {
@@ -1478,8 +1488,254 @@
      "MAIN1"
     ],
     "say": "Pass priority",
-    "of": 6,
+    "of": 5,
     "then": 109
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 7,
+    "then": 110
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 7,
+    "then": 111
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 7,
+    "then": 112
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Activate Hydraulic Helper: {T}: Add {U}. This mana can't be spent to cast a nonartifact spell.",
+    "of": 10,
+    "then": 113
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Bloodthorn Flail {B}",
+    "of": 9,
+    "then": 114
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Activate Island: {T}: Add {U}.",
+    "of": 4,
+    "then": 115
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Activate Island: {T}: Add {U}.",
+    "of": 4,
+    "then": 116
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Activate Iron Man Armor: {2}: If this Equipment isn't a creature, it becomes a 0/0 Construct Hero artifact creature with flying and \"This creature gets +1/+1 for each artifact you control\" until end of turn.",
+    "of": 3,
+    "then": 117
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 90
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Activate Hulldrifter: Crew 3 (Tap any number of creatures you control with total power 3 or more: CARDNAME becomes an artifact creature until end of turn.)",
+    "of": 11,
+    "then": 119
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "Hulldrifter",
+     "Tap creatures to pay: Crew 3",
+     "MAIN1"
+    ],
+    "say": "Monoist Sentry {B} — Artifact Creature - Robot, power 4",
+    "of": 3,
+    "then": 120
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 8,
+    "then": 121
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Lazav's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Cast HULK SMASH! {1}{R}": 122,
+     "Cast HULK SMASH! with Teamwork {1}{R}, Tap any number of untapped creatures you control other than CARDNAME with total power 4 or greater": 197,
+     "Pass priority": 286
+    }
+   },
+   {
+    "ask": [
+     "choose_modes",
+     "HULK SMASH!",
+     "Choose modes",
+     "MAIN1"
+    ],
+    "if": {
+     "Destroy target noncreature artifact.": 123,
+     "Target creature you control deals damage equal to its power to target creature an opponent controls.": 152
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "HULK SMASH!",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "if": {
+     "Iron Man Armor (Lazav's, Battlefield)": 124,
+     "Hulldrifter (Lazav's, Battlefield)": 132
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Activate Hydraulic Helper: {T}: Add {U}. This mana can't be spent to cast a nonartifact spell.",
+    "of": 8,
+    "then": 125
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Activate Hydraulic Helper: {T}: Add {U}. This mana can't be spent to cast a nonartifact spell.",
+    "of": 7,
+    "then": 126
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Activate Iron Man Armor: {2}: If this Equipment isn't a creature, it becomes a 0/0 Construct Hero artifact creature with flying and \"This creature gets +1/+1 for each artifact you control\" until end of turn.",
+    "of": 6,
+    "then": 127
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Activate Swamp: {T}: Add {B}.",
+    "of": 6,
+    "then": 128
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 5,
+    "then": 129
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 6,
+    "then": 130
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 6,
+    "then": 131
    },
    {
     "ask": [
@@ -1501,7 +1757,7 @@
     ],
     "say": "Activate Hydraulic Helper: {T}: Add {U}. This mana can't be spent to cast a nonartifact spell.",
     "of": 8,
-    "then": 111
+    "then": 133
    },
    {
     "ask": [
@@ -1512,7 +1768,7 @@
     ],
     "say": "Activate Hydraulic Helper: {T}: Add {U}. This mana can't be spent to cast a nonartifact spell.",
     "of": 7,
-    "then": 112
+    "then": 134
    },
    {
     "ask": [
@@ -1523,7 +1779,7 @@
     ],
     "say": "Activate Iron Man Armor: {2}: If this Equipment isn't a creature, it becomes a 0/0 Construct Hero artifact creature with flying and \"This creature gets +1/+1 for each artifact you control\" until end of turn.",
     "of": 6,
-    "then": 113
+    "then": 135
    },
    {
     "ask": [
@@ -1534,7 +1790,7 @@
     ],
     "say": "Activate Island: {T}: Add {U}.",
     "of": 6,
-    "then": 114
+    "then": 136
    },
    {
     "ask": [
@@ -1545,7 +1801,7 @@
     ],
     "say": "Activate Island: {T}: Add {U}.",
     "of": 6,
-    "then": 115
+    "then": 137
    },
    {
     "ask": [
@@ -1556,7 +1812,7 @@
     ],
     "say": "Activate Island: {T}: Add {U}.",
     "of": 6,
-    "then": 116
+    "then": 138
    },
    {
     "ask": [
@@ -1567,7 +1823,7 @@
     ],
     "say": "Cast I Am Iron Man {2}{U}",
     "of": 5,
-    "then": 117
+    "then": 139
    },
    {
     "ask": [
@@ -1578,7 +1834,7 @@
     ],
     "say": "Hulldrifter (yours, Battlefield)",
     "of": 5,
-    "then": 118
+    "then": 140
    },
    {
     "ask": [
@@ -1589,7 +1845,7 @@
     ],
     "say": "Activate Swamp: {T}: Add {B}.",
     "of": 2,
-    "then": 119
+    "then": 141
    },
    {
     "ask": [
@@ -1600,7 +1856,7 @@
     ],
     "say": "Pass priority",
     "of": 2,
-    "then": 120
+    "then": 142
    },
    {
     "ask": [
@@ -1611,7 +1867,7 @@
     ],
     "say": "Pass priority",
     "of": 2,
-    "then": 121
+    "then": 143
    },
    {
     "ask": [
@@ -1622,7 +1878,7 @@
     ],
     "say": "Cast Bloodthorn Flail {B}",
     "of": 4,
-    "then": 122
+    "then": 144
    },
    {
     "ask": [
@@ -1633,7 +1889,7 @@
     ],
     "say": "Pass priority",
     "of": 2,
-    "then": 123
+    "then": 145
    },
    {
     "ask": [
@@ -1644,7 +1900,7 @@
     ],
     "say": "Activate Bloodthorn Flail: Equip— Discard a card",
     "of": 4,
-    "then": 124
+    "then": 146
    },
    {
     "ask": [
@@ -1655,7 +1911,7 @@
     ],
     "say": "Iron Man Armor 6/6 (yours, Battlefield)",
     "of": 4,
-    "then": 125
+    "then": 147
    },
    {
     "ask": [
@@ -1666,7 +1922,7 @@
     ],
     "say": "Shredder's Revenge {2}{B} — Sorcery",
     "of": 3,
-    "then": 126
+    "then": 148
    },
    {
     "ask": [
@@ -1677,7 +1933,7 @@
     ],
     "say": "Pass priority",
     "of": 2,
-    "then": 127
+    "then": 149
    },
    {
     "ask": [
@@ -1688,7 +1944,7 @@
     ],
     "say": "Pass priority (go on to the next step)",
     "of": 4,
-    "then": 128
+    "then": 150
    },
    {
     "ask": [
@@ -1699,7 +1955,7 @@
     ],
     "say": "Pass priority",
     "of": 2,
-    "then": 129
+    "then": 151
    },
    {
     "ask": [
@@ -1708,7 +1964,7 @@
      "Declare attackers: one choice for each creature that can attack",
      "COMBAT_DECLARE_ATTACKERS"
     ],
-    "say": "Hulldrifter 4/4 [Crew:3, Flying]: Attack Tymna the Weaver, 11 life, 1 untapped creature(s) / Iron Man Armor 8/7 [Equip:2, Flying]: Attack Tymna the Weaver, 11 life, 1 untapped creature(s)",
+    "say": "Hulldrifter 4/4 [Crew 3, Flying]: Attack Tymna the Weaver, 11 life, 1 untapped creature(s) / Iron Man Armor 8/7 [Equip {2}, Flying]: Attack Tymna the Weaver, 11 life, 1 untapped creature(s)",
     "of": 4,
     "then": -1
    },
@@ -1720,8 +1976,8 @@
      "MAIN1"
     ],
     "if": {
-     "Hydraulic Helper 2/3 (Lazav's, Battlefield) (2 copies)": 131,
-     "Monoist Sentry 4/1 (Lazav's, Battlefield)": 153
+     "Hydraulic Helper 2/3 (Lazav's, Battlefield) (2 copies)": 153,
+     "Monoist Sentry 4/1 (Lazav's, Battlefield)": 175
     }
    },
    {
@@ -1733,248 +1989,6 @@
     ],
     "say": "Activate Island: {T}: Add {U}.",
     "of": 9,
-    "then": 132
-   },
-   {
-    "ask": [
-     "choose_action",
-     "",
-     "You have priority on your turn: choose a play or pass",
-     "MAIN1"
-    ],
-    "say": "Cast Shore Up {U}",
-    "of": 9,
-    "then": 133
-   },
-   {
-    "ask": [
-     "choose_targets",
-     "Shore Up",
-     "Choose targets",
-     "MAIN1"
-    ],
-    "say": "Hydraulic Helper 2/3 (yours, Battlefield) [targeted by HULK SMASH!]",
-    "of": 3,
-    "then": 134
-   },
-   {
-    "ask": [
-     "choose_action",
-     "",
-     "You have priority on your turn: choose a play or pass",
-     "MAIN1"
-    ],
-    "say": "Activate Hydraulic Helper: {T}: Add {U}. This mana can't be spent to cast a nonartifact spell. [targeted by HULK SMASH!, targeted by Shore Up]",
-    "of": 8,
-    "then": 135
-   },
-   {
-    "ask": [
-     "choose_action",
-     "",
-     "You have priority on your turn: choose a play or pass",
-     "MAIN1"
-    ],
-    "say": "Activate Hydraulic Helper: {T}: Add {U}. This mana can't be spent to cast a nonartifact spell.",
-    "of": 6,
-    "then": 136
-   },
-   {
-    "ask": [
-     "choose_action",
-     "",
-     "You have priority on your turn: choose a play or pass",
-     "MAIN1"
-    ],
-    "say": "Activate Iron Man Armor: {2}: If this Equipment isn't a creature, it becomes a 0/0 Construct Hero artifact creature with flying and \"This creature gets +1/+1 for each artifact you control\" until end of turn.",
-    "of": 5,
-    "then": 137
-   },
-   {
-    "ask": [
-     "choose_action",
-     "",
-     "You have priority on your turn: choose a play or pass",
-     "MAIN1"
-    ],
-    "say": "Activate Swamp: {T}: Add {B}.",
-    "of": 5,
-    "then": 138
-   },
-   {
-    "ask": [
-     "choose_action",
-     "",
-     "You have priority on your turn: choose a play or pass",
-     "MAIN1"
-    ],
-    "say": "Pass priority",
-    "of": 4,
-    "then": 139
-   },
-   {
-    "ask": [
-     "choose_action",
-     "",
-     "You have priority on your turn: choose a play or pass",
-     "MAIN1"
-    ],
-    "say": "Pass priority",
-    "of": 5,
-    "then": 140
-   },
-   {
-    "ask": [
-     "choose_action",
-     "",
-     "You have priority on your turn: choose a play or pass",
-     "MAIN1"
-    ],
-    "say": "Pass priority",
-    "of": 6,
-    "then": 141
-   },
-   {
-    "ask": [
-     "choose_action",
-     "",
-     "You have priority on your turn: choose a play or pass",
-     "MAIN1"
-    ],
-    "say": "Pass priority",
-    "of": 6,
-    "then": 142
-   },
-   {
-    "ask": [
-     "choose_action",
-     "",
-     "Your main phase, the stack is empty: choose a play or pass",
-     "MAIN1"
-    ],
-    "say": "Cast Bloodthorn Flail {B}",
-    "of": 9,
-    "then": 143
-   },
-   {
-    "ask": [
-     "choose_action",
-     "",
-     "You have priority on your turn: choose a play or pass",
-     "MAIN1"
-    ],
-    "say": "Pass priority",
-    "of": 5,
-    "then": 144
-   },
-   {
-    "ask": [
-     "choose_action",
-     "",
-     "Your main phase, the stack is empty: choose a play or pass",
-     "MAIN1"
-    ],
-    "say": "Activate Bloodthorn Flail: Equip— Discard a card",
-    "of": 8,
-    "then": 145
-   },
-   {
-    "ask": [
-     "choose_targets",
-     "Bloodthorn Flail",
-     "Choose targets",
-     "MAIN1"
-    ],
-    "say": "Iron Man Armor 6/6 (yours, Battlefield)",
-    "of": 5,
-    "then": 146
-   },
-   {
-    "ask": [
-     "choose_cards",
-     "Bloodthorn Flail",
-     "Discard 1 to pay: Discard a card",
-     "MAIN1"
-    ],
-    "say": "Shredder's Revenge {2}{B} — Sorcery",
-    "of": 2,
-    "then": 147
-   },
-   {
-    "ask": [
-     "choose_action",
-     "",
-     "You have priority on your turn: choose a play or pass",
-     "MAIN1"
-    ],
-    "say": "Pass priority",
-    "of": 5,
-    "then": 148
-   },
-   {
-    "ask": [
-     "choose_action",
-     "",
-     "Your main phase, the stack is empty: choose a play or pass",
-     "MAIN1"
-    ],
-    "say": "Pass priority (go on to the next step)",
-    "of": 8,
-    "then": 149
-   },
-   {
-    "ask": [
-     "choose_action",
-     "",
-     "You have priority on your turn: choose a play or pass",
-     "COMBAT_BEGIN"
-    ],
-    "say": "Pass priority",
-    "of": 5,
-    "then": 150
-   },
-   {
-    "ask": [
-     "declare_attackers",
-     "",
-     "Declare attackers: one choice for each creature that can attack",
-     "COMBAT_DECLARE_ATTACKERS"
-    ],
-    "say": "Hulldrifter 3/2 [Crew:3, Flying]: Attack Tymna the Weaver, 11 life, 1 untapped creature(s) / Iron Man Armor 8/7 [Equip:2, Flying]: Attack Tymna the Weaver, 11 life, 1 untapped creature(s)",
-    "of": 4,
-    "then": 151
-   },
-   {
-    "ask": [
-     "choose_action",
-     "",
-     "You have priority on your turn: choose a play or pass",
-     "COMBAT_DECLARE_ATTACKERS"
-    ],
-    "say": "Pass priority",
-    "of": 5,
-    "then": 152
-   },
-   {
-    "ask": [
-     "choose_action",
-     "",
-     "You have priority on your turn: choose a play or pass",
-     "COMBAT_DECLARE_BLOCKERS"
-    ],
-    "say": "Pass priority",
-    "of": 5,
-    "then": -1
-   },
-   {
-    "ask": [
-     "choose_action",
-     "",
-     "You have priority on your turn: choose a play or pass",
-     "MAIN1"
-    ],
-    "say": "Activate Island: {T}: Add {U}.",
-    "of": 8,
     "then": 154
    },
    {
@@ -1985,7 +1999,7 @@
      "MAIN1"
     ],
     "say": "Cast Shore Up {U}",
-    "of": 8,
+    "of": 9,
     "then": 155
    },
    {
@@ -1995,8 +2009,8 @@
      "Choose targets",
      "MAIN1"
     ],
-    "say": "Monoist Sentry 4/1 (yours, Battlefield)",
-    "of": 2,
+    "say": "Hydraulic Helper 2/3 (yours, Battlefield) [targeted by HULK SMASH!]",
+    "of": 3,
     "then": 156
    },
    {
@@ -2006,8 +2020,8 @@
      "You have priority on your turn: choose a play or pass",
      "MAIN1"
     ],
-    "say": "Activate Hydraulic Helper: {T}: Add {U}. This mana can't be spent to cast a nonartifact spell.",
-    "of": 7,
+    "say": "Activate Hydraulic Helper: {T}: Add {U}. This mana can't be spent to cast a nonartifact spell. [targeted by HULK SMASH!, targeted by Shore Up]",
+    "of": 8,
     "then": 157
    },
    {
@@ -2073,7 +2087,7 @@
      "MAIN1"
     ],
     "say": "Pass priority",
-    "of": 5,
+    "of": 6,
     "then": 163
    },
    {
@@ -2084,7 +2098,7 @@
      "MAIN1"
     ],
     "say": "Pass priority",
-    "of": 5,
+    "of": 6,
     "then": 164
    },
    {
@@ -2095,7 +2109,7 @@
      "MAIN1"
     ],
     "say": "Cast Bloodthorn Flail {B}",
-    "of": 8,
+    "of": 9,
     "then": 165
    },
    {
@@ -2106,7 +2120,7 @@
      "MAIN1"
     ],
     "say": "Pass priority",
-    "of": 4,
+    "of": 5,
     "then": 166
    },
    {
@@ -2117,7 +2131,7 @@
      "MAIN1"
     ],
     "say": "Activate Bloodthorn Flail: Equip— Discard a card",
-    "of": 6,
+    "of": 8,
     "then": 167
    },
    {
@@ -2128,7 +2142,7 @@
      "MAIN1"
     ],
     "say": "Iron Man Armor 6/6 (yours, Battlefield)",
-    "of": 4,
+    "of": 5,
     "then": 168
    },
    {
@@ -2150,7 +2164,7 @@
      "MAIN1"
     ],
     "say": "Pass priority",
-    "of": 4,
+    "of": 5,
     "then": 170
    },
    {
@@ -2161,7 +2175,7 @@
      "MAIN1"
     ],
     "say": "Pass priority (go on to the next step)",
-    "of": 6,
+    "of": 8,
     "then": 171
    },
    {
@@ -2172,7 +2186,7 @@
      "COMBAT_BEGIN"
     ],
     "say": "Pass priority",
-    "of": 4,
+    "of": 5,
     "then": 172
    },
    {
@@ -2182,7 +2196,7 @@
      "Declare attackers: one choice for each creature that can attack",
      "COMBAT_DECLARE_ATTACKERS"
     ],
-    "say": "Hulldrifter 3/2 [Crew:3, Flying]: Attack Tymna the Weaver, 11 life, 1 untapped creature(s) / Iron Man Armor 8/7 [Equip:2, Flying]: Attack Tymna the Weaver, 11 life, 1 untapped creature(s)",
+    "say": "Hulldrifter 3/2 [Crew 3, Flying]: Attack Tymna the Weaver, 11 life, 1 untapped creature(s) / Iron Man Armor 8/7 [Equip {2}, Flying]: Attack Tymna the Weaver, 11 life, 1 untapped creature(s)",
     "of": 4,
     "then": 173
    },
@@ -2194,7 +2208,7 @@
      "COMBAT_DECLARE_ATTACKERS"
     ],
     "say": "Pass priority",
-    "of": 4,
+    "of": 5,
     "then": 174
    },
    {
@@ -2205,7 +2219,7 @@
      "COMBAT_DECLARE_BLOCKERS"
     ],
     "say": "Pass priority",
-    "of": 4,
+    "of": 5,
     "then": -1
    },
    {
@@ -2215,9 +2229,31 @@
      "You have priority on your turn: choose a play or pass",
      "MAIN1"
     ],
-    "say": "Activate Hydraulic Helper: {T}: Add {U}. This mana can't be spent to cast a nonartifact spell. [targeted by HULK SMASH!, targeted by HULK SMASH!]",
-    "of": 9,
+    "say": "Activate Island: {T}: Add {U}.",
+    "of": 8,
     "then": 176
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Shore Up {U}",
+    "of": 8,
+    "then": 177
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Shore Up",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Monoist Sentry 4/1 (yours, Battlefield)",
+    "of": 2,
+    "then": 178
    },
    {
     "ask": [
@@ -2228,28 +2264,6 @@
     ],
     "say": "Activate Hydraulic Helper: {T}: Add {U}. This mana can't be spent to cast a nonartifact spell.",
     "of": 7,
-    "then": 177
-   },
-   {
-    "ask": [
-     "choose_action",
-     "",
-     "You have priority on your turn: choose a play or pass",
-     "MAIN1"
-    ],
-    "say": "Activate Iron Man Armor: {2}: If this Equipment isn't a creature, it becomes a 0/0 Construct Hero artifact creature with flying and \"This creature gets +1/+1 for each artifact you control\" until end of turn.",
-    "of": 6,
-    "then": 178
-   },
-   {
-    "ask": [
-     "choose_action",
-     "",
-     "You have priority on your turn: choose a play or pass",
-     "MAIN1"
-    ],
-    "say": "Activate Island: {T}: Add {U}.",
-    "of": 6,
     "then": 179
    },
    {
@@ -2259,7 +2273,7 @@
      "You have priority on your turn: choose a play or pass",
      "MAIN1"
     ],
-    "say": "Activate Island: {T}: Add {U}.",
+    "say": "Activate Hydraulic Helper: {T}: Add {U}. This mana can't be spent to cast a nonartifact spell.",
     "of": 6,
     "then": 180
    },
@@ -2270,8 +2284,8 @@
      "You have priority on your turn: choose a play or pass",
      "MAIN1"
     ],
-    "say": "Activate Island: {T}: Add {U}.",
-    "of": 6,
+    "say": "Activate Iron Man Armor: {2}: If this Equipment isn't a creature, it becomes a 0/0 Construct Hero artifact creature with flying and \"This creature gets +1/+1 for each artifact you control\" until end of turn.",
+    "of": 5,
     "then": 181
    },
    {
@@ -2281,19 +2295,19 @@
      "You have priority on your turn: choose a play or pass",
      "MAIN1"
     ],
-    "say": "Cast I Am Iron Man {2}{U}",
+    "say": "Activate Swamp: {T}: Add {B}.",
     "of": 5,
     "then": 182
    },
    {
     "ask": [
-     "choose_targets",
-     "I Am Iron Man",
-     "Choose targets",
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
      "MAIN1"
     ],
-    "say": "Hulldrifter (yours, Battlefield)",
-    "of": 6,
+    "say": "Pass priority",
+    "of": 4,
     "then": 183
    },
    {
@@ -2303,8 +2317,8 @@
      "You have priority on your turn: choose a play or pass",
      "MAIN1"
     ],
-    "say": "Activate Swamp: {T}: Add {B}.",
-    "of": 2,
+    "say": "Pass priority",
+    "of": 5,
     "then": 184
    },
    {
@@ -2315,7 +2329,7 @@
      "MAIN1"
     ],
     "say": "Pass priority",
-    "of": 2,
+    "of": 5,
     "then": 185
    },
    {
@@ -2326,7 +2340,7 @@
      "MAIN1"
     ],
     "say": "Pass priority",
-    "of": 2,
+    "of": 5,
     "then": 186
    },
    {
@@ -2337,7 +2351,7 @@
      "MAIN1"
     ],
     "say": "Cast Bloodthorn Flail {B}",
-    "of": 4,
+    "of": 8,
     "then": 187
    },
    {
@@ -2348,7 +2362,7 @@
      "MAIN1"
     ],
     "say": "Pass priority",
-    "of": 2,
+    "of": 4,
     "then": 188
    },
    {
@@ -2359,7 +2373,7 @@
      "MAIN1"
     ],
     "say": "Activate Bloodthorn Flail: Equip— Discard a card",
-    "of": 4,
+    "of": 6,
     "then": 189
    },
    {
@@ -2369,7 +2383,7 @@
      "Choose targets",
      "MAIN1"
     ],
-    "say": "Iron Man Armor 5/5 (yours, Battlefield)",
+    "say": "Iron Man Armor 6/6 (yours, Battlefield)",
     "of": 4,
     "then": 190
    },
@@ -2381,7 +2395,7 @@
      "MAIN1"
     ],
     "say": "Shredder's Revenge {2}{B} — Sorcery",
-    "of": 3,
+    "of": 2,
     "then": 191
    },
    {
@@ -2392,7 +2406,7 @@
      "MAIN1"
     ],
     "say": "Pass priority",
-    "of": 2,
+    "of": 4,
     "then": 192
    },
    {
@@ -2403,7 +2417,7 @@
      "MAIN1"
     ],
     "say": "Pass priority (go on to the next step)",
-    "of": 4,
+    "of": 6,
     "then": 193
    },
    {
@@ -2414,7 +2428,7 @@
      "COMBAT_BEGIN"
     ],
     "say": "Pass priority",
-    "of": 2,
+    "of": 4,
     "then": 194
    },
    {
@@ -2424,77 +2438,54 @@
      "Declare attackers: one choice for each creature that can attack",
      "COMBAT_DECLARE_ATTACKERS"
     ],
-    "say": "Hulldrifter 4/4 [Crew:3, Flying]: Attack Tymna the Weaver, 11 life, 0 untapped creature(s) / Iron Man Armor 7/6 [Equip:2, Flying]: Attack Tymna the Weaver, 11 life, 0 untapped creature(s)",
+    "say": "Hulldrifter 3/2 [Crew 3, Flying]: Attack Tymna the Weaver, 11 life, 1 untapped creature(s) / Iron Man Armor 8/7 [Equip {2}, Flying]: Attack Tymna the Weaver, 11 life, 1 untapped creature(s)",
     "of": 4,
-    "then": -1
+    "then": 195
    },
    {
     "ask": [
      "choose_action",
      "",
-     "Your main phase, the stack is empty: choose a play or pass",
-     "MAIN1"
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
     ],
-    "say": "Activate Hydraulic Helper: {T}: Add {U}. This mana can't be spent to cast a nonartifact spell.",
-    "of": 11,
+    "say": "Pass priority",
+    "of": 4,
     "then": 196
    },
    {
     "ask": [
      "choose_action",
      "",
-     "Your main phase, the stack is empty: choose a play or pass",
-     "MAIN1"
-    ],
-    "say": "Activate Hydraulic Helper: {T}: Add {U}. This mana can't be spent to cast a nonartifact spell.",
-    "of": 10,
-    "then": 197
-   },
-   {
-    "ask": [
-     "choose_action",
-     "",
-     "Your main phase, the stack is empty: choose a play or pass",
-     "MAIN1"
-    ],
-    "say": "Activate Iron Man Armor: {2}: If this Equipment isn't a creature, it becomes a 0/0 Construct Hero artifact creature with flying and \"This creature gets +1/+1 for each artifact you control\" until end of turn.",
-    "of": 9,
-    "then": 198
-   },
-   {
-    "ask": [
-     "choose_action",
-     "",
      "You have priority on your turn: choose a play or pass",
-     "MAIN1"
+     "COMBAT_DECLARE_BLOCKERS"
     ],
     "say": "Pass priority",
-    "of": 6,
-    "then": 199
+    "of": 4,
+    "then": -1
    },
    {
     "ask": [
-     "choose_action",
-     "",
-     "You have priority on Lazav's turn: choose a play or pass",
+     "choose_targets",
+     "HULK SMASH!",
+     "Choose targets",
      "MAIN1"
     ],
     "if": {
-     "Cast HULK SMASH! {1}{R}": 200,
-     "Cast HULK SMASH! with Teamwork {1}{R}, Tap any number of untapped creatures you control other than CARDNAME with total power 4 or greater": 252,
-     "Pass priority": 270
+     "Iron Man Armor (Lazav's, Battlefield)": 198,
+     "Hulldrifter (Lazav's, Battlefield)": 249
     }
    },
    {
     "ask": [
-     "choose_modes",
+     "choose_targets",
      "HULK SMASH!",
-     "Choose modes",
+     "Choose targets",
      "MAIN1"
     ],
     "if": {
-     "Destroy target noncreature artifact.": 201,
-     "Target creature you control deals damage equal to its power to target creature an opponent controls.": 219
+     "Hydraulic Helper 2/3 (Lazav's, Battlefield) (2 copies)": 199,
+     "Monoist Sentry 4/1 (Lazav's, Battlefield)": 225
     }
    },
    {
@@ -2504,7 +2495,29 @@
      "You have priority on your turn: choose a play or pass",
      "MAIN1"
     ],
-    "say": "Activate Island: {T}: Add {U}.",
+    "say": "Cast I Am Iron Man {2}{U}",
+    "of": 9,
+    "then": 200
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "I Am Iron Man",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Hulldrifter (yours, Battlefield)",
+    "of": 6,
+    "then": 201
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Activate Swamp: {T}: Add {B}.",
     "of": 6,
     "then": 202
    },
@@ -2515,8 +2528,8 @@
      "You have priority on your turn: choose a play or pass",
      "MAIN1"
     ],
-    "say": "Activate Island: {T}: Add {U}.",
-    "of": 6,
+    "say": "Activate Hydraulic Helper: {T}: Add {U}. This mana can't be spent to cast a nonartifact spell.",
+    "of": 5,
     "then": 203
    },
    {
@@ -2526,8 +2539,8 @@
      "You have priority on your turn: choose a play or pass",
      "MAIN1"
     ],
-    "say": "Activate Iron Man Armor: {2}: If this Equipment isn't a creature, it becomes a 0/0 Construct Hero artifact creature with flying and \"This creature gets +1/+1 for each artifact you control\" until end of turn.",
-    "of": 6,
+    "say": "Activate Hydraulic Helper: {T}: Add {U}. This mana can't be spent to cast a nonartifact spell.",
+    "of": 3,
     "then": 204
    },
    {
@@ -2537,19 +2550,19 @@
      "You have priority on your turn: choose a play or pass",
      "MAIN1"
     ],
-    "say": "Activate Swamp: {T}: Add {B}.",
-    "of": 5,
+    "say": "Activate Iron Man Armor: {2}: If this Equipment isn't a creature, it becomes a 0/0 Construct Hero artifact creature with flying and \"This creature gets +1/+1 for each artifact you control\" until end of turn.",
+    "of": 2,
     "then": 205
    },
    {
     "ask": [
-     "choose_action",
-     "",
-     "You have priority on your turn: choose a play or pass",
+     "choose_modes",
+     "Iron Man Armor",
+     "Which of your floating mana pays {2}",
      "MAIN1"
     ],
-    "say": "Pass priority",
-    "of": 4,
+    "say": "Pay with {U}{B}, keep {U}",
+    "of": 2,
     "then": 206
    },
    {
@@ -2560,7 +2573,7 @@
      "MAIN1"
     ],
     "say": "Pass priority",
-    "of": 5,
+    "of": 2,
     "then": 207
    },
    {
@@ -2571,19 +2584,8 @@
      "MAIN1"
     ],
     "say": "Pass priority",
-    "of": 5,
+    "of": 2,
     "then": 208
-   },
-   {
-    "ask": [
-     "choose_action",
-     "",
-     "Your main phase, the stack is empty: choose a play or pass",
-     "MAIN1"
-    ],
-    "say": "Cast Bloodthorn Flail {B}",
-    "of": 7,
-    "then": 209
    },
    {
     "ask": [
@@ -2593,8 +2595,30 @@
      "MAIN1"
     ],
     "say": "Pass priority",
+    "of": 2,
+    "then": 209
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Bloodthorn Flail {B}",
     "of": 4,
     "then": 210
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 211
    },
    {
     "ask": [
@@ -2604,8 +2628,8 @@
      "MAIN1"
     ],
     "say": "Activate Bloodthorn Flail: Equip— Discard a card",
-    "of": 5,
-    "then": 211
+    "of": 4,
+    "then": 212
    },
    {
     "ask": [
@@ -2614,9 +2638,9 @@
      "Choose targets",
      "MAIN1"
     ],
-    "say": "Iron Man Armor 6/6 (yours, Battlefield)",
+    "say": "Iron Man Armor 5/5 (yours, Battlefield)",
     "of": 4,
-    "then": 212
+    "then": 213
    },
    {
     "ask": [
@@ -2627,7 +2651,7 @@
     ],
     "say": "Shredder's Revenge {2}{B} — Sorcery",
     "of": 3,
-    "then": 213
+    "then": 214
    },
    {
     "ask": [
@@ -2637,8 +2661,8 @@
      "MAIN1"
     ],
     "say": "Pass priority",
-    "of": 4,
-    "then": 214
+    "of": 2,
+    "then": 215
    },
    {
     "ask": [
@@ -2647,41 +2671,30 @@
      "Your main phase, the stack is empty: choose a play or pass",
      "MAIN1"
     ],
-    "say": "Pass priority (go on to the next step)",
-    "of": 5,
-    "then": 215
-   },
-   {
-    "ask": [
-     "choose_action",
-     "",
-     "You have priority on your turn: choose a play or pass",
-     "COMBAT_BEGIN"
-    ],
-    "say": "Pass priority",
+    "say": "Activate Bloodthorn Flail: Equip— Discard a card",
     "of": 4,
     "then": 216
    },
    {
     "ask": [
-     "declare_attackers",
-     "",
-     "Declare attackers: one choice for each creature that can attack",
-     "COMBAT_DECLARE_ATTACKERS"
+     "choose_targets",
+     "Bloodthorn Flail",
+     "Choose targets",
+     "MAIN1"
     ],
-    "say": "Hulldrifter 3/2 [Crew:3, Flying]: Attack Tymna the Weaver, 11 life, 1 untapped creature(s) / Iron Man Armor 8/7 [Equip:2, Flying]: Attack Tymna the Weaver, 11 life, 1 untapped creature(s)",
+    "say": "Monoist Sentry 4/1 (yours, Battlefield)",
     "of": 4,
     "then": 217
    },
    {
     "ask": [
-     "choose_action",
-     "",
-     "You have priority on your turn: choose a play or pass",
-     "COMBAT_DECLARE_ATTACKERS"
+     "choose_cards",
+     "Bloodthorn Flail",
+     "Discard 1 to pay: Discard a card",
+     "MAIN1"
     ],
-    "say": "Pass priority",
-    "of": 3,
+    "say": "Plains — Basic Land - Plains",
+    "of": 2,
     "then": 218
    },
    {
@@ -2689,34 +2702,32 @@
      "choose_action",
      "",
      "You have priority on your turn: choose a play or pass",
-     "COMBAT_DECLARE_BLOCKERS"
-    ],
-    "say": "Pass priority",
-    "of": 3,
-    "then": -1
-   },
-   {
-    "ask": [
-     "choose_targets",
-     "HULK SMASH!",
-     "Choose targets",
      "MAIN1"
     ],
-    "if": {
-     "Hulldrifter 3/2 (Lazav's, Battlefield)": 220,
-     "Hydraulic Helper 2/3 (Lazav's, Battlefield) (2 copies)": 238,
-     "Monoist Sentry 4/1 (Lazav's, Battlefield)": 245
-    }
+    "say": "Pass priority",
+    "of": 2,
+    "then": 219
    },
    {
     "ask": [
      "choose_action",
      "",
-     "You have priority on your turn: choose a play or pass",
+     "Your main phase, the stack is empty: choose a play or pass",
      "MAIN1"
     ],
-    "say": "Activate Island: {T}: Add {U}.",
-    "of": 6,
+    "say": "Activate Bloodthorn Flail: Equip— Discard a card",
+    "of": 3,
+    "then": 220
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Bloodthorn Flail",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Iron Man Armor 5/5 (yours, Battlefield)",
+    "of": 4,
     "then": 221
    },
    {
@@ -2726,19 +2737,19 @@
      "You have priority on your turn: choose a play or pass",
      "MAIN1"
     ],
-    "say": "Cast Shore Up {U}",
-    "of": 6,
+    "say": "Pass priority",
+    "of": 2,
     "then": 222
    },
    {
     "ask": [
-     "choose_targets",
-     "Shore Up",
-     "Choose targets",
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
      "MAIN1"
     ],
-    "say": "Hulldrifter 3/2 (yours, Battlefield)",
-    "of": 3,
+    "say": "Pass priority (go on to the next step)",
+    "of": 2,
     "then": 223
    },
    {
@@ -2746,22 +2757,22 @@
      "choose_action",
      "",
      "You have priority on your turn: choose a play or pass",
-     "MAIN1"
+     "COMBAT_BEGIN"
     ],
-    "say": "Activate Swamp: {T}: Add {B}.",
-    "of": 5,
+    "say": "Pass priority",
+    "of": 2,
     "then": 224
    },
    {
     "ask": [
-     "choose_action",
+     "declare_attackers",
      "",
-     "You have priority on your turn: choose a play or pass",
-     "MAIN1"
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
     ],
-    "say": "Pass priority",
+    "say": "Hulldrifter 4/4 [Crew 3, Flying]: Attack Tymna the Weaver, 11 life, 0 untapped creature(s) / Iron Man Armor 7/6 [Equip {2}, Flying]: Attack Tymna the Weaver, 11 life, 0 untapped creature(s)",
     "of": 4,
-    "then": 225
+    "then": -1
    },
    {
     "ask": [
@@ -2770,8 +2781,8 @@
      "You have priority on your turn: choose a play or pass",
      "MAIN1"
     ],
-    "say": "Pass priority",
-    "of": 4,
+    "say": "Activate Island: {T}: Add {U}.",
+    "of": 8,
     "then": 226
    },
    {
@@ -2781,19 +2792,19 @@
      "You have priority on your turn: choose a play or pass",
      "MAIN1"
     ],
-    "say": "Pass priority",
-    "of": 4,
+    "say": "Cast Shore Up {U}",
+    "of": 8,
     "then": 227
    },
    {
     "ask": [
-     "choose_action",
-     "",
-     "Your main phase, the stack is empty: choose a play or pass",
+     "choose_targets",
+     "Shore Up",
+     "Choose targets",
      "MAIN1"
     ],
-    "say": "Cast Bloodthorn Flail {B}",
-    "of": 8,
+    "say": "Monoist Sentry 4/1 (yours, Battlefield)",
+    "of": 2,
     "then": 228
    },
    {
@@ -2803,40 +2814,40 @@
      "You have priority on your turn: choose a play or pass",
      "MAIN1"
     ],
-    "say": "Pass priority",
-    "of": 4,
+    "say": "Activate Iron Man Armor: {2}: If this Equipment isn't a creature, it becomes a 0/0 Construct Hero artifact creature with flying and \"This creature gets +1/+1 for each artifact you control\" until end of turn.",
+    "of": 7,
     "then": 229
    },
    {
     "ask": [
      "choose_action",
      "",
-     "Your main phase, the stack is empty: choose a play or pass",
+     "You have priority on your turn: choose a play or pass",
      "MAIN1"
     ],
-    "say": "Activate Bloodthorn Flail: Equip— Discard a card",
-    "of": 6,
+    "say": "Activate Iron Man Armor: {2}: If this Equipment isn't a creature, it becomes a 0/0 Construct Hero artifact creature with flying and \"This creature gets +1/+1 for each artifact you control\" until end of turn.",
+    "of": 5,
     "then": 230
    },
    {
     "ask": [
-     "choose_targets",
-     "Bloodthorn Flail",
-     "Choose targets",
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
      "MAIN1"
     ],
-    "say": "Iron Man Armor 6/6 (yours, Battlefield)",
-    "of": 4,
+    "say": "Activate Swamp: {T}: Add {B}.",
+    "of": 2,
     "then": 231
    },
    {
     "ask": [
-     "choose_cards",
-     "Bloodthorn Flail",
-     "Discard 1 to pay: Discard a card",
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
      "MAIN1"
     ],
-    "say": "Shredder's Revenge {2}{B} — Sorcery",
+    "say": "Pass priority",
     "of": 2,
     "then": 232
    },
@@ -2848,8 +2859,30 @@
      "MAIN1"
     ],
     "say": "Pass priority",
-    "of": 4,
+    "of": 2,
     "then": 233
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 234
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 235
    },
    {
     "ask": [
@@ -2858,30 +2891,8 @@
      "Your main phase, the stack is empty: choose a play or pass",
      "MAIN1"
     ],
-    "say": "Pass priority (go on to the next step)",
-    "of": 6,
-    "then": 234
-   },
-   {
-    "ask": [
-     "choose_action",
-     "",
-     "You have priority on your turn: choose a play or pass",
-     "COMBAT_BEGIN"
-    ],
-    "say": "Pass priority",
-    "of": 4,
-    "then": 235
-   },
-   {
-    "ask": [
-     "declare_attackers",
-     "",
-     "Declare attackers: one choice for each creature that can attack",
-     "COMBAT_DECLARE_ATTACKERS"
-    ],
-    "say": "Hulldrifter 4/3 [Crew:3, Flying, Hexproof]: Attack Tymna the Weaver, 11 life, 1 untapped creature(s) / Iron Man Armor 8/7 [Equip:2, Flying]: Attack Tymna the Weaver, 11 life, 1 untapped creature(s)",
-    "of": 4,
+    "say": "Cast Bloodthorn Flail {B}",
+    "of": 3,
     "then": 236
    },
    {
@@ -2889,75 +2900,75 @@
      "choose_action",
      "",
      "You have priority on your turn: choose a play or pass",
-     "COMBAT_DECLARE_ATTACKERS"
+     "MAIN1"
     ],
     "say": "Pass priority",
-    "of": 3,
+    "of": 2,
     "then": 237
    },
    {
     "ask": [
      "choose_action",
      "",
-     "You have priority on your turn: choose a play or pass",
-     "COMBAT_DECLARE_BLOCKERS"
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
     ],
-    "say": "Pass priority",
+    "say": "Activate Bloodthorn Flail: Equip— Discard a card",
     "of": 3,
-    "then": -1
-   },
-   {
-    "ask": [
-     "choose_action",
-     "",
-     "You have priority on your turn: choose a play or pass",
-     "MAIN1"
-    ],
-    "say": "Activate Island: {T}: Add {U}.",
-    "of": 6,
-    "then": 239
-   },
-   {
-    "ask": [
-     "choose_action",
-     "",
-     "You have priority on your turn: choose a play or pass",
-     "MAIN1"
-    ],
-    "say": "Cast Shore Up {U}",
-    "of": 6,
-    "then": 240
+    "then": 238
    },
    {
     "ask": [
      "choose_targets",
-     "Shore Up",
+     "Bloodthorn Flail",
      "Choose targets",
      "MAIN1"
     ],
-    "say": "Hydraulic Helper 2/3 (yours, Battlefield) [targeted by HULK SMASH!]",
+    "say": "Iron Man Armor 6/6 (yours, Battlefield)",
     "of": 4,
+    "then": 239
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "Bloodthorn Flail",
+     "Discard 1 to pay: Discard a card",
+     "MAIN1"
+    ],
+    "say": "Shredder's Revenge {2}{B} — Sorcery",
+    "of": 2,
+    "then": 240
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
     "then": 241
    },
    {
     "ask": [
      "choose_action",
      "",
-     "You have priority on your turn: choose a play or pass",
+     "Your main phase, the stack is empty: choose a play or pass",
      "MAIN1"
     ],
-    "say": "Activate Swamp: {T}: Add {B}.",
-    "of": 5,
+    "say": "Activate Bloodthorn Flail: Equip— Discard a card",
+    "of": 3,
     "then": 242
    },
    {
     "ask": [
-     "choose_action",
-     "",
-     "You have priority on your turn: choose a play or pass",
+     "choose_targets",
+     "Bloodthorn Flail",
+     "Choose targets",
      "MAIN1"
     ],
-    "say": "Pass priority",
+    "say": "Hulldrifter 3/2 (yours, Battlefield)",
     "of": 4,
     "then": 243
    },
@@ -2969,19 +2980,75 @@
      "MAIN1"
     ],
     "say": "Pass priority",
-    "of": 6,
+    "of": 2,
     "then": 244
    },
    {
     "ask": [
      "choose_action",
      "",
-     "You have priority on your turn: choose a play or pass",
+     "Your main phase, the stack is empty: choose a play or pass",
      "MAIN1"
     ],
+    "say": "Pass priority (go on to the next step)",
+    "of": 2,
+    "then": 245
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_BEGIN"
+    ],
     "say": "Pass priority",
-    "of": 6,
-    "then": 142
+    "of": 2,
+    "then": 246
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Hulldrifter 5/3 [Crew 3, Flying]: Attack Tymna the Weaver, 11 life, 0 untapped creature(s) / Iron Man Armor 6/6 [Equip {2}, Flying]: Attack Tymna the Weaver, 11 life, 0 untapped creature(s)",
+    "of": 4,
+    "then": 247
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 248
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "HULK SMASH!",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "if": {
+     "Hydraulic Helper 2/3 (Lazav's, Battlefield) (2 copies)": 250,
+     "Monoist Sentry 4/1 (Lazav's, Battlefield)": 260
+    }
    },
    {
     "ask": [
@@ -2991,62 +3058,7 @@
      "MAIN1"
     ],
     "say": "Activate Island: {T}: Add {U}.",
-    "of": 6,
-    "then": 246
-   },
-   {
-    "ask": [
-     "choose_action",
-     "",
-     "You have priority on your turn: choose a play or pass",
-     "MAIN1"
-    ],
-    "say": "Cast Shore Up {U}",
-    "of": 6,
-    "then": 247
-   },
-   {
-    "ask": [
-     "choose_targets",
-     "Shore Up",
-     "Choose targets",
-     "MAIN1"
-    ],
-    "say": "Monoist Sentry 4/1 (yours, Battlefield)",
-    "of": 3,
-    "then": 248
-   },
-   {
-    "ask": [
-     "choose_action",
-     "",
-     "You have priority on your turn: choose a play or pass",
-     "MAIN1"
-    ],
-    "say": "Activate Swamp: {T}: Add {B}.",
-    "of": 5,
-    "then": 249
-   },
-   {
-    "ask": [
-     "choose_action",
-     "",
-     "You have priority on your turn: choose a play or pass",
-     "MAIN1"
-    ],
-    "say": "Pass priority",
-    "of": 4,
-    "then": 250
-   },
-   {
-    "ask": [
-     "choose_action",
-     "",
-     "You have priority on your turn: choose a play or pass",
-     "MAIN1"
-    ],
-    "say": "Pass priority",
-    "of": 5,
+    "of": 9,
     "then": 251
    },
    {
@@ -3056,18 +3068,18 @@
      "You have priority on your turn: choose a play or pass",
      "MAIN1"
     ],
-    "say": "Pass priority",
-    "of": 5,
-    "then": 164
+    "say": "Cast I Am Iron Man {2}{U}",
+    "of": 9,
+    "then": 252
    },
    {
     "ask": [
-     "choose_action",
-     "",
-     "You have priority on your turn: choose a play or pass",
+     "choose_targets",
+     "I Am Iron Man",
+     "Choose targets",
      "MAIN1"
     ],
-    "say": "Activate Island: {T}: Add {U}.",
+    "say": "Hulldrifter (yours, Battlefield)",
     "of": 6,
     "then": 253
    },
@@ -3078,7 +3090,7 @@
      "You have priority on your turn: choose a play or pass",
      "MAIN1"
     ],
-    "say": "Activate Island: {T}: Add {U}.",
+    "say": "Activate Swamp: {T}: Add {B}.",
     "of": 6,
     "then": 254
    },
@@ -3089,8 +3101,8 @@
      "You have priority on your turn: choose a play or pass",
      "MAIN1"
     ],
-    "say": "Activate Iron Man Armor: {2}: If this Equipment isn't a creature, it becomes a 0/0 Construct Hero artifact creature with flying and \"This creature gets +1/+1 for each artifact you control\" until end of turn.",
-    "of": 6,
+    "say": "Activate Hydraulic Helper: {T}: Add {U}. This mana can't be spent to cast a nonartifact spell.",
+    "of": 5,
     "then": 255
    },
    {
@@ -3100,8 +3112,8 @@
      "You have priority on your turn: choose a play or pass",
      "MAIN1"
     ],
-    "say": "Activate Island: {T}: Add {U}.",
-    "of": 5,
+    "say": "Activate Hydraulic Helper: {T}: Add {U}. This mana can't be spent to cast a nonartifact spell.",
+    "of": 3,
     "then": 256
    },
    {
@@ -3111,19 +3123,19 @@
      "You have priority on your turn: choose a play or pass",
      "MAIN1"
     ],
-    "say": "Cast Shore Up {U}",
-    "of": 4,
+    "say": "Activate Iron Man Armor: {2}: If this Equipment isn't a creature, it becomes a 0/0 Construct Hero artifact creature with flying and \"This creature gets +1/+1 for each artifact you control\" until end of turn.",
+    "of": 2,
     "then": 257
    },
    {
     "ask": [
-     "choose_targets",
-     "Shore Up",
-     "Choose targets",
+     "choose_modes",
+     "Iron Man Armor",
+     "Which of your floating mana pays {2}",
      "MAIN1"
     ],
-    "say": "Hulldrifter 3/2 (yours, Battlefield)",
-    "of": 3,
+    "say": "Pay with {U}{B}, keep {U}",
+    "of": 2,
     "then": 258
    },
    {
@@ -3133,7 +3145,7 @@
      "You have priority on your turn: choose a play or pass",
      "MAIN1"
     ],
-    "say": "Activate Swamp: {T}: Add {B}.",
+    "say": "Pass priority",
     "of": 2,
     "then": 259
    },
@@ -3146,7 +3158,7 @@
     ],
     "say": "Pass priority",
     "of": 2,
-    "then": 260
+    "then": 208
    },
    {
     "ask": [
@@ -3155,19 +3167,19 @@
      "You have priority on your turn: choose a play or pass",
      "MAIN1"
     ],
-    "say": "Pass priority",
-    "of": 2,
+    "say": "Cast I Am Iron Man {2}{U}",
+    "of": 8,
     "then": 261
    },
    {
     "ask": [
-     "choose_action",
-     "",
-     "Your main phase, the stack is empty: choose a play or pass",
+     "choose_targets",
+     "I Am Iron Man",
+     "Choose targets",
      "MAIN1"
     ],
-    "say": "Cast Bloodthorn Flail {B}",
-    "of": 3,
+    "say": "Hulldrifter (yours, Battlefield)",
+    "of": 5,
     "then": 262
    },
    {
@@ -3177,42 +3189,9 @@
      "You have priority on your turn: choose a play or pass",
      "MAIN1"
     ],
-    "say": "Pass priority",
-    "of": 2,
+    "say": "Activate Hydraulic Helper: {T}: Add {U}. This mana can't be spent to cast a nonartifact spell.",
+    "of": 5,
     "then": 263
-   },
-   {
-    "ask": [
-     "choose_action",
-     "",
-     "Your main phase, the stack is empty: choose a play or pass",
-     "MAIN1"
-    ],
-    "say": "Activate Bloodthorn Flail: Equip— Discard a card",
-    "of": 3,
-    "then": 264
-   },
-   {
-    "ask": [
-     "choose_targets",
-     "Bloodthorn Flail",
-     "Choose targets",
-     "MAIN1"
-    ],
-    "say": "Iron Man Armor 6/6 (yours, Battlefield)",
-    "of": 4,
-    "then": 265
-   },
-   {
-    "ask": [
-     "choose_cards",
-     "Bloodthorn Flail",
-     "Discard 1 to pay: Discard a card",
-     "MAIN1"
-    ],
-    "say": "Shredder's Revenge {2}{B} — Sorcery",
-    "of": 2,
-    "then": 266
    },
    {
     "ask": [
@@ -3221,7 +3200,40 @@
      "You have priority on your turn: choose a play or pass",
      "MAIN1"
     ],
-    "say": "Pass priority",
+    "say": "Activate Swamp: {T}: Add {B}.",
+    "of": 4,
+    "then": 264
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Activate Hydraulic Helper: {T}: Add {U}. This mana can't be spent to cast a nonartifact spell.",
+    "of": 3,
+    "then": 265
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Activate Iron Man Armor: {2}: If this Equipment isn't a creature, it becomes a 0/0 Construct Hero artifact creature with flying and \"This creature gets +1/+1 for each artifact you control\" until end of turn.",
+    "of": 2,
+    "then": 266
+   },
+   {
+    "ask": [
+     "choose_modes",
+     "Iron Man Armor",
+     "Which of your floating mana pays {2}",
+     "MAIN1"
+    ],
+    "say": "Pay with {U}{B}, keep {U}",
     "of": 2,
     "then": 267
    },
@@ -3229,11 +3241,11 @@
     "ask": [
      "choose_action",
      "",
-     "Your main phase, the stack is empty: choose a play or pass",
+     "You have priority on your turn: choose a play or pass",
      "MAIN1"
     ],
-    "say": "Pass priority (go on to the next step)",
-    "of": 3,
+    "say": "Pass priority",
+    "of": 2,
     "then": 268
    },
    {
@@ -3241,7 +3253,7 @@
      "choose_action",
      "",
      "You have priority on your turn: choose a play or pass",
-     "COMBAT_BEGIN"
+     "MAIN1"
     ],
     "say": "Pass priority",
     "of": 2,
@@ -3249,14 +3261,14 @@
    },
    {
     "ask": [
-     "declare_attackers",
+     "choose_action",
      "",
-     "Declare attackers: one choice for each creature that can attack",
-     "COMBAT_DECLARE_ATTACKERS"
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
     ],
-    "say": "Hulldrifter 4/3 [Crew:3, Flying, Hexproof]: Attack Tymna the Weaver, 11 life, 0 untapped creature(s) / Iron Man Armor 8/7 [Equip:2, Flying]: Attack Tymna the Weaver, 11 life, 0 untapped creature(s)",
-    "of": 4,
-    "then": -1
+    "say": "Pass priority",
+    "of": 2,
+    "then": 270
    },
    {
     "ask": [
@@ -3265,19 +3277,19 @@
      "Your main phase, the stack is empty: choose a play or pass",
      "MAIN1"
     ],
-    "say": "Activate Island: {T}: Add {U}.",
-    "of": 10,
+    "say": "Cast Bloodthorn Flail {B}",
+    "of": 4,
     "then": 271
    },
    {
     "ask": [
      "choose_action",
      "",
-     "Your main phase, the stack is empty: choose a play or pass",
+     "You have priority on your turn: choose a play or pass",
      "MAIN1"
     ],
-    "say": "Activate Island: {T}: Add {U}.",
-    "of": 10,
+    "say": "Pass priority",
+    "of": 2,
     "then": 272
    },
    {
@@ -3287,30 +3299,30 @@
      "Your main phase, the stack is empty: choose a play or pass",
      "MAIN1"
     ],
-    "say": "Activate Swamp: {T}: Add {B}.",
-    "of": 10,
+    "say": "Activate Bloodthorn Flail: Equip— Discard a card",
+    "of": 4,
     "then": 273
    },
    {
     "ask": [
-     "choose_action",
-     "",
-     "Your main phase, the stack is empty: choose a play or pass",
-     "MAIN1"
-    ],
-    "say": "Cast I Am Iron Man {2}{U}",
-    "of": 9,
-    "then": 274
-   },
-   {
-    "ask": [
      "choose_targets",
-     "I Am Iron Man",
+     "Bloodthorn Flail",
      "Choose targets",
      "MAIN1"
     ],
     "say": "Iron Man Armor 5/5 (yours, Battlefield)",
-    "of": 5,
+    "of": 3,
+    "then": 274
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "Bloodthorn Flail",
+     "Discard 1 to pay: Discard a card",
+     "MAIN1"
+    ],
+    "say": "Shredder's Revenge {2}{B} — Sorcery",
+    "of": 3,
     "then": 275
    },
    {
@@ -3321,75 +3333,73 @@
      "MAIN1"
     ],
     "say": "Pass priority",
-    "of": 4,
+    "of": 2,
     "then": 276
    },
    {
     "ask": [
      "choose_action",
      "",
-     "You have priority on Lazav's turn: choose a play or pass",
+     "Your main phase, the stack is empty: choose a play or pass",
      "MAIN1"
     ],
-    "if": {
-     "Cast HULK SMASH! {1}{R}": 277,
-     "Cast HULK SMASH! with Teamwork {1}{R}, Tap any number of untapped creatures you control other than CARDNAME with total power 4 or greater": -1,
-     "Pass priority": 286
-    }
-   },
-   {
-    "ask": [
-     "choose_action",
-     "",
-     "You have priority on your turn: choose a play or pass",
-     "MAIN1"
-    ],
-    "say": "Activate Island: {T}: Add {U}.",
+    "say": "Activate Bloodthorn Flail: Equip— Discard a card",
     "of": 4,
-    "then": 278
-   },
-   {
-    "ask": [
-     "choose_action",
-     "",
-     "You have priority on your turn: choose a play or pass",
-     "MAIN1"
-    ],
-    "say": "Cast Shore Up {U}",
-    "of": 3,
-    "then": 279
+    "then": 277
    },
    {
     "ask": [
      "choose_targets",
-     "Shore Up",
+     "Bloodthorn Flail",
      "Choose targets",
      "MAIN1"
     ],
-    "say": "Iron Man Armor 5/5 (yours, Battlefield)",
-    "of": 4,
+    "say": "Iron Man Armor 7/6 (yours, Battlefield)",
+    "of": 3,
+    "then": 278
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "Bloodthorn Flail",
+     "Discard 1 to pay: Discard a card",
+     "MAIN1"
+    ],
+    "say": "Plains — Basic Land - Plains",
+    "of": 2,
+    "then": 279
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
     "then": 280
    },
    {
     "ask": [
      "choose_action",
      "",
-     "You have priority on your turn: choose a play or pass",
+     "Your main phase, the stack is empty: choose a play or pass",
      "MAIN1"
     ],
-    "say": "Pass priority",
-    "of": 2,
+    "say": "Activate Bloodthorn Flail: Equip— Discard a card",
+    "of": 3,
     "then": 281
    },
    {
     "ask": [
-     "choose_action",
-     "",
-     "You have priority on your turn: choose a play or pass",
+     "choose_targets",
+     "Bloodthorn Flail",
+     "Choose targets",
      "MAIN1"
     ],
-    "say": "Pass priority",
-    "of": 2,
+    "say": "Iron Man Armor 7/6 (yours, Battlefield)",
+    "of": 3,
     "then": 282
    },
    {
@@ -3411,7 +3421,7 @@
      "MAIN1"
     ],
     "say": "Pass priority (go on to the next step)",
-    "of": 3,
+    "of": 2,
     "then": 284
    },
    {
@@ -3432,7 +3442,1767 @@
      "Declare attackers: one choice for each creature that can attack",
      "COMBAT_DECLARE_ATTACKERS"
     ],
-    "say": "Hulldrifter 3/2 [Crew:3, Flying]: Attack Tymna the Weaver, 11 life, 1 untapped creature(s) / Iron Man Armor 10/10 [Equip:2, Flying, Hexproof]: Attack Tymna the Weaver, 11 life, 1 untapped creature(s)",
+    "say": "Hulldrifter 4/4 [Crew 3, Flying]: Attack Tymna the Weaver, 11 life, 0 untapped creature(s) / Iron Man Armor 7/6 [Equip {2}, Flying]: Attack Tymna the Weaver, 11 life, 0 untapped creature(s)",
+    "of": 4,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Activate Hydraulic Helper: {T}: Add {U}. This mana can't be spent to cast a nonartifact spell.",
+    "of": 11,
+    "then": 287
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Activate Hydraulic Helper: {T}: Add {U}. This mana can't be spent to cast a nonartifact spell.",
+    "of": 10,
+    "then": 288
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Activate Iron Man Armor: {2}: If this Equipment isn't a creature, it becomes a 0/0 Construct Hero artifact creature with flying and \"This creature gets +1/+1 for each artifact you control\" until end of turn.",
+    "of": 9,
+    "then": 289
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 6,
+    "then": 290
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Lazav's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Cast HULK SMASH! {1}{R}": 291,
+     "Cast HULK SMASH! with Teamwork {1}{R}, Tap any number of untapped creatures you control other than CARDNAME with total power 4 or greater": 343,
+     "Pass priority": 401
+    }
+   },
+   {
+    "ask": [
+     "choose_modes",
+     "HULK SMASH!",
+     "Choose modes",
+     "MAIN1"
+    ],
+    "if": {
+     "Destroy target noncreature artifact.": 292,
+     "Target creature you control deals damage equal to its power to target creature an opponent controls.": 310
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Activate Island: {T}: Add {U}.",
+    "of": 6,
+    "then": 293
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Activate Island: {T}: Add {U}.",
+    "of": 6,
+    "then": 294
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Activate Iron Man Armor: {2}: If this Equipment isn't a creature, it becomes a 0/0 Construct Hero artifact creature with flying and \"This creature gets +1/+1 for each artifact you control\" until end of turn.",
+    "of": 6,
+    "then": 295
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Activate Swamp: {T}: Add {B}.",
+    "of": 5,
+    "then": 296
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 4,
+    "then": 297
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 5,
+    "then": 298
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 5,
+    "then": 299
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Bloodthorn Flail {B}",
+    "of": 7,
+    "then": 300
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 4,
+    "then": 301
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Activate Bloodthorn Flail: Equip— Discard a card",
+    "of": 5,
+    "then": 302
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Bloodthorn Flail",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Iron Man Armor 6/6 (yours, Battlefield)",
+    "of": 4,
+    "then": 303
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "Bloodthorn Flail",
+     "Discard 1 to pay: Discard a card",
+     "MAIN1"
+    ],
+    "say": "Shredder's Revenge {2}{B} — Sorcery",
+    "of": 3,
+    "then": 304
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 4,
+    "then": 305
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority (go on to the next step)",
+    "of": 5,
+    "then": 306
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_BEGIN"
+    ],
+    "say": "Pass priority",
+    "of": 4,
+    "then": 307
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Hulldrifter 3/2 [Crew 3, Flying]: Attack Tymna the Weaver, 11 life, 1 untapped creature(s) / Iron Man Armor 8/7 [Equip {2}, Flying]: Attack Tymna the Weaver, 11 life, 1 untapped creature(s)",
+    "of": 4,
+    "then": 308
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 309
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "HULK SMASH!",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "if": {
+     "Hulldrifter 3/2 (Lazav's, Battlefield)": 311,
+     "Hydraulic Helper 2/3 (Lazav's, Battlefield) (2 copies)": 329,
+     "Monoist Sentry 4/1 (Lazav's, Battlefield)": 336
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Activate Island: {T}: Add {U}.",
+    "of": 6,
+    "then": 312
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Shore Up {U}",
+    "of": 6,
+    "then": 313
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Shore Up",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Hulldrifter 3/2 (yours, Battlefield)",
+    "of": 3,
+    "then": 314
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Activate Swamp: {T}: Add {B}.",
+    "of": 5,
+    "then": 315
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 4,
+    "then": 316
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 4,
+    "then": 317
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 4,
+    "then": 318
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Bloodthorn Flail {B}",
+    "of": 8,
+    "then": 319
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 4,
+    "then": 320
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Activate Bloodthorn Flail: Equip— Discard a card",
+    "of": 6,
+    "then": 321
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Bloodthorn Flail",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Iron Man Armor 6/6 (yours, Battlefield)",
+    "of": 4,
+    "then": 322
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "Bloodthorn Flail",
+     "Discard 1 to pay: Discard a card",
+     "MAIN1"
+    ],
+    "say": "Shredder's Revenge {2}{B} — Sorcery",
+    "of": 2,
+    "then": 323
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 4,
+    "then": 324
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority (go on to the next step)",
+    "of": 6,
+    "then": 325
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_BEGIN"
+    ],
+    "say": "Pass priority",
+    "of": 4,
+    "then": 326
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Hulldrifter 4/3 [Crew 3, Flying, Hexproof]: Attack Tymna the Weaver, 11 life, 1 untapped creature(s) / Iron Man Armor 8/7 [Equip {2}, Flying]: Attack Tymna the Weaver, 11 life, 1 untapped creature(s)",
+    "of": 4,
+    "then": 327
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 328
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Activate Island: {T}: Add {U}.",
+    "of": 6,
+    "then": 330
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Shore Up {U}",
+    "of": 6,
+    "then": 331
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Shore Up",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Hydraulic Helper 2/3 (yours, Battlefield) [targeted by HULK SMASH!]",
+    "of": 4,
+    "then": 332
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Activate Swamp: {T}: Add {B}.",
+    "of": 5,
+    "then": 333
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 4,
+    "then": 334
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 6,
+    "then": 335
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 6,
+    "then": 164
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Activate Island: {T}: Add {U}.",
+    "of": 6,
+    "then": 337
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Shore Up {U}",
+    "of": 6,
+    "then": 338
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Shore Up",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Monoist Sentry 4/1 (yours, Battlefield)",
+    "of": 3,
+    "then": 339
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Activate Swamp: {T}: Add {B}.",
+    "of": 5,
+    "then": 340
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 4,
+    "then": 341
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 5,
+    "then": 342
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 5,
+    "then": 186
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "HULK SMASH!",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "if": {
+     "Hulldrifter 3/2 (Lazav's, Battlefield)": 344,
+     "Hydraulic Helper 2/3 (Lazav's, Battlefield) (2 copies)": 362,
+     "Monoist Sentry 4/1 (Lazav's, Battlefield)": 383
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Activate Island: {T}: Add {U}.",
+    "of": 6,
+    "then": 345
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Activate Island: {T}: Add {U}.",
+    "of": 6,
+    "then": 346
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Activate Iron Man Armor: {2}: If this Equipment isn't a creature, it becomes a 0/0 Construct Hero artifact creature with flying and \"This creature gets +1/+1 for each artifact you control\" until end of turn.",
+    "of": 6,
+    "then": 347
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Activate Island: {T}: Add {U}.",
+    "of": 5,
+    "then": 348
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Shore Up {U}",
+    "of": 4,
+    "then": 349
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Shore Up",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Hulldrifter 3/2 (yours, Battlefield)",
+    "of": 3,
+    "then": 350
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Activate Swamp: {T}: Add {B}.",
+    "of": 2,
+    "then": 351
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 352
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 353
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Bloodthorn Flail {B}",
+    "of": 3,
+    "then": 354
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 355
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Activate Bloodthorn Flail: Equip— Discard a card",
+    "of": 3,
+    "then": 356
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Bloodthorn Flail",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Iron Man Armor 6/6 (yours, Battlefield)",
+    "of": 4,
+    "then": 357
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "Bloodthorn Flail",
+     "Discard 1 to pay: Discard a card",
+     "MAIN1"
+    ],
+    "say": "Shredder's Revenge {2}{B} — Sorcery",
+    "of": 2,
+    "then": 358
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 359
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority (go on to the next step)",
+    "of": 3,
+    "then": 360
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_BEGIN"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 361
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Hulldrifter 4/3 [Crew 3, Flying, Hexproof]: Attack Tymna the Weaver, 11 life, 0 untapped creature(s) / Iron Man Armor 8/7 [Equip {2}, Flying]: Attack Tymna the Weaver, 11 life, 0 untapped creature(s)",
+    "of": 4,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Activate Island: {T}: Add {U}.",
+    "of": 6,
+    "then": 363
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Activate Island: {T}: Add {U}.",
+    "of": 6,
+    "then": 364
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Activate Iron Man Armor: {2}: If this Equipment isn't a creature, it becomes a 0/0 Construct Hero artifact creature with flying and \"This creature gets +1/+1 for each artifact you control\" until end of turn.",
+    "of": 6,
+    "then": 365
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Activate Island: {T}: Add {U}.",
+    "of": 5,
+    "then": 366
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Shore Up {U}",
+    "of": 4,
+    "then": 367
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Shore Up",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Hulldrifter 3/2 (yours, Battlefield)",
+    "of": 4,
+    "then": 368
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Activate Swamp: {T}: Add {B}.",
+    "of": 2,
+    "then": 369
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 370
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 371
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Bloodthorn Flail {B}",
+    "of": 3,
+    "then": 372
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 373
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Activate Bloodthorn Flail: Equip— Discard a card",
+    "of": 3,
+    "then": 374
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Bloodthorn Flail",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Monoist Sentry 4/1 (yours, Battlefield)",
+    "of": 4,
+    "then": 375
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "Bloodthorn Flail",
+     "Discard 1 to pay: Discard a card",
+     "MAIN1"
+    ],
+    "say": "Shredder's Revenge {2}{B} — Sorcery",
+    "of": 2,
+    "then": 376
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 377
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Activate Bloodthorn Flail: Equip— Discard a card",
+    "of": 3,
+    "then": 378
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Bloodthorn Flail",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Iron Man Armor 5/5 (yours, Battlefield)",
+    "of": 4,
+    "then": 379
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 380
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority (go on to the next step)",
+    "of": 2,
+    "then": 381
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_BEGIN"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 382
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Hulldrifter 4/3 [Crew 3, Flying, Hexproof]: Attack Tymna the Weaver, 11 life, 0 untapped creature(s) / Iron Man Armor 7/6 [Equip {2}, Flying]: Attack Tymna the Weaver, 11 life, 0 untapped creature(s)",
+    "of": 4,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Activate Island: {T}: Add {U}.",
+    "of": 6,
+    "then": 384
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Activate Island: {T}: Add {U}.",
+    "of": 6,
+    "then": 385
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Activate Iron Man Armor: {2}: If this Equipment isn't a creature, it becomes a 0/0 Construct Hero artifact creature with flying and \"This creature gets +1/+1 for each artifact you control\" until end of turn.",
+    "of": 6,
+    "then": 386
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Activate Island: {T}: Add {U}.",
+    "of": 5,
+    "then": 387
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Shore Up {U}",
+    "of": 4,
+    "then": 388
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Shore Up",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Hulldrifter 3/2 (yours, Battlefield)",
+    "of": 3,
+    "then": 389
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Activate Swamp: {T}: Add {B}.",
+    "of": 2,
+    "then": 390
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 391
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 392
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Bloodthorn Flail {B}",
+    "of": 3,
+    "then": 393
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 394
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Activate Bloodthorn Flail: Equip— Discard a card",
+    "of": 3,
+    "then": 395
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Bloodthorn Flail",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Iron Man Armor 5/5 (yours, Battlefield)",
+    "of": 3,
+    "then": 396
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "Bloodthorn Flail",
+     "Discard 1 to pay: Discard a card",
+     "MAIN1"
+    ],
+    "say": "Shredder's Revenge {2}{B} — Sorcery",
+    "of": 2,
+    "then": 397
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 398
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority (go on to the next step)",
+    "of": 3,
+    "then": 399
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_BEGIN"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 400
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Hulldrifter 4/3 [Crew 3, Flying, Hexproof]: Attack Tymna the Weaver, 11 life, 0 untapped creature(s) / Iron Man Armor 7/6 [Equip {2}, Flying]: Attack Tymna the Weaver, 11 life, 0 untapped creature(s)",
+    "of": 4,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Activate Island: {T}: Add {U}.",
+    "of": 10,
+    "then": 402
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Activate Island: {T}: Add {U}.",
+    "of": 10,
+    "then": 403
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Activate Swamp: {T}: Add {B}.",
+    "of": 10,
+    "then": 404
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast I Am Iron Man {2}{U}",
+    "of": 9,
+    "then": 405
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "I Am Iron Man",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Iron Man Armor 5/5 (yours, Battlefield)",
+    "of": 5,
+    "then": 406
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 4,
+    "then": 407
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Lazav's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Cast HULK SMASH! {1}{R}": 408,
+     "Pass priority": 445
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "HULK SMASH!",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "if": {
+     "Iron Man Armor 5/5 (Lazav's, Battlefield)": 409,
+     "Hulldrifter 3/2 (Lazav's, Battlefield)": 418,
+     "Hydraulic Helper 2/3 (Lazav's, Battlefield) (2 copies)": 427,
+     "Monoist Sentry 4/1 (Lazav's, Battlefield)": 436
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Activate Island: {T}: Add {U}.",
+    "of": 4,
+    "then": 410
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Shore Up {U}",
+    "of": 3,
+    "then": 411
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Shore Up",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Iron Man Armor 5/5 (yours, Battlefield)",
+    "of": 4,
+    "then": 412
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 413
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 414
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 415
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority (go on to the next step)",
+    "of": 3,
+    "then": 416
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_BEGIN"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 417
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Hulldrifter 3/2 [Crew 3, Flying]: Attack Tymna the Weaver, 11 life, 1 untapped creature(s) / Iron Man Armor 10/10 [Equip {2}, Flying, Hexproof]: Attack Tymna the Weaver, 11 life, 1 untapped creature(s)",
+    "of": 4,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Activate Island: {T}: Add {U}.",
+    "of": 4,
+    "then": 419
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Shore Up {U}",
+    "of": 3,
+    "then": 420
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Shore Up",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Hulldrifter 3/2 (yours, Battlefield)",
+    "of": 4,
+    "then": 421
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 422
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 423
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 424
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority (go on to the next step)",
+    "of": 3,
+    "then": 425
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_BEGIN"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 426
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Hulldrifter 4/3 [Crew 3, Flying, Hexproof]: Attack Tymna the Weaver, 11 life, 1 untapped creature(s) / Iron Man Armor 9/9 [Equip {2}, Flying]: Attack Tymna the Weaver, 11 life, 1 untapped creature(s)",
+    "of": 4,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Activate Island: {T}: Add {U}.",
+    "of": 4,
+    "then": 428
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Shore Up {U}",
+    "of": 3,
+    "then": 429
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Shore Up",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Iron Man Armor 5/5 (yours, Battlefield)",
+    "of": 5,
+    "then": 430
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 431
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 432
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 433
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority (go on to the next step)",
+    "of": 3,
+    "then": 434
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_BEGIN"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 435
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Hulldrifter 3/2 [Crew 3, Flying]: Attack Tymna the Weaver, 11 life, 1 untapped creature(s) / Iron Man Armor 9/9 [Equip {2}, Flying, Hexproof]: Attack Tymna the Weaver, 11 life, 1 untapped creature(s)",
+    "of": 4,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Activate Island: {T}: Add {U}.",
+    "of": 4,
+    "then": 437
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Shore Up {U}",
+    "of": 3,
+    "then": 438
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Shore Up",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Iron Man Armor 5/5 (yours, Battlefield)",
+    "of": 4,
+    "then": 439
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 440
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 441
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 442
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority (go on to the next step)",
+    "of": 3,
+    "then": 443
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_BEGIN"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 444
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Hulldrifter 3/2 [Crew 3, Flying]: Attack Tymna the Weaver, 11 life, 1 untapped creature(s) / Iron Man Armor 9/9 [Equip {2}, Flying, Hexproof]: Attack Tymna the Weaver, 11 life, 1 untapped creature(s)",
     "of": 4,
     "then": -1
    },
@@ -3445,7 +5215,7 @@
     ],
     "say": "Pass priority (go on to the next step)",
     "of": 5,
-    "then": 287
+    "then": 446
    },
    {
     "ask": [
@@ -3455,9 +5225,22 @@
      "MAIN1"
     ],
     "if": {
-     "Cast HULK SMASH! {1}{R}": 288,
-     "Cast HULK SMASH! with Teamwork {1}{R}, Tap any number of untapped creatures you control other than CARDNAME with total power 4 or greater": -1,
-     "Pass priority": 296
+     "Cast HULK SMASH! {1}{R}": 447,
+     "Pass priority": 477
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "HULK SMASH!",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "if": {
+     "Iron Man Armor 9/9 (Lazav's, Battlefield)": 448,
+     "Hulldrifter 3/2 (Lazav's, Battlefield)": 456,
+     "Hydraulic Helper 2/3 (Lazav's, Battlefield) (2 copies)": 461,
+     "Monoist Sentry 4/1 (Lazav's, Battlefield)": 469
     }
    },
    {
@@ -3469,7 +5252,7 @@
     ],
     "say": "Activate Island: {T}: Add {U}.",
     "of": 4,
-    "then": 289
+    "then": 449
    },
    {
     "ask": [
@@ -3480,7 +5263,7 @@
     ],
     "say": "Cast Shore Up {U}",
     "of": 3,
-    "then": 290
+    "then": 450
    },
    {
     "ask": [
@@ -3491,7 +5274,7 @@
     ],
     "say": "Hulldrifter 3/2 (yours, Battlefield)",
     "of": 4,
-    "then": 291
+    "then": 451
    },
    {
     "ask": [
@@ -3502,7 +5285,7 @@
     ],
     "say": "Pass priority",
     "of": 2,
-    "then": 292
+    "then": 452
    },
    {
     "ask": [
@@ -3513,7 +5296,7 @@
     ],
     "say": "Pass priority",
     "of": 2,
-    "then": 293
+    "then": 453
    },
    {
     "ask": [
@@ -3524,7 +5307,7 @@
     ],
     "say": "Pass priority (go on to the next step)",
     "of": 3,
-    "then": 294
+    "then": 454
    },
    {
     "ask": [
@@ -3535,7 +5318,7 @@
     ],
     "say": "Pass priority",
     "of": 2,
-    "then": 295
+    "then": 455
    },
    {
     "ask": [
@@ -3544,7 +5327,238 @@
      "Declare attackers: one choice for each creature that can attack",
      "COMBAT_DECLARE_ATTACKERS"
     ],
-    "say": "Hulldrifter 4/3 [Crew:3, Flying, Hexproof]: Attack Tymna the Weaver, 11 life, 1 untapped creature(s) / Iron Man Armor 9/9 [Equip:2, Flying]: Attack Tymna the Weaver, 11 life, 1 untapped creature(s)",
+    "say": "Hulldrifter 4/3 [Crew 3, Flying, Hexproof]: Attack Tymna the Weaver, 11 life, 1 untapped creature(s) / Iron Man Armor 9/9 [Equip {2}, Flying]: Attack Tymna the Weaver, 11 life, 1 untapped creature(s)",
+    "of": 4,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Activate Island: {T}: Add {U}.",
+    "of": 4,
+    "then": 457
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Shore Up {U}",
+    "of": 3,
+    "then": 458
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Shore Up",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Hulldrifter 3/2 (yours, Battlefield)",
+    "of": 4,
+    "then": 459
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 460
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 424
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Activate Island: {T}: Add {U}.",
+    "of": 4,
+    "then": 462
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Shore Up {U}",
+    "of": 3,
+    "then": 463
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Shore Up",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Hulldrifter 3/2 (yours, Battlefield)",
+    "of": 5,
+    "then": 464
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 465
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 466
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority (go on to the next step)",
+    "of": 3,
+    "then": 467
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_BEGIN"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 468
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Hulldrifter 4/3 [Crew 3, Flying, Hexproof]: Attack Tymna the Weaver, 11 life, 1 untapped creature(s) / Iron Man Armor 8/8 [Equip {2}, Flying]: Attack Tymna the Weaver, 11 life, 1 untapped creature(s)",
+    "of": 4,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Activate Island: {T}: Add {U}.",
+    "of": 4,
+    "then": 470
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Shore Up {U}",
+    "of": 3,
+    "then": 471
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Shore Up",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Hulldrifter 3/2 (yours, Battlefield)",
+    "of": 4,
+    "then": 472
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 473
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 474
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority (go on to the next step)",
+    "of": 3,
+    "then": 475
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_BEGIN"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 476
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Hulldrifter 4/3 [Crew 3, Flying, Hexproof]: Attack Tymna the Weaver, 11 life, 1 untapped creature(s) / Iron Man Armor 8/8 [Equip {2}, Flying]: Attack Tymna the Weaver, 11 life, 1 untapped creature(s)",
     "of": 4,
     "then": -1
    },
@@ -3557,7 +5571,7 @@
     ],
     "say": "Pass priority",
     "of": 4,
-    "then": 297
+    "then": 478
    },
    {
     "ask": [
@@ -3567,9 +5581,22 @@
      "COMBAT_BEGIN"
     ],
     "if": {
-     "Cast HULK SMASH! {1}{R}": 298,
-     "Cast HULK SMASH! with Teamwork {1}{R}, Tap any number of untapped creatures you control other than CARDNAME with total power 4 or greater": -1,
-     "Pass priority": 303
+     "Cast HULK SMASH! {1}{R}": 479,
+     "Pass priority": 500
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "HULK SMASH!",
+     "Choose targets",
+     "COMBAT_BEGIN"
+    ],
+    "if": {
+     "Iron Man Armor 9/9 (Lazav's, Battlefield)": 480,
+     "Hulldrifter 3/2 (Lazav's, Battlefield)": 485,
+     "Hydraulic Helper 2/3 (Lazav's, Battlefield) (2 copies)": 490,
+     "Monoist Sentry 4/1 (Lazav's, Battlefield)": 495
     }
    },
    {
@@ -3581,7 +5608,7 @@
     ],
     "say": "Activate Island: {T}: Add {U}.",
     "of": 4,
-    "then": 299
+    "then": 481
    },
    {
     "ask": [
@@ -3592,7 +5619,7 @@
     ],
     "say": "Cast Shore Up {U}",
     "of": 3,
-    "then": 300
+    "then": 482
    },
    {
     "ask": [
@@ -3603,7 +5630,7 @@
     ],
     "say": "Hulldrifter 3/2 (yours, Battlefield)",
     "of": 4,
-    "then": 301
+    "then": 483
    },
    {
     "ask": [
@@ -3614,7 +5641,7 @@
     ],
     "say": "Pass priority",
     "of": 2,
-    "then": 302
+    "then": 484
    },
    {
     "ask": [
@@ -3625,7 +5652,172 @@
     ],
     "say": "Pass priority",
     "of": 2,
-    "then": 294
+    "then": 454
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_BEGIN"
+    ],
+    "say": "Activate Island: {T}: Add {U}.",
+    "of": 4,
+    "then": 486
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_BEGIN"
+    ],
+    "say": "Cast Shore Up {U}",
+    "of": 3,
+    "then": 487
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Shore Up",
+     "Choose targets",
+     "COMBAT_BEGIN"
+    ],
+    "say": "Hulldrifter 3/2 (yours, Battlefield)",
+    "of": 4,
+    "then": 488
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_BEGIN"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 489
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_BEGIN"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 425
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_BEGIN"
+    ],
+    "say": "Activate Island: {T}: Add {U}.",
+    "of": 4,
+    "then": 491
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_BEGIN"
+    ],
+    "say": "Cast Shore Up {U}",
+    "of": 3,
+    "then": 492
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Shore Up",
+     "Choose targets",
+     "COMBAT_BEGIN"
+    ],
+    "say": "Hulldrifter 3/2 (yours, Battlefield)",
+    "of": 5,
+    "then": 493
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_BEGIN"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 494
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_BEGIN"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 467
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_BEGIN"
+    ],
+    "say": "Activate Island: {T}: Add {U}.",
+    "of": 4,
+    "then": 496
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_BEGIN"
+    ],
+    "say": "Cast Shore Up {U}",
+    "of": 3,
+    "then": 497
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Shore Up",
+     "Choose targets",
+     "COMBAT_BEGIN"
+    ],
+    "say": "Hulldrifter 3/2 (yours, Battlefield)",
+    "of": 4,
+    "then": 498
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_BEGIN"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 499
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_BEGIN"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 475
    },
    {
     "ask": [
@@ -3634,9 +5826,9 @@
      "Declare attackers: one choice for each creature that can attack",
      "COMBAT_DECLARE_ATTACKERS"
     ],
-    "say": "Hulldrifter 3/2 [Crew:3, Flying]: Attack Tymna the Weaver, 11 life, 1 untapped creature(s) / Iron Man Armor 9/9 [Equip:2, Flying]: Attack Tymna the Weaver, 11 life, 1 untapped creature(s)",
+    "say": "Hulldrifter 3/2 [Crew 3, Flying]: Attack Tymna the Weaver, 11 life, 1 untapped creature(s) / Iron Man Armor 9/9 [Equip {2}, Flying]: Attack Tymna the Weaver, 11 life, 1 untapped creature(s)",
     "of": 4,
-    "then": 304
+    "then": 501
    },
    {
     "ask": [
@@ -3647,7 +5839,7 @@
     ],
     "say": "Pass priority",
     "of": 3,
-    "then": 305
+    "then": 502
    },
    {
     "ask": [
@@ -3657,9 +5849,22 @@
      "COMBAT_DECLARE_ATTACKERS"
     ],
     "if": {
-     "Cast HULK SMASH! {1}{R}": 306,
-     "Cast HULK SMASH! with Teamwork {1}{R}, Tap any number of untapped creatures you control other than CARDNAME with total power 4 or greater": -1,
-     "Pass priority": 309
+     "Cast HULK SMASH! {1}{R}": 503,
+     "Pass priority": 516
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "HULK SMASH!",
+     "Choose targets",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "if": {
+     "Iron Man Armor 9/9 (Lazav's, Battlefield)": 504,
+     "Hulldrifter 3/2 (Lazav's, Battlefield)": 507,
+     "Hydraulic Helper 2/3 (Lazav's, Battlefield) (2 copies)": 510,
+     "Monoist Sentry 4/1 (Lazav's, Battlefield)": 513
     }
    },
    {
@@ -3671,7 +5876,7 @@
     ],
     "say": "Activate Island: {T}: Add {U}.",
     "of": 3,
-    "then": 307
+    "then": 505
    },
    {
     "ask": [
@@ -3682,7 +5887,106 @@
     ],
     "say": "Cast Shore Up {U}",
     "of": 2,
-    "then": 308
+    "then": 506
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Shore Up",
+     "Choose targets",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Hulldrifter 3/2 (yours, Battlefield)",
+    "of": 4,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Activate Island: {T}: Add {U}.",
+    "of": 3,
+    "then": 508
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Cast Shore Up {U}",
+    "of": 2,
+    "then": 509
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Shore Up",
+     "Choose targets",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Hulldrifter 3/2 (yours, Battlefield)",
+    "of": 4,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Activate Island: {T}: Add {U}.",
+    "of": 3,
+    "then": 511
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Cast Shore Up {U}",
+    "of": 2,
+    "then": 512
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Shore Up",
+     "Choose targets",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Hulldrifter 3/2 (yours, Battlefield)",
+    "of": 5,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Activate Island: {T}: Add {U}.",
+    "of": 3,
+    "then": 514
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Cast Shore Up {U}",
+    "of": 2,
+    "then": 515
    },
    {
     "ask": [
@@ -3704,7 +6008,7 @@
     ],
     "say": "Pass priority",
     "of": 3,
-    "then": 310
+    "then": 517
    },
    {
     "ask": [
@@ -3714,13 +6018,26 @@
      "COMBAT_DECLARE_BLOCKERS"
     ],
     "if": {
-     "Cast HULK SMASH! {1}{R}": 311,
-     "Cast HULK SMASH! with Teamwork {1}{R}, Tap any number of untapped creatures you control other than CARDNAME with total power 4 or greater": -1,
+     "Cast HULK SMASH! {1}{R}": 518,
      "Pass priority": -1
     }
    },
    {
     "ask": [
+     "choose_targets",
+     "HULK SMASH!",
+     "Choose targets",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Iron Man Armor 9/9 (Lazav's, Battlefield)": 519,
+     "Hulldrifter 3/2 (Lazav's, Battlefield)": 522,
+     "Hydraulic Helper 2/3 (Lazav's, Battlefield) (2 copies)": 525,
+     "Monoist Sentry 4/1 (Lazav's, Battlefield)": 528
+    }
+   },
+   {
+    "ask": [
      "choose_action",
      "",
      "You have priority on your turn: choose a play or pass",
@@ -3728,7 +6045,7 @@
     ],
     "say": "Activate Island: {T}: Add {U}.",
     "of": 3,
-    "then": 312
+    "then": 520
    },
    {
     "ask": [
@@ -3739,7 +6056,106 @@
     ],
     "say": "Cast Shore Up {U}",
     "of": 2,
-    "then": 313
+    "then": 521
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Shore Up",
+     "Choose targets",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Hulldrifter 3/2 (yours, Battlefield)",
+    "of": 4,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Activate Island: {T}: Add {U}.",
+    "of": 3,
+    "then": 523
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Cast Shore Up {U}",
+    "of": 2,
+    "then": 524
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Shore Up",
+     "Choose targets",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Hulldrifter 3/2 (yours, Battlefield)",
+    "of": 4,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Activate Island: {T}: Add {U}.",
+    "of": 3,
+    "then": 526
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Cast Shore Up {U}",
+    "of": 2,
+    "then": 527
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Shore Up",
+     "Choose targets",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Hulldrifter 3/2 (yours, Battlefield)",
+    "of": 5,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Activate Island: {T}: Add {U}.",
+    "of": 3,
+    "then": 529
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Cast Shore Up {U}",
+    "of": 2,
+    "then": 530
    },
    {
     "ask": [
@@ -3766,8 +6182,8 @@
    "Swamp"
   ],
   "library": "shown",
-  "runs": 75,
-  "opponents_questions": 15,
+  "runs": 123,
+  "opponents_questions": 25,
   "whole": true
  },
  "source": {

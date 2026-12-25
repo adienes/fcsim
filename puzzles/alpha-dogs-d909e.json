@@ -179,7 +179,7 @@
       "toughness": 2,
       "keywords": [
        "First Strike",
-       "Protection from white"
+       "Protection from from white"
       ]
      },
      {
@@ -191,7 +191,7 @@
       "toughness": 2,
       "keywords": [
        "First Strike",
-       "Protection from black"
+       "Protection from from black"
       ]
      },
      {
@@ -214,7 +214,7 @@
       "attached_to": "Serra Angel",
       "attached_to_id": 34,
       "keywords": [
-       "Enchant:Creature"
+       "Enchant creature"
       ]
      },
      {

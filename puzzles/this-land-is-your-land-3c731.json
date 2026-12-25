@@ -75,7 +75,7 @@
       "types": "Land",
       "text": "Llanowar Reborn enters tapped.\\n{T}: Add {G}.\\nGraft 1 (This land enters with a +1/+1 counter on it. Whenever a creature enters, you may move a +1/+1 counter from this land onto it.)",
       "keywords": [
-       "Graft:1"
+       "Graft 1"
       ],
       "counters": {
        "+1/+1": 1
@@ -87,7 +87,7 @@
       "types": "Land",
       "text": "Hideaway 4 (When this permanent enters, look at the top four cards of your library, exile one face down, then put the rest on the bottom of your library.)\\nMosswort Bridge enters tapped.\\n{T}: Add {G}.\\n{G}, {T}: You may play the exiled card without paying its mana cost if creatures you control have total power 10 or greater.",
       "keywords": [
-       "Hideaway:4"
+       "Hideaway 4"
       ]
      },
      {
@@ -472,7 +472,7 @@
  "measure": {
   "score": 0.0,
   "bits": 0.0,
-  "decisions": 31,
+  "decisions": 32,
   "losing": 0,
   "trapped": 0,
   "plays": 14,
@@ -481,7 +481,7 @@
    18,
    18
   ],
-  "pages": 31
+  "pages": 32
  },
  "proof": {
   "book": [
@@ -768,7 +768,7 @@
      "MAIN1"
     ],
     "say": "Pass priority",
-    "of": 6,
+    "of": 7,
     "then": 26
    },
    {
@@ -779,7 +779,7 @@
      "MAIN1"
     ],
     "say": "Activate Riftstone Portal (Nantuko Monastery): {T}: Add {G} or {W}.",
-    "of": 6,
+    "of": 7,
     "then": 27
    },
    {
@@ -833,7 +833,7 @@
      "Declare attackers: one choice for each creature that can attack",
      "COMBAT_DECLARE_ATTACKERS"
     ],
-    "say": "Terravore 8/8 [Haste, Protection:Creature:creatures, Trample]: Attack Tymna the Weaver, 9 life, 16 untapped creature(s)",
+    "say": "Terravore 8/8 [Haste, Protection from creatures, Trample]: Attack Tymna the Weaver, 9 life, 16 untapped creature(s)",
     "of": 2,
     "then": -1
    }

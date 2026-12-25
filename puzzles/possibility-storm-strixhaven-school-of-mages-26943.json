@@ -80,7 +80,7 @@
       "types": "Land - Mountain Plains Swamp",
       "text": "({T}: Add {R}, {W}, or {B}.)\\nSavai Triome enters tapped.\\nCycling {3} ({3}, Discard this card: Draw a card.)",
       "keywords": [
-       "Cycling:3"
+       "Cycling {3}"
       ]
      },
      {
@@ -89,7 +89,7 @@
       "types": "Land - Mountain Plains Swamp",
       "text": "({T}: Add {R}, {W}, or {B}.)\\nSavai Triome enters tapped.\\nCycling {3} ({3}, Discard this card: Draw a card.)",
       "keywords": [
-       "Cycling:3"
+       "Cycling {3}"
       ]
      },
      {
@@ -98,7 +98,7 @@
       "types": "Land - Mountain Plains Swamp",
       "text": "({T}: Add {R}, {W}, or {B}.)\\nSavai Triome enters tapped.\\nCycling {3} ({3}, Discard this card: Draw a card.)",
       "keywords": [
-       "Cycling:3"
+       "Cycling {3}"
       ]
      },
      {

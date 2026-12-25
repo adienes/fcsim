@@ -67,7 +67,7 @@
       "power": 1,
       "toughness": 2,
       "keywords": [
-       "Firebending:2"
+       "Firebending 2"
       ]
      },
      {
@@ -76,7 +76,7 @@
       "types": "Artifact - Equipment",
       "text": "Equipped creature gets +2/+0.\\nCelebration — At the beginning of combat on your turn, if two or more nonland permanents entered the battlefield under your control this turn, attach Bespoke Battlegarb to up to one target creature you control.\\nEquip {2} ({2}: Attach to target creature you control. Equip only as a sorcery.)",
       "keywords": [
-       "Equip:2"
+       "Equip {2}"
       ]
      },
      {

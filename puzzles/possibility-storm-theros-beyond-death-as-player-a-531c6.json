@@ -1,0 +1,5240 @@
+{
+ "id": "possibility-storm-theros-beyond-death-as-player-a-531c6",
+ "scored": "won if the game is won before an opponent takes a turn, or by its draw from an empty library",
+ "to_move": "Lazav",
+ "commander": [
+  "Lazav, Dimir Mastermind"
+ ],
+ "theme": "Possibility Storm - Theros Beyond Death #01 (as Player A)",
+ "shown": {
+  "hands": true,
+  "library": true
+ },
+ "view": {
+  "turn": 1,
+  "round": 6,
+  "phase": "MAIN1",
+  "active_player": "Lazav",
+  "priority_player": "Lazav",
+  "viewer": "Lazav",
+  "is_your_turn": true,
+  "players": [
+   {
+    "name": "Lazav",
+    "life": 20,
+    "alive": true,
+    "hand_count": 2,
+    "library_count": 30,
+    "lands_played_this_turn": 0,
+    "max_land_plays": 1,
+    "command_zone": [
+     {
+      "id": 48,
+      "name": "Lazav, Dimir Mastermind",
+      "mana_cost": "{U}{U}{B}{B}",
+      "mana_value": 4,
+      "types": "Legendary Creature - Shapeshifter",
+      "is_commander": true,
+      "times_cast": 4,
+      "text": "Hexproof\\nWhenever a creature card is put into an opponent's graveyard from anywhere, you may have Lazav, Dimir Mastermind become a copy of that card, except its name is Lazav, Dimir Mastermind, it's legendary in addition to its other types, and it has hexproof and this ability."
+     }
+    ],
+    "battlefield": [
+     {
+      "id": 37,
+      "name": "Ashiok, Sculptor of Fears",
+      "types": "Legendary Planeswalker - Ashiok",
+      "text": "[+2]: Draw a card. Each player mills two cards.\\n[-5]: Put target creature card from a graveyard onto the battlefield under your control.\\n[-11]: Gain control of all creatures target opponent controls.",
+      "counters": {
+       "Loyalty": 5
+      }
+     },
+     {
+      "id": 38,
+      "name": "Devourer of Memory",
+      "types": "Creature - Nightmare",
+      "text": "Whenever one or more cards are put into your graveyard from your library, Devourer of Memory gets +1/+1 until end of turn and can't be blocked this turn.\\n{1}{U}{B}: Mill a card.",
+      "power": 2,
+      "toughness": 1
+     },
+     {
+      "id": 39,
+      "name": "Vantress Gargoyle",
+      "types": "Artifact Creature - Gargoyle",
+      "text": "Flying\\nVantress Gargoyle can't attack unless defending player has seven or more cards in their graveyard.\\nVantress Gargoyle can't block unless you have four or more cards in hand.\\n{T}: Each player mills a card.",
+      "power": 5,
+      "toughness": 4,
+      "keywords": [
+       "Flying"
+      ]
+     },
+     {
+      "id": 40,
+      "name": "Diamond Knight",
+      "types": "Artifact Creature - Knight",
+      "text": "Vigilance (Attacking doesn't cause this creature to tap.)\\nAs Diamond Knight enters, choose a color.\\nWhenever you cast a spell of the chosen color, put a +1/+1 counter on Diamond Knight.",
+      "power": 1,
+      "toughness": 1,
+      "keywords": [
+       "Vigilance"
+      ],
+      "chosen_color": "blue"
+     },
+     {
+      "id": 41,
+      "name": "Swamp",
+      "types": "Basic Land - Swamp",
+      "text": "({T}: Add {B}.)"
+     },
+     {
+      "id": 42,
+      "name": "Swamp",
+      "types": "Basic Land - Swamp",
+      "text": "({T}: Add {B}.)"
+     },
+     {
+      "id": 43,
+      "name": "Swamp",
+      "types": "Basic Land - Swamp",
+      "text": "({T}: Add {B}.)"
+     },
+     {
+      "id": 44,
+      "name": "Island",
+      "types": "Basic Land - Island",
+      "text": "({T}: Add {U}.)"
+     },
+     {
+      "id": 45,
+      "name": "Island",
+      "types": "Basic Land - Island",
+      "text": "({T}: Add {U}.)"
+     },
+     {
+      "id": 46,
+      "name": "Island",
+      "types": "Basic Land - Island",
+      "text": "({T}: Add {U}.)"
+     },
+     {
+      "id": 47,
+      "name": "Island",
+      "types": "Basic Land - Island",
+      "text": "({T}: Add {U}.)"
+     }
+    ],
+    "lands_total": 7,
+    "lands_untapped": 7,
+    "mana_available": 7,
+    "mana_sources": [
+     "Swamp: {T}: Add {B}.",
+     "Swamp: {T}: Add {B}.",
+     "Swamp: {T}: Add {B}.",
+     "Island: {T}: Add {U}.",
+     "Island: {T}: Add {U}.",
+     "Island: {T}: Add {U}.",
+     "Island: {T}: Add {U}."
+    ],
+    "graveyard": [
+     "Sweet Oblivion",
+     "Drown in the Loch",
+     "Rankle, Master of Pranks",
+     "Pharika's Spawn"
+    ],
+    "graveyard_details": [
+     {
+      "name": "Sweet Oblivion",
+      "types": "Sorcery",
+      "mana_value": 2
+     },
+     {
+      "name": "Drown in the Loch",
+      "types": "Instant",
+      "mana_value": 2
+     },
+     {
+      "name": "Rankle, Master of Pranks",
+      "types": "Legendary Creature - Faerie Rogue",
+      "mana_value": 4
+     },
+     {
+      "name": "Pharika's Spawn",
+      "types": "Creature - Gorgon",
+      "mana_value": 4
+     }
+    ],
+    "graveyard_count": 4,
+    "known_library": [
+     {
+      "name": "Opt",
+      "from_top": 1
+     },
+     {
+      "name": "Opt",
+      "from_bottom": 1
+     },
+     {
+      "name": "Opt",
+      "from_top": 2
+     },
+     {
+      "name": "Opt",
+      "from_bottom": 2
+     },
+     {
+      "name": "Opt",
+      "from_top": 3
+     },
+     {
+      "name": "Opt",
+      "from_bottom": 3
+     },
+     {
+      "name": "Opt",
+      "from_top": 4
+     },
+     {
+      "name": "Opt",
+      "from_bottom": 4
+     },
+     {
+      "name": "Opt",
+      "from_top": 5
+     },
+     {
+      "name": "Opt",
+      "from_bottom": 5
+     },
+     {
+      "name": "Opt",
+      "from_top": 6
+     },
+     {
+      "name": "Opt",
+      "from_bottom": 6
+     },
+     {
+      "name": "Opt",
+      "from_top": 7
+     },
+     {
+      "name": "Opt",
+      "from_bottom": 7
+     },
+     {
+      "name": "Opt",
+      "from_top": 8
+     },
+     {
+      "name": "Opt",
+      "from_bottom": 8
+     },
+     {
+      "name": "Opt",
+      "from_top": 9
+     },
+     {
+      "name": "Opt",
+      "from_bottom": 9
+     },
+     {
+      "name": "Opt",
+      "from_top": 10
+     },
+     {
+      "name": "Opt",
+      "from_bottom": 10
+     },
+     {
+      "name": "Opt",
+      "from_top": 11
+     },
+     {
+      "name": "Opt",
+      "from_bottom": 11
+     },
+     {
+      "name": "Opt",
+      "from_top": 12
+     },
+     {
+      "name": "Opt",
+      "from_bottom": 12
+     },
+     {
+      "name": "Opt",
+      "from_top": 13
+     },
+     {
+      "name": "Opt",
+      "from_bottom": 13
+     },
+     {
+      "name": "Opt",
+      "from_top": 14
+     },
+     {
+      "name": "Opt",
+      "from_bottom": 14
+     },
+     {
+      "name": "Opt",
+      "from_top": 15
+     },
+     {
+      "name": "Opt",
+      "from_bottom": 15
+     }
+    ]
+   },
+   {
+    "name": "Sisay",
+    "life": 11,
+    "alive": true,
+    "hand_count": 4,
+    "library_count": 30,
+    "lands_played_this_turn": 0,
+    "max_land_plays": 1,
+    "command_zone": [
+     {
+      "id": 100,
+      "name": "Sisay, Weatherlight Captain",
+      "mana_cost": "{2}{W}",
+      "mana_value": 3,
+      "types": "Legendary Creature - Human Soldier",
+      "is_commander": true,
+      "times_cast": 4,
+      "text": "Sisay, Weatherlight Captain gets +1/+1 for each color among other legendary permanents you control.\\n{W}{U}{B}{R}{G}: Search your library for a legendary permanent card with mana value less than Sisay's power, put that card onto the battlefield, then shuffle."
+     }
+    ],
+    "battlefield": [
+     {
+      "id": 89,
+      "name": "Elspeth, Sun's Nemesis",
+      "types": "Legendary Planeswalker - Elspeth",
+      "text": "[-1]: Up to two target creatures you control each get +2/+1 until end of turn.\\n[-2]: Create two 1/1 white Human Soldier creature tokens.\\n[-3]: You gain 5 life.\\nEscape—{4}{W}{W}, Exile four other cards from your graveyard. (You may cast this card from your graveyard for its escape cost.)",
+      "counters": {
+       "Loyalty": 2
+      }
+     },
+     {
+      "id": 90,
+      "name": "Stonecoil Serpent",
+      "types": "Artifact Creature - Snake",
+      "text": "Reach, trample, protection from multicolored\\nStonecoil Serpent enters with X +1/+1 counters on it.",
+      "power": 1,
+      "toughness": 1,
+      "keywords": [
+       "Reach",
+       "Trample",
+       "Protection from multicolored"
+      ],
+      "counters": {
+       "+1/+1": 1
+      }
+     },
+     {
+      "id": 91,
+      "name": "Crashing Drawbridge",
+      "types": "Artifact Creature - Wall",
+      "text": "Defender\\n{T}: Creatures you control gain haste until end of turn.",
+      "power": 0,
+      "toughness": 4,
+      "keywords": [
+       "Defender"
+      ]
+     },
+     {
+      "id": 92,
+      "name": "Ob Nixilis, the Hate-Twisted",
+      "types": "Legendary Planeswalker - Nixilis",
+      "text": "Whenever an opponent draws a card, Ob Nixilis, the Hate-Twisted deals 1 damage to that player.\\n[-2]: Destroy target creature. Its controller draws two cards.",
+      "counters": {
+       "Loyalty": 4
+      }
+     },
+     {
+      "id": 93,
+      "name": "Nyx Lotus",
+      "types": "Legendary Artifact",
+      "text": "Nyx Lotus enters tapped.\\n{T}: Choose a color. Add an amount of mana of that color equal to your devotion to that color. (Your devotion to a color is the number of mana symbols of that color in the mana costs of permanents you control.)"
+     },
+     {
+      "id": 94,
+      "name": "Plains",
+      "types": "Basic Land - Plains",
+      "text": "({T}: Add {W}.)"
+     },
+     {
+      "id": 95,
+      "name": "Plains",
+      "types": "Basic Land - Plains",
+      "text": "({T}: Add {W}.)"
+     },
+     {
+      "id": 96,
+      "name": "Plains",
+      "types": "Basic Land - Plains",
+      "text": "({T}: Add {W}.)"
+     },
+     {
+      "id": 97,
+      "name": "Swamp",
+      "types": "Basic Land - Swamp",
+      "text": "({T}: Add {B}.)"
+     },
+     {
+      "id": 98,
+      "name": "Swamp",
+      "types": "Basic Land - Swamp",
+      "text": "({T}: Add {B}.)"
+     },
+     {
+      "id": 99,
+      "name": "Swamp",
+      "types": "Basic Land - Swamp",
+      "text": "({T}: Add {B}.)"
+     }
+    ],
+    "lands_total": 6,
+    "lands_untapped": 6,
+    "mana_available": 6,
+    "graveyard": [
+     "Meteor Golem",
+     "Gauntlets of Light",
+     "Gray Merchant of Asphodel",
+     "Unholy Indenture"
+    ],
+    "graveyard_details": [
+     {
+      "name": "Meteor Golem",
+      "types": "Artifact Creature - Golem",
+      "mana_value": 7
+     },
+     {
+      "name": "Gauntlets of Light",
+      "types": "Enchantment - Aura",
+      "mana_value": 3
+     },
+     {
+      "name": "Gray Merchant of Asphodel",
+      "types": "Creature - Zombie",
+      "mana_value": 5
+     },
+     {
+      "name": "Unholy Indenture",
+      "types": "Enchantment - Aura",
+      "mana_value": 3
+     }
+    ],
+    "graveyard_count": 4,
+    "known_hand": [
+     "Rise to Glory",
+     "Inspiring Unicorn",
+     "All That Glitters",
+     "Severed Strands"
+    ]
+   }
+  ],
+  "hand": [
+   {
+    "id": 1,
+    "name": "Mystic Sanctuary",
+    "mana_cost": "no cost",
+    "mana_value": 0,
+    "types": "Land - Island",
+    "oracle_text": "({T}: Add {U}.)\\nMystic Sanctuary enters tapped unless you control three or more other Islands.\\nWhen Mystic Sanctuary enters untapped, you may put target instant or sorcery card from your graveyard on top of your library."
+   },
+   {
+    "id": 2,
+    "name": "Connive // Concoct",
+    "mana_cost": "{2}{U/B}{U/B} // {3}{U}{B}",
+    "mana_value": 9,
+    "types": "Sorcery",
+    "oracle_text": "(Connive) Gain control of target creature with power 2 or less.\n\n(Concoct) Surveil 3, then return a creature card from your graveyard to the battlefield.",
+    "faces": [
+     {
+      "name": "Connive",
+      "mana_cost": "{2}{U/B}{U/B}",
+      "types": "Sorcery",
+      "oracle_text": "Gain control of target creature with power 2 or less."
+     },
+     {
+      "name": "Concoct",
+      "mana_cost": "{3}{U}{B}",
+      "types": "Sorcery",
+      "oracle_text": "Surveil 3, then return a creature card from your graveyard to the battlefield."
+     }
+    ]
+   }
+  ],
+  "stack": [],
+  "recent_log": [],
+  "log_size": 7,
+  "known_texts": {
+   "Opt": "{U} [Instant] Scry 1.\\nDraw a card.",
+   "Sweet Oblivion": "{1}{U} [Sorcery] Target player mills four cards.\\nEscape—{3}{U}, Exile four other cards from your graveyard. (You may cast this card from your graveyard for its escape cost.)",
+   "Drown in the Loch": "{U}{B} [Instant] Choose one —\\n• Counter target spell with mana value less than or equal to the number of cards in its controller's graveyard.\\n• Destroy target creature with mana value less than or equal to the number of cards in its controller's graveyard.",
+   "Rankle, Master of Pranks": "{2}{B}{B} [Legendary Creature - Faerie Rogue 3/3] Flying, haste\\nWhenever Rankle, Master of Pranks deals combat damage to a player, choose any number —\\n• Each player discards a card.\\n• Each player loses 1 life and draws a card.\\n• Each player sacrifices a creature.",
+   "Pharika's Spawn": "{3}{B} [Creature - Gorgon 3/4] Escape—{5}{B}, Exile three other cards from your graveyard. (You may cast this card from your graveyard for its escape cost.)\\nPharika's Spawn escapes with two +1/+1 counters on it. When it enters this way, each opponent sacrifices a non-Gorgon creature.",
+   "Rise to Glory": "{3}{W}{B} [Sorcery] Choose one or both —\\n• Return target creature card from your graveyard to the battlefield.\\n• Return target Aura card from your graveyard to the battlefield.",
+   "Inspiring Unicorn": "{2}{W}{W} [Creature - Unicorn 2/2] Whenever Inspiring Unicorn attacks, creatures you control get +1/+1 until end of turn.",
+   "All That Glitters": "{1}{W} [Enchantment - Aura] Enchant creature\\nEnchanted creature gets +1/+1 for each artifact and/or enchantment you control.",
+   "Severed Strands": "{1}{B} [Sorcery] As an additional cost to cast this spell, sacrifice a creature.\\nYou gain life equal to the sacrificed creature's toughness. Destroy target creature an opponent controls.",
+   "Meteor Golem": "{7} [Artifact Creature - Golem 3/3] When Meteor Golem enters, destroy target nonland permanent an opponent controls.",
+   "Gauntlets of Light": "{2}{W} [Enchantment - Aura] Enchant creature\\nEnchanted creature gets +0/+2 and assigns combat damage equal to its toughness rather than its power.\\nEnchanted creature has \"{2}{W}: Untap this creature.\"",
+   "Gray Merchant of Asphodel": "{3}{B}{B} [Creature - Zombie 2/4] When Gray Merchant of Asphodel enters, each opponent loses X life, where X is your devotion to black. You gain life equal to the life lost this way. (Each {B} in the mana costs of permanents you control counts toward your devotion to black.)",
+   "Unholy Indenture": "{2}{B} [Enchantment - Aura] Enchant creature\\nWhen enchanted creature dies, return that card to the battlefield under your control with a +1/+1 counter on it."
+  }
+ },
+ "kind": {
+  "opponents": 1,
+  "their_life": {
+   "Sisay": 11
+  },
+  "won_by": [
+   "combat damage"
+  ],
+  "plays": 5,
+  "questions": 17,
+  "extra_turns": 0,
+  "shuffles": 0,
+  "attack_wins": "no",
+  "forge_ai_wins_unopposed": false,
+  "random_wins_unopposed": "0/20"
+ },
+ "measure": {
+  "score": 0.0,
+  "bits": 0.0,
+  "decisions": 24,
+  "losing": 0,
+  "trapped": 0,
+  "plays": 4,
+  "forks": 26,
+  "first": [
+   9,
+   9
+  ],
+  "pages": 396
+ },
+ "proof": {
+  "book": [
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Play Mystic Sanctuary",
+    "of": 9,
+    "then": 1
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Mystic Sanctuary",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Drown in the Loch (yours, Graveyard)",
+    "of": 2,
+    "then": 2
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 3
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Lazav's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Activate Crashing Drawbridge: {T}: Creatures you control gain haste until end of turn.": 4,
+     "Activate Nyx Lotus: {T}: Choose a color. Add an amount of mana of that color equal to your devotion to that color.": 178,
+     "Pass priority": 266
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Lazav's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Activate Nyx Lotus: {T}: Choose a color. Add an amount of mana of that color equal to your devotion to that color.": 5,
+     "Pass priority": 63
+    }
+   },
+   {
+    "ask": [
+     "choose_entity",
+     "Nyx Lotus",
+     "Choose a color",
+     "MAIN1"
+    ],
+    "if": {
+     "white": 6,
+     "blue": 27,
+     "black": 45,
+     "red": 27,
+     "green": 27
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 7
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 8
+   },
+   {
+    "ask": [
+     "confirm",
+     "Mystic Sanctuary",
+     "Use this optional triggered ability",
+     "MAIN1"
+    ],
+    "say": "Yes: put it on the stack",
+    "of": 2,
+    "then": 9
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Activate Ashiok, Sculptor of Fears: +2: Draw a card. Each player mills two cards.",
+    "of": 7,
+    "then": 10
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 11
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 4,
+    "then": 12
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 4,
+    "then": 13
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Drown in the Loch {U}{B}",
+    "of": 8,
+    "then": 14
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Drown in the Loch",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Crashing Drawbridge 0/4 (Sisay's, Battlefield)",
+    "of": 4,
+    "then": 15
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 16
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 17
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Concoct (Connive // Concoct) {3}{U}{B}",
+    "of": 7,
+    "then": 18
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 19
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 20
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "",
+     "Surveil 3: choose the cards to keep on top of your library, in order from the top; the rest go into your graveyard",
+     "MAIN1"
+    ],
+    "say": "",
+    "of": 4,
+    "then": 21
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "Concoct",
+     "Select a card from your graveyard",
+     "MAIN1"
+    ],
+    "say": "Rankle, Master of Pranks {2}{B}{B} — Legendary Creature - Faerie Rogue",
+    "of": 2,
+    "then": 22
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 23
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority (go on to the next step)",
+    "of": 2,
+    "then": 24
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Devourer of Memory 4/3: Attack Sisay, 11 life, 1 untapped creature(s) / Diamond Knight 3/3 [Vigilance]: Attack Sisay, 11 life, 1 untapped creature(s) / Rankle, Master of Pranks 3/3 [Flying, Haste]: Attack Sisay, 11 life, 1 untapped creature(s) / Vantress Gargoyle 5/4 [Flying]: Attack Sisay, 11 life, 1 untapped creature(s)",
+    "of": 60,
+    "then": 25
+   },
+   {
+    "ask": [
+     "declare_blockers",
+     "",
+     "Declare blockers: one choice for each creature that can block",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Stonecoil Serpent 1/1 [Haste, Protection from multicolored, Reach, Trample]: Block Lazav's Vantress Gargoyle 5/4 [Flying] (attacking you)": 26,
+     "Stonecoil Serpent 1/1 [Haste, Protection from multicolored, Reach, Trample]: Block Lazav's Diamond Knight 3/3 [Vigilance] (attacking you)": -1,
+     "Stonecoil Serpent 1/1 [Haste, Protection from multicolored, Reach, Trample]: Block Lazav's Rankle, Master of Pranks 3/3 [Flying, Haste] (attacking you)": -1,
+     "Stonecoil Serpent 1/1 [Haste, Protection from multicolored, Reach, Trample]: Don't block": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_modes",
+     "Rankle, Master of Pranks",
+     "Choose modes",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "Each player loses 1 life and draws a card.",
+    "of": 8,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 28
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 29
+   },
+   {
+    "ask": [
+     "confirm",
+     "Mystic Sanctuary",
+     "Use this optional triggered ability",
+     "MAIN1"
+    ],
+    "say": "Yes: put it on the stack",
+    "of": 2,
+    "then": 30
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Activate Ashiok, Sculptor of Fears: +2: Draw a card. Each player mills two cards.",
+    "of": 7,
+    "then": 31
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 32
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 4,
+    "then": 33
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 4,
+    "then": 34
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Drown in the Loch {U}{B}",
+    "of": 8,
+    "then": 35
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Drown in the Loch",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Crashing Drawbridge 0/4 (Sisay's, Battlefield)",
+    "of": 4,
+    "then": 36
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 37
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 38
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Concoct (Connive // Concoct) {3}{U}{B}",
+    "of": 7,
+    "then": 39
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 40
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 41
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "",
+     "Surveil 3: choose the cards to keep on top of your library, in order from the top; the rest go into your graveyard",
+     "MAIN1"
+    ],
+    "say": "",
+    "of": 4,
+    "then": 42
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "Concoct",
+     "Select a card from your graveyard",
+     "MAIN1"
+    ],
+    "say": "Rankle, Master of Pranks {2}{B}{B} — Legendary Creature - Faerie Rogue",
+    "of": 2,
+    "then": 43
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 44
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority (go on to the next step)",
+    "of": 2,
+    "then": 24
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 46
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 47
+   },
+   {
+    "ask": [
+     "confirm",
+     "Mystic Sanctuary",
+     "Use this optional triggered ability",
+     "MAIN1"
+    ],
+    "say": "Yes: put it on the stack",
+    "of": 2,
+    "then": 48
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Activate Ashiok, Sculptor of Fears: +2: Draw a card. Each player mills two cards.",
+    "of": 7,
+    "then": 49
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 50
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 4,
+    "then": 51
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 4,
+    "then": 52
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Drown in the Loch {U}{B}",
+    "of": 8,
+    "then": 53
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Drown in the Loch",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Crashing Drawbridge 0/4 (Sisay's, Battlefield)",
+    "of": 4,
+    "then": 54
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 55
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 56
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Concoct (Connive // Concoct) {3}{U}{B}",
+    "of": 7,
+    "then": 57
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 58
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 59
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "",
+     "Surveil 3: choose the cards to keep on top of your library, in order from the top; the rest go into your graveyard",
+     "MAIN1"
+    ],
+    "say": "",
+    "of": 4,
+    "then": 60
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "Concoct",
+     "Select a card from your graveyard",
+     "MAIN1"
+    ],
+    "say": "Rankle, Master of Pranks {2}{B}{B} — Legendary Creature - Faerie Rogue",
+    "of": 2,
+    "then": 61
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 62
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority (go on to the next step)",
+    "of": 2,
+    "then": 24
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 64
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 65
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Lazav's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Activate Nyx Lotus: {T}: Choose a color. Add an amount of mana of that color equal to your devotion to that color.": 66,
+     "Pass priority": 70
+    }
+   },
+   {
+    "ask": [
+     "choose_entity",
+     "Nyx Lotus",
+     "Choose a color",
+     "MAIN1"
+    ],
+    "if": {
+     "white": 67,
+     "blue": 68,
+     "black": 69,
+     "red": 68,
+     "green": 68
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 8
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 29
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 47
+   },
+   {
+    "ask": [
+     "confirm",
+     "Mystic Sanctuary",
+     "Use this optional triggered ability",
+     "MAIN1"
+    ],
+    "say": "Yes: put it on the stack",
+    "of": 2,
+    "then": 71
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Activate Ashiok, Sculptor of Fears: +2: Draw a card. Each player mills two cards.",
+    "of": 7,
+    "then": 72
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 73
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Lazav's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Activate Nyx Lotus: {T}: Choose a color. Add an amount of mana of that color equal to your devotion to that color.": 74,
+     "Pass priority": 78
+    }
+   },
+   {
+    "ask": [
+     "choose_entity",
+     "Nyx Lotus",
+     "Choose a color",
+     "MAIN1"
+    ],
+    "if": {
+     "white": 75,
+     "blue": 76,
+     "black": 77,
+     "red": 76,
+     "green": 76
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 11
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 32
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 50
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 4,
+    "then": 79
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Lazav's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Activate Nyx Lotus: {T}: Choose a color. Add an amount of mana of that color equal to your devotion to that color.": 80,
+     "Pass priority": 84
+    }
+   },
+   {
+    "ask": [
+     "choose_entity",
+     "Nyx Lotus",
+     "Choose a color",
+     "MAIN1"
+    ],
+    "if": {
+     "white": 81,
+     "blue": 82,
+     "black": 83,
+     "red": 82,
+     "green": 82
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 4,
+    "then": 12
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 4,
+    "then": 33
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 4,
+    "then": 51
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 4,
+    "then": 85
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Lazav's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Activate Nyx Lotus: {T}: Choose a color. Add an amount of mana of that color equal to your devotion to that color.": 86,
+     "Pass priority": 90
+    }
+   },
+   {
+    "ask": [
+     "choose_entity",
+     "Nyx Lotus",
+     "Choose a color",
+     "MAIN1"
+    ],
+    "if": {
+     "white": 87,
+     "blue": 88,
+     "black": 89,
+     "red": 88,
+     "green": 88
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 4,
+    "then": 13
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 4,
+    "then": 34
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 4,
+    "then": 52
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Drown in the Loch {U}{B}",
+    "of": 8,
+    "then": 91
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Drown in the Loch",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Crashing Drawbridge 0/4 (Sisay's, Battlefield)",
+    "of": 4,
+    "then": 92
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 93
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Lazav's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Activate Nyx Lotus: {T}: Choose a color. Add an amount of mana of that color equal to your devotion to that color.": 94,
+     "Pass priority": 98
+    }
+   },
+   {
+    "ask": [
+     "choose_entity",
+     "Nyx Lotus",
+     "Choose a color",
+     "MAIN1"
+    ],
+    "if": {
+     "white": 95,
+     "blue": 96,
+     "black": 97,
+     "red": 96,
+     "green": 96
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 16
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 37
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 55
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 99
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Lazav's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Activate Nyx Lotus: {T}: Choose a color. Add an amount of mana of that color equal to your devotion to that color.": 100,
+     "Pass priority": 104
+    }
+   },
+   {
+    "ask": [
+     "choose_entity",
+     "Nyx Lotus",
+     "Choose a color",
+     "MAIN1"
+    ],
+    "if": {
+     "white": 101,
+     "blue": 102,
+     "black": 103,
+     "red": 102,
+     "green": 102
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 17
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 38
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 56
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Concoct (Connive // Concoct) {3}{U}{B}",
+    "of": 7,
+    "then": 105
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 106
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Lazav's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Activate Nyx Lotus: {T}: Choose a color. Add an amount of mana of that color equal to your devotion to that color.": 107,
+     "Pass priority": 111
+    }
+   },
+   {
+    "ask": [
+     "choose_entity",
+     "Nyx Lotus",
+     "Choose a color",
+     "MAIN1"
+    ],
+    "if": {
+     "white": 108,
+     "blue": 109,
+     "black": 110,
+     "red": 109,
+     "green": 109
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 19
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 40
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 58
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 112
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Lazav's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Activate Nyx Lotus: {T}: Choose a color. Add an amount of mana of that color equal to your devotion to that color.": 113,
+     "Pass priority": 117
+    }
+   },
+   {
+    "ask": [
+     "choose_entity",
+     "Nyx Lotus",
+     "Choose a color",
+     "MAIN1"
+    ],
+    "if": {
+     "white": 114,
+     "blue": 115,
+     "black": 116,
+     "red": 115,
+     "green": 115
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 20
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 41
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 59
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "",
+     "Surveil 3: choose the cards to keep on top of your library, in order from the top; the rest go into your graveyard",
+     "MAIN1"
+    ],
+    "say": "",
+    "of": 4,
+    "then": 118
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "Concoct",
+     "Select a card from your graveyard",
+     "MAIN1"
+    ],
+    "say": "Rankle, Master of Pranks {2}{B}{B} — Legendary Creature - Faerie Rogue",
+    "of": 2,
+    "then": 119
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 120
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Lazav's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Activate Nyx Lotus: {T}: Choose a color. Add an amount of mana of that color equal to your devotion to that color.": 121,
+     "Pass priority": 125
+    }
+   },
+   {
+    "ask": [
+     "choose_entity",
+     "Nyx Lotus",
+     "Choose a color",
+     "MAIN1"
+    ],
+    "if": {
+     "white": 122,
+     "blue": 123,
+     "black": 124,
+     "red": 123,
+     "green": 123
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 23
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 44
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 62
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority (go on to the next step)",
+    "of": 2,
+    "then": 126
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Lazav's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Activate Nyx Lotus: {T}: Choose a color. Add an amount of mana of that color equal to your devotion to that color.": 127,
+     "Pass priority": 131
+    }
+   },
+   {
+    "ask": [
+     "choose_entity",
+     "Nyx Lotus",
+     "Choose a color",
+     "MAIN1"
+    ],
+    "if": {
+     "white": 128,
+     "blue": 129,
+     "black": 130,
+     "red": 129,
+     "green": 129
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority (go on to the next step)",
+    "of": 2,
+    "then": 24
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority (go on to the next step)",
+    "of": 2,
+    "then": 24
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority (go on to the next step)",
+    "of": 2,
+    "then": 24
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Lazav's turn: choose a play or pass",
+     "COMBAT_BEGIN"
+    ],
+    "if": {
+     "Activate Nyx Lotus: {T}: Choose a color. Add an amount of mana of that color equal to your devotion to that color.": 132,
+     "Pass priority": 148
+    }
+   },
+   {
+    "ask": [
+     "choose_entity",
+     "Nyx Lotus",
+     "Choose a color",
+     "COMBAT_BEGIN"
+    ],
+    "if": {
+     "white": 133,
+     "blue": 136,
+     "black": 139,
+     "red": 142,
+     "green": 145
+    }
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Devourer of Memory 4/3: Attack Sisay, 11 life, 1 untapped creature(s) / Diamond Knight 3/3 [Vigilance]: Attack Sisay, 11 life, 1 untapped creature(s) / Rankle, Master of Pranks 3/3 [Flying, Haste]: Attack Sisay, 11 life, 1 untapped creature(s) / Vantress Gargoyle 5/4 [Flying]: Attack Sisay, 11 life, 1 untapped creature(s)",
+    "of": 60,
+    "then": 134
+   },
+   {
+    "ask": [
+     "declare_blockers",
+     "",
+     "Declare blockers: one choice for each creature that can block",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Stonecoil Serpent 1/1 [Haste, Protection from multicolored, Reach, Trample]: Block Lazav's Vantress Gargoyle 5/4 [Flying] (attacking you)": 135,
+     "Stonecoil Serpent 1/1 [Haste, Protection from multicolored, Reach, Trample]: Block Lazav's Diamond Knight 3/3 [Vigilance] (attacking you)": -1,
+     "Stonecoil Serpent 1/1 [Haste, Protection from multicolored, Reach, Trample]: Block Lazav's Rankle, Master of Pranks 3/3 [Flying, Haste] (attacking you)": -1,
+     "Stonecoil Serpent 1/1 [Haste, Protection from multicolored, Reach, Trample]: Don't block": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_modes",
+     "Rankle, Master of Pranks",
+     "Choose modes",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "Each player loses 1 life and draws a card.",
+    "of": 8,
+    "then": -1
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Devourer of Memory 4/3: Attack Sisay, 11 life, 1 untapped creature(s) / Diamond Knight 3/3 [Vigilance]: Attack Sisay, 11 life, 1 untapped creature(s) / Rankle, Master of Pranks 3/3 [Flying, Haste]: Attack Sisay, 11 life, 1 untapped creature(s) / Vantress Gargoyle 5/4 [Flying]: Attack Sisay, 11 life, 1 untapped creature(s)",
+    "of": 60,
+    "then": 137
+   },
+   {
+    "ask": [
+     "declare_blockers",
+     "",
+     "Declare blockers: one choice for each creature that can block",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Stonecoil Serpent 1/1 [Haste, Protection from multicolored, Reach, Trample]: Block Lazav's Vantress Gargoyle 5/4 [Flying] (attacking you)": 138,
+     "Stonecoil Serpent 1/1 [Haste, Protection from multicolored, Reach, Trample]: Block Lazav's Diamond Knight 3/3 [Vigilance] (attacking you)": -1,
+     "Stonecoil Serpent 1/1 [Haste, Protection from multicolored, Reach, Trample]: Block Lazav's Rankle, Master of Pranks 3/3 [Flying, Haste] (attacking you)": -1,
+     "Stonecoil Serpent 1/1 [Haste, Protection from multicolored, Reach, Trample]: Don't block": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_modes",
+     "Rankle, Master of Pranks",
+     "Choose modes",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "Each player loses 1 life and draws a card.",
+    "of": 8,
+    "then": -1
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Devourer of Memory 4/3: Attack Sisay, 11 life, 1 untapped creature(s) / Diamond Knight 3/3 [Vigilance]: Attack Sisay, 11 life, 1 untapped creature(s) / Rankle, Master of Pranks 3/3 [Flying, Haste]: Attack Sisay, 11 life, 1 untapped creature(s) / Vantress Gargoyle 5/4 [Flying]: Attack Sisay, 11 life, 1 untapped creature(s)",
+    "of": 60,
+    "then": 140
+   },
+   {
+    "ask": [
+     "declare_blockers",
+     "",
+     "Declare blockers: one choice for each creature that can block",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Stonecoil Serpent 1/1 [Haste, Protection from multicolored, Reach, Trample]: Block Lazav's Vantress Gargoyle 5/4 [Flying] (attacking you)": 141,
+     "Stonecoil Serpent 1/1 [Haste, Protection from multicolored, Reach, Trample]: Block Lazav's Diamond Knight 3/3 [Vigilance] (attacking you)": -1,
+     "Stonecoil Serpent 1/1 [Haste, Protection from multicolored, Reach, Trample]: Block Lazav's Rankle, Master of Pranks 3/3 [Flying, Haste] (attacking you)": -1,
+     "Stonecoil Serpent 1/1 [Haste, Protection from multicolored, Reach, Trample]: Don't block": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_modes",
+     "Rankle, Master of Pranks",
+     "Choose modes",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "Each player loses 1 life and draws a card.",
+    "of": 8,
+    "then": -1
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Devourer of Memory 4/3: Attack Sisay, 11 life, 1 untapped creature(s) / Diamond Knight 3/3 [Vigilance]: Attack Sisay, 11 life, 1 untapped creature(s) / Rankle, Master of Pranks 3/3 [Flying, Haste]: Attack Sisay, 11 life, 1 untapped creature(s) / Vantress Gargoyle 5/4 [Flying]: Attack Sisay, 11 life, 1 untapped creature(s)",
+    "of": 60,
+    "then": 143
+   },
+   {
+    "ask": [
+     "declare_blockers",
+     "",
+     "Declare blockers: one choice for each creature that can block",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Stonecoil Serpent 1/1 [Haste, Protection from multicolored, Reach, Trample]: Block Lazav's Vantress Gargoyle 5/4 [Flying] (attacking you)": 144,
+     "Stonecoil Serpent 1/1 [Haste, Protection from multicolored, Reach, Trample]: Block Lazav's Diamond Knight 3/3 [Vigilance] (attacking you)": -1,
+     "Stonecoil Serpent 1/1 [Haste, Protection from multicolored, Reach, Trample]: Block Lazav's Rankle, Master of Pranks 3/3 [Flying, Haste] (attacking you)": -1,
+     "Stonecoil Serpent 1/1 [Haste, Protection from multicolored, Reach, Trample]: Don't block": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_modes",
+     "Rankle, Master of Pranks",
+     "Choose modes",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "Each player loses 1 life and draws a card.",
+    "of": 8,
+    "then": -1
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Devourer of Memory 4/3: Attack Sisay, 11 life, 1 untapped creature(s) / Diamond Knight 3/3 [Vigilance]: Attack Sisay, 11 life, 1 untapped creature(s) / Rankle, Master of Pranks 3/3 [Flying, Haste]: Attack Sisay, 11 life, 1 untapped creature(s) / Vantress Gargoyle 5/4 [Flying]: Attack Sisay, 11 life, 1 untapped creature(s)",
+    "of": 60,
+    "then": 146
+   },
+   {
+    "ask": [
+     "declare_blockers",
+     "",
+     "Declare blockers: one choice for each creature that can block",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Stonecoil Serpent 1/1 [Haste, Protection from multicolored, Reach, Trample]: Block Lazav's Vantress Gargoyle 5/4 [Flying] (attacking you)": 147,
+     "Stonecoil Serpent 1/1 [Haste, Protection from multicolored, Reach, Trample]: Block Lazav's Diamond Knight 3/3 [Vigilance] (attacking you)": -1,
+     "Stonecoil Serpent 1/1 [Haste, Protection from multicolored, Reach, Trample]: Block Lazav's Rankle, Master of Pranks 3/3 [Flying, Haste] (attacking you)": -1,
+     "Stonecoil Serpent 1/1 [Haste, Protection from multicolored, Reach, Trample]: Don't block": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_modes",
+     "Rankle, Master of Pranks",
+     "Choose modes",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "Each player loses 1 life and draws a card.",
+    "of": 8,
+    "then": -1
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Devourer of Memory 4/3: Attack Sisay, 11 life, 1 untapped creature(s) / Diamond Knight 3/3 [Vigilance]: Attack Sisay, 11 life, 1 untapped creature(s) / Rankle, Master of Pranks 3/3 [Flying, Haste]: Attack Sisay, 11 life, 1 untapped creature(s) / Vantress Gargoyle 5/4 [Flying]: Attack Sisay, 11 life, 1 untapped creature(s)",
+    "of": 60,
+    "then": 149
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Lazav's turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "if": {
+     "Activate Nyx Lotus: {T}: Choose a color. Add an amount of mana of that color equal to your devotion to that color.": 150,
+     "Pass priority": 161
+    }
+   },
+   {
+    "ask": [
+     "choose_entity",
+     "Nyx Lotus",
+     "Choose a color",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "if": {
+     "white": 151,
+     "blue": 153,
+     "black": 155,
+     "red": 157,
+     "green": 159
+    }
+   },
+   {
+    "ask": [
+     "declare_blockers",
+     "",
+     "Declare blockers: one choice for each creature that can block",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Stonecoil Serpent 1/1 [Haste, Protection from multicolored, Reach, Trample]: Block Lazav's Vantress Gargoyle 5/4 [Flying] (attacking you)": 152,
+     "Stonecoil Serpent 1/1 [Haste, Protection from multicolored, Reach, Trample]: Block Lazav's Diamond Knight 3/3 [Vigilance] (attacking you)": -1,
+     "Stonecoil Serpent 1/1 [Haste, Protection from multicolored, Reach, Trample]: Block Lazav's Rankle, Master of Pranks 3/3 [Flying, Haste] (attacking you)": -1,
+     "Stonecoil Serpent 1/1 [Haste, Protection from multicolored, Reach, Trample]: Don't block": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_modes",
+     "Rankle, Master of Pranks",
+     "Choose modes",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "Each player loses 1 life and draws a card.",
+    "of": 8,
+    "then": -1
+   },
+   {
+    "ask": [
+     "declare_blockers",
+     "",
+     "Declare blockers: one choice for each creature that can block",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Stonecoil Serpent 1/1 [Haste, Protection from multicolored, Reach, Trample]: Block Lazav's Vantress Gargoyle 5/4 [Flying] (attacking you)": 154,
+     "Stonecoil Serpent 1/1 [Haste, Protection from multicolored, Reach, Trample]: Block Lazav's Diamond Knight 3/3 [Vigilance] (attacking you)": -1,
+     "Stonecoil Serpent 1/1 [Haste, Protection from multicolored, Reach, Trample]: Block Lazav's Rankle, Master of Pranks 3/3 [Flying, Haste] (attacking you)": -1,
+     "Stonecoil Serpent 1/1 [Haste, Protection from multicolored, Reach, Trample]: Don't block": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_modes",
+     "Rankle, Master of Pranks",
+     "Choose modes",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "Each player loses 1 life and draws a card.",
+    "of": 8,
+    "then": -1
+   },
+   {
+    "ask": [
+     "declare_blockers",
+     "",
+     "Declare blockers: one choice for each creature that can block",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Stonecoil Serpent 1/1 [Haste, Protection from multicolored, Reach, Trample]: Block Lazav's Vantress Gargoyle 5/4 [Flying] (attacking you)": 156,
+     "Stonecoil Serpent 1/1 [Haste, Protection from multicolored, Reach, Trample]: Block Lazav's Diamond Knight 3/3 [Vigilance] (attacking you)": -1,
+     "Stonecoil Serpent 1/1 [Haste, Protection from multicolored, Reach, Trample]: Block Lazav's Rankle, Master of Pranks 3/3 [Flying, Haste] (attacking you)": -1,
+     "Stonecoil Serpent 1/1 [Haste, Protection from multicolored, Reach, Trample]: Don't block": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_modes",
+     "Rankle, Master of Pranks",
+     "Choose modes",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "Each player loses 1 life and draws a card.",
+    "of": 8,
+    "then": -1
+   },
+   {
+    "ask": [
+     "declare_blockers",
+     "",
+     "Declare blockers: one choice for each creature that can block",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Stonecoil Serpent 1/1 [Haste, Protection from multicolored, Reach, Trample]: Block Lazav's Vantress Gargoyle 5/4 [Flying] (attacking you)": 158,
+     "Stonecoil Serpent 1/1 [Haste, Protection from multicolored, Reach, Trample]: Block Lazav's Diamond Knight 3/3 [Vigilance] (attacking you)": -1,
+     "Stonecoil Serpent 1/1 [Haste, Protection from multicolored, Reach, Trample]: Block Lazav's Rankle, Master of Pranks 3/3 [Flying, Haste] (attacking you)": -1,
+     "Stonecoil Serpent 1/1 [Haste, Protection from multicolored, Reach, Trample]: Don't block": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_modes",
+     "Rankle, Master of Pranks",
+     "Choose modes",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "Each player loses 1 life and draws a card.",
+    "of": 8,
+    "then": -1
+   },
+   {
+    "ask": [
+     "declare_blockers",
+     "",
+     "Declare blockers: one choice for each creature that can block",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Stonecoil Serpent 1/1 [Haste, Protection from multicolored, Reach, Trample]: Block Lazav's Vantress Gargoyle 5/4 [Flying] (attacking you)": 160,
+     "Stonecoil Serpent 1/1 [Haste, Protection from multicolored, Reach, Trample]: Block Lazav's Diamond Knight 3/3 [Vigilance] (attacking you)": -1,
+     "Stonecoil Serpent 1/1 [Haste, Protection from multicolored, Reach, Trample]: Block Lazav's Rankle, Master of Pranks 3/3 [Flying, Haste] (attacking you)": -1,
+     "Stonecoil Serpent 1/1 [Haste, Protection from multicolored, Reach, Trample]: Don't block": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_modes",
+     "Rankle, Master of Pranks",
+     "Choose modes",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "Each player loses 1 life and draws a card.",
+    "of": 8,
+    "then": -1
+   },
+   {
+    "ask": [
+     "declare_blockers",
+     "",
+     "Declare blockers: one choice for each creature that can block",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Stonecoil Serpent 1/1 [Haste, Protection from multicolored, Reach, Trample]: Block Lazav's Vantress Gargoyle 5/4 [Flying] (attacking you)": 162,
+     "Stonecoil Serpent 1/1 [Haste, Protection from multicolored, Reach, Trample]: Block Lazav's Diamond Knight 3/3 [Vigilance] (attacking you)": 172,
+     "Stonecoil Serpent 1/1 [Haste, Protection from multicolored, Reach, Trample]: Block Lazav's Rankle, Master of Pranks 3/3 [Flying, Haste] (attacking you)": 174,
+     "Stonecoil Serpent 1/1 [Haste, Protection from multicolored, Reach, Trample]: Don't block": 176
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Lazav's turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Activate Nyx Lotus: {T}: Choose a color. Add an amount of mana of that color equal to your devotion to that color.": 163,
+     "Pass priority": 169
+    }
+   },
+   {
+    "ask": [
+     "choose_entity",
+     "Nyx Lotus",
+     "Choose a color",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "white": 164,
+     "blue": 165,
+     "black": 166,
+     "red": 167,
+     "green": 168
+    }
+   },
+   {
+    "ask": [
+     "choose_modes",
+     "Rankle, Master of Pranks",
+     "Choose modes",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "Each player loses 1 life and draws a card.",
+    "of": 8,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_modes",
+     "Rankle, Master of Pranks",
+     "Choose modes",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "Each player loses 1 life and draws a card.",
+    "of": 8,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_modes",
+     "Rankle, Master of Pranks",
+     "Choose modes",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "Each player loses 1 life and draws a card.",
+    "of": 8,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_modes",
+     "Rankle, Master of Pranks",
+     "Choose modes",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "Each player loses 1 life and draws a card.",
+    "of": 8,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_modes",
+     "Rankle, Master of Pranks",
+     "Choose modes",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "Each player loses 1 life and draws a card.",
+    "of": 8,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_modes",
+     "Rankle, Master of Pranks",
+     "Choose modes",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "Each player loses 1 life and draws a card.",
+    "of": 8,
+    "then": 170
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Lazav's turn: choose a play or pass",
+     "COMBAT_DAMAGE"
+    ],
+    "if": {
+     "Activate Nyx Lotus: {T}: Choose a color. Add an amount of mana of that color equal to your devotion to that color.": 171,
+     "Pass priority": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_entity",
+     "Nyx Lotus",
+     "Choose a color",
+     "COMBAT_DAMAGE"
+    ],
+    "if": {
+     "white": -1,
+     "blue": -1,
+     "black": -1,
+     "red": -1,
+     "green": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Lazav's turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Activate Nyx Lotus: {T}: Choose a color. Add an amount of mana of that color equal to your devotion to that color.": 173,
+     "Pass priority": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_entity",
+     "Nyx Lotus",
+     "Choose a color",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "white": -1,
+     "blue": -1,
+     "black": -1,
+     "red": -1,
+     "green": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Lazav's turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Activate Nyx Lotus: {T}: Choose a color. Add an amount of mana of that color equal to your devotion to that color.": 175,
+     "Pass priority": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_entity",
+     "Nyx Lotus",
+     "Choose a color",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "white": -1,
+     "blue": -1,
+     "black": -1,
+     "red": -1,
+     "green": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Lazav's turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Activate Nyx Lotus: {T}: Choose a color. Add an amount of mana of that color equal to your devotion to that color.": 177,
+     "Pass priority": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_entity",
+     "Nyx Lotus",
+     "Choose a color",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "white": -1,
+     "blue": -1,
+     "black": -1,
+     "red": -1,
+     "green": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_entity",
+     "Nyx Lotus",
+     "Choose a color",
+     "MAIN1"
+    ],
+    "if": {
+     "white": 179,
+     "blue": 210,
+     "black": 238,
+     "red": 210,
+     "green": 210
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Lazav's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Activate Crashing Drawbridge: {T}: Creatures you control gain haste until end of turn.": 6,
+     "Pass priority": 180
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 181
+   },
+   {
+    "ask": [
+     "confirm",
+     "Mystic Sanctuary",
+     "Use this optional triggered ability",
+     "MAIN1"
+    ],
+    "say": "Yes: put it on the stack",
+    "of": 2,
+    "then": 182
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Activate Ashiok, Sculptor of Fears: +2: Draw a card. Each player mills two cards.",
+    "of": 7,
+    "then": 183
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 184
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Lazav's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Activate Crashing Drawbridge: {T}: Creatures you control gain haste until end of turn.": 185,
+     "Pass priority": 186
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 10
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 4,
+    "then": 187
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Lazav's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Activate Crashing Drawbridge: {T}: Creatures you control gain haste until end of turn.": 188,
+     "Pass priority": 189
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 4,
+    "then": 11
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 4,
+    "then": 190
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Lazav's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Activate Crashing Drawbridge: {T}: Creatures you control gain haste until end of turn.": 191,
+     "Pass priority": 192
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 4,
+    "then": 12
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Drown in the Loch {U}{B}",
+    "of": 8,
+    "then": 193
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Drown in the Loch",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Crashing Drawbridge 0/4 (Sisay's, Battlefield)",
+    "of": 4,
+    "then": 194
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 195
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Lazav's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Activate Crashing Drawbridge: {T}: Creatures you control gain haste until end of turn.": 196,
+     "Pass priority": 197
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 15
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 198
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Lazav's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Activate Crashing Drawbridge: {T}: Creatures you control gain haste until end of turn.": 199,
+     "Pass priority": 200
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 16
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Concoct (Connive // Concoct) {3}{U}{B}",
+    "of": 7,
+    "then": 201
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 202
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 203
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "",
+     "Surveil 3: choose the cards to keep on top of your library, in order from the top; the rest go into your graveyard",
+     "MAIN1"
+    ],
+    "say": "",
+    "of": 4,
+    "then": 204
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "Concoct",
+     "Select a card from your graveyard",
+     "MAIN1"
+    ],
+    "say": "Rankle, Master of Pranks {2}{B}{B} — Legendary Creature - Faerie Rogue",
+    "of": 2,
+    "then": 205
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 206
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority (go on to the next step)",
+    "of": 2,
+    "then": 207
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Devourer of Memory 4/3: Attack Sisay, 11 life, 1 untapped creature(s) / Diamond Knight 3/3 [Vigilance]: Attack Sisay, 11 life, 1 untapped creature(s) / Rankle, Master of Pranks 3/3 [Flying, Haste]: Attack Sisay, 11 life, 1 untapped creature(s) / Vantress Gargoyle 5/4 [Flying]: Attack Sisay, 11 life, 1 untapped creature(s)",
+    "of": 60,
+    "then": 208
+   },
+   {
+    "ask": [
+     "declare_blockers",
+     "",
+     "Declare blockers: one choice for each creature that can block",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Stonecoil Serpent 1/1 [Protection from multicolored, Reach, Trample]: Block Lazav's Vantress Gargoyle 5/4 [Flying] (attacking you)": 209,
+     "Stonecoil Serpent 1/1 [Protection from multicolored, Reach, Trample]: Block Lazav's Diamond Knight 3/3 [Vigilance] (attacking you)": -1,
+     "Stonecoil Serpent 1/1 [Protection from multicolored, Reach, Trample]: Block Lazav's Rankle, Master of Pranks 3/3 [Flying, Haste] (attacking you)": -1,
+     "Stonecoil Serpent 1/1 [Protection from multicolored, Reach, Trample]: Don't block": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_modes",
+     "Rankle, Master of Pranks",
+     "Choose modes",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "Each player loses 1 life and draws a card.",
+    "of": 8,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Lazav's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Activate Crashing Drawbridge: {T}: Creatures you control gain haste until end of turn.": 27,
+     "Pass priority": 211
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 212
+   },
+   {
+    "ask": [
+     "confirm",
+     "Mystic Sanctuary",
+     "Use this optional triggered ability",
+     "MAIN1"
+    ],
+    "say": "Yes: put it on the stack",
+    "of": 2,
+    "then": 213
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Activate Ashiok, Sculptor of Fears: +2: Draw a card. Each player mills two cards.",
+    "of": 7,
+    "then": 214
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 215
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Lazav's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Activate Crashing Drawbridge: {T}: Creatures you control gain haste until end of turn.": 216,
+     "Pass priority": 217
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 31
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 4,
+    "then": 218
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Lazav's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Activate Crashing Drawbridge: {T}: Creatures you control gain haste until end of turn.": 219,
+     "Pass priority": 220
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 4,
+    "then": 32
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 4,
+    "then": 221
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Lazav's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Activate Crashing Drawbridge: {T}: Creatures you control gain haste until end of turn.": 222,
+     "Pass priority": 223
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 4,
+    "then": 33
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Drown in the Loch {U}{B}",
+    "of": 8,
+    "then": 224
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Drown in the Loch",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Crashing Drawbridge 0/4 (Sisay's, Battlefield)",
+    "of": 4,
+    "then": 225
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 226
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Lazav's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Activate Crashing Drawbridge: {T}: Creatures you control gain haste until end of turn.": 227,
+     "Pass priority": 228
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 36
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 229
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Lazav's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Activate Crashing Drawbridge: {T}: Creatures you control gain haste until end of turn.": 230,
+     "Pass priority": 231
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 37
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Concoct (Connive // Concoct) {3}{U}{B}",
+    "of": 7,
+    "then": 232
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 233
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 234
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "",
+     "Surveil 3: choose the cards to keep on top of your library, in order from the top; the rest go into your graveyard",
+     "MAIN1"
+    ],
+    "say": "",
+    "of": 4,
+    "then": 235
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "Concoct",
+     "Select a card from your graveyard",
+     "MAIN1"
+    ],
+    "say": "Rankle, Master of Pranks {2}{B}{B} — Legendary Creature - Faerie Rogue",
+    "of": 2,
+    "then": 236
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 237
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority (go on to the next step)",
+    "of": 2,
+    "then": 207
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Lazav's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Activate Crashing Drawbridge: {T}: Creatures you control gain haste until end of turn.": 45,
+     "Pass priority": 239
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 240
+   },
+   {
+    "ask": [
+     "confirm",
+     "Mystic Sanctuary",
+     "Use this optional triggered ability",
+     "MAIN1"
+    ],
+    "say": "Yes: put it on the stack",
+    "of": 2,
+    "then": 241
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Activate Ashiok, Sculptor of Fears: +2: Draw a card. Each player mills two cards.",
+    "of": 7,
+    "then": 242
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 243
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Lazav's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Activate Crashing Drawbridge: {T}: Creatures you control gain haste until end of turn.": 244,
+     "Pass priority": 245
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 49
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 4,
+    "then": 246
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Lazav's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Activate Crashing Drawbridge: {T}: Creatures you control gain haste until end of turn.": 247,
+     "Pass priority": 248
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 4,
+    "then": 50
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 4,
+    "then": 249
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Lazav's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Activate Crashing Drawbridge: {T}: Creatures you control gain haste until end of turn.": 250,
+     "Pass priority": 251
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 4,
+    "then": 51
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Drown in the Loch {U}{B}",
+    "of": 8,
+    "then": 252
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Drown in the Loch",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Crashing Drawbridge 0/4 (Sisay's, Battlefield)",
+    "of": 4,
+    "then": 253
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 254
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Lazav's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Activate Crashing Drawbridge: {T}: Creatures you control gain haste until end of turn.": 255,
+     "Pass priority": 256
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 54
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 257
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Lazav's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Activate Crashing Drawbridge: {T}: Creatures you control gain haste until end of turn.": 258,
+     "Pass priority": 259
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 55
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Concoct (Connive // Concoct) {3}{U}{B}",
+    "of": 7,
+    "then": 260
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 261
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 262
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "",
+     "Surveil 3: choose the cards to keep on top of your library, in order from the top; the rest go into your graveyard",
+     "MAIN1"
+    ],
+    "say": "",
+    "of": 4,
+    "then": 263
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "Concoct",
+     "Select a card from your graveyard",
+     "MAIN1"
+    ],
+    "say": "Rankle, Master of Pranks {2}{B}{B} — Legendary Creature - Faerie Rogue",
+    "of": 2,
+    "then": 264
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 265
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority (go on to the next step)",
+    "of": 2,
+    "then": 207
+   },
+   {
+    "ask": [
+     "confirm",
+     "Mystic Sanctuary",
+     "Use this optional triggered ability",
+     "MAIN1"
+    ],
+    "say": "Yes: put it on the stack",
+    "of": 2,
+    "then": 267
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Activate Ashiok, Sculptor of Fears: +2: Draw a card. Each player mills two cards.",
+    "of": 7,
+    "then": 268
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 269
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Lazav's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Activate Crashing Drawbridge: {T}: Creatures you control gain haste until end of turn.": 270,
+     "Activate Nyx Lotus: {T}: Choose a color. Add an amount of mana of that color equal to your devotion to that color.": 273,
+     "Pass priority": 280
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Lazav's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Activate Nyx Lotus: {T}: Choose a color. Add an amount of mana of that color equal to your devotion to that color.": 271,
+     "Pass priority": 272
+    }
+   },
+   {
+    "ask": [
+     "choose_entity",
+     "Nyx Lotus",
+     "Choose a color",
+     "MAIN1"
+    ],
+    "if": {
+     "white": 185,
+     "blue": 216,
+     "black": 244,
+     "red": 216,
+     "green": 216
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 72
+   },
+   {
+    "ask": [
+     "choose_entity",
+     "Nyx Lotus",
+     "Choose a color",
+     "MAIN1"
+    ],
+    "if": {
+     "white": 274,
+     "blue": 276,
+     "black": 278,
+     "red": 276,
+     "green": 276
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Lazav's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Activate Crashing Drawbridge: {T}: Creatures you control gain haste until end of turn.": 185,
+     "Pass priority": 275
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 186
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Lazav's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Activate Crashing Drawbridge: {T}: Creatures you control gain haste until end of turn.": 216,
+     "Pass priority": 277
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 217
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Lazav's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Activate Crashing Drawbridge: {T}: Creatures you control gain haste until end of turn.": 244,
+     "Pass priority": 279
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 245
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 4,
+    "then": 281
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Lazav's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Activate Crashing Drawbridge: {T}: Creatures you control gain haste until end of turn.": 282,
+     "Activate Nyx Lotus: {T}: Choose a color. Add an amount of mana of that color equal to your devotion to that color.": 285,
+     "Pass priority": 292
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Lazav's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Activate Nyx Lotus: {T}: Choose a color. Add an amount of mana of that color equal to your devotion to that color.": 283,
+     "Pass priority": 284
+    }
+   },
+   {
+    "ask": [
+     "choose_entity",
+     "Nyx Lotus",
+     "Choose a color",
+     "MAIN1"
+    ],
+    "if": {
+     "white": 188,
+     "blue": 219,
+     "black": 247,
+     "red": 219,
+     "green": 219
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 4,
+    "then": 78
+   },
+   {
+    "ask": [
+     "choose_entity",
+     "Nyx Lotus",
+     "Choose a color",
+     "MAIN1"
+    ],
+    "if": {
+     "white": 286,
+     "blue": 288,
+     "black": 290,
+     "red": 288,
+     "green": 288
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Lazav's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Activate Crashing Drawbridge: {T}: Creatures you control gain haste until end of turn.": 188,
+     "Pass priority": 287
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 4,
+    "then": 189
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Lazav's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Activate Crashing Drawbridge: {T}: Creatures you control gain haste until end of turn.": 219,
+     "Pass priority": 289
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 4,
+    "then": 220
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Lazav's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Activate Crashing Drawbridge: {T}: Creatures you control gain haste until end of turn.": 247,
+     "Pass priority": 291
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 4,
+    "then": 248
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 4,
+    "then": 293
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Lazav's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Activate Crashing Drawbridge: {T}: Creatures you control gain haste until end of turn.": 294,
+     "Activate Nyx Lotus: {T}: Choose a color. Add an amount of mana of that color equal to your devotion to that color.": 297,
+     "Pass priority": 304
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Lazav's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Activate Nyx Lotus: {T}: Choose a color. Add an amount of mana of that color equal to your devotion to that color.": 295,
+     "Pass priority": 296
+    }
+   },
+   {
+    "ask": [
+     "choose_entity",
+     "Nyx Lotus",
+     "Choose a color",
+     "MAIN1"
+    ],
+    "if": {
+     "white": 191,
+     "blue": 222,
+     "black": 250,
+     "red": 222,
+     "green": 222
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 4,
+    "then": 84
+   },
+   {
+    "ask": [
+     "choose_entity",
+     "Nyx Lotus",
+     "Choose a color",
+     "MAIN1"
+    ],
+    "if": {
+     "white": 298,
+     "blue": 300,
+     "black": 302,
+     "red": 300,
+     "green": 300
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Lazav's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Activate Crashing Drawbridge: {T}: Creatures you control gain haste until end of turn.": 191,
+     "Pass priority": 299
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 4,
+    "then": 192
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Lazav's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Activate Crashing Drawbridge: {T}: Creatures you control gain haste until end of turn.": 222,
+     "Pass priority": 301
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 4,
+    "then": 223
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Lazav's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Activate Crashing Drawbridge: {T}: Creatures you control gain haste until end of turn.": 250,
+     "Pass priority": 303
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 4,
+    "then": 251
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Drown in the Loch {U}{B}",
+    "of": 8,
+    "then": 305
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Drown in the Loch",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Crashing Drawbridge 0/4 (Sisay's, Battlefield)",
+    "of": 4,
+    "then": 306
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 307
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Lazav's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Activate Crashing Drawbridge: {T}: Creatures you control gain haste until end of turn.": 308,
+     "Activate Nyx Lotus: {T}: Choose a color. Add an amount of mana of that color equal to your devotion to that color.": 311,
+     "Pass priority": 318
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Lazav's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Activate Nyx Lotus: {T}: Choose a color. Add an amount of mana of that color equal to your devotion to that color.": 309,
+     "Pass priority": 310
+    }
+   },
+   {
+    "ask": [
+     "choose_entity",
+     "Nyx Lotus",
+     "Choose a color",
+     "MAIN1"
+    ],
+    "if": {
+     "white": 196,
+     "blue": 227,
+     "black": 255,
+     "red": 227,
+     "green": 227
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 92
+   },
+   {
+    "ask": [
+     "choose_entity",
+     "Nyx Lotus",
+     "Choose a color",
+     "MAIN1"
+    ],
+    "if": {
+     "white": 312,
+     "blue": 314,
+     "black": 316,
+     "red": 314,
+     "green": 314
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Lazav's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Activate Crashing Drawbridge: {T}: Creatures you control gain haste until end of turn.": 196,
+     "Pass priority": 313
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 197
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Lazav's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Activate Crashing Drawbridge: {T}: Creatures you control gain haste until end of turn.": 227,
+     "Pass priority": 315
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 228
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Lazav's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Activate Crashing Drawbridge: {T}: Creatures you control gain haste until end of turn.": 255,
+     "Pass priority": 317
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 256
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 319
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Lazav's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Activate Crashing Drawbridge: {T}: Creatures you control gain haste until end of turn.": 320,
+     "Activate Nyx Lotus: {T}: Choose a color. Add an amount of mana of that color equal to your devotion to that color.": 323,
+     "Pass priority": 330
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Lazav's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Activate Nyx Lotus: {T}: Choose a color. Add an amount of mana of that color equal to your devotion to that color.": 321,
+     "Pass priority": 322
+    }
+   },
+   {
+    "ask": [
+     "choose_entity",
+     "Nyx Lotus",
+     "Choose a color",
+     "MAIN1"
+    ],
+    "if": {
+     "white": 199,
+     "blue": 230,
+     "black": 258,
+     "red": 230,
+     "green": 230
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 98
+   },
+   {
+    "ask": [
+     "choose_entity",
+     "Nyx Lotus",
+     "Choose a color",
+     "MAIN1"
+    ],
+    "if": {
+     "white": 324,
+     "blue": 326,
+     "black": 328,
+     "red": 326,
+     "green": 326
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Lazav's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Activate Crashing Drawbridge: {T}: Creatures you control gain haste until end of turn.": 199,
+     "Pass priority": 325
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 200
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Lazav's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Activate Crashing Drawbridge: {T}: Creatures you control gain haste until end of turn.": 230,
+     "Pass priority": 327
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 231
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Lazav's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Activate Crashing Drawbridge: {T}: Creatures you control gain haste until end of turn.": 258,
+     "Pass priority": 329
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 259
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Concoct (Connive // Concoct) {3}{U}{B}",
+    "of": 7,
+    "then": 331
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 332
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Lazav's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Activate Nyx Lotus: {T}: Choose a color. Add an amount of mana of that color equal to your devotion to that color.": 333,
+     "Pass priority": 337
+    }
+   },
+   {
+    "ask": [
+     "choose_entity",
+     "Nyx Lotus",
+     "Choose a color",
+     "MAIN1"
+    ],
+    "if": {
+     "white": 334,
+     "blue": 335,
+     "black": 336,
+     "red": 335,
+     "green": 335
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 202
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 233
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 261
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 338
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Lazav's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Activate Nyx Lotus: {T}: Choose a color. Add an amount of mana of that color equal to your devotion to that color.": 339,
+     "Pass priority": 343
+    }
+   },
+   {
+    "ask": [
+     "choose_entity",
+     "Nyx Lotus",
+     "Choose a color",
+     "MAIN1"
+    ],
+    "if": {
+     "white": 340,
+     "blue": 341,
+     "black": 342,
+     "red": 341,
+     "green": 341
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 203
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 234
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 262
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "",
+     "Surveil 3: choose the cards to keep on top of your library, in order from the top; the rest go into your graveyard",
+     "MAIN1"
+    ],
+    "say": "",
+    "of": 4,
+    "then": 344
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "Concoct",
+     "Select a card from your graveyard",
+     "MAIN1"
+    ],
+    "say": "Rankle, Master of Pranks {2}{B}{B} — Legendary Creature - Faerie Rogue",
+    "of": 2,
+    "then": 345
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 346
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Lazav's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Activate Nyx Lotus: {T}: Choose a color. Add an amount of mana of that color equal to your devotion to that color.": 347,
+     "Pass priority": 351
+    }
+   },
+   {
+    "ask": [
+     "choose_entity",
+     "Nyx Lotus",
+     "Choose a color",
+     "MAIN1"
+    ],
+    "if": {
+     "white": 348,
+     "blue": 349,
+     "black": 350,
+     "red": 349,
+     "green": 349
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 206
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 237
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 265
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority (go on to the next step)",
+    "of": 2,
+    "then": 352
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Lazav's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Activate Nyx Lotus: {T}: Choose a color. Add an amount of mana of that color equal to your devotion to that color.": 353,
+     "Pass priority": 357
+    }
+   },
+   {
+    "ask": [
+     "choose_entity",
+     "Nyx Lotus",
+     "Choose a color",
+     "MAIN1"
+    ],
+    "if": {
+     "white": 354,
+     "blue": 355,
+     "black": 356,
+     "red": 355,
+     "green": 355
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority (go on to the next step)",
+    "of": 2,
+    "then": 207
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority (go on to the next step)",
+    "of": 2,
+    "then": 207
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority (go on to the next step)",
+    "of": 2,
+    "then": 207
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Lazav's turn: choose a play or pass",
+     "COMBAT_BEGIN"
+    ],
+    "if": {
+     "Activate Nyx Lotus: {T}: Choose a color. Add an amount of mana of that color equal to your devotion to that color.": 358,
+     "Pass priority": 374
+    }
+   },
+   {
+    "ask": [
+     "choose_entity",
+     "Nyx Lotus",
+     "Choose a color",
+     "COMBAT_BEGIN"
+    ],
+    "if": {
+     "white": 359,
+     "blue": 362,
+     "black": 365,
+     "red": 368,
+     "green": 371
+    }
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Devourer of Memory 4/3: Attack Sisay, 11 life, 1 untapped creature(s) / Diamond Knight 3/3 [Vigilance]: Attack Sisay, 11 life, 1 untapped creature(s) / Rankle, Master of Pranks 3/3 [Flying, Haste]: Attack Sisay, 11 life, 1 untapped creature(s) / Vantress Gargoyle 5/4 [Flying]: Attack Sisay, 11 life, 1 untapped creature(s)",
+    "of": 60,
+    "then": 360
+   },
+   {
+    "ask": [
+     "declare_blockers",
+     "",
+     "Declare blockers: one choice for each creature that can block",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Stonecoil Serpent 1/1 [Protection from multicolored, Reach, Trample]: Block Lazav's Vantress Gargoyle 5/4 [Flying] (attacking you)": 361,
+     "Stonecoil Serpent 1/1 [Protection from multicolored, Reach, Trample]: Block Lazav's Diamond Knight 3/3 [Vigilance] (attacking you)": -1,
+     "Stonecoil Serpent 1/1 [Protection from multicolored, Reach, Trample]: Block Lazav's Rankle, Master of Pranks 3/3 [Flying, Haste] (attacking you)": -1,
+     "Stonecoil Serpent 1/1 [Protection from multicolored, Reach, Trample]: Don't block": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_modes",
+     "Rankle, Master of Pranks",
+     "Choose modes",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "Each player loses 1 life and draws a card.",
+    "of": 8,
+    "then": -1
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Devourer of Memory 4/3: Attack Sisay, 11 life, 1 untapped creature(s) / Diamond Knight 3/3 [Vigilance]: Attack Sisay, 11 life, 1 untapped creature(s) / Rankle, Master of Pranks 3/3 [Flying, Haste]: Attack Sisay, 11 life, 1 untapped creature(s) / Vantress Gargoyle 5/4 [Flying]: Attack Sisay, 11 life, 1 untapped creature(s)",
+    "of": 60,
+    "then": 363
+   },
+   {
+    "ask": [
+     "declare_blockers",
+     "",
+     "Declare blockers: one choice for each creature that can block",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Stonecoil Serpent 1/1 [Protection from multicolored, Reach, Trample]: Block Lazav's Vantress Gargoyle 5/4 [Flying] (attacking you)": 364,
+     "Stonecoil Serpent 1/1 [Protection from multicolored, Reach, Trample]: Block Lazav's Diamond Knight 3/3 [Vigilance] (attacking you)": -1,
+     "Stonecoil Serpent 1/1 [Protection from multicolored, Reach, Trample]: Block Lazav's Rankle, Master of Pranks 3/3 [Flying, Haste] (attacking you)": -1,
+     "Stonecoil Serpent 1/1 [Protection from multicolored, Reach, Trample]: Don't block": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_modes",
+     "Rankle, Master of Pranks",
+     "Choose modes",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "Each player loses 1 life and draws a card.",
+    "of": 8,
+    "then": -1
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Devourer of Memory 4/3: Attack Sisay, 11 life, 1 untapped creature(s) / Diamond Knight 3/3 [Vigilance]: Attack Sisay, 11 life, 1 untapped creature(s) / Rankle, Master of Pranks 3/3 [Flying, Haste]: Attack Sisay, 11 life, 1 untapped creature(s) / Vantress Gargoyle 5/4 [Flying]: Attack Sisay, 11 life, 1 untapped creature(s)",
+    "of": 60,
+    "then": 366
+   },
+   {
+    "ask": [
+     "declare_blockers",
+     "",
+     "Declare blockers: one choice for each creature that can block",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Stonecoil Serpent 1/1 [Protection from multicolored, Reach, Trample]: Block Lazav's Vantress Gargoyle 5/4 [Flying] (attacking you)": 367,
+     "Stonecoil Serpent 1/1 [Protection from multicolored, Reach, Trample]: Block Lazav's Diamond Knight 3/3 [Vigilance] (attacking you)": -1,
+     "Stonecoil Serpent 1/1 [Protection from multicolored, Reach, Trample]: Block Lazav's Rankle, Master of Pranks 3/3 [Flying, Haste] (attacking you)": -1,
+     "Stonecoil Serpent 1/1 [Protection from multicolored, Reach, Trample]: Don't block": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_modes",
+     "Rankle, Master of Pranks",
+     "Choose modes",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "Each player loses 1 life and draws a card.",
+    "of": 8,
+    "then": -1
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Devourer of Memory 4/3: Attack Sisay, 11 life, 1 untapped creature(s) / Diamond Knight 3/3 [Vigilance]: Attack Sisay, 11 life, 1 untapped creature(s) / Rankle, Master of Pranks 3/3 [Flying, Haste]: Attack Sisay, 11 life, 1 untapped creature(s) / Vantress Gargoyle 5/4 [Flying]: Attack Sisay, 11 life, 1 untapped creature(s)",
+    "of": 60,
+    "then": 369
+   },
+   {
+    "ask": [
+     "declare_blockers",
+     "",
+     "Declare blockers: one choice for each creature that can block",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Stonecoil Serpent 1/1 [Protection from multicolored, Reach, Trample]: Block Lazav's Vantress Gargoyle 5/4 [Flying] (attacking you)": 370,
+     "Stonecoil Serpent 1/1 [Protection from multicolored, Reach, Trample]: Block Lazav's Diamond Knight 3/3 [Vigilance] (attacking you)": -1,
+     "Stonecoil Serpent 1/1 [Protection from multicolored, Reach, Trample]: Block Lazav's Rankle, Master of Pranks 3/3 [Flying, Haste] (attacking you)": -1,
+     "Stonecoil Serpent 1/1 [Protection from multicolored, Reach, Trample]: Don't block": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_modes",
+     "Rankle, Master of Pranks",
+     "Choose modes",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "Each player loses 1 life and draws a card.",
+    "of": 8,
+    "then": -1
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Devourer of Memory 4/3: Attack Sisay, 11 life, 1 untapped creature(s) / Diamond Knight 3/3 [Vigilance]: Attack Sisay, 11 life, 1 untapped creature(s) / Rankle, Master of Pranks 3/3 [Flying, Haste]: Attack Sisay, 11 life, 1 untapped creature(s) / Vantress Gargoyle 5/4 [Flying]: Attack Sisay, 11 life, 1 untapped creature(s)",
+    "of": 60,
+    "then": 372
+   },
+   {
+    "ask": [
+     "declare_blockers",
+     "",
+     "Declare blockers: one choice for each creature that can block",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Stonecoil Serpent 1/1 [Protection from multicolored, Reach, Trample]: Block Lazav's Vantress Gargoyle 5/4 [Flying] (attacking you)": 373,
+     "Stonecoil Serpent 1/1 [Protection from multicolored, Reach, Trample]: Block Lazav's Diamond Knight 3/3 [Vigilance] (attacking you)": -1,
+     "Stonecoil Serpent 1/1 [Protection from multicolored, Reach, Trample]: Block Lazav's Rankle, Master of Pranks 3/3 [Flying, Haste] (attacking you)": -1,
+     "Stonecoil Serpent 1/1 [Protection from multicolored, Reach, Trample]: Don't block": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_modes",
+     "Rankle, Master of Pranks",
+     "Choose modes",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "Each player loses 1 life and draws a card.",
+    "of": 8,
+    "then": -1
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Devourer of Memory 4/3: Attack Sisay, 11 life, 1 untapped creature(s) / Diamond Knight 3/3 [Vigilance]: Attack Sisay, 11 life, 1 untapped creature(s) / Rankle, Master of Pranks 3/3 [Flying, Haste]: Attack Sisay, 11 life, 1 untapped creature(s) / Vantress Gargoyle 5/4 [Flying]: Attack Sisay, 11 life, 1 untapped creature(s)",
+    "of": 60,
+    "then": 375
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Lazav's turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "if": {
+     "Activate Nyx Lotus: {T}: Choose a color. Add an amount of mana of that color equal to your devotion to that color.": 376,
+     "Pass priority": 387
+    }
+   },
+   {
+    "ask": [
+     "choose_entity",
+     "Nyx Lotus",
+     "Choose a color",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "if": {
+     "white": 377,
+     "blue": 379,
+     "black": 381,
+     "red": 383,
+     "green": 385
+    }
+   },
+   {
+    "ask": [
+     "declare_blockers",
+     "",
+     "Declare blockers: one choice for each creature that can block",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Stonecoil Serpent 1/1 [Protection from multicolored, Reach, Trample]: Block Lazav's Vantress Gargoyle 5/4 [Flying] (attacking you)": 378,
+     "Stonecoil Serpent 1/1 [Protection from multicolored, Reach, Trample]: Block Lazav's Diamond Knight 3/3 [Vigilance] (attacking you)": -1,
+     "Stonecoil Serpent 1/1 [Protection from multicolored, Reach, Trample]: Block Lazav's Rankle, Master of Pranks 3/3 [Flying, Haste] (attacking you)": -1,
+     "Stonecoil Serpent 1/1 [Protection from multicolored, Reach, Trample]: Don't block": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_modes",
+     "Rankle, Master of Pranks",
+     "Choose modes",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "Each player loses 1 life and draws a card.",
+    "of": 8,
+    "then": -1
+   },
+   {
+    "ask": [
+     "declare_blockers",
+     "",
+     "Declare blockers: one choice for each creature that can block",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Stonecoil Serpent 1/1 [Protection from multicolored, Reach, Trample]: Block Lazav's Vantress Gargoyle 5/4 [Flying] (attacking you)": 380,
+     "Stonecoil Serpent 1/1 [Protection from multicolored, Reach, Trample]: Block Lazav's Diamond Knight 3/3 [Vigilance] (attacking you)": -1,
+     "Stonecoil Serpent 1/1 [Protection from multicolored, Reach, Trample]: Block Lazav's Rankle, Master of Pranks 3/3 [Flying, Haste] (attacking you)": -1,
+     "Stonecoil Serpent 1/1 [Protection from multicolored, Reach, Trample]: Don't block": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_modes",
+     "Rankle, Master of Pranks",
+     "Choose modes",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "Each player loses 1 life and draws a card.",
+    "of": 8,
+    "then": -1
+   },
+   {
+    "ask": [
+     "declare_blockers",
+     "",
+     "Declare blockers: one choice for each creature that can block",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Stonecoil Serpent 1/1 [Protection from multicolored, Reach, Trample]: Block Lazav's Vantress Gargoyle 5/4 [Flying] (attacking you)": 382,
+     "Stonecoil Serpent 1/1 [Protection from multicolored, Reach, Trample]: Block Lazav's Diamond Knight 3/3 [Vigilance] (attacking you)": -1,
+     "Stonecoil Serpent 1/1 [Protection from multicolored, Reach, Trample]: Block Lazav's Rankle, Master of Pranks 3/3 [Flying, Haste] (attacking you)": -1,
+     "Stonecoil Serpent 1/1 [Protection from multicolored, Reach, Trample]: Don't block": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_modes",
+     "Rankle, Master of Pranks",
+     "Choose modes",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "Each player loses 1 life and draws a card.",
+    "of": 8,
+    "then": -1
+   },
+   {
+    "ask": [
+     "declare_blockers",
+     "",
+     "Declare blockers: one choice for each creature that can block",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Stonecoil Serpent 1/1 [Protection from multicolored, Reach, Trample]: Block Lazav's Vantress Gargoyle 5/4 [Flying] (attacking you)": 384,
+     "Stonecoil Serpent 1/1 [Protection from multicolored, Reach, Trample]: Block Lazav's Diamond Knight 3/3 [Vigilance] (attacking you)": -1,
+     "Stonecoil Serpent 1/1 [Protection from multicolored, Reach, Trample]: Block Lazav's Rankle, Master of Pranks 3/3 [Flying, Haste] (attacking you)": -1,
+     "Stonecoil Serpent 1/1 [Protection from multicolored, Reach, Trample]: Don't block": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_modes",
+     "Rankle, Master of Pranks",
+     "Choose modes",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "Each player loses 1 life and draws a card.",
+    "of": 8,
+    "then": -1
+   },
+   {
+    "ask": [
+     "declare_blockers",
+     "",
+     "Declare blockers: one choice for each creature that can block",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Stonecoil Serpent 1/1 [Protection from multicolored, Reach, Trample]: Block Lazav's Vantress Gargoyle 5/4 [Flying] (attacking you)": 386,
+     "Stonecoil Serpent 1/1 [Protection from multicolored, Reach, Trample]: Block Lazav's Diamond Knight 3/3 [Vigilance] (attacking you)": -1,
+     "Stonecoil Serpent 1/1 [Protection from multicolored, Reach, Trample]: Block Lazav's Rankle, Master of Pranks 3/3 [Flying, Haste] (attacking you)": -1,
+     "Stonecoil Serpent 1/1 [Protection from multicolored, Reach, Trample]: Don't block": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_modes",
+     "Rankle, Master of Pranks",
+     "Choose modes",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "Each player loses 1 life and draws a card.",
+    "of": 8,
+    "then": -1
+   },
+   {
+    "ask": [
+     "declare_blockers",
+     "",
+     "Declare blockers: one choice for each creature that can block",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Stonecoil Serpent 1/1 [Protection from multicolored, Reach, Trample]: Block Lazav's Vantress Gargoyle 5/4 [Flying] (attacking you)": 388,
+     "Stonecoil Serpent 1/1 [Protection from multicolored, Reach, Trample]: Block Lazav's Diamond Knight 3/3 [Vigilance] (attacking you)": 390,
+     "Stonecoil Serpent 1/1 [Protection from multicolored, Reach, Trample]: Block Lazav's Rankle, Master of Pranks 3/3 [Flying, Haste] (attacking you)": 392,
+     "Stonecoil Serpent 1/1 [Protection from multicolored, Reach, Trample]: Don't block": 394
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Lazav's turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Activate Nyx Lotus: {T}: Choose a color. Add an amount of mana of that color equal to your devotion to that color.": 389,
+     "Pass priority": 169
+    }
+   },
+   {
+    "ask": [
+     "choose_entity",
+     "Nyx Lotus",
+     "Choose a color",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "white": 164,
+     "blue": 165,
+     "black": 166,
+     "red": 167,
+     "green": 168
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Lazav's turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Activate Nyx Lotus: {T}: Choose a color. Add an amount of mana of that color equal to your devotion to that color.": 391,
+     "Pass priority": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_entity",
+     "Nyx Lotus",
+     "Choose a color",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "white": -1,
+     "blue": -1,
+     "black": -1,
+     "red": -1,
+     "green": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Lazav's turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Activate Nyx Lotus: {T}: Choose a color. Add an amount of mana of that color equal to your devotion to that color.": 393,
+     "Pass priority": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_entity",
+     "Nyx Lotus",
+     "Choose a color",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "white": -1,
+     "blue": -1,
+     "black": -1,
+     "red": -1,
+     "green": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Lazav's turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Activate Nyx Lotus: {T}: Choose a color. Add an amount of mana of that color equal to your devotion to that color.": 395,
+     "Pass priority": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_entity",
+     "Nyx Lotus",
+     "Choose a color",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "white": -1,
+     "blue": -1,
+     "black": -1,
+     "red": -1,
+     "green": -1
+    }
+   }
+  ],
+  "cards": [
+   "Ashiok, Sculptor of Fears",
+   "Concoct",
+   "Crashing Drawbridge",
+   "Drown in the Loch",
+   "Mystic Sanctuary",
+   "Nyx Lotus"
+  ],
+  "library": "shown",
+  "runs": 1660,
+  "opponents_questions": 135,
+  "whole": false
+ },
+ "source": {
+  "published": "Possibility Storm - Theros Beyond Death #01 (as Player A)",
+  "url": "https://i1.wp.com/www.possibilitystorm.com/wp-content/uploads/2020/01/144.-THB1-scaled.jpg"
+ },
+ "position": {
+  "names": [
+   "Lazav",
+   "Sisay"
+  ],
+  "round": 6,
+  "board": [
+   "p1life=11",
+   "p0life=20",
+   "turn=1",
+   "activeplayer=p0",
+   "activephase=MAIN1",
+   "p0hand=Mystic Sanctuary;Connive // Concoct",
+   "p0library=Opt;Opt;Opt;Opt;Opt;Opt;Opt;Opt;Opt;Opt;Opt;Opt;Opt;Opt;Opt;Opt;Opt;Opt;Opt;Opt;Opt;Opt;Opt;Opt;Opt;Opt;Opt;Opt;Opt;Opt",
+   "p0graveyard=Sweet Oblivion;Drown in the Loch;Rankle, Master of Pranks;Pharika's Spawn",
+   "p0battlefield=Ashiok, Sculptor of Fears|Counters:LOYALTY=5;Devourer of Memory;Vantress Gargoyle;Diamond Knight|ChosenColor:blue|NoETBTrigs;Swamp;Swamp;Swamp;Island;Island;Island;Island",
+   "p1hand=Rise to Glory;Inspiring Unicorn;All That Glitters;Severed Strands",
+   "p1library=Opt;Opt;Opt;Opt;Opt;Opt;Opt;Opt;Opt;Opt;Opt;Opt;Opt;Opt;Opt;Opt;Opt;Opt;Opt;Opt;Opt;Opt;Opt;Opt;Opt;Opt;Opt;Opt;Opt;Opt",
+   "p1graveyard=Meteor Golem;Gauntlets of Light;Gray Merchant of Asphodel;Unholy Indenture",
+   "p1battlefield=Elspeth, Sun's Nemesis|Counters:LOYALTY=2;Stonecoil Serpent|Owner:Human|Counters:P1P1=1;Crashing Drawbridge;Ob Nixilis, the Hate-Twisted|Counters:LOYALTY=4;Nyx Lotus|NoETBTrigs;Plains;Plains;Plains;Swamp;Swamp;Swamp",
+   "p0command=Lazav, Dimir Mastermind|IsCommander",
+   "p1command=Sisay, Weatherlight Captain|IsCommander"
+  ],
+  "copies": [],
+  "commander_damage": [],
+  "commander_casts": [
+   {
+    "owner": 0,
+    "commander": "Lazav, Dimir Mastermind",
+    "n": 4
+   },
+   {
+    "owner": 1,
+    "commander": "Sisay, Weatherlight Captain",
+    "n": 4
+   }
+  ]
+ }
+}

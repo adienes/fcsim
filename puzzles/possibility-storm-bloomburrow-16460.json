@@ -1,0 +1,619 @@
+{
+ "id": "possibility-storm-bloomburrow-16460",
+ "scored": "won if the game is won before an opponent takes a turn, or by its draw from an empty library",
+ "to_move": "Riku of Two Reflections",
+ "commander": [
+  "Riku of Two Reflections"
+ ],
+ "theme": "Possibility Storm - Bloomburrow #04",
+ "shown": {
+  "hands": true,
+  "library": true
+ },
+ "view": {
+  "turn": 1,
+  "round": 6,
+  "phase": "MAIN1",
+  "active_player": "Riku of Two Reflections",
+  "priority_player": "Riku of Two Reflections",
+  "viewer": "Riku of Two Reflections",
+  "is_your_turn": true,
+  "players": [
+   {
+    "name": "Riku of Two Reflections",
+    "life": 20,
+    "alive": true,
+    "hand_count": 5,
+    "library_count": 5,
+    "lands_played_this_turn": 0,
+    "max_land_plays": 1,
+    "command_zone": [
+     {
+      "id": 20,
+      "name": "Riku of Two Reflections",
+      "mana_cost": "{2}{G}{U}{R}",
+      "mana_value": 5,
+      "types": "Legendary Creature - Human Wizard",
+      "is_commander": true,
+      "times_cast": 4,
+      "text": "Whenever you cast an instant or sorcery spell, you may pay {U}{R}. If you do, copy that spell. You may choose new targets for the copy.\\nWhenever another nontoken creature you control enters, you may pay {G}{U}. If you do, create a token that's a copy of that creature."
+     }
+    ],
+    "battlefield": [
+     {
+      "id": 11,
+      "name": "Innkeeper's Talent",
+      "types": "Enchantment - Class",
+      "text": "(Gain the next level as a sorcery to add its ability.)\\nAt the beginning of combat on your turn, put a +1/+1 counter on target creature you control.\\n{G}: Level 2\\nPermanents you control with counters on them have ward {1}.\\n{3}{G}: Level 3\\nIf you would put one or more counters on a permanent or player, put twice that many of each of those kinds of counters on that permanent or player instead.",
+      "class_level": 2
+     },
+     {
+      "id": 12,
+      "name": "Rampaging Geoderm",
+      "types": "Creature - Dinosaur Beast",
+      "text": "Trample, haste\\nWhenever you attack, target attacking creature gets +1/+1 until end of turn. If it's attacking a battle, put a +1/+1 counter on it instead.",
+      "power": 3,
+      "toughness": 3,
+      "keywords": [
+       "Trample",
+       "Haste"
+      ]
+     },
+     {
+      "id": 13,
+      "name": "Kami of Whispered Hopes",
+      "types": "Creature - Spirit",
+      "text": "If one or more +1/+1 counters would be put on a permanent you control, that many plus one +1/+1 counters are put on that permanent instead.\\n{T}: Add X mana of any one color, where X is Kami of Whispered Hopes's power.",
+      "power": 3,
+      "toughness": 3,
+      "keywords": [
+       "Ward {1}"
+      ],
+      "counters": {
+       "+1/+1": 2
+      }
+     },
+     {
+      "id": 14,
+      "name": "Island",
+      "types": "Basic Land - Island",
+      "text": "({T}: Add {U}.)"
+     },
+     {
+      "id": 15,
+      "name": "Island",
+      "types": "Basic Land - Island",
+      "text": "({T}: Add {U}.)"
+     },
+     {
+      "id": 16,
+      "name": "Mountain",
+      "types": "Basic Land - Mountain",
+      "text": "({T}: Add {R}.)"
+     },
+     {
+      "id": 17,
+      "name": "Mountain",
+      "types": "Basic Land - Mountain",
+      "text": "({T}: Add {R}.)"
+     },
+     {
+      "id": 18,
+      "name": "Forest",
+      "types": "Basic Land - Forest",
+      "text": "({T}: Add {G}.)"
+     },
+     {
+      "id": 19,
+      "name": "Forest",
+      "types": "Basic Land - Forest",
+      "text": "({T}: Add {G}.)"
+     }
+    ],
+    "lands_total": 6,
+    "lands_untapped": 6,
+    "mana_available": 9,
+    "mana_sources": [
+     "Kami of Whispered Hopes: {T}: Add X mana of any one color, where X is Kami of Whispered Hopes's power.",
+     "Island: {T}: Add {U}.",
+     "Island: {T}: Add {U}.",
+     "Mountain: {T}: Add {R}.",
+     "Mountain: {T}: Add {R}.",
+     "Forest: {T}: Add {G}.",
+     "Forest: {T}: Add {G}."
+    ],
+    "graveyard": [],
+    "graveyard_count": 0,
+    "known_library": [
+     {
+      "name": "Plains",
+      "from_top": 1
+     },
+     {
+      "name": "Forest",
+      "from_bottom": 1
+     },
+     {
+      "name": "Island",
+      "from_top": 2
+     },
+     {
+      "name": "Mountain",
+      "from_bottom": 2
+     },
+     {
+      "name": "Swamp",
+      "from_top": 3
+     }
+    ]
+   },
+   {
+    "name": "Chulane",
+    "life": 17,
+    "alive": true,
+    "hand_count": 0,
+    "library_count": 10,
+    "lands_played_this_turn": 0,
+    "max_land_plays": 1,
+    "command_zone": [
+     {
+      "id": 35,
+      "name": "Chulane, Teller of Tales",
+      "mana_cost": "{2}{G}{W}{U}",
+      "mana_value": 5,
+      "types": "Legendary Creature - Human Druid",
+      "is_commander": true,
+      "times_cast": 4,
+      "text": "Vigilance\\nWhenever you cast a creature spell, draw a card, then you may put a land card from your hand onto the battlefield.\\n{3}, {T}: Return target creature you control to its owner's hand."
+     }
+    ],
+    "battlefield": [
+     {
+      "id": 33,
+      "name": "Fear of Immobility",
+      "types": "Enchantment Creature - Nightmare",
+      "text": "When Fear of Immobility enters, tap up to one target creature. If an opponent controls that creature, put a stun counter on it. (If a permanent with a stun counter would become untapped, remove one from it instead.)",
+      "power": 4,
+      "toughness": 4
+     },
+     {
+      "id": 34,
+      "name": "Shield-Wall Sentinel",
+      "types": "Artifact Creature - Golem",
+      "text": "Defender\\nWhen Shield-Wall Sentinel enters, you may search your library for a creature card with defender, reveal it, put it into your hand, then shuffle.",
+      "power": 1,
+      "toughness": 3,
+      "keywords": [
+       "Defender"
+      ]
+     }
+    ],
+    "lands_total": 0,
+    "lands_untapped": 0,
+    "mana_available": 0,
+    "graveyard": [],
+    "graveyard_count": 0
+   }
+  ],
+  "hand": [
+   {
+    "id": 1,
+    "name": "Ornery Tumblewagg",
+    "mana_cost": "{2}{G}",
+    "mana_value": 3,
+    "types": "Creature - Brushwagg Mount",
+    "oracle_text": "At the beginning of combat on your turn, put a +1/+1 counter on target creature.\\nWhenever Ornery Tumblewagg attacks while saddled, double the number of +1/+1 counters on target creature.\\nSaddle 2 (Tap any number of other creatures you control with total power 2 or more: This Mount becomes saddled until end of turn. Saddle only as a sorcery.)",
+    "power": 2,
+    "toughness": 2
+   },
+   {
+    "id": 2,
+    "name": "Oko, the Ringleader",
+    "mana_cost": "{2}{G}{U}",
+    "mana_value": 4,
+    "types": "Legendary Planeswalker - Oko",
+    "oracle_text": "At the beginning of combat on your turn, Oko, the Ringleader becomes a copy of up to one target creature you control until end of turn, except he has hexproof.\\n[+1]: Draw two cards. If you've committed a crime this turn, discard a card. Otherwise, discard two cards.\\n[-1]: Create a 3/3 green Elk creature token.\\n[-5]: For each other nonland permanent you control, create a token that's a copy of that permanent."
+   },
+   {
+    "id": 3,
+    "name": "Season of Gathering",
+    "mana_cost": "{4}{G}{G}",
+    "mana_value": 6,
+    "types": "Sorcery",
+    "oracle_text": "Choose up to five {P} worth of modes. You may choose the same mode more than once.\\n{P} — Put a +1/+1 counter on a creature you control. It gains vigilance and trample until end of turn.\\n{P}{P} — Choose artifact or enchantment. Destroy all permanents of the chosen type.\\n{P}{P}{P} — Draw cards equal to the greatest power among creatures you control."
+   },
+   {
+    "id": 4,
+    "name": "Shivan Devastator",
+    "mana_cost": "{X}{R}",
+    "mana_value": 1,
+    "types": "Creature - Dragon Hydra",
+    "oracle_text": "Flying, haste\\nShivan Devastator enters with X +1/+1 counters on it.",
+    "power": 0,
+    "toughness": 0
+   },
+   {
+    "id": 5,
+    "name": "Ferocification",
+    "mana_cost": "{2}{R}",
+    "mana_value": 3,
+    "types": "Enchantment",
+    "oracle_text": "At the beginning of combat on your turn, choose one —\\n• Target creature you control gets +2/+0 until end of turn.\\n• Target creature you control gains menace and haste until end of turn."
+   }
+  ],
+  "stack": [],
+  "recent_log": [],
+  "log_size": 3
+ },
+ "kind": {
+  "opponents": 1,
+  "their_life": {
+   "Chulane": 17
+  },
+  "won_by": [
+   "combat damage"
+  ],
+  "plays": 4,
+  "questions": 4,
+  "extra_turns": 0,
+  "shuffles": 0,
+  "attack_wins": "no",
+  "forge_ai_wins_unopposed": false,
+  "random_wins_unopposed": "0/20"
+ },
+ "measure": {
+  "score": 0.4,
+  "bits": 0.3,
+  "decisions": 16,
+  "losing": 1,
+  "trapped": 0,
+  "plays": 3,
+  "forks": 1,
+  "first": [
+   7,
+   7
+  ],
+  "pages": 25
+ },
+ "proof": {
+  "book": [
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Activate Innkeeper's Talent: {3}{G}: Level 3",
+    "of": 7,
+    "then": 1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Oko, the Ringleader {2}{G}{U}",
+    "of": 5,
+    "then": 2
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Activate Oko, the Ringleader: -5: For each other nonland permanent you control, create a token that's a copy of that permanent.",
+    "of": 4,
+    "then": 3
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "",
+     "Order your simultaneous triggers: list all of them, the first to resolve first",
+     "COMBAT_BEGIN"
+    ],
+    "say": "Innkeeper's Talent (trigger) (2 copies) / Innkeeper's Talent (trigger) (2 copies) / Oko, the Ringleader (trigger)",
+    "of": 3,
+    "then": 4
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Oko, the Ringleader",
+     "Choose targets",
+     "COMBAT_BEGIN"
+    ],
+    "say": "Rampaging Geoderm 3/3 (yours, Battlefield)",
+    "of": 5,
+    "then": 5
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Innkeeper's Talent",
+     "Choose targets",
+     "COMBAT_BEGIN"
+    ],
+    "say": "Rampaging Geoderm 3/3 (yours, Battlefield) [targeted by Oko, the Ringleader]",
+    "of": 4,
+    "then": 6
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Innkeeper's Talent",
+     "Choose targets",
+     "COMBAT_BEGIN"
+    ],
+    "say": "Rampaging Geoderm 3/3 (yours, Battlefield) [targeted by Innkeeper's Talent, targeted by Oko, the Ringleader]",
+    "of": 4,
+    "then": 7
+   },
+   {
+    "ask": [
+     "choose_entity",
+     "",
+     "Choose the replacement effect to apply first",
+     "COMBAT_BEGIN"
+    ],
+    "say": "Kami of Whispered Hopes: If one or more +1/+1 counters would be put on a permanent you control, that many plus one +1/+1 counters are put on that permanent instead.",
+    "of": 2,
+    "then": 8
+   },
+   {
+    "ask": [
+     "choose_entity",
+     "",
+     "Choose the replacement effect to apply first",
+     "COMBAT_BEGIN"
+    ],
+    "say": "Kami of Whispered Hopes: If one or more +1/+1 counters would be put on a permanent you control, that many plus one +1/+1 counters are put on that permanent instead.",
+    "of": 2,
+    "then": 9
+   },
+   {
+    "ask": [
+     "choose_entity",
+     "",
+     "Choose the replacement effect to apply first",
+     "COMBAT_BEGIN"
+    ],
+    "say": "Kami of Whispered Hopes: If one or more +1/+1 counters would be put on a permanent you control, that many plus one +1/+1 counters are put on that permanent instead.",
+    "of": 2,
+    "then": 10
+   },
+   {
+    "ask": [
+     "choose_entity",
+     "",
+     "Choose the replacement effect to apply first",
+     "COMBAT_BEGIN"
+    ],
+    "say": "Kami of Whispered Hopes: If one or more +1/+1 counters would be put on a permanent you control, that many plus one +1/+1 counters are put on that permanent instead.",
+    "of": 2,
+    "then": 11
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Rampaging Geoderm 15/15 [Haste, Trample, Ward {1}]: Attack Chulane, 17 life, 2 untapped creature(s) / Rampaging Geoderm 3/3 [Haste, Hexproof, Trample, Ward {1}]: Attack Chulane, 17 life, 2 untapped creature(s) / Rampaging Geoderm 3/3 [Haste, Trample]: Attack Chulane, 17 life, 2 untapped creature(s)",
+    "of": 8,
+    "then": 12
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Rampaging Geoderm",
+     "Choose targets",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Rampaging Geoderm 15/15 (yours, Battlefield)",
+    "of": 3,
+    "then": 13
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Rampaging Geoderm",
+     "Choose targets",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Rampaging Geoderm 15/15 (yours, Battlefield)",
+    "of": 3,
+    "then": 14
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Rampaging Geoderm",
+     "Choose targets",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Rampaging Geoderm 15/15 (yours, Battlefield)",
+    "of": 3,
+    "then": 15
+   },
+   {
+    "ask": [
+     "declare_blockers",
+     "",
+     "Declare blockers: one choice for each creature that can block",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Fear of Immobility 4/4: Block Riku of Two Reflections's Rampaging Geoderm 18/18 [Haste, Trample, Ward {1}] (attacking you) / Shield-Wall Sentinel 1/3 [Defender]: Block Riku of Two Reflections's Rampaging Geoderm 18/18 [Haste, Trample, Ward {1}] (attacking you)": 16,
+     "Fear of Immobility 4/4: Block Riku of Two Reflections's Rampaging Geoderm 18/18 [Haste, Trample, Ward {1}] (attacking you) / Shield-Wall Sentinel 1/3 [Defender]: Block Riku of Two Reflections's Rampaging Geoderm 3/3 [Haste, Hexproof, Trample, Ward {1}] (attacking you)": 17,
+     "Fear of Immobility 4/4: Block Riku of Two Reflections's Rampaging Geoderm 18/18 [Haste, Trample, Ward {1}] (attacking you) / Shield-Wall Sentinel 1/3 [Defender]: Block Riku of Two Reflections's Rampaging Geoderm 3/3 [Haste, Trample] (attacking you)": 18,
+     "Fear of Immobility 4/4: Block Riku of Two Reflections's Rampaging Geoderm 18/18 [Haste, Trample, Ward {1}] (attacking you) / Shield-Wall Sentinel 1/3 [Defender]: Don't block": 19,
+     "Fear of Immobility 4/4: Block Riku of Two Reflections's Rampaging Geoderm 3/3 [Haste, Hexproof, Trample, Ward {1}] (attacking you) / Shield-Wall Sentinel 1/3 [Defender]: Block Riku of Two Reflections's Rampaging Geoderm 18/18 [Haste, Trample, Ward {1}] (attacking you)": 20,
+     "Fear of Immobility 4/4: Block Riku of Two Reflections's Rampaging Geoderm 3/3 [Haste, Hexproof, Trample, Ward {1}] (attacking you) / Shield-Wall Sentinel 1/3 [Defender]: Block Riku of Two Reflections's Rampaging Geoderm 3/3 [Haste, Hexproof, Trample, Ward {1}] (attacking you)": 21,
+     "Fear of Immobility 4/4: Block Riku of Two Reflections's Rampaging Geoderm 3/3 [Haste, Hexproof, Trample, Ward {1}] (attacking you) / Shield-Wall Sentinel 1/3 [Defender]: Block Riku of Two Reflections's Rampaging Geoderm 3/3 [Haste, Trample] (attacking you)": -1,
+     "Fear of Immobility 4/4: Block Riku of Two Reflections's Rampaging Geoderm 3/3 [Haste, Hexproof, Trample, Ward {1}] (attacking you) / Shield-Wall Sentinel 1/3 [Defender]: Don't block": -1,
+     "Fear of Immobility 4/4: Block Riku of Two Reflections's Rampaging Geoderm 3/3 [Haste, Trample] (attacking you) / Shield-Wall Sentinel 1/3 [Defender]: Block Riku of Two Reflections's Rampaging Geoderm 18/18 [Haste, Trample, Ward {1}] (attacking you)": 22,
+     "Fear of Immobility 4/4: Block Riku of Two Reflections's Rampaging Geoderm 3/3 [Haste, Trample] (attacking you) / Shield-Wall Sentinel 1/3 [Defender]: Block Riku of Two Reflections's Rampaging Geoderm 3/3 [Haste, Hexproof, Trample, Ward {1}] (attacking you)": -1,
+     "Fear of Immobility 4/4: Block Riku of Two Reflections's Rampaging Geoderm 3/3 [Haste, Trample] (attacking you) / Shield-Wall Sentinel 1/3 [Defender]: Block Riku of Two Reflections's Rampaging Geoderm 3/3 [Haste, Trample] (attacking you)": 23,
+     "Fear of Immobility 4/4: Block Riku of Two Reflections's Rampaging Geoderm 3/3 [Haste, Trample] (attacking you) / Shield-Wall Sentinel 1/3 [Defender]: Don't block": -1,
+     "Fear of Immobility 4/4: Don't block / Shield-Wall Sentinel 1/3 [Defender]: Block Riku of Two Reflections's Rampaging Geoderm 18/18 [Haste, Trample, Ward {1}] (attacking you)": 24,
+     "Fear of Immobility 4/4: Don't block / Shield-Wall Sentinel 1/3 [Defender]: Block Riku of Two Reflections's Rampaging Geoderm 3/3 [Haste, Hexproof, Trample, Ward {1}] (attacking you)": -1,
+     "Fear of Immobility 4/4: Don't block / Shield-Wall Sentinel 1/3 [Defender]: Block Riku of Two Reflections's Rampaging Geoderm 3/3 [Haste, Trample] (attacking you)": -1,
+     "Fear of Immobility 4/4: Don't block / Shield-Wall Sentinel 1/3 [Defender]: Don't block": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Rampaging Geoderm",
+     "Combat damage: 18 to divide. How much tramples over to Chulane, 17 life?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "11",
+    "of": 12,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Rampaging Geoderm",
+     "Combat damage: 18 to divide. How much tramples over to Chulane, 17 life?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "14",
+    "of": 15,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Rampaging Geoderm",
+     "Combat damage: 18 to divide. How much tramples over to Chulane, 17 life?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "14",
+    "of": 15,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Rampaging Geoderm",
+     "Combat damage: 18 to divide. How much tramples over to Chulane, 17 life?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "14",
+    "of": 15,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Rampaging Geoderm",
+     "Combat damage: 18 to divide. How much tramples over to Chulane, 17 life?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "14",
+    "of": 16,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Rampaging Geoderm",
+     "Combat damage: 3 to divide among the blockers. How much to Fear of Immobility 4/4 (Chulane's, Battlefield) (lethal is 4)?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "0",
+    "of": 4,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Rampaging Geoderm",
+     "Combat damage: 18 to divide. How much tramples over to Chulane, 17 life?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "14",
+    "of": 16,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Rampaging Geoderm",
+     "Combat damage: 3 to divide among the blockers. How much to Fear of Immobility 4/4 (Chulane's, Battlefield) (lethal is 4)?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "0",
+    "of": 4,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Rampaging Geoderm",
+     "Combat damage: 18 to divide. How much tramples over to Chulane, 17 life?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "14",
+    "of": 16,
+    "then": -1
+   }
+  ],
+  "cards": [
+   "Innkeeper's Talent",
+   "Oko, the Ringleader"
+  ],
+  "library": "shown",
+  "runs": 48,
+  "opponents_questions": 1,
+  "whole": true
+ },
+ "source": {
+  "published": "Possibility Storm - Bloomburrow #04",
+  "url": "https://i2.wp.com/www.possibilitystorm.com/wp-content/uploads/2024/09/latest-scaled.jpg?ssl=1"
+ },
+ "position": {
+  "names": [
+   "Riku of Two Reflections",
+   "Chulane"
+  ],
+  "round": 6,
+  "board": [
+   "turn=1",
+   "activeplayer=p0",
+   "activephase=MAIN1",
+   "p0life=20",
+   "p0hand=Ornery Tumblewagg;Oko, the Ringleader;Season of Gathering;Shivan Devastator;Ferocification",
+   "p0battlefield=Innkeeper's Talent|ClassLevel:2;Rampaging Geoderm;Kami of Whispered Hopes|Counters:P1P1=2;Island;Island;Mountain;Mountain;Forest;Forest",
+   "p1life=17",
+   "p1battlefield=Fear of Immobility;Shield-Wall Sentinel",
+   "p0library=Plains;Island;Swamp;Mountain;Forest",
+   "p1library=Plains;Island;Swamp;Mountain;Forest;Plains;Island;Swamp;Mountain;Forest",
+   "p0command=Riku of Two Reflections|IsCommander",
+   "p1command=Chulane, Teller of Tales|IsCommander"
+  ],
+  "copies": [],
+  "commander_damage": [],
+  "commander_casts": [
+   {
+    "owner": 0,
+    "commander": "Riku of Two Reflections",
+    "n": 4
+   },
+   {
+    "owner": 1,
+    "commander": "Chulane, Teller of Tales",
+    "n": 4
+   }
+  ]
+ }
+}

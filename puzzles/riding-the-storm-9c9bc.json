@@ -98,7 +98,7 @@
       "power": 2,
       "toughness": 3,
       "keywords": [
-       "Morph:2 U"
+       "Morph {2}{U}"
       ]
      },
      {
@@ -120,7 +120,7 @@
       "power": 2,
       "toughness": 3,
       "keywords": [
-       "Suspend:4:1 U"
+       "Suspend 4—{1}{U}"
       ]
      },
      {
@@ -142,7 +142,7 @@
       "attached_to": "Soldier Token",
       "attached_to_id": 41,
       "keywords": [
-       "Enchant:Creature"
+       "Enchant creature"
       ]
      }
     ],
@@ -258,7 +258,7 @@
       "power": 3,
       "toughness": 4,
       "keywords": [
-       "Suspend:5:W"
+       "Suspend 5—{W}"
       ]
      },
      {
@@ -376,7 +376,20 @@
   "forge_ai_wins_unopposed": false,
   "random_wins_unopposed": "0/20"
  },
- "measure": {},
+ "measure": {
+  "score": 0.0,
+  "bits": 0.0,
+  "decisions": 41,
+  "losing": 0,
+  "trapped": 0,
+  "plays": 15,
+  "forks": 2,
+  "first": [
+   7,
+   7
+  ],
+  "pages": 59
+ },
  "proof": {
   "book": [
    {
@@ -728,7 +741,7 @@
      "MAIN1"
     ],
     "say": "Voidmage Husher (trigger) / Grapeshot (trigger)",
-    "of": 1,
+    "of": 2,
     "then": 32
    },
    {
@@ -793,7 +806,7 @@
      "Declare attackers: one choice for each creature that can attack",
      "COMBAT_DECLARE_ATTACKERS"
     ],
-    "say": "Mistform Ultimus 3/3: Attack Urza, 17 life, 2 untapped creature(s) / Shaper Parasite 2/3 [Morph:2 U]: Attack Urza, 17 life, 2 untapped creature(s) / Voidmage Husher 2/2 [Flash]: Attack Urza, 17 life, 2 untapped creature(s)",
+    "say": "Mistform Ultimus 3/3: Attack Urza, 17 life, 2 untapped creature(s) / Shaper Parasite 2/3 [Morph {2}{U}]: Attack Urza, 17 life, 2 untapped creature(s) / Voidmage Husher 2/2 [Flash]: Attack Urza, 17 life, 2 untapped creature(s)",
     "of": 8,
     "then": 38
    },
@@ -829,7 +842,7 @@
      "MAIN1"
     ],
     "say": "Pass priority (go on to the next step)",
-    "of": 1,
+    "of": 6,
     "then": 41
    },
    {
@@ -839,7 +852,7 @@
      "Declare attackers: one choice for each creature that can attack",
      "COMBAT_DECLARE_ATTACKERS"
     ],
-    "say": "Dream Stalker 1/5: Attack Urza, 10 life, 1 untapped creature(s) / Mistform Ultimus 3/3: Attack Urza, 10 life, 1 untapped creature(s) / Shaper Parasite 2/3 [Morph:2 U]: Attack Urza, 10 life, 1 untapped creature(s) / Tolarian Sentinel 1/3 [Flying]: Don't attack / Veiling Oddity 2/3 [Suspend:4:1 U]: Attack Urza, 10 life, 1 untapped creature(s) / Voidmage Husher 2/2 [Flash]: Attack Urza, 10 life, 1 untapped creature(s)",
+    "say": "Dream Stalker 1/5: Attack Urza, 10 life, 1 untapped creature(s) / Mistform Ultimus 3/3: Attack Urza, 10 life, 1 untapped creature(s) / Shaper Parasite 2/3 [Morph {2}{U}]: Attack Urza, 10 life, 1 untapped creature(s) / Tolarian Sentinel 1/3 [Flying]: Don't attack / Veiling Oddity 2/3 [Suspend 4—{1}{U}]: Attack Urza, 10 life, 1 untapped creature(s) / Voidmage Husher 2/2 [Flash]: Attack Urza, 10 life, 1 untapped creature(s)",
     "of": 60,
     "then": 42
    },
@@ -851,7 +864,7 @@
      "COMBAT_DECLARE_ATTACKERS"
     ],
     "say": "Pass priority",
-    "of": 1,
+    "of": 4,
     "then": 43
    },
    {
@@ -862,7 +875,7 @@
      "COMBAT_DECLARE_BLOCKERS"
     ],
     "say": "Pass priority",
-    "of": 1,
+    "of": 4,
     "then": -1
    },
    {
@@ -873,7 +886,7 @@
      "MAIN1"
     ],
     "say": "Pass priority (go on to the next step)",
-    "of": 1,
+    "of": 6,
     "then": 45
    },
    {
@@ -883,7 +896,7 @@
      "Declare attackers: one choice for each creature that can attack",
      "COMBAT_DECLARE_ATTACKERS"
     ],
-    "say": "Dream Stalker 1/5: Attack Urza, 10 life, 2 untapped creature(s) / Mistform Ultimus 3/3: Attack Urza, 10 life, 2 untapped creature(s) / Shaper Parasite 2/3 [Morph:2 U]: Attack Urza, 10 life, 2 untapped creature(s) / Tolarian Sentinel 1/3 [Flying]: Don't attack / Veiling Oddity 2/3 [Suspend:4:1 U]: Attack Urza, 10 life, 2 untapped creature(s) / Voidmage Husher 2/2 [Flash]: Attack Urza, 10 life, 2 untapped creature(s)",
+    "say": "Dream Stalker 1/5: Attack Urza, 10 life, 2 untapped creature(s) / Mistform Ultimus 3/3: Attack Urza, 10 life, 2 untapped creature(s) / Shaper Parasite 2/3 [Morph {2}{U}]: Attack Urza, 10 life, 2 untapped creature(s) / Tolarian Sentinel 1/3 [Flying]: Don't attack / Veiling Oddity 2/3 [Suspend 4—{1}{U}]: Attack Urza, 10 life, 2 untapped creature(s) / Voidmage Husher 2/2 [Flash]: Attack Urza, 10 life, 2 untapped creature(s)",
     "of": 60,
     "then": 46
    },
@@ -895,7 +908,7 @@
      "COMBAT_DECLARE_ATTACKERS"
     ],
     "say": "Pass priority",
-    "of": 1,
+    "of": 4,
     "then": 47
    },
    {
@@ -906,7 +919,7 @@
      "COMBAT_DECLARE_BLOCKERS"
     ],
     "say": "Pass priority",
-    "of": 1,
+    "of": 4,
     "then": -1
    },
    {
@@ -941,7 +954,7 @@
      "MAIN1"
     ],
     "say": "Pass priority (go on to the next step)",
-    "of": 1,
+    "of": 6,
     "then": 51
    },
    {
@@ -951,7 +964,7 @@
      "Declare attackers: one choice for each creature that can attack",
      "COMBAT_DECLARE_ATTACKERS"
     ],
-    "say": "Dream Stalker 1/5: Attack Urza, 10 life, 1 untapped creature(s) / Mistform Ultimus 3/3: Attack Urza, 10 life, 1 untapped creature(s) / Shaper Parasite 2/3 [Morph:2 U]: Attack Urza, 10 life, 1 untapped creature(s) / Tolarian Sentinel 1/3 [Flying]: Don't attack / Veiling Oddity 2/3 [Suspend:4:1 U]: Attack Urza, 10 life, 1 untapped creature(s) / Voidmage Husher 2/2 [Flash]: Attack Urza, 10 life, 1 untapped creature(s)",
+    "say": "Dream Stalker 1/5: Attack Urza, 10 life, 1 untapped creature(s) / Mistform Ultimus 3/3: Attack Urza, 10 life, 1 untapped creature(s) / Shaper Parasite 2/3 [Morph {2}{U}]: Attack Urza, 10 life, 1 untapped creature(s) / Tolarian Sentinel 1/3 [Flying]: Don't attack / Veiling Oddity 2/3 [Suspend 4—{1}{U}]: Attack Urza, 10 life, 1 untapped creature(s) / Voidmage Husher 2/2 [Flash]: Attack Urza, 10 life, 1 untapped creature(s)",
     "of": 60,
     "then": 52
    },
@@ -963,7 +976,7 @@
      "COMBAT_DECLARE_ATTACKERS"
     ],
     "say": "Pass priority",
-    "of": 1,
+    "of": 4,
     "then": 53
    },
    {
@@ -974,7 +987,7 @@
      "COMBAT_DECLARE_BLOCKERS"
     ],
     "say": "Pass priority",
-    "of": 1,
+    "of": 4,
     "then": -1
    },
    {
@@ -997,7 +1010,7 @@
      "MAIN1"
     ],
     "say": "Pass priority (go on to the next step)",
-    "of": 1,
+    "of": 6,
     "then": 56
    },
    {
@@ -1007,7 +1020,7 @@
      "Declare attackers: one choice for each creature that can attack",
      "COMBAT_DECLARE_ATTACKERS"
     ],
-    "say": "Dream Stalker 1/5: Attack Urza, 10 life, 2 untapped creature(s) / Mistform Ultimus 3/3: Attack Urza, 10 life, 2 untapped creature(s) / Shaper Parasite 2/3 [Morph:2 U]: Attack Urza, 10 life, 2 untapped creature(s) / Tolarian Sentinel 1/3 [Flying]: Don't attack / Veiling Oddity 2/3 [Suspend:4:1 U]: Attack Urza, 10 life, 2 untapped creature(s) / Voidmage Husher 2/2 [Flash]: Attack Urza, 10 life, 2 untapped creature(s)",
+    "say": "Dream Stalker 1/5: Attack Urza, 10 life, 2 untapped creature(s) / Mistform Ultimus 3/3: Attack Urza, 10 life, 2 untapped creature(s) / Shaper Parasite 2/3 [Morph {2}{U}]: Attack Urza, 10 life, 2 untapped creature(s) / Tolarian Sentinel 1/3 [Flying]: Don't attack / Veiling Oddity 2/3 [Suspend 4—{1}{U}]: Attack Urza, 10 life, 2 untapped creature(s) / Voidmage Husher 2/2 [Flash]: Attack Urza, 10 life, 2 untapped creature(s)",
     "of": 60,
     "then": 57
    },
@@ -1019,7 +1032,7 @@
      "COMBAT_DECLARE_ATTACKERS"
     ],
     "say": "Pass priority",
-    "of": 1,
+    "of": 4,
     "then": 58
    },
    {
@@ -1030,7 +1043,7 @@
      "COMBAT_DECLARE_BLOCKERS"
     ],
     "say": "Pass priority",
-    "of": 1,
+    "of": 4,
     "then": -1
    }
   ],

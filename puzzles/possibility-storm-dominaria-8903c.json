@@ -1,0 +1,691 @@
+{
+ "id": "possibility-storm-dominaria-8903c",
+ "scored": "won if the game is won before an opponent takes a turn, or by its draw from an empty library",
+ "to_move": "Mizzix of the Izmagnus",
+ "commander": [
+  "Mizzix of the Izmagnus"
+ ],
+ "theme": "Possibility Storm - Dominaria #06",
+ "shown": {
+  "hands": true,
+  "library": true
+ },
+ "view": {
+  "turn": 2,
+  "round": 6,
+  "phase": "MAIN1",
+  "active_player": "Mizzix of the Izmagnus",
+  "priority_player": "Mizzix of the Izmagnus",
+  "viewer": "Mizzix of the Izmagnus",
+  "is_your_turn": true,
+  "players": [
+   {
+    "name": "Mizzix of the Izmagnus",
+    "life": 20,
+    "alive": true,
+    "hand_count": 4,
+    "library_count": 5,
+    "lands_played_this_turn": 0,
+    "max_land_plays": 1,
+    "command_zone": [
+     {
+      "id": 22,
+      "name": "Mizzix of the Izmagnus",
+      "mana_cost": "{2}{U}{R}",
+      "mana_value": 4,
+      "types": "Legendary Creature - Goblin Wizard",
+      "is_commander": true,
+      "times_cast": 4,
+      "text": "Whenever you cast an instant or sorcery spell with mana value greater than the number of experience counters you have, you get an experience counter.\\nInstant and sorcery spells you cast cost {1} less to cast for each experience counter you have."
+     }
+    ],
+    "battlefield": [
+     {
+      "id": 12,
+      "name": "Goblin",
+      "types": "Creature - Goblin",
+      "power": 1,
+      "toughness": 1
+     },
+     {
+      "id": 13,
+      "name": "Goblin",
+      "types": "Creature - Goblin",
+      "power": 1,
+      "toughness": 1
+     },
+     {
+      "id": 14,
+      "name": "Goblin",
+      "types": "Creature - Goblin",
+      "power": 1,
+      "toughness": 1
+     },
+     {
+      "id": 15,
+      "name": "Goblin",
+      "types": "Creature - Goblin",
+      "power": 1,
+      "toughness": 1
+     },
+     {
+      "id": 10,
+      "name": "Skirk Prospector",
+      "types": "Creature - Goblin",
+      "text": "Sacrifice a Goblin: Add {R}.",
+      "power": 1,
+      "toughness": 1
+     },
+     {
+      "id": 11,
+      "name": "Siege-Gang Commander",
+      "types": "Creature - Goblin",
+      "text": "When Siege-Gang Commander enters, create three 1/1 red Goblin creature tokens.\\n{1}{R}, Sacrifice a Goblin: Siege-Gang Commander deals 2 damage to any target.",
+      "power": 2,
+      "toughness": 2
+     },
+     {
+      "id": 16,
+      "name": "Bloodstone Goblin",
+      "types": "Creature - Goblin Warrior",
+      "text": "Whenever you cast a spell, if that spell was kicked, Bloodstone Goblin gets +1/+1 and gains menace until end of turn. (It can't be blocked except by two or more creatures.)",
+      "power": 2,
+      "toughness": 2
+     },
+     {
+      "id": 17,
+      "name": "Mountain",
+      "types": "Basic Land - Mountain",
+      "text": "({T}: Add {R}.)"
+     },
+     {
+      "id": 18,
+      "name": "Mountain",
+      "types": "Basic Land - Mountain",
+      "text": "({T}: Add {R}.)"
+     },
+     {
+      "id": 19,
+      "name": "Mountain",
+      "types": "Basic Land - Mountain",
+      "text": "({T}: Add {R}.)"
+     },
+     {
+      "id": 20,
+      "name": "Mountain",
+      "types": "Basic Land - Mountain",
+      "text": "({T}: Add {R}.)"
+     },
+     {
+      "id": 21,
+      "name": "Mountain",
+      "types": "Basic Land - Mountain",
+      "text": "({T}: Add {R}.)"
+     }
+    ],
+    "lands_total": 5,
+    "lands_untapped": 5,
+    "mana_available": 5,
+    "mana_sources": [
+     "Skirk Prospector: Sacrifice a Goblin: Add {R}.",
+     "Mountain: {T}: Add {R}.",
+     "Mountain: {T}: Add {R}.",
+     "Mountain: {T}: Add {R}.",
+     "Mountain: {T}: Add {R}.",
+     "Mountain: {T}: Add {R}."
+    ],
+    "graveyard": [],
+    "graveyard_count": 0,
+    "known_library": [
+     {
+      "name": "Plains",
+      "from_top": 1
+     },
+     {
+      "name": "Forest",
+      "from_bottom": 1
+     },
+     {
+      "name": "Island",
+      "from_top": 2
+     },
+     {
+      "name": "Mountain",
+      "from_bottom": 2
+     },
+     {
+      "name": "Swamp",
+      "from_top": 3
+     }
+    ]
+   },
+   {
+    "name": "Lathril",
+    "life": 11,
+    "alive": true,
+    "hand_count": 0,
+    "library_count": 10,
+    "lands_played_this_turn": 0,
+    "max_land_plays": 1,
+    "command_zone": [
+     {
+      "id": 40,
+      "name": "Lathril, Blade of the Elves",
+      "mana_cost": "{2}{B}{G}",
+      "mana_value": 4,
+      "types": "Legendary Creature - Elf Noble",
+      "is_commander": true,
+      "times_cast": 4,
+      "text": "Menace\\nWhenever Lathril, Blade of the Elves deals combat damage to a player, create that many 1/1 green Elf Warrior creature tokens.\\n{T}, Tap ten untapped Elves you control: Each opponent loses 10 life and you gain 10 life."
+     }
+    ],
+    "battlefield": [
+     {
+      "id": 35,
+      "name": "Arvad the Cursed",
+      "types": "Legendary Creature - Vampire Knight",
+      "text": "Deathtouch, lifelink\\nOther legendary creatures you control get +2/+2.",
+      "power": 4,
+      "toughness": 4,
+      "equipped_by": [
+       "Short Sword"
+      ],
+      "keywords": [
+       "Deathtouch",
+       "Lifelink"
+      ]
+     },
+     {
+      "id": 36,
+      "name": "Short Sword",
+      "types": "Artifact - Equipment",
+      "text": "Equipped creature gets +1/+1.\\nEquip {1} ({1}: Attach to target creature you control. Equip only as a sorcery.)",
+      "attached_to": "Arvad the Cursed",
+      "attached_to_id": 35,
+      "keywords": [
+       "Equip {1}"
+      ]
+     },
+     {
+      "id": 37,
+      "name": "Vona, Butcher of Magan",
+      "types": "Legendary Creature - Vampire Knight",
+      "text": "Vigilance, lifelink\\n{T}, Pay 7 life: Destroy target nonland permanent. Activate only during your turn.",
+      "power": 6,
+      "toughness": 6,
+      "keywords": [
+       "Vigilance",
+       "Lifelink"
+      ]
+     },
+     {
+      "id": 38,
+      "name": "Dusk Legion Zealot",
+      "types": "Creature - Vampire Soldier",
+      "text": "When Dusk Legion Zealot enters, you draw a card and you lose 1 life.",
+      "power": 1,
+      "toughness": 1
+     },
+     {
+      "id": 39,
+      "name": "Hope of Ghirapur",
+      "types": "Legendary Artifact Creature - Thopter",
+      "text": "Flying\\nSacrifice Hope of Ghirapur: Until your next turn, target player who was dealt combat damage by Hope of Ghirapur this turn can't cast noncreature spells.",
+      "power": 3,
+      "toughness": 3,
+      "keywords": [
+       "Flying"
+      ]
+     }
+    ],
+    "lands_total": 0,
+    "lands_untapped": 0,
+    "mana_available": 0,
+    "graveyard": [],
+    "graveyard_count": 0
+   }
+  ],
+  "hand": [
+   {
+    "id": 1,
+    "name": "Shivan Fire",
+    "mana_cost": "{R}",
+    "mana_value": 1,
+    "types": "Instant",
+    "oracle_text": "Kicker {4} (You may pay an additional {4} as you cast this spell.)\\nShivan Fire deals 2 damage to target creature. If this spell was kicked, it deals 4 damage instead."
+   },
+   {
+    "id": 2,
+    "name": "Jaya's Immolating Inferno",
+    "mana_cost": "{X}{R}{R}",
+    "mana_value": 2,
+    "types": "Legendary Sorcery",
+    "oracle_text": "(You may cast a legendary sorcery only if you control a legendary creature or planeswalker.)\\nJaya's Immolating Inferno deals X damage to each of up to three targets."
+   },
+   {
+    "id": 3,
+    "name": "Squee, the Immortal",
+    "mana_cost": "{1}{R}{R}",
+    "mana_value": 3,
+    "types": "Legendary Creature - Goblin",
+    "oracle_text": "You may cast Squee, the Immortal from your graveyard or from exile.",
+    "power": 2,
+    "toughness": 1
+   },
+   {
+    "id": 4,
+    "name": "Goblin Chainwhirler",
+    "mana_cost": "{R}{R}{R}",
+    "mana_value": 3,
+    "types": "Creature - Goblin Warrior",
+    "oracle_text": "First strike\\nWhen Goblin Chainwhirler enters, it deals 1 damage to each opponent and each creature and planeswalker they control.",
+    "power": 3,
+    "toughness": 3
+   }
+  ],
+  "stack": [],
+  "recent_log": [],
+  "log_size": 3
+ },
+ "kind": {
+  "opponents": 1,
+  "their_life": {
+   "Lathril": 11
+  },
+  "won_by": [
+   "damage from spells and abilities"
+  ],
+  "plays": 12,
+  "questions": 19,
+  "extra_turns": 0,
+  "shuffles": 0,
+  "attack_wins": "no",
+  "forge_ai_wins_unopposed": false,
+  "random_wins_unopposed": "0/20"
+ },
+ "measure": {},
+ "proof": {
+  "book": [
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Goblin Chainwhirler {R}{R}{R}",
+    "of": 7,
+    "then": 1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 4,
+    "then": 2
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 4,
+    "then": 3
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Activate Skirk Prospector: Sacrifice a Goblin: Add {R}.",
+    "of": 5,
+    "then": 4
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "Skirk Prospector",
+     "Sacrifice 1 to pay: Sacrifice a Goblin",
+     "MAIN1"
+    ],
+    "say": "Goblin Chainwhirler {R}{R}{R} — Creature - Goblin Warrior",
+    "of": 5,
+    "then": 5
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Squee, the Immortal {1}{R}{R}",
+    "of": 5,
+    "then": 6
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 7
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Activate Skirk Prospector: Sacrifice a Goblin: Add {R}.",
+    "of": 3,
+    "then": 8
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "Skirk Prospector",
+     "Sacrifice 1 to pay: Sacrifice a Goblin",
+     "MAIN1"
+    ],
+    "say": "Goblin — Creature - Goblin (4 copies)",
+    "of": 5,
+    "then": 9
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Activate Skirk Prospector: Sacrifice a Goblin: Add {R}.",
+    "of": 4,
+    "then": 10
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "Skirk Prospector",
+     "Sacrifice 1 to pay: Sacrifice a Goblin",
+     "MAIN1"
+    ],
+    "say": "Goblin — Creature - Goblin (3 copies)",
+    "of": 5,
+    "then": 11
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Activate Skirk Prospector: Sacrifice a Goblin: Add {R}.",
+    "of": 5,
+    "then": 12
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "Skirk Prospector",
+     "Sacrifice 1 to pay: Sacrifice a Goblin",
+     "MAIN1"
+    ],
+    "say": "Goblin — Creature - Goblin (2 copies)",
+    "of": 5,
+    "then": 13
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Activate Skirk Prospector: Sacrifice a Goblin: Add {R}.",
+    "of": 5,
+    "then": 14
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "Skirk Prospector",
+     "Sacrifice 1 to pay: Sacrifice a Goblin",
+     "MAIN1"
+    ],
+    "say": "Goblin — Creature - Goblin",
+    "of": 5,
+    "then": 15
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Jaya's Immolating Inferno {X}{R}{R}",
+    "of": 5,
+    "then": 16
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Jaya's Immolating Inferno",
+     "Choose X",
+     "MAIN1"
+    ],
+    "say": "3",
+    "of": 7,
+    "then": 17
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Jaya's Immolating Inferno",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Arvad the Cursed 4/4 (Lathril's, Battlefield) / Lathril, 10 life / Vona, Butcher of Magan 6/6 (Lathril's, Battlefield)",
+    "of": 61,
+    "then": 18
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "Skirk Prospector",
+     "Sacrifice 1 to pay: Sacrifice a Goblin",
+     "MAIN1"
+    ],
+    "say": "Squee, the Immortal {1}{R}{R} — Legendary Creature - Goblin",
+    "of": 4,
+    "then": 19
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 20
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority (go on to the next step)",
+    "of": 2,
+    "then": 21
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Bloodstone Goblin 2/2: Attack Lathril, 7 life, 0 untapped creature(s) / Siege-Gang Commander 2/2: Attack Lathril, 7 life, 0 untapped creature(s) / Skirk Prospector 1/1: Attack Lathril, 7 life, 0 untapped creature(s)",
+    "of": 8,
+    "then": 22
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 23
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 24
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Activate Skirk Prospector: Sacrifice a Goblin: Add {R}.",
+    "of": 2,
+    "then": 25
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "Skirk Prospector",
+     "Sacrifice 1 to pay: Sacrifice a Goblin",
+     "MAIN2"
+    ],
+    "say": "Bloodstone Goblin {1}{R} — Creature - Goblin Warrior",
+    "of": 3,
+    "then": 26
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Activate Skirk Prospector: Sacrifice a Goblin: Add {R}.",
+    "of": 3,
+    "then": 27
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "Skirk Prospector",
+     "Sacrifice 1 to pay: Sacrifice a Goblin",
+     "MAIN2"
+    ],
+    "say": "Skirk Prospector {R} — Creature - Goblin",
+    "of": 2,
+    "then": 28
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Activate Siege-Gang Commander: {1}{R}, Sacrifice a Goblin: CARDNAME deals 2 damage to any target.",
+    "of": 3,
+    "then": 29
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Siege-Gang Commander",
+     "Choose targets",
+     "MAIN2"
+    ],
+    "say": "Lathril, 2 life",
+    "of": 3,
+    "then": -1
+   }
+  ],
+  "cards": [
+   "Goblin Chainwhirler",
+   "Jaya's Immolating Inferno",
+   "Siege-Gang Commander",
+   "Skirk Prospector",
+   "Squee, the Immortal"
+  ],
+  "library": "shown",
+  "runs": 3,
+  "opponents_questions": 0,
+  "whole": true
+ },
+ "source": {
+  "published": "Possibility Storm - Dominaria #06",
+  "url": "http://www.possibilitystorm.com/wp-content/uploads/2018/06/065.DOM6_.jpg"
+ },
+ "position": {
+  "names": [
+   "Mizzix of the Izmagnus",
+   "Lathril"
+  ],
+  "round": 6,
+  "board": [
+   "p0life=20",
+   "p1life=11",
+   "turn=2",
+   "activeplayer=p0",
+   "activephase=MAIN1",
+   "p0hand=Shivan Fire;Jaya's Immolating Inferno;Squee, the Immortal;Goblin Chainwhirler",
+   "p0battlefield=Skirk Prospector|Set:DOM;Siege-Gang Commander|Set:DOM;t:Goblin,P:1,T:1,Cost:no cost,Color:R,Types:Creature-Goblin,Keywords:,Image:r_1_1_goblin_dom;t:Goblin,P:1,T:1,Cost:no cost,Color:R,Types:Creature-Goblin,Keywords:,Image:r_1_1_goblin_dom;t:Goblin,P:1,T:1,Cost:no cost,Color:R,Types:Creature-Goblin,Keywords:,Image:r_1_1_goblin_dom;t:Goblin,P:1,T:1,Cost:no cost,Color:R,Types:Creature-Goblin,Keywords:,Image:r_1_1_goblin_dom;Bloodstone Goblin;Mountain|Set:DOM;Mountain|Set:DOM;Mountain|Set:DOM;Mountain|Set:DOM;Mountain|Set:DOM",
+   "p1battlefield=Arvad the Cursed|Id:1;Short Sword|AttachedTo:1;Vona, Butcher of Magan;Dusk Legion Zealot;Hope of Ghirapur",
+   "p0library=Plains;Island;Swamp;Mountain;Forest",
+   "p1library=Plains;Island;Swamp;Mountain;Forest;Plains;Island;Swamp;Mountain;Forest",
+   "p0command=Mizzix of the Izmagnus|IsCommander",
+   "p1command=Lathril, Blade of the Elves|IsCommander"
+  ],
+  "copies": [],
+  "commander_damage": [],
+  "commander_casts": [
+   {
+    "owner": 0,
+    "commander": "Mizzix of the Izmagnus",
+    "n": 4
+   },
+   {
+    "owner": 1,
+    "commander": "Lathril, Blade of the Elves",
+    "n": 4
+   }
+  ]
+ }
+}

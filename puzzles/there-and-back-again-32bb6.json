@@ -46,7 +46,7 @@
       "types": "Land",
       "text": "Secluded Steppe enters tapped.\\n{T}: Add {W}.\\nCycling {W} ({W}, Discard this card: Draw a card.)",
       "keywords": [
-       "Cycling:W"
+       "Cycling {W}"
       ]
      },
      {
@@ -55,7 +55,7 @@
       "types": "Land",
       "text": "Forgotten Cave enters tapped.\\n{T}: Add {R}.\\nCycling {R} ({R}, Discard this card: Draw a card.)",
       "keywords": [
-       "Cycling:R"
+       "Cycling {R}"
       ]
      },
      {
@@ -165,7 +165,7 @@
       "attached_to_id": 17,
       "keywords": [
        "Flash",
-       "Enchant:Creature"
+       "Enchant creature"
       ]
      },
      {

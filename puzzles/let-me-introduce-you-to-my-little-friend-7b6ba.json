@@ -72,8 +72,8 @@
       "power": 1,
       "toughness": 1,
       "keywords": [
-       "Protection from white",
-       "Protection from black"
+       "Protection from from white",
+       "Protection from from black"
       ]
      }
     ],
@@ -511,7 +511,7 @@
       ],
       "keywords": [
        "Indestructible",
-       "Annihilator:4",
+       "Annihilator 4",
        "Shroud"
       ]
      },
@@ -523,7 +523,7 @@
       "attached_to": "Ulamog, the Infinite Gyre",
       "attached_to_id": 118,
       "keywords": [
-       "Equip:2"
+       "Equip {2}"
       ]
      }
     ],
@@ -663,7 +663,20 @@
   "forge_ai_wins_unopposed": false,
   "random_wins_unopposed": "0/20"
  },
- "measure": {},
+ "measure": {
+  "score": 6.0,
+  "bits": 4.0,
+  "decisions": 54,
+  "losing": 2,
+  "trapped": 0,
+  "plays": 9,
+  "forks": 1,
+  "first": [
+   5,
+   5
+  ],
+  "pages": 60
+ },
  "proof": {
   "book": [
    {
@@ -685,7 +698,7 @@
      "MAIN1"
     ],
     "say": "Wild Pair (trigger) / Trinket Mage (trigger)",
-    "of": 1,
+    "of": 2,
     "then": 2
    },
    {
@@ -806,7 +819,7 @@
      "MAIN1"
     ],
     "say": "Wild Pair (trigger) / Fierce Empath (trigger)",
-    "of": 1,
+    "of": 2,
     "then": 13
    },
    {
@@ -916,7 +929,7 @@
      "MAIN1"
     ],
     "say": "Wild Pair (trigger) / Man-o'-War (trigger)",
-    "of": 1,
+    "of": 2,
     "then": 23
    },
    {
@@ -1180,7 +1193,7 @@
      "MAIN1"
     ],
     "say": "Pass priority",
-    "of": 1,
+    "of": 2,
     "then": 47
    },
    {
@@ -1191,7 +1204,7 @@
      "MAIN1"
     ],
     "say": "Pass priority",
-    "of": 1,
+    "of": 2,
     "then": 48
    },
    {
@@ -1202,7 +1215,7 @@
      "MAIN1"
     ],
     "say": "Pass priority",
-    "of": 1,
+    "of": 2,
     "then": 49
    },
    {
@@ -1213,7 +1226,7 @@
      "MAIN1"
     ],
     "say": "Pass priority (go on to the next step)",
-    "of": 1,
+    "of": 2,
     "then": 50
    },
    {
@@ -1223,7 +1236,7 @@
      "Declare attackers: one choice for each creature that can attack",
      "COMBAT_DECLARE_ATTACKERS"
     ],
-    "say": "Animar, Soul of Elements 29/29 [Protection from black, Protection from white, Trample]: Attack Prosper, 40 life, 1 untapped creature(s) / Craterhoof Behemoth 27/27 [Haste, Trample] [token]: Attack Prosper, 40 life, 1 untapped creature(s) / Craterhoof Behemoth 27/27 [Haste, Trample]: Attack Prosper, 40 life, 1 untapped creature(s)",
+    "say": "Animar, Soul of Elements 29/29 [Protection from from black, Protection from from white, Trample]: Attack Prosper, 40 life, 1 untapped creature(s) / Craterhoof Behemoth 27/27 [Haste, Trample] [token]: Attack Prosper, 40 life, 1 untapped creature(s) / Craterhoof Behemoth 27/27 [Haste, Trample]: Attack Prosper, 40 life, 1 untapped creature(s)",
     "of": 8,
     "then": 51
    },
@@ -1235,7 +1248,7 @@
      "COMBAT_DECLARE_ATTACKERS"
     ],
     "say": "Pass priority",
-    "of": 1,
+    "of": 2,
     "then": 52
    },
    {
@@ -1246,10 +1259,10 @@
      "COMBAT_DECLARE_BLOCKERS"
     ],
     "if": {
-     "Ulamog, the Infinite Gyre 10/10 [Annihilator:4, Indestructible, Shroud]: Block Riku of Two Reflections's Animar, Soul of Elements 29/29 [Protection from black, Protection from white, Trample] (attacking you)": 53,
-     "Ulamog, the Infinite Gyre 10/10 [Annihilator:4, Indestructible, Shroud]: Block Riku of Two Reflections's Craterhoof Behemoth 27/27 [Haste, Trample] (attacking you)": 55,
-     "Ulamog, the Infinite Gyre 10/10 [Annihilator:4, Indestructible, Shroud]: Block Riku of Two Reflections's Craterhoof Behemoth 27/27 [Haste, Trample] [token] (attacking you)": 57,
-     "Ulamog, the Infinite Gyre 10/10 [Annihilator:4, Indestructible, Shroud]: Don't block": 59
+     "Ulamog, the Infinite Gyre 10/10 [Annihilator 4, Indestructible, Shroud]: Block Riku of Two Reflections's Animar, Soul of Elements 29/29 [Protection from from black, Protection from from white, Trample] (attacking you)": 53,
+     "Ulamog, the Infinite Gyre 10/10 [Annihilator 4, Indestructible, Shroud]: Block Riku of Two Reflections's Craterhoof Behemoth 27/27 [Haste, Trample] (attacking you)": 55,
+     "Ulamog, the Infinite Gyre 10/10 [Annihilator 4, Indestructible, Shroud]: Block Riku of Two Reflections's Craterhoof Behemoth 27/27 [Haste, Trample] [token] (attacking you)": 57,
+     "Ulamog, the Infinite Gyre 10/10 [Annihilator 4, Indestructible, Shroud]: Don't block": 59
     }
    },
    {
@@ -1260,7 +1273,7 @@
      "COMBAT_DECLARE_BLOCKERS"
     ],
     "say": "Pass priority",
-    "of": 1,
+    "of": 2,
     "then": 54
    },
    {
@@ -1282,7 +1295,7 @@
      "COMBAT_DECLARE_BLOCKERS"
     ],
     "say": "Pass priority",
-    "of": 1,
+    "of": 2,
     "then": 56
    },
    {
@@ -1304,7 +1317,7 @@
      "COMBAT_DECLARE_BLOCKERS"
     ],
     "say": "Pass priority",
-    "of": 1,
+    "of": 2,
     "then": 58
    },
    {
@@ -1326,7 +1339,7 @@
      "COMBAT_DECLARE_BLOCKERS"
     ],
     "say": "Pass priority",
-    "of": 1,
+    "of": 2,
     "then": -1
    }
   ],

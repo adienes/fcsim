@@ -1,0 +1,485 @@
+{
+ "id": "possibility-storm-amonkhet-f9c61",
+ "scored": "won if the game is won before an opponent takes a turn, or by its draw from an empty library",
+ "to_move": "Lazav",
+ "commander": [
+  "Lazav, Dimir Mastermind"
+ ],
+ "theme": "Possibility Storm - Amonkhet #01",
+ "shown": {
+  "hands": true,
+  "library": true
+ },
+ "view": {
+  "turn": 1,
+  "round": 6,
+  "phase": "MAIN1",
+  "active_player": "Lazav",
+  "priority_player": "Lazav",
+  "viewer": "Lazav",
+  "is_your_turn": true,
+  "players": [
+   {
+    "name": "Lazav",
+    "life": 20,
+    "alive": true,
+    "hand_count": 4,
+    "library_count": 10,
+    "lands_played_this_turn": 0,
+    "max_land_plays": 1,
+    "command_zone": [
+     {
+      "id": 25,
+      "name": "Lazav, Dimir Mastermind",
+      "mana_cost": "{U}{U}{B}{B}",
+      "mana_value": 4,
+      "types": "Legendary Creature - Shapeshifter",
+      "is_commander": true,
+      "times_cast": 4,
+      "text": "Hexproof\\nWhenever a creature card is put into an opponent's graveyard from anywhere, you may have Lazav, Dimir Mastermind become a copy of that card, except its name is Lazav, Dimir Mastermind, it's legendary in addition to its other types, and it has hexproof and this ability."
+     }
+    ],
+    "battlefield": [
+     {
+      "id": 15,
+      "name": "Island",
+      "types": "Basic Land - Island",
+      "text": "({T}: Add {U}.)"
+     },
+     {
+      "id": 16,
+      "name": "Island",
+      "types": "Basic Land - Island",
+      "text": "({T}: Add {U}.)"
+     },
+     {
+      "id": 17,
+      "name": "Island",
+      "types": "Basic Land - Island",
+      "text": "({T}: Add {U}.)"
+     },
+     {
+      "id": 18,
+      "name": "Island",
+      "types": "Basic Land - Island",
+      "text": "({T}: Add {U}.)"
+     },
+     {
+      "id": 19,
+      "name": "Swamp",
+      "types": "Basic Land - Swamp",
+      "text": "({T}: Add {B}.)"
+     },
+     {
+      "id": 20,
+      "name": "Swamp",
+      "types": "Basic Land - Swamp",
+      "text": "({T}: Add {B}.)"
+     },
+     {
+      "id": 21,
+      "name": "Swamp",
+      "types": "Basic Land - Swamp",
+      "text": "({T}: Add {B}.)"
+     },
+     {
+      "id": 22,
+      "name": "Shadowstorm Vizier",
+      "types": "Creature - Human Cleric",
+      "text": "Flying\\nWhenever you cycle or discard a card, Shadowstorm Vizier gets +1/+1 until end of turn.",
+      "power": 1,
+      "toughness": 3,
+      "keywords": [
+       "Flying"
+      ]
+     },
+     {
+      "id": 23,
+      "name": "Archfiend of Ifnir",
+      "types": "Creature - Demon",
+      "text": "Flying\\nWhenever you cycle or discard another card, put a -1/-1 counter on each creature your opponents control.\\nCycling {2} ({2}, Discard this card: Draw a card.)",
+      "power": 5,
+      "toughness": 4,
+      "keywords": [
+       "Flying",
+       "Cycling {2}"
+      ]
+     },
+     {
+      "id": 24,
+      "name": "Stromkirk Condemned",
+      "types": "Creature - Vampire Horror",
+      "text": "Discard a card: Vampires you control get +1/+1 until end of turn. Activate only once each turn.",
+      "power": 2,
+      "toughness": 2
+     }
+    ],
+    "lands_total": 7,
+    "lands_untapped": 7,
+    "mana_available": 7,
+    "mana_sources": [
+     "Island: {T}: Add {U}.",
+     "Island: {T}: Add {U}.",
+     "Island: {T}: Add {U}.",
+     "Island: {T}: Add {U}.",
+     "Swamp: {T}: Add {B}.",
+     "Swamp: {T}: Add {B}.",
+     "Swamp: {T}: Add {B}."
+    ],
+    "graveyard": [],
+    "graveyard_count": 0,
+    "known_library": [
+     {
+      "name": "Swamp",
+      "from_top": 1
+     },
+     {
+      "name": "Swamp",
+      "from_bottom": 1
+     },
+     {
+      "name": "Swamp",
+      "from_top": 2
+     },
+     {
+      "name": "Swamp",
+      "from_bottom": 2
+     },
+     {
+      "name": "Swamp",
+      "from_top": 3
+     },
+     {
+      "name": "Swamp",
+      "from_bottom": 3
+     },
+     {
+      "name": "Swamp",
+      "from_top": 4
+     },
+     {
+      "name": "Swamp",
+      "from_bottom": 4
+     },
+     {
+      "name": "Swamp",
+      "from_top": 5
+     },
+     {
+      "name": "Swamp",
+      "from_bottom": 5
+     }
+    ]
+   },
+   {
+    "name": "Zur the Enchanter",
+    "life": 14,
+    "alive": true,
+    "hand_count": 0,
+    "library_count": 20,
+    "lands_played_this_turn": 0,
+    "max_land_plays": 1,
+    "command_zone": [
+     {
+      "id": 52,
+      "name": "Zur the Enchanter",
+      "mana_cost": "{1}{W}{U}{B}",
+      "mana_value": 4,
+      "types": "Legendary Creature - Human Wizard",
+      "is_commander": true,
+      "times_cast": 4,
+      "text": "Flying\\nWhenever Zur the Enchanter attacks, you may search your library for an enchantment card with mana value 3 or less, put it onto the battlefield, then shuffle."
+     }
+    ],
+    "battlefield": [
+     {
+      "id": 48,
+      "name": "Winding Constrictor",
+      "types": "Creature - Snake",
+      "text": "If one or more counters would be put on an artifact or creature you control, that many plus one of each of those kinds of counters are put on that permanent instead.\\nIf you would get one or more counters, you get that many plus one of each of those kinds of counters instead.",
+      "power": 7,
+      "toughness": 8,
+      "counters": {
+       "+1/+1": 5
+      }
+     },
+     {
+      "id": 49,
+      "name": "Verdurous Gearhulk",
+      "types": "Artifact Creature - Construct",
+      "text": "Trample\\nWhen Verdurous Gearhulk enters, distribute four +1/+1 counters among any number of target creatures you control.",
+      "power": 9,
+      "toughness": 9,
+      "keywords": [
+       "Trample"
+      ],
+      "counters": {
+       "+1/+1": 5
+      }
+     },
+     {
+      "id": 50,
+      "name": "Rishkar, Peema Renegade",
+      "types": "Legendary Creature - Elf Druid",
+      "text": "When Rishkar, Peema Renegade enters, put a +1/+1 counter on each of up to two target creatures.\\nEach creature you control with a counter on it has \"{T}: Add {G}.\"",
+      "power": 4,
+      "toughness": 4,
+      "counters": {
+       "+1/+1": 2
+      }
+     },
+     {
+      "id": 51,
+      "name": "Tireless Tracker",
+      "types": "Creature - Human Scout",
+      "text": "Landfall — Whenever a land you control enters, investigate. (Create a Clue token. It's an artifact with \"{2}, Sacrifice this token: Draw a card.\")\\nWhenever you sacrifice a Clue, put a +1/+1 counter on Tireless Tracker.",
+      "power": 5,
+      "toughness": 4,
+      "counters": {
+       "+1/+1": 2
+      }
+     }
+    ],
+    "lands_total": 0,
+    "lands_untapped": 0,
+    "mana_available": 4,
+    "graveyard": [],
+    "graveyard_count": 0
+   }
+  ],
+  "hand": [
+   {
+    "id": 1,
+    "name": "Brilliant Spectrum",
+    "mana_cost": "{3}{U}",
+    "mana_value": 4,
+    "types": "Sorcery",
+    "oracle_text": "Converge — Draw X cards, where X is the number of colors of mana spent to cast this spell. Then discard two cards."
+   },
+   {
+    "id": 2,
+    "name": "Horror of the Broken Lands",
+    "mana_cost": "{4}{B}",
+    "mana_value": 5,
+    "types": "Creature - Horror",
+    "oracle_text": "Whenever you cycle or discard another card, Horror of the Broken Lands gets +2/+1 until end of turn.\\nCycling {B} ({B}, Discard this card: Draw a card.)",
+    "power": 4,
+    "toughness": 4
+   },
+   {
+    "id": 3,
+    "name": "Elder Deep-Fiend",
+    "mana_cost": "{8}",
+    "mana_value": 8,
+    "types": "Creature - Eldrazi Octopus",
+    "oracle_text": "Flash\\nEmerge {5}{U}{U} (You may cast this spell by sacrificing a creature and paying the emerge cost reduced by that creature's mana value.)\\nWhen you cast this spell, tap up to four target permanents.",
+    "power": 5,
+    "toughness": 6
+   },
+   {
+    "id": 4,
+    "name": "Floodwaters",
+    "mana_cost": "{4}{U}{U}",
+    "mana_value": 6,
+    "types": "Sorcery",
+    "oracle_text": "Return up to two target creatures to their owners' hands.\\nCycling {2} ({2}, Discard this card: Draw a card.)"
+   }
+  ],
+  "stack": [],
+  "recent_log": [],
+  "log_size": 3
+ },
+ "kind": {
+  "opponents": 1,
+  "their_life": {
+   "Zur the Enchanter": 14
+  },
+  "won_by": [
+   "combat damage"
+  ],
+  "plays": 6,
+  "questions": 6,
+  "extra_turns": 0,
+  "shuffles": 0,
+  "attack_wins": "no",
+  "forge_ai_wins_unopposed": false,
+  "random_wins_unopposed": "0/20"
+ },
+ "measure": {
+  "score": 2.4,
+  "bits": 3.0,
+  "decisions": 10,
+  "losing": 1,
+  "trapped": 0,
+  "plays": 5,
+  "forks": 0,
+  "first": [
+   8,
+   8
+  ],
+  "pages": 10
+ },
+ "proof": {
+  "book": [
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Brilliant Spectrum {3}{U}",
+    "of": 8,
+    "then": 1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Activate Horror of the Broken Lands: Cycling {B} ({B}, Discard this card: Draw a card.)",
+    "of": 5,
+    "then": 2
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "",
+     "Order your simultaneous triggers: list all of them, the first to resolve first",
+     "MAIN1"
+    ],
+    "say": "Shadowstorm Vizier (trigger) / Archfiend of Ifnir (trigger)",
+    "of": 2,
+    "then": 3
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Activate Floodwaters: Cycling {2} ({2}, Discard this card: Draw a card.)",
+    "of": 4,
+    "then": 4
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "",
+     "Order your simultaneous triggers: list all of them, the first to resolve first",
+     "MAIN1"
+    ],
+    "say": "Shadowstorm Vizier (trigger) / Archfiend of Ifnir (trigger)",
+    "of": 2,
+    "then": 5
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Activate Stromkirk Condemned: Discard a card: Vampires you control get +1/+1 until end of turn.",
+    "of": 2,
+    "then": 6
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "",
+     "Order your simultaneous triggers: list all of them, the first to resolve first",
+     "MAIN1"
+    ],
+    "say": "Shadowstorm Vizier (trigger) / Archfiend of Ifnir (trigger)",
+    "of": 2,
+    "then": 7
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "",
+     "Order your simultaneous triggers: list all of them, the first to resolve first",
+     "MAIN1"
+    ],
+    "say": "Shadowstorm Vizier (trigger) (2 copies) / Shadowstorm Vizier (trigger) (2 copies) / Archfiend of Ifnir (trigger) (2 copies) / Archfiend of Ifnir (trigger) (2 copies)",
+    "of": 6,
+    "then": 8
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Play Swamp",
+    "of": 3,
+    "then": 9
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Archfiend of Ifnir 5/4 [Cycling {2}, Flying]: Attack Zur the Enchanter, 14 life, 0 untapped creature(s) / Shadowstorm Vizier 6/8 [Flying]: Attack Zur the Enchanter, 14 life, 0 untapped creature(s) / Stromkirk Condemned 3/3: Attack Zur the Enchanter, 14 life, 0 untapped creature(s)",
+    "of": 8,
+    "then": -1
+   }
+  ],
+  "cards": [
+   "Brilliant Spectrum",
+   "Floodwaters",
+   "Horror of the Broken Lands",
+   "Stromkirk Condemned",
+   "Swamp"
+  ],
+  "library": "shown",
+  "runs": 3,
+  "opponents_questions": 0,
+  "whole": true
+ },
+ "source": {
+  "published": "Possibility Storm - Amonkhet #01",
+  "url": "https://i.redd.it/sdfdhawyzavy.png"
+ },
+ "position": {
+  "names": [
+   "Lazav",
+   "Zur the Enchanter"
+  ],
+  "round": 6,
+  "board": [
+   "activeplayer=p0",
+   "activephase=Main1",
+   "p0life=20",
+   "p1life=14",
+   "p0hand=Brilliant Spectrum;Horror of the Broken Lands;Elder Deep-Fiend;Floodwaters",
+   "p0battlefield=Island;Island;Island;Island;Swamp;Swamp;Swamp;Shadowstorm Vizier;Archfiend of Ifnir;Stromkirk Condemned",
+   "p0library=Swamp;Swamp;Swamp;Swamp;Swamp;Swamp;Swamp;Swamp;Swamp;Swamp",
+   "p1battlefield=Winding Constrictor|Counters:P1P1=5;Verdurous Gearhulk|Counters:P1P1=5;Rishkar, Peema Renegade|Counters:P1P1=2;Tireless Tracker|Counters:P1P1=2",
+   "p1library=Plains;Island;Swamp;Mountain;Forest;Plains;Island;Swamp;Mountain;Forest;Plains;Island;Swamp;Mountain;Forest;Plains;Island;Swamp;Mountain;Forest",
+   "p0command=Lazav, Dimir Mastermind|IsCommander",
+   "p1command=Zur the Enchanter|IsCommander"
+  ],
+  "copies": [],
+  "commander_damage": [],
+  "commander_casts": [
+   {
+    "owner": 0,
+    "commander": "Lazav, Dimir Mastermind",
+    "n": 4
+   },
+   {
+    "owner": 1,
+    "commander": "Zur the Enchanter",
+    "n": 4
+   }
+  ]
+ }
+}

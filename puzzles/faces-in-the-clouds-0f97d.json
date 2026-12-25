@@ -56,7 +56,7 @@
       "power": 3,
       "toughness": 1,
       "keywords": [
-       "Dash:1 R"
+       "Dash {1}{R}"
       ]
      },
      {
@@ -78,7 +78,7 @@
       "attached_to": "Arashin Cleric",
       "attached_to_id": 12,
       "keywords": [
-       "Enchant:Creature"
+       "Enchant creature"
       ]
      },
      {
@@ -211,10 +211,7 @@
       "id": 37,
       "name": "Palace Siege",
       "types": "Enchantment",
-      "text": "As Palace Siege enters, choose Khans or Dragons.\\n• Khans — At the beginning of your upkeep, return target creature card from your graveyard to your hand.\\n• Dragons — At the beginning of your upkeep, each opponent loses 2 life and you gain 2 life.",
-      "keywords": [
-       "ETBReplacement:Other:SiegeChoice"
-      ]
+      "text": "As Palace Siege enters, choose Khans or Dragons.\\n• Khans — At the beginning of your upkeep, return target creature card from your graveyard to your hand.\\n• Dragons — At the beginning of your upkeep, each opponent loses 2 life and you gain 2 life."
      },
      {
       "id": 38,
@@ -237,7 +234,7 @@
       "attached_to": "",
       "attached_to_id": 38,
       "keywords": [
-       "Enchant:Creature"
+       "Enchant creature"
       ]
      },
      {
@@ -248,7 +245,7 @@
       "attached_to": "",
       "attached_to_id": 38,
       "keywords": [
-       "Enchant:Creature"
+       "Enchant creature"
       ]
      },
      {
@@ -363,7 +360,20 @@
   "forge_ai_wins_unopposed": true,
   "random_wins_unopposed": "0/20"
  },
- "measure": {},
+ "measure": {
+  "score": 0.0,
+  "bits": 0.0,
+  "decisions": 20,
+  "losing": 0,
+  "trapped": 0,
+  "plays": 4,
+  "forks": 0,
+  "first": [
+   5,
+   5
+  ],
+  "pages": 51
+ },
  "proof": {
   "book": [
    {
@@ -461,7 +471,7 @@
      "Declare attackers: one choice for each creature that can attack",
      "COMBAT_DECLARE_ATTACKERS"
     ],
-    "say": "Arashin Cleric 1/3: Attack Azusa, 8 life, 1 untapped creature(s) / Flamewake Phoenix 2/2 [Flying, Haste]: Attack Azusa, 8 life, 1 untapped creature(s) / Humble Defector 2/1: Don't attack / Mardu Scout 4/2 [Dash:1 R]: Attack Azusa, 8 life, 1 untapped creature(s)",
+    "say": "Arashin Cleric 1/3: Attack Azusa, 8 life, 1 untapped creature(s) / Flamewake Phoenix 2/2 [Flying, Haste]: Attack Azusa, 8 life, 1 untapped creature(s) / Humble Defector 2/1: Don't attack / Mardu Scout 4/2 [Dash {1}{R}]: Attack Azusa, 8 life, 1 untapped creature(s)",
     "of": 8,
     "then": 9
    },
@@ -484,7 +494,7 @@
      "COMBAT_DECLARE_BLOCKERS"
     ],
     "if": {
-     "Silumgar, the Drifting Death 3/7 [Flying, Hexproof]: Block Narset's Mardu Scout 4/2 [Dash:1 R] (attacking you)": 11,
+     "Silumgar, the Drifting Death 3/7 [Flying, Hexproof]: Block Narset's Mardu Scout 4/2 [Dash {1}{R}] (attacking you)": 11,
      "Silumgar, the Drifting Death 3/7 [Flying, Hexproof]: Block Narset's Arashin Cleric 1/3 (attacking you)": 21,
      "Silumgar, the Drifting Death 3/7 [Flying, Hexproof]: Block Narset's Flamewake Phoenix 2/2 [Flying, Haste] (attacking you)": 31,
      "Silumgar, the Drifting Death 3/7 [Flying, Hexproof]: Don't block": 41

@@ -177,7 +177,7 @@
       "attached_to": "Gurmag Angler",
       "attached_to_id": 31,
       "keywords": [
-       "Enchant:Creature"
+       "Enchant creature"
       ]
      },
      {
@@ -189,7 +189,7 @@
       "power": 2,
       "toughness": 1,
       "keywords": [
-       "Kicker:R"
+       "Kicker {R}"
       ],
       "counters": {
        "+1/+0": 1
@@ -331,7 +331,20 @@
   "forge_ai_wins_unopposed": false,
   "random_wins_unopposed": "0/20"
  },
- "measure": {},
+ "measure": {
+  "score": 0.0,
+  "bits": 0.0,
+  "decisions": 56,
+  "losing": 0,
+  "trapped": 0,
+  "plays": 12,
+  "forks": 0,
+  "first": [
+   7,
+   7
+  ],
+  "pages": 56
+ },
  "proof": {
   "book": [
    {
@@ -342,7 +355,7 @@
      "COMBAT_DECLARE_ATTACKERS"
     ],
     "say": "Pass priority",
-    "of": 5,
+    "of": 7,
     "then": 1
    },
    {
@@ -352,7 +365,7 @@
      "Declare blockers: one choice for each creature that can block",
      "COMBAT_DECLARE_BLOCKERS"
     ],
-    "say": "Insectile Aberration 3/2 [Flying]: Block Urza's Perilous Myr 2/1 #1 (attacking you) / Kiln Fiend 1/2: Block Urza's Gurmag Angler 7/7 [Delve, Vigilance] (attacking you) / Nivix Cyclops 1/4 [Defender]: Block Urza's Goblin Bushwhacker 2/1 [Kicker:R] (attacking you)",
+    "say": "Insectile Aberration 3/2 [Flying]: Block Urza's Perilous Myr 2/1 #1 (attacking you) / Kiln Fiend 1/2: Block Urza's Gurmag Angler 7/7 [Delve, Vigilance] (attacking you) / Nivix Cyclops 1/4 [Defender]: Block Urza's Goblin Bushwhacker 2/1 [Kicker {R}] (attacking you)",
     "of": 60,
     "then": 2
    },
@@ -364,7 +377,7 @@
      "COMBAT_DECLARE_BLOCKERS"
     ],
     "say": "Cast Twin Bolt {1}{R}",
-    "of": 5,
+    "of": 7,
     "then": 3
    },
    {
@@ -386,7 +399,7 @@
      "COMBAT_DECLARE_BLOCKERS"
     ],
     "say": "Kiln Fiend (trigger) / Nivix Cyclops (trigger)",
-    "of": 1,
+    "of": 2,
     "then": 5
    },
    {
@@ -397,7 +410,7 @@
      "COMBAT_DECLARE_BLOCKERS"
     ],
     "say": "Pass priority",
-    "of": 4,
+    "of": 6,
     "then": 6
    },
    {
@@ -408,7 +421,7 @@
      "COMBAT_DECLARE_BLOCKERS"
     ],
     "say": "Pass priority",
-    "of": 4,
+    "of": 6,
     "then": 7
    },
    {
@@ -419,7 +432,7 @@
      "COMBAT_DECLARE_BLOCKERS"
     ],
     "say": "Pass priority",
-    "of": 4,
+    "of": 6,
     "then": 8
    },
    {
@@ -430,7 +443,7 @@
      "COMBAT_DECLARE_BLOCKERS"
     ],
     "say": "Cast Borrowed Hostility {R}",
-    "of": 4,
+    "of": 6,
     "then": 9
    },
    {
@@ -441,7 +454,7 @@
      "COMBAT_DECLARE_BLOCKERS"
     ],
     "say": "Target creature gains first strike until end of turn.",
-    "of": 3,
+    "of": 2,
     "then": 10
    },
    {
@@ -463,7 +476,7 @@
      "COMBAT_DECLARE_BLOCKERS"
     ],
     "say": "Kiln Fiend (trigger) / Nivix Cyclops (trigger)",
-    "of": 1,
+    "of": 2,
     "then": 12
    },
    {
@@ -474,7 +487,7 @@
      "COMBAT_DECLARE_BLOCKERS"
     ],
     "say": "Pass priority",
-    "of": 3,
+    "of": 4,
     "then": 13
    },
    {
@@ -485,7 +498,7 @@
      "COMBAT_DECLARE_BLOCKERS"
     ],
     "say": "Pass priority",
-    "of": 3,
+    "of": 4,
     "then": 14
    },
    {
@@ -496,7 +509,7 @@
      "COMBAT_DECLARE_BLOCKERS"
     ],
     "say": "Pass priority",
-    "of": 3,
+    "of": 4,
     "then": 15
    },
    {
@@ -507,7 +520,7 @@
      "COMBAT_DECLARE_BLOCKERS"
     ],
     "say": "Pass priority",
-    "of": 3,
+    "of": 4,
     "then": 16
    },
    {
@@ -518,7 +531,7 @@
      "COMBAT_FIRST_STRIKE_DAMAGE"
     ],
     "say": "Pass priority",
-    "of": 3,
+    "of": 4,
     "then": 17
    },
    {
@@ -529,7 +542,7 @@
      "COMBAT_DAMAGE"
     ],
     "say": "Pass priority",
-    "of": 3,
+    "of": 4,
     "then": 18
    },
    {
@@ -540,7 +553,7 @@
      "COMBAT_END"
     ],
     "say": "Pass priority",
-    "of": 3,
+    "of": 4,
     "then": 19
    },
    {
@@ -551,7 +564,7 @@
      "MAIN2"
     ],
     "say": "Pass priority",
-    "of": 3,
+    "of": 4,
     "then": 20
    },
    {
@@ -562,7 +575,7 @@
      "END_OF_TURN"
     ],
     "say": "Pass priority",
-    "of": 3,
+    "of": 4,
     "then": 21
    },
    {
@@ -606,7 +619,7 @@
      "MAIN1"
     ],
     "say": "Kiln Fiend (trigger) / Nivix Cyclops (trigger)",
-    "of": 1,
+    "of": 2,
     "then": 25
    },
    {
@@ -661,7 +674,7 @@
      "MAIN1"
     ],
     "say": "Kiln Fiend (trigger) / Nivix Cyclops (trigger)",
-    "of": 1,
+    "of": 2,
     "then": 30
    },
    {
@@ -771,7 +784,7 @@
      "MAIN1"
     ],
     "say": "Kiln Fiend (trigger) / Nivix Cyclops (trigger)",
-    "of": 1,
+    "of": 2,
     "then": 40
    },
    {
@@ -870,7 +883,7 @@
      "MAIN1"
     ],
     "say": "Kiln Fiend (trigger) / Nivix Cyclops (trigger)",
-    "of": 1,
+    "of": 2,
     "then": 49
    },
    {
@@ -919,14 +932,25 @@
    },
    {
     "ask": [
+     "choose_targets",
+     "Hydroblast",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Mountain (yours, Battlefield) (2 copies)",
+    "of": 5,
+    "then": 54
+   },
+   {
+    "ask": [
      "choose_cards",
      "",
      "Order your simultaneous triggers: list all of them, the first to resolve first",
      "MAIN1"
     ],
     "say": "Kiln Fiend (trigger) / Nivix Cyclops (trigger)",
-    "of": 1,
-    "then": 54
+    "of": 2,
+    "then": 55
    },
    {
     "ask": [

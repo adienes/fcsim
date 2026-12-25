@@ -46,7 +46,7 @@
       "types": "Artifact - Equipment",
       "text": "Equipped creature gets +2/+2 and has protection from blue and from black.\\nWhenever equipped creature deals combat damage to a player, surveil 2. Then you may cast an instant or sorcery spell with mana value 2 or less from your graveyard without paying its mana cost. If that spell would be put into your graveyard, exile it instead.\\nEquip {2}",
       "keywords": [
-       "Equip:2"
+       "Equip {2}"
       ]
      },
      {
@@ -250,7 +250,7 @@
       "toughness": 3,
       "keywords": [
        "Trample",
-       "Unearth:5 R"
+       "Unearth {5}{R}"
       ]
      }
     ],
@@ -350,19 +350,19 @@
   "shuffles": 0,
   "attack_wins": "no",
   "forge_ai_wins_unopposed": false,
-  "random_wins_unopposed": "1/20"
+  "random_wins_unopposed": "0/20"
  },
  "measure": {
-  "score": 0.0,
-  "bits": 0.0,
+  "score": 0.2,
+  "bits": 0.2,
   "decisions": 11,
-  "losing": 0,
+  "losing": 1,
   "trapped": 0,
   "plays": 4,
   "forks": 0,
   "first": [
-   12,
-   12
+   11,
+   13
   ],
   "pages": 12
  },
@@ -376,7 +376,7 @@
      "MAIN1"
     ],
     "say": "Play Otawara, Soaring City",
-    "of": 12,
+    "of": 13,
     "then": 1
    },
    {
@@ -387,7 +387,7 @@
      "MAIN1"
     ],
     "say": "Cast Squeak By (Cheeky House-Mouse) {W}",
-    "of": 11,
+    "of": 10,
     "then": 2
    },
    {
@@ -409,7 +409,7 @@
      "MAIN1"
     ],
     "say": "Cast Duel for Dominance {1}{G}",
-    "of": 4,
+    "of": 5,
     "then": 4
    },
    {
@@ -485,7 +485,7 @@
      "Declare attackers: one choice for each creature that can attack",
      "COMBAT_DECLARE_ATTACKERS"
     ],
-    "say": "Gallant Pie-Wielder 6/7 [Double Strike, First Strike, Protection from blue]: Attack Krenko, 13 life, 1 untapped creature(s) / Vantress Transmuter 3/4: Attack Krenko, 13 life, 1 untapped creature(s) / Will, Scion of Peace 2/4 [Vigilance]: Attack Krenko, 13 life, 1 untapped creature(s)",
+    "say": "Gallant Pie-Wielder 6/7 [Double Strike, First Strike, Protection from from blue]: Attack Krenko, 13 life, 1 untapped creature(s) / Vantress Transmuter 3/4: Attack Krenko, 13 life, 1 untapped creature(s) / Will, Scion of Peace 2/4 [Vigilance]: Attack Krenko, 13 life, 1 untapped creature(s)",
     "of": 8,
     "then": 11
    },
@@ -497,9 +497,9 @@
      "COMBAT_DECLARE_BLOCKERS"
     ],
     "if": {
-     "Mishra's Juggernaut 5/3 [Trample, Unearth:5 R]: Block Rafiq of the Many's Will, Scion of Peace 2/4 [Vigilance] (attacking you)": -1,
-     "Mishra's Juggernaut 5/3 [Trample, Unearth:5 R]: Block Rafiq of the Many's Vantress Transmuter 3/4 (attacking you)": -1,
-     "Mishra's Juggernaut 5/3 [Trample, Unearth:5 R]: Don't block": -1
+     "Mishra's Juggernaut 5/3 [Trample, Unearth {5}{R}]: Block Rafiq of the Many's Will, Scion of Peace 2/4 [Vigilance] (attacking you)": -1,
+     "Mishra's Juggernaut 5/3 [Trample, Unearth {5}{R}]: Block Rafiq of the Many's Vantress Transmuter 3/4 (attacking you)": -1,
+     "Mishra's Juggernaut 5/3 [Trample, Unearth {5}{R}]: Don't block": -1
     }
    }
   ],

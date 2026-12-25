@@ -184,7 +184,7 @@
       "attached_to": "Platinum Angel",
       "attached_to_id": 30,
       "keywords": [
-       "Equip:4"
+       "Equip {4}"
       ]
      },
      {
@@ -302,7 +302,7 @@
   ],
   "stack": [
    {
-    "id": 403087,
+    "id": 446281,
     "source": "Jinxed Choker",
     "controller": "Brago",
     "is_spell": false,

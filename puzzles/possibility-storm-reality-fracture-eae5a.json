@@ -258,7 +258,20 @@
   "forge_ai_wins_unopposed": false,
   "random_wins_unopposed": "0/20"
  },
- "measure": {},
+ "measure": {
+  "score": 0.0,
+  "bits": 0.0,
+  "decisions": 21,
+  "losing": 0,
+  "trapped": 0,
+  "plays": 4,
+  "forks": 2,
+  "first": [
+   8,
+   8
+  ],
+  "pages": 769
+ },
  "proof": {
   "book": [
    {
@@ -292,20 +305,7 @@
     ],
     "if": {
      "Cast Restoration Magic {W}": 3,
-     "Pass priority": 760
-    }
-   },
-   {
-    "ask": [
-     "choose_modes",
-     "Restoration Magic",
-     "Choose modes",
-     "MAIN1"
-    ],
-    "if": {
-     "Target permanent gains hexproof and indestructible until end of turn.": 4,
-     "Target permanent gains hexproof and indestructible until end of turn. You gain 3 life.": 759,
-     "Permanents you control gain hexproof and indestructible until end of turn. You gain 6 life.": -1
+     "Pass priority": 758
     }
    },
    {
@@ -316,16 +316,16 @@
      "MAIN1"
     ],
     "if": {
-     "Beast Token 4/4 (yours, Battlefield)": 5,
-     "Garruk, Veiled Butcher (yours, Battlefield)": 122,
-     "Plains (yours, Battlefield)": 135,
-     "Team Avatar (Kaalia of the Vast's, Battlefield)": 148,
-     "Omni-Cheese Pizza (Kaalia of the Vast's, Battlefield)": 265,
-     "June, Bounty Hunter 2/2 (Kaalia of the Vast's, Battlefield)": 382,
-     "Vengeful Bloodwitch 1/1 (Kaalia of the Vast's, Battlefield)": 499,
-     "Stingerquill Annex (Kaalia of the Vast's, Battlefield) (2 copies)": 616,
-     "Plains (Kaalia of the Vast's, Battlefield) [tapped] (2 copies)": 733,
-     "Plains (Kaalia of the Vast's, Battlefield)": 746
+     "Beast Token 4/4 (yours, Battlefield)": 4,
+     "Garruk, Veiled Butcher (yours, Battlefield)": 121,
+     "Plains (yours, Battlefield)": 134,
+     "Team Avatar (Kaalia of the Vast's, Battlefield)": 147,
+     "Omni-Cheese Pizza (Kaalia of the Vast's, Battlefield)": 264,
+     "June, Bounty Hunter 2/2 (Kaalia of the Vast's, Battlefield)": 381,
+     "Vengeful Bloodwitch 1/1 (Kaalia of the Vast's, Battlefield)": 498,
+     "Stingerquill Annex (Kaalia of the Vast's, Battlefield) (2 copies)": 615,
+     "Plains (Kaalia of the Vast's, Battlefield) [tapped] (2 copies)": 732,
+     "Plains (Kaalia of the Vast's, Battlefield)": 745
     }
    },
    {
@@ -337,7 +337,7 @@
     ],
     "say": "Cast Erode {W}",
     "of": 5,
-    "then": 6
+    "then": 5
    },
    {
     "ask": [
@@ -348,7 +348,7 @@
     ],
     "say": "Beast Token 4/4 (Azusa's, Battlefield)",
     "of": 4,
-    "then": 7
+    "then": 6
    },
    {
     "ask": [
@@ -359,7 +359,7 @@
     ],
     "say": "Pass priority",
     "of": 4,
-    "then": 8
+    "then": 7
    },
    {
     "ask": [
@@ -369,8 +369,8 @@
      "MAIN1"
     ],
     "if": {
-     "Yes": 9,
-     "No": 106
+     "Yes": 8,
+     "No": 105
     }
    },
    {
@@ -381,13 +381,24 @@
      "MAIN1"
     ],
     "if": {
-     "Forest — Basic Land - Forest (2 copies)": 10,
-     "Island — Basic Land - Island (2 copies)": 26,
-     "Mountain — Basic Land - Mountain (2 copies)": 42,
-     "Plains — Basic Land - Plains (2 copies)": 58,
-     "Swamp — Basic Land - Swamp (2 copies)": 74,
-     "": 90
+     "Forest — Basic Land - Forest (2 copies)": 9,
+     "Island — Basic Land - Island (2 copies)": 25,
+     "Mountain — Basic Land - Mountain (2 copies)": 41,
+     "Plains — Basic Land - Plains (2 copies)": 57,
+     "Swamp — Basic Land - Swamp (2 copies)": 73,
+     "": 89
     }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 4,
+    "then": 10
    },
    {
     "ask": [
@@ -404,23 +415,12 @@
     "ask": [
      "choose_action",
      "",
-     "You have priority on your turn: choose a play or pass",
-     "MAIN1"
-    ],
-    "say": "Pass priority",
-    "of": 4,
-    "then": 12
-   },
-   {
-    "ask": [
-     "choose_action",
-     "",
      "Your main phase, the stack is empty: choose a play or pass",
      "MAIN1"
     ],
     "say": "Cast War Squeak {R}",
     "of": 6,
-    "then": 13
+    "then": 12
    },
    {
     "ask": [
@@ -431,7 +431,7 @@
     ],
     "say": "Voice of Victory 1/3 (yours, Battlefield)",
     "of": 3,
-    "then": 14
+    "then": 13
    },
    {
     "ask": [
@@ -442,7 +442,7 @@
     ],
     "say": "Pass priority",
     "of": 2,
-    "then": 15
+    "then": 14
    },
    {
     "ask": [
@@ -453,7 +453,7 @@
     ],
     "say": "Pass priority (go on to the next step)",
     "of": 2,
-    "then": 16
+    "then": 15
    },
    {
     "ask": [
@@ -462,9 +462,9 @@
      "Declare attackers: one choice for each creature that can attack",
      "COMBAT_DECLARE_ATTACKERS"
     ],
-    "say": "June, Bounty Hunter 2/2: Don't attack / Vengeful Bloodwitch 1/1: Don't attack / Voice of Victory 2/4 [Haste, Mobilize:2]: Attack Azusa, 10 life, 0 untapped creature(s)",
+    "say": "June, Bounty Hunter 2/2: Don't attack / Vengeful Bloodwitch 1/1: Don't attack / Voice of Victory 2/4 [Haste, Mobilize 2]: Attack Azusa, 10 life, 0 untapped creature(s)",
     "of": 27,
-    "then": 17
+    "then": 16
    },
    {
     "ask": [
@@ -475,7 +475,7 @@
     ],
     "say": "Voice of Victory (trigger) / Team Avatar (trigger)",
     "of": 2,
-    "then": 18
+    "then": 17
    },
    {
     "ask": [
@@ -485,6 +485,17 @@
      "COMBAT_DECLARE_ATTACKERS"
     ],
     "say": "Pass priority",
+    "of": 2,
+    "then": 18
+   },
+   {
+    "ask": [
+     "choose_entity",
+     "Voice of Victory",
+     "Choose which defender to attack with Warrior Token",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Garruk, Veiled Butcher (Azusa's, Battlefield)",
     "of": 2,
     "then": 19
    },
@@ -501,12 +512,12 @@
    },
    {
     "ask": [
-     "choose_entity",
-     "Voice of Victory",
-     "Choose which defender to attack with Warrior Token",
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
      "COMBAT_DECLARE_ATTACKERS"
     ],
-    "say": "Garruk, Veiled Butcher (Azusa's, Battlefield)",
+    "say": "Pass priority",
     "of": 2,
     "then": 21
    },
@@ -526,22 +537,11 @@
      "choose_action",
      "",
      "You have priority on your turn: choose a play or pass",
-     "COMBAT_DECLARE_ATTACKERS"
-    ],
-    "say": "Pass priority",
-    "of": 2,
-    "then": 23
-   },
-   {
-    "ask": [
-     "choose_action",
-     "",
-     "You have priority on your turn: choose a play or pass",
      "COMBAT_DECLARE_BLOCKERS"
     ],
     "say": "Pass priority",
     "of": 2,
-    "then": 24
+    "then": 23
    },
    {
     "ask": [
@@ -552,7 +552,7 @@
     ],
     "say": "Activate June, Bounty Hunter: {1}, Sacrifice another creature: Create a Clue token. Activate only during your turn. (It's an artifact with \"{2}, Sacrifice this token: Draw a card.\")",
     "of": 2,
-    "then": 25
+    "then": 24
    },
    {
     "ask": [
@@ -574,7 +574,7 @@
     ],
     "say": "Pass priority",
     "of": 4,
-    "then": 27
+    "then": 26
    },
    {
     "ask": [
@@ -585,7 +585,7 @@
     ],
     "say": "Pass priority",
     "of": 4,
-    "then": 28
+    "then": 27
    },
    {
     "ask": [
@@ -596,7 +596,7 @@
     ],
     "say": "Cast War Squeak {R}",
     "of": 6,
-    "then": 29
+    "then": 28
    },
    {
     "ask": [
@@ -607,7 +607,7 @@
     ],
     "say": "Voice of Victory 1/3 (yours, Battlefield)",
     "of": 3,
-    "then": 30
+    "then": 29
    },
    {
     "ask": [
@@ -618,7 +618,7 @@
     ],
     "say": "Pass priority",
     "of": 2,
-    "then": 31
+    "then": 30
    },
    {
     "ask": [
@@ -629,7 +629,7 @@
     ],
     "say": "Pass priority (go on to the next step)",
     "of": 2,
-    "then": 32
+    "then": 31
    },
    {
     "ask": [
@@ -638,9 +638,9 @@
      "Declare attackers: one choice for each creature that can attack",
      "COMBAT_DECLARE_ATTACKERS"
     ],
-    "say": "June, Bounty Hunter 2/2: Don't attack / Vengeful Bloodwitch 1/1: Don't attack / Voice of Victory 2/4 [Haste, Mobilize:2]: Attack Azusa, 10 life, 0 untapped creature(s)",
+    "say": "June, Bounty Hunter 2/2: Don't attack / Vengeful Bloodwitch 1/1: Don't attack / Voice of Victory 2/4 [Haste, Mobilize 2]: Attack Azusa, 10 life, 0 untapped creature(s)",
     "of": 27,
-    "then": 33
+    "then": 32
    },
    {
     "ask": [
@@ -651,7 +651,7 @@
     ],
     "say": "Voice of Victory (trigger) / Team Avatar (trigger)",
     "of": 2,
-    "then": 34
+    "then": 33
    },
    {
     "ask": [
@@ -661,6 +661,17 @@
      "COMBAT_DECLARE_ATTACKERS"
     ],
     "say": "Pass priority",
+    "of": 2,
+    "then": 34
+   },
+   {
+    "ask": [
+     "choose_entity",
+     "Voice of Victory",
+     "Choose which defender to attack with Warrior Token",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Garruk, Veiled Butcher (Azusa's, Battlefield)",
     "of": 2,
     "then": 35
    },
@@ -677,12 +688,12 @@
    },
    {
     "ask": [
-     "choose_entity",
-     "Voice of Victory",
-     "Choose which defender to attack with Warrior Token",
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
      "COMBAT_DECLARE_ATTACKERS"
     ],
-    "say": "Garruk, Veiled Butcher (Azusa's, Battlefield)",
+    "say": "Pass priority",
     "of": 2,
     "then": 37
    },
@@ -702,22 +713,11 @@
      "choose_action",
      "",
      "You have priority on your turn: choose a play or pass",
-     "COMBAT_DECLARE_ATTACKERS"
-    ],
-    "say": "Pass priority",
-    "of": 2,
-    "then": 39
-   },
-   {
-    "ask": [
-     "choose_action",
-     "",
-     "You have priority on your turn: choose a play or pass",
      "COMBAT_DECLARE_BLOCKERS"
     ],
     "say": "Pass priority",
     "of": 2,
-    "then": 40
+    "then": 39
    },
    {
     "ask": [
@@ -728,7 +728,7 @@
     ],
     "say": "Activate June, Bounty Hunter: {1}, Sacrifice another creature: Create a Clue token. Activate only during your turn. (It's an artifact with \"{2}, Sacrifice this token: Draw a card.\")",
     "of": 2,
-    "then": 41
+    "then": 40
    },
    {
     "ask": [
@@ -750,7 +750,7 @@
     ],
     "say": "Pass priority",
     "of": 4,
-    "then": 43
+    "then": 42
    },
    {
     "ask": [
@@ -761,7 +761,7 @@
     ],
     "say": "Pass priority",
     "of": 4,
-    "then": 44
+    "then": 43
    },
    {
     "ask": [
@@ -772,7 +772,7 @@
     ],
     "say": "Cast War Squeak {R}",
     "of": 6,
-    "then": 45
+    "then": 44
    },
    {
     "ask": [
@@ -783,7 +783,7 @@
     ],
     "say": "Voice of Victory 1/3 (yours, Battlefield)",
     "of": 3,
-    "then": 46
+    "then": 45
    },
    {
     "ask": [
@@ -794,7 +794,7 @@
     ],
     "say": "Pass priority",
     "of": 2,
-    "then": 47
+    "then": 46
    },
    {
     "ask": [
@@ -805,7 +805,7 @@
     ],
     "say": "Pass priority (go on to the next step)",
     "of": 2,
-    "then": 48
+    "then": 47
    },
    {
     "ask": [
@@ -814,9 +814,9 @@
      "Declare attackers: one choice for each creature that can attack",
      "COMBAT_DECLARE_ATTACKERS"
     ],
-    "say": "June, Bounty Hunter 2/2: Don't attack / Vengeful Bloodwitch 1/1: Don't attack / Voice of Victory 2/4 [Haste, Mobilize:2]: Attack Azusa, 10 life, 0 untapped creature(s)",
+    "say": "June, Bounty Hunter 2/2: Don't attack / Vengeful Bloodwitch 1/1: Don't attack / Voice of Victory 2/4 [Haste, Mobilize 2]: Attack Azusa, 10 life, 0 untapped creature(s)",
     "of": 27,
-    "then": 49
+    "then": 48
    },
    {
     "ask": [
@@ -827,7 +827,7 @@
     ],
     "say": "Voice of Victory (trigger) / Team Avatar (trigger)",
     "of": 2,
-    "then": 50
+    "then": 49
    },
    {
     "ask": [
@@ -837,6 +837,17 @@
      "COMBAT_DECLARE_ATTACKERS"
     ],
     "say": "Pass priority",
+    "of": 2,
+    "then": 50
+   },
+   {
+    "ask": [
+     "choose_entity",
+     "Voice of Victory",
+     "Choose which defender to attack with Warrior Token",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Garruk, Veiled Butcher (Azusa's, Battlefield)",
     "of": 2,
     "then": 51
    },
@@ -853,12 +864,12 @@
    },
    {
     "ask": [
-     "choose_entity",
-     "Voice of Victory",
-     "Choose which defender to attack with Warrior Token",
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
      "COMBAT_DECLARE_ATTACKERS"
     ],
-    "say": "Garruk, Veiled Butcher (Azusa's, Battlefield)",
+    "say": "Pass priority",
     "of": 2,
     "then": 53
    },
@@ -878,22 +889,11 @@
      "choose_action",
      "",
      "You have priority on your turn: choose a play or pass",
-     "COMBAT_DECLARE_ATTACKERS"
-    ],
-    "say": "Pass priority",
-    "of": 2,
-    "then": 55
-   },
-   {
-    "ask": [
-     "choose_action",
-     "",
-     "You have priority on your turn: choose a play or pass",
      "COMBAT_DECLARE_BLOCKERS"
     ],
     "say": "Pass priority",
     "of": 2,
-    "then": 56
+    "then": 55
    },
    {
     "ask": [
@@ -904,7 +904,7 @@
     ],
     "say": "Activate June, Bounty Hunter: {1}, Sacrifice another creature: Create a Clue token. Activate only during your turn. (It's an artifact with \"{2}, Sacrifice this token: Draw a card.\")",
     "of": 2,
-    "then": 57
+    "then": 56
    },
    {
     "ask": [
@@ -926,7 +926,7 @@
     ],
     "say": "Pass priority",
     "of": 4,
-    "then": 59
+    "then": 58
    },
    {
     "ask": [
@@ -937,7 +937,7 @@
     ],
     "say": "Pass priority",
     "of": 4,
-    "then": 60
+    "then": 59
    },
    {
     "ask": [
@@ -948,7 +948,7 @@
     ],
     "say": "Cast War Squeak {R}",
     "of": 6,
-    "then": 61
+    "then": 60
    },
    {
     "ask": [
@@ -959,7 +959,7 @@
     ],
     "say": "Voice of Victory 1/3 (yours, Battlefield)",
     "of": 3,
-    "then": 62
+    "then": 61
    },
    {
     "ask": [
@@ -970,7 +970,7 @@
     ],
     "say": "Pass priority",
     "of": 2,
-    "then": 63
+    "then": 62
    },
    {
     "ask": [
@@ -981,7 +981,7 @@
     ],
     "say": "Pass priority (go on to the next step)",
     "of": 2,
-    "then": 64
+    "then": 63
    },
    {
     "ask": [
@@ -990,9 +990,9 @@
      "Declare attackers: one choice for each creature that can attack",
      "COMBAT_DECLARE_ATTACKERS"
     ],
-    "say": "June, Bounty Hunter 2/2: Don't attack / Vengeful Bloodwitch 1/1: Don't attack / Voice of Victory 2/4 [Haste, Mobilize:2]: Attack Azusa, 10 life, 0 untapped creature(s)",
+    "say": "June, Bounty Hunter 2/2: Don't attack / Vengeful Bloodwitch 1/1: Don't attack / Voice of Victory 2/4 [Haste, Mobilize 2]: Attack Azusa, 10 life, 0 untapped creature(s)",
     "of": 27,
-    "then": 65
+    "then": 64
    },
    {
     "ask": [
@@ -1003,7 +1003,7 @@
     ],
     "say": "Voice of Victory (trigger) / Team Avatar (trigger)",
     "of": 2,
-    "then": 66
+    "then": 65
    },
    {
     "ask": [
@@ -1013,6 +1013,17 @@
      "COMBAT_DECLARE_ATTACKERS"
     ],
     "say": "Pass priority",
+    "of": 2,
+    "then": 66
+   },
+   {
+    "ask": [
+     "choose_entity",
+     "Voice of Victory",
+     "Choose which defender to attack with Warrior Token",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Garruk, Veiled Butcher (Azusa's, Battlefield)",
     "of": 2,
     "then": 67
    },
@@ -1029,12 +1040,12 @@
    },
    {
     "ask": [
-     "choose_entity",
-     "Voice of Victory",
-     "Choose which defender to attack with Warrior Token",
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
      "COMBAT_DECLARE_ATTACKERS"
     ],
-    "say": "Garruk, Veiled Butcher (Azusa's, Battlefield)",
+    "say": "Pass priority",
     "of": 2,
     "then": 69
    },
@@ -1054,22 +1065,11 @@
      "choose_action",
      "",
      "You have priority on your turn: choose a play or pass",
-     "COMBAT_DECLARE_ATTACKERS"
-    ],
-    "say": "Pass priority",
-    "of": 2,
-    "then": 71
-   },
-   {
-    "ask": [
-     "choose_action",
-     "",
-     "You have priority on your turn: choose a play or pass",
      "COMBAT_DECLARE_BLOCKERS"
     ],
     "say": "Pass priority",
     "of": 2,
-    "then": 72
+    "then": 71
    },
    {
     "ask": [
@@ -1080,7 +1080,7 @@
     ],
     "say": "Activate June, Bounty Hunter: {1}, Sacrifice another creature: Create a Clue token. Activate only during your turn. (It's an artifact with \"{2}, Sacrifice this token: Draw a card.\")",
     "of": 2,
-    "then": 73
+    "then": 72
    },
    {
     "ask": [
@@ -1102,7 +1102,7 @@
     ],
     "say": "Pass priority",
     "of": 4,
-    "then": 75
+    "then": 74
    },
    {
     "ask": [
@@ -1113,7 +1113,7 @@
     ],
     "say": "Pass priority",
     "of": 4,
-    "then": 76
+    "then": 75
    },
    {
     "ask": [
@@ -1124,7 +1124,7 @@
     ],
     "say": "Cast War Squeak {R}",
     "of": 6,
-    "then": 77
+    "then": 76
    },
    {
     "ask": [
@@ -1135,7 +1135,7 @@
     ],
     "say": "Voice of Victory 1/3 (yours, Battlefield)",
     "of": 3,
-    "then": 78
+    "then": 77
    },
    {
     "ask": [
@@ -1146,7 +1146,7 @@
     ],
     "say": "Pass priority",
     "of": 2,
-    "then": 79
+    "then": 78
    },
    {
     "ask": [
@@ -1157,7 +1157,7 @@
     ],
     "say": "Pass priority (go on to the next step)",
     "of": 2,
-    "then": 80
+    "then": 79
    },
    {
     "ask": [
@@ -1166,9 +1166,9 @@
      "Declare attackers: one choice for each creature that can attack",
      "COMBAT_DECLARE_ATTACKERS"
     ],
-    "say": "June, Bounty Hunter 2/2: Don't attack / Vengeful Bloodwitch 1/1: Don't attack / Voice of Victory 2/4 [Haste, Mobilize:2]: Attack Azusa, 10 life, 0 untapped creature(s)",
+    "say": "June, Bounty Hunter 2/2: Don't attack / Vengeful Bloodwitch 1/1: Don't attack / Voice of Victory 2/4 [Haste, Mobilize 2]: Attack Azusa, 10 life, 0 untapped creature(s)",
     "of": 27,
-    "then": 81
+    "then": 80
    },
    {
     "ask": [
@@ -1179,7 +1179,7 @@
     ],
     "say": "Voice of Victory (trigger) / Team Avatar (trigger)",
     "of": 2,
-    "then": 82
+    "then": 81
    },
    {
     "ask": [
@@ -1189,6 +1189,17 @@
      "COMBAT_DECLARE_ATTACKERS"
     ],
     "say": "Pass priority",
+    "of": 2,
+    "then": 82
+   },
+   {
+    "ask": [
+     "choose_entity",
+     "Voice of Victory",
+     "Choose which defender to attack with Warrior Token",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Garruk, Veiled Butcher (Azusa's, Battlefield)",
     "of": 2,
     "then": 83
    },
@@ -1205,12 +1216,12 @@
    },
    {
     "ask": [
-     "choose_entity",
-     "Voice of Victory",
-     "Choose which defender to attack with Warrior Token",
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
      "COMBAT_DECLARE_ATTACKERS"
     ],
-    "say": "Garruk, Veiled Butcher (Azusa's, Battlefield)",
+    "say": "Pass priority",
     "of": 2,
     "then": 85
    },
@@ -1230,22 +1241,11 @@
      "choose_action",
      "",
      "You have priority on your turn: choose a play or pass",
-     "COMBAT_DECLARE_ATTACKERS"
-    ],
-    "say": "Pass priority",
-    "of": 2,
-    "then": 87
-   },
-   {
-    "ask": [
-     "choose_action",
-     "",
-     "You have priority on your turn: choose a play or pass",
      "COMBAT_DECLARE_BLOCKERS"
     ],
     "say": "Pass priority",
     "of": 2,
-    "then": 88
+    "then": 87
    },
    {
     "ask": [
@@ -1256,7 +1256,7 @@
     ],
     "say": "Activate June, Bounty Hunter: {1}, Sacrifice another creature: Create a Clue token. Activate only during your turn. (It's an artifact with \"{2}, Sacrifice this token: Draw a card.\")",
     "of": 2,
-    "then": 89
+    "then": 88
    },
    {
     "ask": [
@@ -1278,7 +1278,7 @@
     ],
     "say": "Pass priority",
     "of": 4,
-    "then": 91
+    "then": 90
    },
    {
     "ask": [
@@ -1289,7 +1289,7 @@
     ],
     "say": "Pass priority",
     "of": 4,
-    "then": 92
+    "then": 91
    },
    {
     "ask": [
@@ -1300,7 +1300,7 @@
     ],
     "say": "Cast War Squeak {R}",
     "of": 6,
-    "then": 93
+    "then": 92
    },
    {
     "ask": [
@@ -1311,7 +1311,7 @@
     ],
     "say": "Voice of Victory 1/3 (yours, Battlefield)",
     "of": 3,
-    "then": 94
+    "then": 93
    },
    {
     "ask": [
@@ -1322,7 +1322,7 @@
     ],
     "say": "Pass priority",
     "of": 2,
-    "then": 95
+    "then": 94
    },
    {
     "ask": [
@@ -1333,7 +1333,7 @@
     ],
     "say": "Pass priority (go on to the next step)",
     "of": 2,
-    "then": 96
+    "then": 95
    },
    {
     "ask": [
@@ -1342,9 +1342,9 @@
      "Declare attackers: one choice for each creature that can attack",
      "COMBAT_DECLARE_ATTACKERS"
     ],
-    "say": "June, Bounty Hunter 2/2: Don't attack / Vengeful Bloodwitch 1/1: Don't attack / Voice of Victory 2/4 [Haste, Mobilize:2]: Attack Azusa, 10 life, 0 untapped creature(s)",
+    "say": "June, Bounty Hunter 2/2: Don't attack / Vengeful Bloodwitch 1/1: Don't attack / Voice of Victory 2/4 [Haste, Mobilize 2]: Attack Azusa, 10 life, 0 untapped creature(s)",
     "of": 27,
-    "then": 97
+    "then": 96
    },
    {
     "ask": [
@@ -1355,7 +1355,7 @@
     ],
     "say": "Voice of Victory (trigger) / Team Avatar (trigger)",
     "of": 2,
-    "then": 98
+    "then": 97
    },
    {
     "ask": [
@@ -1365,6 +1365,17 @@
      "COMBAT_DECLARE_ATTACKERS"
     ],
     "say": "Pass priority",
+    "of": 2,
+    "then": 98
+   },
+   {
+    "ask": [
+     "choose_entity",
+     "Voice of Victory",
+     "Choose which defender to attack with Warrior Token",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Garruk, Veiled Butcher (Azusa's, Battlefield)",
     "of": 2,
     "then": 99
    },
@@ -1381,12 +1392,12 @@
    },
    {
     "ask": [
-     "choose_entity",
-     "Voice of Victory",
-     "Choose which defender to attack with Warrior Token",
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
      "COMBAT_DECLARE_ATTACKERS"
     ],
-    "say": "Garruk, Veiled Butcher (Azusa's, Battlefield)",
+    "say": "Pass priority",
     "of": 2,
     "then": 101
    },
@@ -1406,22 +1417,11 @@
      "choose_action",
      "",
      "You have priority on your turn: choose a play or pass",
-     "COMBAT_DECLARE_ATTACKERS"
-    ],
-    "say": "Pass priority",
-    "of": 2,
-    "then": 103
-   },
-   {
-    "ask": [
-     "choose_action",
-     "",
-     "You have priority on your turn: choose a play or pass",
      "COMBAT_DECLARE_BLOCKERS"
     ],
     "say": "Pass priority",
     "of": 2,
-    "then": 104
+    "then": 103
    },
    {
     "ask": [
@@ -1432,7 +1432,7 @@
     ],
     "say": "Activate June, Bounty Hunter: {1}, Sacrifice another creature: Create a Clue token. Activate only during your turn. (It's an artifact with \"{2}, Sacrifice this token: Draw a card.\")",
     "of": 2,
-    "then": 105
+    "then": 104
    },
    {
     "ask": [
@@ -1454,7 +1454,7 @@
     ],
     "say": "Pass priority",
     "of": 4,
-    "then": 107
+    "then": 106
    },
    {
     "ask": [
@@ -1465,7 +1465,7 @@
     ],
     "say": "Pass priority",
     "of": 4,
-    "then": 108
+    "then": 107
    },
    {
     "ask": [
@@ -1476,7 +1476,7 @@
     ],
     "say": "Cast War Squeak {R}",
     "of": 6,
-    "then": 109
+    "then": 108
    },
    {
     "ask": [
@@ -1487,7 +1487,7 @@
     ],
     "say": "Voice of Victory 1/3 (yours, Battlefield)",
     "of": 3,
-    "then": 110
+    "then": 109
    },
    {
     "ask": [
@@ -1498,7 +1498,7 @@
     ],
     "say": "Pass priority",
     "of": 2,
-    "then": 111
+    "then": 110
    },
    {
     "ask": [
@@ -1509,7 +1509,7 @@
     ],
     "say": "Pass priority (go on to the next step)",
     "of": 2,
-    "then": 112
+    "then": 111
    },
    {
     "ask": [
@@ -1518,9 +1518,9 @@
      "Declare attackers: one choice for each creature that can attack",
      "COMBAT_DECLARE_ATTACKERS"
     ],
-    "say": "June, Bounty Hunter 2/2: Don't attack / Vengeful Bloodwitch 1/1: Don't attack / Voice of Victory 2/4 [Haste, Mobilize:2]: Attack Azusa, 10 life, 0 untapped creature(s)",
+    "say": "June, Bounty Hunter 2/2: Don't attack / Vengeful Bloodwitch 1/1: Don't attack / Voice of Victory 2/4 [Haste, Mobilize 2]: Attack Azusa, 10 life, 0 untapped creature(s)",
     "of": 27,
-    "then": 113
+    "then": 112
    },
    {
     "ask": [
@@ -1531,7 +1531,7 @@
     ],
     "say": "Voice of Victory (trigger) / Team Avatar (trigger)",
     "of": 2,
-    "then": 114
+    "then": 113
    },
    {
     "ask": [
@@ -1541,6 +1541,17 @@
      "COMBAT_DECLARE_ATTACKERS"
     ],
     "say": "Pass priority",
+    "of": 2,
+    "then": 114
+   },
+   {
+    "ask": [
+     "choose_entity",
+     "Voice of Victory",
+     "Choose which defender to attack with Warrior Token",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Garruk, Veiled Butcher (Azusa's, Battlefield)",
     "of": 2,
     "then": 115
    },
@@ -1557,12 +1568,12 @@
    },
    {
     "ask": [
-     "choose_entity",
-     "Voice of Victory",
-     "Choose which defender to attack with Warrior Token",
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
      "COMBAT_DECLARE_ATTACKERS"
     ],
-    "say": "Garruk, Veiled Butcher (Azusa's, Battlefield)",
+    "say": "Pass priority",
     "of": 2,
     "then": 117
    },
@@ -1582,22 +1593,11 @@
      "choose_action",
      "",
      "You have priority on your turn: choose a play or pass",
-     "COMBAT_DECLARE_ATTACKERS"
-    ],
-    "say": "Pass priority",
-    "of": 2,
-    "then": 119
-   },
-   {
-    "ask": [
-     "choose_action",
-     "",
-     "You have priority on your turn: choose a play or pass",
      "COMBAT_DECLARE_BLOCKERS"
     ],
     "say": "Pass priority",
     "of": 2,
-    "then": 120
+    "then": 119
    },
    {
     "ask": [
@@ -1608,7 +1608,7 @@
     ],
     "say": "Activate June, Bounty Hunter: {1}, Sacrifice another creature: Create a Clue token. Activate only during your turn. (It's an artifact with \"{2}, Sacrifice this token: Draw a card.\")",
     "of": 2,
-    "then": 121
+    "then": 120
    },
    {
     "ask": [
@@ -1630,7 +1630,7 @@
     ],
     "say": "Pass priority",
     "of": 5,
-    "then": 123
+    "then": 122
    },
    {
     "ask": [
@@ -1641,7 +1641,7 @@
     ],
     "say": "Pass priority",
     "of": 5,
-    "then": 124
+    "then": 123
    },
    {
     "ask": [
@@ -1652,7 +1652,7 @@
     ],
     "say": "Cast War Squeak {R}",
     "of": 7,
-    "then": 125
+    "then": 124
    },
    {
     "ask": [
@@ -1663,6 +1663,17 @@
     ],
     "say": "Voice of Victory 1/3 (yours, Battlefield)",
     "of": 4,
+    "then": 125
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 5,
     "then": 126
    },
    {
@@ -1680,23 +1691,12 @@
     "ask": [
      "choose_action",
      "",
-     "You have priority on your turn: choose a play or pass",
-     "MAIN1"
-    ],
-    "say": "Pass priority",
-    "of": 5,
-    "then": 128
-   },
-   {
-    "ask": [
-     "choose_action",
-     "",
      "Your main phase, the stack is empty: choose a play or pass",
      "MAIN1"
     ],
     "say": "Pass priority (go on to the next step)",
     "of": 6,
-    "then": 129
+    "then": 128
    },
    {
     "ask": [
@@ -1705,9 +1705,9 @@
      "Declare attackers: one choice for each creature that can attack",
      "COMBAT_DECLARE_ATTACKERS"
     ],
-    "say": "June, Bounty Hunter 2/2: Attack Azusa, 10 life, 1 untapped creature(s) / Vengeful Bloodwitch 1/1: Attack Azusa, 10 life, 1 untapped creature(s) / Voice of Victory 2/4 [Haste, Mobilize:2]: Attack Azusa, 10 life, 1 untapped creature(s)",
+    "say": "June, Bounty Hunter 2/2: Attack Azusa, 10 life, 1 untapped creature(s) / Vengeful Bloodwitch 1/1: Attack Azusa, 10 life, 1 untapped creature(s) / Voice of Victory 2/4 [Haste, Mobilize 2]: Attack Azusa, 10 life, 1 untapped creature(s)",
     "of": 27,
-    "then": 130
+    "then": 129
    },
    {
     "ask": [
@@ -1718,6 +1718,17 @@
     ],
     "say": "Pass priority",
     "of": 5,
+    "then": 130
+   },
+   {
+    "ask": [
+     "choose_entity",
+     "Voice of Victory",
+     "Choose which defender to attack with Warrior Token",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Azusa, 10 life",
+    "of": 2,
     "then": 131
    },
    {
@@ -1733,17 +1744,6 @@
    },
    {
     "ask": [
-     "choose_entity",
-     "Voice of Victory",
-     "Choose which defender to attack with Warrior Token",
-     "COMBAT_DECLARE_ATTACKERS"
-    ],
-    "say": "Azusa, 10 life",
-    "of": 2,
-    "then": 133
-   },
-   {
-    "ask": [
      "choose_action",
      "",
      "You have priority on your turn: choose a play or pass",
@@ -1751,7 +1751,7 @@
     ],
     "say": "Cast Lorehold Charm {R}{W}",
     "of": 5,
-    "then": 134
+    "then": 133
    },
    {
     "ask": [
@@ -1773,7 +1773,7 @@
     ],
     "say": "Pass priority",
     "of": 5,
-    "then": 136
+    "then": 135
    },
    {
     "ask": [
@@ -1784,7 +1784,7 @@
     ],
     "say": "Pass priority",
     "of": 5,
-    "then": 137
+    "then": 136
    },
    {
     "ask": [
@@ -1795,7 +1795,7 @@
     ],
     "say": "Cast War Squeak {R}",
     "of": 7,
-    "then": 138
+    "then": 137
    },
    {
     "ask": [
@@ -1806,6 +1806,17 @@
     ],
     "say": "Voice of Victory 1/3 (yours, Battlefield)",
     "of": 4,
+    "then": 138
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 5,
     "then": 139
    },
    {
@@ -1823,23 +1834,12 @@
     "ask": [
      "choose_action",
      "",
-     "You have priority on your turn: choose a play or pass",
-     "MAIN1"
-    ],
-    "say": "Pass priority",
-    "of": 5,
-    "then": 141
-   },
-   {
-    "ask": [
-     "choose_action",
-     "",
      "Your main phase, the stack is empty: choose a play or pass",
      "MAIN1"
     ],
     "say": "Pass priority (go on to the next step)",
     "of": 6,
-    "then": 142
+    "then": 141
    },
    {
     "ask": [
@@ -1848,9 +1848,9 @@
      "Declare attackers: one choice for each creature that can attack",
      "COMBAT_DECLARE_ATTACKERS"
     ],
-    "say": "June, Bounty Hunter 2/2: Attack Azusa, 10 life, 1 untapped creature(s) / Vengeful Bloodwitch 1/1: Attack Azusa, 10 life, 1 untapped creature(s) / Voice of Victory 2/4 [Haste, Mobilize:2]: Attack Azusa, 10 life, 1 untapped creature(s)",
+    "say": "June, Bounty Hunter 2/2: Attack Azusa, 10 life, 1 untapped creature(s) / Vengeful Bloodwitch 1/1: Attack Azusa, 10 life, 1 untapped creature(s) / Voice of Victory 2/4 [Haste, Mobilize 2]: Attack Azusa, 10 life, 1 untapped creature(s)",
     "of": 27,
-    "then": 143
+    "then": 142
    },
    {
     "ask": [
@@ -1861,6 +1861,17 @@
     ],
     "say": "Pass priority",
     "of": 5,
+    "then": 143
+   },
+   {
+    "ask": [
+     "choose_entity",
+     "Voice of Victory",
+     "Choose which defender to attack with Warrior Token",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Azusa, 10 life",
+    "of": 2,
     "then": 144
    },
    {
@@ -1876,17 +1887,6 @@
    },
    {
     "ask": [
-     "choose_entity",
-     "Voice of Victory",
-     "Choose which defender to attack with Warrior Token",
-     "COMBAT_DECLARE_ATTACKERS"
-    ],
-    "say": "Azusa, 10 life",
-    "of": 2,
-    "then": 146
-   },
-   {
-    "ask": [
      "choose_action",
      "",
      "You have priority on your turn: choose a play or pass",
@@ -1894,7 +1894,7 @@
     ],
     "say": "Cast Lorehold Charm {R}{W}",
     "of": 5,
-    "then": 147
+    "then": 146
    },
    {
     "ask": [
@@ -1916,7 +1916,7 @@
     ],
     "say": "Cast Erode {W}",
     "of": 5,
-    "then": 149
+    "then": 148
    },
    {
     "ask": [
@@ -1927,7 +1927,7 @@
     ],
     "say": "Beast Token 4/4 (Azusa's, Battlefield)",
     "of": 4,
-    "then": 150
+    "then": 149
    },
    {
     "ask": [
@@ -1938,7 +1938,7 @@
     ],
     "say": "Pass priority",
     "of": 4,
-    "then": 151
+    "then": 150
    },
    {
     "ask": [
@@ -1948,8 +1948,8 @@
      "MAIN1"
     ],
     "if": {
-     "Yes": 152,
-     "No": 249
+     "Yes": 151,
+     "No": 248
     }
    },
    {
@@ -1960,13 +1960,24 @@
      "MAIN1"
     ],
     "if": {
-     "Forest — Basic Land - Forest (2 copies)": 153,
-     "Island — Basic Land - Island (2 copies)": 169,
-     "Mountain — Basic Land - Mountain (2 copies)": 185,
-     "Plains — Basic Land - Plains (2 copies)": 201,
-     "Swamp — Basic Land - Swamp (2 copies)": 217,
-     "": 233
+     "Forest — Basic Land - Forest (2 copies)": 152,
+     "Island — Basic Land - Island (2 copies)": 168,
+     "Mountain — Basic Land - Mountain (2 copies)": 184,
+     "Plains — Basic Land - Plains (2 copies)": 200,
+     "Swamp — Basic Land - Swamp (2 copies)": 216,
+     "": 232
     }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 4,
+    "then": 153
    },
    {
     "ask": [
@@ -1983,23 +1994,12 @@
     "ask": [
      "choose_action",
      "",
-     "You have priority on your turn: choose a play or pass",
-     "MAIN1"
-    ],
-    "say": "Pass priority",
-    "of": 4,
-    "then": 155
-   },
-   {
-    "ask": [
-     "choose_action",
-     "",
      "Your main phase, the stack is empty: choose a play or pass",
      "MAIN1"
     ],
     "say": "Cast War Squeak {R}",
     "of": 6,
-    "then": 156
+    "then": 155
    },
    {
     "ask": [
@@ -2010,7 +2010,7 @@
     ],
     "say": "Voice of Victory 1/3 (yours, Battlefield)",
     "of": 3,
-    "then": 157
+    "then": 156
    },
    {
     "ask": [
@@ -2021,7 +2021,7 @@
     ],
     "say": "Pass priority",
     "of": 2,
-    "then": 158
+    "then": 157
    },
    {
     "ask": [
@@ -2032,7 +2032,7 @@
     ],
     "say": "Pass priority (go on to the next step)",
     "of": 2,
-    "then": 159
+    "then": 158
    },
    {
     "ask": [
@@ -2041,9 +2041,9 @@
      "Declare attackers: one choice for each creature that can attack",
      "COMBAT_DECLARE_ATTACKERS"
     ],
-    "say": "June, Bounty Hunter 2/2: Don't attack / Vengeful Bloodwitch 1/1: Don't attack / Voice of Victory 2/4 [Haste, Mobilize:2]: Attack Azusa, 10 life, 0 untapped creature(s)",
+    "say": "June, Bounty Hunter 2/2: Don't attack / Vengeful Bloodwitch 1/1: Don't attack / Voice of Victory 2/4 [Haste, Mobilize 2]: Attack Azusa, 10 life, 0 untapped creature(s)",
     "of": 27,
-    "then": 160
+    "then": 159
    },
    {
     "ask": [
@@ -2054,7 +2054,7 @@
     ],
     "say": "Voice of Victory (trigger) / Team Avatar (trigger)",
     "of": 2,
-    "then": 161
+    "then": 160
    },
    {
     "ask": [
@@ -2064,6 +2064,17 @@
      "COMBAT_DECLARE_ATTACKERS"
     ],
     "say": "Pass priority",
+    "of": 2,
+    "then": 161
+   },
+   {
+    "ask": [
+     "choose_entity",
+     "Voice of Victory",
+     "Choose which defender to attack with Warrior Token",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Garruk, Veiled Butcher (Azusa's, Battlefield)",
     "of": 2,
     "then": 162
    },
@@ -2080,12 +2091,12 @@
    },
    {
     "ask": [
-     "choose_entity",
-     "Voice of Victory",
-     "Choose which defender to attack with Warrior Token",
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
      "COMBAT_DECLARE_ATTACKERS"
     ],
-    "say": "Garruk, Veiled Butcher (Azusa's, Battlefield)",
+    "say": "Pass priority",
     "of": 2,
     "then": 164
    },
@@ -2105,22 +2116,11 @@
      "choose_action",
      "",
      "You have priority on your turn: choose a play or pass",
-     "COMBAT_DECLARE_ATTACKERS"
-    ],
-    "say": "Pass priority",
-    "of": 2,
-    "then": 166
-   },
-   {
-    "ask": [
-     "choose_action",
-     "",
-     "You have priority on your turn: choose a play or pass",
      "COMBAT_DECLARE_BLOCKERS"
     ],
     "say": "Pass priority",
     "of": 2,
-    "then": 167
+    "then": 166
    },
    {
     "ask": [
@@ -2131,7 +2131,7 @@
     ],
     "say": "Activate June, Bounty Hunter: {1}, Sacrifice another creature: Create a Clue token. Activate only during your turn. (It's an artifact with \"{2}, Sacrifice this token: Draw a card.\")",
     "of": 2,
-    "then": 168
+    "then": 167
    },
    {
     "ask": [
@@ -2153,7 +2153,7 @@
     ],
     "say": "Pass priority",
     "of": 4,
-    "then": 170
+    "then": 169
    },
    {
     "ask": [
@@ -2164,7 +2164,7 @@
     ],
     "say": "Pass priority",
     "of": 4,
-    "then": 171
+    "then": 170
    },
    {
     "ask": [
@@ -2175,7 +2175,7 @@
     ],
     "say": "Cast War Squeak {R}",
     "of": 6,
-    "then": 172
+    "then": 171
    },
    {
     "ask": [
@@ -2186,7 +2186,7 @@
     ],
     "say": "Voice of Victory 1/3 (yours, Battlefield)",
     "of": 3,
-    "then": 173
+    "then": 172
    },
    {
     "ask": [
@@ -2197,7 +2197,7 @@
     ],
     "say": "Pass priority",
     "of": 2,
-    "then": 174
+    "then": 173
    },
    {
     "ask": [
@@ -2208,7 +2208,7 @@
     ],
     "say": "Pass priority (go on to the next step)",
     "of": 2,
-    "then": 175
+    "then": 174
    },
    {
     "ask": [
@@ -2217,9 +2217,9 @@
      "Declare attackers: one choice for each creature that can attack",
      "COMBAT_DECLARE_ATTACKERS"
     ],
-    "say": "June, Bounty Hunter 2/2: Don't attack / Vengeful Bloodwitch 1/1: Don't attack / Voice of Victory 2/4 [Haste, Mobilize:2]: Attack Azusa, 10 life, 0 untapped creature(s)",
+    "say": "June, Bounty Hunter 2/2: Don't attack / Vengeful Bloodwitch 1/1: Don't attack / Voice of Victory 2/4 [Haste, Mobilize 2]: Attack Azusa, 10 life, 0 untapped creature(s)",
     "of": 27,
-    "then": 176
+    "then": 175
    },
    {
     "ask": [
@@ -2230,7 +2230,7 @@
     ],
     "say": "Voice of Victory (trigger) / Team Avatar (trigger)",
     "of": 2,
-    "then": 177
+    "then": 176
    },
    {
     "ask": [
@@ -2240,6 +2240,17 @@
      "COMBAT_DECLARE_ATTACKERS"
     ],
     "say": "Pass priority",
+    "of": 2,
+    "then": 177
+   },
+   {
+    "ask": [
+     "choose_entity",
+     "Voice of Victory",
+     "Choose which defender to attack with Warrior Token",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Garruk, Veiled Butcher (Azusa's, Battlefield)",
     "of": 2,
     "then": 178
    },
@@ -2256,12 +2267,12 @@
    },
    {
     "ask": [
-     "choose_entity",
-     "Voice of Victory",
-     "Choose which defender to attack with Warrior Token",
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
      "COMBAT_DECLARE_ATTACKERS"
     ],
-    "say": "Garruk, Veiled Butcher (Azusa's, Battlefield)",
+    "say": "Pass priority",
     "of": 2,
     "then": 180
    },
@@ -2281,22 +2292,11 @@
      "choose_action",
      "",
      "You have priority on your turn: choose a play or pass",
-     "COMBAT_DECLARE_ATTACKERS"
-    ],
-    "say": "Pass priority",
-    "of": 2,
-    "then": 182
-   },
-   {
-    "ask": [
-     "choose_action",
-     "",
-     "You have priority on your turn: choose a play or pass",
      "COMBAT_DECLARE_BLOCKERS"
     ],
     "say": "Pass priority",
     "of": 2,
-    "then": 183
+    "then": 182
    },
    {
     "ask": [
@@ -2307,7 +2307,7 @@
     ],
     "say": "Activate June, Bounty Hunter: {1}, Sacrifice another creature: Create a Clue token. Activate only during your turn. (It's an artifact with \"{2}, Sacrifice this token: Draw a card.\")",
     "of": 2,
-    "then": 184
+    "then": 183
    },
    {
     "ask": [
@@ -2329,7 +2329,7 @@
     ],
     "say": "Pass priority",
     "of": 4,
-    "then": 186
+    "then": 185
    },
    {
     "ask": [
@@ -2340,7 +2340,7 @@
     ],
     "say": "Pass priority",
     "of": 4,
-    "then": 187
+    "then": 186
    },
    {
     "ask": [
@@ -2351,7 +2351,7 @@
     ],
     "say": "Cast War Squeak {R}",
     "of": 6,
-    "then": 188
+    "then": 187
    },
    {
     "ask": [
@@ -2362,7 +2362,7 @@
     ],
     "say": "Voice of Victory 1/3 (yours, Battlefield)",
     "of": 3,
-    "then": 189
+    "then": 188
    },
    {
     "ask": [
@@ -2373,7 +2373,7 @@
     ],
     "say": "Pass priority",
     "of": 2,
-    "then": 190
+    "then": 189
    },
    {
     "ask": [
@@ -2384,7 +2384,7 @@
     ],
     "say": "Pass priority (go on to the next step)",
     "of": 2,
-    "then": 191
+    "then": 190
    },
    {
     "ask": [
@@ -2393,9 +2393,9 @@
      "Declare attackers: one choice for each creature that can attack",
      "COMBAT_DECLARE_ATTACKERS"
     ],
-    "say": "June, Bounty Hunter 2/2: Don't attack / Vengeful Bloodwitch 1/1: Don't attack / Voice of Victory 2/4 [Haste, Mobilize:2]: Attack Azusa, 10 life, 0 untapped creature(s)",
+    "say": "June, Bounty Hunter 2/2: Don't attack / Vengeful Bloodwitch 1/1: Don't attack / Voice of Victory 2/4 [Haste, Mobilize 2]: Attack Azusa, 10 life, 0 untapped creature(s)",
     "of": 27,
-    "then": 192
+    "then": 191
    },
    {
     "ask": [
@@ -2406,7 +2406,7 @@
     ],
     "say": "Voice of Victory (trigger) / Team Avatar (trigger)",
     "of": 2,
-    "then": 193
+    "then": 192
    },
    {
     "ask": [
@@ -2416,6 +2416,17 @@
      "COMBAT_DECLARE_ATTACKERS"
     ],
     "say": "Pass priority",
+    "of": 2,
+    "then": 193
+   },
+   {
+    "ask": [
+     "choose_entity",
+     "Voice of Victory",
+     "Choose which defender to attack with Warrior Token",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Garruk, Veiled Butcher (Azusa's, Battlefield)",
     "of": 2,
     "then": 194
    },
@@ -2432,12 +2443,12 @@
    },
    {
     "ask": [
-     "choose_entity",
-     "Voice of Victory",
-     "Choose which defender to attack with Warrior Token",
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
      "COMBAT_DECLARE_ATTACKERS"
     ],
-    "say": "Garruk, Veiled Butcher (Azusa's, Battlefield)",
+    "say": "Pass priority",
     "of": 2,
     "then": 196
    },
@@ -2457,22 +2468,11 @@
      "choose_action",
      "",
      "You have priority on your turn: choose a play or pass",
-     "COMBAT_DECLARE_ATTACKERS"
-    ],
-    "say": "Pass priority",
-    "of": 2,
-    "then": 198
-   },
-   {
-    "ask": [
-     "choose_action",
-     "",
-     "You have priority on your turn: choose a play or pass",
      "COMBAT_DECLARE_BLOCKERS"
     ],
     "say": "Pass priority",
     "of": 2,
-    "then": 199
+    "then": 198
    },
    {
     "ask": [
@@ -2483,7 +2483,7 @@
     ],
     "say": "Activate June, Bounty Hunter: {1}, Sacrifice another creature: Create a Clue token. Activate only during your turn. (It's an artifact with \"{2}, Sacrifice this token: Draw a card.\")",
     "of": 2,
-    "then": 200
+    "then": 199
    },
    {
     "ask": [
@@ -2505,7 +2505,7 @@
     ],
     "say": "Pass priority",
     "of": 4,
-    "then": 202
+    "then": 201
    },
    {
     "ask": [
@@ -2516,7 +2516,7 @@
     ],
     "say": "Pass priority",
     "of": 4,
-    "then": 203
+    "then": 202
    },
    {
     "ask": [
@@ -2527,7 +2527,7 @@
     ],
     "say": "Cast War Squeak {R}",
     "of": 6,
-    "then": 204
+    "then": 203
    },
    {
     "ask": [
@@ -2538,7 +2538,7 @@
     ],
     "say": "Voice of Victory 1/3 (yours, Battlefield)",
     "of": 3,
-    "then": 205
+    "then": 204
    },
    {
     "ask": [
@@ -2549,7 +2549,7 @@
     ],
     "say": "Pass priority",
     "of": 2,
-    "then": 206
+    "then": 205
    },
    {
     "ask": [
@@ -2560,7 +2560,7 @@
     ],
     "say": "Pass priority (go on to the next step)",
     "of": 2,
-    "then": 207
+    "then": 206
    },
    {
     "ask": [
@@ -2569,9 +2569,9 @@
      "Declare attackers: one choice for each creature that can attack",
      "COMBAT_DECLARE_ATTACKERS"
     ],
-    "say": "June, Bounty Hunter 2/2: Don't attack / Vengeful Bloodwitch 1/1: Don't attack / Voice of Victory 2/4 [Haste, Mobilize:2]: Attack Azusa, 10 life, 0 untapped creature(s)",
+    "say": "June, Bounty Hunter 2/2: Don't attack / Vengeful Bloodwitch 1/1: Don't attack / Voice of Victory 2/4 [Haste, Mobilize 2]: Attack Azusa, 10 life, 0 untapped creature(s)",
     "of": 27,
-    "then": 208
+    "then": 207
    },
    {
     "ask": [
@@ -2582,7 +2582,7 @@
     ],
     "say": "Voice of Victory (trigger) / Team Avatar (trigger)",
     "of": 2,
-    "then": 209
+    "then": 208
    },
    {
     "ask": [
@@ -2592,6 +2592,17 @@
      "COMBAT_DECLARE_ATTACKERS"
     ],
     "say": "Pass priority",
+    "of": 2,
+    "then": 209
+   },
+   {
+    "ask": [
+     "choose_entity",
+     "Voice of Victory",
+     "Choose which defender to attack with Warrior Token",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Garruk, Veiled Butcher (Azusa's, Battlefield)",
     "of": 2,
     "then": 210
    },
@@ -2608,12 +2619,12 @@
    },
    {
     "ask": [
-     "choose_entity",
-     "Voice of Victory",
-     "Choose which defender to attack with Warrior Token",
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
      "COMBAT_DECLARE_ATTACKERS"
     ],
-    "say": "Garruk, Veiled Butcher (Azusa's, Battlefield)",
+    "say": "Pass priority",
     "of": 2,
     "then": 212
    },
@@ -2633,22 +2644,11 @@
      "choose_action",
      "",
      "You have priority on your turn: choose a play or pass",
-     "COMBAT_DECLARE_ATTACKERS"
-    ],
-    "say": "Pass priority",
-    "of": 2,
-    "then": 214
-   },
-   {
-    "ask": [
-     "choose_action",
-     "",
-     "You have priority on your turn: choose a play or pass",
      "COMBAT_DECLARE_BLOCKERS"
     ],
     "say": "Pass priority",
     "of": 2,
-    "then": 215
+    "then": 214
    },
    {
     "ask": [
@@ -2659,7 +2659,7 @@
     ],
     "say": "Activate June, Bounty Hunter: {1}, Sacrifice another creature: Create a Clue token. Activate only during your turn. (It's an artifact with \"{2}, Sacrifice this token: Draw a card.\")",
     "of": 2,
-    "then": 216
+    "then": 215
    },
    {
     "ask": [
@@ -2681,7 +2681,7 @@
     ],
     "say": "Pass priority",
     "of": 4,
-    "then": 218
+    "then": 217
    },
    {
     "ask": [
@@ -2692,7 +2692,7 @@
     ],
     "say": "Pass priority",
     "of": 4,
-    "then": 219
+    "then": 218
    },
    {
     "ask": [
@@ -2703,7 +2703,7 @@
     ],
     "say": "Cast War Squeak {R}",
     "of": 6,
-    "then": 220
+    "then": 219
    },
    {
     "ask": [
@@ -2714,7 +2714,7 @@
     ],
     "say": "Voice of Victory 1/3 (yours, Battlefield)",
     "of": 3,
-    "then": 221
+    "then": 220
    },
    {
     "ask": [
@@ -2725,7 +2725,7 @@
     ],
     "say": "Pass priority",
     "of": 2,
-    "then": 222
+    "then": 221
    },
    {
     "ask": [
@@ -2736,7 +2736,7 @@
     ],
     "say": "Pass priority (go on to the next step)",
     "of": 2,
-    "then": 223
+    "then": 222
    },
    {
     "ask": [
@@ -2745,9 +2745,9 @@
      "Declare attackers: one choice for each creature that can attack",
      "COMBAT_DECLARE_ATTACKERS"
     ],
-    "say": "June, Bounty Hunter 2/2: Don't attack / Vengeful Bloodwitch 1/1: Don't attack / Voice of Victory 2/4 [Haste, Mobilize:2]: Attack Azusa, 10 life, 0 untapped creature(s)",
+    "say": "June, Bounty Hunter 2/2: Don't attack / Vengeful Bloodwitch 1/1: Don't attack / Voice of Victory 2/4 [Haste, Mobilize 2]: Attack Azusa, 10 life, 0 untapped creature(s)",
     "of": 27,
-    "then": 224
+    "then": 223
    },
    {
     "ask": [
@@ -2758,7 +2758,7 @@
     ],
     "say": "Voice of Victory (trigger) / Team Avatar (trigger)",
     "of": 2,
-    "then": 225
+    "then": 224
    },
    {
     "ask": [
@@ -2768,6 +2768,17 @@
      "COMBAT_DECLARE_ATTACKERS"
     ],
     "say": "Pass priority",
+    "of": 2,
+    "then": 225
+   },
+   {
+    "ask": [
+     "choose_entity",
+     "Voice of Victory",
+     "Choose which defender to attack with Warrior Token",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Garruk, Veiled Butcher (Azusa's, Battlefield)",
     "of": 2,
     "then": 226
    },
@@ -2784,12 +2795,12 @@
    },
    {
     "ask": [
-     "choose_entity",
-     "Voice of Victory",
-     "Choose which defender to attack with Warrior Token",
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
      "COMBAT_DECLARE_ATTACKERS"
     ],
-    "say": "Garruk, Veiled Butcher (Azusa's, Battlefield)",
+    "say": "Pass priority",
     "of": 2,
     "then": 228
    },
@@ -2809,22 +2820,11 @@
      "choose_action",
      "",
      "You have priority on your turn: choose a play or pass",
-     "COMBAT_DECLARE_ATTACKERS"
-    ],
-    "say": "Pass priority",
-    "of": 2,
-    "then": 230
-   },
-   {
-    "ask": [
-     "choose_action",
-     "",
-     "You have priority on your turn: choose a play or pass",
      "COMBAT_DECLARE_BLOCKERS"
     ],
     "say": "Pass priority",
     "of": 2,
-    "then": 231
+    "then": 230
    },
    {
     "ask": [
@@ -2835,7 +2835,7 @@
     ],
     "say": "Activate June, Bounty Hunter: {1}, Sacrifice another creature: Create a Clue token. Activate only during your turn. (It's an artifact with \"{2}, Sacrifice this token: Draw a card.\")",
     "of": 2,
-    "then": 232
+    "then": 231
    },
    {
     "ask": [
@@ -2857,7 +2857,7 @@
     ],
     "say": "Pass priority",
     "of": 4,
-    "then": 234
+    "then": 233
    },
    {
     "ask": [
@@ -2868,7 +2868,7 @@
     ],
     "say": "Pass priority",
     "of": 4,
-    "then": 235
+    "then": 234
    },
    {
     "ask": [
@@ -2879,7 +2879,7 @@
     ],
     "say": "Cast War Squeak {R}",
     "of": 6,
-    "then": 236
+    "then": 235
    },
    {
     "ask": [
@@ -2890,7 +2890,7 @@
     ],
     "say": "Voice of Victory 1/3 (yours, Battlefield)",
     "of": 3,
-    "then": 237
+    "then": 236
    },
    {
     "ask": [
@@ -2901,7 +2901,7 @@
     ],
     "say": "Pass priority",
     "of": 2,
-    "then": 238
+    "then": 237
    },
    {
     "ask": [
@@ -2912,7 +2912,7 @@
     ],
     "say": "Pass priority (go on to the next step)",
     "of": 2,
-    "then": 239
+    "then": 238
    },
    {
     "ask": [
@@ -2921,9 +2921,9 @@
      "Declare attackers: one choice for each creature that can attack",
      "COMBAT_DECLARE_ATTACKERS"
     ],
-    "say": "June, Bounty Hunter 2/2: Don't attack / Vengeful Bloodwitch 1/1: Don't attack / Voice of Victory 2/4 [Haste, Mobilize:2]: Attack Azusa, 10 life, 0 untapped creature(s)",
+    "say": "June, Bounty Hunter 2/2: Don't attack / Vengeful Bloodwitch 1/1: Don't attack / Voice of Victory 2/4 [Haste, Mobilize 2]: Attack Azusa, 10 life, 0 untapped creature(s)",
     "of": 27,
-    "then": 240
+    "then": 239
    },
    {
     "ask": [
@@ -2934,7 +2934,7 @@
     ],
     "say": "Voice of Victory (trigger) / Team Avatar (trigger)",
     "of": 2,
-    "then": 241
+    "then": 240
    },
    {
     "ask": [
@@ -2944,6 +2944,17 @@
      "COMBAT_DECLARE_ATTACKERS"
     ],
     "say": "Pass priority",
+    "of": 2,
+    "then": 241
+   },
+   {
+    "ask": [
+     "choose_entity",
+     "Voice of Victory",
+     "Choose which defender to attack with Warrior Token",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Garruk, Veiled Butcher (Azusa's, Battlefield)",
     "of": 2,
     "then": 242
    },
@@ -2960,12 +2971,12 @@
    },
    {
     "ask": [
-     "choose_entity",
-     "Voice of Victory",
-     "Choose which defender to attack with Warrior Token",
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
      "COMBAT_DECLARE_ATTACKERS"
     ],
-    "say": "Garruk, Veiled Butcher (Azusa's, Battlefield)",
+    "say": "Pass priority",
     "of": 2,
     "then": 244
    },
@@ -2985,22 +2996,11 @@
      "choose_action",
      "",
      "You have priority on your turn: choose a play or pass",
-     "COMBAT_DECLARE_ATTACKERS"
-    ],
-    "say": "Pass priority",
-    "of": 2,
-    "then": 246
-   },
-   {
-    "ask": [
-     "choose_action",
-     "",
-     "You have priority on your turn: choose a play or pass",
      "COMBAT_DECLARE_BLOCKERS"
     ],
     "say": "Pass priority",
     "of": 2,
-    "then": 247
+    "then": 246
    },
    {
     "ask": [
@@ -3011,7 +3011,7 @@
     ],
     "say": "Activate June, Bounty Hunter: {1}, Sacrifice another creature: Create a Clue token. Activate only during your turn. (It's an artifact with \"{2}, Sacrifice this token: Draw a card.\")",
     "of": 2,
-    "then": 248
+    "then": 247
    },
    {
     "ask": [
@@ -3033,7 +3033,7 @@
     ],
     "say": "Pass priority",
     "of": 4,
-    "then": 250
+    "then": 249
    },
    {
     "ask": [
@@ -3044,7 +3044,7 @@
     ],
     "say": "Pass priority",
     "of": 4,
-    "then": 251
+    "then": 250
    },
    {
     "ask": [
@@ -3055,7 +3055,7 @@
     ],
     "say": "Cast War Squeak {R}",
     "of": 6,
-    "then": 252
+    "then": 251
    },
    {
     "ask": [
@@ -3066,7 +3066,7 @@
     ],
     "say": "Voice of Victory 1/3 (yours, Battlefield)",
     "of": 3,
-    "then": 253
+    "then": 252
    },
    {
     "ask": [
@@ -3077,7 +3077,7 @@
     ],
     "say": "Pass priority",
     "of": 2,
-    "then": 254
+    "then": 253
    },
    {
     "ask": [
@@ -3088,7 +3088,7 @@
     ],
     "say": "Pass priority (go on to the next step)",
     "of": 2,
-    "then": 255
+    "then": 254
    },
    {
     "ask": [
@@ -3097,9 +3097,9 @@
      "Declare attackers: one choice for each creature that can attack",
      "COMBAT_DECLARE_ATTACKERS"
     ],
-    "say": "June, Bounty Hunter 2/2: Don't attack / Vengeful Bloodwitch 1/1: Don't attack / Voice of Victory 2/4 [Haste, Mobilize:2]: Attack Azusa, 10 life, 0 untapped creature(s)",
+    "say": "June, Bounty Hunter 2/2: Don't attack / Vengeful Bloodwitch 1/1: Don't attack / Voice of Victory 2/4 [Haste, Mobilize 2]: Attack Azusa, 10 life, 0 untapped creature(s)",
     "of": 27,
-    "then": 256
+    "then": 255
    },
    {
     "ask": [
@@ -3110,7 +3110,7 @@
     ],
     "say": "Voice of Victory (trigger) / Team Avatar (trigger)",
     "of": 2,
-    "then": 257
+    "then": 256
    },
    {
     "ask": [
@@ -3120,6 +3120,17 @@
      "COMBAT_DECLARE_ATTACKERS"
     ],
     "say": "Pass priority",
+    "of": 2,
+    "then": 257
+   },
+   {
+    "ask": [
+     "choose_entity",
+     "Voice of Victory",
+     "Choose which defender to attack with Warrior Token",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Garruk, Veiled Butcher (Azusa's, Battlefield)",
     "of": 2,
     "then": 258
    },
@@ -3136,12 +3147,12 @@
    },
    {
     "ask": [
-     "choose_entity",
-     "Voice of Victory",
-     "Choose which defender to attack with Warrior Token",
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
      "COMBAT_DECLARE_ATTACKERS"
     ],
-    "say": "Garruk, Veiled Butcher (Azusa's, Battlefield)",
+    "say": "Pass priority",
     "of": 2,
     "then": 260
    },
@@ -3161,22 +3172,11 @@
      "choose_action",
      "",
      "You have priority on your turn: choose a play or pass",
-     "COMBAT_DECLARE_ATTACKERS"
-    ],
-    "say": "Pass priority",
-    "of": 2,
-    "then": 262
-   },
-   {
-    "ask": [
-     "choose_action",
-     "",
-     "You have priority on your turn: choose a play or pass",
      "COMBAT_DECLARE_BLOCKERS"
     ],
     "say": "Pass priority",
     "of": 2,
-    "then": 263
+    "then": 262
    },
    {
     "ask": [
@@ -3187,7 +3187,7 @@
     ],
     "say": "Activate June, Bounty Hunter: {1}, Sacrifice another creature: Create a Clue token. Activate only during your turn. (It's an artifact with \"{2}, Sacrifice this token: Draw a card.\")",
     "of": 2,
-    "then": 264
+    "then": 263
    },
    {
     "ask": [
@@ -3209,7 +3209,7 @@
     ],
     "say": "Cast Erode {W}",
     "of": 5,
-    "then": 266
+    "then": 265
    },
    {
     "ask": [
@@ -3220,7 +3220,7 @@
     ],
     "say": "Beast Token 4/4 (Azusa's, Battlefield)",
     "of": 4,
-    "then": 267
+    "then": 266
    },
    {
     "ask": [
@@ -3231,7 +3231,7 @@
     ],
     "say": "Pass priority",
     "of": 4,
-    "then": 268
+    "then": 267
    },
    {
     "ask": [
@@ -3241,8 +3241,8 @@
      "MAIN1"
     ],
     "if": {
-     "Yes": 269,
-     "No": 366
+     "Yes": 268,
+     "No": 365
     }
    },
    {
@@ -3253,13 +3253,24 @@
      "MAIN1"
     ],
     "if": {
-     "Forest — Basic Land - Forest (2 copies)": 270,
-     "Island — Basic Land - Island (2 copies)": 286,
-     "Mountain — Basic Land - Mountain (2 copies)": 302,
-     "Plains — Basic Land - Plains (2 copies)": 318,
-     "Swamp — Basic Land - Swamp (2 copies)": 334,
-     "": 350
+     "Forest — Basic Land - Forest (2 copies)": 269,
+     "Island — Basic Land - Island (2 copies)": 285,
+     "Mountain — Basic Land - Mountain (2 copies)": 301,
+     "Plains — Basic Land - Plains (2 copies)": 317,
+     "Swamp — Basic Land - Swamp (2 copies)": 333,
+     "": 349
     }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 4,
+    "then": 270
    },
    {
     "ask": [
@@ -3276,23 +3287,12 @@
     "ask": [
      "choose_action",
      "",
-     "You have priority on your turn: choose a play or pass",
-     "MAIN1"
-    ],
-    "say": "Pass priority",
-    "of": 4,
-    "then": 272
-   },
-   {
-    "ask": [
-     "choose_action",
-     "",
      "Your main phase, the stack is empty: choose a play or pass",
      "MAIN1"
     ],
     "say": "Cast War Squeak {R}",
     "of": 6,
-    "then": 273
+    "then": 272
    },
    {
     "ask": [
@@ -3303,7 +3303,7 @@
     ],
     "say": "Voice of Victory 1/3 (yours, Battlefield)",
     "of": 3,
-    "then": 274
+    "then": 273
    },
    {
     "ask": [
@@ -3314,7 +3314,7 @@
     ],
     "say": "Pass priority",
     "of": 2,
-    "then": 275
+    "then": 274
    },
    {
     "ask": [
@@ -3325,7 +3325,7 @@
     ],
     "say": "Pass priority (go on to the next step)",
     "of": 2,
-    "then": 276
+    "then": 275
    },
    {
     "ask": [
@@ -3334,9 +3334,9 @@
      "Declare attackers: one choice for each creature that can attack",
      "COMBAT_DECLARE_ATTACKERS"
     ],
-    "say": "June, Bounty Hunter 2/2: Don't attack / Vengeful Bloodwitch 1/1: Don't attack / Voice of Victory 2/4 [Haste, Mobilize:2]: Attack Azusa, 10 life, 0 untapped creature(s)",
+    "say": "June, Bounty Hunter 2/2: Don't attack / Vengeful Bloodwitch 1/1: Don't attack / Voice of Victory 2/4 [Haste, Mobilize 2]: Attack Azusa, 10 life, 0 untapped creature(s)",
     "of": 27,
-    "then": 277
+    "then": 276
    },
    {
     "ask": [
@@ -3347,7 +3347,7 @@
     ],
     "say": "Voice of Victory (trigger) / Team Avatar (trigger)",
     "of": 2,
-    "then": 278
+    "then": 277
    },
    {
     "ask": [
@@ -3357,6 +3357,17 @@
      "COMBAT_DECLARE_ATTACKERS"
     ],
     "say": "Pass priority",
+    "of": 2,
+    "then": 278
+   },
+   {
+    "ask": [
+     "choose_entity",
+     "Voice of Victory",
+     "Choose which defender to attack with Warrior Token",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Garruk, Veiled Butcher (Azusa's, Battlefield)",
     "of": 2,
     "then": 279
    },
@@ -3373,12 +3384,12 @@
    },
    {
     "ask": [
-     "choose_entity",
-     "Voice of Victory",
-     "Choose which defender to attack with Warrior Token",
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
      "COMBAT_DECLARE_ATTACKERS"
     ],
-    "say": "Garruk, Veiled Butcher (Azusa's, Battlefield)",
+    "say": "Pass priority",
     "of": 2,
     "then": 281
    },
@@ -3398,22 +3409,11 @@
      "choose_action",
      "",
      "You have priority on your turn: choose a play or pass",
-     "COMBAT_DECLARE_ATTACKERS"
-    ],
-    "say": "Pass priority",
-    "of": 2,
-    "then": 283
-   },
-   {
-    "ask": [
-     "choose_action",
-     "",
-     "You have priority on your turn: choose a play or pass",
      "COMBAT_DECLARE_BLOCKERS"
     ],
     "say": "Pass priority",
     "of": 2,
-    "then": 284
+    "then": 283
    },
    {
     "ask": [
@@ -3424,7 +3424,7 @@
     ],
     "say": "Activate June, Bounty Hunter: {1}, Sacrifice another creature: Create a Clue token. Activate only during your turn. (It's an artifact with \"{2}, Sacrifice this token: Draw a card.\")",
     "of": 2,
-    "then": 285
+    "then": 284
    },
    {
     "ask": [
@@ -3446,7 +3446,7 @@
     ],
     "say": "Pass priority",
     "of": 4,
-    "then": 287
+    "then": 286
    },
    {
     "ask": [
@@ -3457,7 +3457,7 @@
     ],
     "say": "Pass priority",
     "of": 4,
-    "then": 288
+    "then": 287
    },
    {
     "ask": [
@@ -3468,7 +3468,7 @@
     ],
     "say": "Cast War Squeak {R}",
     "of": 6,
-    "then": 289
+    "then": 288
    },
    {
     "ask": [
@@ -3479,7 +3479,7 @@
     ],
     "say": "Voice of Victory 1/3 (yours, Battlefield)",
     "of": 3,
-    "then": 290
+    "then": 289
    },
    {
     "ask": [
@@ -3490,7 +3490,7 @@
     ],
     "say": "Pass priority",
     "of": 2,
-    "then": 291
+    "then": 290
    },
    {
     "ask": [
@@ -3501,7 +3501,7 @@
     ],
     "say": "Pass priority (go on to the next step)",
     "of": 2,
-    "then": 292
+    "then": 291
    },
    {
     "ask": [
@@ -3510,9 +3510,9 @@
      "Declare attackers: one choice for each creature that can attack",
      "COMBAT_DECLARE_ATTACKERS"
     ],
-    "say": "June, Bounty Hunter 2/2: Don't attack / Vengeful Bloodwitch 1/1: Don't attack / Voice of Victory 2/4 [Haste, Mobilize:2]: Attack Azusa, 10 life, 0 untapped creature(s)",
+    "say": "June, Bounty Hunter 2/2: Don't attack / Vengeful Bloodwitch 1/1: Don't attack / Voice of Victory 2/4 [Haste, Mobilize 2]: Attack Azusa, 10 life, 0 untapped creature(s)",
     "of": 27,
-    "then": 293
+    "then": 292
    },
    {
     "ask": [
@@ -3523,7 +3523,7 @@
     ],
     "say": "Voice of Victory (trigger) / Team Avatar (trigger)",
     "of": 2,
-    "then": 294
+    "then": 293
    },
    {
     "ask": [
@@ -3533,6 +3533,17 @@
      "COMBAT_DECLARE_ATTACKERS"
     ],
     "say": "Pass priority",
+    "of": 2,
+    "then": 294
+   },
+   {
+    "ask": [
+     "choose_entity",
+     "Voice of Victory",
+     "Choose which defender to attack with Warrior Token",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Garruk, Veiled Butcher (Azusa's, Battlefield)",
     "of": 2,
     "then": 295
    },
@@ -3549,12 +3560,12 @@
    },
    {
     "ask": [
-     "choose_entity",
-     "Voice of Victory",
-     "Choose which defender to attack with Warrior Token",
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
      "COMBAT_DECLARE_ATTACKERS"
     ],
-    "say": "Garruk, Veiled Butcher (Azusa's, Battlefield)",
+    "say": "Pass priority",
     "of": 2,
     "then": 297
    },
@@ -3574,22 +3585,11 @@
      "choose_action",
      "",
      "You have priority on your turn: choose a play or pass",
-     "COMBAT_DECLARE_ATTACKERS"
-    ],
-    "say": "Pass priority",
-    "of": 2,
-    "then": 299
-   },
-   {
-    "ask": [
-     "choose_action",
-     "",
-     "You have priority on your turn: choose a play or pass",
      "COMBAT_DECLARE_BLOCKERS"
     ],
     "say": "Pass priority",
     "of": 2,
-    "then": 300
+    "then": 299
    },
    {
     "ask": [
@@ -3600,7 +3600,7 @@
     ],
     "say": "Activate June, Bounty Hunter: {1}, Sacrifice another creature: Create a Clue token. Activate only during your turn. (It's an artifact with \"{2}, Sacrifice this token: Draw a card.\")",
     "of": 2,
-    "then": 301
+    "then": 300
    },
    {
     "ask": [
@@ -3622,7 +3622,7 @@
     ],
     "say": "Pass priority",
     "of": 4,
-    "then": 303
+    "then": 302
    },
    {
     "ask": [
@@ -3633,7 +3633,7 @@
     ],
     "say": "Pass priority",
     "of": 4,
-    "then": 304
+    "then": 303
    },
    {
     "ask": [
@@ -3644,7 +3644,7 @@
     ],
     "say": "Cast War Squeak {R}",
     "of": 6,
-    "then": 305
+    "then": 304
    },
    {
     "ask": [
@@ -3655,7 +3655,7 @@
     ],
     "say": "Voice of Victory 1/3 (yours, Battlefield)",
     "of": 3,
-    "then": 306
+    "then": 305
    },
    {
     "ask": [
@@ -3666,7 +3666,7 @@
     ],
     "say": "Pass priority",
     "of": 2,
-    "then": 307
+    "then": 306
    },
    {
     "ask": [
@@ -3677,7 +3677,7 @@
     ],
     "say": "Pass priority (go on to the next step)",
     "of": 2,
-    "then": 308
+    "then": 307
    },
    {
     "ask": [
@@ -3686,9 +3686,9 @@
      "Declare attackers: one choice for each creature that can attack",
      "COMBAT_DECLARE_ATTACKERS"
     ],
-    "say": "June, Bounty Hunter 2/2: Don't attack / Vengeful Bloodwitch 1/1: Don't attack / Voice of Victory 2/4 [Haste, Mobilize:2]: Attack Azusa, 10 life, 0 untapped creature(s)",
+    "say": "June, Bounty Hunter 2/2: Don't attack / Vengeful Bloodwitch 1/1: Don't attack / Voice of Victory 2/4 [Haste, Mobilize 2]: Attack Azusa, 10 life, 0 untapped creature(s)",
     "of": 27,
-    "then": 309
+    "then": 308
    },
    {
     "ask": [
@@ -3699,7 +3699,7 @@
     ],
     "say": "Voice of Victory (trigger) / Team Avatar (trigger)",
     "of": 2,
-    "then": 310
+    "then": 309
    },
    {
     "ask": [
@@ -3709,6 +3709,17 @@
      "COMBAT_DECLARE_ATTACKERS"
     ],
     "say": "Pass priority",
+    "of": 2,
+    "then": 310
+   },
+   {
+    "ask": [
+     "choose_entity",
+     "Voice of Victory",
+     "Choose which defender to attack with Warrior Token",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Garruk, Veiled Butcher (Azusa's, Battlefield)",
     "of": 2,
     "then": 311
    },
@@ -3725,12 +3736,12 @@
    },
    {
     "ask": [
-     "choose_entity",
-     "Voice of Victory",
-     "Choose which defender to attack with Warrior Token",
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
      "COMBAT_DECLARE_ATTACKERS"
     ],
-    "say": "Garruk, Veiled Butcher (Azusa's, Battlefield)",
+    "say": "Pass priority",
     "of": 2,
     "then": 313
    },
@@ -3750,22 +3761,11 @@
      "choose_action",
      "",
      "You have priority on your turn: choose a play or pass",
-     "COMBAT_DECLARE_ATTACKERS"
-    ],
-    "say": "Pass priority",
-    "of": 2,
-    "then": 315
-   },
-   {
-    "ask": [
-     "choose_action",
-     "",
-     "You have priority on your turn: choose a play or pass",
      "COMBAT_DECLARE_BLOCKERS"
     ],
     "say": "Pass priority",
     "of": 2,
-    "then": 316
+    "then": 315
    },
    {
     "ask": [
@@ -3776,7 +3776,7 @@
     ],
     "say": "Activate June, Bounty Hunter: {1}, Sacrifice another creature: Create a Clue token. Activate only during your turn. (It's an artifact with \"{2}, Sacrifice this token: Draw a card.\")",
     "of": 2,
-    "then": 317
+    "then": 316
    },
    {
     "ask": [
@@ -3798,7 +3798,7 @@
     ],
     "say": "Pass priority",
     "of": 4,
-    "then": 319
+    "then": 318
    },
    {
     "ask": [
@@ -3809,7 +3809,7 @@
     ],
     "say": "Pass priority",
     "of": 4,
-    "then": 320
+    "then": 319
    },
    {
     "ask": [
@@ -3820,7 +3820,7 @@
     ],
     "say": "Cast War Squeak {R}",
     "of": 6,
-    "then": 321
+    "then": 320
    },
    {
     "ask": [
@@ -3831,7 +3831,7 @@
     ],
     "say": "Voice of Victory 1/3 (yours, Battlefield)",
     "of": 3,
-    "then": 322
+    "then": 321
    },
    {
     "ask": [
@@ -3842,7 +3842,7 @@
     ],
     "say": "Pass priority",
     "of": 2,
-    "then": 323
+    "then": 322
    },
    {
     "ask": [
@@ -3853,7 +3853,7 @@
     ],
     "say": "Pass priority (go on to the next step)",
     "of": 2,
-    "then": 324
+    "then": 323
    },
    {
     "ask": [
@@ -3862,9 +3862,9 @@
      "Declare attackers: one choice for each creature that can attack",
      "COMBAT_DECLARE_ATTACKERS"
     ],
-    "say": "June, Bounty Hunter 2/2: Don't attack / Vengeful Bloodwitch 1/1: Don't attack / Voice of Victory 2/4 [Haste, Mobilize:2]: Attack Azusa, 10 life, 0 untapped creature(s)",
+    "say": "June, Bounty Hunter 2/2: Don't attack / Vengeful Bloodwitch 1/1: Don't attack / Voice of Victory 2/4 [Haste, Mobilize 2]: Attack Azusa, 10 life, 0 untapped creature(s)",
     "of": 27,
-    "then": 325
+    "then": 324
    },
    {
     "ask": [
@@ -3875,7 +3875,7 @@
     ],
     "say": "Voice of Victory (trigger) / Team Avatar (trigger)",
     "of": 2,
-    "then": 326
+    "then": 325
    },
    {
     "ask": [
@@ -3885,6 +3885,17 @@
      "COMBAT_DECLARE_ATTACKERS"
     ],
     "say": "Pass priority",
+    "of": 2,
+    "then": 326
+   },
+   {
+    "ask": [
+     "choose_entity",
+     "Voice of Victory",
+     "Choose which defender to attack with Warrior Token",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Garruk, Veiled Butcher (Azusa's, Battlefield)",
     "of": 2,
     "then": 327
    },
@@ -3901,12 +3912,12 @@
    },
    {
     "ask": [
-     "choose_entity",
-     "Voice of Victory",
-     "Choose which defender to attack with Warrior Token",
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
      "COMBAT_DECLARE_ATTACKERS"
     ],
-    "say": "Garruk, Veiled Butcher (Azusa's, Battlefield)",
+    "say": "Pass priority",
     "of": 2,
     "then": 329
    },
@@ -3926,22 +3937,11 @@
      "choose_action",
      "",
      "You have priority on your turn: choose a play or pass",
-     "COMBAT_DECLARE_ATTACKERS"
-    ],
-    "say": "Pass priority",
-    "of": 2,
-    "then": 331
-   },
-   {
-    "ask": [
-     "choose_action",
-     "",
-     "You have priority on your turn: choose a play or pass",
      "COMBAT_DECLARE_BLOCKERS"
     ],
     "say": "Pass priority",
     "of": 2,
-    "then": 332
+    "then": 331
    },
    {
     "ask": [
@@ -3952,7 +3952,7 @@
     ],
     "say": "Activate June, Bounty Hunter: {1}, Sacrifice another creature: Create a Clue token. Activate only during your turn. (It's an artifact with \"{2}, Sacrifice this token: Draw a card.\")",
     "of": 2,
-    "then": 333
+    "then": 332
    },
    {
     "ask": [
@@ -3974,7 +3974,7 @@
     ],
     "say": "Pass priority",
     "of": 4,
-    "then": 335
+    "then": 334
    },
    {
     "ask": [
@@ -3985,7 +3985,7 @@
     ],
     "say": "Pass priority",
     "of": 4,
-    "then": 336
+    "then": 335
    },
    {
     "ask": [
@@ -3996,7 +3996,7 @@
     ],
     "say": "Cast War Squeak {R}",
     "of": 6,
-    "then": 337
+    "then": 336
    },
    {
     "ask": [
@@ -4007,7 +4007,7 @@
     ],
     "say": "Voice of Victory 1/3 (yours, Battlefield)",
     "of": 3,
-    "then": 338
+    "then": 337
    },
    {
     "ask": [
@@ -4018,7 +4018,7 @@
     ],
     "say": "Pass priority",
     "of": 2,
-    "then": 339
+    "then": 338
    },
    {
     "ask": [
@@ -4029,7 +4029,7 @@
     ],
     "say": "Pass priority (go on to the next step)",
     "of": 2,
-    "then": 340
+    "then": 339
    },
    {
     "ask": [
@@ -4038,9 +4038,9 @@
      "Declare attackers: one choice for each creature that can attack",
      "COMBAT_DECLARE_ATTACKERS"
     ],
-    "say": "June, Bounty Hunter 2/2: Don't attack / Vengeful Bloodwitch 1/1: Don't attack / Voice of Victory 2/4 [Haste, Mobilize:2]: Attack Azusa, 10 life, 0 untapped creature(s)",
+    "say": "June, Bounty Hunter 2/2: Don't attack / Vengeful Bloodwitch 1/1: Don't attack / Voice of Victory 2/4 [Haste, Mobilize 2]: Attack Azusa, 10 life, 0 untapped creature(s)",
     "of": 27,
-    "then": 341
+    "then": 340
    },
    {
     "ask": [
@@ -4051,7 +4051,7 @@
     ],
     "say": "Voice of Victory (trigger) / Team Avatar (trigger)",
     "of": 2,
-    "then": 342
+    "then": 341
    },
    {
     "ask": [
@@ -4061,6 +4061,17 @@
      "COMBAT_DECLARE_ATTACKERS"
     ],
     "say": "Pass priority",
+    "of": 2,
+    "then": 342
+   },
+   {
+    "ask": [
+     "choose_entity",
+     "Voice of Victory",
+     "Choose which defender to attack with Warrior Token",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Garruk, Veiled Butcher (Azusa's, Battlefield)",
     "of": 2,
     "then": 343
    },
@@ -4077,12 +4088,12 @@
    },
    {
     "ask": [
-     "choose_entity",
-     "Voice of Victory",
-     "Choose which defender to attack with Warrior Token",
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
      "COMBAT_DECLARE_ATTACKERS"
     ],
-    "say": "Garruk, Veiled Butcher (Azusa's, Battlefield)",
+    "say": "Pass priority",
     "of": 2,
     "then": 345
    },
@@ -4102,22 +4113,11 @@
      "choose_action",
      "",
      "You have priority on your turn: choose a play or pass",
-     "COMBAT_DECLARE_ATTACKERS"
-    ],
-    "say": "Pass priority",
-    "of": 2,
-    "then": 347
-   },
-   {
-    "ask": [
-     "choose_action",
-     "",
-     "You have priority on your turn: choose a play or pass",
      "COMBAT_DECLARE_BLOCKERS"
     ],
     "say": "Pass priority",
     "of": 2,
-    "then": 348
+    "then": 347
    },
    {
     "ask": [
@@ -4128,7 +4128,7 @@
     ],
     "say": "Activate June, Bounty Hunter: {1}, Sacrifice another creature: Create a Clue token. Activate only during your turn. (It's an artifact with \"{2}, Sacrifice this token: Draw a card.\")",
     "of": 2,
-    "then": 349
+    "then": 348
    },
    {
     "ask": [
@@ -4150,7 +4150,7 @@
     ],
     "say": "Pass priority",
     "of": 4,
-    "then": 351
+    "then": 350
    },
    {
     "ask": [
@@ -4161,7 +4161,7 @@
     ],
     "say": "Pass priority",
     "of": 4,
-    "then": 352
+    "then": 351
    },
    {
     "ask": [
@@ -4172,7 +4172,7 @@
     ],
     "say": "Cast War Squeak {R}",
     "of": 6,
-    "then": 353
+    "then": 352
    },
    {
     "ask": [
@@ -4183,7 +4183,7 @@
     ],
     "say": "Voice of Victory 1/3 (yours, Battlefield)",
     "of": 3,
-    "then": 354
+    "then": 353
    },
    {
     "ask": [
@@ -4194,7 +4194,7 @@
     ],
     "say": "Pass priority",
     "of": 2,
-    "then": 355
+    "then": 354
    },
    {
     "ask": [
@@ -4205,7 +4205,7 @@
     ],
     "say": "Pass priority (go on to the next step)",
     "of": 2,
-    "then": 356
+    "then": 355
    },
    {
     "ask": [
@@ -4214,9 +4214,9 @@
      "Declare attackers: one choice for each creature that can attack",
      "COMBAT_DECLARE_ATTACKERS"
     ],
-    "say": "June, Bounty Hunter 2/2: Don't attack / Vengeful Bloodwitch 1/1: Don't attack / Voice of Victory 2/4 [Haste, Mobilize:2]: Attack Azusa, 10 life, 0 untapped creature(s)",
+    "say": "June, Bounty Hunter 2/2: Don't attack / Vengeful Bloodwitch 1/1: Don't attack / Voice of Victory 2/4 [Haste, Mobilize 2]: Attack Azusa, 10 life, 0 untapped creature(s)",
     "of": 27,
-    "then": 357
+    "then": 356
    },
    {
     "ask": [
@@ -4227,7 +4227,7 @@
     ],
     "say": "Voice of Victory (trigger) / Team Avatar (trigger)",
     "of": 2,
-    "then": 358
+    "then": 357
    },
    {
     "ask": [
@@ -4237,6 +4237,17 @@
      "COMBAT_DECLARE_ATTACKERS"
     ],
     "say": "Pass priority",
+    "of": 2,
+    "then": 358
+   },
+   {
+    "ask": [
+     "choose_entity",
+     "Voice of Victory",
+     "Choose which defender to attack with Warrior Token",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Garruk, Veiled Butcher (Azusa's, Battlefield)",
     "of": 2,
     "then": 359
    },
@@ -4253,12 +4264,12 @@
    },
    {
     "ask": [
-     "choose_entity",
-     "Voice of Victory",
-     "Choose which defender to attack with Warrior Token",
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
      "COMBAT_DECLARE_ATTACKERS"
     ],
-    "say": "Garruk, Veiled Butcher (Azusa's, Battlefield)",
+    "say": "Pass priority",
     "of": 2,
     "then": 361
    },
@@ -4278,22 +4289,11 @@
      "choose_action",
      "",
      "You have priority on your turn: choose a play or pass",
-     "COMBAT_DECLARE_ATTACKERS"
-    ],
-    "say": "Pass priority",
-    "of": 2,
-    "then": 363
-   },
-   {
-    "ask": [
-     "choose_action",
-     "",
-     "You have priority on your turn: choose a play or pass",
      "COMBAT_DECLARE_BLOCKERS"
     ],
     "say": "Pass priority",
     "of": 2,
-    "then": 364
+    "then": 363
    },
    {
     "ask": [
@@ -4304,7 +4304,7 @@
     ],
     "say": "Activate June, Bounty Hunter: {1}, Sacrifice another creature: Create a Clue token. Activate only during your turn. (It's an artifact with \"{2}, Sacrifice this token: Draw a card.\")",
     "of": 2,
-    "then": 365
+    "then": 364
    },
    {
     "ask": [
@@ -4326,7 +4326,7 @@
     ],
     "say": "Pass priority",
     "of": 4,
-    "then": 367
+    "then": 366
    },
    {
     "ask": [
@@ -4337,7 +4337,7 @@
     ],
     "say": "Pass priority",
     "of": 4,
-    "then": 368
+    "then": 367
    },
    {
     "ask": [
@@ -4348,7 +4348,7 @@
     ],
     "say": "Cast War Squeak {R}",
     "of": 6,
-    "then": 369
+    "then": 368
    },
    {
     "ask": [
@@ -4359,7 +4359,7 @@
     ],
     "say": "Voice of Victory 1/3 (yours, Battlefield)",
     "of": 3,
-    "then": 370
+    "then": 369
    },
    {
     "ask": [
@@ -4370,7 +4370,7 @@
     ],
     "say": "Pass priority",
     "of": 2,
-    "then": 371
+    "then": 370
    },
    {
     "ask": [
@@ -4381,7 +4381,7 @@
     ],
     "say": "Pass priority (go on to the next step)",
     "of": 2,
-    "then": 372
+    "then": 371
    },
    {
     "ask": [
@@ -4390,9 +4390,9 @@
      "Declare attackers: one choice for each creature that can attack",
      "COMBAT_DECLARE_ATTACKERS"
     ],
-    "say": "June, Bounty Hunter 2/2: Don't attack / Vengeful Bloodwitch 1/1: Don't attack / Voice of Victory 2/4 [Haste, Mobilize:2]: Attack Azusa, 10 life, 0 untapped creature(s)",
+    "say": "June, Bounty Hunter 2/2: Don't attack / Vengeful Bloodwitch 1/1: Don't attack / Voice of Victory 2/4 [Haste, Mobilize 2]: Attack Azusa, 10 life, 0 untapped creature(s)",
     "of": 27,
-    "then": 373
+    "then": 372
    },
    {
     "ask": [
@@ -4403,7 +4403,7 @@
     ],
     "say": "Voice of Victory (trigger) / Team Avatar (trigger)",
     "of": 2,
-    "then": 374
+    "then": 373
    },
    {
     "ask": [
@@ -4413,6 +4413,17 @@
      "COMBAT_DECLARE_ATTACKERS"
     ],
     "say": "Pass priority",
+    "of": 2,
+    "then": 374
+   },
+   {
+    "ask": [
+     "choose_entity",
+     "Voice of Victory",
+     "Choose which defender to attack with Warrior Token",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Garruk, Veiled Butcher (Azusa's, Battlefield)",
     "of": 2,
     "then": 375
    },
@@ -4429,12 +4440,12 @@
    },
    {
     "ask": [
-     "choose_entity",
-     "Voice of Victory",
-     "Choose which defender to attack with Warrior Token",
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
      "COMBAT_DECLARE_ATTACKERS"
     ],
-    "say": "Garruk, Veiled Butcher (Azusa's, Battlefield)",
+    "say": "Pass priority",
     "of": 2,
     "then": 377
    },
@@ -4454,22 +4465,11 @@
      "choose_action",
      "",
      "You have priority on your turn: choose a play or pass",
-     "COMBAT_DECLARE_ATTACKERS"
-    ],
-    "say": "Pass priority",
-    "of": 2,
-    "then": 379
-   },
-   {
-    "ask": [
-     "choose_action",
-     "",
-     "You have priority on your turn: choose a play or pass",
      "COMBAT_DECLARE_BLOCKERS"
     ],
     "say": "Pass priority",
     "of": 2,
-    "then": 380
+    "then": 379
    },
    {
     "ask": [
@@ -4480,7 +4480,7 @@
     ],
     "say": "Activate June, Bounty Hunter: {1}, Sacrifice another creature: Create a Clue token. Activate only during your turn. (It's an artifact with \"{2}, Sacrifice this token: Draw a card.\")",
     "of": 2,
-    "then": 381
+    "then": 380
    },
    {
     "ask": [
@@ -4502,7 +4502,7 @@
     ],
     "say": "Cast Erode {W}",
     "of": 5,
-    "then": 383
+    "then": 382
    },
    {
     "ask": [
@@ -4513,7 +4513,7 @@
     ],
     "say": "Beast Token 4/4 (Azusa's, Battlefield)",
     "of": 4,
-    "then": 384
+    "then": 383
    },
    {
     "ask": [
@@ -4524,7 +4524,7 @@
     ],
     "say": "Pass priority",
     "of": 4,
-    "then": 385
+    "then": 384
    },
    {
     "ask": [
@@ -4534,8 +4534,8 @@
      "MAIN1"
     ],
     "if": {
-     "Yes": 386,
-     "No": 483
+     "Yes": 385,
+     "No": 482
     }
    },
    {
@@ -4546,13 +4546,24 @@
      "MAIN1"
     ],
     "if": {
-     "Forest — Basic Land - Forest (2 copies)": 387,
-     "Island — Basic Land - Island (2 copies)": 403,
-     "Mountain — Basic Land - Mountain (2 copies)": 419,
-     "Plains — Basic Land - Plains (2 copies)": 435,
-     "Swamp — Basic Land - Swamp (2 copies)": 451,
-     "": 467
+     "Forest — Basic Land - Forest (2 copies)": 386,
+     "Island — Basic Land - Island (2 copies)": 402,
+     "Mountain — Basic Land - Mountain (2 copies)": 418,
+     "Plains — Basic Land - Plains (2 copies)": 434,
+     "Swamp — Basic Land - Swamp (2 copies)": 450,
+     "": 466
     }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 4,
+    "then": 387
    },
    {
     "ask": [
@@ -4569,23 +4580,12 @@
     "ask": [
      "choose_action",
      "",
-     "You have priority on your turn: choose a play or pass",
-     "MAIN1"
-    ],
-    "say": "Pass priority",
-    "of": 4,
-    "then": 389
-   },
-   {
-    "ask": [
-     "choose_action",
-     "",
      "Your main phase, the stack is empty: choose a play or pass",
      "MAIN1"
     ],
     "say": "Cast War Squeak {R}",
     "of": 6,
-    "then": 390
+    "then": 389
    },
    {
     "ask": [
@@ -4596,7 +4596,7 @@
     ],
     "say": "Voice of Victory 1/3 (yours, Battlefield)",
     "of": 3,
-    "then": 391
+    "then": 390
    },
    {
     "ask": [
@@ -4607,7 +4607,7 @@
     ],
     "say": "Pass priority",
     "of": 2,
-    "then": 392
+    "then": 391
    },
    {
     "ask": [
@@ -4618,7 +4618,7 @@
     ],
     "say": "Pass priority (go on to the next step)",
     "of": 2,
-    "then": 393
+    "then": 392
    },
    {
     "ask": [
@@ -4627,9 +4627,9 @@
      "Declare attackers: one choice for each creature that can attack",
      "COMBAT_DECLARE_ATTACKERS"
     ],
-    "say": "June, Bounty Hunter 2/2 [Hexproof, Indestructible]: Don't attack / Vengeful Bloodwitch 1/1: Don't attack / Voice of Victory 2/4 [Haste, Mobilize:2]: Attack Azusa, 10 life, 0 untapped creature(s)",
+    "say": "June, Bounty Hunter 2/2 [Hexproof, Indestructible]: Don't attack / Vengeful Bloodwitch 1/1: Don't attack / Voice of Victory 2/4 [Haste, Mobilize 2]: Attack Azusa, 10 life, 0 untapped creature(s)",
     "of": 27,
-    "then": 394
+    "then": 393
    },
    {
     "ask": [
@@ -4640,7 +4640,7 @@
     ],
     "say": "Voice of Victory (trigger) / Team Avatar (trigger)",
     "of": 2,
-    "then": 395
+    "then": 394
    },
    {
     "ask": [
@@ -4650,6 +4650,17 @@
      "COMBAT_DECLARE_ATTACKERS"
     ],
     "say": "Pass priority",
+    "of": 2,
+    "then": 395
+   },
+   {
+    "ask": [
+     "choose_entity",
+     "Voice of Victory",
+     "Choose which defender to attack with Warrior Token",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Garruk, Veiled Butcher (Azusa's, Battlefield)",
     "of": 2,
     "then": 396
    },
@@ -4666,12 +4677,12 @@
    },
    {
     "ask": [
-     "choose_entity",
-     "Voice of Victory",
-     "Choose which defender to attack with Warrior Token",
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
      "COMBAT_DECLARE_ATTACKERS"
     ],
-    "say": "Garruk, Veiled Butcher (Azusa's, Battlefield)",
+    "say": "Pass priority",
     "of": 2,
     "then": 398
    },
@@ -4691,22 +4702,11 @@
      "choose_action",
      "",
      "You have priority on your turn: choose a play or pass",
-     "COMBAT_DECLARE_ATTACKERS"
-    ],
-    "say": "Pass priority",
-    "of": 2,
-    "then": 400
-   },
-   {
-    "ask": [
-     "choose_action",
-     "",
-     "You have priority on your turn: choose a play or pass",
      "COMBAT_DECLARE_BLOCKERS"
     ],
     "say": "Pass priority",
     "of": 2,
-    "then": 401
+    "then": 400
    },
    {
     "ask": [
@@ -4717,7 +4717,7 @@
     ],
     "say": "Activate June, Bounty Hunter: {1}, Sacrifice another creature: Create a Clue token. Activate only during your turn. (It's an artifact with \"{2}, Sacrifice this token: Draw a card.\")",
     "of": 2,
-    "then": 402
+    "then": 401
    },
    {
     "ask": [
@@ -4739,7 +4739,7 @@
     ],
     "say": "Pass priority",
     "of": 4,
-    "then": 404
+    "then": 403
    },
    {
     "ask": [
@@ -4750,7 +4750,7 @@
     ],
     "say": "Pass priority",
     "of": 4,
-    "then": 405
+    "then": 404
    },
    {
     "ask": [
@@ -4761,7 +4761,7 @@
     ],
     "say": "Cast War Squeak {R}",
     "of": 6,
-    "then": 406
+    "then": 405
    },
    {
     "ask": [
@@ -4772,7 +4772,7 @@
     ],
     "say": "Voice of Victory 1/3 (yours, Battlefield)",
     "of": 3,
-    "then": 407
+    "then": 406
    },
    {
     "ask": [
@@ -4783,7 +4783,7 @@
     ],
     "say": "Pass priority",
     "of": 2,
-    "then": 408
+    "then": 407
    },
    {
     "ask": [
@@ -4794,7 +4794,7 @@
     ],
     "say": "Pass priority (go on to the next step)",
     "of": 2,
-    "then": 409
+    "then": 408
    },
    {
     "ask": [
@@ -4803,9 +4803,9 @@
      "Declare attackers: one choice for each creature that can attack",
      "COMBAT_DECLARE_ATTACKERS"
     ],
-    "say": "June, Bounty Hunter 2/2 [Hexproof, Indestructible]: Don't attack / Vengeful Bloodwitch 1/1: Don't attack / Voice of Victory 2/4 [Haste, Mobilize:2]: Attack Azusa, 10 life, 0 untapped creature(s)",
+    "say": "June, Bounty Hunter 2/2 [Hexproof, Indestructible]: Don't attack / Vengeful Bloodwitch 1/1: Don't attack / Voice of Victory 2/4 [Haste, Mobilize 2]: Attack Azusa, 10 life, 0 untapped creature(s)",
     "of": 27,
-    "then": 410
+    "then": 409
    },
    {
     "ask": [
@@ -4816,7 +4816,7 @@
     ],
     "say": "Voice of Victory (trigger) / Team Avatar (trigger)",
     "of": 2,
-    "then": 411
+    "then": 410
    },
    {
     "ask": [
@@ -4826,6 +4826,17 @@
      "COMBAT_DECLARE_ATTACKERS"
     ],
     "say": "Pass priority",
+    "of": 2,
+    "then": 411
+   },
+   {
+    "ask": [
+     "choose_entity",
+     "Voice of Victory",
+     "Choose which defender to attack with Warrior Token",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Garruk, Veiled Butcher (Azusa's, Battlefield)",
     "of": 2,
     "then": 412
    },
@@ -4842,12 +4853,12 @@
    },
    {
     "ask": [
-     "choose_entity",
-     "Voice of Victory",
-     "Choose which defender to attack with Warrior Token",
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
      "COMBAT_DECLARE_ATTACKERS"
     ],
-    "say": "Garruk, Veiled Butcher (Azusa's, Battlefield)",
+    "say": "Pass priority",
     "of": 2,
     "then": 414
    },
@@ -4867,22 +4878,11 @@
      "choose_action",
      "",
      "You have priority on your turn: choose a play or pass",
-     "COMBAT_DECLARE_ATTACKERS"
-    ],
-    "say": "Pass priority",
-    "of": 2,
-    "then": 416
-   },
-   {
-    "ask": [
-     "choose_action",
-     "",
-     "You have priority on your turn: choose a play or pass",
      "COMBAT_DECLARE_BLOCKERS"
     ],
     "say": "Pass priority",
     "of": 2,
-    "then": 417
+    "then": 416
    },
    {
     "ask": [
@@ -4893,7 +4893,7 @@
     ],
     "say": "Activate June, Bounty Hunter: {1}, Sacrifice another creature: Create a Clue token. Activate only during your turn. (It's an artifact with \"{2}, Sacrifice this token: Draw a card.\")",
     "of": 2,
-    "then": 418
+    "then": 417
    },
    {
     "ask": [
@@ -4915,7 +4915,7 @@
     ],
     "say": "Pass priority",
     "of": 4,
-    "then": 420
+    "then": 419
    },
    {
     "ask": [
@@ -4926,7 +4926,7 @@
     ],
     "say": "Pass priority",
     "of": 4,
-    "then": 421
+    "then": 420
    },
    {
     "ask": [
@@ -4937,7 +4937,7 @@
     ],
     "say": "Cast War Squeak {R}",
     "of": 6,
-    "then": 422
+    "then": 421
    },
    {
     "ask": [
@@ -4948,7 +4948,7 @@
     ],
     "say": "Voice of Victory 1/3 (yours, Battlefield)",
     "of": 3,
-    "then": 423
+    "then": 422
    },
    {
     "ask": [
@@ -4959,7 +4959,7 @@
     ],
     "say": "Pass priority",
     "of": 2,
-    "then": 424
+    "then": 423
    },
    {
     "ask": [
@@ -4970,7 +4970,7 @@
     ],
     "say": "Pass priority (go on to the next step)",
     "of": 2,
-    "then": 425
+    "then": 424
    },
    {
     "ask": [
@@ -4979,9 +4979,9 @@
      "Declare attackers: one choice for each creature that can attack",
      "COMBAT_DECLARE_ATTACKERS"
     ],
-    "say": "June, Bounty Hunter 2/2 [Hexproof, Indestructible]: Don't attack / Vengeful Bloodwitch 1/1: Don't attack / Voice of Victory 2/4 [Haste, Mobilize:2]: Attack Azusa, 10 life, 0 untapped creature(s)",
+    "say": "June, Bounty Hunter 2/2 [Hexproof, Indestructible]: Don't attack / Vengeful Bloodwitch 1/1: Don't attack / Voice of Victory 2/4 [Haste, Mobilize 2]: Attack Azusa, 10 life, 0 untapped creature(s)",
     "of": 27,
-    "then": 426
+    "then": 425
    },
    {
     "ask": [
@@ -4992,7 +4992,7 @@
     ],
     "say": "Voice of Victory (trigger) / Team Avatar (trigger)",
     "of": 2,
-    "then": 427
+    "then": 426
    },
    {
     "ask": [
@@ -5002,6 +5002,17 @@
      "COMBAT_DECLARE_ATTACKERS"
     ],
     "say": "Pass priority",
+    "of": 2,
+    "then": 427
+   },
+   {
+    "ask": [
+     "choose_entity",
+     "Voice of Victory",
+     "Choose which defender to attack with Warrior Token",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Garruk, Veiled Butcher (Azusa's, Battlefield)",
     "of": 2,
     "then": 428
    },
@@ -5018,12 +5029,12 @@
    },
    {
     "ask": [
-     "choose_entity",
-     "Voice of Victory",
-     "Choose which defender to attack with Warrior Token",
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
      "COMBAT_DECLARE_ATTACKERS"
     ],
-    "say": "Garruk, Veiled Butcher (Azusa's, Battlefield)",
+    "say": "Pass priority",
     "of": 2,
     "then": 430
    },
@@ -5043,22 +5054,11 @@
      "choose_action",
      "",
      "You have priority on your turn: choose a play or pass",
-     "COMBAT_DECLARE_ATTACKERS"
-    ],
-    "say": "Pass priority",
-    "of": 2,
-    "then": 432
-   },
-   {
-    "ask": [
-     "choose_action",
-     "",
-     "You have priority on your turn: choose a play or pass",
      "COMBAT_DECLARE_BLOCKERS"
     ],
     "say": "Pass priority",
     "of": 2,
-    "then": 433
+    "then": 432
    },
    {
     "ask": [
@@ -5069,7 +5069,7 @@
     ],
     "say": "Activate June, Bounty Hunter: {1}, Sacrifice another creature: Create a Clue token. Activate only during your turn. (It's an artifact with \"{2}, Sacrifice this token: Draw a card.\")",
     "of": 2,
-    "then": 434
+    "then": 433
    },
    {
     "ask": [
@@ -5091,7 +5091,7 @@
     ],
     "say": "Pass priority",
     "of": 4,
-    "then": 436
+    "then": 435
    },
    {
     "ask": [
@@ -5102,7 +5102,7 @@
     ],
     "say": "Pass priority",
     "of": 4,
-    "then": 437
+    "then": 436
    },
    {
     "ask": [
@@ -5113,7 +5113,7 @@
     ],
     "say": "Cast War Squeak {R}",
     "of": 6,
-    "then": 438
+    "then": 437
    },
    {
     "ask": [
@@ -5124,7 +5124,7 @@
     ],
     "say": "Voice of Victory 1/3 (yours, Battlefield)",
     "of": 3,
-    "then": 439
+    "then": 438
    },
    {
     "ask": [
@@ -5135,7 +5135,7 @@
     ],
     "say": "Pass priority",
     "of": 2,
-    "then": 440
+    "then": 439
    },
    {
     "ask": [
@@ -5146,7 +5146,7 @@
     ],
     "say": "Pass priority (go on to the next step)",
     "of": 2,
-    "then": 441
+    "then": 440
    },
    {
     "ask": [
@@ -5155,9 +5155,9 @@
      "Declare attackers: one choice for each creature that can attack",
      "COMBAT_DECLARE_ATTACKERS"
     ],
-    "say": "June, Bounty Hunter 2/2 [Hexproof, Indestructible]: Don't attack / Vengeful Bloodwitch 1/1: Don't attack / Voice of Victory 2/4 [Haste, Mobilize:2]: Attack Azusa, 10 life, 0 untapped creature(s)",
+    "say": "June, Bounty Hunter 2/2 [Hexproof, Indestructible]: Don't attack / Vengeful Bloodwitch 1/1: Don't attack / Voice of Victory 2/4 [Haste, Mobilize 2]: Attack Azusa, 10 life, 0 untapped creature(s)",
     "of": 27,
-    "then": 442
+    "then": 441
    },
    {
     "ask": [
@@ -5168,7 +5168,7 @@
     ],
     "say": "Voice of Victory (trigger) / Team Avatar (trigger)",
     "of": 2,
-    "then": 443
+    "then": 442
    },
    {
     "ask": [
@@ -5178,6 +5178,17 @@
      "COMBAT_DECLARE_ATTACKERS"
     ],
     "say": "Pass priority",
+    "of": 2,
+    "then": 443
+   },
+   {
+    "ask": [
+     "choose_entity",
+     "Voice of Victory",
+     "Choose which defender to attack with Warrior Token",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Garruk, Veiled Butcher (Azusa's, Battlefield)",
     "of": 2,
     "then": 444
    },
@@ -5194,12 +5205,12 @@
    },
    {
     "ask": [
-     "choose_entity",
-     "Voice of Victory",
-     "Choose which defender to attack with Warrior Token",
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
      "COMBAT_DECLARE_ATTACKERS"
     ],
-    "say": "Garruk, Veiled Butcher (Azusa's, Battlefield)",
+    "say": "Pass priority",
     "of": 2,
     "then": 446
    },
@@ -5219,22 +5230,11 @@
      "choose_action",
      "",
      "You have priority on your turn: choose a play or pass",
-     "COMBAT_DECLARE_ATTACKERS"
-    ],
-    "say": "Pass priority",
-    "of": 2,
-    "then": 448
-   },
-   {
-    "ask": [
-     "choose_action",
-     "",
-     "You have priority on your turn: choose a play or pass",
      "COMBAT_DECLARE_BLOCKERS"
     ],
     "say": "Pass priority",
     "of": 2,
-    "then": 449
+    "then": 448
    },
    {
     "ask": [
@@ -5245,7 +5245,7 @@
     ],
     "say": "Activate June, Bounty Hunter: {1}, Sacrifice another creature: Create a Clue token. Activate only during your turn. (It's an artifact with \"{2}, Sacrifice this token: Draw a card.\")",
     "of": 2,
-    "then": 450
+    "then": 449
    },
    {
     "ask": [
@@ -5267,7 +5267,7 @@
     ],
     "say": "Pass priority",
     "of": 4,
-    "then": 452
+    "then": 451
    },
    {
     "ask": [
@@ -5278,7 +5278,7 @@
     ],
     "say": "Pass priority",
     "of": 4,
-    "then": 453
+    "then": 452
    },
    {
     "ask": [
@@ -5289,7 +5289,7 @@
     ],
     "say": "Cast War Squeak {R}",
     "of": 6,
-    "then": 454
+    "then": 453
    },
    {
     "ask": [
@@ -5300,7 +5300,7 @@
     ],
     "say": "Voice of Victory 1/3 (yours, Battlefield)",
     "of": 3,
-    "then": 455
+    "then": 454
    },
    {
     "ask": [
@@ -5311,7 +5311,7 @@
     ],
     "say": "Pass priority",
     "of": 2,
-    "then": 456
+    "then": 455
    },
    {
     "ask": [
@@ -5322,7 +5322,7 @@
     ],
     "say": "Pass priority (go on to the next step)",
     "of": 2,
-    "then": 457
+    "then": 456
    },
    {
     "ask": [
@@ -5331,9 +5331,9 @@
      "Declare attackers: one choice for each creature that can attack",
      "COMBAT_DECLARE_ATTACKERS"
     ],
-    "say": "June, Bounty Hunter 2/2 [Hexproof, Indestructible]: Don't attack / Vengeful Bloodwitch 1/1: Don't attack / Voice of Victory 2/4 [Haste, Mobilize:2]: Attack Azusa, 10 life, 0 untapped creature(s)",
+    "say": "June, Bounty Hunter 2/2 [Hexproof, Indestructible]: Don't attack / Vengeful Bloodwitch 1/1: Don't attack / Voice of Victory 2/4 [Haste, Mobilize 2]: Attack Azusa, 10 life, 0 untapped creature(s)",
     "of": 27,
-    "then": 458
+    "then": 457
    },
    {
     "ask": [
@@ -5344,7 +5344,7 @@
     ],
     "say": "Voice of Victory (trigger) / Team Avatar (trigger)",
     "of": 2,
-    "then": 459
+    "then": 458
    },
    {
     "ask": [
@@ -5354,6 +5354,17 @@
      "COMBAT_DECLARE_ATTACKERS"
     ],
     "say": "Pass priority",
+    "of": 2,
+    "then": 459
+   },
+   {
+    "ask": [
+     "choose_entity",
+     "Voice of Victory",
+     "Choose which defender to attack with Warrior Token",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Garruk, Veiled Butcher (Azusa's, Battlefield)",
     "of": 2,
     "then": 460
    },
@@ -5370,12 +5381,12 @@
    },
    {
     "ask": [
-     "choose_entity",
-     "Voice of Victory",
-     "Choose which defender to attack with Warrior Token",
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
      "COMBAT_DECLARE_ATTACKERS"
     ],
-    "say": "Garruk, Veiled Butcher (Azusa's, Battlefield)",
+    "say": "Pass priority",
     "of": 2,
     "then": 462
    },
@@ -5395,22 +5406,11 @@
      "choose_action",
      "",
      "You have priority on your turn: choose a play or pass",
-     "COMBAT_DECLARE_ATTACKERS"
-    ],
-    "say": "Pass priority",
-    "of": 2,
-    "then": 464
-   },
-   {
-    "ask": [
-     "choose_action",
-     "",
-     "You have priority on your turn: choose a play or pass",
      "COMBAT_DECLARE_BLOCKERS"
     ],
     "say": "Pass priority",
     "of": 2,
-    "then": 465
+    "then": 464
    },
    {
     "ask": [
@@ -5421,7 +5421,7 @@
     ],
     "say": "Activate June, Bounty Hunter: {1}, Sacrifice another creature: Create a Clue token. Activate only during your turn. (It's an artifact with \"{2}, Sacrifice this token: Draw a card.\")",
     "of": 2,
-    "then": 466
+    "then": 465
    },
    {
     "ask": [
@@ -5443,7 +5443,7 @@
     ],
     "say": "Pass priority",
     "of": 4,
-    "then": 468
+    "then": 467
    },
    {
     "ask": [
@@ -5454,7 +5454,7 @@
     ],
     "say": "Pass priority",
     "of": 4,
-    "then": 469
+    "then": 468
    },
    {
     "ask": [
@@ -5465,7 +5465,7 @@
     ],
     "say": "Cast War Squeak {R}",
     "of": 6,
-    "then": 470
+    "then": 469
    },
    {
     "ask": [
@@ -5476,7 +5476,7 @@
     ],
     "say": "Voice of Victory 1/3 (yours, Battlefield)",
     "of": 3,
-    "then": 471
+    "then": 470
    },
    {
     "ask": [
@@ -5487,7 +5487,7 @@
     ],
     "say": "Pass priority",
     "of": 2,
-    "then": 472
+    "then": 471
    },
    {
     "ask": [
@@ -5498,7 +5498,7 @@
     ],
     "say": "Pass priority (go on to the next step)",
     "of": 2,
-    "then": 473
+    "then": 472
    },
    {
     "ask": [
@@ -5507,9 +5507,9 @@
      "Declare attackers: one choice for each creature that can attack",
      "COMBAT_DECLARE_ATTACKERS"
     ],
-    "say": "June, Bounty Hunter 2/2 [Hexproof, Indestructible]: Don't attack / Vengeful Bloodwitch 1/1: Don't attack / Voice of Victory 2/4 [Haste, Mobilize:2]: Attack Azusa, 10 life, 0 untapped creature(s)",
+    "say": "June, Bounty Hunter 2/2 [Hexproof, Indestructible]: Don't attack / Vengeful Bloodwitch 1/1: Don't attack / Voice of Victory 2/4 [Haste, Mobilize 2]: Attack Azusa, 10 life, 0 untapped creature(s)",
     "of": 27,
-    "then": 474
+    "then": 473
    },
    {
     "ask": [
@@ -5520,7 +5520,7 @@
     ],
     "say": "Voice of Victory (trigger) / Team Avatar (trigger)",
     "of": 2,
-    "then": 475
+    "then": 474
    },
    {
     "ask": [
@@ -5530,6 +5530,17 @@
      "COMBAT_DECLARE_ATTACKERS"
     ],
     "say": "Pass priority",
+    "of": 2,
+    "then": 475
+   },
+   {
+    "ask": [
+     "choose_entity",
+     "Voice of Victory",
+     "Choose which defender to attack with Warrior Token",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Garruk, Veiled Butcher (Azusa's, Battlefield)",
     "of": 2,
     "then": 476
    },
@@ -5546,12 +5557,12 @@
    },
    {
     "ask": [
-     "choose_entity",
-     "Voice of Victory",
-     "Choose which defender to attack with Warrior Token",
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
      "COMBAT_DECLARE_ATTACKERS"
     ],
-    "say": "Garruk, Veiled Butcher (Azusa's, Battlefield)",
+    "say": "Pass priority",
     "of": 2,
     "then": 478
    },
@@ -5571,22 +5582,11 @@
      "choose_action",
      "",
      "You have priority on your turn: choose a play or pass",
-     "COMBAT_DECLARE_ATTACKERS"
-    ],
-    "say": "Pass priority",
-    "of": 2,
-    "then": 480
-   },
-   {
-    "ask": [
-     "choose_action",
-     "",
-     "You have priority on your turn: choose a play or pass",
      "COMBAT_DECLARE_BLOCKERS"
     ],
     "say": "Pass priority",
     "of": 2,
-    "then": 481
+    "then": 480
    },
    {
     "ask": [
@@ -5597,7 +5597,7 @@
     ],
     "say": "Activate June, Bounty Hunter: {1}, Sacrifice another creature: Create a Clue token. Activate only during your turn. (It's an artifact with \"{2}, Sacrifice this token: Draw a card.\")",
     "of": 2,
-    "then": 482
+    "then": 481
    },
    {
     "ask": [
@@ -5619,7 +5619,7 @@
     ],
     "say": "Pass priority",
     "of": 4,
-    "then": 484
+    "then": 483
    },
    {
     "ask": [
@@ -5630,7 +5630,7 @@
     ],
     "say": "Pass priority",
     "of": 4,
-    "then": 485
+    "then": 484
    },
    {
     "ask": [
@@ -5641,7 +5641,7 @@
     ],
     "say": "Cast War Squeak {R}",
     "of": 6,
-    "then": 486
+    "then": 485
    },
    {
     "ask": [
@@ -5652,7 +5652,7 @@
     ],
     "say": "Voice of Victory 1/3 (yours, Battlefield)",
     "of": 3,
-    "then": 487
+    "then": 486
    },
    {
     "ask": [
@@ -5663,7 +5663,7 @@
     ],
     "say": "Pass priority",
     "of": 2,
-    "then": 488
+    "then": 487
    },
    {
     "ask": [
@@ -5674,7 +5674,7 @@
     ],
     "say": "Pass priority (go on to the next step)",
     "of": 2,
-    "then": 489
+    "then": 488
    },
    {
     "ask": [
@@ -5683,9 +5683,9 @@
      "Declare attackers: one choice for each creature that can attack",
      "COMBAT_DECLARE_ATTACKERS"
     ],
-    "say": "June, Bounty Hunter 2/2 [Hexproof, Indestructible]: Don't attack / Vengeful Bloodwitch 1/1: Don't attack / Voice of Victory 2/4 [Haste, Mobilize:2]: Attack Azusa, 10 life, 0 untapped creature(s)",
+    "say": "June, Bounty Hunter 2/2 [Hexproof, Indestructible]: Don't attack / Vengeful Bloodwitch 1/1: Don't attack / Voice of Victory 2/4 [Haste, Mobilize 2]: Attack Azusa, 10 life, 0 untapped creature(s)",
     "of": 27,
-    "then": 490
+    "then": 489
    },
    {
     "ask": [
@@ -5696,7 +5696,7 @@
     ],
     "say": "Voice of Victory (trigger) / Team Avatar (trigger)",
     "of": 2,
-    "then": 491
+    "then": 490
    },
    {
     "ask": [
@@ -5706,6 +5706,17 @@
      "COMBAT_DECLARE_ATTACKERS"
     ],
     "say": "Pass priority",
+    "of": 2,
+    "then": 491
+   },
+   {
+    "ask": [
+     "choose_entity",
+     "Voice of Victory",
+     "Choose which defender to attack with Warrior Token",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Garruk, Veiled Butcher (Azusa's, Battlefield)",
     "of": 2,
     "then": 492
    },
@@ -5722,12 +5733,12 @@
    },
    {
     "ask": [
-     "choose_entity",
-     "Voice of Victory",
-     "Choose which defender to attack with Warrior Token",
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
      "COMBAT_DECLARE_ATTACKERS"
     ],
-    "say": "Garruk, Veiled Butcher (Azusa's, Battlefield)",
+    "say": "Pass priority",
     "of": 2,
     "then": 494
    },
@@ -5747,22 +5758,11 @@
      "choose_action",
      "",
      "You have priority on your turn: choose a play or pass",
-     "COMBAT_DECLARE_ATTACKERS"
-    ],
-    "say": "Pass priority",
-    "of": 2,
-    "then": 496
-   },
-   {
-    "ask": [
-     "choose_action",
-     "",
-     "You have priority on your turn: choose a play or pass",
      "COMBAT_DECLARE_BLOCKERS"
     ],
     "say": "Pass priority",
     "of": 2,
-    "then": 497
+    "then": 496
    },
    {
     "ask": [
@@ -5773,7 +5773,7 @@
     ],
     "say": "Activate June, Bounty Hunter: {1}, Sacrifice another creature: Create a Clue token. Activate only during your turn. (It's an artifact with \"{2}, Sacrifice this token: Draw a card.\")",
     "of": 2,
-    "then": 498
+    "then": 497
    },
    {
     "ask": [
@@ -5795,7 +5795,7 @@
     ],
     "say": "Cast Erode {W}",
     "of": 5,
-    "then": 500
+    "then": 499
    },
    {
     "ask": [
@@ -5806,7 +5806,7 @@
     ],
     "say": "Beast Token 4/4 (Azusa's, Battlefield)",
     "of": 4,
-    "then": 501
+    "then": 500
    },
    {
     "ask": [
@@ -5817,7 +5817,7 @@
     ],
     "say": "Pass priority",
     "of": 4,
-    "then": 502
+    "then": 501
    },
    {
     "ask": [
@@ -5827,8 +5827,8 @@
      "MAIN1"
     ],
     "if": {
-     "Yes": 503,
-     "No": 600
+     "Yes": 502,
+     "No": 599
     }
    },
    {
@@ -5839,13 +5839,24 @@
      "MAIN1"
     ],
     "if": {
-     "Forest — Basic Land - Forest (2 copies)": 504,
-     "Island — Basic Land - Island (2 copies)": 520,
-     "Mountain — Basic Land - Mountain (2 copies)": 536,
-     "Plains — Basic Land - Plains (2 copies)": 552,
-     "Swamp — Basic Land - Swamp (2 copies)": 568,
-     "": 584
+     "Forest — Basic Land - Forest (2 copies)": 503,
+     "Island — Basic Land - Island (2 copies)": 519,
+     "Mountain — Basic Land - Mountain (2 copies)": 535,
+     "Plains — Basic Land - Plains (2 copies)": 551,
+     "Swamp — Basic Land - Swamp (2 copies)": 567,
+     "": 583
     }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 4,
+    "then": 504
    },
    {
     "ask": [
@@ -5862,23 +5873,12 @@
     "ask": [
      "choose_action",
      "",
-     "You have priority on your turn: choose a play or pass",
-     "MAIN1"
-    ],
-    "say": "Pass priority",
-    "of": 4,
-    "then": 506
-   },
-   {
-    "ask": [
-     "choose_action",
-     "",
      "Your main phase, the stack is empty: choose a play or pass",
      "MAIN1"
     ],
     "say": "Cast War Squeak {R}",
     "of": 6,
-    "then": 507
+    "then": 506
    },
    {
     "ask": [
@@ -5889,7 +5889,7 @@
     ],
     "say": "Voice of Victory 1/3 (yours, Battlefield)",
     "of": 3,
-    "then": 508
+    "then": 507
    },
    {
     "ask": [
@@ -5900,7 +5900,7 @@
     ],
     "say": "Pass priority",
     "of": 2,
-    "then": 509
+    "then": 508
    },
    {
     "ask": [
@@ -5911,7 +5911,7 @@
     ],
     "say": "Pass priority (go on to the next step)",
     "of": 2,
-    "then": 510
+    "then": 509
    },
    {
     "ask": [
@@ -5920,9 +5920,9 @@
      "Declare attackers: one choice for each creature that can attack",
      "COMBAT_DECLARE_ATTACKERS"
     ],
-    "say": "June, Bounty Hunter 2/2: Don't attack / Vengeful Bloodwitch 1/1 [Hexproof, Indestructible]: Don't attack / Voice of Victory 2/4 [Haste, Mobilize:2]: Attack Azusa, 10 life, 0 untapped creature(s)",
+    "say": "June, Bounty Hunter 2/2: Don't attack / Vengeful Bloodwitch 1/1 [Hexproof, Indestructible]: Don't attack / Voice of Victory 2/4 [Haste, Mobilize 2]: Attack Azusa, 10 life, 0 untapped creature(s)",
     "of": 27,
-    "then": 511
+    "then": 510
    },
    {
     "ask": [
@@ -5933,7 +5933,7 @@
     ],
     "say": "Voice of Victory (trigger) / Team Avatar (trigger)",
     "of": 2,
-    "then": 512
+    "then": 511
    },
    {
     "ask": [
@@ -5943,6 +5943,17 @@
      "COMBAT_DECLARE_ATTACKERS"
     ],
     "say": "Pass priority",
+    "of": 2,
+    "then": 512
+   },
+   {
+    "ask": [
+     "choose_entity",
+     "Voice of Victory",
+     "Choose which defender to attack with Warrior Token",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Garruk, Veiled Butcher (Azusa's, Battlefield)",
     "of": 2,
     "then": 513
    },
@@ -5959,12 +5970,12 @@
    },
    {
     "ask": [
-     "choose_entity",
-     "Voice of Victory",
-     "Choose which defender to attack with Warrior Token",
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
      "COMBAT_DECLARE_ATTACKERS"
     ],
-    "say": "Garruk, Veiled Butcher (Azusa's, Battlefield)",
+    "say": "Pass priority",
     "of": 2,
     "then": 515
    },
@@ -5984,22 +5995,11 @@
      "choose_action",
      "",
      "You have priority on your turn: choose a play or pass",
-     "COMBAT_DECLARE_ATTACKERS"
-    ],
-    "say": "Pass priority",
-    "of": 2,
-    "then": 517
-   },
-   {
-    "ask": [
-     "choose_action",
-     "",
-     "You have priority on your turn: choose a play or pass",
      "COMBAT_DECLARE_BLOCKERS"
     ],
     "say": "Pass priority",
     "of": 2,
-    "then": 518
+    "then": 517
    },
    {
     "ask": [
@@ -6010,7 +6010,7 @@
     ],
     "say": "Activate June, Bounty Hunter: {1}, Sacrifice another creature: Create a Clue token. Activate only during your turn. (It's an artifact with \"{2}, Sacrifice this token: Draw a card.\")",
     "of": 2,
-    "then": 519
+    "then": 518
    },
    {
     "ask": [
@@ -6032,7 +6032,7 @@
     ],
     "say": "Pass priority",
     "of": 4,
-    "then": 521
+    "then": 520
    },
    {
     "ask": [
@@ -6043,7 +6043,7 @@
     ],
     "say": "Pass priority",
     "of": 4,
-    "then": 522
+    "then": 521
    },
    {
     "ask": [
@@ -6054,7 +6054,7 @@
     ],
     "say": "Cast War Squeak {R}",
     "of": 6,
-    "then": 523
+    "then": 522
    },
    {
     "ask": [
@@ -6065,7 +6065,7 @@
     ],
     "say": "Voice of Victory 1/3 (yours, Battlefield)",
     "of": 3,
-    "then": 524
+    "then": 523
    },
    {
     "ask": [
@@ -6076,7 +6076,7 @@
     ],
     "say": "Pass priority",
     "of": 2,
-    "then": 525
+    "then": 524
    },
    {
     "ask": [
@@ -6087,7 +6087,7 @@
     ],
     "say": "Pass priority (go on to the next step)",
     "of": 2,
-    "then": 526
+    "then": 525
    },
    {
     "ask": [
@@ -6096,9 +6096,9 @@
      "Declare attackers: one choice for each creature that can attack",
      "COMBAT_DECLARE_ATTACKERS"
     ],
-    "say": "June, Bounty Hunter 2/2: Don't attack / Vengeful Bloodwitch 1/1 [Hexproof, Indestructible]: Don't attack / Voice of Victory 2/4 [Haste, Mobilize:2]: Attack Azusa, 10 life, 0 untapped creature(s)",
+    "say": "June, Bounty Hunter 2/2: Don't attack / Vengeful Bloodwitch 1/1 [Hexproof, Indestructible]: Don't attack / Voice of Victory 2/4 [Haste, Mobilize 2]: Attack Azusa, 10 life, 0 untapped creature(s)",
     "of": 27,
-    "then": 527
+    "then": 526
    },
    {
     "ask": [
@@ -6109,7 +6109,7 @@
     ],
     "say": "Voice of Victory (trigger) / Team Avatar (trigger)",
     "of": 2,
-    "then": 528
+    "then": 527
    },
    {
     "ask": [
@@ -6119,6 +6119,17 @@
      "COMBAT_DECLARE_ATTACKERS"
     ],
     "say": "Pass priority",
+    "of": 2,
+    "then": 528
+   },
+   {
+    "ask": [
+     "choose_entity",
+     "Voice of Victory",
+     "Choose which defender to attack with Warrior Token",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Garruk, Veiled Butcher (Azusa's, Battlefield)",
     "of": 2,
     "then": 529
    },
@@ -6135,12 +6146,12 @@
    },
    {
     "ask": [
-     "choose_entity",
-     "Voice of Victory",
-     "Choose which defender to attack with Warrior Token",
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
      "COMBAT_DECLARE_ATTACKERS"
     ],
-    "say": "Garruk, Veiled Butcher (Azusa's, Battlefield)",
+    "say": "Pass priority",
     "of": 2,
     "then": 531
    },
@@ -6160,22 +6171,11 @@
      "choose_action",
      "",
      "You have priority on your turn: choose a play or pass",
-     "COMBAT_DECLARE_ATTACKERS"
-    ],
-    "say": "Pass priority",
-    "of": 2,
-    "then": 533
-   },
-   {
-    "ask": [
-     "choose_action",
-     "",
-     "You have priority on your turn: choose a play or pass",
      "COMBAT_DECLARE_BLOCKERS"
     ],
     "say": "Pass priority",
     "of": 2,
-    "then": 534
+    "then": 533
    },
    {
     "ask": [
@@ -6186,7 +6186,7 @@
     ],
     "say": "Activate June, Bounty Hunter: {1}, Sacrifice another creature: Create a Clue token. Activate only during your turn. (It's an artifact with \"{2}, Sacrifice this token: Draw a card.\")",
     "of": 2,
-    "then": 535
+    "then": 534
    },
    {
     "ask": [
@@ -6208,7 +6208,7 @@
     ],
     "say": "Pass priority",
     "of": 4,
-    "then": 537
+    "then": 536
    },
    {
     "ask": [
@@ -6219,7 +6219,7 @@
     ],
     "say": "Pass priority",
     "of": 4,
-    "then": 538
+    "then": 537
    },
    {
     "ask": [
@@ -6230,7 +6230,7 @@
     ],
     "say": "Cast War Squeak {R}",
     "of": 6,
-    "then": 539
+    "then": 538
    },
    {
     "ask": [
@@ -6241,7 +6241,7 @@
     ],
     "say": "Voice of Victory 1/3 (yours, Battlefield)",
     "of": 3,
-    "then": 540
+    "then": 539
    },
    {
     "ask": [
@@ -6252,7 +6252,7 @@
     ],
     "say": "Pass priority",
     "of": 2,
-    "then": 541
+    "then": 540
    },
    {
     "ask": [
@@ -6263,7 +6263,7 @@
     ],
     "say": "Pass priority (go on to the next step)",
     "of": 2,
-    "then": 542
+    "then": 541
    },
    {
     "ask": [
@@ -6272,9 +6272,9 @@
      "Declare attackers: one choice for each creature that can attack",
      "COMBAT_DECLARE_ATTACKERS"
     ],
-    "say": "June, Bounty Hunter 2/2: Don't attack / Vengeful Bloodwitch 1/1 [Hexproof, Indestructible]: Don't attack / Voice of Victory 2/4 [Haste, Mobilize:2]: Attack Azusa, 10 life, 0 untapped creature(s)",
+    "say": "June, Bounty Hunter 2/2: Don't attack / Vengeful Bloodwitch 1/1 [Hexproof, Indestructible]: Don't attack / Voice of Victory 2/4 [Haste, Mobilize 2]: Attack Azusa, 10 life, 0 untapped creature(s)",
     "of": 27,
-    "then": 543
+    "then": 542
    },
    {
     "ask": [
@@ -6285,7 +6285,7 @@
     ],
     "say": "Voice of Victory (trigger) / Team Avatar (trigger)",
     "of": 2,
-    "then": 544
+    "then": 543
    },
    {
     "ask": [
@@ -6295,6 +6295,17 @@
      "COMBAT_DECLARE_ATTACKERS"
     ],
     "say": "Pass priority",
+    "of": 2,
+    "then": 544
+   },
+   {
+    "ask": [
+     "choose_entity",
+     "Voice of Victory",
+     "Choose which defender to attack with Warrior Token",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Garruk, Veiled Butcher (Azusa's, Battlefield)",
     "of": 2,
     "then": 545
    },
@@ -6311,12 +6322,12 @@
    },
    {
     "ask": [
-     "choose_entity",
-     "Voice of Victory",
-     "Choose which defender to attack with Warrior Token",
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
      "COMBAT_DECLARE_ATTACKERS"
     ],
-    "say": "Garruk, Veiled Butcher (Azusa's, Battlefield)",
+    "say": "Pass priority",
     "of": 2,
     "then": 547
    },
@@ -6336,22 +6347,11 @@
      "choose_action",
      "",
      "You have priority on your turn: choose a play or pass",
-     "COMBAT_DECLARE_ATTACKERS"
-    ],
-    "say": "Pass priority",
-    "of": 2,
-    "then": 549
-   },
-   {
-    "ask": [
-     "choose_action",
-     "",
-     "You have priority on your turn: choose a play or pass",
      "COMBAT_DECLARE_BLOCKERS"
     ],
     "say": "Pass priority",
     "of": 2,
-    "then": 550
+    "then": 549
    },
    {
     "ask": [
@@ -6362,7 +6362,7 @@
     ],
     "say": "Activate June, Bounty Hunter: {1}, Sacrifice another creature: Create a Clue token. Activate only during your turn. (It's an artifact with \"{2}, Sacrifice this token: Draw a card.\")",
     "of": 2,
-    "then": 551
+    "then": 550
    },
    {
     "ask": [
@@ -6384,7 +6384,7 @@
     ],
     "say": "Pass priority",
     "of": 4,
-    "then": 553
+    "then": 552
    },
    {
     "ask": [
@@ -6395,7 +6395,7 @@
     ],
     "say": "Pass priority",
     "of": 4,
-    "then": 554
+    "then": 553
    },
    {
     "ask": [
@@ -6406,7 +6406,7 @@
     ],
     "say": "Cast War Squeak {R}",
     "of": 6,
-    "then": 555
+    "then": 554
    },
    {
     "ask": [
@@ -6417,7 +6417,7 @@
     ],
     "say": "Voice of Victory 1/3 (yours, Battlefield)",
     "of": 3,
-    "then": 556
+    "then": 555
    },
    {
     "ask": [
@@ -6428,7 +6428,7 @@
     ],
     "say": "Pass priority",
     "of": 2,
-    "then": 557
+    "then": 556
    },
    {
     "ask": [
@@ -6439,7 +6439,7 @@
     ],
     "say": "Pass priority (go on to the next step)",
     "of": 2,
-    "then": 558
+    "then": 557
    },
    {
     "ask": [
@@ -6448,9 +6448,9 @@
      "Declare attackers: one choice for each creature that can attack",
      "COMBAT_DECLARE_ATTACKERS"
     ],
-    "say": "June, Bounty Hunter 2/2: Don't attack / Vengeful Bloodwitch 1/1 [Hexproof, Indestructible]: Don't attack / Voice of Victory 2/4 [Haste, Mobilize:2]: Attack Azusa, 10 life, 0 untapped creature(s)",
+    "say": "June, Bounty Hunter 2/2: Don't attack / Vengeful Bloodwitch 1/1 [Hexproof, Indestructible]: Don't attack / Voice of Victory 2/4 [Haste, Mobilize 2]: Attack Azusa, 10 life, 0 untapped creature(s)",
     "of": 27,
-    "then": 559
+    "then": 558
    },
    {
     "ask": [
@@ -6461,7 +6461,7 @@
     ],
     "say": "Voice of Victory (trigger) / Team Avatar (trigger)",
     "of": 2,
-    "then": 560
+    "then": 559
    },
    {
     "ask": [
@@ -6471,6 +6471,17 @@
      "COMBAT_DECLARE_ATTACKERS"
     ],
     "say": "Pass priority",
+    "of": 2,
+    "then": 560
+   },
+   {
+    "ask": [
+     "choose_entity",
+     "Voice of Victory",
+     "Choose which defender to attack with Warrior Token",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Garruk, Veiled Butcher (Azusa's, Battlefield)",
     "of": 2,
     "then": 561
    },
@@ -6487,12 +6498,12 @@
    },
    {
     "ask": [
-     "choose_entity",
-     "Voice of Victory",
-     "Choose which defender to attack with Warrior Token",
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
      "COMBAT_DECLARE_ATTACKERS"
     ],
-    "say": "Garruk, Veiled Butcher (Azusa's, Battlefield)",
+    "say": "Pass priority",
     "of": 2,
     "then": 563
    },
@@ -6512,22 +6523,11 @@
      "choose_action",
      "",
      "You have priority on your turn: choose a play or pass",
-     "COMBAT_DECLARE_ATTACKERS"
-    ],
-    "say": "Pass priority",
-    "of": 2,
-    "then": 565
-   },
-   {
-    "ask": [
-     "choose_action",
-     "",
-     "You have priority on your turn: choose a play or pass",
      "COMBAT_DECLARE_BLOCKERS"
     ],
     "say": "Pass priority",
     "of": 2,
-    "then": 566
+    "then": 565
    },
    {
     "ask": [
@@ -6538,7 +6538,7 @@
     ],
     "say": "Activate June, Bounty Hunter: {1}, Sacrifice another creature: Create a Clue token. Activate only during your turn. (It's an artifact with \"{2}, Sacrifice this token: Draw a card.\")",
     "of": 2,
-    "then": 567
+    "then": 566
    },
    {
     "ask": [
@@ -6560,7 +6560,7 @@
     ],
     "say": "Pass priority",
     "of": 4,
-    "then": 569
+    "then": 568
    },
    {
     "ask": [
@@ -6571,7 +6571,7 @@
     ],
     "say": "Pass priority",
     "of": 4,
-    "then": 570
+    "then": 569
    },
    {
     "ask": [
@@ -6582,7 +6582,7 @@
     ],
     "say": "Cast War Squeak {R}",
     "of": 6,
-    "then": 571
+    "then": 570
    },
    {
     "ask": [
@@ -6593,7 +6593,7 @@
     ],
     "say": "Voice of Victory 1/3 (yours, Battlefield)",
     "of": 3,
-    "then": 572
+    "then": 571
    },
    {
     "ask": [
@@ -6604,7 +6604,7 @@
     ],
     "say": "Pass priority",
     "of": 2,
-    "then": 573
+    "then": 572
    },
    {
     "ask": [
@@ -6615,7 +6615,7 @@
     ],
     "say": "Pass priority (go on to the next step)",
     "of": 2,
-    "then": 574
+    "then": 573
    },
    {
     "ask": [
@@ -6624,9 +6624,9 @@
      "Declare attackers: one choice for each creature that can attack",
      "COMBAT_DECLARE_ATTACKERS"
     ],
-    "say": "June, Bounty Hunter 2/2: Don't attack / Vengeful Bloodwitch 1/1 [Hexproof, Indestructible]: Don't attack / Voice of Victory 2/4 [Haste, Mobilize:2]: Attack Azusa, 10 life, 0 untapped creature(s)",
+    "say": "June, Bounty Hunter 2/2: Don't attack / Vengeful Bloodwitch 1/1 [Hexproof, Indestructible]: Don't attack / Voice of Victory 2/4 [Haste, Mobilize 2]: Attack Azusa, 10 life, 0 untapped creature(s)",
     "of": 27,
-    "then": 575
+    "then": 574
    },
    {
     "ask": [
@@ -6637,7 +6637,7 @@
     ],
     "say": "Voice of Victory (trigger) / Team Avatar (trigger)",
     "of": 2,
-    "then": 576
+    "then": 575
    },
    {
     "ask": [
@@ -6647,6 +6647,17 @@
      "COMBAT_DECLARE_ATTACKERS"
     ],
     "say": "Pass priority",
+    "of": 2,
+    "then": 576
+   },
+   {
+    "ask": [
+     "choose_entity",
+     "Voice of Victory",
+     "Choose which defender to attack with Warrior Token",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Garruk, Veiled Butcher (Azusa's, Battlefield)",
     "of": 2,
     "then": 577
    },
@@ -6663,12 +6674,12 @@
    },
    {
     "ask": [
-     "choose_entity",
-     "Voice of Victory",
-     "Choose which defender to attack with Warrior Token",
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
      "COMBAT_DECLARE_ATTACKERS"
     ],
-    "say": "Garruk, Veiled Butcher (Azusa's, Battlefield)",
+    "say": "Pass priority",
     "of": 2,
     "then": 579
    },
@@ -6688,22 +6699,11 @@
      "choose_action",
      "",
      "You have priority on your turn: choose a play or pass",
-     "COMBAT_DECLARE_ATTACKERS"
-    ],
-    "say": "Pass priority",
-    "of": 2,
-    "then": 581
-   },
-   {
-    "ask": [
-     "choose_action",
-     "",
-     "You have priority on your turn: choose a play or pass",
      "COMBAT_DECLARE_BLOCKERS"
     ],
     "say": "Pass priority",
     "of": 2,
-    "then": 582
+    "then": 581
    },
    {
     "ask": [
@@ -6714,7 +6714,7 @@
     ],
     "say": "Activate June, Bounty Hunter: {1}, Sacrifice another creature: Create a Clue token. Activate only during your turn. (It's an artifact with \"{2}, Sacrifice this token: Draw a card.\")",
     "of": 2,
-    "then": 583
+    "then": 582
    },
    {
     "ask": [
@@ -6736,7 +6736,7 @@
     ],
     "say": "Pass priority",
     "of": 4,
-    "then": 585
+    "then": 584
    },
    {
     "ask": [
@@ -6747,7 +6747,7 @@
     ],
     "say": "Pass priority",
     "of": 4,
-    "then": 586
+    "then": 585
    },
    {
     "ask": [
@@ -6758,7 +6758,7 @@
     ],
     "say": "Cast War Squeak {R}",
     "of": 6,
-    "then": 587
+    "then": 586
    },
    {
     "ask": [
@@ -6769,7 +6769,7 @@
     ],
     "say": "Voice of Victory 1/3 (yours, Battlefield)",
     "of": 3,
-    "then": 588
+    "then": 587
    },
    {
     "ask": [
@@ -6780,7 +6780,7 @@
     ],
     "say": "Pass priority",
     "of": 2,
-    "then": 589
+    "then": 588
    },
    {
     "ask": [
@@ -6791,7 +6791,7 @@
     ],
     "say": "Pass priority (go on to the next step)",
     "of": 2,
-    "then": 590
+    "then": 589
    },
    {
     "ask": [
@@ -6800,9 +6800,9 @@
      "Declare attackers: one choice for each creature that can attack",
      "COMBAT_DECLARE_ATTACKERS"
     ],
-    "say": "June, Bounty Hunter 2/2: Don't attack / Vengeful Bloodwitch 1/1 [Hexproof, Indestructible]: Don't attack / Voice of Victory 2/4 [Haste, Mobilize:2]: Attack Azusa, 10 life, 0 untapped creature(s)",
+    "say": "June, Bounty Hunter 2/2: Don't attack / Vengeful Bloodwitch 1/1 [Hexproof, Indestructible]: Don't attack / Voice of Victory 2/4 [Haste, Mobilize 2]: Attack Azusa, 10 life, 0 untapped creature(s)",
     "of": 27,
-    "then": 591
+    "then": 590
    },
    {
     "ask": [
@@ -6813,7 +6813,7 @@
     ],
     "say": "Voice of Victory (trigger) / Team Avatar (trigger)",
     "of": 2,
-    "then": 592
+    "then": 591
    },
    {
     "ask": [
@@ -6823,6 +6823,17 @@
      "COMBAT_DECLARE_ATTACKERS"
     ],
     "say": "Pass priority",
+    "of": 2,
+    "then": 592
+   },
+   {
+    "ask": [
+     "choose_entity",
+     "Voice of Victory",
+     "Choose which defender to attack with Warrior Token",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Garruk, Veiled Butcher (Azusa's, Battlefield)",
     "of": 2,
     "then": 593
    },
@@ -6839,12 +6850,12 @@
    },
    {
     "ask": [
-     "choose_entity",
-     "Voice of Victory",
-     "Choose which defender to attack with Warrior Token",
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
      "COMBAT_DECLARE_ATTACKERS"
     ],
-    "say": "Garruk, Veiled Butcher (Azusa's, Battlefield)",
+    "say": "Pass priority",
     "of": 2,
     "then": 595
    },
@@ -6864,22 +6875,11 @@
      "choose_action",
      "",
      "You have priority on your turn: choose a play or pass",
-     "COMBAT_DECLARE_ATTACKERS"
-    ],
-    "say": "Pass priority",
-    "of": 2,
-    "then": 597
-   },
-   {
-    "ask": [
-     "choose_action",
-     "",
-     "You have priority on your turn: choose a play or pass",
      "COMBAT_DECLARE_BLOCKERS"
     ],
     "say": "Pass priority",
     "of": 2,
-    "then": 598
+    "then": 597
    },
    {
     "ask": [
@@ -6890,7 +6890,7 @@
     ],
     "say": "Activate June, Bounty Hunter: {1}, Sacrifice another creature: Create a Clue token. Activate only during your turn. (It's an artifact with \"{2}, Sacrifice this token: Draw a card.\")",
     "of": 2,
-    "then": 599
+    "then": 598
    },
    {
     "ask": [
@@ -6912,7 +6912,7 @@
     ],
     "say": "Pass priority",
     "of": 4,
-    "then": 601
+    "then": 600
    },
    {
     "ask": [
@@ -6923,7 +6923,7 @@
     ],
     "say": "Pass priority",
     "of": 4,
-    "then": 602
+    "then": 601
    },
    {
     "ask": [
@@ -6934,7 +6934,7 @@
     ],
     "say": "Cast War Squeak {R}",
     "of": 6,
-    "then": 603
+    "then": 602
    },
    {
     "ask": [
@@ -6945,7 +6945,7 @@
     ],
     "say": "Voice of Victory 1/3 (yours, Battlefield)",
     "of": 3,
-    "then": 604
+    "then": 603
    },
    {
     "ask": [
@@ -6956,7 +6956,7 @@
     ],
     "say": "Pass priority",
     "of": 2,
-    "then": 605
+    "then": 604
    },
    {
     "ask": [
@@ -6967,7 +6967,7 @@
     ],
     "say": "Pass priority (go on to the next step)",
     "of": 2,
-    "then": 606
+    "then": 605
    },
    {
     "ask": [
@@ -6976,9 +6976,9 @@
      "Declare attackers: one choice for each creature that can attack",
      "COMBAT_DECLARE_ATTACKERS"
     ],
-    "say": "June, Bounty Hunter 2/2: Don't attack / Vengeful Bloodwitch 1/1 [Hexproof, Indestructible]: Don't attack / Voice of Victory 2/4 [Haste, Mobilize:2]: Attack Azusa, 10 life, 0 untapped creature(s)",
+    "say": "June, Bounty Hunter 2/2: Don't attack / Vengeful Bloodwitch 1/1 [Hexproof, Indestructible]: Don't attack / Voice of Victory 2/4 [Haste, Mobilize 2]: Attack Azusa, 10 life, 0 untapped creature(s)",
     "of": 27,
-    "then": 607
+    "then": 606
    },
    {
     "ask": [
@@ -6989,7 +6989,7 @@
     ],
     "say": "Voice of Victory (trigger) / Team Avatar (trigger)",
     "of": 2,
-    "then": 608
+    "then": 607
    },
    {
     "ask": [
@@ -6999,6 +6999,17 @@
      "COMBAT_DECLARE_ATTACKERS"
     ],
     "say": "Pass priority",
+    "of": 2,
+    "then": 608
+   },
+   {
+    "ask": [
+     "choose_entity",
+     "Voice of Victory",
+     "Choose which defender to attack with Warrior Token",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Garruk, Veiled Butcher (Azusa's, Battlefield)",
     "of": 2,
     "then": 609
    },
@@ -7015,12 +7026,12 @@
    },
    {
     "ask": [
-     "choose_entity",
-     "Voice of Victory",
-     "Choose which defender to attack with Warrior Token",
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
      "COMBAT_DECLARE_ATTACKERS"
     ],
-    "say": "Garruk, Veiled Butcher (Azusa's, Battlefield)",
+    "say": "Pass priority",
     "of": 2,
     "then": 611
    },
@@ -7040,22 +7051,11 @@
      "choose_action",
      "",
      "You have priority on your turn: choose a play or pass",
-     "COMBAT_DECLARE_ATTACKERS"
-    ],
-    "say": "Pass priority",
-    "of": 2,
-    "then": 613
-   },
-   {
-    "ask": [
-     "choose_action",
-     "",
-     "You have priority on your turn: choose a play or pass",
      "COMBAT_DECLARE_BLOCKERS"
     ],
     "say": "Pass priority",
     "of": 2,
-    "then": 614
+    "then": 613
    },
    {
     "ask": [
@@ -7066,7 +7066,7 @@
     ],
     "say": "Activate June, Bounty Hunter: {1}, Sacrifice another creature: Create a Clue token. Activate only during your turn. (It's an artifact with \"{2}, Sacrifice this token: Draw a card.\")",
     "of": 2,
-    "then": 615
+    "then": 614
    },
    {
     "ask": [
@@ -7088,7 +7088,7 @@
     ],
     "say": "Cast Erode {W}",
     "of": 5,
-    "then": 617
+    "then": 616
    },
    {
     "ask": [
@@ -7099,7 +7099,7 @@
     ],
     "say": "Beast Token 4/4 (Azusa's, Battlefield)",
     "of": 4,
-    "then": 618
+    "then": 617
    },
    {
     "ask": [
@@ -7110,7 +7110,7 @@
     ],
     "say": "Pass priority",
     "of": 4,
-    "then": 619
+    "then": 618
    },
    {
     "ask": [
@@ -7120,8 +7120,8 @@
      "MAIN1"
     ],
     "if": {
-     "Yes": 620,
-     "No": 717
+     "Yes": 619,
+     "No": 716
     }
    },
    {
@@ -7132,13 +7132,24 @@
      "MAIN1"
     ],
     "if": {
-     "Forest — Basic Land - Forest (2 copies)": 621,
-     "Island — Basic Land - Island (2 copies)": 637,
-     "Mountain — Basic Land - Mountain (2 copies)": 653,
-     "Plains — Basic Land - Plains (2 copies)": 669,
-     "Swamp — Basic Land - Swamp (2 copies)": 685,
-     "": 701
+     "Forest — Basic Land - Forest (2 copies)": 620,
+     "Island — Basic Land - Island (2 copies)": 636,
+     "Mountain — Basic Land - Mountain (2 copies)": 652,
+     "Plains — Basic Land - Plains (2 copies)": 668,
+     "Swamp — Basic Land - Swamp (2 copies)": 684,
+     "": 700
     }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 4,
+    "then": 621
    },
    {
     "ask": [
@@ -7155,23 +7166,12 @@
     "ask": [
      "choose_action",
      "",
-     "You have priority on your turn: choose a play or pass",
-     "MAIN1"
-    ],
-    "say": "Pass priority",
-    "of": 4,
-    "then": 623
-   },
-   {
-    "ask": [
-     "choose_action",
-     "",
      "Your main phase, the stack is empty: choose a play or pass",
      "MAIN1"
     ],
     "say": "Cast War Squeak {R}",
     "of": 6,
-    "then": 624
+    "then": 623
    },
    {
     "ask": [
@@ -7182,7 +7182,7 @@
     ],
     "say": "Voice of Victory 1/3 (yours, Battlefield)",
     "of": 3,
-    "then": 625
+    "then": 624
    },
    {
     "ask": [
@@ -7193,7 +7193,7 @@
     ],
     "say": "Pass priority",
     "of": 2,
-    "then": 626
+    "then": 625
    },
    {
     "ask": [
@@ -7204,7 +7204,7 @@
     ],
     "say": "Pass priority (go on to the next step)",
     "of": 2,
-    "then": 627
+    "then": 626
    },
    {
     "ask": [
@@ -7213,9 +7213,9 @@
      "Declare attackers: one choice for each creature that can attack",
      "COMBAT_DECLARE_ATTACKERS"
     ],
-    "say": "June, Bounty Hunter 2/2: Don't attack / Vengeful Bloodwitch 1/1: Don't attack / Voice of Victory 2/4 [Haste, Mobilize:2]: Attack Azusa, 10 life, 0 untapped creature(s)",
+    "say": "June, Bounty Hunter 2/2: Don't attack / Vengeful Bloodwitch 1/1: Don't attack / Voice of Victory 2/4 [Haste, Mobilize 2]: Attack Azusa, 10 life, 0 untapped creature(s)",
     "of": 27,
-    "then": 628
+    "then": 627
    },
    {
     "ask": [
@@ -7226,7 +7226,7 @@
     ],
     "say": "Voice of Victory (trigger) / Team Avatar (trigger)",
     "of": 2,
-    "then": 629
+    "then": 628
    },
    {
     "ask": [
@@ -7236,6 +7236,17 @@
      "COMBAT_DECLARE_ATTACKERS"
     ],
     "say": "Pass priority",
+    "of": 2,
+    "then": 629
+   },
+   {
+    "ask": [
+     "choose_entity",
+     "Voice of Victory",
+     "Choose which defender to attack with Warrior Token",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Garruk, Veiled Butcher (Azusa's, Battlefield)",
     "of": 2,
     "then": 630
    },
@@ -7252,12 +7263,12 @@
    },
    {
     "ask": [
-     "choose_entity",
-     "Voice of Victory",
-     "Choose which defender to attack with Warrior Token",
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
      "COMBAT_DECLARE_ATTACKERS"
     ],
-    "say": "Garruk, Veiled Butcher (Azusa's, Battlefield)",
+    "say": "Pass priority",
     "of": 2,
     "then": 632
    },
@@ -7277,22 +7288,11 @@
      "choose_action",
      "",
      "You have priority on your turn: choose a play or pass",
-     "COMBAT_DECLARE_ATTACKERS"
-    ],
-    "say": "Pass priority",
-    "of": 2,
-    "then": 634
-   },
-   {
-    "ask": [
-     "choose_action",
-     "",
-     "You have priority on your turn: choose a play or pass",
      "COMBAT_DECLARE_BLOCKERS"
     ],
     "say": "Pass priority",
     "of": 2,
-    "then": 635
+    "then": 634
    },
    {
     "ask": [
@@ -7303,7 +7303,7 @@
     ],
     "say": "Activate June, Bounty Hunter: {1}, Sacrifice another creature: Create a Clue token. Activate only during your turn. (It's an artifact with \"{2}, Sacrifice this token: Draw a card.\")",
     "of": 2,
-    "then": 636
+    "then": 635
    },
    {
     "ask": [
@@ -7325,7 +7325,7 @@
     ],
     "say": "Pass priority",
     "of": 4,
-    "then": 638
+    "then": 637
    },
    {
     "ask": [
@@ -7336,7 +7336,7 @@
     ],
     "say": "Pass priority",
     "of": 4,
-    "then": 639
+    "then": 638
    },
    {
     "ask": [
@@ -7347,7 +7347,7 @@
     ],
     "say": "Cast War Squeak {R}",
     "of": 6,
-    "then": 640
+    "then": 639
    },
    {
     "ask": [
@@ -7358,7 +7358,7 @@
     ],
     "say": "Voice of Victory 1/3 (yours, Battlefield)",
     "of": 3,
-    "then": 641
+    "then": 640
    },
    {
     "ask": [
@@ -7369,7 +7369,7 @@
     ],
     "say": "Pass priority",
     "of": 2,
-    "then": 642
+    "then": 641
    },
    {
     "ask": [
@@ -7380,7 +7380,7 @@
     ],
     "say": "Pass priority (go on to the next step)",
     "of": 2,
-    "then": 643
+    "then": 642
    },
    {
     "ask": [
@@ -7389,9 +7389,9 @@
      "Declare attackers: one choice for each creature that can attack",
      "COMBAT_DECLARE_ATTACKERS"
     ],
-    "say": "June, Bounty Hunter 2/2: Don't attack / Vengeful Bloodwitch 1/1: Don't attack / Voice of Victory 2/4 [Haste, Mobilize:2]: Attack Azusa, 10 life, 0 untapped creature(s)",
+    "say": "June, Bounty Hunter 2/2: Don't attack / Vengeful Bloodwitch 1/1: Don't attack / Voice of Victory 2/4 [Haste, Mobilize 2]: Attack Azusa, 10 life, 0 untapped creature(s)",
     "of": 27,
-    "then": 644
+    "then": 643
    },
    {
     "ask": [
@@ -7402,7 +7402,7 @@
     ],
     "say": "Voice of Victory (trigger) / Team Avatar (trigger)",
     "of": 2,
-    "then": 645
+    "then": 644
    },
    {
     "ask": [
@@ -7412,6 +7412,17 @@
      "COMBAT_DECLARE_ATTACKERS"
     ],
     "say": "Pass priority",
+    "of": 2,
+    "then": 645
+   },
+   {
+    "ask": [
+     "choose_entity",
+     "Voice of Victory",
+     "Choose which defender to attack with Warrior Token",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Garruk, Veiled Butcher (Azusa's, Battlefield)",
     "of": 2,
     "then": 646
    },
@@ -7428,12 +7439,12 @@
    },
    {
     "ask": [
-     "choose_entity",
-     "Voice of Victory",
-     "Choose which defender to attack with Warrior Token",
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
      "COMBAT_DECLARE_ATTACKERS"
     ],
-    "say": "Garruk, Veiled Butcher (Azusa's, Battlefield)",
+    "say": "Pass priority",
     "of": 2,
     "then": 648
    },
@@ -7453,22 +7464,11 @@
      "choose_action",
      "",
      "You have priority on your turn: choose a play or pass",
-     "COMBAT_DECLARE_ATTACKERS"
-    ],
-    "say": "Pass priority",
-    "of": 2,
-    "then": 650
-   },
-   {
-    "ask": [
-     "choose_action",
-     "",
-     "You have priority on your turn: choose a play or pass",
      "COMBAT_DECLARE_BLOCKERS"
     ],
     "say": "Pass priority",
     "of": 2,
-    "then": 651
+    "then": 650
    },
    {
     "ask": [
@@ -7479,7 +7479,7 @@
     ],
     "say": "Activate June, Bounty Hunter: {1}, Sacrifice another creature: Create a Clue token. Activate only during your turn. (It's an artifact with \"{2}, Sacrifice this token: Draw a card.\")",
     "of": 2,
-    "then": 652
+    "then": 651
    },
    {
     "ask": [
@@ -7501,7 +7501,7 @@
     ],
     "say": "Pass priority",
     "of": 4,
-    "then": 654
+    "then": 653
    },
    {
     "ask": [
@@ -7512,7 +7512,7 @@
     ],
     "say": "Pass priority",
     "of": 4,
-    "then": 655
+    "then": 654
    },
    {
     "ask": [
@@ -7523,7 +7523,7 @@
     ],
     "say": "Cast War Squeak {R}",
     "of": 6,
-    "then": 656
+    "then": 655
    },
    {
     "ask": [
@@ -7534,7 +7534,7 @@
     ],
     "say": "Voice of Victory 1/3 (yours, Battlefield)",
     "of": 3,
-    "then": 657
+    "then": 656
    },
    {
     "ask": [
@@ -7545,7 +7545,7 @@
     ],
     "say": "Pass priority",
     "of": 2,
-    "then": 658
+    "then": 657
    },
    {
     "ask": [
@@ -7556,7 +7556,7 @@
     ],
     "say": "Pass priority (go on to the next step)",
     "of": 2,
-    "then": 659
+    "then": 658
    },
    {
     "ask": [
@@ -7565,9 +7565,9 @@
      "Declare attackers: one choice for each creature that can attack",
      "COMBAT_DECLARE_ATTACKERS"
     ],
-    "say": "June, Bounty Hunter 2/2: Don't attack / Vengeful Bloodwitch 1/1: Don't attack / Voice of Victory 2/4 [Haste, Mobilize:2]: Attack Azusa, 10 life, 0 untapped creature(s)",
+    "say": "June, Bounty Hunter 2/2: Don't attack / Vengeful Bloodwitch 1/1: Don't attack / Voice of Victory 2/4 [Haste, Mobilize 2]: Attack Azusa, 10 life, 0 untapped creature(s)",
     "of": 27,
-    "then": 660
+    "then": 659
    },
    {
     "ask": [
@@ -7578,7 +7578,7 @@
     ],
     "say": "Voice of Victory (trigger) / Team Avatar (trigger)",
     "of": 2,
-    "then": 661
+    "then": 660
    },
    {
     "ask": [
@@ -7588,6 +7588,17 @@
      "COMBAT_DECLARE_ATTACKERS"
     ],
     "say": "Pass priority",
+    "of": 2,
+    "then": 661
+   },
+   {
+    "ask": [
+     "choose_entity",
+     "Voice of Victory",
+     "Choose which defender to attack with Warrior Token",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Garruk, Veiled Butcher (Azusa's, Battlefield)",
     "of": 2,
     "then": 662
    },
@@ -7604,12 +7615,12 @@
    },
    {
     "ask": [
-     "choose_entity",
-     "Voice of Victory",
-     "Choose which defender to attack with Warrior Token",
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
      "COMBAT_DECLARE_ATTACKERS"
     ],
-    "say": "Garruk, Veiled Butcher (Azusa's, Battlefield)",
+    "say": "Pass priority",
     "of": 2,
     "then": 664
    },
@@ -7629,22 +7640,11 @@
      "choose_action",
      "",
      "You have priority on your turn: choose a play or pass",
-     "COMBAT_DECLARE_ATTACKERS"
-    ],
-    "say": "Pass priority",
-    "of": 2,
-    "then": 666
-   },
-   {
-    "ask": [
-     "choose_action",
-     "",
-     "You have priority on your turn: choose a play or pass",
      "COMBAT_DECLARE_BLOCKERS"
     ],
     "say": "Pass priority",
     "of": 2,
-    "then": 667
+    "then": 666
    },
    {
     "ask": [
@@ -7655,7 +7655,7 @@
     ],
     "say": "Activate June, Bounty Hunter: {1}, Sacrifice another creature: Create a Clue token. Activate only during your turn. (It's an artifact with \"{2}, Sacrifice this token: Draw a card.\")",
     "of": 2,
-    "then": 668
+    "then": 667
    },
    {
     "ask": [
@@ -7677,7 +7677,7 @@
     ],
     "say": "Pass priority",
     "of": 4,
-    "then": 670
+    "then": 669
    },
    {
     "ask": [
@@ -7688,7 +7688,7 @@
     ],
     "say": "Pass priority",
     "of": 4,
-    "then": 671
+    "then": 670
    },
    {
     "ask": [
@@ -7699,7 +7699,7 @@
     ],
     "say": "Cast War Squeak {R}",
     "of": 6,
-    "then": 672
+    "then": 671
    },
    {
     "ask": [
@@ -7710,7 +7710,7 @@
     ],
     "say": "Voice of Victory 1/3 (yours, Battlefield)",
     "of": 3,
-    "then": 673
+    "then": 672
    },
    {
     "ask": [
@@ -7721,7 +7721,7 @@
     ],
     "say": "Pass priority",
     "of": 2,
-    "then": 674
+    "then": 673
    },
    {
     "ask": [
@@ -7732,7 +7732,7 @@
     ],
     "say": "Pass priority (go on to the next step)",
     "of": 2,
-    "then": 675
+    "then": 674
    },
    {
     "ask": [
@@ -7741,9 +7741,9 @@
      "Declare attackers: one choice for each creature that can attack",
      "COMBAT_DECLARE_ATTACKERS"
     ],
-    "say": "June, Bounty Hunter 2/2: Don't attack / Vengeful Bloodwitch 1/1: Don't attack / Voice of Victory 2/4 [Haste, Mobilize:2]: Attack Azusa, 10 life, 0 untapped creature(s)",
+    "say": "June, Bounty Hunter 2/2: Don't attack / Vengeful Bloodwitch 1/1: Don't attack / Voice of Victory 2/4 [Haste, Mobilize 2]: Attack Azusa, 10 life, 0 untapped creature(s)",
     "of": 27,
-    "then": 676
+    "then": 675
    },
    {
     "ask": [
@@ -7754,7 +7754,7 @@
     ],
     "say": "Voice of Victory (trigger) / Team Avatar (trigger)",
     "of": 2,
-    "then": 677
+    "then": 676
    },
    {
     "ask": [
@@ -7764,6 +7764,17 @@
      "COMBAT_DECLARE_ATTACKERS"
     ],
     "say": "Pass priority",
+    "of": 2,
+    "then": 677
+   },
+   {
+    "ask": [
+     "choose_entity",
+     "Voice of Victory",
+     "Choose which defender to attack with Warrior Token",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Garruk, Veiled Butcher (Azusa's, Battlefield)",
     "of": 2,
     "then": 678
    },
@@ -7780,12 +7791,12 @@
    },
    {
     "ask": [
-     "choose_entity",
-     "Voice of Victory",
-     "Choose which defender to attack with Warrior Token",
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
      "COMBAT_DECLARE_ATTACKERS"
     ],
-    "say": "Garruk, Veiled Butcher (Azusa's, Battlefield)",
+    "say": "Pass priority",
     "of": 2,
     "then": 680
    },
@@ -7805,22 +7816,11 @@
      "choose_action",
      "",
      "You have priority on your turn: choose a play or pass",
-     "COMBAT_DECLARE_ATTACKERS"
-    ],
-    "say": "Pass priority",
-    "of": 2,
-    "then": 682
-   },
-   {
-    "ask": [
-     "choose_action",
-     "",
-     "You have priority on your turn: choose a play or pass",
      "COMBAT_DECLARE_BLOCKERS"
     ],
     "say": "Pass priority",
     "of": 2,
-    "then": 683
+    "then": 682
    },
    {
     "ask": [
@@ -7831,7 +7831,7 @@
     ],
     "say": "Activate June, Bounty Hunter: {1}, Sacrifice another creature: Create a Clue token. Activate only during your turn. (It's an artifact with \"{2}, Sacrifice this token: Draw a card.\")",
     "of": 2,
-    "then": 684
+    "then": 683
    },
    {
     "ask": [
@@ -7853,7 +7853,7 @@
     ],
     "say": "Pass priority",
     "of": 4,
-    "then": 686
+    "then": 685
    },
    {
     "ask": [
@@ -7864,7 +7864,7 @@
     ],
     "say": "Pass priority",
     "of": 4,
-    "then": 687
+    "then": 686
    },
    {
     "ask": [
@@ -7875,7 +7875,7 @@
     ],
     "say": "Cast War Squeak {R}",
     "of": 6,
-    "then": 688
+    "then": 687
    },
    {
     "ask": [
@@ -7886,7 +7886,7 @@
     ],
     "say": "Voice of Victory 1/3 (yours, Battlefield)",
     "of": 3,
-    "then": 689
+    "then": 688
    },
    {
     "ask": [
@@ -7897,7 +7897,7 @@
     ],
     "say": "Pass priority",
     "of": 2,
-    "then": 690
+    "then": 689
    },
    {
     "ask": [
@@ -7908,7 +7908,7 @@
     ],
     "say": "Pass priority (go on to the next step)",
     "of": 2,
-    "then": 691
+    "then": 690
    },
    {
     "ask": [
@@ -7917,9 +7917,9 @@
      "Declare attackers: one choice for each creature that can attack",
      "COMBAT_DECLARE_ATTACKERS"
     ],
-    "say": "June, Bounty Hunter 2/2: Don't attack / Vengeful Bloodwitch 1/1: Don't attack / Voice of Victory 2/4 [Haste, Mobilize:2]: Attack Azusa, 10 life, 0 untapped creature(s)",
+    "say": "June, Bounty Hunter 2/2: Don't attack / Vengeful Bloodwitch 1/1: Don't attack / Voice of Victory 2/4 [Haste, Mobilize 2]: Attack Azusa, 10 life, 0 untapped creature(s)",
     "of": 27,
-    "then": 692
+    "then": 691
    },
    {
     "ask": [
@@ -7930,7 +7930,7 @@
     ],
     "say": "Voice of Victory (trigger) / Team Avatar (trigger)",
     "of": 2,
-    "then": 693
+    "then": 692
    },
    {
     "ask": [
@@ -7940,6 +7940,17 @@
      "COMBAT_DECLARE_ATTACKERS"
     ],
     "say": "Pass priority",
+    "of": 2,
+    "then": 693
+   },
+   {
+    "ask": [
+     "choose_entity",
+     "Voice of Victory",
+     "Choose which defender to attack with Warrior Token",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Garruk, Veiled Butcher (Azusa's, Battlefield)",
     "of": 2,
     "then": 694
    },
@@ -7956,12 +7967,12 @@
    },
    {
     "ask": [
-     "choose_entity",
-     "Voice of Victory",
-     "Choose which defender to attack with Warrior Token",
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
      "COMBAT_DECLARE_ATTACKERS"
     ],
-    "say": "Garruk, Veiled Butcher (Azusa's, Battlefield)",
+    "say": "Pass priority",
     "of": 2,
     "then": 696
    },
@@ -7981,22 +7992,11 @@
      "choose_action",
      "",
      "You have priority on your turn: choose a play or pass",
-     "COMBAT_DECLARE_ATTACKERS"
-    ],
-    "say": "Pass priority",
-    "of": 2,
-    "then": 698
-   },
-   {
-    "ask": [
-     "choose_action",
-     "",
-     "You have priority on your turn: choose a play or pass",
      "COMBAT_DECLARE_BLOCKERS"
     ],
     "say": "Pass priority",
     "of": 2,
-    "then": 699
+    "then": 698
    },
    {
     "ask": [
@@ -8007,7 +8007,7 @@
     ],
     "say": "Activate June, Bounty Hunter: {1}, Sacrifice another creature: Create a Clue token. Activate only during your turn. (It's an artifact with \"{2}, Sacrifice this token: Draw a card.\")",
     "of": 2,
-    "then": 700
+    "then": 699
    },
    {
     "ask": [
@@ -8029,7 +8029,7 @@
     ],
     "say": "Pass priority",
     "of": 4,
-    "then": 702
+    "then": 701
    },
    {
     "ask": [
@@ -8040,7 +8040,7 @@
     ],
     "say": "Pass priority",
     "of": 4,
-    "then": 703
+    "then": 702
    },
    {
     "ask": [
@@ -8051,7 +8051,7 @@
     ],
     "say": "Cast War Squeak {R}",
     "of": 6,
-    "then": 704
+    "then": 703
    },
    {
     "ask": [
@@ -8062,7 +8062,7 @@
     ],
     "say": "Voice of Victory 1/3 (yours, Battlefield)",
     "of": 3,
-    "then": 705
+    "then": 704
    },
    {
     "ask": [
@@ -8073,7 +8073,7 @@
     ],
     "say": "Pass priority",
     "of": 2,
-    "then": 706
+    "then": 705
    },
    {
     "ask": [
@@ -8084,7 +8084,7 @@
     ],
     "say": "Pass priority (go on to the next step)",
     "of": 2,
-    "then": 707
+    "then": 706
    },
    {
     "ask": [
@@ -8093,9 +8093,9 @@
      "Declare attackers: one choice for each creature that can attack",
      "COMBAT_DECLARE_ATTACKERS"
     ],
-    "say": "June, Bounty Hunter 2/2: Don't attack / Vengeful Bloodwitch 1/1: Don't attack / Voice of Victory 2/4 [Haste, Mobilize:2]: Attack Azusa, 10 life, 0 untapped creature(s)",
+    "say": "June, Bounty Hunter 2/2: Don't attack / Vengeful Bloodwitch 1/1: Don't attack / Voice of Victory 2/4 [Haste, Mobilize 2]: Attack Azusa, 10 life, 0 untapped creature(s)",
     "of": 27,
-    "then": 708
+    "then": 707
    },
    {
     "ask": [
@@ -8106,7 +8106,7 @@
     ],
     "say": "Voice of Victory (trigger) / Team Avatar (trigger)",
     "of": 2,
-    "then": 709
+    "then": 708
    },
    {
     "ask": [
@@ -8116,6 +8116,17 @@
      "COMBAT_DECLARE_ATTACKERS"
     ],
     "say": "Pass priority",
+    "of": 2,
+    "then": 709
+   },
+   {
+    "ask": [
+     "choose_entity",
+     "Voice of Victory",
+     "Choose which defender to attack with Warrior Token",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Garruk, Veiled Butcher (Azusa's, Battlefield)",
     "of": 2,
     "then": 710
    },
@@ -8132,12 +8143,12 @@
    },
    {
     "ask": [
-     "choose_entity",
-     "Voice of Victory",
-     "Choose which defender to attack with Warrior Token",
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
      "COMBAT_DECLARE_ATTACKERS"
     ],
-    "say": "Garruk, Veiled Butcher (Azusa's, Battlefield)",
+    "say": "Pass priority",
     "of": 2,
     "then": 712
    },
@@ -8157,22 +8168,11 @@
      "choose_action",
      "",
      "You have priority on your turn: choose a play or pass",
-     "COMBAT_DECLARE_ATTACKERS"
-    ],
-    "say": "Pass priority",
-    "of": 2,
-    "then": 714
-   },
-   {
-    "ask": [
-     "choose_action",
-     "",
-     "You have priority on your turn: choose a play or pass",
      "COMBAT_DECLARE_BLOCKERS"
     ],
     "say": "Pass priority",
     "of": 2,
-    "then": 715
+    "then": 714
    },
    {
     "ask": [
@@ -8183,7 +8183,7 @@
     ],
     "say": "Activate June, Bounty Hunter: {1}, Sacrifice another creature: Create a Clue token. Activate only during your turn. (It's an artifact with \"{2}, Sacrifice this token: Draw a card.\")",
     "of": 2,
-    "then": 716
+    "then": 715
    },
    {
     "ask": [
@@ -8205,7 +8205,7 @@
     ],
     "say": "Pass priority",
     "of": 4,
-    "then": 718
+    "then": 717
    },
    {
     "ask": [
@@ -8216,7 +8216,7 @@
     ],
     "say": "Pass priority",
     "of": 4,
-    "then": 719
+    "then": 718
    },
    {
     "ask": [
@@ -8227,7 +8227,7 @@
     ],
     "say": "Cast War Squeak {R}",
     "of": 6,
-    "then": 720
+    "then": 719
    },
    {
     "ask": [
@@ -8238,7 +8238,7 @@
     ],
     "say": "Voice of Victory 1/3 (yours, Battlefield)",
     "of": 3,
-    "then": 721
+    "then": 720
    },
    {
     "ask": [
@@ -8249,7 +8249,7 @@
     ],
     "say": "Pass priority",
     "of": 2,
-    "then": 722
+    "then": 721
    },
    {
     "ask": [
@@ -8260,7 +8260,7 @@
     ],
     "say": "Pass priority (go on to the next step)",
     "of": 2,
-    "then": 723
+    "then": 722
    },
    {
     "ask": [
@@ -8269,9 +8269,9 @@
      "Declare attackers: one choice for each creature that can attack",
      "COMBAT_DECLARE_ATTACKERS"
     ],
-    "say": "June, Bounty Hunter 2/2: Don't attack / Vengeful Bloodwitch 1/1: Don't attack / Voice of Victory 2/4 [Haste, Mobilize:2]: Attack Azusa, 10 life, 0 untapped creature(s)",
+    "say": "June, Bounty Hunter 2/2: Don't attack / Vengeful Bloodwitch 1/1: Don't attack / Voice of Victory 2/4 [Haste, Mobilize 2]: Attack Azusa, 10 life, 0 untapped creature(s)",
     "of": 27,
-    "then": 724
+    "then": 723
    },
    {
     "ask": [
@@ -8282,7 +8282,7 @@
     ],
     "say": "Voice of Victory (trigger) / Team Avatar (trigger)",
     "of": 2,
-    "then": 725
+    "then": 724
    },
    {
     "ask": [
@@ -8292,6 +8292,17 @@
      "COMBAT_DECLARE_ATTACKERS"
     ],
     "say": "Pass priority",
+    "of": 2,
+    "then": 725
+   },
+   {
+    "ask": [
+     "choose_entity",
+     "Voice of Victory",
+     "Choose which defender to attack with Warrior Token",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Garruk, Veiled Butcher (Azusa's, Battlefield)",
     "of": 2,
     "then": 726
    },
@@ -8308,12 +8319,12 @@
    },
    {
     "ask": [
-     "choose_entity",
-     "Voice of Victory",
-     "Choose which defender to attack with Warrior Token",
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
      "COMBAT_DECLARE_ATTACKERS"
     ],
-    "say": "Garruk, Veiled Butcher (Azusa's, Battlefield)",
+    "say": "Pass priority",
     "of": 2,
     "then": 728
    },
@@ -8333,22 +8344,11 @@
      "choose_action",
      "",
      "You have priority on your turn: choose a play or pass",
-     "COMBAT_DECLARE_ATTACKERS"
-    ],
-    "say": "Pass priority",
-    "of": 2,
-    "then": 730
-   },
-   {
-    "ask": [
-     "choose_action",
-     "",
-     "You have priority on your turn: choose a play or pass",
      "COMBAT_DECLARE_BLOCKERS"
     ],
     "say": "Pass priority",
     "of": 2,
-    "then": 731
+    "then": 730
    },
    {
     "ask": [
@@ -8359,7 +8359,7 @@
     ],
     "say": "Activate June, Bounty Hunter: {1}, Sacrifice another creature: Create a Clue token. Activate only during your turn. (It's an artifact with \"{2}, Sacrifice this token: Draw a card.\")",
     "of": 2,
-    "then": 732
+    "then": 731
    },
    {
     "ask": [
@@ -8381,7 +8381,7 @@
     ],
     "say": "Pass priority",
     "of": 5,
-    "then": 734
+    "then": 733
    },
    {
     "ask": [
@@ -8392,7 +8392,7 @@
     ],
     "say": "Pass priority",
     "of": 5,
-    "then": 735
+    "then": 734
    },
    {
     "ask": [
@@ -8403,7 +8403,7 @@
     ],
     "say": "Cast War Squeak {R}",
     "of": 7,
-    "then": 736
+    "then": 735
    },
    {
     "ask": [
@@ -8414,6 +8414,17 @@
     ],
     "say": "Voice of Victory 1/3 (yours, Battlefield)",
     "of": 4,
+    "then": 736
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 5,
     "then": 737
    },
    {
@@ -8431,23 +8442,12 @@
     "ask": [
      "choose_action",
      "",
-     "You have priority on your turn: choose a play or pass",
-     "MAIN1"
-    ],
-    "say": "Pass priority",
-    "of": 5,
-    "then": 739
-   },
-   {
-    "ask": [
-     "choose_action",
-     "",
      "Your main phase, the stack is empty: choose a play or pass",
      "MAIN1"
     ],
     "say": "Pass priority (go on to the next step)",
     "of": 6,
-    "then": 740
+    "then": 739
    },
    {
     "ask": [
@@ -8456,9 +8456,9 @@
      "Declare attackers: one choice for each creature that can attack",
      "COMBAT_DECLARE_ATTACKERS"
     ],
-    "say": "June, Bounty Hunter 2/2: Attack Azusa, 10 life, 1 untapped creature(s) / Vengeful Bloodwitch 1/1: Attack Azusa, 10 life, 1 untapped creature(s) / Voice of Victory 2/4 [Haste, Mobilize:2]: Attack Azusa, 10 life, 1 untapped creature(s)",
+    "say": "June, Bounty Hunter 2/2: Attack Azusa, 10 life, 1 untapped creature(s) / Vengeful Bloodwitch 1/1: Attack Azusa, 10 life, 1 untapped creature(s) / Voice of Victory 2/4 [Haste, Mobilize 2]: Attack Azusa, 10 life, 1 untapped creature(s)",
     "of": 27,
-    "then": 741
+    "then": 740
    },
    {
     "ask": [
@@ -8469,6 +8469,17 @@
     ],
     "say": "Pass priority",
     "of": 5,
+    "then": 741
+   },
+   {
+    "ask": [
+     "choose_entity",
+     "Voice of Victory",
+     "Choose which defender to attack with Warrior Token",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Azusa, 10 life",
+    "of": 2,
     "then": 742
    },
    {
@@ -8484,17 +8495,6 @@
    },
    {
     "ask": [
-     "choose_entity",
-     "Voice of Victory",
-     "Choose which defender to attack with Warrior Token",
-     "COMBAT_DECLARE_ATTACKERS"
-    ],
-    "say": "Azusa, 10 life",
-    "of": 2,
-    "then": 744
-   },
-   {
-    "ask": [
      "choose_action",
      "",
      "You have priority on your turn: choose a play or pass",
@@ -8502,7 +8502,7 @@
     ],
     "say": "Cast Lorehold Charm {R}{W}",
     "of": 5,
-    "then": 745
+    "then": 744
    },
    {
     "ask": [
@@ -8524,7 +8524,7 @@
     ],
     "say": "Pass priority",
     "of": 5,
-    "then": 747
+    "then": 746
    },
    {
     "ask": [
@@ -8535,7 +8535,7 @@
     ],
     "say": "Pass priority",
     "of": 5,
-    "then": 748
+    "then": 747
    },
    {
     "ask": [
@@ -8546,7 +8546,7 @@
     ],
     "say": "Cast War Squeak {R}",
     "of": 7,
-    "then": 749
+    "then": 748
    },
    {
     "ask": [
@@ -8557,6 +8557,17 @@
     ],
     "say": "Voice of Victory 1/3 (yours, Battlefield)",
     "of": 4,
+    "then": 749
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 5,
     "then": 750
    },
    {
@@ -8574,23 +8585,12 @@
     "ask": [
      "choose_action",
      "",
-     "You have priority on your turn: choose a play or pass",
-     "MAIN1"
-    ],
-    "say": "Pass priority",
-    "of": 5,
-    "then": 752
-   },
-   {
-    "ask": [
-     "choose_action",
-     "",
      "Your main phase, the stack is empty: choose a play or pass",
      "MAIN1"
     ],
     "say": "Pass priority (go on to the next step)",
     "of": 6,
-    "then": 753
+    "then": 752
    },
    {
     "ask": [
@@ -8599,9 +8599,9 @@
      "Declare attackers: one choice for each creature that can attack",
      "COMBAT_DECLARE_ATTACKERS"
     ],
-    "say": "June, Bounty Hunter 2/2: Attack Azusa, 10 life, 1 untapped creature(s) / Vengeful Bloodwitch 1/1: Attack Azusa, 10 life, 1 untapped creature(s) / Voice of Victory 2/4 [Haste, Mobilize:2]: Attack Azusa, 10 life, 1 untapped creature(s)",
+    "say": "June, Bounty Hunter 2/2: Attack Azusa, 10 life, 1 untapped creature(s) / Vengeful Bloodwitch 1/1: Attack Azusa, 10 life, 1 untapped creature(s) / Voice of Victory 2/4 [Haste, Mobilize 2]: Attack Azusa, 10 life, 1 untapped creature(s)",
     "of": 27,
-    "then": 754
+    "then": 753
    },
    {
     "ask": [
@@ -8612,6 +8612,17 @@
     ],
     "say": "Pass priority",
     "of": 5,
+    "then": 754
+   },
+   {
+    "ask": [
+     "choose_entity",
+     "Voice of Victory",
+     "Choose which defender to attack with Warrior Token",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Azusa, 10 life",
+    "of": 2,
     "then": 755
    },
    {
@@ -8627,17 +8638,6 @@
    },
    {
     "ask": [
-     "choose_entity",
-     "Voice of Victory",
-     "Choose which defender to attack with Warrior Token",
-     "COMBAT_DECLARE_ATTACKERS"
-    ],
-    "say": "Azusa, 10 life",
-    "of": 2,
-    "then": 757
-   },
-   {
-    "ask": [
      "choose_action",
      "",
      "You have priority on your turn: choose a play or pass",
@@ -8645,7 +8645,7 @@
     ],
     "say": "Cast Lorehold Charm {R}{W}",
     "of": 5,
-    "then": 758
+    "then": 757
    },
    {
     "ask": [
@@ -8660,26 +8660,6 @@
    },
    {
     "ask": [
-     "choose_targets",
-     "Restoration Magic",
-     "Choose targets",
-     "MAIN1"
-    ],
-    "if": {
-     "Beast Token 4/4 (yours, Battlefield)": -1,
-     "Garruk, Veiled Butcher (yours, Battlefield)": -1,
-     "Plains (yours, Battlefield)": -1,
-     "Team Avatar (Kaalia of the Vast's, Battlefield)": -1,
-     "Omni-Cheese Pizza (Kaalia of the Vast's, Battlefield)": -1,
-     "June, Bounty Hunter 2/2 (Kaalia of the Vast's, Battlefield)": -1,
-     "Vengeful Bloodwitch 1/1 (Kaalia of the Vast's, Battlefield)": -1,
-     "Stingerquill Annex (Kaalia of the Vast's, Battlefield) (2 copies)": -1,
-     "Plains (Kaalia of the Vast's, Battlefield) [tapped] (2 copies)": -1,
-     "Plains (Kaalia of the Vast's, Battlefield)": -1
-    }
-   },
-   {
-    "ask": [
      "choose_action",
      "",
      "Your main phase, the stack is empty: choose a play or pass",
@@ -8687,7 +8667,7 @@
     ],
     "say": "Cast War Squeak {R}",
     "of": 7,
-    "then": 761
+    "then": 759
    },
    {
     "ask": [
@@ -8698,29 +8678,29 @@
     ],
     "say": "Voice of Victory 1/3 (yours, Battlefield)",
     "of": 4,
+    "then": 760
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 5,
+    "then": 761
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 5,
     "then": 762
-   },
-   {
-    "ask": [
-     "choose_action",
-     "",
-     "You have priority on your turn: choose a play or pass",
-     "MAIN1"
-    ],
-    "say": "Pass priority",
-    "of": 5,
-    "then": 763
-   },
-   {
-    "ask": [
-     "choose_action",
-     "",
-     "You have priority on your turn: choose a play or pass",
-     "MAIN1"
-    ],
-    "say": "Pass priority",
-    "of": 5,
-    "then": 764
    },
    {
     "ask": [
@@ -8731,7 +8711,7 @@
     ],
     "say": "Pass priority (go on to the next step)",
     "of": 6,
-    "then": 765
+    "then": 763
    },
    {
     "ask": [
@@ -8740,9 +8720,9 @@
      "Declare attackers: one choice for each creature that can attack",
      "COMBAT_DECLARE_ATTACKERS"
     ],
-    "say": "June, Bounty Hunter 2/2: Attack Azusa, 10 life, 1 untapped creature(s) / Vengeful Bloodwitch 1/1: Attack Azusa, 10 life, 1 untapped creature(s) / Voice of Victory 2/4 [Haste, Mobilize:2]: Attack Azusa, 10 life, 1 untapped creature(s)",
+    "say": "June, Bounty Hunter 2/2: Attack Azusa, 10 life, 1 untapped creature(s) / Vengeful Bloodwitch 1/1: Attack Azusa, 10 life, 1 untapped creature(s) / Voice of Victory 2/4 [Haste, Mobilize 2]: Attack Azusa, 10 life, 1 untapped creature(s)",
     "of": 27,
-    "then": 766
+    "then": 764
    },
    {
     "ask": [
@@ -8753,29 +8733,29 @@
     ],
     "say": "Pass priority",
     "of": 5,
+    "then": 765
+   },
+   {
+    "ask": [
+     "choose_entity",
+     "Voice of Victory",
+     "Choose which defender to attack with Warrior Token",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Azusa, 10 life",
+    "of": 2,
+    "then": 766
+   },
+   {
+    "ask": [
+     "choose_entity",
+     "Voice of Victory",
+     "Choose which defender to attack with Warrior Token",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Azusa, 10 life",
+    "of": 2,
     "then": 767
-   },
-   {
-    "ask": [
-     "choose_entity",
-     "Voice of Victory",
-     "Choose which defender to attack with Warrior Token",
-     "COMBAT_DECLARE_ATTACKERS"
-    ],
-    "say": "Azusa, 10 life",
-    "of": 2,
-    "then": 768
-   },
-   {
-    "ask": [
-     "choose_entity",
-     "Voice of Victory",
-     "Choose which defender to attack with Warrior Token",
-     "COMBAT_DECLARE_ATTACKERS"
-    ],
-    "say": "Azusa, 10 life",
-    "of": 2,
-    "then": 769
    },
    {
     "ask": [
@@ -8786,7 +8766,7 @@
     ],
     "say": "Cast Lorehold Charm {R}{W}",
     "of": 5,
-    "then": 770
+    "then": 768
    },
    {
     "ask": [
@@ -8809,8 +8789,8 @@
    "War Squeak"
   ],
   "library": "shown",
-  "runs": 174,
-  "opponents_questions": 16,
+  "runs": 141,
+  "opponents_questions": 14,
   "whole": true
  },
  "source": {

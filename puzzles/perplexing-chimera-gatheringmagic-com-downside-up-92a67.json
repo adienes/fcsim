@@ -1,0 +1,606 @@
+{
+ "id": "perplexing-chimera-gatheringmagic-com-downside-up-92a67",
+ "scored": "won if the game is won before an opponent takes a turn, or by its draw from an empty library",
+ "to_move": "Korvold",
+ "commander": [
+  "Korvold, Fae-Cursed King"
+ ],
+ "theme": "Perplexing Chimera (GatheringMagic.com) 030216 - Downside Up",
+ "shown": {
+  "hands": true,
+  "library": true
+ },
+ "view": {
+  "turn": 2,
+  "round": 6,
+  "phase": "UPKEEP",
+  "active_player": "Korvold",
+  "priority_player": "Korvold",
+  "viewer": "Korvold",
+  "is_your_turn": true,
+  "players": [
+   {
+    "name": "Korvold",
+    "life": 15,
+    "alive": true,
+    "hand_count": 4,
+    "library_count": 5,
+    "lands_played_this_turn": 0,
+    "max_land_plays": 1,
+    "command_zone": [
+     {
+      "id": 27,
+      "name": "Korvold, Fae-Cursed King",
+      "mana_cost": "{2}{B}{R}{G}",
+      "mana_value": 5,
+      "types": "Legendary Creature - Dragon Noble",
+      "is_commander": true,
+      "times_cast": 4,
+      "text": "Flying\\nWhenever Korvold, Fae-Cursed King enters or attacks, sacrifice another permanent.\\nWhenever you sacrifice a permanent, put a +1/+1 counter on Korvold and draw a card."
+     }
+    ],
+    "battlefield": [
+     {
+      "id": 10,
+      "name": "Blisterpod",
+      "types": "Creature - Eldrazi Drone",
+      "text": "Devoid (This card has no color.)\\nWhen Blisterpod dies, create a 1/1 colorless Eldrazi Scion creature token. It has \"Sacrifice this creature: Add {C}.\"",
+      "power": 1,
+      "toughness": 1,
+      "keywords": [
+       "Devoid"
+      ]
+     },
+     {
+      "id": 11,
+      "name": "Sky Scourer",
+      "types": "Creature - Eldrazi Drone",
+      "text": "Devoid (This card has no color.)\\nFlying\\nWhenever you cast a colorless spell, Sky Scourer gets +1/+0 until end of turn.",
+      "power": 1,
+      "toughness": 2,
+      "keywords": [
+       "Devoid",
+       "Flying"
+      ]
+     },
+     {
+      "id": 12,
+      "name": "Pilgrim's Eye",
+      "types": "Artifact Creature - Thopter",
+      "text": "Flying\\nWhen Pilgrim's Eye enters, you may search your library for a basic land card, reveal it, put it into your hand, then shuffle.",
+      "power": 1,
+      "toughness": 1,
+      "keywords": [
+       "Flying"
+      ]
+     },
+     {
+      "id": 13,
+      "name": "Tajuru Stalwart",
+      "types": "Creature - Elf Scout Ally",
+      "text": "Converge — Tajuru Stalwart enters with a +1/+1 counter on it for each color of mana spent to cast it.",
+      "power": 3,
+      "toughness": 4,
+      "counters": {
+       "+1/+1": 3
+      }
+     },
+     {
+      "id": 14,
+      "name": "Harvester Troll",
+      "types": "Creature - Troll",
+      "text": "When Harvester Troll enters, you may sacrifice a creature or land. If you do, put two +1/+1 counters on Harvester Troll.",
+      "power": 4,
+      "toughness": 5,
+      "counters": {
+       "+1/+1": 2
+      }
+     },
+     {
+      "id": 15,
+      "name": "Kozilek's Translator",
+      "types": "Creature - Eldrazi Drone",
+      "text": "Devoid (This card has no color.)\\nPay 1 life: Add {C}. Activate only once each turn. ({C} represents colorless mana.)",
+      "power": 3,
+      "toughness": 5,
+      "keywords": [
+       "Devoid"
+      ]
+     },
+     {
+      "id": 16,
+      "name": "Swamp",
+      "types": "Basic Land - Swamp",
+      "text": "({T}: Add {B}.)"
+     },
+     {
+      "id": 17,
+      "name": "Swamp",
+      "types": "Basic Land - Swamp",
+      "text": "({T}: Add {B}.)"
+     },
+     {
+      "id": 18,
+      "name": "Swamp",
+      "types": "Basic Land - Swamp",
+      "text": "({T}: Add {B}.)"
+     },
+     {
+      "id": 19,
+      "name": "Swamp",
+      "types": "Basic Land - Swamp",
+      "text": "({T}: Add {B}.)"
+     },
+     {
+      "id": 20,
+      "name": "Forest",
+      "types": "Basic Land - Forest",
+      "text": "({T}: Add {G}.)"
+     },
+     {
+      "id": 21,
+      "name": "Forest",
+      "types": "Basic Land - Forest",
+      "text": "({T}: Add {G}.)"
+     },
+     {
+      "id": 22,
+      "name": "Forest",
+      "types": "Basic Land - Forest",
+      "text": "({T}: Add {G}.)"
+     },
+     {
+      "id": 23,
+      "name": "Forest",
+      "types": "Basic Land - Forest",
+      "text": "({T}: Add {G}.)"
+     },
+     {
+      "id": 24,
+      "name": "Forest",
+      "types": "Basic Land - Forest",
+      "text": "({T}: Add {G}.)"
+     },
+     {
+      "id": 25,
+      "name": "Mortuary Mire",
+      "types": "Land",
+      "text": "Mortuary Mire enters tapped.\\nWhen Mortuary Mire enters, you may put target creature card from your graveyard on top of your library.\\n{T}: Add {B}."
+     },
+     {
+      "id": 26,
+      "name": "Timber Gorge",
+      "types": "Land",
+      "text": "Timber Gorge enters tapped.\\n{T}: Add {R} or {G}."
+     }
+    ],
+    "lands_total": 11,
+    "lands_untapped": 11,
+    "mana_available": 25,
+    "mana_sources": [
+     "Kozilek's Translator: Pay 1 life: Add {C}. Activate only once each turn. ({C} represents colorless mana.)",
+     "Swamp: {T}: Add {B}.",
+     "Swamp: {T}: Add {B}.",
+     "Swamp: {T}: Add {B}.",
+     "Swamp: {T}: Add {B}.",
+     "Forest: {T}: Add {G}.",
+     "Forest: {T}: Add {G}.",
+     "Forest: {T}: Add {G}.",
+     "Forest: {T}: Add {G}.",
+     "Forest: {T}: Add {G}.",
+     "Mortuary Mire: {T}: Add {B}.",
+     "Timber Gorge: {T}: Add {R} or {G}."
+    ],
+    "graveyard": [],
+    "graveyard_count": 0,
+    "known_library": [
+     {
+      "name": "Plains",
+      "from_top": 1
+     },
+     {
+      "name": "Forest",
+      "from_bottom": 1
+     },
+     {
+      "name": "Island",
+      "from_top": 2
+     },
+     {
+      "name": "Mountain",
+      "from_bottom": 2
+     },
+     {
+      "name": "Swamp",
+      "from_top": 3
+     }
+    ]
+   },
+   {
+    "name": "Urza",
+    "life": 3,
+    "alive": true,
+    "hand_count": 0,
+    "library_count": 10,
+    "lands_played_this_turn": 0,
+    "max_land_plays": 1,
+    "command_zone": [
+     {
+      "id": 58,
+      "name": "Urza, Lord High Artificer",
+      "mana_cost": "{2}{U}{U}",
+      "mana_value": 4,
+      "types": "Legendary Creature - Human Artificer",
+      "is_commander": true,
+      "times_cast": 4,
+      "text": "When Urza, Lord High Artificer enters, create a 0/0 colorless Construct artifact creature token with \"This token gets +1/+1 for each artifact you control.\"\\nTap an untapped artifact you control: Add {U}.\\n{5}: Shuffle your library, then exile the top card. Until end of turn, you may play that card without paying its mana cost."
+     }
+    ],
+    "battlefield": [
+     {
+      "id": 40,
+      "name": "Plains",
+      "types": "Basic Land - Plains",
+      "text": "({T}: Add {W}.)",
+      "tapped": true
+     },
+     {
+      "id": 41,
+      "name": "Plains",
+      "types": "Basic Land - Plains",
+      "text": "({T}: Add {W}.)",
+      "tapped": true
+     },
+     {
+      "id": 42,
+      "name": "Plains",
+      "types": "Basic Land - Plains",
+      "text": "({T}: Add {W}.)",
+      "tapped": true
+     },
+     {
+      "id": 43,
+      "name": "Plains",
+      "types": "Basic Land - Plains",
+      "text": "({T}: Add {W}.)",
+      "tapped": true
+     },
+     {
+      "id": 44,
+      "name": "Island",
+      "types": "Basic Land - Island",
+      "text": "({T}: Add {U}.)",
+      "tapped": true
+     },
+     {
+      "id": 45,
+      "name": "Island",
+      "types": "Basic Land - Island",
+      "text": "({T}: Add {U}.)",
+      "tapped": true
+     },
+     {
+      "id": 46,
+      "name": "Island",
+      "types": "Basic Land - Island",
+      "text": "({T}: Add {U}.)",
+      "tapped": true
+     },
+     {
+      "id": 47,
+      "name": "Island",
+      "types": "Basic Land - Island",
+      "text": "({T}: Add {U}.)",
+      "tapped": true
+     },
+     {
+      "id": 48,
+      "name": "Wastes",
+      "types": "Basic Land",
+      "text": "{T}: Add {C}.",
+      "tapped": true
+     },
+     {
+      "id": 49,
+      "name": "Wastes",
+      "types": "Basic Land",
+      "text": "{T}: Add {C}.",
+      "tapped": true
+     },
+     {
+      "id": 50,
+      "name": "Sandstone Bridge",
+      "types": "Land",
+      "text": "Sandstone Bridge enters tapped.\\nWhen Sandstone Bridge enters, target creature gets +1/+1 and gains vigilance until end of turn.\\n{T}: Add {W}.",
+      "tapped": true
+     },
+     {
+      "id": 51,
+      "name": "Stone Haven Medic",
+      "types": "Creature - Kor Cleric",
+      "text": "{W}, {T}: You gain 1 life.",
+      "power": 1,
+      "toughness": 3
+     },
+     {
+      "id": 52,
+      "name": "Wall of Resurgence",
+      "types": "Creature - Wall",
+      "text": "Defender\\nWhen Wall of Resurgence enters, you may put three +1/+1 counters on target land you control. If you do, that land becomes a 0/0 Elemental creature with haste that's still a land.",
+      "power": 0,
+      "toughness": 6,
+      "keywords": [
+       "Defender"
+      ]
+     },
+     {
+      "id": 53,
+      "name": "Ancient Crab",
+      "types": "Creature - Crab",
+      "power": 1,
+      "toughness": 5
+     },
+     {
+      "id": 54,
+      "name": "Cultivator Drone",
+      "types": "Creature - Eldrazi Drone",
+      "text": "Devoid (This card has no color.)\\n{T}: Add {C}. Spend this mana only to cast a colorless spell, activate an ability of a colorless permanent, or pay a cost that contains {C}. ({C} represents colorless mana.)",
+      "tapped": true,
+      "power": 2,
+      "toughness": 3,
+      "keywords": [
+       "Devoid"
+      ]
+     },
+     {
+      "id": 55,
+      "name": "Eldrazi Displacer",
+      "types": "Creature - Eldrazi",
+      "text": "Devoid (This card has no color.)\\n{2}{C}: Exile another target creature, then return it to the battlefield tapped under its owner's control. ({C} represents colorless mana.)",
+      "power": 3,
+      "toughness": 3,
+      "keywords": [
+       "Devoid"
+      ]
+     },
+     {
+      "id": 56,
+      "name": "Drowner of Hope",
+      "types": "Creature - Eldrazi",
+      "text": "Devoid (This card has no color.)\\nWhen Drowner of Hope enters, create two 1/1 colorless Eldrazi Scion creature tokens. They have \"Sacrifice this creature: Add {C}.\"\\nSacrifice an Eldrazi Scion: Tap target creature.",
+      "power": 5,
+      "toughness": 5,
+      "keywords": [
+       "Devoid"
+      ]
+     },
+     {
+      "id": 57,
+      "name": "Island",
+      "types": "Basic Creature Land - Island Elemental",
+      "text": "({T}: Add {U}.)",
+      "tapped": true,
+      "power": 3,
+      "toughness": 3,
+      "keywords": [
+       "Haste"
+      ],
+      "counters": {
+       "+1/+1": 3
+      }
+     }
+    ],
+    "lands_total": 12,
+    "lands_untapped": 0,
+    "mana_available": 0,
+    "graveyard": [],
+    "graveyard_count": 0
+   }
+  ],
+  "hand": [
+   {
+    "id": 1,
+    "name": "Elemental Uprising",
+    "mana_cost": "{1}{G}",
+    "mana_value": 2,
+    "types": "Instant",
+    "oracle_text": "Target land you control becomes a 4/4 Elemental creature with haste until end of turn. It's still a land. It must be blocked this turn if able."
+   },
+   {
+    "id": 2,
+    "name": "Hagra Sharpshooter",
+    "mana_cost": "{2}{B}",
+    "mana_value": 3,
+    "types": "Creature - Human Assassin Ally",
+    "oracle_text": "{4}{B}: Target creature gets -1/-1 until end of turn.",
+    "power": 2,
+    "toughness": 2
+   },
+   {
+    "id": 3,
+    "name": "Inverter of Truth",
+    "mana_cost": "{2}{B}{B}",
+    "mana_value": 4,
+    "types": "Creature - Eldrazi",
+    "oracle_text": "Devoid (This card has no color.)\\nFlying\\nWhen Inverter of Truth enters, exile all cards from your library face down, then shuffle all cards from your graveyard into your library.",
+    "power": 6,
+    "toughness": 6
+   },
+   {
+    "id": 4,
+    "name": "Turn Against",
+    "mana_cost": "{4}{R}",
+    "mana_value": 5,
+    "types": "Instant",
+    "oracle_text": "Devoid (This card has no color.)\\nGain control of target creature until end of turn. Untap that creature. It gains haste until end of turn."
+   }
+  ],
+  "stack": [],
+  "recent_log": [],
+  "log_size": 7
+ },
+ "kind": {
+  "opponents": 1,
+  "their_life": {
+   "Urza": 3
+  },
+  "won_by": [
+   "combat damage"
+  ],
+  "plays": 6,
+  "questions": 6,
+  "extra_turns": 0,
+  "shuffles": 0,
+  "attack_wins": "unopposed",
+  "forge_ai_wins_unopposed": true,
+  "random_wins_unopposed": "18/20"
+ },
+ "measure": {},
+ "proof": {
+  "book": [
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "UPKEEP"
+    ],
+    "say": "Cast Elemental Uprising {1}{G}",
+    "of": 4,
+    "then": 1
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Elemental Uprising",
+     "Choose targets",
+     "UPKEEP"
+    ],
+    "say": "Swamp (yours, Battlefield) (4 copies)",
+    "of": 4,
+    "then": 2
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "UPKEEP"
+    ],
+    "say": "Cast Turn Against {4}{R}",
+    "of": 3,
+    "then": 3
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Turn Against",
+     "Choose targets",
+     "UPKEEP"
+    ],
+    "say": "Blisterpod 1/1 (yours, Battlefield)",
+    "of": 13,
+    "then": 4
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "UPKEEP"
+    ],
+    "say": "Activate Kozilek's Translator: Pay 1 life: Add {C}. Activate only once each turn. ({C} represents colorless mana.)",
+    "of": 2,
+    "then": 5
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Play Plains",
+    "of": 4,
+    "then": 6
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Hagra Sharpshooter {2}{B}",
+    "of": 3,
+    "then": 7
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Blisterpod 1/1 [Devoid, Haste]: Don't attack / Harvester Troll 4/5: Don't attack / Kozilek's Translator 3/5 [Devoid]: Don't attack / Pilgrim's Eye 1/1 [Flying]: Attack Urza, 3 life, 5 untapped creature(s) / Sky Scourer 2/2 [Devoid, Flying]: Attack Urza, 3 life, 5 untapped creature(s) / Tajuru Stalwart 3/4: Don't attack",
+    "of": 60,
+    "then": -1
+   }
+  ],
+  "cards": [
+   "Elemental Uprising",
+   "Hagra Sharpshooter",
+   "Kozilek's Translator",
+   "Plains",
+   "Turn Against"
+  ],
+  "library": "shown",
+  "runs": 3,
+  "opponents_questions": 0,
+  "whole": true
+ },
+ "source": {
+  "published": "Perplexing Chimera (GatheringMagic.com) 030216 - Downside Up",
+  "url": "https://www.coolstuffinc.com/a/seanuy-030216-downside-up"
+ },
+ "position": {
+  "names": [
+   "Korvold",
+   "Urza"
+  ],
+  "round": 6,
+  "board": [
+   "turn=2",
+   "activeplayer=p0",
+   "activephase=upkeep",
+   "p0life=15",
+   "p1life=3",
+   "p0hand=Elemental Uprising|Set:OGW; Hagra Sharpshooter|Set:BFZ; Inverter of Truth|Set:OGW; Turn Against|Set:BFZ;",
+   "p0precast=",
+   "p0graveyard=",
+   "p0battlefield=Blisterpod|Set:BFZ; Sky Scourer|Set:OGW; Pilgrim's Eye|Set:BFZ; Tajuru Stalwart|Counters:P1P1=3|Set:BFZ; Harvester Troll|Counters:P1P1=2|Set:OGW; Kozilek's Translator|Set:OGW; Swamp|Set:BFZ; Swamp|Set:BFZ; Swamp|Set:BFZ; Swamp|Set:BFZ; Forest|Set:BFZ; Forest|Set:BFZ; Forest|Set:BFZ; Forest|Set:BFZ; Forest|Set:BFZ; Mortuary Mire|Set:BFZ; Timber Gorge|Set:OGW",
+   "p1battlefield=Plains|Set:BFZ|Tapped; Plains|Set:BFZ|Tapped; Plains|Set:BFZ|Tapped; Plains|Set:BFZ|Tapped; Island|Set:BFZ|Tapped; Island|Set:BFZ|Tapped; Island|Set:BFZ|Tapped; Island|Set:BFZ|Tapped; Wastes|Set:OGW|Tapped; Wastes|Set:OGW|Tapped; Sandstone Bridge|Set:BFZ|Tapped; Stone Haven Medic|Set:BFZ; Wall of Resurgence|Set:OGW; Ancient Crab|Set:OGW; Cultivator Drone|Set:OGW|Tapped; Eldrazi Displacer|Set:OGW; Drowner of Hope|Set:BFZ; Island|Set:BFZ|Id:420|Counters:P1P1=3|Tapped;",
+   "p1precast=Wall of Resurgence:DBAnimate->420",
+   "p1graveyard=",
+   "p1exile=",
+   "p0library=Plains;Island;Swamp;Mountain;Forest",
+   "p1library=Plains;Island;Swamp;Mountain;Forest;Plains;Island;Swamp;Mountain;Forest",
+   "p0command=Korvold, Fae-Cursed King|IsCommander",
+   "p1command=Urza, Lord High Artificer|IsCommander"
+  ],
+  "copies": [],
+  "commander_damage": [],
+  "commander_casts": [
+   {
+    "owner": 0,
+    "commander": "Korvold, Fae-Cursed King",
+    "n": 4
+   },
+   {
+    "owner": 1,
+    "commander": "Urza, Lord High Artificer",
+    "n": 4
+   }
+  ]
+ }
+}

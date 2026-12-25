@@ -194,6 +194,9 @@
       "name": "Braid of Fire",
       "types": "Enchantment",
       "text": "Cumulative upkeep—Add {R}. (At the beginning of your upkeep, put an age counter on this permanent, then sacrifice it unless you pay its upkeep cost for each age counter on it.)",
+      "keywords": [
+       "Cumulative upkeep—Add {R}"
+      ],
       "counters": {
        "Age": 5
       }
@@ -220,7 +223,6 @@
       "power": 15,
       "toughness": 15,
       "keywords": [
-       "etbCounter:P1P1:X",
        "Trample"
       ],
       "counters": {

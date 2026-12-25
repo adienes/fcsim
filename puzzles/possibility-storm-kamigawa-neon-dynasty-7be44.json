@@ -1,0 +1,468 @@
+{
+ "id": "possibility-storm-kamigawa-neon-dynasty-7be44",
+ "scored": "won if the game is won before an opponent takes a turn, or by its draw from an empty library",
+ "to_move": "Rafiq of the Many",
+ "commander": [
+  "Rafiq of the Many"
+ ],
+ "theme": "Possibility Storm - Kamigawa: Neon Dynasty #04",
+ "shown": {
+  "hands": true,
+  "library": true
+ },
+ "view": {
+  "turn": 1,
+  "round": 6,
+  "phase": "MAIN1",
+  "active_player": "Rafiq of the Many",
+  "priority_player": "Rafiq of the Many",
+  "viewer": "Rafiq of the Many",
+  "is_your_turn": true,
+  "players": [
+   {
+    "name": "Rafiq of the Many",
+    "life": -2,
+    "alive": true,
+    "hand_count": 4,
+    "library_count": 5,
+    "lands_played_this_turn": 0,
+    "max_land_plays": 1,
+    "command_zone": [
+     {
+      "id": 21,
+      "name": "Rafiq of the Many",
+      "mana_cost": "{1}{G}{W}{U}",
+      "mana_value": 4,
+      "types": "Legendary Creature - Human Knight",
+      "is_commander": true,
+      "times_cast": 4,
+      "text": "Exalted (Whenever a creature you control attacks alone, that creature gets +1/+1 until end of turn.)\\nWhenever a creature you control attacks alone, it gains double strike until end of turn."
+     }
+    ],
+    "effects": [
+     "Reconfigure Effect: "
+    ],
+    "battlefield": [
+     {
+      "id": 10,
+      "name": "Icingdeath, Frost Tyrant",
+      "types": "Legendary Creature - Dragon",
+      "text": "Flying, vigilance\\nWhen Icingdeath, Frost Tyrant dies, create Icingdeath, Frost Tongue, a legendary white Equipment artifact token with \"Equipped creature gets +2/+0,\" \"Whenever equipped creature attacks, tap target creature defending player controls,\" and equip {2}.",
+      "power": 4,
+      "toughness": 3,
+      "equipped_by": [
+       "Cloudsteel Kirin"
+      ],
+      "keywords": [
+       "Flying",
+       "Vigilance"
+      ]
+     },
+     {
+      "id": 11,
+      "name": "Cloudsteel Kirin",
+      "types": "Artifact - Equipment",
+      "text": "Flying\\nEquipped creature has flying and \"You can't lose the game and your opponents can't win the game.\"\\nReconfigure {5}",
+      "attached_to": "Icingdeath, Frost Tyrant",
+      "attached_to_id": 10,
+      "keywords": [
+       "Flying",
+       "Reconfigure {5}"
+      ]
+     },
+     {
+      "id": 12,
+      "name": "Devoted Paladin",
+      "types": "Creature - Orc Knight",
+      "text": "Beacon of Hope — When Devoted Paladin enters, creatures you control get +1/+1 and gain vigilance until end of turn.",
+      "power": 4,
+      "toughness": 4
+     },
+     {
+      "id": 13,
+      "name": "Eiganjo, Seat of the Empire",
+      "types": "Legendary Land",
+      "text": "{T}: Add {W}.\\nChannel — {2}{W}, Discard Eiganjo, Seat of the Empire: It deals 4 damage to target attacking or blocking creature. This ability costs {1} less to activate for each legendary creature you control."
+     },
+     {
+      "id": 14,
+      "name": "Boseiju, Who Endures",
+      "types": "Legendary Land",
+      "text": "{T}: Add {G}.\\nChannel — {1}{G}, Discard Boseiju, Who Endures: Destroy target artifact, enchantment, or nonbasic land an opponent controls. That player may search their library for a land card with a basic land type, put it onto the battlefield, then shuffle. This ability costs {1} less to activate for each legendary creature you control."
+     },
+     {
+      "id": 15,
+      "name": "Deserted Beach",
+      "types": "Land",
+      "text": "Deserted Beach enters tapped unless you control two or more other lands.\\n{T}: Add {W} or {U}."
+     },
+     {
+      "id": 16,
+      "name": "Deserted Beach",
+      "types": "Land",
+      "text": "Deserted Beach enters tapped unless you control two or more other lands.\\n{T}: Add {W} or {U}."
+     },
+     {
+      "id": 17,
+      "name": "Deserted Beach",
+      "types": "Land",
+      "text": "Deserted Beach enters tapped unless you control two or more other lands.\\n{T}: Add {W} or {U}."
+     },
+     {
+      "id": 18,
+      "name": "Dreamroot Cascade",
+      "types": "Land",
+      "text": "Dreamroot Cascade enters tapped unless you control two or more other lands.\\n{T}: Add {G} or {U}."
+     },
+     {
+      "id": 19,
+      "name": "Dreamroot Cascade",
+      "types": "Land",
+      "text": "Dreamroot Cascade enters tapped unless you control two or more other lands.\\n{T}: Add {G} or {U}."
+     },
+     {
+      "id": 20,
+      "name": "Dreamroot Cascade",
+      "types": "Land",
+      "text": "Dreamroot Cascade enters tapped unless you control two or more other lands.\\n{T}: Add {G} or {U}."
+     }
+    ],
+    "lands_total": 8,
+    "lands_untapped": 8,
+    "mana_available": 8,
+    "mana_sources": [
+     "Eiganjo, Seat of the Empire: {T}: Add {W}.",
+     "Boseiju, Who Endures: {T}: Add {G}.",
+     "Deserted Beach: {T}: Add {W} or {U}.",
+     "Deserted Beach: {T}: Add {W} or {U}.",
+     "Deserted Beach: {T}: Add {W} or {U}.",
+     "Dreamroot Cascade: {T}: Add {G} or {U}.",
+     "Dreamroot Cascade: {T}: Add {G} or {U}.",
+     "Dreamroot Cascade: {T}: Add {G} or {U}."
+    ],
+    "graveyard": [],
+    "graveyard_count": 0,
+    "known_library": [
+     {
+      "name": "Plains",
+      "from_top": 1
+     },
+     {
+      "name": "Forest",
+      "from_bottom": 1
+     },
+     {
+      "name": "Island",
+      "from_top": 2
+     },
+     {
+      "name": "Mountain",
+      "from_bottom": 2
+     },
+     {
+      "name": "Swamp",
+      "from_top": 3
+     }
+    ]
+   },
+   {
+    "name": "Wrexial",
+    "life": 9,
+    "alive": true,
+    "hand_count": 0,
+    "library_count": 10,
+    "lands_played_this_turn": 0,
+    "max_land_plays": 1,
+    "command_zone": [
+     {
+      "id": 36,
+      "name": "Wrexial, the Risen Deep",
+      "mana_cost": "{3}{U}{U}{B}",
+      "mana_value": 6,
+      "types": "Legendary Creature - Kraken",
+      "is_commander": true,
+      "times_cast": 4,
+      "text": "Islandwalk, swampwalk (This creature can't be blocked as long as defending player controls an Island or a Swamp.)\\nWhenever Wrexial, the Risen Deep deals combat damage to a player, you may cast target instant or sorcery card from that player's graveyard without paying its mana cost. If that spell would be put into a graveyard this turn, exile it instead."
+     }
+    ],
+    "battlefield": [
+     {
+      "id": 34,
+      "name": "Kura, the Boundless Sky",
+      "types": "Legendary Creature - Dragon Spirit",
+      "text": "Flying, deathtouch\\nWhen Kura, the Boundless Sky dies, choose one —\\n• Search your library for up to three land cards, reveal them, put them into your hand, then shuffle.\\n• Create an X/X green Spirit creature token, where X is the number of lands you control.",
+      "power": 4,
+      "toughness": 4,
+      "keywords": [
+       "Flying",
+       "Deathtouch"
+      ]
+     },
+     {
+      "id": 35,
+      "name": "Nameless Conqueror",
+      "types": "Enchantment Creature - Human Samurai",
+      "text": "Trample, haste",
+      "power": 3,
+      "toughness": 3,
+      "keywords": [
+       "Trample",
+       "Haste"
+      ]
+     }
+    ],
+    "lands_total": 0,
+    "lands_untapped": 0,
+    "mana_available": 0,
+    "graveyard": [],
+    "graveyard_count": 0
+   }
+  ],
+  "hand": [
+   {
+    "id": 1,
+    "name": "Grafted Identity",
+    "mana_cost": "{2}{U}{U}",
+    "mana_value": 4,
+    "types": "Enchantment - Aura",
+    "oracle_text": "As an additional cost to cast this spell, sacrifice a creature.\\nEnchant creature\\nYou control enchanted creature.\\nEnchanted creature gets +1/+1."
+   },
+   {
+    "id": 2,
+    "name": "When We Were Young",
+    "mana_cost": "{3}{W}",
+    "mana_value": 4,
+    "types": "Instant",
+    "oracle_text": "Up to two target creatures each get +2/+2 until end of turn. If you control an artifact and an enchantment, those creatures also gain lifelink until end of turn."
+   },
+   {
+    "id": 3,
+    "name": "Mirrorhall Mimic",
+    "mana_cost": "{3}{U}",
+    "mana_value": 4,
+    "types": "Creature - Spirit",
+    "oracle_text": "You may have Mirrorhall Mimic enter as a copy of any creature on the battlefield, except it's a Spirit in addition to its other types.\\nDisturb {3}{U}{U} (You may cast this card from your graveyard transformed for its disturb cost.)",
+    "faces": [
+     {
+      "name": "Mirrorhall Mimic",
+      "mana_cost": "{3}{U}",
+      "types": "Creature - Spirit",
+      "oracle_text": "You may have Mirrorhall Mimic enter as a copy of any creature on the battlefield, except it's a Spirit in addition to its other types.\\nDisturb {3}{U}{U} (You may cast this card from your graveyard transformed for its disturb cost.)"
+     },
+     {
+      "name": "Ghastly Mimicry",
+      "mana_cost": "no cost",
+      "types": "Enchantment - Aura",
+      "oracle_text": "Enchant creature\\nAt the beginning of your upkeep, create a token that's a copy of enchanted creature, except it's a Spirit in addition to its other types.\\nIf Ghastly Mimicry would be put into a graveyard from anywhere, exile it instead."
+     }
+    ],
+    "power": 0,
+    "toughness": 0
+   },
+   {
+    "id": 4,
+    "name": "Otawara, Soaring City",
+    "mana_cost": "no cost",
+    "mana_value": 0,
+    "types": "Legendary Land",
+    "oracle_text": "{T}: Add {U}.\\nChannel — {3}{U}, Discard Otawara, Soaring City: Return target artifact, creature, enchantment, or planeswalker to its owner's hand. This ability costs {1} less to activate for each legendary creature you control."
+   }
+  ],
+  "stack": [],
+  "recent_log": [],
+  "log_size": 9
+ },
+ "kind": {
+  "opponents": 1,
+  "their_life": {
+   "Wrexial": 9
+  },
+  "won_by": [
+   "combat damage"
+  ],
+  "plays": 4,
+  "questions": 6,
+  "extra_turns": 0,
+  "shuffles": 0,
+  "attack_wins": "no",
+  "forge_ai_wins_unopposed": false,
+  "random_wins_unopposed": "0/20"
+ },
+ "measure": {},
+ "proof": {
+  "book": [
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Play Otawara, Soaring City",
+    "of": 8,
+    "then": 1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Mirrorhall Mimic {3}{U}",
+    "of": 6,
+    "then": 2
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 3
+   },
+   {
+    "ask": [
+     "confirm",
+     "Mirrorhall Mimic",
+     "Apply this replacement effect?",
+     "MAIN1"
+    ],
+    "say": "Yes",
+    "of": 2,
+    "then": 4
+   },
+   {
+    "ask": [
+     "choose_entity",
+     "Mirrorhall Mimic",
+     "Choose a creature on the battlefield to copy",
+     "MAIN1"
+    ],
+    "say": "Devoted Paladin 4/4 (yours, Battlefield)",
+    "of": 4,
+    "then": 5
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 6
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Grafted Identity {2}{U}{U}",
+    "of": 5,
+    "then": 7
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Grafted Identity",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Nameless Conqueror 3/3 (Wrexial's, Battlefield)",
+    "of": 5,
+    "then": 8
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "Grafted Identity",
+     "Sacrifice 1 to pay: Sacrifice a creature",
+     "MAIN1"
+    ],
+    "say": "Devoted Paladin {4}{W} — Creature - Orc Knight Spirit",
+    "of": 3,
+    "then": 9
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Devoted Paladin 5/5 [Vigilance]: Attack Wrexial, 9 life, 1 untapped creature(s) / Icingdeath, Frost Tyrant 5/4 [Flying, Vigilance]: Attack Wrexial, 9 life, 1 untapped creature(s) / Nameless Conqueror 4/4 [Haste, Trample]: Attack Wrexial, 9 life, 1 untapped creature(s)",
+    "of": 8,
+    "then": 10
+   },
+   {
+    "ask": [
+     "declare_blockers",
+     "",
+     "Declare blockers: one choice for each creature that can block",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Kura, the Boundless Sky 4/4 [Deathtouch, Flying]: Block Rafiq of the Many's Icingdeath, Frost Tyrant 5/4 [Flying, Vigilance] (attacking you)": -1,
+     "Kura, the Boundless Sky 4/4 [Deathtouch, Flying]: Block Rafiq of the Many's Devoted Paladin 5/5 [Vigilance] (attacking you)": -1,
+     "Kura, the Boundless Sky 4/4 [Deathtouch, Flying]: Block Rafiq of the Many's Nameless Conqueror 4/4 [Haste, Trample] (attacking you)": -1,
+     "Kura, the Boundless Sky 4/4 [Deathtouch, Flying]: Don't block": -1
+    }
+   }
+  ],
+  "cards": [
+   "Grafted Identity",
+   "Mirrorhall Mimic",
+   "Otawara, Soaring City"
+  ],
+  "library": "shown",
+  "runs": 12,
+  "opponents_questions": 1,
+  "whole": true
+ },
+ "source": {
+  "published": "Possibility Storm - Kamigawa: Neon Dynasty #04",
+  "url": "https://i1.wp.com/www.possibilitystorm.com/wp-content/uploads/2022/03/latest-scaled.jpg?ssl=1"
+ },
+ "position": {
+  "names": [
+   "Rafiq of the Many",
+   "Wrexial"
+  ],
+  "round": 6,
+  "board": [
+   "p0life=-2",
+   "p1life=9",
+   "turn=1",
+   "activeplayer=p0",
+   "activephase=MAIN1",
+   "p0hand=Grafted Identity;When We Were Young;Mirrorhall Mimic;Otawara, Soaring City",
+   "p0battlefield=Icingdeath, Frost Tyrant|Id:1;Cloudsteel Kirin|AttachedTo:1;Devoted Paladin;Eiganjo, Seat of the Empire;Boseiju, Who Endures;Deserted Beach;Deserted Beach;Deserted Beach;Dreamroot Cascade;Dreamroot Cascade;Dreamroot Cascade",
+   "p1battlefield=Kura, the Boundless Sky;The Shattered States Era|Transformed",
+   "p0library=Plains;Island;Swamp;Mountain;Forest",
+   "p1library=Plains;Island;Swamp;Mountain;Forest;Plains;Island;Swamp;Mountain;Forest",
+   "p0command=Rafiq of the Many|IsCommander",
+   "p1command=Wrexial, the Risen Deep|IsCommander"
+  ],
+  "copies": [],
+  "commander_damage": [],
+  "commander_casts": [
+   {
+    "owner": 0,
+    "commander": "Rafiq of the Many",
+    "n": 4
+   },
+   {
+    "owner": 1,
+    "commander": "Wrexial, the Risen Deep",
+    "n": 4
+   }
+  ]
+ }
+}

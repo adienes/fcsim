@@ -91,7 +91,7 @@
       "toughness": 4,
       "keywords": [
        "Trample",
-       "Madness:2 G"
+       "Madness {2}{G}"
       ]
      },
      {
@@ -102,7 +102,7 @@
       "power": 2,
       "toughness": 4,
       "keywords": [
-       "Madness:B B"
+       "Madness {B}{B}"
       ]
      }
     ],
@@ -157,7 +157,7 @@
       "toughness": 5,
       "keywords": [
        "Flying",
-       "Dredge:5"
+       "Dredge 5"
       ]
      },
      {
@@ -166,7 +166,10 @@
       "types": "Enchantment - Aura",
       "text": "Enchant creature you control\\nEnchanted creature gets +3/+3.\\nAt the beginning of your upkeep, sacrifice a creature.",
       "attached_to": "Stinkweed Imp",
-      "attached_to_id": 29
+      "attached_to_id": 29,
+      "keywords": [
+       "Enchant creature you control"
+      ]
      }
     ],
     "lands_total": 0,
@@ -245,7 +248,20 @@
   "forge_ai_wins_unopposed": false,
   "random_wins_unopposed": "2/20"
  },
- "measure": {},
+ "measure": {
+  "score": 4.3,
+  "bits": 2.4,
+  "decisions": 13,
+  "losing": 3,
+  "trapped": 0,
+  "plays": 3,
+  "forks": 1,
+  "first": [
+   7,
+   7
+  ],
+  "pages": 20
+ },
  "proof": {
   "book": [
    {
@@ -266,7 +282,7 @@
      "Declare attackers: one choice for each creature that can attack",
      "COMBAT_DECLARE_ATTACKERS"
     ],
-    "say": "Arrogant Wurm 4/4 [Madness:2 G, Trample]: Attack Tymna the Weaver, 6 life, 1 untapped creature(s) / Gorgon Recluse 2/4 [Madness:B B]: Attack Tymna the Weaver, 6 life, 1 untapped creature(s)",
+    "say": "Arrogant Wurm 4/4 [Madness {2}{G}, Trample]: Attack Tymna the Weaver, 6 life, 1 untapped creature(s) / Gorgon Recluse 2/4 [Madness {B}{B}]: Attack Tymna the Weaver, 6 life, 1 untapped creature(s)",
     "of": 4,
     "then": 2
    },
@@ -289,9 +305,9 @@
      "COMBAT_DECLARE_BLOCKERS"
     ],
     "if": {
-     "Stinkweed Imp 4/5 [Dredge:5, Flying]: Block Meren of Clan Nel Toth's Arrogant Wurm 4/4 [Madness:2 G, Trample] (attacking you)": 4,
-     "Stinkweed Imp 4/5 [Dredge:5, Flying]: Block Meren of Clan Nel Toth's Gorgon Recluse 2/4 [Madness:B B] (attacking you)": 14,
-     "Stinkweed Imp 4/5 [Dredge:5, Flying]: Don't block": 19
+     "Stinkweed Imp 4/5 [Dredge 5, Flying]: Block Meren of Clan Nel Toth's Arrogant Wurm 4/4 [Madness {2}{G}, Trample] (attacking you)": 4,
+     "Stinkweed Imp 4/5 [Dredge 5, Flying]: Block Meren of Clan Nel Toth's Gorgon Recluse 2/4 [Madness {B}{B}] (attacking you)": 14,
+     "Stinkweed Imp 4/5 [Dredge 5, Flying]: Don't block": 19
     }
    },
    {
@@ -401,7 +417,7 @@
      "MAIN2"
     ],
     "say": "Pass priority",
-    "of": 1,
+    "of": 2,
     "then": -1
    },
    {

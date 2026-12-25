@@ -267,8 +267,8 @@
     ],
     "if": {
      "Cast Fog {G}": 2,
-     "Cast Abrade {1}{R}": 37,
-     "Pass priority": 58
+     "Cast Abrade {1}{R}": 63,
+     "Pass priority": 104
     }
    },
    {
@@ -281,7 +281,7 @@
     "if": {
      "Cast Delay {1}{U}": 3,
      "Cast Abrade {1}{R}": 10,
-     "Pass priority": 16
+     "Pass priority": 21
     }
    },
    {
@@ -363,6 +363,18 @@
    },
    {
     "ask": [
+     "choose_targets",
+     "Abrade",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "if": {
+     "Slippery Bogle 1/1 (yours, Battlefield)": 11,
+     "Snapping Drake 3/2 (Yidris's, Battlefield)": 15
+    }
+   },
+   {
+    "ask": [
      "choose_action",
      "",
      "You have priority on your turn: choose a play or pass",
@@ -370,7 +382,7 @@
     ],
     "say": "Cast Skullcrack {1}{R}",
     "of": 2,
-    "then": 11
+    "then": 12
    },
    {
     "ask": [
@@ -381,7 +393,7 @@
     ],
     "say": "Olivia Voldaren, 5 life",
     "of": 2,
-    "then": 12
+    "then": 13
    },
    {
     "ask": [
@@ -392,7 +404,51 @@
     ],
     "say": "Pass priority (go on to the next step)",
     "of": 3,
-    "then": 13
+    "then": 14
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Snapping Drake 3/2 [Flying]: Attack Olivia Voldaren, 2 life, 0 untapped creature(s)",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Skullcrack {1}{R}",
+    "of": 2,
+    "then": 16
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Skullcrack",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Olivia Voldaren, 5 life",
+    "of": 2,
+    "then": 17
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority (go on to the next step)",
+    "of": 3,
+    "then": 18
    },
    {
     "ask": [
@@ -403,7 +459,7 @@
     ],
     "say": "Cast End the Festivities {R}",
     "of": 3,
-    "then": 14
+    "then": 19
    },
    {
     "ask": [
@@ -414,7 +470,7 @@
     ],
     "say": "Play Piranha Marsh",
     "of": 2,
-    "then": 15
+    "then": 20
    },
    {
     "ask": [
@@ -436,7 +492,7 @@
     ],
     "say": "Pass priority",
     "of": 2,
-    "then": 17
+    "then": 22
    },
    {
     "ask": [
@@ -447,93 +503,38 @@
     ],
     "say": "Pass priority (go on to the next step)",
     "of": 4,
-    "then": 18
-   },
-   {
-    "ask": [
-     "choose_action",
-     "",
-     "You have priority on Yidris's turn: choose a play or pass",
-     "MAIN1"
-    ],
-    "if": {
-     "Cast Abrade {1}{R}": 19,
-     "Pass priority": 21
-    }
-   },
-   {
-    "ask": [
-     "choose_action",
-     "",
-     "You have priority on your turn: choose a play or pass",
-     "MAIN1"
-    ],
-    "say": "Cast Skullcrack {1}{R}",
-    "of": 2,
-    "then": 20
-   },
-   {
-    "ask": [
-     "choose_targets",
-     "Skullcrack",
-     "Choose targets",
-     "MAIN1"
-    ],
-    "say": "Olivia Voldaren, 5 life",
-    "of": 2,
-    "then": 12
-   },
-   {
-    "ask": [
-     "choose_action",
-     "",
-     "You have priority on Yidris's turn: choose a play or pass",
-     "COMBAT_BEGIN"
-    ],
-    "if": {
-     "Cast Abrade {1}{R}": 22,
-     "Pass priority": 24
-    }
-   },
-   {
-    "ask": [
-     "choose_action",
-     "",
-     "You have priority on your turn: choose a play or pass",
-     "COMBAT_BEGIN"
-    ],
-    "say": "Cast Skullcrack {1}{R}",
-    "of": 2,
     "then": 23
    },
    {
     "ask": [
-     "choose_targets",
-     "Skullcrack",
-     "Choose targets",
-     "COMBAT_BEGIN"
+     "choose_action",
+     "",
+     "You have priority on Yidris's turn: choose a play or pass",
+     "MAIN1"
     ],
-    "say": "Olivia Voldaren, 5 life",
-    "of": 2,
-    "then": 13
+    "if": {
+     "Cast Abrade {1}{R}": 24,
+     "Pass priority": 29
+    }
    },
    {
     "ask": [
-     "declare_attackers",
-     "",
-     "Declare attackers: one choice for each creature that can attack",
-     "COMBAT_DECLARE_ATTACKERS"
+     "choose_targets",
+     "Abrade",
+     "Choose targets",
+     "MAIN1"
     ],
-    "say": "Snapping Drake 3/2 [Flying]: Attack Olivia Voldaren, 5 life, 1 untapped creature(s)",
-    "of": 2,
-    "then": 25
+    "if": {
+     "Slippery Bogle 1/1 (yours, Battlefield)": 25,
+     "Snapping Drake 3/2 (Yidris's, Battlefield)": 27
+    }
    },
    {
     "ask": [
      "choose_action",
      "",
      "You have priority on your turn: choose a play or pass",
-     "COMBAT_DECLARE_ATTACKERS"
+     "MAIN1"
     ],
     "say": "Cast Skullcrack {1}{R}",
     "of": 2,
@@ -544,11 +545,145 @@
      "choose_targets",
      "Skullcrack",
      "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Olivia Voldaren, 5 life",
+    "of": 2,
+    "then": 13
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Skullcrack {1}{R}",
+    "of": 2,
+    "then": 28
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Skullcrack",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Olivia Voldaren, 5 life",
+    "of": 2,
+    "then": 17
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Yidris's turn: choose a play or pass",
+     "COMBAT_BEGIN"
+    ],
+    "if": {
+     "Cast Abrade {1}{R}": 30,
+     "Pass priority": 36
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Abrade",
+     "Choose targets",
+     "COMBAT_BEGIN"
+    ],
+    "if": {
+     "Slippery Bogle 1/1 (yours, Battlefield)": 31,
+     "Snapping Drake 3/2 (Yidris's, Battlefield)": 34
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_BEGIN"
+    ],
+    "say": "Cast Skullcrack {1}{R}",
+    "of": 2,
+    "then": 32
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Skullcrack",
+     "Choose targets",
+     "COMBAT_BEGIN"
+    ],
+    "say": "Olivia Voldaren, 5 life",
+    "of": 2,
+    "then": 33
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Snapping Drake 3/2 [Flying]: Attack Olivia Voldaren, 2 life, 0 untapped creature(s)",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_BEGIN"
+    ],
+    "say": "Cast Skullcrack {1}{R}",
+    "of": 2,
+    "then": 35
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Skullcrack",
+     "Choose targets",
+     "COMBAT_BEGIN"
+    ],
+    "say": "Olivia Voldaren, 5 life",
+    "of": 2,
+    "then": 18
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Snapping Drake 3/2 [Flying]: Attack Olivia Voldaren, 5 life, 1 untapped creature(s)",
+    "of": 2,
+    "then": 37
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Cast Skullcrack {1}{R}",
+    "of": 2,
+    "then": 38
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Skullcrack",
+     "Choose targets",
      "COMBAT_DECLARE_ATTACKERS"
     ],
     "say": "Olivia Voldaren, 5 life",
     "of": 2,
-    "then": 27
+    "then": 39
    },
    {
     "ask": [
@@ -558,9 +693,9 @@
      "COMBAT_DECLARE_ATTACKERS"
     ],
     "if": {
-     "Cast Delay {1}{U}": 28,
-     "Cast Abrade {1}{R}": 13,
-     "Pass priority": 29
+     "Cast Delay {1}{U}": 40,
+     "Cast Abrade {1}{R}": 43,
+     "Pass priority": 47
     }
    },
    {
@@ -572,66 +707,7 @@
     ],
     "say": "Cast Guttural Response {R/G}",
     "of": 2,
-    "then": 8
-   },
-   {
-    "ask": [
-     "choose_action",
-     "",
-     "You have priority on Yidris's turn: choose a play or pass",
-     "COMBAT_DECLARE_ATTACKERS"
-    ],
-    "if": {
-     "Cast Abrade {1}{R}": 13,
-     "Pass priority": 30
-    }
-   },
-   {
-    "ask": [
-     "choose_action",
-     "",
-     "You have priority on Yidris's turn: choose a play or pass",
-     "COMBAT_DECLARE_BLOCKERS"
-    ],
-    "if": {
-     "Cast Abrade {1}{R}": 13,
-     "Pass priority": 31
-    }
-   },
-   {
-    "ask": [
-     "choose_action",
-     "",
-     "You have priority on Yidris's turn: choose a play or pass",
-     "COMBAT_DAMAGE"
-    ],
-    "if": {
-     "Cast Abrade {1}{R}": 32,
-     "Pass priority": 33
-    }
-   },
-   {
-    "ask": [
-     "choose_action",
-     "",
-     "Your main phase, the stack is empty: choose a play or pass",
-     "MAIN2"
-    ],
-    "say": "Cast End the Festivities {R}",
-    "of": 3,
-    "then": 14
-   },
-   {
-    "ask": [
-     "choose_action",
-     "",
-     "You have priority on Yidris's turn: choose a play or pass",
-     "COMBAT_END"
-    ],
-    "if": {
-     "Cast Abrade {1}{R}": 32,
-     "Pass priority": 34
-    }
+    "then": 41
    },
    {
     "ask": [
@@ -641,8 +717,8 @@
      "MAIN2"
     ],
     "say": "Play Piranha Marsh",
-    "of": 3,
-    "then": 35
+    "of": 2,
+    "then": 42
    },
    {
     "ask": [
@@ -653,200 +729,18 @@
     ],
     "say": "Olivia Voldaren, 1 life",
     "of": 2,
-    "then": 36
-   },
-   {
-    "ask": [
-     "choose_action",
-     "",
-     "You have priority on Yidris's turn: choose a play or pass",
-     "MAIN2"
-    ],
-    "if": {
-     "Cast Abrade {1}{R}": -1,
-     "Pass priority": -1
-    }
-   },
-   {
-    "ask": [
-     "choose_action",
-     "",
-     "You have priority on Yidris's turn: choose a play or pass",
-     "MAIN1"
-    ],
-    "if": {
-     "Cast Fog {G}": 38,
-     "Pass priority": 40
-    }
-   },
-   {
-    "ask": [
-     "choose_action",
-     "",
-     "You have priority on your turn: choose a play or pass",
-     "MAIN1"
-    ],
-    "say": "Cast Skullcrack {1}{R}",
-    "of": 2,
-    "then": 39
+    "then": -1
    },
    {
     "ask": [
      "choose_targets",
-     "Skullcrack",
-     "Choose targets",
-     "MAIN1"
-    ],
-    "say": "Olivia Voldaren, 5 life",
-    "of": 2,
-    "then": 12
-   },
-   {
-    "ask": [
-     "choose_action",
-     "",
-     "You have priority on your turn: choose a play or pass",
-     "MAIN1"
-    ],
-    "say": "Pass priority",
-    "of": 2,
-    "then": 41
-   },
-   {
-    "ask": [
-     "choose_action",
-     "",
-     "Your main phase, the stack is empty: choose a play or pass",
-     "MAIN1"
-    ],
-    "say": "Pass priority (go on to the next step)",
-    "of": 4,
-    "then": 42
-   },
-   {
-    "ask": [
-     "choose_action",
-     "",
-     "You have priority on Yidris's turn: choose a play or pass",
-     "MAIN1"
-    ],
-    "if": {
-     "Cast Fog {G}": 43,
-     "Pass priority": 45
-    }
-   },
-   {
-    "ask": [
-     "choose_action",
-     "",
-     "You have priority on your turn: choose a play or pass",
-     "MAIN1"
-    ],
-    "say": "Cast Skullcrack {1}{R}",
-    "of": 2,
-    "then": 44
-   },
-   {
-    "ask": [
-     "choose_targets",
-     "Skullcrack",
-     "Choose targets",
-     "MAIN1"
-    ],
-    "say": "Olivia Voldaren, 5 life",
-    "of": 2,
-    "then": 12
-   },
-   {
-    "ask": [
-     "choose_action",
-     "",
-     "You have priority on Yidris's turn: choose a play or pass",
-     "COMBAT_BEGIN"
-    ],
-    "if": {
-     "Cast Fog {G}": 46,
-     "Pass priority": 48
-    }
-   },
-   {
-    "ask": [
-     "choose_action",
-     "",
-     "You have priority on your turn: choose a play or pass",
-     "COMBAT_BEGIN"
-    ],
-    "say": "Cast Skullcrack {1}{R}",
-    "of": 2,
-    "then": 47
-   },
-   {
-    "ask": [
-     "choose_targets",
-     "Skullcrack",
-     "Choose targets",
-     "COMBAT_BEGIN"
-    ],
-    "say": "Olivia Voldaren, 5 life",
-    "of": 2,
-    "then": 13
-   },
-   {
-    "ask": [
-     "choose_action",
-     "",
-     "You have priority on your turn: choose a play or pass",
-     "COMBAT_DECLARE_ATTACKERS"
-    ],
-    "say": "Cast Skullcrack {1}{R}",
-    "of": 2,
-    "then": 49
-   },
-   {
-    "ask": [
-     "choose_targets",
-     "Skullcrack",
+     "Abrade",
      "Choose targets",
      "COMBAT_DECLARE_ATTACKERS"
     ],
-    "say": "Olivia Voldaren, 5 life",
-    "of": 2,
-    "then": 50
-   },
-   {
-    "ask": [
-     "choose_action",
-     "",
-     "You have priority on Yidris's turn: choose a play or pass",
-     "COMBAT_DECLARE_ATTACKERS"
-    ],
     "if": {
-     "Cast Fog {G}": 13,
-     "Pass priority": 51
-    }
-   },
-   {
-    "ask": [
-     "choose_action",
-     "",
-     "You have priority on Yidris's turn: choose a play or pass",
-     "COMBAT_DECLARE_ATTACKERS"
-    ],
-    "if": {
-     "Cast Fog {G}": 13,
-     "Pass priority": 52
-    }
-   },
-   {
-    "ask": [
-     "choose_action",
-     "",
-     "You have priority on Yidris's turn: choose a play or pass",
-     "COMBAT_END"
-    ],
-    "if": {
-     "Cast Fog {G}": 13,
-     "Pass priority": 53
+     "Slippery Bogle 1/1 (yours, Battlefield)": -1,
+     "Snapping Drake 3/2 (Yidris's, Battlefield)": 44
     }
    },
    {
@@ -858,19 +752,7 @@
     ],
     "say": "Cast End the Festivities {R}",
     "of": 3,
-    "then": 54
-   },
-   {
-    "ask": [
-     "choose_action",
-     "",
-     "You have priority on Yidris's turn: choose a play or pass",
-     "MAIN2"
-    ],
-    "if": {
-     "Cast Fog {G}": 14,
-     "Pass priority": 55
-    }
+    "then": 45
    },
    {
     "ask": [
@@ -881,6 +763,122 @@
     ],
     "say": "Play Piranha Marsh",
     "of": 2,
+    "then": 46
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Piranha Marsh",
+     "Choose targets",
+     "MAIN2"
+    ],
+    "say": "Olivia Voldaren, 1 life",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Yidris's turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "if": {
+     "Cast Abrade {1}{R}": 48,
+     "Pass priority": 49
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Abrade",
+     "Choose targets",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "if": {
+     "Slippery Bogle 1/1 (yours, Battlefield)": -1,
+     "Snapping Drake 3/2 (Yidris's, Battlefield)": 44
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Yidris's turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Cast Abrade {1}{R}": 50,
+     "Pass priority": 51
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Abrade",
+     "Choose targets",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Slippery Bogle 1/1 (yours, Battlefield)": -1,
+     "Snapping Drake 3/2 (Yidris's, Battlefield)": 44
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Yidris's turn: choose a play or pass",
+     "COMBAT_DAMAGE"
+    ],
+    "if": {
+     "Cast Abrade {1}{R}": 52,
+     "Pass priority": 57
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Abrade",
+     "Choose targets",
+     "COMBAT_DAMAGE"
+    ],
+    "if": {
+     "Slippery Bogle 1/1 (yours, Battlefield)": 53,
+     "Snapping Drake 3/2 (Yidris's, Battlefield)": 55
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Play Piranha Marsh",
+    "of": 3,
+    "then": 54
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Piranha Marsh",
+     "Choose targets",
+     "MAIN2"
+    ],
+    "say": "Olivia Voldaren, 1 life",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Play Piranha Marsh",
+    "of": 3,
     "then": 56
    },
    {
@@ -892,7 +890,531 @@
     ],
     "say": "Olivia Voldaren, 1 life",
     "of": 2,
-    "then": 57
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Yidris's turn: choose a play or pass",
+     "COMBAT_END"
+    ],
+    "if": {
+     "Cast Abrade {1}{R}": 58,
+     "Pass priority": 59
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Abrade",
+     "Choose targets",
+     "COMBAT_END"
+    ],
+    "if": {
+     "Slippery Bogle 1/1 (yours, Battlefield)": 53,
+     "Snapping Drake 3/2 (Yidris's, Battlefield)": 55
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Play Piranha Marsh",
+    "of": 3,
+    "then": 60
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Piranha Marsh",
+     "Choose targets",
+     "MAIN2"
+    ],
+    "say": "Olivia Voldaren, 1 life",
+    "of": 2,
+    "then": 61
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Yidris's turn: choose a play or pass",
+     "MAIN2"
+    ],
+    "if": {
+     "Cast Abrade {1}{R}": 62,
+     "Pass priority": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Abrade",
+     "Choose targets",
+     "MAIN2"
+    ],
+    "if": {
+     "Slippery Bogle 1/1 (yours, Battlefield)": -1,
+     "Snapping Drake 3/2 (Yidris's, Battlefield)": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Abrade",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "if": {
+     "Slippery Bogle 1/1 (yours, Battlefield)": 64,
+     "Snapping Drake 3/2 (Yidris's, Battlefield)": 82
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Yidris's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Cast Fog {G}": 65,
+     "Pass priority": 68
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 66
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Skullcrack {1}{R}",
+    "of": 2,
+    "then": 67
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Skullcrack",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Olivia Voldaren, 5 life",
+    "of": 2,
+    "then": 13
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 69
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority (go on to the next step)",
+    "of": 4,
+    "then": 70
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Yidris's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Cast Fog {G}": 71,
+     "Pass priority": 73
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Skullcrack {1}{R}",
+    "of": 2,
+    "then": 72
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Skullcrack",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Olivia Voldaren, 5 life",
+    "of": 2,
+    "then": 13
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Yidris's turn: choose a play or pass",
+     "COMBAT_BEGIN"
+    ],
+    "if": {
+     "Cast Fog {G}": 74,
+     "Pass priority": 76
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_BEGIN"
+    ],
+    "say": "Cast Skullcrack {1}{R}",
+    "of": 2,
+    "then": 75
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Skullcrack",
+     "Choose targets",
+     "COMBAT_BEGIN"
+    ],
+    "say": "Olivia Voldaren, 5 life",
+    "of": 2,
+    "then": 33
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Snapping Drake 3/2 [Flying]: Attack Olivia Voldaren, 5 life, 0 untapped creature(s)",
+    "of": 2,
+    "then": 77
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Cast Skullcrack {1}{R}",
+    "of": 2,
+    "then": 78
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Skullcrack",
+     "Choose targets",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Olivia Voldaren, 5 life",
+    "of": 2,
+    "then": 79
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Yidris's turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "if": {
+     "Cast Fog {G}": -1,
+     "Pass priority": 80
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Yidris's turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "if": {
+     "Cast Fog {G}": -1,
+     "Pass priority": 81
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Yidris's turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Cast Fog {G}": -1,
+     "Pass priority": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Yidris's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Cast Fog {G}": 83,
+     "Pass priority": 86
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 84
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Skullcrack {1}{R}",
+    "of": 2,
+    "then": 85
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Skullcrack",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Olivia Voldaren, 5 life",
+    "of": 2,
+    "then": 17
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 87
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority (go on to the next step)",
+    "of": 4,
+    "then": 88
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Yidris's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Cast Fog {G}": 89,
+     "Pass priority": 91
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Skullcrack {1}{R}",
+    "of": 2,
+    "then": 90
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Skullcrack",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Olivia Voldaren, 5 life",
+    "of": 2,
+    "then": 17
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Yidris's turn: choose a play or pass",
+     "COMBAT_BEGIN"
+    ],
+    "if": {
+     "Cast Fog {G}": 92,
+     "Pass priority": 94
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_BEGIN"
+    ],
+    "say": "Cast Skullcrack {1}{R}",
+    "of": 2,
+    "then": 93
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Skullcrack",
+     "Choose targets",
+     "COMBAT_BEGIN"
+    ],
+    "say": "Olivia Voldaren, 5 life",
+    "of": 2,
+    "then": 18
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Cast Skullcrack {1}{R}",
+    "of": 2,
+    "then": 95
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Skullcrack",
+     "Choose targets",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Olivia Voldaren, 5 life",
+    "of": 2,
+    "then": 96
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Yidris's turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "if": {
+     "Cast Fog {G}": 18,
+     "Pass priority": 97
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Yidris's turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "if": {
+     "Cast Fog {G}": 18,
+     "Pass priority": 98
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Yidris's turn: choose a play or pass",
+     "COMBAT_END"
+    ],
+    "if": {
+     "Cast Fog {G}": 18,
+     "Pass priority": 99
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Cast End the Festivities {R}",
+    "of": 3,
+    "then": 100
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Yidris's turn: choose a play or pass",
+     "MAIN2"
+    ],
+    "if": {
+     "Cast Fog {G}": 19,
+     "Pass priority": 101
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Play Piranha Marsh",
+    "of": 2,
+    "then": 102
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Piranha Marsh",
+     "Choose targets",
+     "MAIN2"
+    ],
+    "say": "Olivia Voldaren, 1 life",
+    "of": 2,
+    "then": 103
    },
    {
     "ask": [
@@ -914,9 +1436,9 @@
      "COMBAT_BEGIN"
     ],
     "if": {
-     "Cast Fog {G}": 59,
-     "Cast Abrade {1}{R}": 67,
-     "Pass priority": 75
+     "Cast Fog {G}": 105,
+     "Cast Abrade {1}{R}": 117,
+     "Pass priority": 136
     }
    },
    {
@@ -927,9 +1449,9 @@
      "COMBAT_BEGIN"
     ],
     "if": {
-     "Cast Delay {1}{U}": 60,
-     "Cast Abrade {1}{R}": 64,
-     "Pass priority": 66
+     "Cast Delay {1}{U}": 106,
+     "Cast Abrade {1}{R}": 110,
+     "Pass priority": 115
     }
    },
    {
@@ -941,7 +1463,7 @@
     ],
     "say": "Cast Guttural Response {R/G}",
     "of": 3,
-    "then": 61
+    "then": 107
    },
    {
     "ask": [
@@ -952,7 +1474,7 @@
     ],
     "say": "Cast Skullcrack {1}{R}",
     "of": 2,
-    "then": 62
+    "then": 108
    },
    {
     "ask": [
@@ -963,7 +1485,7 @@
     ],
     "say": "Olivia Voldaren, 5 life",
     "of": 2,
-    "then": 63
+    "then": 109
    },
    {
     "ask": [
@@ -978,6 +1500,18 @@
    },
    {
     "ask": [
+     "choose_targets",
+     "Abrade",
+     "Choose targets",
+     "COMBAT_BEGIN"
+    ],
+    "if": {
+     "Slippery Bogle 1/1 (yours, Battlefield)": 111,
+     "Snapping Drake 3/2 (Yidris's, Battlefield)": 113
+    }
+   },
+   {
+    "ask": [
      "choose_action",
      "",
      "You have priority on your turn: choose a play or pass",
@@ -985,7 +1519,7 @@
     ],
     "say": "Cast Skullcrack {1}{R}",
     "of": 2,
-    "then": 65
+    "then": 112
    },
    {
     "ask": [
@@ -996,7 +1530,29 @@
     ],
     "say": "Olivia Voldaren, 5 life",
     "of": 2,
-    "then": 13
+    "then": 33
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_BEGIN"
+    ],
+    "say": "Cast Skullcrack {1}{R}",
+    "of": 2,
+    "then": 114
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Skullcrack",
+     "Choose targets",
+     "COMBAT_BEGIN"
+    ],
+    "say": "Olivia Voldaren, 5 life",
+    "of": 2,
+    "then": 18
    },
    {
     "ask": [
@@ -1007,7 +1563,30 @@
     ],
     "say": "Pass priority",
     "of": 2,
-    "then": 181
+    "then": 116
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_BEGIN"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 29
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Abrade",
+     "Choose targets",
+     "COMBAT_BEGIN"
+    ],
+    "if": {
+     "Slippery Bogle 1/1 (yours, Battlefield)": 118,
+     "Snapping Drake 3/2 (Yidris's, Battlefield)": 128
+    }
    },
    {
     "ask": [
@@ -1017,8 +1596,8 @@
      "COMBAT_BEGIN"
     ],
     "if": {
-     "Cast Fog {G}": 68,
-     "Pass priority": 70
+     "Cast Fog {G}": 119,
+     "Pass priority": 121
     }
    },
    {
@@ -1030,7 +1609,7 @@
     ],
     "say": "Cast Skullcrack {1}{R}",
     "of": 2,
-    "then": 69
+    "then": 120
    },
    {
     "ask": [
@@ -1041,7 +1620,7 @@
     ],
     "say": "Olivia Voldaren, 5 life",
     "of": 2,
-    "then": 13
+    "then": 33
    },
    {
     "ask": [
@@ -1052,7 +1631,7 @@
     ],
     "say": "Cast Skullcrack {1}{R}",
     "of": 2,
-    "then": 71
+    "then": 122
    },
    {
     "ask": [
@@ -1063,7 +1642,7 @@
     ],
     "say": "Olivia Voldaren, 5 life",
     "of": 2,
-    "then": 72
+    "then": 123
    },
    {
     "ask": [
@@ -1073,8 +1652,31 @@
      "COMBAT_BEGIN"
     ],
     "if": {
-     "Cast Fog {G}": 13,
-     "Pass priority": 73
+     "Cast Fog {G}": 124,
+     "Pass priority": 125
+    }
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Snapping Drake 3/2 [Flying]: Attack Olivia Voldaren, 2 life, 0 untapped creature(s)",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Yidris's turn: choose a play or pass",
+     "COMBAT_BEGIN"
+    ],
+    "if": {
+     "Cast Fog {G}": 124,
+     "Pass priority": 126
     }
    },
    {
@@ -1085,8 +1687,87 @@
      "COMBAT_BEGIN"
     ],
     "if": {
-     "Cast Fog {G}": 13,
-     "Pass priority": 74
+     "Cast Fog {G}": 124,
+     "Pass priority": 127
+    }
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Snapping Drake 3/2 [Flying]: Attack Olivia Voldaren, 2 life, 0 untapped creature(s)",
+    "of": 2,
+    "then": 80
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Yidris's turn: choose a play or pass",
+     "COMBAT_BEGIN"
+    ],
+    "if": {
+     "Cast Fog {G}": 129,
+     "Pass priority": 131
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_BEGIN"
+    ],
+    "say": "Cast Skullcrack {1}{R}",
+    "of": 2,
+    "then": 130
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Skullcrack",
+     "Choose targets",
+     "COMBAT_BEGIN"
+    ],
+    "say": "Olivia Voldaren, 5 life",
+    "of": 2,
+    "then": 18
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_BEGIN"
+    ],
+    "say": "Cast Skullcrack {1}{R}",
+    "of": 2,
+    "then": 132
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Skullcrack",
+     "Choose targets",
+     "COMBAT_BEGIN"
+    ],
+    "say": "Olivia Voldaren, 5 life",
+    "of": 2,
+    "then": 133
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Yidris's turn: choose a play or pass",
+     "COMBAT_BEGIN"
+    ],
+    "if": {
+     "Cast Fog {G}": 18,
+     "Pass priority": 134
     }
    },
    {
@@ -1097,8 +1778,20 @@
      "COMBAT_BEGIN"
     ],
     "if": {
-     "Cast Fog {G}": 13,
-     "Pass priority": 51
+     "Cast Fog {G}": 18,
+     "Pass priority": 135
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Yidris's turn: choose a play or pass",
+     "COMBAT_BEGIN"
+    ],
+    "if": {
+     "Cast Fog {G}": 18,
+     "Pass priority": 97
     }
    },
    {
@@ -1110,713 +1803,16 @@
     ],
     "say": "Snapping Drake 3/2 [Flying]: Attack Olivia Voldaren, 5 life, 1 untapped creature(s)",
     "of": 2,
-    "then": 76
-   },
-   {
-    "ask": [
-     "choose_action",
-     "",
-     "You have priority on your turn: choose a play or pass",
-     "COMBAT_DECLARE_ATTACKERS"
-    ],
-    "say": "Pass priority",
-    "of": 2,
-    "then": 77
-   },
-   {
-    "ask": [
-     "choose_action",
-     "",
-     "You have priority on Yidris's turn: choose a play or pass",
-     "COMBAT_DECLARE_ATTACKERS"
-    ],
-    "if": {
-     "Cast Fog {G}": 78,
-     "Cast Abrade {1}{R}": 85,
-     "Pass priority": 92
-    }
-   },
-   {
-    "ask": [
-     "choose_action",
-     "",
-     "You have priority on Yidris's turn: choose a play or pass",
-     "COMBAT_DECLARE_ATTACKERS"
-    ],
-    "if": {
-     "Cast Delay {1}{U}": 79,
-     "Cast Abrade {1}{R}": 82,
-     "Pass priority": 84
-    }
-   },
-   {
-    "ask": [
-     "choose_action",
-     "",
-     "You have priority on your turn: choose a play or pass",
-     "COMBAT_DECLARE_ATTACKERS"
-    ],
-    "say": "Cast Guttural Response {R/G}",
-    "of": 3,
-    "then": 80
-   },
-   {
-    "ask": [
-     "choose_action",
-     "",
-     "You have priority on your turn: choose a play or pass",
-     "COMBAT_DECLARE_ATTACKERS"
-    ],
-    "say": "Cast Skullcrack {1}{R}",
-    "of": 2,
-    "then": 81
-   },
-   {
-    "ask": [
-     "choose_targets",
-     "Skullcrack",
-     "Choose targets",
-     "COMBAT_DECLARE_ATTACKERS"
-    ],
-    "say": "Olivia Voldaren, 5 life",
-    "of": 2,
-    "then": 8
-   },
-   {
-    "ask": [
-     "choose_action",
-     "",
-     "You have priority on your turn: choose a play or pass",
-     "COMBAT_DECLARE_ATTACKERS"
-    ],
-    "say": "Cast Skullcrack {1}{R}",
-    "of": 2,
-    "then": 83
-   },
-   {
-    "ask": [
-     "choose_targets",
-     "Skullcrack",
-     "Choose targets",
-     "COMBAT_DECLARE_ATTACKERS"
-    ],
-    "say": "Olivia Voldaren, 5 life",
-    "of": 2,
-    "then": 13
-   },
-   {
-    "ask": [
-     "choose_action",
-     "",
-     "You have priority on your turn: choose a play or pass",
-     "COMBAT_DECLARE_ATTACKERS"
-    ],
-    "say": "Pass priority",
-    "of": 2,
-    "then": 25
-   },
-   {
-    "ask": [
-     "choose_action",
-     "",
-     "You have priority on Yidris's turn: choose a play or pass",
-     "COMBAT_DECLARE_ATTACKERS"
-    ],
-    "if": {
-     "Cast Fog {G}": 86,
-     "Pass priority": 88
-    }
-   },
-   {
-    "ask": [
-     "choose_action",
-     "",
-     "You have priority on your turn: choose a play or pass",
-     "COMBAT_DECLARE_ATTACKERS"
-    ],
-    "say": "Cast Skullcrack {1}{R}",
-    "of": 2,
-    "then": 87
-   },
-   {
-    "ask": [
-     "choose_targets",
-     "Skullcrack",
-     "Choose targets",
-     "COMBAT_DECLARE_ATTACKERS"
-    ],
-    "say": "Olivia Voldaren, 5 life",
-    "of": 2,
-    "then": 13
-   },
-   {
-    "ask": [
-     "choose_action",
-     "",
-     "You have priority on your turn: choose a play or pass",
-     "COMBAT_DECLARE_ATTACKERS"
-    ],
-    "say": "Cast Skullcrack {1}{R}",
-    "of": 2,
-    "then": 89
-   },
-   {
-    "ask": [
-     "choose_targets",
-     "Skullcrack",
-     "Choose targets",
-     "COMBAT_DECLARE_ATTACKERS"
-    ],
-    "say": "Olivia Voldaren, 5 life",
-    "of": 2,
-    "then": 90
-   },
-   {
-    "ask": [
-     "choose_action",
-     "",
-     "You have priority on Yidris's turn: choose a play or pass",
-     "COMBAT_DECLARE_ATTACKERS"
-    ],
-    "if": {
-     "Cast Fog {G}": 13,
-     "Pass priority": 91
-    }
-   },
-   {
-    "ask": [
-     "choose_action",
-     "",
-     "You have priority on Yidris's turn: choose a play or pass",
-     "COMBAT_DECLARE_ATTACKERS"
-    ],
-    "if": {
-     "Cast Fog {G}": 13,
-     "Pass priority": 51
-    }
-   },
-   {
-    "ask": [
-     "choose_action",
-     "",
-     "You have priority on your turn: choose a play or pass",
-     "COMBAT_DECLARE_BLOCKERS"
-    ],
-    "say": "Pass priority",
-    "of": 2,
-    "then": 93
-   },
-   {
-    "ask": [
-     "choose_action",
-     "",
-     "You have priority on Yidris's turn: choose a play or pass",
-     "COMBAT_DECLARE_BLOCKERS"
-    ],
-    "if": {
-     "Cast Fog {G}": 94,
-     "Cast Abrade {1}{R}": 105,
-     "Pass priority": 113
-    }
-   },
-   {
-    "ask": [
-     "choose_action",
-     "",
-     "You have priority on Yidris's turn: choose a play or pass",
-     "COMBAT_DECLARE_BLOCKERS"
-    ],
-    "if": {
-     "Cast Delay {1}{U}": 95,
-     "Cast Abrade {1}{R}": 98,
-     "Pass priority": 100
-    }
-   },
-   {
-    "ask": [
-     "choose_action",
-     "",
-     "You have priority on your turn: choose a play or pass",
-     "COMBAT_DECLARE_BLOCKERS"
-    ],
-    "say": "Cast Guttural Response {R/G}",
-    "of": 3,
-    "then": 96
-   },
-   {
-    "ask": [
-     "choose_action",
-     "",
-     "You have priority on your turn: choose a play or pass",
-     "COMBAT_DECLARE_BLOCKERS"
-    ],
-    "say": "Cast Skullcrack {1}{R}",
-    "of": 2,
-    "then": 97
-   },
-   {
-    "ask": [
-     "choose_targets",
-     "Skullcrack",
-     "Choose targets",
-     "COMBAT_DECLARE_BLOCKERS"
-    ],
-    "say": "Olivia Voldaren, 5 life",
-    "of": 2,
-    "then": 8
-   },
-   {
-    "ask": [
-     "choose_action",
-     "",
-     "You have priority on your turn: choose a play or pass",
-     "COMBAT_DECLARE_BLOCKERS"
-    ],
-    "say": "Cast Skullcrack {1}{R}",
-    "of": 2,
-    "then": 99
-   },
-   {
-    "ask": [
-     "choose_targets",
-     "Skullcrack",
-     "Choose targets",
-     "COMBAT_DECLARE_BLOCKERS"
-    ],
-    "say": "Olivia Voldaren, 5 life",
-    "of": 2,
-    "then": 13
-   },
-   {
-    "ask": [
-     "choose_action",
-     "",
-     "You have priority on your turn: choose a play or pass",
-     "COMBAT_DECLARE_BLOCKERS"
-    ],
-    "say": "Pass priority",
-    "of": 2,
-    "then": 101
-   },
-   {
-    "ask": [
-     "choose_action",
-     "",
-     "You have priority on your turn: choose a play or pass",
-     "COMBAT_DECLARE_BLOCKERS"
-    ],
-    "say": "Cast Skullcrack {1}{R}",
-    "of": 2,
-    "then": 102
-   },
-   {
-    "ask": [
-     "choose_targets",
-     "Skullcrack",
-     "Choose targets",
-     "COMBAT_DECLARE_BLOCKERS"
-    ],
-    "say": "Olivia Voldaren, 5 life",
-    "of": 2,
-    "then": 103
-   },
-   {
-    "ask": [
-     "choose_action",
-     "",
-     "You have priority on Yidris's turn: choose a play or pass",
-     "COMBAT_DECLARE_BLOCKERS"
-    ],
-    "if": {
-     "Cast Delay {1}{U}": 104,
-     "Cast Abrade {1}{R}": 13,
-     "Pass priority": 30
-    }
-   },
-   {
-    "ask": [
-     "choose_action",
-     "",
-     "You have priority on your turn: choose a play or pass",
-     "COMBAT_DECLARE_BLOCKERS"
-    ],
-    "say": "Cast Guttural Response {R/G}",
-    "of": 2,
-    "then": 8
-   },
-   {
-    "ask": [
-     "choose_action",
-     "",
-     "You have priority on Yidris's turn: choose a play or pass",
-     "COMBAT_DECLARE_BLOCKERS"
-    ],
-    "if": {
-     "Cast Fog {G}": 106,
-     "Pass priority": 108
-    }
-   },
-   {
-    "ask": [
-     "choose_action",
-     "",
-     "You have priority on your turn: choose a play or pass",
-     "COMBAT_DECLARE_BLOCKERS"
-    ],
-    "say": "Cast Skullcrack {1}{R}",
-    "of": 2,
-    "then": 107
-   },
-   {
-    "ask": [
-     "choose_targets",
-     "Skullcrack",
-     "Choose targets",
-     "COMBAT_DECLARE_BLOCKERS"
-    ],
-    "say": "Olivia Voldaren, 5 life",
-    "of": 2,
-    "then": 13
-   },
-   {
-    "ask": [
-     "choose_action",
-     "",
-     "You have priority on your turn: choose a play or pass",
-     "COMBAT_DECLARE_BLOCKERS"
-    ],
-    "say": "Cast Skullcrack {1}{R}",
-    "of": 2,
-    "then": 109
-   },
-   {
-    "ask": [
-     "choose_targets",
-     "Skullcrack",
-     "Choose targets",
-     "COMBAT_DECLARE_BLOCKERS"
-    ],
-    "say": "Olivia Voldaren, 5 life",
-    "of": 2,
-    "then": 110
-   },
-   {
-    "ask": [
-     "choose_action",
-     "",
-     "You have priority on Yidris's turn: choose a play or pass",
-     "COMBAT_DECLARE_BLOCKERS"
-    ],
-    "if": {
-     "Cast Fog {G}": 13,
-     "Pass priority": 111
-    }
-   },
-   {
-    "ask": [
-     "choose_action",
-     "",
-     "You have priority on Yidris's turn: choose a play or pass",
-     "COMBAT_DECLARE_BLOCKERS"
-    ],
-    "if": {
-     "Cast Fog {G}": 13,
-     "Pass priority": 112
-    }
-   },
-   {
-    "ask": [
-     "choose_action",
-     "",
-     "You have priority on Yidris's turn: choose a play or pass",
-     "COMBAT_DECLARE_BLOCKERS"
-    ],
-    "if": {
-     "Cast Fog {G}": 13,
-     "Pass priority": 52
-    }
-   },
-   {
-    "ask": [
-     "choose_action",
-     "",
-     "You have priority on Yidris's turn: choose a play or pass",
-     "COMBAT_DAMAGE"
-    ],
-    "if": {
-     "Cast Fog {G}": 114,
-     "Cast Abrade {1}{R}": 133,
-     "Pass priority": 144
-    }
-   },
-   {
-    "ask": [
-     "choose_action",
-     "",
-     "You have priority on Yidris's turn: choose a play or pass",
-     "COMBAT_DAMAGE"
-    ],
-    "if": {
-     "Cast Delay {1}{U}": 115,
-     "Cast Abrade {1}{R}": 118,
-     "Pass priority": 120
-    }
-   },
-   {
-    "ask": [
-     "choose_action",
-     "",
-     "You have priority on your turn: choose a play or pass",
-     "COMBAT_DAMAGE"
-    ],
-    "say": "Cast Guttural Response {R/G}",
-    "of": 3,
-    "then": 116
-   },
-   {
-    "ask": [
-     "choose_action",
-     "",
-     "You have priority on your turn: choose a play or pass",
-     "COMBAT_DAMAGE"
-    ],
-    "say": "Cast Skullcrack {1}{R}",
-    "of": 2,
-    "then": 117
-   },
-   {
-    "ask": [
-     "choose_targets",
-     "Skullcrack",
-     "Choose targets",
-     "COMBAT_DAMAGE"
-    ],
-    "say": "Olivia Voldaren, 2 life",
-    "of": 2,
-    "then": 8
-   },
-   {
-    "ask": [
-     "choose_action",
-     "",
-     "You have priority on your turn: choose a play or pass",
-     "COMBAT_DAMAGE"
-    ],
-    "say": "Cast Skullcrack {1}{R}",
-    "of": 2,
-    "then": 119
-   },
-   {
-    "ask": [
-     "choose_targets",
-     "Skullcrack",
-     "Choose targets",
-     "COMBAT_DAMAGE"
-    ],
-    "say": "Olivia Voldaren, 2 life",
-    "of": 2,
-    "then": 32
-   },
-   {
-    "ask": [
-     "choose_action",
-     "",
-     "You have priority on your turn: choose a play or pass",
-     "COMBAT_DAMAGE"
-    ],
-    "say": "Pass priority",
-    "of": 2,
-    "then": 121
-   },
-   {
-    "ask": [
-     "choose_action",
-     "",
-     "You have priority on Yidris's turn: choose a play or pass",
-     "COMBAT_DAMAGE"
-    ],
-    "if": {
-     "Cast Abrade {1}{R}": 122,
-     "Pass priority": 124
-    }
-   },
-   {
-    "ask": [
-     "choose_action",
-     "",
-     "You have priority on your turn: choose a play or pass",
-     "COMBAT_DAMAGE"
-    ],
-    "say": "Cast Skullcrack {1}{R}",
-    "of": 2,
-    "then": 123
-   },
-   {
-    "ask": [
-     "choose_targets",
-     "Skullcrack",
-     "Choose targets",
-     "COMBAT_DAMAGE"
-    ],
-    "say": "Olivia Voldaren, 2 life",
-    "of": 2,
-    "then": 32
-   },
-   {
-    "ask": [
-     "choose_action",
-     "",
-     "You have priority on Yidris's turn: choose a play or pass",
-     "COMBAT_END"
-    ],
-    "if": {
-     "Cast Abrade {1}{R}": 125,
-     "Pass priority": 127
-    }
-   },
-   {
-    "ask": [
-     "choose_action",
-     "",
-     "You have priority on your turn: choose a play or pass",
-     "COMBAT_END"
-    ],
-    "say": "Cast Skullcrack {1}{R}",
-    "of": 2,
-    "then": 126
-   },
-   {
-    "ask": [
-     "choose_targets",
-     "Skullcrack",
-     "Choose targets",
-     "COMBAT_END"
-    ],
-    "say": "Olivia Voldaren, 2 life",
-    "of": 2,
-    "then": 32
-   },
-   {
-    "ask": [
-     "choose_action",
-     "",
-     "Your main phase, the stack is empty: choose a play or pass",
-     "MAIN2"
-    ],
-    "say": "Play Piranha Marsh",
-    "of": 4,
-    "then": 128
-   },
-   {
-    "ask": [
-     "choose_targets",
-     "Piranha Marsh",
-     "Choose targets",
-     "MAIN2"
-    ],
-    "say": "Olivia Voldaren, 2 life",
-    "of": 2,
-    "then": 129
-   },
-   {
-    "ask": [
-     "choose_action",
-     "",
-     "You have priority on your turn: choose a play or pass",
-     "MAIN2"
-    ],
-    "say": "Cast Skullcrack {1}{R}",
-    "of": 2,
-    "then": 130
-   },
-   {
-    "ask": [
-     "choose_targets",
-     "Skullcrack",
-     "Choose targets",
-     "MAIN2"
-    ],
-    "say": "Olivia Voldaren, 2 life",
-    "of": 2,
-    "then": 131
-   },
-   {
-    "ask": [
-     "choose_action",
-     "",
-     "You have priority on Yidris's turn: choose a play or pass",
-     "MAIN2"
-    ],
-    "if": {
-     "Cast Delay {1}{U}": 132,
-     "Cast Abrade {1}{R}": -1,
-     "Pass priority": 36
-    }
-   },
-   {
-    "ask": [
-     "choose_action",
-     "",
-     "You have priority on your turn: choose a play or pass",
-     "MAIN2"
-    ],
-    "say": "Cast Guttural Response {R/G}",
-    "of": 2,
-    "then": -1
-   },
-   {
-    "ask": [
-     "choose_action",
-     "",
-     "You have priority on Yidris's turn: choose a play or pass",
-     "COMBAT_DAMAGE"
-    ],
-    "if": {
-     "Cast Fog {G}": 134,
-     "Pass priority": 136
-    }
-   },
-   {
-    "ask": [
-     "choose_action",
-     "",
-     "You have priority on your turn: choose a play or pass",
-     "COMBAT_DAMAGE"
-    ],
-    "say": "Cast Skullcrack {1}{R}",
-    "of": 2,
-    "then": 135
-   },
-   {
-    "ask": [
-     "choose_targets",
-     "Skullcrack",
-     "Choose targets",
-     "COMBAT_DAMAGE"
-    ],
-    "say": "Olivia Voldaren, 2 life",
-    "of": 2,
-    "then": 32
-   },
-   {
-    "ask": [
-     "choose_action",
-     "",
-     "You have priority on your turn: choose a play or pass",
-     "COMBAT_DAMAGE"
-    ],
-    "say": "Cast Skullcrack {1}{R}",
-    "of": 2,
     "then": 137
    },
    {
     "ask": [
-     "choose_targets",
-     "Skullcrack",
-     "Choose targets",
-     "COMBAT_DAMAGE"
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
     ],
-    "say": "Olivia Voldaren, 2 life",
+    "say": "Pass priority",
     "of": 2,
     "then": 138
    },
@@ -1825,11 +1821,12 @@
      "choose_action",
      "",
      "You have priority on Yidris's turn: choose a play or pass",
-     "COMBAT_DAMAGE"
+     "COMBAT_DECLARE_ATTACKERS"
     ],
     "if": {
-     "Cast Fog {G}": 32,
-     "Pass priority": 139
+     "Cast Fog {G}": 139,
+     "Cast Abrade {1}{R}": 149,
+     "Pass priority": 171
     }
    },
    {
@@ -1837,11 +1834,124 @@
      "choose_action",
      "",
      "You have priority on Yidris's turn: choose a play or pass",
-     "COMBAT_DAMAGE"
+     "COMBAT_DECLARE_ATTACKERS"
     ],
     "if": {
-     "Cast Fog {G}": 32,
-     "Pass priority": 140
+     "Cast Delay {1}{U}": 140,
+     "Cast Abrade {1}{R}": 143,
+     "Pass priority": 148
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Cast Guttural Response {R/G}",
+    "of": 3,
+    "then": 141
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Cast Skullcrack {1}{R}",
+    "of": 2,
+    "then": 142
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Skullcrack",
+     "Choose targets",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Olivia Voldaren, 5 life",
+    "of": 2,
+    "then": 8
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Abrade",
+     "Choose targets",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "if": {
+     "Slippery Bogle 1/1 (yours, Battlefield)": 144,
+     "Snapping Drake 3/2 (Yidris's, Battlefield)": 146
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Cast Skullcrack {1}{R}",
+    "of": 2,
+    "then": 145
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Skullcrack",
+     "Choose targets",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Olivia Voldaren, 5 life",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Cast Skullcrack {1}{R}",
+    "of": 2,
+    "then": 147
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Skullcrack",
+     "Choose targets",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Olivia Voldaren, 5 life",
+    "of": 2,
+    "then": 44
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 37
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Abrade",
+     "Choose targets",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "if": {
+     "Slippery Bogle 1/1 (yours, Battlefield)": 150,
+     "Snapping Drake 3/2 (Yidris's, Battlefield)": 157
     }
    },
    {
@@ -1849,11 +1959,171 @@
      "choose_action",
      "",
      "You have priority on Yidris's turn: choose a play or pass",
-     "COMBAT_DAMAGE"
+     "COMBAT_DECLARE_ATTACKERS"
     ],
     "if": {
-     "Cast Fog {G}": 32,
-     "Pass priority": 141
+     "Cast Fog {G}": 151,
+     "Pass priority": 153
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Cast Skullcrack {1}{R}",
+    "of": 2,
+    "then": 152
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Skullcrack",
+     "Choose targets",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Olivia Voldaren, 5 life",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Cast Skullcrack {1}{R}",
+    "of": 2,
+    "then": 154
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Skullcrack",
+     "Choose targets",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Olivia Voldaren, 5 life",
+    "of": 2,
+    "then": 155
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Yidris's turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "if": {
+     "Cast Fog {G}": -1,
+     "Pass priority": 156
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Yidris's turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "if": {
+     "Cast Fog {G}": -1,
+     "Pass priority": 80
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Yidris's turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "if": {
+     "Cast Fog {G}": 158,
+     "Pass priority": 160
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Cast Skullcrack {1}{R}",
+    "of": 2,
+    "then": 159
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Skullcrack",
+     "Choose targets",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Olivia Voldaren, 5 life",
+    "of": 2,
+    "then": 44
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Cast Skullcrack {1}{R}",
+    "of": 2,
+    "then": 161
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Skullcrack",
+     "Choose targets",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Olivia Voldaren, 5 life",
+    "of": 2,
+    "then": 162
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Yidris's turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "if": {
+     "Cast Fog {G}": 44,
+     "Pass priority": 163
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Yidris's turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "if": {
+     "Cast Fog {G}": 44,
+     "Pass priority": 164
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Yidris's turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "if": {
+     "Cast Fog {G}": 44,
+     "Pass priority": 165
     }
    },
    {
@@ -1864,8 +2134,8 @@
      "COMBAT_END"
     ],
     "if": {
-     "Cast Fog {G}": 32,
-     "Pass priority": 142
+     "Cast Fog {G}": 44,
+     "Pass priority": 166
     }
    },
    {
@@ -1877,7 +2147,7 @@
     ],
     "say": "Cast End the Festivities {R}",
     "of": 3,
-    "then": 143
+    "then": 167
    },
    {
     "ask": [
@@ -1887,8 +2157,867 @@
      "MAIN2"
     ],
     "if": {
-     "Cast Fog {G}": 14,
-     "Pass priority": 55
+     "Cast Fog {G}": 45,
+     "Pass priority": 168
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Play Piranha Marsh",
+    "of": 2,
+    "then": 169
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Piranha Marsh",
+     "Choose targets",
+     "MAIN2"
+    ],
+    "say": "Olivia Voldaren, 1 life",
+    "of": 2,
+    "then": 170
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Yidris's turn: choose a play or pass",
+     "MAIN2"
+    ],
+    "if": {
+     "Cast Fog {G}": -1,
+     "Pass priority": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 172
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Yidris's turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Cast Fog {G}": 173,
+     "Cast Abrade {1}{R}": 188,
+     "Pass priority": 204
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Yidris's turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Cast Delay {1}{U}": 174,
+     "Cast Abrade {1}{R}": 177,
+     "Pass priority": 182
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Cast Guttural Response {R/G}",
+    "of": 3,
+    "then": 175
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Cast Skullcrack {1}{R}",
+    "of": 2,
+    "then": 176
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Skullcrack",
+     "Choose targets",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Olivia Voldaren, 5 life",
+    "of": 2,
+    "then": 8
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Abrade",
+     "Choose targets",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Slippery Bogle 1/1 (yours, Battlefield)": 178,
+     "Snapping Drake 3/2 (Yidris's, Battlefield)": 180
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Cast Skullcrack {1}{R}",
+    "of": 2,
+    "then": 179
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Skullcrack",
+     "Choose targets",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Olivia Voldaren, 5 life",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Cast Skullcrack {1}{R}",
+    "of": 2,
+    "then": 181
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Skullcrack",
+     "Choose targets",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Olivia Voldaren, 5 life",
+    "of": 2,
+    "then": 44
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 183
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Cast Skullcrack {1}{R}",
+    "of": 2,
+    "then": 184
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Skullcrack",
+     "Choose targets",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Olivia Voldaren, 5 life",
+    "of": 2,
+    "then": 185
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Yidris's turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Cast Delay {1}{U}": 186,
+     "Cast Abrade {1}{R}": 187,
+     "Pass priority": 49
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Cast Guttural Response {R/G}",
+    "of": 2,
+    "then": 41
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Abrade",
+     "Choose targets",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Slippery Bogle 1/1 (yours, Battlefield)": -1,
+     "Snapping Drake 3/2 (Yidris's, Battlefield)": 44
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Abrade",
+     "Choose targets",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Slippery Bogle 1/1 (yours, Battlefield)": 189,
+     "Snapping Drake 3/2 (Yidris's, Battlefield)": 196
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Yidris's turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Cast Fog {G}": 190,
+     "Pass priority": 192
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Cast Skullcrack {1}{R}",
+    "of": 2,
+    "then": 191
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Skullcrack",
+     "Choose targets",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Olivia Voldaren, 5 life",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Cast Skullcrack {1}{R}",
+    "of": 2,
+    "then": 193
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Skullcrack",
+     "Choose targets",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Olivia Voldaren, 5 life",
+    "of": 2,
+    "then": 194
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Yidris's turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Cast Fog {G}": -1,
+     "Pass priority": 195
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Yidris's turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Cast Fog {G}": -1,
+     "Pass priority": 81
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Yidris's turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Cast Fog {G}": 197,
+     "Pass priority": 199
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Cast Skullcrack {1}{R}",
+    "of": 2,
+    "then": 198
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Skullcrack",
+     "Choose targets",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Olivia Voldaren, 5 life",
+    "of": 2,
+    "then": 44
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Cast Skullcrack {1}{R}",
+    "of": 2,
+    "then": 200
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Skullcrack",
+     "Choose targets",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Olivia Voldaren, 5 life",
+    "of": 2,
+    "then": 201
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Yidris's turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Cast Fog {G}": 44,
+     "Pass priority": 202
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Yidris's turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Cast Fog {G}": 44,
+     "Pass priority": 203
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Yidris's turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Cast Fog {G}": 44,
+     "Pass priority": 165
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Yidris's turn: choose a play or pass",
+     "COMBAT_DAMAGE"
+    ],
+    "if": {
+     "Cast Fog {G}": 205,
+     "Cast Abrade {1}{R}": 234,
+     "Pass priority": 262
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Yidris's turn: choose a play or pass",
+     "COMBAT_DAMAGE"
+    ],
+    "if": {
+     "Cast Delay {1}{U}": 206,
+     "Cast Abrade {1}{R}": 209,
+     "Pass priority": 214
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "Cast Guttural Response {R/G}",
+    "of": 3,
+    "then": 207
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "Cast Skullcrack {1}{R}",
+    "of": 2,
+    "then": 208
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Skullcrack",
+     "Choose targets",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "Olivia Voldaren, 2 life",
+    "of": 2,
+    "then": 8
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Abrade",
+     "Choose targets",
+     "COMBAT_DAMAGE"
+    ],
+    "if": {
+     "Slippery Bogle 1/1 (yours, Battlefield)": 210,
+     "Snapping Drake 3/2 (Yidris's, Battlefield)": 212
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "Cast Skullcrack {1}{R}",
+    "of": 2,
+    "then": 211
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Skullcrack",
+     "Choose targets",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "Olivia Voldaren, 2 life",
+    "of": 2,
+    "then": 53
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "Cast Skullcrack {1}{R}",
+    "of": 2,
+    "then": 213
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Skullcrack",
+     "Choose targets",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "Olivia Voldaren, 2 life",
+    "of": 2,
+    "then": 55
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 215
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Yidris's turn: choose a play or pass",
+     "COMBAT_DAMAGE"
+    ],
+    "if": {
+     "Cast Abrade {1}{R}": 216,
+     "Pass priority": 221
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Abrade",
+     "Choose targets",
+     "COMBAT_DAMAGE"
+    ],
+    "if": {
+     "Slippery Bogle 1/1 (yours, Battlefield)": 217,
+     "Snapping Drake 3/2 (Yidris's, Battlefield)": 219
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "Cast Skullcrack {1}{R}",
+    "of": 2,
+    "then": 218
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Skullcrack",
+     "Choose targets",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "Olivia Voldaren, 2 life",
+    "of": 2,
+    "then": 53
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "Cast Skullcrack {1}{R}",
+    "of": 2,
+    "then": 220
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Skullcrack",
+     "Choose targets",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "Olivia Voldaren, 2 life",
+    "of": 2,
+    "then": 55
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Yidris's turn: choose a play or pass",
+     "COMBAT_END"
+    ],
+    "if": {
+     "Cast Abrade {1}{R}": 222,
+     "Pass priority": 227
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Abrade",
+     "Choose targets",
+     "COMBAT_END"
+    ],
+    "if": {
+     "Slippery Bogle 1/1 (yours, Battlefield)": 223,
+     "Snapping Drake 3/2 (Yidris's, Battlefield)": 225
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_END"
+    ],
+    "say": "Cast Skullcrack {1}{R}",
+    "of": 2,
+    "then": 224
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Skullcrack",
+     "Choose targets",
+     "COMBAT_END"
+    ],
+    "say": "Olivia Voldaren, 2 life",
+    "of": 2,
+    "then": 53
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_END"
+    ],
+    "say": "Cast Skullcrack {1}{R}",
+    "of": 2,
+    "then": 226
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Skullcrack",
+     "Choose targets",
+     "COMBAT_END"
+    ],
+    "say": "Olivia Voldaren, 2 life",
+    "of": 2,
+    "then": 55
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Play Piranha Marsh",
+    "of": 4,
+    "then": 228
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Piranha Marsh",
+     "Choose targets",
+     "MAIN2"
+    ],
+    "say": "Olivia Voldaren, 2 life",
+    "of": 2,
+    "then": 229
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Cast Skullcrack {1}{R}",
+    "of": 2,
+    "then": 230
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Skullcrack",
+     "Choose targets",
+     "MAIN2"
+    ],
+    "say": "Olivia Voldaren, 2 life",
+    "of": 2,
+    "then": 231
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Yidris's turn: choose a play or pass",
+     "MAIN2"
+    ],
+    "if": {
+     "Cast Delay {1}{U}": 232,
+     "Cast Abrade {1}{R}": 233,
+     "Pass priority": 61
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Cast Guttural Response {R/G}",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Abrade",
+     "Choose targets",
+     "MAIN2"
+    ],
+    "if": {
+     "Slippery Bogle 1/1 (yours, Battlefield)": -1,
+     "Snapping Drake 3/2 (Yidris's, Battlefield)": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Abrade",
+     "Choose targets",
+     "COMBAT_DAMAGE"
+    ],
+    "if": {
+     "Slippery Bogle 1/1 (yours, Battlefield)": 235,
+     "Snapping Drake 3/2 (Yidris's, Battlefield)": 246
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Yidris's turn: choose a play or pass",
+     "COMBAT_DAMAGE"
+    ],
+    "if": {
+     "Cast Fog {G}": 236,
+     "Pass priority": 238
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "Cast Skullcrack {1}{R}",
+    "of": 2,
+    "then": 237
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Skullcrack",
+     "Choose targets",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "Olivia Voldaren, 2 life",
+    "of": 2,
+    "then": 53
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "Cast Skullcrack {1}{R}",
+    "of": 2,
+    "then": 239
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Skullcrack",
+     "Choose targets",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "Olivia Voldaren, 2 life",
+    "of": 2,
+    "then": 240
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Yidris's turn: choose a play or pass",
+     "COMBAT_DAMAGE"
+    ],
+    "if": {
+     "Cast Fog {G}": 53,
+     "Pass priority": 241
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Yidris's turn: choose a play or pass",
+     "COMBAT_DAMAGE"
+    ],
+    "if": {
+     "Cast Fog {G}": 53,
+     "Pass priority": 242
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Yidris's turn: choose a play or pass",
+     "COMBAT_DAMAGE"
+    ],
+    "if": {
+     "Cast Fog {G}": 53,
+     "Pass priority": 243
     }
    },
    {
@@ -1899,9 +3028,123 @@
      "COMBAT_END"
     ],
     "if": {
-     "Cast Fog {G}": 145,
-     "Cast Abrade {1}{R}": 152,
-     "Pass priority": 159
+     "Cast Fog {G}": 53,
+     "Pass priority": 244
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Cast End the Festivities {R}",
+    "of": 3,
+    "then": 245
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Yidris's turn: choose a play or pass",
+     "MAIN2"
+    ],
+    "if": {
+     "Cast Fog {G}": -1,
+     "Pass priority": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Yidris's turn: choose a play or pass",
+     "COMBAT_DAMAGE"
+    ],
+    "if": {
+     "Cast Fog {G}": 247,
+     "Pass priority": 249
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "Cast Skullcrack {1}{R}",
+    "of": 2,
+    "then": 248
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Skullcrack",
+     "Choose targets",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "Olivia Voldaren, 2 life",
+    "of": 2,
+    "then": 55
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "Cast Skullcrack {1}{R}",
+    "of": 2,
+    "then": 250
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Skullcrack",
+     "Choose targets",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "Olivia Voldaren, 2 life",
+    "of": 2,
+    "then": 251
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Yidris's turn: choose a play or pass",
+     "COMBAT_DAMAGE"
+    ],
+    "if": {
+     "Cast Fog {G}": 55,
+     "Pass priority": 252
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Yidris's turn: choose a play or pass",
+     "COMBAT_DAMAGE"
+    ],
+    "if": {
+     "Cast Fog {G}": 55,
+     "Pass priority": 253
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Yidris's turn: choose a play or pass",
+     "COMBAT_DAMAGE"
+    ],
+    "if": {
+     "Cast Fog {G}": 55,
+     "Pass priority": 254
     }
    },
    {
@@ -1912,9 +3155,113 @@
      "COMBAT_END"
     ],
     "if": {
-     "Cast Delay {1}{U}": 146,
-     "Cast Abrade {1}{R}": 149,
-     "Pass priority": 151
+     "Cast Fog {G}": 55,
+     "Pass priority": 255
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Cast End the Festivities {R}",
+    "of": 3,
+    "then": 256
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Yidris's turn: choose a play or pass",
+     "MAIN2"
+    ],
+    "if": {
+     "Cast Fog {G}": 257,
+     "Pass priority": 259
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Play Piranha Marsh",
+    "of": 2,
+    "then": 258
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Piranha Marsh",
+     "Choose targets",
+     "MAIN2"
+    ],
+    "say": "Olivia Voldaren, 1 life",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Play Piranha Marsh",
+    "of": 2,
+    "then": 260
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Piranha Marsh",
+     "Choose targets",
+     "MAIN2"
+    ],
+    "say": "Olivia Voldaren, 1 life",
+    "of": 2,
+    "then": 261
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Yidris's turn: choose a play or pass",
+     "MAIN2"
+    ],
+    "if": {
+     "Cast Fog {G}": -1,
+     "Pass priority": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Yidris's turn: choose a play or pass",
+     "COMBAT_END"
+    ],
+    "if": {
+     "Cast Fog {G}": 263,
+     "Cast Abrade {1}{R}": 273,
+     "Pass priority": 288
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Yidris's turn: choose a play or pass",
+     "COMBAT_END"
+    ],
+    "if": {
+     "Cast Delay {1}{U}": 264,
+     "Cast Abrade {1}{R}": 267,
+     "Pass priority": 272
     }
    },
    {
@@ -1926,7 +3273,7 @@
     ],
     "say": "Cast Guttural Response {R/G}",
     "of": 3,
-    "then": 147
+    "then": 265
    },
    {
     "ask": [
@@ -1937,7 +3284,7 @@
     ],
     "say": "Cast Skullcrack {1}{R}",
     "of": 2,
-    "then": 148
+    "then": 266
    },
    {
     "ask": [
@@ -1952,6 +3299,18 @@
    },
    {
     "ask": [
+     "choose_targets",
+     "Abrade",
+     "Choose targets",
+     "COMBAT_END"
+    ],
+    "if": {
+     "Slippery Bogle 1/1 (yours, Battlefield)": 268,
+     "Snapping Drake 3/2 (Yidris's, Battlefield)": 270
+    }
+   },
+   {
+    "ask": [
      "choose_action",
      "",
      "You have priority on your turn: choose a play or pass",
@@ -1959,7 +3318,7 @@
     ],
     "say": "Cast Skullcrack {1}{R}",
     "of": 2,
-    "then": 150
+    "then": 269
    },
    {
     "ask": [
@@ -1970,7 +3329,29 @@
     ],
     "say": "Olivia Voldaren, 2 life",
     "of": 2,
-    "then": 32
+    "then": 53
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_END"
+    ],
+    "say": "Cast Skullcrack {1}{R}",
+    "of": 2,
+    "then": 271
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Skullcrack",
+     "Choose targets",
+     "COMBAT_END"
+    ],
+    "say": "Olivia Voldaren, 2 life",
+    "of": 2,
+    "then": 55
    },
    {
     "ask": [
@@ -1981,7 +3362,19 @@
     ],
     "say": "Pass priority",
     "of": 2,
-    "then": 124
+    "then": 221
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Abrade",
+     "Choose targets",
+     "COMBAT_END"
+    ],
+    "if": {
+     "Slippery Bogle 1/1 (yours, Battlefield)": 274,
+     "Snapping Drake 3/2 (Yidris's, Battlefield)": 281
+    }
    },
    {
     "ask": [
@@ -1991,8 +3384,8 @@
      "COMBAT_END"
     ],
     "if": {
-     "Cast Fog {G}": 153,
-     "Pass priority": 155
+     "Cast Fog {G}": 275,
+     "Pass priority": 277
     }
    },
    {
@@ -2004,7 +3397,7 @@
     ],
     "say": "Cast Skullcrack {1}{R}",
     "of": 2,
-    "then": 154
+    "then": 276
    },
    {
     "ask": [
@@ -2015,7 +3408,7 @@
     ],
     "say": "Olivia Voldaren, 2 life",
     "of": 2,
-    "then": 32
+    "then": 53
    },
    {
     "ask": [
@@ -2026,7 +3419,7 @@
     ],
     "say": "Cast Skullcrack {1}{R}",
     "of": 2,
-    "then": 156
+    "then": 278
    },
    {
     "ask": [
@@ -2037,7 +3430,7 @@
     ],
     "say": "Olivia Voldaren, 2 life",
     "of": 2,
-    "then": 157
+    "then": 279
    },
    {
     "ask": [
@@ -2047,8 +3440,8 @@
      "COMBAT_END"
     ],
     "if": {
-     "Cast Fog {G}": 32,
-     "Pass priority": 158
+     "Cast Fog {G}": 53,
+     "Pass priority": 280
     }
    },
    {
@@ -2059,8 +3452,88 @@
      "COMBAT_END"
     ],
     "if": {
-     "Cast Fog {G}": 32,
-     "Pass priority": 141
+     "Cast Fog {G}": 53,
+     "Pass priority": 243
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Yidris's turn: choose a play or pass",
+     "COMBAT_END"
+    ],
+    "if": {
+     "Cast Fog {G}": 282,
+     "Pass priority": 284
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_END"
+    ],
+    "say": "Cast Skullcrack {1}{R}",
+    "of": 2,
+    "then": 283
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Skullcrack",
+     "Choose targets",
+     "COMBAT_END"
+    ],
+    "say": "Olivia Voldaren, 2 life",
+    "of": 2,
+    "then": 55
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_END"
+    ],
+    "say": "Cast Skullcrack {1}{R}",
+    "of": 2,
+    "then": 285
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Skullcrack",
+     "Choose targets",
+     "COMBAT_END"
+    ],
+    "say": "Olivia Voldaren, 2 life",
+    "of": 2,
+    "then": 286
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Yidris's turn: choose a play or pass",
+     "COMBAT_END"
+    ],
+    "if": {
+     "Cast Fog {G}": 55,
+     "Pass priority": 287
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Yidris's turn: choose a play or pass",
+     "COMBAT_END"
+    ],
+    "if": {
+     "Cast Fog {G}": 55,
+     "Pass priority": 254
     }
    },
    {
@@ -2072,7 +3545,7 @@
     ],
     "say": "Play Piranha Marsh",
     "of": 4,
-    "then": 160
+    "then": 289
    },
    {
     "ask": [
@@ -2083,7 +3556,7 @@
     ],
     "say": "Olivia Voldaren, 2 life",
     "of": 2,
-    "then": 161
+    "then": 290
    },
    {
     "ask": [
@@ -2094,7 +3567,7 @@
     ],
     "say": "Cast Skullcrack {1}{R}",
     "of": 2,
-    "then": 162
+    "then": 291
    },
    {
     "ask": [
@@ -2105,7 +3578,7 @@
     ],
     "say": "Olivia Voldaren, 2 life",
     "of": 2,
-    "then": 163
+    "then": 292
    },
    {
     "ask": [
@@ -2115,10 +3588,10 @@
      "MAIN2"
     ],
     "if": {
-     "Cast Delay {1}{U}": 164,
-     "Cast Fog {G}": 170,
-     "Cast Abrade {1}{R}": 174,
-     "Pass priority": 177
+     "Cast Delay {1}{U}": 293,
+     "Cast Fog {G}": 299,
+     "Cast Abrade {1}{R}": 304,
+     "Pass priority": 310
     }
    },
    {
@@ -2129,8 +3602,8 @@
      "MAIN2"
     ],
     "if": {
-     "Cast Fog {G}": 165,
-     "Pass priority": 166
+     "Cast Fog {G}": 294,
+     "Pass priority": 295
     }
    },
    {
@@ -2153,7 +3626,7 @@
     ],
     "say": "Cast Guttural Response {R/G}",
     "of": 2,
-    "then": 167
+    "then": 296
    },
    {
     "ask": [
@@ -2164,7 +3637,7 @@
     ],
     "if": {
      "Cast Fog {G}": -1,
-     "Pass priority": 168
+     "Pass priority": 297
     }
    },
    {
@@ -2176,7 +3649,7 @@
     ],
     "if": {
      "Cast Fog {G}": -1,
-     "Pass priority": 169
+     "Pass priority": 298
     }
    },
    {
@@ -2199,9 +3672,9 @@
      "MAIN2"
     ],
     "if": {
-     "Cast Delay {1}{U}": 171,
-     "Cast Abrade {1}{R}": -1,
-     "Pass priority": 131
+     "Cast Delay {1}{U}": 300,
+     "Cast Abrade {1}{R}": 303,
+     "Pass priority": 231
     }
    },
    {
@@ -2212,8 +3685,8 @@
      "MAIN2"
     ],
     "if": {
-     "Olivia Voldaren's Fog on the stack": 172,
-     "Yidris's Skullcrack on the stack": 173
+     "Olivia Voldaren's Fog on the stack": 301,
+     "Yidris's Skullcrack on the stack": 302
     }
    },
    {
@@ -2240,14 +3713,26 @@
    },
    {
     "ask": [
-     "choose_action",
-     "",
-     "You have priority on Yidris's turn: choose a play or pass",
+     "choose_targets",
+     "Abrade",
+     "Choose targets",
      "MAIN2"
     ],
     "if": {
-     "Cast Fog {G}": -1,
-     "Pass priority": 175
+     "Slippery Bogle 1/1 (yours, Battlefield)": -1,
+     "Snapping Drake 3/2 (Yidris's, Battlefield)": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Abrade",
+     "Choose targets",
+     "MAIN2"
+    ],
+    "if": {
+     "Slippery Bogle 1/1 (yours, Battlefield)": 305,
+     "Snapping Drake 3/2 (Yidris's, Battlefield)": 307
     }
    },
    {
@@ -2259,7 +3744,7 @@
     ],
     "if": {
      "Cast Fog {G}": -1,
-     "Pass priority": 176
+     "Pass priority": 306
     }
    },
    {
@@ -2282,8 +3767,31 @@
      "MAIN2"
     ],
     "if": {
-     "Cast Fog {G}": 178,
-     "Cast Abrade {1}{R}": 180,
+     "Cast Fog {G}": -1,
+     "Pass priority": 308
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Yidris's turn: choose a play or pass",
+     "MAIN2"
+    ],
+    "if": {
+     "Cast Fog {G}": -1,
+     "Pass priority": 309
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Yidris's turn: choose a play or pass",
+     "MAIN2"
+    ],
+    "if": {
+     "Cast Fog {G}": -1,
      "Pass priority": -1
     }
    },
@@ -2295,9 +3803,22 @@
      "MAIN2"
     ],
     "if": {
-     "Cast Delay {1}{U}": 179,
-     "Cast Abrade {1}{R}": -1,
-     "Pass priority": 36
+     "Cast Fog {G}": 311,
+     "Cast Abrade {1}{R}": 314,
+     "Pass priority": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Yidris's turn: choose a play or pass",
+     "MAIN2"
+    ],
+    "if": {
+     "Cast Delay {1}{U}": 312,
+     "Cast Abrade {1}{R}": 313,
+     "Pass priority": 61
     }
    },
    {
@@ -2313,6 +3834,30 @@
    },
    {
     "ask": [
+     "choose_targets",
+     "Abrade",
+     "Choose targets",
+     "MAIN2"
+    ],
+    "if": {
+     "Slippery Bogle 1/1 (yours, Battlefield)": -1,
+     "Snapping Drake 3/2 (Yidris's, Battlefield)": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Abrade",
+     "Choose targets",
+     "MAIN2"
+    ],
+    "if": {
+     "Slippery Bogle 1/1 (yours, Battlefield)": 315,
+     "Snapping Drake 3/2 (Yidris's, Battlefield)": 317
+    }
+   },
+   {
+    "ask": [
      "choose_action",
      "",
      "You have priority on Yidris's turn: choose a play or pass",
@@ -2320,19 +3865,32 @@
     ],
     "if": {
      "Cast Fog {G}": -1,
-     "Pass priority": 176
+     "Pass priority": 316
     }
    },
    {
     "ask": [
      "choose_action",
      "",
-     "You have priority on your turn: choose a play or pass",
-     "COMBAT_BEGIN"
+     "You have priority on Yidris's turn: choose a play or pass",
+     "MAIN2"
     ],
-    "say": "Pass priority",
-    "of": 2,
-    "then": 21
+    "if": {
+     "Cast Fog {G}": -1,
+     "Pass priority": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Yidris's turn: choose a play or pass",
+     "MAIN2"
+    ],
+    "if": {
+     "Cast Fog {G}": -1,
+     "Pass priority": 309
+    }
    }
   ],
   "cards": [
@@ -2345,8 +3903,8 @@
    "Skullcrack"
   ],
   "library": "shown",
-  "runs": 290,
-  "opponents_questions": 65,
+  "runs": 378,
+  "opponents_questions": 127,
   "whole": true
  },
  "source": {

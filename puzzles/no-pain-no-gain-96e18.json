@@ -179,7 +179,7 @@
       "power": 4,
       "toughness": 4,
       "keywords": [
-       "Affinity:Artifact"
+       "Affinity for artifacts"
       ]
      },
      {
@@ -190,7 +190,7 @@
       "power": 4,
       "toughness": 4,
       "keywords": [
-       "Affinity:Artifact"
+       "Affinity for artifacts"
       ]
      },
      {
@@ -201,7 +201,7 @@
       "power": 5,
       "toughness": 6,
       "keywords": [
-       "Affinity:Artifact"
+       "Affinity for artifacts"
       ]
      },
      {
@@ -286,15 +286,28 @@
   "won_by": [
    "living through their turn"
   ],
-  "plays": 5,
-  "questions": 14,
+  "plays": 6,
+  "questions": 20,
   "extra_turns": 0,
   "shuffles": 0,
   "attack_wins": "unopposed",
   "forge_ai_wins_unopposed": true,
   "random_wins_unopposed": "20/20"
  },
- "measure": {},
+ "measure": {
+  "score": 48.6,
+  "bits": 13.3,
+  "decisions": 24,
+  "losing": 14,
+  "trapped": 5,
+  "plays": 4,
+  "forks": 14,
+  "first": [
+   6,
+   6
+  ],
+  "pages": 576
+ },
  "proof": {
   "book": [
    {
@@ -349,25 +362,25 @@
      "COMBAT_DECLARE_BLOCKERS"
     ],
     "if": {
-     "Ardent Recruit 3/3: Block Alela's Dinrova Horror 4/4 (attacking you) / Blade-Tribe Berserkers 3/3: Block Alela's Dinrova Horror 4/4 (attacking you) / Myr Enforcer 4/4 [Affinity:Artifact]: Block Alela's Dinrova Horror 4/4 (attacking you) / Myr Enforcer 4/4 [Affinity:Artifact]: Block Alela's Dinrova Horror 4/4 (attacking you)": 5,
-     "Ardent Recruit 3/3: Block Alela's Dinrova Horror 4/4 (attacking you) / Blade-Tribe Berserkers 3/3: Don't block / Myr Enforcer 4/4 [Affinity:Artifact]: Block Alela's Dinrova Horror 4/4 (attacking you) / Myr Enforcer 4/4 [Affinity:Artifact]: Block Alela's Dinrova Horror 4/4 (attacking you)": 118,
-     "Ardent Recruit 3/3: Don't block / Blade-Tribe Berserkers 3/3: Block Alela's Dinrova Horror 4/4 (attacking you) / Myr Enforcer 4/4 [Affinity:Artifact]: Block Alela's Dinrova Horror 4/4 (attacking you) / Myr Enforcer 4/4 [Affinity:Artifact]: Block Alela's Dinrova Horror 4/4 (attacking you)": 195,
-     "Ardent Recruit 3/3: Don't block / Blade-Tribe Berserkers 3/3: Don't block / Myr Enforcer 4/4 [Affinity:Artifact]: Block Alela's Dinrova Horror 4/4 (attacking you) / Myr Enforcer 4/4 [Affinity:Artifact]: Block Alela's Dinrova Horror 4/4 (attacking you)": 207,
-     "Ardent Recruit 3/3: Block Alela's Dinrova Horror 4/4 (attacking you) / Blade-Tribe Berserkers 3/3: Block Alela's Dinrova Horror 4/4 (attacking you) / Myr Enforcer 4/4 [Affinity:Artifact]: Block Alela's Dinrova Horror 4/4 (attacking you) / Myr Enforcer 4/4 [Affinity:Artifact]: Don't block": 291,
-     "Ardent Recruit 3/3: Block Alela's Dinrova Horror 4/4 (attacking you) / Blade-Tribe Berserkers 3/3: Don't block / Myr Enforcer 4/4 [Affinity:Artifact]: Block Alela's Dinrova Horror 4/4 (attacking you) / Myr Enforcer 4/4 [Affinity:Artifact]: Don't block": 307,
-     "Ardent Recruit 3/3: Don't block / Blade-Tribe Berserkers 3/3: Block Alela's Dinrova Horror 4/4 (attacking you) / Myr Enforcer 4/4 [Affinity:Artifact]: Block Alela's Dinrova Horror 4/4 (attacking you) / Myr Enforcer 4/4 [Affinity:Artifact]: Don't block": 322,
-     "Ardent Recruit 3/3: Don't block / Blade-Tribe Berserkers 3/3: Don't block / Myr Enforcer 4/4 [Affinity:Artifact]: Block Alela's Dinrova Horror 4/4 (attacking you) / Myr Enforcer 4/4 [Affinity:Artifact]: Don't block": 333,
-     "Ardent Recruit 3/3: Block Alela's Dinrova Horror 4/4 (attacking you) / Blade-Tribe Berserkers 3/3: Block Alela's Dinrova Horror 4/4 (attacking you) / Myr Enforcer 4/4 [Affinity:Artifact]: Don't block / Myr Enforcer 4/4 [Affinity:Artifact]: Don't block": 347,
-     "Ardent Recruit 3/3: Block Alela's Dinrova Horror 4/4 (attacking you) / Blade-Tribe Berserkers 3/3: Don't block / Myr Enforcer 4/4 [Affinity:Artifact]: Don't block / Myr Enforcer 4/4 [Affinity:Artifact]: Don't block": 358,
-     "Ardent Recruit 3/3: Don't block / Blade-Tribe Berserkers 3/3: Block Alela's Dinrova Horror 4/4 (attacking you) / Myr Enforcer 4/4 [Affinity:Artifact]: Don't block / Myr Enforcer 4/4 [Affinity:Artifact]: Don't block": 459,
-     "Ardent Recruit 3/3: Don't block / Blade-Tribe Berserkers 3/3: Don't block / Myr Enforcer 4/4 [Affinity:Artifact]: Don't block / Myr Enforcer 4/4 [Affinity:Artifact]: Don't block": -1
+     "Ardent Recruit 3/3: Block Alela's Dinrova Horror 4/4 (attacking you) / Blade-Tribe Berserkers 3/3: Block Alela's Dinrova Horror 4/4 (attacking you) / Myr Enforcer 4/4 [Affinity for artifacts]: Block Alela's Dinrova Horror 4/4 (attacking you) / Myr Enforcer 4/4 [Affinity for artifacts]: Block Alela's Dinrova Horror 4/4 (attacking you)": 5,
+     "Ardent Recruit 3/3: Block Alela's Dinrova Horror 4/4 (attacking you) / Blade-Tribe Berserkers 3/3: Don't block / Myr Enforcer 4/4 [Affinity for artifacts]: Block Alela's Dinrova Horror 4/4 (attacking you) / Myr Enforcer 4/4 [Affinity for artifacts]: Block Alela's Dinrova Horror 4/4 (attacking you)": 222,
+     "Ardent Recruit 3/3: Don't block / Blade-Tribe Berserkers 3/3: Block Alela's Dinrova Horror 4/4 (attacking you) / Myr Enforcer 4/4 [Affinity for artifacts]: Block Alela's Dinrova Horror 4/4 (attacking you) / Myr Enforcer 4/4 [Affinity for artifacts]: Block Alela's Dinrova Horror 4/4 (attacking you)": 238,
+     "Ardent Recruit 3/3: Don't block / Blade-Tribe Berserkers 3/3: Don't block / Myr Enforcer 4/4 [Affinity for artifacts]: Block Alela's Dinrova Horror 4/4 (attacking you) / Myr Enforcer 4/4 [Affinity for artifacts]: Block Alela's Dinrova Horror 4/4 (attacking you)": 254,
+     "Ardent Recruit 3/3: Block Alela's Dinrova Horror 4/4 (attacking you) / Blade-Tribe Berserkers 3/3: Block Alela's Dinrova Horror 4/4 (attacking you) / Myr Enforcer 4/4 [Affinity for artifacts]: Block Alela's Dinrova Horror 4/4 (attacking you) / Myr Enforcer 4/4 [Affinity for artifacts]: Don't block": 265,
+     "Ardent Recruit 3/3: Block Alela's Dinrova Horror 4/4 (attacking you) / Blade-Tribe Berserkers 3/3: Don't block / Myr Enforcer 4/4 [Affinity for artifacts]: Block Alela's Dinrova Horror 4/4 (attacking you) / Myr Enforcer 4/4 [Affinity for artifacts]: Don't block": 281,
+     "Ardent Recruit 3/3: Don't block / Blade-Tribe Berserkers 3/3: Block Alela's Dinrova Horror 4/4 (attacking you) / Myr Enforcer 4/4 [Affinity for artifacts]: Block Alela's Dinrova Horror 4/4 (attacking you) / Myr Enforcer 4/4 [Affinity for artifacts]: Don't block": 292,
+     "Ardent Recruit 3/3: Don't block / Blade-Tribe Berserkers 3/3: Don't block / Myr Enforcer 4/4 [Affinity for artifacts]: Block Alela's Dinrova Horror 4/4 (attacking you) / Myr Enforcer 4/4 [Affinity for artifacts]: Don't block": 303,
+     "Ardent Recruit 3/3: Block Alela's Dinrova Horror 4/4 (attacking you) / Blade-Tribe Berserkers 3/3: Block Alela's Dinrova Horror 4/4 (attacking you) / Myr Enforcer 4/4 [Affinity for artifacts]: Don't block / Myr Enforcer 4/4 [Affinity for artifacts]: Don't block": 309,
+     "Ardent Recruit 3/3: Block Alela's Dinrova Horror 4/4 (attacking you) / Blade-Tribe Berserkers 3/3: Don't block / Myr Enforcer 4/4 [Affinity for artifacts]: Don't block / Myr Enforcer 4/4 [Affinity for artifacts]: Don't block": 362,
+     "Ardent Recruit 3/3: Don't block / Blade-Tribe Berserkers 3/3: Block Alela's Dinrova Horror 4/4 (attacking you) / Myr Enforcer 4/4 [Affinity for artifacts]: Don't block / Myr Enforcer 4/4 [Affinity for artifacts]: Don't block": 463,
+     "Ardent Recruit 3/3: Don't block / Blade-Tribe Berserkers 3/3: Don't block / Myr Enforcer 4/4 [Affinity for artifacts]: Don't block / Myr Enforcer 4/4 [Affinity for artifacts]: Don't block": -1
     }
    },
    {
     "ask": [
      "choose_number",
      "Dinrova Horror",
-     "Combat damage: 4 to divide among the blockers. How much to Myr Enforcer 4/4 (Olivia Voldaren's, Battlefield) (lethal is 4)?",
+     "Combat damage: 4 to divide among the blockers. How much to Ardent Recruit 3/3 (Olivia Voldaren's, Battlefield) (lethal is 3)?",
      "COMBAT_DAMAGE"
     ],
     "say": "0",
@@ -378,7 +391,7 @@
     "ask": [
      "choose_number",
      "Dinrova Horror",
-     "Combat damage: 4 to divide among the blockers. How much to Myr Enforcer 4/4 (Olivia Voldaren's, Battlefield) (lethal is 4)?",
+     "Combat damage: 4 to divide among the blockers. How much to Blade-Tribe Berserkers 3/3 (Olivia Voldaren's, Battlefield) (lethal is 3)?",
      "COMBAT_DAMAGE"
     ],
     "say": "0",
@@ -389,7 +402,7 @@
     "ask": [
      "choose_number",
      "Dinrova Horror",
-     "Combat damage: 4 to divide among the blockers. How much to Ardent Recruit 3/3 (Olivia Voldaren's, Battlefield) (lethal is 3)?",
+     "Combat damage: 4 to divide among the blockers. How much to Myr Enforcer 4/4 (Olivia Voldaren's, Battlefield) (lethal is 4)?",
      "COMBAT_DAMAGE"
     ],
     "say": "0",
@@ -415,7 +428,7 @@
      "COMBAT_DAMAGE"
     ],
     "say": "Plains (yours, Battlefield)",
-    "of": 11,
+    "of": 12,
     "then": 10
    },
    {
@@ -459,8 +472,9 @@
      "MAIN2"
     ],
     "if": {
-     "Myr Enforcer {7} — Artifact Creature - Myr (2 copies)": 14,
-     "Ardent Recruit {W} — Creature - Human Soldier": 76
+     "Myr Enforcer {7} — Artifact Creature - Myr": 14,
+     "Ardent Recruit {W} — Creature - Human Soldier": 84,
+     "Blade-Tribe Berserkers {3}{R} — Creature - Human Berserker": 158
     }
    },
    {
@@ -514,9 +528,42 @@
      "You have priority on Olivia Voldaren's turn: choose a play or pass",
      "UPKEEP"
     ],
-    "say": "Pass priority",
+    "say": "Cast Prismatic Strands {0}, Tap an untapped white creature you control from graveyard",
     "of": 3,
     "then": 19
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Olivia Voldaren's turn: choose a play or pass",
+     "UPKEEP"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 20
+   },
+   {
+    "ask": [
+     "choose_entity",
+     "Prismatic Strands",
+     "Choose a color",
+     "UPKEEP"
+    ],
+    "say": "red",
+    "of": 5,
+    "then": 21
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Olivia Voldaren's turn: choose a play or pass",
+     "UPKEEP"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 22
    },
    {
     "ask": [
@@ -526,8 +573,8 @@
      "DRAW"
     ],
     "say": "Pass priority",
-    "of": 3,
-    "then": 20
+    "of": 2,
+    "then": 23
    },
    {
     "ask": [
@@ -537,8 +584,8 @@
      "MAIN1"
     ],
     "if": {
-     "Play Seat of the Synod": 21,
-     "Pass priority (go on to the next step)": 45
+     "Play Seat of the Synod": 24,
+     "Pass priority (go on to the next step)": 52
     }
    },
    {
@@ -549,8 +596,8 @@
      "MAIN1"
     ],
     "say": "Pass priority",
-    "of": 3,
-    "then": 22
+    "of": 2,
+    "then": 25
    },
    {
     "ask": [
@@ -560,8 +607,8 @@
      "COMBAT_BEGIN"
     ],
     "say": "Pass priority",
-    "of": 3,
-    "then": 23
+    "of": 2,
+    "then": 26
    },
    {
     "ask": [
@@ -571,10 +618,10 @@
      "COMBAT_DECLARE_ATTACKERS"
     ],
     "if": {
-     "Ardent Recruit 3/3: Attack Alela, 1 life, 2 untapped creature(s) / Myr Enforcer 4/4 [Affinity:Artifact]: Attack Alela, 1 life, 2 untapped creature(s)": 24,
-     "Ardent Recruit 3/3: Don't attack / Myr Enforcer 4/4 [Affinity:Artifact]: Attack Alela, 1 life, 2 untapped creature(s)": 27,
-     "Ardent Recruit 3/3: Attack Alela, 1 life, 2 untapped creature(s) / Myr Enforcer 4/4 [Affinity:Artifact]: Don't attack": 33,
-     "Ardent Recruit 3/3: Don't attack / Myr Enforcer 4/4 [Affinity:Artifact]: Don't attack": 41
+     "Ardent Recruit 3/3: Attack Alela, 1 life, 1 untapped creature(s) / Blade-Tribe Berserkers 3/3: Attack Alela, 1 life, 1 untapped creature(s)": 27,
+     "Ardent Recruit 3/3: Attack Alela, 1 life, 1 untapped creature(s) / Blade-Tribe Berserkers 3/3: Don't attack": 34,
+     "Ardent Recruit 3/3: Don't attack / Blade-Tribe Berserkers 3/3: Attack Alela, 1 life, 1 untapped creature(s)": 41,
+     "Ardent Recruit 3/3: Don't attack / Blade-Tribe Berserkers 3/3: Don't attack": 48
     }
    },
    {
@@ -585,40 +632,7 @@
      "COMBAT_DECLARE_ATTACKERS"
     ],
     "say": "Pass priority",
-    "of": 3,
-    "then": 25
-   },
-   {
-    "ask": [
-     "declare_blockers",
-     "",
-     "Declare blockers: one choice for each creature that can block",
-     "COMBAT_DECLARE_BLOCKERS"
-    ],
-    "say": "Dinrova Horror 4/4: Block Olivia Voldaren's Myr Enforcer 4/4 [Affinity:Artifact] (attacking you) / Field Surgeon 1/1: Block Olivia Voldaren's Ardent Recruit 3/3 (attacking you)",
-    "of": 9,
-    "then": 26
-   },
-   {
-    "ask": [
-     "choose_action",
-     "",
-     "You have priority on Olivia Voldaren's turn: choose a play or pass",
-     "COMBAT_DECLARE_BLOCKERS"
-    ],
-    "say": "Pass priority",
-    "of": 3,
-    "then": -1
-   },
-   {
-    "ask": [
-     "choose_action",
-     "",
-     "You have priority on Olivia Voldaren's turn: choose a play or pass",
-     "COMBAT_DECLARE_ATTACKERS"
-    ],
-    "say": "Pass priority",
-    "of": 3,
+    "of": 2,
     "then": 28
    },
    {
@@ -628,8 +642,8 @@
      "Declare blockers: one choice for each creature that can block",
      "COMBAT_DECLARE_BLOCKERS"
     ],
-    "say": "Dinrova Horror 4/4: Block Olivia Voldaren's Myr Enforcer 4/4 [Affinity:Artifact] (attacking you) / Field Surgeon 1/1: Don't block",
-    "of": 4,
+    "say": "Dinrova Horror 4/4: Block Olivia Voldaren's Ardent Recruit 3/3 (attacking you)",
+    "of": 3,
     "then": 29
    },
    {
@@ -639,8 +653,8 @@
      "You have priority on Olivia Voldaren's turn: choose a play or pass",
      "COMBAT_DECLARE_BLOCKERS"
     ],
-    "say": "Cast Prismatic Strands {0}, Tap an untapped white creature you control from graveyard",
-    "of": 3,
+    "say": "Pass priority",
+    "of": 2,
     "then": 30
    },
    {
@@ -648,21 +662,21 @@
      "choose_action",
      "",
      "You have priority on Olivia Voldaren's turn: choose a play or pass",
-     "COMBAT_DECLARE_BLOCKERS"
+     "COMBAT_DAMAGE"
     ],
     "say": "Pass priority",
-    "of": 1,
+    "of": 2,
     "then": 31
    },
    {
     "ask": [
-     "choose_entity",
-     "Prismatic Strands",
-     "Choose a color",
-     "COMBAT_DECLARE_BLOCKERS"
+     "choose_action",
+     "",
+     "You have priority on Olivia Voldaren's turn: choose a play or pass",
+     "COMBAT_END"
     ],
-    "say": "red",
-    "of": 5,
+    "say": "Pass priority",
+    "of": 2,
     "then": 32
    },
    {
@@ -670,10 +684,21 @@
      "choose_action",
      "",
      "You have priority on Olivia Voldaren's turn: choose a play or pass",
-     "COMBAT_DECLARE_BLOCKERS"
+     "MAIN2"
     ],
     "say": "Pass priority",
-    "of": 1,
+    "of": 2,
+    "then": 33
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Olivia Voldaren's turn: choose a play or pass",
+     "END_OF_TURN"
+    ],
+    "say": "Pass priority",
+    "of": 2,
     "then": -1
    },
    {
@@ -684,8 +709,8 @@
      "COMBAT_DECLARE_ATTACKERS"
     ],
     "say": "Pass priority",
-    "of": 3,
-    "then": 34
+    "of": 2,
+    "then": 35
    },
    {
     "ask": [
@@ -694,9 +719,9 @@
      "Declare blockers: one choice for each creature that can block",
      "COMBAT_DECLARE_BLOCKERS"
     ],
-    "say": "Dinrova Horror 4/4: Block Olivia Voldaren's Ardent Recruit 3/3 (attacking you) / Field Surgeon 1/1: Block Olivia Voldaren's Ardent Recruit 3/3 (attacking you)",
-    "of": 4,
-    "then": 35
+    "say": "Dinrova Horror 4/4: Block Olivia Voldaren's Ardent Recruit 3/3 (attacking you)",
+    "of": 2,
+    "then": 36
    },
    {
     "ask": [
@@ -706,22 +731,8 @@
      "COMBAT_DECLARE_BLOCKERS"
     ],
     "say": "Pass priority",
-    "of": 3,
-    "then": 36
-   },
-   {
-    "ask": [
-     "choose_number",
-     "Ardent Recruit",
-     "Combat damage: 3 to divide among the blockers. How much to Dinrova Horror 4/4 (Alela's, Battlefield) (lethal is 4)?",
-     "COMBAT_DAMAGE"
-    ],
-    "if": {
-     "0": -1,
-     "1": -1,
-     "2": -1,
-     "3": 37
-    }
+    "of": 2,
+    "then": 37
    },
    {
     "ask": [
@@ -731,7 +742,7 @@
      "COMBAT_DAMAGE"
     ],
     "say": "Pass priority",
-    "of": 3,
+    "of": 2,
     "then": 38
    },
    {
@@ -742,7 +753,7 @@
      "COMBAT_END"
     ],
     "say": "Pass priority",
-    "of": 3,
+    "of": 2,
     "then": 39
    },
    {
@@ -753,7 +764,7 @@
      "MAIN2"
     ],
     "say": "Pass priority",
-    "of": 3,
+    "of": 2,
     "then": 40
    },
    {
@@ -764,7 +775,7 @@
      "END_OF_TURN"
     ],
     "say": "Pass priority",
-    "of": 3,
+    "of": 2,
     "then": -1
    },
    {
@@ -775,8 +786,41 @@
      "COMBAT_DECLARE_ATTACKERS"
     ],
     "say": "Pass priority",
-    "of": 3,
+    "of": 2,
     "then": 42
+   },
+   {
+    "ask": [
+     "declare_blockers",
+     "",
+     "Declare blockers: one choice for each creature that can block",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Dinrova Horror 4/4: Block Olivia Voldaren's Blade-Tribe Berserkers 3/3 (attacking you)",
+    "of": 2,
+    "then": 43
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Olivia Voldaren's turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 44
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Olivia Voldaren's turn: choose a play or pass",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 45
    },
    {
     "ask": [
@@ -786,8 +830,8 @@
      "COMBAT_END"
     ],
     "say": "Pass priority",
-    "of": 3,
-    "then": 43
+    "of": 2,
+    "then": 46
    },
    {
     "ask": [
@@ -797,8 +841,8 @@
      "MAIN2"
     ],
     "say": "Pass priority",
-    "of": 3,
-    "then": 44
+    "of": 2,
+    "then": 47
    },
    {
     "ask": [
@@ -808,7 +852,51 @@
      "END_OF_TURN"
     ],
     "say": "Pass priority",
-    "of": 3,
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Olivia Voldaren's turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 49
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Olivia Voldaren's turn: choose a play or pass",
+     "COMBAT_END"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 50
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Olivia Voldaren's turn: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 51
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Olivia Voldaren's turn: choose a play or pass",
+     "END_OF_TURN"
+    ],
+    "say": "Pass priority",
+    "of": 2,
     "then": -1
    },
    {
@@ -819,8 +907,8 @@
      "MAIN1"
     ],
     "say": "Pass priority",
-    "of": 3,
-    "then": 46
+    "of": 2,
+    "then": 53
    },
    {
     "ask": [
@@ -830,8 +918,8 @@
      "COMBAT_BEGIN"
     ],
     "say": "Pass priority",
-    "of": 3,
-    "then": 47
+    "of": 2,
+    "then": 54
    },
    {
     "ask": [
@@ -841,10 +929,10 @@
      "COMBAT_DECLARE_ATTACKERS"
     ],
     "if": {
-     "Ardent Recruit 3/3: Attack Alela, 1 life, 2 untapped creature(s) / Myr Enforcer 4/4 [Affinity:Artifact]: Attack Alela, 1 life, 2 untapped creature(s)": 48,
-     "Ardent Recruit 3/3: Don't attack / Myr Enforcer 4/4 [Affinity:Artifact]: Attack Alela, 1 life, 2 untapped creature(s)": 52,
-     "Ardent Recruit 3/3: Attack Alela, 1 life, 2 untapped creature(s) / Myr Enforcer 4/4 [Affinity:Artifact]: Don't attack": 59,
-     "Ardent Recruit 3/3: Don't attack / Myr Enforcer 4/4 [Affinity:Artifact]: Don't attack": 71
+     "Ardent Recruit 3/3: Attack Alela, 1 life, 1 untapped creature(s) / Blade-Tribe Berserkers 3/3: Attack Alela, 1 life, 1 untapped creature(s)": 55,
+     "Ardent Recruit 3/3: Attack Alela, 1 life, 1 untapped creature(s) / Blade-Tribe Berserkers 3/3: Don't attack": 63,
+     "Ardent Recruit 3/3: Don't attack / Blade-Tribe Berserkers 3/3: Attack Alela, 1 life, 1 untapped creature(s)": 71,
+     "Ardent Recruit 3/3: Don't attack / Blade-Tribe Berserkers 3/3: Don't attack": 79
     }
    },
    {
@@ -855,96 +943,18 @@
      "COMBAT_DECLARE_ATTACKERS"
     ],
     "say": "Pass priority",
-    "of": 3,
-    "then": 49
-   },
-   {
-    "ask": [
-     "declare_blockers",
-     "",
-     "Declare blockers: one choice for each creature that can block",
-     "COMBAT_DECLARE_BLOCKERS"
-    ],
-    "say": "Dinrova Horror 4/4: Block Olivia Voldaren's Myr Enforcer 4/4 [Affinity:Artifact] (attacking you) / Field Surgeon 1/1: Block Olivia Voldaren's Ardent Recruit 3/3 (attacking you)",
-    "of": 9,
-    "then": 50
-   },
-   {
-    "ask": [
-     "choose_action",
-     "",
-     "You have priority on Olivia Voldaren's turn: choose a play or pass",
-     "COMBAT_DECLARE_BLOCKERS"
-    ],
-    "say": "Pass priority",
-    "of": 3,
-    "then": 51
-   },
-   {
-    "ask": [
-     "choose_action",
-     "",
-     "Your main phase, the stack is empty: choose a play or pass",
-     "MAIN2"
-    ],
-    "if": {
-     "Play Seat of the Synod": -1,
-     "Pass priority (go on to the next step)": -1
-    }
-   },
-   {
-    "ask": [
-     "choose_action",
-     "",
-     "You have priority on Olivia Voldaren's turn: choose a play or pass",
-     "COMBAT_DECLARE_ATTACKERS"
-    ],
-    "say": "Pass priority",
-    "of": 3,
-    "then": 53
-   },
-   {
-    "ask": [
-     "declare_blockers",
-     "",
-     "Declare blockers: one choice for each creature that can block",
-     "COMBAT_DECLARE_BLOCKERS"
-    ],
-    "say": "Dinrova Horror 4/4: Block Olivia Voldaren's Myr Enforcer 4/4 [Affinity:Artifact] (attacking you) / Field Surgeon 1/1: Don't block",
-    "of": 4,
-    "then": 54
-   },
-   {
-    "ask": [
-     "choose_action",
-     "",
-     "You have priority on Olivia Voldaren's turn: choose a play or pass",
-     "COMBAT_DECLARE_BLOCKERS"
-    ],
-    "say": "Cast Prismatic Strands {0}, Tap an untapped white creature you control from graveyard",
-    "of": 3,
-    "then": 55
-   },
-   {
-    "ask": [
-     "choose_action",
-     "",
-     "You have priority on Olivia Voldaren's turn: choose a play or pass",
-     "COMBAT_DECLARE_BLOCKERS"
-    ],
-    "say": "Pass priority",
-    "of": 1,
+    "of": 2,
     "then": 56
    },
    {
     "ask": [
-     "choose_entity",
-     "Prismatic Strands",
-     "Choose a color",
+     "declare_blockers",
+     "",
+     "Declare blockers: one choice for each creature that can block",
      "COMBAT_DECLARE_BLOCKERS"
     ],
-    "say": "red",
-    "of": 5,
+    "say": "Dinrova Horror 4/4: Block Olivia Voldaren's Ardent Recruit 3/3 (attacking you)",
+    "of": 3,
     "then": 57
    },
    {
@@ -955,8 +965,30 @@
      "COMBAT_DECLARE_BLOCKERS"
     ],
     "say": "Pass priority",
-    "of": 1,
+    "of": 2,
     "then": 58
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Olivia Voldaren's turn: choose a play or pass",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 59
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Olivia Voldaren's turn: choose a play or pass",
+     "COMBAT_END"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 60
    },
    {
     "ask": [
@@ -966,9 +998,31 @@
      "MAIN2"
     ],
     "if": {
-     "Play Seat of the Synod": -1,
-     "Pass priority (go on to the next step)": -1
+     "Play Seat of the Synod": 32,
+     "Pass priority (go on to the next step)": 61
     }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Olivia Voldaren's turn: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 62
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Olivia Voldaren's turn: choose a play or pass",
+     "END_OF_TURN"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": -1
    },
    {
     "ask": [
@@ -978,8 +1032,8 @@
      "COMBAT_DECLARE_ATTACKERS"
     ],
     "say": "Pass priority",
-    "of": 3,
-    "then": 60
+    "of": 2,
+    "then": 64
    },
    {
     "ask": [
@@ -988,9 +1042,9 @@
      "Declare blockers: one choice for each creature that can block",
      "COMBAT_DECLARE_BLOCKERS"
     ],
-    "say": "Dinrova Horror 4/4: Block Olivia Voldaren's Ardent Recruit 3/3 (attacking you) / Field Surgeon 1/1: Block Olivia Voldaren's Ardent Recruit 3/3 (attacking you)",
-    "of": 4,
-    "then": 61
+    "say": "Dinrova Horror 4/4: Block Olivia Voldaren's Ardent Recruit 3/3 (attacking you)",
+    "of": 2,
+    "then": 65
    },
    {
     "ask": [
@@ -1000,58 +1054,8 @@
      "COMBAT_DECLARE_BLOCKERS"
     ],
     "say": "Pass priority",
-    "of": 3,
-    "then": 62
-   },
-   {
-    "ask": [
-     "choose_number",
-     "Ardent Recruit",
-     "Combat damage: 3 to divide among the blockers. How much to Dinrova Horror 4/4 (Alela's, Battlefield) (lethal is 4)?",
-     "COMBAT_DAMAGE"
-    ],
-    "if": {
-     "0": 63,
-     "1": 64,
-     "2": 65,
-     "3": 66
-    }
-   },
-   {
-    "ask": [
-     "choose_action",
-     "",
-     "Your main phase, the stack is empty: choose a play or pass",
-     "MAIN2"
-    ],
-    "if": {
-     "Play Seat of the Synod": -1,
-     "Pass priority (go on to the next step)": -1
-    }
-   },
-   {
-    "ask": [
-     "choose_action",
-     "",
-     "Your main phase, the stack is empty: choose a play or pass",
-     "MAIN2"
-    ],
-    "if": {
-     "Play Seat of the Synod": -1,
-     "Pass priority (go on to the next step)": -1
-    }
-   },
-   {
-    "ask": [
-     "choose_action",
-     "",
-     "Your main phase, the stack is empty: choose a play or pass",
-     "MAIN2"
-    ],
-    "if": {
-     "Play Seat of the Synod": -1,
-     "Pass priority (go on to the next step)": -1
-    }
+    "of": 2,
+    "then": 66
    },
    {
     "ask": [
@@ -1061,7 +1065,7 @@
      "COMBAT_DAMAGE"
     ],
     "say": "Pass priority",
-    "of": 3,
+    "of": 2,
     "then": 67
    },
    {
@@ -1072,7 +1076,7 @@
      "COMBAT_END"
     ],
     "say": "Pass priority",
-    "of": 3,
+    "of": 2,
     "then": 68
    },
    {
@@ -1095,7 +1099,7 @@
      "MAIN2"
     ],
     "say": "Pass priority",
-    "of": 3,
+    "of": 2,
     "then": 70
    },
    {
@@ -1106,7 +1110,7 @@
      "END_OF_TURN"
     ],
     "say": "Pass priority",
-    "of": 3,
+    "of": 2,
     "then": -1
    },
    {
@@ -1117,8 +1121,41 @@
      "COMBAT_DECLARE_ATTACKERS"
     ],
     "say": "Pass priority",
-    "of": 3,
+    "of": 2,
     "then": 72
+   },
+   {
+    "ask": [
+     "declare_blockers",
+     "",
+     "Declare blockers: one choice for each creature that can block",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Dinrova Horror 4/4: Block Olivia Voldaren's Blade-Tribe Berserkers 3/3 (attacking you)",
+    "of": 2,
+    "then": 73
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Olivia Voldaren's turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 74
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Olivia Voldaren's turn: choose a play or pass",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 75
    },
    {
     "ask": [
@@ -1128,8 +1165,8 @@
      "COMBAT_END"
     ],
     "say": "Pass priority",
-    "of": 3,
-    "then": 73
+    "of": 2,
+    "then": 76
    },
    {
     "ask": [
@@ -1139,8 +1176,8 @@
      "MAIN2"
     ],
     "if": {
-     "Play Seat of the Synod": 43,
-     "Pass priority (go on to the next step)": 74
+     "Play Seat of the Synod": 46,
+     "Pass priority (go on to the next step)": 77
     }
    },
    {
@@ -1151,8 +1188,8 @@
      "MAIN2"
     ],
     "say": "Pass priority",
-    "of": 3,
-    "then": 75
+    "of": 2,
+    "then": 78
    },
    {
     "ask": [
@@ -1162,7 +1199,63 @@
      "END_OF_TURN"
     ],
     "say": "Pass priority",
-    "of": 3,
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Olivia Voldaren's turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 80
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Olivia Voldaren's turn: choose a play or pass",
+     "COMBAT_END"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 81
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN2"
+    ],
+    "if": {
+     "Play Seat of the Synod": 50,
+     "Pass priority (go on to the next step)": 82
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Olivia Voldaren's turn: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 83
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Olivia Voldaren's turn: choose a play or pass",
+     "END_OF_TURN"
+    ],
+    "say": "Pass priority",
+    "of": 2,
     "then": -1
    },
    {
@@ -1174,7 +1267,7 @@
     ],
     "say": "Play Plains",
     "of": 2,
-    "then": 77
+    "then": 85
    },
    {
     "ask": [
@@ -1185,7 +1278,7 @@
     ],
     "say": "Cast Field Surgeon {1}{W}",
     "of": 2,
-    "then": 78
+    "then": 86
    },
    {
     "ask": [
@@ -1196,7 +1289,7 @@
     ],
     "say": "Pass priority (go on to the next step)",
     "of": 3,
-    "then": 79
+    "then": 87
    },
    {
     "ask": [
@@ -1207,7 +1300,7 @@
     ],
     "say": "Pass priority",
     "of": 3,
-    "then": 80
+    "then": 88
    },
    {
     "ask": [
@@ -1218,7 +1311,7 @@
     ],
     "say": "Pass priority",
     "of": 3,
-    "then": 81
+    "then": 89
    },
    {
     "ask": [
@@ -1229,7 +1322,7 @@
     ],
     "say": "Pass priority",
     "of": 3,
-    "then": 82
+    "then": 90
    },
    {
     "ask": [
@@ -1239,8 +1332,8 @@
      "MAIN1"
     ],
     "if": {
-     "Play Seat of the Synod": 83,
-     "Pass priority (go on to the next step)": 99
+     "Play Seat of the Synod": 91,
+     "Pass priority (go on to the next step)": 119
     }
    },
    {
@@ -1252,7 +1345,7 @@
     ],
     "say": "Pass priority",
     "of": 3,
-    "then": 84
+    "then": 92
    },
    {
     "ask": [
@@ -1263,7 +1356,7 @@
     ],
     "say": "Pass priority",
     "of": 3,
-    "then": 85
+    "then": 93
    },
    {
     "ask": [
@@ -1273,9 +1366,10 @@
      "COMBAT_DECLARE_ATTACKERS"
     ],
     "if": {
-     "Myr Enforcer 4/4 [Affinity:Artifact]: Attack Alela, 1 life, 2 untapped creature(s) / Myr Enforcer 4/4 [Affinity:Artifact]: Attack Alela, 1 life, 2 untapped creature(s)": 86,
-     "Myr Enforcer 4/4 [Affinity:Artifact]: Attack Alela, 1 life, 2 untapped creature(s) / Myr Enforcer 4/4 [Affinity:Artifact]: Don't attack": 89,
-     "Myr Enforcer 4/4 [Affinity:Artifact]: Don't attack / Myr Enforcer 4/4 [Affinity:Artifact]: Don't attack": 95
+     "Blade-Tribe Berserkers 3/3: Attack Alela, 1 life, 2 untapped creature(s) / Myr Enforcer 4/4 [Affinity for artifacts]: Attack Alela, 1 life, 2 untapped creature(s)": 94,
+     "Blade-Tribe Berserkers 3/3: Don't attack / Myr Enforcer 4/4 [Affinity for artifacts]: Attack Alela, 1 life, 2 untapped creature(s)": 101,
+     "Blade-Tribe Berserkers 3/3: Attack Alela, 1 life, 2 untapped creature(s) / Myr Enforcer 4/4 [Affinity for artifacts]: Don't attack": 107,
+     "Blade-Tribe Berserkers 3/3: Don't attack / Myr Enforcer 4/4 [Affinity for artifacts]: Don't attack": 115
     }
    },
    {
@@ -1287,7 +1381,7 @@
     ],
     "say": "Pass priority",
     "of": 3,
-    "then": 87
+    "then": 95
    },
    {
     "ask": [
@@ -1296,42 +1390,9 @@
      "Declare blockers: one choice for each creature that can block",
      "COMBAT_DECLARE_BLOCKERS"
     ],
-    "say": "Dinrova Horror 4/4: Block Olivia Voldaren's Myr Enforcer 4/4 [Affinity:Artifact] #1 (attacking you) / Field Surgeon 1/1: Block Olivia Voldaren's Myr Enforcer 4/4 [Affinity:Artifact] #2 (attacking you)",
-    "of": 5,
-    "then": 88
-   },
-   {
-    "ask": [
-     "choose_action",
-     "",
-     "You have priority on Olivia Voldaren's turn: choose a play or pass",
-     "COMBAT_DECLARE_BLOCKERS"
-    ],
-    "say": "Pass priority",
-    "of": 3,
-    "then": -1
-   },
-   {
-    "ask": [
-     "choose_action",
-     "",
-     "You have priority on Olivia Voldaren's turn: choose a play or pass",
-     "COMBAT_DECLARE_ATTACKERS"
-    ],
-    "say": "Pass priority",
-    "of": 3,
-    "then": 90
-   },
-   {
-    "ask": [
-     "declare_blockers",
-     "",
-     "Declare blockers: one choice for each creature that can block",
-     "COMBAT_DECLARE_BLOCKERS"
-    ],
-    "say": "Dinrova Horror 4/4: Block Olivia Voldaren's Myr Enforcer 4/4 [Affinity:Artifact] (attacking you) / Field Surgeon 1/1: Don't block",
-    "of": 4,
-    "then": 91
+    "say": "Dinrova Horror 4/4: Block Olivia Voldaren's Myr Enforcer 4/4 [Affinity for artifacts] (attacking you) / Field Surgeon 1/1: Block Olivia Voldaren's Myr Enforcer 4/4 [Affinity for artifacts] (attacking you)",
+    "of": 9,
+    "then": 96
    },
    {
     "ask": [
@@ -1342,7 +1403,7 @@
     ],
     "say": "Cast Prismatic Strands {0}, Tap an untapped white creature you control from graveyard",
     "of": 3,
-    "then": 92
+    "then": 97
    },
    {
     "ask": [
@@ -1352,8 +1413,8 @@
      "COMBAT_DECLARE_BLOCKERS"
     ],
     "say": "Pass priority",
-    "of": 1,
-    "then": 93
+    "of": 2,
+    "then": 98
    },
    {
     "ask": [
@@ -1364,7 +1425,7 @@
     ],
     "say": "red",
     "of": 5,
-    "then": 94
+    "then": 99
    },
    {
     "ask": [
@@ -1374,86 +1435,22 @@
      "COMBAT_DECLARE_BLOCKERS"
     ],
     "say": "Pass priority",
-    "of": 1,
-    "then": -1
-   },
-   {
-    "ask": [
-     "choose_action",
-     "",
-     "You have priority on Olivia Voldaren's turn: choose a play or pass",
-     "COMBAT_DECLARE_ATTACKERS"
-    ],
-    "say": "Pass priority",
-    "of": 3,
-    "then": 96
-   },
-   {
-    "ask": [
-     "choose_action",
-     "",
-     "You have priority on Olivia Voldaren's turn: choose a play or pass",
-     "COMBAT_END"
-    ],
-    "say": "Pass priority",
-    "of": 3,
-    "then": 97
-   },
-   {
-    "ask": [
-     "choose_action",
-     "",
-     "You have priority on Olivia Voldaren's turn: choose a play or pass",
-     "MAIN2"
-    ],
-    "say": "Pass priority",
-    "of": 3,
-    "then": 98
-   },
-   {
-    "ask": [
-     "choose_action",
-     "",
-     "You have priority on Olivia Voldaren's turn: choose a play or pass",
-     "END_OF_TURN"
-    ],
-    "say": "Pass priority",
-    "of": 3,
-    "then": -1
-   },
-   {
-    "ask": [
-     "choose_action",
-     "",
-     "You have priority on Olivia Voldaren's turn: choose a play or pass",
-     "MAIN1"
-    ],
-    "say": "Pass priority",
-    "of": 3,
+    "of": 2,
     "then": 100
    },
    {
     "ask": [
-     "choose_action",
-     "",
-     "You have priority on Olivia Voldaren's turn: choose a play or pass",
-     "COMBAT_BEGIN"
-    ],
-    "say": "Pass priority",
-    "of": 3,
-    "then": 101
-   },
-   {
-    "ask": [
-     "declare_attackers",
-     "",
-     "Declare attackers: one choice for each creature that can attack",
-     "COMBAT_DECLARE_ATTACKERS"
+     "choose_number",
+     "Myr Enforcer",
+     "Combat damage: 4 to divide among the blockers. How much to Dinrova Horror 4/4 (Alela's, Battlefield) (lethal is 4)?",
+     "COMBAT_DAMAGE"
     ],
     "if": {
-     "Myr Enforcer 4/4 [Affinity:Artifact]: Attack Alela, 1 life, 2 untapped creature(s) / Myr Enforcer 4/4 [Affinity:Artifact]: Attack Alela, 1 life, 2 untapped creature(s)": 102,
-     "Myr Enforcer 4/4 [Affinity:Artifact]: Attack Alela, 1 life, 2 untapped creature(s) / Myr Enforcer 4/4 [Affinity:Artifact]: Don't attack": 106,
-     "Myr Enforcer 4/4 [Affinity:Artifact]: Don't attack / Myr Enforcer 4/4 [Affinity:Artifact]: Don't attack": 113
+     "0": -1,
+     "1": -1,
+     "2": -1,
+     "3": -1,
+     "4": -1
     }
    },
    {
@@ -1465,7 +1462,7 @@
     ],
     "say": "Pass priority",
     "of": 3,
-    "then": 103
+    "then": 102
    },
    {
     "ask": [
@@ -1474,8 +1471,19 @@
      "Declare blockers: one choice for each creature that can block",
      "COMBAT_DECLARE_BLOCKERS"
     ],
-    "say": "Dinrova Horror 4/4: Block Olivia Voldaren's Myr Enforcer 4/4 [Affinity:Artifact] #1 (attacking you) / Field Surgeon 1/1: Block Olivia Voldaren's Myr Enforcer 4/4 [Affinity:Artifact] #2 (attacking you)",
-    "of": 5,
+    "say": "Dinrova Horror 4/4: Block Olivia Voldaren's Myr Enforcer 4/4 [Affinity for artifacts] (attacking you) / Field Surgeon 1/1: Don't block",
+    "of": 4,
+    "then": 103
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Olivia Voldaren's turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Cast Prismatic Strands {0}, Tap an untapped white creature you control from graveyard",
+    "of": 3,
     "then": 104
    },
    {
@@ -1486,64 +1494,8 @@
      "COMBAT_DECLARE_BLOCKERS"
     ],
     "say": "Pass priority",
-    "of": 3,
+    "of": 2,
     "then": 105
-   },
-   {
-    "ask": [
-     "choose_action",
-     "",
-     "Your main phase, the stack is empty: choose a play or pass",
-     "MAIN2"
-    ],
-    "if": {
-     "Play Seat of the Synod": -1,
-     "Pass priority (go on to the next step)": -1
-    }
-   },
-   {
-    "ask": [
-     "choose_action",
-     "",
-     "You have priority on Olivia Voldaren's turn: choose a play or pass",
-     "COMBAT_DECLARE_ATTACKERS"
-    ],
-    "say": "Pass priority",
-    "of": 3,
-    "then": 107
-   },
-   {
-    "ask": [
-     "declare_blockers",
-     "",
-     "Declare blockers: one choice for each creature that can block",
-     "COMBAT_DECLARE_BLOCKERS"
-    ],
-    "say": "Dinrova Horror 4/4: Block Olivia Voldaren's Myr Enforcer 4/4 [Affinity:Artifact] (attacking you) / Field Surgeon 1/1: Don't block",
-    "of": 4,
-    "then": 108
-   },
-   {
-    "ask": [
-     "choose_action",
-     "",
-     "You have priority on Olivia Voldaren's turn: choose a play or pass",
-     "COMBAT_DECLARE_BLOCKERS"
-    ],
-    "say": "Cast Prismatic Strands {0}, Tap an untapped white creature you control from graveyard",
-    "of": 3,
-    "then": 109
-   },
-   {
-    "ask": [
-     "choose_action",
-     "",
-     "You have priority on Olivia Voldaren's turn: choose a play or pass",
-     "COMBAT_DECLARE_BLOCKERS"
-    ],
-    "say": "Pass priority",
-    "of": 1,
-    "then": 110
    },
    {
     "ask": [
@@ -1554,7 +1506,7 @@
     ],
     "say": "red",
     "of": 5,
-    "then": 111
+    "then": 106
    },
    {
     "ask": [
@@ -1564,20 +1516,8 @@
      "COMBAT_DECLARE_BLOCKERS"
     ],
     "say": "Pass priority",
-    "of": 1,
-    "then": 112
-   },
-   {
-    "ask": [
-     "choose_action",
-     "",
-     "Your main phase, the stack is empty: choose a play or pass",
-     "MAIN2"
-    ],
-    "if": {
-     "Play Seat of the Synod": -1,
-     "Pass priority (go on to the next step)": -1
-    }
+    "of": 2,
+    "then": -1
    },
    {
     "ask": [
@@ -1588,7 +1528,54 @@
     ],
     "say": "Pass priority",
     "of": 3,
-    "then": 114
+    "then": 108
+   },
+   {
+    "ask": [
+     "declare_blockers",
+     "",
+     "Declare blockers: one choice for each creature that can block",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Dinrova Horror 4/4: Block Olivia Voldaren's Blade-Tribe Berserkers 3/3 (attacking you) / Field Surgeon 1/1: Block Olivia Voldaren's Blade-Tribe Berserkers 3/3 (attacking you)",
+    "of": 4,
+    "then": 109
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Olivia Voldaren's turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 110
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Blade-Tribe Berserkers",
+     "Combat damage: 3 to divide among the blockers. How much to Dinrova Horror 4/4 (Alela's, Battlefield) (lethal is 4)?",
+     "COMBAT_DAMAGE"
+    ],
+    "if": {
+     "0": -1,
+     "1": -1,
+     "2": -1,
+     "3": 111
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Olivia Voldaren's turn: choose a play or pass",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 112
    },
    {
     "ask": [
@@ -1599,19 +1586,7 @@
     ],
     "say": "Pass priority",
     "of": 3,
-    "then": 115
-   },
-   {
-    "ask": [
-     "choose_action",
-     "",
-     "Your main phase, the stack is empty: choose a play or pass",
-     "MAIN2"
-    ],
-    "if": {
-     "Play Seat of the Synod": 97,
-     "Pass priority (go on to the next step)": 116
-    }
+    "then": 113
    },
    {
     "ask": [
@@ -1622,7 +1597,7 @@
     ],
     "say": "Pass priority",
     "of": 3,
-    "then": 117
+    "then": 114
    },
    {
     "ask": [
@@ -1637,170 +1612,47 @@
    },
    {
     "ask": [
-     "choose_number",
-     "Dinrova Horror",
-     "Combat damage: 4 to divide among the blockers. How much to Myr Enforcer 4/4 (Olivia Voldaren's, Battlefield) (lethal is 4)?",
-     "COMBAT_DAMAGE"
-    ],
-    "say": "0",
-    "of": 5,
-    "then": 119
-   },
-   {
-    "ask": [
-     "choose_number",
-     "Dinrova Horror",
-     "Combat damage: 4 to divide among the blockers. How much to Myr Enforcer 4/4 (Olivia Voldaren's, Battlefield) (lethal is 4)?",
-     "COMBAT_DAMAGE"
-    ],
-    "say": "0",
-    "of": 5,
-    "then": 120
-   },
-   {
-    "ask": [
-     "confirm",
-     "Angelic Renewal",
-     "Use this optional triggered ability",
-     "COMBAT_DAMAGE"
-    ],
-    "say": "Yes: put it on the stack",
-    "of": 2,
-    "then": 121
-   },
-   {
-    "ask": [
-     "choose_targets",
-     "Dinrova Horror",
-     "Choose targets",
-     "COMBAT_DAMAGE"
-    ],
-    "say": "Plains (yours, Battlefield)",
-    "of": 11,
-    "then": 122
-   },
-   {
-    "ask": [
-     "choose_cards",
-     "Dinrova Horror",
-     "Choose 1 card(s) to discard",
-     "COMBAT_DAMAGE"
-    ],
-    "say": "Prismatic Strands {2}{W} — Instant",
-    "of": 5,
-    "then": 123
-   },
-   {
-    "ask": [
      "choose_action",
      "",
-     "Your main phase, the stack is empty: choose a play or pass",
-     "MAIN2"
+     "You have priority on Olivia Voldaren's turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
     ],
-    "say": "Cast Chainer's Edict {1}{B}",
+    "say": "Pass priority",
     "of": 3,
-    "then": 124
-   },
-   {
-    "ask": [
-     "choose_targets",
-     "Chainer's Edict",
-     "Choose targets",
-     "MAIN2"
-    ],
-    "say": "Olivia Voldaren, 4 life",
-    "of": 2,
-    "then": 125
-   },
-   {
-    "ask": [
-     "choose_cards",
-     "Chainer's Edict",
-     "Sacrifice 1 creature",
-     "MAIN2"
-    ],
-    "if": {
-     "Myr Enforcer {7} — Artifact Creature - Myr (2 copies)": 126,
-     "Blade-Tribe Berserkers {3}{R} — Creature - Human Berserker": 191
-    }
+    "then": 116
    },
    {
     "ask": [
      "choose_action",
      "",
-     "Your main phase, the stack is empty: choose a play or pass",
-     "MAIN2"
+     "You have priority on Olivia Voldaren's turn: choose a play or pass",
+     "COMBAT_END"
     ],
-    "say": "Play Plains",
-    "of": 2,
-    "then": 127
-   },
-   {
-    "ask": [
-     "choose_action",
-     "",
-     "Your main phase, the stack is empty: choose a play or pass",
-     "MAIN2"
-    ],
-    "say": "Cast Field Surgeon {1}{W}",
-    "of": 2,
-    "then": 128
-   },
-   {
-    "ask": [
-     "choose_action",
-     "",
-     "Your main phase, the stack is empty: choose a play or pass",
-     "MAIN2"
-    ],
-    "say": "Pass priority (go on to the next step)",
+    "say": "Pass priority",
     "of": 3,
-    "then": 129
+    "then": 117
    },
    {
     "ask": [
      "choose_action",
      "",
-     "You have priority on your turn: choose a play or pass",
+     "You have priority on Olivia Voldaren's turn: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 118
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Olivia Voldaren's turn: choose a play or pass",
      "END_OF_TURN"
     ],
     "say": "Pass priority",
     "of": 3,
-    "then": 130
-   },
-   {
-    "ask": [
-     "choose_action",
-     "",
-     "You have priority on Olivia Voldaren's turn: choose a play or pass",
-     "UPKEEP"
-    ],
-    "say": "Pass priority",
-    "of": 3,
-    "then": 131
-   },
-   {
-    "ask": [
-     "choose_action",
-     "",
-     "You have priority on Olivia Voldaren's turn: choose a play or pass",
-     "DRAW"
-    ],
-    "say": "Pass priority",
-    "of": 3,
-    "then": 132
-   },
-   {
-    "ask": [
-     "choose_action",
-     "",
-     "Your main phase, the stack is empty: choose a play or pass",
-     "MAIN1"
-    ],
-    "if": {
-     "Play Seat of the Synod": 133,
-     "Pass priority (go on to the next step)": 157
-    }
+    "then": -1
    },
    {
     "ask": [
@@ -1811,7 +1663,7 @@
     ],
     "say": "Pass priority",
     "of": 3,
-    "then": 134
+    "then": 120
    },
    {
     "ask": [
@@ -1822,7 +1674,7 @@
     ],
     "say": "Pass priority",
     "of": 3,
-    "then": 135
+    "then": 121
    },
    {
     "ask": [
@@ -1832,10 +1684,166 @@
      "COMBAT_DECLARE_ATTACKERS"
     ],
     "if": {
-     "Blade-Tribe Berserkers 3/3: Attack Alela, 1 life, 2 untapped creature(s) / Myr Enforcer 4/4 [Affinity:Artifact]: Attack Alela, 1 life, 2 untapped creature(s)": 136,
-     "Blade-Tribe Berserkers 3/3: Don't attack / Myr Enforcer 4/4 [Affinity:Artifact]: Attack Alela, 1 life, 2 untapped creature(s)": 139,
-     "Blade-Tribe Berserkers 3/3: Attack Alela, 1 life, 2 untapped creature(s) / Myr Enforcer 4/4 [Affinity:Artifact]: Don't attack": 145,
-     "Blade-Tribe Berserkers 3/3: Don't attack / Myr Enforcer 4/4 [Affinity:Artifact]: Don't attack": 153
+     "Blade-Tribe Berserkers 3/3: Attack Alela, 1 life, 2 untapped creature(s) / Myr Enforcer 4/4 [Affinity for artifacts]: Attack Alela, 1 life, 2 untapped creature(s)": 122,
+     "Blade-Tribe Berserkers 3/3: Don't attack / Myr Enforcer 4/4 [Affinity for artifacts]: Attack Alela, 1 life, 2 untapped creature(s)": 129,
+     "Blade-Tribe Berserkers 3/3: Attack Alela, 1 life, 2 untapped creature(s) / Myr Enforcer 4/4 [Affinity for artifacts]: Don't attack": 136,
+     "Blade-Tribe Berserkers 3/3: Don't attack / Myr Enforcer 4/4 [Affinity for artifacts]: Don't attack": 153
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Olivia Voldaren's turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 123
+   },
+   {
+    "ask": [
+     "declare_blockers",
+     "",
+     "Declare blockers: one choice for each creature that can block",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Dinrova Horror 4/4: Block Olivia Voldaren's Myr Enforcer 4/4 [Affinity for artifacts] (attacking you) / Field Surgeon 1/1: Don't block",
+    "of": 9,
+    "then": 124
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Olivia Voldaren's turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Cast Prismatic Strands {0}, Tap an untapped white creature you control from graveyard",
+    "of": 3,
+    "then": 125
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Olivia Voldaren's turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 126
+   },
+   {
+    "ask": [
+     "choose_entity",
+     "Prismatic Strands",
+     "Choose a color",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "red",
+    "of": 5,
+    "then": 127
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Olivia Voldaren's turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 128
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN2"
+    ],
+    "if": {
+     "Play Seat of the Synod": -1,
+     "Pass priority (go on to the next step)": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Olivia Voldaren's turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 130
+   },
+   {
+    "ask": [
+     "declare_blockers",
+     "",
+     "Declare blockers: one choice for each creature that can block",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Dinrova Horror 4/4: Block Olivia Voldaren's Myr Enforcer 4/4 [Affinity for artifacts] (attacking you) / Field Surgeon 1/1: Don't block",
+    "of": 4,
+    "then": 131
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Olivia Voldaren's turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Cast Prismatic Strands {0}, Tap an untapped white creature you control from graveyard",
+    "of": 3,
+    "then": 132
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Olivia Voldaren's turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 133
+   },
+   {
+    "ask": [
+     "choose_entity",
+     "Prismatic Strands",
+     "Choose a color",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "red",
+    "of": 5,
+    "then": 134
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Olivia Voldaren's turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 135
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN2"
+    ],
+    "if": {
+     "Play Seat of the Synod": -1,
+     "Pass priority (go on to the next step)": -1
     }
    },
    {
@@ -1856,42 +1864,9 @@
      "Declare blockers: one choice for each creature that can block",
      "COMBAT_DECLARE_BLOCKERS"
     ],
-    "say": "Dinrova Horror 4/4: Block Olivia Voldaren's Myr Enforcer 4/4 [Affinity:Artifact] (attacking you) / Field Surgeon 1/1: Block Olivia Voldaren's Blade-Tribe Berserkers 3/3 (attacking you)",
-    "of": 9,
-    "then": 138
-   },
-   {
-    "ask": [
-     "choose_action",
-     "",
-     "You have priority on Olivia Voldaren's turn: choose a play or pass",
-     "COMBAT_DECLARE_BLOCKERS"
-    ],
-    "say": "Pass priority",
-    "of": 3,
-    "then": -1
-   },
-   {
-    "ask": [
-     "choose_action",
-     "",
-     "You have priority on Olivia Voldaren's turn: choose a play or pass",
-     "COMBAT_DECLARE_ATTACKERS"
-    ],
-    "say": "Pass priority",
-    "of": 3,
-    "then": 140
-   },
-   {
-    "ask": [
-     "declare_blockers",
-     "",
-     "Declare blockers: one choice for each creature that can block",
-     "COMBAT_DECLARE_BLOCKERS"
-    ],
-    "say": "Dinrova Horror 4/4: Block Olivia Voldaren's Myr Enforcer 4/4 [Affinity:Artifact] (attacking you) / Field Surgeon 1/1: Don't block",
+    "say": "Dinrova Horror 4/4: Block Olivia Voldaren's Blade-Tribe Berserkers 3/3 (attacking you) / Field Surgeon 1/1: Block Olivia Voldaren's Blade-Tribe Berserkers 3/3 (attacking you)",
     "of": 4,
-    "then": 141
+    "then": 138
    },
    {
     "ask": [
@@ -1902,7 +1877,7 @@
     ],
     "say": "Cast Prismatic Strands {0}, Tap an untapped white creature you control from graveyard",
     "of": 3,
-    "then": 142
+    "then": 139
    },
    {
     "ask": [
@@ -1912,8 +1887,8 @@
      "COMBAT_DECLARE_BLOCKERS"
     ],
     "say": "Pass priority",
-    "of": 1,
-    "then": 143
+    "of": 2,
+    "then": 140
    },
    {
     "ask": [
@@ -1922,9 +1897,9 @@
      "Choose a color",
      "COMBAT_DECLARE_BLOCKERS"
     ],
-    "say": "red",
+    "say": "white",
     "of": 5,
-    "then": 144
+    "then": 141
    },
    {
     "ask": [
@@ -1934,41 +1909,8 @@
      "COMBAT_DECLARE_BLOCKERS"
     ],
     "say": "Pass priority",
-    "of": 1,
-    "then": -1
-   },
-   {
-    "ask": [
-     "choose_action",
-     "",
-     "You have priority on Olivia Voldaren's turn: choose a play or pass",
-     "COMBAT_DECLARE_ATTACKERS"
-    ],
-    "say": "Pass priority",
-    "of": 3,
-    "then": 146
-   },
-   {
-    "ask": [
-     "declare_blockers",
-     "",
-     "Declare blockers: one choice for each creature that can block",
-     "COMBAT_DECLARE_BLOCKERS"
-    ],
-    "say": "Dinrova Horror 4/4: Block Olivia Voldaren's Blade-Tribe Berserkers 3/3 (attacking you) / Field Surgeon 1/1: Block Olivia Voldaren's Blade-Tribe Berserkers 3/3 (attacking you)",
-    "of": 4,
-    "then": 147
-   },
-   {
-    "ask": [
-     "choose_action",
-     "",
-     "You have priority on Olivia Voldaren's turn: choose a play or pass",
-     "COMBAT_DECLARE_BLOCKERS"
-    ],
-    "say": "Pass priority",
-    "of": 3,
-    "then": 148
+    "of": 2,
+    "then": 142
    },
    {
     "ask": [
@@ -1978,10 +1920,46 @@
      "COMBAT_DAMAGE"
     ],
     "if": {
-     "0": -1,
-     "1": -1,
-     "2": -1,
-     "3": 149
+     "0": 143,
+     "1": 144,
+     "2": 145,
+     "3": 146
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN2"
+    ],
+    "if": {
+     "Play Seat of the Synod": -1,
+     "Pass priority (go on to the next step)": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN2"
+    ],
+    "if": {
+     "Play Seat of the Synod": -1,
+     "Pass priority (go on to the next step)": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN2"
+    ],
+    "if": {
+     "Play Seat of the Synod": -1,
+     "Pass priority (go on to the next step)": -1
     }
    },
    {
@@ -1992,8 +1970,8 @@
      "COMBAT_DAMAGE"
     ],
     "say": "Pass priority",
-    "of": 3,
-    "then": 150
+    "of": 2,
+    "then": 147
    },
    {
     "ask": [
@@ -2003,8 +1981,20 @@
      "COMBAT_END"
     ],
     "say": "Pass priority",
-    "of": 3,
-    "then": 151
+    "of": 2,
+    "then": 148
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN2"
+    ],
+    "if": {
+     "Play Seat of the Synod": 149,
+     "Pass priority (go on to the next step)": 151
+    }
    },
    {
     "ask": [
@@ -2014,7 +2004,29 @@
      "MAIN2"
     ],
     "say": "Pass priority",
-    "of": 3,
+    "of": 2,
+    "then": 150
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Olivia Voldaren's turn: choose a play or pass",
+     "END_OF_TURN"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Olivia Voldaren's turn: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Pass priority",
+    "of": 2,
     "then": 152
    },
    {
@@ -2025,7 +2037,7 @@
      "END_OF_TURN"
     ],
     "say": "Pass priority",
-    "of": 3,
+    "of": 2,
     "then": -1
    },
    {
@@ -2054,12 +2066,24 @@
     "ask": [
      "choose_action",
      "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN2"
+    ],
+    "if": {
+     "Play Seat of the Synod": 117,
+     "Pass priority (go on to the next step)": 156
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
      "You have priority on Olivia Voldaren's turn: choose a play or pass",
      "MAIN2"
     ],
     "say": "Pass priority",
     "of": 3,
-    "then": 156
+    "then": 157
    },
    {
     "ask": [
@@ -2076,12 +2100,90 @@
     "ask": [
      "choose_action",
      "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Play Plains",
+    "of": 2,
+    "then": 159
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Cast Field Surgeon {1}{W}",
+    "of": 2,
+    "then": 160
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Pass priority (go on to the next step)",
+    "of": 3,
+    "then": 161
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "END_OF_TURN"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 162
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Olivia Voldaren's turn: choose a play or pass",
+     "UPKEEP"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 163
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Olivia Voldaren's turn: choose a play or pass",
+     "DRAW"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 164
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Play Seat of the Synod": 165,
+     "Pass priority (go on to the next step)": 189
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
      "You have priority on Olivia Voldaren's turn: choose a play or pass",
      "MAIN1"
     ],
     "say": "Pass priority",
     "of": 3,
-    "then": 158
+    "then": 166
    },
    {
     "ask": [
@@ -2092,7 +2194,7 @@
     ],
     "say": "Pass priority",
     "of": 3,
-    "then": 159
+    "then": 167
    },
    {
     "ask": [
@@ -2102,10 +2204,10 @@
      "COMBAT_DECLARE_ATTACKERS"
     ],
     "if": {
-     "Blade-Tribe Berserkers 3/3: Attack Alela, 1 life, 2 untapped creature(s) / Myr Enforcer 4/4 [Affinity:Artifact]: Attack Alela, 1 life, 2 untapped creature(s)": 160,
-     "Blade-Tribe Berserkers 3/3: Don't attack / Myr Enforcer 4/4 [Affinity:Artifact]: Attack Alela, 1 life, 2 untapped creature(s)": 167,
-     "Blade-Tribe Berserkers 3/3: Attack Alela, 1 life, 2 untapped creature(s) / Myr Enforcer 4/4 [Affinity:Artifact]: Don't attack": 174,
-     "Blade-Tribe Berserkers 3/3: Don't attack / Myr Enforcer 4/4 [Affinity:Artifact]: Don't attack": 186
+     "Ardent Recruit 3/3: Attack Alela, 1 life, 2 untapped creature(s) / Myr Enforcer 4/4 [Affinity for artifacts]: Attack Alela, 1 life, 2 untapped creature(s)": 168,
+     "Ardent Recruit 3/3: Don't attack / Myr Enforcer 4/4 [Affinity for artifacts]: Attack Alela, 1 life, 2 untapped creature(s)": 171,
+     "Ardent Recruit 3/3: Attack Alela, 1 life, 2 untapped creature(s) / Myr Enforcer 4/4 [Affinity for artifacts]: Don't attack": 177,
+     "Ardent Recruit 3/3: Don't attack / Myr Enforcer 4/4 [Affinity for artifacts]: Don't attack": 185
     }
    },
    {
@@ -2117,106 +2219,17 @@
     ],
     "say": "Pass priority",
     "of": 3,
-    "then": 161
-   },
-   {
-    "ask": [
-     "declare_blockers",
-     "",
-     "Declare blockers: one choice for each creature that can block",
-     "COMBAT_DECLARE_BLOCKERS"
-    ],
-    "say": "Dinrova Horror 4/4: Block Olivia Voldaren's Myr Enforcer 4/4 [Affinity:Artifact] (attacking you) / Field Surgeon 1/1: Don't block",
-    "of": 9,
-    "then": 162
-   },
-   {
-    "ask": [
-     "choose_action",
-     "",
-     "You have priority on Olivia Voldaren's turn: choose a play or pass",
-     "COMBAT_DECLARE_BLOCKERS"
-    ],
-    "say": "Cast Prismatic Strands {0}, Tap an untapped white creature you control from graveyard",
-    "of": 3,
-    "then": 163
-   },
-   {
-    "ask": [
-     "choose_action",
-     "",
-     "You have priority on Olivia Voldaren's turn: choose a play or pass",
-     "COMBAT_DECLARE_BLOCKERS"
-    ],
-    "say": "Pass priority",
-    "of": 1,
-    "then": 164
-   },
-   {
-    "ask": [
-     "choose_entity",
-     "Prismatic Strands",
-     "Choose a color",
-     "COMBAT_DECLARE_BLOCKERS"
-    ],
-    "say": "red",
-    "of": 5,
-    "then": 165
-   },
-   {
-    "ask": [
-     "choose_action",
-     "",
-     "You have priority on Olivia Voldaren's turn: choose a play or pass",
-     "COMBAT_DECLARE_BLOCKERS"
-    ],
-    "say": "Pass priority",
-    "of": 1,
-    "then": 166
-   },
-   {
-    "ask": [
-     "choose_action",
-     "",
-     "Your main phase, the stack is empty: choose a play or pass",
-     "MAIN2"
-    ],
-    "if": {
-     "Play Seat of the Synod": -1,
-     "Pass priority (go on to the next step)": -1
-    }
-   },
-   {
-    "ask": [
-     "choose_action",
-     "",
-     "You have priority on Olivia Voldaren's turn: choose a play or pass",
-     "COMBAT_DECLARE_ATTACKERS"
-    ],
-    "say": "Pass priority",
-    "of": 3,
-    "then": 168
-   },
-   {
-    "ask": [
-     "declare_blockers",
-     "",
-     "Declare blockers: one choice for each creature that can block",
-     "COMBAT_DECLARE_BLOCKERS"
-    ],
-    "say": "Dinrova Horror 4/4: Block Olivia Voldaren's Myr Enforcer 4/4 [Affinity:Artifact] (attacking you) / Field Surgeon 1/1: Don't block",
-    "of": 4,
     "then": 169
    },
    {
     "ask": [
-     "choose_action",
+     "declare_blockers",
      "",
-     "You have priority on Olivia Voldaren's turn: choose a play or pass",
+     "Declare blockers: one choice for each creature that can block",
      "COMBAT_DECLARE_BLOCKERS"
     ],
-    "say": "Cast Prismatic Strands {0}, Tap an untapped white creature you control from graveyard",
-    "of": 3,
+    "say": "Dinrova Horror 4/4: Block Olivia Voldaren's Myr Enforcer 4/4 [Affinity for artifacts] (attacking you) / Field Surgeon 1/1: Block Olivia Voldaren's Ardent Recruit 3/3 (attacking you)",
+    "of": 9,
     "then": 170
    },
    {
@@ -2227,42 +2240,8 @@
      "COMBAT_DECLARE_BLOCKERS"
     ],
     "say": "Pass priority",
-    "of": 1,
-    "then": 171
-   },
-   {
-    "ask": [
-     "choose_entity",
-     "Prismatic Strands",
-     "Choose a color",
-     "COMBAT_DECLARE_BLOCKERS"
-    ],
-    "say": "red",
-    "of": 5,
-    "then": 172
-   },
-   {
-    "ask": [
-     "choose_action",
-     "",
-     "You have priority on Olivia Voldaren's turn: choose a play or pass",
-     "COMBAT_DECLARE_BLOCKERS"
-    ],
-    "say": "Pass priority",
-    "of": 1,
-    "then": 173
-   },
-   {
-    "ask": [
-     "choose_action",
-     "",
-     "Your main phase, the stack is empty: choose a play or pass",
-     "MAIN2"
-    ],
-    "if": {
-     "Play Seat of the Synod": -1,
-     "Pass priority (go on to the next step)": -1
-    }
+    "of": 3,
+    "then": -1
    },
    {
     "ask": [
@@ -2273,7 +2252,7 @@
     ],
     "say": "Pass priority",
     "of": 3,
-    "then": 175
+    "then": 172
    },
    {
     "ask": [
@@ -2282,8 +2261,41 @@
      "Declare blockers: one choice for each creature that can block",
      "COMBAT_DECLARE_BLOCKERS"
     ],
-    "say": "Dinrova Horror 4/4: Block Olivia Voldaren's Blade-Tribe Berserkers 3/3 (attacking you) / Field Surgeon 1/1: Block Olivia Voldaren's Blade-Tribe Berserkers 3/3 (attacking you)",
+    "say": "Dinrova Horror 4/4: Block Olivia Voldaren's Myr Enforcer 4/4 [Affinity for artifacts] (attacking you) / Field Surgeon 1/1: Don't block",
     "of": 4,
+    "then": 173
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Olivia Voldaren's turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Cast Prismatic Strands {0}, Tap an untapped white creature you control from graveyard",
+    "of": 3,
+    "then": 174
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Olivia Voldaren's turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 175
+   },
+   {
+    "ask": [
+     "choose_entity",
+     "Prismatic Strands",
+     "Choose a color",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "red",
+    "of": 5,
     "then": 176
    },
    {
@@ -2294,57 +2306,54 @@
      "COMBAT_DECLARE_BLOCKERS"
     ],
     "say": "Pass priority",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Olivia Voldaren's turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Pass priority",
     "of": 3,
-    "then": 177
+    "then": 178
+   },
+   {
+    "ask": [
+     "declare_blockers",
+     "",
+     "Declare blockers: one choice for each creature that can block",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Dinrova Horror 4/4: Block Olivia Voldaren's Ardent Recruit 3/3 (attacking you) / Field Surgeon 1/1: Block Olivia Voldaren's Ardent Recruit 3/3 (attacking you)",
+    "of": 4,
+    "then": 179
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Olivia Voldaren's turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 180
    },
    {
     "ask": [
      "choose_number",
-     "Blade-Tribe Berserkers",
+     "Ardent Recruit",
      "Combat damage: 3 to divide among the blockers. How much to Dinrova Horror 4/4 (Alela's, Battlefield) (lethal is 4)?",
      "COMBAT_DAMAGE"
     ],
     "if": {
-     "0": 178,
-     "1": 179,
-     "2": 180,
+     "0": -1,
+     "1": -1,
+     "2": -1,
      "3": 181
-    }
-   },
-   {
-    "ask": [
-     "choose_action",
-     "",
-     "Your main phase, the stack is empty: choose a play or pass",
-     "MAIN2"
-    ],
-    "if": {
-     "Play Seat of the Synod": -1,
-     "Pass priority (go on to the next step)": -1
-    }
-   },
-   {
-    "ask": [
-     "choose_action",
-     "",
-     "Your main phase, the stack is empty: choose a play or pass",
-     "MAIN2"
-    ],
-    "if": {
-     "Play Seat of the Synod": -1,
-     "Pass priority (go on to the next step)": -1
-    }
-   },
-   {
-    "ask": [
-     "choose_action",
-     "",
-     "Your main phase, the stack is empty: choose a play or pass",
-     "MAIN2"
-    ],
-    "if": {
-     "Play Seat of the Synod": -1,
-     "Pass priority (go on to the next step)": -1
     }
    },
    {
@@ -2373,24 +2382,12 @@
     "ask": [
      "choose_action",
      "",
-     "Your main phase, the stack is empty: choose a play or pass",
-     "MAIN2"
-    ],
-    "if": {
-     "Play Seat of the Synod": 151,
-     "Pass priority (go on to the next step)": 184
-    }
-   },
-   {
-    "ask": [
-     "choose_action",
-     "",
      "You have priority on Olivia Voldaren's turn: choose a play or pass",
      "MAIN2"
     ],
     "say": "Pass priority",
     "of": 3,
-    "then": 185
+    "then": 184
    },
    {
     "ask": [
@@ -2409,6 +2406,17 @@
      "",
      "You have priority on Olivia Voldaren's turn: choose a play or pass",
      "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 186
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Olivia Voldaren's turn: choose a play or pass",
+     "COMBAT_END"
     ],
     "say": "Pass priority",
     "of": 3,
@@ -2419,7 +2427,7 @@
      "choose_action",
      "",
      "You have priority on Olivia Voldaren's turn: choose a play or pass",
-     "COMBAT_END"
+     "MAIN2"
     ],
     "say": "Pass priority",
     "of": 3,
@@ -2429,20 +2437,19 @@
     "ask": [
      "choose_action",
      "",
-     "Your main phase, the stack is empty: choose a play or pass",
-     "MAIN2"
+     "You have priority on Olivia Voldaren's turn: choose a play or pass",
+     "END_OF_TURN"
     ],
-    "if": {
-     "Play Seat of the Synod": 155,
-     "Pass priority (go on to the next step)": 189
-    }
+    "say": "Pass priority",
+    "of": 3,
+    "then": -1
    },
    {
     "ask": [
      "choose_action",
      "",
      "You have priority on Olivia Voldaren's turn: choose a play or pass",
-     "MAIN2"
+     "MAIN1"
     ],
     "say": "Pass priority",
     "of": 3,
@@ -2453,155 +2460,58 @@
      "choose_action",
      "",
      "You have priority on Olivia Voldaren's turn: choose a play or pass",
-     "END_OF_TURN"
+     "COMBAT_BEGIN"
     ],
     "say": "Pass priority",
     "of": 3,
-    "then": -1
+    "then": 191
    },
    {
     "ask": [
-     "choose_action",
+     "declare_attackers",
      "",
-     "Your main phase, the stack is empty: choose a play or pass",
-     "MAIN2"
-    ],
-    "say": "Play Plains",
-    "of": 2,
-    "then": 192
-   },
-   {
-    "ask": [
-     "choose_action",
-     "",
-     "Your main phase, the stack is empty: choose a play or pass",
-     "MAIN2"
-    ],
-    "say": "Cast Field Surgeon {1}{W}",
-    "of": 2,
-    "then": 193
-   },
-   {
-    "ask": [
-     "choose_action",
-     "",
-     "Your main phase, the stack is empty: choose a play or pass",
-     "MAIN2"
-    ],
-    "say": "Pass priority (go on to the next step)",
-    "of": 3,
-    "then": 194
-   },
-   {
-    "ask": [
-     "choose_action",
-     "",
-     "You have priority on your turn: choose a play or pass",
-     "END_OF_TURN"
-    ],
-    "say": "Pass priority",
-    "of": 3,
-    "then": 80
-   },
-   {
-    "ask": [
-     "choose_number",
-     "Dinrova Horror",
-     "Combat damage: 4 to divide among the blockers. How much to Myr Enforcer 4/4 (Olivia Voldaren's, Battlefield) (lethal is 4)?",
-     "COMBAT_DAMAGE"
-    ],
-    "say": "0",
-    "of": 5,
-    "then": 196
-   },
-   {
-    "ask": [
-     "choose_number",
-     "Dinrova Horror",
-     "Combat damage: 4 to divide among the blockers. How much to Myr Enforcer 4/4 (Olivia Voldaren's, Battlefield) (lethal is 4)?",
-     "COMBAT_DAMAGE"
-    ],
-    "say": "0",
-    "of": 5,
-    "then": 197
-   },
-   {
-    "ask": [
-     "confirm",
-     "Angelic Renewal",
-     "Use this optional triggered ability",
-     "COMBAT_DAMAGE"
-    ],
-    "say": "Yes: put it on the stack",
-    "of": 2,
-    "then": 198
-   },
-   {
-    "ask": [
-     "choose_targets",
-     "Dinrova Horror",
-     "Choose targets",
-     "COMBAT_DAMAGE"
-    ],
-    "say": "Plains (yours, Battlefield)",
-    "of": 11,
-    "then": 199
-   },
-   {
-    "ask": [
-     "choose_cards",
-     "Dinrova Horror",
-     "Choose 1 card(s) to discard",
-     "COMBAT_DAMAGE"
-    ],
-    "say": "Prismatic Strands {2}{W} — Instant",
-    "of": 5,
-    "then": 200
-   },
-   {
-    "ask": [
-     "choose_action",
-     "",
-     "Your main phase, the stack is empty: choose a play or pass",
-     "MAIN2"
-    ],
-    "say": "Cast Chainer's Edict {1}{B}",
-    "of": 3,
-    "then": 201
-   },
-   {
-    "ask": [
-     "choose_targets",
-     "Chainer's Edict",
-     "Choose targets",
-     "MAIN2"
-    ],
-    "say": "Olivia Voldaren, 4 life",
-    "of": 2,
-    "then": 202
-   },
-   {
-    "ask": [
-     "choose_cards",
-     "Chainer's Edict",
-     "Sacrifice 1 creature",
-     "MAIN2"
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
     ],
     "if": {
-     "Myr Enforcer {7} — Artifact Creature - Myr (2 copies)": 203,
-     "Ardent Recruit {W} — Creature - Human Soldier": 76
+     "Ardent Recruit 3/3: Attack Alela, 1 life, 2 untapped creature(s) / Myr Enforcer 4/4 [Affinity for artifacts]: Attack Alela, 1 life, 2 untapped creature(s)": 192,
+     "Ardent Recruit 3/3: Don't attack / Myr Enforcer 4/4 [Affinity for artifacts]: Attack Alela, 1 life, 2 untapped creature(s)": 196,
+     "Ardent Recruit 3/3: Attack Alela, 1 life, 2 untapped creature(s) / Myr Enforcer 4/4 [Affinity for artifacts]: Don't attack": 203,
+     "Ardent Recruit 3/3: Don't attack / Myr Enforcer 4/4 [Affinity for artifacts]: Don't attack": 217
     }
    },
    {
     "ask": [
      "choose_action",
      "",
-     "Your main phase, the stack is empty: choose a play or pass",
-     "MAIN2"
+     "You have priority on Olivia Voldaren's turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
     ],
-    "say": "Play Plains",
-    "of": 2,
-    "then": 204
+    "say": "Pass priority",
+    "of": 3,
+    "then": 193
+   },
+   {
+    "ask": [
+     "declare_blockers",
+     "",
+     "Declare blockers: one choice for each creature that can block",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Dinrova Horror 4/4: Block Olivia Voldaren's Myr Enforcer 4/4 [Affinity for artifacts] (attacking you) / Field Surgeon 1/1: Block Olivia Voldaren's Ardent Recruit 3/3 (attacking you)",
+    "of": 9,
+    "then": 194
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Olivia Voldaren's turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 195
    },
    {
     "ask": [
@@ -2610,18 +2520,119 @@
      "Your main phase, the stack is empty: choose a play or pass",
      "MAIN2"
     ],
-    "say": "Cast Field Surgeon {1}{W}",
+    "if": {
+     "Play Seat of the Synod": -1,
+     "Pass priority (go on to the next step)": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Olivia Voldaren's turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 197
+   },
+   {
+    "ask": [
+     "declare_blockers",
+     "",
+     "Declare blockers: one choice for each creature that can block",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Dinrova Horror 4/4: Block Olivia Voldaren's Myr Enforcer 4/4 [Affinity for artifacts] (attacking you) / Field Surgeon 1/1: Don't block",
+    "of": 4,
+    "then": 198
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Olivia Voldaren's turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Cast Prismatic Strands {0}, Tap an untapped white creature you control from graveyard",
+    "of": 3,
+    "then": 199
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Olivia Voldaren's turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pass priority",
     "of": 2,
+    "then": 200
+   },
+   {
+    "ask": [
+     "choose_entity",
+     "Prismatic Strands",
+     "Choose a color",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "red",
+    "of": 5,
+    "then": 201
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Olivia Voldaren's turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 202
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN2"
+    ],
+    "if": {
+     "Play Seat of the Synod": -1,
+     "Pass priority (go on to the next step)": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Olivia Voldaren's turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 204
+   },
+   {
+    "ask": [
+     "declare_blockers",
+     "",
+     "Declare blockers: one choice for each creature that can block",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Dinrova Horror 4/4: Block Olivia Voldaren's Ardent Recruit 3/3 (attacking you) / Field Surgeon 1/1: Block Olivia Voldaren's Ardent Recruit 3/3 (attacking you)",
+    "of": 4,
     "then": 205
    },
    {
     "ask": [
      "choose_action",
      "",
-     "Your main phase, the stack is empty: choose a play or pass",
-     "MAIN2"
+     "You have priority on Olivia Voldaren's turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
     ],
-    "say": "Pass priority (go on to the next step)",
+    "say": "Cast Prismatic Strands {0}, Tap an untapped white creature you control from graveyard",
     "of": 3,
     "then": 206
    },
@@ -2629,102 +2640,70 @@
     "ask": [
      "choose_action",
      "",
-     "You have priority on your turn: choose a play or pass",
-     "END_OF_TURN"
+     "You have priority on Olivia Voldaren's turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
     ],
     "say": "Pass priority",
-    "of": 3,
-    "then": 18
+    "of": 2,
+    "then": 207
    },
    {
     "ask": [
-     "choose_number",
-     "Dinrova Horror",
-     "Combat damage: 4 to divide among the blockers. How much to Myr Enforcer 4/4 (Olivia Voldaren's, Battlefield) (lethal is 4)?",
-     "COMBAT_DAMAGE"
+     "choose_entity",
+     "Prismatic Strands",
+     "Choose a color",
+     "COMBAT_DECLARE_BLOCKERS"
     ],
-    "say": "0",
+    "say": "white",
     "of": 5,
     "then": 208
    },
    {
     "ask": [
-     "confirm",
-     "Angelic Renewal",
-     "Use this optional triggered ability",
-     "COMBAT_DAMAGE"
+     "choose_action",
+     "",
+     "You have priority on Olivia Voldaren's turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
     ],
-    "say": "Yes: put it on the stack",
+    "say": "Pass priority",
     "of": 2,
     "then": 209
    },
    {
     "ask": [
-     "choose_targets",
-     "Dinrova Horror",
-     "Choose targets",
+     "choose_number",
+     "Ardent Recruit",
+     "Combat damage: 3 to divide among the blockers. How much to Dinrova Horror 4/4 (Alela's, Battlefield) (lethal is 4)?",
      "COMBAT_DAMAGE"
-    ],
-    "say": "Plains (yours, Battlefield)",
-    "of": 12,
-    "then": 210
-   },
-   {
-    "ask": [
-     "choose_cards",
-     "Dinrova Horror",
-     "Choose 1 card(s) to discard",
-     "COMBAT_DAMAGE"
-    ],
-    "say": "Prismatic Strands {2}{W} — Instant",
-    "of": 5,
-    "then": 211
-   },
-   {
-    "ask": [
-     "choose_action",
-     "",
-     "Your main phase, the stack is empty: choose a play or pass",
-     "MAIN2"
-    ],
-    "say": "Cast Chainer's Edict {1}{B}",
-    "of": 3,
-    "then": 212
-   },
-   {
-    "ask": [
-     "choose_targets",
-     "Chainer's Edict",
-     "Choose targets",
-     "MAIN2"
-    ],
-    "say": "Olivia Voldaren, 4 life",
-    "of": 2,
-    "then": 213
-   },
-   {
-    "ask": [
-     "choose_cards",
-     "Chainer's Edict",
-     "Sacrifice 1 creature",
-     "MAIN2"
     ],
     "if": {
-     "Myr Enforcer {7} — Artifact Creature - Myr": 214,
-     "Ardent Recruit {W} — Creature - Human Soldier": 283,
-     "Blade-Tribe Berserkers {3}{R} — Creature - Human Berserker": 287
+     "0": 210,
+     "1": 210,
+     "2": 210,
+     "3": 210
     }
    },
    {
     "ask": [
      "choose_action",
      "",
-     "Your main phase, the stack is empty: choose a play or pass",
-     "MAIN2"
+     "You have priority on Olivia Voldaren's turn: choose a play or pass",
+     "COMBAT_DAMAGE"
     ],
-    "say": "Play Plains",
+    "say": "Pass priority",
     "of": 2,
-    "then": 215
+    "then": 211
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Olivia Voldaren's turn: choose a play or pass",
+     "COMBAT_END"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 212
    },
    {
     "ask": [
@@ -2733,7 +2712,41 @@
      "Your main phase, the stack is empty: choose a play or pass",
      "MAIN2"
     ],
-    "say": "Cast Field Surgeon {1}{W}",
+    "if": {
+     "Play Seat of the Synod": 213,
+     "Pass priority (go on to the next step)": 215
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Olivia Voldaren's turn: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 214
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Olivia Voldaren's turn: choose a play or pass",
+     "END_OF_TURN"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Olivia Voldaren's turn: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Pass priority",
     "of": 2,
     "then": 216
    },
@@ -2741,19 +2754,19 @@
     "ask": [
      "choose_action",
      "",
-     "Your main phase, the stack is empty: choose a play or pass",
-     "MAIN2"
+     "You have priority on Olivia Voldaren's turn: choose a play or pass",
+     "END_OF_TURN"
     ],
-    "say": "Pass priority (go on to the next step)",
-    "of": 3,
-    "then": 217
+    "say": "Pass priority",
+    "of": 2,
+    "then": -1
    },
    {
     "ask": [
      "choose_action",
      "",
-     "You have priority on your turn: choose a play or pass",
-     "END_OF_TURN"
+     "You have priority on Olivia Voldaren's turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
     ],
     "say": "Pass priority",
     "of": 3,
@@ -2764,7 +2777,7 @@
      "choose_action",
      "",
      "You have priority on Olivia Voldaren's turn: choose a play or pass",
-     "UPKEEP"
+     "COMBAT_END"
     ],
     "say": "Pass priority",
     "of": 3,
@@ -2774,23 +2787,12 @@
     "ask": [
      "choose_action",
      "",
-     "You have priority on Olivia Voldaren's turn: choose a play or pass",
-     "DRAW"
-    ],
-    "say": "Pass priority",
-    "of": 3,
-    "then": 220
-   },
-   {
-    "ask": [
-     "choose_action",
-     "",
      "Your main phase, the stack is empty: choose a play or pass",
-     "MAIN1"
+     "MAIN2"
     ],
     "if": {
-     "Play Seat of the Synod": 221,
-     "Pass priority (go on to the next step)": 247
+     "Play Seat of the Synod": 187,
+     "Pass priority (go on to the next step)": 220
     }
    },
    {
@@ -2798,65 +2800,18 @@
      "choose_action",
      "",
      "You have priority on Olivia Voldaren's turn: choose a play or pass",
-     "MAIN1"
+     "MAIN2"
     ],
     "say": "Pass priority",
     "of": 3,
-    "then": 222
+    "then": 221
    },
    {
     "ask": [
      "choose_action",
      "",
      "You have priority on Olivia Voldaren's turn: choose a play or pass",
-     "COMBAT_BEGIN"
-    ],
-    "say": "Pass priority",
-    "of": 3,
-    "then": 223
-   },
-   {
-    "ask": [
-     "declare_attackers",
-     "",
-     "Declare attackers: one choice for each creature that can attack",
-     "COMBAT_DECLARE_ATTACKERS"
-    ],
-    "if": {
-     "Ardent Recruit 3/3: Attack Alela, 1 life, 2 untapped creature(s) / Blade-Tribe Berserkers 3/3: Attack Alela, 1 life, 2 untapped creature(s)": 224,
-     "Ardent Recruit 3/3: Attack Alela, 1 life, 2 untapped creature(s) / Blade-Tribe Berserkers 3/3: Don't attack": 227,
-     "Ardent Recruit 3/3: Don't attack / Blade-Tribe Berserkers 3/3: Attack Alela, 1 life, 2 untapped creature(s)": 235,
-     "Ardent Recruit 3/3: Don't attack / Blade-Tribe Berserkers 3/3: Don't attack": 243
-    }
-   },
-   {
-    "ask": [
-     "choose_action",
-     "",
-     "You have priority on Olivia Voldaren's turn: choose a play or pass",
-     "COMBAT_DECLARE_ATTACKERS"
-    ],
-    "say": "Pass priority",
-    "of": 3,
-    "then": 225
-   },
-   {
-    "ask": [
-     "declare_blockers",
-     "",
-     "Declare blockers: one choice for each creature that can block",
-     "COMBAT_DECLARE_BLOCKERS"
-    ],
-    "say": "Dinrova Horror 4/4: Block Olivia Voldaren's Ardent Recruit 3/3 (attacking you) / Field Surgeon 1/1: Block Olivia Voldaren's Blade-Tribe Berserkers 3/3 (attacking you)",
-    "of": 9,
-    "then": 226
-   },
-   {
-    "ask": [
-     "choose_action",
-     "",
-     "You have priority on Olivia Voldaren's turn: choose a play or pass",
-     "COMBAT_DECLARE_BLOCKERS"
+     "END_OF_TURN"
     ],
     "say": "Pass priority",
     "of": 3,
@@ -2864,644 +2819,93 @@
    },
    {
     "ask": [
+     "choose_number",
+     "Dinrova Horror",
+     "Combat damage: 4 to divide among the blockers. How much to Ardent Recruit 3/3 (Olivia Voldaren's, Battlefield) (lethal is 3)?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "0",
+    "of": 5,
+    "then": 223
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Dinrova Horror",
+     "Combat damage: 4 to divide among the blockers. How much to Myr Enforcer 4/4 (Olivia Voldaren's, Battlefield) (lethal is 4)?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "0",
+    "of": 5,
+    "then": 224
+   },
+   {
+    "ask": [
+     "confirm",
+     "Angelic Renewal",
+     "Use this optional triggered ability",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "Yes: put it on the stack",
+    "of": 2,
+    "then": 225
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Dinrova Horror",
+     "Choose targets",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "Plains (yours, Battlefield)",
+    "of": 12,
+    "then": 226
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "Dinrova Horror",
+     "Choose 1 card(s) to discard",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "Prismatic Strands {2}{W} — Instant",
+    "of": 5,
+    "then": 227
+   },
+   {
+    "ask": [
      "choose_action",
      "",
-     "You have priority on Olivia Voldaren's turn: choose a play or pass",
-     "COMBAT_DECLARE_ATTACKERS"
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN2"
     ],
-    "say": "Pass priority",
+    "say": "Cast Chainer's Edict {1}{B}",
     "of": 3,
     "then": 228
    },
    {
     "ask": [
-     "declare_blockers",
-     "",
-     "Declare blockers: one choice for each creature that can block",
-     "COMBAT_DECLARE_BLOCKERS"
+     "choose_targets",
+     "Chainer's Edict",
+     "Choose targets",
+     "MAIN2"
     ],
-    "say": "Dinrova Horror 4/4: Block Olivia Voldaren's Ardent Recruit 3/3 (attacking you) / Field Surgeon 1/1: Block Olivia Voldaren's Ardent Recruit 3/3 (attacking you)",
-    "of": 4,
+    "say": "Olivia Voldaren, 4 life",
+    "of": 2,
     "then": 229
    },
    {
     "ask": [
-     "choose_action",
-     "",
-     "You have priority on Olivia Voldaren's turn: choose a play or pass",
-     "COMBAT_DECLARE_BLOCKERS"
-    ],
-    "say": "Pass priority",
-    "of": 3,
-    "then": 230
-   },
-   {
-    "ask": [
-     "choose_number",
-     "Ardent Recruit",
-     "Combat damage: 3 to divide among the blockers. How much to Dinrova Horror 4/4 (Alela's, Battlefield) (lethal is 4)?",
-     "COMBAT_DAMAGE"
-    ],
-    "if": {
-     "0": -1,
-     "1": -1,
-     "2": -1,
-     "3": 231
-    }
-   },
-   {
-    "ask": [
-     "choose_action",
-     "",
-     "You have priority on Olivia Voldaren's turn: choose a play or pass",
-     "COMBAT_DAMAGE"
-    ],
-    "say": "Pass priority",
-    "of": 3,
-    "then": 232
-   },
-   {
-    "ask": [
-     "choose_action",
-     "",
-     "You have priority on Olivia Voldaren's turn: choose a play or pass",
-     "COMBAT_END"
-    ],
-    "say": "Pass priority",
-    "of": 3,
-    "then": 233
-   },
-   {
-    "ask": [
-     "choose_action",
-     "",
-     "You have priority on Olivia Voldaren's turn: choose a play or pass",
-     "MAIN2"
-    ],
-    "say": "Pass priority",
-    "of": 3,
-    "then": 234
-   },
-   {
-    "ask": [
-     "choose_action",
-     "",
-     "You have priority on Olivia Voldaren's turn: choose a play or pass",
-     "END_OF_TURN"
-    ],
-    "say": "Pass priority",
-    "of": 3,
-    "then": -1
-   },
-   {
-    "ask": [
-     "choose_action",
-     "",
-     "You have priority on Olivia Voldaren's turn: choose a play or pass",
-     "COMBAT_DECLARE_ATTACKERS"
-    ],
-    "say": "Pass priority",
-    "of": 3,
-    "then": 236
-   },
-   {
-    "ask": [
-     "declare_blockers",
-     "",
-     "Declare blockers: one choice for each creature that can block",
-     "COMBAT_DECLARE_BLOCKERS"
-    ],
-    "say": "Dinrova Horror 4/4: Block Olivia Voldaren's Blade-Tribe Berserkers 3/3 (attacking you) / Field Surgeon 1/1: Block Olivia Voldaren's Blade-Tribe Berserkers 3/3 (attacking you)",
-    "of": 4,
-    "then": 237
-   },
-   {
-    "ask": [
-     "choose_action",
-     "",
-     "You have priority on Olivia Voldaren's turn: choose a play or pass",
-     "COMBAT_DECLARE_BLOCKERS"
-    ],
-    "say": "Pass priority",
-    "of": 3,
-    "then": 238
-   },
-   {
-    "ask": [
-     "choose_number",
-     "Blade-Tribe Berserkers",
-     "Combat damage: 3 to divide among the blockers. How much to Dinrova Horror 4/4 (Alela's, Battlefield) (lethal is 4)?",
-     "COMBAT_DAMAGE"
-    ],
-    "if": {
-     "0": -1,
-     "1": -1,
-     "2": -1,
-     "3": 239
-    }
-   },
-   {
-    "ask": [
-     "choose_action",
-     "",
-     "You have priority on Olivia Voldaren's turn: choose a play or pass",
-     "COMBAT_DAMAGE"
-    ],
-    "say": "Pass priority",
-    "of": 3,
-    "then": 240
-   },
-   {
-    "ask": [
-     "choose_action",
-     "",
-     "You have priority on Olivia Voldaren's turn: choose a play or pass",
-     "COMBAT_END"
-    ],
-    "say": "Pass priority",
-    "of": 3,
-    "then": 241
-   },
-   {
-    "ask": [
-     "choose_action",
-     "",
-     "You have priority on Olivia Voldaren's turn: choose a play or pass",
-     "MAIN2"
-    ],
-    "say": "Pass priority",
-    "of": 3,
-    "then": 242
-   },
-   {
-    "ask": [
-     "choose_action",
-     "",
-     "You have priority on Olivia Voldaren's turn: choose a play or pass",
-     "END_OF_TURN"
-    ],
-    "say": "Pass priority",
-    "of": 3,
-    "then": -1
-   },
-   {
-    "ask": [
-     "choose_action",
-     "",
-     "You have priority on Olivia Voldaren's turn: choose a play or pass",
-     "COMBAT_DECLARE_ATTACKERS"
-    ],
-    "say": "Pass priority",
-    "of": 3,
-    "then": 244
-   },
-   {
-    "ask": [
-     "choose_action",
-     "",
-     "You have priority on Olivia Voldaren's turn: choose a play or pass",
-     "COMBAT_END"
-    ],
-    "say": "Pass priority",
-    "of": 3,
-    "then": 245
-   },
-   {
-    "ask": [
-     "choose_action",
-     "",
-     "You have priority on Olivia Voldaren's turn: choose a play or pass",
-     "MAIN2"
-    ],
-    "say": "Pass priority",
-    "of": 3,
-    "then": 246
-   },
-   {
-    "ask": [
-     "choose_action",
-     "",
-     "You have priority on Olivia Voldaren's turn: choose a play or pass",
-     "END_OF_TURN"
-    ],
-    "say": "Pass priority",
-    "of": 3,
-    "then": -1
-   },
-   {
-    "ask": [
-     "choose_action",
-     "",
-     "You have priority on Olivia Voldaren's turn: choose a play or pass",
-     "MAIN1"
-    ],
-    "say": "Pass priority",
-    "of": 3,
-    "then": 248
-   },
-   {
-    "ask": [
-     "choose_action",
-     "",
-     "You have priority on Olivia Voldaren's turn: choose a play or pass",
-     "COMBAT_BEGIN"
-    ],
-    "say": "Pass priority",
-    "of": 3,
-    "then": 249
-   },
-   {
-    "ask": [
-     "declare_attackers",
-     "",
-     "Declare attackers: one choice for each creature that can attack",
-     "COMBAT_DECLARE_ATTACKERS"
-    ],
-    "if": {
-     "Ardent Recruit 3/3: Attack Alela, 1 life, 2 untapped creature(s) / Blade-Tribe Berserkers 3/3: Attack Alela, 1 life, 2 untapped creature(s)": 250,
-     "Ardent Recruit 3/3: Attack Alela, 1 life, 2 untapped creature(s) / Blade-Tribe Berserkers 3/3: Don't attack": 254,
-     "Ardent Recruit 3/3: Don't attack / Blade-Tribe Berserkers 3/3: Attack Alela, 1 life, 2 untapped creature(s)": 266,
-     "Ardent Recruit 3/3: Don't attack / Blade-Tribe Berserkers 3/3: Don't attack": 278
-    }
-   },
-   {
-    "ask": [
-     "choose_action",
-     "",
-     "You have priority on Olivia Voldaren's turn: choose a play or pass",
-     "COMBAT_DECLARE_ATTACKERS"
-    ],
-    "say": "Pass priority",
-    "of": 3,
-    "then": 251
-   },
-   {
-    "ask": [
-     "declare_blockers",
-     "",
-     "Declare blockers: one choice for each creature that can block",
-     "COMBAT_DECLARE_BLOCKERS"
-    ],
-    "say": "Dinrova Horror 4/4: Block Olivia Voldaren's Ardent Recruit 3/3 (attacking you) / Field Surgeon 1/1: Block Olivia Voldaren's Blade-Tribe Berserkers 3/3 (attacking you)",
-    "of": 9,
-    "then": 252
-   },
-   {
-    "ask": [
-     "choose_action",
-     "",
-     "You have priority on Olivia Voldaren's turn: choose a play or pass",
-     "COMBAT_DECLARE_BLOCKERS"
-    ],
-    "say": "Pass priority",
-    "of": 3,
-    "then": 253
-   },
-   {
-    "ask": [
-     "choose_action",
-     "",
-     "Your main phase, the stack is empty: choose a play or pass",
+     "choose_cards",
+     "Chainer's Edict",
+     "Sacrifice 1 creature",
      "MAIN2"
     ],
     "if": {
-     "Play Seat of the Synod": -1,
-     "Pass priority (go on to the next step)": -1
+     "Myr Enforcer {7} — Artifact Creature - Myr": 230,
+     "Ardent Recruit {W} — Creature - Human Soldier": 234,
+     "Blade-Tribe Berserkers {3}{R} — Creature - Human Berserker": 158
     }
-   },
-   {
-    "ask": [
-     "choose_action",
-     "",
-     "You have priority on Olivia Voldaren's turn: choose a play or pass",
-     "COMBAT_DECLARE_ATTACKERS"
-    ],
-    "say": "Pass priority",
-    "of": 3,
-    "then": 255
-   },
-   {
-    "ask": [
-     "declare_blockers",
-     "",
-     "Declare blockers: one choice for each creature that can block",
-     "COMBAT_DECLARE_BLOCKERS"
-    ],
-    "say": "Dinrova Horror 4/4: Block Olivia Voldaren's Ardent Recruit 3/3 (attacking you) / Field Surgeon 1/1: Block Olivia Voldaren's Ardent Recruit 3/3 (attacking you)",
-    "of": 4,
-    "then": 256
-   },
-   {
-    "ask": [
-     "choose_action",
-     "",
-     "You have priority on Olivia Voldaren's turn: choose a play or pass",
-     "COMBAT_DECLARE_BLOCKERS"
-    ],
-    "say": "Pass priority",
-    "of": 3,
-    "then": 257
-   },
-   {
-    "ask": [
-     "choose_number",
-     "Ardent Recruit",
-     "Combat damage: 3 to divide among the blockers. How much to Dinrova Horror 4/4 (Alela's, Battlefield) (lethal is 4)?",
-     "COMBAT_DAMAGE"
-    ],
-    "if": {
-     "0": 258,
-     "1": 259,
-     "2": 260,
-     "3": 261
-    }
-   },
-   {
-    "ask": [
-     "choose_action",
-     "",
-     "Your main phase, the stack is empty: choose a play or pass",
-     "MAIN2"
-    ],
-    "if": {
-     "Play Seat of the Synod": -1,
-     "Pass priority (go on to the next step)": -1
-    }
-   },
-   {
-    "ask": [
-     "choose_action",
-     "",
-     "Your main phase, the stack is empty: choose a play or pass",
-     "MAIN2"
-    ],
-    "if": {
-     "Play Seat of the Synod": -1,
-     "Pass priority (go on to the next step)": -1
-    }
-   },
-   {
-    "ask": [
-     "choose_action",
-     "",
-     "Your main phase, the stack is empty: choose a play or pass",
-     "MAIN2"
-    ],
-    "if": {
-     "Play Seat of the Synod": -1,
-     "Pass priority (go on to the next step)": -1
-    }
-   },
-   {
-    "ask": [
-     "choose_action",
-     "",
-     "You have priority on Olivia Voldaren's turn: choose a play or pass",
-     "COMBAT_DAMAGE"
-    ],
-    "say": "Pass priority",
-    "of": 3,
-    "then": 262
-   },
-   {
-    "ask": [
-     "choose_action",
-     "",
-     "You have priority on Olivia Voldaren's turn: choose a play or pass",
-     "COMBAT_END"
-    ],
-    "say": "Pass priority",
-    "of": 3,
-    "then": 263
-   },
-   {
-    "ask": [
-     "choose_action",
-     "",
-     "Your main phase, the stack is empty: choose a play or pass",
-     "MAIN2"
-    ],
-    "if": {
-     "Play Seat of the Synod": 233,
-     "Pass priority (go on to the next step)": 264
-    }
-   },
-   {
-    "ask": [
-     "choose_action",
-     "",
-     "You have priority on Olivia Voldaren's turn: choose a play or pass",
-     "MAIN2"
-    ],
-    "say": "Pass priority",
-    "of": 3,
-    "then": 265
-   },
-   {
-    "ask": [
-     "choose_action",
-     "",
-     "You have priority on Olivia Voldaren's turn: choose a play or pass",
-     "END_OF_TURN"
-    ],
-    "say": "Pass priority",
-    "of": 3,
-    "then": -1
-   },
-   {
-    "ask": [
-     "choose_action",
-     "",
-     "You have priority on Olivia Voldaren's turn: choose a play or pass",
-     "COMBAT_DECLARE_ATTACKERS"
-    ],
-    "say": "Pass priority",
-    "of": 3,
-    "then": 267
-   },
-   {
-    "ask": [
-     "declare_blockers",
-     "",
-     "Declare blockers: one choice for each creature that can block",
-     "COMBAT_DECLARE_BLOCKERS"
-    ],
-    "say": "Dinrova Horror 4/4: Block Olivia Voldaren's Blade-Tribe Berserkers 3/3 (attacking you) / Field Surgeon 1/1: Block Olivia Voldaren's Blade-Tribe Berserkers 3/3 (attacking you)",
-    "of": 4,
-    "then": 268
-   },
-   {
-    "ask": [
-     "choose_action",
-     "",
-     "You have priority on Olivia Voldaren's turn: choose a play or pass",
-     "COMBAT_DECLARE_BLOCKERS"
-    ],
-    "say": "Pass priority",
-    "of": 3,
-    "then": 269
-   },
-   {
-    "ask": [
-     "choose_number",
-     "Blade-Tribe Berserkers",
-     "Combat damage: 3 to divide among the blockers. How much to Dinrova Horror 4/4 (Alela's, Battlefield) (lethal is 4)?",
-     "COMBAT_DAMAGE"
-    ],
-    "if": {
-     "0": 270,
-     "1": 271,
-     "2": 272,
-     "3": 273
-    }
-   },
-   {
-    "ask": [
-     "choose_action",
-     "",
-     "Your main phase, the stack is empty: choose a play or pass",
-     "MAIN2"
-    ],
-    "if": {
-     "Play Seat of the Synod": -1,
-     "Pass priority (go on to the next step)": -1
-    }
-   },
-   {
-    "ask": [
-     "choose_action",
-     "",
-     "Your main phase, the stack is empty: choose a play or pass",
-     "MAIN2"
-    ],
-    "if": {
-     "Play Seat of the Synod": -1,
-     "Pass priority (go on to the next step)": -1
-    }
-   },
-   {
-    "ask": [
-     "choose_action",
-     "",
-     "Your main phase, the stack is empty: choose a play or pass",
-     "MAIN2"
-    ],
-    "if": {
-     "Play Seat of the Synod": -1,
-     "Pass priority (go on to the next step)": -1
-    }
-   },
-   {
-    "ask": [
-     "choose_action",
-     "",
-     "You have priority on Olivia Voldaren's turn: choose a play or pass",
-     "COMBAT_DAMAGE"
-    ],
-    "say": "Pass priority",
-    "of": 3,
-    "then": 274
-   },
-   {
-    "ask": [
-     "choose_action",
-     "",
-     "You have priority on Olivia Voldaren's turn: choose a play or pass",
-     "COMBAT_END"
-    ],
-    "say": "Pass priority",
-    "of": 3,
-    "then": 275
-   },
-   {
-    "ask": [
-     "choose_action",
-     "",
-     "Your main phase, the stack is empty: choose a play or pass",
-     "MAIN2"
-    ],
-    "if": {
-     "Play Seat of the Synod": 241,
-     "Pass priority (go on to the next step)": 276
-    }
-   },
-   {
-    "ask": [
-     "choose_action",
-     "",
-     "You have priority on Olivia Voldaren's turn: choose a play or pass",
-     "MAIN2"
-    ],
-    "say": "Pass priority",
-    "of": 3,
-    "then": 277
-   },
-   {
-    "ask": [
-     "choose_action",
-     "",
-     "You have priority on Olivia Voldaren's turn: choose a play or pass",
-     "END_OF_TURN"
-    ],
-    "say": "Pass priority",
-    "of": 3,
-    "then": -1
-   },
-   {
-    "ask": [
-     "choose_action",
-     "",
-     "You have priority on Olivia Voldaren's turn: choose a play or pass",
-     "COMBAT_DECLARE_ATTACKERS"
-    ],
-    "say": "Pass priority",
-    "of": 3,
-    "then": 279
-   },
-   {
-    "ask": [
-     "choose_action",
-     "",
-     "You have priority on Olivia Voldaren's turn: choose a play or pass",
-     "COMBAT_END"
-    ],
-    "say": "Pass priority",
-    "of": 3,
-    "then": 280
-   },
-   {
-    "ask": [
-     "choose_action",
-     "",
-     "Your main phase, the stack is empty: choose a play or pass",
-     "MAIN2"
-    ],
-    "if": {
-     "Play Seat of the Synod": 245,
-     "Pass priority (go on to the next step)": 281
-    }
-   },
-   {
-    "ask": [
-     "choose_action",
-     "",
-     "You have priority on Olivia Voldaren's turn: choose a play or pass",
-     "MAIN2"
-    ],
-    "say": "Pass priority",
-    "of": 3,
-    "then": 282
-   },
-   {
-    "ask": [
-     "choose_action",
-     "",
-     "You have priority on Olivia Voldaren's turn: choose a play or pass",
-     "END_OF_TURN"
-    ],
-    "say": "Pass priority",
-    "of": 3,
-    "then": -1
    },
    {
     "ask": [
@@ -3512,7 +2916,7 @@
     ],
     "say": "Play Plains",
     "of": 2,
-    "then": 284
+    "then": 231
    },
    {
     "ask": [
@@ -3523,7 +2927,7 @@
     ],
     "say": "Cast Field Surgeon {1}{W}",
     "of": 2,
-    "then": 285
+    "then": 232
    },
    {
     "ask": [
@@ -3534,7 +2938,7 @@
     ],
     "say": "Pass priority (go on to the next step)",
     "of": 3,
-    "then": 286
+    "then": 233
    },
    {
     "ask": [
@@ -3545,7 +2949,7 @@
     ],
     "say": "Pass priority",
     "of": 3,
-    "then": 130
+    "then": 18
    },
    {
     "ask": [
@@ -3556,7 +2960,7 @@
     ],
     "say": "Play Plains",
     "of": 2,
-    "then": 288
+    "then": 235
    },
    {
     "ask": [
@@ -3567,7 +2971,7 @@
     ],
     "say": "Cast Field Surgeon {1}{W}",
     "of": 2,
-    "then": 289
+    "then": 236
    },
    {
     "ask": [
@@ -3578,7 +2982,308 @@
     ],
     "say": "Pass priority (go on to the next step)",
     "of": 3,
-    "then": 290
+    "then": 237
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "END_OF_TURN"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 88
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Dinrova Horror",
+     "Combat damage: 4 to divide among the blockers. How much to Blade-Tribe Berserkers 3/3 (Olivia Voldaren's, Battlefield) (lethal is 3)?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "0",
+    "of": 5,
+    "then": 239
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Dinrova Horror",
+     "Combat damage: 4 to divide among the blockers. How much to Myr Enforcer 4/4 (Olivia Voldaren's, Battlefield) (lethal is 4)?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "0",
+    "of": 5,
+    "then": 240
+   },
+   {
+    "ask": [
+     "confirm",
+     "Angelic Renewal",
+     "Use this optional triggered ability",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "Yes: put it on the stack",
+    "of": 2,
+    "then": 241
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Dinrova Horror",
+     "Choose targets",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "Plains (yours, Battlefield)",
+    "of": 12,
+    "then": 242
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "Dinrova Horror",
+     "Choose 1 card(s) to discard",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "Prismatic Strands {2}{W} — Instant",
+    "of": 5,
+    "then": 243
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Cast Chainer's Edict {1}{B}",
+    "of": 3,
+    "then": 244
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Chainer's Edict",
+     "Choose targets",
+     "MAIN2"
+    ],
+    "say": "Olivia Voldaren, 4 life",
+    "of": 2,
+    "then": 245
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "Chainer's Edict",
+     "Sacrifice 1 creature",
+     "MAIN2"
+    ],
+    "if": {
+     "Myr Enforcer {7} — Artifact Creature - Myr": 246,
+     "Ardent Recruit {W} — Creature - Human Soldier": 84,
+     "Blade-Tribe Berserkers {3}{R} — Creature - Human Berserker": 250
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Play Plains",
+    "of": 2,
+    "then": 247
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Cast Field Surgeon {1}{W}",
+    "of": 2,
+    "then": 248
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Pass priority (go on to the next step)",
+    "of": 3,
+    "then": 249
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "END_OF_TURN"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 18
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Play Plains",
+    "of": 2,
+    "then": 251
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Cast Field Surgeon {1}{W}",
+    "of": 2,
+    "then": 252
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Pass priority (go on to the next step)",
+    "of": 3,
+    "then": 253
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "END_OF_TURN"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 162
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Dinrova Horror",
+     "Combat damage: 4 to divide among the blockers. How much to Myr Enforcer 4/4 (Olivia Voldaren's, Battlefield) (lethal is 4)?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "0",
+    "of": 5,
+    "then": 255
+   },
+   {
+    "ask": [
+     "confirm",
+     "Angelic Renewal",
+     "Use this optional triggered ability",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "Yes: put it on the stack",
+    "of": 2,
+    "then": 256
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Dinrova Horror",
+     "Choose targets",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "Plains (yours, Battlefield)",
+    "of": 12,
+    "then": 257
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "Dinrova Horror",
+     "Choose 1 card(s) to discard",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "Prismatic Strands {2}{W} — Instant",
+    "of": 5,
+    "then": 258
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Cast Chainer's Edict {1}{B}",
+    "of": 3,
+    "then": 259
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Chainer's Edict",
+     "Choose targets",
+     "MAIN2"
+    ],
+    "say": "Olivia Voldaren, 4 life",
+    "of": 2,
+    "then": 260
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "Chainer's Edict",
+     "Sacrifice 1 creature",
+     "MAIN2"
+    ],
+    "if": {
+     "Myr Enforcer {7} — Artifact Creature - Myr": 261,
+     "Ardent Recruit {W} — Creature - Human Soldier": 234,
+     "Blade-Tribe Berserkers {3}{R} — Creature - Human Berserker": 250
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Play Plains",
+    "of": 2,
+    "then": 262
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Cast Field Surgeon {1}{W}",
+    "of": 2,
+    "then": 263
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Pass priority (go on to the next step)",
+    "of": 3,
+    "then": 264
    },
    {
     "ask": [
@@ -3595,18 +3300,308 @@
     "ask": [
      "choose_number",
      "Dinrova Horror",
-     "Combat damage: 4 to divide among the blockers. How much to Myr Enforcer 4/4 (Olivia Voldaren's, Battlefield) (lethal is 4)?",
+     "Combat damage: 4 to divide among the blockers. How much to Ardent Recruit 3/3 (Olivia Voldaren's, Battlefield) (lethal is 3)?",
      "COMBAT_DAMAGE"
     ],
     "say": "0",
     "of": 5,
-    "then": 292
+    "then": 266
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Dinrova Horror",
+     "Combat damage: 4 to divide among the blockers. How much to Blade-Tribe Berserkers 3/3 (Olivia Voldaren's, Battlefield) (lethal is 3)?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "0",
+    "of": 5,
+    "then": 267
+   },
+   {
+    "ask": [
+     "confirm",
+     "Angelic Renewal",
+     "Use this optional triggered ability",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "Yes: put it on the stack",
+    "of": 2,
+    "then": 268
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Dinrova Horror",
+     "Choose targets",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "Plains (yours, Battlefield)",
+    "of": 12,
+    "then": 269
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "Dinrova Horror",
+     "Choose 1 card(s) to discard",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "Prismatic Strands {2}{W} — Instant",
+    "of": 5,
+    "then": 270
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Cast Chainer's Edict {1}{B}",
+    "of": 3,
+    "then": 271
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Chainer's Edict",
+     "Choose targets",
+     "MAIN2"
+    ],
+    "say": "Olivia Voldaren, 4 life",
+    "of": 2,
+    "then": 272
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "Chainer's Edict",
+     "Sacrifice 1 creature",
+     "MAIN2"
+    ],
+    "if": {
+     "Myr Enforcer {7} — Artifact Creature - Myr": 14,
+     "Ardent Recruit {W} — Creature - Human Soldier": 273,
+     "Blade-Tribe Berserkers {3}{R} — Creature - Human Berserker": 277
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Play Plains",
+    "of": 2,
+    "then": 274
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Cast Field Surgeon {1}{W}",
+    "of": 2,
+    "then": 275
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Pass priority (go on to the next step)",
+    "of": 3,
+    "then": 276
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "END_OF_TURN"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 88
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Play Plains",
+    "of": 2,
+    "then": 278
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Cast Field Surgeon {1}{W}",
+    "of": 2,
+    "then": 279
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Pass priority (go on to the next step)",
+    "of": 3,
+    "then": 280
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "END_OF_TURN"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 162
    },
    {
     "ask": [
      "choose_number",
      "Dinrova Horror",
      "Combat damage: 4 to divide among the blockers. How much to Ardent Recruit 3/3 (Olivia Voldaren's, Battlefield) (lethal is 3)?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "0",
+    "of": 5,
+    "then": 282
+   },
+   {
+    "ask": [
+     "confirm",
+     "Angelic Renewal",
+     "Use this optional triggered ability",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "Yes: put it on the stack",
+    "of": 2,
+    "then": 283
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Dinrova Horror",
+     "Choose targets",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "Plains (yours, Battlefield)",
+    "of": 12,
+    "then": 284
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "Dinrova Horror",
+     "Choose 1 card(s) to discard",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "Prismatic Strands {2}{W} — Instant",
+    "of": 5,
+    "then": 285
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Cast Chainer's Edict {1}{B}",
+    "of": 3,
+    "then": 286
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Chainer's Edict",
+     "Choose targets",
+     "MAIN2"
+    ],
+    "say": "Olivia Voldaren, 4 life",
+    "of": 2,
+    "then": 287
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "Chainer's Edict",
+     "Sacrifice 1 creature",
+     "MAIN2"
+    ],
+    "if": {
+     "Myr Enforcer {7} — Artifact Creature - Myr": 230,
+     "Ardent Recruit {W} — Creature - Human Soldier": 288,
+     "Blade-Tribe Berserkers {3}{R} — Creature - Human Berserker": 277
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Play Plains",
+    "of": 2,
+    "then": 289
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Cast Field Surgeon {1}{W}",
+    "of": 2,
+    "then": 290
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Pass priority (go on to the next step)",
+    "of": 3,
+    "then": 291
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "END_OF_TURN"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 88
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Dinrova Horror",
+     "Combat damage: 4 to divide among the blockers. How much to Blade-Tribe Berserkers 3/3 (Olivia Voldaren's, Battlefield) (lethal is 3)?",
      "COMBAT_DAMAGE"
     ],
     "say": "0",
@@ -3676,9 +3671,9 @@
      "MAIN2"
     ],
     "if": {
-     "Myr Enforcer {7} — Artifact Creature - Myr": 299,
-     "Myr Enforcer {7} — Artifact Creature - Myr #2": 14,
-     "Ardent Recruit {W} — Creature - Human Soldier": 303
+     "Myr Enforcer {7} — Artifact Creature - Myr": 246,
+     "Ardent Recruit {W} — Creature - Human Soldier": 273,
+     "Blade-Tribe Berserkers {3}{R} — Creature - Human Berserker": 299
     }
    },
    {
@@ -3723,497 +3718,75 @@
     ],
     "say": "Pass priority",
     "of": 3,
-    "then": 18
+    "then": 162
    },
    {
     "ask": [
-     "choose_action",
-     "",
-     "Your main phase, the stack is empty: choose a play or pass",
-     "MAIN2"
+     "confirm",
+     "Angelic Renewal",
+     "Use this optional triggered ability",
+     "COMBAT_DAMAGE"
     ],
-    "say": "Play Plains",
+    "say": "Yes: put it on the stack",
     "of": 2,
     "then": 304
    },
    {
     "ask": [
-     "choose_action",
-     "",
-     "Your main phase, the stack is empty: choose a play or pass",
-     "MAIN2"
+     "choose_targets",
+     "Dinrova Horror",
+     "Choose targets",
+     "COMBAT_DAMAGE"
     ],
-    "say": "Cast Field Surgeon {1}{W}",
-    "of": 2,
+    "say": "Plains (yours, Battlefield)",
+    "of": 12,
     "then": 305
    },
    {
     "ask": [
-     "choose_action",
-     "",
-     "Your main phase, the stack is empty: choose a play or pass",
-     "MAIN2"
+     "choose_cards",
+     "Dinrova Horror",
+     "Choose 1 card(s) to discard",
+     "COMBAT_DAMAGE"
     ],
-    "say": "Pass priority (go on to the next step)",
-    "of": 3,
+    "say": "Prismatic Strands {2}{W} — Instant",
+    "of": 5,
     "then": 306
    },
    {
     "ask": [
      "choose_action",
      "",
-     "You have priority on your turn: choose a play or pass",
-     "END_OF_TURN"
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN2"
     ],
-    "say": "Pass priority",
+    "say": "Cast Chainer's Edict {1}{B}",
     "of": 3,
-    "then": 80
+    "then": 307
    },
    {
     "ask": [
-     "choose_number",
-     "Dinrova Horror",
-     "Combat damage: 4 to divide among the blockers. How much to Myr Enforcer 4/4 (Olivia Voldaren's, Battlefield) (lethal is 4)?",
-     "COMBAT_DAMAGE"
+     "choose_targets",
+     "Chainer's Edict",
+     "Choose targets",
+     "MAIN2"
     ],
-    "say": "0",
-    "of": 5,
+    "say": "Olivia Voldaren, 4 life",
+    "of": 2,
     "then": 308
    },
    {
     "ask": [
-     "confirm",
-     "Angelic Renewal",
-     "Use this optional triggered ability",
-     "COMBAT_DAMAGE"
-    ],
-    "say": "Yes: put it on the stack",
-    "of": 2,
-    "then": 309
-   },
-   {
-    "ask": [
-     "choose_targets",
-     "Dinrova Horror",
-     "Choose targets",
-     "COMBAT_DAMAGE"
-    ],
-    "say": "Plains (yours, Battlefield)",
-    "of": 12,
-    "then": 310
-   },
-   {
-    "ask": [
-     "choose_cards",
-     "Dinrova Horror",
-     "Choose 1 card(s) to discard",
-     "COMBAT_DAMAGE"
-    ],
-    "say": "Prismatic Strands {2}{W} — Instant",
-    "of": 5,
-    "then": 311
-   },
-   {
-    "ask": [
-     "choose_action",
-     "",
-     "Your main phase, the stack is empty: choose a play or pass",
-     "MAIN2"
-    ],
-    "say": "Cast Chainer's Edict {1}{B}",
-    "of": 3,
-    "then": 312
-   },
-   {
-    "ask": [
-     "choose_targets",
-     "Chainer's Edict",
-     "Choose targets",
-     "MAIN2"
-    ],
-    "say": "Olivia Voldaren, 4 life",
-    "of": 2,
-    "then": 313
-   },
-   {
-    "ask": [
      "choose_cards",
      "Chainer's Edict",
      "Sacrifice 1 creature",
      "MAIN2"
     ],
     "if": {
-     "Myr Enforcer {7} — Artifact Creature - Myr": 314,
-     "Myr Enforcer {7} — Artifact Creature - Myr #2": 126,
-     "Blade-Tribe Berserkers {3}{R} — Creature - Human Berserker": 318
+     "Myr Enforcer {7} — Artifact Creature - Myr": 261,
+     "Ardent Recruit {W} — Creature - Human Soldier": 288,
+     "Blade-Tribe Berserkers {3}{R} — Creature - Human Berserker": 299
     }
-   },
-   {
-    "ask": [
-     "choose_action",
-     "",
-     "Your main phase, the stack is empty: choose a play or pass",
-     "MAIN2"
-    ],
-    "say": "Play Plains",
-    "of": 2,
-    "then": 315
-   },
-   {
-    "ask": [
-     "choose_action",
-     "",
-     "Your main phase, the stack is empty: choose a play or pass",
-     "MAIN2"
-    ],
-    "say": "Cast Field Surgeon {1}{W}",
-    "of": 2,
-    "then": 316
-   },
-   {
-    "ask": [
-     "choose_action",
-     "",
-     "Your main phase, the stack is empty: choose a play or pass",
-     "MAIN2"
-    ],
-    "say": "Pass priority (go on to the next step)",
-    "of": 3,
-    "then": 317
-   },
-   {
-    "ask": [
-     "choose_action",
-     "",
-     "You have priority on your turn: choose a play or pass",
-     "END_OF_TURN"
-    ],
-    "say": "Pass priority",
-    "of": 3,
-    "then": 130
-   },
-   {
-    "ask": [
-     "choose_action",
-     "",
-     "Your main phase, the stack is empty: choose a play or pass",
-     "MAIN2"
-    ],
-    "say": "Play Plains",
-    "of": 2,
-    "then": 319
-   },
-   {
-    "ask": [
-     "choose_action",
-     "",
-     "Your main phase, the stack is empty: choose a play or pass",
-     "MAIN2"
-    ],
-    "say": "Cast Field Surgeon {1}{W}",
-    "of": 2,
-    "then": 320
-   },
-   {
-    "ask": [
-     "choose_action",
-     "",
-     "Your main phase, the stack is empty: choose a play or pass",
-     "MAIN2"
-    ],
-    "say": "Pass priority (go on to the next step)",
-    "of": 3,
-    "then": 321
-   },
-   {
-    "ask": [
-     "choose_action",
-     "",
-     "You have priority on your turn: choose a play or pass",
-     "END_OF_TURN"
-    ],
-    "say": "Pass priority",
-    "of": 3,
-    "then": 80
-   },
-   {
-    "ask": [
-     "choose_number",
-     "Dinrova Horror",
-     "Combat damage: 4 to divide among the blockers. How much to Myr Enforcer 4/4 (Olivia Voldaren's, Battlefield) (lethal is 4)?",
-     "COMBAT_DAMAGE"
-    ],
-    "say": "0",
-    "of": 5,
-    "then": 323
-   },
-   {
-    "ask": [
-     "confirm",
-     "Angelic Renewal",
-     "Use this optional triggered ability",
-     "COMBAT_DAMAGE"
-    ],
-    "say": "Yes: put it on the stack",
-    "of": 2,
-    "then": 324
-   },
-   {
-    "ask": [
-     "choose_targets",
-     "Dinrova Horror",
-     "Choose targets",
-     "COMBAT_DAMAGE"
-    ],
-    "say": "Plains (yours, Battlefield)",
-    "of": 12,
-    "then": 325
-   },
-   {
-    "ask": [
-     "choose_cards",
-     "Dinrova Horror",
-     "Choose 1 card(s) to discard",
-     "COMBAT_DAMAGE"
-    ],
-    "say": "Prismatic Strands {2}{W} — Instant",
-    "of": 5,
-    "then": 326
-   },
-   {
-    "ask": [
-     "choose_action",
-     "",
-     "Your main phase, the stack is empty: choose a play or pass",
-     "MAIN2"
-    ],
-    "say": "Cast Chainer's Edict {1}{B}",
-    "of": 3,
-    "then": 327
-   },
-   {
-    "ask": [
-     "choose_targets",
-     "Chainer's Edict",
-     "Choose targets",
-     "MAIN2"
-    ],
-    "say": "Olivia Voldaren, 4 life",
-    "of": 2,
-    "then": 328
-   },
-   {
-    "ask": [
-     "choose_cards",
-     "Chainer's Edict",
-     "Sacrifice 1 creature",
-     "MAIN2"
-    ],
-    "if": {
-     "Myr Enforcer {7} — Artifact Creature - Myr": 329,
-     "Myr Enforcer {7} — Artifact Creature - Myr #2": 203,
-     "Ardent Recruit {W} — Creature - Human Soldier": 303
-    }
-   },
-   {
-    "ask": [
-     "choose_action",
-     "",
-     "Your main phase, the stack is empty: choose a play or pass",
-     "MAIN2"
-    ],
-    "say": "Play Plains",
-    "of": 2,
-    "then": 330
-   },
-   {
-    "ask": [
-     "choose_action",
-     "",
-     "Your main phase, the stack is empty: choose a play or pass",
-     "MAIN2"
-    ],
-    "say": "Cast Field Surgeon {1}{W}",
-    "of": 2,
-    "then": 331
-   },
-   {
-    "ask": [
-     "choose_action",
-     "",
-     "Your main phase, the stack is empty: choose a play or pass",
-     "MAIN2"
-    ],
-    "say": "Pass priority (go on to the next step)",
-    "of": 3,
-    "then": 332
-   },
-   {
-    "ask": [
-     "choose_action",
-     "",
-     "You have priority on your turn: choose a play or pass",
-     "END_OF_TURN"
-    ],
-    "say": "Pass priority",
-    "of": 3,
-    "then": 18
-   },
-   {
-    "ask": [
-     "confirm",
-     "Angelic Renewal",
-     "Use this optional triggered ability",
-     "COMBAT_DAMAGE"
-    ],
-    "say": "Yes: put it on the stack",
-    "of": 2,
-    "then": 334
-   },
-   {
-    "ask": [
-     "choose_targets",
-     "Dinrova Horror",
-     "Choose targets",
-     "COMBAT_DAMAGE"
-    ],
-    "say": "Plains (yours, Battlefield)",
-    "of": 12,
-    "then": 335
-   },
-   {
-    "ask": [
-     "choose_cards",
-     "Dinrova Horror",
-     "Choose 1 card(s) to discard",
-     "COMBAT_DAMAGE"
-    ],
-    "say": "Prismatic Strands {2}{W} — Instant",
-    "of": 5,
-    "then": 336
-   },
-   {
-    "ask": [
-     "choose_action",
-     "",
-     "Your main phase, the stack is empty: choose a play or pass",
-     "MAIN2"
-    ],
-    "say": "Cast Chainer's Edict {1}{B}",
-    "of": 3,
-    "then": 337
-   },
-   {
-    "ask": [
-     "choose_targets",
-     "Chainer's Edict",
-     "Choose targets",
-     "MAIN2"
-    ],
-    "say": "Olivia Voldaren, 4 life",
-    "of": 2,
-    "then": 338
-   },
-   {
-    "ask": [
-     "choose_cards",
-     "Chainer's Edict",
-     "Sacrifice 1 creature",
-     "MAIN2"
-    ],
-    "if": {
-     "Myr Enforcer {7} — Artifact Creature - Myr": 214,
-     "Ardent Recruit {W} — Creature - Human Soldier": 339,
-     "Blade-Tribe Berserkers {3}{R} — Creature - Human Berserker": 343
-    }
-   },
-   {
-    "ask": [
-     "choose_action",
-     "",
-     "Your main phase, the stack is empty: choose a play or pass",
-     "MAIN2"
-    ],
-    "say": "Play Plains",
-    "of": 2,
-    "then": 340
-   },
-   {
-    "ask": [
-     "choose_action",
-     "",
-     "Your main phase, the stack is empty: choose a play or pass",
-     "MAIN2"
-    ],
-    "say": "Cast Field Surgeon {1}{W}",
-    "of": 2,
-    "then": 341
-   },
-   {
-    "ask": [
-     "choose_action",
-     "",
-     "Your main phase, the stack is empty: choose a play or pass",
-     "MAIN2"
-    ],
-    "say": "Pass priority (go on to the next step)",
-    "of": 3,
-    "then": 342
-   },
-   {
-    "ask": [
-     "choose_action",
-     "",
-     "You have priority on your turn: choose a play or pass",
-     "END_OF_TURN"
-    ],
-    "say": "Pass priority",
-    "of": 3,
-    "then": 130
-   },
-   {
-    "ask": [
-     "choose_action",
-     "",
-     "Your main phase, the stack is empty: choose a play or pass",
-     "MAIN2"
-    ],
-    "say": "Play Plains",
-    "of": 2,
-    "then": 344
-   },
-   {
-    "ask": [
-     "choose_action",
-     "",
-     "Your main phase, the stack is empty: choose a play or pass",
-     "MAIN2"
-    ],
-    "say": "Cast Field Surgeon {1}{W}",
-    "of": 2,
-    "then": 345
-   },
-   {
-    "ask": [
-     "choose_action",
-     "",
-     "Your main phase, the stack is empty: choose a play or pass",
-     "MAIN2"
-    ],
-    "say": "Pass priority (go on to the next step)",
-    "of": 3,
-    "then": 346
-   },
-   {
-    "ask": [
-     "choose_action",
-     "",
-     "You have priority on your turn: choose a play or pass",
-     "END_OF_TURN"
-    ],
-    "say": "Pass priority",
-    "of": 3,
-    "then": 18
    },
    {
     "ask": [
@@ -4224,7 +3797,7 @@
     ],
     "say": "0",
     "of": 5,
-    "then": 348
+    "then": 310
    },
    {
     "ask": [
@@ -4235,7 +3808,7 @@
     ],
     "say": "Yes: put it on the stack",
     "of": 2,
-    "then": 349
+    "then": 311
    },
    {
     "ask": [
@@ -4246,7 +3819,7 @@
     ],
     "say": "Plains (yours, Battlefield)",
     "of": 11,
-    "then": 350
+    "then": 312
    },
    {
     "ask": [
@@ -4257,7 +3830,7 @@
     ],
     "say": "Prismatic Strands {2}{W} — Instant",
     "of": 5,
-    "then": 351
+    "then": 313
    },
    {
     "ask": [
@@ -4268,7 +3841,7 @@
     ],
     "say": "Cast Chainer's Edict {1}{B}",
     "of": 3,
-    "then": 352
+    "then": 314
    },
    {
     "ask": [
@@ -4279,7 +3852,7 @@
     ],
     "say": "Olivia Voldaren, 4 life",
     "of": 2,
-    "then": 353
+    "then": 315
    },
    {
     "ask": [
@@ -4289,8 +3862,8 @@
      "MAIN2"
     ],
     "if": {
-     "Myr Enforcer {7} — Artifact Creature - Myr (2 copies)": 299,
-     "Ardent Recruit {W} — Creature - Human Soldier": 354
+     "Myr Enforcer {7} — Artifact Creature - Myr (2 copies)": 316,
+     "Ardent Recruit {W} — Creature - Human Soldier": 320
     }
    },
    {
@@ -4302,7 +3875,7 @@
     ],
     "say": "Play Plains",
     "of": 2,
-    "then": 355
+    "then": 317
    },
    {
     "ask": [
@@ -4313,7 +3886,7 @@
     ],
     "say": "Cast Field Surgeon {1}{W}",
     "of": 2,
-    "then": 356
+    "then": 318
    },
    {
     "ask": [
@@ -4324,7 +3897,7 @@
     ],
     "say": "Pass priority (go on to the next step)",
     "of": 3,
-    "then": 357
+    "then": 319
    },
    {
     "ask": [
@@ -4335,62 +3908,7 @@
     ],
     "say": "Pass priority",
     "of": 3,
-    "then": 80
-   },
-   {
-    "ask": [
-     "choose_action",
-     "",
-     "Your main phase, the stack is empty: choose a play or pass",
-     "MAIN2"
-    ],
-    "say": "Cast Chainer's Edict {1}{B}",
-    "of": 2,
-    "then": 359
-   },
-   {
-    "ask": [
-     "choose_targets",
-     "Chainer's Edict",
-     "Choose targets",
-     "MAIN2"
-    ],
-    "say": "Alela (you), 1 life",
-    "of": 2,
-    "then": 360
-   },
-   {
-    "ask": [
-     "confirm",
-     "Angelic Renewal",
-     "Use this optional triggered ability",
-     "MAIN2"
-    ],
-    "say": "Yes: put it on the stack",
-    "of": 2,
-    "then": 361
-   },
-   {
-    "ask": [
-     "choose_targets",
-     "Dinrova Horror",
-     "Choose targets",
-     "MAIN2"
-    ],
-    "say": "Plains (yours, Battlefield)",
-    "of": 11,
-    "then": 362
-   },
-   {
-    "ask": [
-     "choose_cards",
-     "Dinrova Horror",
-     "Choose 1 card(s) to discard",
-     "MAIN2"
-    ],
-    "say": "Prismatic Strands {2}{W} — Instant",
-    "of": 4,
-    "then": 363
+    "then": 162
    },
    {
     "ask": [
@@ -4401,7 +3919,7 @@
     ],
     "say": "Play Plains",
     "of": 2,
-    "then": 364
+    "then": 321
    },
    {
     "ask": [
@@ -4412,7 +3930,7 @@
     ],
     "say": "Cast Field Surgeon {1}{W}",
     "of": 2,
-    "then": 365
+    "then": 322
    },
    {
     "ask": [
@@ -4423,7 +3941,7 @@
     ],
     "say": "Pass priority (go on to the next step)",
     "of": 3,
-    "then": 366
+    "then": 323
    },
    {
     "ask": [
@@ -4434,7 +3952,7 @@
     ],
     "say": "Pass priority",
     "of": 3,
-    "then": 367
+    "then": 324
    },
    {
     "ask": [
@@ -4445,7 +3963,7 @@
     ],
     "say": "Pass priority",
     "of": 3,
-    "then": 368
+    "then": 325
    },
    {
     "ask": [
@@ -4456,7 +3974,7 @@
     ],
     "say": "Pass priority",
     "of": 3,
-    "then": 369
+    "then": 326
    },
    {
     "ask": [
@@ -4466,8 +3984,8 @@
      "MAIN1"
     ],
     "if": {
-     "Play Seat of the Synod": 370,
-     "Pass priority (go on to the next step)": 408
+     "Play Seat of the Synod": 327,
+     "Pass priority (go on to the next step)": 343
     }
    },
    {
@@ -4479,7 +3997,7 @@
     ],
     "say": "Pass priority",
     "of": 3,
-    "then": 371
+    "then": 328
    },
    {
     "ask": [
@@ -4490,7 +4008,7 @@
     ],
     "say": "Pass priority",
     "of": 3,
-    "then": 372
+    "then": 329
    },
    {
     "ask": [
@@ -4500,12 +4018,9 @@
      "COMBAT_DECLARE_ATTACKERS"
     ],
     "if": {
-     "Blade-Tribe Berserkers 3/3: Attack Alela, 1 life, 2 untapped creature(s) / Myr Enforcer 4/4 [Affinity:Artifact]: Attack Alela, 1 life, 2 untapped creature(s) / Myr Enforcer 4/4 [Affinity:Artifact]: Attack Alela, 1 life, 2 untapped creature(s)": 373,
-     "Blade-Tribe Berserkers 3/3: Don't attack / Myr Enforcer 4/4 [Affinity:Artifact]: Attack Alela, 1 life, 2 untapped creature(s) / Myr Enforcer 4/4 [Affinity:Artifact]: Attack Alela, 1 life, 2 untapped creature(s)": 379,
-     "Blade-Tribe Berserkers 3/3: Attack Alela, 1 life, 2 untapped creature(s) / Myr Enforcer 4/4 [Affinity:Artifact]: Attack Alela, 1 life, 2 untapped creature(s) / Myr Enforcer 4/4 [Affinity:Artifact]: Don't attack": 385,
-     "Blade-Tribe Berserkers 3/3: Don't attack / Myr Enforcer 4/4 [Affinity:Artifact]: Attack Alela, 1 life, 2 untapped creature(s) / Myr Enforcer 4/4 [Affinity:Artifact]: Don't attack": 388,
-     "Blade-Tribe Berserkers 3/3: Attack Alela, 1 life, 2 untapped creature(s) / Myr Enforcer 4/4 [Affinity:Artifact]: Don't attack / Myr Enforcer 4/4 [Affinity:Artifact]: Don't attack": 396,
-     "Blade-Tribe Berserkers 3/3: Don't attack / Myr Enforcer 4/4 [Affinity:Artifact]: Don't attack / Myr Enforcer 4/4 [Affinity:Artifact]: Don't attack": 404
+     "Myr Enforcer 4/4 [Affinity for artifacts]: Attack Alela, 1 life, 2 untapped creature(s) / Myr Enforcer 4/4 [Affinity for artifacts]: Attack Alela, 1 life, 2 untapped creature(s)": 330,
+     "Myr Enforcer 4/4 [Affinity for artifacts]: Attack Alela, 1 life, 2 untapped creature(s) / Myr Enforcer 4/4 [Affinity for artifacts]: Don't attack": 333,
+     "Myr Enforcer 4/4 [Affinity for artifacts]: Don't attack / Myr Enforcer 4/4 [Affinity for artifacts]: Don't attack": 339
     }
    },
    {
@@ -4517,7 +4032,7 @@
     ],
     "say": "Pass priority",
     "of": 3,
-    "then": 374
+    "then": 331
    },
    {
     "ask": [
@@ -4526,42 +4041,9 @@
      "Declare blockers: one choice for each creature that can block",
      "COMBAT_DECLARE_BLOCKERS"
     ],
-    "say": "Dinrova Horror 4/4: Block Olivia Voldaren's Myr Enforcer 4/4 [Affinity:Artifact] #1 (attacking you) / Field Surgeon 1/1: Block Olivia Voldaren's Myr Enforcer 4/4 [Affinity:Artifact] #2 (attacking you)",
-    "of": 10,
-    "then": 375
-   },
-   {
-    "ask": [
-     "choose_action",
-     "",
-     "You have priority on Olivia Voldaren's turn: choose a play or pass",
-     "COMBAT_DECLARE_BLOCKERS"
-    ],
-    "say": "Cast Prismatic Strands {0}, Tap an untapped white creature you control from graveyard",
-    "of": 3,
-    "then": 376
-   },
-   {
-    "ask": [
-     "choose_action",
-     "",
-     "You have priority on Olivia Voldaren's turn: choose a play or pass",
-     "COMBAT_DECLARE_BLOCKERS"
-    ],
-    "say": "Pass priority",
-    "of": 1,
-    "then": 377
-   },
-   {
-    "ask": [
-     "choose_entity",
-     "Prismatic Strands",
-     "Choose a color",
-     "COMBAT_DECLARE_BLOCKERS"
-    ],
-    "say": "red",
+    "say": "Dinrova Horror 4/4: Block Olivia Voldaren's Myr Enforcer 4/4 [Affinity for artifacts] #1 (attacking you) / Field Surgeon 1/1: Block Olivia Voldaren's Myr Enforcer 4/4 [Affinity for artifacts] #2 (attacking you)",
     "of": 5,
-    "then": 378
+    "then": 332
    },
    {
     "ask": [
@@ -4571,7 +4053,7 @@
      "COMBAT_DECLARE_BLOCKERS"
     ],
     "say": "Pass priority",
-    "of": 1,
+    "of": 3,
     "then": -1
    },
    {
@@ -4583,7 +4065,7 @@
     ],
     "say": "Pass priority",
     "of": 3,
-    "then": 380
+    "then": 334
    },
    {
     "ask": [
@@ -4592,9 +4074,9 @@
      "Declare blockers: one choice for each creature that can block",
      "COMBAT_DECLARE_BLOCKERS"
     ],
-    "say": "Dinrova Horror 4/4: Block Olivia Voldaren's Myr Enforcer 4/4 [Affinity:Artifact] #1 (attacking you) / Field Surgeon 1/1: Block Olivia Voldaren's Myr Enforcer 4/4 [Affinity:Artifact] #2 (attacking you)",
-    "of": 5,
-    "then": 381
+    "say": "Dinrova Horror 4/4: Block Olivia Voldaren's Myr Enforcer 4/4 [Affinity for artifacts] (attacking you) / Field Surgeon 1/1: Don't block",
+    "of": 4,
+    "then": 335
    },
    {
     "ask": [
@@ -4605,6 +4087,523 @@
     ],
     "say": "Cast Prismatic Strands {0}, Tap an untapped white creature you control from graveyard",
     "of": 3,
+    "then": 336
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Olivia Voldaren's turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 337
+   },
+   {
+    "ask": [
+     "choose_entity",
+     "Prismatic Strands",
+     "Choose a color",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "red",
+    "of": 5,
+    "then": 338
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Olivia Voldaren's turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Olivia Voldaren's turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 340
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Olivia Voldaren's turn: choose a play or pass",
+     "COMBAT_END"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 341
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Olivia Voldaren's turn: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 342
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Olivia Voldaren's turn: choose a play or pass",
+     "END_OF_TURN"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Olivia Voldaren's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 344
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Olivia Voldaren's turn: choose a play or pass",
+     "COMBAT_BEGIN"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 345
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "if": {
+     "Myr Enforcer 4/4 [Affinity for artifacts]: Attack Alela, 1 life, 2 untapped creature(s) / Myr Enforcer 4/4 [Affinity for artifacts]: Attack Alela, 1 life, 2 untapped creature(s)": 346,
+     "Myr Enforcer 4/4 [Affinity for artifacts]: Attack Alela, 1 life, 2 untapped creature(s) / Myr Enforcer 4/4 [Affinity for artifacts]: Don't attack": 350,
+     "Myr Enforcer 4/4 [Affinity for artifacts]: Don't attack / Myr Enforcer 4/4 [Affinity for artifacts]: Don't attack": 357
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Olivia Voldaren's turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 347
+   },
+   {
+    "ask": [
+     "declare_blockers",
+     "",
+     "Declare blockers: one choice for each creature that can block",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Dinrova Horror 4/4: Block Olivia Voldaren's Myr Enforcer 4/4 [Affinity for artifacts] #1 (attacking you) / Field Surgeon 1/1: Block Olivia Voldaren's Myr Enforcer 4/4 [Affinity for artifacts] #2 (attacking you)",
+    "of": 5,
+    "then": 348
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Olivia Voldaren's turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 349
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN2"
+    ],
+    "if": {
+     "Play Seat of the Synod": -1,
+     "Pass priority (go on to the next step)": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Olivia Voldaren's turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 351
+   },
+   {
+    "ask": [
+     "declare_blockers",
+     "",
+     "Declare blockers: one choice for each creature that can block",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Dinrova Horror 4/4: Block Olivia Voldaren's Myr Enforcer 4/4 [Affinity for artifacts] (attacking you) / Field Surgeon 1/1: Don't block",
+    "of": 4,
+    "then": 352
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Olivia Voldaren's turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Cast Prismatic Strands {0}, Tap an untapped white creature you control from graveyard",
+    "of": 3,
+    "then": 353
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Olivia Voldaren's turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 354
+   },
+   {
+    "ask": [
+     "choose_entity",
+     "Prismatic Strands",
+     "Choose a color",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "red",
+    "of": 5,
+    "then": 355
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Olivia Voldaren's turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 356
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN2"
+    ],
+    "if": {
+     "Play Seat of the Synod": -1,
+     "Pass priority (go on to the next step)": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Olivia Voldaren's turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 358
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Olivia Voldaren's turn: choose a play or pass",
+     "COMBAT_END"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 359
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN2"
+    ],
+    "if": {
+     "Play Seat of the Synod": 341,
+     "Pass priority (go on to the next step)": 360
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Olivia Voldaren's turn: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 361
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Olivia Voldaren's turn: choose a play or pass",
+     "END_OF_TURN"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Cast Chainer's Edict {1}{B}",
+    "of": 2,
+    "then": 363
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Chainer's Edict",
+     "Choose targets",
+     "MAIN2"
+    ],
+    "say": "Alela (you), 1 life",
+    "of": 2,
+    "then": 364
+   },
+   {
+    "ask": [
+     "confirm",
+     "Angelic Renewal",
+     "Use this optional triggered ability",
+     "MAIN2"
+    ],
+    "say": "Yes: put it on the stack",
+    "of": 2,
+    "then": 365
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Dinrova Horror",
+     "Choose targets",
+     "MAIN2"
+    ],
+    "say": "Plains (yours, Battlefield)",
+    "of": 11,
+    "then": 366
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "Dinrova Horror",
+     "Choose 1 card(s) to discard",
+     "MAIN2"
+    ],
+    "say": "Prismatic Strands {2}{W} — Instant",
+    "of": 4,
+    "then": 367
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Play Plains",
+    "of": 2,
+    "then": 368
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Cast Field Surgeon {1}{W}",
+    "of": 2,
+    "then": 369
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Pass priority (go on to the next step)",
+    "of": 3,
+    "then": 370
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "END_OF_TURN"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 371
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Olivia Voldaren's turn: choose a play or pass",
+     "UPKEEP"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 372
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Olivia Voldaren's turn: choose a play or pass",
+     "DRAW"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 373
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Play Seat of the Synod": 374,
+     "Pass priority (go on to the next step)": 412
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Olivia Voldaren's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 375
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Olivia Voldaren's turn: choose a play or pass",
+     "COMBAT_BEGIN"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 376
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "if": {
+     "Blade-Tribe Berserkers 3/3: Attack Alela, 1 life, 2 untapped creature(s) / Myr Enforcer 4/4 [Affinity for artifacts]: Attack Alela, 1 life, 2 untapped creature(s) / Myr Enforcer 4/4 [Affinity for artifacts]: Attack Alela, 1 life, 2 untapped creature(s)": 377,
+     "Blade-Tribe Berserkers 3/3: Don't attack / Myr Enforcer 4/4 [Affinity for artifacts]: Attack Alela, 1 life, 2 untapped creature(s) / Myr Enforcer 4/4 [Affinity for artifacts]: Attack Alela, 1 life, 2 untapped creature(s)": 383,
+     "Blade-Tribe Berserkers 3/3: Attack Alela, 1 life, 2 untapped creature(s) / Myr Enforcer 4/4 [Affinity for artifacts]: Attack Alela, 1 life, 2 untapped creature(s) / Myr Enforcer 4/4 [Affinity for artifacts]: Don't attack": 389,
+     "Blade-Tribe Berserkers 3/3: Don't attack / Myr Enforcer 4/4 [Affinity for artifacts]: Attack Alela, 1 life, 2 untapped creature(s) / Myr Enforcer 4/4 [Affinity for artifacts]: Don't attack": 392,
+     "Blade-Tribe Berserkers 3/3: Attack Alela, 1 life, 2 untapped creature(s) / Myr Enforcer 4/4 [Affinity for artifacts]: Don't attack / Myr Enforcer 4/4 [Affinity for artifacts]: Don't attack": 400,
+     "Blade-Tribe Berserkers 3/3: Don't attack / Myr Enforcer 4/4 [Affinity for artifacts]: Don't attack / Myr Enforcer 4/4 [Affinity for artifacts]: Don't attack": 408
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Olivia Voldaren's turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 378
+   },
+   {
+    "ask": [
+     "declare_blockers",
+     "",
+     "Declare blockers: one choice for each creature that can block",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Dinrova Horror 4/4: Block Olivia Voldaren's Myr Enforcer 4/4 [Affinity for artifacts] #1 (attacking you) / Field Surgeon 1/1: Block Olivia Voldaren's Myr Enforcer 4/4 [Affinity for artifacts] #2 (attacking you)",
+    "of": 10,
+    "then": 379
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Olivia Voldaren's turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Cast Prismatic Strands {0}, Tap an untapped white creature you control from graveyard",
+    "of": 3,
+    "then": 380
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Olivia Voldaren's turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 381
+   },
+   {
+    "ask": [
+     "choose_entity",
+     "Prismatic Strands",
+     "Choose a color",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "red",
+    "of": 5,
     "then": 382
    },
    {
@@ -4615,8 +4614,52 @@
      "COMBAT_DECLARE_BLOCKERS"
     ],
     "say": "Pass priority",
-    "of": 1,
-    "then": 383
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Olivia Voldaren's turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 384
+   },
+   {
+    "ask": [
+     "declare_blockers",
+     "",
+     "Declare blockers: one choice for each creature that can block",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Dinrova Horror 4/4: Block Olivia Voldaren's Myr Enforcer 4/4 [Affinity for artifacts] #1 (attacking you) / Field Surgeon 1/1: Block Olivia Voldaren's Myr Enforcer 4/4 [Affinity for artifacts] #2 (attacking you)",
+    "of": 5,
+    "then": 385
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Olivia Voldaren's turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Cast Prismatic Strands {0}, Tap an untapped white creature you control from graveyard",
+    "of": 3,
+    "then": 386
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Olivia Voldaren's turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 387
    },
    {
     "ask": [
@@ -4627,7 +4670,7 @@
     ],
     "say": "red",
     "of": 5,
-    "then": 384
+    "then": 388
    },
    {
     "ask": [
@@ -4637,7 +4680,7 @@
      "COMBAT_DECLARE_BLOCKERS"
     ],
     "say": "Pass priority",
-    "of": 1,
+    "of": 2,
     "then": -1
    },
    {
@@ -4649,54 +4692,21 @@
     ],
     "say": "Pass priority",
     "of": 3,
-    "then": 386
-   },
-   {
-    "ask": [
-     "declare_blockers",
-     "",
-     "Declare blockers: one choice for each creature that can block",
-     "COMBAT_DECLARE_BLOCKERS"
-    ],
-    "say": "Dinrova Horror 4/4: Block Olivia Voldaren's Myr Enforcer 4/4 [Affinity:Artifact] (attacking you) / Field Surgeon 1/1: Block Olivia Voldaren's Blade-Tribe Berserkers 3/3 (attacking you)",
-    "of": 9,
-    "then": 387
-   },
-   {
-    "ask": [
-     "choose_action",
-     "",
-     "You have priority on Olivia Voldaren's turn: choose a play or pass",
-     "COMBAT_DECLARE_BLOCKERS"
-    ],
-    "say": "Pass priority",
-    "of": 3,
-    "then": -1
-   },
-   {
-    "ask": [
-     "choose_action",
-     "",
-     "You have priority on Olivia Voldaren's turn: choose a play or pass",
-     "COMBAT_DECLARE_ATTACKERS"
-    ],
-    "say": "Pass priority",
-    "of": 3,
-    "then": 389
-   },
-   {
-    "ask": [
-     "declare_blockers",
-     "",
-     "Declare blockers: one choice for each creature that can block",
-     "COMBAT_DECLARE_BLOCKERS"
-    ],
-    "say": "Dinrova Horror 4/4: Block Olivia Voldaren's Myr Enforcer 4/4 [Affinity:Artifact] (attacking you) / Field Surgeon 1/1: Block Olivia Voldaren's Myr Enforcer 4/4 [Affinity:Artifact] (attacking you)",
-    "of": 4,
     "then": 390
    },
    {
     "ask": [
+     "declare_blockers",
+     "",
+     "Declare blockers: one choice for each creature that can block",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Dinrova Horror 4/4: Block Olivia Voldaren's Myr Enforcer 4/4 [Affinity for artifacts] (attacking you) / Field Surgeon 1/1: Block Olivia Voldaren's Blade-Tribe Berserkers 3/3 (attacking you)",
+    "of": 9,
+    "then": 391
+   },
+   {
+    "ask": [
      "choose_action",
      "",
      "You have priority on Olivia Voldaren's turn: choose a play or pass",
@@ -4704,7 +4714,40 @@
     ],
     "say": "Pass priority",
     "of": 3,
-    "then": 391
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Olivia Voldaren's turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 393
+   },
+   {
+    "ask": [
+     "declare_blockers",
+     "",
+     "Declare blockers: one choice for each creature that can block",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Dinrova Horror 4/4: Block Olivia Voldaren's Myr Enforcer 4/4 [Affinity for artifacts] (attacking you) / Field Surgeon 1/1: Block Olivia Voldaren's Myr Enforcer 4/4 [Affinity for artifacts] (attacking you)",
+    "of": 4,
+    "then": 394
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Olivia Voldaren's turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 395
    },
    {
     "ask": [
@@ -4718,7 +4761,7 @@
      "1": -1,
      "2": -1,
      "3": -1,
-     "4": 392
+     "4": 396
     }
    },
    {
@@ -4730,7 +4773,7 @@
     ],
     "say": "Pass priority",
     "of": 3,
-    "then": 393
+    "then": 397
    },
    {
     "ask": [
@@ -4741,7 +4784,7 @@
     ],
     "say": "Pass priority",
     "of": 3,
-    "then": 394
+    "then": 398
    },
    {
     "ask": [
@@ -4752,7 +4795,7 @@
     ],
     "say": "Pass priority",
     "of": 3,
-    "then": 395
+    "then": 399
    },
    {
     "ask": [
@@ -4774,7 +4817,7 @@
     ],
     "say": "Pass priority",
     "of": 3,
-    "then": 397
+    "then": 401
    },
    {
     "ask": [
@@ -4785,7 +4828,7 @@
     ],
     "say": "Dinrova Horror 4/4: Block Olivia Voldaren's Blade-Tribe Berserkers 3/3 (attacking you) / Field Surgeon 1/1: Block Olivia Voldaren's Blade-Tribe Berserkers 3/3 (attacking you)",
     "of": 4,
-    "then": 398
+    "then": 402
    },
    {
     "ask": [
@@ -4796,7 +4839,7 @@
     ],
     "say": "Pass priority",
     "of": 3,
-    "then": 399
+    "then": 403
    },
    {
     "ask": [
@@ -4809,7 +4852,7 @@
      "0": -1,
      "1": -1,
      "2": -1,
-     "3": 400
+     "3": 404
     }
    },
    {
@@ -4818,50 +4861,6 @@
      "",
      "You have priority on Olivia Voldaren's turn: choose a play or pass",
      "COMBAT_DAMAGE"
-    ],
-    "say": "Pass priority",
-    "of": 3,
-    "then": 401
-   },
-   {
-    "ask": [
-     "choose_action",
-     "",
-     "You have priority on Olivia Voldaren's turn: choose a play or pass",
-     "COMBAT_END"
-    ],
-    "say": "Pass priority",
-    "of": 3,
-    "then": 402
-   },
-   {
-    "ask": [
-     "choose_action",
-     "",
-     "You have priority on Olivia Voldaren's turn: choose a play or pass",
-     "MAIN2"
-    ],
-    "say": "Pass priority",
-    "of": 3,
-    "then": 403
-   },
-   {
-    "ask": [
-     "choose_action",
-     "",
-     "You have priority on Olivia Voldaren's turn: choose a play or pass",
-     "END_OF_TURN"
-    ],
-    "say": "Pass priority",
-    "of": 3,
-    "then": -1
-   },
-   {
-    "ask": [
-     "choose_action",
-     "",
-     "You have priority on Olivia Voldaren's turn: choose a play or pass",
-     "COMBAT_DECLARE_ATTACKERS"
     ],
     "say": "Pass priority",
     "of": 3,
@@ -4905,7 +4904,7 @@
      "choose_action",
      "",
      "You have priority on Olivia Voldaren's turn: choose a play or pass",
-     "MAIN1"
+     "COMBAT_DECLARE_ATTACKERS"
     ],
     "say": "Pass priority",
     "of": 3,
@@ -4916,11 +4915,55 @@
      "choose_action",
      "",
      "You have priority on Olivia Voldaren's turn: choose a play or pass",
-     "COMBAT_BEGIN"
+     "COMBAT_END"
     ],
     "say": "Pass priority",
     "of": 3,
     "then": 410
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Olivia Voldaren's turn: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 411
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Olivia Voldaren's turn: choose a play or pass",
+     "END_OF_TURN"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Olivia Voldaren's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 413
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Olivia Voldaren's turn: choose a play or pass",
+     "COMBAT_BEGIN"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 414
    },
    {
     "ask": [
@@ -4930,12 +4973,12 @@
      "COMBAT_DECLARE_ATTACKERS"
     ],
     "if": {
-     "Blade-Tribe Berserkers 3/3: Attack Alela, 1 life, 2 untapped creature(s) / Myr Enforcer 4/4 [Affinity:Artifact]: Attack Alela, 1 life, 2 untapped creature(s) / Myr Enforcer 4/4 [Affinity:Artifact]: Attack Alela, 1 life, 2 untapped creature(s)": 411,
-     "Blade-Tribe Berserkers 3/3: Don't attack / Myr Enforcer 4/4 [Affinity:Artifact]: Attack Alela, 1 life, 2 untapped creature(s) / Myr Enforcer 4/4 [Affinity:Artifact]: Attack Alela, 1 life, 2 untapped creature(s)": 418,
-     "Blade-Tribe Berserkers 3/3: Attack Alela, 1 life, 2 untapped creature(s) / Myr Enforcer 4/4 [Affinity:Artifact]: Attack Alela, 1 life, 2 untapped creature(s) / Myr Enforcer 4/4 [Affinity:Artifact]: Don't attack": 425,
-     "Blade-Tribe Berserkers 3/3: Don't attack / Myr Enforcer 4/4 [Affinity:Artifact]: Attack Alela, 1 life, 2 untapped creature(s) / Myr Enforcer 4/4 [Affinity:Artifact]: Don't attack": 429,
-     "Blade-Tribe Berserkers 3/3: Attack Alela, 1 life, 2 untapped creature(s) / Myr Enforcer 4/4 [Affinity:Artifact]: Don't attack / Myr Enforcer 4/4 [Affinity:Artifact]: Don't attack": 442,
-     "Blade-Tribe Berserkers 3/3: Don't attack / Myr Enforcer 4/4 [Affinity:Artifact]: Don't attack / Myr Enforcer 4/4 [Affinity:Artifact]: Don't attack": 454
+     "Blade-Tribe Berserkers 3/3: Attack Alela, 1 life, 2 untapped creature(s) / Myr Enforcer 4/4 [Affinity for artifacts]: Attack Alela, 1 life, 2 untapped creature(s) / Myr Enforcer 4/4 [Affinity for artifacts]: Attack Alela, 1 life, 2 untapped creature(s)": 415,
+     "Blade-Tribe Berserkers 3/3: Don't attack / Myr Enforcer 4/4 [Affinity for artifacts]: Attack Alela, 1 life, 2 untapped creature(s) / Myr Enforcer 4/4 [Affinity for artifacts]: Attack Alela, 1 life, 2 untapped creature(s)": 422,
+     "Blade-Tribe Berserkers 3/3: Attack Alela, 1 life, 2 untapped creature(s) / Myr Enforcer 4/4 [Affinity for artifacts]: Attack Alela, 1 life, 2 untapped creature(s) / Myr Enforcer 4/4 [Affinity for artifacts]: Don't attack": 429,
+     "Blade-Tribe Berserkers 3/3: Don't attack / Myr Enforcer 4/4 [Affinity for artifacts]: Attack Alela, 1 life, 2 untapped creature(s) / Myr Enforcer 4/4 [Affinity for artifacts]: Don't attack": 433,
+     "Blade-Tribe Berserkers 3/3: Attack Alela, 1 life, 2 untapped creature(s) / Myr Enforcer 4/4 [Affinity for artifacts]: Don't attack / Myr Enforcer 4/4 [Affinity for artifacts]: Don't attack": 446,
+     "Blade-Tribe Berserkers 3/3: Don't attack / Myr Enforcer 4/4 [Affinity for artifacts]: Don't attack / Myr Enforcer 4/4 [Affinity for artifacts]: Don't attack": 458
     }
    },
    {
@@ -4947,7 +4990,7 @@
     ],
     "say": "Pass priority",
     "of": 3,
-    "then": 412
+    "then": 416
    },
    {
     "ask": [
@@ -4956,9 +4999,9 @@
      "Declare blockers: one choice for each creature that can block",
      "COMBAT_DECLARE_BLOCKERS"
     ],
-    "say": "Dinrova Horror 4/4: Block Olivia Voldaren's Myr Enforcer 4/4 [Affinity:Artifact] #1 (attacking you) / Field Surgeon 1/1: Block Olivia Voldaren's Myr Enforcer 4/4 [Affinity:Artifact] #2 (attacking you)",
+    "say": "Dinrova Horror 4/4: Block Olivia Voldaren's Myr Enforcer 4/4 [Affinity for artifacts] #1 (attacking you) / Field Surgeon 1/1: Block Olivia Voldaren's Myr Enforcer 4/4 [Affinity for artifacts] #2 (attacking you)",
     "of": 10,
-    "then": 413
+    "then": 417
    },
    {
     "ask": [
@@ -4969,7 +5012,7 @@
     ],
     "say": "Cast Prismatic Strands {0}, Tap an untapped white creature you control from graveyard",
     "of": 3,
-    "then": 414
+    "then": 418
    },
    {
     "ask": [
@@ -4979,8 +5022,8 @@
      "COMBAT_DECLARE_BLOCKERS"
     ],
     "say": "Pass priority",
-    "of": 1,
-    "then": 415
+    "of": 2,
+    "then": 419
    },
    {
     "ask": [
@@ -4990,51 +5033,6 @@
      "COMBAT_DECLARE_BLOCKERS"
     ],
     "say": "red",
-    "of": 5,
-    "then": 416
-   },
-   {
-    "ask": [
-     "choose_action",
-     "",
-     "You have priority on Olivia Voldaren's turn: choose a play or pass",
-     "COMBAT_DECLARE_BLOCKERS"
-    ],
-    "say": "Pass priority",
-    "of": 1,
-    "then": 417
-   },
-   {
-    "ask": [
-     "choose_action",
-     "",
-     "Your main phase, the stack is empty: choose a play or pass",
-     "MAIN2"
-    ],
-    "if": {
-     "Play Seat of the Synod": -1,
-     "Pass priority (go on to the next step)": -1
-    }
-   },
-   {
-    "ask": [
-     "choose_action",
-     "",
-     "You have priority on Olivia Voldaren's turn: choose a play or pass",
-     "COMBAT_DECLARE_ATTACKERS"
-    ],
-    "say": "Pass priority",
-    "of": 3,
-    "then": 419
-   },
-   {
-    "ask": [
-     "declare_blockers",
-     "",
-     "Declare blockers: one choice for each creature that can block",
-     "COMBAT_DECLARE_BLOCKERS"
-    ],
-    "say": "Dinrova Horror 4/4: Block Olivia Voldaren's Myr Enforcer 4/4 [Affinity:Artifact] #1 (attacking you) / Field Surgeon 1/1: Block Olivia Voldaren's Myr Enforcer 4/4 [Affinity:Artifact] #2 (attacking you)",
     "of": 5,
     "then": 420
    },
@@ -5045,42 +5043,9 @@
      "You have priority on Olivia Voldaren's turn: choose a play or pass",
      "COMBAT_DECLARE_BLOCKERS"
     ],
-    "say": "Cast Prismatic Strands {0}, Tap an untapped white creature you control from graveyard",
-    "of": 3,
+    "say": "Pass priority",
+    "of": 2,
     "then": 421
-   },
-   {
-    "ask": [
-     "choose_action",
-     "",
-     "You have priority on Olivia Voldaren's turn: choose a play or pass",
-     "COMBAT_DECLARE_BLOCKERS"
-    ],
-    "say": "Pass priority",
-    "of": 1,
-    "then": 422
-   },
-   {
-    "ask": [
-     "choose_entity",
-     "Prismatic Strands",
-     "Choose a color",
-     "COMBAT_DECLARE_BLOCKERS"
-    ],
-    "say": "red",
-    "of": 5,
-    "then": 423
-   },
-   {
-    "ask": [
-     "choose_action",
-     "",
-     "You have priority on Olivia Voldaren's turn: choose a play or pass",
-     "COMBAT_DECLARE_BLOCKERS"
-    ],
-    "say": "Pass priority",
-    "of": 1,
-    "then": 424
    },
    {
     "ask": [
@@ -5103,7 +5068,7 @@
     ],
     "say": "Pass priority",
     "of": 3,
-    "then": 426
+    "then": 423
    },
    {
     "ask": [
@@ -5112,8 +5077,41 @@
      "Declare blockers: one choice for each creature that can block",
      "COMBAT_DECLARE_BLOCKERS"
     ],
-    "say": "Dinrova Horror 4/4: Block Olivia Voldaren's Myr Enforcer 4/4 [Affinity:Artifact] (attacking you) / Field Surgeon 1/1: Block Olivia Voldaren's Blade-Tribe Berserkers 3/3 (attacking you)",
-    "of": 9,
+    "say": "Dinrova Horror 4/4: Block Olivia Voldaren's Myr Enforcer 4/4 [Affinity for artifacts] #1 (attacking you) / Field Surgeon 1/1: Block Olivia Voldaren's Myr Enforcer 4/4 [Affinity for artifacts] #2 (attacking you)",
+    "of": 5,
+    "then": 424
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Olivia Voldaren's turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Cast Prismatic Strands {0}, Tap an untapped white creature you control from graveyard",
+    "of": 3,
+    "then": 425
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Olivia Voldaren's turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 426
+   },
+   {
+    "ask": [
+     "choose_entity",
+     "Prismatic Strands",
+     "Choose a color",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "red",
+    "of": 5,
     "then": 427
    },
    {
@@ -5124,7 +5122,7 @@
      "COMBAT_DECLARE_BLOCKERS"
     ],
     "say": "Pass priority",
-    "of": 3,
+    "of": 2,
     "then": 428
    },
    {
@@ -5157,8 +5155,8 @@
      "Declare blockers: one choice for each creature that can block",
      "COMBAT_DECLARE_BLOCKERS"
     ],
-    "say": "Dinrova Horror 4/4: Block Olivia Voldaren's Myr Enforcer 4/4 [Affinity:Artifact] (attacking you) / Field Surgeon 1/1: Block Olivia Voldaren's Myr Enforcer 4/4 [Affinity:Artifact] (attacking you)",
-    "of": 4,
+    "say": "Dinrova Horror 4/4: Block Olivia Voldaren's Myr Enforcer 4/4 [Affinity for artifacts] (attacking you) / Field Surgeon 1/1: Block Olivia Voldaren's Blade-Tribe Berserkers 3/3 (attacking you)",
+    "of": 9,
     "then": 431
    },
    {
@@ -5174,17 +5172,62 @@
    },
    {
     "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN2"
+    ],
+    "if": {
+     "Play Seat of the Synod": -1,
+     "Pass priority (go on to the next step)": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Olivia Voldaren's turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 434
+   },
+   {
+    "ask": [
+     "declare_blockers",
+     "",
+     "Declare blockers: one choice for each creature that can block",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Dinrova Horror 4/4: Block Olivia Voldaren's Myr Enforcer 4/4 [Affinity for artifacts] (attacking you) / Field Surgeon 1/1: Block Olivia Voldaren's Myr Enforcer 4/4 [Affinity for artifacts] (attacking you)",
+    "of": 4,
+    "then": 435
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Olivia Voldaren's turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 436
+   },
+   {
+    "ask": [
      "choose_number",
      "Myr Enforcer",
      "Combat damage: 4 to divide among the blockers. How much to Dinrova Horror 4/4 (Alela's, Battlefield) (lethal is 4)?",
      "COMBAT_DAMAGE"
     ],
     "if": {
-     "0": 433,
-     "1": 434,
-     "2": 435,
-     "3": 436,
-     "4": 437
+     "0": 437,
+     "1": 438,
+     "2": 439,
+     "3": 440,
+     "4": 441
     }
    },
    {
@@ -5244,7 +5287,7 @@
     ],
     "say": "Pass priority",
     "of": 3,
-    "then": 438
+    "then": 442
    },
    {
     "ask": [
@@ -5255,7 +5298,7 @@
     ],
     "say": "Pass priority",
     "of": 3,
-    "then": 439
+    "then": 443
    },
    {
     "ask": [
@@ -5265,8 +5308,8 @@
      "MAIN2"
     ],
     "if": {
-     "Play Seat of the Synod": 394,
-     "Pass priority (go on to the next step)": 440
+     "Play Seat of the Synod": 398,
+     "Pass priority (go on to the next step)": 444
     }
    },
    {
@@ -5278,7 +5321,7 @@
     ],
     "say": "Pass priority",
     "of": 3,
-    "then": 441
+    "then": 445
    },
    {
     "ask": [
@@ -5300,7 +5343,7 @@
     ],
     "say": "Pass priority",
     "of": 3,
-    "then": 443
+    "then": 447
    },
    {
     "ask": [
@@ -5311,7 +5354,7 @@
     ],
     "say": "Dinrova Horror 4/4: Block Olivia Voldaren's Blade-Tribe Berserkers 3/3 (attacking you) / Field Surgeon 1/1: Block Olivia Voldaren's Blade-Tribe Berserkers 3/3 (attacking you)",
     "of": 4,
-    "then": 444
+    "then": 448
    },
    {
     "ask": [
@@ -5322,7 +5365,7 @@
     ],
     "say": "Pass priority",
     "of": 3,
-    "then": 445
+    "then": 449
    },
    {
     "ask": [
@@ -5332,10 +5375,10 @@
      "COMBAT_DAMAGE"
     ],
     "if": {
-     "0": 446,
-     "1": 447,
-     "2": 448,
-     "3": 449
+     "0": 450,
+     "1": 451,
+     "2": 452,
+     "3": 453
     }
    },
    {
@@ -5383,7 +5426,7 @@
     ],
     "say": "Pass priority",
     "of": 3,
-    "then": 450
+    "then": 454
    },
    {
     "ask": [
@@ -5394,7 +5437,7 @@
     ],
     "say": "Pass priority",
     "of": 3,
-    "then": 451
+    "then": 455
    },
    {
     "ask": [
@@ -5404,8 +5447,8 @@
      "MAIN2"
     ],
     "if": {
-     "Play Seat of the Synod": 402,
-     "Pass priority (go on to the next step)": 452
+     "Play Seat of the Synod": 406,
+     "Pass priority (go on to the next step)": 456
     }
    },
    {
@@ -5417,7 +5460,7 @@
     ],
     "say": "Pass priority",
     "of": 3,
-    "then": 453
+    "then": 457
    },
    {
     "ask": [
@@ -5439,7 +5482,7 @@
     ],
     "say": "Pass priority",
     "of": 3,
-    "then": 455
+    "then": 459
    },
    {
     "ask": [
@@ -5450,7 +5493,7 @@
     ],
     "say": "Pass priority",
     "of": 3,
-    "then": 456
+    "then": 460
    },
    {
     "ask": [
@@ -5460,8 +5503,8 @@
      "MAIN2"
     ],
     "if": {
-     "Play Seat of the Synod": 406,
-     "Pass priority (go on to the next step)": 457
+     "Play Seat of the Synod": 410,
+     "Pass priority (go on to the next step)": 461
     }
    },
    {
@@ -5473,7 +5516,7 @@
     ],
     "say": "Pass priority",
     "of": 3,
-    "then": 458
+    "then": 462
    },
    {
     "ask": [
@@ -5495,7 +5538,7 @@
     ],
     "say": "Cast Chainer's Edict {1}{B}",
     "of": 2,
-    "then": 460
+    "then": 464
    },
    {
     "ask": [
@@ -5506,7 +5549,7 @@
     ],
     "say": "Alela (you), 1 life",
     "of": 2,
-    "then": 461
+    "then": 465
    },
    {
     "ask": [
@@ -5517,7 +5560,7 @@
     ],
     "say": "Yes: put it on the stack",
     "of": 2,
-    "then": 462
+    "then": 466
    },
    {
     "ask": [
@@ -5528,7 +5571,7 @@
     ],
     "say": "Plains (yours, Battlefield)",
     "of": 11,
-    "then": 463
+    "then": 467
    },
    {
     "ask": [
@@ -5539,7 +5582,7 @@
     ],
     "say": "Prismatic Strands {2}{W} — Instant",
     "of": 4,
-    "then": 464
+    "then": 468
    },
    {
     "ask": [
@@ -5550,7 +5593,7 @@
     ],
     "say": "Play Plains",
     "of": 2,
-    "then": 465
+    "then": 469
    },
    {
     "ask": [
@@ -5561,7 +5604,7 @@
     ],
     "say": "Cast Field Surgeon {1}{W}",
     "of": 2,
-    "then": 466
+    "then": 470
    },
    {
     "ask": [
@@ -5572,7 +5615,7 @@
     ],
     "say": "Pass priority (go on to the next step)",
     "of": 3,
-    "then": 467
+    "then": 471
    },
    {
     "ask": [
@@ -5583,7 +5626,7 @@
     ],
     "say": "Pass priority",
     "of": 3,
-    "then": 468
+    "then": 472
    },
    {
     "ask": [
@@ -5594,7 +5637,7 @@
     ],
     "say": "Pass priority",
     "of": 3,
-    "then": 469
+    "then": 473
    },
    {
     "ask": [
@@ -5605,7 +5648,7 @@
     ],
     "say": "Pass priority",
     "of": 3,
-    "then": 470
+    "then": 474
    },
    {
     "ask": [
@@ -5615,8 +5658,8 @@
      "MAIN1"
     ],
     "if": {
-     "Play Seat of the Synod": 471,
-     "Pass priority (go on to the next step)": 513
+     "Play Seat of the Synod": 475,
+     "Pass priority (go on to the next step)": 517
     }
    },
    {
@@ -5628,7 +5671,7 @@
     ],
     "say": "Pass priority",
     "of": 3,
-    "then": 472
+    "then": 476
    },
    {
     "ask": [
@@ -5639,7 +5682,7 @@
     ],
     "say": "Pass priority",
     "of": 3,
-    "then": 473
+    "then": 477
    },
    {
     "ask": [
@@ -5649,12 +5692,12 @@
      "COMBAT_DECLARE_ATTACKERS"
     ],
     "if": {
-     "Ardent Recruit 3/3: Attack Alela, 1 life, 2 untapped creature(s) / Myr Enforcer 4/4 [Affinity:Artifact]: Attack Alela, 1 life, 2 untapped creature(s) / Myr Enforcer 4/4 [Affinity:Artifact]: Attack Alela, 1 life, 2 untapped creature(s)": 474,
-     "Ardent Recruit 3/3: Don't attack / Myr Enforcer 4/4 [Affinity:Artifact]: Attack Alela, 1 life, 2 untapped creature(s) / Myr Enforcer 4/4 [Affinity:Artifact]: Attack Alela, 1 life, 2 untapped creature(s)": 480,
-     "Ardent Recruit 3/3: Attack Alela, 1 life, 2 untapped creature(s) / Myr Enforcer 4/4 [Affinity:Artifact]: Attack Alela, 1 life, 2 untapped creature(s) / Myr Enforcer 4/4 [Affinity:Artifact]: Don't attack": 486,
-     "Ardent Recruit 3/3: Don't attack / Myr Enforcer 4/4 [Affinity:Artifact]: Attack Alela, 1 life, 2 untapped creature(s) / Myr Enforcer 4/4 [Affinity:Artifact]: Don't attack": 493,
-     "Ardent Recruit 3/3: Attack Alela, 1 life, 2 untapped creature(s) / Myr Enforcer 4/4 [Affinity:Artifact]: Don't attack / Myr Enforcer 4/4 [Affinity:Artifact]: Don't attack": 501,
-     "Ardent Recruit 3/3: Don't attack / Myr Enforcer 4/4 [Affinity:Artifact]: Don't attack / Myr Enforcer 4/4 [Affinity:Artifact]: Don't attack": 509
+     "Ardent Recruit 3/3: Attack Alela, 1 life, 2 untapped creature(s) / Myr Enforcer 4/4 [Affinity for artifacts]: Attack Alela, 1 life, 2 untapped creature(s) / Myr Enforcer 4/4 [Affinity for artifacts]: Attack Alela, 1 life, 2 untapped creature(s)": 478,
+     "Ardent Recruit 3/3: Don't attack / Myr Enforcer 4/4 [Affinity for artifacts]: Attack Alela, 1 life, 2 untapped creature(s) / Myr Enforcer 4/4 [Affinity for artifacts]: Attack Alela, 1 life, 2 untapped creature(s)": 484,
+     "Ardent Recruit 3/3: Attack Alela, 1 life, 2 untapped creature(s) / Myr Enforcer 4/4 [Affinity for artifacts]: Attack Alela, 1 life, 2 untapped creature(s) / Myr Enforcer 4/4 [Affinity for artifacts]: Don't attack": 490,
+     "Ardent Recruit 3/3: Don't attack / Myr Enforcer 4/4 [Affinity for artifacts]: Attack Alela, 1 life, 2 untapped creature(s) / Myr Enforcer 4/4 [Affinity for artifacts]: Don't attack": 497,
+     "Ardent Recruit 3/3: Attack Alela, 1 life, 2 untapped creature(s) / Myr Enforcer 4/4 [Affinity for artifacts]: Don't attack / Myr Enforcer 4/4 [Affinity for artifacts]: Don't attack": 505,
+     "Ardent Recruit 3/3: Don't attack / Myr Enforcer 4/4 [Affinity for artifacts]: Don't attack / Myr Enforcer 4/4 [Affinity for artifacts]: Don't attack": 513
     }
    },
    {
@@ -5666,7 +5709,7 @@
     ],
     "say": "Pass priority",
     "of": 3,
-    "then": 475
+    "then": 479
    },
    {
     "ask": [
@@ -5675,9 +5718,9 @@
      "Declare blockers: one choice for each creature that can block",
      "COMBAT_DECLARE_BLOCKERS"
     ],
-    "say": "Dinrova Horror 4/4: Block Olivia Voldaren's Myr Enforcer 4/4 [Affinity:Artifact] #1 (attacking you) / Field Surgeon 1/1: Block Olivia Voldaren's Myr Enforcer 4/4 [Affinity:Artifact] #2 (attacking you)",
+    "say": "Dinrova Horror 4/4: Block Olivia Voldaren's Myr Enforcer 4/4 [Affinity for artifacts] #1 (attacking you) / Field Surgeon 1/1: Block Olivia Voldaren's Myr Enforcer 4/4 [Affinity for artifacts] #2 (attacking you)",
     "of": 10,
-    "then": 476
+    "then": 480
    },
    {
     "ask": [
@@ -5688,7 +5731,7 @@
     ],
     "say": "Cast Prismatic Strands {0}, Tap an untapped white creature you control from graveyard",
     "of": 3,
-    "then": 477
+    "then": 481
    },
    {
     "ask": [
@@ -5698,8 +5741,8 @@
      "COMBAT_DECLARE_BLOCKERS"
     ],
     "say": "Pass priority",
-    "of": 1,
-    "then": 478
+    "of": 2,
+    "then": 482
    },
    {
     "ask": [
@@ -5710,50 +5753,6 @@
     ],
     "say": "white",
     "of": 5,
-    "then": 479
-   },
-   {
-    "ask": [
-     "choose_action",
-     "",
-     "You have priority on Olivia Voldaren's turn: choose a play or pass",
-     "COMBAT_DECLARE_BLOCKERS"
-    ],
-    "say": "Pass priority",
-    "of": 1,
-    "then": -1
-   },
-   {
-    "ask": [
-     "choose_action",
-     "",
-     "You have priority on Olivia Voldaren's turn: choose a play or pass",
-     "COMBAT_DECLARE_ATTACKERS"
-    ],
-    "say": "Pass priority",
-    "of": 3,
-    "then": 481
-   },
-   {
-    "ask": [
-     "declare_blockers",
-     "",
-     "Declare blockers: one choice for each creature that can block",
-     "COMBAT_DECLARE_BLOCKERS"
-    ],
-    "say": "Dinrova Horror 4/4: Block Olivia Voldaren's Myr Enforcer 4/4 [Affinity:Artifact] #1 (attacking you) / Field Surgeon 1/1: Block Olivia Voldaren's Myr Enforcer 4/4 [Affinity:Artifact] #2 (attacking you)",
-    "of": 5,
-    "then": 482
-   },
-   {
-    "ask": [
-     "choose_action",
-     "",
-     "You have priority on Olivia Voldaren's turn: choose a play or pass",
-     "COMBAT_DECLARE_BLOCKERS"
-    ],
-    "say": "Cast Prismatic Strands {0}, Tap an untapped white creature you control from graveyard",
-    "of": 3,
     "then": 483
    },
    {
@@ -5764,29 +5763,7 @@
      "COMBAT_DECLARE_BLOCKERS"
     ],
     "say": "Pass priority",
-    "of": 1,
-    "then": 484
-   },
-   {
-    "ask": [
-     "choose_entity",
-     "Prismatic Strands",
-     "Choose a color",
-     "COMBAT_DECLARE_BLOCKERS"
-    ],
-    "say": "white",
-    "of": 5,
-    "then": 485
-   },
-   {
-    "ask": [
-     "choose_action",
-     "",
-     "You have priority on Olivia Voldaren's turn: choose a play or pass",
-     "COMBAT_DECLARE_BLOCKERS"
-    ],
-    "say": "Pass priority",
-    "of": 1,
+    "of": 2,
     "then": -1
    },
    {
@@ -5798,7 +5775,7 @@
     ],
     "say": "Pass priority",
     "of": 3,
-    "then": 487
+    "then": 485
    },
    {
     "ask": [
@@ -5807,9 +5784,9 @@
      "Declare blockers: one choice for each creature that can block",
      "COMBAT_DECLARE_BLOCKERS"
     ],
-    "say": "Dinrova Horror 4/4: Block Olivia Voldaren's Myr Enforcer 4/4 [Affinity:Artifact] (attacking you) / Field Surgeon 1/1: Block Olivia Voldaren's Myr Enforcer 4/4 [Affinity:Artifact] (attacking you)",
-    "of": 9,
-    "then": 488
+    "say": "Dinrova Horror 4/4: Block Olivia Voldaren's Myr Enforcer 4/4 [Affinity for artifacts] #1 (attacking you) / Field Surgeon 1/1: Block Olivia Voldaren's Myr Enforcer 4/4 [Affinity for artifacts] #2 (attacking you)",
+    "of": 5,
+    "then": 486
    },
    {
     "ask": [
@@ -5820,7 +5797,7 @@
     ],
     "say": "Cast Prismatic Strands {0}, Tap an untapped white creature you control from graveyard",
     "of": 3,
-    "then": 489
+    "then": 487
    },
    {
     "ask": [
@@ -5830,8 +5807,8 @@
      "COMBAT_DECLARE_BLOCKERS"
     ],
     "say": "Pass priority",
-    "of": 1,
-    "then": 490
+    "of": 2,
+    "then": 488
    },
    {
     "ask": [
@@ -5842,7 +5819,7 @@
     ],
     "say": "white",
     "of": 5,
-    "then": 491
+    "then": 489
    },
    {
     "ask": [
@@ -5852,8 +5829,74 @@
      "COMBAT_DECLARE_BLOCKERS"
     ],
     "say": "Pass priority",
-    "of": 1,
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Olivia Voldaren's turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 491
+   },
+   {
+    "ask": [
+     "declare_blockers",
+     "",
+     "Declare blockers: one choice for each creature that can block",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Dinrova Horror 4/4: Block Olivia Voldaren's Myr Enforcer 4/4 [Affinity for artifacts] (attacking you) / Field Surgeon 1/1: Block Olivia Voldaren's Myr Enforcer 4/4 [Affinity for artifacts] (attacking you)",
+    "of": 9,
     "then": 492
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Olivia Voldaren's turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Cast Prismatic Strands {0}, Tap an untapped white creature you control from graveyard",
+    "of": 3,
+    "then": 493
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Olivia Voldaren's turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 494
+   },
+   {
+    "ask": [
+     "choose_entity",
+     "Prismatic Strands",
+     "Choose a color",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "white",
+    "of": 5,
+    "then": 495
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Olivia Voldaren's turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 496
    },
    {
     "ask": [
@@ -5879,7 +5922,7 @@
     ],
     "say": "Pass priority",
     "of": 3,
-    "then": 494
+    "then": 498
    },
    {
     "ask": [
@@ -5888,9 +5931,9 @@
      "Declare blockers: one choice for each creature that can block",
      "COMBAT_DECLARE_BLOCKERS"
     ],
-    "say": "Dinrova Horror 4/4: Block Olivia Voldaren's Myr Enforcer 4/4 [Affinity:Artifact] (attacking you) / Field Surgeon 1/1: Block Olivia Voldaren's Myr Enforcer 4/4 [Affinity:Artifact] (attacking you)",
+    "say": "Dinrova Horror 4/4: Block Olivia Voldaren's Myr Enforcer 4/4 [Affinity for artifacts] (attacking you) / Field Surgeon 1/1: Block Olivia Voldaren's Myr Enforcer 4/4 [Affinity for artifacts] (attacking you)",
     "of": 4,
-    "then": 495
+    "then": 499
    },
    {
     "ask": [
@@ -5901,7 +5944,7 @@
     ],
     "say": "Pass priority",
     "of": 3,
-    "then": 496
+    "then": 500
    },
    {
     "ask": [
@@ -5915,7 +5958,7 @@
      "1": -1,
      "2": -1,
      "3": -1,
-     "4": 497
+     "4": 501
     }
    },
    {
@@ -5927,7 +5970,7 @@
     ],
     "say": "Pass priority",
     "of": 3,
-    "then": 498
+    "then": 502
    },
    {
     "ask": [
@@ -5938,7 +5981,7 @@
     ],
     "say": "Pass priority",
     "of": 3,
-    "then": 499
+    "then": 503
    },
    {
     "ask": [
@@ -5949,7 +5992,7 @@
     ],
     "say": "Pass priority",
     "of": 3,
-    "then": 500
+    "then": 504
    },
    {
     "ask": [
@@ -5971,7 +6014,7 @@
     ],
     "say": "Pass priority",
     "of": 3,
-    "then": 502
+    "then": 506
    },
    {
     "ask": [
@@ -5982,7 +6025,7 @@
     ],
     "say": "Dinrova Horror 4/4: Block Olivia Voldaren's Ardent Recruit 3/3 (attacking you) / Field Surgeon 1/1: Block Olivia Voldaren's Ardent Recruit 3/3 (attacking you)",
     "of": 4,
-    "then": 503
+    "then": 507
    },
    {
     "ask": [
@@ -5993,7 +6036,7 @@
     ],
     "say": "Pass priority",
     "of": 3,
-    "then": 504
+    "then": 508
    },
    {
     "ask": [
@@ -6006,7 +6049,7 @@
      "0": -1,
      "1": -1,
      "2": -1,
-     "3": 505
+     "3": 509
     }
    },
    {
@@ -6015,50 +6058,6 @@
      "",
      "You have priority on Olivia Voldaren's turn: choose a play or pass",
      "COMBAT_DAMAGE"
-    ],
-    "say": "Pass priority",
-    "of": 3,
-    "then": 506
-   },
-   {
-    "ask": [
-     "choose_action",
-     "",
-     "You have priority on Olivia Voldaren's turn: choose a play or pass",
-     "COMBAT_END"
-    ],
-    "say": "Pass priority",
-    "of": 3,
-    "then": 507
-   },
-   {
-    "ask": [
-     "choose_action",
-     "",
-     "You have priority on Olivia Voldaren's turn: choose a play or pass",
-     "MAIN2"
-    ],
-    "say": "Pass priority",
-    "of": 3,
-    "then": 508
-   },
-   {
-    "ask": [
-     "choose_action",
-     "",
-     "You have priority on Olivia Voldaren's turn: choose a play or pass",
-     "END_OF_TURN"
-    ],
-    "say": "Pass priority",
-    "of": 3,
-    "then": -1
-   },
-   {
-    "ask": [
-     "choose_action",
-     "",
-     "You have priority on Olivia Voldaren's turn: choose a play or pass",
-     "COMBAT_DECLARE_ATTACKERS"
     ],
     "say": "Pass priority",
     "of": 3,
@@ -6102,7 +6101,7 @@
      "choose_action",
      "",
      "You have priority on Olivia Voldaren's turn: choose a play or pass",
-     "MAIN1"
+     "COMBAT_DECLARE_ATTACKERS"
     ],
     "say": "Pass priority",
     "of": 3,
@@ -6113,11 +6112,55 @@
      "choose_action",
      "",
      "You have priority on Olivia Voldaren's turn: choose a play or pass",
-     "COMBAT_BEGIN"
+     "COMBAT_END"
     ],
     "say": "Pass priority",
     "of": 3,
     "then": 515
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Olivia Voldaren's turn: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 516
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Olivia Voldaren's turn: choose a play or pass",
+     "END_OF_TURN"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Olivia Voldaren's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 518
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Olivia Voldaren's turn: choose a play or pass",
+     "COMBAT_BEGIN"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 519
    },
    {
     "ask": [
@@ -6127,12 +6170,12 @@
      "COMBAT_DECLARE_ATTACKERS"
     ],
     "if": {
-     "Ardent Recruit 3/3: Attack Alela, 1 life, 2 untapped creature(s) / Myr Enforcer 4/4 [Affinity:Artifact]: Attack Alela, 1 life, 2 untapped creature(s) / Myr Enforcer 4/4 [Affinity:Artifact]: Attack Alela, 1 life, 2 untapped creature(s)": 516,
-     "Ardent Recruit 3/3: Don't attack / Myr Enforcer 4/4 [Affinity:Artifact]: Attack Alela, 1 life, 2 untapped creature(s) / Myr Enforcer 4/4 [Affinity:Artifact]: Attack Alela, 1 life, 2 untapped creature(s)": 523,
-     "Ardent Recruit 3/3: Attack Alela, 1 life, 2 untapped creature(s) / Myr Enforcer 4/4 [Affinity:Artifact]: Attack Alela, 1 life, 2 untapped creature(s) / Myr Enforcer 4/4 [Affinity:Artifact]: Don't attack": 530,
-     "Ardent Recruit 3/3: Don't attack / Myr Enforcer 4/4 [Affinity:Artifact]: Attack Alela, 1 life, 2 untapped creature(s) / Myr Enforcer 4/4 [Affinity:Artifact]: Don't attack": 542,
-     "Ardent Recruit 3/3: Attack Alela, 1 life, 2 untapped creature(s) / Myr Enforcer 4/4 [Affinity:Artifact]: Don't attack / Myr Enforcer 4/4 [Affinity:Artifact]: Don't attack": 555,
-     "Ardent Recruit 3/3: Don't attack / Myr Enforcer 4/4 [Affinity:Artifact]: Don't attack / Myr Enforcer 4/4 [Affinity:Artifact]: Don't attack": 567
+     "Ardent Recruit 3/3: Attack Alela, 1 life, 2 untapped creature(s) / Myr Enforcer 4/4 [Affinity for artifacts]: Attack Alela, 1 life, 2 untapped creature(s) / Myr Enforcer 4/4 [Affinity for artifacts]: Attack Alela, 1 life, 2 untapped creature(s)": 520,
+     "Ardent Recruit 3/3: Don't attack / Myr Enforcer 4/4 [Affinity for artifacts]: Attack Alela, 1 life, 2 untapped creature(s) / Myr Enforcer 4/4 [Affinity for artifacts]: Attack Alela, 1 life, 2 untapped creature(s)": 527,
+     "Ardent Recruit 3/3: Attack Alela, 1 life, 2 untapped creature(s) / Myr Enforcer 4/4 [Affinity for artifacts]: Attack Alela, 1 life, 2 untapped creature(s) / Myr Enforcer 4/4 [Affinity for artifacts]: Don't attack": 534,
+     "Ardent Recruit 3/3: Don't attack / Myr Enforcer 4/4 [Affinity for artifacts]: Attack Alela, 1 life, 2 untapped creature(s) / Myr Enforcer 4/4 [Affinity for artifacts]: Don't attack": 546,
+     "Ardent Recruit 3/3: Attack Alela, 1 life, 2 untapped creature(s) / Myr Enforcer 4/4 [Affinity for artifacts]: Don't attack / Myr Enforcer 4/4 [Affinity for artifacts]: Don't attack": 559,
+     "Ardent Recruit 3/3: Don't attack / Myr Enforcer 4/4 [Affinity for artifacts]: Don't attack / Myr Enforcer 4/4 [Affinity for artifacts]: Don't attack": 571
     }
    },
    {
@@ -6144,7 +6187,7 @@
     ],
     "say": "Pass priority",
     "of": 3,
-    "then": 517
+    "then": 521
    },
    {
     "ask": [
@@ -6153,9 +6196,9 @@
      "Declare blockers: one choice for each creature that can block",
      "COMBAT_DECLARE_BLOCKERS"
     ],
-    "say": "Dinrova Horror 4/4: Block Olivia Voldaren's Myr Enforcer 4/4 [Affinity:Artifact] #1 (attacking you) / Field Surgeon 1/1: Block Olivia Voldaren's Myr Enforcer 4/4 [Affinity:Artifact] #2 (attacking you)",
+    "say": "Dinrova Horror 4/4: Block Olivia Voldaren's Myr Enforcer 4/4 [Affinity for artifacts] #1 (attacking you) / Field Surgeon 1/1: Block Olivia Voldaren's Myr Enforcer 4/4 [Affinity for artifacts] #2 (attacking you)",
     "of": 10,
-    "then": 518
+    "then": 522
    },
    {
     "ask": [
@@ -6166,7 +6209,7 @@
     ],
     "say": "Cast Prismatic Strands {0}, Tap an untapped white creature you control from graveyard",
     "of": 3,
-    "then": 519
+    "then": 523
    },
    {
     "ask": [
@@ -6176,8 +6219,8 @@
      "COMBAT_DECLARE_BLOCKERS"
     ],
     "say": "Pass priority",
-    "of": 1,
-    "then": 520
+    "of": 2,
+    "then": 524
    },
    {
     "ask": [
@@ -6187,51 +6230,6 @@
      "COMBAT_DECLARE_BLOCKERS"
     ],
     "say": "white",
-    "of": 5,
-    "then": 521
-   },
-   {
-    "ask": [
-     "choose_action",
-     "",
-     "You have priority on Olivia Voldaren's turn: choose a play or pass",
-     "COMBAT_DECLARE_BLOCKERS"
-    ],
-    "say": "Pass priority",
-    "of": 1,
-    "then": 522
-   },
-   {
-    "ask": [
-     "choose_action",
-     "",
-     "Your main phase, the stack is empty: choose a play or pass",
-     "MAIN2"
-    ],
-    "if": {
-     "Play Seat of the Synod": -1,
-     "Pass priority (go on to the next step)": -1
-    }
-   },
-   {
-    "ask": [
-     "choose_action",
-     "",
-     "You have priority on Olivia Voldaren's turn: choose a play or pass",
-     "COMBAT_DECLARE_ATTACKERS"
-    ],
-    "say": "Pass priority",
-    "of": 3,
-    "then": 524
-   },
-   {
-    "ask": [
-     "declare_blockers",
-     "",
-     "Declare blockers: one choice for each creature that can block",
-     "COMBAT_DECLARE_BLOCKERS"
-    ],
-    "say": "Dinrova Horror 4/4: Block Olivia Voldaren's Myr Enforcer 4/4 [Affinity:Artifact] #1 (attacking you) / Field Surgeon 1/1: Block Olivia Voldaren's Myr Enforcer 4/4 [Affinity:Artifact] #2 (attacking you)",
     "of": 5,
     "then": 525
    },
@@ -6242,42 +6240,9 @@
      "You have priority on Olivia Voldaren's turn: choose a play or pass",
      "COMBAT_DECLARE_BLOCKERS"
     ],
-    "say": "Cast Prismatic Strands {0}, Tap an untapped white creature you control from graveyard",
-    "of": 3,
+    "say": "Pass priority",
+    "of": 2,
     "then": 526
-   },
-   {
-    "ask": [
-     "choose_action",
-     "",
-     "You have priority on Olivia Voldaren's turn: choose a play or pass",
-     "COMBAT_DECLARE_BLOCKERS"
-    ],
-    "say": "Pass priority",
-    "of": 1,
-    "then": 527
-   },
-   {
-    "ask": [
-     "choose_entity",
-     "Prismatic Strands",
-     "Choose a color",
-     "COMBAT_DECLARE_BLOCKERS"
-    ],
-    "say": "white",
-    "of": 5,
-    "then": 528
-   },
-   {
-    "ask": [
-     "choose_action",
-     "",
-     "You have priority on Olivia Voldaren's turn: choose a play or pass",
-     "COMBAT_DECLARE_BLOCKERS"
-    ],
-    "say": "Pass priority",
-    "of": 1,
-    "then": 529
    },
    {
     "ask": [
@@ -6300,7 +6265,7 @@
     ],
     "say": "Pass priority",
     "of": 3,
-    "then": 531
+    "then": 528
    },
    {
     "ask": [
@@ -6309,8 +6274,41 @@
      "Declare blockers: one choice for each creature that can block",
      "COMBAT_DECLARE_BLOCKERS"
     ],
-    "say": "Dinrova Horror 4/4: Block Olivia Voldaren's Myr Enforcer 4/4 [Affinity:Artifact] (attacking you) / Field Surgeon 1/1: Block Olivia Voldaren's Myr Enforcer 4/4 [Affinity:Artifact] (attacking you)",
-    "of": 9,
+    "say": "Dinrova Horror 4/4: Block Olivia Voldaren's Myr Enforcer 4/4 [Affinity for artifacts] #1 (attacking you) / Field Surgeon 1/1: Block Olivia Voldaren's Myr Enforcer 4/4 [Affinity for artifacts] #2 (attacking you)",
+    "of": 5,
+    "then": 529
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Olivia Voldaren's turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Cast Prismatic Strands {0}, Tap an untapped white creature you control from graveyard",
+    "of": 3,
+    "then": 530
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Olivia Voldaren's turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 531
+   },
+   {
+    "ask": [
+     "choose_entity",
+     "Prismatic Strands",
+     "Choose a color",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "white",
+    "of": 5,
     "then": 532
    },
    {
@@ -6320,9 +6318,54 @@
      "You have priority on Olivia Voldaren's turn: choose a play or pass",
      "COMBAT_DECLARE_BLOCKERS"
     ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 533
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN2"
+    ],
+    "if": {
+     "Play Seat of the Synod": -1,
+     "Pass priority (go on to the next step)": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Olivia Voldaren's turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 535
+   },
+   {
+    "ask": [
+     "declare_blockers",
+     "",
+     "Declare blockers: one choice for each creature that can block",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Dinrova Horror 4/4: Block Olivia Voldaren's Myr Enforcer 4/4 [Affinity for artifacts] (attacking you) / Field Surgeon 1/1: Block Olivia Voldaren's Myr Enforcer 4/4 [Affinity for artifacts] (attacking you)",
+    "of": 9,
+    "then": 536
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Olivia Voldaren's turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
     "say": "Cast Prismatic Strands {0}, Tap an untapped white creature you control from graveyard",
     "of": 3,
-    "then": 533
+    "then": 537
    },
    {
     "ask": [
@@ -6332,8 +6375,8 @@
      "COMBAT_DECLARE_BLOCKERS"
     ],
     "say": "Pass priority",
-    "of": 1,
-    "then": 534
+    "of": 2,
+    "then": 538
    },
    {
     "ask": [
@@ -6344,7 +6387,7 @@
     ],
     "say": "white",
     "of": 5,
-    "then": 535
+    "then": 539
    },
    {
     "ask": [
@@ -6354,8 +6397,8 @@
      "COMBAT_DECLARE_BLOCKERS"
     ],
     "say": "Pass priority",
-    "of": 1,
-    "then": 536
+    "of": 2,
+    "then": 540
    },
    {
     "ask": [
@@ -6365,11 +6408,11 @@
      "COMBAT_DAMAGE"
     ],
     "if": {
-     "0": 537,
-     "1": 538,
-     "2": 539,
-     "3": 540,
-     "4": 541
+     "0": 541,
+     "1": 542,
+     "2": 543,
+     "3": 544,
+     "4": 545
     }
    },
    {
@@ -6441,7 +6484,7 @@
     ],
     "say": "Pass priority",
     "of": 3,
-    "then": 543
+    "then": 547
    },
    {
     "ask": [
@@ -6450,9 +6493,9 @@
      "Declare blockers: one choice for each creature that can block",
      "COMBAT_DECLARE_BLOCKERS"
     ],
-    "say": "Dinrova Horror 4/4: Block Olivia Voldaren's Myr Enforcer 4/4 [Affinity:Artifact] (attacking you) / Field Surgeon 1/1: Block Olivia Voldaren's Myr Enforcer 4/4 [Affinity:Artifact] (attacking you)",
+    "say": "Dinrova Horror 4/4: Block Olivia Voldaren's Myr Enforcer 4/4 [Affinity for artifacts] (attacking you) / Field Surgeon 1/1: Block Olivia Voldaren's Myr Enforcer 4/4 [Affinity for artifacts] (attacking you)",
     "of": 4,
-    "then": 544
+    "then": 548
    },
    {
     "ask": [
@@ -6463,7 +6506,7 @@
     ],
     "say": "Pass priority",
     "of": 3,
-    "then": 545
+    "then": 549
    },
    {
     "ask": [
@@ -6473,11 +6516,11 @@
      "COMBAT_DAMAGE"
     ],
     "if": {
-     "0": 546,
-     "1": 547,
-     "2": 548,
-     "3": 549,
-     "4": 550
+     "0": 550,
+     "1": 551,
+     "2": 552,
+     "3": 553,
+     "4": 554
     }
    },
    {
@@ -6537,7 +6580,7 @@
     ],
     "say": "Pass priority",
     "of": 3,
-    "then": 551
+    "then": 555
    },
    {
     "ask": [
@@ -6548,7 +6591,7 @@
     ],
     "say": "Pass priority",
     "of": 3,
-    "then": 552
+    "then": 556
    },
    {
     "ask": [
@@ -6558,8 +6601,8 @@
      "MAIN2"
     ],
     "if": {
-     "Play Seat of the Synod": 499,
-     "Pass priority (go on to the next step)": 553
+     "Play Seat of the Synod": 503,
+     "Pass priority (go on to the next step)": 557
     }
    },
    {
@@ -6571,7 +6614,7 @@
     ],
     "say": "Pass priority",
     "of": 3,
-    "then": 554
+    "then": 558
    },
    {
     "ask": [
@@ -6593,7 +6636,7 @@
     ],
     "say": "Pass priority",
     "of": 3,
-    "then": 556
+    "then": 560
    },
    {
     "ask": [
@@ -6604,7 +6647,7 @@
     ],
     "say": "Dinrova Horror 4/4: Block Olivia Voldaren's Ardent Recruit 3/3 (attacking you) / Field Surgeon 1/1: Block Olivia Voldaren's Ardent Recruit 3/3 (attacking you)",
     "of": 4,
-    "then": 557
+    "then": 561
    },
    {
     "ask": [
@@ -6615,7 +6658,7 @@
     ],
     "say": "Pass priority",
     "of": 3,
-    "then": 558
+    "then": 562
    },
    {
     "ask": [
@@ -6625,10 +6668,10 @@
      "COMBAT_DAMAGE"
     ],
     "if": {
-     "0": 559,
-     "1": 560,
-     "2": 561,
-     "3": 562
+     "0": 563,
+     "1": 564,
+     "2": 565,
+     "3": 566
     }
    },
    {
@@ -6676,7 +6719,7 @@
     ],
     "say": "Pass priority",
     "of": 3,
-    "then": 563
+    "then": 567
    },
    {
     "ask": [
@@ -6687,7 +6730,7 @@
     ],
     "say": "Pass priority",
     "of": 3,
-    "then": 564
+    "then": 568
    },
    {
     "ask": [
@@ -6697,8 +6740,8 @@
      "MAIN2"
     ],
     "if": {
-     "Play Seat of the Synod": 507,
-     "Pass priority (go on to the next step)": 565
+     "Play Seat of the Synod": 511,
+     "Pass priority (go on to the next step)": 569
     }
    },
    {
@@ -6710,7 +6753,7 @@
     ],
     "say": "Pass priority",
     "of": 3,
-    "then": 566
+    "then": 570
    },
    {
     "ask": [
@@ -6732,7 +6775,7 @@
     ],
     "say": "Pass priority",
     "of": 3,
-    "then": 568
+    "then": 572
    },
    {
     "ask": [
@@ -6743,7 +6786,7 @@
     ],
     "say": "Pass priority",
     "of": 3,
-    "then": 569
+    "then": 573
    },
    {
     "ask": [
@@ -6753,8 +6796,8 @@
      "MAIN2"
     ],
     "if": {
-     "Play Seat of the Synod": 511,
-     "Pass priority (go on to the next step)": 570
+     "Play Seat of the Synod": 515,
+     "Pass priority (go on to the next step)": 574
     }
    },
    {
@@ -6766,7 +6809,7 @@
     ],
     "say": "Pass priority",
     "of": 3,
-    "then": 571
+    "then": 575
    },
    {
     "ask": [
@@ -6789,8 +6832,8 @@
    "Seat of the Synod"
   ],
   "library": "shown",
-  "runs": 668,
-  "opponents_questions": 103,
+  "runs": 745,
+  "opponents_questions": 91,
   "whole": true
  },
  "source": {

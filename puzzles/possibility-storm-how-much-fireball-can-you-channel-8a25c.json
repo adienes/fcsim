@@ -189,7 +189,8 @@
       "toughness": 15,
       "keywords": [
        "Flying",
-       "Annihilator:6"
+       "Protection from colored spells",
+       "Annihilator 6"
       ]
      },
      {
@@ -200,7 +201,7 @@
       "power": 12,
       "toughness": 12,
       "keywords": [
-       "Annihilator:4"
+       "Annihilator 4"
       ]
      },
      {
@@ -212,7 +213,7 @@
       "toughness": 10,
       "keywords": [
        "Indestructible",
-       "Annihilator:4"
+       "Annihilator 4"
       ]
      }
     ],

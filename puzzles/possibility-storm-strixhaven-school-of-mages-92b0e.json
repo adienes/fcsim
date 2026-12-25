@@ -346,7 +346,7 @@
       "power": 4,
       "toughness": 6,
       "keywords": [
-       "Mutate:2 W W",
+       "Mutate {2}{W}{W}",
        "Lifelink"
       ]
      },
@@ -360,7 +360,7 @@
       "keywords": [
        "Flying",
        "Lifelink",
-       "Hexproof:Planeswalker"
+       "Hexproof from planeswalkers"
       ]
      },
      {

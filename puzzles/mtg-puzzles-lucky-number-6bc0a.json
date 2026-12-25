@@ -1,0 +1,444 @@
+{
+ "id": "mtg-puzzles-lucky-number-6bc0a",
+ "scored": "won if the game is won before an opponent takes a turn, or by its draw from an empty library",
+ "to_move": "Breya",
+ "commander": [
+  "Breya, Etherium Shaper"
+ ],
+ "theme": "MTG Puzzles #06 - Lucky Number 13",
+ "shown": {
+  "hands": true,
+  "library": true
+ },
+ "view": {
+  "turn": 1,
+  "round": 6,
+  "phase": "CLEANUP",
+  "active_player": "Krenko",
+  "priority_player": "Krenko",
+  "viewer": "Breya",
+  "is_your_turn": false,
+  "players": [
+   {
+    "name": "Breya",
+    "life": 10,
+    "alive": true,
+    "hand_count": 1,
+    "library_count": 30,
+    "lands_played_this_turn": 0,
+    "max_land_plays": 1,
+    "command_zone": [
+     {
+      "id": 39,
+      "name": "Breya, Etherium Shaper",
+      "mana_cost": "{W}{U}{B}{R}",
+      "mana_value": 4,
+      "types": "Legendary Artifact Creature - Human",
+      "is_commander": true,
+      "times_cast": 4,
+      "text": "When Breya, Etherium Shaper enters, create two 1/1 blue Thopter artifact creature tokens with flying.\\n{2}, Sacrifice two artifacts: Choose one —\\n• Breya deals 3 damage to target player or planeswalker.\\n• Target creature gets -4/-4 until end of turn.\\n• You gain 5 life."
+     }
+    ],
+    "battlefield": [
+     {
+      "id": 32,
+      "name": "Oreskos Sun Guide",
+      "types": "Creature - Cat Monk",
+      "text": "Inspired — Whenever Oreskos Sun Guide becomes untapped, you gain 2 life.",
+      "tapped": true,
+      "power": 2,
+      "toughness": 2
+     },
+     {
+      "id": 33,
+      "name": "Nocturnal Feeder",
+      "types": "Creature - Vampire Rogue",
+      "text": "Flying\\nWhen Nocturnal Feeder dies, each opponent loses 2 life and you gain 2 life.",
+      "power": 2,
+      "toughness": 1,
+      "keywords": [
+       "Flying"
+      ]
+     },
+     {
+      "id": 34,
+      "name": "Axis of Mortality",
+      "types": "Enchantment",
+      "text": "At the beginning of your upkeep, you may have two target players exchange life totals."
+     },
+     {
+      "id": 35,
+      "name": "Triskaidekaphobia",
+      "types": "Enchantment",
+      "text": "At the beginning of your upkeep, choose one —\\n• Each player with exactly 13 life loses the game, then each player gains 1 life.\\n• Each player with exactly 13 life loses the game, then each player loses 1 life."
+     },
+     {
+      "id": 36,
+      "name": "Savai Triome",
+      "types": "Land - Mountain Plains Swamp",
+      "text": "({T}: Add {R}, {W}, or {B}.)\\nSavai Triome enters tapped.\\nCycling {3} ({3}, Discard this card: Draw a card.)",
+      "tapped": true,
+      "keywords": [
+       "Cycling {3}"
+      ]
+     },
+     {
+      "id": 37,
+      "name": "Savai Triome",
+      "types": "Land - Mountain Plains Swamp",
+      "text": "({T}: Add {R}, {W}, or {B}.)\\nSavai Triome enters tapped.\\nCycling {3} ({3}, Discard this card: Draw a card.)",
+      "tapped": true,
+      "keywords": [
+       "Cycling {3}"
+      ]
+     },
+     {
+      "id": 38,
+      "name": "Savai Triome",
+      "types": "Land - Mountain Plains Swamp",
+      "text": "({T}: Add {R}, {W}, or {B}.)\\nSavai Triome enters tapped.\\nCycling {3} ({3}, Discard this card: Draw a card.)",
+      "tapped": true,
+      "keywords": [
+       "Cycling {3}"
+      ]
+     }
+    ],
+    "lands_total": 3,
+    "lands_untapped": 0,
+    "mana_available": 0,
+    "graveyard": [],
+    "graveyard_count": 0,
+    "known_library": [
+     {
+      "name": "Opt",
+      "from_top": 1
+     },
+     {
+      "name": "Opt",
+      "from_bottom": 1
+     },
+     {
+      "name": "Opt",
+      "from_top": 2
+     },
+     {
+      "name": "Opt",
+      "from_bottom": 2
+     },
+     {
+      "name": "Opt",
+      "from_top": 3
+     },
+     {
+      "name": "Opt",
+      "from_bottom": 3
+     },
+     {
+      "name": "Opt",
+      "from_top": 4
+     },
+     {
+      "name": "Opt",
+      "from_bottom": 4
+     },
+     {
+      "name": "Opt",
+      "from_top": 5
+     },
+     {
+      "name": "Opt",
+      "from_bottom": 5
+     },
+     {
+      "name": "Opt",
+      "from_top": 6
+     },
+     {
+      "name": "Opt",
+      "from_bottom": 6
+     },
+     {
+      "name": "Opt",
+      "from_top": 7
+     },
+     {
+      "name": "Opt",
+      "from_bottom": 7
+     },
+     {
+      "name": "Opt",
+      "from_top": 8
+     },
+     {
+      "name": "Opt",
+      "from_bottom": 8
+     },
+     {
+      "name": "Opt",
+      "from_top": 9
+     },
+     {
+      "name": "Opt",
+      "from_bottom": 9
+     },
+     {
+      "name": "Opt",
+      "from_top": 10
+     },
+     {
+      "name": "Opt",
+      "from_bottom": 10
+     },
+     {
+      "name": "Opt",
+      "from_top": 11
+     },
+     {
+      "name": "Opt",
+      "from_bottom": 11
+     },
+     {
+      "name": "Opt",
+      "from_top": 12
+     },
+     {
+      "name": "Opt",
+      "from_bottom": 12
+     },
+     {
+      "name": "Opt",
+      "from_top": 13
+     },
+     {
+      "name": "Opt",
+      "from_bottom": 13
+     },
+     {
+      "name": "Opt",
+      "from_top": 14
+     },
+     {
+      "name": "Opt",
+      "from_bottom": 14
+     },
+     {
+      "name": "Opt",
+      "from_top": 15
+     },
+     {
+      "name": "Opt",
+      "from_bottom": 15
+     }
+    ]
+   },
+   {
+    "name": "Krenko",
+    "life": 14,
+    "alive": true,
+    "hand_count": 0,
+    "library_count": 10,
+    "lands_played_this_turn": 0,
+    "max_land_plays": 1,
+    "command_zone": [
+     {
+      "id": 53,
+      "name": "Krenko, Mob Boss",
+      "mana_cost": "{2}{R}{R}",
+      "mana_value": 4,
+      "types": "Legendary Creature - Goblin Warrior",
+      "is_commander": true,
+      "times_cast": 4,
+      "text": "{T}: Create X 1/1 red Goblin creature tokens, where X is the number of Goblins you control."
+     }
+    ],
+    "battlefield": [
+     {
+      "id": 52,
+      "name": "Bogardan Firefiend",
+      "types": "Creature - Elemental Spirit",
+      "text": "When Bogardan Firefiend dies, it deals 2 damage to target creature.",
+      "power": 2,
+      "toughness": 1
+     }
+    ],
+    "lands_total": 0,
+    "lands_untapped": 0,
+    "mana_available": 0,
+    "graveyard": [],
+    "graveyard_count": 0
+   }
+  ],
+  "hand": [
+   {
+    "id": 1,
+    "name": "Blazing Salvo",
+    "mana_cost": "{R}",
+    "mana_value": 1,
+    "types": "Instant",
+    "oracle_text": "Blazing Salvo deals 3 damage to target creature unless that creature's controller has Blazing Salvo deal 5 damage to them."
+   }
+  ],
+  "stack": [],
+  "recent_log": [],
+  "log_size": 3,
+  "known_texts": {
+   "Opt": "{U} [Instant] Scry 1.\\nDraw a card."
+  }
+ },
+ "kind": {
+  "opponents": 1,
+  "their_life": {
+   "Krenko": 14
+  },
+  "won_by": [
+   "combat damage"
+  ],
+  "plays": 2,
+  "questions": 2,
+  "extra_turns": 0,
+  "shuffles": 0,
+  "attack_wins": "no",
+  "forge_ai_wins_unopposed": false,
+  "random_wins_unopposed": "0/20"
+ },
+ "measure": {},
+ "proof": {
+  "book": [
+   {
+    "ask": [
+     "choose_cards",
+     "",
+     "Order your simultaneous triggers: list all of them, the first to resolve first",
+     "UPKEEP"
+    ],
+    "say": "Triskaidekaphobia (trigger) / Axis of Mortality (trigger) / Oreskos Sun Guide (trigger)",
+    "of": 6,
+    "then": 1
+   },
+   {
+    "ask": [
+     "choose_modes",
+     "Triskaidekaphobia",
+     "Choose modes",
+     "UPKEEP"
+    ],
+    "say": "Each player with exactly 13 life loses the game, then each player loses 1 life.",
+    "of": 2,
+    "then": 2
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "UPKEEP"
+    ],
+    "say": "Cast Blazing Salvo {R}",
+    "of": 2,
+    "then": 3
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Blazing Salvo",
+     "Choose targets",
+     "UPKEEP"
+    ],
+    "say": "Nocturnal Feeder 2/1 (yours, Battlefield)",
+    "of": 3,
+    "then": 4
+   },
+   {
+    "ask": [
+     "confirm",
+     "Blazing Salvo",
+     "Pay to prevent an effect",
+     "UPKEEP"
+    ],
+    "say": "Deal 5 damage to you",
+    "of": 2,
+    "then": 5
+   },
+   {
+    "ask": [
+     "confirm",
+     "Axis of Mortality",
+     "Use this optional triggered ability",
+     "UPKEEP"
+    ],
+    "say": "Yes: put it on the stack",
+    "of": 2,
+    "then": 6
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Nocturnal Feeder 2/1 [Flying]: Attack Krenko, 4 life, 1 untapped creature(s) / Oreskos Sun Guide 2/2: Attack Krenko, 4 life, 1 untapped creature(s)",
+    "of": 4,
+    "then": 7
+   },
+   {
+    "ask": [
+     "declare_blockers",
+     "",
+     "Declare blockers: one choice for each creature that can block",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Bogardan Firefiend 2/1: Block Breya's Oreskos Sun Guide 2/2 (attacking you)": -1,
+     "Bogardan Firefiend 2/1: Don't block": -1
+    }
+   }
+  ],
+  "cards": [
+   "Blazing Salvo"
+  ],
+  "library": "shown",
+  "runs": 6,
+  "opponents_questions": 1,
+  "whole": true
+ },
+ "source": {
+  "published": "MTG Puzzles #06 - Lucky Number 13",
+  "url": "https://mtgpuzzles.com/puzzle/6"
+ },
+ "position": {
+  "names": [
+   "Breya",
+   "Krenko"
+  ],
+  "round": 6,
+  "board": [
+   "turn=1",
+   "activeplayer=p1",
+   "activephase=CLEANUP",
+   "p0life=10",
+   "p0hand=Blazing Salvo",
+   "p0battlefield=Oreskos Sun Guide|Tapped;Nocturnal Feeder;Axis of Mortality;Triskaidekaphobia;Savai Triome|Tapped|NoETBTrigs;Savai Triome|Tapped|NoETBTrigs;Savai Triome|Tapped|NoETBTrigs",
+   "p0library=Opt;Opt;Opt;Opt;Opt;Opt;Opt;Opt;Opt;Opt;Opt;Opt;Opt;Opt;Opt;Opt;Opt;Opt;Opt;Opt;Opt;Opt;Opt;Opt;Opt;Opt;Opt;Opt;Opt;Opt",
+   "p1life=14",
+   "p1battlefield=Bogardan Firefiend",
+   "p1library=Plains;Island;Swamp;Mountain;Forest;Plains;Island;Swamp;Mountain;Forest",
+   "p0command=Breya, Etherium Shaper|IsCommander",
+   "p1command=Krenko, Mob Boss|IsCommander"
+  ],
+  "copies": [],
+  "commander_damage": [],
+  "commander_casts": [
+   {
+    "owner": 0,
+    "commander": "Breya, Etherium Shaper",
+    "n": 4
+   },
+   {
+    "owner": 1,
+    "commander": "Krenko, Mob Boss",
+    "n": 4
+   }
+  ]
+ }
+}

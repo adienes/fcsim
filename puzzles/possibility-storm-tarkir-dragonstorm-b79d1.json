@@ -1,0 +1,1552 @@
+{
+ "id": "possibility-storm-tarkir-dragonstorm-b79d1",
+ "scored": "won if the game is won before an opponent takes a turn, or by its draw from an empty library",
+ "to_move": "Narset",
+ "commander": [
+  "Narset, Enlightened Master"
+ ],
+ "theme": "Possibility Storm - Tarkir: Dragonstorm #02",
+ "shown": {
+  "hands": true,
+  "library": true
+ },
+ "view": {
+  "turn": 1,
+  "round": 6,
+  "phase": "MAIN1",
+  "active_player": "Narset",
+  "priority_player": "Narset",
+  "viewer": "Narset",
+  "is_your_turn": true,
+  "players": [
+   {
+    "name": "Narset",
+    "life": 20,
+    "alive": true,
+    "hand_count": 6,
+    "library_count": 30,
+    "lands_played_this_turn": 0,
+    "max_land_plays": 1,
+    "command_zone": [
+     {
+      "id": 46,
+      "name": "Narset, Enlightened Master",
+      "mana_cost": "{3}{U}{R}{W}",
+      "mana_value": 6,
+      "types": "Legendary Creature - Human Monk",
+      "is_commander": true,
+      "times_cast": 4,
+      "text": "First strike, hexproof\\nWhenever Narset, Enlightened Master attacks, exile the top four cards of your library. Until end of turn, you may cast noncreature spells from among those cards without paying their mana costs."
+     }
+    ],
+    "battlefield": [
+     {
+      "id": 37,
+      "name": "Voice of Victory",
+      "types": "Creature - Human Bard",
+      "text": "Mobilize 2 (Whenever this creature attacks, create two tapped and attacking 1/1 red Warrior creature tokens. Sacrifice them at the beginning of the next end step.)\\nYour opponents can't cast spells during your turn.",
+      "power": 1,
+      "toughness": 3,
+      "keywords": [
+       "Mobilize 2"
+      ]
+     },
+     {
+      "id": 38,
+      "name": "Fear of Burning Alive",
+      "types": "Enchantment Creature - Nightmare",
+      "text": "When Fear of Burning Alive enters, it deals 4 damage to each opponent.\\nDelirium — Whenever a source you control deals noncombat damage to an opponent, if there are four or more card types among cards in your graveyard, Fear of Burning Alive deals that amount of damage to target creature that player controls.",
+      "power": 4,
+      "toughness": 4
+     },
+     {
+      "id": 39,
+      "name": "Rescue Leopard",
+      "types": "Creature - Cat",
+      "text": "Whenever this creature becomes tapped, you may discard a card. If you do, draw a card.",
+      "power": 5,
+      "toughness": 3,
+      "counters": {
+       "+1/+1": 1
+      }
+     },
+     {
+      "id": 40,
+      "name": "Plains",
+      "types": "Basic Land - Plains",
+      "text": "({T}: Add {W}.)"
+     },
+     {
+      "id": 41,
+      "name": "Plains",
+      "types": "Basic Land - Plains",
+      "text": "({T}: Add {W}.)"
+     },
+     {
+      "id": 42,
+      "name": "Mountain",
+      "types": "Basic Land - Mountain",
+      "text": "({T}: Add {R}.)"
+     },
+     {
+      "id": 43,
+      "name": "Mountain",
+      "types": "Basic Land - Mountain",
+      "text": "({T}: Add {R}.)"
+     },
+     {
+      "id": 44,
+      "name": "Mountain",
+      "types": "Basic Land - Mountain",
+      "text": "({T}: Add {R}.)"
+     },
+     {
+      "id": 45,
+      "name": "Mountain",
+      "types": "Basic Land - Mountain",
+      "text": "({T}: Add {R}.)"
+     }
+    ],
+    "lands_total": 6,
+    "lands_untapped": 6,
+    "mana_available": 6,
+    "mana_sources": [
+     "Plains: {T}: Add {W}.",
+     "Plains: {T}: Add {W}.",
+     "Mountain: {T}: Add {R}.",
+     "Mountain: {T}: Add {R}.",
+     "Mountain: {T}: Add {R}.",
+     "Mountain: {T}: Add {R}."
+    ],
+    "graveyard": [],
+    "graveyard_count": 0,
+    "known_library": [
+     {
+      "name": "Opt",
+      "from_top": 1
+     },
+     {
+      "name": "Opt",
+      "from_bottom": 1
+     },
+     {
+      "name": "Opt",
+      "from_top": 2
+     },
+     {
+      "name": "Opt",
+      "from_bottom": 2
+     },
+     {
+      "name": "Opt",
+      "from_top": 3
+     },
+     {
+      "name": "Opt",
+      "from_bottom": 3
+     },
+     {
+      "name": "Opt",
+      "from_top": 4
+     },
+     {
+      "name": "Opt",
+      "from_bottom": 4
+     },
+     {
+      "name": "Opt",
+      "from_top": 5
+     },
+     {
+      "name": "Opt",
+      "from_bottom": 5
+     },
+     {
+      "name": "Opt",
+      "from_top": 6
+     },
+     {
+      "name": "Opt",
+      "from_bottom": 6
+     },
+     {
+      "name": "Opt",
+      "from_top": 7
+     },
+     {
+      "name": "Opt",
+      "from_bottom": 7
+     },
+     {
+      "name": "Opt",
+      "from_top": 8
+     },
+     {
+      "name": "Opt",
+      "from_bottom": 8
+     },
+     {
+      "name": "Opt",
+      "from_top": 9
+     },
+     {
+      "name": "Opt",
+      "from_bottom": 9
+     },
+     {
+      "name": "Opt",
+      "from_top": 10
+     },
+     {
+      "name": "Opt",
+      "from_bottom": 10
+     },
+     {
+      "name": "Opt",
+      "from_top": 11
+     },
+     {
+      "name": "Opt",
+      "from_bottom": 11
+     },
+     {
+      "name": "Opt",
+      "from_top": 12
+     },
+     {
+      "name": "Opt",
+      "from_bottom": 12
+     },
+     {
+      "name": "Opt",
+      "from_top": 13
+     },
+     {
+      "name": "Opt",
+      "from_bottom": 13
+     },
+     {
+      "name": "Opt",
+      "from_top": 14
+     },
+     {
+      "name": "Opt",
+      "from_bottom": 14
+     },
+     {
+      "name": "Opt",
+      "from_top": 15
+     },
+     {
+      "name": "Opt",
+      "from_bottom": 15
+     }
+    ]
+   },
+   {
+    "name": "Krenko",
+    "life": 13,
+    "alive": true,
+    "hand_count": 0,
+    "library_count": 10,
+    "lands_played_this_turn": 0,
+    "max_land_plays": 1,
+    "command_zone": [
+     {
+      "id": 62,
+      "name": "Krenko, Mob Boss",
+      "mana_cost": "{2}{R}{R}",
+      "mana_value": 4,
+      "types": "Legendary Creature - Goblin Warrior",
+      "is_commander": true,
+      "times_cast": 4,
+      "text": "{T}: Create X 1/1 red Goblin creature tokens, where X is the number of Goblins you control."
+     }
+    ],
+    "battlefield": [
+     {
+      "id": 59,
+      "name": "Altanak, the Thrice-Called",
+      "types": "Legendary Creature - Insect Beast",
+      "text": "Trample\\nWhenever Altanak, the Thrice-Called becomes the target of a spell or ability an opponent controls, draw a card.\\n{1}{G}, Discard Altanak, the Thrice-Called: Return target land card from your graveyard to the battlefield tapped.",
+      "power": 9,
+      "toughness": 9,
+      "keywords": [
+       "Trample"
+      ]
+     },
+     {
+      "id": 60,
+      "name": "Sage of the Skies",
+      "types": "Creature - Human Monk",
+      "text": "When you cast this spell, if you've cast another spell this turn, copy this spell. (The copy becomes a token.)\\nFlying, lifelink",
+      "power": 5,
+      "toughness": 6,
+      "keywords": [
+       "Flying",
+       "Lifelink"
+      ],
+      "counters": {
+       "+1/+1": 3
+      }
+     },
+     {
+      "id": 61,
+      "name": "Sage of the Skies",
+      "types": "Creature - Human Monk",
+      "text": "When you cast this spell, if you've cast another spell this turn, copy this spell. (The copy becomes a token.)\\nFlying, lifelink",
+      "power": 5,
+      "toughness": 6,
+      "keywords": [
+       "Flying",
+       "Lifelink"
+      ],
+      "counters": {
+       "+1/+1": 3
+      }
+     }
+    ],
+    "lands_total": 0,
+    "lands_untapped": 0,
+    "mana_available": 0,
+    "graveyard": [],
+    "graveyard_count": 0
+   }
+  ],
+  "hand": [
+   {
+    "id": 1,
+    "name": "Getaway Glamer",
+    "mana_cost": "{W}",
+    "mana_value": 1,
+    "types": "Instant",
+    "oracle_text": "Spree (Choose one or more additional costs.)\\n+ {1} — Exile target nontoken creature. Return it to the battlefield under its owner's control at the beginning of the next end step.\\n+ {2} — Destroy target creature if no other creature has greater power."
+   },
+   {
+    "id": 2,
+    "name": "Channeled Dragonfire",
+    "mana_cost": "{R}",
+    "mana_value": 1,
+    "types": "Sorcery",
+    "oracle_text": "Channeled Dragonfire deals 2 damage to any target.\\nHarmonize {5}{R}{R} (You may cast this card from your graveyard for its harmonize cost. You may tap a creature you control to reduce that cost by {X}, where X is its power. Then exile this spell.)"
+   },
+   {
+    "id": 3,
+    "name": "Razorkin Needlehead",
+    "mana_cost": "{R}{R}",
+    "mana_value": 2,
+    "types": "Creature - Human Assassin",
+    "oracle_text": "Razorkin Needlehead has first strike during your turn.\\nWhenever an opponent draws a card, Razorkin Needlehead deals 1 damage to them.",
+    "power": 2,
+    "toughness": 2
+   },
+   {
+    "id": 4,
+    "name": "Elspeth, Storm Slayer",
+    "mana_cost": "{3}{W}{W}",
+    "mana_value": 5,
+    "types": "Legendary Planeswalker - Elspeth",
+    "oracle_text": "If one or more tokens would be created under your control, twice that many of those tokens are created instead.\\n[+1]: Create a 1/1 white Soldier creature token.\\n[0]: Put a +1/+1 counter on each creature you control. Those creatures gain flying until your next turn.\\n[-3]: Destroy target creature an opponent controls with mana value 3 or greater."
+   },
+   {
+    "id": 5,
+    "name": "Reverberating Summons",
+    "mana_cost": "{1}{R}",
+    "mana_value": 2,
+    "types": "Enchantment",
+    "oracle_text": "At the beginning of each combat, if you've cast two or more spells this turn, this enchantment becomes a 3/3 Monk creature with haste in addition to its other types until end of turn.\\n{1}{R}, Discard your hand, Sacrifice this enchantment: Draw two cards."
+   },
+   {
+    "id": 6,
+    "name": "Mishra's Domination",
+    "mana_cost": "{1}{R}",
+    "mana_value": 2,
+    "types": "Enchantment - Aura",
+    "oracle_text": "Enchant creature\\nAs long as you control enchanted creature, it gets +2/+2. Otherwise, it can't block."
+   }
+  ],
+  "stack": [],
+  "recent_log": [],
+  "log_size": 3,
+  "known_texts": {
+   "Opt": "{U} [Instant] Scry 1.\\nDraw a card."
+  }
+ },
+ "kind": {
+  "opponents": 1,
+  "their_life": {
+   "Krenko": 13
+  },
+  "won_by": [
+   "an empty library"
+  ],
+  "plays": 4,
+  "questions": 10,
+  "extra_turns": 0,
+  "shuffles": 0,
+  "attack_wins": "no",
+  "forge_ai_wins_unopposed": false,
+  "random_wins_unopposed": "1/20"
+ },
+ "measure": {
+  "score": 0.0,
+  "bits": 0.0,
+  "decisions": 27,
+  "losing": 0,
+  "trapped": 0,
+  "plays": 3,
+  "forks": 1,
+  "first": [
+   7,
+   7
+  ],
+  "pages": 99
+ },
+ "proof": {
+  "book": [
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Mishra's Domination {1}{R}",
+    "of": 7,
+    "then": 1
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Mishra's Domination",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Rescue Leopard 5/3 (yours, Battlefield)",
+    "of": 5,
+    "then": 2
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 3
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority (go on to the next step)",
+    "of": 5,
+    "then": 4
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Fear of Burning Alive 4/4: Don't attack / Rescue Leopard 7/5: Attack Krenko, 13 life, 3 untapped creature(s) / Voice of Victory 1/3 [Mobilize 2]: Don't attack",
+    "of": 8,
+    "then": 5
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 6
+   },
+   {
+    "ask": [
+     "confirm",
+     "Rescue Leopard",
+     "Use this optional triggered ability",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Yes: put it on the stack",
+    "of": 2,
+    "then": 7
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "Rescue Leopard",
+     "Discard 1 to pay: Discard a card",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Elspeth, Storm Slayer {3}{W}{W} — Legendary Planeswalker - Elspeth",
+    "of": 5,
+    "then": 8
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 9
+   },
+   {
+    "ask": [
+     "declare_blockers",
+     "",
+     "Declare blockers: one choice for each creature that can block",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Altanak, the Thrice-Called 9/9 [Trample]: Block Narset's Rescue Leopard 7/5 (attacking you) / Sage of the Skies 5/6 [Flying, Lifelink]: Block Narset's Rescue Leopard 7/5 (attacking you) / Sage of the Skies 5/6 [Flying, Lifelink]: Block Narset's Rescue Leopard 7/5 (attacking you)": 10,
+     "Altanak, the Thrice-Called 9/9 [Trample]: Block Narset's Rescue Leopard 7/5 (attacking you) / Sage of the Skies 5/6 [Flying, Lifelink]: Block Narset's Rescue Leopard 7/5 (attacking you) / Sage of the Skies 5/6 [Flying, Lifelink]: Don't block": 28,
+     "Altanak, the Thrice-Called 9/9 [Trample]: Block Narset's Rescue Leopard 7/5 (attacking you) / Sage of the Skies 5/6 [Flying, Lifelink]: Don't block / Sage of the Skies 5/6 [Flying, Lifelink]: Don't block": 45,
+     "Altanak, the Thrice-Called 9/9 [Trample]: Don't block / Sage of the Skies 5/6 [Flying, Lifelink]: Block Narset's Rescue Leopard 7/5 (attacking you) / Sage of the Skies 5/6 [Flying, Lifelink]: Block Narset's Rescue Leopard 7/5 (attacking you)": 59,
+     "Altanak, the Thrice-Called 9/9 [Trample]: Don't block / Sage of the Skies 5/6 [Flying, Lifelink]: Block Narset's Rescue Leopard 7/5 (attacking you) / Sage of the Skies 5/6 [Flying, Lifelink]: Don't block": 76,
+     "Altanak, the Thrice-Called 9/9 [Trample]: Don't block / Sage of the Skies 5/6 [Flying, Lifelink]: Don't block / Sage of the Skies 5/6 [Flying, Lifelink]: Don't block": 92
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 11
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Rescue Leopard",
+     "Combat damage: 7 to divide among the blockers. How much to Altanak, the Thrice-Called 9/9 (Krenko's, Battlefield) (lethal is 9)?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "0",
+    "of": 8,
+    "then": 12
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Rescue Leopard",
+     "Combat damage: 7 to divide among the blockers. How much to Sage of the Skies 5/6 (Krenko's, Battlefield) (lethal is 6)?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "0",
+    "of": 8,
+    "then": 13
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Cast Razorkin Needlehead {R}{R}",
+    "of": 5,
+    "then": 14
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 15
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Cast Getaway Glamer {W}",
+    "of": 4,
+    "then": 16
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Getaway Glamer",
+     "Choose targets",
+     "MAIN2"
+    ],
+    "say": "Fear of Burning Alive 4/4 (yours, Battlefield)",
+    "of": 5,
+    "then": 17
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Fear of Burning Alive",
+     "Choose targets",
+     "END_OF_TURN"
+    ],
+    "say": "Altanak, the Thrice-Called 9/9 (Krenko's, Battlefield)",
+    "of": 2,
+    "then": 18
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Fear of Burning Alive",
+     "Choose targets",
+     "END_OF_TURN"
+    ],
+    "say": "Altanak, the Thrice-Called 9/9 (Krenko's, Battlefield)",
+    "of": 2,
+    "then": 19
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Fear of Burning Alive",
+     "Choose targets",
+     "END_OF_TURN"
+    ],
+    "say": "Altanak, the Thrice-Called 9/9 (Krenko's, Battlefield)",
+    "of": 2,
+    "then": 20
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Fear of Burning Alive",
+     "Choose targets",
+     "END_OF_TURN"
+    ],
+    "say": "Altanak, the Thrice-Called 9/9 (Krenko's, Battlefield)",
+    "of": 2,
+    "then": 21
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Fear of Burning Alive",
+     "Choose targets",
+     "END_OF_TURN"
+    ],
+    "say": "Altanak, the Thrice-Called 9/9 (Krenko's, Battlefield)",
+    "of": 2,
+    "then": 22
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Fear of Burning Alive",
+     "Choose targets",
+     "END_OF_TURN"
+    ],
+    "say": "Altanak, the Thrice-Called 9/9 (Krenko's, Battlefield)",
+    "of": 2,
+    "then": 23
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Fear of Burning Alive",
+     "Choose targets",
+     "END_OF_TURN"
+    ],
+    "say": "Altanak, the Thrice-Called 9/9 (Krenko's, Battlefield)",
+    "of": 2,
+    "then": 24
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Fear of Burning Alive",
+     "Choose targets",
+     "END_OF_TURN"
+    ],
+    "say": "Altanak, the Thrice-Called 9/9 (Krenko's, Battlefield)",
+    "of": 2,
+    "then": 25
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Fear of Burning Alive",
+     "Choose targets",
+     "END_OF_TURN"
+    ],
+    "say": "Altanak, the Thrice-Called 9/9 (Krenko's, Battlefield)",
+    "of": 2,
+    "then": 26
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Fear of Burning Alive",
+     "Choose targets",
+     "END_OF_TURN"
+    ],
+    "say": "Altanak, the Thrice-Called 9/9 (Krenko's, Battlefield)",
+    "of": 2,
+    "then": 27
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Fear of Burning Alive",
+     "Choose targets",
+     "END_OF_TURN"
+    ],
+    "say": "Altanak, the Thrice-Called 9/9 (Krenko's, Battlefield)",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 29
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Rescue Leopard",
+     "Combat damage: 7 to divide among the blockers. How much to Altanak, the Thrice-Called 9/9 (Krenko's, Battlefield) (lethal is 9)?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "0",
+    "of": 8,
+    "then": 30
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Cast Razorkin Needlehead {R}{R}",
+    "of": 5,
+    "then": 31
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 32
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Cast Getaway Glamer {W}",
+    "of": 4,
+    "then": 33
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Getaway Glamer",
+     "Choose targets",
+     "MAIN2"
+    ],
+    "say": "Fear of Burning Alive 4/4 (yours, Battlefield)",
+    "of": 5,
+    "then": 34
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Fear of Burning Alive",
+     "Choose targets",
+     "END_OF_TURN"
+    ],
+    "say": "Altanak, the Thrice-Called 9/9 (Krenko's, Battlefield)",
+    "of": 2,
+    "then": 35
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Fear of Burning Alive",
+     "Choose targets",
+     "END_OF_TURN"
+    ],
+    "say": "Altanak, the Thrice-Called 9/9 (Krenko's, Battlefield)",
+    "of": 2,
+    "then": 36
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Fear of Burning Alive",
+     "Choose targets",
+     "END_OF_TURN"
+    ],
+    "say": "Altanak, the Thrice-Called 9/9 (Krenko's, Battlefield)",
+    "of": 2,
+    "then": 37
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Fear of Burning Alive",
+     "Choose targets",
+     "END_OF_TURN"
+    ],
+    "say": "Altanak, the Thrice-Called 9/9 (Krenko's, Battlefield)",
+    "of": 2,
+    "then": 38
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Fear of Burning Alive",
+     "Choose targets",
+     "END_OF_TURN"
+    ],
+    "say": "Altanak, the Thrice-Called 9/9 (Krenko's, Battlefield)",
+    "of": 2,
+    "then": 39
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Fear of Burning Alive",
+     "Choose targets",
+     "END_OF_TURN"
+    ],
+    "say": "Altanak, the Thrice-Called 9/9 (Krenko's, Battlefield)",
+    "of": 2,
+    "then": 40
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Fear of Burning Alive",
+     "Choose targets",
+     "END_OF_TURN"
+    ],
+    "say": "Altanak, the Thrice-Called 9/9 (Krenko's, Battlefield)",
+    "of": 2,
+    "then": 41
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Fear of Burning Alive",
+     "Choose targets",
+     "END_OF_TURN"
+    ],
+    "say": "Altanak, the Thrice-Called 9/9 (Krenko's, Battlefield)",
+    "of": 2,
+    "then": 42
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Fear of Burning Alive",
+     "Choose targets",
+     "END_OF_TURN"
+    ],
+    "say": "Altanak, the Thrice-Called 9/9 (Krenko's, Battlefield)",
+    "of": 2,
+    "then": 43
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Fear of Burning Alive",
+     "Choose targets",
+     "END_OF_TURN"
+    ],
+    "say": "Altanak, the Thrice-Called 9/9 (Krenko's, Battlefield)",
+    "of": 2,
+    "then": 44
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Fear of Burning Alive",
+     "Choose targets",
+     "END_OF_TURN"
+    ],
+    "say": "Altanak, the Thrice-Called 9/9 (Krenko's, Battlefield)",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 46
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Cast Razorkin Needlehead {R}{R}",
+    "of": 5,
+    "then": 47
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 48
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Cast Getaway Glamer {W}",
+    "of": 4,
+    "then": 49
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Getaway Glamer",
+     "Choose targets",
+     "MAIN2"
+    ],
+    "say": "Fear of Burning Alive 4/4 (yours, Battlefield)",
+    "of": 5,
+    "then": 50
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Fear of Burning Alive",
+     "Choose targets",
+     "END_OF_TURN"
+    ],
+    "say": "Altanak, the Thrice-Called 9/9 (Krenko's, Battlefield)",
+    "of": 2,
+    "then": 51
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Fear of Burning Alive",
+     "Choose targets",
+     "END_OF_TURN"
+    ],
+    "say": "Altanak, the Thrice-Called 9/9 (Krenko's, Battlefield)",
+    "of": 2,
+    "then": 52
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Fear of Burning Alive",
+     "Choose targets",
+     "END_OF_TURN"
+    ],
+    "say": "Altanak, the Thrice-Called 9/9 (Krenko's, Battlefield)",
+    "of": 2,
+    "then": 53
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Fear of Burning Alive",
+     "Choose targets",
+     "END_OF_TURN"
+    ],
+    "say": "Altanak, the Thrice-Called 9/9 (Krenko's, Battlefield)",
+    "of": 2,
+    "then": 54
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Fear of Burning Alive",
+     "Choose targets",
+     "END_OF_TURN"
+    ],
+    "say": "Altanak, the Thrice-Called 9/9 (Krenko's, Battlefield)",
+    "of": 2,
+    "then": 55
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Fear of Burning Alive",
+     "Choose targets",
+     "END_OF_TURN"
+    ],
+    "say": "Altanak, the Thrice-Called 9/9 (Krenko's, Battlefield)",
+    "of": 2,
+    "then": 56
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Fear of Burning Alive",
+     "Choose targets",
+     "END_OF_TURN"
+    ],
+    "say": "Altanak, the Thrice-Called 9/9 (Krenko's, Battlefield)",
+    "of": 2,
+    "then": 57
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Fear of Burning Alive",
+     "Choose targets",
+     "END_OF_TURN"
+    ],
+    "say": "Altanak, the Thrice-Called 9/9 (Krenko's, Battlefield)",
+    "of": 2,
+    "then": 58
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Fear of Burning Alive",
+     "Choose targets",
+     "END_OF_TURN"
+    ],
+    "say": "Altanak, the Thrice-Called 9/9 (Krenko's, Battlefield)",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 60
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Rescue Leopard",
+     "Combat damage: 7 to divide among the blockers. How much to Sage of the Skies 5/6 (Krenko's, Battlefield) (lethal is 6)?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "0",
+    "of": 8,
+    "then": 61
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Cast Razorkin Needlehead {R}{R}",
+    "of": 5,
+    "then": 62
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 63
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Cast Getaway Glamer {W}",
+    "of": 4,
+    "then": 64
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Getaway Glamer",
+     "Choose targets",
+     "MAIN2"
+    ],
+    "say": "Fear of Burning Alive 4/4 (yours, Battlefield)",
+    "of": 5,
+    "then": 65
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Fear of Burning Alive",
+     "Choose targets",
+     "END_OF_TURN"
+    ],
+    "say": "Altanak, the Thrice-Called 9/9 (Krenko's, Battlefield)",
+    "of": 2,
+    "then": 66
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Fear of Burning Alive",
+     "Choose targets",
+     "END_OF_TURN"
+    ],
+    "say": "Altanak, the Thrice-Called 9/9 (Krenko's, Battlefield)",
+    "of": 2,
+    "then": 67
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Fear of Burning Alive",
+     "Choose targets",
+     "END_OF_TURN"
+    ],
+    "say": "Altanak, the Thrice-Called 9/9 (Krenko's, Battlefield)",
+    "of": 2,
+    "then": 68
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Fear of Burning Alive",
+     "Choose targets",
+     "END_OF_TURN"
+    ],
+    "say": "Altanak, the Thrice-Called 9/9 (Krenko's, Battlefield)",
+    "of": 2,
+    "then": 69
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Fear of Burning Alive",
+     "Choose targets",
+     "END_OF_TURN"
+    ],
+    "say": "Altanak, the Thrice-Called 9/9 (Krenko's, Battlefield)",
+    "of": 2,
+    "then": 70
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Fear of Burning Alive",
+     "Choose targets",
+     "END_OF_TURN"
+    ],
+    "say": "Altanak, the Thrice-Called 9/9 (Krenko's, Battlefield)",
+    "of": 2,
+    "then": 71
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Fear of Burning Alive",
+     "Choose targets",
+     "END_OF_TURN"
+    ],
+    "say": "Altanak, the Thrice-Called 9/9 (Krenko's, Battlefield)",
+    "of": 2,
+    "then": 72
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Fear of Burning Alive",
+     "Choose targets",
+     "END_OF_TURN"
+    ],
+    "say": "Altanak, the Thrice-Called 9/9 (Krenko's, Battlefield)",
+    "of": 2,
+    "then": 73
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Fear of Burning Alive",
+     "Choose targets",
+     "END_OF_TURN"
+    ],
+    "say": "Altanak, the Thrice-Called 9/9 (Krenko's, Battlefield)",
+    "of": 2,
+    "then": 74
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Fear of Burning Alive",
+     "Choose targets",
+     "END_OF_TURN"
+    ],
+    "say": "Altanak, the Thrice-Called 9/9 (Krenko's, Battlefield)",
+    "of": 2,
+    "then": 75
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Fear of Burning Alive",
+     "Choose targets",
+     "END_OF_TURN"
+    ],
+    "say": "Altanak, the Thrice-Called 9/9 (Krenko's, Battlefield)",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 77
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Cast Razorkin Needlehead {R}{R}",
+    "of": 5,
+    "then": 78
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 79
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Cast Getaway Glamer {W}",
+    "of": 4,
+    "then": 80
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Getaway Glamer",
+     "Choose targets",
+     "MAIN2"
+    ],
+    "say": "Fear of Burning Alive 4/4 (yours, Battlefield)",
+    "of": 5,
+    "then": 81
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Fear of Burning Alive",
+     "Choose targets",
+     "END_OF_TURN"
+    ],
+    "say": "Altanak, the Thrice-Called 9/9 (Krenko's, Battlefield)",
+    "of": 2,
+    "then": 82
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Fear of Burning Alive",
+     "Choose targets",
+     "END_OF_TURN"
+    ],
+    "say": "Altanak, the Thrice-Called 9/9 (Krenko's, Battlefield)",
+    "of": 2,
+    "then": 83
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Fear of Burning Alive",
+     "Choose targets",
+     "END_OF_TURN"
+    ],
+    "say": "Altanak, the Thrice-Called 9/9 (Krenko's, Battlefield)",
+    "of": 2,
+    "then": 84
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Fear of Burning Alive",
+     "Choose targets",
+     "END_OF_TURN"
+    ],
+    "say": "Altanak, the Thrice-Called 9/9 (Krenko's, Battlefield)",
+    "of": 2,
+    "then": 85
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Fear of Burning Alive",
+     "Choose targets",
+     "END_OF_TURN"
+    ],
+    "say": "Altanak, the Thrice-Called 9/9 (Krenko's, Battlefield)",
+    "of": 2,
+    "then": 86
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Fear of Burning Alive",
+     "Choose targets",
+     "END_OF_TURN"
+    ],
+    "say": "Altanak, the Thrice-Called 9/9 (Krenko's, Battlefield)",
+    "of": 2,
+    "then": 87
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Fear of Burning Alive",
+     "Choose targets",
+     "END_OF_TURN"
+    ],
+    "say": "Altanak, the Thrice-Called 9/9 (Krenko's, Battlefield)",
+    "of": 2,
+    "then": 88
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Fear of Burning Alive",
+     "Choose targets",
+     "END_OF_TURN"
+    ],
+    "say": "Altanak, the Thrice-Called 9/9 (Krenko's, Battlefield)",
+    "of": 2,
+    "then": 89
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Fear of Burning Alive",
+     "Choose targets",
+     "END_OF_TURN"
+    ],
+    "say": "Altanak, the Thrice-Called 9/9 (Krenko's, Battlefield)",
+    "of": 2,
+    "then": 90
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Fear of Burning Alive",
+     "Choose targets",
+     "END_OF_TURN"
+    ],
+    "say": "Altanak, the Thrice-Called 9/9 (Krenko's, Battlefield)",
+    "of": 2,
+    "then": 91
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Fear of Burning Alive",
+     "Choose targets",
+     "END_OF_TURN"
+    ],
+    "say": "Altanak, the Thrice-Called 9/9 (Krenko's, Battlefield)",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 93
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Cast Channeled Dragonfire {R}",
+    "of": 5,
+    "then": 94
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Channeled Dragonfire",
+     "Choose targets",
+     "MAIN2"
+    ],
+    "say": "Krenko, 6 life",
+    "of": 7,
+    "then": 95
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 96
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Cast Getaway Glamer {W}",
+    "of": 4,
+    "then": 97
+   },
+   {
+    "ask": [
+     "choose_modes",
+     "Getaway Glamer",
+     "Choose modes",
+     "MAIN2"
+    ],
+    "say": "Exile target nontoken creature. Return it to the battlefield under its owner's control at the beginning of the next end step.",
+    "of": 2,
+    "then": 98
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Getaway Glamer",
+     "Choose targets",
+     "MAIN2"
+    ],
+    "say": "Fear of Burning Alive 4/4 (yours, Battlefield)",
+    "of": 5,
+    "then": -1
+   }
+  ],
+  "cards": [
+   "Channeled Dragonfire",
+   "Getaway Glamer",
+   "Mishra's Domination",
+   "Razorkin Needlehead"
+  ],
+  "library": "shown",
+  "runs": 18,
+  "opponents_questions": 1,
+  "whole": true
+ },
+ "source": {
+  "published": "Possibility Storm - Tarkir: Dragonstorm #02",
+  "url": "https://i2.wp.com/www.possibilitystorm.com/wp-content/uploads/2025/04/latest-scaled.jpg?ssl=1"
+ },
+ "position": {
+  "names": [
+   "Narset",
+   "Krenko"
+  ],
+  "round": 6,
+  "board": [
+   "turn=1",
+   "activeplayer=p0",
+   "activephase=MAIN1",
+   "p0life=20",
+   "p0hand=Getaway Glamer;Channeled Dragonfire;Razorkin Needlehead;Elspeth, Storm Slayer;Reverberating Summons;Mishra's Domination",
+   "p0library=Opt;Opt;Opt;Opt;Opt;Opt;Opt;Opt;Opt;Opt;Opt;Opt;Opt;Opt;Opt;Opt;Opt;Opt;Opt;Opt;Opt;Opt;Opt;Opt;Opt;Opt;Opt;Opt;Opt;Opt",
+   "p0battlefield=Voice of Victory;Fear of Burning Alive;Rescue Leopard|Counters:P1P1=1;Plains;Plains;Mountain;Mountain;Mountain;Mountain",
+   "p1life=13",
+   "p1battlefield=Altanak, the Thrice-Called;Sage of the Skies|Counters:P1P1=3;Sage of the Skies|Counters:P1P1=3",
+   "p1library=Plains;Island;Swamp;Mountain;Forest;Plains;Island;Swamp;Mountain;Forest",
+   "p0command=Narset, Enlightened Master|IsCommander",
+   "p1command=Krenko, Mob Boss|IsCommander"
+  ],
+  "copies": [],
+  "commander_damage": [],
+  "commander_casts": [
+   {
+    "owner": 0,
+    "commander": "Narset, Enlightened Master",
+    "n": 4
+   },
+   {
+    "owner": 1,
+    "commander": "Krenko, Mob Boss",
+    "n": 4
+   }
+  ]
+ }
+}

@@ -1,0 +1,1599 @@
+{
+ "id": "possibility-storm-streets-of-new-capenna-521ac",
+ "scored": "won if the game is won before an opponent takes a turn, or by its draw from an empty library",
+ "to_move": "Korvold",
+ "commander": [
+  "Korvold, Fae-Cursed King"
+ ],
+ "theme": "Possibility Storm - Streets of New Capenna #03",
+ "shown": {
+  "hands": true,
+  "library": true
+ },
+ "view": {
+  "turn": 1,
+  "round": 6,
+  "phase": "MAIN1",
+  "active_player": "Korvold",
+  "priority_player": "Korvold",
+  "viewer": "Korvold",
+  "is_your_turn": true,
+  "players": [
+   {
+    "name": "Korvold",
+    "life": 20,
+    "alive": true,
+    "hand_count": 6,
+    "library_count": 5,
+    "lands_played_this_turn": 0,
+    "max_land_plays": 1,
+    "command_zone": [
+     {
+      "id": 24,
+      "name": "Korvold, Fae-Cursed King",
+      "mana_cost": "{2}{B}{R}{G}",
+      "mana_value": 5,
+      "types": "Legendary Creature - Dragon Noble",
+      "is_commander": true,
+      "times_cast": 4,
+      "text": "Flying\\nWhenever Korvold, Fae-Cursed King enters or attacks, sacrifice another permanent.\\nWhenever you sacrifice a permanent, put a +1/+1 counter on Korvold and draw a card."
+     }
+    ],
+    "battlefield": [
+     {
+      "id": 12,
+      "name": "Howlpack Avenger",
+      "types": "Creature - Werewolf",
+      "text": "Whenever a permanent you control is dealt damage, Howlpack Avenger deals that much damage to any target.\\n{1}{R}: Howlpack Avenger gets +2/+0 until end of turn.\\nNightbound (If a player casts at least two spells during their own turn, it becomes day next turn.)",
+      "power": 4,
+      "toughness": 4,
+      "keywords": [
+       "Nightbound"
+      ]
+     },
+     {
+      "id": 13,
+      "name": "Pyre-Sledge Arsonist",
+      "types": "Creature - Lizard Shaman",
+      "text": "{1}, {T}: Pyre-Sledge Arsonist deals X damage to any target, where X is the number of permanents you've sacrificed this turn.",
+      "power": 2,
+      "toughness": 2
+     },
+     {
+      "id": 14,
+      "name": "Jaxis, the Troublemaker",
+      "types": "Legendary Creature - Human Warrior",
+      "text": "{R}, {T}, Discard a card: Create a token that's a copy of another target creature you control. It gains haste and \"When this creature dies, draw a card.\" Sacrifice it at the beginning of the next end step. Activate only as a sorcery.\\nBlitz {1}{R} (If you cast this spell for its blitz cost, it gains haste and \"When this creature dies, draw a card.\" Sacrifice it at the beginning of the next end step.)",
+      "power": 2,
+      "toughness": 3,
+      "keywords": [
+       "Blitz {1}{R}"
+      ]
+     },
+     {
+      "id": 15,
+      "name": "Xorn",
+      "types": "Creature - Elemental",
+      "text": "If you would create one or more Treasure tokens, instead create those tokens plus an additional Treasure token.",
+      "power": 3,
+      "toughness": 2
+     },
+     {
+      "id": 16,
+      "name": "Treasure Vault",
+      "types": "Artifact Land",
+      "text": "{T}: Add {C}.\\n{X}{X}, {T}, Sacrifice Treasure Vault: Create X Treasure tokens."
+     },
+     {
+      "id": 17,
+      "name": "Treasure Vault",
+      "types": "Artifact Land",
+      "text": "{T}: Add {C}.\\n{X}{X}, {T}, Sacrifice Treasure Vault: Create X Treasure tokens."
+     },
+     {
+      "id": 18,
+      "name": "Ziatora's Proving Ground",
+      "types": "Land - Swamp Mountain Forest",
+      "text": "({T}: Add {B}, {R}, or {G}.)\\nZiatora's Proving Ground enters tapped.\\nCycling {3} ({3}, Discard this card: Draw a card.)",
+      "keywords": [
+       "Cycling {3}"
+      ]
+     },
+     {
+      "id": 19,
+      "name": "Ziatora's Proving Ground",
+      "types": "Land - Swamp Mountain Forest",
+      "text": "({T}: Add {B}, {R}, or {G}.)\\nZiatora's Proving Ground enters tapped.\\nCycling {3} ({3}, Discard this card: Draw a card.)",
+      "keywords": [
+       "Cycling {3}"
+      ]
+     },
+     {
+      "id": 20,
+      "name": "Ziatora's Proving Ground",
+      "types": "Land - Swamp Mountain Forest",
+      "text": "({T}: Add {B}, {R}, or {G}.)\\nZiatora's Proving Ground enters tapped.\\nCycling {3} ({3}, Discard this card: Draw a card.)",
+      "keywords": [
+       "Cycling {3}"
+      ]
+     },
+     {
+      "id": 21,
+      "name": "Rockfall Vale",
+      "types": "Land",
+      "text": "Rockfall Vale enters tapped unless you control two or more other lands.\\n{T}: Add {R} or {G}."
+     },
+     {
+      "id": 22,
+      "name": "Rockfall Vale",
+      "types": "Land",
+      "text": "Rockfall Vale enters tapped unless you control two or more other lands.\\n{T}: Add {R} or {G}."
+     },
+     {
+      "id": 23,
+      "name": "Rockfall Vale",
+      "types": "Land",
+      "text": "Rockfall Vale enters tapped unless you control two or more other lands.\\n{T}: Add {R} or {G}."
+     }
+    ],
+    "lands_total": 8,
+    "lands_untapped": 8,
+    "mana_available": 8,
+    "mana_sources": [
+     "Treasure Vault: {T}: Add {C}.",
+     "Treasure Vault: {T}: Add {C}.",
+     "Ziatora's Proving Ground: {T}: Add {B}. / {T}: Add {R}. / {T}: Add {G}.",
+     "Ziatora's Proving Ground: {T}: Add {B}. / {T}: Add {R}. / {T}: Add {G}.",
+     "Ziatora's Proving Ground: {T}: Add {B}. / {T}: Add {R}. / {T}: Add {G}.",
+     "Rockfall Vale: {T}: Add {R} or {G}.",
+     "Rockfall Vale: {T}: Add {R} or {G}.",
+     "Rockfall Vale: {T}: Add {R} or {G}."
+    ],
+    "graveyard": [],
+    "graveyard_count": 0,
+    "known_library": [
+     {
+      "name": "Plains",
+      "from_top": 1
+     },
+     {
+      "name": "Forest",
+      "from_bottom": 1
+     },
+     {
+      "name": "Island",
+      "from_top": 2
+     },
+     {
+      "name": "Mountain",
+      "from_bottom": 2
+     },
+     {
+      "name": "Swamp",
+      "from_top": 3
+     }
+    ]
+   },
+   {
+    "name": "Tymna the Weaver",
+    "life": 200,
+    "alive": true,
+    "hand_count": 0,
+    "library_count": 10,
+    "lands_played_this_turn": 0,
+    "max_land_plays": 1,
+    "command_zone": [
+     {
+      "id": 39,
+      "name": "Tymna the Weaver",
+      "mana_cost": "{1}{W}{B}",
+      "mana_value": 3,
+      "types": "Legendary Creature - Human Cleric",
+      "is_commander": true,
+      "times_cast": 4,
+      "text": "Lifelink\\nAt the beginning of each of your postcombat main phases, you may pay X life, where X is the number of opponents that were dealt combat damage this turn. If you do, draw X cards.\\nPartner (You can have two commanders if both have partner.)"
+     }
+    ],
+    "battlefield": [
+     {
+      "id": 37,
+      "name": "Wingshield Agent",
+      "types": "Creature - Human Soldier",
+      "text": "Wingshield Agent enters with a shield counter on it. (If it would be dealt damage or destroyed, remove a shield counter from it instead.)\\nWhenever Wingshield Agent attacks, up to one other target creature gains flying until end of turn.",
+      "power": 2,
+      "toughness": 3
+     },
+     {
+      "id": 38,
+      "name": "Pugnacious Pugilist",
+      "types": "Creature - Ogre Warrior",
+      "text": "Whenever Pugnacious Pugilist attacks, create a tapped and attacking 1/1 red Devil creature token with \"When this token dies, it deals 1 damage to any target.\"\\nBlitz {3}{R} (If you cast this spell for its blitz cost, it gains haste and \"When this creature dies, draw a card.\" Sacrifice it at the beginning of the next end step.)",
+      "power": 4,
+      "toughness": 4,
+      "keywords": [
+       "Blitz {3}{R}"
+      ]
+     },
+     {
+      "id": 44,
+      "name": "Citizen Token",
+      "types": "Creature - Citizen",
+      "power": 1,
+      "toughness": 1
+     },
+     {
+      "id": 47,
+      "name": "Citizen Token",
+      "types": "Creature - Citizen",
+      "power": 1,
+      "toughness": 1
+     },
+     {
+      "id": 50,
+      "name": "Citizen Token",
+      "types": "Creature - Citizen",
+      "power": 1,
+      "toughness": 1
+     },
+     {
+      "id": 53,
+      "name": "Citizen Token",
+      "types": "Creature - Citizen",
+      "power": 1,
+      "toughness": 1
+     }
+    ],
+    "lands_total": 0,
+    "lands_untapped": 0,
+    "mana_available": 0,
+    "graveyard": [],
+    "graveyard_count": 0
+   }
+  ],
+  "hand": [
+   {
+    "id": 1,
+    "name": "Exponential Growth",
+    "mana_cost": "{X}{X}{G}{G}",
+    "mana_value": 2,
+    "types": "Sorcery",
+    "oracle_text": "Until end of turn, double target creature's power X times."
+   },
+   {
+    "id": 2,
+    "name": "Wayward Guide-Beast",
+    "mana_cost": "{R}",
+    "mana_value": 1,
+    "types": "Creature - Beast",
+    "oracle_text": "Trample, haste\\nWhenever Wayward Guide-Beast deals combat damage to a player, return a land you control to its owner's hand.",
+    "power": 2,
+    "toughness": 2
+   },
+   {
+    "id": 3,
+    "name": "Ognis, the Dragon's Lash",
+    "mana_cost": "{1}{B/R}{R}{R/G}",
+    "mana_value": 4,
+    "types": "Legendary Creature - Lizard Warrior",
+    "oracle_text": "Haste\\nWhenever a creature you control with haste attacks, create a tapped Treasure token.",
+    "power": 3,
+    "toughness": 3
+   },
+   {
+    "id": 4,
+    "name": "Stimulus Package",
+    "mana_cost": "{2}{R}{G}",
+    "mana_value": 4,
+    "types": "Enchantment",
+    "oracle_text": "When Stimulus Package enters, create two Treasure tokens. (They're artifacts with \"{T}, Sacrifice this token: Add one mana of any color.\")\\nSacrifice a Treasure: Create a 1/1 green and white Citizen creature token."
+   },
+   {
+    "id": 5,
+    "name": "Exhibition Magician",
+    "mana_cost": "{2}{R}",
+    "mana_value": 3,
+    "types": "Creature - Human Wizard",
+    "oracle_text": "When Exhibition Magician enters, choose one —\\n• Create a 1/1 green and white Citizen creature token.\\n• Create a Treasure token. (It's an artifact with \"{T}, Sacrifice this token: Add one mana of any color.\")",
+    "power": 2,
+    "toughness": 1
+   },
+   {
+    "id": 6,
+    "name": "Prizefight",
+    "mana_cost": "{1}{G}",
+    "mana_value": 2,
+    "types": "Instant",
+    "oracle_text": "Target creature you control fights target creature you don't control. (Each deals damage equal to its power to the other.)\\nCreate a Treasure token. (It's an artifact with \"{T}, Sacrifice this token: Add one mana of any color.\")"
+   }
+  ],
+  "stack": [],
+  "recent_log": [],
+  "log_size": 10
+ },
+ "kind": {
+  "opponents": 1,
+  "their_life": {
+   "Tymna the Weaver": 200
+  },
+  "won_by": [
+   "damage from spells and abilities"
+  ],
+  "plays": 15,
+  "questions": 55,
+  "extra_turns": 0,
+  "shuffles": 0,
+  "attack_wins": "no",
+  "forge_ai_wins_unopposed": false,
+  "random_wins_unopposed": "0/20"
+ },
+ "measure": {},
+ "proof": {
+  "book": [
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Stimulus Package {2}{R}{G}",
+    "of": 12,
+    "then": 1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 5,
+    "then": 2
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 5,
+    "then": 3
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Exhibition Magician {2}{R}",
+    "of": 12,
+    "then": 4
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 6,
+    "then": 5
+   },
+   {
+    "ask": [
+     "choose_modes",
+     "Exhibition Magician",
+     "Choose modes",
+     "MAIN1"
+    ],
+    "say": "Create a Treasure token. (It's an artifact with \"{T}, Sacrifice this token: Add one mana of any color.\")",
+    "of": 2,
+    "then": 6
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 6,
+    "then": 7
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Activate Jaxis, the Troublemaker: {R}, {T}, Discard a card: Create a token that's a copy of another target creature you control. It gains haste and \"When this creature dies, draw a card.\" Sacrifice it at the beginning of the next end step. Activate only as a sorcery.",
+    "of": 10,
+    "then": 8
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Jaxis, the Troublemaker",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Howlpack Avenger 4/4 (yours, Battlefield)",
+    "of": 4,
+    "then": 9
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "Jaxis, the Troublemaker",
+     "Discard 1 to pay: Discard a card",
+     "MAIN1"
+    ],
+    "say": "Exponential Growth {X}{X}{G}{G} — Sorcery",
+    "of": 4,
+    "then": 10
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 6,
+    "then": 11
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Wayward Guide-Beast {R}",
+    "of": 9,
+    "then": 12
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 7,
+    "then": 13
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Prizefight {1}{G}",
+    "of": 8,
+    "then": 14
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Prizefight",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Howlpack Avenger 4/4 (yours, Battlefield) [Haste, draw a card., has: When this creature dies, token]",
+    "of": 7,
+    "then": 15
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Prizefight",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Citizen Token 1/1 (Tymna the Weaver's, Battlefield) (4 copies)",
+    "of": 3,
+    "then": 16
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 6,
+    "then": 17
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Howlpack Avenger",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Howlpack Avenger 4/4 (yours, Battlefield) [1 damage, Haste, draw a card., has: When this creature dies, token]",
+    "of": 12,
+    "then": 18
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Howlpack Avenger",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Citizen Token 1/1 (Tymna the Weaver's, Battlefield) (3 copies)",
+    "of": 12,
+    "then": 19
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 6,
+    "then": 20
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 6,
+    "then": 21
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Howlpack Avenger",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Howlpack Avenger 4/4 (yours, Battlefield) [2 damage, Haste, draw a card., has: When this creature dies, token]",
+    "of": 12,
+    "then": 22
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Howlpack Avenger",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Citizen Token 1/1 (Tymna the Weaver's, Battlefield) (2 copies)",
+    "of": 12,
+    "then": 23
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 6,
+    "then": 24
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 6,
+    "then": 25
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Howlpack Avenger",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Xorn 3/2 (yours, Battlefield)",
+    "of": 12,
+    "then": 26
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Howlpack Avenger",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Citizen Token 1/1 (Tymna the Weaver's, Battlefield)",
+    "of": 12,
+    "then": 27
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 6,
+    "then": 28
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 6,
+    "then": 29
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Howlpack Avenger",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Jaxis, the Troublemaker 2/3 (yours, Battlefield)",
+    "of": 11,
+    "then": 30
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Howlpack Avenger",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Wingshield Agent 2/3 (Tymna the Weaver's, Battlefield)",
+    "of": 11,
+    "then": 31
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 6,
+    "then": 32
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 6,
+    "then": 33
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Howlpack Avenger",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Jaxis, the Troublemaker 2/3 (yours, Battlefield)",
+    "of": 11,
+    "then": 34
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Howlpack Avenger",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Wingshield Agent 2/3 (Tymna the Weaver's, Battlefield)",
+    "of": 11,
+    "then": 35
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 6,
+    "then": 36
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 6,
+    "then": 37
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Howlpack Avenger",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Pyre-Sledge Arsonist 2/2 (yours, Battlefield)",
+    "of": 11,
+    "then": 38
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Howlpack Avenger",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Wingshield Agent 2/3 (Tymna the Weaver's, Battlefield)",
+    "of": 11,
+    "then": 39
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 6,
+    "then": 40
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 6,
+    "then": 41
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Howlpack Avenger",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Wayward Guide-Beast 2/2 (yours, Battlefield)",
+    "of": 10,
+    "then": 42
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Howlpack Avenger",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Pugnacious Pugilist 4/4 (Tymna the Weaver's, Battlefield)",
+    "of": 10,
+    "then": 43
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 6,
+    "then": 44
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 6,
+    "then": 45
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Howlpack Avenger",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Howlpack Avenger 4/4 (yours, Battlefield)",
+    "of": 10,
+    "then": 46
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Howlpack Avenger",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Pugnacious Pugilist 4/4 (Tymna the Weaver's, Battlefield)",
+    "of": 10,
+    "then": 47
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 6,
+    "then": 48
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 6,
+    "then": 49
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Howlpack Avenger",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Howlpack Avenger 4/4 (yours, Battlefield) [1 damage]",
+    "of": 10,
+    "then": 50
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Howlpack Avenger",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Pugnacious Pugilist 4/4 (Tymna the Weaver's, Battlefield)",
+    "of": 10,
+    "then": 51
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 6,
+    "then": 52
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 6,
+    "then": 53
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Howlpack Avenger",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Howlpack Avenger 4/4 (yours, Battlefield) [2 damage]",
+    "of": 10,
+    "then": 54
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Howlpack Avenger",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Pugnacious Pugilist 4/4 (Tymna the Weaver's, Battlefield)",
+    "of": 10,
+    "then": 55
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 6,
+    "then": 56
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 6,
+    "then": 57
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Howlpack Avenger",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Tymna the Weaver, 200 life",
+    "of": 9,
+    "then": 58
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Howlpack Avenger",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Tymna the Weaver, 200 life",
+    "of": 9,
+    "then": 59
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 6,
+    "then": 60
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 6,
+    "then": 61
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Ognis, the Dragon's Lash {1}{B/R}{R}{R/G}",
+    "of": 7,
+    "then": 62
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Howlpack Avenger 4/4 [Haste, Nightbound]: Attack Tymna the Weaver, 198 life, 0 untapped creature(s) / Howlpack Avenger 4/4 [Nightbound]: Attack Tymna the Weaver, 198 life, 0 untapped creature(s) / Ognis, the Dragon's Lash 3/3 [Haste]: Attack Tymna the Weaver, 198 life, 0 untapped creature(s) / Pyre-Sledge Arsonist 2/2: Don't attack / Wayward Guide-Beast 2/2 [Haste, Trample]: Attack Tymna the Weaver, 198 life, 0 untapped creature(s) / Xorn 3/2: Attack Tymna the Weaver, 198 life, 0 untapped creature(s)",
+    "of": 60,
+    "then": 63
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 64
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 65
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 66
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 67
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 68
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "Wayward Guide-Beast",
+     "Select a land you control to return to its owner's hand",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "Rockfall Vale — Land (3 copies)",
+    "of": 3,
+    "then": 69
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Play Rockfall Vale",
+    "of": 3,
+    "then": 70
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Activate Stimulus Package: Sacrifice a Treasure: Create a 1/1 green and white Citizen creature token.",
+    "of": 3,
+    "then": 71
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 72
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Activate Stimulus Package: Sacrifice a Treasure: Create a 1/1 green and white Citizen creature token.",
+    "of": 3,
+    "then": 73
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 74
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Activate Stimulus Package: Sacrifice a Treasure: Create a 1/1 green and white Citizen creature token.",
+    "of": 3,
+    "then": 75
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 76
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Activate Stimulus Package: Sacrifice a Treasure: Create a 1/1 green and white Citizen creature token.",
+    "of": 3,
+    "then": 77
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 78
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Activate Stimulus Package: Sacrifice a Treasure: Create a 1/1 green and white Citizen creature token.",
+    "of": 3,
+    "then": 79
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 80
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Activate Stimulus Package: Sacrifice a Treasure: Create a 1/1 green and white Citizen creature token.",
+    "of": 3,
+    "then": 81
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 82
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Activate Pyre-Sledge Arsonist: {1}, {T}: CARDNAME deals X damage to any target, where X is the number of permanents you've sacrificed this turn.",
+    "of": 2,
+    "then": 83
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Pyre-Sledge Arsonist",
+     "Choose targets",
+     "MAIN2"
+    ],
+    "say": "Citizen Token 1/1 (yours, Battlefield) (6 copies)",
+    "of": 11,
+    "then": 84
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Howlpack Avenger",
+     "Choose targets",
+     "MAIN2"
+    ],
+    "say": "Tymna the Weaver, 182 life",
+    "of": 11,
+    "then": 85
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Howlpack Avenger",
+     "Choose targets",
+     "MAIN2"
+    ],
+    "say": "Citizen Token 1/1 (yours, Battlefield) (5 copies)",
+    "of": 11,
+    "then": 86
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Howlpack Avenger",
+     "Choose targets",
+     "MAIN2"
+    ],
+    "say": "Tymna the Weaver, 182 life",
+    "of": 11,
+    "then": 87
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Howlpack Avenger",
+     "Choose targets",
+     "MAIN2"
+    ],
+    "say": "Citizen Token 1/1 (yours, Battlefield) (4 copies)",
+    "of": 11,
+    "then": 88
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Howlpack Avenger",
+     "Choose targets",
+     "MAIN2"
+    ],
+    "say": "Tymna the Weaver, 182 life",
+    "of": 11,
+    "then": 89
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Howlpack Avenger",
+     "Choose targets",
+     "MAIN2"
+    ],
+    "say": "Citizen Token 1/1 (yours, Battlefield) (3 copies)",
+    "of": 11,
+    "then": 90
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Howlpack Avenger",
+     "Choose targets",
+     "MAIN2"
+    ],
+    "say": "Tymna the Weaver, 182 life",
+    "of": 11,
+    "then": 91
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Howlpack Avenger",
+     "Choose targets",
+     "MAIN2"
+    ],
+    "say": "Citizen Token 1/1 (yours, Battlefield) (2 copies)",
+    "of": 11,
+    "then": 92
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Howlpack Avenger",
+     "Choose targets",
+     "MAIN2"
+    ],
+    "say": "Tymna the Weaver, 182 life",
+    "of": 11,
+    "then": 93
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Howlpack Avenger",
+     "Choose targets",
+     "MAIN2"
+    ],
+    "say": "Citizen Token 1/1 (yours, Battlefield)",
+    "of": 11,
+    "then": 94
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Howlpack Avenger",
+     "Choose targets",
+     "MAIN2"
+    ],
+    "say": "Tymna the Weaver, 182 life",
+    "of": 10,
+    "then": 95
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Howlpack Avenger",
+     "Choose targets",
+     "MAIN2"
+    ],
+    "say": "Exhibition Magician 2/1 (yours, Battlefield)",
+    "of": 10,
+    "then": 96
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Howlpack Avenger",
+     "Choose targets",
+     "MAIN2"
+    ],
+    "say": "Tymna the Weaver, 182 life",
+    "of": 9,
+    "then": 97
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Howlpack Avenger",
+     "Choose targets",
+     "MAIN2"
+    ],
+    "say": "Xorn 3/2 (yours, Battlefield)",
+    "of": 9,
+    "then": 98
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Howlpack Avenger",
+     "Choose targets",
+     "MAIN2"
+    ],
+    "say": "Tymna the Weaver, 182 life",
+    "of": 8,
+    "then": 99
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Howlpack Avenger",
+     "Choose targets",
+     "MAIN2"
+    ],
+    "say": "Wayward Guide-Beast 2/2 (yours, Battlefield)",
+    "of": 8,
+    "then": 100
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Howlpack Avenger",
+     "Choose targets",
+     "MAIN2"
+    ],
+    "say": "Tymna the Weaver, 182 life",
+    "of": 7,
+    "then": 101
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Howlpack Avenger",
+     "Choose targets",
+     "MAIN2"
+    ],
+    "say": "Pyre-Sledge Arsonist 2/2 (yours, Battlefield)",
+    "of": 7,
+    "then": 102
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Howlpack Avenger",
+     "Choose targets",
+     "MAIN2"
+    ],
+    "say": "Tymna the Weaver, 182 life",
+    "of": 6,
+    "then": 103
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Howlpack Avenger",
+     "Choose targets",
+     "MAIN2"
+    ],
+    "say": "Jaxis, the Troublemaker 2/3 (yours, Battlefield)",
+    "of": 6,
+    "then": 104
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Howlpack Avenger",
+     "Choose targets",
+     "MAIN2"
+    ],
+    "say": "Tymna the Weaver, 182 life",
+    "of": 5,
+    "then": 105
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Howlpack Avenger",
+     "Choose targets",
+     "MAIN2"
+    ],
+    "say": "Ognis, the Dragon's Lash 3/3 (yours, Battlefield)",
+    "of": 5,
+    "then": 106
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Howlpack Avenger",
+     "Choose targets",
+     "MAIN2"
+    ],
+    "say": "Tymna the Weaver, 182 life",
+    "of": 4,
+    "then": 107
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Howlpack Avenger",
+     "Choose targets",
+     "MAIN2"
+    ],
+    "say": "Howlpack Avenger 4/4 (yours, Battlefield)",
+    "of": 4,
+    "then": 108
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Howlpack Avenger",
+     "Choose targets",
+     "MAIN2"
+    ],
+    "say": "Tymna the Weaver, 182 life",
+    "of": 3,
+    "then": 109
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Howlpack Avenger",
+     "Choose targets",
+     "MAIN2"
+    ],
+    "say": "Tymna the Weaver, 182 life",
+    "of": 3,
+    "then": -1
+   }
+  ],
+  "cards": [
+   "Exhibition Magician",
+   "Jaxis, the Troublemaker",
+   "Ognis, the Dragon's Lash",
+   "Prizefight",
+   "Pyre-Sledge Arsonist",
+   "Rockfall Vale",
+   "Stimulus Package",
+   "Wayward Guide-Beast"
+  ],
+  "library": "shown",
+  "runs": 3,
+  "opponents_questions": 0,
+  "whole": true
+ },
+ "source": {
+  "published": "Possibility Storm - Streets of New Capenna #03",
+  "url": "https://i0.wp.com/www.possibilitystorm.com/wp-content/uploads/2022/05/200.-SNC3-scaled.jpg?ssl=1"
+ },
+ "position": {
+  "names": [
+   "Korvold",
+   "Tymna the Weaver"
+  ],
+  "round": 6,
+  "board": [
+   "p0life=20",
+   "p1life=200",
+   "turn=1",
+   "activeplayer=p0",
+   "activephase=MAIN1",
+   "p0hand=Exponential Growth;Wayward Guide-Beast;Ognis, the Dragon's Lash;Stimulus Package;Exhibition Magician;Prizefight",
+   "p0battlefield=Ill-Tempered Loner|Transformed;Pyre-Sledge Arsonist;Jaxis, the Troublemaker;Xorn;Treasure Vault;Treasure Vault;Ziatora's Proving Ground;Ziatora's Proving Ground;Ziatora's Proving Ground;Rockfall Vale;Rockfall Vale;Rockfall Vale",
+   "p1battlefield=Wingshield Agent;Pugnacious Pugilist",
+   "p1precast=Exhibition Magician:DBToken;Exhibition Magician:DBToken;Exhibition Magician:DBToken;Exhibition Magician:DBToken",
+   "removesummoningsickness=true",
+   "p0library=Plains;Island;Swamp;Mountain;Forest",
+   "p1library=Plains;Island;Swamp;Mountain;Forest;Plains;Island;Swamp;Mountain;Forest",
+   "p0command=Korvold, Fae-Cursed King|IsCommander",
+   "p1command=Tymna the Weaver|IsCommander"
+  ],
+  "copies": [],
+  "commander_damage": [],
+  "commander_casts": [
+   {
+    "owner": 0,
+    "commander": "Korvold, Fae-Cursed King",
+    "n": 4
+   },
+   {
+    "owner": 1,
+    "commander": "Tymna the Weaver",
+    "n": 4
+   }
+  ]
+ }
+}

@@ -220,7 +220,7 @@
       "attached_to": "Kamahl, Pit Fighter",
       "attached_to_id": 44,
       "keywords": [
-       "Equip:2",
+       "Equip {2}",
        "Indestructible"
       ]
      },
@@ -247,7 +247,7 @@
       "attached_to": "Dross Scorpion",
       "attached_to_id": 46,
       "keywords": [
-       "Equip:4",
+       "Equip {4}",
        "Indestructible"
       ]
      },
@@ -301,7 +301,7 @@
       "attached_to": "Talrand, Sky Summoner",
       "attached_to_id": 19,
       "keywords": [
-       "Enchant:Creature",
+       "Enchant creature",
        "Indestructible"
       ]
      },

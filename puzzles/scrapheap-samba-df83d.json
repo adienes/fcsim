@@ -66,7 +66,7 @@
       "types": "Artifact - Vehicle",
       "text": "Whenever Mobile Garrison attacks, untap another target artifact or creature you control.\\nCrew 2 (Tap any number of creatures you control with total power 2 or more: This Vehicle becomes an artifact creature until end of turn.)",
       "keywords": [
-       "Crew:2"
+       "Crew 2"
       ]
      },
      {
@@ -211,7 +211,20 @@
   "forge_ai_wins_unopposed": false,
   "random_wins_unopposed": "0/20"
  },
- "measure": {},
+ "measure": {
+  "score": 0.0,
+  "bits": 0.0,
+  "decisions": 36,
+  "losing": 0,
+  "trapped": 0,
+  "plays": 9,
+  "forks": 1,
+  "first": [
+   9,
+   9
+  ],
+  "pages": 63
+ },
  "proof": {
   "book": [
    {
@@ -375,7 +388,7 @@
      "Declare attackers: one choice for each creature that can attack",
      "COMBAT_DECLARE_ATTACKERS"
     ],
-    "say": "Embraal Gear-Smasher 2/3: Attack Lathril, 10 life, 1 untapped creature(s) / Mobile Garrison 3/4 [Crew:2]: Attack Lathril, 10 life, 1 untapped creature(s)",
+    "say": "Embraal Gear-Smasher 2/3: Attack Lathril, 10 life, 1 untapped creature(s) / Mobile Garrison 3/4 [Crew 2]: Attack Lathril, 10 life, 1 untapped creature(s)",
     "of": 4,
     "then": 15
    },
@@ -421,7 +434,7 @@
     ],
     "if": {
      "Dinrova Horror 4/4: Block Kess's Embraal Gear-Smasher 2/3 (attacking you)": 19,
-     "Dinrova Horror 4/4: Block Kess's Mobile Garrison 3/4 [Crew:2] (attacking you)": 37,
+     "Dinrova Horror 4/4: Block Kess's Mobile Garrison 3/4 [Crew 2] (attacking you)": 37,
      "Dinrova Horror 4/4: Don't block": 55
     }
    },
@@ -609,7 +622,7 @@
      "MAIN2"
     ],
     "say": "Pass priority",
-    "of": 1,
+    "of": 2,
     "then": 36
    },
    {

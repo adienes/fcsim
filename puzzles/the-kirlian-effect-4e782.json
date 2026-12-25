@@ -78,7 +78,7 @@
       "attached_to": "Scroll Thief",
       "attached_to_id": 11,
       "keywords": [
-       "Enchant:Creature"
+       "Enchant creature"
       ]
      },
      {
@@ -208,7 +208,7 @@
       "attached_to": "Squire",
       "attached_to_id": 35,
       "keywords": [
-       "Enchant:Creature",
+       "Enchant creature",
        "Umbra armor"
       ]
      },
@@ -228,7 +228,7 @@
       "power": 2,
       "toughness": 2,
       "keywords": [
-       "Bestow:4 U",
+       "Bestow {4}{U}",
        "Flying"
       ]
      },
@@ -260,7 +260,7 @@
       "attached_to": "Griffin Rider",
       "attached_to_id": 10,
       "keywords": [
-       "Enchant:Creature"
+       "Enchant creature"
       ]
      },
      {
@@ -271,7 +271,7 @@
       "attached_to": "Nomad Mythmaker",
       "attached_to_id": 13,
       "keywords": [
-       "Enchant:Creature"
+       "Enchant creature"
       ]
      },
      {

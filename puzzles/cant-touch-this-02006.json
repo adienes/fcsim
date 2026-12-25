@@ -56,7 +56,7 @@
       "attached_to": "Thornbow Archer",
       "attached_to_id": 10,
       "keywords": [
-       "Enchant:Creature"
+       "Enchant creature"
       ]
      },
      {
@@ -213,7 +213,7 @@
       "power": 2,
       "toughness": 2,
       "keywords": [
-       "Protection from black"
+       "Protection from from black"
       ]
      }
     ],

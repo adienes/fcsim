@@ -248,7 +248,7 @@
       "power": 1,
       "toughness": 2,
       "keywords": [
-       "Protection from blue"
+       "Protection from from blue"
       ]
      },
      {
@@ -260,7 +260,7 @@
       "power": 1,
       "toughness": 2,
       "keywords": [
-       "Protection from blue"
+       "Protection from from blue"
       ]
      },
      {
@@ -272,7 +272,7 @@
       "power": 1,
       "toughness": 2,
       "keywords": [
-       "Protection from blue"
+       "Protection from from blue"
       ]
      },
      {
@@ -284,7 +284,7 @@
       "power": 1,
       "toughness": 2,
       "keywords": [
-       "Protection from blue"
+       "Protection from from blue"
       ]
      },
      {
@@ -400,7 +400,20 @@
   "forge_ai_wins_unopposed": false,
   "random_wins_unopposed": "0/20"
  },
- "measure": {},
+ "measure": {
+  "score": 0.0,
+  "bits": 0.0,
+  "decisions": 77,
+  "losing": 0,
+  "trapped": 0,
+  "plays": 26,
+  "forks": 0,
+  "first": [
+   11,
+   11
+  ],
+  "pages": 80
+ },
  "proof": {
   "book": [
    {
@@ -499,7 +512,7 @@
      "UPKEEP"
     ],
     "say": "Pass priority",
-    "of": 6,
+    "of": 8,
     "then": 9
    },
    {
@@ -510,7 +523,7 @@
      "DRAW"
     ],
     "say": "Pass priority",
-    "of": 6,
+    "of": 8,
     "then": 10
    },
    {
@@ -543,7 +556,7 @@
      "MAIN1"
     ],
     "say": "Pass priority",
-    "of": 6,
+    "of": 8,
     "then": 13
    },
    {
@@ -598,7 +611,7 @@
      "MAIN1"
     ],
     "say": "Pass priority",
-    "of": 6,
+    "of": 8,
     "then": 18
    },
    {
@@ -609,7 +622,7 @@
      "MAIN1"
     ],
     "say": "Pass priority",
-    "of": 7,
+    "of": 9,
     "then": 19
    },
    {
@@ -631,7 +644,7 @@
      "MAIN1"
     ],
     "say": "Cast Wing Shards {1}{W}{W}",
-    "of": 6,
+    "of": 8,
     "then": 21
    },
    {
@@ -642,7 +655,7 @@
      "MAIN1"
     ],
     "say": "Pass priority",
-    "of": 2,
+    "of": 3,
     "then": 22
    },
    {
@@ -675,7 +688,7 @@
      "MAIN1"
     ],
     "say": "Pass priority",
-    "of": 2,
+    "of": 3,
     "then": 25
    },
    {
@@ -697,7 +710,7 @@
      "MAIN1"
     ],
     "say": "Pass priority",
-    "of": 2,
+    "of": 3,
     "then": 27
    },
    {
@@ -719,7 +732,7 @@
      "MAIN1"
     ],
     "say": "Pass priority",
-    "of": 2,
+    "of": 3,
     "then": 29
    },
    {
@@ -741,7 +754,7 @@
      "MAIN1"
     ],
     "say": "Pass priority",
-    "of": 2,
+    "of": 3,
     "then": 31
    },
    {
@@ -762,7 +775,7 @@
      "Declare attackers: one choice for each creature that can attack",
      "COMBAT_DECLARE_ATTACKERS"
     ],
-    "say": "Anodet Lurker 3/3: Attack Brago, 4 life, 1 untapped creature(s) / Goblin Piledriver 1/2 [Protection from blue]: Attack Brago, 4 life, 1 untapped creature(s) / Goblin Piledriver 1/2 [Protection from blue]: Attack Brago, 4 life, 1 untapped creature(s) / Goblin Piledriver 1/2 [Protection from blue]: Attack Brago, 4 life, 1 untapped creature(s) / Goblin Piledriver 1/2 [Protection from blue]: Attack Brago, 4 life, 1 untapped creature(s)",
+    "say": "Anodet Lurker 3/3: Attack Brago, 4 life, 1 untapped creature(s) / Goblin Piledriver 1/2 [Protection from from blue]: Attack Brago, 4 life, 1 untapped creature(s) / Goblin Piledriver 1/2 [Protection from from blue]: Attack Brago, 4 life, 1 untapped creature(s) / Goblin Piledriver 1/2 [Protection from from blue]: Attack Brago, 4 life, 1 untapped creature(s) / Goblin Piledriver 1/2 [Protection from from blue]: Attack Brago, 4 life, 1 untapped creature(s)",
     "of": 1,
     "then": 33
    },
@@ -807,7 +820,7 @@
      "COMBAT_DECLARE_ATTACKERS"
     ],
     "say": "Activate Gemstone Array: Remove a charge counter from CARDNAME: Add one mana of any color.",
-    "of": 2,
+    "of": 3,
     "then": 37
    },
    {

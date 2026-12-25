@@ -160,7 +160,7 @@
       "text": "Smoldering Crater enters tapped.\\n{T}: Add {R}.\\nCycling {2} ({2}, Discard this card: Draw a card.)",
       "tapped": true,
       "keywords": [
-       "Cycling:2"
+       "Cycling {2}"
       ]
      }
     ],

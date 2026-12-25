@@ -317,20 +317,7 @@
   "forge_ai_wins_unopposed": true,
   "random_wins_unopposed": "5/20"
  },
- "measure": {
-  "score": 0.0,
-  "bits": 0.0,
-  "decisions": 17,
-  "losing": 0,
-  "trapped": 0,
-  "plays": 2,
-  "forks": 1,
-  "first": [
-   5,
-   5
-  ],
-  "pages": 346
- },
+ "measure": {},
  "proof": {
   "book": [
    {
@@ -432,9 +419,9 @@
      "Hinterland Drake 2/3 [Flying]: Block Kess's Drake 2/2 [Flying] #1 (attacking you) / Hinterland Drake 2/3 [Flying]: Block Kess's Drake 2/2 [Flying] #1 (attacking you) / Kinjalli's Sunwing 2/3 [Flying]: Block Kess's Drake 2/2 [Flying] #1 (attacking you) / Kinjalli's Sunwing 2/3 [Flying]: Block Kess's Drake 2/2 [Flying] #2 (attacking you)": 64,
      "Hinterland Drake 2/3 [Flying]: Block Kess's Drake 2/2 [Flying] #1 (attacking you) / Hinterland Drake 2/3 [Flying]: Block Kess's Drake 2/2 [Flying] #2 (attacking you) / Kinjalli's Sunwing 2/3 [Flying]: Block Kess's Drake 2/2 [Flying] #1 (attacking you) / Kinjalli's Sunwing 2/3 [Flying]: Block Kess's Drake 2/2 [Flying] #2 (attacking you)": 67,
      "Hinterland Drake 2/3 [Flying]: Block Kess's Drake 2/2 [Flying] #1 (attacking you) / Hinterland Drake 2/3 [Flying]: Block Kess's Drake 2/2 [Flying] #3 (attacking you) / Kinjalli's Sunwing 2/3 [Flying]: Block Kess's Drake 2/2 [Flying] #1 (attacking you) / Kinjalli's Sunwing 2/3 [Flying]: Block Kess's Drake 2/2 [Flying] #2 (attacking you)": 70,
-     "Hinterland Drake 2/3 [Flying]: Block Kess's Drake 2/2 [Flying] #1 (attacking you) / Hinterland Drake 2/3 [Flying]: Block Kess's Marauding Looter 4/3 (attacking you) / Kinjalli's Sunwing 2/3 [Flying]: Block Kess's Drake 2/2 [Flying] #1 (attacking you) / Kinjalli's Sunwing 2/3 [Flying]: Block Kess's Drake 2/2 [Flying] #2 (attacking you)": 72,
-     "Hinterland Drake 2/3 [Flying]: Block Kess's Drake 2/2 [Flying] #1 (attacking you) / Hinterland Drake 2/3 [Flying]: Don't block / Kinjalli's Sunwing 2/3 [Flying]: Block Kess's Drake 2/2 [Flying] #1 (attacking you) / Kinjalli's Sunwing 2/3 [Flying]: Block Kess's Drake 2/2 [Flying] #2 (attacking you)": 76,
-     "Hinterland Drake 2/3 [Flying]: Block Kess's Drake 2/2 [Flying] #3 (attacking you) / Hinterland Drake 2/3 [Flying]: Block Kess's Drake 2/2 [Flying] #3 (attacking you) / Kinjalli's Sunwing 2/3 [Flying]: Block Kess's Drake 2/2 [Flying] #1 (attacking you) / Kinjalli's Sunwing 2/3 [Flying]: Block Kess's Drake 2/2 [Flying] #2 (attacking you)": 78,
+     "Hinterland Drake 2/3 [Flying]: Block Kess's Drake 2/2 [Flying] #1 (attacking you) / Hinterland Drake 2/3 [Flying]: Block Kess's Marauding Looter 4/3 (attacking you) / Kinjalli's Sunwing 2/3 [Flying]: Block Kess's Drake 2/2 [Flying] #1 (attacking you) / Kinjalli's Sunwing 2/3 [Flying]: Block Kess's Drake 2/2 [Flying] #2 (attacking you)": 79,
+     "Hinterland Drake 2/3 [Flying]: Block Kess's Drake 2/2 [Flying] #1 (attacking you) / Hinterland Drake 2/3 [Flying]: Don't block / Kinjalli's Sunwing 2/3 [Flying]: Block Kess's Drake 2/2 [Flying] #1 (attacking you) / Kinjalli's Sunwing 2/3 [Flying]: Block Kess's Drake 2/2 [Flying] #2 (attacking you)": 83,
+     "Hinterland Drake 2/3 [Flying]: Block Kess's Drake 2/2 [Flying] #3 (attacking you) / Hinterland Drake 2/3 [Flying]: Block Kess's Drake 2/2 [Flying] #3 (attacking you) / Kinjalli's Sunwing 2/3 [Flying]: Block Kess's Drake 2/2 [Flying] #1 (attacking you) / Kinjalli's Sunwing 2/3 [Flying]: Block Kess's Drake 2/2 [Flying] #2 (attacking you)": 85,
      "Hinterland Drake 2/3 [Flying]: Block Kess's Drake 2/2 [Flying] #3 (attacking you) / Hinterland Drake 2/3 [Flying]: Block Kess's Drake 2/2 [Flying] #4 (attacking you) / Kinjalli's Sunwing 2/3 [Flying]: Block Kess's Drake 2/2 [Flying] #1 (attacking you) / Kinjalli's Sunwing 2/3 [Flying]: Block Kess's Drake 2/2 [Flying] #2 (attacking you)": 87,
      "Hinterland Drake 2/3 [Flying]: Block Kess's Drake 2/2 [Flying] #3 (attacking you) / Hinterland Drake 2/3 [Flying]: Block Kess's Marauding Looter 4/3 (attacking you) / Kinjalli's Sunwing 2/3 [Flying]: Block Kess's Drake 2/2 [Flying] #1 (attacking you) / Kinjalli's Sunwing 2/3 [Flying]: Block Kess's Drake 2/2 [Flying] #2 (attacking you)": 98,
      "Hinterland Drake 2/3 [Flying]: Block Kess's Drake 2/2 [Flying] #3 (attacking you) / Hinterland Drake 2/3 [Flying]: Don't block / Kinjalli's Sunwing 2/3 [Flying]: Block Kess's Drake 2/2 [Flying] #1 (attacking you) / Kinjalli's Sunwing 2/3 [Flying]: Block Kess's Drake 2/2 [Flying] #2 (attacking you)": 107,
@@ -501,7 +488,7 @@
     "ask": [
      "choose_number",
      "Drake",
-     "Combat damage: 2 to divide among the blockers. How much to Kinjalli's Sunwing 2/3 (Heliod's, Battlefield) (lethal is 3)?",
+     "Combat damage: 2 to divide among the blockers. How much to Hinterland Drake 2/3 (Heliod's, Battlefield) (lethal is 3)?",
      "COMBAT_DAMAGE"
     ],
     "say": "0",
@@ -523,7 +510,7 @@
     "ask": [
      "choose_number",
      "Drake",
-     "Combat damage: 2 to divide among the blockers. How much to Hinterland Drake 2/3 (Heliod's, Battlefield) (lethal is 3)?",
+     "Combat damage: 2 to divide among the blockers. How much to Kinjalli's Sunwing 2/3 (Heliod's, Battlefield) (lethal is 3)?",
      "COMBAT_DAMAGE"
     ],
     "say": "0",
@@ -545,7 +532,7 @@
     "ask": [
      "choose_number",
      "Drake",
-     "Combat damage: 2 to divide among the blockers. How much to Kinjalli's Sunwing 2/3 (Heliod's, Battlefield) (lethal is 3)?",
+     "Combat damage: 2 to divide among the blockers. How much to Hinterland Drake 2/3 (Heliod's, Battlefield) (lethal is 3)?",
      "COMBAT_DAMAGE"
     ],
     "say": "0",
@@ -556,7 +543,7 @@
     "ask": [
      "choose_number",
      "Drake",
-     "Combat damage: 2 to divide among the blockers. How much to Hinterland Drake 2/3 (Heliod's, Battlefield) (lethal is 3)?",
+     "Combat damage: 2 to divide among the blockers. How much to Kinjalli's Sunwing 2/3 (Heliod's, Battlefield) (lethal is 3)?",
      "COMBAT_DAMAGE"
     ],
     "say": "0",
@@ -578,7 +565,7 @@
     "ask": [
      "choose_number",
      "Drake",
-     "Combat damage: 2 to divide among the blockers. How much to Kinjalli's Sunwing 2/3 (Heliod's, Battlefield) (lethal is 3)?",
+     "Combat damage: 2 to divide among the blockers. How much to Hinterland Drake 2/3 (Heliod's, Battlefield) (lethal is 3)?",
      "COMBAT_DAMAGE"
     ],
     "say": "0",
@@ -589,7 +576,7 @@
     "ask": [
      "choose_number",
      "Drake",
-     "Combat damage: 2 to divide among the blockers. How much to Hinterland Drake 2/3 (Heliod's, Battlefield) (lethal is 3)?",
+     "Combat damage: 2 to divide among the blockers. How much to Kinjalli's Sunwing 2/3 (Heliod's, Battlefield) (lethal is 3)?",
      "COMBAT_DAMAGE"
     ],
     "say": "0",
@@ -688,7 +675,7 @@
     "ask": [
      "choose_number",
      "Drake",
-     "Combat damage: 2 to divide among the blockers. How much to Kinjalli's Sunwing 2/3 (Heliod's, Battlefield) (lethal is 3)?",
+     "Combat damage: 2 to divide among the blockers. How much to Hinterland Drake 2/3 (Heliod's, Battlefield) (lethal is 3)?",
      "COMBAT_DAMAGE"
     ],
     "say": "0",
@@ -699,7 +686,7 @@
     "ask": [
      "choose_number",
      "Drake",
-     "Combat damage: 2 to divide among the blockers. How much to Hinterland Drake 2/3 (Heliod's, Battlefield) (lethal is 3)?",
+     "Combat damage: 2 to divide among the blockers. How much to Kinjalli's Sunwing 2/3 (Heliod's, Battlefield) (lethal is 3)?",
      "COMBAT_DAMAGE"
     ],
     "say": "0",
@@ -1117,7 +1104,7 @@
     "ask": [
      "choose_number",
      "Drake",
-     "Combat damage: 2 to divide among the blockers. How much to Kinjalli's Sunwing 2/3 (Heliod's, Battlefield) (lethal is 3)?",
+     "Combat damage: 2 to divide among the blockers. How much to Hinterland Drake 2/3 (Heliod's, Battlefield) (lethal is 3)?",
      "COMBAT_DAMAGE"
     ],
     "say": "0",
@@ -1150,7 +1137,7 @@
     "ask": [
      "choose_number",
      "Drake",
-     "Combat damage: 2 to divide among the blockers. How much to Kinjalli's Sunwing 2/3 (Heliod's, Battlefield) (lethal is 3)?",
+     "Combat damage: 2 to divide among the blockers. How much to Hinterland Drake 2/3 (Heliod's, Battlefield) (lethal is 3)?",
      "COMBAT_DAMAGE"
     ],
     "say": "0",
@@ -1183,100 +1170,12 @@
     "ask": [
      "choose_number",
      "Drake",
-     "Combat damage: 2 to divide among the blockers. How much to Kinjalli's Sunwing 2/3 (Heliod's, Battlefield) (lethal is 3)?",
-     "COMBAT_DAMAGE"
-    ],
-    "say": "0",
-    "of": 3,
-    "then": 33
-   },
-   {
-    "ask": [
-     "choose_action",
-     "",
-     "You have priority on your turn: choose a play or pass",
-     "COMBAT_DECLARE_BLOCKERS"
-    ],
-    "say": "Cast Fling {1}{R}, Sacrifice a creature",
-    "of": 2,
-    "then": 73
-   },
-   {
-    "ask": [
-     "choose_targets",
-     "Fling",
-     "Choose targets",
-     "COMBAT_DECLARE_BLOCKERS"
-    ],
-    "say": "Heliod, 8 life",
-    "of": 10,
-    "then": 74
-   },
-   {
-    "ask": [
-     "choose_cards",
-     "Fling",
-     "Sacrifice 1 to pay: Sacrifice a creature",
-     "COMBAT_DECLARE_BLOCKERS"
-    ],
-    "say": "Marauding Looter {2}{U}{R} — Creature - Human Pirate",
-    "of": 5,
-    "then": 75
-   },
-   {
-    "ask": [
-     "choose_number",
-     "Drake",
-     "Combat damage: 2 to divide among the blockers. How much to Kinjalli's Sunwing 2/3 (Heliod's, Battlefield) (lethal is 3)?",
-     "COMBAT_DAMAGE"
-    ],
-    "say": "0",
-    "of": 3,
-    "then": -1
-   },
-   {
-    "ask": [
-     "choose_action",
-     "",
-     "You have priority on your turn: choose a play or pass",
-     "COMBAT_DECLARE_BLOCKERS"
-    ],
-    "say": "Pass priority",
-    "of": 2,
-    "then": 77
-   },
-   {
-    "ask": [
-     "choose_number",
-     "Drake",
-     "Combat damage: 2 to divide among the blockers. How much to Kinjalli's Sunwing 2/3 (Heliod's, Battlefield) (lethal is 3)?",
-     "COMBAT_DAMAGE"
-    ],
-    "say": "0",
-    "of": 3,
-    "then": -1
-   },
-   {
-    "ask": [
-     "choose_action",
-     "",
-     "You have priority on your turn: choose a play or pass",
-     "COMBAT_DECLARE_BLOCKERS"
-    ],
-    "say": "Pass priority",
-    "of": 2,
-    "then": 79
-   },
-   {
-    "ask": [
-     "choose_number",
-     "Drake",
      "Combat damage: 2 to divide among the blockers. How much to Hinterland Drake 2/3 (Heliod's, Battlefield) (lethal is 3)?",
      "COMBAT_DAMAGE"
     ],
     "say": "0",
     "of": 3,
-    "then": 80
+    "then": 72
    },
    {
     "ask": [
@@ -1287,7 +1186,7 @@
     ],
     "say": "Pass priority (go on to the next step)",
     "of": 4,
-    "then": 81
+    "then": 73
    },
    {
     "ask": [
@@ -1298,7 +1197,7 @@
     ],
     "say": "Pass priority",
     "of": 2,
-    "then": 82
+    "then": 74
    },
    {
     "ask": [
@@ -1309,7 +1208,7 @@
     ],
     "say": "Yes: put it on the stack",
     "of": 2,
-    "then": 83
+    "then": 75
    },
    {
     "ask": [
@@ -1320,7 +1219,7 @@
     ],
     "say": "Flame Lash {3}{R} — Instant",
     "of": 4,
-    "then": 84
+    "then": 76
    },
    {
     "ask": [
@@ -1331,7 +1230,7 @@
     ],
     "say": "Faith of the Devoted (trigger) / Drake Haven (trigger)",
     "of": 2,
-    "then": 85
+    "then": 77
    },
    {
     "ask": [
@@ -1342,7 +1241,7 @@
     ],
     "say": "Pass priority",
     "of": 2,
-    "then": 86
+    "then": 78
    },
    {
     "ask": [
@@ -1354,6 +1253,94 @@
     "say": "Yes: put it on the stack",
     "of": 2,
     "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Cast Fling {1}{R}, Sacrifice a creature",
+    "of": 2,
+    "then": 80
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Fling",
+     "Choose targets",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Heliod, 8 life",
+    "of": 10,
+    "then": 81
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "Fling",
+     "Sacrifice 1 to pay: Sacrifice a creature",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Marauding Looter {2}{U}{R} — Creature - Human Pirate",
+    "of": 5,
+    "then": 82
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Drake",
+     "Combat damage: 2 to divide among the blockers. How much to Hinterland Drake 2/3 (Heliod's, Battlefield) (lethal is 3)?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "0",
+    "of": 3,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 84
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Drake",
+     "Combat damage: 2 to divide among the blockers. How much to Hinterland Drake 2/3 (Heliod's, Battlefield) (lethal is 3)?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "0",
+    "of": 3,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 86
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Drake",
+     "Combat damage: 2 to divide among the blockers. How much to Hinterland Drake 2/3 (Heliod's, Battlefield) (lethal is 3)?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "0",
+    "of": 3,
+    "then": 72
    },
    {
     "ask": [
@@ -1799,7 +1786,7 @@
     "ask": [
      "choose_number",
      "Drake",
-     "Combat damage: 2 to divide among the blockers. How much to Kinjalli's Sunwing 2/3 (Heliod's, Battlefield) (lethal is 3)?",
+     "Combat damage: 2 to divide among the blockers. How much to Hinterland Drake 2/3 (Heliod's, Battlefield) (lethal is 3)?",
      "COMBAT_DAMAGE"
     ],
     "say": "0",
@@ -1931,7 +1918,7 @@
     "ask": [
      "choose_number",
      "Drake",
-     "Combat damage: 2 to divide among the blockers. How much to Kinjalli's Sunwing 2/3 (Heliod's, Battlefield) (lethal is 3)?",
+     "Combat damage: 2 to divide among the blockers. How much to Hinterland Drake 2/3 (Heliod's, Battlefield) (lethal is 3)?",
      "COMBAT_DAMAGE"
     ],
     "say": "0",
@@ -1953,7 +1940,7 @@
     "ask": [
      "choose_number",
      "Drake",
-     "Combat damage: 2 to divide among the blockers. How much to Kinjalli's Sunwing 2/3 (Heliod's, Battlefield) (lethal is 3)?",
+     "Combat damage: 2 to divide among the blockers. How much to Hinterland Drake 2/3 (Heliod's, Battlefield) (lethal is 3)?",
      "COMBAT_DAMAGE"
     ],
     "say": "0",
@@ -2030,7 +2017,7 @@
     "ask": [
      "choose_number",
      "Drake",
-     "Combat damage: 2 to divide among the blockers. How much to Kinjalli's Sunwing 2/3 (Heliod's, Battlefield) (lethal is 3)?",
+     "Combat damage: 2 to divide among the blockers. How much to Hinterland Drake 2/3 (Heliod's, Battlefield) (lethal is 3)?",
      "COMBAT_DAMAGE"
     ],
     "say": "0",
@@ -2668,7 +2655,7 @@
     "ask": [
      "choose_number",
      "Drake",
-     "Combat damage: 2 to divide among the blockers. How much to Kinjalli's Sunwing 2/3 (Heliod's, Battlefield) (lethal is 3)?",
+     "Combat damage: 2 to divide among the blockers. How much to Hinterland Drake 2/3 (Heliod's, Battlefield) (lethal is 3)?",
      "COMBAT_DAMAGE"
     ],
     "say": "0",
@@ -2701,7 +2688,7 @@
     "ask": [
      "choose_number",
      "Drake",
-     "Combat damage: 2 to divide among the blockers. How much to Kinjalli's Sunwing 2/3 (Heliod's, Battlefield) (lethal is 3)?",
+     "Combat damage: 2 to divide among the blockers. How much to Hinterland Drake 2/3 (Heliod's, Battlefield) (lethal is 3)?",
      "COMBAT_DAMAGE"
     ],
     "say": "0",
@@ -2723,7 +2710,7 @@
     "ask": [
      "choose_number",
      "Drake",
-     "Combat damage: 2 to divide among the blockers. How much to Kinjalli's Sunwing 2/3 (Heliod's, Battlefield) (lethal is 3)?",
+     "Combat damage: 2 to divide among the blockers. How much to Hinterland Drake 2/3 (Heliod's, Battlefield) (lethal is 3)?",
      "COMBAT_DAMAGE"
     ],
     "say": "0",
@@ -2822,7 +2809,7 @@
     "ask": [
      "choose_number",
      "Drake",
-     "Combat damage: 2 to divide among the blockers. How much to Kinjalli's Sunwing 2/3 (Heliod's, Battlefield) (lethal is 3)?",
+     "Combat damage: 2 to divide among the blockers. How much to Hinterland Drake 2/3 (Heliod's, Battlefield) (lethal is 3)?",
      "COMBAT_DAMAGE"
     ],
     "say": "0",
@@ -3361,7 +3348,7 @@
     "ask": [
      "choose_number",
      "Marauding Looter",
-     "Combat damage: 4 to divide among the blockers. How much to Kinjalli's Sunwing 2/3 (Heliod's, Battlefield) (lethal is 3)?",
+     "Combat damage: 4 to divide among the blockers. How much to Hinterland Drake 2/3 (Heliod's, Battlefield) (lethal is 3)?",
      "COMBAT_DAMAGE"
     ],
     "say": "0",
@@ -3372,7 +3359,7 @@
     "ask": [
      "choose_number",
      "Marauding Looter",
-     "Combat damage: 4 to divide among the blockers. How much to Hinterland Drake 2/3 (Heliod's, Battlefield) (lethal is 3)?",
+     "Combat damage: 4 to divide among the blockers. How much to Kinjalli's Sunwing 2/3 (Heliod's, Battlefield) (lethal is 3)?",
      "COMBAT_DAMAGE"
     ],
     "say": "0",
@@ -3504,7 +3491,7 @@
     "ask": [
      "choose_number",
      "Marauding Looter",
-     "Combat damage: 4 to divide among the blockers. How much to Kinjalli's Sunwing 2/3 (Heliod's, Battlefield) (lethal is 3)?",
+     "Combat damage: 4 to divide among the blockers. How much to Hinterland Drake 2/3 (Heliod's, Battlefield) (lethal is 3)?",
      "COMBAT_DAMAGE"
     ],
     "say": "0",
@@ -3526,7 +3513,7 @@
     "ask": [
      "choose_number",
      "Marauding Looter",
-     "Combat damage: 4 to divide among the blockers. How much to Hinterland Drake 2/3 (Heliod's, Battlefield) (lethal is 3)?",
+     "Combat damage: 4 to divide among the blockers. How much to Kinjalli's Sunwing 2/3 (Heliod's, Battlefield) (lethal is 3)?",
      "COMBAT_DAMAGE"
     ],
     "say": "0",
@@ -3548,7 +3535,7 @@
     "ask": [
      "choose_number",
      "Marauding Looter",
-     "Combat damage: 4 to divide among the blockers. How much to Kinjalli's Sunwing 2/3 (Heliod's, Battlefield) (lethal is 3)?",
+     "Combat damage: 4 to divide among the blockers. How much to Hinterland Drake 2/3 (Heliod's, Battlefield) (lethal is 3)?",
      "COMBAT_DAMAGE"
     ],
     "say": "0",
@@ -3559,7 +3546,7 @@
     "ask": [
      "choose_number",
      "Marauding Looter",
-     "Combat damage: 4 to divide among the blockers. How much to Hinterland Drake 2/3 (Heliod's, Battlefield) (lethal is 3)?",
+     "Combat damage: 4 to divide among the blockers. How much to Kinjalli's Sunwing 2/3 (Heliod's, Battlefield) (lethal is 3)?",
      "COMBAT_DAMAGE"
     ],
     "say": "0",
@@ -3823,7 +3810,7 @@
     "ask": [
      "choose_number",
      "Marauding Looter",
-     "Combat damage: 4 to divide among the blockers. How much to Kinjalli's Sunwing 2/3 (Heliod's, Battlefield) (lethal is 3)?",
+     "Combat damage: 4 to divide among the blockers. How much to Hinterland Drake 2/3 (Heliod's, Battlefield) (lethal is 3)?",
      "COMBAT_DAMAGE"
     ],
     "say": "0",
@@ -3977,7 +3964,7 @@
     "ask": [
      "choose_number",
      "Marauding Looter",
-     "Combat damage: 4 to divide among the blockers. How much to Kinjalli's Sunwing 2/3 (Heliod's, Battlefield) (lethal is 3)?",
+     "Combat damage: 4 to divide among the blockers. How much to Hinterland Drake 2/3 (Heliod's, Battlefield) (lethal is 3)?",
      "COMBAT_DAMAGE"
     ],
     "say": "0",
@@ -4010,7 +3997,7 @@
     "ask": [
      "choose_number",
      "Marauding Looter",
-     "Combat damage: 4 to divide among the blockers. How much to Kinjalli's Sunwing 2/3 (Heliod's, Battlefield) (lethal is 3)?",
+     "Combat damage: 4 to divide among the blockers. How much to Hinterland Drake 2/3 (Heliod's, Battlefield) (lethal is 3)?",
      "COMBAT_DAMAGE"
     ],
     "say": "0",

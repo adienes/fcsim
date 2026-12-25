@@ -48,7 +48,7 @@
       "power": 5,
       "toughness": 4,
       "keywords": [
-       "Kicker:2",
+       "Kicker {2}",
        "Trample",
        "Haste"
       ],
@@ -229,7 +229,20 @@
   "forge_ai_wins_unopposed": false,
   "random_wins_unopposed": "0/20"
  },
- "measure": {},
+ "measure": {
+  "score": 12.8,
+  "bits": 7.6,
+  "decisions": 10,
+  "losing": 6,
+  "trapped": 0,
+  "plays": 4,
+  "forks": 0,
+  "first": [
+   5,
+   5
+  ],
+  "pages": 10
+ },
  "proof": {
   "book": [
    {
@@ -338,7 +351,7 @@
      "Declare attackers: one choice for each creature that can attack",
      "COMBAT_DECLARE_ATTACKERS"
     ],
-    "say": "Goblin Javelineer 7/7 [Haste]: Attack Sisay, 12 life, 0 untapped creature(s) / Shatterskull Charger 5/4 [Haste, Kicker:2, Trample]: Attack Sisay, 12 life, 0 untapped creature(s)",
+    "say": "Goblin Javelineer 7/7 [Haste]: Attack Sisay, 12 life, 0 untapped creature(s) / Shatterskull Charger 5/4 [Haste, Kicker {2}, Trample]: Attack Sisay, 12 life, 0 untapped creature(s)",
     "of": 4,
     "then": -1
    }

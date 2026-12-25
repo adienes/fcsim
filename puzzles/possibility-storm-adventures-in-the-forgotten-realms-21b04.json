@@ -151,7 +151,7 @@
       "power": 3,
       "toughness": 3,
       "keywords": [
-       "Mutate:1 WU R R",
+       "Mutate {1}{W/U}{R}{R}",
        "Flying",
        "First Strike"
       ]
@@ -164,6 +164,7 @@
       "power": 4,
       "toughness": 5,
       "keywords": [
+       "Companion",
        "Flying"
       ]
      }

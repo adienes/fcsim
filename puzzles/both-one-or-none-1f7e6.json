@@ -57,7 +57,7 @@
       "toughness": 2,
       "keywords": [
        "Flying",
-       "Morph:1 G U"
+       "Morph {1}{G}{U}"
       ]
      },
      {
@@ -66,7 +66,7 @@
       "types": "Artifact - Equipment",
       "text": "Equipped creature gets +2/+2.\\nEquip {3}\\nGhostfire Blade's equip ability costs {2} less to activate if it targets a colorless creature.",
       "keywords": [
-       "Equip:3"
+       "Equip {3}"
       ]
      },
      {
@@ -182,10 +182,7 @@
       "types": "Creature - Human Berserker",
       "text": "Whenever Horde Ambusher blocks, it deals 1 damage to you.\\nMorph—Reveal a red card in your hand. (You may cast this card face down as a 2/2 creature for {3}. Turn it face up any time for its morph cost.)\\nWhen Horde Ambusher is turned face up, target creature can't block this turn.",
       "power": 2,
-      "toughness": 2,
-      "keywords": [
-       "Morph:Reveal<1/Card.Red/red>"
-      ]
+      "toughness": 2
      },
      {
       "id": 35,
@@ -196,7 +193,7 @@
       "toughness": 5,
       "keywords": [
        "Flying",
-       "Morph:3 W"
+       "Morph {3}{W}"
       ]
      },
      {
@@ -355,7 +352,20 @@
   "forge_ai_wins_unopposed": false,
   "random_wins_unopposed": "0/20"
  },
- "measure": {},
+ "measure": {
+  "score": 0.0,
+  "bits": 0.0,
+  "decisions": 26,
+  "losing": 0,
+  "trapped": 0,
+  "plays": 5,
+  "forks": 0,
+  "first": [
+   4,
+   4
+  ],
+  "pages": 26
+ },
  "proof": {
   "book": [
    {
@@ -421,7 +431,7 @@
      "MAIN1"
     ],
     "say": "Ancestral Vengeance (trigger) / Sultai Emissary (trigger)",
-    "of": 1,
+    "of": 2,
     "then": 6
    },
    {
@@ -536,13 +546,13 @@
    },
    {
     "ask": [
-     "choose_targets",
+     "choose_cards",
      "Murderous Cut",
-     "Choose targets",
+     "Delve: exile up to 3 card(s) from your graveyard, each paying {1}",
      "MAIN1"
     ],
-    "say": "Archfiend of Depravity 5/4 (Azusa's, Battlefield)",
-    "of": 5,
+    "say": "Ancestral Vengeance {B}{B} — Enchantment - Aura / Savage Punch {1}{G} — Sorcery / Sultai Emissary {1}{B} — Creature - Zombie Warrior",
+    "of": 8,
     "then": 17
    },
    {
@@ -558,6 +568,61 @@
    },
    {
     "ask": [
+     "choose_cards",
+     "Murderous Cut",
+     "Delve: exile up to 3 card(s) from your graveyard, each paying {1}",
+     "MAIN1"
+    ],
+    "say": "Ancestral Vengeance {B}{B} — Enchantment - Aura / Savage Punch {1}{G} — Sorcery / Sultai Emissary {1}{B} — Creature - Zombie Warrior",
+    "of": 8,
+    "then": 19
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "Murderous Cut",
+     "Delve: exile up to 3 card(s) from your graveyard, each paying {1}",
+     "MAIN1"
+    ],
+    "say": "Ancestral Vengeance {B}{B} — Enchantment - Aura / Savage Punch {1}{G} — Sorcery / Sultai Emissary {1}{B} — Creature - Zombie Warrior",
+    "of": 8,
+    "then": 20
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "Murderous Cut",
+     "Delve: exile up to 3 card(s) from your graveyard, each paying {1}",
+     "MAIN1"
+    ],
+    "say": "Ancestral Vengeance {B}{B} — Enchantment - Aura / Savage Punch {1}{G} — Sorcery / Sultai Emissary {1}{B} — Creature - Zombie Warrior",
+    "of": 8,
+    "then": 21
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Murderous Cut",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Archfiend of Depravity 5/4 (Azusa's, Battlefield)",
+    "of": 5,
+    "then": 22
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "Murderous Cut",
+     "Delve: exile up to 3 card(s) from your graveyard, each paying {1}",
+     "MAIN1"
+    ],
+    "say": "Ancestral Vengeance {B}{B} — Enchantment - Aura / Savage Punch {1}{G} — Sorcery / Sultai Emissary {1}{B} — Creature - Zombie Warrior",
+    "of": 8,
+    "then": 23
+   },
+   {
+    "ask": [
      "choose_action",
      "",
      "You have priority on your turn: choose a play or pass",
@@ -565,7 +630,7 @@
     ],
     "say": "Pass priority",
     "of": 3,
-    "then": 19
+    "then": 24
    },
    {
     "ask": [
@@ -575,8 +640,8 @@
      "MAIN1"
     ],
     "say": "Activate Gurmag Swiftwing (face down): Unmanifest {1}{B} (Turn this face up any time for its manacost cost.)",
-    "of": 4,
-    "then": 20
+    "of": 5,
+    "then": 25
    },
    {
     "ask": [
@@ -585,7 +650,7 @@
      "Declare attackers: one choice for each creature that can attack",
      "COMBAT_DECLARE_ATTACKERS"
     ],
-    "say": "Gurmag Swiftwing 5/6 [First Strike, Flying, Haste]: Attack Azusa, 8 life, 2 untapped creature(s) / Icefeather Aven 3/3 [Flying, Morph:1 G U]: Attack Azusa, 8 life, 2 untapped creature(s)",
+    "say": "Gurmag Swiftwing 5/6 [First Strike, Flying, Haste]: Attack Azusa, 8 life, 2 untapped creature(s) / Icefeather Aven 3/3 [Flying, Morph {1}{G}{U}]: Attack Azusa, 8 life, 2 untapped creature(s)",
     "of": 4,
     "then": -1
    }

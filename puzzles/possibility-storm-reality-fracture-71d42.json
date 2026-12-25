@@ -1,0 +1,953 @@
+{
+ "id": "possibility-storm-reality-fracture-71d42",
+ "scored": "won if the game is won before an opponent takes a turn, or by its draw from an empty library",
+ "to_move": "Xenagos",
+ "commander": [
+  "Xenagos, God of Revels"
+ ],
+ "theme": "Possibility Storm - Reality Fracture #02",
+ "shown": {
+  "hands": true,
+  "library": true
+ },
+ "view": {
+  "turn": 1,
+  "round": 6,
+  "phase": "MAIN1",
+  "active_player": "Xenagos",
+  "priority_player": "Xenagos",
+  "viewer": "Xenagos",
+  "is_your_turn": true,
+  "players": [
+   {
+    "name": "Xenagos",
+    "life": 20,
+    "alive": true,
+    "hand_count": 6,
+    "library_count": 5,
+    "lands_played_this_turn": 0,
+    "max_land_plays": 1,
+    "command_zone": [
+     {
+      "id": 21,
+      "name": "Xenagos, God of Revels",
+      "mana_cost": "{3}{R}{G}",
+      "mana_value": 5,
+      "types": "Legendary Enchantment Creature - God",
+      "is_commander": true,
+      "times_cast": 4,
+      "text": "Indestructible\\nAs long as your devotion to red and green is less than seven, Xenagos isn't a creature.\\nAt the beginning of combat on your turn, another target creature you control gains haste and gets +X/+X until end of turn, where X is that creature's power."
+     }
+    ],
+    "battlefield": [
+     {
+      "id": 18,
+      "name": "Heartwood",
+      "types": "Artifact - Heartwood",
+      "text": "{T}: Add {R} or {G}."
+     },
+     {
+      "id": 19,
+      "name": "Heartwood",
+      "types": "Artifact - Heartwood",
+      "text": "{T}: Add {R} or {G}."
+     },
+     {
+      "id": 20,
+      "name": "Heartwood",
+      "types": "Artifact - Heartwood",
+      "text": "{T}: Add {R} or {G}."
+     },
+     {
+      "id": 12,
+      "name": "Tenured Tethermage",
+      "types": "Creature - Human Artificer",
+      "text": "When this creature enters, you may sacrifice a land. If you do, create two tapped Heartwood tokens. (They're red and green artifacts with \"{T}: Add {R} or {G}.\")\\nTap two untapped artifacts you control: Put two +1/+1 counters on this creature.",
+      "power": 3,
+      "toughness": 3,
+      "counters": {
+       "+1/+1": 2
+      }
+     },
+     {
+      "id": 13,
+      "name": "Ravenous Robots",
+      "types": "Artifact Creature - Robot",
+      "text": "Whenever you cast an artifact spell, create a 1/1 colorless Robot artifact creature token.\\n{R}, {T}: Creature tokens you control gain haste until end of turn.",
+      "power": 2,
+      "toughness": 1
+     },
+     {
+      "id": 14,
+      "name": "Mountain",
+      "types": "Basic Land - Mountain",
+      "text": "({T}: Add {R}.)"
+     },
+     {
+      "id": 15,
+      "name": "Mountain",
+      "types": "Basic Land - Mountain",
+      "text": "({T}: Add {R}.)"
+     },
+     {
+      "id": 16,
+      "name": "Mountain",
+      "types": "Basic Land - Mountain",
+      "text": "({T}: Add {R}.)"
+     },
+     {
+      "id": 17,
+      "name": "Mountain",
+      "types": "Basic Land - Mountain",
+      "text": "({T}: Add {R}.)"
+     }
+    ],
+    "lands_total": 4,
+    "lands_untapped": 4,
+    "mana_available": 7,
+    "mana_sources": [
+     "Heartwood: {T}: Add {R} or {G}.",
+     "Heartwood: {T}: Add {R} or {G}.",
+     "Heartwood: {T}: Add {R} or {G}.",
+     "Mountain: {T}: Add {R}.",
+     "Mountain: {T}: Add {R}.",
+     "Mountain: {T}: Add {R}.",
+     "Mountain: {T}: Add {R}."
+    ],
+    "graveyard": [],
+    "graveyard_count": 0,
+    "known_library": [
+     {
+      "name": "Plains",
+      "from_top": 1
+     },
+     {
+      "name": "Forest",
+      "from_bottom": 1
+     },
+     {
+      "name": "Island",
+      "from_top": 2
+     },
+     {
+      "name": "Mountain",
+      "from_bottom": 2
+     },
+     {
+      "name": "Swamp",
+      "from_top": 3
+     }
+    ]
+   },
+   {
+    "name": "Lathril",
+    "life": 19,
+    "alive": true,
+    "hand_count": 0,
+    "library_count": 10,
+    "lands_played_this_turn": 0,
+    "max_land_plays": 1,
+    "command_zone": [
+     {
+      "id": 36,
+      "name": "Lathril, Blade of the Elves",
+      "mana_cost": "{2}{B}{G}",
+      "mana_value": 4,
+      "types": "Legendary Creature - Elf Noble",
+      "is_commander": true,
+      "times_cast": 4,
+      "text": "Menace\\nWhenever Lathril, Blade of the Elves deals combat damage to a player, create that many 1/1 green Elf Warrior creature tokens.\\n{T}, Tap ten untapped Elves you control: Each opponent loses 10 life and you gain 10 life."
+     }
+    ],
+    "battlefield": [
+     {
+      "id": 35,
+      "name": "Cadet",
+      "types": "Creature - Wizard Soldier",
+      "power": 2,
+      "toughness": 2
+     },
+     {
+      "id": 34,
+      "name": "Kona, Rescue Beastie",
+      "types": "Legendary Creature - Beast Survivor",
+      "text": "Survival — At the beginning of your second main phase, if Kona, Rescue Beastie is tapped, you may put a permanent card from your hand onto the battlefield.",
+      "power": 4,
+      "toughness": 3
+     }
+    ],
+    "lands_total": 0,
+    "lands_untapped": 0,
+    "mana_available": 0,
+    "graveyard": [],
+    "graveyard_count": 0
+   }
+  ],
+  "hand": [
+   {
+    "id": 1,
+    "name": "Draconic Visitor",
+    "mana_cost": "{3}{R}{R}",
+    "mana_value": 5,
+    "types": "Creature - Dragon",
+    "oracle_text": "Flying\\nIf one or more artifact tokens would be created under your control, that many 5/5 red Dragon creature tokens with flying are created instead.",
+    "power": 5,
+    "toughness": 5
+   },
+   {
+    "id": 2,
+    "name": "Eriette's Tempting Apple",
+    "mana_cost": "{4}",
+    "mana_value": 4,
+    "types": "Legendary Artifact - Food",
+    "oracle_text": "When Eriette's Tempting Apple enters, gain control of target creature until end of turn. Untap that creature. It gains haste until end of turn.\\n{2}, {T}, Sacrifice Eriette's Tempting Apple: You gain 3 life.\\n{2}, {T}, Sacrifice Eriette's Tempting Apple: Target opponent loses 3 life."
+   },
+   {
+    "id": 3,
+    "name": "Burner Rocket",
+    "mana_cost": "{1}{R}",
+    "mana_value": 2,
+    "types": "Artifact - Vehicle",
+    "oracle_text": "Flash\\nWhen this Vehicle enters, target creature you control gets +2/+0 and gains trample until end of turn.\\nCrew 1 (Tap any number of creatures you control with total power 1 or more: This Vehicle becomes an artifact creature until end of turn.)"
+   },
+   {
+    "id": 4,
+    "name": "Mox Jasper",
+    "mana_cost": "{0}",
+    "mana_value": 0,
+    "types": "Legendary Artifact",
+    "oracle_text": "{T}: Add one mana of any color. Activate only if you control a Dragon."
+   },
+   {
+    "id": 5,
+    "name": "HYDRA Assault Robot",
+    "mana_cost": "{1}{R}",
+    "mana_value": 2,
+    "types": "Artifact Creature - Robot Villain",
+    "oracle_text": "Whenever another Villain and/or artifact you control enters, this creature deals 1 damage to target opponent.",
+    "power": 1,
+    "toughness": 3
+   },
+   {
+    "id": 6,
+    "name": "Mouser Foundry",
+    "mana_cost": "{1}{R}",
+    "mana_value": 2,
+    "types": "Artifact",
+    "oracle_text": "When this artifact enters or leaves the battlefield, create a 1/1 colorless Robot artifact creature token.\\n{4}{R}, Sacrifice this artifact: It deals 3 damage to target creature."
+   }
+  ],
+  "stack": [],
+  "recent_log": [],
+  "log_size": 3
+ },
+ "kind": {
+  "opponents": 1,
+  "their_life": {
+   "Lathril": 19
+  },
+  "won_by": [
+   "combat damage"
+  ],
+  "plays": 16,
+  "questions": 40,
+  "extra_turns": 0,
+  "shuffles": 0,
+  "attack_wins": "no",
+  "forge_ai_wins_unopposed": false,
+  "random_wins_unopposed": "0/20"
+ },
+ "measure": {},
+ "proof": {
+  "book": [
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Activate Mountain: {T}: Add {R}.",
+    "of": 11,
+    "then": 1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Activate Mountain: {T}: Add {R}.",
+    "of": 11,
+    "then": 2
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast HYDRA Assault Robot {1}{R}",
+    "of": 11,
+    "then": 3
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 6,
+    "then": 4
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 6,
+    "then": 5
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Mox Jasper {0}",
+    "of": 10,
+    "then": 6
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 6,
+    "then": 7
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 6,
+    "then": 8
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 6,
+    "then": 9
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 6,
+    "then": 10
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Activate Mountain: {T}: Add {R}.",
+    "of": 9,
+    "then": 11
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Activate Mountain: {T}: Add {R}.",
+    "of": 9,
+    "then": 12
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Mouser Foundry {1}{R}",
+    "of": 8,
+    "then": 13
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 5,
+    "then": 14
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 5,
+    "then": 15
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 5,
+    "then": 16
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "",
+     "Order your simultaneous triggers: list all of them, the first to resolve first",
+     "MAIN1"
+    ],
+    "say": "HYDRA Assault Robot (trigger) / Mouser Foundry (trigger)",
+    "of": 1,
+    "then": 17
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 5,
+    "then": 18
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 5,
+    "then": 19
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 5,
+    "then": 20
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Activate Heartwood: {T}: Add {R} or {G}.",
+    "of": 5,
+    "then": 21
+   },
+   {
+    "ask": [
+     "choose_entity",
+     "Heartwood",
+     "Select Mana to Produce",
+     "MAIN1"
+    ],
+    "say": "red",
+    "of": 2,
+    "then": 22
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Activate Heartwood: {T}: Add {R} or {G}.",
+    "of": 5,
+    "then": 23
+   },
+   {
+    "ask": [
+     "choose_entity",
+     "Heartwood",
+     "Select Mana to Produce",
+     "MAIN1"
+    ],
+    "say": "red",
+    "of": 2,
+    "then": 24
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Burner Rocket {1}{R}",
+    "of": 5,
+    "then": 25
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 4,
+    "then": 26
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 4,
+    "then": 27
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 4,
+    "then": 28
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "",
+     "Order your simultaneous triggers: list all of them, the first to resolve first",
+     "MAIN1"
+    ],
+    "say": "HYDRA Assault Robot (trigger) / Burner Rocket (trigger)",
+    "of": 1,
+    "then": 29
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Burner Rocket",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Tenured Tethermage 3/3 (yours, Battlefield)",
+    "of": 4,
+    "then": 30
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 5,
+    "then": 31
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 5,
+    "then": 32
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Activate Tenured Tethermage: Tap two untapped artifacts you control: Put two +1/+1 counters on this creature.",
+    "of": 5,
+    "then": 33
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "Tenured Tethermage",
+     "Tap 2 to pay: Tap two untapped artifacts you control",
+     "MAIN1"
+    ],
+    "say": "HYDRA Assault Robot {1}{R} — Artifact Creature - Robot Villain / Heartwood — Artifact - Heartwood",
+    "of": 22,
+    "then": 34
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 35
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Activate Tenured Tethermage: Tap two untapped artifacts you control: Put two +1/+1 counters on this creature.",
+    "of": 3,
+    "then": 36
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "Tenured Tethermage",
+     "Tap 2 to pay: Tap two untapped artifacts you control",
+     "MAIN1"
+    ],
+    "say": "Mouser Foundry {1}{R} — Artifact / Mox Jasper {0} — Legendary Artifact",
+    "of": 11,
+    "then": 37
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 38
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Activate Tenured Tethermage: Tap two untapped artifacts you control: Put two +1/+1 counters on this creature.",
+    "of": 3,
+    "then": 39
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "Tenured Tethermage",
+     "Tap 2 to pay: Tap two untapped artifacts you control",
+     "MAIN1"
+    ],
+    "say": "Burner Rocket {1}{R} — Artifact - Vehicle / Robot Token — Artifact Creature - Robot (5 copies)",
+    "of": 4,
+    "then": 40
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 41
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Activate Tenured Tethermage: Tap two untapped artifacts you control: Put two +1/+1 counters on this creature.",
+    "of": 3,
+    "then": 42
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "Tenured Tethermage",
+     "Tap 2 to pay: Tap two untapped artifacts you control",
+     "MAIN1"
+    ],
+    "say": "Robot Token — Artifact Creature - Robot (4 copies) / Robot Token — Artifact Creature - Robot (4 copies)",
+    "of": 2,
+    "then": 43
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 44
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Activate Tenured Tethermage: Tap two untapped artifacts you control: Put two +1/+1 counters on this creature.",
+    "of": 3,
+    "then": 45
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "Tenured Tethermage",
+     "Tap 2 to pay: Tap two untapped artifacts you control",
+     "MAIN1"
+    ],
+    "say": "Robot Token — Artifact Creature - Robot (2 copies) / Robot Token — Artifact Creature - Robot (2 copies)",
+    "of": 2,
+    "then": 46
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 1,
+    "then": 47
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority (go on to the next step)",
+    "of": 1,
+    "then": 48
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_BEGIN"
+    ],
+    "say": "Pass priority",
+    "of": 1,
+    "then": 49
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Ravenous Robots 2/1: Attack Lathril, 12 life, 2 untapped creature(s) / Tenured Tethermage 15/13 [Trample]: Attack Lathril, 12 life, 2 untapped creature(s)",
+    "of": 4,
+    "then": 50
+   },
+   {
+    "ask": [
+     "declare_blockers",
+     "",
+     "Declare blockers: one choice for each creature that can block",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Cadet 2/2: Block Xenagos's Tenured Tethermage 15/13 [Trample] (attacking you) / Kona, Rescue Beastie 4/3: Block Xenagos's Tenured Tethermage 15/13 [Trample] (attacking you)": 51,
+     "Cadet 2/2: Block Xenagos's Tenured Tethermage 15/13 [Trample] (attacking you) / Kona, Rescue Beastie 4/3: Block Xenagos's Ravenous Robots 2/1 (attacking you)": 52,
+     "Cadet 2/2: Block Xenagos's Tenured Tethermage 15/13 [Trample] (attacking you) / Kona, Rescue Beastie 4/3: Don't block": 53,
+     "Cadet 2/2: Block Xenagos's Ravenous Robots 2/1 (attacking you) / Kona, Rescue Beastie 4/3: Block Xenagos's Tenured Tethermage 15/13 [Trample] (attacking you)": 54,
+     "Cadet 2/2: Block Xenagos's Ravenous Robots 2/1 (attacking you) / Kona, Rescue Beastie 4/3: Block Xenagos's Ravenous Robots 2/1 (attacking you)": 55,
+     "Cadet 2/2: Block Xenagos's Ravenous Robots 2/1 (attacking you) / Kona, Rescue Beastie 4/3: Don't block": -1,
+     "Cadet 2/2: Don't block / Kona, Rescue Beastie 4/3: Block Xenagos's Tenured Tethermage 15/13 [Trample] (attacking you)": 56,
+     "Cadet 2/2: Don't block / Kona, Rescue Beastie 4/3: Block Xenagos's Ravenous Robots 2/1 (attacking you)": -1,
+     "Cadet 2/2: Don't block / Kona, Rescue Beastie 4/3: Don't block": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Tenured Tethermage",
+     "Combat damage: 15 to divide. How much tramples over to Lathril, 12 life?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "10",
+    "of": 11,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Tenured Tethermage",
+     "Combat damage: 15 to divide. How much tramples over to Lathril, 12 life?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "12",
+    "of": 14,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Tenured Tethermage",
+     "Combat damage: 15 to divide. How much tramples over to Lathril, 12 life?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "12",
+    "of": 14,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Tenured Tethermage",
+     "Combat damage: 15 to divide. How much tramples over to Lathril, 12 life?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "12",
+    "of": 13,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Ravenous Robots",
+     "Combat damage: 2 to divide among the blockers. How much to Cadet 2/2 (Lathril's, Battlefield) (lethal is 2)?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "0",
+    "of": 3,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Tenured Tethermage",
+     "Combat damage: 15 to divide. How much tramples over to Lathril, 12 life?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "12",
+    "of": 13,
+    "then": -1
+   }
+  ],
+  "cards": [
+   "Burner Rocket",
+   "HYDRA Assault Robot",
+   "Heartwood",
+   "Mountain",
+   "Mouser Foundry",
+   "Mox Jasper",
+   "Tenured Tethermage"
+  ],
+  "library": "shown",
+  "runs": 27,
+  "opponents_questions": 1,
+  "whole": true
+ },
+ "source": {
+  "published": "Possibility Storm - Reality Fracture #02",
+  "url": "https://i1.wp.com/www.possibilitystorm.com/wp-content/uploads/2026/10/latest-scaled.jpg?ssl=1"
+ },
+ "position": {
+  "names": [
+   "Xenagos",
+   "Lathril"
+  ],
+  "round": 6,
+  "board": [
+   "turn=1",
+   "activeplayer=p0",
+   "activephase=MAIN1",
+   "p0life=20",
+   "p0hand=Draconic Visitor;Eriette's Tempting Apple;Burner Rocket;Mox Jasper;HYDRA Assault Robot;Mouser Foundry",
+   "p0battlefield=Tenured Tethermage|Counters:P1P1=2;Ravenous Robots;Mountain;Mountain;Mountain;Mountain;T:rg_a_heartwood;T:rg_a_heartwood;T:rg_a_heartwood",
+   "p1life=19",
+   "p1battlefield=Kona, Rescue Beastie;T:cadet",
+   "p0library=Plains;Island;Swamp;Mountain;Forest",
+   "p1library=Plains;Island;Swamp;Mountain;Forest;Plains;Island;Swamp;Mountain;Forest",
+   "p0command=Xenagos, God of Revels|IsCommander",
+   "p1command=Lathril, Blade of the Elves|IsCommander"
+  ],
+  "copies": [],
+  "commander_damage": [],
+  "commander_casts": [
+   {
+    "owner": 0,
+    "commander": "Xenagos, God of Revels",
+    "n": 4
+   },
+   {
+    "owner": 1,
+    "commander": "Lathril, Blade of the Elves",
+    "n": 4
+   }
+  ],
+  "tap_by_hand": true
+ }
+}

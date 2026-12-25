@@ -324,7 +324,7 @@
      "Choose targets",
      "END_OF_TURN"
     ],
-    "say": "Deathpact Angel 5/5 (Tymna the Weaver's, Battlefield) [tapped]",
+    "say": "Deathpact Angel 5/5 (Tymna the Weaver's, Battlefield) [has: At the beginning of your upkeep, if Deathpact Angel isn't a…, tapped]",
     "of": 6,
     "then": 3
    },
@@ -380,7 +380,7 @@
      "UPKEEP"
     ],
     "say": "Deathpact Angel (trigger) / Demonic Taskmaster (trigger)",
-    "of": 1,
+    "of": 2,
     "then": 8
    },
    {
@@ -523,7 +523,7 @@
      "MAIN1"
     ],
     "say": "Pass priority",
-    "of": 1,
+    "of": 4,
     "then": 21
    },
    {
@@ -545,7 +545,7 @@
      "MAIN1"
     ],
     "say": "Pass priority (go on to the next step)",
-    "of": 1,
+    "of": 4,
     "then": 23
    },
    {
@@ -567,7 +567,7 @@
      "COMBAT_DECLARE_ATTACKERS"
     ],
     "say": "Pass priority",
-    "of": 1,
+    "of": 3,
     "then": 25
    },
    {
@@ -578,7 +578,7 @@
      "COMBAT_DECLARE_BLOCKERS"
     ],
     "say": "Pass priority",
-    "of": 1,
+    "of": 3,
     "then": -1
    }
   ],

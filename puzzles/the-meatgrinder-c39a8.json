@@ -184,7 +184,7 @@
       "power": 3,
       "toughness": 2,
       "keywords": [
-       "Morph:2 U"
+       "Morph {2}{U}"
       ]
      },
      {
@@ -195,7 +195,7 @@
       "power": 3,
       "toughness": 2,
       "keywords": [
-       "Morph:2 U"
+       "Morph {2}{U}"
       ]
      },
      {
@@ -207,7 +207,7 @@
       "power": 2,
       "toughness": 2,
       "keywords": [
-       "Morph:3 W W"
+       "Morph {3}{W}{W}"
       ]
      },
      {
@@ -338,7 +338,20 @@
   "forge_ai_wins_unopposed": false,
   "random_wins_unopposed": "0/20"
  },
- "measure": {},
+ "measure": {
+  "score": 0.0,
+  "bits": 0.0,
+  "decisions": 32,
+  "losing": 0,
+  "trapped": 0,
+  "plays": 8,
+  "forks": 0,
+  "first": [
+   7,
+   7
+  ],
+  "pages": 54
+ },
  "proof": {
   "book": [
    {
@@ -569,9 +582,9 @@
      "COMBAT_DECLARE_BLOCKERS"
     ],
     "if": {
-     "Mystic of the Hidden Way 3/2 [Morph:2 U]: Block Kaalia of the Vast's Kheru Bloodsucker 2/5 (attacking you)": 21,
-     "Mystic of the Hidden Way 3/2 [Morph:2 U]: Block Kaalia of the Vast's Goblin Token 1/4 #1 (attacking you)": 33,
-     "Mystic of the Hidden Way 3/2 [Morph:2 U]: Don't block": 45
+     "Mystic of the Hidden Way 3/2 [Morph {2}{U}]: Block Kaalia of the Vast's Kheru Bloodsucker 2/5 (attacking you)": 21,
+     "Mystic of the Hidden Way 3/2 [Morph {2}{U}]: Block Kaalia of the Vast's Goblin Token 1/4 #1 (attacking you)": 33,
+     "Mystic of the Hidden Way 3/2 [Morph {2}{U}]: Don't block": 45
     }
    },
    {

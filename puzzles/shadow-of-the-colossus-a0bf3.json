@@ -231,8 +231,8 @@
       "attached_to": "Colossus of Akros",
       "attached_to_id": 33,
       "keywords": [
-       "Bestow:6 W",
-       "Enchant:Creature"
+       "Bestow {6}{W}",
+       "Enchant creature"
       ]
      },
      {
@@ -388,7 +388,7 @@
    "living through their turn"
   ],
   "plays": 2,
-  "questions": 15,
+  "questions": 14,
   "extra_turns": 0,
   "shuffles": 0,
   "attack_wins": "no",

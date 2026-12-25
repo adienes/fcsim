@@ -151,7 +151,7 @@
       "toughness": 20,
       "keywords": [
        "Vigilance",
-       "Ward:3"
+       "Ward {3}"
       ]
      },
      {
@@ -235,7 +235,20 @@
   "forge_ai_wins_unopposed": false,
   "random_wins_unopposed": "0/20"
  },
- "measure": {},
+ "measure": {
+  "score": 14.4,
+  "bits": 7.8,
+  "decisions": 13,
+  "losing": 7,
+  "trapped": 0,
+  "plays": 5,
+  "forks": 0,
+  "first": [
+   6,
+   6
+  ],
+  "pages": 13
+ },
  "proof": {
   "book": [
    {
@@ -345,7 +358,7 @@
      "UPKEEP"
     ],
     "say": "CARDNAME deals 1 damage to each creature.",
-    "of": 3,
+    "of": 2,
     "then": 10
    },
    {
@@ -377,7 +390,7 @@
      "Declare attackers: one choice for each creature that can attack",
      "COMBAT_DECLARE_ATTACKERS"
     ],
-    "say": "Ancient Adamantoise 8/20 [Vigilance, Ward:3, Haste, Menace]: Attack Zur the Enchanter, 17 life, 2 untapped creature(s) / Ancient Adamantoise 8/20 [Vigilance, Ward:3, Haste]: Attack Zur the Enchanter, 17 life, 2 untapped creature(s) / Barbed Servitor 1/1 [Indestructible, Menace]: Attack Zur the Enchanter, 17 life, 2 untapped creature(s) / Evolved Sleeper 1/1: Attack Zur the Enchanter, 17 life, 2 untapped creature(s) / Generous Plunderer 2/2 [Menace]: Attack Zur the Enchanter, 17 life, 2 untapped creature(s)",
+    "say": "Ancient Adamantoise 8/20 [Haste, Menace, Vigilance, Ward {3}]: Attack Zur the Enchanter, 17 life, 2 untapped creature(s) / Ancient Adamantoise 8/20 [Haste, Vigilance, Ward {3}]: Attack Zur the Enchanter, 17 life, 2 untapped creature(s) / Barbed Servitor 1/1 [Indestructible, Menace]: Attack Zur the Enchanter, 17 life, 2 untapped creature(s) / Evolved Sleeper 1/1: Attack Zur the Enchanter, 17 life, 2 untapped creature(s) / Generous Plunderer 2/2 [Menace]: Attack Zur the Enchanter, 17 life, 2 untapped creature(s)",
     "of": 32,
     "then": -1
    }

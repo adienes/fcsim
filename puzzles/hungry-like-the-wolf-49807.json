@@ -70,7 +70,7 @@
       "attached_to": "Master of the Wild Hunt",
       "attached_to_id": 8,
       "keywords": [
-       "Enchant:Creature"
+       "Enchant creature"
       ]
      },
      {
@@ -81,7 +81,7 @@
       "attached_to": "Master of the Wild Hunt",
       "attached_to_id": 8,
       "keywords": [
-       "Enchant:Creature"
+       "Enchant creature"
       ]
      },
      {
@@ -163,7 +163,7 @@
       "types": "Land",
       "text": "Llanowar Reborn enters tapped.\\n{T}: Add {G}.\\nGraft 1 (This land enters with a +1/+1 counter on it. Whenever a creature enters, you may move a +1/+1 counter from this land onto it.)",
       "keywords": [
-       "Graft:1"
+       "Graft 1"
       ]
      }
     ],
@@ -605,7 +605,7 @@
     "ask": [
      "choose_number",
      "Master of the Wild Hunt",
-     "Combat damage: 6 to divide among the blockers. How much to Wolf Token 2/2 (yours, Battlefield) (lethal is 2)?",
+     "Combat damage: 6 to divide among the blockers. How much to Howling Wolf 2/2 (yours, Battlefield) (lethal is 2)?",
      "MAIN1"
     ],
     "say": "0",
@@ -631,7 +631,7 @@
      "MAIN1"
     ],
     "say": "Rot Wolf (trigger) / Rancor (trigger)",
-    "of": 1,
+    "of": 2,
     "then": 21
    },
    {

@@ -1,0 +1,662 @@
+{
+ "id": "possibility-storm-amonkhet-1a5b9",
+ "scored": "won if the game is won before an opponent takes a turn, or by its draw from an empty library",
+ "to_move": "Rakdos",
+ "commander": [
+  "Rakdos, Lord of Riots"
+ ],
+ "theme": "Possibility Storm - Amonkhet #09",
+ "shown": {
+  "hands": true,
+  "library": true
+ },
+ "view": {
+  "turn": 1,
+  "round": 6,
+  "phase": "MAIN1",
+  "active_player": "Rakdos",
+  "priority_player": "Rakdos",
+  "viewer": "Rakdos",
+  "is_your_turn": true,
+  "players": [
+   {
+    "name": "Rakdos",
+    "life": 7,
+    "alive": true,
+    "hand_count": 5,
+    "library_count": 20,
+    "lands_played_this_turn": 0,
+    "max_land_plays": 1,
+    "command_zone": [
+     {
+      "id": 35,
+      "name": "Rakdos, Lord of Riots",
+      "mana_cost": "{B}{B}{R}{R}",
+      "mana_value": 4,
+      "types": "Legendary Creature - Demon",
+      "is_commander": true,
+      "times_cast": 4,
+      "text": "You can't cast this spell unless an opponent lost life this turn.\\nFlying, trample\\nCreature spells you cast cost {1} less to cast for each 1 life your opponents have lost this turn."
+     }
+    ],
+    "battlefield": [
+     {
+      "id": 26,
+      "name": "Swamp",
+      "types": "Basic Land - Swamp",
+      "text": "({T}: Add {B}.)"
+     },
+     {
+      "id": 27,
+      "name": "Swamp",
+      "types": "Basic Land - Swamp",
+      "text": "({T}: Add {B}.)"
+     },
+     {
+      "id": 28,
+      "name": "Swamp",
+      "types": "Basic Land - Swamp",
+      "text": "({T}: Add {B}.)"
+     },
+     {
+      "id": 29,
+      "name": "Mountain",
+      "types": "Basic Land - Mountain",
+      "text": "({T}: Add {R}.)"
+     },
+     {
+      "id": 30,
+      "name": "Mountain",
+      "types": "Basic Land - Mountain",
+      "text": "({T}: Add {R}.)"
+     },
+     {
+      "id": 31,
+      "name": "Mountain",
+      "types": "Basic Land - Mountain",
+      "text": "({T}: Add {R}.)"
+     },
+     {
+      "id": 32,
+      "name": "Panharmonicon",
+      "types": "Artifact",
+      "text": "If an artifact or creature entering causes a triggered ability of a permanent you control to trigger, that ability triggers an additional time."
+     },
+     {
+      "id": 33,
+      "name": "Animation Module",
+      "types": "Artifact",
+      "text": "Whenever one or more +1/+1 counters are put on a permanent you control, you may pay {1}. If you do, create a 1/1 colorless Servo artifact creature token.\\n{3}, {T}: Choose a counter on target permanent or player. Give that permanent or player another counter of that kind."
+     },
+     {
+      "id": 34,
+      "name": "Olivia, Mobilized for War",
+      "types": "Legendary Creature - Vampire Knight",
+      "text": "Flying\\nWhenever another creature you control enters, you may discard a card. If you do, put a +1/+1 counter on that creature, it gains haste until end of turn, and it becomes a Vampire in addition to its other types.",
+      "power": 3,
+      "toughness": 3,
+      "keywords": [
+       "Flying"
+      ]
+     }
+    ],
+    "lands_total": 6,
+    "lands_untapped": 6,
+    "mana_available": 6,
+    "mana_sources": [
+     "Swamp: {T}: Add {B}.",
+     "Swamp: {T}: Add {B}.",
+     "Swamp: {T}: Add {B}.",
+     "Mountain: {T}: Add {R}.",
+     "Mountain: {T}: Add {R}.",
+     "Mountain: {T}: Add {R}."
+    ],
+    "graveyard": [],
+    "graveyard_count": 0,
+    "known_library": [
+     {
+      "name": "Plains",
+      "from_top": 1
+     },
+     {
+      "name": "Forest",
+      "from_bottom": 1
+     },
+     {
+      "name": "Island",
+      "from_top": 2
+     },
+     {
+      "name": "Mountain",
+      "from_bottom": 2
+     },
+     {
+      "name": "Swamp",
+      "from_top": 3
+     },
+     {
+      "name": "Swamp",
+      "from_bottom": 3
+     },
+     {
+      "name": "Mountain",
+      "from_top": 4
+     },
+     {
+      "name": "Island",
+      "from_bottom": 4
+     },
+     {
+      "name": "Forest",
+      "from_top": 5
+     },
+     {
+      "name": "Plains",
+      "from_bottom": 5
+     },
+     {
+      "name": "Plains",
+      "from_top": 6
+     },
+     {
+      "name": "Forest",
+      "from_bottom": 6
+     },
+     {
+      "name": "Island",
+      "from_top": 7
+     },
+     {
+      "name": "Mountain",
+      "from_bottom": 7
+     },
+     {
+      "name": "Swamp",
+      "from_top": 8
+     },
+     {
+      "name": "Swamp",
+      "from_bottom": 8
+     },
+     {
+      "name": "Mountain",
+      "from_top": 9
+     },
+     {
+      "name": "Island",
+      "from_bottom": 9
+     },
+     {
+      "name": "Forest",
+      "from_top": 10
+     },
+     {
+      "name": "Plains",
+      "from_bottom": 10
+     }
+    ]
+   },
+   {
+    "name": "Azusa",
+    "life": 2,
+    "alive": true,
+    "hand_count": 0,
+    "library_count": 20,
+    "lands_played_this_turn": 0,
+    "max_land_plays": 1,
+    "command_zone": [
+     {
+      "id": 61,
+      "name": "Azusa, Lost but Seeking",
+      "mana_cost": "{2}{G}",
+      "mana_value": 3,
+      "types": "Legendary Creature - Human Monk",
+      "is_commander": true,
+      "times_cast": 4,
+      "text": "You may play two additional lands on each of your turns."
+     }
+    ],
+    "battlefield": [
+     {
+      "id": 58,
+      "name": "Panharmonicon",
+      "types": "Artifact",
+      "text": "If an artifact or creature entering causes a triggered ability of a permanent you control to trigger, that ability triggers an additional time."
+     },
+     {
+      "id": 59,
+      "name": "Pilgrim's Eye",
+      "types": "Artifact Creature - Thopter",
+      "text": "Flying\\nWhen Pilgrim's Eye enters, you may search your library for a basic land card, reveal it, put it into your hand, then shuffle.",
+      "power": 5,
+      "toughness": 5,
+      "keywords": [
+       "Flying"
+      ],
+      "counters": {
+       "+1/+1": 4
+      }
+     },
+     {
+      "id": 60,
+      "name": "Verdurous Gearhulk",
+      "types": "Artifact Creature - Construct",
+      "text": "Trample\\nWhen Verdurous Gearhulk enters, distribute four +1/+1 counters among any number of target creatures you control.",
+      "power": 8,
+      "toughness": 8,
+      "keywords": [
+       "Trample"
+      ],
+      "counters": {
+       "+1/+1": 4
+      }
+     }
+    ],
+    "lands_total": 0,
+    "lands_untapped": 0,
+    "mana_available": 0,
+    "graveyard": [],
+    "graveyard_count": 0
+   }
+  ],
+  "hand": [
+   {
+    "id": 1,
+    "name": "Swamp",
+    "mana_cost": "no cost",
+    "mana_value": 0,
+    "types": "Basic Land - Swamp",
+    "oracle_text": "({T}: Add {B}.)"
+   },
+   {
+    "id": 2,
+    "name": "Essence Extraction",
+    "mana_cost": "{1}{B}{B}",
+    "mana_value": 3,
+    "types": "Instant",
+    "oracle_text": "Essence Extraction deals 3 damage to target creature and you gain 3 life."
+   },
+   {
+    "id": 3,
+    "name": "Metallic Mimic",
+    "mana_cost": "{2}",
+    "mana_value": 2,
+    "types": "Artifact Creature - Shapeshifter",
+    "oracle_text": "As Metallic Mimic enters, choose a creature type.\\nMetallic Mimic is the chosen type in addition to its other types.\\nEach other creature you control of the chosen type enters with an additional +1/+1 counter on it.",
+    "power": 2,
+    "toughness": 1
+   },
+   {
+    "id": 4,
+    "name": "Warfire Javelineer",
+    "mana_cost": "{3}{R}",
+    "mana_value": 4,
+    "types": "Creature - Minotaur Warrior",
+    "oracle_text": "When Warfire Javelineer enters, it deals X damage to target creature an opponent controls, where X is the number of instant and sorcery cards in your graveyard.",
+    "power": 2,
+    "toughness": 3
+   },
+   {
+    "id": 5,
+    "name": "Bloodhall Priest",
+    "mana_cost": "{2}{B}{R}",
+    "mana_value": 4,
+    "types": "Creature - Vampire Cleric",
+    "oracle_text": "Whenever Bloodhall Priest enters or attacks, if you have no cards in hand, Bloodhall Priest deals 2 damage to any target.\\nMadness {1}{B}{R} (If you discard this card, discard it into exile. When you do, cast it for its madness cost or put it into your graveyard.)",
+    "power": 4,
+    "toughness": 4
+   }
+  ],
+  "stack": [],
+  "recent_log": [],
+  "log_size": 3
+ },
+ "kind": {
+  "opponents": 1,
+  "their_life": {
+   "Azusa": 2
+  },
+  "won_by": [
+   "damage from spells and abilities"
+  ],
+  "plays": 2,
+  "questions": 9,
+  "extra_turns": 0,
+  "shuffles": 0,
+  "attack_wins": "unopposed",
+  "forge_ai_wins_unopposed": false,
+  "random_wins_unopposed": "16/20"
+ },
+ "measure": {},
+ "proof": {
+  "book": [
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Play Swamp",
+    "of": 7,
+    "then": 1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Metallic Mimic {2}",
+    "of": 6,
+    "then": 2
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 3
+   },
+   {
+    "ask": [
+     "choose_entity",
+     "Metallic Mimic",
+     "Choose a Creature",
+     "MAIN1"
+    ],
+    "say": "Vampire",
+    "of": 6,
+    "then": 4
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 5
+   },
+   {
+    "ask": [
+     "confirm",
+     "Olivia, Mobilized for War",
+     "Use this optional triggered ability",
+     "MAIN1"
+    ],
+    "say": "Yes: put it on the stack",
+    "of": 2,
+    "then": 6
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "Olivia, Mobilized for War",
+     "Discard 1 to pay: Discard a card",
+     "MAIN1"
+    ],
+    "say": "Warfire Javelineer {3}{R} — Creature - Minotaur Warrior",
+    "of": 3,
+    "then": 7
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 8
+   },
+   {
+    "ask": [
+     "confirm",
+     "Animation Module",
+     "Use this optional triggered ability",
+     "MAIN1"
+    ],
+    "say": "Yes: put it on the stack",
+    "of": 2,
+    "then": 9
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 10
+   },
+   {
+    "ask": [
+     "confirm",
+     "Olivia, Mobilized for War",
+     "Use this optional triggered ability",
+     "MAIN1"
+    ],
+    "say": "Yes: put it on the stack",
+    "of": 2,
+    "then": 11
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "Olivia, Mobilized for War",
+     "Discard 1 to pay: Discard a card",
+     "MAIN1"
+    ],
+    "say": "Essence Extraction {1}{B}{B} — Instant",
+    "of": 2,
+    "then": 12
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 13
+   },
+   {
+    "ask": [
+     "confirm",
+     "Animation Module",
+     "Use this optional triggered ability",
+     "MAIN1"
+    ],
+    "say": "Yes: put it on the stack",
+    "of": 2,
+    "then": 14
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 15
+   },
+   {
+    "ask": [
+     "confirm",
+     "Olivia, Mobilized for War",
+     "Use this optional triggered ability",
+     "MAIN1"
+    ],
+    "say": "Yes: put it on the stack",
+    "of": 2,
+    "then": 16
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "",
+     "Order your simultaneous triggers: list all of them, the first to resolve first",
+     "MAIN1"
+    ],
+    "say": "Bloodhall Priest (trigger) / Animation Module (trigger)",
+    "of": 2,
+    "then": 17
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 18
+   },
+   {
+    "ask": [
+     "confirm",
+     "Bloodhall Priest",
+     "Cast the card this effect offers, or decline",
+     "MAIN1"
+    ],
+    "say": "Cast Bloodhall Priest, paying 1 B R",
+    "of": 2,
+    "then": 19
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "",
+     "Order your simultaneous triggers: list all of them, the first to resolve first",
+     "MAIN1"
+    ],
+    "say": "Animation Module (trigger) / Olivia, Mobilized for War (trigger) (2 copies) / Olivia, Mobilized for War (trigger) (2 copies) / Bloodhall Priest (trigger) (2 copies) / Bloodhall Priest (trigger) (2 copies)",
+    "of": 6,
+    "then": 20
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Bloodhall Priest",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Azusa, 2 life",
+    "of": 8,
+    "then": 21
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Bloodhall Priest",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Azusa, 2 life",
+    "of": 8,
+    "then": 22
+   },
+   {
+    "ask": [
+     "confirm",
+     "Animation Module",
+     "Use this optional triggered ability",
+     "MAIN1"
+    ],
+    "say": "Yes: put it on the stack",
+    "of": 2,
+    "then": 23
+   },
+   {
+    "ask": [
+     "confirm",
+     "Olivia, Mobilized for War",
+     "Use this optional triggered ability",
+     "MAIN1"
+    ],
+    "say": "Yes: put it on the stack",
+    "of": 2,
+    "then": 24
+   },
+   {
+    "ask": [
+     "confirm",
+     "Olivia, Mobilized for War",
+     "Use this optional triggered ability",
+     "MAIN1"
+    ],
+    "say": "Yes: put it on the stack",
+    "of": 2,
+    "then": -1
+   }
+  ],
+  "cards": [
+   "Metallic Mimic",
+   "Swamp"
+  ],
+  "library": "shown",
+  "runs": 3,
+  "opponents_questions": 0,
+  "whole": true
+ },
+ "source": {
+  "published": "Possibility Storm - Amonkhet #09",
+  "url": "http://www.possibilitystorm.com/wp-content/uploads/2017/08/AKH9.jpg"
+ },
+ "position": {
+  "names": [
+   "Rakdos",
+   "Azusa"
+  ],
+  "round": 6,
+  "board": [
+   "p0life=7",
+   "p1life=2",
+   "activeplayer=p0",
+   "activephase=MAIN1",
+   "p0hand=Swamp;Essence Extraction;Metallic Mimic;Warfire Javelineer;Bloodhall Priest",
+   "p0graveyard=",
+   "p0battlefield=Swamp;Swamp;Swamp;Mountain;Mountain;Mountain;Panharmonicon;Animation Module;Olivia, Mobilized for War",
+   "p0exile=",
+   "p1battlefield=Panharmonicon;Pilgrim's Eye|Counters:P1P1=4;Verdurous Gearhulk|Counters:P1P1=4",
+   "p1precast=Trespasser's Curse",
+   "p1hand=",
+   "p1graveyard=",
+   "p1exile=",
+   "p0library=Plains;Island;Swamp;Mountain;Forest;Plains;Island;Swamp;Mountain;Forest;Plains;Island;Swamp;Mountain;Forest;Plains;Island;Swamp;Mountain;Forest",
+   "p1library=Plains;Island;Swamp;Mountain;Forest;Plains;Island;Swamp;Mountain;Forest;Plains;Island;Swamp;Mountain;Forest;Plains;Island;Swamp;Mountain;Forest",
+   "p0command=Rakdos, Lord of Riots|IsCommander",
+   "p1command=Azusa, Lost but Seeking|IsCommander"
+  ],
+  "copies": [],
+  "commander_damage": [],
+  "commander_casts": [
+   {
+    "owner": 0,
+    "commander": "Rakdos, Lord of Riots",
+    "n": 4
+   },
+   {
+    "owner": 1,
+    "commander": "Azusa, Lost but Seeking",
+    "n": 4
+   }
+  ]
+ }
+}

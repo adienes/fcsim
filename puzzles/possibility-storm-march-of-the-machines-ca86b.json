@@ -1,0 +1,664 @@
+{
+ "id": "possibility-storm-march-of-the-machines-ca86b",
+ "scored": "won if the game is won before an opponent takes a turn, or by its draw from an empty library",
+ "to_move": "Kess",
+ "commander": [
+  "Kess, Dissident Mage"
+ ],
+ "theme": "Possibility Storm - March of the Machines #05",
+ "shown": {
+  "hands": true,
+  "library": true
+ },
+ "view": {
+  "turn": 1,
+  "round": 6,
+  "phase": "MAIN1",
+  "active_player": "Kess",
+  "priority_player": "Kess",
+  "viewer": "Kess",
+  "is_your_turn": true,
+  "players": [
+   {
+    "name": "Kess",
+    "life": 20,
+    "alive": true,
+    "hand_count": 4,
+    "library_count": 30,
+    "lands_played_this_turn": 0,
+    "max_land_plays": 1,
+    "command_zone": [
+     {
+      "id": 41,
+      "name": "Kess, Dissident Mage",
+      "mana_cost": "{1}{U}{B}{R}",
+      "mana_value": 4,
+      "types": "Legendary Creature - Human Wizard",
+      "is_commander": true,
+      "times_cast": 4,
+      "text": "Flying\\nDuring each of your turns, you may cast an instant or sorcery spell from your graveyard. If a spell cast this way would be put into your graveyard, exile it instead."
+     }
+    ],
+    "battlefield": [
+     {
+      "id": 35,
+      "name": "Etched Familiar",
+      "types": "Artifact Creature - Phyrexian Fox",
+      "text": "When Etched Familiar dies, each opponent loses 2 life and you gain 2 life.",
+      "power": 3,
+      "toughness": 2
+     },
+     {
+      "id": 36,
+      "name": "Etched Familiar",
+      "types": "Artifact Creature - Phyrexian Fox",
+      "text": "When Etched Familiar dies, each opponent loses 2 life and you gain 2 life.",
+      "power": 3,
+      "toughness": 2
+     },
+     {
+      "id": 37,
+      "name": "Swamp",
+      "types": "Basic Land - Swamp",
+      "text": "({T}: Add {B}.)"
+     },
+     {
+      "id": 38,
+      "name": "Swamp",
+      "types": "Basic Land - Swamp",
+      "text": "({T}: Add {B}.)"
+     },
+     {
+      "id": 39,
+      "name": "Mountain",
+      "types": "Basic Land - Mountain",
+      "text": "({T}: Add {R}.)"
+     },
+     {
+      "id": 40,
+      "name": "Mountain",
+      "types": "Basic Land - Mountain",
+      "text": "({T}: Add {R}.)"
+     }
+    ],
+    "lands_total": 4,
+    "lands_untapped": 4,
+    "mana_available": 4,
+    "mana_sources": [
+     "Swamp: {T}: Add {B}.",
+     "Swamp: {T}: Add {B}.",
+     "Mountain: {T}: Add {R}.",
+     "Mountain: {T}: Add {R}."
+    ],
+    "graveyard": [],
+    "graveyard_count": 0,
+    "known_library": [
+     {
+      "name": "Opt",
+      "from_top": 1
+     },
+     {
+      "name": "Opt",
+      "from_bottom": 1
+     },
+     {
+      "name": "Opt",
+      "from_top": 2
+     },
+     {
+      "name": "Opt",
+      "from_bottom": 2
+     },
+     {
+      "name": "Opt",
+      "from_top": 3
+     },
+     {
+      "name": "Opt",
+      "from_bottom": 3
+     },
+     {
+      "name": "Opt",
+      "from_top": 4
+     },
+     {
+      "name": "Opt",
+      "from_bottom": 4
+     },
+     {
+      "name": "Opt",
+      "from_top": 5
+     },
+     {
+      "name": "Opt",
+      "from_bottom": 5
+     },
+     {
+      "name": "Opt",
+      "from_top": 6
+     },
+     {
+      "name": "Opt",
+      "from_bottom": 6
+     },
+     {
+      "name": "Opt",
+      "from_top": 7
+     },
+     {
+      "name": "Opt",
+      "from_bottom": 7
+     },
+     {
+      "name": "Opt",
+      "from_top": 8
+     },
+     {
+      "name": "Opt",
+      "from_bottom": 8
+     },
+     {
+      "name": "Opt",
+      "from_top": 9
+     },
+     {
+      "name": "Opt",
+      "from_bottom": 9
+     },
+     {
+      "name": "Opt",
+      "from_top": 10
+     },
+     {
+      "name": "Opt",
+      "from_bottom": 10
+     },
+     {
+      "name": "Opt",
+      "from_top": 11
+     },
+     {
+      "name": "Opt",
+      "from_bottom": 11
+     },
+     {
+      "name": "Opt",
+      "from_top": 12
+     },
+     {
+      "name": "Opt",
+      "from_bottom": 12
+     },
+     {
+      "name": "Opt",
+      "from_top": 13
+     },
+     {
+      "name": "Opt",
+      "from_bottom": 13
+     },
+     {
+      "name": "Opt",
+      "from_top": 14
+     },
+     {
+      "name": "Opt",
+      "from_bottom": 14
+     },
+     {
+      "name": "Opt",
+      "from_top": 15
+     },
+     {
+      "name": "Opt",
+      "from_bottom": 15
+     }
+    ]
+   },
+   {
+    "name": "Wrexial",
+    "life": 9,
+    "alive": true,
+    "hand_count": 0,
+    "library_count": 20,
+    "lands_played_this_turn": 0,
+    "max_land_plays": 1,
+    "command_zone": [
+     {
+      "id": 67,
+      "name": "Wrexial, the Risen Deep",
+      "mana_cost": "{3}{U}{U}{B}",
+      "mana_value": 6,
+      "types": "Legendary Creature - Kraken",
+      "is_commander": true,
+      "times_cast": 4,
+      "text": "Islandwalk, swampwalk (This creature can't be blocked as long as defending player controls an Island or a Swamp.)\\nWhenever Wrexial, the Risen Deep deals combat damage to a player, you may cast target instant or sorcery card from that player's graveyard without paying its mana cost. If that spell would be put into a graveyard this turn, exile it instead."
+     }
+    ],
+    "battlefield": [
+     {
+      "id": 64,
+      "name": "Metropolis Reformer",
+      "types": "Creature - Angel Cleric",
+      "text": "Flying, vigilance\\nYou have hexproof.\\nWhenever Metropolis Reformer is dealt damage, you gain that much life.",
+      "power": 2,
+      "toughness": 3,
+      "keywords": [
+       "Flying",
+       "Vigilance"
+      ]
+     },
+     {
+      "id": 65,
+      "name": "Tomakul Honor Guard",
+      "types": "Creature - Human Soldier",
+      "text": "Ward {2} (Whenever this creature becomes the target of a spell or ability an opponent controls, counter it unless that player pays {2}.)",
+      "power": 3,
+      "toughness": 1,
+      "keywords": [
+       "Ward {2}"
+      ]
+     },
+     {
+      "id": 66,
+      "name": "Guardian of Ghirapur",
+      "types": "Creature - Angel",
+      "text": "Flying\\nWhen Guardian of Ghirapur enters, exile up to one other target creature or artifact you control. Return it to the battlefield under its owner's control at the beginning of the next end step.",
+      "power": 3,
+      "toughness": 3,
+      "keywords": [
+       "Flying"
+      ]
+     }
+    ],
+    "lands_total": 0,
+    "lands_untapped": 0,
+    "mana_available": 0,
+    "graveyard": [],
+    "graveyard_count": 0
+   }
+  ],
+  "hand": [
+   {
+    "id": 1,
+    "name": "Grafted Butcher",
+    "mana_cost": "{1}{B}",
+    "mana_value": 2,
+    "types": "Creature - Phyrexian Samurai",
+    "oracle_text": "When Grafted Butcher enters, Phyrexians you control gain menace until end of turn.\\nOther Phyrexians you control get +1/+1\\n{3}{B}, Sacrifice an artifact or creature: Return Grafted Butcher from your graveyard to the battlefield. Activate only as a sorcery.",
+    "power": 2,
+    "toughness": 2
+   },
+   {
+    "id": 2,
+    "name": "Ironhoof Boar",
+    "mana_cost": "{5}{R}",
+    "mana_value": 6,
+    "types": "Artifact Creature - Boar",
+    "oracle_text": "Trample, haste\\nChannel — {1}{R}, Discard Ironhoof Boar: Target creature gets +3/+1 and gains trample until end of turn.",
+    "power": 5,
+    "toughness": 4
+   },
+   {
+    "id": 3,
+    "name": "Knight of Dusk's Shadow",
+    "mana_cost": "{1}{B}",
+    "mana_value": 2,
+    "types": "Creature - Human Knight",
+    "oracle_text": "Menace (This creature can't be blocked except by two or more creatures.)\\nYour opponents can't gain life.\\n{1}{B}: Knight of Dusk's Shadow gets +1/+1 until end of turn.",
+    "power": 2,
+    "toughness": 2
+   },
+   {
+    "id": 4,
+    "name": "Volcanic Spite",
+    "mana_cost": "{1}{R}",
+    "mana_value": 2,
+    "types": "Instant",
+    "oracle_text": "Volcanic Spite deals 3 damage to target creature, planeswalker, or battle. You may put a card from your hand on the bottom of your library. If you do, draw a card."
+   }
+  ],
+  "stack": [],
+  "recent_log": [],
+  "log_size": 3,
+  "known_texts": {
+   "Opt": "{U} [Instant] Scry 1.\\nDraw a card."
+  }
+ },
+ "kind": {
+  "opponents": 1,
+  "their_life": {
+   "Wrexial": 9
+  },
+  "won_by": [
+   "combat damage"
+  ],
+  "plays": 3,
+  "questions": 7,
+  "extra_turns": 0,
+  "shuffles": 0,
+  "attack_wins": "no",
+  "forge_ai_wins_unopposed": false,
+  "random_wins_unopposed": "1/20"
+ },
+ "measure": {
+  "score": 36.4,
+  "bits": 12.8,
+  "decisions": 9,
+  "losing": 8,
+  "trapped": 4,
+  "plays": 2,
+  "forks": 1,
+  "first": [
+   5,
+   5
+  ],
+  "pages": 22
+ },
+ "proof": {
+  "book": [
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Grafted Butcher {1}{B}",
+    "of": 5,
+    "then": 1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 2
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 3
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority (go on to the next step)",
+    "of": 4,
+    "then": 4
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Etched Familiar 4/3 [Menace]: Attack Wrexial, 9 life, 3 untapped creature(s) / Etched Familiar 4/3 [Menace]: Attack Wrexial, 9 life, 3 untapped creature(s)",
+    "of": 3,
+    "then": 5
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 6
+   },
+   {
+    "ask": [
+     "declare_blockers",
+     "",
+     "Declare blockers: one choice for each creature that can block",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Guardian of Ghirapur 3/3 [Flying]: Block Kess's Etched Familiar 4/3 [Menace] #1 (attacking you) / Metropolis Reformer 2/3 [Flying, Vigilance]: Block Kess's Etched Familiar 4/3 [Menace] #1 (attacking you) / Tomakul Honor Guard 3/1 [Ward {2}]: Block Kess's Etched Familiar 4/3 [Menace] #1 (attacking you)": 7,
+     "Guardian of Ghirapur 3/3 [Flying]: Block Kess's Etched Familiar 4/3 [Menace] #2 (attacking you) / Metropolis Reformer 2/3 [Flying, Vigilance]: Block Kess's Etched Familiar 4/3 [Menace] #1 (attacking you) / Tomakul Honor Guard 3/1 [Ward {2}]: Block Kess's Etched Familiar 4/3 [Menace] #1 (attacking you)": -1,
+     "Guardian of Ghirapur 3/3 [Flying]: Don't block / Metropolis Reformer 2/3 [Flying, Vigilance]: Block Kess's Etched Familiar 4/3 [Menace] #1 (attacking you) / Tomakul Honor Guard 3/1 [Ward {2}]: Block Kess's Etched Familiar 4/3 [Menace] #1 (attacking you)": 11,
+     "Guardian of Ghirapur 3/3 [Flying]: Block Kess's Etched Familiar 4/3 [Menace] #1 (attacking you) / Metropolis Reformer 2/3 [Flying, Vigilance]: Block Kess's Etched Familiar 4/3 [Menace] #1 (attacking you) / Tomakul Honor Guard 3/1 [Ward {2}]: Block Kess's Etched Familiar 4/3 [Menace] #2 (attacking you)": -1,
+     "Guardian of Ghirapur 3/3 [Flying]: Block Kess's Etched Familiar 4/3 [Menace] #2 (attacking you) / Metropolis Reformer 2/3 [Flying, Vigilance]: Block Kess's Etched Familiar 4/3 [Menace] #1 (attacking you) / Tomakul Honor Guard 3/1 [Ward {2}]: Block Kess's Etched Familiar 4/3 [Menace] #2 (attacking you)": -1,
+     "Guardian of Ghirapur 3/3 [Flying]: Don't block / Metropolis Reformer 2/3 [Flying, Vigilance]: Block Kess's Etched Familiar 4/3 [Menace] #1 (attacking you) / Tomakul Honor Guard 3/1 [Ward {2}]: Block Kess's Etched Familiar 4/3 [Menace] #2 (attacking you)": -1,
+     "Guardian of Ghirapur 3/3 [Flying]: Block Kess's Etched Familiar 4/3 [Menace] #1 (attacking you) / Metropolis Reformer 2/3 [Flying, Vigilance]: Block Kess's Etched Familiar 4/3 [Menace] #1 (attacking you) / Tomakul Honor Guard 3/1 [Ward {2}]: Don't block": 14,
+     "Guardian of Ghirapur 3/3 [Flying]: Block Kess's Etched Familiar 4/3 [Menace] #2 (attacking you) / Metropolis Reformer 2/3 [Flying, Vigilance]: Block Kess's Etched Familiar 4/3 [Menace] #1 (attacking you) / Tomakul Honor Guard 3/1 [Ward {2}]: Don't block": -1,
+     "Guardian of Ghirapur 3/3 [Flying]: Don't block / Metropolis Reformer 2/3 [Flying, Vigilance]: Block Kess's Etched Familiar 4/3 [Menace] #1 (attacking you) / Tomakul Honor Guard 3/1 [Ward {2}]: Don't block": -1,
+     "Guardian of Ghirapur 3/3 [Flying]: Block Kess's Etched Familiar 4/3 [Menace] #1 (attacking you) / Metropolis Reformer 2/3 [Flying, Vigilance]: Don't block / Tomakul Honor Guard 3/1 [Ward {2}]: Block Kess's Etched Familiar 4/3 [Menace] #1 (attacking you)": 17,
+     "Guardian of Ghirapur 3/3 [Flying]: Block Kess's Etched Familiar 4/3 [Menace] #2 (attacking you) / Metropolis Reformer 2/3 [Flying, Vigilance]: Don't block / Tomakul Honor Guard 3/1 [Ward {2}]: Block Kess's Etched Familiar 4/3 [Menace] #1 (attacking you)": -1,
+     "Guardian of Ghirapur 3/3 [Flying]: Don't block / Metropolis Reformer 2/3 [Flying, Vigilance]: Don't block / Tomakul Honor Guard 3/1 [Ward {2}]: Block Kess's Etched Familiar 4/3 [Menace] #1 (attacking you)": -1,
+     "Guardian of Ghirapur 3/3 [Flying]: Block Kess's Etched Familiar 4/3 [Menace] #1 (attacking you) / Metropolis Reformer 2/3 [Flying, Vigilance]: Don't block / Tomakul Honor Guard 3/1 [Ward {2}]: Don't block": -1,
+     "Guardian of Ghirapur 3/3 [Flying]: Don't block / Metropolis Reformer 2/3 [Flying, Vigilance]: Don't block / Tomakul Honor Guard 3/1 [Ward {2}]: Don't block": 20
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Activate Ironhoof Boar: Channel — {1}{R}, Discard CARDNAME: Target creature gets +3/+1 and gains trample until end of turn.",
+    "of": 3,
+    "then": 8
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Ironhoof Boar",
+     "Choose targets",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Etched Familiar 4/3 (yours, Battlefield) [unblocked]",
+    "of": 6,
+    "then": 9
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Etched Familiar",
+     "Combat damage: 4 to divide among the blockers. How much to Guardian of Ghirapur 3/3 (Wrexial's, Battlefield) (lethal is 3)?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "0",
+    "of": 5,
+    "then": 10
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Etched Familiar",
+     "Combat damage: 4 to divide among the blockers. How much to Metropolis Reformer 2/3 (Wrexial's, Battlefield) (lethal is 3)?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "0",
+    "of": 5,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Activate Ironhoof Boar: Channel — {1}{R}, Discard CARDNAME: Target creature gets +3/+1 and gains trample until end of turn.",
+    "of": 3,
+    "then": 12
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Ironhoof Boar",
+     "Choose targets",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Etched Familiar 4/3 (yours, Battlefield) [unblocked]",
+    "of": 6,
+    "then": 13
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Etched Familiar",
+     "Combat damage: 4 to divide among the blockers. How much to Metropolis Reformer 2/3 (Wrexial's, Battlefield) (lethal is 3)?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "0",
+    "of": 5,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Activate Ironhoof Boar: Channel — {1}{R}, Discard CARDNAME: Target creature gets +3/+1 and gains trample until end of turn.",
+    "of": 3,
+    "then": 15
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Ironhoof Boar",
+     "Choose targets",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Etched Familiar 4/3 (yours, Battlefield) [unblocked]",
+    "of": 6,
+    "then": 16
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Etched Familiar",
+     "Combat damage: 4 to divide among the blockers. How much to Guardian of Ghirapur 3/3 (Wrexial's, Battlefield) (lethal is 3)?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "4",
+    "of": 5,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Activate Ironhoof Boar: Channel — {1}{R}, Discard CARDNAME: Target creature gets +3/+1 and gains trample until end of turn.",
+    "of": 3,
+    "then": 18
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Ironhoof Boar",
+     "Choose targets",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Etched Familiar 4/3 (yours, Battlefield) [unblocked]",
+    "of": 6,
+    "then": 19
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Etched Familiar",
+     "Combat damage: 4 to divide among the blockers. How much to Guardian of Ghirapur 3/3 (Wrexial's, Battlefield) (lethal is 3)?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "0",
+    "of": 5,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Activate Ironhoof Boar: Channel — {1}{R}, Discard CARDNAME: Target creature gets +3/+1 and gains trample until end of turn.",
+    "of": 3,
+    "then": 21
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Ironhoof Boar",
+     "Choose targets",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Etched Familiar 4/3 (yours, Battlefield) (2 copies)",
+    "of": 5,
+    "then": -1
+   }
+  ],
+  "cards": [
+   "Grafted Butcher",
+   "Ironhoof Boar"
+  ],
+  "library": "shown",
+  "runs": 42,
+  "opponents_questions": 1,
+  "whole": true
+ },
+ "source": {
+  "published": "Possibility Storm - March of the Machines #05",
+  "url": "https://i0.wp.com/www.possibilitystorm.com/wp-content/uploads/2023/06/latest-scaled.jpg?ssl=1"
+ },
+ "position": {
+  "names": [
+   "Kess",
+   "Wrexial"
+  ],
+  "round": 6,
+  "board": [
+   "turn=1",
+   "activeplayer=p0",
+   "activephase=MAIN1",
+   "p0life=20",
+   "p0hand=Grafted Butcher;Ironhoof Boar;Knight of Dusk's Shadow;Volcanic Spite",
+   "p0library=Opt;Opt;Opt;Opt;Opt;Opt;Opt;Opt;Opt;Opt;Opt;Opt;Opt;Opt;Opt;Opt;Opt;Opt;Opt;Opt;Opt;Opt;Opt;Opt;Opt;Opt;Opt;Opt;Opt;Opt",
+   "p0battlefield=Etched Familiar;Etched Familiar;Swamp;Swamp;Mountain;Mountain",
+   "p1life=9",
+   "p1battlefield=Metropolis Reformer;Tomakul Honor Guard;Guardian of Ghirapur",
+   "p1library=Plains;Island;Swamp;Mountain;Forest;Plains;Island;Swamp;Mountain;Forest;Plains;Island;Swamp;Mountain;Forest;Plains;Island;Swamp;Mountain;Forest",
+   "p0command=Kess, Dissident Mage|IsCommander",
+   "p1command=Wrexial, the Risen Deep|IsCommander"
+  ],
+  "copies": [],
+  "commander_damage": [],
+  "commander_casts": [
+   {
+    "owner": 0,
+    "commander": "Kess, Dissident Mage",
+    "n": 4
+   },
+   {
+    "owner": 1,
+    "commander": "Wrexial, the Risen Deep",
+    "n": 4
+   }
+  ]
+ }
+}

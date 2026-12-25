@@ -99,7 +99,7 @@
       "power": 3,
       "toughness": 3,
       "keywords": [
-       "Dredge:3"
+       "Dredge 3"
       ]
      },
      {
@@ -123,7 +123,7 @@
       "keywords": [
        "Flying",
        "Trample",
-       "Morph:B B B B"
+       "Morph {B}{B}{B}{B}"
       ]
      },
      {
@@ -337,7 +337,7 @@
       "attached_to": "Niv-Mizzet, the Firemind",
       "attached_to_id": 57,
       "keywords": [
-       "Enchant:Creature"
+       "Enchant creature"
       ]
      },
      {
@@ -348,7 +348,7 @@
       "attached_to": "Niv-Mizzet, the Firemind",
       "attached_to_id": 57,
       "keywords": [
-       "Enchant:Creature"
+       "Enchant creature"
       ]
      }
     ],
@@ -451,7 +451,7 @@
   ],
   "stack": [
    {
-    "id": 594086,
+    "id": 984260,
     "source": "Liege of the Pit",
     "controller": "Meren of Clan Nel Toth",
     "is_spell": false,
@@ -489,7 +489,20 @@
   "forge_ai_wins_unopposed": false,
   "random_wins_unopposed": "0/20"
  },
- "measure": {},
+ "measure": {
+  "score": 0.0,
+  "bits": 0.0,
+  "decisions": 37,
+  "losing": 0,
+  "trapped": 0,
+  "plays": 10,
+  "forks": 1,
+  "first": [
+   6,
+   6
+  ],
+  "pages": 38
+ },
  "proof": {
   "book": [
    {
@@ -566,7 +579,7 @@
      "MAIN1"
     ],
     "say": "1",
-    "of": 4,
+    "of": 3,
     "then": 7
    },
    {
@@ -654,7 +667,7 @@
      "MAIN1"
     ],
     "say": "Blood Artist (trigger) / Yavimaya Elder (trigger)",
-    "of": 1,
+    "of": 2,
     "then": 15
    },
    {
@@ -873,7 +886,7 @@
      "Declare attackers: one choice for each creature that can attack",
      "COMBAT_DECLARE_ATTACKERS"
     ],
-    "say": "Blood Artist 0/1: Attack Azusa, 15 life, 1 untapped creature(s) / Creakwood Ghoul 3/3: Attack Azusa, 15 life, 1 untapped creature(s) / Greater Mossdog 3/3 [Dredge:3]: Attack Azusa, 15 life, 1 untapped creature(s) / Hungry Spriggan 2/3 [Trample]: Attack Azusa, 15 life, 1 untapped creature(s) / Liege of the Pit 7/7 [Flying, Morph:B B B B, Trample]: Attack Azusa, 15 life, 1 untapped creature(s)",
+    "say": "Blood Artist 0/1: Attack Azusa, 15 life, 1 untapped creature(s) / Creakwood Ghoul 3/3: Attack Azusa, 15 life, 1 untapped creature(s) / Greater Mossdog 3/3 [Dredge 3]: Attack Azusa, 15 life, 1 untapped creature(s) / Hungry Spriggan 2/3 [Trample]: Attack Azusa, 15 life, 1 untapped creature(s) / Liege of the Pit 7/7 [Flying, Morph {B}{B}{B}{B}, Trample]: Attack Azusa, 15 life, 1 untapped creature(s)",
     "of": 32,
     "then": 35
    },
@@ -887,7 +900,7 @@
     "if": {
      "Mnemonic Wall 0/4 [Defender]: Block Meren of Clan Nel Toth's Blood Artist 0/1 (attacking you)": -1,
      "Mnemonic Wall 0/4 [Defender]: Block Meren of Clan Nel Toth's Creakwood Ghoul 3/3 (attacking you)": -1,
-     "Mnemonic Wall 0/4 [Defender]: Block Meren of Clan Nel Toth's Greater Mossdog 3/3 [Dredge:3] (attacking you)": -1,
+     "Mnemonic Wall 0/4 [Defender]: Block Meren of Clan Nel Toth's Greater Mossdog 3/3 [Dredge 3] (attacking you)": -1,
      "Mnemonic Wall 0/4 [Defender]: Block Meren of Clan Nel Toth's Hungry Spriggan 5/6 [Trample] (attacking you)": 36,
      "Mnemonic Wall 0/4 [Defender]: Don't block": -1
     }

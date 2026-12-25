@@ -190,7 +190,7 @@
       "power": 3,
       "toughness": 3,
       "keywords": [
-       "Morph:Discard<1/Card>"
+       "Morph—Discard a card"
       ]
      },
      {
@@ -201,7 +201,7 @@
       "power": 1,
       "toughness": 1,
       "keywords": [
-       "Madness:0"
+       "Madness {0}"
       ]
      },
      {
@@ -213,7 +213,7 @@
       "toughness": 4,
       "keywords": [
        "Trample",
-       "Madness:2 G"
+       "Madness {2}{G}"
       ]
      }
     ],
@@ -289,7 +289,20 @@
   "forge_ai_wins_unopposed": false,
   "random_wins_unopposed": "4/20"
  },
- "measure": {},
+ "measure": {
+  "score": 8.0,
+  "bits": 1.9,
+  "decisions": 18,
+  "losing": 3,
+  "trapped": 3,
+  "plays": 4,
+  "forks": 1,
+  "first": [
+   6,
+   6
+  ],
+  "pages": 19
+ },
  "proof": {
   "book": [
    {
@@ -476,10 +489,10 @@
      "COMBAT_DECLARE_BLOCKERS"
     ],
     "if": {
-     "Basking Rootwalla 1/1 [Madness:0]: Block Kess's Faceless Butcher 2/3 (attacking you)": -1,
-     "Basking Rootwalla 1/1 [Madness:0]: Block Kess's Nightscape Familiar 1/1 (attacking you)": -1,
-     "Basking Rootwalla 1/1 [Madness:0]: Block Kess's Crossway Vampire 3/2 (attacking you)": 17,
-     "Basking Rootwalla 1/1 [Madness:0]: Don't block": -1
+     "Basking Rootwalla 1/1 [Madness {0}]: Block Kess's Faceless Butcher 2/3 (attacking you)": -1,
+     "Basking Rootwalla 1/1 [Madness {0}]: Block Kess's Nightscape Familiar 1/1 (attacking you)": -1,
+     "Basking Rootwalla 1/1 [Madness {0}]: Block Kess's Crossway Vampire 3/2 (attacking you)": 17,
+     "Basking Rootwalla 1/1 [Madness {0}]: Don't block": -1
     }
    },
    {

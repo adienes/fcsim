@@ -48,7 +48,7 @@
       "power": 2,
       "toughness": 3,
       "keywords": [
-       "Outlast:G"
+       "Outlast {G}"
       ]
      },
      {
@@ -61,7 +61,7 @@
       "keywords": [
        "Defender",
        "Flying",
-       "Morph:U"
+       "Morph {U}"
       ]
      },
      {
@@ -221,7 +221,7 @@
       "power": 3,
       "toughness": 4,
       "keywords": [
-       "Outlast:W",
+       "Outlast {W}",
        "Flying"
       ],
       "counters": {
@@ -348,7 +348,20 @@
   "forge_ai_wins_unopposed": false,
   "random_wins_unopposed": "9/20"
  },
- "measure": {},
+ "measure": {
+  "score": 0.0,
+  "bits": 0.0,
+  "decisions": 19,
+  "losing": 0,
+  "trapped": 0,
+  "plays": 4,
+  "forks": 23,
+  "first": [
+   5,
+   5
+  ],
+  "pages": 403
+ },
  "proof": {
   "book": [
    {
@@ -582,7 +595,7 @@
      "Declare attackers: one choice for each creature that can attack",
      "COMBAT_DECLARE_ATTACKERS"
     ],
-    "say": "Tuskguard Captain 4/5 [Outlast:G, Trample]: Attack Urza, 2 life, 2 untapped creature(s) / Valley Dasher 2/2 [Haste] #2: Attack Urza, 2 life, 2 untapped creature(s) / Valley Dasher 2/2 [Haste]: Attack Urza, 2 life, 2 untapped creature(s)",
+    "say": "Tuskguard Captain 4/5 [Outlast {G}, Trample]: Attack Urza, 2 life, 2 untapped creature(s) / Valley Dasher 2/2 [Haste] #2: Attack Urza, 2 life, 2 untapped creature(s) / Valley Dasher 2/2 [Haste]: Attack Urza, 2 life, 2 untapped creature(s)",
     "of": 2,
     "then": 21
    },
@@ -594,22 +607,22 @@
      "COMBAT_DECLARE_BLOCKERS"
     ],
     "if": {
-     "Armament Corps 5/5 [Flying, Hexproof]: Block Riku of Two Reflections's Tuskguard Captain 4/5 [Outlast:G, Trample] (attacking you) / Mistfire Weaver 3/1 [Flying, Morph:2 U]: Block Riku of Two Reflections's Tuskguard Captain 4/5 [Outlast:G, Trample] (attacking you)": 22,
-     "Armament Corps 5/5 [Flying, Hexproof]: Block Riku of Two Reflections's Tuskguard Captain 4/5 [Outlast:G, Trample] (attacking you) / Mistfire Weaver 3/1 [Flying, Morph:2 U]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] (attacking you)": -1,
-     "Armament Corps 5/5 [Flying, Hexproof]: Block Riku of Two Reflections's Tuskguard Captain 4/5 [Outlast:G, Trample] (attacking you) / Mistfire Weaver 3/1 [Flying, Morph:2 U]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] #2 (attacking you)": -1,
-     "Armament Corps 5/5 [Flying, Hexproof]: Block Riku of Two Reflections's Tuskguard Captain 4/5 [Outlast:G, Trample] (attacking you) / Mistfire Weaver 3/1 [Flying, Morph:2 U]: Don't block": -1,
-     "Armament Corps 5/5 [Flying, Hexproof]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] (attacking you) / Mistfire Weaver 3/1 [Flying, Morph:2 U]: Block Riku of Two Reflections's Tuskguard Captain 4/5 [Outlast:G, Trample] (attacking you)": 23,
-     "Armament Corps 5/5 [Flying, Hexproof]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] (attacking you) / Mistfire Weaver 3/1 [Flying, Morph:2 U]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] (attacking you)": 24,
-     "Armament Corps 5/5 [Flying, Hexproof]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] (attacking you) / Mistfire Weaver 3/1 [Flying, Morph:2 U]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] #2 (attacking you)": -1,
-     "Armament Corps 5/5 [Flying, Hexproof]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] (attacking you) / Mistfire Weaver 3/1 [Flying, Morph:2 U]: Don't block": -1,
-     "Armament Corps 5/5 [Flying, Hexproof]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] #2 (attacking you) / Mistfire Weaver 3/1 [Flying, Morph:2 U]: Block Riku of Two Reflections's Tuskguard Captain 4/5 [Outlast:G, Trample] (attacking you)": 25,
-     "Armament Corps 5/5 [Flying, Hexproof]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] #2 (attacking you) / Mistfire Weaver 3/1 [Flying, Morph:2 U]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] (attacking you)": -1,
-     "Armament Corps 5/5 [Flying, Hexproof]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] #2 (attacking you) / Mistfire Weaver 3/1 [Flying, Morph:2 U]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] #2 (attacking you)": 26,
-     "Armament Corps 5/5 [Flying, Hexproof]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] #2 (attacking you) / Mistfire Weaver 3/1 [Flying, Morph:2 U]: Don't block": -1,
-     "Armament Corps 5/5 [Flying, Hexproof]: Don't block / Mistfire Weaver 3/1 [Flying, Morph:2 U]: Block Riku of Two Reflections's Tuskguard Captain 4/5 [Outlast:G, Trample] (attacking you)": 27,
-     "Armament Corps 5/5 [Flying, Hexproof]: Don't block / Mistfire Weaver 3/1 [Flying, Morph:2 U]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] (attacking you)": -1,
-     "Armament Corps 5/5 [Flying, Hexproof]: Don't block / Mistfire Weaver 3/1 [Flying, Morph:2 U]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] #2 (attacking you)": -1,
-     "Armament Corps 5/5 [Flying, Hexproof]: Don't block / Mistfire Weaver 3/1 [Flying, Morph:2 U]: Don't block": -1
+     "Armament Corps 5/5 [Flying, Hexproof]: Block Riku of Two Reflections's Tuskguard Captain 4/5 [Outlast {G}, Trample] (attacking you) / Mistfire Weaver 3/1 [Flying, Morph {2}{U}]: Block Riku of Two Reflections's Tuskguard Captain 4/5 [Outlast {G}, Trample] (attacking you)": 22,
+     "Armament Corps 5/5 [Flying, Hexproof]: Block Riku of Two Reflections's Tuskguard Captain 4/5 [Outlast {G}, Trample] (attacking you) / Mistfire Weaver 3/1 [Flying, Morph {2}{U}]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] (attacking you)": -1,
+     "Armament Corps 5/5 [Flying, Hexproof]: Block Riku of Two Reflections's Tuskguard Captain 4/5 [Outlast {G}, Trample] (attacking you) / Mistfire Weaver 3/1 [Flying, Morph {2}{U}]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] #2 (attacking you)": -1,
+     "Armament Corps 5/5 [Flying, Hexproof]: Block Riku of Two Reflections's Tuskguard Captain 4/5 [Outlast {G}, Trample] (attacking you) / Mistfire Weaver 3/1 [Flying, Morph {2}{U}]: Don't block": -1,
+     "Armament Corps 5/5 [Flying, Hexproof]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] (attacking you) / Mistfire Weaver 3/1 [Flying, Morph {2}{U}]: Block Riku of Two Reflections's Tuskguard Captain 4/5 [Outlast {G}, Trample] (attacking you)": 23,
+     "Armament Corps 5/5 [Flying, Hexproof]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] (attacking you) / Mistfire Weaver 3/1 [Flying, Morph {2}{U}]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] (attacking you)": 24,
+     "Armament Corps 5/5 [Flying, Hexproof]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] (attacking you) / Mistfire Weaver 3/1 [Flying, Morph {2}{U}]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] #2 (attacking you)": -1,
+     "Armament Corps 5/5 [Flying, Hexproof]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] (attacking you) / Mistfire Weaver 3/1 [Flying, Morph {2}{U}]: Don't block": -1,
+     "Armament Corps 5/5 [Flying, Hexproof]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] #2 (attacking you) / Mistfire Weaver 3/1 [Flying, Morph {2}{U}]: Block Riku of Two Reflections's Tuskguard Captain 4/5 [Outlast {G}, Trample] (attacking you)": 25,
+     "Armament Corps 5/5 [Flying, Hexproof]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] #2 (attacking you) / Mistfire Weaver 3/1 [Flying, Morph {2}{U}]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] (attacking you)": -1,
+     "Armament Corps 5/5 [Flying, Hexproof]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] #2 (attacking you) / Mistfire Weaver 3/1 [Flying, Morph {2}{U}]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] #2 (attacking you)": 26,
+     "Armament Corps 5/5 [Flying, Hexproof]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] #2 (attacking you) / Mistfire Weaver 3/1 [Flying, Morph {2}{U}]: Don't block": -1,
+     "Armament Corps 5/5 [Flying, Hexproof]: Don't block / Mistfire Weaver 3/1 [Flying, Morph {2}{U}]: Block Riku of Two Reflections's Tuskguard Captain 4/5 [Outlast {G}, Trample] (attacking you)": 27,
+     "Armament Corps 5/5 [Flying, Hexproof]: Don't block / Mistfire Weaver 3/1 [Flying, Morph {2}{U}]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] (attacking you)": -1,
+     "Armament Corps 5/5 [Flying, Hexproof]: Don't block / Mistfire Weaver 3/1 [Flying, Morph {2}{U}]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] #2 (attacking you)": -1,
+     "Armament Corps 5/5 [Flying, Hexproof]: Don't block / Mistfire Weaver 3/1 [Flying, Morph {2}{U}]: Don't block": -1
     }
    },
    {
@@ -850,7 +863,7 @@
      "Declare attackers: one choice for each creature that can attack",
      "COMBAT_DECLARE_ATTACKERS"
     ],
-    "say": "Tuskguard Captain 4/5 [Outlast:G, Trample]: Attack Urza, 2 life, 2 untapped creature(s) / Valley Dasher 2/2 [Haste] #2: Attack Urza, 2 life, 2 untapped creature(s) / Valley Dasher 2/2 [Haste]: Attack Urza, 2 life, 2 untapped creature(s)",
+    "say": "Tuskguard Captain 4/5 [Outlast {G}, Trample]: Attack Urza, 2 life, 2 untapped creature(s) / Valley Dasher 2/2 [Haste] #2: Attack Urza, 2 life, 2 untapped creature(s) / Valley Dasher 2/2 [Haste]: Attack Urza, 2 life, 2 untapped creature(s)",
     "of": 2,
     "then": 44
    },
@@ -862,22 +875,22 @@
      "COMBAT_DECLARE_BLOCKERS"
     ],
     "if": {
-     "Armament Corps 5/5 [Flying]: Block Riku of Two Reflections's Tuskguard Captain 4/5 [Outlast:G, Trample] (attacking you) / Mistfire Weaver 3/1 [Flying, Hexproof, Morph:2 U]: Block Riku of Two Reflections's Tuskguard Captain 4/5 [Outlast:G, Trample] (attacking you)": 45,
-     "Armament Corps 5/5 [Flying]: Block Riku of Two Reflections's Tuskguard Captain 4/5 [Outlast:G, Trample] (attacking you) / Mistfire Weaver 3/1 [Flying, Hexproof, Morph:2 U]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] (attacking you)": -1,
-     "Armament Corps 5/5 [Flying]: Block Riku of Two Reflections's Tuskguard Captain 4/5 [Outlast:G, Trample] (attacking you) / Mistfire Weaver 3/1 [Flying, Hexproof, Morph:2 U]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] #2 (attacking you)": -1,
-     "Armament Corps 5/5 [Flying]: Block Riku of Two Reflections's Tuskguard Captain 4/5 [Outlast:G, Trample] (attacking you) / Mistfire Weaver 3/1 [Flying, Hexproof, Morph:2 U]: Don't block": -1,
-     "Armament Corps 5/5 [Flying]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] (attacking you) / Mistfire Weaver 3/1 [Flying, Hexproof, Morph:2 U]: Block Riku of Two Reflections's Tuskguard Captain 4/5 [Outlast:G, Trample] (attacking you)": 46,
-     "Armament Corps 5/5 [Flying]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] (attacking you) / Mistfire Weaver 3/1 [Flying, Hexproof, Morph:2 U]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] (attacking you)": 47,
-     "Armament Corps 5/5 [Flying]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] (attacking you) / Mistfire Weaver 3/1 [Flying, Hexproof, Morph:2 U]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] #2 (attacking you)": -1,
-     "Armament Corps 5/5 [Flying]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] (attacking you) / Mistfire Weaver 3/1 [Flying, Hexproof, Morph:2 U]: Don't block": -1,
-     "Armament Corps 5/5 [Flying]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] #2 (attacking you) / Mistfire Weaver 3/1 [Flying, Hexproof, Morph:2 U]: Block Riku of Two Reflections's Tuskguard Captain 4/5 [Outlast:G, Trample] (attacking you)": 48,
-     "Armament Corps 5/5 [Flying]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] #2 (attacking you) / Mistfire Weaver 3/1 [Flying, Hexproof, Morph:2 U]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] (attacking you)": -1,
-     "Armament Corps 5/5 [Flying]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] #2 (attacking you) / Mistfire Weaver 3/1 [Flying, Hexproof, Morph:2 U]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] #2 (attacking you)": 49,
-     "Armament Corps 5/5 [Flying]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] #2 (attacking you) / Mistfire Weaver 3/1 [Flying, Hexproof, Morph:2 U]: Don't block": -1,
-     "Armament Corps 5/5 [Flying]: Don't block / Mistfire Weaver 3/1 [Flying, Hexproof, Morph:2 U]: Block Riku of Two Reflections's Tuskguard Captain 4/5 [Outlast:G, Trample] (attacking you)": 50,
-     "Armament Corps 5/5 [Flying]: Don't block / Mistfire Weaver 3/1 [Flying, Hexproof, Morph:2 U]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] (attacking you)": -1,
-     "Armament Corps 5/5 [Flying]: Don't block / Mistfire Weaver 3/1 [Flying, Hexproof, Morph:2 U]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] #2 (attacking you)": -1,
-     "Armament Corps 5/5 [Flying]: Don't block / Mistfire Weaver 3/1 [Flying, Hexproof, Morph:2 U]: Don't block": -1
+     "Armament Corps 5/5 [Flying]: Block Riku of Two Reflections's Tuskguard Captain 4/5 [Outlast {G}, Trample] (attacking you) / Mistfire Weaver 3/1 [Flying, Hexproof, Morph {2}{U}]: Block Riku of Two Reflections's Tuskguard Captain 4/5 [Outlast {G}, Trample] (attacking you)": 45,
+     "Armament Corps 5/5 [Flying]: Block Riku of Two Reflections's Tuskguard Captain 4/5 [Outlast {G}, Trample] (attacking you) / Mistfire Weaver 3/1 [Flying, Hexproof, Morph {2}{U}]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] (attacking you)": -1,
+     "Armament Corps 5/5 [Flying]: Block Riku of Two Reflections's Tuskguard Captain 4/5 [Outlast {G}, Trample] (attacking you) / Mistfire Weaver 3/1 [Flying, Hexproof, Morph {2}{U}]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] #2 (attacking you)": -1,
+     "Armament Corps 5/5 [Flying]: Block Riku of Two Reflections's Tuskguard Captain 4/5 [Outlast {G}, Trample] (attacking you) / Mistfire Weaver 3/1 [Flying, Hexproof, Morph {2}{U}]: Don't block": -1,
+     "Armament Corps 5/5 [Flying]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] (attacking you) / Mistfire Weaver 3/1 [Flying, Hexproof, Morph {2}{U}]: Block Riku of Two Reflections's Tuskguard Captain 4/5 [Outlast {G}, Trample] (attacking you)": 46,
+     "Armament Corps 5/5 [Flying]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] (attacking you) / Mistfire Weaver 3/1 [Flying, Hexproof, Morph {2}{U}]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] (attacking you)": 47,
+     "Armament Corps 5/5 [Flying]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] (attacking you) / Mistfire Weaver 3/1 [Flying, Hexproof, Morph {2}{U}]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] #2 (attacking you)": -1,
+     "Armament Corps 5/5 [Flying]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] (attacking you) / Mistfire Weaver 3/1 [Flying, Hexproof, Morph {2}{U}]: Don't block": -1,
+     "Armament Corps 5/5 [Flying]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] #2 (attacking you) / Mistfire Weaver 3/1 [Flying, Hexproof, Morph {2}{U}]: Block Riku of Two Reflections's Tuskguard Captain 4/5 [Outlast {G}, Trample] (attacking you)": 48,
+     "Armament Corps 5/5 [Flying]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] #2 (attacking you) / Mistfire Weaver 3/1 [Flying, Hexproof, Morph {2}{U}]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] (attacking you)": -1,
+     "Armament Corps 5/5 [Flying]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] #2 (attacking you) / Mistfire Weaver 3/1 [Flying, Hexproof, Morph {2}{U}]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] #2 (attacking you)": 49,
+     "Armament Corps 5/5 [Flying]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] #2 (attacking you) / Mistfire Weaver 3/1 [Flying, Hexproof, Morph {2}{U}]: Don't block": -1,
+     "Armament Corps 5/5 [Flying]: Don't block / Mistfire Weaver 3/1 [Flying, Hexproof, Morph {2}{U}]: Block Riku of Two Reflections's Tuskguard Captain 4/5 [Outlast {G}, Trample] (attacking you)": 50,
+     "Armament Corps 5/5 [Flying]: Don't block / Mistfire Weaver 3/1 [Flying, Hexproof, Morph {2}{U}]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] (attacking you)": -1,
+     "Armament Corps 5/5 [Flying]: Don't block / Mistfire Weaver 3/1 [Flying, Hexproof, Morph {2}{U}]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] #2 (attacking you)": -1,
+     "Armament Corps 5/5 [Flying]: Don't block / Mistfire Weaver 3/1 [Flying, Hexproof, Morph {2}{U}]: Don't block": -1
     }
    },
    {
@@ -1118,7 +1131,7 @@
      "Declare attackers: one choice for each creature that can attack",
      "COMBAT_DECLARE_ATTACKERS"
     ],
-    "say": "Tuskguard Captain 4/5 [Outlast:G, Trample]: Attack Urza, 2 life, 2 untapped creature(s) / Valley Dasher 2/2 [Haste] #2: Attack Urza, 2 life, 2 untapped creature(s) / Valley Dasher 2/2 [Haste]: Attack Urza, 2 life, 2 untapped creature(s)",
+    "say": "Tuskguard Captain 4/5 [Outlast {G}, Trample]: Attack Urza, 2 life, 2 untapped creature(s) / Valley Dasher 2/2 [Haste] #2: Attack Urza, 2 life, 2 untapped creature(s) / Valley Dasher 2/2 [Haste]: Attack Urza, 2 life, 2 untapped creature(s)",
     "of": 2,
     "then": 67
    },
@@ -1130,22 +1143,22 @@
      "COMBAT_DECLARE_BLOCKERS"
     ],
     "if": {
-     "Armament Corps 5/5 [Flying]: Block Riku of Two Reflections's Tuskguard Captain 4/5 [Outlast:G, Trample] (attacking you) / Mistfire Weaver 3/1 [Flying, Morph:2 U]: Block Riku of Two Reflections's Tuskguard Captain 4/5 [Outlast:G, Trample] (attacking you)": 68,
-     "Armament Corps 5/5 [Flying]: Block Riku of Two Reflections's Tuskguard Captain 4/5 [Outlast:G, Trample] (attacking you) / Mistfire Weaver 3/1 [Flying, Morph:2 U]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] (attacking you)": -1,
-     "Armament Corps 5/5 [Flying]: Block Riku of Two Reflections's Tuskguard Captain 4/5 [Outlast:G, Trample] (attacking you) / Mistfire Weaver 3/1 [Flying, Morph:2 U]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] #2 (attacking you)": -1,
-     "Armament Corps 5/5 [Flying]: Block Riku of Two Reflections's Tuskguard Captain 4/5 [Outlast:G, Trample] (attacking you) / Mistfire Weaver 3/1 [Flying, Morph:2 U]: Don't block": -1,
-     "Armament Corps 5/5 [Flying]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] (attacking you) / Mistfire Weaver 3/1 [Flying, Morph:2 U]: Block Riku of Two Reflections's Tuskguard Captain 4/5 [Outlast:G, Trample] (attacking you)": 69,
-     "Armament Corps 5/5 [Flying]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] (attacking you) / Mistfire Weaver 3/1 [Flying, Morph:2 U]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] (attacking you)": 70,
-     "Armament Corps 5/5 [Flying]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] (attacking you) / Mistfire Weaver 3/1 [Flying, Morph:2 U]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] #2 (attacking you)": -1,
-     "Armament Corps 5/5 [Flying]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] (attacking you) / Mistfire Weaver 3/1 [Flying, Morph:2 U]: Don't block": -1,
-     "Armament Corps 5/5 [Flying]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] #2 (attacking you) / Mistfire Weaver 3/1 [Flying, Morph:2 U]: Block Riku of Two Reflections's Tuskguard Captain 4/5 [Outlast:G, Trample] (attacking you)": 71,
-     "Armament Corps 5/5 [Flying]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] #2 (attacking you) / Mistfire Weaver 3/1 [Flying, Morph:2 U]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] (attacking you)": -1,
-     "Armament Corps 5/5 [Flying]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] #2 (attacking you) / Mistfire Weaver 3/1 [Flying, Morph:2 U]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] #2 (attacking you)": 72,
-     "Armament Corps 5/5 [Flying]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] #2 (attacking you) / Mistfire Weaver 3/1 [Flying, Morph:2 U]: Don't block": -1,
-     "Armament Corps 5/5 [Flying]: Don't block / Mistfire Weaver 3/1 [Flying, Morph:2 U]: Block Riku of Two Reflections's Tuskguard Captain 4/5 [Outlast:G, Trample] (attacking you)": 73,
-     "Armament Corps 5/5 [Flying]: Don't block / Mistfire Weaver 3/1 [Flying, Morph:2 U]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] (attacking you)": -1,
-     "Armament Corps 5/5 [Flying]: Don't block / Mistfire Weaver 3/1 [Flying, Morph:2 U]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] #2 (attacking you)": -1,
-     "Armament Corps 5/5 [Flying]: Don't block / Mistfire Weaver 3/1 [Flying, Morph:2 U]: Don't block": -1
+     "Armament Corps 5/5 [Flying]: Block Riku of Two Reflections's Tuskguard Captain 4/5 [Outlast {G}, Trample] (attacking you) / Mistfire Weaver 3/1 [Flying, Morph {2}{U}]: Block Riku of Two Reflections's Tuskguard Captain 4/5 [Outlast {G}, Trample] (attacking you)": 68,
+     "Armament Corps 5/5 [Flying]: Block Riku of Two Reflections's Tuskguard Captain 4/5 [Outlast {G}, Trample] (attacking you) / Mistfire Weaver 3/1 [Flying, Morph {2}{U}]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] (attacking you)": -1,
+     "Armament Corps 5/5 [Flying]: Block Riku of Two Reflections's Tuskguard Captain 4/5 [Outlast {G}, Trample] (attacking you) / Mistfire Weaver 3/1 [Flying, Morph {2}{U}]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] #2 (attacking you)": -1,
+     "Armament Corps 5/5 [Flying]: Block Riku of Two Reflections's Tuskguard Captain 4/5 [Outlast {G}, Trample] (attacking you) / Mistfire Weaver 3/1 [Flying, Morph {2}{U}]: Don't block": -1,
+     "Armament Corps 5/5 [Flying]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] (attacking you) / Mistfire Weaver 3/1 [Flying, Morph {2}{U}]: Block Riku of Two Reflections's Tuskguard Captain 4/5 [Outlast {G}, Trample] (attacking you)": 69,
+     "Armament Corps 5/5 [Flying]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] (attacking you) / Mistfire Weaver 3/1 [Flying, Morph {2}{U}]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] (attacking you)": 70,
+     "Armament Corps 5/5 [Flying]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] (attacking you) / Mistfire Weaver 3/1 [Flying, Morph {2}{U}]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] #2 (attacking you)": -1,
+     "Armament Corps 5/5 [Flying]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] (attacking you) / Mistfire Weaver 3/1 [Flying, Morph {2}{U}]: Don't block": -1,
+     "Armament Corps 5/5 [Flying]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] #2 (attacking you) / Mistfire Weaver 3/1 [Flying, Morph {2}{U}]: Block Riku of Two Reflections's Tuskguard Captain 4/5 [Outlast {G}, Trample] (attacking you)": 71,
+     "Armament Corps 5/5 [Flying]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] #2 (attacking you) / Mistfire Weaver 3/1 [Flying, Morph {2}{U}]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] (attacking you)": -1,
+     "Armament Corps 5/5 [Flying]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] #2 (attacking you) / Mistfire Weaver 3/1 [Flying, Morph {2}{U}]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] #2 (attacking you)": 72,
+     "Armament Corps 5/5 [Flying]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] #2 (attacking you) / Mistfire Weaver 3/1 [Flying, Morph {2}{U}]: Don't block": -1,
+     "Armament Corps 5/5 [Flying]: Don't block / Mistfire Weaver 3/1 [Flying, Morph {2}{U}]: Block Riku of Two Reflections's Tuskguard Captain 4/5 [Outlast {G}, Trample] (attacking you)": 73,
+     "Armament Corps 5/5 [Flying]: Don't block / Mistfire Weaver 3/1 [Flying, Morph {2}{U}]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] (attacking you)": -1,
+     "Armament Corps 5/5 [Flying]: Don't block / Mistfire Weaver 3/1 [Flying, Morph {2}{U}]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] #2 (attacking you)": -1,
+     "Armament Corps 5/5 [Flying]: Don't block / Mistfire Weaver 3/1 [Flying, Morph {2}{U}]: Don't block": -1
     }
    },
    {
@@ -1883,7 +1896,7 @@
      "Declare attackers: one choice for each creature that can attack",
      "COMBAT_DECLARE_ATTACKERS"
     ],
-    "say": "Tuskguard Captain 4/5 [Outlast:G, Trample]: Attack Urza, 2 life, 2 untapped creature(s) / Valley Dasher 2/2 [Haste] #2: Attack Urza, 2 life, 2 untapped creature(s) / Valley Dasher 2/2 [Haste]: Attack Urza, 2 life, 2 untapped creature(s)",
+    "say": "Tuskguard Captain 4/5 [Outlast {G}, Trample]: Attack Urza, 2 life, 2 untapped creature(s) / Valley Dasher 2/2 [Haste] #2: Attack Urza, 2 life, 2 untapped creature(s) / Valley Dasher 2/2 [Haste]: Attack Urza, 2 life, 2 untapped creature(s)",
     "of": 2,
     "then": 133
    },
@@ -1895,22 +1908,22 @@
      "COMBAT_DECLARE_BLOCKERS"
     ],
     "if": {
-     "Armament Corps 5/5 [Flying, Hexproof]: Block Riku of Two Reflections's Tuskguard Captain 4/5 [Outlast:G, Trample] (attacking you) / Mistfire Weaver 3/1 [Flying, Morph:2 U]: Block Riku of Two Reflections's Tuskguard Captain 4/5 [Outlast:G, Trample] (attacking you)": 134,
-     "Armament Corps 5/5 [Flying, Hexproof]: Block Riku of Two Reflections's Tuskguard Captain 4/5 [Outlast:G, Trample] (attacking you) / Mistfire Weaver 3/1 [Flying, Morph:2 U]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] (attacking you)": -1,
-     "Armament Corps 5/5 [Flying, Hexproof]: Block Riku of Two Reflections's Tuskguard Captain 4/5 [Outlast:G, Trample] (attacking you) / Mistfire Weaver 3/1 [Flying, Morph:2 U]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] #2 (attacking you)": -1,
-     "Armament Corps 5/5 [Flying, Hexproof]: Block Riku of Two Reflections's Tuskguard Captain 4/5 [Outlast:G, Trample] (attacking you) / Mistfire Weaver 3/1 [Flying, Morph:2 U]: Don't block": -1,
-     "Armament Corps 5/5 [Flying, Hexproof]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] (attacking you) / Mistfire Weaver 3/1 [Flying, Morph:2 U]: Block Riku of Two Reflections's Tuskguard Captain 4/5 [Outlast:G, Trample] (attacking you)": 135,
-     "Armament Corps 5/5 [Flying, Hexproof]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] (attacking you) / Mistfire Weaver 3/1 [Flying, Morph:2 U]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] (attacking you)": 136,
-     "Armament Corps 5/5 [Flying, Hexproof]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] (attacking you) / Mistfire Weaver 3/1 [Flying, Morph:2 U]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] #2 (attacking you)": -1,
-     "Armament Corps 5/5 [Flying, Hexproof]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] (attacking you) / Mistfire Weaver 3/1 [Flying, Morph:2 U]: Don't block": -1,
-     "Armament Corps 5/5 [Flying, Hexproof]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] #2 (attacking you) / Mistfire Weaver 3/1 [Flying, Morph:2 U]: Block Riku of Two Reflections's Tuskguard Captain 4/5 [Outlast:G, Trample] (attacking you)": 137,
-     "Armament Corps 5/5 [Flying, Hexproof]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] #2 (attacking you) / Mistfire Weaver 3/1 [Flying, Morph:2 U]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] (attacking you)": -1,
-     "Armament Corps 5/5 [Flying, Hexproof]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] #2 (attacking you) / Mistfire Weaver 3/1 [Flying, Morph:2 U]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] #2 (attacking you)": 138,
-     "Armament Corps 5/5 [Flying, Hexproof]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] #2 (attacking you) / Mistfire Weaver 3/1 [Flying, Morph:2 U]: Don't block": -1,
-     "Armament Corps 5/5 [Flying, Hexproof]: Don't block / Mistfire Weaver 3/1 [Flying, Morph:2 U]: Block Riku of Two Reflections's Tuskguard Captain 4/5 [Outlast:G, Trample] (attacking you)": 139,
-     "Armament Corps 5/5 [Flying, Hexproof]: Don't block / Mistfire Weaver 3/1 [Flying, Morph:2 U]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] (attacking you)": -1,
-     "Armament Corps 5/5 [Flying, Hexproof]: Don't block / Mistfire Weaver 3/1 [Flying, Morph:2 U]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] #2 (attacking you)": -1,
-     "Armament Corps 5/5 [Flying, Hexproof]: Don't block / Mistfire Weaver 3/1 [Flying, Morph:2 U]: Don't block": -1
+     "Armament Corps 5/5 [Flying, Hexproof]: Block Riku of Two Reflections's Tuskguard Captain 4/5 [Outlast {G}, Trample] (attacking you) / Mistfire Weaver 3/1 [Flying, Morph {2}{U}]: Block Riku of Two Reflections's Tuskguard Captain 4/5 [Outlast {G}, Trample] (attacking you)": 134,
+     "Armament Corps 5/5 [Flying, Hexproof]: Block Riku of Two Reflections's Tuskguard Captain 4/5 [Outlast {G}, Trample] (attacking you) / Mistfire Weaver 3/1 [Flying, Morph {2}{U}]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] (attacking you)": -1,
+     "Armament Corps 5/5 [Flying, Hexproof]: Block Riku of Two Reflections's Tuskguard Captain 4/5 [Outlast {G}, Trample] (attacking you) / Mistfire Weaver 3/1 [Flying, Morph {2}{U}]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] #2 (attacking you)": -1,
+     "Armament Corps 5/5 [Flying, Hexproof]: Block Riku of Two Reflections's Tuskguard Captain 4/5 [Outlast {G}, Trample] (attacking you) / Mistfire Weaver 3/1 [Flying, Morph {2}{U}]: Don't block": -1,
+     "Armament Corps 5/5 [Flying, Hexproof]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] (attacking you) / Mistfire Weaver 3/1 [Flying, Morph {2}{U}]: Block Riku of Two Reflections's Tuskguard Captain 4/5 [Outlast {G}, Trample] (attacking you)": 135,
+     "Armament Corps 5/5 [Flying, Hexproof]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] (attacking you) / Mistfire Weaver 3/1 [Flying, Morph {2}{U}]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] (attacking you)": 136,
+     "Armament Corps 5/5 [Flying, Hexproof]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] (attacking you) / Mistfire Weaver 3/1 [Flying, Morph {2}{U}]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] #2 (attacking you)": -1,
+     "Armament Corps 5/5 [Flying, Hexproof]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] (attacking you) / Mistfire Weaver 3/1 [Flying, Morph {2}{U}]: Don't block": -1,
+     "Armament Corps 5/5 [Flying, Hexproof]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] #2 (attacking you) / Mistfire Weaver 3/1 [Flying, Morph {2}{U}]: Block Riku of Two Reflections's Tuskguard Captain 4/5 [Outlast {G}, Trample] (attacking you)": 137,
+     "Armament Corps 5/5 [Flying, Hexproof]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] #2 (attacking you) / Mistfire Weaver 3/1 [Flying, Morph {2}{U}]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] (attacking you)": -1,
+     "Armament Corps 5/5 [Flying, Hexproof]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] #2 (attacking you) / Mistfire Weaver 3/1 [Flying, Morph {2}{U}]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] #2 (attacking you)": 138,
+     "Armament Corps 5/5 [Flying, Hexproof]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] #2 (attacking you) / Mistfire Weaver 3/1 [Flying, Morph {2}{U}]: Don't block": -1,
+     "Armament Corps 5/5 [Flying, Hexproof]: Don't block / Mistfire Weaver 3/1 [Flying, Morph {2}{U}]: Block Riku of Two Reflections's Tuskguard Captain 4/5 [Outlast {G}, Trample] (attacking you)": 139,
+     "Armament Corps 5/5 [Flying, Hexproof]: Don't block / Mistfire Weaver 3/1 [Flying, Morph {2}{U}]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] (attacking you)": -1,
+     "Armament Corps 5/5 [Flying, Hexproof]: Don't block / Mistfire Weaver 3/1 [Flying, Morph {2}{U}]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] #2 (attacking you)": -1,
+     "Armament Corps 5/5 [Flying, Hexproof]: Don't block / Mistfire Weaver 3/1 [Flying, Morph {2}{U}]: Don't block": -1
     }
    },
    {
@@ -2008,7 +2021,7 @@
      "Declare attackers: one choice for each creature that can attack",
      "COMBAT_DECLARE_ATTACKERS"
     ],
-    "say": "Tuskguard Captain 4/5 [Outlast:G, Trample]: Attack Urza, 2 life, 2 untapped creature(s) / Valley Dasher 2/2 [Haste] #2: Attack Urza, 2 life, 2 untapped creature(s) / Valley Dasher 2/2 [Haste]: Attack Urza, 2 life, 2 untapped creature(s)",
+    "say": "Tuskguard Captain 4/5 [Outlast {G}, Trample]: Attack Urza, 2 life, 2 untapped creature(s) / Valley Dasher 2/2 [Haste] #2: Attack Urza, 2 life, 2 untapped creature(s) / Valley Dasher 2/2 [Haste]: Attack Urza, 2 life, 2 untapped creature(s)",
     "of": 2,
     "then": 143
    },
@@ -2020,22 +2033,22 @@
      "COMBAT_DECLARE_BLOCKERS"
     ],
     "if": {
-     "Armament Corps 5/5 [Flying]: Block Riku of Two Reflections's Tuskguard Captain 4/5 [Outlast:G, Trample] (attacking you) / Mistfire Weaver 3/1 [Flying, Hexproof, Morph:2 U]: Block Riku of Two Reflections's Tuskguard Captain 4/5 [Outlast:G, Trample] (attacking you)": 144,
-     "Armament Corps 5/5 [Flying]: Block Riku of Two Reflections's Tuskguard Captain 4/5 [Outlast:G, Trample] (attacking you) / Mistfire Weaver 3/1 [Flying, Hexproof, Morph:2 U]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] (attacking you)": -1,
-     "Armament Corps 5/5 [Flying]: Block Riku of Two Reflections's Tuskguard Captain 4/5 [Outlast:G, Trample] (attacking you) / Mistfire Weaver 3/1 [Flying, Hexproof, Morph:2 U]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] #2 (attacking you)": -1,
-     "Armament Corps 5/5 [Flying]: Block Riku of Two Reflections's Tuskguard Captain 4/5 [Outlast:G, Trample] (attacking you) / Mistfire Weaver 3/1 [Flying, Hexproof, Morph:2 U]: Don't block": -1,
-     "Armament Corps 5/5 [Flying]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] (attacking you) / Mistfire Weaver 3/1 [Flying, Hexproof, Morph:2 U]: Block Riku of Two Reflections's Tuskguard Captain 4/5 [Outlast:G, Trample] (attacking you)": 145,
-     "Armament Corps 5/5 [Flying]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] (attacking you) / Mistfire Weaver 3/1 [Flying, Hexproof, Morph:2 U]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] (attacking you)": 146,
-     "Armament Corps 5/5 [Flying]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] (attacking you) / Mistfire Weaver 3/1 [Flying, Hexproof, Morph:2 U]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] #2 (attacking you)": -1,
-     "Armament Corps 5/5 [Flying]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] (attacking you) / Mistfire Weaver 3/1 [Flying, Hexproof, Morph:2 U]: Don't block": -1,
-     "Armament Corps 5/5 [Flying]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] #2 (attacking you) / Mistfire Weaver 3/1 [Flying, Hexproof, Morph:2 U]: Block Riku of Two Reflections's Tuskguard Captain 4/5 [Outlast:G, Trample] (attacking you)": 147,
-     "Armament Corps 5/5 [Flying]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] #2 (attacking you) / Mistfire Weaver 3/1 [Flying, Hexproof, Morph:2 U]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] (attacking you)": -1,
-     "Armament Corps 5/5 [Flying]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] #2 (attacking you) / Mistfire Weaver 3/1 [Flying, Hexproof, Morph:2 U]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] #2 (attacking you)": 148,
-     "Armament Corps 5/5 [Flying]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] #2 (attacking you) / Mistfire Weaver 3/1 [Flying, Hexproof, Morph:2 U]: Don't block": -1,
-     "Armament Corps 5/5 [Flying]: Don't block / Mistfire Weaver 3/1 [Flying, Hexproof, Morph:2 U]: Block Riku of Two Reflections's Tuskguard Captain 4/5 [Outlast:G, Trample] (attacking you)": 149,
-     "Armament Corps 5/5 [Flying]: Don't block / Mistfire Weaver 3/1 [Flying, Hexproof, Morph:2 U]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] (attacking you)": -1,
-     "Armament Corps 5/5 [Flying]: Don't block / Mistfire Weaver 3/1 [Flying, Hexproof, Morph:2 U]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] #2 (attacking you)": -1,
-     "Armament Corps 5/5 [Flying]: Don't block / Mistfire Weaver 3/1 [Flying, Hexproof, Morph:2 U]: Don't block": -1
+     "Armament Corps 5/5 [Flying]: Block Riku of Two Reflections's Tuskguard Captain 4/5 [Outlast {G}, Trample] (attacking you) / Mistfire Weaver 3/1 [Flying, Hexproof, Morph {2}{U}]: Block Riku of Two Reflections's Tuskguard Captain 4/5 [Outlast {G}, Trample] (attacking you)": 144,
+     "Armament Corps 5/5 [Flying]: Block Riku of Two Reflections's Tuskguard Captain 4/5 [Outlast {G}, Trample] (attacking you) / Mistfire Weaver 3/1 [Flying, Hexproof, Morph {2}{U}]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] (attacking you)": -1,
+     "Armament Corps 5/5 [Flying]: Block Riku of Two Reflections's Tuskguard Captain 4/5 [Outlast {G}, Trample] (attacking you) / Mistfire Weaver 3/1 [Flying, Hexproof, Morph {2}{U}]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] #2 (attacking you)": -1,
+     "Armament Corps 5/5 [Flying]: Block Riku of Two Reflections's Tuskguard Captain 4/5 [Outlast {G}, Trample] (attacking you) / Mistfire Weaver 3/1 [Flying, Hexproof, Morph {2}{U}]: Don't block": -1,
+     "Armament Corps 5/5 [Flying]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] (attacking you) / Mistfire Weaver 3/1 [Flying, Hexproof, Morph {2}{U}]: Block Riku of Two Reflections's Tuskguard Captain 4/5 [Outlast {G}, Trample] (attacking you)": 145,
+     "Armament Corps 5/5 [Flying]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] (attacking you) / Mistfire Weaver 3/1 [Flying, Hexproof, Morph {2}{U}]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] (attacking you)": 146,
+     "Armament Corps 5/5 [Flying]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] (attacking you) / Mistfire Weaver 3/1 [Flying, Hexproof, Morph {2}{U}]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] #2 (attacking you)": -1,
+     "Armament Corps 5/5 [Flying]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] (attacking you) / Mistfire Weaver 3/1 [Flying, Hexproof, Morph {2}{U}]: Don't block": -1,
+     "Armament Corps 5/5 [Flying]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] #2 (attacking you) / Mistfire Weaver 3/1 [Flying, Hexproof, Morph {2}{U}]: Block Riku of Two Reflections's Tuskguard Captain 4/5 [Outlast {G}, Trample] (attacking you)": 147,
+     "Armament Corps 5/5 [Flying]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] #2 (attacking you) / Mistfire Weaver 3/1 [Flying, Hexproof, Morph {2}{U}]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] (attacking you)": -1,
+     "Armament Corps 5/5 [Flying]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] #2 (attacking you) / Mistfire Weaver 3/1 [Flying, Hexproof, Morph {2}{U}]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] #2 (attacking you)": 148,
+     "Armament Corps 5/5 [Flying]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] #2 (attacking you) / Mistfire Weaver 3/1 [Flying, Hexproof, Morph {2}{U}]: Don't block": -1,
+     "Armament Corps 5/5 [Flying]: Don't block / Mistfire Weaver 3/1 [Flying, Hexproof, Morph {2}{U}]: Block Riku of Two Reflections's Tuskguard Captain 4/5 [Outlast {G}, Trample] (attacking you)": 149,
+     "Armament Corps 5/5 [Flying]: Don't block / Mistfire Weaver 3/1 [Flying, Hexproof, Morph {2}{U}]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] (attacking you)": -1,
+     "Armament Corps 5/5 [Flying]: Don't block / Mistfire Weaver 3/1 [Flying, Hexproof, Morph {2}{U}]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] #2 (attacking you)": -1,
+     "Armament Corps 5/5 [Flying]: Don't block / Mistfire Weaver 3/1 [Flying, Hexproof, Morph {2}{U}]: Don't block": -1
     }
    },
    {
@@ -2133,7 +2146,7 @@
      "Declare attackers: one choice for each creature that can attack",
      "COMBAT_DECLARE_ATTACKERS"
     ],
-    "say": "Tuskguard Captain 4/5 [Outlast:G, Trample]: Attack Urza, 2 life, 2 untapped creature(s) / Valley Dasher 2/2 [Haste] #2: Attack Urza, 2 life, 2 untapped creature(s) / Valley Dasher 2/2 [Haste]: Attack Urza, 2 life, 2 untapped creature(s)",
+    "say": "Tuskguard Captain 4/5 [Outlast {G}, Trample]: Attack Urza, 2 life, 2 untapped creature(s) / Valley Dasher 2/2 [Haste] #2: Attack Urza, 2 life, 2 untapped creature(s) / Valley Dasher 2/2 [Haste]: Attack Urza, 2 life, 2 untapped creature(s)",
     "of": 2,
     "then": 153
    },
@@ -2145,22 +2158,22 @@
      "COMBAT_DECLARE_BLOCKERS"
     ],
     "if": {
-     "Armament Corps 5/5 [Flying]: Block Riku of Two Reflections's Tuskguard Captain 4/5 [Outlast:G, Trample] (attacking you) / Mistfire Weaver 3/1 [Flying, Morph:2 U]: Block Riku of Two Reflections's Tuskguard Captain 4/5 [Outlast:G, Trample] (attacking you)": 154,
-     "Armament Corps 5/5 [Flying]: Block Riku of Two Reflections's Tuskguard Captain 4/5 [Outlast:G, Trample] (attacking you) / Mistfire Weaver 3/1 [Flying, Morph:2 U]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] (attacking you)": -1,
-     "Armament Corps 5/5 [Flying]: Block Riku of Two Reflections's Tuskguard Captain 4/5 [Outlast:G, Trample] (attacking you) / Mistfire Weaver 3/1 [Flying, Morph:2 U]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] #2 (attacking you)": -1,
-     "Armament Corps 5/5 [Flying]: Block Riku of Two Reflections's Tuskguard Captain 4/5 [Outlast:G, Trample] (attacking you) / Mistfire Weaver 3/1 [Flying, Morph:2 U]: Don't block": -1,
-     "Armament Corps 5/5 [Flying]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] (attacking you) / Mistfire Weaver 3/1 [Flying, Morph:2 U]: Block Riku of Two Reflections's Tuskguard Captain 4/5 [Outlast:G, Trample] (attacking you)": 155,
-     "Armament Corps 5/5 [Flying]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] (attacking you) / Mistfire Weaver 3/1 [Flying, Morph:2 U]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] (attacking you)": 156,
-     "Armament Corps 5/5 [Flying]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] (attacking you) / Mistfire Weaver 3/1 [Flying, Morph:2 U]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] #2 (attacking you)": -1,
-     "Armament Corps 5/5 [Flying]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] (attacking you) / Mistfire Weaver 3/1 [Flying, Morph:2 U]: Don't block": -1,
-     "Armament Corps 5/5 [Flying]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] #2 (attacking you) / Mistfire Weaver 3/1 [Flying, Morph:2 U]: Block Riku of Two Reflections's Tuskguard Captain 4/5 [Outlast:G, Trample] (attacking you)": 157,
-     "Armament Corps 5/5 [Flying]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] #2 (attacking you) / Mistfire Weaver 3/1 [Flying, Morph:2 U]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] (attacking you)": -1,
-     "Armament Corps 5/5 [Flying]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] #2 (attacking you) / Mistfire Weaver 3/1 [Flying, Morph:2 U]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] #2 (attacking you)": 158,
-     "Armament Corps 5/5 [Flying]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] #2 (attacking you) / Mistfire Weaver 3/1 [Flying, Morph:2 U]: Don't block": -1,
-     "Armament Corps 5/5 [Flying]: Don't block / Mistfire Weaver 3/1 [Flying, Morph:2 U]: Block Riku of Two Reflections's Tuskguard Captain 4/5 [Outlast:G, Trample] (attacking you)": 159,
-     "Armament Corps 5/5 [Flying]: Don't block / Mistfire Weaver 3/1 [Flying, Morph:2 U]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] (attacking you)": -1,
-     "Armament Corps 5/5 [Flying]: Don't block / Mistfire Weaver 3/1 [Flying, Morph:2 U]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] #2 (attacking you)": -1,
-     "Armament Corps 5/5 [Flying]: Don't block / Mistfire Weaver 3/1 [Flying, Morph:2 U]: Don't block": -1
+     "Armament Corps 5/5 [Flying]: Block Riku of Two Reflections's Tuskguard Captain 4/5 [Outlast {G}, Trample] (attacking you) / Mistfire Weaver 3/1 [Flying, Morph {2}{U}]: Block Riku of Two Reflections's Tuskguard Captain 4/5 [Outlast {G}, Trample] (attacking you)": 154,
+     "Armament Corps 5/5 [Flying]: Block Riku of Two Reflections's Tuskguard Captain 4/5 [Outlast {G}, Trample] (attacking you) / Mistfire Weaver 3/1 [Flying, Morph {2}{U}]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] (attacking you)": -1,
+     "Armament Corps 5/5 [Flying]: Block Riku of Two Reflections's Tuskguard Captain 4/5 [Outlast {G}, Trample] (attacking you) / Mistfire Weaver 3/1 [Flying, Morph {2}{U}]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] #2 (attacking you)": -1,
+     "Armament Corps 5/5 [Flying]: Block Riku of Two Reflections's Tuskguard Captain 4/5 [Outlast {G}, Trample] (attacking you) / Mistfire Weaver 3/1 [Flying, Morph {2}{U}]: Don't block": -1,
+     "Armament Corps 5/5 [Flying]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] (attacking you) / Mistfire Weaver 3/1 [Flying, Morph {2}{U}]: Block Riku of Two Reflections's Tuskguard Captain 4/5 [Outlast {G}, Trample] (attacking you)": 155,
+     "Armament Corps 5/5 [Flying]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] (attacking you) / Mistfire Weaver 3/1 [Flying, Morph {2}{U}]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] (attacking you)": 156,
+     "Armament Corps 5/5 [Flying]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] (attacking you) / Mistfire Weaver 3/1 [Flying, Morph {2}{U}]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] #2 (attacking you)": -1,
+     "Armament Corps 5/5 [Flying]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] (attacking you) / Mistfire Weaver 3/1 [Flying, Morph {2}{U}]: Don't block": -1,
+     "Armament Corps 5/5 [Flying]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] #2 (attacking you) / Mistfire Weaver 3/1 [Flying, Morph {2}{U}]: Block Riku of Two Reflections's Tuskguard Captain 4/5 [Outlast {G}, Trample] (attacking you)": 157,
+     "Armament Corps 5/5 [Flying]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] #2 (attacking you) / Mistfire Weaver 3/1 [Flying, Morph {2}{U}]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] (attacking you)": -1,
+     "Armament Corps 5/5 [Flying]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] #2 (attacking you) / Mistfire Weaver 3/1 [Flying, Morph {2}{U}]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] #2 (attacking you)": 158,
+     "Armament Corps 5/5 [Flying]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] #2 (attacking you) / Mistfire Weaver 3/1 [Flying, Morph {2}{U}]: Don't block": -1,
+     "Armament Corps 5/5 [Flying]: Don't block / Mistfire Weaver 3/1 [Flying, Morph {2}{U}]: Block Riku of Two Reflections's Tuskguard Captain 4/5 [Outlast {G}, Trample] (attacking you)": 159,
+     "Armament Corps 5/5 [Flying]: Don't block / Mistfire Weaver 3/1 [Flying, Morph {2}{U}]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] (attacking you)": -1,
+     "Armament Corps 5/5 [Flying]: Don't block / Mistfire Weaver 3/1 [Flying, Morph {2}{U}]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] #2 (attacking you)": -1,
+     "Armament Corps 5/5 [Flying]: Don't block / Mistfire Weaver 3/1 [Flying, Morph {2}{U}]: Don't block": -1
     }
    },
    {
@@ -2271,7 +2284,7 @@
      "Declare attackers: one choice for each creature that can attack",
      "COMBAT_DECLARE_ATTACKERS"
     ],
-    "say": "Tuskguard Captain 4/5 [Outlast:G, Trample]: Attack Urza, 2 life, 2 untapped creature(s) / Valley Dasher 2/2 [Haste] #2: Attack Urza, 2 life, 2 untapped creature(s) / Valley Dasher 2/2 [Haste]: Attack Urza, 2 life, 2 untapped creature(s)",
+    "say": "Tuskguard Captain 4/5 [Outlast {G}, Trample]: Attack Urza, 2 life, 2 untapped creature(s) / Valley Dasher 2/2 [Haste] #2: Attack Urza, 2 life, 2 untapped creature(s) / Valley Dasher 2/2 [Haste]: Attack Urza, 2 life, 2 untapped creature(s)",
     "of": 2,
     "then": 164
    },
@@ -2283,22 +2296,22 @@
      "COMBAT_DECLARE_BLOCKERS"
     ],
     "if": {
-     "Armament Corps 5/5 [Flying, Hexproof]: Block Riku of Two Reflections's Tuskguard Captain 4/5 [Outlast:G, Trample] (attacking you) / Mistfire Weaver 3/1 [Flying, Morph:2 U]: Block Riku of Two Reflections's Tuskguard Captain 4/5 [Outlast:G, Trample] (attacking you)": 165,
-     "Armament Corps 5/5 [Flying, Hexproof]: Block Riku of Two Reflections's Tuskguard Captain 4/5 [Outlast:G, Trample] (attacking you) / Mistfire Weaver 3/1 [Flying, Morph:2 U]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] (attacking you)": -1,
-     "Armament Corps 5/5 [Flying, Hexproof]: Block Riku of Two Reflections's Tuskguard Captain 4/5 [Outlast:G, Trample] (attacking you) / Mistfire Weaver 3/1 [Flying, Morph:2 U]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] #2 (attacking you)": -1,
-     "Armament Corps 5/5 [Flying, Hexproof]: Block Riku of Two Reflections's Tuskguard Captain 4/5 [Outlast:G, Trample] (attacking you) / Mistfire Weaver 3/1 [Flying, Morph:2 U]: Don't block": -1,
-     "Armament Corps 5/5 [Flying, Hexproof]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] (attacking you) / Mistfire Weaver 3/1 [Flying, Morph:2 U]: Block Riku of Two Reflections's Tuskguard Captain 4/5 [Outlast:G, Trample] (attacking you)": 166,
-     "Armament Corps 5/5 [Flying, Hexproof]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] (attacking you) / Mistfire Weaver 3/1 [Flying, Morph:2 U]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] (attacking you)": 167,
-     "Armament Corps 5/5 [Flying, Hexproof]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] (attacking you) / Mistfire Weaver 3/1 [Flying, Morph:2 U]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] #2 (attacking you)": -1,
-     "Armament Corps 5/5 [Flying, Hexproof]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] (attacking you) / Mistfire Weaver 3/1 [Flying, Morph:2 U]: Don't block": -1,
-     "Armament Corps 5/5 [Flying, Hexproof]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] #2 (attacking you) / Mistfire Weaver 3/1 [Flying, Morph:2 U]: Block Riku of Two Reflections's Tuskguard Captain 4/5 [Outlast:G, Trample] (attacking you)": 168,
-     "Armament Corps 5/5 [Flying, Hexproof]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] #2 (attacking you) / Mistfire Weaver 3/1 [Flying, Morph:2 U]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] (attacking you)": -1,
-     "Armament Corps 5/5 [Flying, Hexproof]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] #2 (attacking you) / Mistfire Weaver 3/1 [Flying, Morph:2 U]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] #2 (attacking you)": 169,
-     "Armament Corps 5/5 [Flying, Hexproof]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] #2 (attacking you) / Mistfire Weaver 3/1 [Flying, Morph:2 U]: Don't block": -1,
-     "Armament Corps 5/5 [Flying, Hexproof]: Don't block / Mistfire Weaver 3/1 [Flying, Morph:2 U]: Block Riku of Two Reflections's Tuskguard Captain 4/5 [Outlast:G, Trample] (attacking you)": 170,
-     "Armament Corps 5/5 [Flying, Hexproof]: Don't block / Mistfire Weaver 3/1 [Flying, Morph:2 U]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] (attacking you)": -1,
-     "Armament Corps 5/5 [Flying, Hexproof]: Don't block / Mistfire Weaver 3/1 [Flying, Morph:2 U]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] #2 (attacking you)": -1,
-     "Armament Corps 5/5 [Flying, Hexproof]: Don't block / Mistfire Weaver 3/1 [Flying, Morph:2 U]: Don't block": -1
+     "Armament Corps 5/5 [Flying, Hexproof]: Block Riku of Two Reflections's Tuskguard Captain 4/5 [Outlast {G}, Trample] (attacking you) / Mistfire Weaver 3/1 [Flying, Morph {2}{U}]: Block Riku of Two Reflections's Tuskguard Captain 4/5 [Outlast {G}, Trample] (attacking you)": 165,
+     "Armament Corps 5/5 [Flying, Hexproof]: Block Riku of Two Reflections's Tuskguard Captain 4/5 [Outlast {G}, Trample] (attacking you) / Mistfire Weaver 3/1 [Flying, Morph {2}{U}]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] (attacking you)": -1,
+     "Armament Corps 5/5 [Flying, Hexproof]: Block Riku of Two Reflections's Tuskguard Captain 4/5 [Outlast {G}, Trample] (attacking you) / Mistfire Weaver 3/1 [Flying, Morph {2}{U}]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] #2 (attacking you)": -1,
+     "Armament Corps 5/5 [Flying, Hexproof]: Block Riku of Two Reflections's Tuskguard Captain 4/5 [Outlast {G}, Trample] (attacking you) / Mistfire Weaver 3/1 [Flying, Morph {2}{U}]: Don't block": -1,
+     "Armament Corps 5/5 [Flying, Hexproof]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] (attacking you) / Mistfire Weaver 3/1 [Flying, Morph {2}{U}]: Block Riku of Two Reflections's Tuskguard Captain 4/5 [Outlast {G}, Trample] (attacking you)": 166,
+     "Armament Corps 5/5 [Flying, Hexproof]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] (attacking you) / Mistfire Weaver 3/1 [Flying, Morph {2}{U}]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] (attacking you)": 167,
+     "Armament Corps 5/5 [Flying, Hexproof]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] (attacking you) / Mistfire Weaver 3/1 [Flying, Morph {2}{U}]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] #2 (attacking you)": -1,
+     "Armament Corps 5/5 [Flying, Hexproof]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] (attacking you) / Mistfire Weaver 3/1 [Flying, Morph {2}{U}]: Don't block": -1,
+     "Armament Corps 5/5 [Flying, Hexproof]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] #2 (attacking you) / Mistfire Weaver 3/1 [Flying, Morph {2}{U}]: Block Riku of Two Reflections's Tuskguard Captain 4/5 [Outlast {G}, Trample] (attacking you)": 168,
+     "Armament Corps 5/5 [Flying, Hexproof]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] #2 (attacking you) / Mistfire Weaver 3/1 [Flying, Morph {2}{U}]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] (attacking you)": -1,
+     "Armament Corps 5/5 [Flying, Hexproof]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] #2 (attacking you) / Mistfire Weaver 3/1 [Flying, Morph {2}{U}]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] #2 (attacking you)": 169,
+     "Armament Corps 5/5 [Flying, Hexproof]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] #2 (attacking you) / Mistfire Weaver 3/1 [Flying, Morph {2}{U}]: Don't block": -1,
+     "Armament Corps 5/5 [Flying, Hexproof]: Don't block / Mistfire Weaver 3/1 [Flying, Morph {2}{U}]: Block Riku of Two Reflections's Tuskguard Captain 4/5 [Outlast {G}, Trample] (attacking you)": 170,
+     "Armament Corps 5/5 [Flying, Hexproof]: Don't block / Mistfire Weaver 3/1 [Flying, Morph {2}{U}]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] (attacking you)": -1,
+     "Armament Corps 5/5 [Flying, Hexproof]: Don't block / Mistfire Weaver 3/1 [Flying, Morph {2}{U}]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] #2 (attacking you)": -1,
+     "Armament Corps 5/5 [Flying, Hexproof]: Don't block / Mistfire Weaver 3/1 [Flying, Morph {2}{U}]: Don't block": -1
     }
    },
    {
@@ -2396,7 +2409,7 @@
      "Declare attackers: one choice for each creature that can attack",
      "COMBAT_DECLARE_ATTACKERS"
     ],
-    "say": "Tuskguard Captain 4/5 [Outlast:G, Trample]: Attack Urza, 2 life, 2 untapped creature(s) / Valley Dasher 2/2 [Haste] #2: Attack Urza, 2 life, 2 untapped creature(s) / Valley Dasher 2/2 [Haste]: Attack Urza, 2 life, 2 untapped creature(s)",
+    "say": "Tuskguard Captain 4/5 [Outlast {G}, Trample]: Attack Urza, 2 life, 2 untapped creature(s) / Valley Dasher 2/2 [Haste] #2: Attack Urza, 2 life, 2 untapped creature(s) / Valley Dasher 2/2 [Haste]: Attack Urza, 2 life, 2 untapped creature(s)",
     "of": 2,
     "then": 174
    },
@@ -2408,22 +2421,22 @@
      "COMBAT_DECLARE_BLOCKERS"
     ],
     "if": {
-     "Armament Corps 5/5 [Flying]: Block Riku of Two Reflections's Tuskguard Captain 4/5 [Outlast:G, Trample] (attacking you) / Mistfire Weaver 3/1 [Flying, Hexproof, Morph:2 U]: Block Riku of Two Reflections's Tuskguard Captain 4/5 [Outlast:G, Trample] (attacking you)": 175,
-     "Armament Corps 5/5 [Flying]: Block Riku of Two Reflections's Tuskguard Captain 4/5 [Outlast:G, Trample] (attacking you) / Mistfire Weaver 3/1 [Flying, Hexproof, Morph:2 U]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] (attacking you)": -1,
-     "Armament Corps 5/5 [Flying]: Block Riku of Two Reflections's Tuskguard Captain 4/5 [Outlast:G, Trample] (attacking you) / Mistfire Weaver 3/1 [Flying, Hexproof, Morph:2 U]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] #2 (attacking you)": -1,
-     "Armament Corps 5/5 [Flying]: Block Riku of Two Reflections's Tuskguard Captain 4/5 [Outlast:G, Trample] (attacking you) / Mistfire Weaver 3/1 [Flying, Hexproof, Morph:2 U]: Don't block": -1,
-     "Armament Corps 5/5 [Flying]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] (attacking you) / Mistfire Weaver 3/1 [Flying, Hexproof, Morph:2 U]: Block Riku of Two Reflections's Tuskguard Captain 4/5 [Outlast:G, Trample] (attacking you)": 176,
-     "Armament Corps 5/5 [Flying]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] (attacking you) / Mistfire Weaver 3/1 [Flying, Hexproof, Morph:2 U]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] (attacking you)": 177,
-     "Armament Corps 5/5 [Flying]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] (attacking you) / Mistfire Weaver 3/1 [Flying, Hexproof, Morph:2 U]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] #2 (attacking you)": -1,
-     "Armament Corps 5/5 [Flying]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] (attacking you) / Mistfire Weaver 3/1 [Flying, Hexproof, Morph:2 U]: Don't block": -1,
-     "Armament Corps 5/5 [Flying]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] #2 (attacking you) / Mistfire Weaver 3/1 [Flying, Hexproof, Morph:2 U]: Block Riku of Two Reflections's Tuskguard Captain 4/5 [Outlast:G, Trample] (attacking you)": 178,
-     "Armament Corps 5/5 [Flying]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] #2 (attacking you) / Mistfire Weaver 3/1 [Flying, Hexproof, Morph:2 U]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] (attacking you)": -1,
-     "Armament Corps 5/5 [Flying]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] #2 (attacking you) / Mistfire Weaver 3/1 [Flying, Hexproof, Morph:2 U]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] #2 (attacking you)": 179,
-     "Armament Corps 5/5 [Flying]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] #2 (attacking you) / Mistfire Weaver 3/1 [Flying, Hexproof, Morph:2 U]: Don't block": -1,
-     "Armament Corps 5/5 [Flying]: Don't block / Mistfire Weaver 3/1 [Flying, Hexproof, Morph:2 U]: Block Riku of Two Reflections's Tuskguard Captain 4/5 [Outlast:G, Trample] (attacking you)": 180,
-     "Armament Corps 5/5 [Flying]: Don't block / Mistfire Weaver 3/1 [Flying, Hexproof, Morph:2 U]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] (attacking you)": -1,
-     "Armament Corps 5/5 [Flying]: Don't block / Mistfire Weaver 3/1 [Flying, Hexproof, Morph:2 U]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] #2 (attacking you)": -1,
-     "Armament Corps 5/5 [Flying]: Don't block / Mistfire Weaver 3/1 [Flying, Hexproof, Morph:2 U]: Don't block": -1
+     "Armament Corps 5/5 [Flying]: Block Riku of Two Reflections's Tuskguard Captain 4/5 [Outlast {G}, Trample] (attacking you) / Mistfire Weaver 3/1 [Flying, Hexproof, Morph {2}{U}]: Block Riku of Two Reflections's Tuskguard Captain 4/5 [Outlast {G}, Trample] (attacking you)": 175,
+     "Armament Corps 5/5 [Flying]: Block Riku of Two Reflections's Tuskguard Captain 4/5 [Outlast {G}, Trample] (attacking you) / Mistfire Weaver 3/1 [Flying, Hexproof, Morph {2}{U}]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] (attacking you)": -1,
+     "Armament Corps 5/5 [Flying]: Block Riku of Two Reflections's Tuskguard Captain 4/5 [Outlast {G}, Trample] (attacking you) / Mistfire Weaver 3/1 [Flying, Hexproof, Morph {2}{U}]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] #2 (attacking you)": -1,
+     "Armament Corps 5/5 [Flying]: Block Riku of Two Reflections's Tuskguard Captain 4/5 [Outlast {G}, Trample] (attacking you) / Mistfire Weaver 3/1 [Flying, Hexproof, Morph {2}{U}]: Don't block": -1,
+     "Armament Corps 5/5 [Flying]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] (attacking you) / Mistfire Weaver 3/1 [Flying, Hexproof, Morph {2}{U}]: Block Riku of Two Reflections's Tuskguard Captain 4/5 [Outlast {G}, Trample] (attacking you)": 176,
+     "Armament Corps 5/5 [Flying]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] (attacking you) / Mistfire Weaver 3/1 [Flying, Hexproof, Morph {2}{U}]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] (attacking you)": 177,
+     "Armament Corps 5/5 [Flying]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] (attacking you) / Mistfire Weaver 3/1 [Flying, Hexproof, Morph {2}{U}]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] #2 (attacking you)": -1,
+     "Armament Corps 5/5 [Flying]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] (attacking you) / Mistfire Weaver 3/1 [Flying, Hexproof, Morph {2}{U}]: Don't block": -1,
+     "Armament Corps 5/5 [Flying]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] #2 (attacking you) / Mistfire Weaver 3/1 [Flying, Hexproof, Morph {2}{U}]: Block Riku of Two Reflections's Tuskguard Captain 4/5 [Outlast {G}, Trample] (attacking you)": 178,
+     "Armament Corps 5/5 [Flying]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] #2 (attacking you) / Mistfire Weaver 3/1 [Flying, Hexproof, Morph {2}{U}]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] (attacking you)": -1,
+     "Armament Corps 5/5 [Flying]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] #2 (attacking you) / Mistfire Weaver 3/1 [Flying, Hexproof, Morph {2}{U}]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] #2 (attacking you)": 179,
+     "Armament Corps 5/5 [Flying]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] #2 (attacking you) / Mistfire Weaver 3/1 [Flying, Hexproof, Morph {2}{U}]: Don't block": -1,
+     "Armament Corps 5/5 [Flying]: Don't block / Mistfire Weaver 3/1 [Flying, Hexproof, Morph {2}{U}]: Block Riku of Two Reflections's Tuskguard Captain 4/5 [Outlast {G}, Trample] (attacking you)": 180,
+     "Armament Corps 5/5 [Flying]: Don't block / Mistfire Weaver 3/1 [Flying, Hexproof, Morph {2}{U}]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] (attacking you)": -1,
+     "Armament Corps 5/5 [Flying]: Don't block / Mistfire Weaver 3/1 [Flying, Hexproof, Morph {2}{U}]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] #2 (attacking you)": -1,
+     "Armament Corps 5/5 [Flying]: Don't block / Mistfire Weaver 3/1 [Flying, Hexproof, Morph {2}{U}]: Don't block": -1
     }
    },
    {
@@ -2521,7 +2534,7 @@
      "Declare attackers: one choice for each creature that can attack",
      "COMBAT_DECLARE_ATTACKERS"
     ],
-    "say": "Tuskguard Captain 4/5 [Outlast:G, Trample]: Attack Urza, 2 life, 2 untapped creature(s) / Valley Dasher 2/2 [Haste] #2: Attack Urza, 2 life, 2 untapped creature(s) / Valley Dasher 2/2 [Haste]: Attack Urza, 2 life, 2 untapped creature(s)",
+    "say": "Tuskguard Captain 4/5 [Outlast {G}, Trample]: Attack Urza, 2 life, 2 untapped creature(s) / Valley Dasher 2/2 [Haste] #2: Attack Urza, 2 life, 2 untapped creature(s) / Valley Dasher 2/2 [Haste]: Attack Urza, 2 life, 2 untapped creature(s)",
     "of": 2,
     "then": 184
    },
@@ -2533,22 +2546,22 @@
      "COMBAT_DECLARE_BLOCKERS"
     ],
     "if": {
-     "Armament Corps 5/5 [Flying]: Block Riku of Two Reflections's Tuskguard Captain 4/5 [Outlast:G, Trample] (attacking you) / Mistfire Weaver 3/1 [Flying, Morph:2 U]: Block Riku of Two Reflections's Tuskguard Captain 4/5 [Outlast:G, Trample] (attacking you)": 185,
-     "Armament Corps 5/5 [Flying]: Block Riku of Two Reflections's Tuskguard Captain 4/5 [Outlast:G, Trample] (attacking you) / Mistfire Weaver 3/1 [Flying, Morph:2 U]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] (attacking you)": -1,
-     "Armament Corps 5/5 [Flying]: Block Riku of Two Reflections's Tuskguard Captain 4/5 [Outlast:G, Trample] (attacking you) / Mistfire Weaver 3/1 [Flying, Morph:2 U]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] #2 (attacking you)": -1,
-     "Armament Corps 5/5 [Flying]: Block Riku of Two Reflections's Tuskguard Captain 4/5 [Outlast:G, Trample] (attacking you) / Mistfire Weaver 3/1 [Flying, Morph:2 U]: Don't block": -1,
-     "Armament Corps 5/5 [Flying]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] (attacking you) / Mistfire Weaver 3/1 [Flying, Morph:2 U]: Block Riku of Two Reflections's Tuskguard Captain 4/5 [Outlast:G, Trample] (attacking you)": 186,
-     "Armament Corps 5/5 [Flying]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] (attacking you) / Mistfire Weaver 3/1 [Flying, Morph:2 U]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] (attacking you)": 187,
-     "Armament Corps 5/5 [Flying]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] (attacking you) / Mistfire Weaver 3/1 [Flying, Morph:2 U]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] #2 (attacking you)": -1,
-     "Armament Corps 5/5 [Flying]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] (attacking you) / Mistfire Weaver 3/1 [Flying, Morph:2 U]: Don't block": -1,
-     "Armament Corps 5/5 [Flying]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] #2 (attacking you) / Mistfire Weaver 3/1 [Flying, Morph:2 U]: Block Riku of Two Reflections's Tuskguard Captain 4/5 [Outlast:G, Trample] (attacking you)": 188,
-     "Armament Corps 5/5 [Flying]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] #2 (attacking you) / Mistfire Weaver 3/1 [Flying, Morph:2 U]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] (attacking you)": -1,
-     "Armament Corps 5/5 [Flying]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] #2 (attacking you) / Mistfire Weaver 3/1 [Flying, Morph:2 U]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] #2 (attacking you)": 189,
-     "Armament Corps 5/5 [Flying]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] #2 (attacking you) / Mistfire Weaver 3/1 [Flying, Morph:2 U]: Don't block": -1,
-     "Armament Corps 5/5 [Flying]: Don't block / Mistfire Weaver 3/1 [Flying, Morph:2 U]: Block Riku of Two Reflections's Tuskguard Captain 4/5 [Outlast:G, Trample] (attacking you)": 190,
-     "Armament Corps 5/5 [Flying]: Don't block / Mistfire Weaver 3/1 [Flying, Morph:2 U]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] (attacking you)": -1,
-     "Armament Corps 5/5 [Flying]: Don't block / Mistfire Weaver 3/1 [Flying, Morph:2 U]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] #2 (attacking you)": -1,
-     "Armament Corps 5/5 [Flying]: Don't block / Mistfire Weaver 3/1 [Flying, Morph:2 U]: Don't block": -1
+     "Armament Corps 5/5 [Flying]: Block Riku of Two Reflections's Tuskguard Captain 4/5 [Outlast {G}, Trample] (attacking you) / Mistfire Weaver 3/1 [Flying, Morph {2}{U}]: Block Riku of Two Reflections's Tuskguard Captain 4/5 [Outlast {G}, Trample] (attacking you)": 185,
+     "Armament Corps 5/5 [Flying]: Block Riku of Two Reflections's Tuskguard Captain 4/5 [Outlast {G}, Trample] (attacking you) / Mistfire Weaver 3/1 [Flying, Morph {2}{U}]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] (attacking you)": -1,
+     "Armament Corps 5/5 [Flying]: Block Riku of Two Reflections's Tuskguard Captain 4/5 [Outlast {G}, Trample] (attacking you) / Mistfire Weaver 3/1 [Flying, Morph {2}{U}]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] #2 (attacking you)": -1,
+     "Armament Corps 5/5 [Flying]: Block Riku of Two Reflections's Tuskguard Captain 4/5 [Outlast {G}, Trample] (attacking you) / Mistfire Weaver 3/1 [Flying, Morph {2}{U}]: Don't block": -1,
+     "Armament Corps 5/5 [Flying]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] (attacking you) / Mistfire Weaver 3/1 [Flying, Morph {2}{U}]: Block Riku of Two Reflections's Tuskguard Captain 4/5 [Outlast {G}, Trample] (attacking you)": 186,
+     "Armament Corps 5/5 [Flying]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] (attacking you) / Mistfire Weaver 3/1 [Flying, Morph {2}{U}]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] (attacking you)": 187,
+     "Armament Corps 5/5 [Flying]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] (attacking you) / Mistfire Weaver 3/1 [Flying, Morph {2}{U}]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] #2 (attacking you)": -1,
+     "Armament Corps 5/5 [Flying]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] (attacking you) / Mistfire Weaver 3/1 [Flying, Morph {2}{U}]: Don't block": -1,
+     "Armament Corps 5/5 [Flying]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] #2 (attacking you) / Mistfire Weaver 3/1 [Flying, Morph {2}{U}]: Block Riku of Two Reflections's Tuskguard Captain 4/5 [Outlast {G}, Trample] (attacking you)": 188,
+     "Armament Corps 5/5 [Flying]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] #2 (attacking you) / Mistfire Weaver 3/1 [Flying, Morph {2}{U}]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] (attacking you)": -1,
+     "Armament Corps 5/5 [Flying]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] #2 (attacking you) / Mistfire Weaver 3/1 [Flying, Morph {2}{U}]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] #2 (attacking you)": 189,
+     "Armament Corps 5/5 [Flying]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] #2 (attacking you) / Mistfire Weaver 3/1 [Flying, Morph {2}{U}]: Don't block": -1,
+     "Armament Corps 5/5 [Flying]: Don't block / Mistfire Weaver 3/1 [Flying, Morph {2}{U}]: Block Riku of Two Reflections's Tuskguard Captain 4/5 [Outlast {G}, Trample] (attacking you)": 190,
+     "Armament Corps 5/5 [Flying]: Don't block / Mistfire Weaver 3/1 [Flying, Morph {2}{U}]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] (attacking you)": -1,
+     "Armament Corps 5/5 [Flying]: Don't block / Mistfire Weaver 3/1 [Flying, Morph {2}{U}]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] #2 (attacking you)": -1,
+     "Armament Corps 5/5 [Flying]: Don't block / Mistfire Weaver 3/1 [Flying, Morph {2}{U}]: Don't block": -1
     }
    },
    {
@@ -2683,7 +2696,7 @@
      "Declare attackers: one choice for each creature that can attack",
      "COMBAT_DECLARE_ATTACKERS"
     ],
-    "say": "Tuskguard Captain 4/5 [Outlast:G, Trample]: Attack Urza, 2 life, 2 untapped creature(s) / Valley Dasher 2/2 [Haste] #2: Attack Urza, 2 life, 2 untapped creature(s) / Valley Dasher 2/2 [Haste]: Attack Urza, 2 life, 2 untapped creature(s)",
+    "say": "Tuskguard Captain 4/5 [Outlast {G}, Trample]: Attack Urza, 2 life, 2 untapped creature(s) / Valley Dasher 2/2 [Haste] #2: Attack Urza, 2 life, 2 untapped creature(s) / Valley Dasher 2/2 [Haste]: Attack Urza, 2 life, 2 untapped creature(s)",
     "of": 2,
     "then": 197
    },
@@ -2695,22 +2708,22 @@
      "COMBAT_DECLARE_BLOCKERS"
     ],
     "if": {
-     "Armament Corps 5/5 [Flying, Hexproof]: Block Riku of Two Reflections's Tuskguard Captain 4/5 [Outlast:G, Trample] (attacking you) / Mistfire Weaver 3/1 [Flying, Morph:2 U]: Block Riku of Two Reflections's Tuskguard Captain 4/5 [Outlast:G, Trample] (attacking you)": 198,
-     "Armament Corps 5/5 [Flying, Hexproof]: Block Riku of Two Reflections's Tuskguard Captain 4/5 [Outlast:G, Trample] (attacking you) / Mistfire Weaver 3/1 [Flying, Morph:2 U]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] (attacking you)": -1,
-     "Armament Corps 5/5 [Flying, Hexproof]: Block Riku of Two Reflections's Tuskguard Captain 4/5 [Outlast:G, Trample] (attacking you) / Mistfire Weaver 3/1 [Flying, Morph:2 U]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] #2 (attacking you)": -1,
-     "Armament Corps 5/5 [Flying, Hexproof]: Block Riku of Two Reflections's Tuskguard Captain 4/5 [Outlast:G, Trample] (attacking you) / Mistfire Weaver 3/1 [Flying, Morph:2 U]: Don't block": -1,
-     "Armament Corps 5/5 [Flying, Hexproof]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] (attacking you) / Mistfire Weaver 3/1 [Flying, Morph:2 U]: Block Riku of Two Reflections's Tuskguard Captain 4/5 [Outlast:G, Trample] (attacking you)": 199,
-     "Armament Corps 5/5 [Flying, Hexproof]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] (attacking you) / Mistfire Weaver 3/1 [Flying, Morph:2 U]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] (attacking you)": 200,
-     "Armament Corps 5/5 [Flying, Hexproof]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] (attacking you) / Mistfire Weaver 3/1 [Flying, Morph:2 U]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] #2 (attacking you)": -1,
-     "Armament Corps 5/5 [Flying, Hexproof]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] (attacking you) / Mistfire Weaver 3/1 [Flying, Morph:2 U]: Don't block": -1,
-     "Armament Corps 5/5 [Flying, Hexproof]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] #2 (attacking you) / Mistfire Weaver 3/1 [Flying, Morph:2 U]: Block Riku of Two Reflections's Tuskguard Captain 4/5 [Outlast:G, Trample] (attacking you)": 201,
-     "Armament Corps 5/5 [Flying, Hexproof]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] #2 (attacking you) / Mistfire Weaver 3/1 [Flying, Morph:2 U]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] (attacking you)": -1,
-     "Armament Corps 5/5 [Flying, Hexproof]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] #2 (attacking you) / Mistfire Weaver 3/1 [Flying, Morph:2 U]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] #2 (attacking you)": 202,
-     "Armament Corps 5/5 [Flying, Hexproof]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] #2 (attacking you) / Mistfire Weaver 3/1 [Flying, Morph:2 U]: Don't block": -1,
-     "Armament Corps 5/5 [Flying, Hexproof]: Don't block / Mistfire Weaver 3/1 [Flying, Morph:2 U]: Block Riku of Two Reflections's Tuskguard Captain 4/5 [Outlast:G, Trample] (attacking you)": 203,
-     "Armament Corps 5/5 [Flying, Hexproof]: Don't block / Mistfire Weaver 3/1 [Flying, Morph:2 U]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] (attacking you)": -1,
-     "Armament Corps 5/5 [Flying, Hexproof]: Don't block / Mistfire Weaver 3/1 [Flying, Morph:2 U]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] #2 (attacking you)": -1,
-     "Armament Corps 5/5 [Flying, Hexproof]: Don't block / Mistfire Weaver 3/1 [Flying, Morph:2 U]: Don't block": -1
+     "Armament Corps 5/5 [Flying, Hexproof]: Block Riku of Two Reflections's Tuskguard Captain 4/5 [Outlast {G}, Trample] (attacking you) / Mistfire Weaver 3/1 [Flying, Morph {2}{U}]: Block Riku of Two Reflections's Tuskguard Captain 4/5 [Outlast {G}, Trample] (attacking you)": 198,
+     "Armament Corps 5/5 [Flying, Hexproof]: Block Riku of Two Reflections's Tuskguard Captain 4/5 [Outlast {G}, Trample] (attacking you) / Mistfire Weaver 3/1 [Flying, Morph {2}{U}]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] (attacking you)": -1,
+     "Armament Corps 5/5 [Flying, Hexproof]: Block Riku of Two Reflections's Tuskguard Captain 4/5 [Outlast {G}, Trample] (attacking you) / Mistfire Weaver 3/1 [Flying, Morph {2}{U}]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] #2 (attacking you)": -1,
+     "Armament Corps 5/5 [Flying, Hexproof]: Block Riku of Two Reflections's Tuskguard Captain 4/5 [Outlast {G}, Trample] (attacking you) / Mistfire Weaver 3/1 [Flying, Morph {2}{U}]: Don't block": -1,
+     "Armament Corps 5/5 [Flying, Hexproof]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] (attacking you) / Mistfire Weaver 3/1 [Flying, Morph {2}{U}]: Block Riku of Two Reflections's Tuskguard Captain 4/5 [Outlast {G}, Trample] (attacking you)": 199,
+     "Armament Corps 5/5 [Flying, Hexproof]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] (attacking you) / Mistfire Weaver 3/1 [Flying, Morph {2}{U}]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] (attacking you)": 200,
+     "Armament Corps 5/5 [Flying, Hexproof]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] (attacking you) / Mistfire Weaver 3/1 [Flying, Morph {2}{U}]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] #2 (attacking you)": -1,
+     "Armament Corps 5/5 [Flying, Hexproof]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] (attacking you) / Mistfire Weaver 3/1 [Flying, Morph {2}{U}]: Don't block": -1,
+     "Armament Corps 5/5 [Flying, Hexproof]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] #2 (attacking you) / Mistfire Weaver 3/1 [Flying, Morph {2}{U}]: Block Riku of Two Reflections's Tuskguard Captain 4/5 [Outlast {G}, Trample] (attacking you)": 201,
+     "Armament Corps 5/5 [Flying, Hexproof]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] #2 (attacking you) / Mistfire Weaver 3/1 [Flying, Morph {2}{U}]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] (attacking you)": -1,
+     "Armament Corps 5/5 [Flying, Hexproof]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] #2 (attacking you) / Mistfire Weaver 3/1 [Flying, Morph {2}{U}]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] #2 (attacking you)": 202,
+     "Armament Corps 5/5 [Flying, Hexproof]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] #2 (attacking you) / Mistfire Weaver 3/1 [Flying, Morph {2}{U}]: Don't block": -1,
+     "Armament Corps 5/5 [Flying, Hexproof]: Don't block / Mistfire Weaver 3/1 [Flying, Morph {2}{U}]: Block Riku of Two Reflections's Tuskguard Captain 4/5 [Outlast {G}, Trample] (attacking you)": 203,
+     "Armament Corps 5/5 [Flying, Hexproof]: Don't block / Mistfire Weaver 3/1 [Flying, Morph {2}{U}]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] (attacking you)": -1,
+     "Armament Corps 5/5 [Flying, Hexproof]: Don't block / Mistfire Weaver 3/1 [Flying, Morph {2}{U}]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] #2 (attacking you)": -1,
+     "Armament Corps 5/5 [Flying, Hexproof]: Don't block / Mistfire Weaver 3/1 [Flying, Morph {2}{U}]: Don't block": -1
     }
    },
    {
@@ -2786,7 +2799,7 @@
      "Declare attackers: one choice for each creature that can attack",
      "COMBAT_DECLARE_ATTACKERS"
     ],
-    "say": "Tuskguard Captain 4/5 [Outlast:G, Trample]: Attack Urza, 2 life, 2 untapped creature(s) / Valley Dasher 2/2 [Haste] #2: Attack Urza, 2 life, 2 untapped creature(s) / Valley Dasher 2/2 [Haste]: Attack Urza, 2 life, 2 untapped creature(s)",
+    "say": "Tuskguard Captain 4/5 [Outlast {G}, Trample]: Attack Urza, 2 life, 2 untapped creature(s) / Valley Dasher 2/2 [Haste] #2: Attack Urza, 2 life, 2 untapped creature(s) / Valley Dasher 2/2 [Haste]: Attack Urza, 2 life, 2 untapped creature(s)",
     "of": 2,
     "then": 205
    },
@@ -2798,22 +2811,22 @@
      "COMBAT_DECLARE_BLOCKERS"
     ],
     "if": {
-     "Armament Corps 5/5 [Flying]: Block Riku of Two Reflections's Tuskguard Captain 4/5 [Outlast:G, Trample] (attacking you) / Mistfire Weaver 3/1 [Flying, Hexproof, Morph:2 U]: Block Riku of Two Reflections's Tuskguard Captain 4/5 [Outlast:G, Trample] (attacking you)": 206,
-     "Armament Corps 5/5 [Flying]: Block Riku of Two Reflections's Tuskguard Captain 4/5 [Outlast:G, Trample] (attacking you) / Mistfire Weaver 3/1 [Flying, Hexproof, Morph:2 U]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] (attacking you)": -1,
-     "Armament Corps 5/5 [Flying]: Block Riku of Two Reflections's Tuskguard Captain 4/5 [Outlast:G, Trample] (attacking you) / Mistfire Weaver 3/1 [Flying, Hexproof, Morph:2 U]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] #2 (attacking you)": -1,
-     "Armament Corps 5/5 [Flying]: Block Riku of Two Reflections's Tuskguard Captain 4/5 [Outlast:G, Trample] (attacking you) / Mistfire Weaver 3/1 [Flying, Hexproof, Morph:2 U]: Don't block": -1,
-     "Armament Corps 5/5 [Flying]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] (attacking you) / Mistfire Weaver 3/1 [Flying, Hexproof, Morph:2 U]: Block Riku of Two Reflections's Tuskguard Captain 4/5 [Outlast:G, Trample] (attacking you)": 207,
-     "Armament Corps 5/5 [Flying]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] (attacking you) / Mistfire Weaver 3/1 [Flying, Hexproof, Morph:2 U]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] (attacking you)": 208,
-     "Armament Corps 5/5 [Flying]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] (attacking you) / Mistfire Weaver 3/1 [Flying, Hexproof, Morph:2 U]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] #2 (attacking you)": -1,
-     "Armament Corps 5/5 [Flying]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] (attacking you) / Mistfire Weaver 3/1 [Flying, Hexproof, Morph:2 U]: Don't block": -1,
-     "Armament Corps 5/5 [Flying]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] #2 (attacking you) / Mistfire Weaver 3/1 [Flying, Hexproof, Morph:2 U]: Block Riku of Two Reflections's Tuskguard Captain 4/5 [Outlast:G, Trample] (attacking you)": 209,
-     "Armament Corps 5/5 [Flying]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] #2 (attacking you) / Mistfire Weaver 3/1 [Flying, Hexproof, Morph:2 U]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] (attacking you)": -1,
-     "Armament Corps 5/5 [Flying]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] #2 (attacking you) / Mistfire Weaver 3/1 [Flying, Hexproof, Morph:2 U]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] #2 (attacking you)": 210,
-     "Armament Corps 5/5 [Flying]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] #2 (attacking you) / Mistfire Weaver 3/1 [Flying, Hexproof, Morph:2 U]: Don't block": -1,
-     "Armament Corps 5/5 [Flying]: Don't block / Mistfire Weaver 3/1 [Flying, Hexproof, Morph:2 U]: Block Riku of Two Reflections's Tuskguard Captain 4/5 [Outlast:G, Trample] (attacking you)": 211,
-     "Armament Corps 5/5 [Flying]: Don't block / Mistfire Weaver 3/1 [Flying, Hexproof, Morph:2 U]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] (attacking you)": -1,
-     "Armament Corps 5/5 [Flying]: Don't block / Mistfire Weaver 3/1 [Flying, Hexproof, Morph:2 U]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] #2 (attacking you)": -1,
-     "Armament Corps 5/5 [Flying]: Don't block / Mistfire Weaver 3/1 [Flying, Hexproof, Morph:2 U]: Don't block": -1
+     "Armament Corps 5/5 [Flying]: Block Riku of Two Reflections's Tuskguard Captain 4/5 [Outlast {G}, Trample] (attacking you) / Mistfire Weaver 3/1 [Flying, Hexproof, Morph {2}{U}]: Block Riku of Two Reflections's Tuskguard Captain 4/5 [Outlast {G}, Trample] (attacking you)": 206,
+     "Armament Corps 5/5 [Flying]: Block Riku of Two Reflections's Tuskguard Captain 4/5 [Outlast {G}, Trample] (attacking you) / Mistfire Weaver 3/1 [Flying, Hexproof, Morph {2}{U}]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] (attacking you)": -1,
+     "Armament Corps 5/5 [Flying]: Block Riku of Two Reflections's Tuskguard Captain 4/5 [Outlast {G}, Trample] (attacking you) / Mistfire Weaver 3/1 [Flying, Hexproof, Morph {2}{U}]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] #2 (attacking you)": -1,
+     "Armament Corps 5/5 [Flying]: Block Riku of Two Reflections's Tuskguard Captain 4/5 [Outlast {G}, Trample] (attacking you) / Mistfire Weaver 3/1 [Flying, Hexproof, Morph {2}{U}]: Don't block": -1,
+     "Armament Corps 5/5 [Flying]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] (attacking you) / Mistfire Weaver 3/1 [Flying, Hexproof, Morph {2}{U}]: Block Riku of Two Reflections's Tuskguard Captain 4/5 [Outlast {G}, Trample] (attacking you)": 207,
+     "Armament Corps 5/5 [Flying]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] (attacking you) / Mistfire Weaver 3/1 [Flying, Hexproof, Morph {2}{U}]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] (attacking you)": 208,
+     "Armament Corps 5/5 [Flying]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] (attacking you) / Mistfire Weaver 3/1 [Flying, Hexproof, Morph {2}{U}]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] #2 (attacking you)": -1,
+     "Armament Corps 5/5 [Flying]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] (attacking you) / Mistfire Weaver 3/1 [Flying, Hexproof, Morph {2}{U}]: Don't block": -1,
+     "Armament Corps 5/5 [Flying]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] #2 (attacking you) / Mistfire Weaver 3/1 [Flying, Hexproof, Morph {2}{U}]: Block Riku of Two Reflections's Tuskguard Captain 4/5 [Outlast {G}, Trample] (attacking you)": 209,
+     "Armament Corps 5/5 [Flying]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] #2 (attacking you) / Mistfire Weaver 3/1 [Flying, Hexproof, Morph {2}{U}]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] (attacking you)": -1,
+     "Armament Corps 5/5 [Flying]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] #2 (attacking you) / Mistfire Weaver 3/1 [Flying, Hexproof, Morph {2}{U}]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] #2 (attacking you)": 210,
+     "Armament Corps 5/5 [Flying]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] #2 (attacking you) / Mistfire Weaver 3/1 [Flying, Hexproof, Morph {2}{U}]: Don't block": -1,
+     "Armament Corps 5/5 [Flying]: Don't block / Mistfire Weaver 3/1 [Flying, Hexproof, Morph {2}{U}]: Block Riku of Two Reflections's Tuskguard Captain 4/5 [Outlast {G}, Trample] (attacking you)": 211,
+     "Armament Corps 5/5 [Flying]: Don't block / Mistfire Weaver 3/1 [Flying, Hexproof, Morph {2}{U}]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] (attacking you)": -1,
+     "Armament Corps 5/5 [Flying]: Don't block / Mistfire Weaver 3/1 [Flying, Hexproof, Morph {2}{U}]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] #2 (attacking you)": -1,
+     "Armament Corps 5/5 [Flying]: Don't block / Mistfire Weaver 3/1 [Flying, Hexproof, Morph {2}{U}]: Don't block": -1
     }
    },
    {
@@ -2889,7 +2902,7 @@
      "Declare attackers: one choice for each creature that can attack",
      "COMBAT_DECLARE_ATTACKERS"
     ],
-    "say": "Tuskguard Captain 4/5 [Outlast:G, Trample]: Attack Urza, 2 life, 2 untapped creature(s) / Valley Dasher 2/2 [Haste] #2: Attack Urza, 2 life, 2 untapped creature(s) / Valley Dasher 2/2 [Haste]: Attack Urza, 2 life, 2 untapped creature(s)",
+    "say": "Tuskguard Captain 4/5 [Outlast {G}, Trample]: Attack Urza, 2 life, 2 untapped creature(s) / Valley Dasher 2/2 [Haste] #2: Attack Urza, 2 life, 2 untapped creature(s) / Valley Dasher 2/2 [Haste]: Attack Urza, 2 life, 2 untapped creature(s)",
     "of": 2,
     "then": 213
    },
@@ -2901,22 +2914,22 @@
      "COMBAT_DECLARE_BLOCKERS"
     ],
     "if": {
-     "Armament Corps 5/5 [Flying]: Block Riku of Two Reflections's Tuskguard Captain 4/5 [Outlast:G, Trample] (attacking you) / Mistfire Weaver 3/1 [Flying, Morph:2 U]: Block Riku of Two Reflections's Tuskguard Captain 4/5 [Outlast:G, Trample] (attacking you)": 214,
-     "Armament Corps 5/5 [Flying]: Block Riku of Two Reflections's Tuskguard Captain 4/5 [Outlast:G, Trample] (attacking you) / Mistfire Weaver 3/1 [Flying, Morph:2 U]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] (attacking you)": -1,
-     "Armament Corps 5/5 [Flying]: Block Riku of Two Reflections's Tuskguard Captain 4/5 [Outlast:G, Trample] (attacking you) / Mistfire Weaver 3/1 [Flying, Morph:2 U]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] #2 (attacking you)": -1,
-     "Armament Corps 5/5 [Flying]: Block Riku of Two Reflections's Tuskguard Captain 4/5 [Outlast:G, Trample] (attacking you) / Mistfire Weaver 3/1 [Flying, Morph:2 U]: Don't block": -1,
-     "Armament Corps 5/5 [Flying]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] (attacking you) / Mistfire Weaver 3/1 [Flying, Morph:2 U]: Block Riku of Two Reflections's Tuskguard Captain 4/5 [Outlast:G, Trample] (attacking you)": 215,
-     "Armament Corps 5/5 [Flying]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] (attacking you) / Mistfire Weaver 3/1 [Flying, Morph:2 U]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] (attacking you)": 216,
-     "Armament Corps 5/5 [Flying]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] (attacking you) / Mistfire Weaver 3/1 [Flying, Morph:2 U]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] #2 (attacking you)": -1,
-     "Armament Corps 5/5 [Flying]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] (attacking you) / Mistfire Weaver 3/1 [Flying, Morph:2 U]: Don't block": -1,
-     "Armament Corps 5/5 [Flying]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] #2 (attacking you) / Mistfire Weaver 3/1 [Flying, Morph:2 U]: Block Riku of Two Reflections's Tuskguard Captain 4/5 [Outlast:G, Trample] (attacking you)": 217,
-     "Armament Corps 5/5 [Flying]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] #2 (attacking you) / Mistfire Weaver 3/1 [Flying, Morph:2 U]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] (attacking you)": -1,
-     "Armament Corps 5/5 [Flying]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] #2 (attacking you) / Mistfire Weaver 3/1 [Flying, Morph:2 U]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] #2 (attacking you)": 218,
-     "Armament Corps 5/5 [Flying]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] #2 (attacking you) / Mistfire Weaver 3/1 [Flying, Morph:2 U]: Don't block": -1,
-     "Armament Corps 5/5 [Flying]: Don't block / Mistfire Weaver 3/1 [Flying, Morph:2 U]: Block Riku of Two Reflections's Tuskguard Captain 4/5 [Outlast:G, Trample] (attacking you)": 219,
-     "Armament Corps 5/5 [Flying]: Don't block / Mistfire Weaver 3/1 [Flying, Morph:2 U]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] (attacking you)": -1,
-     "Armament Corps 5/5 [Flying]: Don't block / Mistfire Weaver 3/1 [Flying, Morph:2 U]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] #2 (attacking you)": -1,
-     "Armament Corps 5/5 [Flying]: Don't block / Mistfire Weaver 3/1 [Flying, Morph:2 U]: Don't block": -1
+     "Armament Corps 5/5 [Flying]: Block Riku of Two Reflections's Tuskguard Captain 4/5 [Outlast {G}, Trample] (attacking you) / Mistfire Weaver 3/1 [Flying, Morph {2}{U}]: Block Riku of Two Reflections's Tuskguard Captain 4/5 [Outlast {G}, Trample] (attacking you)": 214,
+     "Armament Corps 5/5 [Flying]: Block Riku of Two Reflections's Tuskguard Captain 4/5 [Outlast {G}, Trample] (attacking you) / Mistfire Weaver 3/1 [Flying, Morph {2}{U}]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] (attacking you)": -1,
+     "Armament Corps 5/5 [Flying]: Block Riku of Two Reflections's Tuskguard Captain 4/5 [Outlast {G}, Trample] (attacking you) / Mistfire Weaver 3/1 [Flying, Morph {2}{U}]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] #2 (attacking you)": -1,
+     "Armament Corps 5/5 [Flying]: Block Riku of Two Reflections's Tuskguard Captain 4/5 [Outlast {G}, Trample] (attacking you) / Mistfire Weaver 3/1 [Flying, Morph {2}{U}]: Don't block": -1,
+     "Armament Corps 5/5 [Flying]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] (attacking you) / Mistfire Weaver 3/1 [Flying, Morph {2}{U}]: Block Riku of Two Reflections's Tuskguard Captain 4/5 [Outlast {G}, Trample] (attacking you)": 215,
+     "Armament Corps 5/5 [Flying]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] (attacking you) / Mistfire Weaver 3/1 [Flying, Morph {2}{U}]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] (attacking you)": 216,
+     "Armament Corps 5/5 [Flying]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] (attacking you) / Mistfire Weaver 3/1 [Flying, Morph {2}{U}]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] #2 (attacking you)": -1,
+     "Armament Corps 5/5 [Flying]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] (attacking you) / Mistfire Weaver 3/1 [Flying, Morph {2}{U}]: Don't block": -1,
+     "Armament Corps 5/5 [Flying]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] #2 (attacking you) / Mistfire Weaver 3/1 [Flying, Morph {2}{U}]: Block Riku of Two Reflections's Tuskguard Captain 4/5 [Outlast {G}, Trample] (attacking you)": 217,
+     "Armament Corps 5/5 [Flying]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] #2 (attacking you) / Mistfire Weaver 3/1 [Flying, Morph {2}{U}]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] (attacking you)": -1,
+     "Armament Corps 5/5 [Flying]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] #2 (attacking you) / Mistfire Weaver 3/1 [Flying, Morph {2}{U}]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] #2 (attacking you)": 218,
+     "Armament Corps 5/5 [Flying]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] #2 (attacking you) / Mistfire Weaver 3/1 [Flying, Morph {2}{U}]: Don't block": -1,
+     "Armament Corps 5/5 [Flying]: Don't block / Mistfire Weaver 3/1 [Flying, Morph {2}{U}]: Block Riku of Two Reflections's Tuskguard Captain 4/5 [Outlast {G}, Trample] (attacking you)": 219,
+     "Armament Corps 5/5 [Flying]: Don't block / Mistfire Weaver 3/1 [Flying, Morph {2}{U}]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] (attacking you)": -1,
+     "Armament Corps 5/5 [Flying]: Don't block / Mistfire Weaver 3/1 [Flying, Morph {2}{U}]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] #2 (attacking you)": -1,
+     "Armament Corps 5/5 [Flying]: Don't block / Mistfire Weaver 3/1 [Flying, Morph {2}{U}]: Don't block": -1
     }
    },
    {
@@ -3005,7 +3018,7 @@
      "Declare attackers: one choice for each creature that can attack",
      "COMBAT_DECLARE_ATTACKERS"
     ],
-    "say": "Tuskguard Captain 4/5 [Outlast:G, Trample]: Attack Urza, 2 life, 2 untapped creature(s) / Valley Dasher 2/2 [Haste] #2: Attack Urza, 2 life, 2 untapped creature(s) / Valley Dasher 2/2 [Haste]: Attack Urza, 2 life, 2 untapped creature(s)",
+    "say": "Tuskguard Captain 4/5 [Outlast {G}, Trample]: Attack Urza, 2 life, 2 untapped creature(s) / Valley Dasher 2/2 [Haste] #2: Attack Urza, 2 life, 2 untapped creature(s) / Valley Dasher 2/2 [Haste]: Attack Urza, 2 life, 2 untapped creature(s)",
     "of": 2,
     "then": 222
    },
@@ -3017,22 +3030,22 @@
      "COMBAT_DECLARE_BLOCKERS"
     ],
     "if": {
-     "Armament Corps 5/5 [Flying, Hexproof]: Block Riku of Two Reflections's Tuskguard Captain 4/5 [Outlast:G, Trample] (attacking you) / Mistfire Weaver 3/1 [Flying, Morph:2 U]: Block Riku of Two Reflections's Tuskguard Captain 4/5 [Outlast:G, Trample] (attacking you)": 223,
-     "Armament Corps 5/5 [Flying, Hexproof]: Block Riku of Two Reflections's Tuskguard Captain 4/5 [Outlast:G, Trample] (attacking you) / Mistfire Weaver 3/1 [Flying, Morph:2 U]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] (attacking you)": -1,
-     "Armament Corps 5/5 [Flying, Hexproof]: Block Riku of Two Reflections's Tuskguard Captain 4/5 [Outlast:G, Trample] (attacking you) / Mistfire Weaver 3/1 [Flying, Morph:2 U]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] #2 (attacking you)": -1,
-     "Armament Corps 5/5 [Flying, Hexproof]: Block Riku of Two Reflections's Tuskguard Captain 4/5 [Outlast:G, Trample] (attacking you) / Mistfire Weaver 3/1 [Flying, Morph:2 U]: Don't block": -1,
-     "Armament Corps 5/5 [Flying, Hexproof]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] (attacking you) / Mistfire Weaver 3/1 [Flying, Morph:2 U]: Block Riku of Two Reflections's Tuskguard Captain 4/5 [Outlast:G, Trample] (attacking you)": 224,
-     "Armament Corps 5/5 [Flying, Hexproof]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] (attacking you) / Mistfire Weaver 3/1 [Flying, Morph:2 U]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] (attacking you)": 225,
-     "Armament Corps 5/5 [Flying, Hexproof]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] (attacking you) / Mistfire Weaver 3/1 [Flying, Morph:2 U]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] #2 (attacking you)": -1,
-     "Armament Corps 5/5 [Flying, Hexproof]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] (attacking you) / Mistfire Weaver 3/1 [Flying, Morph:2 U]: Don't block": -1,
-     "Armament Corps 5/5 [Flying, Hexproof]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] #2 (attacking you) / Mistfire Weaver 3/1 [Flying, Morph:2 U]: Block Riku of Two Reflections's Tuskguard Captain 4/5 [Outlast:G, Trample] (attacking you)": 226,
-     "Armament Corps 5/5 [Flying, Hexproof]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] #2 (attacking you) / Mistfire Weaver 3/1 [Flying, Morph:2 U]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] (attacking you)": -1,
-     "Armament Corps 5/5 [Flying, Hexproof]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] #2 (attacking you) / Mistfire Weaver 3/1 [Flying, Morph:2 U]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] #2 (attacking you)": 227,
-     "Armament Corps 5/5 [Flying, Hexproof]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] #2 (attacking you) / Mistfire Weaver 3/1 [Flying, Morph:2 U]: Don't block": -1,
-     "Armament Corps 5/5 [Flying, Hexproof]: Don't block / Mistfire Weaver 3/1 [Flying, Morph:2 U]: Block Riku of Two Reflections's Tuskguard Captain 4/5 [Outlast:G, Trample] (attacking you)": 228,
-     "Armament Corps 5/5 [Flying, Hexproof]: Don't block / Mistfire Weaver 3/1 [Flying, Morph:2 U]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] (attacking you)": -1,
-     "Armament Corps 5/5 [Flying, Hexproof]: Don't block / Mistfire Weaver 3/1 [Flying, Morph:2 U]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] #2 (attacking you)": -1,
-     "Armament Corps 5/5 [Flying, Hexproof]: Don't block / Mistfire Weaver 3/1 [Flying, Morph:2 U]: Don't block": -1
+     "Armament Corps 5/5 [Flying, Hexproof]: Block Riku of Two Reflections's Tuskguard Captain 4/5 [Outlast {G}, Trample] (attacking you) / Mistfire Weaver 3/1 [Flying, Morph {2}{U}]: Block Riku of Two Reflections's Tuskguard Captain 4/5 [Outlast {G}, Trample] (attacking you)": 223,
+     "Armament Corps 5/5 [Flying, Hexproof]: Block Riku of Two Reflections's Tuskguard Captain 4/5 [Outlast {G}, Trample] (attacking you) / Mistfire Weaver 3/1 [Flying, Morph {2}{U}]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] (attacking you)": -1,
+     "Armament Corps 5/5 [Flying, Hexproof]: Block Riku of Two Reflections's Tuskguard Captain 4/5 [Outlast {G}, Trample] (attacking you) / Mistfire Weaver 3/1 [Flying, Morph {2}{U}]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] #2 (attacking you)": -1,
+     "Armament Corps 5/5 [Flying, Hexproof]: Block Riku of Two Reflections's Tuskguard Captain 4/5 [Outlast {G}, Trample] (attacking you) / Mistfire Weaver 3/1 [Flying, Morph {2}{U}]: Don't block": -1,
+     "Armament Corps 5/5 [Flying, Hexproof]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] (attacking you) / Mistfire Weaver 3/1 [Flying, Morph {2}{U}]: Block Riku of Two Reflections's Tuskguard Captain 4/5 [Outlast {G}, Trample] (attacking you)": 224,
+     "Armament Corps 5/5 [Flying, Hexproof]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] (attacking you) / Mistfire Weaver 3/1 [Flying, Morph {2}{U}]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] (attacking you)": 225,
+     "Armament Corps 5/5 [Flying, Hexproof]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] (attacking you) / Mistfire Weaver 3/1 [Flying, Morph {2}{U}]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] #2 (attacking you)": -1,
+     "Armament Corps 5/5 [Flying, Hexproof]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] (attacking you) / Mistfire Weaver 3/1 [Flying, Morph {2}{U}]: Don't block": -1,
+     "Armament Corps 5/5 [Flying, Hexproof]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] #2 (attacking you) / Mistfire Weaver 3/1 [Flying, Morph {2}{U}]: Block Riku of Two Reflections's Tuskguard Captain 4/5 [Outlast {G}, Trample] (attacking you)": 226,
+     "Armament Corps 5/5 [Flying, Hexproof]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] #2 (attacking you) / Mistfire Weaver 3/1 [Flying, Morph {2}{U}]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] (attacking you)": -1,
+     "Armament Corps 5/5 [Flying, Hexproof]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] #2 (attacking you) / Mistfire Weaver 3/1 [Flying, Morph {2}{U}]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] #2 (attacking you)": 227,
+     "Armament Corps 5/5 [Flying, Hexproof]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] #2 (attacking you) / Mistfire Weaver 3/1 [Flying, Morph {2}{U}]: Don't block": -1,
+     "Armament Corps 5/5 [Flying, Hexproof]: Don't block / Mistfire Weaver 3/1 [Flying, Morph {2}{U}]: Block Riku of Two Reflections's Tuskguard Captain 4/5 [Outlast {G}, Trample] (attacking you)": 228,
+     "Armament Corps 5/5 [Flying, Hexproof]: Don't block / Mistfire Weaver 3/1 [Flying, Morph {2}{U}]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] (attacking you)": -1,
+     "Armament Corps 5/5 [Flying, Hexproof]: Don't block / Mistfire Weaver 3/1 [Flying, Morph {2}{U}]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] #2 (attacking you)": -1,
+     "Armament Corps 5/5 [Flying, Hexproof]: Don't block / Mistfire Weaver 3/1 [Flying, Morph {2}{U}]: Don't block": -1
     }
    },
    {
@@ -3108,7 +3121,7 @@
      "Declare attackers: one choice for each creature that can attack",
      "COMBAT_DECLARE_ATTACKERS"
     ],
-    "say": "Tuskguard Captain 4/5 [Outlast:G, Trample]: Attack Urza, 2 life, 2 untapped creature(s) / Valley Dasher 2/2 [Haste] #2: Attack Urza, 2 life, 2 untapped creature(s) / Valley Dasher 2/2 [Haste]: Attack Urza, 2 life, 2 untapped creature(s)",
+    "say": "Tuskguard Captain 4/5 [Outlast {G}, Trample]: Attack Urza, 2 life, 2 untapped creature(s) / Valley Dasher 2/2 [Haste] #2: Attack Urza, 2 life, 2 untapped creature(s) / Valley Dasher 2/2 [Haste]: Attack Urza, 2 life, 2 untapped creature(s)",
     "of": 2,
     "then": 230
    },
@@ -3120,22 +3133,22 @@
      "COMBAT_DECLARE_BLOCKERS"
     ],
     "if": {
-     "Armament Corps 5/5 [Flying]: Block Riku of Two Reflections's Tuskguard Captain 4/5 [Outlast:G, Trample] (attacking you) / Mistfire Weaver 3/1 [Flying, Hexproof, Morph:2 U]: Block Riku of Two Reflections's Tuskguard Captain 4/5 [Outlast:G, Trample] (attacking you)": 231,
-     "Armament Corps 5/5 [Flying]: Block Riku of Two Reflections's Tuskguard Captain 4/5 [Outlast:G, Trample] (attacking you) / Mistfire Weaver 3/1 [Flying, Hexproof, Morph:2 U]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] (attacking you)": -1,
-     "Armament Corps 5/5 [Flying]: Block Riku of Two Reflections's Tuskguard Captain 4/5 [Outlast:G, Trample] (attacking you) / Mistfire Weaver 3/1 [Flying, Hexproof, Morph:2 U]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] #2 (attacking you)": -1,
-     "Armament Corps 5/5 [Flying]: Block Riku of Two Reflections's Tuskguard Captain 4/5 [Outlast:G, Trample] (attacking you) / Mistfire Weaver 3/1 [Flying, Hexproof, Morph:2 U]: Don't block": -1,
-     "Armament Corps 5/5 [Flying]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] (attacking you) / Mistfire Weaver 3/1 [Flying, Hexproof, Morph:2 U]: Block Riku of Two Reflections's Tuskguard Captain 4/5 [Outlast:G, Trample] (attacking you)": 232,
-     "Armament Corps 5/5 [Flying]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] (attacking you) / Mistfire Weaver 3/1 [Flying, Hexproof, Morph:2 U]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] (attacking you)": 233,
-     "Armament Corps 5/5 [Flying]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] (attacking you) / Mistfire Weaver 3/1 [Flying, Hexproof, Morph:2 U]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] #2 (attacking you)": -1,
-     "Armament Corps 5/5 [Flying]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] (attacking you) / Mistfire Weaver 3/1 [Flying, Hexproof, Morph:2 U]: Don't block": -1,
-     "Armament Corps 5/5 [Flying]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] #2 (attacking you) / Mistfire Weaver 3/1 [Flying, Hexproof, Morph:2 U]: Block Riku of Two Reflections's Tuskguard Captain 4/5 [Outlast:G, Trample] (attacking you)": 234,
-     "Armament Corps 5/5 [Flying]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] #2 (attacking you) / Mistfire Weaver 3/1 [Flying, Hexproof, Morph:2 U]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] (attacking you)": -1,
-     "Armament Corps 5/5 [Flying]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] #2 (attacking you) / Mistfire Weaver 3/1 [Flying, Hexproof, Morph:2 U]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] #2 (attacking you)": 235,
-     "Armament Corps 5/5 [Flying]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] #2 (attacking you) / Mistfire Weaver 3/1 [Flying, Hexproof, Morph:2 U]: Don't block": -1,
-     "Armament Corps 5/5 [Flying]: Don't block / Mistfire Weaver 3/1 [Flying, Hexproof, Morph:2 U]: Block Riku of Two Reflections's Tuskguard Captain 4/5 [Outlast:G, Trample] (attacking you)": 236,
-     "Armament Corps 5/5 [Flying]: Don't block / Mistfire Weaver 3/1 [Flying, Hexproof, Morph:2 U]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] (attacking you)": -1,
-     "Armament Corps 5/5 [Flying]: Don't block / Mistfire Weaver 3/1 [Flying, Hexproof, Morph:2 U]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] #2 (attacking you)": -1,
-     "Armament Corps 5/5 [Flying]: Don't block / Mistfire Weaver 3/1 [Flying, Hexproof, Morph:2 U]: Don't block": -1
+     "Armament Corps 5/5 [Flying]: Block Riku of Two Reflections's Tuskguard Captain 4/5 [Outlast {G}, Trample] (attacking you) / Mistfire Weaver 3/1 [Flying, Hexproof, Morph {2}{U}]: Block Riku of Two Reflections's Tuskguard Captain 4/5 [Outlast {G}, Trample] (attacking you)": 231,
+     "Armament Corps 5/5 [Flying]: Block Riku of Two Reflections's Tuskguard Captain 4/5 [Outlast {G}, Trample] (attacking you) / Mistfire Weaver 3/1 [Flying, Hexproof, Morph {2}{U}]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] (attacking you)": -1,
+     "Armament Corps 5/5 [Flying]: Block Riku of Two Reflections's Tuskguard Captain 4/5 [Outlast {G}, Trample] (attacking you) / Mistfire Weaver 3/1 [Flying, Hexproof, Morph {2}{U}]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] #2 (attacking you)": -1,
+     "Armament Corps 5/5 [Flying]: Block Riku of Two Reflections's Tuskguard Captain 4/5 [Outlast {G}, Trample] (attacking you) / Mistfire Weaver 3/1 [Flying, Hexproof, Morph {2}{U}]: Don't block": -1,
+     "Armament Corps 5/5 [Flying]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] (attacking you) / Mistfire Weaver 3/1 [Flying, Hexproof, Morph {2}{U}]: Block Riku of Two Reflections's Tuskguard Captain 4/5 [Outlast {G}, Trample] (attacking you)": 232,
+     "Armament Corps 5/5 [Flying]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] (attacking you) / Mistfire Weaver 3/1 [Flying, Hexproof, Morph {2}{U}]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] (attacking you)": 233,
+     "Armament Corps 5/5 [Flying]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] (attacking you) / Mistfire Weaver 3/1 [Flying, Hexproof, Morph {2}{U}]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] #2 (attacking you)": -1,
+     "Armament Corps 5/5 [Flying]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] (attacking you) / Mistfire Weaver 3/1 [Flying, Hexproof, Morph {2}{U}]: Don't block": -1,
+     "Armament Corps 5/5 [Flying]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] #2 (attacking you) / Mistfire Weaver 3/1 [Flying, Hexproof, Morph {2}{U}]: Block Riku of Two Reflections's Tuskguard Captain 4/5 [Outlast {G}, Trample] (attacking you)": 234,
+     "Armament Corps 5/5 [Flying]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] #2 (attacking you) / Mistfire Weaver 3/1 [Flying, Hexproof, Morph {2}{U}]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] (attacking you)": -1,
+     "Armament Corps 5/5 [Flying]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] #2 (attacking you) / Mistfire Weaver 3/1 [Flying, Hexproof, Morph {2}{U}]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] #2 (attacking you)": 235,
+     "Armament Corps 5/5 [Flying]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] #2 (attacking you) / Mistfire Weaver 3/1 [Flying, Hexproof, Morph {2}{U}]: Don't block": -1,
+     "Armament Corps 5/5 [Flying]: Don't block / Mistfire Weaver 3/1 [Flying, Hexproof, Morph {2}{U}]: Block Riku of Two Reflections's Tuskguard Captain 4/5 [Outlast {G}, Trample] (attacking you)": 236,
+     "Armament Corps 5/5 [Flying]: Don't block / Mistfire Weaver 3/1 [Flying, Hexproof, Morph {2}{U}]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] (attacking you)": -1,
+     "Armament Corps 5/5 [Flying]: Don't block / Mistfire Weaver 3/1 [Flying, Hexproof, Morph {2}{U}]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] #2 (attacking you)": -1,
+     "Armament Corps 5/5 [Flying]: Don't block / Mistfire Weaver 3/1 [Flying, Hexproof, Morph {2}{U}]: Don't block": -1
     }
    },
    {
@@ -3211,7 +3224,7 @@
      "Declare attackers: one choice for each creature that can attack",
      "COMBAT_DECLARE_ATTACKERS"
     ],
-    "say": "Tuskguard Captain 4/5 [Outlast:G, Trample]: Attack Urza, 2 life, 2 untapped creature(s) / Valley Dasher 2/2 [Haste] #2: Attack Urza, 2 life, 2 untapped creature(s) / Valley Dasher 2/2 [Haste]: Attack Urza, 2 life, 2 untapped creature(s)",
+    "say": "Tuskguard Captain 4/5 [Outlast {G}, Trample]: Attack Urza, 2 life, 2 untapped creature(s) / Valley Dasher 2/2 [Haste] #2: Attack Urza, 2 life, 2 untapped creature(s) / Valley Dasher 2/2 [Haste]: Attack Urza, 2 life, 2 untapped creature(s)",
     "of": 2,
     "then": 238
    },
@@ -3223,22 +3236,22 @@
      "COMBAT_DECLARE_BLOCKERS"
     ],
     "if": {
-     "Armament Corps 5/5 [Flying]: Block Riku of Two Reflections's Tuskguard Captain 4/5 [Outlast:G, Trample] (attacking you) / Mistfire Weaver 3/1 [Flying, Morph:2 U]: Block Riku of Two Reflections's Tuskguard Captain 4/5 [Outlast:G, Trample] (attacking you)": 239,
-     "Armament Corps 5/5 [Flying]: Block Riku of Two Reflections's Tuskguard Captain 4/5 [Outlast:G, Trample] (attacking you) / Mistfire Weaver 3/1 [Flying, Morph:2 U]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] (attacking you)": -1,
-     "Armament Corps 5/5 [Flying]: Block Riku of Two Reflections's Tuskguard Captain 4/5 [Outlast:G, Trample] (attacking you) / Mistfire Weaver 3/1 [Flying, Morph:2 U]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] #2 (attacking you)": -1,
-     "Armament Corps 5/5 [Flying]: Block Riku of Two Reflections's Tuskguard Captain 4/5 [Outlast:G, Trample] (attacking you) / Mistfire Weaver 3/1 [Flying, Morph:2 U]: Don't block": -1,
-     "Armament Corps 5/5 [Flying]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] (attacking you) / Mistfire Weaver 3/1 [Flying, Morph:2 U]: Block Riku of Two Reflections's Tuskguard Captain 4/5 [Outlast:G, Trample] (attacking you)": 240,
-     "Armament Corps 5/5 [Flying]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] (attacking you) / Mistfire Weaver 3/1 [Flying, Morph:2 U]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] (attacking you)": 241,
-     "Armament Corps 5/5 [Flying]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] (attacking you) / Mistfire Weaver 3/1 [Flying, Morph:2 U]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] #2 (attacking you)": -1,
-     "Armament Corps 5/5 [Flying]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] (attacking you) / Mistfire Weaver 3/1 [Flying, Morph:2 U]: Don't block": -1,
-     "Armament Corps 5/5 [Flying]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] #2 (attacking you) / Mistfire Weaver 3/1 [Flying, Morph:2 U]: Block Riku of Two Reflections's Tuskguard Captain 4/5 [Outlast:G, Trample] (attacking you)": 242,
-     "Armament Corps 5/5 [Flying]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] #2 (attacking you) / Mistfire Weaver 3/1 [Flying, Morph:2 U]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] (attacking you)": -1,
-     "Armament Corps 5/5 [Flying]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] #2 (attacking you) / Mistfire Weaver 3/1 [Flying, Morph:2 U]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] #2 (attacking you)": 243,
-     "Armament Corps 5/5 [Flying]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] #2 (attacking you) / Mistfire Weaver 3/1 [Flying, Morph:2 U]: Don't block": -1,
-     "Armament Corps 5/5 [Flying]: Don't block / Mistfire Weaver 3/1 [Flying, Morph:2 U]: Block Riku of Two Reflections's Tuskguard Captain 4/5 [Outlast:G, Trample] (attacking you)": 244,
-     "Armament Corps 5/5 [Flying]: Don't block / Mistfire Weaver 3/1 [Flying, Morph:2 U]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] (attacking you)": -1,
-     "Armament Corps 5/5 [Flying]: Don't block / Mistfire Weaver 3/1 [Flying, Morph:2 U]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] #2 (attacking you)": -1,
-     "Armament Corps 5/5 [Flying]: Don't block / Mistfire Weaver 3/1 [Flying, Morph:2 U]: Don't block": -1
+     "Armament Corps 5/5 [Flying]: Block Riku of Two Reflections's Tuskguard Captain 4/5 [Outlast {G}, Trample] (attacking you) / Mistfire Weaver 3/1 [Flying, Morph {2}{U}]: Block Riku of Two Reflections's Tuskguard Captain 4/5 [Outlast {G}, Trample] (attacking you)": 239,
+     "Armament Corps 5/5 [Flying]: Block Riku of Two Reflections's Tuskguard Captain 4/5 [Outlast {G}, Trample] (attacking you) / Mistfire Weaver 3/1 [Flying, Morph {2}{U}]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] (attacking you)": -1,
+     "Armament Corps 5/5 [Flying]: Block Riku of Two Reflections's Tuskguard Captain 4/5 [Outlast {G}, Trample] (attacking you) / Mistfire Weaver 3/1 [Flying, Morph {2}{U}]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] #2 (attacking you)": -1,
+     "Armament Corps 5/5 [Flying]: Block Riku of Two Reflections's Tuskguard Captain 4/5 [Outlast {G}, Trample] (attacking you) / Mistfire Weaver 3/1 [Flying, Morph {2}{U}]: Don't block": -1,
+     "Armament Corps 5/5 [Flying]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] (attacking you) / Mistfire Weaver 3/1 [Flying, Morph {2}{U}]: Block Riku of Two Reflections's Tuskguard Captain 4/5 [Outlast {G}, Trample] (attacking you)": 240,
+     "Armament Corps 5/5 [Flying]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] (attacking you) / Mistfire Weaver 3/1 [Flying, Morph {2}{U}]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] (attacking you)": 241,
+     "Armament Corps 5/5 [Flying]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] (attacking you) / Mistfire Weaver 3/1 [Flying, Morph {2}{U}]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] #2 (attacking you)": -1,
+     "Armament Corps 5/5 [Flying]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] (attacking you) / Mistfire Weaver 3/1 [Flying, Morph {2}{U}]: Don't block": -1,
+     "Armament Corps 5/5 [Flying]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] #2 (attacking you) / Mistfire Weaver 3/1 [Flying, Morph {2}{U}]: Block Riku of Two Reflections's Tuskguard Captain 4/5 [Outlast {G}, Trample] (attacking you)": 242,
+     "Armament Corps 5/5 [Flying]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] #2 (attacking you) / Mistfire Weaver 3/1 [Flying, Morph {2}{U}]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] (attacking you)": -1,
+     "Armament Corps 5/5 [Flying]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] #2 (attacking you) / Mistfire Weaver 3/1 [Flying, Morph {2}{U}]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] #2 (attacking you)": 243,
+     "Armament Corps 5/5 [Flying]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] #2 (attacking you) / Mistfire Weaver 3/1 [Flying, Morph {2}{U}]: Don't block": -1,
+     "Armament Corps 5/5 [Flying]: Don't block / Mistfire Weaver 3/1 [Flying, Morph {2}{U}]: Block Riku of Two Reflections's Tuskguard Captain 4/5 [Outlast {G}, Trample] (attacking you)": 244,
+     "Armament Corps 5/5 [Flying]: Don't block / Mistfire Weaver 3/1 [Flying, Morph {2}{U}]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] (attacking you)": -1,
+     "Armament Corps 5/5 [Flying]: Don't block / Mistfire Weaver 3/1 [Flying, Morph {2}{U}]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] #2 (attacking you)": -1,
+     "Armament Corps 5/5 [Flying]: Don't block / Mistfire Weaver 3/1 [Flying, Morph {2}{U}]: Don't block": -1
     }
    },
    {
@@ -3364,7 +3377,7 @@
      "Declare attackers: one choice for each creature that can attack",
      "COMBAT_DECLARE_ATTACKERS"
     ],
-    "say": "Tuskguard Captain 4/5 [Outlast:G, Trample]: Attack Urza, 2 life, 2 untapped creature(s) / Valley Dasher 2/2 [Haste] #2: Attack Urza, 2 life, 2 untapped creature(s) / Valley Dasher 2/2 [Haste]: Attack Urza, 2 life, 2 untapped creature(s)",
+    "say": "Tuskguard Captain 4/5 [Outlast {G}, Trample]: Attack Urza, 2 life, 2 untapped creature(s) / Valley Dasher 2/2 [Haste] #2: Attack Urza, 2 life, 2 untapped creature(s) / Valley Dasher 2/2 [Haste]: Attack Urza, 2 life, 2 untapped creature(s)",
     "of": 2,
     "then": 250
    },
@@ -3413,22 +3426,22 @@
      "COMBAT_DECLARE_BLOCKERS"
     ],
     "if": {
-     "Armament Corps 5/5 [Flying, Hexproof]: Block Riku of Two Reflections's Tuskguard Captain 4/5 [Outlast:G, Trample] (attacking you) / Mistfire Weaver 3/1 [Flying, Morph:2 U]: Block Riku of Two Reflections's Tuskguard Captain 4/5 [Outlast:G, Trample] (attacking you)": 254,
-     "Armament Corps 5/5 [Flying, Hexproof]: Block Riku of Two Reflections's Tuskguard Captain 4/5 [Outlast:G, Trample] (attacking you) / Mistfire Weaver 3/1 [Flying, Morph:2 U]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] (attacking you)": -1,
-     "Armament Corps 5/5 [Flying, Hexproof]: Block Riku of Two Reflections's Tuskguard Captain 4/5 [Outlast:G, Trample] (attacking you) / Mistfire Weaver 3/1 [Flying, Morph:2 U]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] #2 (attacking you)": -1,
-     "Armament Corps 5/5 [Flying, Hexproof]: Block Riku of Two Reflections's Tuskguard Captain 4/5 [Outlast:G, Trample] (attacking you) / Mistfire Weaver 3/1 [Flying, Morph:2 U]: Don't block": -1,
-     "Armament Corps 5/5 [Flying, Hexproof]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] (attacking you) / Mistfire Weaver 3/1 [Flying, Morph:2 U]: Block Riku of Two Reflections's Tuskguard Captain 4/5 [Outlast:G, Trample] (attacking you)": 255,
-     "Armament Corps 5/5 [Flying, Hexproof]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] (attacking you) / Mistfire Weaver 3/1 [Flying, Morph:2 U]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] (attacking you)": 256,
-     "Armament Corps 5/5 [Flying, Hexproof]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] (attacking you) / Mistfire Weaver 3/1 [Flying, Morph:2 U]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] #2 (attacking you)": -1,
-     "Armament Corps 5/5 [Flying, Hexproof]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] (attacking you) / Mistfire Weaver 3/1 [Flying, Morph:2 U]: Don't block": -1,
-     "Armament Corps 5/5 [Flying, Hexproof]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] #2 (attacking you) / Mistfire Weaver 3/1 [Flying, Morph:2 U]: Block Riku of Two Reflections's Tuskguard Captain 4/5 [Outlast:G, Trample] (attacking you)": 257,
-     "Armament Corps 5/5 [Flying, Hexproof]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] #2 (attacking you) / Mistfire Weaver 3/1 [Flying, Morph:2 U]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] (attacking you)": -1,
-     "Armament Corps 5/5 [Flying, Hexproof]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] #2 (attacking you) / Mistfire Weaver 3/1 [Flying, Morph:2 U]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] #2 (attacking you)": 258,
-     "Armament Corps 5/5 [Flying, Hexproof]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] #2 (attacking you) / Mistfire Weaver 3/1 [Flying, Morph:2 U]: Don't block": -1,
-     "Armament Corps 5/5 [Flying, Hexproof]: Don't block / Mistfire Weaver 3/1 [Flying, Morph:2 U]: Block Riku of Two Reflections's Tuskguard Captain 4/5 [Outlast:G, Trample] (attacking you)": 259,
-     "Armament Corps 5/5 [Flying, Hexproof]: Don't block / Mistfire Weaver 3/1 [Flying, Morph:2 U]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] (attacking you)": -1,
-     "Armament Corps 5/5 [Flying, Hexproof]: Don't block / Mistfire Weaver 3/1 [Flying, Morph:2 U]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] #2 (attacking you)": -1,
-     "Armament Corps 5/5 [Flying, Hexproof]: Don't block / Mistfire Weaver 3/1 [Flying, Morph:2 U]: Don't block": -1
+     "Armament Corps 5/5 [Flying, Hexproof]: Block Riku of Two Reflections's Tuskguard Captain 4/5 [Outlast {G}, Trample] (attacking you) / Mistfire Weaver 3/1 [Flying, Morph {2}{U}]: Block Riku of Two Reflections's Tuskguard Captain 4/5 [Outlast {G}, Trample] (attacking you)": 254,
+     "Armament Corps 5/5 [Flying, Hexproof]: Block Riku of Two Reflections's Tuskguard Captain 4/5 [Outlast {G}, Trample] (attacking you) / Mistfire Weaver 3/1 [Flying, Morph {2}{U}]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] (attacking you)": -1,
+     "Armament Corps 5/5 [Flying, Hexproof]: Block Riku of Two Reflections's Tuskguard Captain 4/5 [Outlast {G}, Trample] (attacking you) / Mistfire Weaver 3/1 [Flying, Morph {2}{U}]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] #2 (attacking you)": -1,
+     "Armament Corps 5/5 [Flying, Hexproof]: Block Riku of Two Reflections's Tuskguard Captain 4/5 [Outlast {G}, Trample] (attacking you) / Mistfire Weaver 3/1 [Flying, Morph {2}{U}]: Don't block": -1,
+     "Armament Corps 5/5 [Flying, Hexproof]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] (attacking you) / Mistfire Weaver 3/1 [Flying, Morph {2}{U}]: Block Riku of Two Reflections's Tuskguard Captain 4/5 [Outlast {G}, Trample] (attacking you)": 255,
+     "Armament Corps 5/5 [Flying, Hexproof]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] (attacking you) / Mistfire Weaver 3/1 [Flying, Morph {2}{U}]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] (attacking you)": 256,
+     "Armament Corps 5/5 [Flying, Hexproof]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] (attacking you) / Mistfire Weaver 3/1 [Flying, Morph {2}{U}]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] #2 (attacking you)": -1,
+     "Armament Corps 5/5 [Flying, Hexproof]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] (attacking you) / Mistfire Weaver 3/1 [Flying, Morph {2}{U}]: Don't block": -1,
+     "Armament Corps 5/5 [Flying, Hexproof]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] #2 (attacking you) / Mistfire Weaver 3/1 [Flying, Morph {2}{U}]: Block Riku of Two Reflections's Tuskguard Captain 4/5 [Outlast {G}, Trample] (attacking you)": 257,
+     "Armament Corps 5/5 [Flying, Hexproof]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] #2 (attacking you) / Mistfire Weaver 3/1 [Flying, Morph {2}{U}]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] (attacking you)": -1,
+     "Armament Corps 5/5 [Flying, Hexproof]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] #2 (attacking you) / Mistfire Weaver 3/1 [Flying, Morph {2}{U}]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] #2 (attacking you)": 258,
+     "Armament Corps 5/5 [Flying, Hexproof]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] #2 (attacking you) / Mistfire Weaver 3/1 [Flying, Morph {2}{U}]: Don't block": -1,
+     "Armament Corps 5/5 [Flying, Hexproof]: Don't block / Mistfire Weaver 3/1 [Flying, Morph {2}{U}]: Block Riku of Two Reflections's Tuskguard Captain 4/5 [Outlast {G}, Trample] (attacking you)": 259,
+     "Armament Corps 5/5 [Flying, Hexproof]: Don't block / Mistfire Weaver 3/1 [Flying, Morph {2}{U}]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] (attacking you)": -1,
+     "Armament Corps 5/5 [Flying, Hexproof]: Don't block / Mistfire Weaver 3/1 [Flying, Morph {2}{U}]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] #2 (attacking you)": -1,
+     "Armament Corps 5/5 [Flying, Hexproof]: Don't block / Mistfire Weaver 3/1 [Flying, Morph {2}{U}]: Don't block": -1
     }
    },
    {
@@ -3505,22 +3518,22 @@
      "COMBAT_DECLARE_BLOCKERS"
     ],
     "if": {
-     "Armament Corps 5/5 [Flying]: Block Riku of Two Reflections's Tuskguard Captain 4/5 [Outlast:G, Trample] (attacking you) / Mistfire Weaver 3/1 [Flying, Hexproof, Morph:2 U]: Block Riku of Two Reflections's Tuskguard Captain 4/5 [Outlast:G, Trample] (attacking you)": 261,
-     "Armament Corps 5/5 [Flying]: Block Riku of Two Reflections's Tuskguard Captain 4/5 [Outlast:G, Trample] (attacking you) / Mistfire Weaver 3/1 [Flying, Hexproof, Morph:2 U]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] (attacking you)": -1,
-     "Armament Corps 5/5 [Flying]: Block Riku of Two Reflections's Tuskguard Captain 4/5 [Outlast:G, Trample] (attacking you) / Mistfire Weaver 3/1 [Flying, Hexproof, Morph:2 U]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] #2 (attacking you)": -1,
-     "Armament Corps 5/5 [Flying]: Block Riku of Two Reflections's Tuskguard Captain 4/5 [Outlast:G, Trample] (attacking you) / Mistfire Weaver 3/1 [Flying, Hexproof, Morph:2 U]: Don't block": -1,
-     "Armament Corps 5/5 [Flying]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] (attacking you) / Mistfire Weaver 3/1 [Flying, Hexproof, Morph:2 U]: Block Riku of Two Reflections's Tuskguard Captain 4/5 [Outlast:G, Trample] (attacking you)": 262,
-     "Armament Corps 5/5 [Flying]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] (attacking you) / Mistfire Weaver 3/1 [Flying, Hexproof, Morph:2 U]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] (attacking you)": 263,
-     "Armament Corps 5/5 [Flying]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] (attacking you) / Mistfire Weaver 3/1 [Flying, Hexproof, Morph:2 U]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] #2 (attacking you)": -1,
-     "Armament Corps 5/5 [Flying]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] (attacking you) / Mistfire Weaver 3/1 [Flying, Hexproof, Morph:2 U]: Don't block": -1,
-     "Armament Corps 5/5 [Flying]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] #2 (attacking you) / Mistfire Weaver 3/1 [Flying, Hexproof, Morph:2 U]: Block Riku of Two Reflections's Tuskguard Captain 4/5 [Outlast:G, Trample] (attacking you)": 264,
-     "Armament Corps 5/5 [Flying]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] #2 (attacking you) / Mistfire Weaver 3/1 [Flying, Hexproof, Morph:2 U]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] (attacking you)": -1,
-     "Armament Corps 5/5 [Flying]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] #2 (attacking you) / Mistfire Weaver 3/1 [Flying, Hexproof, Morph:2 U]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] #2 (attacking you)": 265,
-     "Armament Corps 5/5 [Flying]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] #2 (attacking you) / Mistfire Weaver 3/1 [Flying, Hexproof, Morph:2 U]: Don't block": -1,
-     "Armament Corps 5/5 [Flying]: Don't block / Mistfire Weaver 3/1 [Flying, Hexproof, Morph:2 U]: Block Riku of Two Reflections's Tuskguard Captain 4/5 [Outlast:G, Trample] (attacking you)": 266,
-     "Armament Corps 5/5 [Flying]: Don't block / Mistfire Weaver 3/1 [Flying, Hexproof, Morph:2 U]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] (attacking you)": -1,
-     "Armament Corps 5/5 [Flying]: Don't block / Mistfire Weaver 3/1 [Flying, Hexproof, Morph:2 U]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] #2 (attacking you)": -1,
-     "Armament Corps 5/5 [Flying]: Don't block / Mistfire Weaver 3/1 [Flying, Hexproof, Morph:2 U]: Don't block": -1
+     "Armament Corps 5/5 [Flying]: Block Riku of Two Reflections's Tuskguard Captain 4/5 [Outlast {G}, Trample] (attacking you) / Mistfire Weaver 3/1 [Flying, Hexproof, Morph {2}{U}]: Block Riku of Two Reflections's Tuskguard Captain 4/5 [Outlast {G}, Trample] (attacking you)": 261,
+     "Armament Corps 5/5 [Flying]: Block Riku of Two Reflections's Tuskguard Captain 4/5 [Outlast {G}, Trample] (attacking you) / Mistfire Weaver 3/1 [Flying, Hexproof, Morph {2}{U}]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] (attacking you)": -1,
+     "Armament Corps 5/5 [Flying]: Block Riku of Two Reflections's Tuskguard Captain 4/5 [Outlast {G}, Trample] (attacking you) / Mistfire Weaver 3/1 [Flying, Hexproof, Morph {2}{U}]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] #2 (attacking you)": -1,
+     "Armament Corps 5/5 [Flying]: Block Riku of Two Reflections's Tuskguard Captain 4/5 [Outlast {G}, Trample] (attacking you) / Mistfire Weaver 3/1 [Flying, Hexproof, Morph {2}{U}]: Don't block": -1,
+     "Armament Corps 5/5 [Flying]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] (attacking you) / Mistfire Weaver 3/1 [Flying, Hexproof, Morph {2}{U}]: Block Riku of Two Reflections's Tuskguard Captain 4/5 [Outlast {G}, Trample] (attacking you)": 262,
+     "Armament Corps 5/5 [Flying]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] (attacking you) / Mistfire Weaver 3/1 [Flying, Hexproof, Morph {2}{U}]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] (attacking you)": 263,
+     "Armament Corps 5/5 [Flying]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] (attacking you) / Mistfire Weaver 3/1 [Flying, Hexproof, Morph {2}{U}]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] #2 (attacking you)": -1,
+     "Armament Corps 5/5 [Flying]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] (attacking you) / Mistfire Weaver 3/1 [Flying, Hexproof, Morph {2}{U}]: Don't block": -1,
+     "Armament Corps 5/5 [Flying]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] #2 (attacking you) / Mistfire Weaver 3/1 [Flying, Hexproof, Morph {2}{U}]: Block Riku of Two Reflections's Tuskguard Captain 4/5 [Outlast {G}, Trample] (attacking you)": 264,
+     "Armament Corps 5/5 [Flying]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] #2 (attacking you) / Mistfire Weaver 3/1 [Flying, Hexproof, Morph {2}{U}]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] (attacking you)": -1,
+     "Armament Corps 5/5 [Flying]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] #2 (attacking you) / Mistfire Weaver 3/1 [Flying, Hexproof, Morph {2}{U}]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] #2 (attacking you)": 265,
+     "Armament Corps 5/5 [Flying]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] #2 (attacking you) / Mistfire Weaver 3/1 [Flying, Hexproof, Morph {2}{U}]: Don't block": -1,
+     "Armament Corps 5/5 [Flying]: Don't block / Mistfire Weaver 3/1 [Flying, Hexproof, Morph {2}{U}]: Block Riku of Two Reflections's Tuskguard Captain 4/5 [Outlast {G}, Trample] (attacking you)": 266,
+     "Armament Corps 5/5 [Flying]: Don't block / Mistfire Weaver 3/1 [Flying, Hexproof, Morph {2}{U}]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] (attacking you)": -1,
+     "Armament Corps 5/5 [Flying]: Don't block / Mistfire Weaver 3/1 [Flying, Hexproof, Morph {2}{U}]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] #2 (attacking you)": -1,
+     "Armament Corps 5/5 [Flying]: Don't block / Mistfire Weaver 3/1 [Flying, Hexproof, Morph {2}{U}]: Don't block": -1
     }
    },
    {
@@ -3597,22 +3610,22 @@
      "COMBAT_DECLARE_BLOCKERS"
     ],
     "if": {
-     "Armament Corps 5/5 [Flying]: Block Riku of Two Reflections's Tuskguard Captain 4/5 [Outlast:G, Trample] (attacking you) / Mistfire Weaver 3/1 [Flying, Morph:2 U]: Block Riku of Two Reflections's Tuskguard Captain 4/5 [Outlast:G, Trample] (attacking you)": 268,
-     "Armament Corps 5/5 [Flying]: Block Riku of Two Reflections's Tuskguard Captain 4/5 [Outlast:G, Trample] (attacking you) / Mistfire Weaver 3/1 [Flying, Morph:2 U]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] (attacking you)": -1,
-     "Armament Corps 5/5 [Flying]: Block Riku of Two Reflections's Tuskguard Captain 4/5 [Outlast:G, Trample] (attacking you) / Mistfire Weaver 3/1 [Flying, Morph:2 U]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] #2 (attacking you)": -1,
-     "Armament Corps 5/5 [Flying]: Block Riku of Two Reflections's Tuskguard Captain 4/5 [Outlast:G, Trample] (attacking you) / Mistfire Weaver 3/1 [Flying, Morph:2 U]: Don't block": -1,
-     "Armament Corps 5/5 [Flying]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] (attacking you) / Mistfire Weaver 3/1 [Flying, Morph:2 U]: Block Riku of Two Reflections's Tuskguard Captain 4/5 [Outlast:G, Trample] (attacking you)": 269,
-     "Armament Corps 5/5 [Flying]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] (attacking you) / Mistfire Weaver 3/1 [Flying, Morph:2 U]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] (attacking you)": 270,
-     "Armament Corps 5/5 [Flying]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] (attacking you) / Mistfire Weaver 3/1 [Flying, Morph:2 U]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] #2 (attacking you)": -1,
-     "Armament Corps 5/5 [Flying]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] (attacking you) / Mistfire Weaver 3/1 [Flying, Morph:2 U]: Don't block": -1,
-     "Armament Corps 5/5 [Flying]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] #2 (attacking you) / Mistfire Weaver 3/1 [Flying, Morph:2 U]: Block Riku of Two Reflections's Tuskguard Captain 4/5 [Outlast:G, Trample] (attacking you)": 271,
-     "Armament Corps 5/5 [Flying]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] #2 (attacking you) / Mistfire Weaver 3/1 [Flying, Morph:2 U]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] (attacking you)": -1,
-     "Armament Corps 5/5 [Flying]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] #2 (attacking you) / Mistfire Weaver 3/1 [Flying, Morph:2 U]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] #2 (attacking you)": 272,
-     "Armament Corps 5/5 [Flying]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] #2 (attacking you) / Mistfire Weaver 3/1 [Flying, Morph:2 U]: Don't block": -1,
-     "Armament Corps 5/5 [Flying]: Don't block / Mistfire Weaver 3/1 [Flying, Morph:2 U]: Block Riku of Two Reflections's Tuskguard Captain 4/5 [Outlast:G, Trample] (attacking you)": 273,
-     "Armament Corps 5/5 [Flying]: Don't block / Mistfire Weaver 3/1 [Flying, Morph:2 U]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] (attacking you)": -1,
-     "Armament Corps 5/5 [Flying]: Don't block / Mistfire Weaver 3/1 [Flying, Morph:2 U]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] #2 (attacking you)": -1,
-     "Armament Corps 5/5 [Flying]: Don't block / Mistfire Weaver 3/1 [Flying, Morph:2 U]: Don't block": -1
+     "Armament Corps 5/5 [Flying]: Block Riku of Two Reflections's Tuskguard Captain 4/5 [Outlast {G}, Trample] (attacking you) / Mistfire Weaver 3/1 [Flying, Morph {2}{U}]: Block Riku of Two Reflections's Tuskguard Captain 4/5 [Outlast {G}, Trample] (attacking you)": 268,
+     "Armament Corps 5/5 [Flying]: Block Riku of Two Reflections's Tuskguard Captain 4/5 [Outlast {G}, Trample] (attacking you) / Mistfire Weaver 3/1 [Flying, Morph {2}{U}]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] (attacking you)": -1,
+     "Armament Corps 5/5 [Flying]: Block Riku of Two Reflections's Tuskguard Captain 4/5 [Outlast {G}, Trample] (attacking you) / Mistfire Weaver 3/1 [Flying, Morph {2}{U}]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] #2 (attacking you)": -1,
+     "Armament Corps 5/5 [Flying]: Block Riku of Two Reflections's Tuskguard Captain 4/5 [Outlast {G}, Trample] (attacking you) / Mistfire Weaver 3/1 [Flying, Morph {2}{U}]: Don't block": -1,
+     "Armament Corps 5/5 [Flying]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] (attacking you) / Mistfire Weaver 3/1 [Flying, Morph {2}{U}]: Block Riku of Two Reflections's Tuskguard Captain 4/5 [Outlast {G}, Trample] (attacking you)": 269,
+     "Armament Corps 5/5 [Flying]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] (attacking you) / Mistfire Weaver 3/1 [Flying, Morph {2}{U}]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] (attacking you)": 270,
+     "Armament Corps 5/5 [Flying]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] (attacking you) / Mistfire Weaver 3/1 [Flying, Morph {2}{U}]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] #2 (attacking you)": -1,
+     "Armament Corps 5/5 [Flying]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] (attacking you) / Mistfire Weaver 3/1 [Flying, Morph {2}{U}]: Don't block": -1,
+     "Armament Corps 5/5 [Flying]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] #2 (attacking you) / Mistfire Weaver 3/1 [Flying, Morph {2}{U}]: Block Riku of Two Reflections's Tuskguard Captain 4/5 [Outlast {G}, Trample] (attacking you)": 271,
+     "Armament Corps 5/5 [Flying]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] #2 (attacking you) / Mistfire Weaver 3/1 [Flying, Morph {2}{U}]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] (attacking you)": -1,
+     "Armament Corps 5/5 [Flying]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] #2 (attacking you) / Mistfire Weaver 3/1 [Flying, Morph {2}{U}]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] #2 (attacking you)": 272,
+     "Armament Corps 5/5 [Flying]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] #2 (attacking you) / Mistfire Weaver 3/1 [Flying, Morph {2}{U}]: Don't block": -1,
+     "Armament Corps 5/5 [Flying]: Don't block / Mistfire Weaver 3/1 [Flying, Morph {2}{U}]: Block Riku of Two Reflections's Tuskguard Captain 4/5 [Outlast {G}, Trample] (attacking you)": 273,
+     "Armament Corps 5/5 [Flying]: Don't block / Mistfire Weaver 3/1 [Flying, Morph {2}{U}]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] (attacking you)": -1,
+     "Armament Corps 5/5 [Flying]: Don't block / Mistfire Weaver 3/1 [Flying, Morph {2}{U}]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] #2 (attacking you)": -1,
+     "Armament Corps 5/5 [Flying]: Don't block / Mistfire Weaver 3/1 [Flying, Morph {2}{U}]: Don't block": -1
     }
    },
    {
@@ -3702,22 +3715,22 @@
      "COMBAT_DECLARE_BLOCKERS"
     ],
     "if": {
-     "Armament Corps 5/5 [Flying, Hexproof]: Block Riku of Two Reflections's Tuskguard Captain 4/5 [Outlast:G, Trample] (attacking you) / Mistfire Weaver 3/1 [Flying, Morph:2 U]: Block Riku of Two Reflections's Tuskguard Captain 4/5 [Outlast:G, Trample] (attacking you)": 276,
-     "Armament Corps 5/5 [Flying, Hexproof]: Block Riku of Two Reflections's Tuskguard Captain 4/5 [Outlast:G, Trample] (attacking you) / Mistfire Weaver 3/1 [Flying, Morph:2 U]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] (attacking you)": -1,
-     "Armament Corps 5/5 [Flying, Hexproof]: Block Riku of Two Reflections's Tuskguard Captain 4/5 [Outlast:G, Trample] (attacking you) / Mistfire Weaver 3/1 [Flying, Morph:2 U]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] #2 (attacking you)": -1,
-     "Armament Corps 5/5 [Flying, Hexproof]: Block Riku of Two Reflections's Tuskguard Captain 4/5 [Outlast:G, Trample] (attacking you) / Mistfire Weaver 3/1 [Flying, Morph:2 U]: Don't block": -1,
-     "Armament Corps 5/5 [Flying, Hexproof]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] (attacking you) / Mistfire Weaver 3/1 [Flying, Morph:2 U]: Block Riku of Two Reflections's Tuskguard Captain 4/5 [Outlast:G, Trample] (attacking you)": 277,
-     "Armament Corps 5/5 [Flying, Hexproof]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] (attacking you) / Mistfire Weaver 3/1 [Flying, Morph:2 U]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] (attacking you)": 278,
-     "Armament Corps 5/5 [Flying, Hexproof]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] (attacking you) / Mistfire Weaver 3/1 [Flying, Morph:2 U]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] #2 (attacking you)": -1,
-     "Armament Corps 5/5 [Flying, Hexproof]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] (attacking you) / Mistfire Weaver 3/1 [Flying, Morph:2 U]: Don't block": -1,
-     "Armament Corps 5/5 [Flying, Hexproof]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] #2 (attacking you) / Mistfire Weaver 3/1 [Flying, Morph:2 U]: Block Riku of Two Reflections's Tuskguard Captain 4/5 [Outlast:G, Trample] (attacking you)": 279,
-     "Armament Corps 5/5 [Flying, Hexproof]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] #2 (attacking you) / Mistfire Weaver 3/1 [Flying, Morph:2 U]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] (attacking you)": -1,
-     "Armament Corps 5/5 [Flying, Hexproof]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] #2 (attacking you) / Mistfire Weaver 3/1 [Flying, Morph:2 U]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] #2 (attacking you)": 280,
-     "Armament Corps 5/5 [Flying, Hexproof]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] #2 (attacking you) / Mistfire Weaver 3/1 [Flying, Morph:2 U]: Don't block": -1,
-     "Armament Corps 5/5 [Flying, Hexproof]: Don't block / Mistfire Weaver 3/1 [Flying, Morph:2 U]: Block Riku of Two Reflections's Tuskguard Captain 4/5 [Outlast:G, Trample] (attacking you)": 281,
-     "Armament Corps 5/5 [Flying, Hexproof]: Don't block / Mistfire Weaver 3/1 [Flying, Morph:2 U]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] (attacking you)": -1,
-     "Armament Corps 5/5 [Flying, Hexproof]: Don't block / Mistfire Weaver 3/1 [Flying, Morph:2 U]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] #2 (attacking you)": -1,
-     "Armament Corps 5/5 [Flying, Hexproof]: Don't block / Mistfire Weaver 3/1 [Flying, Morph:2 U]: Don't block": -1
+     "Armament Corps 5/5 [Flying, Hexproof]: Block Riku of Two Reflections's Tuskguard Captain 4/5 [Outlast {G}, Trample] (attacking you) / Mistfire Weaver 3/1 [Flying, Morph {2}{U}]: Block Riku of Two Reflections's Tuskguard Captain 4/5 [Outlast {G}, Trample] (attacking you)": 276,
+     "Armament Corps 5/5 [Flying, Hexproof]: Block Riku of Two Reflections's Tuskguard Captain 4/5 [Outlast {G}, Trample] (attacking you) / Mistfire Weaver 3/1 [Flying, Morph {2}{U}]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] (attacking you)": -1,
+     "Armament Corps 5/5 [Flying, Hexproof]: Block Riku of Two Reflections's Tuskguard Captain 4/5 [Outlast {G}, Trample] (attacking you) / Mistfire Weaver 3/1 [Flying, Morph {2}{U}]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] #2 (attacking you)": -1,
+     "Armament Corps 5/5 [Flying, Hexproof]: Block Riku of Two Reflections's Tuskguard Captain 4/5 [Outlast {G}, Trample] (attacking you) / Mistfire Weaver 3/1 [Flying, Morph {2}{U}]: Don't block": -1,
+     "Armament Corps 5/5 [Flying, Hexproof]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] (attacking you) / Mistfire Weaver 3/1 [Flying, Morph {2}{U}]: Block Riku of Two Reflections's Tuskguard Captain 4/5 [Outlast {G}, Trample] (attacking you)": 277,
+     "Armament Corps 5/5 [Flying, Hexproof]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] (attacking you) / Mistfire Weaver 3/1 [Flying, Morph {2}{U}]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] (attacking you)": 278,
+     "Armament Corps 5/5 [Flying, Hexproof]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] (attacking you) / Mistfire Weaver 3/1 [Flying, Morph {2}{U}]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] #2 (attacking you)": -1,
+     "Armament Corps 5/5 [Flying, Hexproof]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] (attacking you) / Mistfire Weaver 3/1 [Flying, Morph {2}{U}]: Don't block": -1,
+     "Armament Corps 5/5 [Flying, Hexproof]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] #2 (attacking you) / Mistfire Weaver 3/1 [Flying, Morph {2}{U}]: Block Riku of Two Reflections's Tuskguard Captain 4/5 [Outlast {G}, Trample] (attacking you)": 279,
+     "Armament Corps 5/5 [Flying, Hexproof]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] #2 (attacking you) / Mistfire Weaver 3/1 [Flying, Morph {2}{U}]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] (attacking you)": -1,
+     "Armament Corps 5/5 [Flying, Hexproof]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] #2 (attacking you) / Mistfire Weaver 3/1 [Flying, Morph {2}{U}]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] #2 (attacking you)": 280,
+     "Armament Corps 5/5 [Flying, Hexproof]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] #2 (attacking you) / Mistfire Weaver 3/1 [Flying, Morph {2}{U}]: Don't block": -1,
+     "Armament Corps 5/5 [Flying, Hexproof]: Don't block / Mistfire Weaver 3/1 [Flying, Morph {2}{U}]: Block Riku of Two Reflections's Tuskguard Captain 4/5 [Outlast {G}, Trample] (attacking you)": 281,
+     "Armament Corps 5/5 [Flying, Hexproof]: Don't block / Mistfire Weaver 3/1 [Flying, Morph {2}{U}]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] (attacking you)": -1,
+     "Armament Corps 5/5 [Flying, Hexproof]: Don't block / Mistfire Weaver 3/1 [Flying, Morph {2}{U}]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] #2 (attacking you)": -1,
+     "Armament Corps 5/5 [Flying, Hexproof]: Don't block / Mistfire Weaver 3/1 [Flying, Morph {2}{U}]: Don't block": -1
     }
    },
    {
@@ -3794,22 +3807,22 @@
      "COMBAT_DECLARE_BLOCKERS"
     ],
     "if": {
-     "Armament Corps 5/5 [Flying]: Block Riku of Two Reflections's Tuskguard Captain 4/5 [Outlast:G, Trample] (attacking you) / Mistfire Weaver 3/1 [Flying, Hexproof, Morph:2 U]: Block Riku of Two Reflections's Tuskguard Captain 4/5 [Outlast:G, Trample] (attacking you)": 283,
-     "Armament Corps 5/5 [Flying]: Block Riku of Two Reflections's Tuskguard Captain 4/5 [Outlast:G, Trample] (attacking you) / Mistfire Weaver 3/1 [Flying, Hexproof, Morph:2 U]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] (attacking you)": -1,
-     "Armament Corps 5/5 [Flying]: Block Riku of Two Reflections's Tuskguard Captain 4/5 [Outlast:G, Trample] (attacking you) / Mistfire Weaver 3/1 [Flying, Hexproof, Morph:2 U]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] #2 (attacking you)": -1,
-     "Armament Corps 5/5 [Flying]: Block Riku of Two Reflections's Tuskguard Captain 4/5 [Outlast:G, Trample] (attacking you) / Mistfire Weaver 3/1 [Flying, Hexproof, Morph:2 U]: Don't block": -1,
-     "Armament Corps 5/5 [Flying]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] (attacking you) / Mistfire Weaver 3/1 [Flying, Hexproof, Morph:2 U]: Block Riku of Two Reflections's Tuskguard Captain 4/5 [Outlast:G, Trample] (attacking you)": 284,
-     "Armament Corps 5/5 [Flying]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] (attacking you) / Mistfire Weaver 3/1 [Flying, Hexproof, Morph:2 U]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] (attacking you)": 285,
-     "Armament Corps 5/5 [Flying]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] (attacking you) / Mistfire Weaver 3/1 [Flying, Hexproof, Morph:2 U]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] #2 (attacking you)": -1,
-     "Armament Corps 5/5 [Flying]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] (attacking you) / Mistfire Weaver 3/1 [Flying, Hexproof, Morph:2 U]: Don't block": -1,
-     "Armament Corps 5/5 [Flying]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] #2 (attacking you) / Mistfire Weaver 3/1 [Flying, Hexproof, Morph:2 U]: Block Riku of Two Reflections's Tuskguard Captain 4/5 [Outlast:G, Trample] (attacking you)": 286,
-     "Armament Corps 5/5 [Flying]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] #2 (attacking you) / Mistfire Weaver 3/1 [Flying, Hexproof, Morph:2 U]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] (attacking you)": -1,
-     "Armament Corps 5/5 [Flying]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] #2 (attacking you) / Mistfire Weaver 3/1 [Flying, Hexproof, Morph:2 U]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] #2 (attacking you)": 287,
-     "Armament Corps 5/5 [Flying]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] #2 (attacking you) / Mistfire Weaver 3/1 [Flying, Hexproof, Morph:2 U]: Don't block": -1,
-     "Armament Corps 5/5 [Flying]: Don't block / Mistfire Weaver 3/1 [Flying, Hexproof, Morph:2 U]: Block Riku of Two Reflections's Tuskguard Captain 4/5 [Outlast:G, Trample] (attacking you)": 288,
-     "Armament Corps 5/5 [Flying]: Don't block / Mistfire Weaver 3/1 [Flying, Hexproof, Morph:2 U]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] (attacking you)": -1,
-     "Armament Corps 5/5 [Flying]: Don't block / Mistfire Weaver 3/1 [Flying, Hexproof, Morph:2 U]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] #2 (attacking you)": -1,
-     "Armament Corps 5/5 [Flying]: Don't block / Mistfire Weaver 3/1 [Flying, Hexproof, Morph:2 U]: Don't block": -1
+     "Armament Corps 5/5 [Flying]: Block Riku of Two Reflections's Tuskguard Captain 4/5 [Outlast {G}, Trample] (attacking you) / Mistfire Weaver 3/1 [Flying, Hexproof, Morph {2}{U}]: Block Riku of Two Reflections's Tuskguard Captain 4/5 [Outlast {G}, Trample] (attacking you)": 283,
+     "Armament Corps 5/5 [Flying]: Block Riku of Two Reflections's Tuskguard Captain 4/5 [Outlast {G}, Trample] (attacking you) / Mistfire Weaver 3/1 [Flying, Hexproof, Morph {2}{U}]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] (attacking you)": -1,
+     "Armament Corps 5/5 [Flying]: Block Riku of Two Reflections's Tuskguard Captain 4/5 [Outlast {G}, Trample] (attacking you) / Mistfire Weaver 3/1 [Flying, Hexproof, Morph {2}{U}]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] #2 (attacking you)": -1,
+     "Armament Corps 5/5 [Flying]: Block Riku of Two Reflections's Tuskguard Captain 4/5 [Outlast {G}, Trample] (attacking you) / Mistfire Weaver 3/1 [Flying, Hexproof, Morph {2}{U}]: Don't block": -1,
+     "Armament Corps 5/5 [Flying]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] (attacking you) / Mistfire Weaver 3/1 [Flying, Hexproof, Morph {2}{U}]: Block Riku of Two Reflections's Tuskguard Captain 4/5 [Outlast {G}, Trample] (attacking you)": 284,
+     "Armament Corps 5/5 [Flying]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] (attacking you) / Mistfire Weaver 3/1 [Flying, Hexproof, Morph {2}{U}]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] (attacking you)": 285,
+     "Armament Corps 5/5 [Flying]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] (attacking you) / Mistfire Weaver 3/1 [Flying, Hexproof, Morph {2}{U}]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] #2 (attacking you)": -1,
+     "Armament Corps 5/5 [Flying]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] (attacking you) / Mistfire Weaver 3/1 [Flying, Hexproof, Morph {2}{U}]: Don't block": -1,
+     "Armament Corps 5/5 [Flying]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] #2 (attacking you) / Mistfire Weaver 3/1 [Flying, Hexproof, Morph {2}{U}]: Block Riku of Two Reflections's Tuskguard Captain 4/5 [Outlast {G}, Trample] (attacking you)": 286,
+     "Armament Corps 5/5 [Flying]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] #2 (attacking you) / Mistfire Weaver 3/1 [Flying, Hexproof, Morph {2}{U}]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] (attacking you)": -1,
+     "Armament Corps 5/5 [Flying]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] #2 (attacking you) / Mistfire Weaver 3/1 [Flying, Hexproof, Morph {2}{U}]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] #2 (attacking you)": 287,
+     "Armament Corps 5/5 [Flying]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] #2 (attacking you) / Mistfire Weaver 3/1 [Flying, Hexproof, Morph {2}{U}]: Don't block": -1,
+     "Armament Corps 5/5 [Flying]: Don't block / Mistfire Weaver 3/1 [Flying, Hexproof, Morph {2}{U}]: Block Riku of Two Reflections's Tuskguard Captain 4/5 [Outlast {G}, Trample] (attacking you)": 288,
+     "Armament Corps 5/5 [Flying]: Don't block / Mistfire Weaver 3/1 [Flying, Hexproof, Morph {2}{U}]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] (attacking you)": -1,
+     "Armament Corps 5/5 [Flying]: Don't block / Mistfire Weaver 3/1 [Flying, Hexproof, Morph {2}{U}]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] #2 (attacking you)": -1,
+     "Armament Corps 5/5 [Flying]: Don't block / Mistfire Weaver 3/1 [Flying, Hexproof, Morph {2}{U}]: Don't block": -1
     }
    },
    {
@@ -3886,22 +3899,22 @@
      "COMBAT_DECLARE_BLOCKERS"
     ],
     "if": {
-     "Armament Corps 5/5 [Flying]: Block Riku of Two Reflections's Tuskguard Captain 4/5 [Outlast:G, Trample] (attacking you) / Mistfire Weaver 3/1 [Flying, Morph:2 U]: Block Riku of Two Reflections's Tuskguard Captain 4/5 [Outlast:G, Trample] (attacking you)": 290,
-     "Armament Corps 5/5 [Flying]: Block Riku of Two Reflections's Tuskguard Captain 4/5 [Outlast:G, Trample] (attacking you) / Mistfire Weaver 3/1 [Flying, Morph:2 U]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] (attacking you)": -1,
-     "Armament Corps 5/5 [Flying]: Block Riku of Two Reflections's Tuskguard Captain 4/5 [Outlast:G, Trample] (attacking you) / Mistfire Weaver 3/1 [Flying, Morph:2 U]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] #2 (attacking you)": -1,
-     "Armament Corps 5/5 [Flying]: Block Riku of Two Reflections's Tuskguard Captain 4/5 [Outlast:G, Trample] (attacking you) / Mistfire Weaver 3/1 [Flying, Morph:2 U]: Don't block": -1,
-     "Armament Corps 5/5 [Flying]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] (attacking you) / Mistfire Weaver 3/1 [Flying, Morph:2 U]: Block Riku of Two Reflections's Tuskguard Captain 4/5 [Outlast:G, Trample] (attacking you)": 291,
-     "Armament Corps 5/5 [Flying]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] (attacking you) / Mistfire Weaver 3/1 [Flying, Morph:2 U]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] (attacking you)": 292,
-     "Armament Corps 5/5 [Flying]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] (attacking you) / Mistfire Weaver 3/1 [Flying, Morph:2 U]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] #2 (attacking you)": -1,
-     "Armament Corps 5/5 [Flying]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] (attacking you) / Mistfire Weaver 3/1 [Flying, Morph:2 U]: Don't block": -1,
-     "Armament Corps 5/5 [Flying]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] #2 (attacking you) / Mistfire Weaver 3/1 [Flying, Morph:2 U]: Block Riku of Two Reflections's Tuskguard Captain 4/5 [Outlast:G, Trample] (attacking you)": 293,
-     "Armament Corps 5/5 [Flying]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] #2 (attacking you) / Mistfire Weaver 3/1 [Flying, Morph:2 U]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] (attacking you)": -1,
-     "Armament Corps 5/5 [Flying]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] #2 (attacking you) / Mistfire Weaver 3/1 [Flying, Morph:2 U]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] #2 (attacking you)": 294,
-     "Armament Corps 5/5 [Flying]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] #2 (attacking you) / Mistfire Weaver 3/1 [Flying, Morph:2 U]: Don't block": -1,
-     "Armament Corps 5/5 [Flying]: Don't block / Mistfire Weaver 3/1 [Flying, Morph:2 U]: Block Riku of Two Reflections's Tuskguard Captain 4/5 [Outlast:G, Trample] (attacking you)": 295,
-     "Armament Corps 5/5 [Flying]: Don't block / Mistfire Weaver 3/1 [Flying, Morph:2 U]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] (attacking you)": -1,
-     "Armament Corps 5/5 [Flying]: Don't block / Mistfire Weaver 3/1 [Flying, Morph:2 U]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] #2 (attacking you)": -1,
-     "Armament Corps 5/5 [Flying]: Don't block / Mistfire Weaver 3/1 [Flying, Morph:2 U]: Don't block": -1
+     "Armament Corps 5/5 [Flying]: Block Riku of Two Reflections's Tuskguard Captain 4/5 [Outlast {G}, Trample] (attacking you) / Mistfire Weaver 3/1 [Flying, Morph {2}{U}]: Block Riku of Two Reflections's Tuskguard Captain 4/5 [Outlast {G}, Trample] (attacking you)": 290,
+     "Armament Corps 5/5 [Flying]: Block Riku of Two Reflections's Tuskguard Captain 4/5 [Outlast {G}, Trample] (attacking you) / Mistfire Weaver 3/1 [Flying, Morph {2}{U}]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] (attacking you)": -1,
+     "Armament Corps 5/5 [Flying]: Block Riku of Two Reflections's Tuskguard Captain 4/5 [Outlast {G}, Trample] (attacking you) / Mistfire Weaver 3/1 [Flying, Morph {2}{U}]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] #2 (attacking you)": -1,
+     "Armament Corps 5/5 [Flying]: Block Riku of Two Reflections's Tuskguard Captain 4/5 [Outlast {G}, Trample] (attacking you) / Mistfire Weaver 3/1 [Flying, Morph {2}{U}]: Don't block": -1,
+     "Armament Corps 5/5 [Flying]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] (attacking you) / Mistfire Weaver 3/1 [Flying, Morph {2}{U}]: Block Riku of Two Reflections's Tuskguard Captain 4/5 [Outlast {G}, Trample] (attacking you)": 291,
+     "Armament Corps 5/5 [Flying]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] (attacking you) / Mistfire Weaver 3/1 [Flying, Morph {2}{U}]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] (attacking you)": 292,
+     "Armament Corps 5/5 [Flying]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] (attacking you) / Mistfire Weaver 3/1 [Flying, Morph {2}{U}]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] #2 (attacking you)": -1,
+     "Armament Corps 5/5 [Flying]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] (attacking you) / Mistfire Weaver 3/1 [Flying, Morph {2}{U}]: Don't block": -1,
+     "Armament Corps 5/5 [Flying]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] #2 (attacking you) / Mistfire Weaver 3/1 [Flying, Morph {2}{U}]: Block Riku of Two Reflections's Tuskguard Captain 4/5 [Outlast {G}, Trample] (attacking you)": 293,
+     "Armament Corps 5/5 [Flying]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] #2 (attacking you) / Mistfire Weaver 3/1 [Flying, Morph {2}{U}]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] (attacking you)": -1,
+     "Armament Corps 5/5 [Flying]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] #2 (attacking you) / Mistfire Weaver 3/1 [Flying, Morph {2}{U}]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] #2 (attacking you)": 294,
+     "Armament Corps 5/5 [Flying]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] #2 (attacking you) / Mistfire Weaver 3/1 [Flying, Morph {2}{U}]: Don't block": -1,
+     "Armament Corps 5/5 [Flying]: Don't block / Mistfire Weaver 3/1 [Flying, Morph {2}{U}]: Block Riku of Two Reflections's Tuskguard Captain 4/5 [Outlast {G}, Trample] (attacking you)": 295,
+     "Armament Corps 5/5 [Flying]: Don't block / Mistfire Weaver 3/1 [Flying, Morph {2}{U}]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] (attacking you)": -1,
+     "Armament Corps 5/5 [Flying]: Don't block / Mistfire Weaver 3/1 [Flying, Morph {2}{U}]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] #2 (attacking you)": -1,
+     "Armament Corps 5/5 [Flying]: Don't block / Mistfire Weaver 3/1 [Flying, Morph {2}{U}]: Don't block": -1
     }
    },
    {
@@ -3978,19 +3991,19 @@
      "COMBAT_DECLARE_BLOCKERS"
     ],
     "if": {
-     "Armament Corps 5/5 [Flying]: Block Riku of Two Reflections's Tuskguard Captain 4/5 [Outlast:G, Trample] (attacking you) / Mistfire Weaver (face down) 2/3: Block Riku of Two Reflections's Tuskguard Captain 4/5 [Outlast:G, Trample] (attacking you)": 297,
-     "Armament Corps 5/5 [Flying]: Block Riku of Two Reflections's Tuskguard Captain 4/5 [Outlast:G, Trample] (attacking you) / Mistfire Weaver (face down) 2/3: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] (attacking you)": 308,
-     "Armament Corps 5/5 [Flying]: Block Riku of Two Reflections's Tuskguard Captain 4/5 [Outlast:G, Trample] (attacking you) / Mistfire Weaver (face down) 2/3: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] #2 (attacking you)": 312,
-     "Armament Corps 5/5 [Flying]: Block Riku of Two Reflections's Tuskguard Captain 4/5 [Outlast:G, Trample] (attacking you) / Mistfire Weaver (face down) 2/3: Don't block": 316,
-     "Armament Corps 5/5 [Flying]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] (attacking you) / Mistfire Weaver (face down) 2/3: Block Riku of Two Reflections's Tuskguard Captain 4/5 [Outlast:G, Trample] (attacking you)": 320,
+     "Armament Corps 5/5 [Flying]: Block Riku of Two Reflections's Tuskguard Captain 4/5 [Outlast {G}, Trample] (attacking you) / Mistfire Weaver (face down) 2/3: Block Riku of Two Reflections's Tuskguard Captain 4/5 [Outlast {G}, Trample] (attacking you)": 297,
+     "Armament Corps 5/5 [Flying]: Block Riku of Two Reflections's Tuskguard Captain 4/5 [Outlast {G}, Trample] (attacking you) / Mistfire Weaver (face down) 2/3: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] (attacking you)": 308,
+     "Armament Corps 5/5 [Flying]: Block Riku of Two Reflections's Tuskguard Captain 4/5 [Outlast {G}, Trample] (attacking you) / Mistfire Weaver (face down) 2/3: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] #2 (attacking you)": 312,
+     "Armament Corps 5/5 [Flying]: Block Riku of Two Reflections's Tuskguard Captain 4/5 [Outlast {G}, Trample] (attacking you) / Mistfire Weaver (face down) 2/3: Don't block": 316,
+     "Armament Corps 5/5 [Flying]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] (attacking you) / Mistfire Weaver (face down) 2/3: Block Riku of Two Reflections's Tuskguard Captain 4/5 [Outlast {G}, Trample] (attacking you)": 320,
      "Armament Corps 5/5 [Flying]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] (attacking you) / Mistfire Weaver (face down) 2/3: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] (attacking you)": 331,
      "Armament Corps 5/5 [Flying]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] (attacking you) / Mistfire Weaver (face down) 2/3: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] #2 (attacking you)": 342,
      "Armament Corps 5/5 [Flying]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] (attacking you) / Mistfire Weaver (face down) 2/3: Don't block": 346,
-     "Armament Corps 5/5 [Flying]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] #2 (attacking you) / Mistfire Weaver (face down) 2/3: Block Riku of Two Reflections's Tuskguard Captain 4/5 [Outlast:G, Trample] (attacking you)": 350,
+     "Armament Corps 5/5 [Flying]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] #2 (attacking you) / Mistfire Weaver (face down) 2/3: Block Riku of Two Reflections's Tuskguard Captain 4/5 [Outlast {G}, Trample] (attacking you)": 350,
      "Armament Corps 5/5 [Flying]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] #2 (attacking you) / Mistfire Weaver (face down) 2/3: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] (attacking you)": 361,
      "Armament Corps 5/5 [Flying]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] #2 (attacking you) / Mistfire Weaver (face down) 2/3: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] #2 (attacking you)": 365,
      "Armament Corps 5/5 [Flying]: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] #2 (attacking you) / Mistfire Weaver (face down) 2/3: Don't block": 376,
-     "Armament Corps 5/5 [Flying]: Don't block / Mistfire Weaver (face down) 2/3: Block Riku of Two Reflections's Tuskguard Captain 4/5 [Outlast:G, Trample] (attacking you)": 380,
+     "Armament Corps 5/5 [Flying]: Don't block / Mistfire Weaver (face down) 2/3: Block Riku of Two Reflections's Tuskguard Captain 4/5 [Outlast {G}, Trample] (attacking you)": 380,
      "Armament Corps 5/5 [Flying]: Don't block / Mistfire Weaver (face down) 2/3: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] (attacking you)": 391,
      "Armament Corps 5/5 [Flying]: Don't block / Mistfire Weaver (face down) 2/3: Block Riku of Two Reflections's Valley Dasher 2/2 [Haste] #2 (attacking you)": 395,
      "Armament Corps 5/5 [Flying]: Don't block / Mistfire Weaver (face down) 2/3: Don't block": 399

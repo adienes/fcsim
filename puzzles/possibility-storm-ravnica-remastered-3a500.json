@@ -1,0 +1,449 @@
+{
+ "id": "possibility-storm-ravnica-remastered-3a500",
+ "scored": "won if the game is won before an opponent takes a turn, or by its draw from an empty library",
+ "to_move": "Trostani",
+ "commander": [
+  "Trostani, Selesnya's Voice"
+ ],
+ "theme": "Possibility Storm - Ravnica Remastered #01",
+ "shown": {
+  "hands": true,
+  "library": true
+ },
+ "view": {
+  "turn": 1,
+  "round": 6,
+  "phase": "MAIN1",
+  "active_player": "Trostani",
+  "priority_player": "Trostani",
+  "viewer": "Trostani",
+  "is_your_turn": true,
+  "players": [
+   {
+    "name": "Trostani",
+    "life": 4,
+    "alive": true,
+    "hand_count": 4,
+    "library_count": 5,
+    "lands_played_this_turn": 0,
+    "max_land_plays": 1,
+    "command_zone": [
+     {
+      "id": 21,
+      "name": "Trostani, Selesnya's Voice",
+      "mana_cost": "{G}{G}{W}{W}",
+      "mana_value": 4,
+      "types": "Legendary Creature - Dryad",
+      "is_commander": true,
+      "times_cast": 4,
+      "text": "Whenever another creature you control enters, you gain life equal to that creature's toughness.\\n{1}{G}{W}, {T}: Populate. (Create a token that's a copy of a creature token you control.)"
+     }
+    ],
+    "battlefield": [
+     {
+      "id": 10,
+      "name": "Saproling Token",
+      "types": "Creature - Saproling",
+      "power": 1,
+      "toughness": 1
+     },
+     {
+      "id": 11,
+      "name": "Saproling Token",
+      "types": "Creature - Saproling",
+      "power": 1,
+      "toughness": 1
+     },
+     {
+      "id": 12,
+      "name": "Saproling Token",
+      "types": "Creature - Saproling",
+      "power": 1,
+      "toughness": 1
+     },
+     {
+      "id": 13,
+      "name": "Saproling Token",
+      "types": "Creature - Saproling",
+      "power": 1,
+      "toughness": 1
+     },
+     {
+      "id": 14,
+      "name": "Saproling Token",
+      "types": "Creature - Saproling",
+      "power": 1,
+      "toughness": 1
+     },
+     {
+      "id": 15,
+      "name": "Forest",
+      "types": "Basic Land - Forest",
+      "text": "({T}: Add {G}.)"
+     },
+     {
+      "id": 16,
+      "name": "Forest",
+      "types": "Basic Land - Forest",
+      "text": "({T}: Add {G}.)"
+     },
+     {
+      "id": 17,
+      "name": "Forest",
+      "types": "Basic Land - Forest",
+      "text": "({T}: Add {G}.)"
+     },
+     {
+      "id": 18,
+      "name": "Plains",
+      "types": "Basic Land - Plains",
+      "text": "({T}: Add {W}.)"
+     },
+     {
+      "id": 19,
+      "name": "Plains",
+      "types": "Basic Land - Plains",
+      "text": "({T}: Add {W}.)"
+     },
+     {
+      "id": 20,
+      "name": "Plains",
+      "types": "Basic Land - Plains",
+      "text": "({T}: Add {W}.)"
+     }
+    ],
+    "lands_total": 6,
+    "lands_untapped": 6,
+    "mana_available": 6,
+    "mana_sources": [
+     "Forest: {T}: Add {G}.",
+     "Forest: {T}: Add {G}.",
+     "Forest: {T}: Add {G}.",
+     "Plains: {T}: Add {W}.",
+     "Plains: {T}: Add {W}.",
+     "Plains: {T}: Add {W}."
+    ],
+    "graveyard": [],
+    "graveyard_count": 0,
+    "known_library": [
+     {
+      "name": "Plains",
+      "from_top": 1
+     },
+     {
+      "name": "Forest",
+      "from_bottom": 1
+     },
+     {
+      "name": "Island",
+      "from_top": 2
+     },
+     {
+      "name": "Mountain",
+      "from_bottom": 2
+     },
+     {
+      "name": "Swamp",
+      "from_top": 3
+     }
+    ]
+   },
+   {
+    "name": "Talrand",
+    "life": 8,
+    "alive": true,
+    "hand_count": 0,
+    "library_count": 2,
+    "lands_played_this_turn": 0,
+    "max_land_plays": 1,
+    "command_zone": [
+     {
+      "id": 27,
+      "name": "Talrand, Sky Summoner",
+      "mana_cost": "{2}{U}{U}",
+      "mana_value": 4,
+      "types": "Legendary Creature - Merfolk Wizard",
+      "is_commander": true,
+      "times_cast": 4,
+      "text": "Whenever you cast an instant or sorcery spell, create a 2/2 blue Drake creature token with flying."
+     }
+    ],
+    "battlefield": [
+     {
+      "id": 26,
+      "name": "Niv-Mizzet, Parun",
+      "types": "Legendary Creature - Dragon Wizard",
+      "text": "This spell can't be countered.\\nFlying\\nWhenever you draw a card, Niv-Mizzet, Parun deals 1 damage to any target.\\nWhenever a player casts an instant or sorcery spell, you draw a card.",
+      "power": 5,
+      "toughness": 5,
+      "keywords": [
+       "Flying"
+      ]
+     }
+    ],
+    "lands_total": 0,
+    "lands_untapped": 0,
+    "mana_available": 0,
+    "graveyard": [],
+    "graveyard_count": 0
+   }
+  ],
+  "hand": [
+   {
+    "id": 1,
+    "name": "Devouring Light",
+    "mana_cost": "{1}{W}{W}",
+    "mana_value": 3,
+    "types": "Instant",
+    "oracle_text": "Convoke (Your creatures can help cast this spell. Each creature you tap while casting this spell pays for {1} or one mana of that creature's color.)\\nExile target attacking or blocking creature."
+   },
+   {
+    "id": 2,
+    "name": "Fists of Ironwood",
+    "mana_cost": "{1}{G}",
+    "mana_value": 2,
+    "types": "Enchantment - Aura",
+    "oracle_text": "Enchant creature\\nWhen Fists of Ironwood enters, create two 1/1 green Saproling creature tokens.\\nEnchanted creature has trample."
+   },
+   {
+    "id": 3,
+    "name": "Overwhelm",
+    "mana_cost": "{5}{G}{G}",
+    "mana_value": 7,
+    "types": "Sorcery",
+    "oracle_text": "Convoke (Your creatures can help cast this spell. Each creature you tap while casting this spell pays for {1} or one mana of that creature's color.)\\nCreatures you control get +3/+3 until end of turn."
+   },
+   {
+    "id": 4,
+    "name": "Angelic Exaltation",
+    "mana_cost": "{3}{W}",
+    "mana_value": 4,
+    "types": "Enchantment",
+    "oracle_text": "Whenever a creature you control attacks alone, it gets +X/+X until end of turn, where X is the number of creatures you control."
+   }
+  ],
+  "stack": [],
+  "recent_log": [],
+  "log_size": 3
+ },
+ "kind": {
+  "opponents": 1,
+  "their_life": {
+   "Talrand": 8
+  },
+  "won_by": [
+   "combat damage"
+  ],
+  "plays": 2,
+  "questions": 2,
+  "extra_turns": 0,
+  "shuffles": 0,
+  "attack_wins": "no",
+  "forge_ai_wins_unopposed": false,
+  "random_wins_unopposed": "3/20"
+ },
+ "measure": {},
+ "proof": {
+  "book": [
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Overwhelm {5}{G}{G}",
+    "of": 4,
+    "then": 1
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "Overwhelm",
+     "Convoke: tap up to 5 of your creatures, each paying {1} or one mana of its color",
+     "MAIN1"
+    ],
+    "say": "Saproling Token — Creature - Saproling (5 copies)",
+    "of": 6,
+    "then": 2
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Niv-Mizzet, Parun",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "if": {
+     "Talrand (you), 8 life": 3,
+     "Trostani, 4 life": 5,
+     "Niv-Mizzet, Parun 5/5 (yours, Battlefield)": 7,
+     "Saproling Token 1/1 (Trostani's, Battlefield) [tapped]": 9,
+     "Saproling Token 1/1 (Trostani's, Battlefield) (4 copies)": 11
+    }
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Saproling Token 4/4: Attack Talrand, 7 life, 1 untapped creature(s) / Saproling Token 4/4: Attack Talrand, 7 life, 1 untapped creature(s) / Saproling Token 4/4: Attack Talrand, 7 life, 1 untapped creature(s) / Saproling Token 4/4: Attack Talrand, 7 life, 1 untapped creature(s)",
+    "of": 5,
+    "then": 4
+   },
+   {
+    "ask": [
+     "declare_blockers",
+     "",
+     "Declare blockers: one choice for each creature that can block",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Niv-Mizzet, Parun 5/5 [Flying]: Block Trostani's Saproling Token 4/4 #1 (attacking you)": -1,
+     "Niv-Mizzet, Parun 5/5 [Flying]: Don't block": -1
+    }
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Saproling Token 4/4: Attack Talrand, 8 life, 1 untapped creature(s) / Saproling Token 4/4: Attack Talrand, 8 life, 1 untapped creature(s) / Saproling Token 4/4: Attack Talrand, 8 life, 1 untapped creature(s) / Saproling Token 4/4: Attack Talrand, 8 life, 1 untapped creature(s)",
+    "of": 5,
+    "then": 6
+   },
+   {
+    "ask": [
+     "declare_blockers",
+     "",
+     "Declare blockers: one choice for each creature that can block",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Niv-Mizzet, Parun 5/5 [Flying]: Block Trostani's Saproling Token 4/4 #1 (attacking you)": -1,
+     "Niv-Mizzet, Parun 5/5 [Flying]: Don't block": -1
+    }
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Saproling Token 4/4: Attack Talrand, 8 life, 1 untapped creature(s) / Saproling Token 4/4: Attack Talrand, 8 life, 1 untapped creature(s) / Saproling Token 4/4: Attack Talrand, 8 life, 1 untapped creature(s) / Saproling Token 4/4: Attack Talrand, 8 life, 1 untapped creature(s)",
+    "of": 5,
+    "then": 8
+   },
+   {
+    "ask": [
+     "declare_blockers",
+     "",
+     "Declare blockers: one choice for each creature that can block",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Niv-Mizzet, Parun 5/5 [Flying]: Block Trostani's Saproling Token 4/4 #1 (attacking you)": -1,
+     "Niv-Mizzet, Parun 5/5 [Flying]: Don't block": -1
+    }
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Saproling Token 4/4: Attack Talrand, 8 life, 1 untapped creature(s) / Saproling Token 4/4: Attack Talrand, 8 life, 1 untapped creature(s) / Saproling Token 4/4: Attack Talrand, 8 life, 1 untapped creature(s) / Saproling Token 4/4: Attack Talrand, 8 life, 1 untapped creature(s)",
+    "of": 5,
+    "then": 10
+   },
+   {
+    "ask": [
+     "declare_blockers",
+     "",
+     "Declare blockers: one choice for each creature that can block",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Niv-Mizzet, Parun 5/5 [Flying]: Block Trostani's Saproling Token 4/4 #1 (attacking you)": -1,
+     "Niv-Mizzet, Parun 5/5 [Flying]: Don't block": -1
+    }
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Saproling Token 4/4: Attack Talrand, 8 life, 1 untapped creature(s) / Saproling Token 4/4: Attack Talrand, 8 life, 1 untapped creature(s) / Saproling Token 4/4: Attack Talrand, 8 life, 1 untapped creature(s)",
+    "of": 4,
+    "then": 12
+   },
+   {
+    "ask": [
+     "declare_blockers",
+     "",
+     "Declare blockers: one choice for each creature that can block",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Niv-Mizzet, Parun 5/5 [Flying]: Block Trostani's Saproling Token 4/4 #1 (attacking you)": -1,
+     "Niv-Mizzet, Parun 5/5 [Flying]: Don't block": -1
+    }
+   }
+  ],
+  "cards": [
+   "Overwhelm"
+  ],
+  "library": "shown",
+  "runs": 30,
+  "opponents_questions": 6,
+  "whole": true
+ },
+ "source": {
+  "published": "Possibility Storm - Ravnica Remastered #01",
+  "url": "https://i0.wp.com/www.possibilitystorm.com/wp-content/uploads/2024/01/latest-scaled.jpg?ssl=1"
+ },
+ "position": {
+  "names": [
+   "Trostani",
+   "Talrand"
+  ],
+  "round": 6,
+  "board": [
+   "turn=1",
+   "activeplayer=p0",
+   "activephase=MAIN1",
+   "p0life=4",
+   "p0hand=Devouring Light;Fists of Ironwood;Overwhelm;Angelic Exaltation",
+   "p0battlefield=T:g_1_1_saproling;T:g_1_1_saproling;T:g_1_1_saproling;T:g_1_1_saproling;T:g_1_1_saproling;Forest;Forest;Forest;Plains;Plains;Plains",
+   "p1life=8",
+   "p1numringtemptedyou=0",
+   "p1library=Island;Mountain",
+   "p1battlefield=Niv-Mizzet, Parun",
+   "p0library=Plains;Island;Swamp;Mountain;Forest",
+   "p0command=Trostani, Selesnya's Voice|IsCommander",
+   "p1command=Talrand, Sky Summoner|IsCommander"
+  ],
+  "copies": [],
+  "commander_damage": [],
+  "commander_casts": [
+   {
+    "owner": 0,
+    "commander": "Trostani, Selesnya's Voice",
+    "n": 4
+   },
+   {
+    "owner": 1,
+    "commander": "Talrand, Sky Summoner",
+    "n": 4
+   }
+  ]
+ }
+}

@@ -276,7 +276,7 @@
       "power": 3,
       "toughness": 1,
       "keywords": [
-       "Kicker:1 W",
+       "Kicker {1}{W}",
        "Lifelink"
       ]
      },
@@ -360,7 +360,20 @@
   "forge_ai_wins_unopposed": false,
   "random_wins_unopposed": "0/20"
  },
- "measure": {},
+ "measure": {
+  "score": 0.0,
+  "bits": 0.0,
+  "decisions": 31,
+  "losing": 0,
+  "trapped": 0,
+  "plays": 7,
+  "forks": 8,
+  "first": [
+   3,
+   3
+  ],
+  "pages": 769
+ },
  "proof": {
   "book": [
    {
@@ -481,31 +494,31 @@
      "COMBAT_DECLARE_BLOCKERS"
     ],
     "if": {
-     "Caelorna, Coral Tyrant 0/8: Block Mizzix of the Izmagnus's Breeches, Eager Pillager 3/3 [First Strike, Haste] (attacking you) / Sun-Blessed Healer 3/1 [Kicker:1 W, Lifelink]: Block Mizzix of the Izmagnus's Breeches, Eager Pillager 3/3 [First Strike, Haste] (attacking you)": 11,
-     "Caelorna, Coral Tyrant 0/8: Block Mizzix of the Izmagnus's Breeches, Eager Pillager 3/3 [First Strike, Haste] (attacking you) / Sun-Blessed Healer 3/1 [Kicker:1 W, Lifelink]: Block Mizzix of the Izmagnus's Prowcatcher Specialist 2/1 [Haste] (attacking you)": 37,
-     "Caelorna, Coral Tyrant 0/8: Block Mizzix of the Izmagnus's Breeches, Eager Pillager 3/3 [First Strike, Haste] (attacking you) / Sun-Blessed Healer 3/1 [Kicker:1 W, Lifelink]: Block Mizzix of the Izmagnus's Enterprising Scallywag 2/2 [Haste] (attacking you)": 71,
-     "Caelorna, Coral Tyrant 0/8: Block Mizzix of the Izmagnus's Breeches, Eager Pillager 3/3 [First Strike, Haste] (attacking you) / Sun-Blessed Healer 3/1 [Kicker:1 W, Lifelink]: Block Mizzix of the Izmagnus's Goblin Token 1/1 [Haste] (attacking you)": 105,
-     "Caelorna, Coral Tyrant 0/8: Block Mizzix of the Izmagnus's Breeches, Eager Pillager 3/3 [First Strike, Haste] (attacking you) / Sun-Blessed Healer 3/1 [Kicker:1 W, Lifelink]: Don't block": 139,
-     "Caelorna, Coral Tyrant 0/8: Block Mizzix of the Izmagnus's Prowcatcher Specialist 2/1 [Haste] (attacking you) / Sun-Blessed Healer 3/1 [Kicker:1 W, Lifelink]: Block Mizzix of the Izmagnus's Breeches, Eager Pillager 3/3 [First Strike, Haste] (attacking you)": 167,
-     "Caelorna, Coral Tyrant 0/8: Block Mizzix of the Izmagnus's Prowcatcher Specialist 2/1 [Haste] (attacking you) / Sun-Blessed Healer 3/1 [Kicker:1 W, Lifelink]: Block Mizzix of the Izmagnus's Prowcatcher Specialist 2/1 [Haste] (attacking you)": 195,
-     "Caelorna, Coral Tyrant 0/8: Block Mizzix of the Izmagnus's Prowcatcher Specialist 2/1 [Haste] (attacking you) / Sun-Blessed Healer 3/1 [Kicker:1 W, Lifelink]: Block Mizzix of the Izmagnus's Enterprising Scallywag 2/2 [Haste] (attacking you)": 227,
-     "Caelorna, Coral Tyrant 0/8: Block Mizzix of the Izmagnus's Prowcatcher Specialist 2/1 [Haste] (attacking you) / Sun-Blessed Healer 3/1 [Kicker:1 W, Lifelink]: Block Mizzix of the Izmagnus's Goblin Token 1/1 [Haste] (attacking you)": 258,
-     "Caelorna, Coral Tyrant 0/8: Block Mizzix of the Izmagnus's Prowcatcher Specialist 2/1 [Haste] (attacking you) / Sun-Blessed Healer 3/1 [Kicker:1 W, Lifelink]: Don't block": 289,
-     "Caelorna, Coral Tyrant 0/8: Block Mizzix of the Izmagnus's Enterprising Scallywag 2/2 [Haste] (attacking you) / Sun-Blessed Healer 3/1 [Kicker:1 W, Lifelink]: Block Mizzix of the Izmagnus's Breeches, Eager Pillager 3/3 [First Strike, Haste] (attacking you)": 320,
-     "Caelorna, Coral Tyrant 0/8: Block Mizzix of the Izmagnus's Enterprising Scallywag 2/2 [Haste] (attacking you) / Sun-Blessed Healer 3/1 [Kicker:1 W, Lifelink]: Block Mizzix of the Izmagnus's Prowcatcher Specialist 2/1 [Haste] (attacking you)": 348,
-     "Caelorna, Coral Tyrant 0/8: Block Mizzix of the Izmagnus's Enterprising Scallywag 2/2 [Haste] (attacking you) / Sun-Blessed Healer 3/1 [Kicker:1 W, Lifelink]: Block Mizzix of the Izmagnus's Enterprising Scallywag 2/2 [Haste] (attacking you)": 379,
-     "Caelorna, Coral Tyrant 0/8: Block Mizzix of the Izmagnus's Enterprising Scallywag 2/2 [Haste] (attacking you) / Sun-Blessed Healer 3/1 [Kicker:1 W, Lifelink]: Block Mizzix of the Izmagnus's Goblin Token 1/1 [Haste] (attacking you)": 411,
-     "Caelorna, Coral Tyrant 0/8: Block Mizzix of the Izmagnus's Enterprising Scallywag 2/2 [Haste] (attacking you) / Sun-Blessed Healer 3/1 [Kicker:1 W, Lifelink]: Don't block": 442,
-     "Caelorna, Coral Tyrant 0/8: Block Mizzix of the Izmagnus's Goblin Token 1/1 [Haste] (attacking you) / Sun-Blessed Healer 3/1 [Kicker:1 W, Lifelink]: Block Mizzix of the Izmagnus's Breeches, Eager Pillager 3/3 [First Strike, Haste] (attacking you)": 473,
-     "Caelorna, Coral Tyrant 0/8: Block Mizzix of the Izmagnus's Goblin Token 1/1 [Haste] (attacking you) / Sun-Blessed Healer 3/1 [Kicker:1 W, Lifelink]: Block Mizzix of the Izmagnus's Prowcatcher Specialist 2/1 [Haste] (attacking you)": 504,
-     "Caelorna, Coral Tyrant 0/8: Block Mizzix of the Izmagnus's Goblin Token 1/1 [Haste] (attacking you) / Sun-Blessed Healer 3/1 [Kicker:1 W, Lifelink]: Block Mizzix of the Izmagnus's Enterprising Scallywag 2/2 [Haste] (attacking you)": 538,
-     "Caelorna, Coral Tyrant 0/8: Block Mizzix of the Izmagnus's Goblin Token 1/1 [Haste] (attacking you) / Sun-Blessed Healer 3/1 [Kicker:1 W, Lifelink]: Block Mizzix of the Izmagnus's Goblin Token 1/1 [Haste] (attacking you)": 572,
-     "Caelorna, Coral Tyrant 0/8: Block Mizzix of the Izmagnus's Goblin Token 1/1 [Haste] (attacking you) / Sun-Blessed Healer 3/1 [Kicker:1 W, Lifelink]: Don't block": 604,
-     "Caelorna, Coral Tyrant 0/8: Don't block / Sun-Blessed Healer 3/1 [Kicker:1 W, Lifelink]: Block Mizzix of the Izmagnus's Breeches, Eager Pillager 3/3 [First Strike, Haste] (attacking you)": 629,
-     "Caelorna, Coral Tyrant 0/8: Don't block / Sun-Blessed Healer 3/1 [Kicker:1 W, Lifelink]: Block Mizzix of the Izmagnus's Prowcatcher Specialist 2/1 [Haste] (attacking you)": 654,
-     "Caelorna, Coral Tyrant 0/8: Don't block / Sun-Blessed Healer 3/1 [Kicker:1 W, Lifelink]: Block Mizzix of the Izmagnus's Enterprising Scallywag 2/2 [Haste] (attacking you)": 685,
-     "Caelorna, Coral Tyrant 0/8: Don't block / Sun-Blessed Healer 3/1 [Kicker:1 W, Lifelink]: Block Mizzix of the Izmagnus's Goblin Token 1/1 [Haste] (attacking you)": 716,
-     "Caelorna, Coral Tyrant 0/8: Don't block / Sun-Blessed Healer 3/1 [Kicker:1 W, Lifelink]: Don't block": 747
+     "Caelorna, Coral Tyrant 0/8: Block Mizzix of the Izmagnus's Breeches, Eager Pillager 3/3 [First Strike, Haste] (attacking you) / Sun-Blessed Healer 3/1 [Kicker {1}{W}, Lifelink]: Block Mizzix of the Izmagnus's Breeches, Eager Pillager 3/3 [First Strike, Haste] (attacking you)": 11,
+     "Caelorna, Coral Tyrant 0/8: Block Mizzix of the Izmagnus's Breeches, Eager Pillager 3/3 [First Strike, Haste] (attacking you) / Sun-Blessed Healer 3/1 [Kicker {1}{W}, Lifelink]: Block Mizzix of the Izmagnus's Prowcatcher Specialist 2/1 [Haste] (attacking you)": 37,
+     "Caelorna, Coral Tyrant 0/8: Block Mizzix of the Izmagnus's Breeches, Eager Pillager 3/3 [First Strike, Haste] (attacking you) / Sun-Blessed Healer 3/1 [Kicker {1}{W}, Lifelink]: Block Mizzix of the Izmagnus's Enterprising Scallywag 2/2 [Haste] (attacking you)": 71,
+     "Caelorna, Coral Tyrant 0/8: Block Mizzix of the Izmagnus's Breeches, Eager Pillager 3/3 [First Strike, Haste] (attacking you) / Sun-Blessed Healer 3/1 [Kicker {1}{W}, Lifelink]: Block Mizzix of the Izmagnus's Goblin Token 1/1 [Haste] (attacking you)": 105,
+     "Caelorna, Coral Tyrant 0/8: Block Mizzix of the Izmagnus's Breeches, Eager Pillager 3/3 [First Strike, Haste] (attacking you) / Sun-Blessed Healer 3/1 [Kicker {1}{W}, Lifelink]: Don't block": 139,
+     "Caelorna, Coral Tyrant 0/8: Block Mizzix of the Izmagnus's Prowcatcher Specialist 2/1 [Haste] (attacking you) / Sun-Blessed Healer 3/1 [Kicker {1}{W}, Lifelink]: Block Mizzix of the Izmagnus's Breeches, Eager Pillager 3/3 [First Strike, Haste] (attacking you)": 167,
+     "Caelorna, Coral Tyrant 0/8: Block Mizzix of the Izmagnus's Prowcatcher Specialist 2/1 [Haste] (attacking you) / Sun-Blessed Healer 3/1 [Kicker {1}{W}, Lifelink]: Block Mizzix of the Izmagnus's Prowcatcher Specialist 2/1 [Haste] (attacking you)": 195,
+     "Caelorna, Coral Tyrant 0/8: Block Mizzix of the Izmagnus's Prowcatcher Specialist 2/1 [Haste] (attacking you) / Sun-Blessed Healer 3/1 [Kicker {1}{W}, Lifelink]: Block Mizzix of the Izmagnus's Enterprising Scallywag 2/2 [Haste] (attacking you)": 227,
+     "Caelorna, Coral Tyrant 0/8: Block Mizzix of the Izmagnus's Prowcatcher Specialist 2/1 [Haste] (attacking you) / Sun-Blessed Healer 3/1 [Kicker {1}{W}, Lifelink]: Block Mizzix of the Izmagnus's Goblin Token 1/1 [Haste] (attacking you)": 258,
+     "Caelorna, Coral Tyrant 0/8: Block Mizzix of the Izmagnus's Prowcatcher Specialist 2/1 [Haste] (attacking you) / Sun-Blessed Healer 3/1 [Kicker {1}{W}, Lifelink]: Don't block": 289,
+     "Caelorna, Coral Tyrant 0/8: Block Mizzix of the Izmagnus's Enterprising Scallywag 2/2 [Haste] (attacking you) / Sun-Blessed Healer 3/1 [Kicker {1}{W}, Lifelink]: Block Mizzix of the Izmagnus's Breeches, Eager Pillager 3/3 [First Strike, Haste] (attacking you)": 320,
+     "Caelorna, Coral Tyrant 0/8: Block Mizzix of the Izmagnus's Enterprising Scallywag 2/2 [Haste] (attacking you) / Sun-Blessed Healer 3/1 [Kicker {1}{W}, Lifelink]: Block Mizzix of the Izmagnus's Prowcatcher Specialist 2/1 [Haste] (attacking you)": 348,
+     "Caelorna, Coral Tyrant 0/8: Block Mizzix of the Izmagnus's Enterprising Scallywag 2/2 [Haste] (attacking you) / Sun-Blessed Healer 3/1 [Kicker {1}{W}, Lifelink]: Block Mizzix of the Izmagnus's Enterprising Scallywag 2/2 [Haste] (attacking you)": 379,
+     "Caelorna, Coral Tyrant 0/8: Block Mizzix of the Izmagnus's Enterprising Scallywag 2/2 [Haste] (attacking you) / Sun-Blessed Healer 3/1 [Kicker {1}{W}, Lifelink]: Block Mizzix of the Izmagnus's Goblin Token 1/1 [Haste] (attacking you)": 411,
+     "Caelorna, Coral Tyrant 0/8: Block Mizzix of the Izmagnus's Enterprising Scallywag 2/2 [Haste] (attacking you) / Sun-Blessed Healer 3/1 [Kicker {1}{W}, Lifelink]: Don't block": 442,
+     "Caelorna, Coral Tyrant 0/8: Block Mizzix of the Izmagnus's Goblin Token 1/1 [Haste] (attacking you) / Sun-Blessed Healer 3/1 [Kicker {1}{W}, Lifelink]: Block Mizzix of the Izmagnus's Breeches, Eager Pillager 3/3 [First Strike, Haste] (attacking you)": 473,
+     "Caelorna, Coral Tyrant 0/8: Block Mizzix of the Izmagnus's Goblin Token 1/1 [Haste] (attacking you) / Sun-Blessed Healer 3/1 [Kicker {1}{W}, Lifelink]: Block Mizzix of the Izmagnus's Prowcatcher Specialist 2/1 [Haste] (attacking you)": 504,
+     "Caelorna, Coral Tyrant 0/8: Block Mizzix of the Izmagnus's Goblin Token 1/1 [Haste] (attacking you) / Sun-Blessed Healer 3/1 [Kicker {1}{W}, Lifelink]: Block Mizzix of the Izmagnus's Enterprising Scallywag 2/2 [Haste] (attacking you)": 538,
+     "Caelorna, Coral Tyrant 0/8: Block Mizzix of the Izmagnus's Goblin Token 1/1 [Haste] (attacking you) / Sun-Blessed Healer 3/1 [Kicker {1}{W}, Lifelink]: Block Mizzix of the Izmagnus's Goblin Token 1/1 [Haste] (attacking you)": 572,
+     "Caelorna, Coral Tyrant 0/8: Block Mizzix of the Izmagnus's Goblin Token 1/1 [Haste] (attacking you) / Sun-Blessed Healer 3/1 [Kicker {1}{W}, Lifelink]: Don't block": 604,
+     "Caelorna, Coral Tyrant 0/8: Don't block / Sun-Blessed Healer 3/1 [Kicker {1}{W}, Lifelink]: Block Mizzix of the Izmagnus's Breeches, Eager Pillager 3/3 [First Strike, Haste] (attacking you)": 629,
+     "Caelorna, Coral Tyrant 0/8: Don't block / Sun-Blessed Healer 3/1 [Kicker {1}{W}, Lifelink]: Block Mizzix of the Izmagnus's Prowcatcher Specialist 2/1 [Haste] (attacking you)": 654,
+     "Caelorna, Coral Tyrant 0/8: Don't block / Sun-Blessed Healer 3/1 [Kicker {1}{W}, Lifelink]: Block Mizzix of the Izmagnus's Enterprising Scallywag 2/2 [Haste] (attacking you)": 685,
+     "Caelorna, Coral Tyrant 0/8: Don't block / Sun-Blessed Healer 3/1 [Kicker {1}{W}, Lifelink]: Block Mizzix of the Izmagnus's Goblin Token 1/1 [Haste] (attacking you)": 716,
+     "Caelorna, Coral Tyrant 0/8: Don't block / Sun-Blessed Healer 3/1 [Kicker {1}{W}, Lifelink]: Don't block": 747
     }
    },
    {

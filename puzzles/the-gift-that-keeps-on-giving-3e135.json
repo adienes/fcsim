@@ -73,7 +73,7 @@
       "toughness": 2,
       "keywords": [
        "Flying",
-       "Evoke:2 U"
+       "Evoke {2}{U}"
       ]
      },
      {
@@ -144,7 +144,7 @@
       "power": 8,
       "toughness": 8,
       "keywords": [
-       "Annihilator:2"
+       "Annihilator 2"
       ]
      }
     ],
@@ -207,7 +207,20 @@
   "forge_ai_wins_unopposed": false,
   "random_wins_unopposed": "0/20"
  },
- "measure": {},
+ "measure": {
+  "score": 0.3,
+  "bits": 0.4,
+  "decisions": 32,
+  "losing": 1,
+  "trapped": 0,
+  "plays": 12,
+  "forks": 0,
+  "first": [
+   8,
+   8
+  ],
+  "pages": 32
+ },
  "proof": {
   "book": [
    {
@@ -228,7 +241,7 @@
      "Declare attackers: one choice for each creature that can attack",
      "COMBAT_DECLARE_ATTACKERS"
     ],
-    "say": "Mulldrifter 2/2 [Evoke:2 U, Flying]: Attack Krenko, 5 life, 1 untapped creature(s) / Sakura-Tribe Scout 1/1: Don't attack",
+    "say": "Mulldrifter 2/2 [Evoke {2}{U}, Flying]: Attack Krenko, 5 life, 1 untapped creature(s) / Sakura-Tribe Scout 1/1: Don't attack",
     "of": 4,
     "then": 2
    },

@@ -1,0 +1,1542 @@
+{
+ "id": "possibility-storm-avatar-the-last-airbender-84d8c",
+ "scored": "won if the game is won before an opponent takes a turn, or by its draw from an empty library",
+ "to_move": "Marath",
+ "commander": [
+  "Marath, Will of the Wild"
+ ],
+ "theme": "Possibility Storm - Avatar: The Last Airbender #01",
+ "shown": {
+  "hands": true,
+  "library": true
+ },
+ "view": {
+  "turn": 1,
+  "round": 6,
+  "phase": "MAIN1",
+  "active_player": "Marath",
+  "priority_player": "Marath",
+  "viewer": "Marath",
+  "is_your_turn": true,
+  "players": [
+   {
+    "name": "Marath",
+    "life": 3,
+    "alive": true,
+    "hand_count": 4,
+    "library_count": 20,
+    "lands_played_this_turn": 0,
+    "max_land_plays": 1,
+    "command_zone": [
+     {
+      "id": 33,
+      "name": "Marath, Will of the Wild",
+      "mana_cost": "{R}{G}{W}",
+      "mana_value": 3,
+      "types": "Legendary Creature - Elemental Beast",
+      "is_commander": true,
+      "times_cast": 4,
+      "text": "Marath, Will of the Wild enters with a number of +1/+1 counters on it equal to the amount of mana spent to cast it.\\n{X}, Remove X +1/+1 counters from Marath: Choose one —\\n• Put X +1/+1 counters on target creature. X can't be 0.\\n• Marath deals X damage to any target. X can't be 0.\\n• Create an X/X green Elemental creature token. X can't be 0."
+     }
+    ],
+    "battlefield": [
+     {
+      "id": 25,
+      "name": "Haru, Hidden Talent",
+      "types": "Legendary Creature - Human Peasant Ally",
+      "text": "Whenever another Ally you control enters, earthbend 1. (Target land you control becomes a 0/0 creature with haste that's still a land. Put a +1/+1 counter on it. When it dies or is exiled, return it to the battlefield tapped.)",
+      "power": 1,
+      "toughness": 1,
+      "keywords": [
+       "Trample"
+      ]
+     },
+     {
+      "id": 26,
+      "name": "Garruk's Uprising",
+      "types": "Enchantment",
+      "text": "When Garruk's Uprising enters, if you control a creature with power 4 or greater, draw a card.\\nCreatures you control have trample. (They can deal excess combat damage to the player or planeswalker they're attacking.)\\nWhenever a creature you control with power 4 or greater enters, draw a card."
+     },
+     {
+      "id": 27,
+      "name": "Forest",
+      "types": "Basic Creature Land - Forest",
+      "text": "({T}: Add {G}.)",
+      "power": 1,
+      "toughness": 1,
+      "keywords": [
+       "Trample",
+       "Haste"
+      ],
+      "counters": {
+       "+1/+1": 1
+      }
+     },
+     {
+      "id": 28,
+      "name": "Forgotten Monument",
+      "types": "Land - Cave",
+      "text": "{T}: Add {C}.\\nOther Caves you control have \"{T}, Pay 1 life: Add one mana of any color.\""
+     },
+     {
+      "id": 29,
+      "name": "Forgotten Monument",
+      "types": "Land - Cave",
+      "text": "{T}: Add {C}.\\nOther Caves you control have \"{T}, Pay 1 life: Add one mana of any color.\""
+     },
+     {
+      "id": 30,
+      "name": "Forgotten Monument",
+      "types": "Land - Cave",
+      "text": "{T}: Add {C}.\\nOther Caves you control have \"{T}, Pay 1 life: Add one mana of any color.\""
+     },
+     {
+      "id": 31,
+      "name": "Restless Ridgeline",
+      "types": "Land",
+      "text": "Restless Ridgeline enters tapped.\\n{T}: Add {R} or {G}.\\n{2}{R}{G}: Restless Ridgeline becomes a 3/4 red and green Dinosaur creature until end of turn. It's still a land.\\nWhenever Restless Ridgeline attacks, another target attacking creature gets +2/+0 until end of turn. Untap that creature."
+     },
+     {
+      "id": 32,
+      "name": "Cavernous Maw",
+      "types": "Land - Cave",
+      "text": "{T}: Add {C}.\\n{2}: Cavernous Maw becomes a 3/3 Elemental creature until end of turn. It's still a Cave land. Activate only if the number of other Caves you control plus the number of Cave cards in your graveyard is three or greater."
+     }
+    ],
+    "lands_total": 6,
+    "lands_untapped": 6,
+    "mana_available": 6,
+    "mana_sources": [
+     "Forest: {T}: Add {G}.",
+     "Forgotten Monument: {T}: Add {C}. / {T}, Pay 1 life: Add one mana of any color. / {T}, Pay 1 life: Add one mana of any color.",
+     "Forgotten Monument: {T}: Add {C}. / {T}, Pay 1 life: Add one mana of any color. / {T}, Pay 1 life: Add one mana of any color.",
+     "Forgotten Monument: {T}: Add {C}. / {T}, Pay 1 life: Add one mana of any color. / {T}, Pay 1 life: Add one mana of any color.",
+     "Restless Ridgeline: {T}: Add {R} or {G}.",
+     "Cavernous Maw: {T}: Add {C}. / {T}, Pay 1 life: Add one mana of any color. / {T}, Pay 1 life: Add one mana of any color. / {T}, Pay 1 life: Add one mana of any color."
+    ],
+    "graveyard": [],
+    "graveyard_count": 0,
+    "known_library": [
+     {
+      "name": "Plains",
+      "from_top": 1
+     },
+     {
+      "name": "Forest",
+      "from_bottom": 1
+     },
+     {
+      "name": "Island",
+      "from_top": 2
+     },
+     {
+      "name": "Mountain",
+      "from_bottom": 2
+     },
+     {
+      "name": "Swamp",
+      "from_top": 3
+     },
+     {
+      "name": "Swamp",
+      "from_bottom": 3
+     },
+     {
+      "name": "Mountain",
+      "from_top": 4
+     },
+     {
+      "name": "Island",
+      "from_bottom": 4
+     },
+     {
+      "name": "Forest",
+      "from_top": 5
+     },
+     {
+      "name": "Plains",
+      "from_bottom": 5
+     },
+     {
+      "name": "Plains",
+      "from_top": 6
+     },
+     {
+      "name": "Forest",
+      "from_bottom": 6
+     },
+     {
+      "name": "Island",
+      "from_top": 7
+     },
+     {
+      "name": "Mountain",
+      "from_bottom": 7
+     },
+     {
+      "name": "Swamp",
+      "from_top": 8
+     },
+     {
+      "name": "Swamp",
+      "from_bottom": 8
+     },
+     {
+      "name": "Mountain",
+      "from_top": 9
+     },
+     {
+      "name": "Island",
+      "from_bottom": 9
+     },
+     {
+      "name": "Forest",
+      "from_top": 10
+     },
+     {
+      "name": "Plains",
+      "from_bottom": 10
+     }
+    ]
+   },
+   {
+    "name": "Tymna the Weaver",
+    "life": 11,
+    "alive": true,
+    "hand_count": 0,
+    "library_count": 20,
+    "lands_played_this_turn": 0,
+    "max_land_plays": 1,
+    "command_zone": [
+     {
+      "id": 58,
+      "name": "Tymna the Weaver",
+      "mana_cost": "{1}{W}{B}",
+      "mana_value": 3,
+      "types": "Legendary Creature - Human Cleric",
+      "is_commander": true,
+      "times_cast": 4,
+      "text": "Lifelink\\nAt the beginning of each of your postcombat main phases, you may pay X life, where X is the number of opponents that were dealt combat damage this turn. If you do, draw X cards.\\nPartner (You can have two commanders if both have partner.)"
+     }
+    ],
+    "battlefield": [
+     {
+      "id": 56,
+      "name": "Vindictive Warden",
+      "types": "Creature - Human Soldier",
+      "text": "Menace (This creature can't be blocked except by two or more creatures.)\\nFirebending 1 (Whenever this creature attacks, add {R}. This mana lasts until end of combat.)\\n{3}: This creature deals 1 damage to each opponent.",
+      "power": 2,
+      "toughness": 3,
+      "keywords": [
+       "Menace",
+       "Firebending 1"
+      ]
+     },
+     {
+      "id": 57,
+      "name": "Vindictive Warden",
+      "types": "Creature - Human Soldier",
+      "text": "Menace (This creature can't be blocked except by two or more creatures.)\\nFirebending 1 (Whenever this creature attacks, add {R}. This mana lasts until end of combat.)\\n{3}: This creature deals 1 damage to each opponent.",
+      "power": 2,
+      "toughness": 3,
+      "keywords": [
+       "Menace",
+       "Firebending 1"
+      ]
+     }
+    ],
+    "lands_total": 0,
+    "lands_untapped": 0,
+    "mana_available": 0,
+    "graveyard": [],
+    "graveyard_count": 0
+   }
+  ],
+  "hand": [
+   {
+    "id": 1,
+    "name": "Jeong Jeong's Deserters",
+    "mana_cost": "{1}{W}",
+    "mana_value": 2,
+    "types": "Creature - Human Rebel Ally",
+    "oracle_text": "When this creature enters, put a +1/+1 counter on target creature.",
+    "power": 1,
+    "toughness": 2
+   },
+   {
+    "id": 2,
+    "name": "Earthbending Student",
+    "mana_cost": "{2}{G}",
+    "mana_value": 3,
+    "types": "Creature - Human Warrior Ally",
+    "oracle_text": "When this creature enters, earthbend 2. (Target land you control becomes a 0/0 creature with haste that's still a land. Put two +1/+1 counters on it. When it dies or is exiled, return it to the battlefield tapped.)\\nLand creatures you control have vigilance. (Attacking doesn't cause them to tap.)",
+    "power": 1,
+    "toughness": 3
+   },
+   {
+    "id": 3,
+    "name": "Bulk Up",
+    "mana_cost": "{1}{R}",
+    "mana_value": 2,
+    "types": "Instant",
+    "oracle_text": "Double target creature's power until end of turn.\\nFlashback {4}{R}{R} (You may cast this card from your graveyard for its flashback cost. Then exile it.)"
+   },
+   {
+    "id": 4,
+    "name": "How to Start a Riot",
+    "mana_cost": "{2}{R}",
+    "mana_value": 3,
+    "types": "Instant - Lesson",
+    "oracle_text": "Target creature gains menace until end of turn. (It can't be blocked except by two or more creatures.)\\nCreatures target player controls get +2/+0 until end of turn."
+   }
+  ],
+  "stack": [],
+  "recent_log": [],
+  "log_size": 4
+ },
+ "kind": {
+  "opponents": 1,
+  "their_life": {
+   "Tymna the Weaver": 11
+  },
+  "won_by": [
+   "combat damage"
+  ],
+  "plays": 11,
+  "questions": 18,
+  "extra_turns": 0,
+  "shuffles": 0,
+  "attack_wins": "no",
+  "forge_ai_wins_unopposed": false,
+  "random_wins_unopposed": "0/20"
+ },
+ "measure": {
+  "score": 0.0,
+  "bits": 0.0,
+  "decisions": 26,
+  "losing": 0,
+  "trapped": 0,
+  "plays": 10,
+  "forks": 0,
+  "first": [
+   13,
+   13
+  ],
+  "pages": 104
+ },
+ "proof": {
+  "book": [
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Activate Forgotten Monument: {T}: Add {C}.",
+    "of": 13,
+    "then": 1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Activate Forgotten Monument: {T}: Add {C}.",
+    "of": 13,
+    "then": 2
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Activate Forgotten Monument: {T}, Pay 1 life: Add one mana of any color.",
+    "of": 13,
+    "then": 3
+   },
+   {
+    "ask": [
+     "choose_entity",
+     "Forgotten Monument",
+     "Select Mana to Produce",
+     "MAIN1"
+    ],
+    "say": "green",
+    "of": 5,
+    "then": 4
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Earthbending Student {2}{G}",
+    "of": 11,
+    "then": 5
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 8,
+    "then": 6
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "",
+     "Order your simultaneous triggers: list all of them, the first to resolve first",
+     "MAIN1"
+    ],
+    "say": "Haru, Hidden Talent (trigger) / Earthbending Student (trigger)",
+    "of": 2,
+    "then": 7
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Earthbending Student",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Cavernous Maw (yours, Battlefield)",
+    "of": 4,
+    "then": 8
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Haru, Hidden Talent",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Restless Ridgeline (yours, Battlefield)",
+    "of": 4,
+    "then": 9
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 8,
+    "then": 10
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 8,
+    "then": 11
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority (go on to the next step)",
+    "of": 9,
+    "then": 12
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Cavernous Maw 2/2 [Haste, Trample, Vigilance]: Attack Tymna the Weaver, 11 life, 2 untapped creature(s) / Forest 1/1 [Haste, Trample, Vigilance]: Attack Tymna the Weaver, 11 life, 2 untapped creature(s) / Haru, Hidden Talent 1/1 [Trample]: Attack Tymna the Weaver, 11 life, 2 untapped creature(s) / Restless Ridgeline 1/1 [Haste, Trample, Vigilance]: Attack Tymna the Weaver, 11 life, 2 untapped creature(s)",
+    "of": 16,
+    "then": 13
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Restless Ridgeline",
+     "Choose targets",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Cavernous Maw 2/2 (yours, Battlefield)",
+    "of": 3,
+    "then": 14
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Activate Cavernous Maw: {T}: Add {C}.",
+    "of": 8,
+    "then": 15
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Activate Forest: {T}: Add {G}.",
+    "of": 6,
+    "then": 16
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Activate Cavernous Maw: {2}: CARDNAME becomes a 3/3 Elemental creature until end of turn. It's still a Cave land. Activate only if the number of other Caves you control plus the number of Cave cards in your graveyard is three or greater.",
+    "of": 5,
+    "then": 17
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 18
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 19
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Pass priority",
+    "of": 6,
+    "then": 20
+   },
+   {
+    "ask": [
+     "declare_blockers",
+     "",
+     "Declare blockers: one choice for each creature that can block",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Vindictive Warden 2/3 [Firebending 1, Menace]: Block Marath's Haru, Hidden Talent 1/1 [Trample] (attacking you) / Vindictive Warden 2/3 [Firebending 1, Menace]: Block Marath's Haru, Hidden Talent 1/1 [Trample] (attacking you)": 21,
+     "Vindictive Warden 2/3 [Firebending 1, Menace]: Block Marath's Forest 1/1 [Haste, Trample, Vigilance] (attacking you) / Vindictive Warden 2/3 [Firebending 1, Menace]: Block Marath's Haru, Hidden Talent 1/1 [Trample] (attacking you)": 27,
+     "Vindictive Warden 2/3 [Firebending 1, Menace]: Block Marath's Haru, Hidden Talent 1/1 [Trample] (attacking you) / Vindictive Warden 2/3 [Firebending 1, Menace]: Block Marath's Restless Ridgeline 1/1 [Haste, Trample, Vigilance] (attacking you)": 32,
+     "Vindictive Warden 2/3 [Firebending 1, Menace]: Block Marath's Cavernous Maw 7/5 [Haste, Trample, Vigilance] (attacking you) / Vindictive Warden 2/3 [Firebending 1, Menace]: Block Marath's Haru, Hidden Talent 1/1 [Trample] (attacking you)": 37,
+     "Vindictive Warden 2/3 [Firebending 1, Menace]: Block Marath's Haru, Hidden Talent 1/1 [Trample] (attacking you) / Vindictive Warden 2/3 [Firebending 1, Menace]: Don't block": 43,
+     "Vindictive Warden 2/3 [Firebending 1, Menace]: Block Marath's Forest 1/1 [Haste, Trample, Vigilance] (attacking you) / Vindictive Warden 2/3 [Firebending 1, Menace]: Block Marath's Forest 1/1 [Haste, Trample, Vigilance] (attacking you)": 48,
+     "Vindictive Warden 2/3 [Firebending 1, Menace]: Block Marath's Forest 1/1 [Haste, Trample, Vigilance] (attacking you) / Vindictive Warden 2/3 [Firebending 1, Menace]: Block Marath's Restless Ridgeline 1/1 [Haste, Trample, Vigilance] (attacking you)": 54,
+     "Vindictive Warden 2/3 [Firebending 1, Menace]: Block Marath's Cavernous Maw 7/5 [Haste, Trample, Vigilance] (attacking you) / Vindictive Warden 2/3 [Firebending 1, Menace]: Block Marath's Forest 1/1 [Haste, Trample, Vigilance] (attacking you)": 59,
+     "Vindictive Warden 2/3 [Firebending 1, Menace]: Block Marath's Forest 1/1 [Haste, Trample, Vigilance] (attacking you) / Vindictive Warden 2/3 [Firebending 1, Menace]: Don't block": 65,
+     "Vindictive Warden 2/3 [Firebending 1, Menace]: Block Marath's Restless Ridgeline 1/1 [Haste, Trample, Vigilance] (attacking you) / Vindictive Warden 2/3 [Firebending 1, Menace]: Block Marath's Restless Ridgeline 1/1 [Haste, Trample, Vigilance] (attacking you)": 70,
+     "Vindictive Warden 2/3 [Firebending 1, Menace]: Block Marath's Cavernous Maw 7/5 [Haste, Trample, Vigilance] (attacking you) / Vindictive Warden 2/3 [Firebending 1, Menace]: Block Marath's Restless Ridgeline 1/1 [Haste, Trample, Vigilance] (attacking you)": 76,
+     "Vindictive Warden 2/3 [Firebending 1, Menace]: Block Marath's Restless Ridgeline 1/1 [Haste, Trample, Vigilance] (attacking you) / Vindictive Warden 2/3 [Firebending 1, Menace]: Don't block": 82,
+     "Vindictive Warden 2/3 [Firebending 1, Menace]: Block Marath's Cavernous Maw 7/5 [Haste, Trample, Vigilance] (attacking you) / Vindictive Warden 2/3 [Firebending 1, Menace]: Block Marath's Cavernous Maw 7/5 [Haste, Trample, Vigilance] (attacking you)": 87,
+     "Vindictive Warden 2/3 [Firebending 1, Menace]: Block Marath's Cavernous Maw 7/5 [Haste, Trample, Vigilance] (attacking you) / Vindictive Warden 2/3 [Firebending 1, Menace]: Don't block": 93,
+     "Vindictive Warden 2/3 [Firebending 1, Menace]: Don't block / Vindictive Warden 2/3 [Firebending 1, Menace]: Don't block": 99
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Activate Cavernous Maw: {T}: Add {C}.",
+    "of": 6,
+    "then": 22
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Activate Restless Ridgeline: {T}: Add {R} or {G}.",
+    "of": 4,
+    "then": 23
+   },
+   {
+    "ask": [
+     "choose_entity",
+     "Restless Ridgeline",
+     "Select Mana to Produce",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "red",
+    "of": 2,
+    "then": 24
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Cast Bulk Up {1}{R}",
+    "of": 3,
+    "then": 25
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Bulk Up",
+     "Choose targets",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Cavernous Maw 7/5 (yours, Battlefield)",
+    "of": 6,
+    "then": 26
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Haru, Hidden Talent",
+     "Combat damage: 1 to divide among the blockers. How much to Vindictive Warden 2/3 (Tymna the Weaver's, Battlefield) (lethal is 3)?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "0",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Activate Cavernous Maw: {T}: Add {C}.",
+    "of": 6,
+    "then": 28
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Activate Restless Ridgeline: {T}: Add {R} or {G}.",
+    "of": 4,
+    "then": 29
+   },
+   {
+    "ask": [
+     "choose_entity",
+     "Restless Ridgeline",
+     "Select Mana to Produce",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "red",
+    "of": 2,
+    "then": 30
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Cast Bulk Up {1}{R}",
+    "of": 3,
+    "then": 31
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Bulk Up",
+     "Choose targets",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Cavernous Maw 7/5 (yours, Battlefield)",
+    "of": 7,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Activate Cavernous Maw: {T}: Add {C}.",
+    "of": 6,
+    "then": 33
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Activate Restless Ridgeline: {T}: Add {R} or {G}.",
+    "of": 4,
+    "then": 34
+   },
+   {
+    "ask": [
+     "choose_entity",
+     "Restless Ridgeline",
+     "Select Mana to Produce",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "red",
+    "of": 2,
+    "then": 35
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Cast Bulk Up {1}{R}",
+    "of": 3,
+    "then": 36
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Bulk Up",
+     "Choose targets",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Cavernous Maw 7/5 (yours, Battlefield)",
+    "of": 7,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Activate Cavernous Maw: {T}: Add {C}.",
+    "of": 6,
+    "then": 38
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Activate Restless Ridgeline: {T}: Add {R} or {G}.",
+    "of": 4,
+    "then": 39
+   },
+   {
+    "ask": [
+     "choose_entity",
+     "Restless Ridgeline",
+     "Select Mana to Produce",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "red",
+    "of": 2,
+    "then": 40
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Cast Bulk Up {1}{R}",
+    "of": 3,
+    "then": 41
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Bulk Up",
+     "Choose targets",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Cavernous Maw 7/5 (yours, Battlefield)",
+    "of": 7,
+    "then": 42
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Cavernous Maw",
+     "Combat damage: 14 to divide. How much tramples over to Tymna the Weaver, 11 life?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "9",
+    "of": 12,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Activate Cavernous Maw: {T}: Add {C}.",
+    "of": 6,
+    "then": 44
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Activate Restless Ridgeline: {T}: Add {R} or {G}.",
+    "of": 4,
+    "then": 45
+   },
+   {
+    "ask": [
+     "choose_entity",
+     "Restless Ridgeline",
+     "Select Mana to Produce",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "red",
+    "of": 2,
+    "then": 46
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Cast Bulk Up {1}{R}",
+    "of": 3,
+    "then": 47
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Bulk Up",
+     "Choose targets",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Cavernous Maw 7/5 (yours, Battlefield)",
+    "of": 7,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Activate Cavernous Maw: {T}: Add {C}.",
+    "of": 6,
+    "then": 49
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Activate Restless Ridgeline: {T}: Add {R} or {G}.",
+    "of": 4,
+    "then": 50
+   },
+   {
+    "ask": [
+     "choose_entity",
+     "Restless Ridgeline",
+     "Select Mana to Produce",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "red",
+    "of": 2,
+    "then": 51
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Cast Bulk Up {1}{R}",
+    "of": 3,
+    "then": 52
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Bulk Up",
+     "Choose targets",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Cavernous Maw 7/5 (yours, Battlefield)",
+    "of": 6,
+    "then": 53
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Forest",
+     "Combat damage: 1 to divide among the blockers. How much to Vindictive Warden 2/3 (Tymna the Weaver's, Battlefield) (lethal is 3)?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "0",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Activate Cavernous Maw: {T}: Add {C}.",
+    "of": 6,
+    "then": 55
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Activate Restless Ridgeline: {T}: Add {R} or {G}.",
+    "of": 4,
+    "then": 56
+   },
+   {
+    "ask": [
+     "choose_entity",
+     "Restless Ridgeline",
+     "Select Mana to Produce",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "red",
+    "of": 2,
+    "then": 57
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Cast Bulk Up {1}{R}",
+    "of": 3,
+    "then": 58
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Bulk Up",
+     "Choose targets",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Cavernous Maw 7/5 (yours, Battlefield)",
+    "of": 7,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Activate Cavernous Maw: {T}: Add {C}.",
+    "of": 6,
+    "then": 60
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Activate Restless Ridgeline: {T}: Add {R} or {G}.",
+    "of": 4,
+    "then": 61
+   },
+   {
+    "ask": [
+     "choose_entity",
+     "Restless Ridgeline",
+     "Select Mana to Produce",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "red",
+    "of": 2,
+    "then": 62
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Cast Bulk Up {1}{R}",
+    "of": 3,
+    "then": 63
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Bulk Up",
+     "Choose targets",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Cavernous Maw 7/5 (yours, Battlefield)",
+    "of": 7,
+    "then": 64
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Cavernous Maw",
+     "Combat damage: 14 to divide. How much tramples over to Tymna the Weaver, 11 life?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "9",
+    "of": 12,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Activate Cavernous Maw: {T}: Add {C}.",
+    "of": 6,
+    "then": 66
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Activate Restless Ridgeline: {T}: Add {R} or {G}.",
+    "of": 4,
+    "then": 67
+   },
+   {
+    "ask": [
+     "choose_entity",
+     "Restless Ridgeline",
+     "Select Mana to Produce",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "red",
+    "of": 2,
+    "then": 68
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Cast Bulk Up {1}{R}",
+    "of": 3,
+    "then": 69
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Bulk Up",
+     "Choose targets",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Cavernous Maw 7/5 (yours, Battlefield)",
+    "of": 7,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Activate Cavernous Maw: {T}: Add {C}.",
+    "of": 6,
+    "then": 71
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Activate Restless Ridgeline: {T}: Add {R} or {G}.",
+    "of": 4,
+    "then": 72
+   },
+   {
+    "ask": [
+     "choose_entity",
+     "Restless Ridgeline",
+     "Select Mana to Produce",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "red",
+    "of": 2,
+    "then": 73
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Cast Bulk Up {1}{R}",
+    "of": 3,
+    "then": 74
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Bulk Up",
+     "Choose targets",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Cavernous Maw 7/5 (yours, Battlefield)",
+    "of": 6,
+    "then": 75
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Restless Ridgeline",
+     "Combat damage: 1 to divide among the blockers. How much to Vindictive Warden 2/3 (Tymna the Weaver's, Battlefield) (lethal is 3)?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "0",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Activate Cavernous Maw: {T}: Add {C}.",
+    "of": 6,
+    "then": 77
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Activate Restless Ridgeline: {T}: Add {R} or {G}.",
+    "of": 4,
+    "then": 78
+   },
+   {
+    "ask": [
+     "choose_entity",
+     "Restless Ridgeline",
+     "Select Mana to Produce",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "red",
+    "of": 2,
+    "then": 79
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Cast Bulk Up {1}{R}",
+    "of": 3,
+    "then": 80
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Bulk Up",
+     "Choose targets",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Cavernous Maw 7/5 (yours, Battlefield)",
+    "of": 7,
+    "then": 81
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Cavernous Maw",
+     "Combat damage: 14 to divide. How much tramples over to Tymna the Weaver, 11 life?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "9",
+    "of": 12,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Activate Cavernous Maw: {T}: Add {C}.",
+    "of": 6,
+    "then": 83
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Activate Restless Ridgeline: {T}: Add {R} or {G}.",
+    "of": 4,
+    "then": 84
+   },
+   {
+    "ask": [
+     "choose_entity",
+     "Restless Ridgeline",
+     "Select Mana to Produce",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "red",
+    "of": 2,
+    "then": 85
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Cast Bulk Up {1}{R}",
+    "of": 3,
+    "then": 86
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Bulk Up",
+     "Choose targets",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Cavernous Maw 7/5 (yours, Battlefield)",
+    "of": 7,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Activate Cavernous Maw: {T}: Add {C}.",
+    "of": 6,
+    "then": 88
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Activate Restless Ridgeline: {T}: Add {R} or {G}.",
+    "of": 4,
+    "then": 89
+   },
+   {
+    "ask": [
+     "choose_entity",
+     "Restless Ridgeline",
+     "Select Mana to Produce",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "red",
+    "of": 2,
+    "then": 90
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Cast Bulk Up {1}{R}",
+    "of": 3,
+    "then": 91
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Bulk Up",
+     "Choose targets",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Cavernous Maw 7/5 (yours, Battlefield)",
+    "of": 6,
+    "then": 92
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Cavernous Maw",
+     "Combat damage: 14 to divide. How much tramples over to Tymna the Weaver, 11 life?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "8",
+    "of": 9,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Activate Cavernous Maw: {T}: Add {C}.",
+    "of": 6,
+    "then": 94
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Activate Restless Ridgeline: {T}: Add {R} or {G}.",
+    "of": 4,
+    "then": 95
+   },
+   {
+    "ask": [
+     "choose_entity",
+     "Restless Ridgeline",
+     "Select Mana to Produce",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "red",
+    "of": 2,
+    "then": 96
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Cast Bulk Up {1}{R}",
+    "of": 3,
+    "then": 97
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Bulk Up",
+     "Choose targets",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Cavernous Maw 7/5 (yours, Battlefield)",
+    "of": 7,
+    "then": 98
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Cavernous Maw",
+     "Combat damage: 14 to divide. How much tramples over to Tymna the Weaver, 11 life?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "9",
+    "of": 12,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Activate Cavernous Maw: {T}: Add {C}.",
+    "of": 6,
+    "then": 100
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Activate Restless Ridgeline: {T}: Add {R} or {G}.",
+    "of": 4,
+    "then": 101
+   },
+   {
+    "ask": [
+     "choose_entity",
+     "Restless Ridgeline",
+     "Select Mana to Produce",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "red",
+    "of": 2,
+    "then": 102
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Cast Bulk Up {1}{R}",
+    "of": 3,
+    "then": 103
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Bulk Up",
+     "Choose targets",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Cavernous Maw 7/5 (yours, Battlefield)",
+    "of": 6,
+    "then": -1
+   }
+  ],
+  "cards": [
+   "Bulk Up",
+   "Cavernous Maw",
+   "Earthbending Student",
+   "Forest",
+   "Forgotten Monument",
+   "Restless Ridgeline"
+  ],
+  "library": "shown",
+  "runs": 45,
+  "opponents_questions": 1,
+  "whole": true
+ },
+ "source": {
+  "published": "Possibility Storm - Avatar: The Last Airbender #01",
+  "url": "https://i2.wp.com/www.possibilitystorm.com/wp-content/uploads/2025/08/latest-3-scaled.jpg?ssl=1"
+ },
+ "position": {
+  "names": [
+   "Marath",
+   "Tymna the Weaver"
+  ],
+  "round": 6,
+  "board": [
+   "turn=1",
+   "activeplayer=p0",
+   "activephase=MAIN1",
+   "p0life=3",
+   "p0hand=Jeong Jeong's Deserters;Earthbending Student;Bulk Up;How to Start a Riot",
+   "p0battlefield=Haru, Hidden Talent;Garruk's Uprising;Forest|Id:1;Forgotten Monument;Forgotten Monument;Forgotten Monument;Restless Ridgeline;Cavernous Maw",
+   "p1life=11",
+   "p1battlefield=Vindictive Warden;Vindictive Warden",
+   "p0precast=Haru, Hidden Talent:TrigEarthbend->1",
+   "p0library=Plains;Island;Swamp;Mountain;Forest;Plains;Island;Swamp;Mountain;Forest;Plains;Island;Swamp;Mountain;Forest;Plains;Island;Swamp;Mountain;Forest",
+   "p1library=Plains;Island;Swamp;Mountain;Forest;Plains;Island;Swamp;Mountain;Forest;Plains;Island;Swamp;Mountain;Forest;Plains;Island;Swamp;Mountain;Forest",
+   "p0command=Marath, Will of the Wild|IsCommander",
+   "p1command=Tymna the Weaver|IsCommander"
+  ],
+  "copies": [],
+  "commander_damage": [],
+  "commander_casts": [
+   {
+    "owner": 0,
+    "commander": "Marath, Will of the Wild",
+    "n": 4
+   },
+   {
+    "owner": 1,
+    "commander": "Tymna the Weaver",
+    "n": 4
+   }
+  ],
+  "tap_by_hand": true
+ }
+}

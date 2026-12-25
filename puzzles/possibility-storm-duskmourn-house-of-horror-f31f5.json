@@ -1,0 +1,399 @@
+{
+ "id": "possibility-storm-duskmourn-house-of-horror-f31f5",
+ "scored": "won if the game is won before an opponent takes a turn, or by its draw from an empty library",
+ "to_move": "Mizzix of the Izmagnus",
+ "commander": [
+  "Mizzix of the Izmagnus"
+ ],
+ "theme": "Possibility Storm - Duskmourn: House of Horror #01",
+ "shown": {
+  "hands": true,
+  "library": true
+ },
+ "view": {
+  "turn": 1,
+  "round": 6,
+  "phase": "MAIN1",
+  "active_player": "Mizzix of the Izmagnus",
+  "priority_player": "Mizzix of the Izmagnus",
+  "viewer": "Mizzix of the Izmagnus",
+  "is_your_turn": true,
+  "players": [
+   {
+    "name": "Mizzix of the Izmagnus",
+    "life": 20,
+    "alive": true,
+    "hand_count": 3,
+    "library_count": 5,
+    "lands_played_this_turn": 0,
+    "max_land_plays": 1,
+    "command_zone": [
+     {
+      "id": 17,
+      "name": "Mizzix of the Izmagnus",
+      "mana_cost": "{2}{U}{R}",
+      "mana_value": 4,
+      "types": "Legendary Creature - Goblin Wizard",
+      "is_commander": true,
+      "times_cast": 4,
+      "text": "Whenever you cast an instant or sorcery spell with mana value greater than the number of experience counters you have, you get an experience counter.\\nInstant and sorcery spells you cast cost {1} less to cast for each experience counter you have."
+     }
+    ],
+    "battlefield": [
+     {
+      "id": 9,
+      "name": "Fear of Being Hunted",
+      "types": "Enchantment Creature - Nightmare",
+      "text": "Haste\\nFear of Being Hunted must be blocked if able.",
+      "power": 4,
+      "toughness": 2,
+      "keywords": [
+       "Haste"
+      ]
+     },
+     {
+      "id": 10,
+      "name": "Diversion Specialist",
+      "types": "Creature - Human Warrior",
+      "text": "Menace (This creature can't be blocked except by two or more creatures.)\\n{1}, Sacrifice another creature or enchantment: Exile the top card of your library. You may play that card this turn.",
+      "power": 4,
+      "toughness": 3,
+      "keywords": [
+       "Menace"
+      ]
+     },
+     {
+      "id": 11,
+      "name": "Chainsaw",
+      "types": "Artifact - Equipment",
+      "text": "When Chainsaw enters, it deals 3 damage to up to one target creature.\\nWhenever one or more creatures die, put a rev counter on Chainsaw.\\nEquipped creature gets +X/+0, where X is the number of rev counters on Chainsaw.\\nEquip {3}",
+      "keywords": [
+       "Equip {3}"
+      ],
+      "counters": {
+       "Rev": 1
+      }
+     },
+     {
+      "id": 12,
+      "name": "Mountain",
+      "types": "Basic Land - Mountain",
+      "text": "({T}: Add {R}.)"
+     },
+     {
+      "id": 13,
+      "name": "Mountain",
+      "types": "Basic Land - Mountain",
+      "text": "({T}: Add {R}.)"
+     },
+     {
+      "id": 14,
+      "name": "Mountain",
+      "types": "Basic Land - Mountain",
+      "text": "({T}: Add {R}.)"
+     },
+     {
+      "id": 15,
+      "name": "Mountain",
+      "types": "Basic Land - Mountain",
+      "text": "({T}: Add {R}.)"
+     },
+     {
+      "id": 16,
+      "name": "Mountain",
+      "types": "Basic Land - Mountain",
+      "text": "({T}: Add {R}.)"
+     }
+    ],
+    "lands_total": 5,
+    "lands_untapped": 5,
+    "mana_available": 5,
+    "mana_sources": [
+     "Mountain: {T}: Add {R}.",
+     "Mountain: {T}: Add {R}.",
+     "Mountain: {T}: Add {R}.",
+     "Mountain: {T}: Add {R}.",
+     "Mountain: {T}: Add {R}."
+    ],
+    "graveyard": [],
+    "graveyard_count": 0,
+    "known_library": [
+     {
+      "name": "Plains",
+      "from_top": 1
+     },
+     {
+      "name": "Forest",
+      "from_bottom": 1
+     },
+     {
+      "name": "Island",
+      "from_top": 2
+     },
+     {
+      "name": "Mountain",
+      "from_bottom": 2
+     },
+     {
+      "name": "Swamp",
+      "from_top": 3
+     }
+    ]
+   },
+   {
+    "name": "Lathril",
+    "life": 8,
+    "alive": true,
+    "hand_count": 0,
+    "library_count": 10,
+    "lands_played_this_turn": 0,
+    "max_land_plays": 1,
+    "command_zone": [
+     {
+      "id": 33,
+      "name": "Lathril, Blade of the Elves",
+      "mana_cost": "{2}{B}{G}",
+      "mana_value": 4,
+      "types": "Legendary Creature - Elf Noble",
+      "is_commander": true,
+      "times_cast": 4,
+      "text": "Menace\\nWhenever Lathril, Blade of the Elves deals combat damage to a player, create that many 1/1 green Elf Warrior creature tokens.\\n{T}, Tap ten untapped Elves you control: Each opponent loses 10 life and you gain 10 life."
+     }
+    ],
+    "battlefield": [
+     {
+      "id": 30,
+      "name": "Shadow-Rite Priest",
+      "types": "Creature - Human Cleric",
+      "text": "Other Clerics you control get +1/+1.\\n{3}{B}{B}, {T}, Sacrifice another Cleric: Search your library for a black creature card, put it onto the battlefield, then shuffle.",
+      "power": 2,
+      "toughness": 2
+     },
+     {
+      "id": 31,
+      "name": "Resurrected Cultist",
+      "types": "Creature - Human Cleric",
+      "text": "Delirium — {2}{B}{B}: Return Resurrected Cultist from your graveyard to the battlefield with a finality counter on it. Activate only if there are four or more card types among cards in your graveyard and only as a sorcery. (If a creature with a finality counter on it would die, exile it instead.)",
+      "power": 5,
+      "toughness": 2
+     },
+     {
+      "id": 32,
+      "name": "Grasping Longneck",
+      "types": "Enchantment Creature - Horror",
+      "text": "Reach\\nWhen Grasping Longneck dies, you gain 2 life.",
+      "power": 4,
+      "toughness": 2,
+      "keywords": [
+       "Reach"
+      ]
+     }
+    ],
+    "lands_total": 0,
+    "lands_untapped": 0,
+    "mana_available": 0,
+    "graveyard": [],
+    "graveyard_count": 0
+   }
+  ],
+  "hand": [
+   {
+    "id": 1,
+    "name": "Pyroclasm",
+    "mana_cost": "{1}{R}",
+    "mana_value": 2,
+    "types": "Sorcery",
+    "oracle_text": "Pyroclasm deals 2 damage to each creature."
+   },
+   {
+    "id": 2,
+    "name": "Screaming Nemesis",
+    "mana_cost": "{2}{R}",
+    "mana_value": 3,
+    "types": "Creature - Spirit",
+    "oracle_text": "Haste\\nWhenever Screaming Nemesis is dealt damage, it deals that much damage to any other target. If a player is dealt damage this way, they can't gain life for the rest of the game.",
+    "power": 3,
+    "toughness": 3
+   },
+   {
+    "id": 3,
+    "name": "Nahiri's Sacrifice",
+    "mana_cost": "{1}{R}",
+    "mana_value": 2,
+    "types": "Sorcery",
+    "oracle_text": "As an additional cost to cast this spell, sacrifice an artifact or creature with mana value X.\\nNahiri's Sacrifice deals X damage divided as you choose among any number of target creatures."
+   }
+  ],
+  "stack": [],
+  "recent_log": [],
+  "log_size": 3
+ },
+ "kind": {
+  "opponents": 1,
+  "their_life": {
+   "Lathril": 8
+  },
+  "won_by": [
+   "combat damage"
+  ],
+  "plays": 3,
+  "questions": 4,
+  "extra_turns": 0,
+  "shuffles": 0,
+  "attack_wins": "no",
+  "forge_ai_wins_unopposed": false,
+  "random_wins_unopposed": "0/20"
+ },
+ "measure": {},
+ "proof": {
+  "book": [
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Activate Chainsaw: Equip {3} ({3}: Attach to target creature you control. Equip only as a sorcery.)",
+    "of": 6,
+    "then": 1
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Chainsaw",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Diversion Specialist 4/3 (yours, Battlefield)",
+    "of": 2,
+    "then": 2
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 3
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Nahiri's Sacrifice {1}{R}, Sacrifice an artifact or creature with mana value X",
+    "of": 4,
+    "then": 4
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Nahiri's Sacrifice",
+     "Choose X",
+     "MAIN1"
+    ],
+    "say": "3",
+    "of": 3,
+    "then": 5
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Nahiri's Sacrifice",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Resurrected Cultist 5/2 (Lathril's, Battlefield) / Shadow-Rite Priest 2/2 (Lathril's, Battlefield)",
+    "of": 26,
+    "then": 6
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Nahiri's Sacrifice",
+     "Divide 3: how much goes to Shadow-Rite Priest 2/2 (Lathril's, Battlefield) (3 left for it and the 1 target(s) after it)",
+     "MAIN1"
+    ],
+    "say": "2",
+    "of": 2,
+    "then": 7
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Diversion Specialist 8/3 [Menace]: Attack Lathril, 8 life, 1 untapped creature(s)",
+    "of": 2,
+    "then": 8
+   },
+   {
+    "ask": [
+     "declare_blockers",
+     "",
+     "Declare blockers: one choice for each creature that can block",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Grasping Longneck 4/2 [Reach]: Block Mizzix of the Izmagnus's Diversion Specialist 8/3 [Menace] (attacking you)": -1,
+     "Grasping Longneck 4/2 [Reach]: Don't block": -1
+    }
+   }
+  ],
+  "cards": [
+   "Chainsaw",
+   "Nahiri's Sacrifice"
+  ],
+  "library": "shown",
+  "runs": 6,
+  "opponents_questions": 1,
+  "whole": true
+ },
+ "source": {
+  "published": "Possibility Storm - Duskmourn: House of Horror #01",
+  "url": "https://i2.wp.com/www.possibilitystorm.com/wp-content/uploads/2024/09/latest-1-scaled.jpg?ssl=1"
+ },
+ "position": {
+  "names": [
+   "Mizzix of the Izmagnus",
+   "Lathril"
+  ],
+  "round": 6,
+  "board": [
+   "turn=1",
+   "activeplayer=p0",
+   "activephase=MAIN1",
+   "p0life=20",
+   "p0hand=Pyroclasm;Screaming Nemesis;Nahiri's Sacrifice",
+   "p0battlefield=Fear of Being Hunted;Diversion Specialist;Chainsaw|Counters:REV=1;Mountain;Mountain;Mountain;Mountain;Mountain",
+   "p1life=8",
+   "p1battlefield=Shadow-Rite Priest;Resurrected Cultist;Grasping Longneck",
+   "p0library=Plains;Island;Swamp;Mountain;Forest",
+   "p1library=Plains;Island;Swamp;Mountain;Forest;Plains;Island;Swamp;Mountain;Forest",
+   "p0command=Mizzix of the Izmagnus|IsCommander",
+   "p1command=Lathril, Blade of the Elves|IsCommander"
+  ],
+  "copies": [],
+  "commander_damage": [],
+  "commander_casts": [
+   {
+    "owner": 0,
+    "commander": "Mizzix of the Izmagnus",
+    "n": 4
+   },
+   {
+    "owner": 1,
+    "commander": "Lathril, Blade of the Elves",
+    "n": 4
+   }
+  ]
+ }
+}

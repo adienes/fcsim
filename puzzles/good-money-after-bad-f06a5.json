@@ -149,7 +149,7 @@
       "toughness": 5,
       "keywords": [
        "Shroud",
-       "Fading:3"
+       "Fading 3"
       ],
       "counters": {
        "Fade": 3
@@ -249,7 +249,20 @@
   "forge_ai_wins_unopposed": true,
   "random_wins_unopposed": "20/20"
  },
- "measure": {},
+ "measure": {
+  "score": 51.8,
+  "bits": 11.6,
+  "decisions": 26,
+  "losing": 12,
+  "trapped": 6,
+  "plays": 4,
+  "forks": 8,
+  "first": [
+   4,
+   4
+  ],
+  "pages": 171
+ },
  "proof": {
   "book": [
    {
@@ -462,8 +475,8 @@
      "COMBAT_DECLARE_ATTACKERS"
     ],
     "if": {
-     "Blastoderm 5/5 [Fading:3, Shroud, Trample]: Attack Rakdos, 6 life, 0 untapped creature(s)": 19,
-     "Blastoderm 5/5 [Fading:3, Shroud, Trample]: Don't attack": 24
+     "Blastoderm 5/5 [Fading 3, Shroud, Trample]: Attack Rakdos, 6 life, 0 untapped creature(s)": 19,
+     "Blastoderm 5/5 [Fading 3, Shroud, Trample]: Don't attack": 24
     }
    },
    {
@@ -584,8 +597,8 @@
      "COMBAT_DECLARE_ATTACKERS"
     ],
     "if": {
-     "Blastoderm 5/5 [Fading:3, Shroud, Trample]: Attack Rakdos, 6 life, 0 untapped creature(s)": 19,
-     "Blastoderm 5/5 [Fading:3, Shroud, Trample]: Don't attack": 24
+     "Blastoderm 5/5 [Fading 3, Shroud, Trample]: Attack Rakdos, 6 life, 0 untapped creature(s)": 19,
+     "Blastoderm 5/5 [Fading 3, Shroud, Trample]: Don't attack": 24
     }
    },
    {
@@ -618,10 +631,10 @@
      "COMBAT_DECLARE_ATTACKERS"
     ],
     "if": {
-     "Blastoderm 5/5 [Fading:3, Shroud]: Attack Rakdos, 6 life, 1 untapped creature(s) / Humbler of Mortals 5/5: Attack Rakdos, 6 life, 1 untapped creature(s)": 33,
-     "Blastoderm 5/5 [Fading:3, Shroud]: Attack Rakdos, 6 life, 1 untapped creature(s) / Humbler of Mortals 5/5: Don't attack": 44,
-     "Blastoderm 5/5 [Fading:3, Shroud]: Don't attack / Humbler of Mortals 5/5: Attack Rakdos, 6 life, 1 untapped creature(s)": 60,
-     "Blastoderm 5/5 [Fading:3, Shroud]: Don't attack / Humbler of Mortals 5/5: Don't attack": 75
+     "Blastoderm 5/5 [Fading 3, Shroud]: Attack Rakdos, 6 life, 1 untapped creature(s) / Humbler of Mortals 5/5: Attack Rakdos, 6 life, 1 untapped creature(s)": 33,
+     "Blastoderm 5/5 [Fading 3, Shroud]: Attack Rakdos, 6 life, 1 untapped creature(s) / Humbler of Mortals 5/5: Don't attack": 44,
+     "Blastoderm 5/5 [Fading 3, Shroud]: Don't attack / Humbler of Mortals 5/5: Attack Rakdos, 6 life, 1 untapped creature(s)": 60,
+     "Blastoderm 5/5 [Fading 3, Shroud]: Don't attack / Humbler of Mortals 5/5: Don't attack": 75
     }
    },
    {
@@ -642,7 +655,7 @@
      "Declare blockers: one choice for each creature that can block",
      "COMBAT_DECLARE_BLOCKERS"
     ],
-    "say": "Spike Jester 3/1 [Haste]: Block Olivia Voldaren's Blastoderm 5/5 [Fading:3, Shroud] (attacking you)",
+    "say": "Spike Jester 3/1 [Haste]: Block Olivia Voldaren's Blastoderm 5/5 [Fading 3, Shroud] (attacking you)",
     "of": 3,
     "then": 35
    },
@@ -765,7 +778,7 @@
      "Declare blockers: one choice for each creature that can block",
      "COMBAT_DECLARE_BLOCKERS"
     ],
-    "say": "Spike Jester 3/1 [Haste]: Block Olivia Voldaren's Blastoderm 5/5 [Fading:3, Shroud] (attacking you)",
+    "say": "Spike Jester 3/1 [Haste]: Block Olivia Voldaren's Blastoderm 5/5 [Fading 3, Shroud] (attacking you)",
     "of": 2,
     "then": 46
    },
@@ -1255,9 +1268,9 @@
      "COMBAT_DECLARE_BLOCKERS"
     ],
     "if": {
-     "Blastoderm 5/5 [Fading:3, Shroud]: Block Rakdos's Spike Jester 3/1 [Haste] (attacking you)": -1,
-     "Blastoderm 5/5 [Fading:3, Shroud]: Block Rakdos's Humbler of Mortals 3/3 [Haste] (attacking you)": -1,
-     "Blastoderm 5/5 [Fading:3, Shroud]: Don't block": -1
+     "Blastoderm 5/5 [Fading 3, Shroud]: Block Rakdos's Spike Jester 3/1 [Haste] (attacking you)": -1,
+     "Blastoderm 5/5 [Fading 3, Shroud]: Block Rakdos's Humbler of Mortals 3/3 [Haste] (attacking you)": -1,
+     "Blastoderm 5/5 [Fading 3, Shroud]: Don't block": -1
     }
    },
    {
@@ -1314,8 +1327,8 @@
      "COMBAT_DECLARE_ATTACKERS"
     ],
     "if": {
-     "Blastoderm 5/5 [Fading:3, Shroud, Trample]: Attack Rakdos, 6 life, 0 untapped creature(s)": 19,
-     "Blastoderm 5/5 [Fading:3, Shroud, Trample]: Don't attack": 24
+     "Blastoderm 5/5 [Fading 3, Shroud, Trample]: Attack Rakdos, 6 life, 0 untapped creature(s)": 19,
+     "Blastoderm 5/5 [Fading 3, Shroud, Trample]: Don't attack": 24
     }
    },
    {
@@ -1326,8 +1339,8 @@
      "COMBAT_DECLARE_ATTACKERS"
     ],
     "if": {
-     "Blastoderm 5/5 [Fading:3, Shroud, Trample]: Attack Rakdos, 6 life, 0 untapped creature(s)": 96,
-     "Blastoderm 5/5 [Fading:3, Shroud, Trample]: Don't attack": 102
+     "Blastoderm 5/5 [Fading 3, Shroud, Trample]: Attack Rakdos, 6 life, 0 untapped creature(s)": 96,
+     "Blastoderm 5/5 [Fading 3, Shroud, Trample]: Don't attack": 102
     }
    },
    {
@@ -1494,10 +1507,10 @@
      "COMBAT_DECLARE_ATTACKERS"
     ],
     "if": {
-     "Blastoderm 5/5 [Fading:3, Shroud]: Attack Rakdos, 6 life, 1 untapped creature(s) / Humbler of Mortals 5/5: Attack Rakdos, 6 life, 1 untapped creature(s)": 111,
-     "Blastoderm 5/5 [Fading:3, Shroud]: Attack Rakdos, 6 life, 1 untapped creature(s) / Humbler of Mortals 5/5: Don't attack": 123,
-     "Blastoderm 5/5 [Fading:3, Shroud]: Don't attack / Humbler of Mortals 5/5: Attack Rakdos, 6 life, 1 untapped creature(s)": 140,
-     "Blastoderm 5/5 [Fading:3, Shroud]: Don't attack / Humbler of Mortals 5/5: Don't attack": 156
+     "Blastoderm 5/5 [Fading 3, Shroud]: Attack Rakdos, 6 life, 1 untapped creature(s) / Humbler of Mortals 5/5: Attack Rakdos, 6 life, 1 untapped creature(s)": 111,
+     "Blastoderm 5/5 [Fading 3, Shroud]: Attack Rakdos, 6 life, 1 untapped creature(s) / Humbler of Mortals 5/5: Don't attack": 123,
+     "Blastoderm 5/5 [Fading 3, Shroud]: Don't attack / Humbler of Mortals 5/5: Attack Rakdos, 6 life, 1 untapped creature(s)": 140,
+     "Blastoderm 5/5 [Fading 3, Shroud]: Don't attack / Humbler of Mortals 5/5: Don't attack": 156
     }
    },
    {
@@ -1518,7 +1531,7 @@
      "Declare blockers: one choice for each creature that can block",
      "COMBAT_DECLARE_BLOCKERS"
     ],
-    "say": "Spike Jester 3/1 [Haste]: Block Olivia Voldaren's Blastoderm 5/5 [Fading:3, Shroud] (attacking you)",
+    "say": "Spike Jester 3/1 [Haste]: Block Olivia Voldaren's Blastoderm 5/5 [Fading 3, Shroud] (attacking you)",
     "of": 3,
     "then": 113
    },
@@ -1654,7 +1667,7 @@
      "Declare blockers: one choice for each creature that can block",
      "COMBAT_DECLARE_BLOCKERS"
     ],
-    "say": "Spike Jester 3/1 [Haste]: Block Olivia Voldaren's Blastoderm 5/5 [Fading:3, Shroud] (attacking you)",
+    "say": "Spike Jester 3/1 [Haste]: Block Olivia Voldaren's Blastoderm 5/5 [Fading 3, Shroud] (attacking you)",
     "of": 2,
     "then": 125
    },
@@ -2171,9 +2184,9 @@
      "COMBAT_DECLARE_BLOCKERS"
     ],
     "if": {
-     "Blastoderm 5/5 [Fading:3, Shroud]: Block Rakdos's Spike Jester 3/1 [Haste] (attacking you)": -1,
-     "Blastoderm 5/5 [Fading:3, Shroud]: Block Rakdos's Humbler of Mortals 3/3 [Haste] (attacking you)": -1,
-     "Blastoderm 5/5 [Fading:3, Shroud]: Don't block": -1
+     "Blastoderm 5/5 [Fading 3, Shroud]: Block Rakdos's Spike Jester 3/1 [Haste] (attacking you)": -1,
+     "Blastoderm 5/5 [Fading 3, Shroud]: Block Rakdos's Humbler of Mortals 3/3 [Haste] (attacking you)": -1,
+     "Blastoderm 5/5 [Fading 3, Shroud]: Don't block": -1
     }
    }
   ],
