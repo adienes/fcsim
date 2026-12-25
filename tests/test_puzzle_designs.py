@@ -27,6 +27,11 @@ def test_a_design_becomes_a_position(design):
     assert any(line.startswith("p0library=Plains") for line in board)  # an empty library would lose to a draw
 
 
+def test_a_design_may_say_how_many_turns_there_are(design, tmp_path):
+    (tmp_path / "it.json").write_text(json.dumps([DESIGN | {"turns": 2}]), encoding="utf-8")
+    assert workshop.read_designs(tmp_path / "it.json")[0]["position"] == design["position"] | {"turns": 2} and "turns" not in design["position"]
+
+
 def test_cards_that_do_not_exist_are_named():
     known = frozenset({"Fling", "Duress", "Mountain", "Island", "Dispel"})
     assert workshop.unknown_cards(DESIGN, CardDatabase(), known) == ["Grizzly Bears"]  # Forge has no script for it, here

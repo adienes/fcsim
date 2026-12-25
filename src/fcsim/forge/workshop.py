@@ -155,7 +155,8 @@ ZONES = ("battlefield", "hand", "graveyard", "library", "exile")
 def read_designs(path: Path) -> list[dict]:
     """Positions thought up by a person or a model: a JSON list of {"name", "idea", "me", "them"}, each side with its "life", its
     zones as lists of cards (as in Forge's state files: "Bear Cub|Tapped", "Walking Ballista|Counters:P1P1=2"), and "poison". "play": the winning line, and "answers": what wins against other defences, as `rehearsed` reads them. "tap_by_hand": the win needs lands tapped for mana that
-    floats, which a search otherwise does not try. "loose": "play" is only where to look first. "phase": "MAIN2" where combat is over.
+    floats, which a search otherwise does not try. "loose": "play" is only where to look first. "phase": "MAIN2" where combat is over. "turns": how many of its own
+    turns the player to move has, where that is more than this one.
     "commanders": those of the position it is made from, where a strategy for that one is to be followed."""
     designs = json.loads(path.read_text(encoding="utf-8"))
     for design in designs:
@@ -167,7 +168,7 @@ def read_designs(path: Path) -> list[dict]:
             for zone in ZONES:
                 cards = side.get(zone) or (FILLER * (seat + 1) if zone == "library" else [])
                 board.append(f"p{seat}{zone}={';'.join(cards)}")
-        design["position"] = seated(board, design.get("commanders")) | ({"tap_by_hand": True} if design.get("tap_by_hand") else {})
+        design["position"] = seated(board, design.get("commanders")) | {key: design[key] for key in ("tap_by_hand", "turns") if design.get(key)}
     return designs
 
 
