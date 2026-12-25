@@ -1,0 +1,2155 @@
+{
+ "id": "what-is-it-worth-to-you-d7041",
+ "scored": "won if the game is won before an opponent takes a turn, or by its draw from an empty library",
+ "to_move": "Yidris",
+ "commander": [
+  "Yidris, Maelstrom Wielder"
+ ],
+ "theme": "What Is It Worth to You",
+ "shown": {
+  "hands": true,
+  "library": true
+ },
+ "view": {
+  "turn": 1,
+  "round": 6,
+  "phase": "MAIN1",
+  "active_player": "Yidris",
+  "priority_player": "Yidris",
+  "viewer": "Yidris",
+  "is_your_turn": true,
+  "players": [
+   {
+    "name": "Yidris",
+    "life": 5,
+    "alive": true,
+    "hand_count": 2,
+    "library_count": 3,
+    "lands_played_this_turn": 0,
+    "max_land_plays": 1,
+    "command_zone": [
+     {
+      "id": 15,
+      "name": "Yidris, Maelstrom Wielder",
+      "mana_cost": "{U}{B}{R}{G}",
+      "mana_value": 4,
+      "types": "Legendary Creature - Ogre Wizard",
+      "is_commander": true,
+      "times_cast": 4,
+      "text": "Trample\\nWhenever Yidris, Maelstrom Wielder deals combat damage to a player, as you cast spells from your hand this turn, they gain cascade. (When you cast the spell, exile cards from the top of your library until you exile a nonland card that costs less. You may cast it without paying its mana cost. Put the exiled cards on the bottom in a random order.)"
+     }
+    ],
+    "battlefield": [
+     {
+      "id": 6,
+      "name": "Blood Artist",
+      "types": "Creature - Vampire",
+      "text": "Whenever Blood Artist or another creature dies, target player loses 1 life and you gain 1 life.",
+      "power": 0,
+      "toughness": 1
+     },
+     {
+      "id": 7,
+      "name": "Hill Giant",
+      "types": "Creature - Giant",
+      "power": 3,
+      "toughness": 3
+     },
+     {
+      "id": 8,
+      "name": "Horned Turtle",
+      "types": "Creature - Turtle",
+      "power": 1,
+      "toughness": 4
+     },
+     {
+      "id": 9,
+      "name": "Barbtooth Wurm",
+      "types": "Creature - Wurm",
+      "power": 6,
+      "toughness": 4
+     },
+     {
+      "id": 10,
+      "name": "Swamp",
+      "types": "Basic Land - Swamp",
+      "text": "({T}: Add {B}.)"
+     },
+     {
+      "id": 11,
+      "name": "Swamp",
+      "types": "Basic Land - Swamp",
+      "text": "({T}: Add {B}.)"
+     },
+     {
+      "id": 12,
+      "name": "Swamp",
+      "types": "Basic Land - Swamp",
+      "text": "({T}: Add {B}.)"
+     },
+     {
+      "id": 13,
+      "name": "Swamp",
+      "types": "Basic Land - Swamp",
+      "text": "({T}: Add {B}.)"
+     },
+     {
+      "id": 14,
+      "name": "Swamp",
+      "types": "Basic Land - Swamp",
+      "text": "({T}: Add {B}.)"
+     }
+    ],
+    "lands_total": 5,
+    "lands_untapped": 5,
+    "mana_available": 5,
+    "mana_sources": [
+     "Swamp: {T}: Add {B}.",
+     "Swamp: {T}: Add {B}.",
+     "Swamp: {T}: Add {B}.",
+     "Swamp: {T}: Add {B}.",
+     "Swamp: {T}: Add {B}."
+    ],
+    "graveyard": [],
+    "graveyard_count": 0,
+    "known_library": [
+     {
+      "name": "Swamp",
+      "from_top": 1
+     },
+     {
+      "name": "Swamp",
+      "from_bottom": 1
+     },
+     {
+      "name": "Swamp",
+      "from_top": 2
+     }
+    ]
+   },
+   {
+    "name": "Azusa",
+    "life": 14,
+    "alive": true,
+    "hand_count": 1,
+    "library_count": 3,
+    "lands_played_this_turn": 0,
+    "max_land_plays": 1,
+    "command_zone": [
+     {
+      "id": 28,
+      "name": "Azusa, Lost but Seeking",
+      "mana_cost": "{2}{G}",
+      "mana_value": 3,
+      "types": "Legendary Creature - Human Monk",
+      "is_commander": true,
+      "times_cast": 4,
+      "text": "You may play two additional lands on each of your turns."
+     }
+    ],
+    "battlefield": [
+     {
+      "id": 22,
+      "name": "Centaur Courser",
+      "types": "Creature - Centaur Warrior",
+      "power": 3,
+      "toughness": 3
+     },
+     {
+      "id": 23,
+      "name": "Hill Giant",
+      "types": "Creature - Giant",
+      "power": 3,
+      "toughness": 3
+     },
+     {
+      "id": 24,
+      "name": "Horned Turtle",
+      "types": "Creature - Turtle",
+      "power": 1,
+      "toughness": 4
+     },
+     {
+      "id": 25,
+      "name": "Forest",
+      "types": "Basic Land - Forest",
+      "text": "({T}: Add {G}.)"
+     },
+     {
+      "id": 26,
+      "name": "Mountain",
+      "types": "Basic Land - Mountain",
+      "text": "({T}: Add {R}.)"
+     },
+     {
+      "id": 27,
+      "name": "Island",
+      "types": "Basic Land - Island",
+      "text": "({T}: Add {U}.)"
+     }
+    ],
+    "lands_total": 3,
+    "lands_untapped": 3,
+    "mana_available": 3,
+    "graveyard": [],
+    "graveyard_count": 0,
+    "known_hand": [
+     "Forest"
+    ]
+   }
+  ],
+  "hand": [
+   {
+    "id": 1,
+    "name": "Killing Wave",
+    "mana_cost": "{X}{B}",
+    "mana_value": 1,
+    "types": "Sorcery",
+    "oracle_text": "For each creature, its controller sacrifices it unless they pay X life."
+   },
+   {
+    "id": 2,
+    "name": "Rite of Consumption",
+    "mana_cost": "{1}{B}",
+    "mana_value": 2,
+    "types": "Sorcery",
+    "oracle_text": "As an additional cost to cast this spell, sacrifice a creature.\\nRite of Consumption deals damage equal to the sacrificed creature's power to target player or planeswalker. You gain life equal to the damage dealt this way."
+   }
+  ],
+  "stack": [],
+  "recent_log": [],
+  "log_size": 3
+ },
+ "kind": {
+  "opponents": 1,
+  "their_life": {
+   "Azusa": 14
+  },
+  "won_by": [
+   "damage from spells and abilities"
+  ],
+  "plays": 2,
+  "questions": 2,
+  "extra_turns": 0,
+  "shuffles": 0,
+  "attack_wins": "no",
+  "forge_ai_wins_unopposed": false,
+  "random_wins_unopposed": "0/20"
+ },
+ "measure": {
+  "score": 25.8,
+  "bits": 7.6,
+  "decisions": 14,
+  "losing": 8,
+  "trapped": 0,
+  "plays": 2,
+  "forks": 10,
+  "first": [
+   3,
+   3
+  ],
+  "pages": 166
+ },
+ "proof": {
+  "book": [
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Killing Wave {X}{B}",
+    "of": 3,
+    "then": 1
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Killing Wave",
+     "Choose X",
+     "MAIN1"
+    ],
+    "say": "2",
+    "of": 5,
+    "then": 2
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "Killing Wave",
+     "Choose the creatures to pay X life each for (the others are sacrificed)",
+     "MAIN1"
+    ],
+    "say": "Barbtooth Wurm {5}{G} — Creature - Wurm / Blood Artist {1}{B} — Creature - Vampire",
+    "of": 16,
+    "then": 3
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "Killing Wave",
+     "Choose the creatures to pay X life each for (the others are sacrificed)",
+     "MAIN1"
+    ],
+    "if": {
+     "Centaur Courser {2}{G} — Creature - Centaur Warrior / Hill Giant {3}{R} — Creature - Giant / Horned Turtle {2}{U} — Creature - Turtle": 4,
+     "Centaur Courser {2}{G} — Creature - Centaur Warrior / Hill Giant {3}{R} — Creature - Giant": 23,
+     "Centaur Courser {2}{G} — Creature - Centaur Warrior / Horned Turtle {2}{U} — Creature - Turtle": 43,
+     "Hill Giant {3}{R} — Creature - Giant / Horned Turtle {2}{U} — Creature - Turtle": 65,
+     "Centaur Courser {2}{G} — Creature - Centaur Warrior": 81,
+     "Hill Giant {3}{R} — Creature - Giant": 107,
+     "Horned Turtle {2}{U} — Creature - Turtle": 129,
+     "": 154
+    }
+   },
+   {
+    "ask": [
+     "confirm",
+     "Killing Wave",
+     "Pay to prevent an effect",
+     "MAIN1"
+    ],
+    "say": "Pay 4 life",
+    "of": 2,
+    "then": 5
+   },
+   {
+    "ask": [
+     "confirm",
+     "Killing Wave",
+     "Pay to prevent an effect",
+     "MAIN1"
+    ],
+    "if": {
+     "Pay 6 life": 6,
+     "Don't pay": 12
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Blood Artist",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Azusa, 8 life",
+    "of": 2,
+    "then": 7
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Blood Artist",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Azusa, 8 life",
+    "of": 2,
+    "then": 8
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Rite of Consumption {1}{B}, Sacrifice a creature",
+    "of": 2,
+    "then": 9
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Rite of Consumption",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Azusa, 6 life",
+    "of": 2,
+    "then": 10
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "Rite of Consumption",
+     "Sacrifice 1 to pay: Sacrifice a creature",
+     "MAIN1"
+    ],
+    "say": "Barbtooth Wurm {5}{G} — Creature - Wurm",
+    "of": 2,
+    "then": 11
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Blood Artist",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Azusa, 6 life",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Blood Artist",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Azusa, 14 life",
+    "of": 2,
+    "then": 13
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Blood Artist",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Azusa, 14 life",
+    "of": 2,
+    "then": 14
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Blood Artist",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Yidris (you), 1 life",
+    "of": 2,
+    "then": 15
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Blood Artist",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Yidris (you), 1 life",
+    "of": 2,
+    "then": 16
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Blood Artist",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Yidris (you), 1 life",
+    "of": 2,
+    "then": 17
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority (go on to the next step)",
+    "of": 2,
+    "then": 18
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Barbtooth Wurm 6/4: Attack Azusa, 12 life, 0 untapped creature(s) / Blood Artist 0/1: Attack Azusa, 12 life, 0 untapped creature(s)",
+    "of": 4,
+    "then": 19
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Cast Rite of Consumption {1}{B}, Sacrifice a creature",
+    "of": 2,
+    "then": 20
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Rite of Consumption",
+     "Choose targets",
+     "MAIN2"
+    ],
+    "say": "Azusa, 6 life",
+    "of": 2,
+    "then": 21
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "Rite of Consumption",
+     "Sacrifice 1 to pay: Sacrifice a creature",
+     "MAIN2"
+    ],
+    "say": "Barbtooth Wurm {5}{G} — Creature - Wurm",
+    "of": 2,
+    "then": 22
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Blood Artist",
+     "Choose targets",
+     "MAIN2"
+    ],
+    "say": "Azusa, 6 life",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "confirm",
+     "Killing Wave",
+     "Pay to prevent an effect",
+     "MAIN1"
+    ],
+    "say": "Pay 4 life",
+    "of": 2,
+    "then": 24
+   },
+   {
+    "ask": [
+     "confirm",
+     "Killing Wave",
+     "Pay to prevent an effect",
+     "MAIN1"
+    ],
+    "if": {
+     "Pay 4 life": 25,
+     "Don't pay": 32
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Blood Artist",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Azusa, 10 life",
+    "of": 2,
+    "then": 26
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Blood Artist",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Azusa, 10 life",
+    "of": 2,
+    "then": 27
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Blood Artist",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Azusa, 10 life",
+    "of": 2,
+    "then": 28
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Rite of Consumption {1}{B}, Sacrifice a creature",
+    "of": 2,
+    "then": 29
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Rite of Consumption",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Azusa, 7 life",
+    "of": 2,
+    "then": 30
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "Rite of Consumption",
+     "Sacrifice 1 to pay: Sacrifice a creature",
+     "MAIN1"
+    ],
+    "say": "Barbtooth Wurm {5}{G} — Creature - Wurm",
+    "of": 2,
+    "then": 31
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Blood Artist",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Azusa, 7 life",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Blood Artist",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Azusa, 14 life",
+    "of": 2,
+    "then": 33
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Blood Artist",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Azusa, 14 life",
+    "of": 2,
+    "then": 34
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Blood Artist",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Azusa, 14 life",
+    "of": 2,
+    "then": 35
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Blood Artist",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Yidris (you), 1 life",
+    "of": 2,
+    "then": 36
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Blood Artist",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Yidris (you), 1 life",
+    "of": 2,
+    "then": 37
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority (go on to the next step)",
+    "of": 2,
+    "then": 38
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Barbtooth Wurm 6/4: Attack Azusa, 11 life, 0 untapped creature(s) / Blood Artist 0/1: Attack Azusa, 11 life, 0 untapped creature(s)",
+    "of": 4,
+    "then": 39
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Cast Rite of Consumption {1}{B}, Sacrifice a creature",
+    "of": 2,
+    "then": 40
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Rite of Consumption",
+     "Choose targets",
+     "MAIN2"
+    ],
+    "say": "Azusa, 5 life",
+    "of": 2,
+    "then": 41
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "Rite of Consumption",
+     "Sacrifice 1 to pay: Sacrifice a creature",
+     "MAIN2"
+    ],
+    "say": "Barbtooth Wurm {5}{G} — Creature - Wurm",
+    "of": 2,
+    "then": 42
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Blood Artist",
+     "Choose targets",
+     "MAIN2"
+    ],
+    "say": "Azusa, 5 life",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "confirm",
+     "Killing Wave",
+     "Pay to prevent an effect",
+     "MAIN1"
+    ],
+    "say": "Pay 4 life",
+    "of": 2,
+    "then": 44
+   },
+   {
+    "ask": [
+     "confirm",
+     "Killing Wave",
+     "Pay to prevent an effect",
+     "MAIN1"
+    ],
+    "if": {
+     "Pay 4 life": 45,
+     "Don't pay": 54
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Blood Artist",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Azusa, 10 life",
+    "of": 2,
+    "then": 46
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Blood Artist",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Azusa, 10 life",
+    "of": 2,
+    "then": 47
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Blood Artist",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Azusa, 10 life",
+    "of": 2,
+    "then": 48
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority (go on to the next step)",
+    "of": 2,
+    "then": 49
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Barbtooth Wurm 6/4: Don't attack / Blood Artist 0/1: Don't attack",
+    "of": 4,
+    "then": 50
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Cast Rite of Consumption {1}{B}, Sacrifice a creature",
+    "of": 2,
+    "then": 51
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Rite of Consumption",
+     "Choose targets",
+     "MAIN2"
+    ],
+    "say": "Azusa, 7 life",
+    "of": 2,
+    "then": 52
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "Rite of Consumption",
+     "Sacrifice 1 to pay: Sacrifice a creature",
+     "MAIN2"
+    ],
+    "say": "Barbtooth Wurm {5}{G} — Creature - Wurm",
+    "of": 2,
+    "then": 53
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Blood Artist",
+     "Choose targets",
+     "MAIN2"
+    ],
+    "say": "Azusa, 7 life",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Blood Artist",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Azusa, 14 life",
+    "of": 2,
+    "then": 55
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Blood Artist",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Azusa, 14 life",
+    "of": 2,
+    "then": 56
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Blood Artist",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Azusa, 14 life",
+    "of": 2,
+    "then": 57
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Blood Artist",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Azusa, 14 life",
+    "of": 2,
+    "then": 58
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Blood Artist",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Azusa, 14 life",
+    "of": 2,
+    "then": 59
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority (go on to the next step)",
+    "of": 2,
+    "then": 60
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Barbtooth Wurm 6/4: Attack Azusa, 9 life, 0 untapped creature(s) / Blood Artist 0/1: Attack Azusa, 9 life, 0 untapped creature(s)",
+    "of": 4,
+    "then": 61
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Cast Rite of Consumption {1}{B}, Sacrifice a creature",
+    "of": 2,
+    "then": 62
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Rite of Consumption",
+     "Choose targets",
+     "MAIN2"
+    ],
+    "say": "Azusa, 3 life",
+    "of": 2,
+    "then": 63
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "Rite of Consumption",
+     "Sacrifice 1 to pay: Sacrifice a creature",
+     "MAIN2"
+    ],
+    "say": "Barbtooth Wurm {5}{G} — Creature - Wurm",
+    "of": 2,
+    "then": 64
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Blood Artist",
+     "Choose targets",
+     "MAIN2"
+    ],
+    "say": "Azusa, 3 life",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "confirm",
+     "Killing Wave",
+     "Pay to prevent an effect",
+     "MAIN1"
+    ],
+    "say": "Pay 4 life",
+    "of": 2,
+    "then": 66
+   },
+   {
+    "ask": [
+     "confirm",
+     "Killing Wave",
+     "Pay to prevent an effect",
+     "MAIN1"
+    ],
+    "if": {
+     "Pay 4 life": 67,
+     "Don't pay": 76
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Blood Artist",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Azusa, 10 life",
+    "of": 2,
+    "then": 68
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Blood Artist",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Azusa, 10 life",
+    "of": 2,
+    "then": 69
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Blood Artist",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Azusa, 10 life",
+    "of": 2,
+    "then": 70
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority (go on to the next step)",
+    "of": 2,
+    "then": 71
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Barbtooth Wurm 6/4: Don't attack / Blood Artist 0/1: Don't attack",
+    "of": 4,
+    "then": 72
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Cast Rite of Consumption {1}{B}, Sacrifice a creature",
+    "of": 2,
+    "then": 73
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Rite of Consumption",
+     "Choose targets",
+     "MAIN2"
+    ],
+    "say": "Azusa, 7 life",
+    "of": 2,
+    "then": 74
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "Rite of Consumption",
+     "Sacrifice 1 to pay: Sacrifice a creature",
+     "MAIN2"
+    ],
+    "say": "Barbtooth Wurm {5}{G} — Creature - Wurm",
+    "of": 2,
+    "then": 75
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Blood Artist",
+     "Choose targets",
+     "MAIN2"
+    ],
+    "say": "Azusa, 7 life",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Blood Artist",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Azusa, 14 life",
+    "of": 2,
+    "then": 77
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Blood Artist",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Azusa, 14 life",
+    "of": 2,
+    "then": 78
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Blood Artist",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Azusa, 14 life",
+    "of": 2,
+    "then": 79
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Blood Artist",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Azusa, 14 life",
+    "of": 2,
+    "then": 80
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Blood Artist",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Azusa, 14 life",
+    "of": 2,
+    "then": 59
+   },
+   {
+    "ask": [
+     "confirm",
+     "Killing Wave",
+     "Pay to prevent an effect",
+     "MAIN1"
+    ],
+    "say": "Pay 4 life",
+    "of": 2,
+    "then": 82
+   },
+   {
+    "ask": [
+     "confirm",
+     "Killing Wave",
+     "Pay to prevent an effect",
+     "MAIN1"
+    ],
+    "if": {
+     "Pay 2 life": 83,
+     "Don't pay": 102
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Blood Artist",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Azusa, 12 life",
+    "of": 2,
+    "then": 84
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Blood Artist",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Azusa, 12 life",
+    "of": 2,
+    "then": 85
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Blood Artist",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Azusa, 12 life",
+    "of": 2,
+    "then": 86
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Blood Artist",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Azusa, 12 life",
+    "of": 2,
+    "then": 87
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority (go on to the next step)",
+    "of": 2,
+    "then": 88
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Barbtooth Wurm 6/4: Attack Azusa, 8 life, 1 untapped creature(s) / Blood Artist 0/1: Attack Azusa, 8 life, 1 untapped creature(s)",
+    "of": 4,
+    "then": 89
+   },
+   {
+    "ask": [
+     "declare_blockers",
+     "",
+     "Declare blockers: one choice for each creature that can block",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Centaur Courser 3/3: Block Yidris's Blood Artist 0/1 (attacking you)": 90,
+     "Centaur Courser 3/3: Block Yidris's Barbtooth Wurm 6/4 (attacking you)": 93,
+     "Centaur Courser 3/3: Don't block": 98
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Blood Artist",
+     "Choose targets",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "Azusa, 2 life",
+    "of": 2,
+    "then": 91
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Cast Rite of Consumption {1}{B}, Sacrifice a creature",
+    "of": 2,
+    "then": 92
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Rite of Consumption",
+     "Choose targets",
+     "MAIN2"
+    ],
+    "say": "Azusa, 1 life",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Blood Artist",
+     "Choose targets",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "Azusa, 8 life",
+    "of": 2,
+    "then": 94
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Cast Rite of Consumption {1}{B}, Sacrifice a creature",
+    "of": 2,
+    "then": 95
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Rite of Consumption",
+     "Choose targets",
+     "MAIN2"
+    ],
+    "say": "Azusa, 7 life",
+    "of": 2,
+    "then": 96
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "Rite of Consumption",
+     "Sacrifice 1 to pay: Sacrifice a creature",
+     "MAIN2"
+    ],
+    "say": "Barbtooth Wurm {5}{G} — Creature - Wurm",
+    "of": 2,
+    "then": 97
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Blood Artist",
+     "Choose targets",
+     "MAIN2"
+    ],
+    "say": "Azusa, 7 life",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Cast Rite of Consumption {1}{B}, Sacrifice a creature",
+    "of": 2,
+    "then": 99
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Rite of Consumption",
+     "Choose targets",
+     "MAIN2"
+    ],
+    "say": "Azusa, 2 life",
+    "of": 2,
+    "then": 100
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "Rite of Consumption",
+     "Sacrifice 1 to pay: Sacrifice a creature",
+     "MAIN2"
+    ],
+    "say": "Barbtooth Wurm {5}{G} — Creature - Wurm",
+    "of": 2,
+    "then": 101
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Blood Artist",
+     "Choose targets",
+     "MAIN2"
+    ],
+    "say": "Azusa, 2 life",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Blood Artist",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Azusa, 14 life",
+    "of": 2,
+    "then": 103
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Blood Artist",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Azusa, 14 life",
+    "of": 2,
+    "then": 104
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Blood Artist",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Azusa, 14 life",
+    "of": 2,
+    "then": 105
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Blood Artist",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Azusa, 14 life",
+    "of": 2,
+    "then": 106
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Blood Artist",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Azusa, 14 life",
+    "of": 2,
+    "then": 59
+   },
+   {
+    "ask": [
+     "confirm",
+     "Killing Wave",
+     "Pay to prevent an effect",
+     "MAIN1"
+    ],
+    "say": "Pay 4 life",
+    "of": 2,
+    "then": 108
+   },
+   {
+    "ask": [
+     "confirm",
+     "Killing Wave",
+     "Pay to prevent an effect",
+     "MAIN1"
+    ],
+    "if": {
+     "Pay 2 life": 109,
+     "Don't pay": 124
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Blood Artist",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Azusa, 12 life",
+    "of": 2,
+    "then": 110
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Blood Artist",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Azusa, 12 life",
+    "of": 2,
+    "then": 111
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Blood Artist",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Azusa, 12 life",
+    "of": 2,
+    "then": 112
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Blood Artist",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Azusa, 12 life",
+    "of": 2,
+    "then": 113
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority (go on to the next step)",
+    "of": 2,
+    "then": 114
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Barbtooth Wurm 6/4: Attack Azusa, 8 life, 1 untapped creature(s) / Blood Artist 0/1: Attack Azusa, 8 life, 1 untapped creature(s)",
+    "of": 4,
+    "then": 115
+   },
+   {
+    "ask": [
+     "declare_blockers",
+     "",
+     "Declare blockers: one choice for each creature that can block",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Hill Giant 3/3: Block Yidris's Blood Artist 0/1 (attacking you)": 116,
+     "Hill Giant 3/3: Block Yidris's Barbtooth Wurm 6/4 (attacking you)": 119,
+     "Hill Giant 3/3: Don't block": 120
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Blood Artist",
+     "Choose targets",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "Azusa, 2 life",
+    "of": 2,
+    "then": 117
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Cast Rite of Consumption {1}{B}, Sacrifice a creature",
+    "of": 2,
+    "then": 118
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Rite of Consumption",
+     "Choose targets",
+     "MAIN2"
+    ],
+    "say": "Azusa, 1 life",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Blood Artist",
+     "Choose targets",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "Azusa, 8 life",
+    "of": 2,
+    "then": 94
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Cast Rite of Consumption {1}{B}, Sacrifice a creature",
+    "of": 2,
+    "then": 121
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Rite of Consumption",
+     "Choose targets",
+     "MAIN2"
+    ],
+    "say": "Azusa, 2 life",
+    "of": 2,
+    "then": 122
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "Rite of Consumption",
+     "Sacrifice 1 to pay: Sacrifice a creature",
+     "MAIN2"
+    ],
+    "say": "Barbtooth Wurm {5}{G} — Creature - Wurm",
+    "of": 2,
+    "then": 123
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Blood Artist",
+     "Choose targets",
+     "MAIN2"
+    ],
+    "say": "Azusa, 2 life",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Blood Artist",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Azusa, 14 life",
+    "of": 2,
+    "then": 125
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Blood Artist",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Azusa, 14 life",
+    "of": 2,
+    "then": 126
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Blood Artist",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Azusa, 14 life",
+    "of": 2,
+    "then": 127
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Blood Artist",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Azusa, 14 life",
+    "of": 2,
+    "then": 128
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Blood Artist",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Azusa, 14 life",
+    "of": 2,
+    "then": 59
+   },
+   {
+    "ask": [
+     "confirm",
+     "Killing Wave",
+     "Pay to prevent an effect",
+     "MAIN1"
+    ],
+    "say": "Pay 4 life",
+    "of": 2,
+    "then": 130
+   },
+   {
+    "ask": [
+     "confirm",
+     "Killing Wave",
+     "Pay to prevent an effect",
+     "MAIN1"
+    ],
+    "if": {
+     "Pay 2 life": 131,
+     "Don't pay": 149
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Blood Artist",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Azusa, 12 life",
+    "of": 2,
+    "then": 132
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Blood Artist",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Azusa, 12 life",
+    "of": 2,
+    "then": 133
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Blood Artist",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Azusa, 12 life",
+    "of": 2,
+    "then": 134
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Blood Artist",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Azusa, 12 life",
+    "of": 2,
+    "then": 135
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority (go on to the next step)",
+    "of": 2,
+    "then": 136
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Barbtooth Wurm 6/4: Attack Azusa, 8 life, 1 untapped creature(s) / Blood Artist 0/1: Attack Azusa, 8 life, 1 untapped creature(s)",
+    "of": 4,
+    "then": 137
+   },
+   {
+    "ask": [
+     "declare_blockers",
+     "",
+     "Declare blockers: one choice for each creature that can block",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Horned Turtle 1/4: Block Yidris's Blood Artist 0/1 (attacking you)": 138,
+     "Horned Turtle 1/4: Block Yidris's Barbtooth Wurm 6/4 (attacking you)": 141,
+     "Horned Turtle 1/4: Don't block": 145
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Blood Artist",
+     "Choose targets",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "Azusa, 2 life",
+    "of": 2,
+    "then": 139
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Cast Rite of Consumption {1}{B}, Sacrifice a creature",
+    "of": 2,
+    "then": 140
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Rite of Consumption",
+     "Choose targets",
+     "MAIN2"
+    ],
+    "say": "Azusa, 1 life",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Blood Artist",
+     "Choose targets",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "Azusa, 8 life",
+    "of": 2,
+    "then": 142
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Cast Rite of Consumption {1}{B}, Sacrifice a creature",
+    "of": 2,
+    "then": 143
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Rite of Consumption",
+     "Choose targets",
+     "MAIN2"
+    ],
+    "say": "Azusa, 7 life",
+    "of": 2,
+    "then": 144
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "Rite of Consumption",
+     "Sacrifice 1 to pay: Sacrifice a creature",
+     "MAIN2"
+    ],
+    "say": "Barbtooth Wurm {5}{G} — Creature - Wurm",
+    "of": 2,
+    "then": 97
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Cast Rite of Consumption {1}{B}, Sacrifice a creature",
+    "of": 2,
+    "then": 146
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Rite of Consumption",
+     "Choose targets",
+     "MAIN2"
+    ],
+    "say": "Azusa, 2 life",
+    "of": 2,
+    "then": 147
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "Rite of Consumption",
+     "Sacrifice 1 to pay: Sacrifice a creature",
+     "MAIN2"
+    ],
+    "say": "Barbtooth Wurm {5}{G} — Creature - Wurm",
+    "of": 2,
+    "then": 148
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Blood Artist",
+     "Choose targets",
+     "MAIN2"
+    ],
+    "say": "Azusa, 2 life",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Blood Artist",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Azusa, 14 life",
+    "of": 2,
+    "then": 150
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Blood Artist",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Azusa, 14 life",
+    "of": 2,
+    "then": 151
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Blood Artist",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Azusa, 14 life",
+    "of": 2,
+    "then": 152
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Blood Artist",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Azusa, 14 life",
+    "of": 2,
+    "then": 153
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Blood Artist",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Azusa, 14 life",
+    "of": 2,
+    "then": 59
+   },
+   {
+    "ask": [
+     "confirm",
+     "Killing Wave",
+     "Pay to prevent an effect",
+     "MAIN1"
+    ],
+    "say": "Pay 4 life",
+    "of": 2,
+    "then": 155
+   },
+   {
+    "ask": [
+     "confirm",
+     "Killing Wave",
+     "Pay to prevent an effect",
+     "MAIN1"
+    ],
+    "if": {
+     "Pay 0 life": 156,
+     "Don't pay": 161
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Blood Artist",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Azusa, 14 life",
+    "of": 2,
+    "then": 157
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Blood Artist",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Azusa, 14 life",
+    "of": 2,
+    "then": 158
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Blood Artist",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Azusa, 14 life",
+    "of": 2,
+    "then": 159
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Blood Artist",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Azusa, 14 life",
+    "of": 2,
+    "then": 160
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Blood Artist",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Azusa, 14 life",
+    "of": 2,
+    "then": 59
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Blood Artist",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Azusa, 14 life",
+    "of": 2,
+    "then": 162
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Blood Artist",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Azusa, 14 life",
+    "of": 2,
+    "then": 163
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Blood Artist",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Azusa, 14 life",
+    "of": 2,
+    "then": 164
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Blood Artist",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Azusa, 14 life",
+    "of": 2,
+    "then": 165
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Blood Artist",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Azusa, 14 life",
+    "of": 2,
+    "then": 59
+   }
+  ],
+  "cards": [
+   "Killing Wave",
+   "Rite of Consumption"
+  ],
+  "library": "shown",
+  "runs": 66,
+  "opponents_questions": 12,
+  "whole": true
+ },
+ "source": {
+  "designed": "What Is It Worth to You",
+  "by": "claude"
+ },
+ "position": {
+  "names": [
+   "Yidris",
+   "Azusa"
+  ],
+  "round": 6,
+  "board": [
+   "activeplayer=p0",
+   "activephase=MAIN1",
+   "p0life=5",
+   "p0battlefield=Blood Artist;Hill Giant;Horned Turtle;Barbtooth Wurm;Swamp;Swamp;Swamp;Swamp;Swamp",
+   "p0hand=Killing Wave;Rite of Consumption",
+   "p0graveyard=",
+   "p0library=Swamp;Swamp;Swamp",
+   "p0exile=",
+   "p1life=14",
+   "p1battlefield=Centaur Courser;Hill Giant;Horned Turtle;Forest;Mountain;Island",
+   "p1hand=Forest",
+   "p1graveyard=",
+   "p1library=Island;Island;Island",
+   "p1exile=",
+   "p0command=Yidris, Maelstrom Wielder|IsCommander",
+   "p1command=Azusa, Lost but Seeking|IsCommander"
+  ],
+  "copies": [],
+  "commander_damage": [],
+  "commander_casts": [
+   {
+    "owner": 0,
+    "commander": "Yidris, Maelstrom Wielder",
+    "n": 4
+   },
+   {
+    "owner": 1,
+    "commander": "Azusa, Lost but Seeking",
+    "n": 4
+   }
+  ]
+ }
+}

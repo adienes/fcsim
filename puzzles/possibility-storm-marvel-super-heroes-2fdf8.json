@@ -1601,7 +1601,7 @@
      "MAIN1"
     ],
     "say": "Activate Swamp: {T}: Add {B}.",
-    "of": 3,
+    "of": 2,
     "then": 119
    },
    {
@@ -2317,7 +2317,7 @@
      "MAIN1"
     ],
     "say": "Activate Swamp: {T}: Add {B}.",
-    "of": 3,
+    "of": 2,
     "then": 184
    },
    {
@@ -3147,7 +3147,7 @@
      "MAIN1"
     ],
     "say": "Activate Swamp: {T}: Add {B}.",
-    "of": 3,
+    "of": 2,
     "then": 259
    },
    {

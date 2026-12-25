@@ -1,0 +1,1005 @@
+{
+ "id": "blitzkrieg-0792a",
+ "scored": "won if the game is won before an opponent takes a turn, or by its draw from an empty library",
+ "to_move": "Kynaios and Tiro of Meletis",
+ "commander": [
+  "Kynaios and Tiro of Meletis"
+ ],
+ "theme": "blitzkrieg",
+ "shown": {
+  "hands": true,
+  "library": true
+ },
+ "view": {
+  "turn": 1,
+  "round": 6,
+  "phase": "COMBAT_DECLARE_ATTACKERS",
+  "active_player": "Urza",
+  "priority_player": "Urza",
+  "viewer": "Kynaios and Tiro of Meletis",
+  "is_your_turn": false,
+  "players": [
+   {
+    "name": "Kynaios and Tiro of Meletis",
+    "life": 4,
+    "alive": true,
+    "hand_count": 4,
+    "library_count": 6,
+    "lands_played_this_turn": 0,
+    "max_land_plays": 1,
+    "command_zone": [
+     {
+      "id": 18,
+      "name": "Kynaios and Tiro of Meletis",
+      "mana_cost": "{R}{G}{W}{U}",
+      "mana_value": 4,
+      "types": "Legendary Creature - Human Soldier",
+      "is_commander": true,
+      "times_cast": 4,
+      "text": "At the beginning of your end step, draw a card. Each player may put a land card from their hand onto the battlefield, then each opponent who didn't draws a card."
+     }
+    ],
+    "battlefield": [
+     {
+      "id": 11,
+      "name": "Mountain",
+      "types": "Basic Land - Mountain",
+      "text": "({T}: Add {R}.)"
+     },
+     {
+      "id": 12,
+      "name": "Mountain",
+      "types": "Basic Land - Mountain",
+      "text": "({T}: Add {R}.)"
+     },
+     {
+      "id": 13,
+      "name": "Island",
+      "types": "Basic Land - Island",
+      "text": "({T}: Add {U}.)"
+     },
+     {
+      "id": 14,
+      "name": "Island",
+      "types": "Basic Land - Island",
+      "text": "({T}: Add {U}.)"
+     },
+     {
+      "id": 15,
+      "name": "Insectile Aberration",
+      "types": "Creature - Human Insect",
+      "text": "Flying",
+      "power": 3,
+      "toughness": 2,
+      "keywords": [
+       "Flying"
+      ]
+     },
+     {
+      "id": 16,
+      "name": "Kiln Fiend",
+      "types": "Creature - Elemental Beast",
+      "text": "Whenever you cast an instant or sorcery spell, Kiln Fiend gets +3/+0 until end of turn.",
+      "power": 1,
+      "toughness": 2
+     },
+     {
+      "id": 17,
+      "name": "Nivix Cyclops",
+      "types": "Creature - Cyclops",
+      "text": "Defender\\nWhenever you cast an instant or sorcery spell, Nivix Cyclops gets +3/+0 until end of turn and can attack this turn as though it didn't have defender.",
+      "power": 1,
+      "toughness": 4,
+      "keywords": [
+       "Defender"
+      ]
+     }
+    ],
+    "lands_total": 4,
+    "lands_untapped": 4,
+    "mana_available": 4,
+    "mana_sources": [
+     "Mountain: {T}: Add {R}.",
+     "Mountain: {T}: Add {R}.",
+     "Island: {T}: Add {U}.",
+     "Island: {T}: Add {U}."
+    ],
+    "graveyard": [],
+    "graveyard_count": 0,
+    "known_library": [
+     {
+      "name": "Brainstorm",
+      "from_top": 1
+     },
+     {
+      "name": "Swiftwater Cliffs",
+      "from_bottom": 1
+     },
+     {
+      "name": "Apostle's Blessing",
+      "from_top": 2
+     },
+     {
+      "name": "Echoing Truth",
+      "from_bottom": 2
+     },
+     {
+      "name": "Mutagenic Growth",
+      "from_top": 3
+     },
+     {
+      "name": "Temur Battle Rage",
+      "from_bottom": 3
+     }
+    ]
+   },
+   {
+    "name": "Urza",
+    "life": 52,
+    "alive": true,
+    "hand_count": 0,
+    "library_count": 10,
+    "lands_played_this_turn": 0,
+    "max_land_plays": 1,
+    "command_zone": [
+     {
+      "id": 36,
+      "name": "Urza, Lord High Artificer",
+      "mana_cost": "{2}{U}{U}",
+      "mana_value": 4,
+      "types": "Legendary Creature - Human Artificer",
+      "is_commander": true,
+      "times_cast": 4,
+      "text": "When Urza, Lord High Artificer enters, create a 0/0 colorless Construct artifact creature token with \"This token gets +1/+1 for each artifact you control.\"\\nTap an untapped artifact you control: Add {U}.\\n{5}: Shuffle your library, then exile the top card. Until end of turn, you may play that card without paying its mana cost."
+     }
+    ],
+    "battlefield": [
+     {
+      "id": 31,
+      "name": "Gurmag Angler",
+      "types": "Creature - Zombie Fish",
+      "text": "Delve (Each card you exile from your graveyard while casting this spell pays for {1}.)",
+      "power": 7,
+      "toughness": 7,
+      "keywords": [
+       "Delve",
+       "Vigilance"
+      ],
+      "counters": {
+       "+1/+0": 1
+      }
+     },
+     {
+      "id": 32,
+      "name": "Dragon Scales",
+      "types": "Enchantment - Aura",
+      "text": "Enchant creature\\nEnchanted creature gets +1/+2 and has vigilance.\\nWhen a creature with mana value 6 or greater enters, you may return Dragon Scales from your graveyard to the battlefield attached to that creature.",
+      "attached_to": "Gurmag Angler",
+      "attached_to_id": 31,
+      "keywords": [
+       "Enchant:Creature"
+      ]
+     },
+     {
+      "id": 33,
+      "name": "Goblin Bushwhacker",
+      "types": "Creature - Goblin Warrior",
+      "text": "Kicker {R} (You may pay an additional {R} as you cast this spell.)\\nWhen Goblin Bushwhacker enters, if it was kicked, creatures you control get +1/+0 and gain haste until end of turn.",
+      "tapped": true,
+      "power": 2,
+      "toughness": 1,
+      "keywords": [
+       "Kicker:R"
+      ],
+      "counters": {
+       "+1/+0": 1
+      }
+     },
+     {
+      "id": 34,
+      "name": "Perilous Myr",
+      "types": "Artifact Creature - Phyrexian Myr",
+      "text": "When Perilous Myr dies, it deals 2 damage to any target.",
+      "tapped": true,
+      "power": 2,
+      "toughness": 1,
+      "counters": {
+       "+1/+0": 1
+      }
+     },
+     {
+      "id": 35,
+      "name": "Perilous Myr",
+      "types": "Artifact Creature - Phyrexian Myr",
+      "text": "When Perilous Myr dies, it deals 2 damage to any target.",
+      "tapped": true,
+      "power": 2,
+      "toughness": 1,
+      "counters": {
+       "+1/+0": 1
+      }
+     }
+    ],
+    "lands_total": 0,
+    "lands_untapped": 0,
+    "mana_available": 0,
+    "graveyard": [],
+    "graveyard_count": 0
+   }
+  ],
+  "hand": [
+   {
+    "id": 1,
+    "name": "Twin Bolt",
+    "mana_cost": "{1}{R}",
+    "mana_value": 2,
+    "types": "Instant",
+    "oracle_text": "Twin Bolt deals 2 damage divided as you choose among one or two targets."
+   },
+   {
+    "id": 2,
+    "name": "Hydroblast",
+    "mana_cost": "{U}",
+    "mana_value": 1,
+    "types": "Instant",
+    "oracle_text": "Choose one —\\n• Counter target spell if it's red.\\n• Destroy target permanent if it's red."
+   },
+   {
+    "id": 3,
+    "name": "Borrowed Hostility",
+    "mana_cost": "{R}",
+    "mana_value": 1,
+    "types": "Instant",
+    "oracle_text": "Escalate {3} (Pay this cost for each mode chosen beyond the first.)\\nChoose one or both —\\n• Target creature gets +3/+0 until end of turn.\\n• Target creature gains first strike until end of turn."
+   },
+   {
+    "id": 4,
+    "name": "Gush",
+    "mana_cost": "{4}{U}",
+    "mana_value": 5,
+    "types": "Instant",
+    "oracle_text": "You may return two Islands you control to their owner's hand rather than pay this spell's mana cost.\\nDraw two cards."
+   }
+  ],
+  "stack": [],
+  "combat": [
+   {
+    "attacker_id": 33,
+    "attacker": "Goblin Bushwhacker",
+    "controller": "Urza",
+    "power": 2,
+    "toughness": 1,
+    "defender": "Kynaios and Tiro of Meletis",
+    "blockers": [],
+    "blocked": false
+   },
+   {
+    "attacker_id": 34,
+    "attacker": "Perilous Myr",
+    "controller": "Urza",
+    "power": 2,
+    "toughness": 1,
+    "defender": "Kynaios and Tiro of Meletis",
+    "blockers": [],
+    "blocked": false
+   },
+   {
+    "attacker_id": 35,
+    "attacker": "Perilous Myr",
+    "controller": "Urza",
+    "power": 2,
+    "toughness": 1,
+    "defender": "Kynaios and Tiro of Meletis",
+    "blockers": [],
+    "blocked": false
+   },
+   {
+    "attacker_id": 31,
+    "attacker": "Gurmag Angler",
+    "controller": "Urza",
+    "power": 7,
+    "toughness": 7,
+    "defender": "Kynaios and Tiro of Meletis",
+    "blockers": [],
+    "blocked": false
+   }
+  ],
+  "recent_log": [],
+  "log_size": 5,
+  "known_texts": {
+   "Brainstorm": "{U} [Instant] Draw three cards, then put two cards from your hand on top of your library in any order.",
+   "Apostle's Blessing": "{1}{W/P} [Instant] ({W/P} can be paid with either {W} or 2 life.)\\nTarget artifact or creature you control gains protection from artifacts or from the color of your choice until end of turn.",
+   "Mutagenic Growth": "{G/P} [Instant] ({G/P} can be paid with either {G} or 2 life.)\\nTarget creature gets +2/+2 until end of turn.",
+   "Temur Battle Rage": "{1}{R} [Instant] Target creature gains double strike until end of turn.\\nFerocious — That creature also gains trample until end of turn if you control a creature with power 4 or greater.",
+   "Echoing Truth": "{1}{U} [Instant] Return target nonland permanent and all other permanents with the same name as that permanent to their owners' hands.",
+   "Swiftwater Cliffs": "[Land] Swiftwater Cliffs enters tapped.\\nWhen Swiftwater Cliffs enters, you gain 1 life.\\n{T}: Add {U} or {R}."
+  }
+ },
+ "kind": {
+  "opponents": 1,
+  "their_life": {
+   "Urza": 52
+  },
+  "won_by": [
+   "combat damage"
+  ],
+  "plays": 13,
+  "questions": 39,
+  "extra_turns": 0,
+  "shuffles": 0,
+  "attack_wins": "no",
+  "forge_ai_wins_unopposed": false,
+  "random_wins_unopposed": "0/20"
+ },
+ "measure": {},
+ "proof": {
+  "book": [
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Urza's turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Pass priority",
+    "of": 5,
+    "then": 1
+   },
+   {
+    "ask": [
+     "declare_blockers",
+     "",
+     "Declare blockers: one choice for each creature that can block",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Insectile Aberration 3/2 [Flying]: Block Urza's Perilous Myr 2/1 #1 (attacking you) / Kiln Fiend 1/2: Block Urza's Gurmag Angler 7/7 [Delve, Vigilance] (attacking you) / Nivix Cyclops 1/4 [Defender]: Block Urza's Goblin Bushwhacker 2/1 [Kicker:R] (attacking you)",
+    "of": 60,
+    "then": 2
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Urza's turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Cast Twin Bolt {1}{R}",
+    "of": 5,
+    "then": 3
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Twin Bolt",
+     "Choose targets",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Insectile Aberration 3/2 (yours, Battlefield)",
+    "of": 45,
+    "then": 4
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "",
+     "Order your simultaneous triggers: list all of them, the first to resolve first",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Kiln Fiend (trigger) / Nivix Cyclops (trigger)",
+    "of": 1,
+    "then": 5
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Urza's turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pass priority",
+    "of": 4,
+    "then": 6
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Urza's turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pass priority",
+    "of": 4,
+    "then": 7
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Urza's turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pass priority",
+    "of": 4,
+    "then": 8
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Urza's turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Cast Borrowed Hostility {R}",
+    "of": 4,
+    "then": 9
+   },
+   {
+    "ask": [
+     "choose_modes",
+     "Borrowed Hostility",
+     "Choose modes",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Target creature gains first strike until end of turn.",
+    "of": 3,
+    "then": 10
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Borrowed Hostility",
+     "Choose targets",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Kiln Fiend 4/2 (yours, Battlefield)",
+    "of": 6,
+    "then": 11
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "",
+     "Order your simultaneous triggers: list all of them, the first to resolve first",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Kiln Fiend (trigger) / Nivix Cyclops (trigger)",
+    "of": 1,
+    "then": 12
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Urza's turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 13
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Urza's turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 14
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Urza's turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 15
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Urza's turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 16
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Urza's turn: choose a play or pass",
+     "COMBAT_FIRST_STRIKE_DAMAGE"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 17
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Urza's turn: choose a play or pass",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 18
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Urza's turn: choose a play or pass",
+     "COMBAT_END"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 19
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Urza's turn: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 20
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Urza's turn: choose a play or pass",
+     "END_OF_TURN"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 21
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Activate Island: {T}: Add {U}.",
+    "of": 6,
+    "then": 22
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Activate Island: {T}: Add {U}.",
+    "of": 6,
+    "then": 23
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Gush with AltCost {0}, Return two Islands you control to their owner's hand",
+    "of": 5,
+    "then": 24
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "",
+     "Order your simultaneous triggers: list all of them, the first to resolve first",
+     "MAIN1"
+    ],
+    "say": "Kiln Fiend (trigger) / Nivix Cyclops (trigger)",
+    "of": 1,
+    "then": 25
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 4,
+    "then": 26
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 4,
+    "then": 27
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 4,
+    "then": 28
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Brainstorm {U}",
+    "of": 6,
+    "then": 29
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "",
+     "Order your simultaneous triggers: list all of them, the first to resolve first",
+     "MAIN1"
+    ],
+    "say": "Kiln Fiend (trigger) / Nivix Cyclops (trigger)",
+    "of": 1,
+    "then": 30
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 31
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 32
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 33
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "Brainstorm",
+     "Select a card from your hand (1 / 2)",
+     "MAIN1"
+    ],
+    "say": "Apostle's Blessing {1}{W/P} — Instant",
+    "of": 7,
+    "then": 34
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "Brainstorm",
+     "Select a card from your hand (2 / 2)",
+     "MAIN1"
+    ],
+    "say": "Echoing Truth {1}{U} — Instant",
+    "of": 6,
+    "then": 35
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Play Swiftwater Cliffs",
+    "of": 7,
+    "then": 36
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 4,
+    "then": 37
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Mutagenic Growth {G/P}",
+    "of": 5,
+    "then": 38
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Mutagenic Growth",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Kiln Fiend 7/2 (yours, Battlefield)",
+    "of": 3,
+    "then": 39
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "",
+     "Order your simultaneous triggers: list all of them, the first to resolve first",
+     "MAIN1"
+    ],
+    "say": "Kiln Fiend (trigger) / Nivix Cyclops (trigger)",
+    "of": 1,
+    "then": 40
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 4,
+    "then": 41
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 4,
+    "then": 42
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 4,
+    "then": 43
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Activate Mountain: {T}: Add {R}.",
+    "of": 4,
+    "then": 44
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Activate Mountain: {T}: Add {R}.",
+    "of": 4,
+    "then": 45
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Temur Battle Rage {1}{R}",
+    "of": 3,
+    "then": 46
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Temur Battle Rage",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Kiln Fiend 12/4 (yours, Battlefield)",
+    "of": 3,
+    "then": 47
+   },
+   {
+    "ask": [
+     "choose_modes",
+     "Temur Battle Rage",
+     "Which of your floating mana pays {1}{R}",
+     "MAIN1"
+    ],
+    "say": "Pay with {R}{R}, keep {U}",
+    "of": 2,
+    "then": 48
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "",
+     "Order your simultaneous triggers: list all of them, the first to resolve first",
+     "MAIN1"
+    ],
+    "say": "Kiln Fiend (trigger) / Nivix Cyclops (trigger)",
+    "of": 1,
+    "then": 49
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 50
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 51
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 52
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Hydroblast {U}",
+    "of": 2,
+    "then": 53
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "",
+     "Order your simultaneous triggers: list all of them, the first to resolve first",
+     "MAIN1"
+    ],
+    "say": "Kiln Fiend (trigger) / Nivix Cyclops (trigger)",
+    "of": 1,
+    "then": 54
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Kiln Fiend 18/4 [Double Strike, Trample]: Attack Urza, 52 life, 0 untapped creature(s) / Nivix Cyclops 16/4 [Defender]: Attack Urza, 52 life, 0 untapped creature(s)",
+    "of": 4,
+    "then": -1
+   }
+  ],
+  "cards": [
+   "Borrowed Hostility",
+   "Brainstorm",
+   "Gush",
+   "Hydroblast",
+   "Island",
+   "Mountain",
+   "Mutagenic Growth",
+   "Swiftwater Cliffs",
+   "Temur Battle Rage",
+   "Twin Bolt"
+  ],
+  "library": "shown",
+  "runs": 3,
+  "opponents_questions": 0,
+  "whole": true
+ },
+ "source": {
+  "published": "Pauper Puzzles 5: blitzkrieg",
+  "url": "https://pauperpuzzles.wordpress.com/"
+ },
+ "position": {
+  "names": [
+   "Kynaios and Tiro of Meletis",
+   "Urza"
+  ],
+  "round": 6,
+  "board": [
+   "activeplayer=p1",
+   "activephase=COMBAT_DECLARE_ATTACKERS",
+   "p0life=4",
+   "p0battlefield=Mountain;Mountain;Island;Island;Insectile Aberration|Transformed;Kiln Fiend;Nivix Cyclops",
+   "p0hand=Twin Bolt;Hydroblast;Borrowed Hostility;Gush",
+   "p0graveyard=",
+   "p0library=Brainstorm;Apostle's Blessing;Mutagenic Growth;Temur Battle Rage;Echoing Truth;Swiftwater Cliffs",
+   "p0exile=",
+   "p1life=52",
+   "p1battlefield=Gurmag Angler|Id:18|Counters:P1P0=1|Attacking;Dragon Scales|AttachedTo:18;Goblin Bushwhacker|Tapped|Counters:P1P0=1|Attacking;Perilous Myr|Tapped|Counters:P1P0=1|Attacking;Perilous Myr|Tapped|Counters:P1P0=1|Attacking",
+   "p1hand=",
+   "p1graveyard=",
+   "p1library=Plains;Island;Swamp;Mountain;Forest;Plains;Island;Swamp;Mountain;Forest",
+   "p1exile=",
+   "p0command=Kynaios and Tiro of Meletis|IsCommander",
+   "p1command=Urza, Lord High Artificer|IsCommander"
+  ],
+  "copies": [],
+  "commander_damage": [],
+  "commander_casts": [
+   {
+    "owner": 0,
+    "commander": "Kynaios and Tiro of Meletis",
+    "n": 4
+   },
+   {
+    "owner": 1,
+    "commander": "Urza, Lord High Artificer",
+    "n": 4
+   }
+  ],
+  "tap_by_hand": true,
+  "opening": []
+ }
+}

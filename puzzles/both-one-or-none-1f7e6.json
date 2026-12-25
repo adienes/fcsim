@@ -1,0 +1,649 @@
+{
+ "id": "both-one-or-none-1f7e6",
+ "scored": "won if the game is won before an opponent takes a turn, or by its draw from an empty library",
+ "to_move": "Muldrotha",
+ "commander": [
+  "Muldrotha, the Gravetide"
+ ],
+ "theme": "both one or none",
+ "shown": {
+  "hands": true,
+  "library": true
+ },
+ "view": {
+  "turn": 1,
+  "round": 6,
+  "phase": "END_OF_TURN",
+  "active_player": "Azusa",
+  "priority_player": "Azusa",
+  "viewer": "Muldrotha",
+  "is_your_turn": false,
+  "players": [
+   {
+    "name": "Muldrotha",
+    "life": 6,
+    "alive": true,
+    "hand_count": 5,
+    "library_count": 2,
+    "lands_played_this_turn": 0,
+    "max_land_plays": 1,
+    "command_zone": [
+     {
+      "id": 21,
+      "name": "Muldrotha, the Gravetide",
+      "mana_cost": "{3}{B}{G}{U}",
+      "mana_value": 6,
+      "types": "Legendary Creature - Elemental Avatar",
+      "is_commander": true,
+      "times_cast": 4,
+      "text": "During each of your turns, you may play a land and cast a permanent spell of each permanent type from your graveyard. (If a card has multiple permanent types, choose one as you play it.)"
+     }
+    ],
+    "battlefield": [
+     {
+      "id": 8,
+      "name": "Sultai Emissary",
+      "types": "Creature - Zombie Warrior",
+      "text": "When Sultai Emissary dies, manifest the top card of your library. (Put that card onto the battlefield face down as a 2/2 creature. Turn it face up any time for its mana cost if it's a creature card.)",
+      "power": 1,
+      "toughness": 1
+     },
+     {
+      "id": 9,
+      "name": "Icefeather Aven",
+      "types": "Creature - Bird Shaman",
+      "text": "Flying\\nMorph {1}{G}{U} (You may cast this card face down as a 2/2 creature for {3}. Turn it face up any time for its morph cost.)\\nWhen Icefeather Aven is turned face up, you may return another target creature to its owner's hand.",
+      "power": 2,
+      "toughness": 2,
+      "keywords": [
+       "Flying",
+       "Morph:1 G U"
+      ]
+     },
+     {
+      "id": 10,
+      "name": "Ghostfire Blade",
+      "types": "Artifact - Equipment",
+      "text": "Equipped creature gets +2/+2.\\nEquip {3}\\nGhostfire Blade's equip ability costs {2} less to activate if it targets a colorless creature.",
+      "keywords": [
+       "Equip:3"
+      ]
+     },
+     {
+      "id": 11,
+      "name": "Sultai Ascendancy",
+      "types": "Enchantment",
+      "text": "At the beginning of your upkeep, surveil 2. (Look at the top two cards of your library, then put any number of them into your graveyard and the rest on top of your library in any order.)"
+     },
+     {
+      "id": 12,
+      "name": "Island",
+      "types": "Basic Land - Island",
+      "text": "({T}: Add {U}.)",
+      "tapped": true
+     },
+     {
+      "id": 13,
+      "name": "Island",
+      "types": "Basic Land - Island",
+      "text": "({T}: Add {U}.)",
+      "tapped": true
+     },
+     {
+      "id": 14,
+      "name": "Island",
+      "types": "Basic Land - Island",
+      "text": "({T}: Add {U}.)",
+      "tapped": true
+     },
+     {
+      "id": 15,
+      "name": "Swamp",
+      "types": "Basic Land - Swamp",
+      "text": "({T}: Add {B}.)",
+      "tapped": true
+     },
+     {
+      "id": 16,
+      "name": "Swamp",
+      "types": "Basic Land - Swamp",
+      "text": "({T}: Add {B}.)",
+      "tapped": true
+     },
+     {
+      "id": 17,
+      "name": "Swamp",
+      "types": "Basic Land - Swamp",
+      "text": "({T}: Add {B}.)",
+      "tapped": true
+     },
+     {
+      "id": 18,
+      "name": "Forest",
+      "types": "Basic Land - Forest",
+      "text": "({T}: Add {G}.)",
+      "tapped": true
+     },
+     {
+      "id": 19,
+      "name": "Forest",
+      "types": "Basic Land - Forest",
+      "text": "({T}: Add {G}.)",
+      "tapped": true
+     },
+     {
+      "id": 20,
+      "name": "Jungle Hollow",
+      "types": "Land",
+      "text": "Jungle Hollow enters tapped.\\nWhen Jungle Hollow enters, you gain 1 life.\\n{T}: Add {B} or {G}.",
+      "tapped": true
+     }
+    ],
+    "lands_total": 9,
+    "lands_untapped": 0,
+    "mana_available": 0,
+    "graveyard": [],
+    "graveyard_count": 0,
+    "known_library": [
+     {
+      "name": "Ruthless Ripper",
+      "from_top": 1
+     },
+     {
+      "name": "Gurmag Swiftwing",
+      "from_bottom": 1
+     }
+    ]
+   },
+   {
+    "name": "Azusa",
+    "life": 8,
+    "alive": true,
+    "hand_count": 0,
+    "library_count": 10,
+    "lands_played_this_turn": 0,
+    "max_land_plays": 1,
+    "command_zone": [
+     {
+      "id": 47,
+      "name": "Azusa, Lost but Seeking",
+      "mana_cost": "{2}{G}",
+      "mana_value": 3,
+      "types": "Legendary Creature - Human Monk",
+      "is_commander": true,
+      "times_cast": 4,
+      "text": "You may play two additional lands on each of your turns."
+     }
+    ],
+    "battlefield": [
+     {
+      "id": 34,
+      "name": "Horde Ambusher",
+      "types": "Creature - Human Berserker",
+      "text": "Whenever Horde Ambusher blocks, it deals 1 damage to you.\\nMorph—Reveal a red card in your hand. (You may cast this card face down as a 2/2 creature for {3}. Turn it face up any time for its morph cost.)\\nWhen Horde Ambusher is turned face up, target creature can't block this turn.",
+      "power": 2,
+      "toughness": 2,
+      "keywords": [
+       "Morph:Reveal<1/Card.Red/red>"
+      ]
+     },
+     {
+      "id": 35,
+      "name": "Sage-Eye Harrier",
+      "types": "Creature - Bird Warrior",
+      "text": "Flying\\nMorph {3}{W} (You may cast this card face down as a 2/2 creature for {3}. Turn it face up any time for its morph cost.)",
+      "power": 1,
+      "toughness": 5,
+      "keywords": [
+       "Flying",
+       "Morph:3 W"
+      ]
+     },
+     {
+      "id": 36,
+      "name": "Mardu Warshrieker",
+      "types": "Creature - Orc Shaman",
+      "text": "Raid — When Mardu Warshrieker enters, if you attacked this turn, add {R}{W}{B}.",
+      "power": 3,
+      "toughness": 3
+     },
+     {
+      "id": 37,
+      "name": "Archfiend of Depravity",
+      "types": "Creature - Demon",
+      "text": "Flying\\nAt the beginning of each opponent's end step, that player chooses up to two creatures they control, then sacrifices the rest.",
+      "power": 5,
+      "toughness": 4,
+      "keywords": [
+       "Flying"
+      ]
+     },
+     {
+      "id": 38,
+      "name": "Plains",
+      "types": "Basic Land - Plains",
+      "text": "({T}: Add {W}.)",
+      "tapped": true
+     },
+     {
+      "id": 39,
+      "name": "Plains",
+      "types": "Basic Land - Plains",
+      "text": "({T}: Add {W}.)",
+      "tapped": true
+     },
+     {
+      "id": 40,
+      "name": "Plains",
+      "types": "Basic Land - Plains",
+      "text": "({T}: Add {W}.)",
+      "tapped": true
+     },
+     {
+      "id": 41,
+      "name": "Swamp",
+      "types": "Basic Land - Swamp",
+      "text": "({T}: Add {B}.)",
+      "tapped": true
+     },
+     {
+      "id": 42,
+      "name": "Swamp",
+      "types": "Basic Land - Swamp",
+      "text": "({T}: Add {B}.)",
+      "tapped": true
+     },
+     {
+      "id": 43,
+      "name": "Swamp",
+      "types": "Basic Land - Swamp",
+      "text": "({T}: Add {B}.)",
+      "tapped": true
+     },
+     {
+      "id": 44,
+      "name": "Mountain",
+      "types": "Basic Land - Mountain",
+      "text": "({T}: Add {R}.)",
+      "tapped": true
+     },
+     {
+      "id": 45,
+      "name": "Mountain",
+      "types": "Basic Land - Mountain",
+      "text": "({T}: Add {R}.)",
+      "tapped": true
+     },
+     {
+      "id": 46,
+      "name": "Mountain",
+      "types": "Basic Land - Mountain",
+      "text": "({T}: Add {R}.)",
+      "tapped": true
+     }
+    ],
+    "lands_total": 9,
+    "lands_untapped": 0,
+    "mana_available": 0,
+    "graveyard": [],
+    "graveyard_count": 0
+   }
+  ],
+  "hand": [
+   {
+    "id": 1,
+    "name": "Savage Punch",
+    "mana_cost": "{1}{G}",
+    "mana_value": 2,
+    "types": "Sorcery",
+    "oracle_text": "Target creature you control fights target creature you don't control.\\nFerocious — The creature you control gets +2/+2 until end of turn before it fights if you control a creature with power 4 or greater."
+   },
+   {
+    "id": 2,
+    "name": "Ancestral Vengeance",
+    "mana_cost": "{B}{B}",
+    "mana_value": 2,
+    "types": "Enchantment - Aura",
+    "oracle_text": "Enchant creature\\nWhen Ancestral Vengeance enters, put a +1/+1 counter on target creature you control.\\nEnchanted creature gets -1/-1."
+   },
+   {
+    "id": 3,
+    "name": "Murderous Cut",
+    "mana_cost": "{4}{B}",
+    "mana_value": 5,
+    "types": "Instant",
+    "oracle_text": "Delve (Each card you exile from your graveyard while casting this spell pays for {1}.)\\nDestroy target creature."
+   },
+   {
+    "id": 4,
+    "name": "Will of the Naga",
+    "mana_cost": "{4}{U}{U}",
+    "mana_value": 6,
+    "types": "Instant",
+    "oracle_text": "Delve (Each card you exile from your graveyard while casting this spell pays for {1}.)\\nTap up to two target creatures. Those creatures don't untap during their controller's next untap step."
+   },
+   {
+    "id": 5,
+    "name": "Windstorm",
+    "mana_cost": "{X}{G}",
+    "mana_value": 1,
+    "types": "Instant",
+    "oracle_text": "Windstorm deals X damage to each creature with flying."
+   }
+  ],
+  "stack": [],
+  "recent_log": [],
+  "log_size": 4,
+  "known_texts": {
+   "Ruthless Ripper": "{B} [Creature - Human Assassin 1/1] Deathtouch\\nMorph—Reveal a black card in your hand. (You may cast this card face down as a 2/2 creature for {3}. Turn it face up any time for its morph cost.)\\nWhen Ruthless Ripper is turned face up, target player loses 2 life.",
+   "Gurmag Swiftwing": "{1}{B} [Creature - Bat 1/2] Flying, first strike, haste"
+  }
+ },
+ "kind": {
+  "opponents": 1,
+  "their_life": {
+   "Azusa": 8
+  },
+  "won_by": [
+   "combat damage"
+  ],
+  "plays": 6,
+  "questions": 13,
+  "extra_turns": 0,
+  "shuffles": 0,
+  "attack_wins": "no",
+  "forge_ai_wins_unopposed": false,
+  "random_wins_unopposed": "0/20"
+ },
+ "measure": {},
+ "proof": {
+  "book": [
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "UPKEEP"
+    ],
+    "say": "Pass priority",
+    "of": 4,
+    "then": 1
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "",
+     "Surveil 2: choose the cards to keep on top of your library, in order from the top; the rest go into your graveyard",
+     "UPKEEP"
+    ],
+    "say": "Ruthless Ripper {B} — Creature - Human Assassin / Gurmag Swiftwing {1}{B} — Creature - Bat",
+    "of": 5,
+    "then": 2
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Ancestral Vengeance {B}{B}",
+    "of": 9,
+    "then": 3
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Ancestral Vengeance",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Sultai Emissary 1/1 (yours, Battlefield)",
+    "of": 6,
+    "then": 4
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 4,
+    "then": 5
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "",
+     "Order your simultaneous triggers: list all of them, the first to resolve first",
+     "MAIN1"
+    ],
+    "say": "Ancestral Vengeance (trigger) / Sultai Emissary (trigger)",
+    "of": 1,
+    "then": 6
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 4,
+    "then": 7
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 4,
+    "then": 8
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Activate Ghostfire Blade: Equip {3} ({3}: Attach to target creature you control. Equip only as a sorcery.)",
+    "of": 9,
+    "then": 9
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Ghostfire Blade",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Gurmag Swiftwing (face down) 2/2 (yours, Battlefield)",
+    "of": 2,
+    "then": 10
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 5,
+    "then": 11
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Savage Punch {1}{G}",
+    "of": 9,
+    "then": 12
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Savage Punch",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Gurmag Swiftwing (face down) 4/4 (yours, Battlefield)",
+    "of": 2,
+    "then": 13
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Savage Punch",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Sage-Eye Harrier 1/5 (Azusa's, Battlefield)",
+    "of": 4,
+    "then": 14
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 5,
+    "then": 15
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Murderous Cut {4}{B}",
+    "of": 8,
+    "then": 16
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Murderous Cut",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Archfiend of Depravity 5/4 (Azusa's, Battlefield)",
+    "of": 5,
+    "then": 17
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "Murderous Cut",
+     "Delve: exile up to 3 card(s) from your graveyard, each paying {1}",
+     "MAIN1"
+    ],
+    "say": "Ancestral Vengeance {B}{B} — Enchantment - Aura / Savage Punch {1}{G} — Sorcery / Sultai Emissary {1}{B} — Creature - Zombie Warrior",
+    "of": 8,
+    "then": 18
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 19
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Activate Gurmag Swiftwing (face down): Unmanifest {1}{B} (Turn this face up any time for its manacost cost.)",
+    "of": 4,
+    "then": 20
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Gurmag Swiftwing 5/6 [First Strike, Flying, Haste]: Attack Azusa, 8 life, 2 untapped creature(s) / Icefeather Aven 3/3 [Flying, Morph:1 G U]: Attack Azusa, 8 life, 2 untapped creature(s)",
+    "of": 4,
+    "then": -1
+   }
+  ],
+  "cards": [
+   "Ancestral Vengeance",
+   "Ghostfire Blade",
+   "Gurmag Swiftwing",
+   "Murderous Cut",
+   "Savage Punch"
+  ],
+  "library": "shown",
+  "runs": 3,
+  "opponents_questions": 0,
+  "whole": true
+ },
+ "source": {
+  "published": "Perplexing Chimera 35: both one or none",
+  "url": "https://perplexingchimera.com/"
+ },
+ "position": {
+  "names": [
+   "Muldrotha",
+   "Azusa"
+  ],
+  "round": 6,
+  "board": [
+   "activeplayer=p1",
+   "activephase=END_OF_TURN",
+   "p0life=6",
+   "p0battlefield=Sultai Emissary;Icefeather Aven;Ghostfire Blade;Sultai Ascendancy;Island|Tapped;Island|Tapped;Island|Tapped;Swamp|Tapped;Swamp|Tapped;Swamp|Tapped;Forest|Tapped;Forest|Tapped;Jungle Hollow|Tapped",
+   "p0hand=Savage Punch;Ancestral Vengeance;Murderous Cut;Will of the Naga;Windstorm",
+   "p0graveyard=",
+   "p0library=Ruthless Ripper;Gurmag Swiftwing",
+   "p0exile=",
+   "p1life=8",
+   "p1battlefield=Horde Ambusher;Sage-Eye Harrier;Mardu Warshrieker;Archfiend of Depravity;Plains|Tapped;Plains|Tapped;Plains|Tapped;Swamp|Tapped;Swamp|Tapped;Swamp|Tapped;Mountain|Tapped;Mountain|Tapped;Mountain|Tapped",
+   "p1hand=",
+   "p1graveyard=",
+   "p1library=Plains;Island;Swamp;Mountain;Forest;Plains;Island;Swamp;Mountain;Forest",
+   "p1exile=",
+   "p0command=Muldrotha, the Gravetide|IsCommander",
+   "p1command=Azusa, Lost but Seeking|IsCommander"
+  ],
+  "copies": [],
+  "commander_damage": [],
+  "commander_casts": [
+   {
+    "owner": 0,
+    "commander": "Muldrotha, the Gravetide",
+    "n": 4
+   },
+   {
+    "owner": 1,
+    "commander": "Azusa, Lost but Seeking",
+    "n": 4
+   }
+  ],
+  "opening": []
+ }
+}

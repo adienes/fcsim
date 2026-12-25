@@ -1,0 +1,936 @@
+{
+ "id": "scenario-63972",
+ "scored": "won if the game is won before an opponent takes a turn, or by its draw from an empty library",
+ "to_move": "Kenrith",
+ "commander": [
+  "Kenrith, the Returned King"
+ ],
+ "theme": "Scenario 1",
+ "shown": {
+  "hands": true,
+  "library": true
+ },
+ "view": {
+  "turn": 1,
+  "round": 6,
+  "phase": "MAIN1",
+  "active_player": "Kenrith",
+  "priority_player": "Kenrith",
+  "viewer": "Kenrith",
+  "is_your_turn": true,
+  "players": [
+   {
+    "name": "Kenrith",
+    "life": 1,
+    "alive": true,
+    "hand_count": 45,
+    "library_count": 5,
+    "lands_played_this_turn": 0,
+    "max_land_plays": 1,
+    "command_zone": [
+     {
+      "id": 61,
+      "name": "Kenrith, the Returned King",
+      "mana_cost": "{4}{W}",
+      "mana_value": 5,
+      "types": "Legendary Creature - Human Noble",
+      "is_commander": true,
+      "times_cast": 4,
+      "text": "{R}: All creatures gain trample and haste until end of turn.\\n{1}{G}: Put a +1/+1 counter on target creature.\\n{2}{W}: Target player gains 5 life.\\n{3}{U}: Target player draws a card.\\n{4}{B}: Put target creature card from a graveyard onto the battlefield under its owner's control."
+     }
+    ],
+    "battlefield": [
+     {
+      "id": 51,
+      "name": "Plains",
+      "types": "Basic Land - Plains",
+      "text": "({T}: Add {W}.)"
+     },
+     {
+      "id": 52,
+      "name": "Plains",
+      "types": "Basic Land - Plains",
+      "text": "({T}: Add {W}.)"
+     },
+     {
+      "id": 53,
+      "name": "Island",
+      "types": "Basic Land - Island",
+      "text": "({T}: Add {U}.)"
+     },
+     {
+      "id": 54,
+      "name": "Island",
+      "types": "Basic Land - Island",
+      "text": "({T}: Add {U}.)"
+     },
+     {
+      "id": 55,
+      "name": "Swamp",
+      "types": "Basic Land - Swamp",
+      "text": "({T}: Add {B}.)"
+     },
+     {
+      "id": 56,
+      "name": "Swamp",
+      "types": "Basic Land - Swamp",
+      "text": "({T}: Add {B}.)"
+     },
+     {
+      "id": 57,
+      "name": "Mountain",
+      "types": "Basic Land - Mountain",
+      "text": "({T}: Add {R}.)"
+     },
+     {
+      "id": 58,
+      "name": "Mountain",
+      "types": "Basic Land - Mountain",
+      "text": "({T}: Add {R}.)"
+     },
+     {
+      "id": 59,
+      "name": "Forest",
+      "types": "Basic Land - Forest",
+      "text": "({T}: Add {G}.)"
+     },
+     {
+      "id": 60,
+      "name": "Forest",
+      "types": "Basic Land - Forest",
+      "text": "({T}: Add {G}.)"
+     }
+    ],
+    "lands_total": 10,
+    "lands_untapped": 10,
+    "mana_available": 10,
+    "mana_sources": [
+     "Plains: {T}: Add {W}.",
+     "Plains: {T}: Add {W}.",
+     "Island: {T}: Add {U}.",
+     "Island: {T}: Add {U}.",
+     "Swamp: {T}: Add {B}.",
+     "Swamp: {T}: Add {B}.",
+     "Mountain: {T}: Add {R}.",
+     "Mountain: {T}: Add {R}.",
+     "Forest: {T}: Add {G}.",
+     "Forest: {T}: Add {G}."
+    ],
+    "graveyard": [],
+    "graveyard_count": 0,
+    "known_library": [
+     {
+      "name": "Plains",
+      "from_top": 1
+     },
+     {
+      "name": "Forest",
+      "from_bottom": 1
+     },
+     {
+      "name": "Island",
+      "from_top": 2
+     },
+     {
+      "name": "Mountain",
+      "from_bottom": 2
+     },
+     {
+      "name": "Swamp",
+      "from_top": 3
+     }
+    ]
+   },
+   {
+    "name": "Urza",
+    "life": 1,
+    "alive": true,
+    "hand_count": 0,
+    "library_count": 10,
+    "lands_played_this_turn": 0,
+    "max_land_plays": 1,
+    "command_zone": [
+     {
+      "id": 94,
+      "name": "Urza, Lord High Artificer",
+      "mana_cost": "{2}{U}{U}",
+      "mana_value": 4,
+      "types": "Legendary Creature - Human Artificer",
+      "is_commander": true,
+      "times_cast": 4,
+      "text": "When Urza, Lord High Artificer enters, create a 0/0 colorless Construct artifact creature token with \"This token gets +1/+1 for each artifact you control.\"\\nTap an untapped artifact you control: Add {U}.\\n{5}: Shuffle your library, then exile the top card. Until end of turn, you may play that card without paying its mana cost."
+     }
+    ],
+    "battlefield": [
+     {
+      "id": 74,
+      "name": "Forest",
+      "types": "Basic Land - Forest",
+      "text": "({T}: Add {G}.)",
+      "tapped": true
+     },
+     {
+      "id": 75,
+      "name": "Forest",
+      "types": "Basic Land - Forest",
+      "text": "({T}: Add {G}.)",
+      "tapped": true
+     },
+     {
+      "id": 76,
+      "name": "Forest",
+      "types": "Basic Land - Forest",
+      "text": "({T}: Add {G}.)",
+      "tapped": true
+     },
+     {
+      "id": 77,
+      "name": "Forest",
+      "types": "Basic Land - Forest",
+      "text": "({T}: Add {G}.)",
+      "tapped": true
+     },
+     {
+      "id": 78,
+      "name": "Mountain",
+      "types": "Basic Land - Mountain",
+      "text": "({T}: Add {R}.)",
+      "tapped": true
+     },
+     {
+      "id": 79,
+      "name": "Mountain",
+      "types": "Basic Land - Mountain",
+      "text": "({T}: Add {R}.)",
+      "tapped": true
+     },
+     {
+      "id": 80,
+      "name": "Mountain",
+      "types": "Basic Land - Mountain",
+      "text": "({T}: Add {R}.)",
+      "tapped": true
+     },
+     {
+      "id": 81,
+      "name": "Plains",
+      "types": "Basic Land - Plains",
+      "text": "({T}: Add {W}.)",
+      "tapped": true
+     },
+     {
+      "id": 82,
+      "name": "Plains",
+      "types": "Basic Land - Plains",
+      "text": "({T}: Add {W}.)",
+      "tapped": true
+     },
+     {
+      "id": 83,
+      "name": "Plains",
+      "types": "Basic Land - Plains",
+      "text": "({T}: Add {W}.)",
+      "tapped": true
+     },
+     {
+      "id": 84,
+      "name": "Plains",
+      "types": "Basic Land - Plains",
+      "text": "({T}: Add {W}.)",
+      "tapped": true
+     },
+     {
+      "id": 85,
+      "name": "Darksteel Colossus",
+      "types": "Artifact Creature - Golem",
+      "text": "Trample, indestructible\\nIf Darksteel Colossus would be put into a graveyard from anywhere, reveal Darksteel Colossus and shuffle it into its owner's library instead.",
+      "power": 11,
+      "toughness": 11,
+      "keywords": [
+       "Trample",
+       "Indestructible"
+      ]
+     },
+     {
+      "id": 86,
+      "name": "Darksteel Colossus",
+      "types": "Artifact Creature - Golem",
+      "text": "Trample, indestructible\\nIf Darksteel Colossus would be put into a graveyard from anywhere, reveal Darksteel Colossus and shuffle it into its owner's library instead.",
+      "power": 11,
+      "toughness": 11,
+      "keywords": [
+       "Trample",
+       "Indestructible"
+      ]
+     },
+     {
+      "id": 87,
+      "name": "Darksteel Colossus",
+      "types": "Artifact Creature - Golem",
+      "text": "Trample, indestructible\\nIf Darksteel Colossus would be put into a graveyard from anywhere, reveal Darksteel Colossus and shuffle it into its owner's library instead.",
+      "power": 11,
+      "toughness": 11,
+      "keywords": [
+       "Trample",
+       "Indestructible"
+      ]
+     },
+     {
+      "id": 88,
+      "name": "Darksteel Colossus",
+      "types": "Artifact Creature - Golem",
+      "text": "Trample, indestructible\\nIf Darksteel Colossus would be put into a graveyard from anywhere, reveal Darksteel Colossus and shuffle it into its owner's library instead.",
+      "power": 11,
+      "toughness": 11,
+      "keywords": [
+       "Trample",
+       "Indestructible"
+      ]
+     },
+     {
+      "id": 89,
+      "name": "Darksteel Colossus",
+      "types": "Artifact Creature - Golem",
+      "text": "Trample, indestructible\\nIf Darksteel Colossus would be put into a graveyard from anywhere, reveal Darksteel Colossus and shuffle it into its owner's library instead.",
+      "power": 11,
+      "toughness": 11,
+      "keywords": [
+       "Trample",
+       "Indestructible"
+      ]
+     },
+     {
+      "id": 90,
+      "name": "Darksteel Colossus",
+      "types": "Artifact Creature - Golem",
+      "text": "Trample, indestructible\\nIf Darksteel Colossus would be put into a graveyard from anywhere, reveal Darksteel Colossus and shuffle it into its owner's library instead.",
+      "power": 11,
+      "toughness": 11,
+      "keywords": [
+       "Trample",
+       "Indestructible"
+      ]
+     },
+     {
+      "id": 91,
+      "name": "Darksteel Colossus",
+      "types": "Artifact Creature - Golem",
+      "text": "Trample, indestructible\\nIf Darksteel Colossus would be put into a graveyard from anywhere, reveal Darksteel Colossus and shuffle it into its owner's library instead.",
+      "power": 11,
+      "toughness": 11,
+      "keywords": [
+       "Trample",
+       "Indestructible"
+      ]
+     },
+     {
+      "id": 92,
+      "name": "Darksteel Colossus",
+      "types": "Artifact Creature - Golem",
+      "text": "Trample, indestructible\\nIf Darksteel Colossus would be put into a graveyard from anywhere, reveal Darksteel Colossus and shuffle it into its owner's library instead.",
+      "power": 11,
+      "toughness": 11,
+      "keywords": [
+       "Trample",
+       "Indestructible"
+      ]
+     },
+     {
+      "id": 93,
+      "name": "Darksteel Colossus",
+      "types": "Artifact Creature - Golem",
+      "text": "Trample, indestructible\\nIf Darksteel Colossus would be put into a graveyard from anywhere, reveal Darksteel Colossus and shuffle it into its owner's library instead.",
+      "power": 11,
+      "toughness": 11,
+      "keywords": [
+       "Trample",
+       "Indestructible"
+      ]
+     }
+    ],
+    "lands_total": 11,
+    "lands_untapped": 0,
+    "mana_available": 0,
+    "graveyard": [],
+    "graveyard_count": 0
+   }
+  ],
+  "hand": [
+   {
+    "id": 1,
+    "name": "Calciderm",
+    "mana_cost": "{2}{W}{W}",
+    "mana_value": 4,
+    "types": "Creature - Beast",
+    "oracle_text": "Shroud (This creature can't be the target of spells or abilities.)\\nVanishing 4 (This creature enters with four time counters on it. At the beginning of your upkeep, remove a time counter from it. When the last is removed, sacrifice it.)",
+    "power": 5,
+    "toughness": 5
+   },
+   {
+    "id": 2,
+    "name": "Malach of the Dawn",
+    "mana_cost": "{2}{W}{W}",
+    "mana_value": 4,
+    "types": "Creature - Angel",
+    "oracle_text": "Flying\\n{W}{W}{W}: Regenerate Malach of the Dawn.",
+    "power": 2,
+    "toughness": 4
+   },
+   {
+    "id": 3,
+    "name": "Mana Tithe",
+    "mana_cost": "{W}",
+    "mana_value": 1,
+    "types": "Instant",
+    "oracle_text": "Counter target spell unless its controller pays {1}."
+   },
+   {
+    "id": 4,
+    "name": "Mesa Enchantress",
+    "mana_cost": "{1}{W}{W}",
+    "mana_value": 3,
+    "types": "Creature - Human Druid",
+    "oracle_text": "Whenever you cast an enchantment spell, you may draw a card.",
+    "power": 0,
+    "toughness": 2
+   },
+   {
+    "id": 5,
+    "name": "Mycologist",
+    "mana_cost": "{1}{W}",
+    "mana_value": 2,
+    "types": "Creature - Human Druid",
+    "oracle_text": "At the beginning of your upkeep, put a spore counter on Mycologist.\\nRemove three spore counters from Mycologist: Create a 1/1 green Saproling creature token.\\nSacrifice a Saproling: You gain 2 life.",
+    "power": 0,
+    "toughness": 2
+   },
+   {
+    "id": 6,
+    "name": "Porphyry Nodes",
+    "mana_cost": "{W}",
+    "mana_value": 1,
+    "types": "Enchantment",
+    "oracle_text": "At the beginning of your upkeep, destroy the creature with the least power. It can't be regenerated. If two or more creatures are tied for least power, you choose one of them.\\nWhen there are no creatures on the battlefield, sacrifice Porphyry Nodes."
+   },
+   {
+    "id": 7,
+    "name": "Revered Dead",
+    "mana_cost": "{1}{W}",
+    "mana_value": 2,
+    "types": "Creature - Spirit Soldier",
+    "oracle_text": "{W}: Regenerate Revered Dead.",
+    "power": 1,
+    "toughness": 1
+   },
+   {
+    "id": 8,
+    "name": "Sinew Sliver",
+    "mana_cost": "{1}{W}",
+    "mana_value": 2,
+    "types": "Creature - Sliver",
+    "oracle_text": "All Sliver creatures get +1/+1.",
+    "power": 1,
+    "toughness": 1
+   },
+   {
+    "id": 9,
+    "name": "Sunlance",
+    "mana_cost": "{W}",
+    "mana_value": 1,
+    "types": "Sorcery",
+    "oracle_text": "Sunlance deals 3 damage to target nonwhite creature."
+   },
+   {
+    "id": 10,
+    "name": "Frozen Aether",
+    "mana_cost": "{3}{U}",
+    "mana_value": 4,
+    "types": "Enchantment",
+    "oracle_text": "Artifacts, creatures, and lands your opponents control enter tapped."
+   },
+   {
+    "id": 11,
+    "name": "Gossamer Phantasm",
+    "mana_cost": "{1}{U}",
+    "mana_value": 2,
+    "types": "Creature - Illusion",
+    "oracle_text": "Flying\\nWhen Gossamer Phantasm becomes the target of a spell or ability, sacrifice it.",
+    "power": 2,
+    "toughness": 1
+   },
+   {
+    "id": 12,
+    "name": "Merfolk Thaumaturgist",
+    "mana_cost": "{2}{U}",
+    "mana_value": 3,
+    "types": "Creature - Merfolk Wizard",
+    "oracle_text": "{T}: Switch target creature's power and toughness until end of turn.",
+    "power": 1,
+    "toughness": 2
+   },
+   {
+    "id": 13,
+    "name": "Ovinize",
+    "mana_cost": "{1}{U}",
+    "mana_value": 2,
+    "types": "Instant",
+    "oracle_text": "Until end of turn, target creature loses all abilities and has base power and toughness 0/1."
+   },
+   {
+    "id": 14,
+    "name": "Piracy Charm",
+    "mana_cost": "{U}",
+    "mana_value": 1,
+    "types": "Instant",
+    "oracle_text": "Choose one —\\n• Target creature gains islandwalk until end of turn. (It can't be blocked as long as defending player controls an Island.)\\n• Target creature gets +2/-1 until end of turn.\\n• Target player discards a card."
+   },
+   {
+    "id": 15,
+    "name": "Primal Plasma",
+    "mana_cost": "{3}{U}",
+    "mana_value": 4,
+    "types": "Creature - Elemental Shapeshifter",
+    "oracle_text": "As Primal Plasma enters, it becomes your choice of a 3/3 creature, a 2/2 creature with flying, or a 1/6 creature with defender.",
+    "power": 0,
+    "toughness": 0
+   },
+   {
+    "id": 16,
+    "name": "Riptide Pilferer",
+    "mana_cost": "{1}{U}",
+    "mana_value": 2,
+    "types": "Creature - Merfolk Rogue",
+    "oracle_text": "Whenever Riptide Pilferer deals combat damage to a player, that player discards a card.\\nMorph {U} (You may cast this card face down as a 2/2 creature for {3}. Turn it face up any time for its morph cost.)",
+    "power": 1,
+    "toughness": 1
+   },
+   {
+    "id": 17,
+    "name": "Serendib Sorcerer",
+    "mana_cost": "{1}{U}{U}",
+    "mana_value": 3,
+    "types": "Creature - Human Wizard Sorcerer",
+    "oracle_text": "{T}: Target creature other than Serendib Sorcerer has base power and toughness 0/2 until end of turn.",
+    "power": 1,
+    "toughness": 1
+   },
+   {
+    "id": 18,
+    "name": "Serra Sphinx",
+    "mana_cost": "{3}{U}{U}",
+    "mana_value": 5,
+    "types": "Creature - Sphinx",
+    "oracle_text": "Flying, vigilance",
+    "power": 4,
+    "toughness": 4
+   },
+   {
+    "id": 19,
+    "name": "Bog Serpent",
+    "mana_cost": "{5}{B}",
+    "mana_value": 6,
+    "types": "Creature - Serpent",
+    "oracle_text": "Bog Serpent can't attack unless defending player controls a Swamp.\\nWhen you control no Swamps, sacrifice Bog Serpent.",
+    "power": 5,
+    "toughness": 5
+   },
+   {
+    "id": 20,
+    "name": "Damnation",
+    "mana_cost": "{2}{B}{B}",
+    "mana_value": 4,
+    "types": "Sorcery",
+    "oracle_text": "Destroy all creatures. They can't be regenerated."
+   },
+   {
+    "id": 21,
+    "name": "Dunerider Outlaw",
+    "mana_cost": "{B}{B}",
+    "mana_value": 2,
+    "types": "Creature - Human Rebel Rogue",
+    "oracle_text": "Protection from green\\nAt the beginning of each end step, if Dunerider Outlaw dealt damage to an opponent this turn, put a +1/+1 counter on it.",
+    "power": 1,
+    "toughness": 1
+   },
+   {
+    "id": 22,
+    "name": "Kor Dirge",
+    "mana_cost": "{2}{B}",
+    "mana_value": 3,
+    "types": "Instant",
+    "oracle_text": "All damage that would be dealt this turn to target creature you control by a source of your choice is dealt to another target creature instead."
+   },
+   {
+    "id": 23,
+    "name": "Melancholy",
+    "mana_cost": "{2}{B}",
+    "mana_value": 3,
+    "types": "Enchantment - Aura",
+    "oracle_text": "Enchant creature\\nWhen Melancholy enters, tap enchanted creature.\\nEnchanted creature doesn't untap during its controller's untap step.\\nAt the beginning of your upkeep, sacrifice Melancholy unless you pay {B}."
+   },
+   {
+    "id": 24,
+    "name": "Null Profusion",
+    "mana_cost": "{4}{B}{B}",
+    "mana_value": 6,
+    "types": "Enchantment",
+    "oracle_text": "Skip your draw step.\\nWhenever you play a card, draw a card.\\nYour maximum hand size is two."
+   },
+   {
+    "id": 25,
+    "name": "Rathi Trapper",
+    "mana_cost": "{1}{B}",
+    "mana_value": 2,
+    "types": "Creature - Human Rebel Rogue",
+    "oracle_text": "{B}, {T}: Tap target creature.",
+    "power": 1,
+    "toughness": 2
+   },
+   {
+    "id": 26,
+    "name": "Shrouded Lore",
+    "mana_cost": "{B}",
+    "mana_value": 1,
+    "types": "Sorcery",
+    "oracle_text": "Target opponent chooses a card in your graveyard. You may pay {B}. If you do, repeat this process except that opponent can't choose a card already chosen for Shrouded Lore. Then put the last chosen card into your hand."
+   },
+   {
+    "id": 27,
+    "name": "Vampiric Link",
+    "mana_cost": "{B}",
+    "mana_value": 1,
+    "types": "Enchantment - Aura",
+    "oracle_text": "Enchant creature\\nWhenever enchanted creature deals damage, you gain that much life."
+   },
+   {
+    "id": 28,
+    "name": "Blood Knight",
+    "mana_cost": "{R}{R}",
+    "mana_value": 2,
+    "types": "Creature - Human Knight",
+    "oracle_text": "First strike, protection from white",
+    "power": 2,
+    "toughness": 2
+   },
+   {
+    "id": 29,
+    "name": "Brute Force",
+    "mana_cost": "{R}",
+    "mana_value": 1,
+    "types": "Instant",
+    "oracle_text": "Target creature gets +3/+3 until end of turn."
+   },
+   {
+    "id": 30,
+    "name": "Molten Firebird",
+    "mana_cost": "{4}{R}",
+    "mana_value": 5,
+    "types": "Creature - Phoenix",
+    "oracle_text": "Flying\\nWhen Molten Firebird dies, return it to the battlefield under its owner's control at the beginning of the next end step and you skip your next draw step.\\n{4}{R}: Exile Molten Firebird.",
+    "power": 2,
+    "toughness": 2
+   },
+   {
+    "id": 31,
+    "name": "Prodigal Pyromancer",
+    "mana_cost": "{2}{R}",
+    "mana_value": 3,
+    "types": "Creature - Human Wizard",
+    "oracle_text": "{T}: Prodigal Pyromancer deals 1 damage to any target.",
+    "power": 1,
+    "toughness": 1
+   },
+   {
+    "id": 32,
+    "name": "Pyrohemia",
+    "mana_cost": "{2}{R}{R}",
+    "mana_value": 4,
+    "types": "Enchantment",
+    "oracle_text": "At the beginning of the end step, if no creatures are on the battlefield, sacrifice Pyrohemia.\\n{R}: Pyrohemia deals 1 damage to each creature and each player."
+   },
+   {
+    "id": 33,
+    "name": "Reckless Wurm",
+    "mana_cost": "{3}{R}{R}",
+    "mana_value": 5,
+    "types": "Creature - Wurm",
+    "oracle_text": "Trample\\nMadness {2}{R} (If you discard this card, discard it into exile. When you do, cast it for its madness cost or put it into your graveyard.)",
+    "power": 4,
+    "toughness": 4
+   },
+   {
+    "id": 34,
+    "name": "Shivan Wumpus",
+    "mana_cost": "{3}{R}",
+    "mana_value": 4,
+    "types": "Creature - Beast",
+    "oracle_text": "Trample\\nWhen Shivan Wumpus enters, any player may sacrifice a land. If a player does, put Shivan Wumpus on top of its owner's library.",
+    "power": 6,
+    "toughness": 6
+   },
+   {
+    "id": 35,
+    "name": "Simian Spirit Guide",
+    "mana_cost": "{2}{R}",
+    "mana_value": 3,
+    "types": "Creature - Ape Spirit",
+    "oracle_text": "Exile Simian Spirit Guide from your hand: Add {R}.",
+    "power": 2,
+    "toughness": 2
+   },
+   {
+    "id": 36,
+    "name": "Skirk Shaman",
+    "mana_cost": "{1}{R}{R}",
+    "mana_value": 3,
+    "types": "Creature - Goblin Shaman",
+    "oracle_text": "Skirk Shaman can't be blocked except by artifact creatures and/or red creatures.",
+    "power": 2,
+    "toughness": 2
+   },
+   {
+    "id": 37,
+    "name": "Essence Warden",
+    "mana_cost": "{G}",
+    "mana_value": 1,
+    "types": "Creature - Elf Shaman",
+    "oracle_text": "Whenever another creature enters, you gain 1 life.",
+    "power": 1,
+    "toughness": 1
+   },
+   {
+    "id": 38,
+    "name": "Fa'adiyah Seer",
+    "mana_cost": "{1}{G}",
+    "mana_value": 2,
+    "types": "Creature - Human Shaman",
+    "oracle_text": "{T}: Draw a card and reveal it. If it isn't a land card, discard it.",
+    "power": 1,
+    "toughness": 1
+   },
+   {
+    "id": 39,
+    "name": "Gaea's Anthem",
+    "mana_cost": "{1}{G}{G}",
+    "mana_value": 3,
+    "types": "Enchantment",
+    "oracle_text": "Creatures you control get +1/+1."
+   },
+   {
+    "id": 40,
+    "name": "Groundbreaker",
+    "mana_cost": "{G}{G}{G}",
+    "mana_value": 3,
+    "types": "Creature - Elemental",
+    "oracle_text": "Trample, haste\\nAt the beginning of the end step, sacrifice Groundbreaker.",
+    "power": 6,
+    "toughness": 1
+   },
+   {
+    "id": 41,
+    "name": "Harmonize",
+    "mana_cost": "{2}{G}{G}",
+    "mana_value": 4,
+    "types": "Sorcery",
+    "oracle_text": "Draw three cards."
+   },
+   {
+    "id": 42,
+    "name": "Healing Leaves",
+    "mana_cost": "{G}",
+    "mana_value": 1,
+    "types": "Instant",
+    "oracle_text": "Choose one —\\n• Target player gains 3 life.\\n• Prevent the next 3 damage that would be dealt to any target this turn."
+   },
+   {
+    "id": 43,
+    "name": "Hedge Troll",
+    "mana_cost": "{2}{G}",
+    "mana_value": 3,
+    "types": "Creature - Troll Cleric",
+    "oracle_text": "Hedge Troll gets +1/+1 as long as you control a Plains.\\n{W}: Regenerate Hedge Troll.",
+    "power": 2,
+    "toughness": 2
+   },
+   {
+    "id": 44,
+    "name": "Keen Sense",
+    "mana_cost": "{G}",
+    "mana_value": 1,
+    "types": "Enchantment - Aura",
+    "oracle_text": "Enchant creature\\nWhenever enchanted creature deals damage to an opponent, you may draw a card."
+   },
+   {
+    "id": 45,
+    "name": "Seal of Primordium",
+    "mana_cost": "{1}{G}",
+    "mana_value": 2,
+    "types": "Enchantment",
+    "oracle_text": "Sacrifice Seal of Primordium: Destroy target artifact or enchantment."
+   }
+  ],
+  "stack": [],
+  "recent_log": [],
+  "log_size": 3
+ },
+ "kind": {
+  "opponents": 1,
+  "their_life": {
+   "Urza": 1
+  },
+  "won_by": [
+   "damage from spells and abilities"
+  ],
+  "plays": 3,
+  "questions": 6,
+  "extra_turns": 0,
+  "shuffles": 0,
+  "attack_wins": "no",
+  "forge_ai_wins_unopposed": false,
+  "random_wins_unopposed": "0/20"
+ },
+ "measure": {},
+ "proof": {
+  "book": [
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Healing Leaves {G}",
+    "of": 44,
+    "then": 1
+   },
+   {
+    "ask": [
+     "choose_modes",
+     "Healing Leaves",
+     "Choose modes",
+     "MAIN1"
+    ],
+    "say": "Target player gains 3 life.",
+    "of": 2,
+    "then": 2
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Healing Leaves",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Kenrith (you), 1 life",
+    "of": 2,
+    "then": 3
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 5,
+    "then": 4
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Pyrohemia {2}{R}{R}",
+    "of": 41,
+    "then": 5
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 5,
+    "then": 6
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Activate Pyrohemia: {R}: CARDNAME deals 1 damage to each creature and each player.",
+    "of": 32,
+    "then": 7
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 1,
+    "then": -1
+   }
+  ],
+  "cards": [
+   "Healing Leaves",
+   "Pyrohemia"
+  ],
+  "library": "shown",
+  "runs": 3,
+  "opponents_questions": 0,
+  "whole": true
+ },
+ "source": {
+  "published": "Star City Games 19: Scenario 1",
+  "url": "https://articles.starcitygames.com/articles/magic-puzzles-planar-chaos/"
+ },
+ "position": {
+  "names": [
+   "Kenrith",
+   "Urza"
+  ],
+  "round": 6,
+  "board": [
+   "activeplayer=p0",
+   "activephase=MAIN1",
+   "p0life=1",
+   "p0battlefield=Plains;Plains;Island;Island;Swamp;Swamp;Mountain;Mountain;Forest;Forest",
+   "p0hand=Calciderm;Malach of the Dawn;Mana Tithe;Mesa Enchantress;Mycologist;Porphyry Nodes;Revered Dead;Sinew Sliver;Sunlance;Frozen Aether;Gossamer Phantasm;Merfolk Thaumaturgist;Ovinize;Piracy Charm;Primal Plasma;Riptide Pilferer;Serendib Sorcerer;Serra Sphinx;Bog Serpent;Damnation;Dunerider Outlaw;Kor Dirge;Melancholy;Null Profusion;Rathi Trapper;Shrouded Lore;Vampiric Link;Blood Knight;Brute Force;Molten Firebird;Prodigal Pyromancer;Pyrohemia;Reckless Wurm;Shivan Wumpus;Simian Spirit Guide;Skirk Shaman;Essence Warden;Fa'adiyah Seer;Gaea's Anthem;Groundbreaker;Harmonize;Healing Leaves;Hedge Troll;Keen Sense;Seal of Primordium",
+   "p0graveyard=",
+   "p0library=Plains;Island;Swamp;Mountain;Forest",
+   "p0exile=",
+   "p1life=1",
+   "p1battlefield=Forest|Tapped;Forest|Tapped;Forest|Tapped;Forest|Tapped;Mountain|Tapped;Mountain|Tapped;Mountain|Tapped;Plains|Tapped;Plains|Tapped;Plains|Tapped;Plains|Tapped;Darksteel Colossus;Darksteel Colossus;Darksteel Colossus;Darksteel Colossus;Darksteel Colossus;Darksteel Colossus;Darksteel Colossus;Darksteel Colossus;Darksteel Colossus",
+   "p1hand=",
+   "p1graveyard=",
+   "p1library=Plains;Island;Swamp;Mountain;Forest;Plains;Island;Swamp;Mountain;Forest",
+   "p1exile=",
+   "p0command=Kenrith, the Returned King|IsCommander",
+   "p1command=Urza, Lord High Artificer|IsCommander"
+  ],
+  "copies": [],
+  "commander_damage": [],
+  "commander_casts": [
+   {
+    "owner": 0,
+    "commander": "Kenrith, the Returned King",
+    "n": 4
+   },
+   {
+    "owner": 1,
+    "commander": "Urza, Lord High Artificer",
+    "n": 4
+   }
+  ]
+ }
+}

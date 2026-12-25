@@ -1,0 +1,653 @@
+{
+ "id": "house-of-contracts-95990",
+ "scored": "won if the game is won before an opponent takes a turn, or by its draw from an empty library",
+ "to_move": "Breya",
+ "commander": [
+  "Breya, Etherium Shaper"
+ ],
+ "theme": "house of contracts",
+ "shown": {
+  "hands": true,
+  "library": true
+ },
+ "view": {
+  "turn": 1,
+  "round": 6,
+  "phase": "END_OF_TURN",
+  "active_player": "Tymna the Weaver",
+  "priority_player": "Tymna the Weaver",
+  "viewer": "Breya",
+  "is_your_turn": false,
+  "players": [
+   {
+    "name": "Breya",
+    "life": 5,
+    "alive": true,
+    "hand_count": 3,
+    "library_count": 2,
+    "lands_played_this_turn": 0,
+    "max_land_plays": 1,
+    "command_zone": [
+     {
+      "id": 16,
+      "name": "Breya, Etherium Shaper",
+      "mana_cost": "{W}{U}{B}{R}",
+      "mana_value": 4,
+      "types": "Legendary Artifact Creature - Human",
+      "is_commander": true,
+      "times_cast": 4,
+      "text": "When Breya, Etherium Shaper enters, create two 1/1 blue Thopter artifact creature tokens with flying.\\n{2}, Sacrifice two artifacts: Choose one —\\n• Breya deals 3 damage to target player or planeswalker.\\n• Target creature gets -4/-4 until end of turn.\\n• You gain 5 life."
+     }
+    ],
+    "battlefield": [
+     {
+      "id": 7,
+      "name": "Sootstoke Kindler",
+      "types": "Creature - Elemental Shaman",
+      "text": "Haste\\n{T}: Target black or red creature gains haste until end of turn.",
+      "power": 1,
+      "toughness": 1,
+      "keywords": [
+       "Haste"
+      ]
+     },
+     {
+      "id": 8,
+      "name": "Field Surgeon",
+      "types": "Creature - Human Cleric",
+      "text": "Tap an untapped creature you control: Prevent the next 1 damage that would be dealt to target creature this turn.",
+      "power": 1,
+      "toughness": 1
+     },
+     {
+      "id": 9,
+      "name": "Artisan of Forms",
+      "types": "Creature - Human Wizard",
+      "text": "Heroic — Whenever you cast a spell that targets Artisan of Forms, you may have Artisan of Forms become a copy of target creature, except it has this ability.",
+      "power": 1,
+      "toughness": 1
+     },
+     {
+      "id": 10,
+      "name": "Demonic Taskmaster",
+      "types": "Creature - Demon",
+      "text": "Flying\\nAt the beginning of your upkeep, sacrifice a creature other than Demonic Taskmaster.",
+      "power": 4,
+      "toughness": 3,
+      "keywords": [
+       "Flying"
+      ]
+     },
+     {
+      "id": 11,
+      "name": "Plains",
+      "types": "Basic Land - Plains",
+      "text": "({T}: Add {W}.)"
+     },
+     {
+      "id": 12,
+      "name": "Swamp",
+      "types": "Basic Land - Swamp",
+      "text": "({T}: Add {B}.)",
+      "tapped": true
+     },
+     {
+      "id": 13,
+      "name": "Swamp",
+      "types": "Basic Land - Swamp",
+      "text": "({T}: Add {B}.)",
+      "tapped": true
+     },
+     {
+      "id": 14,
+      "name": "Swamp",
+      "types": "Basic Land - Swamp",
+      "text": "({T}: Add {B}.)",
+      "tapped": true
+     },
+     {
+      "id": 15,
+      "name": "Watery Grave",
+      "types": "Land - Island Swamp",
+      "text": "({T}: Add {U} or {B}.)\\nAs Watery Grave enters, you may pay 2 life. If you don't, it enters tapped."
+     }
+    ],
+    "lands_total": 5,
+    "lands_untapped": 2,
+    "mana_available": 2,
+    "mana_sources": [
+     "Plains: {T}: Add {W}.",
+     "Watery Grave: {T}: Add {U}. / {T}: Add {B}."
+    ],
+    "graveyard": [
+     "Deathpact Angel"
+    ],
+    "graveyard_details": [
+     {
+      "name": "Deathpact Angel",
+      "types": "Creature - Angel",
+      "mana_value": 6
+     }
+    ],
+    "graveyard_count": 1,
+    "known_library": [
+     {
+      "name": "Tidal Bore",
+      "from_top": 1
+     },
+     {
+      "name": "Plains",
+      "from_bottom": 1
+     }
+    ]
+   },
+   {
+    "name": "Tymna the Weaver",
+    "life": 20,
+    "alive": true,
+    "hand_count": 0,
+    "library_count": 10,
+    "lands_played_this_turn": 0,
+    "max_land_plays": 1,
+    "command_zone": [
+     {
+      "id": 38,
+      "name": "Tymna the Weaver",
+      "mana_cost": "{1}{W}{B}",
+      "mana_value": 3,
+      "types": "Legendary Creature - Human Cleric",
+      "is_commander": true,
+      "times_cast": 4,
+      "text": "Lifelink\\nAt the beginning of each of your postcombat main phases, you may pay X life, where X is the number of opponents that were dealt combat damage this turn. If you do, draw X cards.\\nPartner (You can have two commanders if both have partner.)"
+     }
+    ],
+    "battlefield": [
+     {
+      "id": 30,
+      "name": "Deathpact Angel",
+      "types": "Creature - Angel",
+      "text": "Flying\\nWhen Deathpact Angel dies, create a 1/1 white and black Cleric creature token. It has \"{3}{W}{B}{B}, {T}, Sacrifice this creature: Return a card named Deathpact Angel from your graveyard to the battlefield.\"",
+      "power": 5,
+      "toughness": 5,
+      "keywords": [
+       "Flying"
+      ]
+     },
+     {
+      "id": 29,
+      "name": "Deathpact Angel",
+      "types": "Creature - Angel",
+      "text": "Flying\\nWhen Deathpact Angel dies, create a 1/1 white and black Cleric creature token. It has \"{3}{W}{B}{B}, {T}, Sacrifice this creature: Return a card named Deathpact Angel from your graveyard to the battlefield.\"",
+      "gained": [
+       "At the beginning of your upkeep, if Deathpact Angel isn't a token, create a token that's a copy of Deathpact Angel."
+      ],
+      "tapped": true,
+      "power": 5,
+      "toughness": 5,
+      "keywords": [
+       "Flying"
+      ]
+     },
+     {
+      "id": 31,
+      "name": "Pandemonium",
+      "types": "Enchantment",
+      "text": "Whenever a creature enters, that creature's controller may have it deal damage equal to its power to any target of their choice."
+     },
+     {
+      "id": 32,
+      "name": "Island",
+      "types": "Basic Land - Island",
+      "text": "({T}: Add {U}.)",
+      "tapped": true
+     },
+     {
+      "id": 33,
+      "name": "Island",
+      "types": "Basic Land - Island",
+      "text": "({T}: Add {U}.)",
+      "tapped": true
+     },
+     {
+      "id": 34,
+      "name": "Mountain",
+      "types": "Basic Land - Mountain",
+      "text": "({T}: Add {R}.)",
+      "tapped": true
+     },
+     {
+      "id": 35,
+      "name": "Forest",
+      "types": "Basic Land - Forest",
+      "text": "({T}: Add {G}.)",
+      "tapped": true
+     },
+     {
+      "id": 36,
+      "name": "Forest",
+      "types": "Basic Land - Forest",
+      "text": "({T}: Add {G}.)"
+     },
+     {
+      "id": 37,
+      "name": "Sulfur Falls",
+      "types": "Land",
+      "text": "Sulfur Falls enters tapped unless you control an Island or a Mountain.\\n{T}: Add {U} or {R}."
+     }
+    ],
+    "lands_total": 6,
+    "lands_untapped": 2,
+    "mana_available": 2,
+    "graveyard": [],
+    "graveyard_count": 0
+   }
+  ],
+  "hand": [
+   {
+    "id": 1,
+    "name": "Refocus",
+    "mana_cost": "{1}{U}",
+    "mana_value": 2,
+    "types": "Instant",
+    "oracle_text": "Untap target creature.\\nDraw a card."
+   },
+   {
+    "id": 2,
+    "name": "Aura Blast",
+    "mana_cost": "{1}{W}",
+    "mana_value": 2,
+    "types": "Instant",
+    "oracle_text": "Destroy target enchantment.\\nDraw a card."
+   },
+   {
+    "id": 3,
+    "name": "Death Denied",
+    "mana_cost": "{X}{B}{B}",
+    "mana_value": 2,
+    "types": "Instant - Arcane",
+    "oracle_text": "Return X target creature cards from your graveyard to your hand."
+   }
+  ],
+  "stack": [],
+  "recent_log": [],
+  "log_size": 6,
+  "known_texts": {
+   "Tidal Bore": "{1}{U} [Instant] You may return an Island you control to its owner's hand rather than pay this spell's mana cost.\\nYou may tap or untap target creature.",
+   "Deathpact Angel": "{3}{W}{B}{B} [Creature - Angel 5/5] Flying\\nWhen Deathpact Angel dies, create a 1/1 white and black Cleric creature token. It has \"{3}{W}{B}{B}, {T}, Sacrifice this creature: Return a card named Deathpact Angel from your graveyard to the battlefield.\""
+  }
+ },
+ "kind": {
+  "opponents": 1,
+  "their_life": {
+   "Tymna the Weaver": 20
+  },
+  "won_by": [
+   "combat damage"
+  ],
+  "plays": 5,
+  "questions": 16,
+  "extra_turns": 0,
+  "shuffles": 0,
+  "attack_wins": "no",
+  "forge_ai_wins_unopposed": false,
+  "random_wins_unopposed": "0/20"
+ },
+ "measure": {},
+ "proof": {
+  "book": [
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Tymna the Weaver's turn: choose a play or pass",
+     "END_OF_TURN"
+    ],
+    "say": "Cast Refocus {1}{U}",
+    "of": 5,
+    "then": 1
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Refocus",
+     "Choose targets",
+     "END_OF_TURN"
+    ],
+    "say": "Artisan of Forms 1/1 (yours, Battlefield)",
+    "of": 6,
+    "then": 2
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Artisan of Forms",
+     "Choose targets",
+     "END_OF_TURN"
+    ],
+    "say": "Deathpact Angel 5/5 (Tymna the Weaver's, Battlefield) [tapped]",
+    "of": 6,
+    "then": 3
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Tymna the Weaver's turn: choose a play or pass",
+     "END_OF_TURN"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 4
+   },
+   {
+    "ask": [
+     "confirm",
+     "Artisan of Forms",
+     "Yes or no",
+     "END_OF_TURN"
+    ],
+    "say": "Yes",
+    "of": 2,
+    "then": 5
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Tymna the Weaver's turn: choose a play or pass",
+     "END_OF_TURN"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 6
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Tymna the Weaver's turn: choose a play or pass",
+     "END_OF_TURN"
+    ],
+    "say": "Pass priority",
+    "of": 4,
+    "then": 7
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "",
+     "Order your simultaneous triggers: list all of them, the first to resolve first",
+     "UPKEEP"
+    ],
+    "say": "Deathpact Angel (trigger) / Demonic Taskmaster (trigger)",
+    "of": 1,
+    "then": 8
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "UPKEEP"
+    ],
+    "say": "Pass priority",
+    "of": 7,
+    "then": 9
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Pandemonium",
+     "Choose targets",
+     "UPKEEP"
+    ],
+    "say": "Tymna the Weaver, 20 life",
+    "of": 9,
+    "then": 10
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "UPKEEP"
+    ],
+    "say": "Pass priority",
+    "of": 7,
+    "then": 11
+   },
+   {
+    "ask": [
+     "confirm",
+     "Pandemonium",
+     "Use this optional triggered ability",
+     "UPKEEP"
+    ],
+    "say": "Yes: put it on the stack",
+    "of": 2,
+    "then": 12
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "UPKEEP"
+    ],
+    "say": "Activate Sootstoke Kindler: {T}: Target black or red creature gains haste until end of turn.",
+    "of": 7,
+    "then": 13
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Sootstoke Kindler",
+     "Choose targets",
+     "UPKEEP"
+    ],
+    "say": "Deathpact Angel 5/5 (yours, Battlefield) [summoning sick, token]",
+    "of": 6,
+    "then": 14
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "UPKEEP"
+    ],
+    "say": "Pass priority",
+    "of": 6,
+    "then": 15
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "UPKEEP"
+    ],
+    "say": "Pass priority",
+    "of": 6,
+    "then": 16
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "Demonic Taskmaster",
+     "Sacrifice 1 other creature",
+     "UPKEEP"
+    ],
+    "say": "Sootstoke Kindler {1}{B/R} — Creature - Elemental Shaman",
+    "of": 4,
+    "then": 17
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Play Plains",
+    "of": 7,
+    "then": 18
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Tidal Bore {1}{U}",
+    "of": 6,
+    "then": 19
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Tidal Bore",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Deathpact Angel 5/5 (Tymna the Weaver's, Battlefield) [token]",
+    "of": 6,
+    "then": 20
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 1,
+    "then": 21
+   },
+   {
+    "ask": [
+     "confirm",
+     "Tidal Bore",
+     "Tap or untap Deathpact Angel?",
+     "MAIN1"
+    ],
+    "say": "Tap",
+    "of": 2,
+    "then": 22
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority (go on to the next step)",
+    "of": 1,
+    "then": 23
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Deathpact Angel 5/5 [Flying, Haste]: Attack Tymna the Weaver, 15 life, 0 untapped creature(s) / Deathpact Angel 5/5 [Flying]: Attack Tymna the Weaver, 15 life, 0 untapped creature(s) / Demonic Taskmaster 4/3 [Flying]: Attack Tymna the Weaver, 15 life, 0 untapped creature(s) / Field Surgeon 1/1: Attack Tymna the Weaver, 15 life, 0 untapped creature(s)",
+    "of": 16,
+    "then": 24
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Pass priority",
+    "of": 1,
+    "then": 25
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pass priority",
+    "of": 1,
+    "then": -1
+   }
+  ],
+  "cards": [
+   "Plains",
+   "Refocus",
+   "Sootstoke Kindler",
+   "Tidal Bore"
+  ],
+  "library": "shown",
+  "runs": 3,
+  "opponents_questions": 0,
+  "whole": true
+ },
+ "source": {
+  "published": "Perplexing Chimera 34: house of contracts",
+  "url": "https://perplexingchimera.com/"
+ },
+ "position": {
+  "names": [
+   "Breya",
+   "Tymna the Weaver"
+  ],
+  "round": 6,
+  "board": [
+   "activeplayer=p1",
+   "activephase=END_OF_TURN",
+   "p0life=5",
+   "p0battlefield=Sootstoke Kindler;Field Surgeon;Artisan of Forms;Demonic Taskmaster;Plains;Swamp|Tapped;Swamp|Tapped;Swamp|Tapped;Watery Grave",
+   "p0hand=Refocus;Aura Blast;Death Denied",
+   "p0graveyard=Deathpact Angel",
+   "p0library=Tidal Bore;Plains",
+   "p0exile=",
+   "p1life=20",
+   "p1battlefield=Progenitor Mimic|Tapped;T:w_1_1_soldier;Pandemonium;Island|Tapped;Island|Tapped;Mountain|Tapped;Forest|Tapped;Forest;Sulfur Falls",
+   "p1hand=",
+   "p1graveyard=",
+   "p1library=Plains;Island;Swamp;Mountain;Forest;Plains;Island;Swamp;Mountain;Forest",
+   "p1exile=",
+   "p0command=Breya, Etherium Shaper|IsCommander",
+   "p1command=Tymna the Weaver|IsCommander"
+  ],
+  "copies": [
+   {
+    "player": 1,
+    "token": false,
+    "place": 0,
+    "of": "Deathpact Angel"
+   },
+   {
+    "player": 1,
+    "token": true,
+    "place": 0,
+    "of": "Deathpact Angel"
+   }
+  ],
+  "commander_damage": [],
+  "commander_casts": [
+   {
+    "owner": 0,
+    "commander": "Breya, Etherium Shaper",
+    "n": 4
+   },
+   {
+    "owner": 1,
+    "commander": "Tymna the Weaver",
+    "n": 4
+   }
+  ],
+  "opening": []
+ }
+}

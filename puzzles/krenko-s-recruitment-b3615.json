@@ -1,0 +1,1720 @@
+{
+ "id": "krenko-s-recruitment-b3615",
+ "scored": "won if the game is won before an opponent takes a turn, or by its draw from an empty library",
+ "to_move": "Mizzix of the Izmagnus",
+ "commander": [
+  "Mizzix of the Izmagnus"
+ ],
+ "theme": "Krenko’s Recruitment",
+ "shown": {
+  "hands": true,
+  "library": true
+ },
+ "view": {
+  "turn": 1,
+  "round": 6,
+  "phase": "MAIN1",
+  "active_player": "Mizzix of the Izmagnus",
+  "priority_player": "Mizzix of the Izmagnus",
+  "viewer": "Mizzix of the Izmagnus",
+  "is_your_turn": true,
+  "players": [
+   {
+    "name": "Mizzix of the Izmagnus",
+    "life": 40,
+    "alive": true,
+    "hand_count": 4,
+    "library_count": 86,
+    "lands_played_this_turn": 0,
+    "max_land_plays": 1,
+    "command_zone": [
+     {
+      "id": 103,
+      "name": "Mizzix of the Izmagnus",
+      "mana_cost": "{2}{U}{R}",
+      "mana_value": 4,
+      "types": "Legendary Creature - Goblin Wizard",
+      "is_commander": true,
+      "times_cast": 4,
+      "text": "Whenever you cast an instant or sorcery spell with mana value greater than the number of experience counters you have, you get an experience counter.\\nInstant and sorcery spells you cast cost {1} less to cast for each experience counter you have."
+     }
+    ],
+    "battlefield": [
+     {
+      "id": 92,
+      "name": "Goblin Token",
+      "types": "Creature - Goblin",
+      "power": 1,
+      "toughness": 1
+     },
+     {
+      "id": 93,
+      "name": "Goblin Token",
+      "types": "Creature - Goblin",
+      "power": 1,
+      "toughness": 1
+     },
+     {
+      "id": 91,
+      "name": "Goblin Marshal",
+      "types": "Creature - Goblin Warrior",
+      "text": "Echo {4}{R}{R} (At the beginning of your upkeep, if this came under your control since the beginning of your last upkeep, sacrifice it unless you pay its echo cost.)\\nWhen Goblin Marshal enters or dies, create two 1/1 red Goblin creature tokens.",
+      "power": 3,
+      "toughness": 3,
+      "keywords": [
+       "Echo:4 R R"
+      ]
+     },
+     {
+      "id": 94,
+      "name": "Goblin Burrows",
+      "types": "Land",
+      "text": "{T}: Add {C}.\\n{1}{R}, {T}: Target Goblin creature gets +2/+0 until end of turn."
+     },
+     {
+      "id": 95,
+      "name": "Barbarian Ring",
+      "types": "Land",
+      "text": "{T}: Add {R}. Barbarian Ring deals 1 damage to you.\\nThreshold — {R}, {T}, Sacrifice Barbarian Ring: It deals 2 damage to any target. Activate only if there are seven or more cards in your graveyard."
+     },
+     {
+      "id": 96,
+      "name": "Mountain",
+      "types": "Basic Land - Mountain",
+      "text": "({T}: Add {R}.)"
+     },
+     {
+      "id": 97,
+      "name": "Mountain",
+      "types": "Basic Land - Mountain",
+      "text": "({T}: Add {R}.)"
+     },
+     {
+      "id": 98,
+      "name": "Mountain",
+      "types": "Basic Land - Mountain",
+      "text": "({T}: Add {R}.)"
+     },
+     {
+      "id": 99,
+      "name": "Mountain",
+      "types": "Basic Land - Mountain",
+      "text": "({T}: Add {R}.)"
+     },
+     {
+      "id": 100,
+      "name": "Mountain",
+      "types": "Basic Land - Mountain",
+      "text": "({T}: Add {R}.)"
+     },
+     {
+      "id": 101,
+      "name": "Mountain",
+      "types": "Basic Land - Mountain",
+      "text": "({T}: Add {R}.)"
+     },
+     {
+      "id": 102,
+      "name": "Mountain",
+      "types": "Basic Land - Mountain",
+      "text": "({T}: Add {R}.)"
+     }
+    ],
+    "lands_total": 9,
+    "lands_untapped": 9,
+    "mana_available": 9,
+    "mana_sources": [
+     "Goblin Burrows: {T}: Add {C}.",
+     "Barbarian Ring: {T}: Add {R}. Barbarian Ring deals 1 damage to you.",
+     "Mountain: {T}: Add {R}.",
+     "Mountain: {T}: Add {R}.",
+     "Mountain: {T}: Add {R}.",
+     "Mountain: {T}: Add {R}.",
+     "Mountain: {T}: Add {R}.",
+     "Mountain: {T}: Add {R}.",
+     "Mountain: {T}: Add {R}."
+    ],
+    "graveyard": [],
+    "graveyard_count": 0,
+    "known_library": [
+     {
+      "name": "Mountain",
+      "from_top": 1
+     },
+     {
+      "name": "Tarfire",
+      "from_bottom": 1
+     },
+     {
+      "name": "Mountain",
+      "from_top": 2
+     },
+     {
+      "name": "Lightning Bolt",
+      "from_bottom": 2
+     },
+     {
+      "name": "Mountain",
+      "from_top": 3
+     },
+     {
+      "name": "Fireblast",
+      "from_bottom": 3
+     },
+     {
+      "name": "Mountain",
+      "from_top": 4
+     },
+     {
+      "name": "Krenko's Command",
+      "from_bottom": 4
+     },
+     {
+      "name": "Mountain",
+      "from_top": 5
+     },
+     {
+      "name": "Goblin Grenade",
+      "from_bottom": 5
+     },
+     {
+      "name": "Mountain",
+      "from_top": 6
+     },
+     {
+      "name": "Flame Slash",
+      "from_bottom": 6
+     },
+     {
+      "name": "Mountain",
+      "from_top": 7
+     },
+     {
+      "name": "Dragon Fodder",
+      "from_bottom": 7
+     },
+     {
+      "name": "Mountain",
+      "from_top": 8
+     },
+     {
+      "name": "Raid Bombardment",
+      "from_bottom": 8
+     },
+     {
+      "name": "Mountain",
+      "from_top": 9
+     },
+     {
+      "name": "Goblin Bombardment",
+      "from_bottom": 9
+     },
+     {
+      "name": "Mountain",
+      "from_top": 10
+     },
+     {
+      "name": "Goblin Assault",
+      "from_bottom": 10
+     },
+     {
+      "name": "Mountain",
+      "from_top": 11
+     },
+     {
+      "name": "Boggart Shenanigans",
+      "from_bottom": 11
+     },
+     {
+      "name": "Mountain",
+      "from_top": 12
+     },
+     {
+      "name": "Bedlam",
+      "from_bottom": 12
+     },
+     {
+      "name": "Mountain",
+      "from_top": 13
+     },
+     {
+      "name": "Zo-Zu the Punisher",
+      "from_bottom": 13
+     },
+     {
+      "name": "Mountain",
+      "from_top": 14
+     },
+     {
+      "name": "Warren Instigator",
+      "from_bottom": 14
+     },
+     {
+      "name": "Mountain",
+      "from_top": 15
+     },
+     {
+      "name": "Warbreak Trumpeter",
+      "from_bottom": 15
+     },
+     {
+      "name": "Mountain",
+      "from_top": 16
+     },
+     {
+      "name": "Voracious Dragon",
+      "from_bottom": 16
+     },
+     {
+      "name": "Mountain",
+      "from_top": 17
+     },
+     {
+      "name": "Tuktuk the Explorer",
+      "from_bottom": 17
+     },
+     {
+      "name": "Mountain",
+      "from_top": 18
+     },
+     {
+      "name": "Tuktuk Scrapper",
+      "from_bottom": 18
+     },
+     {
+      "name": "Mountain",
+      "from_top": 19
+     },
+     {
+      "name": "Stingscourger",
+      "from_bottom": 19
+     },
+     {
+      "name": "Mountain",
+      "from_top": 20
+     },
+     {
+      "name": "Squee, Goblin Nabob",
+      "from_bottom": 20
+     },
+     {
+      "name": "Mountain",
+      "from_top": 21
+     },
+     {
+      "name": "Spikeshot Goblin",
+      "from_bottom": 21
+     },
+     {
+      "name": "Mountain",
+      "from_top": 22
+     },
+     {
+      "name": "Spikeshot Elder",
+      "from_bottom": 22
+     },
+     {
+      "name": "Mountain",
+      "from_top": 23
+     },
+     {
+      "name": "Sparksmith",
+      "from_bottom": 23
+     },
+     {
+      "name": "Forgotten Cave",
+      "from_top": 24
+     },
+     {
+      "name": "Skirk Volcanist",
+      "from_bottom": 24
+     },
+     {
+      "name": "Ghitu Encampment",
+      "from_top": 25
+     },
+     {
+      "name": "Skirk Prospector",
+      "from_bottom": 25
+     },
+     {
+      "name": "Smoldering Crater",
+      "from_top": 26
+     },
+     {
+      "name": "Skirk Marauder",
+      "from_bottom": 26
+     },
+     {
+      "name": "Smoldering Spires",
+      "from_top": 27
+     },
+     {
+      "name": "Skirk Fire Marshal",
+      "from_bottom": 27
+     },
+     {
+      "name": "Teetering Peaks",
+      "from_top": 28
+     },
+     {
+      "name": "Skirk Drill Sergeant",
+      "from_bottom": 28
+     },
+     {
+      "name": "Anger",
+      "from_top": 29
+     },
+     {
+      "name": "Siege-Gang Commander",
+      "from_bottom": 29
+     },
+     {
+      "name": "Arms Dealer",
+      "from_top": 30
+     },
+     {
+      "name": "Reckless One",
+      "from_bottom": 30
+     },
+     {
+      "name": "Caterwauling Boggart",
+      "from_top": 31
+     },
+     {
+      "name": "Moggcatcher",
+      "from_bottom": 31
+     },
+     {
+      "name": "Goblin Artillery",
+      "from_top": 32
+     },
+     {
+      "name": "Mogg War Marshal",
+      "from_bottom": 32
+     },
+     {
+      "name": "Goblin Bushwhacker",
+      "from_top": 33
+     },
+     {
+      "name": "Mogg Raider",
+      "from_bottom": 33
+     },
+     {
+      "name": "Goblin Chieftain",
+      "from_top": 34
+     },
+     {
+      "name": "Lightning Crafter",
+      "from_bottom": 34
+     },
+     {
+      "name": "Goblin General",
+      "from_top": 35
+     },
+     {
+      "name": "Lavafume Invoker",
+      "from_bottom": 35
+     },
+     {
+      "name": "Goblin King",
+      "from_top": 36
+     },
+     {
+      "name": "Kiki-Jiki, Mirror Breaker",
+      "from_bottom": 36
+     },
+     {
+      "name": "Goblin Lackey",
+      "from_top": 37
+     },
+     {
+      "name": "Ib Halfheart, Goblin Tactician",
+      "from_bottom": 37
+     },
+     {
+      "name": "Goblin Lookout",
+      "from_top": 38
+     },
+     {
+      "name": "Horde of Boggarts",
+      "from_bottom": 38
+     },
+     {
+      "name": "Goblin Matron",
+      "from_top": 39
+     },
+     {
+      "name": "Goblin Welder",
+      "from_bottom": 39
+     },
+     {
+      "name": "Goblin Piledriver",
+      "from_top": 40
+     },
+     {
+      "name": "Goblin Wardriver",
+      "from_bottom": 40
+     },
+     {
+      "name": "Goblin Pyromancer",
+      "from_top": 41
+     },
+     {
+      "name": "Goblin Warchief",
+      "from_bottom": 41
+     },
+     {
+      "name": "Goblin Ringleader",
+      "from_top": 42
+     },
+     {
+      "name": "Goblin Sledder",
+      "from_bottom": 42
+     },
+     {
+      "name": "Goblin Ruinblaster",
+      "from_top": 43
+     },
+     {
+      "name": "Goblin Sharpshooter",
+      "from_bottom": 43
+     }
+    ]
+   },
+   {
+    "name": "Wrexial",
+    "life": 40,
+    "alive": true,
+    "hand_count": 0,
+    "library_count": 10,
+    "lands_played_this_turn": 0,
+    "max_land_plays": 1,
+    "command_zone": [
+     {
+      "id": 123,
+      "name": "Wrexial, the Risen Deep",
+      "mana_cost": "{3}{U}{U}{B}",
+      "mana_value": 6,
+      "types": "Legendary Creature - Kraken",
+      "is_commander": true,
+      "times_cast": 4,
+      "text": "Islandwalk, swampwalk (This creature can't be blocked as long as defending player controls an Island or a Swamp.)\\nWhenever Wrexial, the Risen Deep deals combat damage to a player, you may cast target instant or sorcery card from that player's graveyard without paying its mana cost. If that spell would be put into a graveyard this turn, exile it instead."
+     }
+    ],
+    "battlefield": [
+     {
+      "id": 117,
+      "name": "Silent Arbiter",
+      "types": "Artifact Creature - Construct",
+      "text": "No more than one creature can attack each combat.\\nNo more than one creature can block each combat.",
+      "power": 1,
+      "toughness": 5
+     },
+     {
+      "id": 118,
+      "name": "Island",
+      "types": "Basic Land - Island",
+      "text": "({T}: Add {U}.)"
+     },
+     {
+      "id": 119,
+      "name": "Island",
+      "types": "Basic Land - Island",
+      "text": "({T}: Add {U}.)"
+     },
+     {
+      "id": 120,
+      "name": "Island",
+      "types": "Basic Land - Island",
+      "text": "({T}: Add {U}.)"
+     },
+     {
+      "id": 121,
+      "name": "Island",
+      "types": "Basic Land - Island",
+      "text": "({T}: Add {U}.)"
+     },
+     {
+      "id": 122,
+      "name": "Island",
+      "types": "Basic Land - Island",
+      "text": "({T}: Add {U}.)"
+     }
+    ],
+    "lands_total": 5,
+    "lands_untapped": 5,
+    "mana_available": 5,
+    "graveyard": [
+     "Wayfarer's Bauble"
+    ],
+    "graveyard_details": [
+     {
+      "name": "Wayfarer's Bauble",
+      "types": "Artifact",
+      "mana_value": 1
+     }
+    ],
+    "graveyard_count": 1
+   }
+  ],
+  "hand": [
+   {
+    "id": 1,
+    "name": "Krenko, Mob Boss",
+    "mana_cost": "{2}{R}{R}",
+    "mana_value": 4,
+    "types": "Legendary Creature - Goblin Warrior",
+    "oracle_text": "{T}: Create X 1/1 red Goblin creature tokens, where X is the number of Goblins you control.",
+    "power": 3,
+    "toughness": 3
+   },
+   {
+    "id": 2,
+    "name": "Gempalm Incinerator",
+    "mana_cost": "{2}{R}",
+    "mana_value": 3,
+    "types": "Creature - Goblin",
+    "oracle_text": "Cycling {1}{R} ({1}{R}, Discard this card: Draw a card.)\\nWhen you cycle Gempalm Incinerator, you may have it deal X damage to target creature, where X is the number of Goblins on the battlefield.",
+    "power": 2,
+    "toughness": 1
+   },
+   {
+    "id": 3,
+    "name": "Brightstone Ritual",
+    "mana_cost": "{R}",
+    "mana_value": 1,
+    "types": "Instant",
+    "oracle_text": "Add {R} for each Goblin on the battlefield."
+   },
+   {
+    "id": 4,
+    "name": "Goblin Recruiter",
+    "mana_cost": "{1}{R}",
+    "mana_value": 2,
+    "types": "Creature - Goblin",
+    "oracle_text": "When Goblin Recruiter enters, search your library for any number of Goblin cards, reveal them, then shuffle and put those cards on top in any order.",
+    "power": 1,
+    "toughness": 1
+   }
+  ],
+  "stack": [],
+  "recent_log": [],
+  "log_size": 3,
+  "known_texts": {
+   "Forgotten Cave": "[Land] Forgotten Cave enters tapped.\\n{T}: Add {R}.\\nCycling {R} ({R}, Discard this card: Draw a card.)",
+   "Ghitu Encampment": "[Land] Ghitu Encampment enters tapped.\\n{T}: Add {R}.\\n{1}{R}: Ghitu Encampment becomes a 2/1 red Warrior creature with first strike until end of turn. It's still a land. (It deals combat damage before creatures without first strike.)",
+   "Smoldering Crater": "[Land] Smoldering Crater enters tapped.\\n{T}: Add {R}.\\nCycling {2} ({2}, Discard this card: Draw a card.)",
+   "Smoldering Spires": "[Land] Smoldering Spires enters tapped.\\nWhen Smoldering Spires enters, target creature can't block this turn.\\n{T}: Add {R}.",
+   "Teetering Peaks": "[Land] Teetering Peaks enters tapped.\\nWhen Teetering Peaks enters, target creature gets +2/+0 until end of turn.\\n{T}: Add {R}.",
+   "Anger": "{3}{R} [Creature - Incarnation 2/2] Haste\\nAs long as Anger is in your graveyard and you control a Mountain, creatures you control have haste.",
+   "Arms Dealer": "{2}{R} [Creature - Goblin Rogue 1/1] {1}{R}, Sacrifice a Goblin: Arms Dealer deals 4 damage to target creature.",
+   "Caterwauling Boggart": "{3}{R} [Creature - Goblin Shaman 2/2] Goblins you control and Elementals you control have menace. (They can't be blocked except by two or more creatures.)",
+   "Goblin Artillery": "{1}{R}{R} [Creature - Goblin Warrior 1/3] {T}: Goblin Artillery deals 2 damage to any target and 3 damage to you.",
+   "Goblin Bushwhacker": "{R} [Creature - Goblin Warrior 1/1] Kicker {R} (You may pay an additional {R} as you cast this spell.)\\nWhen Goblin Bushwhacker enters, if it was kicked, creatures you control get +1/+0 and gain haste until end of turn.",
+   "Goblin Chieftain": "{1}{R}{R} [Creature - Goblin 2/2] Haste (This creature can attack and {T} as soon as it comes under your control.)\\nOther Goblin creatures you control get +1/+1 and have haste.",
+   "Goblin General": "{1}{R}{R} [Creature - Goblin Warrior 1/1] Whenever Goblin General attacks, Goblin creatures you control get +1/+1 until end of turn.",
+   "Goblin King": "{1}{R}{R} [Creature - Goblin 2/2] Other Goblins get +1/+1 and have mountainwalk.",
+   "Goblin Lackey": "{R} [Creature - Goblin 1/1] Whenever Goblin Lackey deals damage to a player, you may put a Goblin permanent card from your hand onto the battlefield.",
+   "Goblin Lookout": "{1}{R} [Creature - Goblin 1/2] {T}, Sacrifice a Goblin: Goblin creatures get +2/+0 until end of turn.",
+   "Goblin Matron": "{2}{R} [Creature - Goblin 1/1] When Goblin Matron enters, you may search your library for a Goblin card, reveal that card, put it into your hand, then shuffle.",
+   "Goblin Piledriver": "{1}{R} [Creature - Goblin Warrior 1/2] Protection from blue (This creature can't be blocked, targeted, dealt damage, or enchanted by anything blue.)\\nWhenever Goblin Piledriver attacks, it gets +2/+0 until end of turn for each other attacking Goblin.",
+   "Goblin Pyromancer": "{3}{R} [Creature - Goblin Wizard 2/2] When Goblin Pyromancer enters, Goblin creatures get +3/+0 until end of turn.\\nAt the beginning of the end step, destroy all Goblins.",
+   "Goblin Ringleader": "{3}{R} [Creature - Goblin 2/2] Haste (This creature can attack and {T} as soon as it comes under your control.)\\nWhen Goblin Ringleader enters, reveal the top four cards of your library. Put all Goblin cards revealed this way into your hand and the rest on the bottom of your library in any order.",
+   "Goblin Ruinblaster": "{2}{R} [Creature - Goblin Shaman 2/1] Kicker {R} (You may pay an additional {R} as you cast this spell.)\\nHaste\\nWhen Goblin Ruinblaster enters, if it was kicked, destroy target nonbasic land.",
+   "Goblin Sharpshooter": "{2}{R} [Creature - Goblin 1/1] This creature doesn't untap during your untap step.\\nWhenever a creature dies, untap this creature.\\n{T}: This creature deals 1 damage to any target.",
+   "Goblin Sledder": "{R} [Creature - Goblin 1/1] Sacrifice a Goblin: Target creature gets +1/+1 until end of turn.",
+   "Goblin Warchief": "{1}{R}{R} [Creature - Goblin Warrior 2/2] Goblin spells you cast cost {1} less to cast.\\nGoblins you control have haste.",
+   "Goblin Wardriver": "{R}{R} [Creature - Goblin Warrior 2/2] Battle cry (Whenever this creature attacks, each other attacking creature gets +1/+0 until end of turn.)",
+   "Goblin Welder": "{R} [Creature - Goblin Artificer 1/1] {T}: Choose target artifact a player controls and target artifact card in that player's graveyard. If both targets are still legal as this ability resolves, that player simultaneously sacrifices the artifact and returns the artifact card to the battlefield.",
+   "Horde of Boggarts": "{3}{R} [Creature - Goblin 3/3] Menace (This creature can't be blocked except by two or more creatures.)\\nHorde of Boggarts's power and toughness are each equal to the number of red permanents you control.",
+   "Ib Halfheart, Goblin Tactician": "{3}{R} [Legendary Creature - Goblin Advisor 3/2] Whenever another Goblin you control becomes blocked, sacrifice it. If you do, it deals 4 damage to each creature blocking it.\\nSacrifice two Mountains: Create two 1/1 red Goblin creature tokens.",
+   "Kiki-Jiki, Mirror Breaker": "{2}{R}{R}{R} [Legendary Creature - Goblin Shaman 2/2] Haste\\n{T}: Create a token that's a copy of target nonlegendary creature you control, except it has haste. Sacrifice it at the beginning of the next end step.",
+   "Lavafume Invoker": "{2}{R} [Creature - Goblin Shaman 2/2] {8}: Creatures you control get +3/+0 until end of turn.",
+   "Lightning Crafter": "{3}{R} [Creature - Goblin Shaman 3/3] Champion a Goblin or Shaman (When this enters, sacrifice it unless you exile another Goblin or Shaman you control. When this leaves the battlefield, that card returns to the battlefield.)\\n{T}: Lightning Crafter deals 3 damage to any target.",
+   "Mogg Raider": "{R} [Creature - Goblin 1/1] Sacrifice a Goblin: Target creature gets +1/+1 until end of turn.",
+   "Mogg War Marshal": "{1}{R} [Creature - Goblin Warrior 1/1] Echo {1}{R} (At the beginning of your upkeep, if this came under your control since the beginning of your last upkeep, sacrifice it unless you pay its echo cost.)\\nWhen Mogg War Marshal enters or dies, create a 1/1 red Goblin creature token.",
+   "Moggcatcher": "{2}{R}{R} [Creature - Human Mercenary 2/2] {3}, {T}: Search your library for a Goblin permanent card, put it onto the battlefield, then shuffle.",
+   "Reckless One": "{3}{R} [Creature - Goblin Avatar 3/3] Haste\\nReckless One's power and toughness are each equal to the number of Goblins on the battlefield.",
+   "Siege-Gang Commander": "{3}{R}{R} [Creature - Goblin 2/2] When Siege-Gang Commander enters, create three 1/1 red Goblin creature tokens.\\n{1}{R}, Sacrifice a Goblin: Siege-Gang Commander deals 2 damage to any target.",
+   "Skirk Drill Sergeant": "{1}{R} [Creature - Goblin 2/1] Whenever Skirk Drill Sergeant or another Goblin dies, you may pay {2}{R}. If you do, reveal the top card of your library. If it's a Goblin permanent card, put it onto the battlefield. Otherwise, put it into your graveyard.",
+   "Skirk Fire Marshal": "{3}{R}{R} [Creature - Goblin 2/2] Protection from red\\nTap five untapped Goblins you control: Skirk Fire Marshal deals 10 damage to each creature and each player.",
+   "Skirk Marauder": "{1}{R} [Creature - Goblin 2/1] Morph {2}{R} (You may cast this card face down as a 2/2 creature for {3}. Turn it face up any time for its morph cost.)\\nWhen Skirk Marauder is turned face up, it deals 2 damage to any target.",
+   "Skirk Prospector": "{R} [Creature - Goblin 1/1] Sacrifice a Goblin: Add {R}.",
+   "Skirk Volcanist": "{3}{R} [Creature - Goblin 3/1] Morph—Sacrifice two Mountains. (You may cast this card face down as a 2/2 creature for {3}. Turn it face up any time for its morph cost.)\\nWhen Skirk Volcanist is turned face up, it deals 3 damage divided as you choose among one, two, or three target creatures.",
+   "Sparksmith": "{1}{R} [Creature - Goblin 1/1] {T}: Sparksmith deals X damage to target creature and X damage to you, where X is the number of Goblins on the battlefield.",
+   "Spikeshot Elder": "{R} [Creature - Goblin Shaman 1/1] {1}{R}{R}: Spikeshot Elder deals damage equal to its power to any target.",
+   "Spikeshot Goblin": "{2}{R} [Creature - Goblin Shaman 1/2] {R}, {T}: Spikeshot Goblin deals damage equal to its power to any target.",
+   "Squee, Goblin Nabob": "{2}{R} [Legendary Creature - Goblin 1/1] At the beginning of your upkeep, you may return Squee, Goblin Nabob from your graveyard to your hand.",
+   "Stingscourger": "{1}{R} [Creature - Goblin Warrior 2/2] Echo {3}{R} (At the beginning of your upkeep, if this came under your control since the beginning of your last upkeep, sacrifice it unless you pay its echo cost.)\\nWhen Stingscourger enters, return target creature an opponent controls to its owner's hand.",
+   "Tuktuk Scrapper": "{3}{R} [Creature - Goblin Artificer Ally 2/2] Whenever Tuktuk Scrapper or another Ally you control enters, you may destroy target artifact. If that artifact is put into a graveyard this way, Tuktuk Scrapper deals damage to that artifact's controller equal to the number of Allies you control.",
+   "Tuktuk the Explorer": "{2}{R} [Legendary Creature - Goblin 1/1] Haste\\nWhen Tuktuk the Explorer dies, create Tuktuk the Returned, a legendary 5/5 colorless Goblin Golem artifact creature token.",
+   "Voracious Dragon": "{3}{R}{R} [Creature - Dragon 4/4] Flying\\nDevour 1 (As this enters, you may sacrifice any number of creatures. This creature enters with that many +1/+1 counters on it.)\\nWhen Voracious Dragon enters, it deals damage to any target equal to twice the number of Goblins it devoured.",
+   "Warbreak Trumpeter": "{R} [Creature - Goblin 1/1] Morph {X}{X}{R} (You may cast this card face down as a 2/2 creature for {3}. Turn it face up any time for its morph cost.)\\nWhen Warbreak Trumpeter is turned face up, create X 1/1 red Goblin creature tokens.",
+   "Warren Instigator": "{R}{R} [Creature - Goblin Berserker 1/1] Double strike\\nWhenever Warren Instigator deals damage to an opponent, you may put a Goblin creature card from your hand onto the battlefield.",
+   "Zo-Zu the Punisher": "{1}{R}{R} [Legendary Creature - Goblin Warrior 2/2] Whenever a land enters, Zo-Zu the Punisher deals 2 damage to that land's controller.",
+   "Bedlam": "{2}{R}{R} [Enchantment] Creatures can't block.",
+   "Boggart Shenanigans": "{2}{R} [Kindred Enchantment - Goblin] Whenever another Goblin you control is put into a graveyard from the battlefield, you may have Boggart Shenanigans deal 1 damage to target player or planeswalker.",
+   "Goblin Assault": "{2}{R} [Enchantment] At the beginning of your upkeep, create a 1/1 red Goblin creature token with haste.\\nGoblin creatures attack each combat if able.",
+   "Goblin Bombardment": "{1}{R} [Enchantment] Sacrifice a creature: Goblin Bombardment deals 1 damage to any target.",
+   "Raid Bombardment": "{2}{R} [Enchantment] Whenever a creature you control with power 2 or less attacks, Raid Bombardment deals 1 damage to the player or planeswalker that creature is attacking.",
+   "Dragon Fodder": "{1}{R} [Sorcery] Create two 1/1 red Goblin creature tokens.",
+   "Flame Slash": "{R} [Sorcery] Flame Slash deals 4 damage to target creature.",
+   "Goblin Grenade": "{R} [Sorcery] As an additional cost to cast this spell, sacrifice a Goblin.\\nGoblin Grenade deals 5 damage to any target.",
+   "Krenko's Command": "{1}{R} [Sorcery] Create two 1/1 red Goblin creature tokens.",
+   "Fireblast": "{4}{R}{R} [Instant] You may sacrifice two Mountains rather than pay this spell's mana cost.\\nFireblast deals 4 damage to any target.",
+   "Lightning Bolt": "{R} [Instant] Lightning Bolt deals 3 damage to any target.",
+   "Tarfire": "{R} [Kindred Instant - Goblin] Tarfire deals 2 damage to any target.",
+   "Wayfarer's Bauble": "{1} [Artifact] {2}, {T}, Sacrifice Wayfarer's Bauble: Search your library for a basic land card, put that card onto the battlefield tapped, then shuffle."
+  }
+ },
+ "kind": {
+  "opponents": 1,
+  "their_life": {
+   "Wrexial": 40
+  },
+  "won_by": [
+   "combat damage"
+  ],
+  "plays": 19,
+  "questions": 34,
+  "extra_turns": 0,
+  "shuffles": 1,
+  "attack_wins": "no",
+  "forge_ai_wins_unopposed": false,
+  "random_wins_unopposed": "0/20"
+ },
+ "measure": {},
+ "proof": {
+  "book": [
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Krenko, Mob Boss {2}{R}{R}",
+    "of": 8,
+    "then": 1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 5,
+    "then": 2
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Goblin Recruiter {1}{R}",
+    "of": 7,
+    "then": 3
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 5,
+    "then": 4
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 5,
+    "then": 5
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "Goblin Recruiter",
+     "Select a card from your library (1 / 45)",
+     "MAIN1"
+    ],
+    "say": "Goblin Ringleader {3}{R} — Creature - Goblin",
+    "of": 46,
+    "then": 6
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "Goblin Recruiter",
+     "Select a card from your library (2 / 45)",
+     "MAIN1"
+    ],
+    "say": "Goblin Warchief {1}{R}{R} — Creature - Goblin Warrior",
+    "of": 45,
+    "then": 7
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "Goblin Recruiter",
+     "Select a card from your library (3 / 45)",
+     "MAIN1"
+    ],
+    "say": "Skirk Prospector {R} — Creature - Goblin",
+    "of": 44,
+    "then": 8
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "Goblin Recruiter",
+     "Select a card from your library (4 / 45)",
+     "MAIN1"
+    ],
+    "say": "Goblin Pyromancer {3}{R} — Creature - Goblin Wizard",
+    "of": 43,
+    "then": 9
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "Goblin Recruiter",
+     "Select a card from your library (5 / 45)",
+     "MAIN1"
+    ],
+    "say": "Goblin Piledriver {1}{R} — Creature - Goblin Warrior",
+    "of": 42,
+    "then": 10
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "Goblin Recruiter",
+     "Select a card from your library (6 / 45)",
+     "MAIN1"
+    ],
+    "say": "Arms Dealer {2}{R} — Creature - Goblin Rogue",
+    "of": 41,
+    "then": 11
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "Goblin Recruiter",
+     "Select a card from your library (7 / 45)",
+     "MAIN1"
+    ],
+    "say": "Boggart Shenanigans {2}{R} — Kindred Enchantment - Goblin",
+    "of": 40,
+    "then": 12
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "Goblin Recruiter",
+     "Select a card from your library (8 / 45)",
+     "MAIN1"
+    ],
+    "say": "Caterwauling Boggart {3}{R} — Creature - Goblin Shaman",
+    "of": 39,
+    "then": 13
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "Goblin Recruiter",
+     "Select a card from your library (9 / 45)",
+     "MAIN1"
+    ],
+    "say": "Goblin Artillery {1}{R}{R} — Creature - Goblin Warrior",
+    "of": 38,
+    "then": 14
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "Goblin Recruiter",
+     "Select a card from your library (10 / 45)",
+     "MAIN1"
+    ],
+    "say": "Goblin Bushwhacker {R} — Creature - Goblin Warrior",
+    "of": 37,
+    "then": 15
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "Goblin Recruiter",
+     "Select a card from your library (11 / 45)",
+     "MAIN1"
+    ],
+    "say": "Goblin Chieftain {1}{R}{R} — Creature - Goblin",
+    "of": 36,
+    "then": 16
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "Goblin Recruiter",
+     "Select a card from your library (12 / 45)",
+     "MAIN1"
+    ],
+    "say": "Goblin General {1}{R}{R} — Creature - Goblin Warrior",
+    "of": 35,
+    "then": 17
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "Goblin Recruiter",
+     "Select a card from your library (13 / 45)",
+     "MAIN1"
+    ],
+    "say": "Goblin King {1}{R}{R} — Creature - Goblin",
+    "of": 34,
+    "then": 18
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "Goblin Recruiter",
+     "Select a card from your library (14 / 45)",
+     "MAIN1"
+    ],
+    "say": "Goblin Lackey {R} — Creature - Goblin",
+    "of": 33,
+    "then": 19
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "Goblin Recruiter",
+     "Select a card from your library (15 / 45)",
+     "MAIN1"
+    ],
+    "say": "Goblin Lookout {1}{R} — Creature - Goblin",
+    "of": 32,
+    "then": 20
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "Goblin Recruiter",
+     "Select a card from your library (16 / 45)",
+     "MAIN1"
+    ],
+    "say": "Goblin Matron {2}{R} — Creature - Goblin",
+    "of": 31,
+    "then": 21
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "Goblin Recruiter",
+     "Select a card from your library (17 / 45)",
+     "MAIN1"
+    ],
+    "say": "Goblin Ruinblaster {2}{R} — Creature - Goblin Shaman",
+    "of": 30,
+    "then": 22
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "Goblin Recruiter",
+     "Select a card from your library (18 / 45)",
+     "MAIN1"
+    ],
+    "say": "Goblin Sharpshooter {2}{R} — Creature - Goblin",
+    "of": 29,
+    "then": 23
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "Goblin Recruiter",
+     "Select a card from your library (19 / 45)",
+     "MAIN1"
+    ],
+    "say": "Goblin Sledder {R} — Creature - Goblin",
+    "of": 28,
+    "then": 24
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "Goblin Recruiter",
+     "Select a card from your library (20 / 45)",
+     "MAIN1"
+    ],
+    "say": "Goblin Wardriver {R}{R} — Creature - Goblin Warrior",
+    "of": 27,
+    "then": 25
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "Goblin Recruiter",
+     "Select a card from your library (21 / 45)",
+     "MAIN1"
+    ],
+    "say": "Goblin Welder {R} — Creature - Goblin Artificer",
+    "of": 26,
+    "then": 26
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "Goblin Recruiter",
+     "Select a card from your library (22 / 45)",
+     "MAIN1"
+    ],
+    "say": "Horde of Boggarts {3}{R} — Creature - Goblin",
+    "of": 25,
+    "then": 27
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "Goblin Recruiter",
+     "Select a card from your library (23 / 45)",
+     "MAIN1"
+    ],
+    "say": "Ib Halfheart, Goblin Tactician {3}{R} — Legendary Creature - Goblin Advisor",
+    "of": 24,
+    "then": 28
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "Goblin Recruiter",
+     "Select a card from your library (24 / 45)",
+     "MAIN1"
+    ],
+    "say": "Kiki-Jiki, Mirror Breaker {2}{R}{R}{R} — Legendary Creature - Goblin Shaman",
+    "of": 23,
+    "then": 29
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "Goblin Recruiter",
+     "Select a card from your library (25 / 45)",
+     "MAIN1"
+    ],
+    "say": "Lavafume Invoker {2}{R} — Creature - Goblin Shaman",
+    "of": 22,
+    "then": 30
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "Goblin Recruiter",
+     "Select a card from your library (26 / 45)",
+     "MAIN1"
+    ],
+    "say": "Lightning Crafter {3}{R} — Creature - Goblin Shaman",
+    "of": 21,
+    "then": 31
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "Goblin Recruiter",
+     "Select a card from your library (27 / 45)",
+     "MAIN1"
+    ],
+    "say": "Mogg Raider {R} — Creature - Goblin",
+    "of": 20,
+    "then": 32
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "Goblin Recruiter",
+     "Select a card from your library (28 / 45)",
+     "MAIN1"
+    ],
+    "say": "Mogg War Marshal {1}{R} — Creature - Goblin Warrior",
+    "of": 19,
+    "then": 33
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "Goblin Recruiter",
+     "Select a card from your library (29 / 45)",
+     "MAIN1"
+    ],
+    "say": "Reckless One {3}{R} — Creature - Goblin Avatar",
+    "of": 18,
+    "then": 34
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "Goblin Recruiter",
+     "Select a card from your library (30 / 45)",
+     "MAIN1"
+    ],
+    "say": "Siege-Gang Commander {3}{R}{R} — Creature - Goblin",
+    "of": 17,
+    "then": 35
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "Goblin Recruiter",
+     "Select a card from your library (31 / 45)",
+     "MAIN1"
+    ],
+    "say": "Skirk Drill Sergeant {1}{R} — Creature - Goblin",
+    "of": 16,
+    "then": 36
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "Goblin Recruiter",
+     "Select a card from your library (32 / 45)",
+     "MAIN1"
+    ],
+    "say": "Skirk Fire Marshal {3}{R}{R} — Creature - Goblin",
+    "of": 15,
+    "then": 37
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "Goblin Recruiter",
+     "Select a card from your library (33 / 45)",
+     "MAIN1"
+    ],
+    "say": "Skirk Marauder {1}{R} — Creature - Goblin",
+    "of": 14,
+    "then": 38
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "Goblin Recruiter",
+     "Select a card from your library (34 / 45)",
+     "MAIN1"
+    ],
+    "say": "Skirk Volcanist {3}{R} — Creature - Goblin",
+    "of": 13,
+    "then": 39
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "Goblin Recruiter",
+     "Select a card from your library (35 / 45)",
+     "MAIN1"
+    ],
+    "say": "Sparksmith {1}{R} — Creature - Goblin",
+    "of": 12,
+    "then": 40
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "Goblin Recruiter",
+     "Select a card from your library (36 / 45)",
+     "MAIN1"
+    ],
+    "say": "Spikeshot Elder {R} — Creature - Goblin Shaman",
+    "of": 11,
+    "then": 41
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "Goblin Recruiter",
+     "Select a card from your library (37 / 45)",
+     "MAIN1"
+    ],
+    "say": "Spikeshot Goblin {2}{R} — Creature - Goblin Shaman",
+    "of": 10,
+    "then": 42
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "Goblin Recruiter",
+     "Select a card from your library (38 / 45)",
+     "MAIN1"
+    ],
+    "say": "Squee, Goblin Nabob {2}{R} — Legendary Creature - Goblin",
+    "of": 9,
+    "then": 43
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "Goblin Recruiter",
+     "Select a card from your library (39 / 45)",
+     "MAIN1"
+    ],
+    "say": "Stingscourger {1}{R} — Creature - Goblin Warrior",
+    "of": 8,
+    "then": 44
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "Goblin Recruiter",
+     "Select a card from your library (40 / 45)",
+     "MAIN1"
+    ],
+    "say": "Tarfire {R} — Kindred Instant - Goblin",
+    "of": 7,
+    "then": 45
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "Goblin Recruiter",
+     "Select a card from your library (41 / 45)",
+     "MAIN1"
+    ],
+    "say": "Tuktuk Scrapper {3}{R} — Creature - Goblin Artificer Ally",
+    "of": 6,
+    "then": 46
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "Goblin Recruiter",
+     "Select a card from your library (42 / 45)",
+     "MAIN1"
+    ],
+    "say": "Tuktuk the Explorer {2}{R} — Legendary Creature - Goblin",
+    "of": 5,
+    "then": 47
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "Goblin Recruiter",
+     "Select a card from your library (43 / 45)",
+     "MAIN1"
+    ],
+    "say": "Warbreak Trumpeter {R} — Creature - Goblin",
+    "of": 4,
+    "then": 48
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "Goblin Recruiter",
+     "Select a card from your library (44 / 45)",
+     "MAIN1"
+    ],
+    "say": "Warren Instigator {R}{R} — Creature - Goblin Berserker",
+    "of": 3,
+    "then": 49
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "Goblin Recruiter",
+     "Select a card from your library (45 / 45)",
+     "MAIN1"
+    ],
+    "say": "Zo-Zu the Punisher {1}{R}{R} — Legendary Creature - Goblin Warrior",
+    "of": 2,
+    "then": 50
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Activate Gempalm Incinerator: Cycling {1}{R} ({1}{R}, Discard this card: Draw a card.)",
+    "of": 6,
+    "then": 51
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Gempalm Incinerator",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Silent Arbiter 1/5 (Wrexial's, Battlefield)",
+    "of": 5,
+    "then": 52
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 53
+   },
+   {
+    "ask": [
+     "confirm",
+     "Gempalm Incinerator",
+     "Use this optional triggered ability",
+     "MAIN1"
+    ],
+    "say": "Yes: put it on the stack",
+    "of": 2,
+    "then": 54
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 55
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Activate Barbarian Ring: {T}: Add {R}. CARDNAME deals 1 damage to you.",
+    "of": 3,
+    "then": 56
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Brightstone Ritual {R}",
+    "of": 2,
+    "then": 57
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Goblin Ringleader {3}{R}",
+    "of": 2,
+    "then": 58
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Skirk Prospector {R}",
+    "of": 2,
+    "then": 59
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Activate Skirk Prospector: Sacrifice a Goblin: Add {R}.",
+    "of": 3,
+    "then": 60
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "Skirk Prospector",
+     "Sacrifice 1 to pay: Sacrifice a Goblin",
+     "MAIN1"
+    ],
+    "say": "Goblin Marshal {4}{R}{R} — Creature - Goblin Warrior",
+    "of": 6,
+    "then": 61
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 62
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Activate Skirk Prospector: Sacrifice a Goblin: Add {R}.",
+    "of": 5,
+    "then": 63
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "Skirk Prospector",
+     "Sacrifice 1 to pay: Sacrifice a Goblin",
+     "MAIN1"
+    ],
+    "say": "Goblin Token — Creature - Goblin (2 copies)",
+    "of": 6,
+    "then": 64
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Activate Skirk Prospector: Sacrifice a Goblin: Add {R}.",
+    "of": 5,
+    "then": 65
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "Skirk Prospector",
+     "Sacrifice 1 to pay: Sacrifice a Goblin",
+     "MAIN1"
+    ],
+    "say": "Goblin Token — Creature - Goblin",
+    "of": 6,
+    "then": 66
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Goblin Warchief {1}{R}{R}",
+    "of": 5,
+    "then": 67
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 68
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Activate Krenko, Mob Boss: {T}: Create X 1/1 red Goblin creature tokens, where X is the number of Goblins you control.",
+    "of": 4,
+    "then": 69
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 70
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Activate Skirk Prospector: Sacrifice a Goblin: Add {R}.",
+    "of": 4,
+    "then": 71
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "Skirk Prospector",
+     "Sacrifice 1 to pay: Sacrifice a Goblin",
+     "MAIN1"
+    ],
+    "say": "Goblin Token — Creature - Goblin (9 copies)",
+    "of": 6,
+    "then": 72
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Activate Skirk Prospector: Sacrifice a Goblin: Add {R}.",
+    "of": 4,
+    "then": 73
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "Skirk Prospector",
+     "Sacrifice 1 to pay: Sacrifice a Goblin",
+     "MAIN1"
+    ],
+    "say": "Goblin Token — Creature - Goblin (8 copies)",
+    "of": 6,
+    "then": 74
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Activate Skirk Prospector: Sacrifice a Goblin: Add {R}.",
+    "of": 4,
+    "then": 75
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "Skirk Prospector",
+     "Sacrifice 1 to pay: Sacrifice a Goblin",
+     "MAIN1"
+    ],
+    "say": "Goblin Token — Creature - Goblin (7 copies)",
+    "of": 6,
+    "then": 76
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Activate Skirk Prospector: Sacrifice a Goblin: Add {R}.",
+    "of": 4,
+    "then": 77
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "Skirk Prospector",
+     "Sacrifice 1 to pay: Sacrifice a Goblin",
+     "MAIN1"
+    ],
+    "say": "Goblin Token — Creature - Goblin (6 copies)",
+    "of": 6,
+    "then": 78
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Goblin Piledriver {1}{R}",
+    "of": 4,
+    "then": 79
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 80
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Goblin Pyromancer {3}{R}",
+    "of": 3,
+    "then": 81
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 1,
+    "then": 82
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 1,
+    "then": 83
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority (go on to the next step)",
+    "of": 1,
+    "then": 84
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Goblin Piledriver 4/2 [Haste, Protection from blue]: Attack Wrexial, 40 life, 0 untapped creature(s) / Goblin Pyromancer 5/2 [Haste]: Attack Wrexial, 40 life, 0 untapped creature(s) / Goblin Recruiter 4/1 [Haste]: Attack Wrexial, 40 life, 0 untapped creature(s) / Goblin Ringleader 5/2 [Haste]: Attack Wrexial, 40 life, 0 untapped creature(s) / Goblin Token 4/1 [Haste]: Attack Wrexial, 40 life, 0 untapped creature(s) / Goblin Token 4/1 [Haste]: Attack Wrexial, 40 life, 0 untapped creature(s) / Goblin Token 4/1 [Haste]: Attack Wrexial, 40 life, 0 untapped creature(s) / Goblin Token 4/1 [Haste]: Attack Wrexial, 40 life, 0 untapped creature(s) / Goblin Token 4/1 [Haste]: Attack Wrexial, 40 life, 0 untapped creature(s) / Goblin Warchief 5/2 [Haste]: Attack Wrexial, 40 life, 0 untapped creature(s) / Skirk Prospector 4/1 [Haste]: Attack Wrexial, 40 life, 0 untapped creature(s)",
+    "of": 60,
+    "then": 85
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Pass priority",
+    "of": 1,
+    "then": 86
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Pass priority",
+    "of": 1,
+    "then": 87
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pass priority",
+    "of": 1,
+    "then": -1
+   }
+  ],
+  "cards": [
+   "Barbarian Ring",
+   "Brightstone Ritual",
+   "Gempalm Incinerator",
+   "Goblin Piledriver",
+   "Goblin Pyromancer",
+   "Goblin Recruiter",
+   "Goblin Ringleader",
+   "Goblin Warchief",
+   "Krenko, Mob Boss",
+   "Skirk Prospector"
+  ],
+  "library": "shown",
+  "runs": 3,
+  "opponents_questions": 0,
+  "whole": true
+ },
+ "source": {
+  "published": "Star City Games 40: Krenko’s Recruitment",
+  "url": "https://articles.starcitygames.com/articles/mind-twists-4/"
+ },
+ "position": {
+  "names": [
+   "Mizzix of the Izmagnus",
+   "Wrexial"
+  ],
+  "round": 6,
+  "board": [
+   "activeplayer=p0",
+   "activephase=MAIN1",
+   "p0life=40",
+   "p0battlefield=Goblin Marshal;T:r_1_1_goblin;T:r_1_1_goblin;Goblin Burrows;Barbarian Ring;Mountain;Mountain;Mountain;Mountain;Mountain;Mountain;Mountain",
+   "p0hand=Krenko, Mob Boss;Gempalm Incinerator;Brightstone Ritual;Goblin Recruiter",
+   "p0graveyard=",
+   "p0library=Mountain;Mountain;Mountain;Mountain;Mountain;Mountain;Mountain;Mountain;Mountain;Mountain;Mountain;Mountain;Mountain;Mountain;Mountain;Mountain;Mountain;Mountain;Mountain;Mountain;Mountain;Mountain;Mountain;Forgotten Cave;Ghitu Encampment;Smoldering Crater;Smoldering Spires;Teetering Peaks;Anger;Arms Dealer;Caterwauling Boggart;Goblin Artillery;Goblin Bushwhacker;Goblin Chieftain;Goblin General;Goblin King;Goblin Lackey;Goblin Lookout;Goblin Matron;Goblin Piledriver;Goblin Pyromancer;Goblin Ringleader;Goblin Ruinblaster;Goblin Sharpshooter;Goblin Sledder;Goblin Warchief;Goblin Wardriver;Goblin Welder;Horde of Boggarts;Ib Halfheart, Goblin Tactician;Kiki-Jiki, Mirror Breaker;Lavafume Invoker;Lightning Crafter;Mogg Raider;Mogg War Marshal;Moggcatcher;Reckless One;Siege-Gang Commander;Skirk Drill Sergeant;Skirk Fire Marshal;Skirk Marauder;Skirk Prospector;Skirk Volcanist;Sparksmith;Spikeshot Elder;Spikeshot Goblin;Squee, Goblin Nabob;Stingscourger;Tuktuk Scrapper;Tuktuk the Explorer;Voracious Dragon;Warbreak Trumpeter;Warren Instigator;Zo-Zu the Punisher;Bedlam;Boggart Shenanigans;Goblin Assault;Goblin Bombardment;Raid Bombardment;Dragon Fodder;Flame Slash;Goblin Grenade;Krenko's Command;Fireblast;Lightning Bolt;Tarfire",
+   "p0exile=",
+   "p1life=40",
+   "p1battlefield=Silent Arbiter;Island;Island;Island;Island;Island",
+   "p1hand=",
+   "p1graveyard=Wayfarer's Bauble",
+   "p1library=Plains;Island;Swamp;Mountain;Forest;Plains;Island;Swamp;Mountain;Forest",
+   "p1exile=",
+   "p0command=Mizzix of the Izmagnus|IsCommander",
+   "p1command=Wrexial, the Risen Deep|IsCommander"
+  ],
+  "copies": [],
+  "commander_damage": [],
+  "commander_casts": [
+   {
+    "owner": 0,
+    "commander": "Mizzix of the Izmagnus",
+    "n": 4
+   },
+   {
+    "owner": 1,
+    "commander": "Wrexial, the Risen Deep",
+    "n": 4
+   }
+  ]
+ }
+}

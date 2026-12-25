@@ -1,0 +1,2239 @@
+{
+ "id": "good-money-after-bad-f06a5",
+ "scored": "won if the game is won within 2 turns of the player to move",
+ "to_move": "Rakdos",
+ "commander": [
+  "Rakdos, Lord of Riots"
+ ],
+ "theme": "good money after bad",
+ "shown": {
+  "hands": true,
+  "library": true
+ },
+ "view": {
+  "turn": 1,
+  "round": 6,
+  "phase": "MAIN1",
+  "active_player": "Rakdos",
+  "priority_player": "Rakdos",
+  "viewer": "Rakdos",
+  "is_your_turn": true,
+  "players": [
+   {
+    "name": "Rakdos",
+    "life": 6,
+    "alive": true,
+    "hand_count": 5,
+    "library_count": 1,
+    "lands_played_this_turn": 0,
+    "max_land_plays": 1,
+    "command_zone": [
+     {
+      "id": 11,
+      "name": "Rakdos, Lord of Riots",
+      "mana_cost": "{B}{B}{R}{R}",
+      "mana_value": 4,
+      "types": "Legendary Creature - Demon",
+      "is_commander": true,
+      "times_cast": 4,
+      "text": "You can't cast this spell unless an opponent lost life this turn.\\nFlying, trample\\nCreature spells you cast cost {1} less to cast for each 1 life your opponents have lost this turn."
+     }
+    ],
+    "battlefield": [
+     {
+      "id": 7,
+      "name": "Mountain",
+      "types": "Basic Land - Mountain",
+      "text": "({T}: Add {R}.)"
+     },
+     {
+      "id": 8,
+      "name": "Mountain",
+      "types": "Basic Land - Mountain",
+      "text": "({T}: Add {R}.)"
+     },
+     {
+      "id": 9,
+      "name": "Swamp",
+      "types": "Basic Land - Swamp",
+      "text": "({T}: Add {B}.)"
+     },
+     {
+      "id": 10,
+      "name": "Swamp",
+      "types": "Basic Land - Swamp",
+      "text": "({T}: Add {B}.)"
+     }
+    ],
+    "lands_total": 4,
+    "lands_untapped": 4,
+    "mana_available": 4,
+    "mana_sources": [
+     "Mountain: {T}: Add {R}.",
+     "Mountain: {T}: Add {R}.",
+     "Swamp: {T}: Add {B}.",
+     "Swamp: {T}: Add {B}."
+    ],
+    "graveyard": [],
+    "graveyard_count": 0,
+    "known_library": [
+     {
+      "name": "Swamp",
+      "from_top": 1
+     }
+    ]
+   },
+   {
+    "name": "Olivia Voldaren",
+    "life": 6,
+    "alive": true,
+    "hand_count": 1,
+    "library_count": 1,
+    "lands_played_this_turn": 0,
+    "max_land_plays": 1,
+    "command_zone": [
+     {
+      "id": 24,
+      "name": "Olivia Voldaren",
+      "mana_cost": "{2}{B}{R}",
+      "mana_value": 4,
+      "types": "Legendary Creature - Vampire",
+      "is_commander": true,
+      "times_cast": 4,
+      "text": "Flying\\n{1}{R}: Olivia Voldaren deals 1 damage to another target creature. That creature becomes a Vampire in addition to its other types. Put a +1/+1 counter on Olivia Voldaren.\\n{3}{B}{B}: Gain control of target Vampire for as long as you control Olivia Voldaren."
+     }
+    ],
+    "battlefield": [
+     {
+      "id": 16,
+      "name": "Forest",
+      "types": "Basic Land - Forest",
+      "text": "({T}: Add {G}.)"
+     },
+     {
+      "id": 17,
+      "name": "Forest",
+      "types": "Basic Land - Forest",
+      "text": "({T}: Add {G}.)"
+     },
+     {
+      "id": 18,
+      "name": "Forest",
+      "types": "Basic Land - Forest",
+      "text": "({T}: Add {G}.)"
+     },
+     {
+      "id": 19,
+      "name": "Plains",
+      "types": "Basic Land - Plains",
+      "text": "({T}: Add {W}.)"
+     },
+     {
+      "id": 20,
+      "name": "Plains",
+      "types": "Basic Land - Plains",
+      "text": "({T}: Add {W}.)"
+     },
+     {
+      "id": 21,
+      "name": "Plains",
+      "types": "Basic Land - Plains",
+      "text": "({T}: Add {W}.)"
+     },
+     {
+      "id": 22,
+      "name": "Blastoderm",
+      "types": "Creature - Beast",
+      "text": "Shroud (This creature can't be the target of spells or abilities.)\\nFading 3 (This creature enters with three fade counters on it. At the beginning of your upkeep, remove a fade counter from it. If you can't, sacrifice it.)",
+      "power": 5,
+      "toughness": 5,
+      "keywords": [
+       "Shroud",
+       "Fading:3"
+      ],
+      "counters": {
+       "Fade": 3
+      }
+     },
+     {
+      "id": 23,
+      "name": "Humbler of Mortals",
+      "types": "Enchantment Creature - Elemental",
+      "text": "Constellation — Whenever Humbler of Mortals or another enchantment you control enters, creatures you control gain trample until end of turn.",
+      "power": 5,
+      "toughness": 5
+     }
+    ],
+    "lands_total": 6,
+    "lands_untapped": 6,
+    "mana_available": 6,
+    "graveyard": [],
+    "graveyard_count": 0,
+    "known_library": [
+     {
+      "name": "Forest",
+      "from_top": 1
+     }
+    ],
+    "known_hand": [
+     "Journey to Nowhere"
+    ]
+   }
+  ],
+  "hand": [
+   {
+    "id": 1,
+    "name": "Disfigure",
+    "mana_cost": "{B}",
+    "mana_value": 1,
+    "types": "Instant",
+    "oracle_text": "Target creature gets -2/-2 until end of turn."
+   },
+   {
+    "id": 2,
+    "name": "Lightning Bolt",
+    "mana_cost": "{R}",
+    "mana_value": 1,
+    "types": "Instant",
+    "oracle_text": "Lightning Bolt deals 3 damage to any target."
+   },
+   {
+    "id": 3,
+    "name": "Wrangle",
+    "mana_cost": "{1}{R}",
+    "mana_value": 2,
+    "types": "Sorcery",
+    "oracle_text": "Gain control of target creature with power 4 or less until end of turn. Untap that creature. It gains haste until end of turn."
+   },
+   {
+    "id": 4,
+    "name": "Spike Jester",
+    "mana_cost": "{B}{R}",
+    "mana_value": 2,
+    "types": "Creature - Goblin Warrior",
+    "oracle_text": "Haste",
+    "power": 3,
+    "toughness": 1
+   },
+   {
+    "id": 5,
+    "name": "Sultai Scavenger",
+    "mana_cost": "{5}{B}",
+    "mana_value": 6,
+    "types": "Creature - Bird Warrior",
+    "oracle_text": "Delve (Each card you exile from your graveyard while casting this spell pays for {1}.)\\nFlying",
+    "power": 3,
+    "toughness": 3
+   }
+  ],
+  "stack": [],
+  "recent_log": [],
+  "log_size": 4,
+  "known_texts": {
+   "Journey to Nowhere": "{1}{W} [Enchantment] When Journey to Nowhere enters, exile target creature.\\nWhen Journey to Nowhere leaves the battlefield, return the exiled card to the battlefield under its owner's control."
+  }
+ },
+ "kind": {
+  "opponents": 1,
+  "their_life": {
+   "Olivia Voldaren": 6
+  },
+  "won_by": [
+   "combat damage"
+  ],
+  "plays": 8,
+  "questions": 17,
+  "extra_turns": 0,
+  "shuffles": 0,
+  "attack_wins": "unopposed",
+  "forge_ai_wins_unopposed": true,
+  "random_wins_unopposed": "20/20"
+ },
+ "measure": {},
+ "proof": {
+  "book": [
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Spike Jester {B}{R}",
+    "of": 4,
+    "then": 1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 2
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Lightning Bolt {R}",
+    "of": 4,
+    "then": 3
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Lightning Bolt",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Olivia Voldaren, 6 life",
+    "of": 4,
+    "then": 4
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 5
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority (go on to the next step)",
+    "of": 2,
+    "then": 6
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Spike Jester 3/1 [Haste]: Don't attack",
+    "of": 2,
+    "then": 7
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 8
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Pass priority (go on to the next step)",
+    "of": 2,
+    "then": 9
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "END_OF_TURN"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 10
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Olivia Voldaren's turn: choose a play or pass",
+     "UPKEEP"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 11
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Olivia Voldaren's turn: choose a play or pass",
+     "UPKEEP"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 12
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Olivia Voldaren's turn: choose a play or pass",
+     "DRAW"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 13
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Play Forest": 14,
+     "Cast Journey to Nowhere {1}{W}": 90,
+     "Pass priority (go on to the next step)": 108
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Cast Journey to Nowhere {1}{W}": 15,
+     "Pass priority (go on to the next step)": 30
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Olivia Voldaren's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Disfigure {B}",
+    "of": 2,
+    "then": 16
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Disfigure",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Spike Jester 3/1 (yours, Battlefield)",
+    "of": 2,
+    "then": 17
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "",
+     "Order your simultaneous triggers: list all of them, the first to resolve first",
+     "MAIN1"
+    ],
+    "if": {
+     "Humbler of Mortals (trigger) / Journey to Nowhere (trigger)": 18,
+     "Journey to Nowhere (trigger) / Humbler of Mortals (trigger)": 29
+    }
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "if": {
+     "Blastoderm 5/5 [Fading:3, Shroud, Trample]: Attack Rakdos, 6 life, 0 untapped creature(s)": 19,
+     "Blastoderm 5/5 [Fading:3, Shroud, Trample]: Don't attack": 24
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Play Swamp",
+    "of": 3,
+    "then": 20
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Sultai Scavenger {5}{B}",
+    "of": 2,
+    "then": 21
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "Sultai Scavenger",
+     "Delve: exile up to 3 card(s) from your graveyard, each paying {1}",
+     "MAIN1"
+    ],
+    "say": "Disfigure {B} — Instant / Lightning Bolt {R} — Instant / Spike Jester {B}{R} — Creature - Goblin Warrior",
+    "of": 8,
+    "then": 22
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Wrangle {1}{R}",
+    "of": 2,
+    "then": 23
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Sultai Scavenger 3/3 [Delve, Flying, Haste]: Attack Olivia Voldaren, 3 life, 0 untapped creature(s)",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Play Swamp",
+    "of": 3,
+    "then": 25
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Sultai Scavenger {5}{B}",
+    "of": 2,
+    "then": 26
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "Sultai Scavenger",
+     "Delve: exile up to 3 card(s) from your graveyard, each paying {1}",
+     "MAIN1"
+    ],
+    "say": "Disfigure {B} — Instant / Lightning Bolt {R} — Instant / Spike Jester {B}{R} — Creature - Goblin Warrior",
+    "of": 8,
+    "then": 27
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Wrangle {1}{R}",
+    "of": 2,
+    "then": 28
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Sultai Scavenger 3/3 [Delve, Flying, Haste]: Attack Olivia Voldaren, 3 life, 1 untapped creature(s)",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "if": {
+     "Blastoderm 5/5 [Fading:3, Shroud, Trample]: Attack Rakdos, 6 life, 0 untapped creature(s)": 19,
+     "Blastoderm 5/5 [Fading:3, Shroud, Trample]: Don't attack": 24
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Olivia Voldaren's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 31
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Olivia Voldaren's turn: choose a play or pass",
+     "COMBAT_BEGIN"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 32
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "if": {
+     "Blastoderm 5/5 [Fading:3, Shroud]: Attack Rakdos, 6 life, 1 untapped creature(s) / Humbler of Mortals 5/5: Attack Rakdos, 6 life, 1 untapped creature(s)": 33,
+     "Blastoderm 5/5 [Fading:3, Shroud]: Attack Rakdos, 6 life, 1 untapped creature(s) / Humbler of Mortals 5/5: Don't attack": 44,
+     "Blastoderm 5/5 [Fading:3, Shroud]: Don't attack / Humbler of Mortals 5/5: Attack Rakdos, 6 life, 1 untapped creature(s)": 60,
+     "Blastoderm 5/5 [Fading:3, Shroud]: Don't attack / Humbler of Mortals 5/5: Don't attack": 75
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Olivia Voldaren's turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 34
+   },
+   {
+    "ask": [
+     "declare_blockers",
+     "",
+     "Declare blockers: one choice for each creature that can block",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Spike Jester 3/1 [Haste]: Block Olivia Voldaren's Blastoderm 5/5 [Fading:3, Shroud] (attacking you)",
+    "of": 3,
+    "then": 35
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Olivia Voldaren's turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Cast Disfigure {B}",
+    "of": 2,
+    "then": 36
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Disfigure",
+     "Choose targets",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Spike Jester 3/1 (yours, Battlefield)",
+    "of": 2,
+    "then": 37
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN2"
+    ],
+    "if": {
+     "Cast Journey to Nowhere {1}{W}": 38,
+     "Pass priority (go on to the next step)": 39
+    }
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "",
+     "Order your simultaneous triggers: list all of them, the first to resolve first",
+     "MAIN2"
+    ],
+    "if": {
+     "Humbler of Mortals (trigger) / Journey to Nowhere (trigger)": 19,
+     "Journey to Nowhere (trigger) / Humbler of Mortals (trigger)": 19
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Play Swamp",
+    "of": 3,
+    "then": 40
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Sultai Scavenger {5}{B}",
+    "of": 2,
+    "then": 41
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "Sultai Scavenger",
+     "Delve: exile up to 3 card(s) from your graveyard, each paying {1}",
+     "MAIN1"
+    ],
+    "say": "Disfigure {B} — Instant / Lightning Bolt {R} — Instant / Spike Jester {B}{R} — Creature - Goblin Warrior",
+    "of": 8,
+    "then": 42
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Wrangle {1}{R}",
+    "of": 2,
+    "then": 43
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Sultai Scavenger 3/3 [Delve, Flying, Haste]: Attack Olivia Voldaren, 3 life, 0 untapped creature(s)",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Olivia Voldaren's turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 45
+   },
+   {
+    "ask": [
+     "declare_blockers",
+     "",
+     "Declare blockers: one choice for each creature that can block",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Spike Jester 3/1 [Haste]: Block Olivia Voldaren's Blastoderm 5/5 [Fading:3, Shroud] (attacking you)",
+    "of": 2,
+    "then": 46
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Olivia Voldaren's turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Cast Disfigure {B}",
+    "of": 2,
+    "then": 47
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Disfigure",
+     "Choose targets",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Spike Jester 3/1 (yours, Battlefield)",
+    "of": 2,
+    "then": 48
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN2"
+    ],
+    "if": {
+     "Cast Journey to Nowhere {1}{W}": 49,
+     "Pass priority (go on to the next step)": 55
+    }
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "",
+     "Order your simultaneous triggers: list all of them, the first to resolve first",
+     "MAIN2"
+    ],
+    "if": {
+     "Humbler of Mortals (trigger) / Journey to Nowhere (trigger)": 50,
+     "Journey to Nowhere (trigger) / Humbler of Mortals (trigger)": 50
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Play Swamp",
+    "of": 3,
+    "then": 51
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Sultai Scavenger {5}{B}",
+    "of": 2,
+    "then": 52
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "Sultai Scavenger",
+     "Delve: exile up to 3 card(s) from your graveyard, each paying {1}",
+     "MAIN1"
+    ],
+    "say": "Disfigure {B} — Instant / Lightning Bolt {R} — Instant / Spike Jester {B}{R} — Creature - Goblin Warrior",
+    "of": 8,
+    "then": 53
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Wrangle {1}{R}",
+    "of": 2,
+    "then": 54
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Sultai Scavenger 3/3 [Delve, Flying, Haste]: Attack Olivia Voldaren, 3 life, 0 untapped creature(s)",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Play Swamp",
+    "of": 3,
+    "then": 56
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Sultai Scavenger {5}{B}",
+    "of": 2,
+    "then": 57
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "Sultai Scavenger",
+     "Delve: exile up to 3 card(s) from your graveyard, each paying {1}",
+     "MAIN1"
+    ],
+    "say": "Disfigure {B} — Instant / Lightning Bolt {R} — Instant / Spike Jester {B}{R} — Creature - Goblin Warrior",
+    "of": 8,
+    "then": 58
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Wrangle {1}{R}",
+    "of": 2,
+    "then": 59
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Sultai Scavenger 3/3 [Delve, Flying, Haste]: Attack Olivia Voldaren, 3 life, 1 untapped creature(s)",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Olivia Voldaren's turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 61
+   },
+   {
+    "ask": [
+     "declare_blockers",
+     "",
+     "Declare blockers: one choice for each creature that can block",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Spike Jester 3/1 [Haste]: Block Olivia Voldaren's Humbler of Mortals 5/5 (attacking you)",
+    "of": 2,
+    "then": 62
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Olivia Voldaren's turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 63
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Olivia Voldaren's turn: choose a play or pass",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 64
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Olivia Voldaren's turn: choose a play or pass",
+     "COMBAT_END"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 65
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN2"
+    ],
+    "if": {
+     "Cast Journey to Nowhere {1}{W}": 66,
+     "Pass priority (go on to the next step)": 69
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Olivia Voldaren's turn: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Cast Disfigure {B}",
+    "of": 2,
+    "then": 67
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority (go on to the next step)",
+    "of": 3,
+    "then": 68
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Pass priority (go on to the next step)",
+    "of": 3,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Olivia Voldaren's turn: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 70
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Olivia Voldaren's turn: choose a play or pass",
+     "END_OF_TURN"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 71
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Play Swamp",
+    "of": 4,
+    "then": 72
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Disfigure {B}",
+    "of": 3,
+    "then": 73
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority (go on to the next step)",
+    "of": 3,
+    "then": 74
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Pass priority (go on to the next step)",
+    "of": 3,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Olivia Voldaren's turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 76
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Olivia Voldaren's turn: choose a play or pass",
+     "COMBAT_END"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 77
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN2"
+    ],
+    "if": {
+     "Cast Journey to Nowhere {1}{W}": 78,
+     "Pass priority (go on to the next step)": 81
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Olivia Voldaren's turn: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Cast Disfigure {B}",
+    "of": 2,
+    "then": 79
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Disfigure",
+     "Choose targets",
+     "MAIN2"
+    ],
+    "say": "Spike Jester 3/1 (yours, Battlefield)",
+    "of": 2,
+    "then": 80
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "",
+     "Order your simultaneous triggers: list all of them, the first to resolve first",
+     "MAIN2"
+    ],
+    "if": {
+     "Humbler of Mortals (trigger) / Journey to Nowhere (trigger)": 24,
+     "Journey to Nowhere (trigger) / Humbler of Mortals (trigger)": 24
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Olivia Voldaren's turn: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 82
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Olivia Voldaren's turn: choose a play or pass",
+     "END_OF_TURN"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 83
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Play Swamp",
+    "of": 4,
+    "then": 84
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Disfigure {B}",
+    "of": 4,
+    "then": 85
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Disfigure",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Humbler of Mortals 5/5 (Olivia Voldaren's, Battlefield)",
+    "of": 2,
+    "then": 86
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Wrangle {1}{R}",
+    "of": 3,
+    "then": 87
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Wrangle",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Humbler of Mortals 3/3 (Olivia Voldaren's, Battlefield)",
+    "of": 2,
+    "then": 88
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Humbler of Mortals 3/3 [Haste]: Attack Olivia Voldaren, 3 life, 1 untapped creature(s) / Spike Jester 3/1 [Haste]: Attack Olivia Voldaren, 3 life, 1 untapped creature(s)",
+    "of": 4,
+    "then": 89
+   },
+   {
+    "ask": [
+     "declare_blockers",
+     "",
+     "Declare blockers: one choice for each creature that can block",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Blastoderm 5/5 [Fading:3, Shroud]: Block Rakdos's Spike Jester 3/1 [Haste] (attacking you)": -1,
+     "Blastoderm 5/5 [Fading:3, Shroud]: Block Rakdos's Humbler of Mortals 3/3 [Haste] (attacking you)": -1,
+     "Blastoderm 5/5 [Fading:3, Shroud]: Don't block": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Olivia Voldaren's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Disfigure {B}",
+    "of": 2,
+    "then": 91
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Disfigure",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Spike Jester 3/1 (yours, Battlefield)",
+    "of": 2,
+    "then": 92
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "",
+     "Order your simultaneous triggers: list all of them, the first to resolve first",
+     "MAIN1"
+    ],
+    "if": {
+     "Humbler of Mortals (trigger) / Journey to Nowhere (trigger)": 93,
+     "Journey to Nowhere (trigger) / Humbler of Mortals (trigger)": 93
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Play Forest": 94,
+     "Pass priority (go on to the next step)": 95
+    }
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "if": {
+     "Blastoderm 5/5 [Fading:3, Shroud, Trample]: Attack Rakdos, 6 life, 0 untapped creature(s)": 19,
+     "Blastoderm 5/5 [Fading:3, Shroud, Trample]: Don't attack": 24
+    }
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "if": {
+     "Blastoderm 5/5 [Fading:3, Shroud, Trample]: Attack Rakdos, 6 life, 0 untapped creature(s)": 96,
+     "Blastoderm 5/5 [Fading:3, Shroud, Trample]: Don't attack": 102
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN2"
+    ],
+    "if": {
+     "Play Forest": 19,
+     "Pass priority (go on to the next step)": 97
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Play Swamp",
+    "of": 3,
+    "then": 98
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Sultai Scavenger {5}{B}",
+    "of": 2,
+    "then": 99
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "Sultai Scavenger",
+     "Delve: exile up to 3 card(s) from your graveyard, each paying {1}",
+     "MAIN1"
+    ],
+    "say": "Disfigure {B} — Instant / Lightning Bolt {R} — Instant / Spike Jester {B}{R} — Creature - Goblin Warrior",
+    "of": 8,
+    "then": 100
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Wrangle {1}{R}",
+    "of": 2,
+    "then": 101
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Sultai Scavenger 3/3 [Delve, Flying, Haste]: Attack Olivia Voldaren, 3 life, 0 untapped creature(s)",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN2"
+    ],
+    "if": {
+     "Play Forest": 24,
+     "Pass priority (go on to the next step)": 103
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Play Swamp",
+    "of": 3,
+    "then": 104
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Sultai Scavenger {5}{B}",
+    "of": 2,
+    "then": 105
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "Sultai Scavenger",
+     "Delve: exile up to 3 card(s) from your graveyard, each paying {1}",
+     "MAIN1"
+    ],
+    "say": "Disfigure {B} — Instant / Lightning Bolt {R} — Instant / Spike Jester {B}{R} — Creature - Goblin Warrior",
+    "of": 8,
+    "then": 106
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Wrangle {1}{R}",
+    "of": 2,
+    "then": 107
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Sultai Scavenger 3/3 [Delve, Flying, Haste]: Attack Olivia Voldaren, 3 life, 1 untapped creature(s)",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Olivia Voldaren's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 109
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Olivia Voldaren's turn: choose a play or pass",
+     "COMBAT_BEGIN"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 110
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "if": {
+     "Blastoderm 5/5 [Fading:3, Shroud]: Attack Rakdos, 6 life, 1 untapped creature(s) / Humbler of Mortals 5/5: Attack Rakdos, 6 life, 1 untapped creature(s)": 111,
+     "Blastoderm 5/5 [Fading:3, Shroud]: Attack Rakdos, 6 life, 1 untapped creature(s) / Humbler of Mortals 5/5: Don't attack": 123,
+     "Blastoderm 5/5 [Fading:3, Shroud]: Don't attack / Humbler of Mortals 5/5: Attack Rakdos, 6 life, 1 untapped creature(s)": 140,
+     "Blastoderm 5/5 [Fading:3, Shroud]: Don't attack / Humbler of Mortals 5/5: Don't attack": 156
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Olivia Voldaren's turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 112
+   },
+   {
+    "ask": [
+     "declare_blockers",
+     "",
+     "Declare blockers: one choice for each creature that can block",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Spike Jester 3/1 [Haste]: Block Olivia Voldaren's Blastoderm 5/5 [Fading:3, Shroud] (attacking you)",
+    "of": 3,
+    "then": 113
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Olivia Voldaren's turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Cast Disfigure {B}",
+    "of": 2,
+    "then": 114
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Disfigure",
+     "Choose targets",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Spike Jester 3/1 (yours, Battlefield)",
+    "of": 2,
+    "then": 115
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN2"
+    ],
+    "if": {
+     "Play Forest": 37,
+     "Cast Journey to Nowhere {1}{W}": 116,
+     "Pass priority (go on to the next step)": 118
+    }
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "",
+     "Order your simultaneous triggers: list all of them, the first to resolve first",
+     "MAIN2"
+    ],
+    "if": {
+     "Humbler of Mortals (trigger) / Journey to Nowhere (trigger)": 117,
+     "Journey to Nowhere (trigger) / Humbler of Mortals (trigger)": 117
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN2"
+    ],
+    "if": {
+     "Play Forest": 19,
+     "Pass priority (go on to the next step)": 97
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Play Swamp",
+    "of": 3,
+    "then": 119
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Sultai Scavenger {5}{B}",
+    "of": 2,
+    "then": 120
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "Sultai Scavenger",
+     "Delve: exile up to 3 card(s) from your graveyard, each paying {1}",
+     "MAIN1"
+    ],
+    "say": "Disfigure {B} — Instant / Lightning Bolt {R} — Instant / Spike Jester {B}{R} — Creature - Goblin Warrior",
+    "of": 8,
+    "then": 121
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Wrangle {1}{R}",
+    "of": 2,
+    "then": 122
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Sultai Scavenger 3/3 [Delve, Flying, Haste]: Attack Olivia Voldaren, 3 life, 0 untapped creature(s)",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Olivia Voldaren's turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 124
+   },
+   {
+    "ask": [
+     "declare_blockers",
+     "",
+     "Declare blockers: one choice for each creature that can block",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Spike Jester 3/1 [Haste]: Block Olivia Voldaren's Blastoderm 5/5 [Fading:3, Shroud] (attacking you)",
+    "of": 2,
+    "then": 125
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Olivia Voldaren's turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Cast Disfigure {B}",
+    "of": 2,
+    "then": 126
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Disfigure",
+     "Choose targets",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Spike Jester 3/1 (yours, Battlefield)",
+    "of": 2,
+    "then": 127
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN2"
+    ],
+    "if": {
+     "Play Forest": 48,
+     "Cast Journey to Nowhere {1}{W}": 128,
+     "Pass priority (go on to the next step)": 135
+    }
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "",
+     "Order your simultaneous triggers: list all of them, the first to resolve first",
+     "MAIN2"
+    ],
+    "if": {
+     "Humbler of Mortals (trigger) / Journey to Nowhere (trigger)": 129,
+     "Journey to Nowhere (trigger) / Humbler of Mortals (trigger)": 129
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN2"
+    ],
+    "if": {
+     "Play Forest": 50,
+     "Pass priority (go on to the next step)": 130
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Play Swamp",
+    "of": 3,
+    "then": 131
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Sultai Scavenger {5}{B}",
+    "of": 2,
+    "then": 132
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "Sultai Scavenger",
+     "Delve: exile up to 3 card(s) from your graveyard, each paying {1}",
+     "MAIN1"
+    ],
+    "say": "Disfigure {B} — Instant / Lightning Bolt {R} — Instant / Spike Jester {B}{R} — Creature - Goblin Warrior",
+    "of": 8,
+    "then": 133
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Wrangle {1}{R}",
+    "of": 2,
+    "then": 134
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Sultai Scavenger 3/3 [Delve, Flying, Haste]: Attack Olivia Voldaren, 3 life, 0 untapped creature(s)",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Play Swamp",
+    "of": 3,
+    "then": 136
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Sultai Scavenger {5}{B}",
+    "of": 2,
+    "then": 137
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "Sultai Scavenger",
+     "Delve: exile up to 3 card(s) from your graveyard, each paying {1}",
+     "MAIN1"
+    ],
+    "say": "Disfigure {B} — Instant / Lightning Bolt {R} — Instant / Spike Jester {B}{R} — Creature - Goblin Warrior",
+    "of": 8,
+    "then": 138
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Wrangle {1}{R}",
+    "of": 2,
+    "then": 139
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Sultai Scavenger 3/3 [Delve, Flying, Haste]: Attack Olivia Voldaren, 3 life, 1 untapped creature(s)",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Olivia Voldaren's turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 141
+   },
+   {
+    "ask": [
+     "declare_blockers",
+     "",
+     "Declare blockers: one choice for each creature that can block",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Spike Jester 3/1 [Haste]: Block Olivia Voldaren's Humbler of Mortals 5/5 (attacking you)",
+    "of": 2,
+    "then": 142
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Olivia Voldaren's turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 143
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Olivia Voldaren's turn: choose a play or pass",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 144
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Olivia Voldaren's turn: choose a play or pass",
+     "COMBAT_END"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 145
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN2"
+    ],
+    "if": {
+     "Play Forest": 65,
+     "Cast Journey to Nowhere {1}{W}": 146,
+     "Pass priority (go on to the next step)": 150
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Olivia Voldaren's turn: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Cast Disfigure {B}",
+    "of": 2,
+    "then": 147
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN2"
+    ],
+    "if": {
+     "Play Forest": 67,
+     "Pass priority (go on to the next step)": 148
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority (go on to the next step)",
+    "of": 3,
+    "then": 149
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Pass priority (go on to the next step)",
+    "of": 3,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Olivia Voldaren's turn: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 151
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Olivia Voldaren's turn: choose a play or pass",
+     "END_OF_TURN"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 152
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Play Swamp",
+    "of": 4,
+    "then": 153
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Disfigure {B}",
+    "of": 3,
+    "then": 154
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority (go on to the next step)",
+    "of": 3,
+    "then": 155
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Pass priority (go on to the next step)",
+    "of": 3,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Olivia Voldaren's turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 157
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Olivia Voldaren's turn: choose a play or pass",
+     "COMBAT_END"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 158
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN2"
+    ],
+    "if": {
+     "Play Forest": 77,
+     "Cast Journey to Nowhere {1}{W}": 159,
+     "Pass priority (go on to the next step)": 162
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Olivia Voldaren's turn: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Cast Disfigure {B}",
+    "of": 2,
+    "then": 160
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Disfigure",
+     "Choose targets",
+     "MAIN2"
+    ],
+    "say": "Spike Jester 3/1 (yours, Battlefield)",
+    "of": 2,
+    "then": 161
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "",
+     "Order your simultaneous triggers: list all of them, the first to resolve first",
+     "MAIN2"
+    ],
+    "if": {
+     "Humbler of Mortals (trigger) / Journey to Nowhere (trigger)": 102,
+     "Journey to Nowhere (trigger) / Humbler of Mortals (trigger)": 102
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Olivia Voldaren's turn: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 163
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Olivia Voldaren's turn: choose a play or pass",
+     "END_OF_TURN"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 164
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Play Swamp",
+    "of": 4,
+    "then": 165
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Disfigure {B}",
+    "of": 4,
+    "then": 166
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Disfigure",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Humbler of Mortals 5/5 (Olivia Voldaren's, Battlefield)",
+    "of": 2,
+    "then": 167
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Wrangle {1}{R}",
+    "of": 3,
+    "then": 168
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Wrangle",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Humbler of Mortals 3/3 (Olivia Voldaren's, Battlefield)",
+    "of": 2,
+    "then": 169
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Humbler of Mortals 3/3 [Haste]: Attack Olivia Voldaren, 3 life, 1 untapped creature(s) / Spike Jester 3/1 [Haste]: Attack Olivia Voldaren, 3 life, 1 untapped creature(s)",
+    "of": 4,
+    "then": 170
+   },
+   {
+    "ask": [
+     "declare_blockers",
+     "",
+     "Declare blockers: one choice for each creature that can block",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Blastoderm 5/5 [Fading:3, Shroud]: Block Rakdos's Spike Jester 3/1 [Haste] (attacking you)": -1,
+     "Blastoderm 5/5 [Fading:3, Shroud]: Block Rakdos's Humbler of Mortals 3/3 [Haste] (attacking you)": -1,
+     "Blastoderm 5/5 [Fading:3, Shroud]: Don't block": -1
+    }
+   }
+  ],
+  "cards": [
+   "Disfigure",
+   "Forest",
+   "Journey to Nowhere",
+   "Lightning Bolt",
+   "Spike Jester",
+   "Sultai Scavenger",
+   "Swamp",
+   "Wrangle"
+  ],
+  "library": "shown",
+  "runs": 186,
+  "opponents_questions": 32,
+  "whole": true
+ },
+ "source": {
+  "published": "Pauper Puzzles 25: good money after bad",
+  "url": "https://pauperpuzzles.wordpress.com/"
+ },
+ "position": {
+  "names": [
+   "Rakdos",
+   "Olivia Voldaren"
+  ],
+  "round": 6,
+  "board": [
+   "activeplayer=p0",
+   "activephase=MAIN1",
+   "p0life=6",
+   "p0battlefield=Mountain;Mountain;Swamp;Swamp",
+   "p0hand=Disfigure;Lightning Bolt;Wrangle;Spike Jester;Sultai Scavenger",
+   "p0graveyard=",
+   "p0library=Swamp",
+   "p0exile=",
+   "p1life=6",
+   "p1battlefield=Forest;Forest;Forest;Plains;Plains;Plains;Blastoderm|Counters:FADE=3;Humbler of Mortals",
+   "p1hand=Journey to Nowhere",
+   "p1graveyard=",
+   "p1library=Forest",
+   "p1exile=",
+   "p0command=Rakdos, Lord of Riots|IsCommander",
+   "p1command=Olivia Voldaren|IsCommander"
+  ],
+  "copies": [],
+  "commander_damage": [],
+  "commander_casts": [
+   {
+    "owner": 0,
+    "commander": "Rakdos, Lord of Riots",
+    "n": 4
+   },
+   {
+    "owner": 1,
+    "commander": "Olivia Voldaren",
+    "n": 4
+   }
+  ],
+  "turns": 2
+ }
+}

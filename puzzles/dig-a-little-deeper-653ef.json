@@ -1,0 +1,781 @@
+{
+ "id": "dig-a-little-deeper-653ef",
+ "scored": "won if the game is won before an opponent takes a turn, or by its draw from an empty library",
+ "to_move": "Xenagos",
+ "commander": [
+  "Xenagos, God of Revels"
+ ],
+ "theme": "dig a little deeper",
+ "shown": {
+  "hands": true,
+  "library": true
+ },
+ "view": {
+  "turn": 1,
+  "round": 6,
+  "phase": "MAIN1",
+  "active_player": "Xenagos",
+  "priority_player": "Xenagos",
+  "viewer": "Xenagos",
+  "is_your_turn": true,
+  "players": [
+   {
+    "name": "Xenagos",
+    "life": 7,
+    "alive": true,
+    "hand_count": 3,
+    "library_count": 13,
+    "lands_played_this_turn": 0,
+    "max_land_plays": 1,
+    "command_zone": [
+     {
+      "id": 27,
+      "name": "Xenagos, God of Revels",
+      "mana_cost": "{3}{R}{G}",
+      "mana_value": 5,
+      "types": "Legendary Enchantment Creature - God",
+      "is_commander": true,
+      "times_cast": 4,
+      "text": "Indestructible\\nAs long as your devotion to red and green is less than seven, Xenagos isn't a creature.\\nAt the beginning of combat on your turn, another target creature you control gains haste and gets +X/+X until end of turn, where X is that creature's power."
+     }
+    ],
+    "battlefield": [
+     {
+      "id": 17,
+      "name": "Swordwise Centaur",
+      "types": "Creature - Centaur Warrior",
+      "power": 3,
+      "toughness": 2
+     },
+     {
+      "id": 18,
+      "name": "Karametra's Acolyte",
+      "types": "Creature - Human Druid",
+      "text": "{T}: Add an amount of {G} equal to your devotion to green. (Each {G} in the mana costs of permanents you control counts toward your devotion to green.)",
+      "power": 1,
+      "toughness": 4
+     },
+     {
+      "id": 19,
+      "name": "Forest",
+      "types": "Basic Land - Forest",
+      "text": "({T}: Add {G}.)"
+     },
+     {
+      "id": 20,
+      "name": "Forest",
+      "types": "Basic Land - Forest",
+      "text": "({T}: Add {G}.)"
+     },
+     {
+      "id": 21,
+      "name": "Forest",
+      "types": "Basic Land - Forest",
+      "text": "({T}: Add {G}.)"
+     },
+     {
+      "id": 22,
+      "name": "Forest",
+      "types": "Basic Land - Forest",
+      "text": "({T}: Add {G}.)"
+     },
+     {
+      "id": 23,
+      "name": "Forest",
+      "types": "Basic Land - Forest",
+      "text": "({T}: Add {G}.)"
+     },
+     {
+      "id": 24,
+      "name": "Forest",
+      "types": "Basic Land - Forest",
+      "text": "({T}: Add {G}.)"
+     },
+     {
+      "id": 25,
+      "name": "Forest",
+      "types": "Basic Land - Forest",
+      "text": "({T}: Add {G}.)"
+     },
+     {
+      "id": 26,
+      "name": "Forest",
+      "types": "Basic Land - Forest",
+      "text": "({T}: Add {G}.)"
+     }
+    ],
+    "lands_total": 8,
+    "lands_untapped": 8,
+    "mana_available": 11,
+    "mana_sources": [
+     "Karametra's Acolyte: {T}: Add an amount of {G} equal to your devotion to green. (Each {G} in the mana costs of permanents you control counts towards your devoti…",
+     "Forest: {T}: Add {G}.",
+     "Forest: {T}: Add {G}.",
+     "Forest: {T}: Add {G}.",
+     "Forest: {T}: Add {G}.",
+     "Forest: {T}: Add {G}.",
+     "Forest: {T}: Add {G}.",
+     "Forest: {T}: Add {G}.",
+     "Forest: {T}: Add {G}."
+    ],
+    "graveyard": [],
+    "graveyard_count": 0,
+    "known_library": [
+     {
+      "name": "Witches' Eye",
+      "from_top": 1
+     },
+     {
+      "name": "Akroan Horse",
+      "from_bottom": 1
+     },
+     {
+      "name": "Mountain",
+      "from_top": 2
+     },
+     {
+      "name": "Dragon Mantle",
+      "from_bottom": 2
+     },
+     {
+      "name": "Karametra's Favor",
+      "from_top": 3
+     },
+     {
+      "name": "Mountain",
+      "from_bottom": 3
+     },
+     {
+      "name": "Artisan's Sorrow",
+      "from_top": 4
+     },
+     {
+      "name": "Mountain",
+      "from_bottom": 4
+     },
+     {
+      "name": "Nylea's Presence",
+      "from_top": 5
+     },
+     {
+      "name": "Mountain",
+      "from_bottom": 5
+     },
+     {
+      "name": "Mountain",
+      "from_top": 6
+     },
+     {
+      "name": "Destructive Revelry",
+      "from_bottom": 6
+     },
+     {
+      "name": "Revel of the Fallen God",
+      "from_top": 7
+     }
+    ]
+   },
+   {
+    "name": "Wrexial",
+    "life": 2,
+    "alive": true,
+    "hand_count": 0,
+    "library_count": 10,
+    "lands_played_this_turn": 0,
+    "max_land_plays": 1,
+    "command_zone": [
+     {
+      "id": 57,
+      "name": "Wrexial, the Risen Deep",
+      "mana_cost": "{3}{U}{U}{B}",
+      "mana_value": 6,
+      "types": "Legendary Creature - Kraken",
+      "is_commander": true,
+      "times_cast": 4,
+      "text": "Islandwalk, swampwalk (This creature can't be blocked as long as defending player controls an Island or a Swamp.)\\nWhenever Wrexial, the Risen Deep deals combat damage to a player, you may cast target instant or sorcery card from that player's graveyard without paying its mana cost. If that spell would be put into a graveyard this turn, exile it instead."
+     }
+    ],
+    "battlefield": [
+     {
+      "id": 44,
+      "name": "Harpy Token",
+      "types": "Creature - Harpy",
+      "text": "Flying",
+      "power": 1,
+      "toughness": 1,
+      "keywords": [
+       "Flying"
+      ]
+     },
+     {
+      "id": 45,
+      "name": "Harpy Token",
+      "types": "Creature - Harpy",
+      "text": "Flying",
+      "power": 1,
+      "toughness": 1,
+      "keywords": [
+       "Flying"
+      ]
+     },
+     {
+      "id": 46,
+      "name": "Harpy Token",
+      "types": "Creature - Harpy",
+      "text": "Flying",
+      "power": 1,
+      "toughness": 1,
+      "keywords": [
+       "Flying"
+      ]
+     },
+     {
+      "id": 47,
+      "name": "Harpy Token",
+      "types": "Creature - Harpy",
+      "text": "Flying",
+      "power": 1,
+      "toughness": 1,
+      "keywords": [
+       "Flying"
+      ]
+     },
+     {
+      "id": 48,
+      "name": "Harpy Token",
+      "types": "Creature - Harpy",
+      "text": "Flying",
+      "power": 1,
+      "toughness": 1,
+      "keywords": [
+       "Flying"
+      ]
+     },
+     {
+      "id": 49,
+      "name": "Harpy Token",
+      "types": "Creature - Harpy",
+      "text": "Flying",
+      "power": 1,
+      "toughness": 1,
+      "keywords": [
+       "Flying"
+      ]
+     },
+     {
+      "id": 40,
+      "name": "Abhorrent Overlord",
+      "types": "Creature - Demon",
+      "text": "Flying\\nWhen Abhorrent Overlord enters, create a number of 1/1 black Harpy creature tokens with flying equal to your devotion to black. (Each {B} in the mana costs of permanents you control counts toward your devotion to black.)\\nAt the beginning of your upkeep, sacrifice a creature.",
+      "power": 6,
+      "toughness": 6,
+      "keywords": [
+       "Flying"
+      ]
+     },
+     {
+      "id": 41,
+      "name": "Krumar Bond-Kin",
+      "types": "Creature - Orc Warrior",
+      "text": "Morph {4}{B} (You may cast this card face down as a 2/2 creature for {3}. Turn it face up any time for its morph cost.)",
+      "power": 5,
+      "toughness": 3,
+      "keywords": [
+       "Morph:4 B"
+      ]
+     },
+     {
+      "id": 42,
+      "name": "Returned Reveler",
+      "types": "Creature - Zombie Satyr",
+      "text": "When Returned Reveler dies, each player mills three cards.",
+      "power": 1,
+      "toughness": 3
+     },
+     {
+      "id": 43,
+      "name": "Pharika's Chosen",
+      "types": "Creature - Snake",
+      "text": "Deathtouch (Any amount of damage this deals to a creature is enough to destroy it.)",
+      "power": 1,
+      "toughness": 1,
+      "keywords": [
+       "Deathtouch"
+      ]
+     },
+     {
+      "id": 50,
+      "name": "Swamp",
+      "types": "Basic Land - Swamp",
+      "text": "({T}: Add {B}.)",
+      "tapped": true
+     },
+     {
+      "id": 51,
+      "name": "Swamp",
+      "types": "Basic Land - Swamp",
+      "text": "({T}: Add {B}.)",
+      "tapped": true
+     },
+     {
+      "id": 52,
+      "name": "Swamp",
+      "types": "Basic Land - Swamp",
+      "text": "({T}: Add {B}.)",
+      "tapped": true
+     },
+     {
+      "id": 53,
+      "name": "Swamp",
+      "types": "Basic Land - Swamp",
+      "text": "({T}: Add {B}.)",
+      "tapped": true
+     },
+     {
+      "id": 54,
+      "name": "Swamp",
+      "types": "Basic Land - Swamp",
+      "text": "({T}: Add {B}.)",
+      "tapped": true
+     },
+     {
+      "id": 55,
+      "name": "Swamp",
+      "types": "Basic Land - Swamp",
+      "text": "({T}: Add {B}.)",
+      "tapped": true
+     },
+     {
+      "id": 56,
+      "name": "Swamp",
+      "types": "Basic Land - Swamp",
+      "text": "({T}: Add {B}.)",
+      "tapped": true
+     }
+    ],
+    "lands_total": 7,
+    "lands_untapped": 0,
+    "mana_available": 0,
+    "graveyard": [],
+    "graveyard_count": 0
+   }
+  ],
+  "hand": [
+   {
+    "id": 1,
+    "name": "Spite of Mogis",
+    "mana_cost": "{R}",
+    "mana_value": 1,
+    "types": "Sorcery",
+    "oracle_text": "Spite of Mogis deals damage to target creature equal to the number of instant and sorcery cards in your graveyard. Scry 1. (Look at the top card of your library. You may put that card on the bottom.)"
+   },
+   {
+    "id": 2,
+    "name": "Kruphix's Insight",
+    "mana_cost": "{2}{G}",
+    "mana_value": 3,
+    "types": "Sorcery",
+    "oracle_text": "Reveal the top six cards of your library. Put up to three enchantment cards from among them into your hand and the rest of the revealed cards into your graveyard."
+   },
+   {
+    "id": 3,
+    "name": "Temple of Abandon",
+    "mana_cost": "no cost",
+    "mana_value": 0,
+    "types": "Land",
+    "oracle_text": "Temple of Abandon enters tapped.\\nWhen Temple of Abandon enters, scry 1. (Look at the top card of your library. You may put that card on the bottom.)\\n{T}: Add {R} or {G}."
+   }
+  ],
+  "stack": [],
+  "recent_log": [],
+  "log_size": 3,
+  "known_texts": {
+   "Witches' Eye": "{1} [Artifact - Equipment] Equipped creature has \"{1}, {T}: Scry 1.\" (To scry 1, look at the top card of your library, then you may put that card on the bottom.)\\nEquip {1}",
+   "Karametra's Favor": "{1}{G} [Enchantment - Aura] Enchant creature\\nWhen Karametra's Favor enters, draw a card.\\nEnchanted creature has \"{T}: Add one mana of any color.\"",
+   "Artisan's Sorrow": "{3}{G} [Instant] Destroy target artifact or enchantment. Scry 2. (Look at the top two cards of your library, then put any number of them on the bottom and the rest on top in any order.)",
+   "Nylea's Presence": "{1}{G} [Enchantment - Aura] Enchant land\\nWhen Nylea's Presence enters, draw a card.\\nEnchanted land is every basic land type in addition to its other types.",
+   "Revel of the Fallen God": "{3}{R}{R}{G}{G} [Sorcery] Create four 2/2 red and green Satyr creature tokens with haste.",
+   "Destructive Revelry": "{R}{G} [Instant] Destroy target artifact or enchantment. Destructive Revelry deals 2 damage to that permanent's controller.",
+   "Dragon Mantle": "{R} [Enchantment - Aura] Enchant creature\\nWhen Dragon Mantle enters, draw a card.\\nEnchanted creature has \"{R}: This creature gets +1/+0 until end of turn.\"",
+   "Akroan Horse": "{4} [Artifact Creature - Horse 0/4] Defender\\nWhen Akroan Horse enters, an opponent gains control of it.\\nAt the beginning of your upkeep, each opponent creates a 1/1 white Soldier creature token."
+  }
+ },
+ "kind": {
+  "opponents": 1,
+  "their_life": {
+   "Wrexial": 2
+  },
+  "won_by": [
+   "damage from spells and abilities"
+  ],
+  "plays": 15,
+  "questions": 19,
+  "extra_turns": 0,
+  "shuffles": 0,
+  "attack_wins": "unopposed",
+  "forge_ai_wins_unopposed": false,
+  "random_wins_unopposed": "11/20"
+ },
+ "measure": {
+  "score": 0.0,
+  "bits": 0.0,
+  "decisions": 26,
+  "losing": 0,
+  "trapped": 0,
+  "plays": 15,
+  "forks": 0,
+  "first": [
+   5,
+   5
+  ],
+  "pages": 26
+ },
+ "proof": {
+  "book": [
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Play Temple of Abandon",
+    "of": 5,
+    "then": 1
+   },
+   {
+    "ask": [
+     "confirm",
+     "",
+     "Scry 1: Witches' Eye",
+     "MAIN1"
+    ],
+    "say": "Put Witches' Eye on the bottom of your library",
+    "of": 2,
+    "then": 2
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Activate Forest: {T}: Add {G}.",
+    "of": 4,
+    "then": 3
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Activate Forest: {T}: Add {G}.",
+    "of": 4,
+    "then": 4
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Activate Forest: {T}: Add {G}.",
+    "of": 4,
+    "then": 5
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Activate Forest: {T}: Add {G}.",
+    "of": 4,
+    "then": 6
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Activate Forest: {T}: Add {G}.",
+    "of": 4,
+    "then": 7
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Kruphix's Insight {2}{G}",
+    "of": 4,
+    "then": 8
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "Kruphix's Insight",
+     "Choose card(s) to put into hand",
+     "MAIN1"
+    ],
+    "say": "Karametra's Favor {1}{G} — Enchantment - Aura / Nylea's Presence {1}{G} — Enchantment - Aura",
+    "of": 4,
+    "then": 9
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Nylea's Presence {1}{G}",
+    "of": 5,
+    "then": 10
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Nylea's Presence",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Forest (yours, Battlefield) (3 copies)",
+    "of": 4,
+    "then": 11
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Activate Forest: {T}: Add {R}.",
+    "of": 11,
+    "then": 12
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Spite of Mogis {R}",
+    "of": 6,
+    "then": 13
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Spite of Mogis",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Returned Reveler 1/3 (Wrexial's, Battlefield)",
+    "of": 7,
+    "then": 14
+   },
+   {
+    "ask": [
+     "confirm",
+     "",
+     "Scry 1: Mountain",
+     "MAIN1"
+    ],
+    "say": "Put Mountain on the bottom of your library",
+    "of": 2,
+    "then": 15
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Activate Forest: {T}: Add {G}.",
+    "of": 3,
+    "then": 16
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Activate Forest: {T}: Add {G}.",
+    "of": 3,
+    "then": 17
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 18
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Karametra's Favor {1}{G}",
+    "of": 3,
+    "then": 19
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Karametra's Favor",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Swordwise Centaur 3/2 (yours, Battlefield)",
+    "of": 6,
+    "then": 20
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 4,
+    "then": 21
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Akroan Horse {4}",
+    "of": 5,
+    "then": 22
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 23
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 24
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Destructive Revelry {R}{G}",
+    "of": 3,
+    "then": 25
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Destructive Revelry",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Akroan Horse 0/4 (Wrexial's, Battlefield)",
+    "of": 3,
+    "then": -1
+   }
+  ],
+  "cards": [
+   "Akroan Horse",
+   "Destructive Revelry",
+   "Forest",
+   "Karametra's Favor",
+   "Kruphix's Insight",
+   "Nylea's Presence",
+   "Spite of Mogis",
+   "Temple of Abandon"
+  ],
+  "library": "shown",
+  "runs": 3,
+  "opponents_questions": 0,
+  "whole": true
+ },
+ "source": {
+  "published": "Perplexing Chimera 2: dig a little deeper",
+  "url": "https://perplexingchimera.com/"
+ },
+ "position": {
+  "names": [
+   "Xenagos",
+   "Wrexial"
+  ],
+  "round": 6,
+  "board": [
+   "activeplayer=p0",
+   "activephase=MAIN1",
+   "p0life=7",
+   "p0battlefield=Swordwise Centaur;Karametra's Acolyte;Forest;Forest;Forest;Forest;Forest;Forest;Forest;Forest",
+   "p0hand=Spite of Mogis;Kruphix's Insight;Temple of Abandon",
+   "p0graveyard=",
+   "p0library=Witches' Eye;Mountain;Karametra's Favor;Artisan's Sorrow;Nylea's Presence;Mountain;Revel of the Fallen God;Destructive Revelry;Mountain;Mountain;Mountain;Dragon Mantle;Akroan Horse",
+   "p0exile=",
+   "p1life=2",
+   "p1battlefield=Abhorrent Overlord;Krumar Bond-Kin;Returned Reveler;Pharika's Chosen;T:b_1_1_harpy_flying;T:b_1_1_harpy_flying;T:b_1_1_harpy_flying;T:b_1_1_harpy_flying;T:b_1_1_harpy_flying;T:b_1_1_harpy_flying;Swamp|Tapped;Swamp|Tapped;Swamp|Tapped;Swamp|Tapped;Swamp|Tapped;Swamp|Tapped;Swamp|Tapped",
+   "p1hand=",
+   "p1graveyard=",
+   "p1library=Plains;Island;Swamp;Mountain;Forest;Plains;Island;Swamp;Mountain;Forest",
+   "p1exile=",
+   "p0command=Xenagos, God of Revels|IsCommander",
+   "p1command=Wrexial, the Risen Deep|IsCommander"
+  ],
+  "copies": [],
+  "commander_damage": [],
+  "commander_casts": [
+   {
+    "owner": 0,
+    "commander": "Xenagos, God of Revels",
+    "n": 4
+   },
+   {
+    "owner": 1,
+    "commander": "Wrexial, the Risen Deep",
+    "n": 4
+   }
+  ],
+  "tap_by_hand": true
+ }
+}

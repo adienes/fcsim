@@ -1,0 +1,994 @@
+{
+ "id": "the-meatgrinder-c39a8",
+ "scored": "won if the game is won before an opponent takes a turn, or by its draw from an empty library",
+ "to_move": "Kaalia of the Vast",
+ "commander": [
+  "Kaalia of the Vast"
+ ],
+ "theme": "the meatgrinder",
+ "shown": {
+  "hands": true,
+  "library": true
+ },
+ "view": {
+  "turn": 1,
+  "round": 6,
+  "phase": "MAIN1",
+  "active_player": "Kaalia of the Vast",
+  "priority_player": "Kaalia of the Vast",
+  "viewer": "Kaalia of the Vast",
+  "is_your_turn": true,
+  "players": [
+   {
+    "name": "Kaalia of the Vast",
+    "life": 2,
+    "alive": true,
+    "hand_count": 5,
+    "library_count": 5,
+    "lands_played_this_turn": 0,
+    "max_land_plays": 1,
+    "command_zone": [
+     {
+      "id": 22,
+      "name": "Kaalia of the Vast",
+      "mana_cost": "{1}{R}{W}{B}",
+      "mana_value": 4,
+      "types": "Legendary Creature - Human Cleric",
+      "is_commander": true,
+      "times_cast": 4,
+      "text": "Flying\\nWhenever Kaalia of the Vast attacks an opponent, you may put an Angel, Demon, or Dragon creature card from your hand onto the battlefield tapped and attacking that opponent."
+     }
+    ],
+    "battlefield": [
+     {
+      "id": 11,
+      "name": "Kheru Bloodsucker",
+      "types": "Creature - Vampire",
+      "text": "Whenever a creature you control with toughness 4 or greater dies, each opponent loses 2 life and you gain 2 life.\\n{2}{B}, Sacrifice another creature: Put a +1/+1 counter on Kheru Bloodsucker.",
+      "power": 2,
+      "toughness": 2
+     },
+     {
+      "id": 12,
+      "name": "Sultai Scavenger",
+      "types": "Creature - Bird Warrior",
+      "text": "Delve (Each card you exile from your graveyard while casting this spell pays for {1}.)\\nFlying",
+      "power": 3,
+      "toughness": 3,
+      "keywords": [
+       "Delve",
+       "Flying"
+      ]
+     },
+     {
+      "id": 13,
+      "name": "Plains",
+      "types": "Basic Land - Plains",
+      "text": "({T}: Add {W}.)"
+     },
+     {
+      "id": 14,
+      "name": "Plains",
+      "types": "Basic Land - Plains",
+      "text": "({T}: Add {W}.)"
+     },
+     {
+      "id": 15,
+      "name": "Plains",
+      "types": "Basic Land - Plains",
+      "text": "({T}: Add {W}.)"
+     },
+     {
+      "id": 16,
+      "name": "Swamp",
+      "types": "Basic Land - Swamp",
+      "text": "({T}: Add {B}.)"
+     },
+     {
+      "id": 17,
+      "name": "Swamp",
+      "types": "Basic Land - Swamp",
+      "text": "({T}: Add {B}.)"
+     },
+     {
+      "id": 18,
+      "name": "Swamp",
+      "types": "Basic Land - Swamp",
+      "text": "({T}: Add {B}.)"
+     },
+     {
+      "id": 19,
+      "name": "Mountain",
+      "types": "Basic Land - Mountain",
+      "text": "({T}: Add {R}.)"
+     },
+     {
+      "id": 20,
+      "name": "Mountain",
+      "types": "Basic Land - Mountain",
+      "text": "({T}: Add {R}.)"
+     },
+     {
+      "id": 21,
+      "name": "Scoured Barrens",
+      "types": "Land",
+      "text": "Scoured Barrens enters tapped.\\nWhen Scoured Barrens enters, you gain 1 life.\\n{T}: Add {W} or {B}."
+     }
+    ],
+    "lands_total": 9,
+    "lands_untapped": 9,
+    "mana_available": 9,
+    "mana_sources": [
+     "Plains: {T}: Add {W}.",
+     "Plains: {T}: Add {W}.",
+     "Plains: {T}: Add {W}.",
+     "Swamp: {T}: Add {B}.",
+     "Swamp: {T}: Add {B}.",
+     "Swamp: {T}: Add {B}.",
+     "Mountain: {T}: Add {R}.",
+     "Mountain: {T}: Add {R}.",
+     "Scoured Barrens: {T}: Add {W} or {B}."
+    ],
+    "graveyard": [],
+    "graveyard_count": 0,
+    "known_library": [
+     {
+      "name": "Plains",
+      "from_top": 1
+     },
+     {
+      "name": "Forest",
+      "from_bottom": 1
+     },
+     {
+      "name": "Island",
+      "from_top": 2
+     },
+     {
+      "name": "Mountain",
+      "from_bottom": 2
+     },
+     {
+      "name": "Swamp",
+      "from_top": 3
+     }
+    ]
+   },
+   {
+    "name": "Prosper",
+    "life": 15,
+    "alive": true,
+    "hand_count": 0,
+    "library_count": 10,
+    "lands_played_this_turn": 0,
+    "max_land_plays": 1,
+    "command_zone": [
+     {
+      "id": 46,
+      "name": "Prosper, Tome-Bound",
+      "mana_cost": "{2}{B}{R}",
+      "mana_value": 4,
+      "types": "Legendary Creature - Tiefling Warlock",
+      "is_commander": true,
+      "times_cast": 4,
+      "text": "Deathtouch\\nMystic Arcanum — At the beginning of your end step, exile the top card of your library. Until the end of your next turn, you may play that card.\\nPact Boon — Whenever you play a card from exile, create a Treasure token."
+     }
+    ],
+    "battlefield": [
+     {
+      "id": 35,
+      "name": "Mystic of the Hidden Way",
+      "types": "Creature - Human Monk",
+      "text": "Mystic of the Hidden Way can't be blocked.\\nMorph {2}{U} (You may cast this card face down as a 2/2 creature for {3}. Turn it face up any time for its morph cost.)",
+      "tapped": true,
+      "power": 3,
+      "toughness": 2,
+      "keywords": [
+       "Morph:2 U"
+      ]
+     },
+     {
+      "id": 36,
+      "name": "Mystic of the Hidden Way",
+      "types": "Creature - Human Monk",
+      "text": "Mystic of the Hidden Way can't be blocked.\\nMorph {2}{U} (You may cast this card face down as a 2/2 creature for {3}. Turn it face up any time for its morph cost.)",
+      "power": 3,
+      "toughness": 2,
+      "keywords": [
+       "Morph:2 U"
+      ]
+     },
+     {
+      "id": 37,
+      "name": "Master of Pearls",
+      "types": "Creature - Human Monk",
+      "text": "Morph {3}{W}{W} (You may cast this card face down as a 2/2 creature for {3}. Turn it face up any time for its morph cost.)\\nWhen Master of Pearls is turned face up, creatures you control get +2/+2 until end of turn.",
+      "tapped": true,
+      "power": 2,
+      "toughness": 2,
+      "keywords": [
+       "Morph:3 W W"
+      ]
+     },
+     {
+      "id": 38,
+      "name": "Plains",
+      "types": "Basic Land - Plains",
+      "text": "({T}: Add {W}.)",
+      "tapped": true
+     },
+     {
+      "id": 39,
+      "name": "Plains",
+      "types": "Basic Land - Plains",
+      "text": "({T}: Add {W}.)",
+      "tapped": true
+     },
+     {
+      "id": 40,
+      "name": "Island",
+      "types": "Basic Land - Island",
+      "text": "({T}: Add {U}.)",
+      "tapped": true
+     },
+     {
+      "id": 41,
+      "name": "Island",
+      "types": "Basic Land - Island",
+      "text": "({T}: Add {U}.)",
+      "tapped": true
+     },
+     {
+      "id": 42,
+      "name": "Mountain",
+      "types": "Basic Land - Mountain",
+      "text": "({T}: Add {R}.)",
+      "tapped": true
+     },
+     {
+      "id": 43,
+      "name": "Mountain",
+      "types": "Basic Land - Mountain",
+      "text": "({T}: Add {R}.)",
+      "tapped": true
+     },
+     {
+      "id": 44,
+      "name": "Tranquil Cove",
+      "types": "Land",
+      "text": "Tranquil Cove enters tapped.\\nWhen Tranquil Cove enters, you gain 1 life.\\n{T}: Add {W} or {U}.",
+      "tapped": true
+     },
+     {
+      "id": 45,
+      "name": "Mystic Monastery",
+      "types": "Land",
+      "text": "Mystic Monastery enters tapped.\\n{T}: Add {U}, {R}, or {W}.",
+      "tapped": true
+     }
+    ],
+    "lands_total": 8,
+    "lands_untapped": 0,
+    "mana_available": 0,
+    "graveyard": [],
+    "graveyard_count": 0
+   }
+  ],
+  "hand": [
+   {
+    "id": 1,
+    "name": "Molting Snakeskin",
+    "mana_cost": "{B}",
+    "mana_value": 1,
+    "types": "Enchantment - Aura",
+    "oracle_text": "Enchant creature\\nEnchanted creature gets +2/+0 and has \"{2}{B}: Regenerate this creature.\""
+   },
+   {
+    "id": 2,
+    "name": "Feat of Resistance",
+    "mana_cost": "{1}{W}",
+    "mana_value": 2,
+    "types": "Instant",
+    "oracle_text": "Put a +1/+1 counter on target creature you control. It gains protection from the color of your choice until end of turn. (It can't be blocked, targeted, dealt damage, enchanted, or equipped by anything of that color.)"
+   },
+   {
+    "id": 3,
+    "name": "Mardu Ascendancy",
+    "mana_cost": "{R}{W}{B}",
+    "mana_value": 3,
+    "types": "Enchantment",
+    "oracle_text": "Whenever a nontoken creature you control attacks, create a 1/1 red Goblin creature token that's tapped and attacking.\\nSacrifice Mardu Ascendancy: Creatures you control get +0/+3 until end of turn."
+   },
+   {
+    "id": 4,
+    "name": "Crackling Doom",
+    "mana_cost": "{R}{W}{B}",
+    "mana_value": 3,
+    "types": "Instant",
+    "oracle_text": "Crackling Doom deals 2 damage to each opponent. Each opponent sacrifices a creature with the greatest power among creatures that player controls."
+   },
+   {
+    "id": 5,
+    "name": "Butcher of the Horde",
+    "mana_cost": "{1}{R}{W}{B}",
+    "mana_value": 4,
+    "types": "Creature - Demon",
+    "oracle_text": "Flying\\nSacrifice another creature: Butcher of the Horde gains your choice of vigilance, lifelink, or haste until end of turn.",
+    "power": 5,
+    "toughness": 4
+   }
+  ],
+  "stack": [],
+  "recent_log": [],
+  "log_size": 6
+ },
+ "kind": {
+  "opponents": 1,
+  "their_life": {
+   "Prosper": 15
+  },
+  "won_by": [
+   "combat damage"
+  ],
+  "plays": 9,
+  "questions": 24,
+  "extra_turns": 0,
+  "shuffles": 0,
+  "attack_wins": "no",
+  "forge_ai_wins_unopposed": false,
+  "random_wins_unopposed": "0/20"
+ },
+ "measure": {},
+ "proof": {
+  "book": [
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Mardu Ascendancy {R}{W}{B}",
+    "of": 7,
+    "then": 1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 4,
+    "then": 2
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Butcher of the Horde {1}{R}{W}{B}",
+    "of": 7,
+    "then": 3
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 4
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Feat of Resistance {1}{W}",
+    "of": 5,
+    "then": 5
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Feat of Resistance",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Sultai Scavenger 3/3 (yours, Battlefield)",
+    "of": 3,
+    "then": 6
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 7
+   },
+   {
+    "ask": [
+     "choose_entity",
+     "Feat of Resistance",
+     "Choose protection from",
+     "MAIN1"
+    ],
+    "say": "white",
+    "of": 5,
+    "then": 8
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Activate Butcher of the Horde: Sacrifice another creature: CARDNAME gains your choice of vigilance, lifelink, or haste until end of turn.",
+    "of": 3,
+    "then": 9
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "Butcher of the Horde",
+     "Sacrifice 1 to pay: Sacrifice another creature",
+     "MAIN1"
+    ],
+    "say": "Sultai Scavenger {5}{B} — Creature - Bird Warrior",
+    "of": 2,
+    "then": 10
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 11
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 12
+   },
+   {
+    "ask": [
+     "choose_entity",
+     "Butcher of the Horde",
+     "Choose the ability Butcher of the Horde gains",
+     "MAIN1"
+    ],
+    "say": "Haste",
+    "of": 3,
+    "then": 13
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority (go on to the next step)",
+    "of": 3,
+    "then": 14
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Butcher of the Horde 5/4 [Flying, Haste]: Attack Prosper, 13 life, 1 untapped creature(s) / Kheru Bloodsucker 2/2: Attack Prosper, 13 life, 1 untapped creature(s)",
+    "of": 4,
+    "then": 15
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 16
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 17
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Activate Mardu Ascendancy: Sacrifice CARDNAME: Creatures you control get +0/+3 until end of turn.",
+    "of": 3,
+    "then": 18
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 19
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 20
+   },
+   {
+    "ask": [
+     "declare_blockers",
+     "",
+     "Declare blockers: one choice for each creature that can block",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Mystic of the Hidden Way 3/2 [Morph:2 U]: Block Kaalia of the Vast's Kheru Bloodsucker 2/5 (attacking you)": 21,
+     "Mystic of the Hidden Way 3/2 [Morph:2 U]: Block Kaalia of the Vast's Goblin Token 1/4 #1 (attacking you)": 33,
+     "Mystic of the Hidden Way 3/2 [Morph:2 U]: Don't block": 45
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 22
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Activate Butcher of the Horde: Sacrifice another creature: CARDNAME gains your choice of vigilance, lifelink, or haste until end of turn.",
+    "of": 2,
+    "then": 23
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "Butcher of the Horde",
+     "Sacrifice 1 to pay: Sacrifice another creature",
+     "MAIN2"
+    ],
+    "say": "Goblin Token — Creature - Goblin (2 copies)",
+    "of": 2,
+    "then": 24
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 25
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 26
+   },
+   {
+    "ask": [
+     "choose_entity",
+     "Butcher of the Horde",
+     "Choose the ability Butcher of the Horde gains",
+     "MAIN2"
+    ],
+    "say": "Vigilance",
+    "of": 3,
+    "then": 27
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Activate Butcher of the Horde: Sacrifice another creature: CARDNAME gains your choice of vigilance, lifelink, or haste until end of turn.",
+    "of": 2,
+    "then": 28
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "Butcher of the Horde",
+     "Sacrifice 1 to pay: Sacrifice another creature",
+     "MAIN2"
+    ],
+    "say": "Goblin Token — Creature - Goblin",
+    "of": 2,
+    "then": 29
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 30
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 31
+   },
+   {
+    "ask": [
+     "choose_entity",
+     "Butcher of the Horde",
+     "Choose the ability Butcher of the Horde gains",
+     "MAIN2"
+    ],
+    "say": "Vigilance",
+    "of": 3,
+    "then": 32
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Activate Butcher of the Horde: Sacrifice another creature: CARDNAME gains your choice of vigilance, lifelink, or haste until end of turn.",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 34
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Activate Butcher of the Horde: Sacrifice another creature: CARDNAME gains your choice of vigilance, lifelink, or haste until end of turn.",
+    "of": 2,
+    "then": 35
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "Butcher of the Horde",
+     "Sacrifice 1 to pay: Sacrifice another creature",
+     "MAIN2"
+    ],
+    "say": "Goblin Token — Creature - Goblin [3 damage]",
+    "of": 3,
+    "then": 36
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 37
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 38
+   },
+   {
+    "ask": [
+     "choose_entity",
+     "Butcher of the Horde",
+     "Choose the ability Butcher of the Horde gains",
+     "MAIN2"
+    ],
+    "say": "Vigilance",
+    "of": 3,
+    "then": 39
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Activate Butcher of the Horde: Sacrifice another creature: CARDNAME gains your choice of vigilance, lifelink, or haste until end of turn.",
+    "of": 2,
+    "then": 40
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "Butcher of the Horde",
+     "Sacrifice 1 to pay: Sacrifice another creature",
+     "MAIN2"
+    ],
+    "say": "Goblin Token — Creature - Goblin",
+    "of": 2,
+    "then": 41
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 42
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 43
+   },
+   {
+    "ask": [
+     "choose_entity",
+     "Butcher of the Horde",
+     "Choose the ability Butcher of the Horde gains",
+     "MAIN2"
+    ],
+    "say": "Vigilance",
+    "of": 3,
+    "then": 44
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Activate Butcher of the Horde: Sacrifice another creature: CARDNAME gains your choice of vigilance, lifelink, or haste until end of turn.",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 46
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Activate Butcher of the Horde: Sacrifice another creature: CARDNAME gains your choice of vigilance, lifelink, or haste until end of turn.",
+    "of": 2,
+    "then": 47
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "Butcher of the Horde",
+     "Sacrifice 1 to pay: Sacrifice another creature",
+     "MAIN2"
+    ],
+    "say": "Goblin Token — Creature - Goblin (2 copies)",
+    "of": 2,
+    "then": 48
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 49
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 50
+   },
+   {
+    "ask": [
+     "choose_entity",
+     "Butcher of the Horde",
+     "Choose the ability Butcher of the Horde gains",
+     "MAIN2"
+    ],
+    "say": "Vigilance",
+    "of": 3,
+    "then": 51
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Activate Butcher of the Horde: Sacrifice another creature: CARDNAME gains your choice of vigilance, lifelink, or haste until end of turn.",
+    "of": 2,
+    "then": 52
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "Butcher of the Horde",
+     "Sacrifice 1 to pay: Sacrifice another creature",
+     "MAIN2"
+    ],
+    "say": "Goblin Token — Creature - Goblin",
+    "of": 2,
+    "then": 53
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": -1
+   }
+  ],
+  "cards": [
+   "Butcher of the Horde",
+   "Feat of Resistance",
+   "Mardu Ascendancy"
+  ],
+  "library": "shown",
+  "runs": 9,
+  "opponents_questions": 1,
+  "whole": true
+ },
+ "source": {
+  "published": "Perplexing Chimera 14: the meatgrinder",
+  "url": "https://perplexingchimera.com/"
+ },
+ "position": {
+  "names": [
+   "Kaalia of the Vast",
+   "Prosper"
+  ],
+  "round": 6,
+  "board": [
+   "activeplayer=p0",
+   "activephase=MAIN1",
+   "p0life=2",
+   "p0battlefield=Kheru Bloodsucker;Sultai Scavenger;Plains;Plains;Plains;Swamp;Swamp;Swamp;Mountain;Mountain;Scoured Barrens",
+   "p0hand=Molting Snakeskin;Feat of Resistance;Mardu Ascendancy;Crackling Doom;Butcher of the Horde",
+   "p0graveyard=",
+   "p0library=Plains;Island;Swamp;Mountain;Forest",
+   "p0exile=",
+   "p1life=15",
+   "p1battlefield=Mystic of the Hidden Way|Tapped;Mystic of the Hidden Way;Master of Pearls|Tapped;Plains|Tapped;Plains|Tapped;Island|Tapped;Island|Tapped;Mountain|Tapped;Mountain|Tapped;Tranquil Cove|Tapped;Mystic Monastery|Tapped",
+   "p1hand=",
+   "p1graveyard=",
+   "p1library=Plains;Island;Swamp;Mountain;Forest;Plains;Island;Swamp;Mountain;Forest",
+   "p1exile=",
+   "p0command=Kaalia of the Vast|IsCommander",
+   "p1command=Prosper, Tome-Bound|IsCommander"
+  ],
+  "copies": [],
+  "commander_damage": [],
+  "commander_casts": [
+   {
+    "owner": 0,
+    "commander": "Kaalia of the Vast",
+    "n": 4
+   },
+   {
+    "owner": 1,
+    "commander": "Prosper, Tome-Bound",
+    "n": 4
+   }
+  ]
+ }
+}

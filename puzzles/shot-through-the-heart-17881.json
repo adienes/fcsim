@@ -1,0 +1,1296 @@
+{
+ "id": "shot-through-the-heart-17881",
+ "scored": "won if the game is won before an opponent takes a turn, or by its draw from an empty library",
+ "to_move": "Riku of Two Reflections",
+ "commander": [
+  "Riku of Two Reflections"
+ ],
+ "theme": "shot through the heart",
+ "shown": {
+  "hands": true,
+  "library": true
+ },
+ "view": {
+  "turn": 1,
+  "round": 6,
+  "phase": "MAIN1",
+  "active_player": "Riku of Two Reflections",
+  "priority_player": "Riku of Two Reflections",
+  "viewer": "Riku of Two Reflections",
+  "is_your_turn": true,
+  "players": [
+   {
+    "name": "Riku of Two Reflections",
+    "life": 5,
+    "alive": true,
+    "hand_count": 3,
+    "library_count": 5,
+    "lands_played_this_turn": 0,
+    "max_land_plays": 1,
+    "command_zone": [
+     {
+      "id": 21,
+      "name": "Riku of Two Reflections",
+      "mana_cost": "{2}{G}{U}{R}",
+      "mana_value": 5,
+      "types": "Legendary Creature - Human Wizard",
+      "is_commander": true,
+      "times_cast": 4,
+      "text": "Whenever you cast an instant or sorcery spell, you may pay {U}{R}. If you do, copy that spell. You may choose new targets for the copy.\\nWhenever another nontoken creature you control enters, you may pay {G}{U}. If you do, create a token that's a copy of that creature."
+     }
+    ],
+    "battlefield": [
+     {
+      "id": 9,
+      "name": "Heart-Piercer Bow",
+      "types": "Artifact - Equipment",
+      "text": "Whenever equipped creature attacks, Heart-Piercer Bow deals 1 damage to target creature defending player controls.\\nEquip {1} ({1}: Attach to target creature you control. Equip only as a sorcery.)",
+      "keywords": [
+       "Equip:1"
+      ]
+     },
+     {
+      "id": 10,
+      "name": "Highland Game",
+      "types": "Creature - Elk",
+      "text": "When Highland Game dies, you gain 2 life.",
+      "power": 2,
+      "toughness": 1
+     },
+     {
+      "id": 11,
+      "name": "Rattleclaw Mystic (face down)",
+      "types": "Creature",
+      "text": "Face down, a 2/2 without abilities. Face up: {T}: Add {G}, {U}, or {R}.\\nMorph {2} (You may cast this card face down as a 2/2 creature for {3}. Turn it face up any time for its morph cost.)\\nWhen Rattleclaw Mystic is turned face up, add {G}{U}{R}.",
+      "power": 2,
+      "toughness": 2
+     },
+     {
+      "id": 12,
+      "name": "Destructor Dragon",
+      "types": "Creature - Dragon",
+      "text": "Flying\\nWhen Destructor Dragon dies, destroy target noncreature permanent.",
+      "power": 4,
+      "toughness": 4,
+      "keywords": [
+       "Flying"
+      ]
+     },
+     {
+      "id": 13,
+      "name": "Island",
+      "types": "Basic Land - Island",
+      "text": "({T}: Add {U}.)"
+     },
+     {
+      "id": 14,
+      "name": "Island",
+      "types": "Basic Land - Island",
+      "text": "({T}: Add {U}.)"
+     },
+     {
+      "id": 15,
+      "name": "Mountain",
+      "types": "Basic Land - Mountain",
+      "text": "({T}: Add {R}.)"
+     },
+     {
+      "id": 16,
+      "name": "Mountain",
+      "types": "Basic Land - Mountain",
+      "text": "({T}: Add {R}.)"
+     },
+     {
+      "id": 17,
+      "name": "Forest",
+      "types": "Basic Land - Forest",
+      "text": "({T}: Add {G}.)"
+     },
+     {
+      "id": 18,
+      "name": "Forest",
+      "types": "Basic Land - Forest",
+      "text": "({T}: Add {G}.)"
+     },
+     {
+      "id": 19,
+      "name": "Forest",
+      "types": "Basic Land - Forest",
+      "text": "({T}: Add {G}.)"
+     }
+    ],
+    "lands_total": 7,
+    "lands_untapped": 7,
+    "mana_available": 7,
+    "mana_sources": [
+     "Island: {T}: Add {U}.",
+     "Island: {T}: Add {U}.",
+     "Mountain: {T}: Add {R}.",
+     "Mountain: {T}: Add {R}.",
+     "Forest: {T}: Add {G}.",
+     "Forest: {T}: Add {G}.",
+     "Forest: {T}: Add {G}."
+    ],
+    "graveyard": [],
+    "graveyard_count": 0,
+    "exile": [
+     "Mardu Heart-Piercer"
+    ],
+    "known_library": [
+     {
+      "name": "Plains",
+      "from_top": 1
+     },
+     {
+      "name": "Forest",
+      "from_bottom": 1
+     },
+     {
+      "name": "Island",
+      "from_top": 2
+     },
+     {
+      "name": "Mountain",
+      "from_bottom": 2
+     },
+     {
+      "name": "Swamp",
+      "from_top": 3
+     }
+    ]
+   },
+   {
+    "name": "Wrexial",
+    "life": 12,
+    "alive": true,
+    "hand_count": 0,
+    "library_count": 10,
+    "lands_played_this_turn": 0,
+    "max_land_plays": 1,
+    "command_zone": [
+     {
+      "id": 44,
+      "name": "Wrexial, the Risen Deep",
+      "mana_cost": "{3}{U}{U}{B}",
+      "mana_value": 6,
+      "types": "Legendary Creature - Kraken",
+      "is_commander": true,
+      "times_cast": 4,
+      "text": "Islandwalk, swampwalk (This creature can't be blocked as long as defending player controls an Island or a Swamp.)\\nWhenever Wrexial, the Risen Deep deals combat damage to a player, you may cast target instant or sorcery card from that player's graveyard without paying its mana cost. If that spell would be put into a graveyard this turn, exile it instead."
+     }
+    ],
+    "battlefield": [
+     {
+      "id": 34,
+      "name": "Suspension Field",
+      "types": "Enchantment",
+      "text": "When Suspension Field enters, you may exile target creature with toughness 3 or greater until Suspension Field leaves the battlefield. (That creature returns under its owner's control.)"
+     },
+     {
+      "id": 35,
+      "name": "Abzan Skycaptain",
+      "types": "Creature - Bird Soldier",
+      "text": "Flying\\nWhen Abzan Skycaptain dies, bolster 2. (Choose a creature with the least toughness among creatures you control and put two +1/+1 counters on it.)",
+      "power": 2,
+      "toughness": 2,
+      "keywords": [
+       "Flying"
+      ]
+     },
+     {
+      "id": 36,
+      "name": "Unyielding Krumar",
+      "types": "Creature - Orc Warrior",
+      "text": "{1}{W}: Unyielding Krumar gains first strike until end of turn.",
+      "power": 3,
+      "toughness": 3
+     },
+     {
+      "id": 37,
+      "name": "Longshot Squad",
+      "types": "Creature - Dog Archer",
+      "text": "Outlast {1}{G} ({1}{G}, {T}: Put a +1/+1 counter on this creature. Outlast only as a sorcery.)\\nEach creature you control with a +1/+1 counter on it has reach. (A creature with reach can block creatures with flying.)",
+      "power": 3,
+      "toughness": 3,
+      "keywords": [
+       "Outlast:1 G"
+      ]
+     },
+     {
+      "id": 38,
+      "name": "Plains",
+      "types": "Basic Land - Plains",
+      "text": "({T}: Add {W}.)",
+      "tapped": true
+     },
+     {
+      "id": 39,
+      "name": "Plains",
+      "types": "Basic Land - Plains",
+      "text": "({T}: Add {W}.)",
+      "tapped": true
+     },
+     {
+      "id": 40,
+      "name": "Swamp",
+      "types": "Basic Land - Swamp",
+      "text": "({T}: Add {B}.)",
+      "tapped": true
+     },
+     {
+      "id": 41,
+      "name": "Forest",
+      "types": "Basic Land - Forest",
+      "text": "({T}: Add {G}.)",
+      "tapped": true
+     },
+     {
+      "id": 42,
+      "name": "Blossoming Sands",
+      "types": "Land",
+      "text": "Blossoming Sands enters tapped.\\nWhen Blossoming Sands enters, you gain 1 life.\\n{T}: Add {G} or {W}."
+     },
+     {
+      "id": 43,
+      "name": "Scoured Barrens",
+      "types": "Land",
+      "text": "Scoured Barrens enters tapped.\\nWhen Scoured Barrens enters, you gain 1 life.\\n{T}: Add {W} or {B}."
+     }
+    ],
+    "lands_total": 6,
+    "lands_untapped": 2,
+    "mana_available": 2,
+    "graveyard": [],
+    "graveyard_count": 0
+   }
+  ],
+  "hand": [
+   {
+    "id": 1,
+    "name": "Wild Slash",
+    "mana_cost": "{R}",
+    "mana_value": 1,
+    "types": "Instant",
+    "oracle_text": "Ferocious — If you control a creature with power 4 or greater, damage can't be prevented this turn.\\nWild Slash deals 2 damage to any target."
+   },
+   {
+    "id": 2,
+    "name": "Arcbond",
+    "mana_cost": "{2}{R}",
+    "mana_value": 3,
+    "types": "Instant",
+    "oracle_text": "Choose target creature. Whenever that creature is dealt damage this turn, it deals that much damage to each other creature and each player."
+   },
+   {
+    "id": 3,
+    "name": "Bathe in Dragonfire",
+    "mana_cost": "{2}{R}",
+    "mana_value": 3,
+    "types": "Sorcery",
+    "oracle_text": "Bathe in Dragonfire deals 4 damage to target creature."
+   }
+  ],
+  "stack": [],
+  "recent_log": [],
+  "log_size": 5
+ },
+ "kind": {
+  "opponents": 1,
+  "their_life": {
+   "Wrexial": 12
+  },
+  "won_by": [
+   "damage from spells and abilities"
+  ],
+  "plays": 10,
+  "questions": 18,
+  "extra_turns": 0,
+  "shuffles": 0,
+  "attack_wins": "no",
+  "forge_ai_wins_unopposed": false,
+  "random_wins_unopposed": "0/20"
+ },
+ "measure": {
+  "score": 0.0,
+  "bits": 0.0,
+  "decisions": 27,
+  "losing": 0,
+  "trapped": 0,
+  "plays": 12,
+  "forks": 1,
+  "first": [
+   9,
+   9
+  ],
+  "pages": 81
+ },
+ "proof": {
+  "book": [
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Activate Forest: {T}: Add {G}.",
+    "of": 9,
+    "then": 1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Activate Forest: {T}: Add {G}.",
+    "of": 9,
+    "then": 2
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Activate Forest: {T}: Add {G}.",
+    "of": 9,
+    "then": 3
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Activate Rattleclaw Mystic (face down): Morph {2} (Turn this face up any time for its morph cost.)",
+    "of": 8,
+    "then": 4
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 6,
+    "then": 5
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Riku of Two Reflections's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Activate Unyielding Krumar: {1}{W}: CARDNAME gains first strike until end of turn.": 6,
+     "Pass priority": 27
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 6,
+    "then": 7
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 6,
+    "then": 8
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Activate Heart-Piercer Bow: Equip {1} ({1}: Attach to target creature you control. Equip only as a sorcery.)",
+    "of": 8,
+    "then": 9
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Heart-Piercer Bow",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Destructor Dragon 4/4 (yours, Battlefield)",
+    "of": 3,
+    "then": 10
+   },
+   {
+    "ask": [
+     "choose_modes",
+     "Heart-Piercer Bow",
+     "Which of your floating mana pays {1}",
+     "MAIN1"
+    ],
+    "say": "Pay with {U}, keep {R}{G}{G}",
+    "of": 3,
+    "then": 11
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 6,
+    "then": 12
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Arcbond {2}{R}",
+    "of": 8,
+    "then": 13
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Arcbond",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Unyielding Krumar 3/3 (Wrexial's, Battlefield)",
+    "of": 6,
+    "then": 14
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 5,
+    "then": 15
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority (go on to the next step)",
+    "of": 7,
+    "then": 16
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Destructor Dragon 4/4 [Flying]: Attack Wrexial, 12 life, 3 untapped creature(s) / Highland Game 2/1: Don't attack / Rattleclaw Mystic 2/1 [Morph:2]: Don't attack",
+    "of": 8,
+    "then": 17
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Heart-Piercer Bow",
+     "Choose targets",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Longshot Squad 3/3 (Wrexial's, Battlefield)",
+    "of": 3,
+    "then": 18
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Pass priority",
+    "of": 5,
+    "then": 19
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Activate Mountain: {T}: Add {R}.",
+    "of": 5,
+    "then": 20
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Cast Wild Slash {R}",
+    "of": 5,
+    "then": 21
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Wild Slash",
+     "Choose targets",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Unyielding Krumar 3/3 (Wrexial's, Battlefield)",
+    "of": 8,
+    "then": 22
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 23
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Cast Bathe in Dragonfire {2}{R}",
+    "of": 4,
+    "then": 24
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Bathe in Dragonfire",
+     "Choose targets",
+     "MAIN2"
+    ],
+    "say": "Unyielding Krumar 5/5 (Wrexial's, Battlefield)",
+    "of": 2,
+    "then": 25
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Destructor Dragon",
+     "Choose targets",
+     "MAIN2"
+    ],
+    "say": "Suspension Field (Wrexial's, Battlefield)",
+    "of": 10,
+    "then": 26
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Mardu Heart-Piercer",
+     "Choose targets",
+     "MAIN2"
+    ],
+    "say": "Wrexial, 2 life",
+    "of": 3,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Activate Heart-Piercer Bow: Equip {1} ({1}: Attach to target creature you control. Equip only as a sorcery.)",
+    "of": 8,
+    "then": 28
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Heart-Piercer Bow",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Destructor Dragon 4/4 (yours, Battlefield)",
+    "of": 3,
+    "then": 29
+   },
+   {
+    "ask": [
+     "choose_modes",
+     "Heart-Piercer Bow",
+     "Which of your floating mana pays {1}",
+     "MAIN1"
+    ],
+    "say": "Pay with {U}, keep {R}{G}{G}",
+    "of": 3,
+    "then": 30
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 6,
+    "then": 31
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Riku of Two Reflections's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Activate Unyielding Krumar: {1}{W}: CARDNAME gains first strike until end of turn.": 32,
+     "Pass priority": 33
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 6,
+    "then": 11
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Arcbond {2}{R}",
+    "of": 8,
+    "then": 34
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Arcbond",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Unyielding Krumar 3/3 (Wrexial's, Battlefield)",
+    "of": 6,
+    "then": 35
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 5,
+    "then": 36
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Riku of Two Reflections's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Activate Unyielding Krumar: {1}{W}: CARDNAME gains first strike until end of turn.": 37,
+     "Pass priority": 38
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 5,
+    "then": 14
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority (go on to the next step)",
+    "of": 7,
+    "then": 39
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Riku of Two Reflections's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Activate Unyielding Krumar: {1}{W}: CARDNAME gains first strike until end of turn.": 40,
+     "Pass priority": 41
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 5,
+    "then": 15
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Riku of Two Reflections's turn: choose a play or pass",
+     "COMBAT_BEGIN"
+    ],
+    "if": {
+     "Activate Unyielding Krumar: {1}{W}: CARDNAME gains first strike until end of turn.": 42,
+     "Pass priority": 46
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_BEGIN"
+    ],
+    "say": "Pass priority",
+    "of": 5,
+    "then": 43
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_BEGIN"
+    ],
+    "say": "Pass priority",
+    "of": 5,
+    "then": 44
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Destructor Dragon 4/4 [Flying]: Attack Wrexial, 12 life, 3 untapped creature(s) / Highland Game 2/1: Don't attack / Rattleclaw Mystic 2/1 [Morph:2]: Don't attack",
+    "of": 8,
+    "then": 45
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Heart-Piercer Bow",
+     "Choose targets",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Longshot Squad 3/3 (Wrexial's, Battlefield)",
+    "of": 3,
+    "then": 18
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Destructor Dragon 4/4 [Flying]: Attack Wrexial, 12 life, 3 untapped creature(s) / Highland Game 2/1: Don't attack / Rattleclaw Mystic 2/1 [Morph:2]: Don't attack",
+    "of": 8,
+    "then": 47
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Heart-Piercer Bow",
+     "Choose targets",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Longshot Squad 3/3 (Wrexial's, Battlefield)",
+    "of": 3,
+    "then": 48
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Pass priority",
+    "of": 5,
+    "then": 49
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Riku of Two Reflections's turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "if": {
+     "Activate Unyielding Krumar: {1}{W}: CARDNAME gains first strike until end of turn.": 50,
+     "Pass priority": 51
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Pass priority",
+    "of": 5,
+    "then": 18
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Activate Mountain: {T}: Add {R}.",
+    "of": 5,
+    "then": 52
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Cast Wild Slash {R}",
+    "of": 5,
+    "then": 53
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Wild Slash",
+     "Choose targets",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Unyielding Krumar 3/3 (Wrexial's, Battlefield)",
+    "of": 8,
+    "then": 54
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Riku of Two Reflections's turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "if": {
+     "Activate Unyielding Krumar: {1}{W}: CARDNAME gains first strike until end of turn.": 55,
+     "Pass priority": 56
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Pass priority",
+    "of": 4,
+    "then": 22
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Riku of Two Reflections's turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "if": {
+     "Activate Unyielding Krumar: {1}{W}: CARDNAME gains first strike until end of turn.": 57,
+     "Pass priority": 58
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Pass priority",
+    "of": 4,
+    "then": 22
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 59
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Riku of Two Reflections's turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "if": {
+     "Activate Unyielding Krumar: {1}{W}: CARDNAME gains first strike until end of turn.": 60,
+     "Pass priority": 61
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 22
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Riku of Two Reflections's turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "if": {
+     "Activate Unyielding Krumar: {1}{W}: CARDNAME gains first strike until end of turn.": 62,
+     "Pass priority": 63
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 23
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Riku of Two Reflections's turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "if": {
+     "Activate Unyielding Krumar: {1}{W}: CARDNAME gains first strike until end of turn.": 64,
+     "Pass priority": 65
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 23
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Riku of Two Reflections's turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Activate Unyielding Krumar: {1}{W}: CARDNAME gains first strike until end of turn.": 66,
+     "Pass priority": 67
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 23
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Riku of Two Reflections's turn: choose a play or pass",
+     "COMBAT_DAMAGE"
+    ],
+    "if": {
+     "Activate Unyielding Krumar: {1}{W}: CARDNAME gains first strike until end of turn.": 68,
+     "Pass priority": 69
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 23
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Riku of Two Reflections's turn: choose a play or pass",
+     "COMBAT_END"
+    ],
+    "if": {
+     "Activate Unyielding Krumar: {1}{W}: CARDNAME gains first strike until end of turn.": 70,
+     "Pass priority": 71
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_END"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 23
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Activate Island: {T}: Add {U}.",
+    "of": 4,
+    "then": 72
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Activate Island: {T}: Add {U}.",
+    "of": 4,
+    "then": 73
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Activate Mountain: {T}: Add {R}.",
+    "of": 3,
+    "then": 74
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Cast Bathe in Dragonfire {2}{R}",
+    "of": 2,
+    "then": 75
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Bathe in Dragonfire",
+     "Choose targets",
+     "MAIN2"
+    ],
+    "say": "Unyielding Krumar 5/5 (Wrexial's, Battlefield)",
+    "of": 2,
+    "then": 76
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Riku of Two Reflections's turn: choose a play or pass",
+     "MAIN2"
+    ],
+    "if": {
+     "Activate Unyielding Krumar: {1}{W}: CARDNAME gains first strike until end of turn.": 77,
+     "Pass priority": 79
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Destructor Dragon",
+     "Choose targets",
+     "MAIN2"
+    ],
+    "say": "Suspension Field (Wrexial's, Battlefield)",
+    "of": 10,
+    "then": 78
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Mardu Heart-Piercer",
+     "Choose targets",
+     "MAIN2"
+    ],
+    "say": "Wrexial, 2 life",
+    "of": 3,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Destructor Dragon",
+     "Choose targets",
+     "MAIN2"
+    ],
+    "say": "Suspension Field (Wrexial's, Battlefield)",
+    "of": 10,
+    "then": 80
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Mardu Heart-Piercer",
+     "Choose targets",
+     "MAIN2"
+    ],
+    "say": "Wrexial, 2 life",
+    "of": 3,
+    "then": -1
+   }
+  ],
+  "cards": [
+   "Arcbond",
+   "Bathe in Dragonfire",
+   "Forest",
+   "Heart-Piercer Bow",
+   "Island",
+   "Mountain",
+   "Rattleclaw Mystic",
+   "Unyielding Krumar",
+   "Wild Slash"
+  ],
+  "library": "shown",
+  "runs": 48,
+  "opponents_questions": 15,
+  "whole": true
+ },
+ "source": {
+  "published": "Perplexing Chimera 29: shot through the heart",
+  "url": "https://perplexingchimera.com/"
+ },
+ "position": {
+  "names": [
+   "Riku of Two Reflections",
+   "Wrexial"
+  ],
+  "round": 6,
+  "board": [
+   "activeplayer=p0",
+   "activephase=MAIN1",
+   "p0life=5",
+   "p0battlefield=Heart-Piercer Bow;Highland Game;Rattleclaw Mystic|FaceDown;Destructor Dragon;Island;Island;Mountain;Mountain;Forest;Forest;Forest",
+   "p0hand=Wild Slash;Arcbond;Bathe in Dragonfire",
+   "p0graveyard=",
+   "p0library=Plains;Island;Swamp;Mountain;Forest",
+   "p0exile=Mardu Heart-Piercer|ExiledWith:1",
+   "p1life=12",
+   "p1battlefield=Suspension Field|Id:1;Abzan Skycaptain;Unyielding Krumar;Longshot Squad;Plains|Tapped;Plains|Tapped;Swamp|Tapped;Forest|Tapped;Blossoming Sands;Scoured Barrens",
+   "p1hand=",
+   "p1graveyard=",
+   "p1library=Plains;Island;Swamp;Mountain;Forest;Plains;Island;Swamp;Mountain;Forest",
+   "p1exile=",
+   "p0command=Riku of Two Reflections|IsCommander",
+   "p1command=Wrexial, the Risen Deep|IsCommander"
+  ],
+  "copies": [],
+  "commander_damage": [],
+  "commander_casts": [
+   {
+    "owner": 0,
+    "commander": "Riku of Two Reflections",
+    "n": 4
+   },
+   {
+    "owner": 1,
+    "commander": "Wrexial, the Risen Deep",
+    "n": 4
+   }
+  ],
+  "tap_by_hand": true
+ }
+}

@@ -1,0 +1,675 @@
+{
+ "id": "watch-your-language-359a1",
+ "scored": "won if the game is won before an opponent takes a turn, or by its draw from an empty library",
+ "to_move": "Lazav",
+ "commander": [
+  "Lazav, Dimir Mastermind"
+ ],
+ "theme": "watch your language",
+ "shown": {
+  "hands": true,
+  "library": true
+ },
+ "view": {
+  "turn": 1,
+  "round": 6,
+  "phase": "MAIN1",
+  "active_player": "Lazav",
+  "priority_player": "Lazav",
+  "viewer": "Lazav",
+  "is_your_turn": true,
+  "players": [
+   {
+    "name": "Lazav",
+    "life": 12,
+    "alive": true,
+    "hand_count": 3,
+    "library_count": 5,
+    "lands_played_this_turn": 0,
+    "max_land_plays": 1,
+    "command_zone": [
+     {
+      "id": 27,
+      "name": "Lazav, Dimir Mastermind",
+      "mana_cost": "{U}{U}{B}{B}",
+      "mana_value": 4,
+      "types": "Legendary Creature - Shapeshifter",
+      "is_commander": true,
+      "times_cast": 4,
+      "text": "Hexproof\\nWhenever a creature card is put into an opponent's graveyard from anywhere, you may have Lazav, Dimir Mastermind become a copy of that card, except its name is Lazav, Dimir Mastermind, it's legendary in addition to its other types, and it has hexproof and this ability."
+     }
+    ],
+    "battlefield": [
+     {
+      "id": 13,
+      "name": "Sidisi's Faithful",
+      "types": "Creature - Snake Wizard",
+      "text": "Exploit (When this creature enters, you may sacrifice a creature.)\\nWhen Sidisi's Faithful exploits a creature, return target creature to its owner's hand.",
+      "power": 0,
+      "toughness": 4,
+      "keywords": [
+       "Exploit"
+      ]
+     },
+     {
+      "id": 14,
+      "name": "Hand of Silumgar",
+      "types": "Creature - Human Warrior",
+      "text": "Deathtouch (Any amount of damage this deals to a creature is enough to destroy it.)",
+      "power": 2,
+      "toughness": 1,
+      "keywords": [
+       "Deathtouch"
+      ]
+     },
+     {
+      "id": 15,
+      "name": "Dutiful Attendant",
+      "types": "Creature - Human Warrior",
+      "text": "When Dutiful Attendant dies, return another target creature card from your graveyard to your hand.",
+      "power": 1,
+      "toughness": 2
+     },
+     {
+      "id": 16,
+      "name": "Ambuscade Shaman",
+      "types": "Creature - Orc Shaman",
+      "text": "Whenever Ambuscade Shaman or another creature you control enters, that creature gets +2/+2 until end of turn.\\nDash {3}{B} (You may cast this spell for its dash cost. If you do, it gains haste, and it's returned from the battlefield to its owner's hand at the beginning of the next end step.)",
+      "power": 2,
+      "toughness": 2,
+      "keywords": [
+       "Dash:3 B"
+      ]
+     },
+     {
+      "id": 17,
+      "name": "Profaner of the Dead",
+      "types": "Creature - Snake Wizard",
+      "text": "Exploit (When this creature enters, you may sacrifice a creature.)\\nWhen Profaner of the Dead exploits a creature, return to their owners' hands all creatures your opponents control with toughness less than the exploited creature's toughness.",
+      "power": 3,
+      "toughness": 3,
+      "keywords": [
+       "Exploit"
+      ]
+     },
+     {
+      "id": 18,
+      "name": "Silumgar Monument",
+      "types": "Artifact",
+      "text": "{T}: Add {U} or {B}.\\n{4}{U}{B}: Silumgar Monument becomes a 4/4 blue and black Dragon artifact creature with flying until end of turn."
+     },
+     {
+      "id": 19,
+      "name": "Island",
+      "types": "Basic Land - Island",
+      "text": "({T}: Add {U}.)"
+     },
+     {
+      "id": 20,
+      "name": "Island",
+      "types": "Basic Land - Island",
+      "text": "({T}: Add {U}.)"
+     },
+     {
+      "id": 21,
+      "name": "Island",
+      "types": "Basic Land - Island",
+      "text": "({T}: Add {U}.)"
+     },
+     {
+      "id": 22,
+      "name": "Island",
+      "types": "Basic Land - Island",
+      "text": "({T}: Add {U}.)"
+     },
+     {
+      "id": 23,
+      "name": "Swamp",
+      "types": "Basic Land - Swamp",
+      "text": "({T}: Add {B}.)"
+     },
+     {
+      "id": 24,
+      "name": "Swamp",
+      "types": "Basic Land - Swamp",
+      "text": "({T}: Add {B}.)"
+     },
+     {
+      "id": 25,
+      "name": "Swamp",
+      "types": "Basic Land - Swamp",
+      "text": "({T}: Add {B}.)"
+     },
+     {
+      "id": 26,
+      "name": "Swamp",
+      "types": "Basic Land - Swamp",
+      "text": "({T}: Add {B}.)"
+     }
+    ],
+    "lands_total": 8,
+    "lands_untapped": 8,
+    "mana_available": 9,
+    "mana_sources": [
+     "Silumgar Monument: {T}: Add {U} or {B}.",
+     "Island: {T}: Add {U}.",
+     "Island: {T}: Add {U}.",
+     "Island: {T}: Add {U}.",
+     "Island: {T}: Add {U}.",
+     "Swamp: {T}: Add {B}.",
+     "Swamp: {T}: Add {B}.",
+     "Swamp: {T}: Add {B}.",
+     "Swamp: {T}: Add {B}."
+    ],
+    "graveyard": [
+     "Qarsi Sadist",
+     "Reckless Imp",
+     "Gudul Lurker",
+     "Ojutai Interceptor"
+    ],
+    "graveyard_details": [
+     {
+      "name": "Qarsi Sadist",
+      "types": "Creature - Human Cleric",
+      "mana_value": 2
+     },
+     {
+      "name": "Reckless Imp",
+      "types": "Creature - Imp",
+      "mana_value": 3
+     },
+     {
+      "name": "Gudul Lurker",
+      "types": "Creature - Salamander",
+      "mana_value": 1
+     },
+     {
+      "name": "Ojutai Interceptor",
+      "types": "Creature - Bird Soldier",
+      "mana_value": 4
+     }
+    ],
+    "graveyard_count": 4,
+    "known_library": [
+     {
+      "name": "Plains",
+      "from_top": 1
+     },
+     {
+      "name": "Forest",
+      "from_bottom": 1
+     },
+     {
+      "name": "Island",
+      "from_top": 2
+     },
+     {
+      "name": "Mountain",
+      "from_bottom": 2
+     },
+     {
+      "name": "Swamp",
+      "from_top": 3
+     }
+    ]
+   },
+   {
+    "name": "Urza",
+    "life": 7,
+    "alive": true,
+    "hand_count": 0,
+    "library_count": 10,
+    "lands_played_this_turn": 0,
+    "max_land_plays": 1,
+    "command_zone": [
+     {
+      "id": 54,
+      "name": "Urza, Lord High Artificer",
+      "mana_cost": "{2}{U}{U}",
+      "mana_value": 4,
+      "types": "Legendary Creature - Human Artificer",
+      "is_commander": true,
+      "times_cast": 4,
+      "text": "When Urza, Lord High Artificer enters, create a 0/0 colorless Construct artifact creature token with \"This token gets +1/+1 for each artifact you control.\"\\nTap an untapped artifact you control: Add {U}.\\n{5}: Shuffle your library, then exile the top card. Until end of turn, you may play that card without paying its mana cost."
+     }
+    ],
+    "battlefield": [
+     {
+      "id": 40,
+      "name": "Atarka Beastbreaker",
+      "types": "Creature - Human Warrior",
+      "text": "Formidable — {4}{G}: Atarka Beastbreaker gets +4/+4 until end of turn. Activate only if creatures you control have total power 8 or greater.",
+      "power": 2,
+      "toughness": 2
+     },
+     {
+      "id": 41,
+      "name": "Hardened Berserker",
+      "types": "Creature - Human Berserker",
+      "text": "Whenever Hardened Berserker attacks, the next spell you cast this turn costs {1} less to cast.",
+      "power": 3,
+      "toughness": 2
+     },
+     {
+      "id": 42,
+      "name": "Kolaghan Forerunners",
+      "types": "Creature - Human Berserker",
+      "text": "Trample\\nKolaghan Forerunners's power is equal to the number of creatures you control.\\nDash {2}{R} (You may cast this spell for its dash cost. If you do, it gains haste, and it's returned from the battlefield to its owner's hand at the beginning of the next end step.)",
+      "power": 7,
+      "toughness": 3,
+      "keywords": [
+       "Trample",
+       "Dash:2 R"
+      ]
+     },
+     {
+      "id": 43,
+      "name": "Aerie Bowmasters",
+      "types": "Creature - Dog Archer",
+      "text": "Reach (This creature can block creatures with flying.)\\nMegamorph {5}{G} (You may cast this card face down as a 2/2 creature for {3}. Turn it face up any time for its megamorph cost and put a +1/+1 counter on it.)",
+      "power": 3,
+      "toughness": 4,
+      "keywords": [
+       "Reach",
+       "Megamorph:5 G"
+      ]
+     },
+     {
+      "id": 44,
+      "name": "Atarka Pummeler",
+      "types": "Creature - Ogre Warrior",
+      "text": "Formidable — {3}{R}{R}: Creatures you control gain menace until end of turn. Activate only if creatures you control have total power 8 or greater. (They can't be blocked except by two or more creatures.)",
+      "power": 4,
+      "toughness": 5
+     },
+     {
+      "id": 45,
+      "name": "Stampeding Elk Herd",
+      "types": "Creature - Elk",
+      "text": "Formidable — Whenever Stampeding Elk Herd attacks, if creatures you control have total power 8 or greater, creatures you control gain trample until end of turn.",
+      "power": 5,
+      "toughness": 5
+     },
+     {
+      "id": 46,
+      "name": "Dragonlord Atarka",
+      "types": "Legendary Creature - Elder Dragon",
+      "text": "Flying, trample\\nWhen Dragonlord Atarka enters, it deals 5 damage divided as you choose among any number of target creatures and/or planeswalkers your opponents control.",
+      "power": 8,
+      "toughness": 8,
+      "keywords": [
+       "Flying",
+       "Trample"
+      ]
+     },
+     {
+      "id": 47,
+      "name": "Mountain",
+      "types": "Basic Land - Mountain",
+      "text": "({T}: Add {R}.)",
+      "tapped": true
+     },
+     {
+      "id": 48,
+      "name": "Mountain",
+      "types": "Basic Land - Mountain",
+      "text": "({T}: Add {R}.)",
+      "tapped": true
+     },
+     {
+      "id": 49,
+      "name": "Mountain",
+      "types": "Basic Land - Mountain",
+      "text": "({T}: Add {R}.)",
+      "tapped": true
+     },
+     {
+      "id": 50,
+      "name": "Mountain",
+      "types": "Basic Land - Mountain",
+      "text": "({T}: Add {R}.)",
+      "tapped": true
+     },
+     {
+      "id": 51,
+      "name": "Forest",
+      "types": "Basic Land - Forest",
+      "text": "({T}: Add {G}.)",
+      "tapped": true
+     },
+     {
+      "id": 52,
+      "name": "Forest",
+      "types": "Basic Land - Forest",
+      "text": "({T}: Add {G}.)",
+      "tapped": true
+     },
+     {
+      "id": 53,
+      "name": "Forest",
+      "types": "Basic Land - Forest",
+      "text": "({T}: Add {G}.)",
+      "tapped": true
+     }
+    ],
+    "lands_total": 7,
+    "lands_untapped": 0,
+    "mana_available": 0,
+    "graveyard": [],
+    "graveyard_count": 0
+   }
+  ],
+  "hand": [
+   {
+    "id": 1,
+    "name": "Foul-Tongue Shriek",
+    "mana_cost": "{B}",
+    "mana_value": 1,
+    "types": "Instant",
+    "oracle_text": "Target opponent loses 1 life for each attacking creature you control. You gain that much life."
+   },
+   {
+    "id": 2,
+    "name": "Foul-Tongue Invocation",
+    "mana_cost": "{2}{B}",
+    "mana_value": 3,
+    "types": "Instant",
+    "oracle_text": "As an additional cost to cast this spell, you may reveal a Dragon card from your hand.\\nTarget player sacrifices a creature. If you revealed a Dragon card or controlled a Dragon as you cast this spell, you gain 4 life."
+   },
+   {
+    "id": 3,
+    "name": "Ancestral Statue",
+    "mana_cost": "{4}",
+    "mana_value": 4,
+    "types": "Artifact Creature - Golem",
+    "oracle_text": "When Ancestral Statue enters, return a nonland permanent you control to its owner's hand.",
+    "power": 3,
+    "toughness": 4
+   }
+  ],
+  "stack": [],
+  "recent_log": [],
+  "log_size": 3,
+  "known_texts": {
+   "Qarsi Sadist": "{1}{B} [Creature - Human Cleric 1/3] Exploit (When this creature enters, you may sacrifice a creature.)\\nWhen Qarsi Sadist exploits a creature, target opponent loses 2 life and you gain 2 life.",
+   "Reckless Imp": "{2}{B} [Creature - Imp 2/2] Flying\\nReckless Imp can't block.\\nDash {1}{B} (You may cast this spell for its dash cost. If you do, it gains haste, and it's returned from the battlefield to its owner's hand at the beginning of the next end step.)",
+   "Gudul Lurker": "{U} [Creature - Salamander 1/1] Gudul Lurker can't be blocked.\\nMegamorph {U} (You may cast this card face down as a 2/2 creature for {3}. Turn it face up any time for its megamorph cost and put a +1/+1 counter on it.)",
+   "Ojutai Interceptor": "{3}{U} [Creature - Bird Soldier 3/1] Flying\\nMegamorph {3}{U} (You may cast this card face down as a 2/2 creature for {3}. Turn it face up any time for its megamorph cost and put a +1/+1 counter on it.)"
+  }
+ },
+ "kind": {
+  "opponents": 1,
+  "their_life": {
+   "Urza": 7
+  },
+  "won_by": [
+   "combat damage"
+  ],
+  "plays": 4,
+  "questions": 12,
+  "extra_turns": 0,
+  "shuffles": 0,
+  "attack_wins": "unopposed",
+  "forge_ai_wins_unopposed": false,
+  "random_wins_unopposed": "0/20"
+ },
+ "measure": {},
+ "proof": {
+  "book": [
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Ancestral Statue {4}",
+    "of": 5,
+    "then": 1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 2
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "",
+     "Order your simultaneous triggers: list all of them, the first to resolve first",
+     "MAIN1"
+    ],
+    "say": "Ambuscade Shaman (trigger) / Ancestral Statue (trigger)",
+    "of": 1,
+    "then": 3
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 4
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 5
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "Ancestral Statue",
+     "Select a card from your battlefield",
+     "MAIN1"
+    ],
+    "say": "Profaner of the Dead {3}{U} — Creature - Snake Wizard",
+    "of": 7,
+    "then": 6
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Profaner of the Dead {3}{U}",
+    "of": 4,
+    "then": 7
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 8
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "",
+     "Order your simultaneous triggers: list all of them, the first to resolve first",
+     "MAIN1"
+    ],
+    "say": "Ambuscade Shaman (trigger) / Profaner of the Dead (trigger)",
+    "of": 1,
+    "then": 9
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 10
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 11
+   },
+   {
+    "ask": [
+     "confirm",
+     "Profaner of the Dead",
+     "Yes or no",
+     "MAIN1"
+    ],
+    "say": "Yes",
+    "of": 2,
+    "then": 12
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "Profaner of the Dead",
+     "Sacrifice 0 to 1 creature",
+     "MAIN1"
+    ],
+    "say": "Ancestral Statue {4} — Artifact Creature - Golem",
+    "of": 7,
+    "then": 13
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 14
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority (go on to the next step)",
+    "of": 2,
+    "then": 15
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Ambuscade Shaman 2/2 [Dash:3 B]: Attack Urza, 7 life, 1 untapped creature(s) / Dutiful Attendant 1/2: Attack Urza, 7 life, 1 untapped creature(s) / Hand of Silumgar 2/1 [Deathtouch]: Attack Urza, 7 life, 1 untapped creature(s) / Sidisi's Faithful 0/4 [Exploit]: Attack Urza, 7 life, 1 untapped creature(s)",
+    "of": 16,
+    "then": 16
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Cast Foul-Tongue Shriek {B}",
+    "of": 2,
+    "then": 17
+   },
+   {
+    "ask": [
+     "declare_blockers",
+     "",
+     "Declare blockers: one choice for each creature that can block",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Dragonlord Atarka 8/8 [Flying, Trample]: Block Lazav's Sidisi's Faithful 0/4 [Exploit] (attacking you)": -1,
+     "Dragonlord Atarka 8/8 [Flying, Trample]: Block Lazav's Hand of Silumgar 2/1 [Deathtouch] (attacking you)": -1,
+     "Dragonlord Atarka 8/8 [Flying, Trample]: Block Lazav's Dutiful Attendant 1/2 (attacking you)": -1,
+     "Dragonlord Atarka 8/8 [Flying, Trample]: Block Lazav's Ambuscade Shaman 2/2 [Dash:3 B] (attacking you)": -1,
+     "Dragonlord Atarka 8/8 [Flying, Trample]: Don't block": -1
+    }
+   }
+  ],
+  "cards": [
+   "Ancestral Statue",
+   "Foul-Tongue Shriek",
+   "Profaner of the Dead"
+  ],
+  "library": "shown",
+  "runs": 15,
+  "opponents_questions": 1,
+  "whole": true
+ },
+ "source": {
+  "published": "Perplexing Chimera 47: watch your language",
+  "url": "https://perplexingchimera.com/"
+ },
+ "position": {
+  "names": [
+   "Lazav",
+   "Urza"
+  ],
+  "round": 6,
+  "board": [
+   "activeplayer=p0",
+   "activephase=MAIN1",
+   "p0life=12",
+   "p0battlefield=Sidisi's Faithful;Hand of Silumgar;Dutiful Attendant;Ambuscade Shaman;Profaner of the Dead;Silumgar Monument;Island;Island;Island;Island;Swamp;Swamp;Swamp;Swamp",
+   "p0hand=Foul-Tongue Shriek;Foul-Tongue Invocation;Ancestral Statue",
+   "p0graveyard=Qarsi Sadist;Reckless Imp;Gudul Lurker;Ojutai Interceptor",
+   "p0library=Plains;Island;Swamp;Mountain;Forest",
+   "p0exile=",
+   "p1life=7",
+   "p1battlefield=Atarka Beastbreaker;Hardened Berserker;Kolaghan Forerunners;Aerie Bowmasters;Atarka Pummeler;Stampeding Elk Herd;Dragonlord Atarka;Mountain|Tapped;Mountain|Tapped;Mountain|Tapped;Mountain|Tapped;Forest|Tapped;Forest|Tapped;Forest|Tapped",
+   "p1hand=",
+   "p1graveyard=",
+   "p1library=Plains;Island;Swamp;Mountain;Forest;Plains;Island;Swamp;Mountain;Forest",
+   "p1exile=",
+   "p0command=Lazav, Dimir Mastermind|IsCommander",
+   "p1command=Urza, Lord High Artificer|IsCommander"
+  ],
+  "copies": [],
+  "commander_damage": [],
+  "commander_casts": [
+   {
+    "owner": 0,
+    "commander": "Lazav, Dimir Mastermind",
+    "n": 4
+   },
+   {
+    "owner": 1,
+    "commander": "Urza, Lord High Artificer",
+    "n": 4
+   }
+  ]
+ }
+}

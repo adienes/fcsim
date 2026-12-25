@@ -1,0 +1,699 @@
+{
+ "id": "possibility-storm-kaldheim-35b8b",
+ "scored": "won if the game is won before an opponent takes a turn, or by its draw from an empty library",
+ "to_move": "Lazav",
+ "commander": [
+  "Lazav, Dimir Mastermind"
+ ],
+ "theme": "Possibility Storm - Kaldheim #01",
+ "shown": {
+  "hands": true,
+  "library": true
+ },
+ "view": {
+  "turn": 1,
+  "round": 6,
+  "phase": "MAIN1",
+  "active_player": "Lazav",
+  "priority_player": "Lazav",
+  "viewer": "Lazav",
+  "is_your_turn": true,
+  "players": [
+   {
+    "name": "Lazav",
+    "life": 20,
+    "alive": true,
+    "hand_count": 5,
+    "library_count": 7,
+    "lands_played_this_turn": 0,
+    "max_land_plays": 1,
+    "command_zone": [
+     {
+      "id": 22,
+      "name": "Lazav, Dimir Mastermind",
+      "mana_cost": "{U}{U}{B}{B}",
+      "mana_value": 4,
+      "types": "Legendary Creature - Shapeshifter",
+      "is_commander": true,
+      "times_cast": 4,
+      "text": "Hexproof\\nWhenever a creature card is put into an opponent's graveyard from anywhere, you may have Lazav, Dimir Mastermind become a copy of that card, except its name is Lazav, Dimir Mastermind, it's legendary in addition to its other types, and it has hexproof and this ability."
+     }
+    ],
+    "battlefield": [
+     {
+      "id": 13,
+      "name": "Soaring Thought-Thief",
+      "types": "Creature - Human Rogue",
+      "text": "Flash\\nFlying\\nAs long as an opponent has eight or more cards in their graveyard, Rogues you control get +1/+0.\\nWhenever one or more Rogues you control attack, each opponent mills two cards.",
+      "power": 1,
+      "toughness": 3,
+      "keywords": [
+       "Flash",
+       "Flying"
+      ]
+     },
+     {
+      "id": 14,
+      "name": "Nightmare Shepherd",
+      "types": "Enchantment Creature - Demon",
+      "text": "Flying\\nWhenever another nontoken creature you control dies, you may exile it. If you do, create a token that's a copy of that creature, except it's 1/1 and it's a Nightmare in addition to its other types.",
+      "power": 4,
+      "toughness": 4,
+      "keywords": [
+       "Flying"
+      ]
+     },
+     {
+      "id": 15,
+      "name": "Corridor Monitor",
+      "types": "Artifact Creature - Construct",
+      "text": "When Corridor Monitor enters, untap target artifact or creature you control.",
+      "power": 1,
+      "toughness": 4
+     },
+     {
+      "id": 16,
+      "name": "Nyx Lotus",
+      "types": "Legendary Artifact",
+      "text": "Nyx Lotus enters tapped.\\n{T}: Choose a color. Add an amount of mana of that color equal to your devotion to that color. (Your devotion to a color is the number of mana symbols of that color in the mana costs of permanents you control.)"
+     },
+     {
+      "id": 17,
+      "name": "Swamp",
+      "types": "Basic Land - Swamp",
+      "text": "({T}: Add {B}.)"
+     },
+     {
+      "id": 18,
+      "name": "Swamp",
+      "types": "Basic Land - Swamp",
+      "text": "({T}: Add {B}.)"
+     },
+     {
+      "id": 19,
+      "name": "Swamp",
+      "types": "Basic Land - Swamp",
+      "text": "({T}: Add {B}.)"
+     },
+     {
+      "id": 20,
+      "name": "Island",
+      "types": "Basic Land - Island",
+      "text": "({T}: Add {U}.)"
+     },
+     {
+      "id": 21,
+      "name": "Island",
+      "types": "Basic Land - Island",
+      "text": "({T}: Add {U}.)"
+     }
+    ],
+    "lands_total": 5,
+    "lands_untapped": 5,
+    "mana_available": 5,
+    "mana_sources": [
+     "Nyx Lotus: {T}: Choose a color. Add an amount of mana of that color equal to your devotion to that color.",
+     "Swamp: {T}: Add {B}.",
+     "Swamp: {T}: Add {B}.",
+     "Swamp: {T}: Add {B}.",
+     "Island: {T}: Add {U}.",
+     "Island: {T}: Add {U}."
+    ],
+    "graveyard": [],
+    "graveyard_count": 0,
+    "known_library": [
+     {
+      "name": "Thornmantle Striker",
+      "from_top": 1
+     },
+     {
+      "name": "Soaring Thought-Thief",
+      "from_bottom": 1
+     },
+     {
+      "name": "Rankle, Master of Pranks",
+      "from_top": 2
+     },
+     {
+      "name": "Nightmare Shepherd",
+      "from_bottom": 2
+     },
+     {
+      "name": "Glasspool Mimic",
+      "from_top": 3
+     },
+     {
+      "name": "Corridor Monitor",
+      "from_bottom": 3
+     },
+     {
+      "name": "Thieves' Guild Enforcer",
+      "from_top": 4
+     }
+    ]
+   },
+   {
+    "name": "Talrand",
+    "life": 13,
+    "alive": true,
+    "hand_count": 0,
+    "library_count": 20,
+    "lands_played_this_turn": 0,
+    "max_land_plays": 1,
+    "command_zone": [
+     {
+      "id": 50,
+      "name": "Talrand, Sky Summoner",
+      "mana_cost": "{2}{U}{U}",
+      "mana_value": 4,
+      "types": "Legendary Creature - Merfolk Wizard",
+      "is_commander": true,
+      "times_cast": 4,
+      "text": "Whenever you cast an instant or sorcery spell, create a 2/2 blue Drake creature token with flying."
+     }
+    ],
+    "battlefield": [
+     {
+      "id": 45,
+      "name": "Kroxa, Titan of Death's Hunger",
+      "types": "Legendary Creature - Elder Giant",
+      "text": "When Kroxa enters, sacrifice it unless it escaped.\\nWhenever Kroxa enters or attacks, each opponent discards a card, then each opponent who didn't discard a nonland card this way loses 3 life.\\nEscape—{B}{B}{R}{R}, Exile five other cards from your graveyard. (You may cast this card from your graveyard for its escape cost.)",
+      "power": 6,
+      "toughness": 6
+     },
+     {
+      "id": 46,
+      "name": "Skyscanner",
+      "types": "Artifact Creature - Thopter",
+      "text": "Flying\\nWhen Skyscanner enters, draw a card.",
+      "power": 1,
+      "toughness": 1,
+      "keywords": [
+       "Flying"
+      ]
+     },
+     {
+      "id": 47,
+      "name": "Skyscanner",
+      "types": "Artifact Creature - Thopter",
+      "text": "Flying\\nWhen Skyscanner enters, draw a card.",
+      "power": 1,
+      "toughness": 1,
+      "keywords": [
+       "Flying"
+      ]
+     },
+     {
+      "id": 48,
+      "name": "Surtland Flinger",
+      "types": "Creature - Giant Berserker",
+      "text": "Whenever Surtland Flinger attacks, you may sacrifice another creature. When you do, Surtland Flinger deals damage equal to the sacrificed creature's power to any target. If the sacrificed creature was a Giant, Surtland Flinger deals twice that much damage instead.",
+      "power": 4,
+      "toughness": 6
+     },
+     {
+      "id": 49,
+      "name": "Midnight Clock",
+      "types": "Artifact",
+      "text": "{T}: Add {U}.\\n{2}{U}: Put an hour counter on Midnight Clock.\\nAt the beginning of each upkeep, put an hour counter on Midnight Clock.\\nWhen the twelfth hour counter is put on Midnight Clock, shuffle your hand and graveyard into your library, then draw seven cards. Exile Midnight Clock.",
+      "tapped": true,
+      "counters": {
+       "Hour": 11
+      }
+     }
+    ],
+    "lands_total": 0,
+    "lands_untapped": 0,
+    "mana_available": 0,
+    "graveyard": [],
+    "graveyard_count": 0
+   }
+  ],
+  "hand": [
+   {
+    "id": 1,
+    "name": "Thieves' Guild Enforcer",
+    "mana_cost": "{B}",
+    "mana_value": 1,
+    "types": "Creature - Human Rogue",
+    "oracle_text": "Flash\\nWhenever Thieves' Guild Enforcer or another Rogue you control enters, each opponent mills two cards.\\nAs long as an opponent has eight or more cards in their graveyard, Thieves' Guild Enforcer gets +2/+1 and has deathtouch.",
+    "power": 1,
+    "toughness": 1
+   },
+   {
+    "id": 2,
+    "name": "Glasspool Mimic",
+    "mana_cost": "{2}{U}",
+    "mana_value": 3,
+    "types": "Creature - Shapeshifter Rogue",
+    "oracle_text": "You may have Glasspool Mimic enter as a copy of a creature you control, except it's a Shapeshifter Rogue in addition to its other types.",
+    "faces": [
+     {
+      "name": "Glasspool Mimic",
+      "mana_cost": "{2}{U}",
+      "types": "Creature - Shapeshifter Rogue",
+      "oracle_text": "You may have Glasspool Mimic enter as a copy of a creature you control, except it's a Shapeshifter Rogue in addition to its other types."
+     },
+     {
+      "name": "Glasspool Shore",
+      "mana_cost": "no cost",
+      "types": "Land",
+      "oracle_text": "Glasspool Shore enters tapped.\\n{T}: Add {U}."
+     }
+    ],
+    "power": 0,
+    "toughness": 0
+   },
+   {
+    "id": 3,
+    "name": "Pyre of Heroes",
+    "mana_cost": "{2}",
+    "mana_value": 2,
+    "types": "Artifact",
+    "oracle_text": "{2}, {T}, Sacrifice a creature: Search your library for a creature card that shares a creature type with the sacrificed creature and has mana value equal to 1 plus that creature's mana value. Put that card onto the battlefield, then shuffle. Activate only as a sorcery."
+   },
+   {
+    "id": 4,
+    "name": "Rankle, Master of Pranks",
+    "mana_cost": "{2}{B}{B}",
+    "mana_value": 4,
+    "types": "Legendary Creature - Faerie Rogue",
+    "oracle_text": "Flying, haste\\nWhenever Rankle, Master of Pranks deals combat damage to a player, choose any number —\\n• Each player discards a card.\\n• Each player loses 1 life and draws a card.\\n• Each player sacrifices a creature.",
+    "power": 3,
+    "toughness": 3
+   },
+   {
+    "id": 5,
+    "name": "Thornmantle Striker",
+    "mana_cost": "{4}{B}",
+    "mana_value": 5,
+    "types": "Creature - Elf Rogue",
+    "oracle_text": "When Thornmantle Striker enters, choose one —\\n• Remove X counters from target permanent, where X is the number of Elves you control.\\n• Target creature an opponent controls gets -X/-X until end of turn, where X is the number of Elves you control.",
+    "power": 4,
+    "toughness": 3
+   }
+  ],
+  "stack": [],
+  "recent_log": [],
+  "log_size": 4,
+  "known_texts": {
+   "Thornmantle Striker": "{4}{B} [Creature - Elf Rogue 4/3] When Thornmantle Striker enters, choose one —\\n• Remove X counters from target permanent, where X is the number of Elves you control.\\n• Target creature an opponent controls gets -X/-X until end of turn, where X is the number of Elves you control.",
+   "Rankle, Master of Pranks": "{2}{B}{B} [Legendary Creature - Faerie Rogue 3/3] Flying, haste\\nWhenever Rankle, Master of Pranks deals combat damage to a player, choose any number —\\n• Each player discards a card.\\n• Each player loses 1 life and draws a card.\\n• Each player sacrifices a creature.",
+   "Glasspool Mimic": "Glasspool Mimic {2}{U} [Creature - Shapeshifter Rogue] You may have Glasspool Mimic enter as a copy of a creature you control, except it's a Shapeshifter Rogue in addition to its other types. // Glasspool Shore [Land] Glasspool Shore enters tapped.\\n{T}: Add {U}.",
+   "Thieves' Guild Enforcer": "{B} [Creature - Human Rogue 1/1] Flash\\nWhenever Thieves' Guild Enforcer or another Rogue you control enters, each opponent mills two cards.\\nAs long as an opponent has eight or more cards in their graveyard, Thieves' Guild Enforcer gets +2/+1 and has deathtouch.",
+   "Corridor Monitor": "{1}{U} [Artifact Creature - Construct 1/4] When Corridor Monitor enters, untap target artifact or creature you control.",
+   "Nightmare Shepherd": "{2}{B}{B} [Enchantment Creature - Demon 4/4] Flying\\nWhenever another nontoken creature you control dies, you may exile it. If you do, create a token that's a copy of that creature, except it's 1/1 and it's a Nightmare in addition to its other types.",
+   "Soaring Thought-Thief": "{U}{B} [Creature - Human Rogue 1/3] Flash\\nFlying\\nAs long as an opponent has eight or more cards in their graveyard, Rogues you control get +1/+0.\\nWhenever one or more Rogues you control attack, each opponent mills two cards."
+  }
+ },
+ "kind": {
+  "opponents": 1,
+  "their_life": {
+   "Talrand": 13
+  },
+  "won_by": [
+   "an empty library"
+  ],
+  "plays": 9,
+  "questions": 10,
+  "extra_turns": 0,
+  "shuffles": 2,
+  "attack_wins": "no",
+  "forge_ai_wins_unopposed": false,
+  "random_wins_unopposed": "0/20"
+ },
+ "measure": {},
+ "proof": {
+  "book": [
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Thieves' Guild Enforcer {B}",
+    "of": 8,
+    "then": 1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 2
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Activate Nyx Lotus: {T}: Choose a color. Add an amount of mana of that color equal to your devotion to that color.",
+    "of": 2,
+    "then": 3
+   },
+   {
+    "ask": [
+     "choose_entity",
+     "Nyx Lotus",
+     "Choose a color",
+     "MAIN1"
+    ],
+    "say": "black",
+    "of": 5,
+    "then": 4
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Rankle, Master of Pranks {2}{B}{B}",
+    "of": 6,
+    "then": 5
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Glasspool Mimic {2}{U}",
+    "of": 4,
+    "then": 6
+   },
+   {
+    "ask": [
+     "confirm",
+     "Glasspool Mimic",
+     "Apply this replacement effect?",
+     "MAIN1"
+    ],
+    "say": "Yes",
+    "of": 2,
+    "then": 7
+   },
+   {
+    "ask": [
+     "choose_entity",
+     "Glasspool Mimic",
+     "Choose a card ",
+     "MAIN1"
+    ],
+    "say": "Corridor Monitor 1/4 (yours, Battlefield)",
+    "of": 5,
+    "then": 8
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "",
+     "Order your simultaneous triggers: list all of them, the first to resolve first",
+     "MAIN1"
+    ],
+    "say": "Thieves' Guild Enforcer (trigger) / Corridor Monitor (trigger)",
+    "of": 1,
+    "then": 9
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Corridor Monitor",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Nyx Lotus (yours, Battlefield)",
+    "of": 7,
+    "then": 10
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Activate Nyx Lotus: {T}: Choose a color. Add an amount of mana of that color equal to your devotion to that color.",
+    "of": 4,
+    "then": 11
+   },
+   {
+    "ask": [
+     "choose_entity",
+     "Nyx Lotus",
+     "Choose a color",
+     "MAIN1"
+    ],
+    "say": "black",
+    "of": 5,
+    "then": 12
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Pyre of Heroes {2}",
+    "of": 3,
+    "then": 13
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Activate Pyre of Heroes: {2}, {T}, Sacrifice a creature: Search your library for a creature card that shares a creature type with the sacrificed creature and has mana value equal to 1 plus that creature's mana value. Put that card onto the battlefield, then shuffle. Activate only as …",
+    "of": 3,
+    "then": 14
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "Pyre of Heroes",
+     "Sacrifice 1 to pay: Sacrifice a creature",
+     "MAIN1"
+    ],
+    "say": "Corridor Monitor {1}{U} — Artifact Creature - Construct Shapeshifter Rogue",
+    "of": 6,
+    "then": 15
+   },
+   {
+    "ask": [
+     "confirm",
+     "Nightmare Shepherd",
+     "Use this optional triggered ability",
+     "MAIN1"
+    ],
+    "say": "Yes: put it on the stack",
+    "of": 2,
+    "then": 16
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "",
+     "Order your simultaneous triggers: list all of them, the first to resolve first",
+     "MAIN1"
+    ],
+    "say": "Thieves' Guild Enforcer (trigger) / Corridor Monitor (trigger)",
+    "of": 1,
+    "then": 17
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Corridor Monitor",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Pyre of Heroes (yours, Battlefield)",
+    "of": 8,
+    "then": 18
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "Pyre of Heroes",
+     "Select a card from your library",
+     "MAIN1"
+    ],
+    "say": "Glasspool Mimic {2}{U} — Creature - Shapeshifter Rogue",
+    "of": 2,
+    "then": 19
+   },
+   {
+    "ask": [
+     "confirm",
+     "Glasspool Mimic",
+     "Apply this replacement effect?",
+     "MAIN1"
+    ],
+    "say": "Yes",
+    "of": 2,
+    "then": 20
+   },
+   {
+    "ask": [
+     "choose_entity",
+     "Glasspool Mimic",
+     "Choose a card ",
+     "MAIN1"
+    ],
+    "say": "Thieves' Guild Enforcer 4/2 (yours, Battlefield)",
+    "of": 6,
+    "then": 21
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Activate Pyre of Heroes: {2}, {T}, Sacrifice a creature: Search your library for a creature card that shares a creature type with the sacrificed creature and has mana value equal to 1 plus that creature's mana value. Put that card onto the battlefield, then shuffle. Activate only as …",
+    "of": 2,
+    "then": 22
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "Pyre of Heroes",
+     "Sacrifice 1 to pay: Sacrifice a creature",
+     "MAIN1"
+    ],
+    "say": "Rankle, Master of Pranks {2}{B}{B} — Legendary Creature - Faerie Rogue",
+    "of": 7,
+    "then": 23
+   },
+   {
+    "ask": [
+     "confirm",
+     "Nightmare Shepherd",
+     "Use this optional triggered ability",
+     "MAIN1"
+    ],
+    "say": "Yes: put it on the stack",
+    "of": 2,
+    "then": 24
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "Pyre of Heroes",
+     "Select a card from your library",
+     "MAIN1"
+    ],
+    "say": "Thornmantle Striker {4}{B} — Creature - Elf Rogue",
+    "of": 2,
+    "then": 25
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "",
+     "Order your simultaneous triggers: list all of them, the first to resolve first",
+     "MAIN1"
+    ],
+    "say": "Thieves' Guild Enforcer (trigger) (2 copies) / Thieves' Guild Enforcer (trigger) (2 copies) / Thornmantle Striker (trigger)",
+    "of": 3,
+    "then": 26
+   },
+   {
+    "ask": [
+     "choose_modes",
+     "Thornmantle Striker",
+     "Choose modes",
+     "MAIN1"
+    ],
+    "say": "Remove X counters from target permanent, where X is the number of Elves you control.",
+    "of": 2,
+    "then": 27
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Thornmantle Striker",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Midnight Clock (Talrand's, Battlefield)",
+    "of": 17,
+    "then": 28
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Corridor Monitor 1/4: Don't attack / Nightmare Shepherd 4/4 [Flying]: Don't attack / Rankle, Master of Pranks 2/1 [Flying, Haste]: Don't attack / Soaring Thought-Thief 2/3 [Flash, Flying]: Don't attack",
+    "of": 16,
+    "then": -1
+   }
+  ],
+  "cards": [
+   "Glasspool Mimic",
+   "Nyx Lotus",
+   "Pyre of Heroes",
+   "Rankle, Master of Pranks",
+   "Thieves' Guild Enforcer"
+  ],
+  "library": "shown",
+  "runs": 3,
+  "opponents_questions": 0,
+  "whole": true
+ },
+ "source": {
+  "published": "Possibility Storm - Kaldheim #01",
+  "url": "https://i0.wp.com/www.possibilitystorm.com/wp-content/uploads/2021/01/164.-KHM1-scaled.jpg"
+ },
+ "position": {
+  "names": [
+   "Lazav",
+   "Talrand"
+  ],
+  "round": 6,
+  "board": [
+   "p0life=20",
+   "p1life=13",
+   "turn=1",
+   "activeplayer=p0",
+   "activephase=MAIN1",
+   "p0hand=Thieves' Guild Enforcer;Glasspool Mimic;Pyre of Heroes;Rankle, Master of Pranks;Thornmantle Striker",
+   "p0library=Thornmantle Striker;Rankle, Master of Pranks;Glasspool Mimic;Thieves' Guild Enforcer;Corridor Monitor;Nightmare Shepherd;Soaring Thought-Thief",
+   "p0battlefield=Soaring Thought-Thief;Nightmare Shepherd;Corridor Monitor;Nyx Lotus;Swamp;Swamp;Swamp;Island;Island",
+   "p1library=Opt;Opt;Opt;Opt;Opt;Opt;Opt;Opt;Opt;Opt;Opt;Opt;Opt;Opt;Opt;Opt;Opt;Opt;Opt;Opt",
+   "p1battlefield=Kroxa, Titan of Death's Hunger;Skyscanner;Skyscanner;Surtland Flinger;Midnight Clock|Tapped|Counters:HOUR=11",
+   "p0command=Lazav, Dimir Mastermind|IsCommander",
+   "p1command=Talrand, Sky Summoner|IsCommander"
+  ],
+  "copies": [],
+  "commander_damage": [],
+  "commander_casts": [
+   {
+    "owner": 0,
+    "commander": "Lazav, Dimir Mastermind",
+    "n": 4
+   },
+   {
+    "owner": 1,
+    "commander": "Talrand, Sky Summoner",
+    "n": 4
+   }
+  ]
+ }
+}

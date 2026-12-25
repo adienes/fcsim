@@ -1,0 +1,1322 @@
+{
+ "id": "puzzle-spelltwining-2039b",
+ "scored": "won if the game is won within 3 turns of the player to move",
+ "to_move": "Muldrotha",
+ "commander": [
+  "Muldrotha, the Gravetide"
+ ],
+ "theme": "Puzzle #2: Spelltwining",
+ "shown": {
+  "hands": true,
+  "library": true
+ },
+ "view": {
+  "turn": 1,
+  "round": 6,
+  "phase": "END_OF_TURN",
+  "active_player": "Chulane",
+  "priority_player": "Chulane",
+  "viewer": "Muldrotha",
+  "is_your_turn": false,
+  "players": [
+   {
+    "name": "Muldrotha",
+    "life": 3,
+    "alive": true,
+    "hand_count": 1,
+    "library_count": 5,
+    "lands_played_this_turn": 0,
+    "max_land_plays": 1,
+    "command_zone": [
+     {
+      "id": 20,
+      "name": "Muldrotha, the Gravetide",
+      "mana_cost": "{3}{B}{G}{U}",
+      "mana_value": 6,
+      "types": "Legendary Creature - Elemental Avatar",
+      "is_commander": true,
+      "times_cast": 4,
+      "text": "During each of your turns, you may play a land and cast a permanent spell of each permanent type from your graveyard. (If a card has multiple permanent types, choose one as you play it.)"
+     }
+    ],
+    "battlefield": [
+     {
+      "id": 10,
+      "name": "Island",
+      "types": "Basic Land - Island",
+      "text": "({T}: Add {U}.)",
+      "tapped": true
+     },
+     {
+      "id": 11,
+      "name": "Island",
+      "types": "Basic Land - Island",
+      "text": "({T}: Add {U}.)",
+      "tapped": true
+     },
+     {
+      "id": 12,
+      "name": "Island",
+      "types": "Basic Land - Island",
+      "text": "({T}: Add {U}.)",
+      "tapped": true
+     },
+     {
+      "id": 13,
+      "name": "Island",
+      "types": "Basic Land - Island",
+      "text": "({T}: Add {U}.)",
+      "tapped": true
+     },
+     {
+      "id": 14,
+      "name": "Island",
+      "types": "Basic Land - Island",
+      "text": "({T}: Add {U}.)",
+      "tapped": true
+     },
+     {
+      "id": 15,
+      "name": "Island",
+      "types": "Basic Land - Island",
+      "text": "({T}: Add {U}.)",
+      "tapped": true
+     },
+     {
+      "id": 16,
+      "name": "Island",
+      "types": "Basic Land - Island",
+      "text": "({T}: Add {U}.)",
+      "tapped": true
+     },
+     {
+      "id": 17,
+      "name": "Shimmering Grotto",
+      "types": "Land",
+      "text": "{T}: Add {C}.\\n{1}, {T}: Add one mana of any color.",
+      "tapped": true
+     },
+     {
+      "id": 18,
+      "name": "Shimmering Grotto",
+      "types": "Land",
+      "text": "{T}: Add {C}.\\n{1}, {T}: Add one mana of any color.",
+      "tapped": true
+     },
+     {
+      "id": 19,
+      "name": "Talrand, Sky Summoner",
+      "types": "Legendary Creature - Merfolk Wizard",
+      "text": "Whenever you cast an instant or sorcery spell, create a 2/2 blue Drake creature token with flying.",
+      "power": 2,
+      "toughness": 2
+     }
+    ],
+    "lands_total": 9,
+    "lands_untapped": 0,
+    "mana_available": 7,
+    "graveyard": [
+     "Spelltwine",
+     "Spelltwine",
+     "Forbidden Alchemy"
+    ],
+    "graveyard_details": [
+     {
+      "name": "Spelltwine",
+      "types": "Sorcery",
+      "mana_value": 6
+     },
+     {
+      "name": "Spelltwine",
+      "types": "Sorcery",
+      "mana_value": 6
+     },
+     {
+      "name": "Forbidden Alchemy",
+      "types": "Instant",
+      "mana_value": 3
+     }
+    ],
+    "graveyard_count": 3,
+    "mana_pool": "1B 6C (total 7)",
+    "known_library": [
+     {
+      "name": "Spelltwine",
+      "from_top": 1
+     },
+     {
+      "name": "Island",
+      "from_bottom": 1
+     },
+     {
+      "name": "Spelltwine",
+      "from_top": 2
+     },
+     {
+      "name": "Time Warp",
+      "from_bottom": 2
+     },
+     {
+      "name": "Memory's Journey",
+      "from_top": 3
+     }
+    ]
+   },
+   {
+    "name": "Chulane",
+    "life": 20,
+    "alive": true,
+    "hand_count": 0,
+    "library_count": 10,
+    "lands_played_this_turn": 0,
+    "max_land_plays": 1,
+    "command_zone": [
+     {
+      "id": 61,
+      "name": "Chulane, Teller of Tales",
+      "mana_cost": "{2}{G}{W}{U}",
+      "mana_value": 5,
+      "types": "Legendary Creature - Human Druid",
+      "is_commander": true,
+      "times_cast": 4,
+      "text": "Vigilance\\nWhenever you cast a creature spell, draw a card, then you may put a land card from your hand onto the battlefield.\\n{3}, {T}: Return target creature you control to its owner's hand."
+     }
+    ],
+    "battlefield": [
+     {
+      "id": 43,
+      "name": "Avacyn, Angel of Hope",
+      "types": "Legendary Creature - Angel",
+      "text": "Flying, vigilance, indestructible\\nOther permanents you control have indestructible.",
+      "power": 8,
+      "toughness": 8,
+      "keywords": [
+       "Flying",
+       "Vigilance",
+       "Indestructible"
+      ]
+     },
+     {
+      "id": 44,
+      "name": "Kamahl, Pit Fighter",
+      "types": "Legendary Artifact Creature - Human Barbarian",
+      "text": "Haste (This creature can attack and {T} as soon as it comes under your control.)\\n{T}: Kamahl, Pit Fighter deals 3 damage to any target.",
+      "tapped": true,
+      "power": 9,
+      "toughness": 4,
+      "equipped_by": [
+       "Silverskin Armor"
+      ],
+      "keywords": [
+       "Haste",
+       "Indestructible"
+      ]
+     },
+     {
+      "id": 45,
+      "name": "Silverskin Armor",
+      "types": "Artifact - Equipment",
+      "text": "Equipped creature gets +1/+1 and is an artifact in addition to its other types.\\nEquip {2}",
+      "attached_to": "Kamahl, Pit Fighter",
+      "attached_to_id": 44,
+      "keywords": [
+       "Equip:2",
+       "Indestructible"
+      ]
+     },
+     {
+      "id": 46,
+      "name": "Dross Scorpion",
+      "types": "Artifact Creature - Scorpion",
+      "text": "Whenever Dross Scorpion or another artifact creature dies, you may untap target artifact.",
+      "tapped": true,
+      "power": 5,
+      "toughness": 3,
+      "equipped_by": [
+       "Heavy Arbalest"
+      ],
+      "keywords": [
+       "Indestructible"
+      ]
+     },
+     {
+      "id": 47,
+      "name": "Heavy Arbalest",
+      "types": "Artifact - Equipment",
+      "text": "Equipped creature doesn't untap during its controller's untap step.\\nEquipped creature has \"{T}: This creature deals 2 damage to any target.\"\\nEquip {4}",
+      "attached_to": "Dross Scorpion",
+      "attached_to_id": 46,
+      "keywords": [
+       "Equip:4",
+       "Indestructible"
+      ]
+     },
+     {
+      "id": 48,
+      "name": "Lumengrid Gargoyle",
+      "types": "Artifact Creature - Gargoyle",
+      "text": "Flying",
+      "power": 6,
+      "toughness": 6,
+      "keywords": [
+       "Flying",
+       "Indestructible"
+      ]
+     },
+     {
+      "id": 49,
+      "name": "Slumbering Dragon",
+      "types": "Creature - Dragon",
+      "text": "Flying\\nSlumbering Dragon can't attack or block unless it has five or more +1/+1 counters on it.\\nWhenever a creature attacks you or a planeswalker you control, put a +1/+1 counter on Slumbering Dragon.",
+      "power": 3,
+      "toughness": 3,
+      "keywords": [
+       "Flying",
+       "Indestructible"
+      ]
+     },
+     {
+      "id": 50,
+      "name": "Mirror Gallery",
+      "types": "Artifact",
+      "text": "The \"legend rule\" doesn't apply.",
+      "keywords": [
+       "Indestructible"
+      ]
+     },
+     {
+      "id": 51,
+      "name": "Tempered Steel",
+      "types": "Enchantment",
+      "text": "Artifact creatures you control get +2/+2.",
+      "keywords": [
+       "Indestructible"
+      ]
+     },
+     {
+      "id": 52,
+      "name": "Pacifism",
+      "types": "Enchantment - Aura",
+      "text": "Enchant creature\\nEnchanted creature can't attack or block.",
+      "attached_to": "Talrand, Sky Summoner",
+      "attached_to_id": 19,
+      "keywords": [
+       "Enchant:Creature",
+       "Indestructible"
+      ]
+     },
+     {
+      "id": 53,
+      "name": "Plains",
+      "types": "Basic Land - Plains",
+      "text": "({T}: Add {W}.)",
+      "tapped": true,
+      "keywords": [
+       "Indestructible"
+      ]
+     },
+     {
+      "id": 54,
+      "name": "Plains",
+      "types": "Basic Land - Plains",
+      "text": "({T}: Add {W}.)",
+      "tapped": true,
+      "keywords": [
+       "Indestructible"
+      ]
+     },
+     {
+      "id": 55,
+      "name": "Plains",
+      "types": "Basic Land - Plains",
+      "text": "({T}: Add {W}.)",
+      "tapped": true,
+      "keywords": [
+       "Indestructible"
+      ]
+     },
+     {
+      "id": 56,
+      "name": "Mountain",
+      "types": "Basic Land - Mountain",
+      "text": "({T}: Add {R}.)",
+      "tapped": true,
+      "keywords": [
+       "Indestructible"
+      ]
+     },
+     {
+      "id": 57,
+      "name": "Mountain",
+      "types": "Basic Land - Mountain",
+      "text": "({T}: Add {R}.)",
+      "tapped": true,
+      "keywords": [
+       "Indestructible"
+      ]
+     },
+     {
+      "id": 58,
+      "name": "Mountain",
+      "types": "Basic Land - Mountain",
+      "text": "({T}: Add {R}.)",
+      "tapped": true,
+      "keywords": [
+       "Indestructible"
+      ]
+     },
+     {
+      "id": 59,
+      "name": "Island",
+      "types": "Basic Land - Island",
+      "text": "({T}: Add {U}.)",
+      "tapped": true,
+      "keywords": [
+       "Indestructible"
+      ]
+     },
+     {
+      "id": 60,
+      "name": "Island",
+      "types": "Basic Land - Island",
+      "text": "({T}: Add {U}.)",
+      "tapped": true,
+      "keywords": [
+       "Indestructible"
+      ]
+     }
+    ],
+    "lands_total": 8,
+    "lands_untapped": 0,
+    "mana_available": 0,
+    "graveyard": [
+     "Smash to Smithereens",
+     "Suffocating Blast",
+     "Electrolyze",
+     "Disenchant",
+     "Thunderbolt",
+     "Incinerate",
+     "Searing Spear",
+     "Disperse",
+     "Flames of the Firebrand",
+     "Pyroclasm"
+    ],
+    "graveyard_details": [
+     {
+      "name": "Smash to Smithereens",
+      "types": "Instant",
+      "mana_value": 2
+     },
+     {
+      "name": "Suffocating Blast",
+      "types": "Instant",
+      "mana_value": 4
+     },
+     {
+      "name": "Electrolyze",
+      "types": "Instant",
+      "mana_value": 3
+     },
+     {
+      "name": "Disenchant",
+      "types": "Instant",
+      "mana_value": 2
+     },
+     {
+      "name": "Thunderbolt",
+      "types": "Instant",
+      "mana_value": 2
+     },
+     {
+      "name": "Incinerate",
+      "types": "Instant",
+      "mana_value": 2
+     },
+     {
+      "name": "Searing Spear",
+      "types": "Instant",
+      "mana_value": 2
+     },
+     {
+      "name": "Disperse",
+      "types": "Instant",
+      "mana_value": 2
+     },
+     {
+      "name": "Flames of the Firebrand",
+      "types": "Sorcery",
+      "mana_value": 3
+     },
+     {
+      "name": "Pyroclasm",
+      "types": "Sorcery",
+      "mana_value": 2
+     }
+    ],
+    "graveyard_count": 10,
+    "known_library": [
+     {
+      "name": "Plains",
+      "from_top": 1
+     },
+     {
+      "name": "Forest",
+      "from_bottom": 1
+     },
+     {
+      "name": "Island",
+      "from_top": 2
+     },
+     {
+      "name": "Mountain",
+      "from_bottom": 2
+     },
+     {
+      "name": "Swamp",
+      "from_top": 3
+     },
+     {
+      "name": "Swamp",
+      "from_bottom": 3
+     },
+     {
+      "name": "Mountain",
+      "from_top": 4
+     },
+     {
+      "name": "Island",
+      "from_bottom": 4
+     },
+     {
+      "name": "Forest",
+      "from_top": 5
+     },
+     {
+      "name": "Plains",
+      "from_bottom": 5
+     }
+    ]
+   }
+  ],
+  "hand": [
+   {
+    "id": 1,
+    "name": "Phyrexian Metamorph",
+    "mana_cost": "{3}{U/P}",
+    "mana_value": 4,
+    "types": "Artifact Creature - Phyrexian Shapeshifter",
+    "oracle_text": "({U/P} can be paid with either {U} or 2 life.)\\nYou may have Phyrexian Metamorph enter as a copy of any artifact or creature on the battlefield, except it's an artifact in addition to its other types.",
+    "power": 0,
+    "toughness": 0
+   }
+  ],
+  "stack": [],
+  "recent_log": [],
+  "log_size": 3,
+  "known_texts": {
+   "Spelltwine": "{5}{U} [Sorcery] Exile target instant or sorcery card from your graveyard and target instant or sorcery card from an opponent's graveyard. Copy those cards. Cast the copies if able without paying their mana costs. Exile Spelltwine.",
+   "Memory's Journey": "{1}{U} [Instant] Target player shuffles up to three target cards from their graveyard into their library.\\nFlashback {G} (You may cast this card from your graveyard for its flashback cost. Then exile it.)",
+   "Time Warp": "{3}{U}{U} [Sorcery] Target player takes an extra turn after this one.",
+   "Forbidden Alchemy": "{2}{U} [Instant] Look at the top four cards of your library. Put one of them into your hand and the rest into your graveyard.\\nFlashback {6}{B} (You may cast this card from your graveyard for its flashback cost. Then exile it.)",
+   "Smash to Smithereens": "{1}{R} [Instant] Destroy target artifact. Smash to Smithereens deals 3 damage to that artifact's controller.",
+   "Suffocating Blast": "{1}{U}{U}{R} [Instant] Counter target spell and Suffocating Blast deals 3 damage to target creature.",
+   "Electrolyze": "{1}{U}{R} [Instant] Electrolyze deals 2 damage divided as you choose among one or two targets.\\nDraw a card.",
+   "Disenchant": "{1}{W} [Instant] Destroy target artifact or enchantment.",
+   "Thunderbolt": "{1}{R} [Instant] Choose one —\\n• Thunderbolt deals 3 damage to target player or planeswalker.\\n• Thunderbolt deals 4 damage to target creature with flying.",
+   "Incinerate": "{1}{R} [Instant] Incinerate deals 3 damage to any target. A creature dealt damage this way can't be regenerated this turn.",
+   "Searing Spear": "{1}{R} [Instant] Searing Spear deals 3 damage to any target.",
+   "Disperse": "{1}{U} [Instant] Return target nonland permanent to its owner's hand.",
+   "Flames of the Firebrand": "{2}{R} [Sorcery] Flames of the Firebrand deals 3 damage divided as you choose among one, two, or three targets.",
+   "Pyroclasm": "{1}{R} [Sorcery] Pyroclasm deals 2 damage to each creature."
+  }
+ },
+ "kind": {
+  "opponents": 1,
+  "their_life": {
+   "Chulane": 20
+  },
+  "won_by": [
+   "damage from spells and abilities"
+  ],
+  "plays": 11,
+  "questions": 34,
+  "extra_turns": 2,
+  "shuffles": 1,
+  "attack_wins": "no",
+  "forge_ai_wins_unopposed": false,
+  "random_wins_unopposed": "0/20"
+ },
+ "measure": {
+  "score": 0.0,
+  "bits": 0.0,
+  "decisions": 62,
+  "losing": 0,
+  "trapped": 0,
+  "plays": 9,
+  "forks": 1,
+  "first": [
+   2,
+   2
+  ],
+  "pages": 63
+ },
+ "proof": {
+  "book": [
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Chulane's turn: choose a play or pass",
+     "END_OF_TURN"
+    ],
+    "say": "Cast Forbidden Alchemy {6}{B} from graveyard",
+    "of": 2,
+    "then": 1
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "Forbidden Alchemy",
+     "Choose card(s) to put into hand",
+     "END_OF_TURN"
+    ],
+    "say": "Time Warp {3}{U}{U} — Sorcery",
+    "of": 3,
+    "then": 2
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "UPKEEP"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 3
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Play Island",
+    "of": 5,
+    "then": 4
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Time Warp {3}{U}{U}",
+    "of": 4,
+    "then": 5
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Time Warp",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Muldrotha (you), 3 life",
+    "of": 2,
+    "then": 6
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 7
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 8
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Phyrexian Metamorph {3}{U/P}",
+    "of": 3,
+    "then": 9
+   },
+   {
+    "ask": [
+     "choose_modes",
+     "Phyrexian Metamorph",
+     "What to pay for {3}{U/P}",
+     "MAIN1"
+    ],
+    "say": "Pay {3}{U}",
+    "of": 2,
+    "then": 10
+   },
+   {
+    "ask": [
+     "confirm",
+     "Phyrexian Metamorph",
+     "Apply this replacement effect?",
+     "MAIN1"
+    ],
+    "say": "Yes",
+    "of": 2,
+    "then": 11
+   },
+   {
+    "ask": [
+     "choose_entity",
+     "Phyrexian Metamorph",
+     "Choose a card ",
+     "MAIN1"
+    ],
+    "say": "Kamahl, Pit Fighter 9/4 (Chulane's, Battlefield)",
+    "of": 11,
+    "then": 12
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Activate Kamahl, Pit Fighter: {T}: CARDNAME deals 3 damage to any target.",
+    "of": 2,
+    "then": 13
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Kamahl, Pit Fighter",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Chulane, 20 life",
+    "of": 11,
+    "then": 14
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Drake Token 2/2 [Flying]: Don't attack",
+    "of": 2,
+    "then": 15
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "UPKEEP"
+    ],
+    "say": "Cast Memory's Journey {G} from graveyard",
+    "of": 3,
+    "then": 16
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Memory's Journey",
+     "Choose targets",
+     "UPKEEP"
+    ],
+    "say": "Muldrotha (you), 3 life",
+    "of": 2,
+    "then": 17
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Memory's Journey",
+     "Choose targets",
+     "UPKEEP"
+    ],
+    "say": "Spelltwine (yours, Graveyard) (4 copies)",
+    "of": 7,
+    "then": 18
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "UPKEEP"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 19
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "UPKEEP"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 20
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Spelltwine {5}{U}",
+    "of": 3,
+    "then": 21
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Spelltwine",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Spelltwine (yours, Graveyard) (3 copies)",
+    "of": 2,
+    "then": 22
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Spelltwine",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Incinerate (Chulane's, Graveyard)",
+    "of": 10,
+    "then": 23
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 24
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 25
+   },
+   {
+    "ask": [
+     "choose_entity",
+     "Spelltwine",
+     "Select a card to play",
+     "MAIN1"
+    ],
+    "say": "Cast Incinerate without paying its mana cost",
+    "of": 2,
+    "then": 26
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Incinerate",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Chulane, 17 life",
+    "of": 11,
+    "then": 27
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Spelltwine",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Spelltwine (yours, Graveyard) (2 copies)",
+    "of": 2,
+    "then": 28
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Spelltwine",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Searing Spear (Chulane's, Graveyard)",
+    "of": 9,
+    "then": 29
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 30
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 31
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 32
+   },
+   {
+    "ask": [
+     "choose_entity",
+     "Spelltwine",
+     "Select a card to play",
+     "MAIN1"
+    ],
+    "say": "Cast Searing Spear without paying its mana cost",
+    "of": 2,
+    "then": 33
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Searing Spear",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Chulane, 17 life",
+    "of": 11,
+    "then": 34
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Spelltwine",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Spelltwine (yours, Graveyard)",
+    "of": 2,
+    "then": 35
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Spelltwine",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Thunderbolt (Chulane's, Graveyard)",
+    "of": 8,
+    "then": 36
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 37
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 38
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 39
+   },
+   {
+    "ask": [
+     "choose_entity",
+     "Spelltwine",
+     "Select a card to play",
+     "MAIN1"
+    ],
+    "say": "Cast Thunderbolt without paying its mana cost",
+    "of": 2,
+    "then": 40
+   },
+   {
+    "ask": [
+     "choose_modes",
+     "Thunderbolt",
+     "Choose modes",
+     "MAIN1"
+    ],
+    "say": "CARDNAME deals 3 damage to target player or planeswalker.",
+    "of": 2,
+    "then": 41
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Thunderbolt",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Chulane, 17 life",
+    "of": 2,
+    "then": 42
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Spelltwine",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Smash to Smithereens (Chulane's, Graveyard)",
+    "of": 7,
+    "then": 43
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 44
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 45
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 46
+   },
+   {
+    "ask": [
+     "choose_entity",
+     "Spelltwine",
+     "Select a card to play",
+     "MAIN1"
+    ],
+    "say": "Cast Smash to Smithereens without paying its mana cost",
+    "of": 2,
+    "then": 47
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Smash to Smithereens",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Mirror Gallery (Chulane's, Battlefield)",
+    "of": 7,
+    "then": 48
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Time Warp",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Muldrotha (you), 3 life",
+    "of": 2,
+    "then": 49
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 50
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 51
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 52
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 53
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 54
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 55
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 56
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Activate Kamahl, Pit Fighter: {T}: CARDNAME deals 3 damage to any target.",
+    "of": 2,
+    "then": 57
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Kamahl, Pit Fighter",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Chulane, 5 life",
+    "of": 11,
+    "then": 58
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Drake Token 2/2 [Flying]: Attack Chulane, 2 life, 3 untapped creature(s) / Drake Token 2/2 [Flying]: Don't attack",
+    "of": 3,
+    "then": 59
+   },
+   {
+    "ask": [
+     "declare_blockers",
+     "",
+     "Declare blockers: one choice for each creature that can block",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Avacyn, Angel of Hope 8/8 [Flying, Indestructible, Vigilance]: Block Muldrotha's Drake Token 2/2 [Flying] (attacking you) / Lumengrid Gargoyle 6/6 [Flying, Indestructible]: Block Muldrotha's Drake Token 2/2 [Flying] (attacking you)": 60,
+     "Avacyn, Angel of Hope 8/8 [Flying, Indestructible, Vigilance]: Block Muldrotha's Drake Token 2/2 [Flying] (attacking you) / Lumengrid Gargoyle 6/6 [Flying, Indestructible]: Don't block": 61,
+     "Avacyn, Angel of Hope 8/8 [Flying, Indestructible, Vigilance]: Don't block / Lumengrid Gargoyle 6/6 [Flying, Indestructible]: Block Muldrotha's Drake Token 2/2 [Flying] (attacking you)": 61,
+     "Avacyn, Angel of Hope 8/8 [Flying, Indestructible, Vigilance]: Don't block / Lumengrid Gargoyle 6/6 [Flying, Indestructible]: Don't block": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Drake Token",
+     "Combat damage: 2 to divide among the blockers. How much to Avacyn, Angel of Hope 8/8 (Chulane's, Battlefield) (lethal is 8)?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "0",
+    "of": 3,
+    "then": 61
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "UPKEEP"
+    ],
+    "say": "Activate Kamahl, Pit Fighter: {T}: CARDNAME deals 3 damage to any target.",
+    "of": 2,
+    "then": 62
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Kamahl, Pit Fighter",
+     "Choose targets",
+     "UPKEEP"
+    ],
+    "say": "Chulane, 2 life",
+    "of": 11,
+    "then": -1
+   }
+  ],
+  "cards": [
+   "Forbidden Alchemy",
+   "Island",
+   "Kamahl, Pit Fighter",
+   "Memory's Journey",
+   "Phyrexian Metamorph",
+   "Spelltwine",
+   "Time Warp"
+  ],
+  "library": "shown",
+  "runs": 12,
+  "opponents_questions": 1,
+  "whole": true
+ },
+ "source": {
+  "published": "Star City Games 43: Puzzle #2: Spelltwining",
+  "url": "https://articles.starcitygames.com/articles/mind-twists-5/"
+ },
+ "position": {
+  "names": [
+   "Muldrotha",
+   "Chulane"
+  ],
+  "round": 6,
+  "board": [
+   "activeplayer=p1",
+   "activephase=END_OF_TURN",
+   "p0life=3",
+   "p0manapool=C C C C C C B",
+   "p0battlefield=Island|Tapped;Island|Tapped;Island|Tapped;Island|Tapped;Island|Tapped;Island|Tapped;Island|Tapped;Shimmering Grotto|Tapped;Shimmering Grotto|Tapped;Talrand, Sky Summoner|Id:1",
+   "p0hand=Phyrexian Metamorph",
+   "p0graveyard=Spelltwine;Spelltwine;Forbidden Alchemy",
+   "p0library=Spelltwine;Spelltwine;Memory's Journey;Time Warp;Island",
+   "p0exile=",
+   "p1life=20",
+   "p1battlefield=Avacyn, Angel of Hope;Kamahl, Pit Fighter|Tapped|Id:2;Silverskin Armor|AttachedTo:2;Dross Scorpion|Tapped|Id:3;Heavy Arbalest|AttachedTo:3;Lumengrid Gargoyle;Slumbering Dragon;Mirror Gallery;Tempered Steel;Pacifism|AttachedTo:1;Plains|Tapped;Plains|Tapped;Plains|Tapped;Mountain|Tapped;Mountain|Tapped;Mountain|Tapped;Island|Tapped;Island|Tapped",
+   "p1hand=",
+   "p1graveyard=Smash to Smithereens;Suffocating Blast;Electrolyze;Disenchant;Thunderbolt;Incinerate;Searing Spear;Disperse;Flames of the Firebrand;Pyroclasm",
+   "p1library=Plains;Island;Swamp;Mountain;Forest;Plains;Island;Swamp;Mountain;Forest",
+   "p1exile=",
+   "p0command=Muldrotha, the Gravetide|IsCommander",
+   "p1command=Chulane, Teller of Tales|IsCommander"
+  ],
+  "copies": [],
+  "commander_damage": [],
+  "commander_casts": [
+   {
+    "owner": 0,
+    "commander": "Muldrotha, the Gravetide",
+    "n": 4
+   },
+   {
+    "owner": 1,
+    "commander": "Chulane, Teller of Tales",
+    "n": 4
+   }
+  ],
+  "turns": 3,
+  "opening": []
+ }
+}

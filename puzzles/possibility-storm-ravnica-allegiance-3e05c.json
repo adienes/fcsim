@@ -1,0 +1,838 @@
+{
+ "id": "possibility-storm-ravnica-allegiance-3e05c",
+ "scored": "won if the game is won before an opponent takes a turn, or by its draw from an empty library",
+ "to_move": "Saskia the Unyielding",
+ "commander": [
+  "Saskia the Unyielding"
+ ],
+ "theme": "Possibility Storm - Ravnica Allegiance #03",
+ "shown": {
+  "hands": true,
+  "library": true
+ },
+ "view": {
+  "turn": 1,
+  "round": 6,
+  "phase": "MAIN1",
+  "active_player": "Saskia the Unyielding",
+  "priority_player": "Saskia the Unyielding",
+  "viewer": "Saskia the Unyielding",
+  "is_your_turn": true,
+  "players": [
+   {
+    "name": "Saskia the Unyielding",
+    "life": 20,
+    "alive": true,
+    "hand_count": 4,
+    "library_count": 5,
+    "lands_played_this_turn": 0,
+    "max_land_plays": 1,
+    "command_zone": [
+     {
+      "id": 19,
+      "name": "Saskia the Unyielding",
+      "mana_cost": "{B}{R}{G}{W}",
+      "mana_value": 4,
+      "types": "Legendary Creature - Human Soldier",
+      "is_commander": true,
+      "times_cast": 4,
+      "text": "Vigilance, haste\\nAs Saskia the Unyielding enters, choose a player.\\nWhenever a creature you control deals combat damage to a player, it deals that much damage to the chosen player."
+     }
+    ],
+    "battlefield": [
+     {
+      "id": 10,
+      "name": "Judith, the Scourge Diva",
+      "types": "Legendary Creature - Human Shaman",
+      "text": "Other creatures you control get +1/+0.\\nWhenever a nontoken creature you control dies, Judith, the Scourge Diva deals 1 damage to any target.",
+      "power": 2,
+      "toughness": 2
+     },
+     {
+      "id": 11,
+      "name": "Novice Knight",
+      "types": "Creature - Human Knight",
+      "text": "Defender (This creature can't attack.)\\nAs long as Novice Knight is enchanted or equipped, it can attack as though it didn't have defender.",
+      "power": 3,
+      "toughness": 3,
+      "keywords": [
+       "Defender"
+      ]
+     },
+     {
+      "id": 12,
+      "name": "Pitiless Pontiff",
+      "types": "Creature - Vampire Cleric",
+      "text": "{1}, Sacrifice another creature: Pitiless Pontiff gains deathtouch and indestructible until end of turn. (Damage and effects that say \"destroy\" don't destroy it.)",
+      "power": 3,
+      "toughness": 2
+     },
+     {
+      "id": 13,
+      "name": "Teysa Karlov",
+      "types": "Legendary Creature - Human Advisor",
+      "text": "If a creature dying causes a triggered ability of a permanent you control to trigger, that ability triggers an additional time.\\nCreature tokens you control have vigilance and lifelink.",
+      "power": 3,
+      "toughness": 4
+     },
+     {
+      "id": 14,
+      "name": "Elenda, the Dusk Rose",
+      "types": "Legendary Creature - Vampire Knight",
+      "text": "Lifelink\\nWhenever another creature dies, put a +1/+1 counter on Elenda, the Dusk Rose.\\nWhen Elenda dies, create X 1/1 white Vampire creature tokens with lifelink, where X is Elenda's power.",
+      "power": 2,
+      "toughness": 1,
+      "keywords": [
+       "Lifelink"
+      ]
+     },
+     {
+      "id": 15,
+      "name": "Godless Shrine",
+      "types": "Land - Plains Swamp",
+      "text": "({T}: Add {W} or {B}.)\\nAs Godless Shrine enters, you may pay 2 life. If you don't, it enters tapped."
+     },
+     {
+      "id": 16,
+      "name": "Godless Shrine",
+      "types": "Land - Plains Swamp",
+      "text": "({T}: Add {W} or {B}.)\\nAs Godless Shrine enters, you may pay 2 life. If you don't, it enters tapped."
+     },
+     {
+      "id": 17,
+      "name": "Stomping Ground",
+      "types": "Land - Mountain Forest",
+      "text": "({T}: Add {R} or {G}.)\\nAs Stomping Ground enters, you may pay 2 life. If you don't, it enters tapped."
+     },
+     {
+      "id": 18,
+      "name": "Stomping Ground",
+      "types": "Land - Mountain Forest",
+      "text": "({T}: Add {R} or {G}.)\\nAs Stomping Ground enters, you may pay 2 life. If you don't, it enters tapped."
+     }
+    ],
+    "lands_total": 4,
+    "lands_untapped": 4,
+    "mana_available": 4,
+    "mana_sources": [
+     "Godless Shrine: {T}: Add {W}. / {T}: Add {B}.",
+     "Godless Shrine: {T}: Add {W}. / {T}: Add {B}.",
+     "Stomping Ground: {T}: Add {R}. / {T}: Add {G}.",
+     "Stomping Ground: {T}: Add {R}. / {T}: Add {G}."
+    ],
+    "graveyard": [],
+    "graveyard_count": 0,
+    "known_library": [
+     {
+      "name": "Plains",
+      "from_top": 1
+     },
+     {
+      "name": "Forest",
+      "from_bottom": 1
+     },
+     {
+      "name": "Island",
+      "from_top": 2
+     },
+     {
+      "name": "Mountain",
+      "from_bottom": 2
+     },
+     {
+      "name": "Swamp",
+      "from_top": 3
+     }
+    ]
+   },
+   {
+    "name": "Wrexial",
+    "life": 15,
+    "alive": true,
+    "hand_count": 0,
+    "library_count": 10,
+    "lands_played_this_turn": 0,
+    "max_land_plays": 1,
+    "command_zone": [
+     {
+      "id": 35,
+      "name": "Wrexial, the Risen Deep",
+      "mana_cost": "{3}{U}{U}{B}",
+      "mana_value": 6,
+      "types": "Legendary Creature - Kraken",
+      "is_commander": true,
+      "times_cast": 4,
+      "text": "Islandwalk, swampwalk (This creature can't be blocked as long as defending player controls an Island or a Swamp.)\\nWhenever Wrexial, the Risen Deep deals combat damage to a player, you may cast target instant or sorcery card from that player's graveyard without paying its mana cost. If that spell would be put into a graveyard this turn, exile it instead."
+     }
+    ],
+    "battlefield": [
+     {
+      "id": 32,
+      "name": "Shalai, Voice of Plenty",
+      "types": "Legendary Creature - Angel",
+      "text": "Flying\\nYou, planeswalkers you control, and other creatures you control have hexproof.\\n{4}{G}{G}: Put a +1/+1 counter on each creature you control.",
+      "power": 3,
+      "toughness": 4,
+      "keywords": [
+       "Flying"
+      ]
+     },
+     {
+      "id": 33,
+      "name": "Humongulus",
+      "types": "Creature - Homunculus",
+      "text": "Hexproof (This creature can't be the target of spells or abilities your opponents control.)",
+      "power": 2,
+      "toughness": 5,
+      "keywords": [
+       "Hexproof"
+      ]
+     },
+     {
+      "id": 34,
+      "name": "Rakdos, the Showstopper",
+      "types": "Legendary Creature - Demon",
+      "text": "Flying, trample\\nWhen Rakdos, the Showstopper enters, flip a coin for each creature that isn't a Demon, Devil, or Imp. Destroy each creature whose coin comes up tails.",
+      "power": 6,
+      "toughness": 6,
+      "keywords": [
+       "Flying",
+       "Trample",
+       "Hexproof"
+      ]
+     }
+    ],
+    "lands_total": 0,
+    "lands_untapped": 0,
+    "mana_available": 0,
+    "graveyard": [],
+    "graveyard_count": 0
+   }
+  ],
+  "hand": [
+   {
+    "id": 1,
+    "name": "Status // Statue",
+    "mana_cost": "{B/G} // {2}{B}{G}",
+    "mana_value": 5,
+    "types": "Instant",
+    "oracle_text": "(Status) Target creature gets +1/+1 and gains deathtouch until end of turn.\n\n(Statue) Destroy target artifact, creature, or enchantment.",
+    "faces": [
+     {
+      "name": "Status",
+      "mana_cost": "{B/G}",
+      "types": "Instant",
+      "oracle_text": "Target creature gets +1/+1 and gains deathtouch until end of turn."
+     },
+     {
+      "name": "Statue",
+      "mana_cost": "{2}{B}{G}",
+      "types": "Instant",
+      "oracle_text": "Destroy target artifact, creature, or enchantment."
+     }
+    ]
+   },
+   {
+    "id": 2,
+    "name": "Grand Warlord Radha",
+    "mana_cost": "{2}{R}{G}",
+    "mana_value": 4,
+    "types": "Legendary Creature - Elf Warrior",
+    "oracle_text": "Haste\\nWhenever one or more creatures you control attack, add that much mana in any combination of {R} and/or {G}. Until end of turn, you don't lose this mana as steps and phases end.",
+    "power": 3,
+    "toughness": 4
+   },
+   {
+    "id": 3,
+    "name": "Hero of Precinct One",
+    "mana_cost": "{1}{W}",
+    "mana_value": 2,
+    "types": "Creature - Human Warrior",
+    "oracle_text": "Whenever you cast a multicolored spell, create a 1/1 white Human creature token.",
+    "power": 2,
+    "toughness": 2
+   },
+   {
+    "id": 4,
+    "name": "Gruul Spellbreaker",
+    "mana_cost": "{1}{R}{G}",
+    "mana_value": 3,
+    "types": "Creature - Ogre Warrior",
+    "oracle_text": "Riot (This creature enters with your choice of a +1/+1 counter or haste.)\\nTrample\\nDuring your turn, you and Gruul Spellbreaker have hexproof.",
+    "power": 3,
+    "toughness": 3
+   }
+  ],
+  "stack": [],
+  "recent_log": [],
+  "log_size": 3
+ },
+ "kind": {
+  "opponents": 1,
+  "their_life": {
+   "Wrexial": 15
+  },
+  "won_by": [
+   "combat damage"
+  ],
+  "plays": 4,
+  "questions": 20,
+  "extra_turns": 0,
+  "shuffles": 0,
+  "attack_wins": "no",
+  "forge_ai_wins_unopposed": false,
+  "random_wins_unopposed": "0/20"
+ },
+ "measure": {},
+ "proof": {
+  "book": [
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Grand Warlord Radha {2}{R}{G}",
+    "of": 7,
+    "then": 1
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Elenda, the Dusk Rose 2/1 [Lifelink]: Attack Wrexial, 15 life, 3 untapped creature(s) / Grand Warlord Radha 4/4 [Haste]: Attack Wrexial, 15 life, 3 untapped creature(s) / Judith, the Scourge Diva 2/2: Attack Wrexial, 15 life, 3 untapped creature(s) / Pitiless Pontiff 3/2: Attack Wrexial, 15 life, 3 untapped creature(s) / Teysa Karlov 3/4: Attack Wrexial, 15 life, 3 untapped creature(s)",
+    "of": 32,
+    "then": 2
+   },
+   {
+    "ask": [
+     "choose_entity",
+     "Grand Warlord Radha",
+     "Choose the colors of 5 mana",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "green / red / red / red / red",
+    "of": 6,
+    "then": 3
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Cast Status (Status // Statue) {B/G}",
+    "of": 3,
+    "then": 4
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Status",
+     "Choose targets",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Judith, the Scourge Diva 2/2 (yours, Battlefield)",
+    "of": 7,
+    "then": 5
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 6
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Activate Pitiless Pontiff: {1}, Sacrifice another creature: CARDNAME gains deathtouch and indestructible until end of turn.",
+    "of": 2,
+    "then": 7
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "Pitiless Pontiff",
+     "Sacrifice 1 to pay: Sacrifice another creature",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Novice Knight {W} — Creature - Human Knight",
+    "of": 5,
+    "then": 8
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "",
+     "Order your simultaneous triggers: list all of them, the first to resolve first",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Judith, the Scourge Diva (trigger) (2 copies) / Judith, the Scourge Diva (trigger) (2 copies) / Elenda, the Dusk Rose (trigger) (2 copies) / Elenda, the Dusk Rose (trigger) (2 copies)",
+    "of": 6,
+    "then": 9
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Judith, the Scourge Diva",
+     "Choose targets",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Grand Warlord Radha 4/4 (yours, Battlefield)",
+    "of": 7,
+    "then": 10
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Judith, the Scourge Diva",
+     "Choose targets",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Shalai, Voice of Plenty 3/4 (Wrexial's, Battlefield)",
+    "of": 7,
+    "then": 11
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 12
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 13
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 14
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 15
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "",
+     "Order your simultaneous triggers: list all of them, the first to resolve first",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Judith, the Scourge Diva (trigger) (2 copies) / Judith, the Scourge Diva (trigger) (2 copies) / Elenda, the Dusk Rose (trigger) (2 copies) / Elenda, the Dusk Rose (trigger) (2 copies)",
+    "of": 6,
+    "then": 16
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Judith, the Scourge Diva",
+     "Choose targets",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Rakdos, the Showstopper 6/6 (Wrexial's, Battlefield)",
+    "of": 7,
+    "then": 17
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Judith, the Scourge Diva",
+     "Choose targets",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Wrexial, 15 life",
+    "of": 7,
+    "then": 18
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 19
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 20
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 21
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 22
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 23
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 24
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 25
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 26
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 27
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 28
+   },
+   {
+    "ask": [
+     "declare_blockers",
+     "",
+     "Declare blockers: one choice for each creature that can block",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Humongulus 2/5 [Hexproof]: Block Saskia the Unyielding's Judith, the Scourge Diva 3/3 [Deathtouch] (attacking you)": 29,
+     "Humongulus 2/5 [Hexproof]: Block Saskia the Unyielding's Pitiless Pontiff 3/2 [Deathtouch, Indestructible] (attacking you)": 30,
+     "Humongulus 2/5 [Hexproof]: Block Saskia the Unyielding's Teysa Karlov 3/4 (attacking you)": 31,
+     "Humongulus 2/5 [Hexproof]: Block Saskia the Unyielding's Elenda, the Dusk Rose 10/9 [Lifelink] (attacking you)": 32,
+     "Humongulus 2/5 [Hexproof]: Don't block": 44
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 33
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "Activate Pitiless Pontiff: {1}, Sacrifice another creature: CARDNAME gains deathtouch and indestructible until end of turn.",
+    "of": 2,
+    "then": 34
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "Pitiless Pontiff",
+     "Sacrifice 1 to pay: Sacrifice another creature",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "Elenda, the Dusk Rose {2}{W}{B} — Legendary Creature - Vampire Knight",
+    "of": 3,
+    "then": 35
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "",
+     "Order your simultaneous triggers: list all of them, the first to resolve first",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "Judith, the Scourge Diva (trigger) (2 copies) / Judith, the Scourge Diva (trigger) (2 copies) / Elenda, the Dusk Rose (trigger) (2 copies) / Elenda, the Dusk Rose (trigger) (2 copies)",
+    "of": 6,
+    "then": 36
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Judith, the Scourge Diva",
+     "Choose targets",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "Wrexial, 5 life",
+    "of": 5,
+    "then": 37
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Judith, the Scourge Diva",
+     "Choose targets",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "Wrexial, 5 life",
+    "of": 5,
+    "then": 38
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "Activate Pitiless Pontiff: {1}, Sacrifice another creature: CARDNAME gains deathtouch and indestructible until end of turn.",
+    "of": 2,
+    "then": 39
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "Pitiless Pontiff",
+     "Sacrifice 1 to pay: Sacrifice another creature",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "Teysa Karlov {2}{W}{B} — Legendary Creature - Human Advisor",
+    "of": 2,
+    "then": 40
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Judith, the Scourge Diva",
+     "Choose targets",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "Wrexial, 5 life",
+    "of": 4,
+    "then": 41
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Judith, the Scourge Diva",
+     "Choose targets",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "Wrexial, 5 life",
+    "of": 4,
+    "then": 42
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "Activate Pitiless Pontiff: {1}, Sacrifice another creature: CARDNAME gains deathtouch and indestructible until end of turn.",
+    "of": 2,
+    "then": 43
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Judith, the Scourge Diva",
+     "Choose targets",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "Wrexial, 5 life",
+    "of": 3,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": -1
+   }
+  ],
+  "cards": [
+   "Grand Warlord Radha",
+   "Pitiless Pontiff",
+   "Status"
+  ],
+  "library": "shown",
+  "runs": 15,
+  "opponents_questions": 1,
+  "whole": true
+ },
+ "source": {
+  "published": "Possibility Storm - Ravnica Allegiance #03",
+  "url": "http://www.possibilitystorm.com/wp-content/uploads/2019/02/100.-RNA3.jpg"
+ },
+ "position": {
+  "names": [
+   "Saskia the Unyielding",
+   "Wrexial"
+  ],
+  "round": 6,
+  "board": [
+   "p0life=20",
+   "p1life=15",
+   "turn=1",
+   "activeplayer=p0",
+   "activephase=MAIN1",
+   "p0hand=Status // Statue;Grand Warlord Radha;Hero of Precinct One;Gruul Spellbreaker",
+   "p0battlefield=Judith, the Scourge Diva;Novice Knight;Pitiless Pontiff;Teysa Karlov;Elenda, the Dusk Rose;Godless Shrine|NoETBTrigs;Godless Shrine|NoETBTrigs;Stomping Ground|NoETBTrigs;Stomping Ground|NoETBTrigs",
+   "p1battlefield=Shalai, Voice of Plenty;Humongulus;Rakdos, the Showstopper",
+   "p0library=Plains;Island;Swamp;Mountain;Forest",
+   "p1library=Plains;Island;Swamp;Mountain;Forest;Plains;Island;Swamp;Mountain;Forest",
+   "p0command=Saskia the Unyielding|IsCommander",
+   "p1command=Wrexial, the Risen Deep|IsCommander"
+  ],
+  "copies": [],
+  "commander_damage": [],
+  "commander_casts": [
+   {
+    "owner": 0,
+    "commander": "Saskia the Unyielding",
+    "n": 4
+   },
+   {
+    "owner": 1,
+    "commander": "Wrexial, the Risen Deep",
+    "n": 4
+   }
+  ]
+ }
+}

@@ -1,0 +1,524 @@
+{
+ "id": "white-rider-ea1cf",
+ "scored": "won if the game is won before an opponent takes a turn, or by its draw from an empty library",
+ "to_move": "Kinnan",
+ "commander": [
+  "Kinnan, Bonder Prodigy"
+ ],
+ "theme": "white rider",
+ "shown": {
+  "hands": true,
+  "library": true
+ },
+ "view": {
+  "turn": 1,
+  "round": 6,
+  "phase": "END_OF_TURN",
+  "active_player": "Wrexial",
+  "priority_player": "Wrexial",
+  "viewer": "Kinnan",
+  "is_your_turn": false,
+  "players": [
+   {
+    "name": "Kinnan",
+    "life": 7,
+    "alive": true,
+    "hand_count": 4,
+    "library_count": 5,
+    "lands_played_this_turn": 0,
+    "max_land_plays": 1,
+    "command_zone": [
+     {
+      "id": 23,
+      "name": "Kinnan, Bonder Prodigy",
+      "mana_cost": "{G}{U}",
+      "mana_value": 2,
+      "types": "Legendary Creature - Human Druid",
+      "is_commander": true,
+      "times_cast": 4,
+      "text": "Whenever you tap a nonland permanent for mana, add one mana of any type that permanent produced.\\n{5}{G}{U}: Look at the top five cards of your library. You may put a non-Human creature card from among them onto the battlefield. Put the rest on the bottom of your library in a random order."
+     }
+    ],
+    "battlefield": [
+     {
+      "id": 11,
+      "name": "Forest",
+      "types": "Basic Land - Forest",
+      "text": "({T}: Add {G}.)"
+     },
+     {
+      "id": 12,
+      "name": "Forest",
+      "types": "Basic Land - Forest",
+      "text": "({T}: Add {G}.)"
+     },
+     {
+      "id": 13,
+      "name": "Forest",
+      "types": "Basic Land - Forest",
+      "text": "({T}: Add {G}.)"
+     },
+     {
+      "id": 14,
+      "name": "Island",
+      "types": "Basic Land - Island",
+      "text": "({T}: Add {U}.)"
+     },
+     {
+      "id": 15,
+      "name": "Island",
+      "types": "Basic Land - Island",
+      "text": "({T}: Add {U}.)"
+     },
+     {
+      "id": 16,
+      "name": "Island",
+      "types": "Basic Land - Island",
+      "text": "({T}: Add {U}.)"
+     },
+     {
+      "id": 17,
+      "name": "Forest",
+      "types": "Basic Land - Forest",
+      "text": "({T}: Add {G}.)",
+      "tapped": true
+     },
+     {
+      "id": 18,
+      "name": "Island",
+      "types": "Basic Land - Island",
+      "text": "({T}: Add {U}.)",
+      "tapped": true
+     },
+     {
+      "id": 19,
+      "name": "Golden Hind",
+      "types": "Creature - Elk",
+      "text": "{T}: Add {G}.",
+      "power": 2,
+      "toughness": 1
+     },
+     {
+      "id": 20,
+      "name": "Wavecrash Triton",
+      "types": "Creature - Merfolk Wizard",
+      "text": "Heroic — Whenever you cast a spell that targets Wavecrash Triton, tap target creature an opponent controls. That creature doesn't untap during its controller's next untap step.",
+      "power": 1,
+      "toughness": 4
+     },
+     {
+      "id": 21,
+      "name": "Pheres-Band Centaurs",
+      "types": "Creature - Centaur Warrior",
+      "power": 3,
+      "toughness": 7
+     }
+    ],
+    "lands_total": 8,
+    "lands_untapped": 6,
+    "mana_available": 7,
+    "mana_sources": [
+     "Forest: {T}: Add {G}.",
+     "Forest: {T}: Add {G}.",
+     "Forest: {T}: Add {G}.",
+     "Island: {T}: Add {U}.",
+     "Island: {T}: Add {U}.",
+     "Island: {T}: Add {U}.",
+     "Golden Hind: {T}: Add {G}."
+    ],
+    "graveyard": [
+     "Font of Fortunes"
+    ],
+    "graveyard_details": [
+     {
+      "name": "Font of Fortunes",
+      "types": "Enchantment",
+      "mana_value": 2
+     }
+    ],
+    "graveyard_count": 1,
+    "exile": [
+     "Kraken of the Straits"
+    ],
+    "known_library": [
+     {
+      "name": "Plains",
+      "from_top": 1
+     },
+     {
+      "name": "Forest",
+      "from_bottom": 1
+     },
+     {
+      "name": "Island",
+      "from_top": 2
+     },
+     {
+      "name": "Mountain",
+      "from_bottom": 2
+     },
+     {
+      "name": "Swamp",
+      "from_top": 3
+     }
+    ]
+   },
+   {
+    "name": "Wrexial",
+    "life": 8,
+    "alive": true,
+    "hand_count": 0,
+    "library_count": 10,
+    "lands_played_this_turn": 0,
+    "max_land_plays": 1,
+    "command_zone": [
+     {
+      "id": 49,
+      "name": "Wrexial, the Risen Deep",
+      "mana_cost": "{3}{U}{U}{B}",
+      "mana_value": 6,
+      "types": "Legendary Creature - Kraken",
+      "is_commander": true,
+      "times_cast": 4,
+      "text": "Islandwalk, swampwalk (This creature can't be blocked as long as defending player controls an Island or a Swamp.)\\nWhenever Wrexial, the Risen Deep deals combat damage to a player, you may cast target instant or sorcery card from that player's graveyard without paying its mana cost. If that spell would be put into a graveyard this turn, exile it instead."
+     }
+    ],
+    "battlefield": [
+     {
+      "id": 36,
+      "name": "Baleful Eidolon",
+      "types": "Enchantment Creature - Spirit",
+      "text": "Bestow {4}{B} (If you cast this card for its bestow cost, it's an Aura spell with enchant creature. It becomes a creature again if it's not attached.)\\nDeathtouch (Any amount of damage this deals to a creature is enough to destroy it.)\\nEnchanted creature gets +1/+1 and has deathtouch.",
+      "power": 1,
+      "toughness": 1,
+      "keywords": [
+       "Bestow:4 B",
+       "Deathtouch"
+      ]
+     },
+     {
+      "id": 37,
+      "name": "Pain Seer",
+      "types": "Creature - Human Wizard",
+      "text": "Inspired — Whenever Pain Seer becomes untapped, reveal the top card of your library and put that card into your hand. You lose life equal to that card's mana value.",
+      "power": 2,
+      "toughness": 2
+     },
+     {
+      "id": 38,
+      "name": "Scholar of Athreos",
+      "types": "Creature - Human Cleric",
+      "text": "{2}{B}: Each opponent loses 1 life. You gain life equal to the life lost this way.",
+      "power": 1,
+      "toughness": 4
+     },
+     {
+      "id": 39,
+      "name": "Gray Merchant of Asphodel",
+      "types": "Creature - Zombie",
+      "text": "When Gray Merchant of Asphodel enters, each opponent loses X life, where X is your devotion to black. You gain life equal to the life lost this way. (Each {B} in the mana costs of permanents you control counts toward your devotion to black.)",
+      "power": 2,
+      "toughness": 4
+     },
+     {
+      "id": 40,
+      "name": "Ashen Rider",
+      "types": "Creature - Archon",
+      "text": "Flying\\nWhen Ashen Rider enters or dies, exile target permanent.",
+      "power": 5,
+      "toughness": 5,
+      "sick": true,
+      "keywords": [
+       "Flying"
+      ]
+     },
+     {
+      "id": 41,
+      "name": "Plains",
+      "types": "Basic Land - Plains",
+      "text": "({T}: Add {W}.)",
+      "tapped": true
+     },
+     {
+      "id": 42,
+      "name": "Plains",
+      "types": "Basic Land - Plains",
+      "text": "({T}: Add {W}.)",
+      "tapped": true
+     },
+     {
+      "id": 43,
+      "name": "Plains",
+      "types": "Basic Land - Plains",
+      "text": "({T}: Add {W}.)",
+      "tapped": true
+     },
+     {
+      "id": 44,
+      "name": "Swamp",
+      "types": "Basic Land - Swamp",
+      "text": "({T}: Add {B}.)",
+      "tapped": true
+     },
+     {
+      "id": 45,
+      "name": "Swamp",
+      "types": "Basic Land - Swamp",
+      "text": "({T}: Add {B}.)",
+      "tapped": true
+     },
+     {
+      "id": 46,
+      "name": "Swamp",
+      "types": "Basic Land - Swamp",
+      "text": "({T}: Add {B}.)",
+      "tapped": true
+     },
+     {
+      "id": 47,
+      "name": "Swamp",
+      "types": "Basic Land - Swamp",
+      "text": "({T}: Add {B}.)",
+      "tapped": true
+     },
+     {
+      "id": 48,
+      "name": "Swamp",
+      "types": "Basic Land - Swamp",
+      "text": "({T}: Add {B}.)",
+      "tapped": true
+     }
+    ],
+    "lands_total": 8,
+    "lands_untapped": 0,
+    "mana_available": 0,
+    "graveyard": [],
+    "graveyard_count": 0
+   }
+  ],
+  "hand": [
+   {
+    "id": 1,
+    "name": "Griptide",
+    "mana_cost": "{3}{U}",
+    "mana_value": 4,
+    "types": "Instant",
+    "oracle_text": "Put target creature on top of its owner's library."
+   },
+   {
+    "id": 2,
+    "name": "Aspect of Hydra",
+    "mana_cost": "{G}",
+    "mana_value": 1,
+    "types": "Instant",
+    "oracle_text": "Target creature gets +X/+X until end of turn, where X is your devotion to green. (Each {G} in the mana costs of permanents you control counts toward your devotion to green.)"
+   },
+   {
+    "id": 3,
+    "name": "Defend the Hearth",
+    "mana_cost": "{1}{G}",
+    "mana_value": 2,
+    "types": "Instant",
+    "oracle_text": "Prevent all combat damage that would be dealt to players this turn."
+   },
+   {
+    "id": 4,
+    "name": "Savage Surge",
+    "mana_cost": "{1}{G}",
+    "mana_value": 2,
+    "types": "Instant",
+    "oracle_text": "Target creature gets +2/+2 until end of turn. Untap that creature."
+   }
+  ],
+  "stack": [],
+  "recent_log": [],
+  "log_size": 3,
+  "known_texts": {
+   "Font of Fortunes": "{1}{U} [Enchantment] {1}{U}, Sacrifice Font of Fortunes: Draw two cards."
+  }
+ },
+ "kind": {
+  "opponents": 1,
+  "their_life": {
+   "Wrexial": 8
+  },
+  "won_by": [
+   "life loss"
+  ],
+  "plays": 3,
+  "questions": 6,
+  "extra_turns": 0,
+  "shuffles": 0,
+  "attack_wins": "no",
+  "forge_ai_wins_unopposed": false,
+  "random_wins_unopposed": "0/20"
+ },
+ "measure": {},
+ "proof": {
+  "book": [
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Wrexial's turn: choose a play or pass",
+     "END_OF_TURN"
+    ],
+    "say": "Cast Griptide {3}{U}",
+    "of": 5,
+    "then": 1
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Griptide",
+     "Choose targets",
+     "END_OF_TURN"
+    ],
+    "say": "Ashen Rider 5/5 (Wrexial's, Battlefield)",
+    "of": 8,
+    "then": 2
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Wrexial's turn: choose a play or pass",
+     "END_OF_TURN"
+    ],
+    "say": "Pass priority",
+    "of": 4,
+    "then": 3
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Wrexial's turn: choose a play or pass",
+     "END_OF_TURN"
+    ],
+    "say": "Cast Aspect of Hydra {G}",
+    "of": 4,
+    "then": 4
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Aspect of Hydra",
+     "Choose targets",
+     "END_OF_TURN"
+    ],
+    "say": "Wavecrash Triton 1/4 (yours, Battlefield)",
+    "of": 7,
+    "then": 5
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Wavecrash Triton",
+     "Choose targets",
+     "END_OF_TURN"
+    ],
+    "say": "Pain Seer 2/2 (Wrexial's, Battlefield)",
+    "of": 4,
+    "then": 6
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Wrexial's turn: choose a play or pass",
+     "END_OF_TURN"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 7
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Wrexial's turn: choose a play or pass",
+     "END_OF_TURN"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 8
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Wrexial's turn: choose a play or pass",
+     "END_OF_TURN"
+    ],
+    "say": "Cast Savage Surge {1}{G}",
+    "of": 3,
+    "then": 9
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Savage Surge",
+     "Choose targets",
+     "END_OF_TURN"
+    ],
+    "say": "Pain Seer 2/2 (Wrexial's, Battlefield)",
+    "of": 7,
+    "then": -1
+   }
+  ],
+  "cards": [
+   "Aspect of Hydra",
+   "Griptide",
+   "Savage Surge"
+  ],
+  "library": "shown",
+  "runs": 3,
+  "opponents_questions": 0,
+  "whole": true
+ },
+ "source": {
+  "published": "Perplexing Chimera 41: white rider",
+  "url": "https://perplexingchimera.com/"
+ },
+ "position": {
+  "names": [
+   "Kinnan",
+   "Wrexial"
+  ],
+  "round": 6,
+  "board": [
+   "activeplayer=p1",
+   "activephase=END_OF_TURN",
+   "p0life=7",
+   "p0battlefield=Forest;Forest;Forest;Island;Island;Island;Forest|Tapped;Island|Tapped;Golden Hind;Wavecrash Triton;Pheres-Band Centaurs",
+   "p0hand=Griptide;Aspect of Hydra;Defend the Hearth;Savage Surge",
+   "p0graveyard=Font of Fortunes",
+   "p0library=Plains;Island;Swamp;Mountain;Forest",
+   "p0exile=Kraken of the Straits",
+   "p1life=8",
+   "p1battlefield=Baleful Eidolon;Pain Seer;Scholar of Athreos;Gray Merchant of Asphodel;Ashen Rider|SummonSick;Plains|Tapped;Plains|Tapped;Plains|Tapped;Swamp|Tapped;Swamp|Tapped;Swamp|Tapped;Swamp|Tapped;Swamp|Tapped",
+   "p1hand=",
+   "p1graveyard=",
+   "p1library=Plains;Island;Swamp;Mountain;Forest;Plains;Island;Swamp;Mountain;Forest",
+   "p1exile=",
+   "p0command=Kinnan, Bonder Prodigy|IsCommander",
+   "p1command=Wrexial, the Risen Deep|IsCommander"
+  ],
+  "copies": [],
+  "commander_damage": [],
+  "commander_casts": [
+   {
+    "owner": 0,
+    "commander": "Kinnan, Bonder Prodigy",
+    "n": 4
+   },
+   {
+    "owner": 1,
+    "commander": "Wrexial, the Risen Deep",
+    "n": 4
+   }
+  ],
+  "opening": []
+ }
+}

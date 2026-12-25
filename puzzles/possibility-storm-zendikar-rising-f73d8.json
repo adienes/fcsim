@@ -1,0 +1,401 @@
+{
+ "id": "possibility-storm-zendikar-rising-f73d8",
+ "scored": "won if the game is won before an opponent takes a turn, or by its draw from an empty library",
+ "to_move": "Winota",
+ "commander": [
+  "Winota, Joiner of Forces"
+ ],
+ "theme": "Possibility Storm - Zendikar Rising #04",
+ "shown": {
+  "hands": true,
+  "library": true
+ },
+ "view": {
+  "turn": 1,
+  "round": 6,
+  "phase": "MAIN1",
+  "active_player": "Winota",
+  "priority_player": "Winota",
+  "viewer": "Winota",
+  "is_your_turn": true,
+  "players": [
+   {
+    "name": "Winota",
+    "life": 20,
+    "alive": true,
+    "hand_count": 4,
+    "library_count": 5,
+    "lands_played_this_turn": 0,
+    "max_land_plays": 1,
+    "command_zone": [
+     {
+      "id": 18,
+      "name": "Winota, Joiner of Forces",
+      "mana_cost": "{2}{R}{W}",
+      "mana_value": 4,
+      "types": "Legendary Creature - Human Warrior",
+      "is_commander": true,
+      "times_cast": 4,
+      "text": "Whenever a non-Human creature you control attacks, look at the top six cards of your library. You may put a Human creature card from among them onto the battlefield tapped and attacking. It gains indestructible until end of turn. Put the rest of the cards on the bottom of your library in a random order."
+     }
+    ],
+    "battlefield": [
+     {
+      "id": 11,
+      "name": "Lithoform Engine",
+      "types": "Legendary Artifact",
+      "text": "{2}, {T}: Copy target activated or triggered ability you control. You may choose new targets for the copy.\\n{3}, {T}: Copy target instant or sorcery spell you control. You may choose new targets for the copy.\\n{4}, {T}: Copy target permanent spell you control. (The copy becomes a token.)"
+     },
+     {
+      "id": 12,
+      "name": "Terror of the Peaks",
+      "types": "Creature - Dragon",
+      "text": "Flying\\nSpells your opponents cast that target Terror of the Peaks cost an additional 3 life to cast.\\nWhenever another creature you control enters, Terror of the Peaks deals damage equal to that creature's power to any target.",
+      "power": 5,
+      "toughness": 4,
+      "keywords": [
+       "Flying"
+      ]
+     },
+     {
+      "id": 13,
+      "name": "Plains",
+      "types": "Basic Land - Plains",
+      "text": "({T}: Add {W}.)"
+     },
+     {
+      "id": 14,
+      "name": "Plains",
+      "types": "Basic Land - Plains",
+      "text": "({T}: Add {W}.)"
+     },
+     {
+      "id": 15,
+      "name": "Plains",
+      "types": "Basic Land - Plains",
+      "text": "({T}: Add {W}.)"
+     },
+     {
+      "id": 16,
+      "name": "Mountain",
+      "types": "Basic Land - Mountain",
+      "text": "({T}: Add {R}.)"
+     },
+     {
+      "id": 17,
+      "name": "Mountain",
+      "types": "Basic Land - Mountain",
+      "text": "({T}: Add {R}.)"
+     }
+    ],
+    "lands_total": 5,
+    "lands_untapped": 5,
+    "mana_available": 5,
+    "mana_sources": [
+     "Plains: {T}: Add {W}.",
+     "Plains: {T}: Add {W}.",
+     "Plains: {T}: Add {W}.",
+     "Mountain: {T}: Add {R}.",
+     "Mountain: {T}: Add {R}."
+    ],
+    "graveyard": [],
+    "graveyard_count": 0,
+    "known_library": [
+     {
+      "name": "Plains",
+      "from_top": 1
+     },
+     {
+      "name": "Forest",
+      "from_bottom": 1
+     },
+     {
+      "name": "Island",
+      "from_top": 2
+     },
+     {
+      "name": "Mountain",
+      "from_bottom": 2
+     },
+     {
+      "name": "Swamp",
+      "from_top": 3
+     }
+    ]
+   },
+   {
+    "name": "Wrexial",
+    "life": 13,
+    "alive": true,
+    "hand_count": 0,
+    "library_count": 10,
+    "lands_played_this_turn": 0,
+    "max_land_plays": 1,
+    "command_zone": [
+     {
+      "id": 33,
+      "name": "Wrexial, the Risen Deep",
+      "mana_cost": "{3}{U}{U}{B}",
+      "mana_value": 6,
+      "types": "Legendary Creature - Kraken",
+      "is_commander": true,
+      "times_cast": 4,
+      "text": "Islandwalk, swampwalk (This creature can't be blocked as long as defending player controls an Island or a Swamp.)\\nWhenever Wrexial, the Risen Deep deals combat damage to a player, you may cast target instant or sorcery card from that player's graveyard without paying its mana cost. If that spell would be put into a graveyard this turn, exile it instead."
+     }
+    ],
+    "battlefield": [
+     {
+      "id": 31,
+      "name": "Shambling Suit",
+      "types": "Artifact Creature - Construct",
+      "text": "Shambling Suit's power is equal to the number of artifacts and/or enchantments you control.",
+      "power": 2,
+      "toughness": 3
+     },
+     {
+      "id": 32,
+      "name": "Opportunistic Dragon",
+      "types": "Creature - Dragon",
+      "text": "Flying\\nWhen Opportunistic Dragon enters, choose target Human or artifact an opponent controls. For as long as Opportunistic Dragon remains on the battlefield, gain control of that permanent, it loses all abilities, and it can't attack or block.",
+      "power": 4,
+      "toughness": 3,
+      "keywords": [
+       "Flying"
+      ]
+     },
+     {
+      "id": 10,
+      "name": "Thundering Chariot",
+      "types": "Artifact - Vehicle",
+      "text": "First strike, trample, haste\\nCrew 1 (Tap any number of creatures you control with total power 1 or more: This Vehicle becomes an artifact creature until end of turn.)",
+      "lost_abilities": true
+     }
+    ],
+    "lands_total": 0,
+    "lands_untapped": 0,
+    "mana_available": 0,
+    "graveyard": [],
+    "graveyard_count": 0
+   }
+  ],
+  "hand": [
+   {
+    "id": 1,
+    "name": "Fight as One",
+    "mana_cost": "{W}",
+    "mana_value": 1,
+    "types": "Instant",
+    "oracle_text": "Choose one or both —\\n• Target Human creature you control gets +1/+1 and gains indestructible until end of turn.\\n• Target non-Human creature you control gets +1/+1 and gains indestructible until end of turn."
+   },
+   {
+    "id": 2,
+    "name": "Scorching Dragonfire",
+    "mana_cost": "{1}{R}",
+    "mana_value": 2,
+    "types": "Instant",
+    "oracle_text": "Scorching Dragonfire deals 3 damage to target creature or planeswalker. If that creature or planeswalker would die this turn, exile it instead."
+   },
+   {
+    "id": 3,
+    "name": "Skyclave Apparition",
+    "mana_cost": "{1}{W}{W}",
+    "mana_value": 3,
+    "types": "Creature - Kor Spirit",
+    "oracle_text": "When Skyclave Apparition enters, exile up to one target nonland, nontoken permanent you don't control with mana value 4 or less.\\nWhen Skyclave Apparition leaves the battlefield, the exiled card's owner creates an X/X blue Illusion creature token, where X is the mana value of the exiled card.",
+    "power": 2,
+    "toughness": 2
+   },
+   {
+    "id": 4,
+    "name": "Daybreak Charger",
+    "mana_cost": "{1}{W}",
+    "mana_value": 2,
+    "types": "Creature - Unicorn",
+    "oracle_text": "When Daybreak Charger enters, target creature gets +2/+0 until end of turn.",
+    "power": 3,
+    "toughness": 1
+   }
+  ],
+  "stack": [],
+  "recent_log": [],
+  "log_size": 3
+ },
+ "kind": {
+  "opponents": 1,
+  "their_life": {
+   "Wrexial": 13
+  },
+  "won_by": [
+   "damage from spells and abilities"
+  ],
+  "plays": 3,
+  "questions": 4,
+  "extra_turns": 0,
+  "shuffles": 0,
+  "attack_wins": "no",
+  "forge_ai_wins_unopposed": false,
+  "random_wins_unopposed": "0/20"
+ },
+ "measure": {},
+ "proof": {
+  "book": [
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Skyclave Apparition {1}{W}{W}",
+    "of": 5,
+    "then": 1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 2
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "",
+     "Order your simultaneous triggers: list all of them, the first to resolve first",
+     "MAIN1"
+    ],
+    "say": "Skyclave Apparition (trigger) / Terror of the Peaks (trigger)",
+    "of": 2,
+    "then": 3
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Terror of the Peaks",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Skyclave Apparition 2/2 (yours, Battlefield)",
+    "of": 6,
+    "then": 4
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Skyclave Apparition",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Opportunistic Dragon 4/3 (Wrexial's, Battlefield)",
+    "of": 4,
+    "then": 5
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Activate Lithoform Engine: {2}, {T}: Copy target activated or triggered ability you control. You may choose new targets for the copy.",
+    "of": 4,
+    "then": 6
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Lithoform Engine",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Winota's Skyclave Apparition on the stack",
+    "of": 2,
+    "then": 7
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Skyclave Apparition",
+     "Choose the targets (you may keep the current ones)",
+     "MAIN1"
+    ],
+    "say": "Thundering Chariot (Wrexial's, Battlefield)",
+    "of": 3,
+    "then": 8
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Terror of the Peaks",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Wrexial, 13 life",
+    "of": 6,
+    "then": 9
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Terror of the Peaks 5/4 [Flying]: Attack Wrexial, 5 life, 2 untapped creature(s)",
+    "of": 2,
+    "then": -1
+   }
+  ],
+  "cards": [
+   "Lithoform Engine",
+   "Skyclave Apparition"
+  ],
+  "library": "shown",
+  "runs": 3,
+  "opponents_questions": 0,
+  "whole": true
+ },
+ "source": {
+  "published": "Possibility Storm - Zendikar Rising #04",
+  "url": "https://i1.wp.com/www.possibilitystorm.com/wp-content/uploads/2020/11/160.-ZNR4-M-scaled.jpg"
+ },
+ "position": {
+  "names": [
+   "Winota",
+   "Wrexial"
+  ],
+  "round": 6,
+  "board": [
+   "p0life=20",
+   "p1life=13",
+   "turn=1",
+   "activeplayer=p0",
+   "activephase=MAIN1",
+   "p0hand=Fight as One;Scorching Dragonfire;Skyclave Apparition;Daybreak Charger",
+   "p0battlefield=Thundering Chariot|Id:1;Lithoform Engine;Terror of the Peaks;Plains;Plains;Plains;Mountain;Mountain",
+   "p1battlefield=Shambling Suit;Opportunistic Dragon|ExecuteScript:TrigGainControl->1",
+   "p0library=Plains;Island;Swamp;Mountain;Forest",
+   "p1library=Plains;Island;Swamp;Mountain;Forest;Plains;Island;Swamp;Mountain;Forest",
+   "p0command=Winota, Joiner of Forces|IsCommander",
+   "p1command=Wrexial, the Risen Deep|IsCommander"
+  ],
+  "copies": [],
+  "commander_damage": [],
+  "commander_casts": [
+   {
+    "owner": 0,
+    "commander": "Winota, Joiner of Forces",
+    "n": 4
+   },
+   {
+    "owner": 1,
+    "commander": "Wrexial, the Risen Deep",
+    "n": 4
+   }
+  ]
+ }
+}

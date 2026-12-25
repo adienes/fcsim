@@ -1,0 +1,582 @@
+{
+ "id": "herald-of-defeat-e2904",
+ "scored": "won if the game is won before an opponent takes a turn, or by its draw from an empty library",
+ "to_move": "Trostani",
+ "commander": [
+  "Trostani, Selesnya's Voice"
+ ],
+ "theme": "herald of defeat",
+ "shown": {
+  "hands": true,
+  "library": true
+ },
+ "view": {
+  "turn": 1,
+  "round": 6,
+  "phase": "MAIN1",
+  "active_player": "Trostani",
+  "priority_player": "Trostani",
+  "viewer": "Trostani",
+  "is_your_turn": true,
+  "players": [
+   {
+    "name": "Trostani",
+    "life": 1,
+    "alive": true,
+    "hand_count": 1,
+    "library_count": 5,
+    "lands_played_this_turn": 0,
+    "max_land_plays": 1,
+    "command_zone": [
+     {
+      "id": 18,
+      "name": "Trostani, Selesnya's Voice",
+      "mana_cost": "{G}{G}{W}{W}",
+      "mana_value": 4,
+      "types": "Legendary Creature - Dryad",
+      "is_commander": true,
+      "times_cast": 4,
+      "text": "Whenever another creature you control enters, you gain life equal to that creature's toughness.\\n{1}{G}{W}, {T}: Populate. (Create a token that's a copy of a creature token you control.)"
+     }
+    ],
+    "battlefield": [
+     {
+      "id": 7,
+      "name": "Perilous Myr",
+      "types": "Artifact Creature - Phyrexian Myr",
+      "text": "When Perilous Myr dies, it deals 2 damage to any target.",
+      "power": 3,
+      "toughness": 3,
+      "equipped_by": [
+       "Grafted Exoskeleton"
+      ],
+      "keywords": [
+       "Infect"
+      ]
+     },
+     {
+      "id": 8,
+      "name": "Grafted Exoskeleton",
+      "types": "Artifact - Equipment",
+      "text": "Equipped creature gets +2/+2 and has infect. (It deals damage to creatures in the form of -1/-1 counters and to players in the form of poison counters.)\\nWhenever Grafted Exoskeleton becomes unattached from a permanent, sacrifice that permanent.\\nEquip {2}",
+      "attached_to": "Perilous Myr",
+      "attached_to_id": 7,
+      "keywords": [
+       "Equip:2"
+      ]
+     },
+     {
+      "id": 9,
+      "name": "Priests of Norn",
+      "types": "Creature - Phyrexian Cleric",
+      "text": "Vigilance\\nInfect (This creature deals damage to creatures in the form of -1/-1 counters and to players in the form of poison counters.)",
+      "power": 0,
+      "toughness": 3,
+      "keywords": [
+       "Vigilance",
+       "Infect"
+      ],
+      "counters": {
+       "-1/-1": 1
+      }
+     },
+     {
+      "id": 10,
+      "name": "Mycosynth Fiend",
+      "types": "Creature - Phyrexian Horror",
+      "text": "Mycosynth Fiend gets +1/+1 for each poison counter your opponents have.",
+      "power": 2,
+      "toughness": 2
+     },
+     {
+      "id": 11,
+      "name": "Core Prowler",
+      "types": "Artifact Creature - Phyrexian Horror",
+      "text": "Infect (This creature deals damage to creatures in the form of -1/-1 counters and to players in the form of poison counters.)\\nWhen Core Prowler dies, proliferate. (Choose any number of permanents and/or players, then give each another counter of each kind already there.)",
+      "power": 2,
+      "toughness": 2,
+      "keywords": [
+       "Infect"
+      ]
+     },
+     {
+      "id": 12,
+      "name": "Viridian Betrayers",
+      "types": "Creature - Phyrexian Elf Warrior",
+      "text": "Viridian Betrayers has infect as long as an opponent is poisoned. (It deals damage to creatures in the form of -1/-1 counters and to players in the form of poison counters.)",
+      "power": 3,
+      "toughness": 1
+     },
+     {
+      "id": 13,
+      "name": "Forest",
+      "types": "Basic Land - Forest",
+      "text": "({T}: Add {G}.)"
+     },
+     {
+      "id": 14,
+      "name": "Forest",
+      "types": "Basic Land - Forest",
+      "text": "({T}: Add {G}.)"
+     },
+     {
+      "id": 15,
+      "name": "Plains",
+      "types": "Basic Land - Plains",
+      "text": "({T}: Add {W}.)"
+     },
+     {
+      "id": 16,
+      "name": "Plains",
+      "types": "Basic Land - Plains",
+      "text": "({T}: Add {W}.)"
+     },
+     {
+      "id": 17,
+      "name": "Phyrexia's Core",
+      "types": "Land",
+      "text": "{T}: Add {C}.\\n{1}, {T}, Sacrifice an artifact: You gain 1 life."
+     }
+    ],
+    "lands_total": 5,
+    "lands_untapped": 5,
+    "mana_available": 5,
+    "mana_sources": [
+     "Forest: {T}: Add {G}.",
+     "Forest: {T}: Add {G}.",
+     "Plains: {T}: Add {W}.",
+     "Plains: {T}: Add {W}.",
+     "Phyrexia's Core: {T}: Add {C}."
+    ],
+    "graveyard": [],
+    "graveyard_count": 0,
+    "known_library": [
+     {
+      "name": "Plains",
+      "from_top": 1
+     },
+     {
+      "name": "Forest",
+      "from_bottom": 1
+     },
+     {
+      "name": "Island",
+      "from_top": 2
+     },
+     {
+      "name": "Mountain",
+      "from_bottom": 2
+     },
+     {
+      "name": "Swamp",
+      "from_top": 3
+     }
+    ]
+   },
+   {
+    "name": "Urza",
+    "life": 33,
+    "alive": true,
+    "hand_count": 0,
+    "library_count": 10,
+    "lands_played_this_turn": 0,
+    "max_land_plays": 1,
+    "command_zone": [
+     {
+      "id": 43,
+      "name": "Urza, Lord High Artificer",
+      "mana_cost": "{2}{U}{U}",
+      "mana_value": 4,
+      "types": "Legendary Creature - Human Artificer",
+      "is_commander": true,
+      "times_cast": 4,
+      "text": "When Urza, Lord High Artificer enters, create a 0/0 colorless Construct artifact creature token with \"This token gets +1/+1 for each artifact you control.\"\\nTap an untapped artifact you control: Add {U}.\\n{5}: Shuffle your library, then exile the top card. Until end of turn, you may play that card without paying its mana cost."
+     }
+    ],
+    "battlefield": [
+     {
+      "id": 31,
+      "name": "Suture Priest",
+      "types": "Creature - Phyrexian Cleric",
+      "text": "Whenever another creature you control enters, you may gain 1 life.\\nWhenever a creature an opponent controls enters, you may have that player lose 1 life.",
+      "power": 3,
+      "toughness": 1,
+      "equipped_by": [
+       "Darksteel Axe"
+      ]
+     },
+     {
+      "id": 32,
+      "name": "Darksteel Axe",
+      "types": "Artifact - Equipment",
+      "text": "Indestructible (Effects that say \"destroy\" don't destroy this artifact.)\\nEquipped creature gets +2/+0.\\nEquip {2}",
+      "attached_to": "Suture Priest",
+      "attached_to_id": 31,
+      "keywords": [
+       "Indestructible",
+       "Equip:2"
+      ]
+     },
+     {
+      "id": 33,
+      "name": "Loxodon Wayfarer",
+      "types": "Creature - Elephant Monk",
+      "tapped": true,
+      "power": 1,
+      "toughness": 5
+     },
+     {
+      "id": 34,
+      "name": "Mortis Dogs",
+      "types": "Creature - Phyrexian Dog",
+      "text": "Whenever Mortis Dogs attacks, it gets +2/+0 until end of turn.\\nWhen Mortis Dogs dies, target player loses life equal to its power.",
+      "tapped": true,
+      "power": 2,
+      "toughness": 2
+     },
+     {
+      "id": 35,
+      "name": "Victory's Herald",
+      "types": "Creature - Angel",
+      "text": "Flying\\nWhenever Victory's Herald attacks, attacking creatures gain flying and lifelink until end of turn.",
+      "tapped": true,
+      "power": 4,
+      "toughness": 4,
+      "keywords": [
+       "Flying"
+      ]
+     },
+     {
+      "id": 36,
+      "name": "Arrest",
+      "types": "Enchantment - Aura",
+      "text": "Enchant creature\\nEnchanted creature can't attack or block, and its activated abilities can't be activated.",
+      "attached_to": "Core Prowler",
+      "attached_to_id": 11,
+      "keywords": [
+       "Enchant:Creature"
+      ]
+     },
+     {
+      "id": 37,
+      "name": "Plains",
+      "types": "Basic Land - Plains",
+      "text": "({T}: Add {W}.)"
+     },
+     {
+      "id": 38,
+      "name": "Plains",
+      "types": "Basic Land - Plains",
+      "text": "({T}: Add {W}.)",
+      "tapped": true
+     },
+     {
+      "id": 39,
+      "name": "Plains",
+      "types": "Basic Land - Plains",
+      "text": "({T}: Add {W}.)",
+      "tapped": true
+     },
+     {
+      "id": 40,
+      "name": "Swamp",
+      "types": "Basic Land - Swamp",
+      "text": "({T}: Add {B}.)"
+     },
+     {
+      "id": 41,
+      "name": "Swamp",
+      "types": "Basic Land - Swamp",
+      "text": "({T}: Add {B}.)",
+      "tapped": true
+     },
+     {
+      "id": 42,
+      "name": "Swamp",
+      "types": "Basic Land - Swamp",
+      "text": "({T}: Add {B}.)",
+      "tapped": true
+     }
+    ],
+    "lands_total": 6,
+    "lands_untapped": 2,
+    "mana_available": 2,
+    "graveyard": [],
+    "graveyard_count": 0
+   }
+  ],
+  "hand": [
+   {
+    "id": 1,
+    "name": "Seize the Initiative",
+    "mana_cost": "{W}",
+    "mana_value": 1,
+    "types": "Instant",
+    "oracle_text": "Target creature gets +1/+1 and gains first strike until end of turn."
+   }
+  ],
+  "stack": [],
+  "recent_log": [],
+  "log_size": 3
+ },
+ "kind": {
+  "opponents": 1,
+  "their_life": {
+   "Urza": 33
+  },
+  "won_by": [
+   "poison"
+  ],
+  "plays": 4,
+  "questions": 12,
+  "extra_turns": 0,
+  "shuffles": 0,
+  "attack_wins": "no",
+  "forge_ai_wins_unopposed": false,
+  "random_wins_unopposed": "0/20"
+ },
+ "measure": {},
+ "proof": {
+  "book": [
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Activate Grafted Exoskeleton: Equip {2} ({2}: Attach to target creature you control. Equip only as a sorcery.)",
+    "of": 4,
+    "then": 1
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Grafted Exoskeleton",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Mycosynth Fiend 2/2 (yours, Battlefield)",
+    "of": 5,
+    "then": 2
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 3
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 4
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Perilous Myr",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Suture Priest 3/1 (Urza's, Battlefield)",
+    "of": 10,
+    "then": 5
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 6
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority (go on to the next step)",
+    "of": 4,
+    "then": 7
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Mycosynth Fiend 4/4 [Infect]: Attack Urza, 33 life, 0 untapped creature(s) / Priests of Norn 0/3 [Infect, Vigilance]: Attack Urza, 33 life, 0 untapped creature(s) / Viridian Betrayers 3/1: Attack Urza, 33 life, 0 untapped creature(s)",
+    "of": 8,
+    "then": 8
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Cast Seize the Initiative {W}",
+    "of": 3,
+    "then": 9
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Seize the Initiative",
+     "Choose targets",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Priests of Norn 0/3 (yours, Battlefield)",
+    "of": 7,
+    "then": 10
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 11
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 12
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 13
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_FIRST_STRIKE_DAMAGE"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 14
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Activate Phyrexia's Core: {1}, {T}, Sacrifice an artifact: You gain 1 life.",
+    "of": 3,
+    "then": 15
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "Phyrexia's Core",
+     "Sacrifice 1 to pay: Sacrifice an artifact",
+     "MAIN2"
+    ],
+    "say": "Core Prowler {4} — Artifact Creature - Phyrexian Horror",
+    "of": 2,
+    "then": 16
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "Core Prowler",
+     "Choose any number of permanents and/or players for proliferate",
+     "MAIN2"
+    ],
+    "say": "Urza, 33 life",
+    "of": 4,
+    "then": -1
+   }
+  ],
+  "cards": [
+   "Grafted Exoskeleton",
+   "Phyrexia's Core",
+   "Seize the Initiative"
+  ],
+  "library": "shown",
+  "runs": 3,
+  "opponents_questions": 0,
+  "whole": true
+ },
+ "source": {
+  "published": "Perplexing Chimera 44: herald of defeat",
+  "url": "https://perplexingchimera.com/"
+ },
+ "position": {
+  "names": [
+   "Trostani",
+   "Urza"
+  ],
+  "round": 6,
+  "board": [
+   "activeplayer=p0",
+   "activephase=MAIN1",
+   "p0life=1",
+   "p0battlefield=Perilous Myr|Id:2;Grafted Exoskeleton|AttachedTo:2;Priests of Norn|Counters:M1M1=1;Mycosynth Fiend;Core Prowler|Id:3;Viridian Betrayers;Forest;Forest;Plains;Plains;Phyrexia's Core",
+   "p0hand=Seize the Initiative",
+   "p0graveyard=",
+   "p0library=Plains;Island;Swamp;Mountain;Forest",
+   "p0exile=",
+   "p1life=33",
+   "p1battlefield=Suture Priest|Id:1;Darksteel Axe|AttachedTo:1;Loxodon Wayfarer|Tapped;Mortis Dogs|Tapped;Victory's Herald|Tapped;Arrest|AttachedTo:3;Plains;Plains|Tapped;Plains|Tapped;Swamp;Swamp|Tapped;Swamp|Tapped",
+   "p1hand=",
+   "p1graveyard=",
+   "p1library=Plains;Island;Swamp;Mountain;Forest;Plains;Island;Swamp;Mountain;Forest",
+   "p1exile=",
+   "p0command=Trostani, Selesnya's Voice|IsCommander",
+   "p1command=Urza, Lord High Artificer|IsCommander"
+  ],
+  "copies": [],
+  "commander_damage": [],
+  "commander_casts": [
+   {
+    "owner": 0,
+    "commander": "Trostani, Selesnya's Voice",
+    "n": 4
+   },
+   {
+    "owner": 1,
+    "commander": "Urza, Lord High Artificer",
+    "n": 4
+   }
+  ]
+ }
+}

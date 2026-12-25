@@ -1,0 +1,738 @@
+{
+ "id": "exalted-not-optional-c325a",
+ "scored": "won if the game is won before an opponent takes a turn, or by its draw from an empty library",
+ "to_move": "Marath",
+ "commander": [
+  "Marath, Will of the Wild"
+ ],
+ "theme": "Exalted Not Optional",
+ "shown": {
+  "hands": true,
+  "library": true
+ },
+ "view": {
+  "turn": 1,
+  "round": 6,
+  "phase": "MAIN1",
+  "active_player": "Marath",
+  "priority_player": "Marath",
+  "viewer": "Marath",
+  "is_your_turn": true,
+  "players": [
+   {
+    "name": "Marath",
+    "life": 1,
+    "alive": true,
+    "hand_count": 4,
+    "library_count": 5,
+    "lands_played_this_turn": 0,
+    "max_land_plays": 1,
+    "command_zone": [
+     {
+      "id": 23,
+      "name": "Marath, Will of the Wild",
+      "mana_cost": "{R}{G}{W}",
+      "mana_value": 3,
+      "types": "Legendary Creature - Elemental Beast",
+      "is_commander": true,
+      "times_cast": 4,
+      "text": "Marath, Will of the Wild enters with a number of +1/+1 counters on it equal to the amount of mana spent to cast it.\\n{X}, Remove X +1/+1 counters from Marath: Choose one —\\n• Put X +1/+1 counters on target creature. X can't be 0.\\n• Marath deals X damage to any target. X can't be 0.\\n• Create an X/X green Elemental creature token. X can't be 0."
+     }
+    ],
+    "battlefield": [
+     {
+      "id": 10,
+      "name": "Sublime Archangel",
+      "types": "Creature - Angel",
+      "text": "Flying\\nExalted (Whenever a creature you control attacks alone, that creature gets +1/+1 until end of turn.)\\nOther creatures you control have exalted. (If a creature has multiple instances of exalted, each triggers separately.)",
+      "power": 7,
+      "toughness": 3,
+      "keywords": [
+       "Flying",
+       "Exalted"
+      ]
+     },
+     {
+      "id": 11,
+      "name": "Inferno Titan",
+      "types": "Creature - Giant",
+      "text": "{R}: Inferno Titan gets +1/+0 until end of turn.\\nWhenever Inferno Titan enters or attacks, it deals 3 damage divided as you choose among one, two, or three targets.",
+      "power": 9,
+      "toughness": 6,
+      "keywords": [
+       "Exalted"
+      ]
+     },
+     {
+      "id": 12,
+      "name": "Quirion Dryad",
+      "types": "Creature - Dryad",
+      "text": "Whenever you cast a spell that's white, blue, black, or red, put a +1/+1 counter on Quirion Dryad.",
+      "power": 10,
+      "toughness": 7,
+      "keywords": [
+       "Exalted"
+      ],
+      "counters": {
+       "+1/+1": 6
+      }
+     },
+     {
+      "id": 13,
+      "name": "Mortarpod",
+      "types": "Artifact - Equipment",
+      "text": "Living weapon (When this Equipment enters, create a 0/0 black Phyrexian Germ creature token, then attach this to it.)\\nEquipped creature gets +0/+1 and has \"Sacrifice this creature: This creature deals 1 damage to any target.\"\\nEquip {2}",
+      "keywords": [
+       "Living Weapon",
+       "Equip:2"
+      ]
+     },
+     {
+      "id": 14,
+      "name": "Plains",
+      "types": "Basic Land - Plains",
+      "text": "({T}: Add {W}.)"
+     },
+     {
+      "id": 15,
+      "name": "Plains",
+      "types": "Basic Land - Plains",
+      "text": "({T}: Add {W}.)"
+     },
+     {
+      "id": 16,
+      "name": "Plains",
+      "types": "Basic Land - Plains",
+      "text": "({T}: Add {W}.)"
+     },
+     {
+      "id": 17,
+      "name": "Rupture Spire",
+      "types": "Land",
+      "text": "Rupture Spire enters tapped.\\nWhen Rupture Spire enters, sacrifice it unless you pay {1}.\\n{T}: Add one mana of any color."
+     },
+     {
+      "id": 18,
+      "name": "Rupture Spire",
+      "types": "Land",
+      "text": "Rupture Spire enters tapped.\\nWhen Rupture Spire enters, sacrifice it unless you pay {1}.\\n{T}: Add one mana of any color."
+     },
+     {
+      "id": 19,
+      "name": "Mountain",
+      "types": "Basic Land - Mountain",
+      "text": "({T}: Add {R}.)"
+     },
+     {
+      "id": 20,
+      "name": "Mountain",
+      "types": "Basic Land - Mountain",
+      "text": "({T}: Add {R}.)"
+     },
+     {
+      "id": 21,
+      "name": "Rootbound Crag",
+      "types": "Land",
+      "text": "Rootbound Crag enters tapped unless you control a Mountain or a Forest.\\n{T}: Add {R} or {G}."
+     },
+     {
+      "id": 22,
+      "name": "Rootbound Crag",
+      "types": "Land",
+      "text": "Rootbound Crag enters tapped unless you control a Mountain or a Forest.\\n{T}: Add {R} or {G}."
+     }
+    ],
+    "lands_total": 9,
+    "lands_untapped": 9,
+    "mana_available": 9,
+    "mana_sources": [
+     "Plains: {T}: Add {W}.",
+     "Plains: {T}: Add {W}.",
+     "Plains: {T}: Add {W}.",
+     "Rupture Spire: {T}: Add one mana of any color.",
+     "Rupture Spire: {T}: Add one mana of any color.",
+     "Mountain: {T}: Add {R}.",
+     "Mountain: {T}: Add {R}.",
+     "Rootbound Crag: {T}: Add {R} or {G}.",
+     "Rootbound Crag: {T}: Add {R} or {G}."
+    ],
+    "graveyard": [],
+    "graveyard_count": 0,
+    "known_library": [
+     {
+      "name": "Plains",
+      "from_top": 1
+     },
+     {
+      "name": "Forest",
+      "from_bottom": 1
+     },
+     {
+      "name": "Island",
+      "from_top": 2
+     },
+     {
+      "name": "Mountain",
+      "from_bottom": 2
+     },
+     {
+      "name": "Swamp",
+      "from_top": 3
+     }
+    ]
+   },
+   {
+    "name": "Tymna the Weaver",
+    "life": 20,
+    "alive": true,
+    "hand_count": 0,
+    "library_count": 10,
+    "lands_played_this_turn": 0,
+    "max_land_plays": 1,
+    "command_zone": [
+     {
+      "id": 39,
+      "name": "Tymna the Weaver",
+      "mana_cost": "{1}{W}{B}",
+      "mana_value": 3,
+      "types": "Legendary Creature - Human Cleric",
+      "is_commander": true,
+      "times_cast": 4,
+      "text": "Lifelink\\nAt the beginning of each of your postcombat main phases, you may pay X life, where X is the number of opponents that were dealt combat damage this turn. If you do, draw X cards.\\nPartner (You can have two commanders if both have partner.)"
+     }
+    ],
+    "battlefield": [
+     {
+      "id": 36,
+      "name": "Silent Arbiter",
+      "types": "Artifact Creature - Construct",
+      "text": "No more than one creature can attack each combat.\\nNo more than one creature can block each combat.",
+      "tapped": true,
+      "power": 4,
+      "toughness": 5,
+      "keywords": [
+       "Shroud"
+      ]
+     },
+     {
+      "id": 37,
+      "name": "Protective Bubble",
+      "types": "Enchantment - Aura",
+      "text": "Enchant creature\\nEnchanted creature can't be blocked and has shroud. (It can't be the target of spells or abilities.)",
+      "attached_to": "Silent Arbiter",
+      "attached_to_id": 36,
+      "keywords": [
+       "Enchant:Creature"
+      ]
+     },
+     {
+      "id": 38,
+      "name": "Archangel of Strife",
+      "types": "Creature - Angel",
+      "text": "Flying\\nAs Archangel of Strife enters, each player chooses war or peace.\\nCreatures controlled by players who chose war get +3/+0.\\nCreatures controlled by players who chose peace get +0/+3.",
+      "power": 9,
+      "toughness": 6,
+      "keywords": [
+       "Flying",
+       "ETBReplacement:Other:ChooseEach"
+      ]
+     }
+    ],
+    "lands_total": 0,
+    "lands_untapped": 0,
+    "mana_available": 0,
+    "graveyard": [],
+    "graveyard_count": 0
+   }
+  ],
+  "hand": [
+   {
+    "id": 1,
+    "name": "Fiend Hunter",
+    "mana_cost": "{1}{W}{W}",
+    "mana_value": 3,
+    "types": "Creature - Human Cleric",
+    "oracle_text": "When Fiend Hunter enters, you may exile another target creature.\\nWhen Fiend Hunter leaves the battlefield, return the exiled card to the battlefield under its owner's control.",
+    "power": 1,
+    "toughness": 3
+   },
+   {
+    "id": 2,
+    "name": "Journey to Nowhere",
+    "mana_cost": "{1}{W}",
+    "mana_value": 2,
+    "types": "Enchantment",
+    "oracle_text": "When Journey to Nowhere enters, exile target creature.\\nWhen Journey to Nowhere leaves the battlefield, return the exiled card to the battlefield under its owner's control."
+   },
+   {
+    "id": 3,
+    "name": "Restoration Angel",
+    "mana_cost": "{3}{W}",
+    "mana_value": 4,
+    "types": "Creature - Angel",
+    "oracle_text": "Flash\\nFlying\\nWhen Restoration Angel enters, you may exile target non-Angel creature you control, then return that card to the battlefield under your control.",
+    "power": 3,
+    "toughness": 4
+   },
+   {
+    "id": 4,
+    "name": "Desert Twister",
+    "mana_cost": "{4}{G}{G}",
+    "mana_value": 6,
+    "types": "Sorcery",
+    "oracle_text": "Destroy target permanent."
+   }
+  ],
+  "stack": [],
+  "recent_log": [],
+  "log_size": 10
+ },
+ "kind": {
+  "opponents": 1,
+  "their_life": {
+   "Tymna the Weaver": 20
+  },
+  "won_by": [
+   "combat damage"
+  ],
+  "plays": 7,
+  "questions": 24,
+  "extra_turns": 0,
+  "shuffles": 0,
+  "attack_wins": "no",
+  "forge_ai_wins_unopposed": false,
+  "random_wins_unopposed": "1/20"
+ },
+ "measure": {},
+ "proof": {
+  "book": [
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Fiend Hunter {1}{W}{W}",
+    "of": 7,
+    "then": 1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 2
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 3
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Fiend Hunter",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Archangel of Strife 9/6 (Tymna the Weaver's, Battlefield)",
+    "of": 4,
+    "then": 4
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 5
+   },
+   {
+    "ask": [
+     "confirm",
+     "Fiend Hunter",
+     "Use this optional triggered ability",
+     "MAIN1"
+    ],
+    "say": "Yes: put it on the stack",
+    "of": 2,
+    "then": 6
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Activate Mortarpod: Equip {2} ({2}: Attach to target creature you control. Equip only as a sorcery.)",
+    "of": 6,
+    "then": 7
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Mortarpod",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Fiend Hunter 1/3 (yours, Battlefield)",
+    "of": 4,
+    "then": 8
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 9
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority (go on to the next step)",
+    "of": 6,
+    "then": 10
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Inferno Titan 6/6 [Exalted]: Attack Tymna the Weaver, 20 life, 0 untapped creature(s) / Quirion Dryad 8/8 [Exalted]: Don't attack / Sublime Archangel 4/3 [Exalted, Flying]: Don't attack",
+    "of": 8,
+    "then": 11
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "",
+     "Order your simultaneous triggers: list all of them, the first to resolve first",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Sublime Archangel (trigger) (4 copies) / Sublime Archangel (trigger) (4 copies) / Sublime Archangel (trigger) (4 copies) / Sublime Archangel (trigger) (4 copies) / Inferno Titan (trigger)",
+    "of": 5,
+    "then": 12
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Inferno Titan",
+     "Choose targets",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Tymna the Weaver, 20 life",
+    "of": 41,
+    "then": 13
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Pass priority",
+    "of": 4,
+    "then": 14
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Pass priority",
+    "of": 4,
+    "then": 15
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Pass priority",
+    "of": 4,
+    "then": 16
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Pass priority",
+    "of": 4,
+    "then": 17
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Pass priority",
+    "of": 4,
+    "then": 18
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Pass priority",
+    "of": 4,
+    "then": 19
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Activate Inferno Titan: {R}: CARDNAME gets +1/+0 until end of turn.",
+    "of": 4,
+    "then": 20
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 21
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Activate Inferno Titan: {R}: CARDNAME gets +1/+0 until end of turn.",
+    "of": 3,
+    "then": 22
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 23
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Activate Inferno Titan: {R}: CARDNAME gets +1/+0 until end of turn.",
+    "of": 3,
+    "then": 24
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 25
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Activate Mortarpod (Fiend Hunter): Sacrifice CARDNAME: CARDNAME deals 1 damage to any target.",
+    "of": 3,
+    "then": 26
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Fiend Hunter",
+     "Choose targets",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Tymna the Weaver, 17 life",
+    "of": 6,
+    "then": 27
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pass priority",
+    "of": 1,
+    "then": 28
+   },
+   {
+    "ask": [
+     "choose_modes",
+     "Archangel of Strife",
+     "Choose",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Archangel of Strife: War",
+    "of": 2,
+    "then": 29
+   },
+   {
+    "ask": [
+     "choose_modes",
+     "Archangel of Strife",
+     "Choose",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Archangel of Strife: War": 30,
+     "Archangel of Strife: Peace": 32
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pass priority",
+    "of": 1,
+    "then": 31
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pass priority",
+    "of": 1,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pass priority",
+    "of": 1,
+    "then": 33
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pass priority",
+    "of": 1,
+    "then": -1
+   }
+  ],
+  "cards": [
+   "Fiend Hunter",
+   "Inferno Titan",
+   "Mortarpod"
+  ],
+  "library": "shown",
+  "runs": 6,
+  "opponents_questions": 1,
+  "whole": true
+ },
+ "source": {
+  "published": "Star City Games 46: Exalted Not Optional",
+  "url": "https://articles.starcitygames.com/articles/mind-twists-7/"
+ },
+ "position": {
+  "names": [
+   "Marath",
+   "Tymna the Weaver"
+  ],
+  "round": 6,
+  "board": [
+   "activeplayer=p0",
+   "activephase=MAIN1",
+   "p0life=1",
+   "p0battlefield=Sublime Archangel;Inferno Titan;Quirion Dryad|Counters:P1P1=6;Mortarpod;Plains;Plains;Plains;Rupture Spire;Rupture Spire;Mountain;Mountain;Rootbound Crag;Rootbound Crag",
+   "p0hand=Fiend Hunter;Journey to Nowhere;Restoration Angel;Desert Twister",
+   "p0graveyard=",
+   "p0library=Plains;Island;Swamp;Mountain;Forest",
+   "p0exile=",
+   "p1life=20",
+   "p1battlefield=Silent Arbiter|Id:1|Tapped;Protective Bubble|AttachedTo:1;Archangel of Strife",
+   "p1hand=",
+   "p1graveyard=",
+   "p1library=Plains;Island;Swamp;Mountain;Forest;Plains;Island;Swamp;Mountain;Forest",
+   "p1exile=",
+   "p0command=Marath, Will of the Wild|IsCommander",
+   "p1command=Tymna the Weaver|IsCommander"
+  ],
+  "copies": [],
+  "commander_damage": [],
+  "commander_casts": [
+   {
+    "owner": 0,
+    "commander": "Marath, Will of the Wild",
+    "n": 4
+   },
+   {
+    "owner": 1,
+    "commander": "Tymna the Weaver",
+    "n": 4
+   }
+  ]
+ }
+}

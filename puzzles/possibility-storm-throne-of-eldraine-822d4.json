@@ -1,0 +1,593 @@
+{
+ "id": "possibility-storm-throne-of-eldraine-822d4",
+ "scored": "won if the game is won before an opponent takes a turn, or by its draw from an empty library",
+ "to_move": "Karador",
+ "commander": [
+  "Karador, Ghost Chieftain"
+ ],
+ "theme": "Possibility Storm - Throne of Eldraine #03",
+ "shown": {
+  "hands": true,
+  "library": true
+ },
+ "view": {
+  "turn": 1,
+  "round": 6,
+  "phase": "MAIN1",
+  "active_player": "Karador",
+  "priority_player": "Karador",
+  "viewer": "Karador",
+  "is_your_turn": true,
+  "players": [
+   {
+    "name": "Karador",
+    "life": 1,
+    "alive": true,
+    "hand_count": 5,
+    "library_count": 5,
+    "lands_played_this_turn": 0,
+    "max_land_plays": 1,
+    "command_zone": [
+     {
+      "id": 21,
+      "name": "Karador, Ghost Chieftain",
+      "mana_cost": "{5}{W}{B}{G}",
+      "mana_value": 8,
+      "types": "Legendary Creature - Centaur Spirit",
+      "is_commander": true,
+      "times_cast": 4,
+      "text": "This spell costs {1} less to cast for each creature card in your graveyard.\\nDuring each of your turns, you may cast a creature spell from your graveyard."
+     }
+    ],
+    "battlefield": [
+     {
+      "id": 12,
+      "name": "Wandermare",
+      "types": "Creature - Horse",
+      "text": "Whenever you cast a creature spell that has an Adventure, put a +1/+1 counter on Wandermare. (It doesn't need to have gone on the adventure first.)",
+      "power": 3,
+      "toughness": 3
+     },
+     {
+      "id": 13,
+      "name": "Kaya, Orzhov Usurper",
+      "types": "Legendary Planeswalker - Kaya",
+      "text": "[+1]: Exile up to two target cards from a single graveyard. You gain 2 life if at least one creature card was exiled this way.\\n[-1]: Exile target nonland permanent with mana value 1 or less.\\n[-5]: Kaya, Orzhov Usurper deals damage to target player equal to the number of cards that player owns in exile and you gain that much life.",
+      "counters": {
+       "Loyalty": 5
+      }
+     },
+     {
+      "id": 14,
+      "name": "Vengeful Warchief",
+      "types": "Creature - Orc Warrior",
+      "text": "Whenever you lose life for the first time each turn, put a +1/+1 counter on Vengeful Warchief. (Damage causes loss of life.)",
+      "power": 4,
+      "toughness": 4
+     },
+     {
+      "id": 15,
+      "name": "Trollbred Guardian",
+      "types": "Creature - Troll Frog Warrior",
+      "text": "{2}{G}: Adapt 2. (If this creature has no +1/+1 counters on it, put two +1/+1 counters on it.)\\nEach creature you control with a +1/+1 counter on it has trample.",
+      "power": 5,
+      "toughness": 5
+     },
+     {
+      "id": 16,
+      "name": "Jiang Yanggu, Wildcrafter",
+      "types": "Legendary Planeswalker - Yanggu",
+      "text": "Each creature you control with a +1/+1 counter on it has \"{T}: Add one mana of any color.\"\\n[-1]: Put a +1/+1 counter on target creature.",
+      "counters": {
+       "Loyalty": 1
+      }
+     },
+     {
+      "id": 17,
+      "name": "Overgrown Tomb",
+      "types": "Land - Swamp Forest",
+      "text": "({T}: Add {B} or {G}.)\\nAs Overgrown Tomb enters, you may pay 2 life. If you don't, it enters tapped."
+     },
+     {
+      "id": 18,
+      "name": "Overgrown Tomb",
+      "types": "Land - Swamp Forest",
+      "text": "({T}: Add {B} or {G}.)\\nAs Overgrown Tomb enters, you may pay 2 life. If you don't, it enters tapped."
+     },
+     {
+      "id": 19,
+      "name": "Godless Shrine",
+      "types": "Land - Plains Swamp",
+      "text": "({T}: Add {W} or {B}.)\\nAs Godless Shrine enters, you may pay 2 life. If you don't, it enters tapped."
+     },
+     {
+      "id": 20,
+      "name": "Godless Shrine",
+      "types": "Land - Plains Swamp",
+      "text": "({T}: Add {W} or {B}.)\\nAs Godless Shrine enters, you may pay 2 life. If you don't, it enters tapped."
+     }
+    ],
+    "lands_total": 4,
+    "lands_untapped": 4,
+    "mana_available": 4,
+    "mana_sources": [
+     "Overgrown Tomb: {T}: Add {B}. / {T}: Add {G}.",
+     "Overgrown Tomb: {T}: Add {B}. / {T}: Add {G}.",
+     "Godless Shrine: {T}: Add {W}. / {T}: Add {B}.",
+     "Godless Shrine: {T}: Add {W}. / {T}: Add {B}."
+    ],
+    "graveyard": [
+     "Cryptic Caves"
+    ],
+    "graveyard_details": [
+     {
+      "name": "Cryptic Caves",
+      "types": "Land",
+      "mana_value": 0
+     }
+    ],
+    "graveyard_count": 1,
+    "known_library": [
+     {
+      "name": "Plains",
+      "from_top": 1
+     },
+     {
+      "name": "Forest",
+      "from_bottom": 1
+     },
+     {
+      "name": "Island",
+      "from_top": 2
+     },
+     {
+      "name": "Mountain",
+      "from_bottom": 2
+     },
+     {
+      "name": "Swamp",
+      "from_top": 3
+     }
+    ]
+   },
+   {
+    "name": "Wrexial",
+    "life": 7,
+    "alive": true,
+    "hand_count": 0,
+    "library_count": 10,
+    "lands_played_this_turn": 0,
+    "max_land_plays": 1,
+    "command_zone": [
+     {
+      "id": 37,
+      "name": "Wrexial, the Risen Deep",
+      "mana_cost": "{3}{U}{U}{B}",
+      "mana_value": 6,
+      "types": "Legendary Creature - Kraken",
+      "is_commander": true,
+      "times_cast": 4,
+      "text": "Islandwalk, swampwalk (This creature can't be blocked as long as defending player controls an Island or a Swamp.)\\nWhenever Wrexial, the Risen Deep deals combat damage to a player, you may cast target instant or sorcery card from that player's graveyard without paying its mana cost. If that spell would be put into a graveyard this turn, exile it instead."
+     }
+    ],
+    "battlefield": [
+     {
+      "id": 34,
+      "name": "End-Raze Forerunners",
+      "types": "Creature - Boar",
+      "text": "Vigilance, trample, haste\\nWhen End-Raze Forerunners enters, other creatures you control get +2/+2 and gain vigilance and trample until end of turn.",
+      "power": 7,
+      "toughness": 7,
+      "keywords": [
+       "Vigilance",
+       "Trample",
+       "Haste"
+      ]
+     },
+     {
+      "id": 35,
+      "name": "Wardscale Crocodile",
+      "types": "Creature - Crocodile",
+      "text": "Hexproof (This creature can't be the target of spells or abilities your opponents control.)",
+      "power": 5,
+      "toughness": 3,
+      "keywords": [
+       "Hexproof"
+      ]
+     }
+    ],
+    "lands_total": 0,
+    "lands_untapped": 0,
+    "mana_available": 0,
+    "graveyard": [],
+    "graveyard_count": 0,
+    "exile": [
+     "Beanstalk Giant"
+    ]
+   }
+  ],
+  "hand": [
+   {
+    "id": 1,
+    "name": "Giant Opportunity",
+    "mana_cost": "{2}{G}",
+    "mana_value": 3,
+    "types": "Sorcery",
+    "oracle_text": "You may sacrifice two Foods. If you do, create a 7/7 green Giant creature token. Otherwise, create three Food tokens. (They're artifacts with \"{2}, {T}, Sacrifice this token: You gain 3 life.\")"
+   },
+   {
+    "id": 2,
+    "name": "Overgrown Tomb",
+    "mana_cost": "no cost",
+    "mana_value": 0,
+    "types": "Land - Swamp Forest",
+    "oracle_text": "({T}: Add {B} or {G}.)\\nAs Overgrown Tomb enters, you may pay 2 life. If you don't, it enters tapped."
+   },
+   {
+    "id": 3,
+    "name": "Shepherd of the Flock",
+    "mana_cost": "{1}{W}",
+    "mana_value": 2,
+    "types": "Creature - Human Peasant",
+    "oracle_text": "",
+    "faces": [
+     {
+      "name": "Shepherd of the Flock",
+      "mana_cost": "{1}{W}",
+      "types": "Creature - Human Peasant",
+      "oracle_text": ""
+     },
+     {
+      "name": "Usher to Safety",
+      "mana_cost": "{W}",
+      "types": "Instant - Adventure",
+      "oracle_text": "Return target permanent you control to its owner's hand. (Then exile this card. You may cast the creature later from exile.)"
+     }
+    ],
+    "power": 3,
+    "toughness": 1
+   },
+   {
+    "id": 4,
+    "name": "Overcome",
+    "mana_cost": "{3}{G}{G}",
+    "mana_value": 5,
+    "types": "Sorcery",
+    "oracle_text": "Creatures you control get +2/+2 and gain trample until end of turn. (They can deal excess combat damage to the player or planeswalker they're attacking.)"
+   },
+   {
+    "id": 5,
+    "name": "Outmuscle",
+    "mana_cost": "{3}{G}",
+    "mana_value": 4,
+    "types": "Sorcery",
+    "oracle_text": "Put a +1/+1 counter on target creature you control, then it fights target creature you don't control. (Each deals damage equal to its power to the other.)\\nAdamant — If at least three green mana was spent to cast this spell, the creature you control gains indestructible until end of turn."
+   }
+  ],
+  "stack": [],
+  "recent_log": [],
+  "log_size": 5,
+  "known_texts": {
+   "Cryptic Caves": "[Land] {T}: Add {C}.\\n{1}, {T}, Sacrifice Cryptic Caves: Draw a card. Activate only if you control five or more lands."
+  }
+ },
+ "kind": {
+  "opponents": 1,
+  "their_life": {
+   "Wrexial": 7
+  },
+  "won_by": [
+   "combat damage"
+  ],
+  "plays": 10,
+  "questions": 15,
+  "extra_turns": 0,
+  "shuffles": 0,
+  "attack_wins": "unopposed",
+  "forge_ai_wins_unopposed": false,
+  "random_wins_unopposed": "7/20"
+ },
+ "measure": {},
+ "proof": {
+  "book": [
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Activate Godless Shrine: {T}: Add {W}.",
+    "of": 14,
+    "then": 1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Usher to Safety (Shepherd of the Flock) {W}",
+    "of": 14,
+    "then": 2
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Usher to Safety",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Godless Shrine (yours, Battlefield) [tapped]",
+    "of": 8,
+    "then": 3
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 6,
+    "then": 4
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Activate Kaya, Orzhov Usurper: -5: CARDNAME deals damage to target player equal to the number of cards that player owns in exile and you gain that much life.",
+    "of": 13,
+    "then": 5
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Kaya, Orzhov Usurper",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Karador (you), 1 life",
+    "of": 2,
+    "then": 6
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 6,
+    "then": 7
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 6,
+    "then": 8
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Activate Jiang Yanggu, Wildcrafter (Vengeful Warchief): {T}: Add one mana of any color.",
+    "of": 13,
+    "then": 9
+   },
+   {
+    "ask": [
+     "choose_entity",
+     "Vengeful Warchief",
+     "Select Mana to Produce",
+     "MAIN1"
+    ],
+    "say": "green",
+    "of": 5,
+    "then": 10
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Activate Jiang Yanggu, Wildcrafter: -1: Put a +1/+1 counter on target creature.",
+    "of": 12,
+    "then": 11
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Jiang Yanggu, Wildcrafter",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Trollbred Guardian 5/5 (yours, Battlefield)",
+    "of": 4,
+    "then": 12
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 6,
+    "then": 13
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Activate Overgrown Tomb: {T}: Add {G}.",
+    "of": 11,
+    "then": 14
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Activate Overgrown Tomb: {T}: Add {G}.",
+    "of": 11,
+    "then": 15
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Activate Godless Shrine: {T}: Add {B}.",
+    "of": 9,
+    "then": 16
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Outmuscle {3}{G}",
+    "of": 6,
+    "then": 17
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Outmuscle",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Trollbred Guardian 6/6 (yours, Battlefield)",
+    "of": 3,
+    "then": 18
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority (go on to the next step)",
+    "of": 1,
+    "then": 19
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Trollbred Guardian 7/7 [Indestructible, Trample]: Attack Wrexial, 7 life, 1 untapped creature(s) / Wandermare 3/3: Attack Wrexial, 7 life, 1 untapped creature(s)",
+    "of": 4,
+    "then": 20
+   },
+   {
+    "ask": [
+     "declare_blockers",
+     "",
+     "Declare blockers: one choice for each creature that can block",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Wardscale Crocodile 5/3 [Hexproof]: Block Karador's Wandermare 3/3 (attacking you)": -1,
+     "Wardscale Crocodile 5/3 [Hexproof]: Block Karador's Trollbred Guardian 7/7 [Indestructible, Trample] (attacking you)": 21,
+     "Wardscale Crocodile 5/3 [Hexproof]: Don't block": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Trollbred Guardian",
+     "Combat damage: 7 to divide. How much tramples over to Wrexial, 7 life?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "4",
+    "of": 5,
+    "then": -1
+   }
+  ],
+  "cards": [
+   "Godless Shrine",
+   "Jiang Yanggu, Wildcrafter",
+   "Kaya, Orzhov Usurper",
+   "Outmuscle",
+   "Overgrown Tomb",
+   "Usher to Safety"
+  ],
+  "library": "shown",
+  "runs": 9,
+  "opponents_questions": 1,
+  "whole": true
+ },
+ "source": {
+  "published": "Possibility Storm - Throne of Eldraine #03",
+  "url": "http://www.possibilitystorm.com/wp-content/uploads/2019/10/134.-ELD3.jpg"
+ },
+ "position": {
+  "names": [
+   "Karador",
+   "Wrexial"
+  ],
+  "round": 6,
+  "board": [
+   "p0life=1",
+   "p1life=7",
+   "turn=1",
+   "activeplayer=p0",
+   "activephase=MAIN1",
+   "p0hand=Giant Opportunity;Overgrown Tomb;Shepherd of the Flock;Overcome;Outmuscle",
+   "p0graveyard=Cryptic Caves",
+   "p0battlefield=Wandermare;Kaya, Orzhov Usurper|Counters:LOYALTY=5;Vengeful Warchief;Trollbred Guardian;Jiang Yanggu, Wildcrafter|Counters:LOYALTY=1;Overgrown Tomb|NoETBTrigs;Overgrown Tomb|NoETBTrigs;Godless Shrine|NoETBTrigs;Godless Shrine|NoETBTrigs",
+   "p1battlefield=End-Raze Forerunners;Wardscale Crocodile",
+   "p1exile=Beanstalk Giant",
+   "p0library=Plains;Island;Swamp;Mountain;Forest",
+   "p1library=Plains;Island;Swamp;Mountain;Forest;Plains;Island;Swamp;Mountain;Forest",
+   "p0command=Karador, Ghost Chieftain|IsCommander",
+   "p1command=Wrexial, the Risen Deep|IsCommander"
+  ],
+  "copies": [],
+  "commander_damage": [],
+  "commander_casts": [
+   {
+    "owner": 0,
+    "commander": "Karador, Ghost Chieftain",
+    "n": 4
+   },
+   {
+    "owner": 1,
+    "commander": "Wrexial, the Risen Deep",
+    "n": 4
+   }
+  ],
+  "tap_by_hand": true
+ }
+}

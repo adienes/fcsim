@@ -1,0 +1,618 @@
+{
+ "id": "they-see-me-rollin-dae0d",
+ "scored": "won if the game is won before an opponent takes a turn, or by its draw from an empty library",
+ "to_move": "Karador",
+ "commander": [
+  "Karador, Ghost Chieftain"
+ ],
+ "theme": "they see me rollin",
+ "shown": {
+  "hands": true,
+  "library": true
+ },
+ "view": {
+  "turn": 1,
+  "round": 6,
+  "phase": "MAIN1",
+  "active_player": "Karador",
+  "priority_player": "Karador",
+  "viewer": "Karador",
+  "is_your_turn": true,
+  "players": [
+   {
+    "name": "Karador",
+    "life": 2,
+    "alive": true,
+    "hand_count": 6,
+    "library_count": 5,
+    "lands_played_this_turn": 0,
+    "max_land_plays": 1,
+    "command_zone": [
+     {
+      "id": 21,
+      "name": "Karador, Ghost Chieftain",
+      "mana_cost": "{5}{W}{B}{G}",
+      "mana_value": 8,
+      "types": "Legendary Creature - Centaur Spirit",
+      "is_commander": true,
+      "times_cast": 4,
+      "text": "This spell costs {1} less to cast for each creature card in your graveyard.\\nDuring each of your turns, you may cast a creature spell from your graveyard."
+     }
+    ],
+    "battlefield": [
+     {
+      "id": 12,
+      "name": "Swamp",
+      "types": "Basic Land - Swamp",
+      "text": "({T}: Add {B}.)"
+     },
+     {
+      "id": 13,
+      "name": "Swamp",
+      "types": "Basic Land - Swamp",
+      "text": "({T}: Add {B}.)"
+     },
+     {
+      "id": 14,
+      "name": "Forest",
+      "types": "Basic Land - Forest",
+      "text": "({T}: Add {G}.)"
+     },
+     {
+      "id": 15,
+      "name": "Forest",
+      "types": "Basic Land - Forest",
+      "text": "({T}: Add {G}.)"
+     },
+     {
+      "id": 16,
+      "name": "Forest",
+      "types": "Basic Land - Forest",
+      "text": "({T}: Add {G}.)"
+     },
+     {
+      "id": 17,
+      "name": "Orzhov Basilica",
+      "types": "Land",
+      "text": "Orzhov Basilica enters tapped.\\nWhen Orzhov Basilica enters, return a land you control to its owner's hand.\\n{T}: Add {W}{B}."
+     },
+     {
+      "id": 18,
+      "name": "Pharika's Chosen",
+      "types": "Creature - Snake",
+      "text": "Deathtouch (Any amount of damage this deals to a creature is enough to destroy it.)",
+      "power": 1,
+      "toughness": 1,
+      "keywords": [
+       "Deathtouch"
+      ]
+     },
+     {
+      "id": 19,
+      "name": "Putrid Leech",
+      "types": "Creature - Zombie Leech",
+      "text": "Pay 2 life: Putrid Leech gets +2/+2 until end of turn. Activate only once each turn.",
+      "power": 2,
+      "toughness": 2
+     },
+     {
+      "id": 20,
+      "name": "Pestilence",
+      "types": "Enchantment",
+      "text": "At the beginning of the end step, if no creatures are on the battlefield, sacrifice Pestilence.\\n{B}: Pestilence deals 1 damage to each creature and each player."
+     }
+    ],
+    "lands_total": 6,
+    "lands_untapped": 6,
+    "mana_available": 7,
+    "mana_sources": [
+     "Swamp: {T}: Add {B}.",
+     "Swamp: {T}: Add {B}.",
+     "Forest: {T}: Add {G}.",
+     "Forest: {T}: Add {G}.",
+     "Forest: {T}: Add {G}.",
+     "Orzhov Basilica: {T}: Add {W}{B}."
+    ],
+    "graveyard": [],
+    "graveyard_count": 0,
+    "known_library": [
+     {
+      "name": "Plains",
+      "from_top": 1
+     },
+     {
+      "name": "Forest",
+      "from_bottom": 1
+     },
+     {
+      "name": "Island",
+      "from_top": 2
+     },
+     {
+      "name": "Mountain",
+      "from_bottom": 2
+     },
+     {
+      "name": "Swamp",
+      "from_top": 3
+     }
+    ]
+   },
+   {
+    "name": "Olivia Voldaren",
+    "life": 8,
+    "alive": true,
+    "hand_count": 0,
+    "library_count": 10,
+    "lands_played_this_turn": 0,
+    "max_land_plays": 1,
+    "command_zone": [
+     {
+      "id": 36,
+      "name": "Olivia Voldaren",
+      "mana_cost": "{2}{B}{R}",
+      "mana_value": 4,
+      "types": "Legendary Creature - Vampire",
+      "is_commander": true,
+      "times_cast": 4,
+      "text": "Flying\\n{1}{R}: Olivia Voldaren deals 1 damage to another target creature. That creature becomes a Vampire in addition to its other types. Put a +1/+1 counter on Olivia Voldaren.\\n{3}{B}{B}: Gain control of target Vampire for as long as you control Olivia Voldaren."
+     }
+    ],
+    "battlefield": [
+     {
+      "id": 34,
+      "name": "Ulamog's Crusher",
+      "types": "Creature - Eldrazi",
+      "text": "Annihilator 2 (Whenever this creature attacks, defending player sacrifices two permanents.)\\nUlamog's Crusher attacks each combat if able.",
+      "power": 8,
+      "toughness": 8,
+      "keywords": [
+       "Annihilator:2"
+      ]
+     },
+     {
+      "id": 35,
+      "name": "Sea Gate Oracle",
+      "types": "Creature - Human Wizard",
+      "text": "When Sea Gate Oracle enters, look at the top two cards of your library. Put one of them into your hand and the other on the bottom of your library.",
+      "power": 1,
+      "toughness": 3
+     }
+    ],
+    "lands_total": 0,
+    "lands_untapped": 0,
+    "mana_available": 0,
+    "graveyard": [],
+    "graveyard_count": 0
+   }
+  ],
+  "hand": [
+   {
+    "id": 1,
+    "name": "Swamp",
+    "mana_cost": "no cost",
+    "mana_value": 0,
+    "types": "Basic Land - Swamp",
+    "oracle_text": "({T}: Add {B}.)"
+   },
+   {
+    "id": 2,
+    "name": "Jungle Hollow",
+    "mana_cost": "no cost",
+    "mana_value": 0,
+    "types": "Land",
+    "oracle_text": "Jungle Hollow enters tapped.\\nWhen Jungle Hollow enters, you gain 1 life.\\n{T}: Add {B} or {G}."
+   },
+   {
+    "id": 3,
+    "name": "Armadillo Cloak",
+    "mana_cost": "{1}{G}{W}",
+    "mana_value": 3,
+    "types": "Enchantment - Aura",
+    "oracle_text": "Enchant creature\\nEnchanted creature gets +2/+2 and has trample.\\nWhenever enchanted creature deals damage, you gain that much life."
+   },
+   {
+    "id": 4,
+    "name": "Prey Upon",
+    "mana_cost": "{G}",
+    "mana_value": 1,
+    "types": "Sorcery",
+    "oracle_text": "Target creature you control fights target creature you don't control. (Each deals damage equal to its power to the other.)"
+   },
+   {
+    "id": 5,
+    "name": "Shrink",
+    "mana_cost": "{G}",
+    "mana_value": 1,
+    "types": "Instant",
+    "oracle_text": "Target creature gets -5/-0 until end of turn."
+   },
+   {
+    "id": 6,
+    "name": "Complete Disregard",
+    "mana_cost": "{2}{B}",
+    "mana_value": 3,
+    "types": "Instant",
+    "oracle_text": "Devoid (This card has no color.)\\nExile target creature with power 3 or less."
+   }
+  ],
+  "stack": [],
+  "recent_log": [],
+  "log_size": 4
+ },
+ "kind": {
+  "opponents": 1,
+  "their_life": {
+   "Olivia Voldaren": 8
+  },
+  "won_by": [
+   "combat damage"
+  ],
+  "plays": 16,
+  "questions": 23,
+  "extra_turns": 0,
+  "shuffles": 0,
+  "attack_wins": "no",
+  "forge_ai_wins_unopposed": false,
+  "random_wins_unopposed": "0/20"
+ },
+ "measure": {},
+ "proof": {
+  "book": [
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Activate Orzhov Basilica: {T}: Add {W}{B}.",
+    "of": 12,
+    "then": 1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Activate Forest: {T}: Add {G}.",
+    "of": 11,
+    "then": 2
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Activate Forest: {T}: Add {G}.",
+    "of": 11,
+    "then": 3
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Armadillo Cloak {1}{G}{W}",
+    "of": 11,
+    "then": 4
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Armadillo Cloak",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Ulamog's Crusher 8/8 (Olivia Voldaren's, Battlefield)",
+    "of": 4,
+    "then": 5
+   },
+   {
+    "ask": [
+     "choose_modes",
+     "Armadillo Cloak",
+     "Which of your floating mana pays {1}{G}{W}",
+     "MAIN1"
+    ],
+    "say": "Pay with {W}{G}{G}, keep {B}",
+    "of": 2,
+    "then": 6
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 7,
+    "then": 7
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Activate Forest: {T}: Add {G}.",
+    "of": 10,
+    "then": 8
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Prey Upon {G}",
+    "of": 9,
+    "then": 9
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Prey Upon",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Pharika's Chosen 1/1 (yours, Battlefield)",
+    "of": 2,
+    "then": 10
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Prey Upon",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Ulamog's Crusher 10/10 (Olivia Voldaren's, Battlefield)",
+    "of": 2,
+    "then": 11
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 5,
+    "then": 12
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 5,
+    "then": 13
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Activate Putrid Leech: Pay 2 life: CARDNAME gets +2/+2 until end of turn. Activate only once each turn.",
+    "of": 7,
+    "then": 14
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 4,
+    "then": 15
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Activate Swamp: {T}: Add {B}.",
+    "of": 6,
+    "then": 16
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Activate Swamp: {T}: Add {B}.",
+    "of": 6,
+    "then": 17
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Activate Pestilence: {B}: CARDNAME deals 1 damage to each creature and each player.",
+    "of": 5,
+    "then": 18
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 19
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Activate Pestilence: {B}: CARDNAME deals 1 damage to each creature and each player.",
+    "of": 4,
+    "then": 20
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 21
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Activate Pestilence: {B}: CARDNAME deals 1 damage to each creature and each player.",
+    "of": 4,
+    "then": 22
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority (go on to the next step)",
+    "of": 3,
+    "then": 23
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Putrid Leech 4/4: Attack Olivia Voldaren, 5 life, 0 untapped creature(s)",
+    "of": 2,
+    "then": 24
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Play Swamp",
+    "of": 3,
+    "then": 25
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Activate Swamp: {T}: Add {B}.",
+    "of": 3,
+    "then": 26
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Activate Pestilence: {B}: CARDNAME deals 1 damage to each creature and each player.",
+    "of": 2,
+    "then": -1
+   }
+  ],
+  "cards": [
+   "Armadillo Cloak",
+   "Forest",
+   "Orzhov Basilica",
+   "Pestilence",
+   "Prey Upon",
+   "Putrid Leech",
+   "Swamp"
+  ],
+  "library": "shown",
+  "runs": 3,
+  "opponents_questions": 0,
+  "whole": true
+ },
+ "source": {
+  "published": "Pauper Puzzles 2: they see me rollin",
+  "url": "https://pauperpuzzles.wordpress.com/"
+ },
+ "position": {
+  "names": [
+   "Karador",
+   "Olivia Voldaren"
+  ],
+  "round": 6,
+  "board": [
+   "activeplayer=p0",
+   "activephase=MAIN1",
+   "p0life=2",
+   "p0battlefield=Swamp;Swamp;Forest;Forest;Forest;Orzhov Basilica;Pharika's Chosen;Putrid Leech;Pestilence",
+   "p0hand=Swamp;Jungle Hollow;Armadillo Cloak;Prey Upon;Shrink;Complete Disregard",
+   "p0graveyard=",
+   "p0library=Plains;Island;Swamp;Mountain;Forest",
+   "p0exile=",
+   "p1life=8",
+   "p1battlefield=Ulamog's Crusher;Sea Gate Oracle",
+   "p1hand=",
+   "p1graveyard=",
+   "p1library=Plains;Island;Swamp;Mountain;Forest;Plains;Island;Swamp;Mountain;Forest",
+   "p1exile=",
+   "p0command=Karador, Ghost Chieftain|IsCommander",
+   "p1command=Olivia Voldaren|IsCommander"
+  ],
+  "copies": [],
+  "commander_damage": [],
+  "commander_casts": [
+   {
+    "owner": 0,
+    "commander": "Karador, Ghost Chieftain",
+    "n": 4
+   },
+   {
+    "owner": 1,
+    "commander": "Olivia Voldaren",
+    "n": 4
+   }
+  ],
+  "tap_by_hand": true
+ }
+}

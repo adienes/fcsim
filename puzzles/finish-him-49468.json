@@ -297,14 +297,21 @@
       "power": 6,
       "toughness": 7,
       "keywords": [
-       "Morph:5 G"
+       "Morph:5 G",
+       "Flying",
+       "Hexproof"
       ]
      },
      {
       "id": 39,
       "name": "Cloudform",
-      "types": "Enchantment",
-      "text": "When Cloudform enters, it becomes an Aura with enchant creature. Manifest the top card of your library and attach Cloudform to it. (To manifest a card, put it onto the battlefield face down as a 2/2 creature. Turn it face up any time for its mana cost if it's a creature card.)\\nEnchanted creature has flying and hexproof."
+      "types": "Enchantment - Aura",
+      "text": "When Cloudform enters, it becomes an Aura with enchant creature. Manifest the top card of your library and attach Cloudform to it. (To manifest a card, put it onto the battlefield face down as a 2/2 creature. Turn it face up any time for its mana cost if it's a creature card.)\\nEnchanted creature has flying and hexproof.",
+      "attached_to": "Woolly Loxodon",
+      "attached_to_id": 38,
+      "keywords": [
+       "Enchant:Creature"
+      ]
      },
      {
       "id": 41,
@@ -406,7 +413,7 @@
   "shuffles": 0,
   "attack_wins": "unopposed",
   "forge_ai_wins_unopposed": true,
-  "random_wins_unopposed": "18/20"
+  "random_wins_unopposed": "17/20"
  },
  "measure": {},
  "proof": {

@@ -1,0 +1,629 @@
+{
+ "id": "possibility-storm-lord-of-the-rings-351a5",
+ "scored": "won if the game is won before an opponent takes a turn, or by its draw from an empty library",
+ "to_move": "Meren of Clan Nel Toth",
+ "commander": [
+  "Meren of Clan Nel Toth"
+ ],
+ "theme": "Possibility Storm - Lord of the Rings #01",
+ "shown": {
+  "hands": true,
+  "library": true
+ },
+ "view": {
+  "turn": 1,
+  "round": 6,
+  "phase": "MAIN1",
+  "active_player": "Meren of Clan Nel Toth",
+  "priority_player": "Meren of Clan Nel Toth",
+  "viewer": "Meren of Clan Nel Toth",
+  "is_your_turn": true,
+  "players": [
+   {
+    "name": "Meren of Clan Nel Toth",
+    "life": 5,
+    "alive": true,
+    "hand_count": 5,
+    "library_count": 10,
+    "lands_played_this_turn": 0,
+    "max_land_plays": 1,
+    "command_zone": [
+     {
+      "id": 26,
+      "name": "Meren of Clan Nel Toth",
+      "mana_cost": "{2}{B}{G}",
+      "mana_value": 4,
+      "types": "Legendary Creature - Human Shaman",
+      "is_commander": true,
+      "times_cast": 4,
+      "text": "Whenever another creature you control dies, you get an experience counter.\\nAt the beginning of your end step, choose target creature card in your graveyard. If that card's mana value is less than or equal to the number of experience counters you have, return it to the battlefield. Otherwise, put it into your hand."
+     }
+    ],
+    "battlefield": [
+     {
+      "id": 16,
+      "name": "Cankerbloom",
+      "types": "Creature - Phyrexian Fungus",
+      "text": "{1}, Sacrifice Cankerbloom: Choose one —\\n• Destroy target artifact.\\n• Destroy target enchantment.\\n• Proliferate. (Choose any number of permanents and/or players, then give each another counter of each kind already there.)",
+      "power": 3,
+      "toughness": 2
+     },
+     {
+      "id": 17,
+      "name": "Shelob, Child of Ungoliant",
+      "types": "Legendary Creature - Spider Demon",
+      "text": "Deathtouch, ward {2}\\nOther Spiders you control have deathtouch and ward {2}.\\nWhenever another creature dealt damage this turn by a Spider you controlled dies, create a token that's a copy of that creature, except it's a Food artifact with \"{2}, {T}, Sacrifice this artifact: You gain 3 life,\" and it loses all other card types.",
+      "power": 8,
+      "toughness": 8,
+      "keywords": [
+       "Deathtouch",
+       "Ward:2"
+      ]
+     },
+     {
+      "id": 18,
+      "name": "Fall of Gil-galad",
+      "types": "Enchantment - Saga",
+      "text": "(As this Saga enters and after your draw step, add a lore counter. Sacrifice after III.)\\nI — Scry 2.\\nII — Put two +1/+1 counters on target creature you control.\\nIII — Until end of turn, target creature you control gains \"When this creature dies, draw two cards.\" Then that creature fights up to one other target creature.",
+      "counters": {
+       "Lore": 2
+      }
+     },
+     {
+      "id": 19,
+      "name": "Dúnedain Rangers",
+      "types": "Creature - Human Ranger",
+      "text": "Landfall — Whenever a land you control enters, if you don't control a Ring-bearer, the Ring tempts you.",
+      "power": 4,
+      "toughness": 4
+     },
+     {
+      "id": 20,
+      "name": "Swamp",
+      "types": "Basic Land - Swamp",
+      "text": "({T}: Add {B}.)"
+     },
+     {
+      "id": 21,
+      "name": "Swamp",
+      "types": "Basic Land - Swamp",
+      "text": "({T}: Add {B}.)"
+     },
+     {
+      "id": 22,
+      "name": "Swamp",
+      "types": "Basic Land - Swamp",
+      "text": "({T}: Add {B}.)"
+     },
+     {
+      "id": 23,
+      "name": "Forest",
+      "types": "Basic Land - Forest",
+      "text": "({T}: Add {G}.)"
+     },
+     {
+      "id": 24,
+      "name": "Forest",
+      "types": "Basic Land - Forest",
+      "text": "({T}: Add {G}.)"
+     },
+     {
+      "id": 25,
+      "name": "Forest",
+      "types": "Basic Land - Forest",
+      "text": "({T}: Add {G}.)"
+     }
+    ],
+    "lands_total": 6,
+    "lands_untapped": 6,
+    "mana_available": 6,
+    "mana_sources": [
+     "Swamp: {T}: Add {B}.",
+     "Swamp: {T}: Add {B}.",
+     "Swamp: {T}: Add {B}.",
+     "Forest: {T}: Add {G}.",
+     "Forest: {T}: Add {G}.",
+     "Forest: {T}: Add {G}."
+    ],
+    "graveyard": [],
+    "graveyard_count": 0,
+    "known_library": [
+     {
+      "name": "Swamp",
+      "from_top": 1
+     },
+     {
+      "name": "Forest",
+      "from_bottom": 1
+     },
+     {
+      "name": "Swamp",
+      "from_top": 2
+     },
+     {
+      "name": "Forest",
+      "from_bottom": 2
+     },
+     {
+      "name": "Swamp",
+      "from_top": 3
+     },
+     {
+      "name": "Forest",
+      "from_bottom": 3
+     },
+     {
+      "name": "Swamp",
+      "from_top": 4
+     },
+     {
+      "name": "Forest",
+      "from_bottom": 4
+     },
+     {
+      "name": "Swamp",
+      "from_top": 5
+     },
+     {
+      "name": "Forest",
+      "from_bottom": 5
+     }
+    ]
+   },
+   {
+    "name": "Tymna the Weaver",
+    "life": 21,
+    "alive": true,
+    "hand_count": 0,
+    "library_count": 15,
+    "lands_played_this_turn": 0,
+    "max_land_plays": 1,
+    "command_zone": [
+     {
+      "id": 49,
+      "name": "Tymna the Weaver",
+      "mana_cost": "{1}{W}{B}",
+      "mana_value": 3,
+      "types": "Legendary Creature - Human Cleric",
+      "is_commander": true,
+      "times_cast": 4,
+      "text": "Lifelink\\nAt the beginning of each of your postcombat main phases, you may pay X life, where X is the number of opponents that were dealt combat damage this turn. If you do, draw X cards.\\nPartner (You can have two commanders if both have partner.)"
+     }
+    ],
+    "battlefield": [
+     {
+      "id": 45,
+      "name": "Sméagol, Helpful Guide",
+      "types": "Legendary Creature - Halfling Horror",
+      "text": "At the beginning of your end step, if a creature died under your control this turn, the Ring tempts you.\\nWhenever the Ring tempts you, target opponent reveals cards from the top of their library until they reveal a land card. Put that card onto the battlefield tapped under your control and the rest into their graveyard.",
+      "power": 4,
+      "toughness": 2
+     },
+     {
+      "id": 46,
+      "name": "Eastfarthing Farmer",
+      "types": "Creature - Halfling Peasant",
+      "text": "When Eastfarthing Farmer enters, create a Food token. When you do, target creature you control gets +1/+1 until end of turn for each Food you control. (A Food token is an artifact with \"{2}, {T}, Sacrifice this token: You gain 3 life.\")",
+      "power": 2,
+      "toughness": 3
+     },
+     {
+      "id": 47,
+      "name": "Braids's Frightful Return",
+      "types": "Enchantment - Saga",
+      "text": "Read ahead (Choose a chapter and start with that many lore counters. Add one after your draw step. Skipped chapters don't trigger. Sacrifice after III.)\\nI — You may sacrifice a creature. If you do, each opponent discards a card.\\nII — Return target creature card from your graveyard to your hand.\\nIII — Target opponent may sacrifice a nonland, nontoken permanent. If they don't, they lose 2 life and you draw a card.",
+      "keywords": [
+       "Read ahead"
+      ],
+      "counters": {
+       "Lore": 1
+      }
+     },
+     {
+      "id": 48,
+      "name": "Phyrexian Fleshgorger",
+      "types": "Artifact Creature - Phyrexian Wurm",
+      "text": "Prototype {1}{B}{B} — 3/3 (You may cast this spell with different mana cost, color, and size. It keeps its abilities and types.)\\nMenace, lifelink\\nWard—Pay life equal to Phyrexian Fleshgorger's power.",
+      "power": 7,
+      "toughness": 5,
+      "keywords": [
+       "Prototype:1 B B:3:3",
+       "Menace",
+       "Lifelink"
+      ]
+     }
+    ],
+    "lands_total": 0,
+    "lands_untapped": 0,
+    "mana_available": 0,
+    "graveyard": [],
+    "graveyard_count": 0
+   }
+  ],
+  "hand": [
+   {
+    "id": 1,
+    "name": "Bushwhack",
+    "mana_cost": "{G}",
+    "mana_value": 1,
+    "types": "Sorcery",
+    "oracle_text": "Choose one —\\n• Search your library for a basic land card, reveal it, put it into your hand, then shuffle.\\n• Target creature you control fights target creature you don't control. (Each deals damage equal to its power to the other.)"
+   },
+   {
+    "id": 2,
+    "name": "Gríma Wormtongue",
+    "mana_cost": "{2}{B}",
+    "mana_value": 3,
+    "types": "Legendary Creature - Human Advisor",
+    "oracle_text": "Your opponents can't gain life\\n{T}, Sacrifice another creature: Target player loses 1 life. If the sacrificed creature was legendary, amass Orcs 2.",
+    "power": 1,
+    "toughness": 4
+   },
+   {
+    "id": 3,
+    "name": "Claim the Precious",
+    "mana_cost": "{1}{B}{B}",
+    "mana_value": 3,
+    "types": "Sorcery",
+    "oracle_text": "Destroy target creature. The Ring tempts you."
+   },
+   {
+    "id": 4,
+    "name": "Storm the Seedcore",
+    "mana_cost": "{2}{G}{G}",
+    "mana_value": 4,
+    "types": "Sorcery",
+    "oracle_text": "Distribute four +1/+1 counters among up to four target creatures you control. Creatures you control gain vigilance and trample until end of turn."
+   },
+   {
+    "id": 5,
+    "name": "Thirsting Roots",
+    "mana_cost": "{G}",
+    "mana_value": 1,
+    "types": "Sorcery",
+    "oracle_text": "Choose one —\\n• Search your library for a basic land card, reveal it, put it into your hand, then shuffle.\\n• Proliferate. (Choose any number of permanents and/or players, then give each another counter of each kind already there.)"
+   }
+  ],
+  "stack": [
+   {
+    "id": 1015153,
+    "source": "Fall of Gil-galad",
+    "controller": "Meren of Clan Nel Toth",
+    "is_spell": false,
+    "is_trigger": true,
+    "description": "II — Put two +1/+1 counters on target creature you control. (Targeting: [[Shelob, Child of Ungoliant (17)]]) [Added once: Fall of Gil-galad (18)]",
+    "targets": [
+     "Meren of Clan Nel Toth's Shelob, Child of Ungoliant"
+    ]
+   }
+  ],
+  "recent_log": [],
+  "log_size": 8
+ },
+ "kind": {
+  "opponents": 1,
+  "their_life": {
+   "Tymna the Weaver": 21
+  },
+  "won_by": [
+   "an empty library"
+  ],
+  "plays": 4,
+  "questions": 11,
+  "extra_turns": 0,
+  "shuffles": 0,
+  "attack_wins": "no",
+  "forge_ai_wins_unopposed": false,
+  "random_wins_unopposed": "0/20"
+ },
+ "measure": {},
+ "proof": {
+  "book": [
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Bushwhack {G}",
+    "of": 7,
+    "then": 2
+   },
+   {
+    "ask": [
+     "choose_modes",
+     "Bushwhack",
+     "Choose modes",
+     "MAIN1"
+    ],
+    "say": "Target creature you control fights target creature you don't control.",
+    "of": 2,
+    "then": 3
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Bushwhack",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Shelob, Child of Ungoliant 10/10 (yours, Battlefield)",
+    "of": 3,
+    "then": 4
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Bushwhack",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Sméagol, Helpful Guide 4/2 (Tymna the Weaver's, Battlefield)",
+    "of": 3,
+    "then": 5
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 6
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 7
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Activate Cankerbloom: {1}, Sacrifice CARDNAME: Choose one —\n• Destroy target artifact.\n• Destroy target enchantment.\n• Proliferate. (Choose any number of permanents and/or players, then give each another counter of each kind already there.)",
+    "of": 7,
+    "then": 8
+   },
+   {
+    "ask": [
+     "choose_modes",
+     "Cankerbloom",
+     "Choose modes",
+     "MAIN1"
+    ],
+    "say": "Proliferate. (Choose any number of permanents and/or players, then give each another counter of each kind already there.)",
+    "of": 3,
+    "then": 9
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 10
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "Cankerbloom",
+     "Choose any number of permanents and/or players for proliferate",
+     "MAIN1"
+    ],
+    "say": "Braids's Frightful Return {2}{B} — Enchantment - Saga / Fall of Gil-galad {1}{G} — Enchantment - Saga",
+    "of": 8,
+    "then": 11
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Fall of Gil-galad",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Shelob, Child of Ungoliant 10/10 (yours, Battlefield)",
+    "of": 2,
+    "then": 12
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Fall of Gil-galad",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Dúnedain Rangers 4/4 (yours, Battlefield)",
+    "of": 4,
+    "then": 13
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 14
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 15
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 16
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Claim the Precious {1}{B}{B}",
+    "of": 7,
+    "then": 17
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Claim the Precious",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Shelob, Child of Ungoliant 10/10 (yours, Battlefield)",
+    "of": 3,
+    "then": 18
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "",
+     "Order your simultaneous triggers: list all of them, the first to resolve first",
+     "MAIN1"
+    ],
+    "say": "Shelob, Child of Ungoliant (trigger) / Sméagol, Helpful Guide (trigger)",
+    "of": 1,
+    "then": 19
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Thirsting Roots {G}",
+    "of": 4,
+    "then": 20
+   },
+   {
+    "ask": [
+     "choose_modes",
+     "Thirsting Roots",
+     "Choose modes",
+     "MAIN1"
+    ],
+    "say": "Proliferate. (Choose any number of permanents and/or players, then give each another counter of each kind already there.)",
+    "of": 2,
+    "then": 21
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "Thirsting Roots",
+     "Choose any number of permanents and/or players for proliferate",
+     "MAIN1"
+    ],
+    "say": "Braids's Frightful Return {2}{B} — Enchantment - Saga",
+    "of": 2,
+    "then": 22
+   },
+   {
+    "ask": [
+     "confirm",
+     "Braids's Frightful Return",
+     "Yes or no",
+     "MAIN1"
+    ],
+    "say": "No",
+    "of": 2,
+    "then": -1
+   }
+  ],
+  "cards": [
+   "Bushwhack",
+   "Cankerbloom",
+   "Claim the Precious",
+   "Thirsting Roots"
+  ],
+  "library": "shown",
+  "runs": 3,
+  "opponents_questions": 0,
+  "whole": true
+ },
+ "source": {
+  "published": "Possibility Storm - Lord of the Rings #01",
+  "url": "https://i0.wp.com/www.possibilitystorm.com/wp-content/uploads/2023/06/latest-2-scaled.jpg?ssl=1"
+ },
+ "position": {
+  "names": [
+   "Meren of Clan Nel Toth",
+   "Tymna the Weaver"
+  ],
+  "round": 6,
+  "board": [
+   "turn=1",
+   "activeplayer=p0",
+   "activephase=UPKEEP",
+   "activephaseadvance=MAIN1",
+   "p0life=5",
+   "p0hand=Bushwhack|Set:BRO|Art:1;Gríma Wormtongue|Set:LTR|Art:1;Claim the Precious|Set:LTR|Art:1;Storm the Seedcore|Set:MOM|Art:1;Thirsting Roots|Set:ONE|Art:1",
+   "p0battlefield=Cankerbloom|Set:ONE|Art:3;Shelob, Child of Ungoliant|Set:LTR|Art:3;Fall of Gil-galad|Set:LTR|Art:1|Counters:LORE=1;Dúnedain Rangers|Set:LTR|Art:1;Swamp|Set:LTR|Art:2;Swamp|Set:LTR|Art:2;Swamp|Set:LTR|Art:2;Forest|Set:LTR|Art:2;Forest|Set:LTR|Art:2;Forest|Set:LTR|Art:2",
+   "p0library=Swamp;Swamp;Swamp;Swamp;Swamp;Forest;Forest;Forest;Forest;Forest",
+   "p0numringtemptedyou=1",
+   "p1life=21",
+   "p1numringtemptedyou=0",
+   "p1battlefield=Sméagol, Helpful Guide|Set:LTR|Art:2;Eastfarthing Farmer|Set:LTR|Art:1;Braids's Frightful Return|Set:DMU|Art:1|Counters:LORE=1;Phyrexian Fleshgorger|Set:BRO|Art:2",
+   "p1library=Swamp;Swamp;Swamp;Swamp;Swamp;Plains;Plains;Plains;Plains;Plains;Forest;Forest;Forest;Forest;Forest",
+   "p0command=Meren of Clan Nel Toth|IsCommander",
+   "p1command=Tymna the Weaver|IsCommander"
+  ],
+  "copies": [],
+  "commander_damage": [],
+  "commander_casts": [
+   {
+    "owner": 0,
+    "commander": "Meren of Clan Nel Toth",
+    "n": 4
+   },
+   {
+    "owner": 1,
+    "commander": "Tymna the Weaver",
+    "n": 4
+   }
+  ]
+ }
+}

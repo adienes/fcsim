@@ -1,0 +1,1391 @@
+{
+ "id": "let-me-introduce-you-to-my-little-friend-7b6ba",
+ "scored": "won if the game is won before an opponent takes a turn, or by its draw from an empty library",
+ "to_move": "Riku of Two Reflections",
+ "commander": [
+  "Riku of Two Reflections"
+ ],
+ "theme": "Let Me Introduce You to My Little Friend…",
+ "shown": {
+  "hands": true,
+  "library": true
+ },
+ "view": {
+  "turn": 1,
+  "round": 6,
+  "phase": "MAIN1",
+  "active_player": "Riku of Two Reflections",
+  "priority_player": "Riku of Two Reflections",
+  "viewer": "Riku of Two Reflections",
+  "is_your_turn": true,
+  "players": [
+   {
+    "name": "Riku of Two Reflections",
+    "life": 40,
+    "alive": true,
+    "hand_count": 5,
+    "library_count": 90,
+    "lands_played_this_turn": 0,
+    "max_land_plays": 1,
+    "command_zone": [
+     {
+      "id": 101,
+      "name": "Riku of Two Reflections",
+      "mana_cost": "{2}{G}{U}{R}",
+      "mana_value": 5,
+      "types": "Legendary Creature - Human Wizard",
+      "is_commander": true,
+      "times_cast": 4,
+      "text": "Whenever you cast an instant or sorcery spell, you may pay {U}{R}. If you do, copy that spell. You may choose new targets for the copy.\\nWhenever another nontoken creature you control enters, you may pay {G}{U}. If you do, create a token that's a copy of that creature."
+     }
+    ],
+    "battlefield": [
+     {
+      "id": 96,
+      "name": "Forest",
+      "types": "Basic Land - Forest",
+      "text": "({T}: Add {G}.)"
+     },
+     {
+      "id": 97,
+      "name": "Mountain",
+      "types": "Basic Land - Mountain",
+      "text": "({T}: Add {R}.)"
+     },
+     {
+      "id": 98,
+      "name": "Island",
+      "types": "Basic Land - Island",
+      "text": "({T}: Add {U}.)"
+     },
+     {
+      "id": 99,
+      "name": "Wild Pair",
+      "types": "Enchantment",
+      "text": "Whenever a creature enters, if you cast it from your hand, you may search your library for a creature card with the same total power and toughness, put it onto the battlefield, then shuffle."
+     },
+     {
+      "id": 100,
+      "name": "Animar, Soul of Elements",
+      "types": "Legendary Creature - Elemental",
+      "text": "Protection from white and from black\\nWhenever you cast a creature spell, put a +1/+1 counter on Animar, Soul of Elements.\\nCreature spells you cast cost {1} less to cast for each +1/+1 counter on Animar.",
+      "power": 1,
+      "toughness": 1,
+      "keywords": [
+       "Protection from white",
+       "Protection from black"
+      ]
+     }
+    ],
+    "lands_total": 3,
+    "lands_untapped": 3,
+    "mana_available": 3,
+    "mana_sources": [
+     "Forest: {T}: Add {G}.",
+     "Mountain: {T}: Add {R}.",
+     "Island: {T}: Add {U}."
+    ],
+    "graveyard": [],
+    "graveyard_count": 0,
+    "known_library": [
+     {
+      "name": "Acidic Slime",
+      "from_top": 1
+     },
+     {
+      "name": "Tree of Tales",
+      "from_bottom": 1
+     },
+     {
+      "name": "Aethersnipe",
+      "from_top": 2
+     },
+     {
+      "name": "Soaring Seacliff",
+      "from_bottom": 2
+     },
+     {
+      "name": "Anger",
+      "from_top": 3
+     },
+     {
+      "name": "Smoldering Spires",
+      "from_bottom": 3
+     },
+     {
+      "name": "Artisan of Kozilek",
+      "from_top": 4
+     },
+     {
+      "name": "Seat of the Synod",
+      "from_bottom": 4
+     },
+     {
+      "name": "Avatar of Slaughter",
+      "from_top": 5
+     },
+     {
+      "name": "Great Furnace",
+      "from_bottom": 5
+     },
+     {
+      "name": "Azusa, Lost but Seeking",
+      "from_top": 6
+     },
+     {
+      "name": "Mountain",
+      "from_bottom": 6
+     },
+     {
+      "name": "Birds of Paradise",
+      "from_top": 7
+     },
+     {
+      "name": "Mountain",
+      "from_bottom": 7
+     },
+     {
+      "name": "Blightsteel Colossus",
+      "from_top": 8
+     },
+     {
+      "name": "Mountain",
+      "from_bottom": 8
+     },
+     {
+      "name": "Borderland Ranger",
+      "from_top": 9
+     },
+     {
+      "name": "Mountain",
+      "from_bottom": 9
+     },
+     {
+      "name": "Brutalizer Exarch",
+      "from_top": 10
+     },
+     {
+      "name": "Mountain",
+      "from_bottom": 10
+     },
+     {
+      "name": "Champion of Lambholt",
+      "from_top": 11
+     },
+     {
+      "name": "Mountain",
+      "from_bottom": 11
+     },
+     {
+      "name": "Civic Wayfinder",
+      "from_top": 12
+     },
+     {
+      "name": "Mountain",
+      "from_bottom": 12
+     },
+     {
+      "name": "Craterhoof Behemoth",
+      "from_top": 13
+     },
+     {
+      "name": "Mountain",
+      "from_bottom": 13
+     },
+     {
+      "name": "Cunning Sparkmage",
+      "from_top": 14
+     },
+     {
+      "name": "Mountain",
+      "from_bottom": 14
+     },
+     {
+      "name": "Deadwood Treefolk",
+      "from_top": 15
+     },
+     {
+      "name": "Island",
+      "from_bottom": 15
+     },
+     {
+      "name": "Deceiver Exarch",
+      "from_top": 16
+     },
+     {
+      "name": "Island",
+      "from_bottom": 16
+     },
+     {
+      "name": "Eternal Witness",
+      "from_top": 17
+     },
+     {
+      "name": "Island",
+      "from_bottom": 17
+     },
+     {
+      "name": "Farhaven Elf",
+      "from_top": 18
+     },
+     {
+      "name": "Island",
+      "from_bottom": 18
+     },
+     {
+      "name": "Fauna Shaman",
+      "from_top": 19
+     },
+     {
+      "name": "Island",
+      "from_bottom": 19
+     },
+     {
+      "name": "Frost Titan",
+      "from_top": 20
+     },
+     {
+      "name": "Island",
+      "from_bottom": 20
+     },
+     {
+      "name": "Immolating Souleater",
+      "from_top": 21
+     },
+     {
+      "name": "Island",
+      "from_bottom": 21
+     },
+     {
+      "name": "Indrik Stomphowler",
+      "from_top": 22
+     },
+     {
+      "name": "Island",
+      "from_bottom": 22
+     },
+     {
+      "name": "Inferno Titan",
+      "from_top": 23
+     },
+     {
+      "name": "Forest",
+      "from_bottom": 23
+     },
+     {
+      "name": "Ingot Chewer",
+      "from_top": 24
+     },
+     {
+      "name": "Forest",
+      "from_bottom": 24
+     },
+     {
+      "name": "Jin-Gitaxias, Core Augur",
+      "from_top": 25
+     },
+     {
+      "name": "Forest",
+      "from_bottom": 25
+     },
+     {
+      "name": "Kiki-Jiki, Mirror Breaker",
+      "from_top": 26
+     },
+     {
+      "name": "Forest",
+      "from_bottom": 26
+     },
+     {
+      "name": "Krosan Wayfarer",
+      "from_top": 27
+     },
+     {
+      "name": "Forest",
+      "from_bottom": 27
+     },
+     {
+      "name": "Llanowar Elves",
+      "from_top": 28
+     },
+     {
+      "name": "Forest",
+      "from_bottom": 28
+     },
+     {
+      "name": "Lotus Cobra",
+      "from_top": 29
+     },
+     {
+      "name": "Forest",
+      "from_bottom": 29
+     },
+     {
+      "name": "Man-o'-War",
+      "from_top": 30
+     },
+     {
+      "name": "Forest",
+      "from_bottom": 30
+     },
+     {
+      "name": "Memnite",
+      "from_top": 31
+     },
+     {
+      "name": "Forest",
+      "from_bottom": 31
+     },
+     {
+      "name": "Moltensteel Dragon",
+      "from_top": 32
+     },
+     {
+      "name": "Forest",
+      "from_bottom": 32
+     },
+     {
+      "name": "Nullstone Gargoyle",
+      "from_top": 33
+     },
+     {
+      "name": "Forest",
+      "from_bottom": 33
+     },
+     {
+      "name": "Ondu Giant",
+      "from_top": 34
+     },
+     {
+      "name": "Forest",
+      "from_bottom": 34
+     },
+     {
+      "name": "Peregrine Drake",
+      "from_top": 35
+     },
+     {
+      "name": "Sol Ring",
+      "from_bottom": 35
+     },
+     {
+      "name": "Phantasmal Image",
+      "from_top": 36
+     },
+     {
+      "name": "Simic Signet",
+      "from_bottom": 36
+     },
+     {
+      "name": "Phyrexian Metamorph",
+      "from_top": 37
+     },
+     {
+      "name": "Izzet Signet",
+      "from_bottom": 37
+     },
+     {
+      "name": "Colossal Dreadmaw",
+      "from_top": 38
+     },
+     {
+      "name": "Gruul Signet",
+      "from_bottom": 38
+     },
+     {
+      "name": "Primordial Hydra",
+      "from_top": 39
+     },
+     {
+      "name": "Expedition Map",
+      "from_bottom": 39
+     },
+     {
+      "name": "Steel Hellkite",
+      "from_top": 40
+     },
+     {
+      "name": "Basilisk Collar",
+      "from_bottom": 40
+     },
+     {
+      "name": "Sylvan Ranger",
+      "from_top": 41
+     },
+     {
+      "name": "Argentum Armor",
+      "from_bottom": 41
+     },
+     {
+      "name": "Terastodon",
+      "from_top": 42
+     },
+     {
+      "name": "Wood Elves",
+      "from_bottom": 42
+     },
+     {
+      "name": "Tidespout Tyrant",
+      "from_top": 43
+     },
+     {
+      "name": "Vorinclex, Voice of Hunger",
+      "from_bottom": 43
+     },
+     {
+      "name": "Treasure Mage",
+      "from_top": 44
+     },
+     {
+      "name": "Viridian Shaman",
+      "from_bottom": 44
+     },
+     {
+      "name": "Urabrask the Hidden",
+      "from_top": 45
+     },
+     {
+      "name": "Veteran Explorer",
+      "from_bottom": 45
+     }
+    ]
+   },
+   {
+    "name": "Prosper",
+    "life": 40,
+    "alive": true,
+    "hand_count": 0,
+    "library_count": 10,
+    "lands_played_this_turn": 0,
+    "max_land_plays": 1,
+    "command_zone": [
+     {
+      "id": 120,
+      "name": "Prosper, Tome-Bound",
+      "mana_cost": "{2}{B}{R}",
+      "mana_value": 4,
+      "types": "Legendary Creature - Tiefling Warlock",
+      "is_commander": true,
+      "times_cast": 4,
+      "text": "Deathtouch\\nMystic Arcanum — At the beginning of your end step, exile the top card of your library. Until the end of your next turn, you may play that card.\\nPact Boon — Whenever you play a card from exile, create a Treasure token."
+     }
+    ],
+    "battlefield": [
+     {
+      "id": 114,
+      "name": "Island",
+      "types": "Basic Land - Island",
+      "text": "({T}: Add {U}.)",
+      "tapped": true
+     },
+     {
+      "id": 115,
+      "name": "Mountain",
+      "types": "Basic Land - Mountain",
+      "text": "({T}: Add {R}.)",
+      "tapped": true
+     },
+     {
+      "id": 116,
+      "name": "Mountain",
+      "types": "Basic Land - Mountain",
+      "text": "({T}: Add {R}.)",
+      "tapped": true
+     },
+     {
+      "id": 117,
+      "name": "Sol Ring",
+      "types": "Artifact",
+      "text": "{T}: Add {C}{C}.",
+      "tapped": true
+     },
+     {
+      "id": 118,
+      "name": "Ulamog, the Infinite Gyre",
+      "types": "Legendary Creature - Eldrazi",
+      "text": "When you cast this spell, destroy target permanent.\\nIndestructible\\nAnnihilator 4 (Whenever this creature attacks, defending player sacrifices four permanents.)\\nWhen Ulamog, the Infinite Gyre is put into a graveyard from anywhere, its owner shuffles their graveyard into their library.",
+      "power": 10,
+      "toughness": 10,
+      "equipped_by": [
+       "Whispersilk Cloak"
+      ],
+      "keywords": [
+       "Indestructible",
+       "Annihilator:4",
+       "Shroud"
+      ]
+     },
+     {
+      "id": 119,
+      "name": "Whispersilk Cloak",
+      "types": "Artifact - Equipment",
+      "text": "Equipped creature can't be blocked and has shroud. (It can't be the target of spells or abilities.)\\nEquip {2}",
+      "attached_to": "Ulamog, the Infinite Gyre",
+      "attached_to_id": 118,
+      "keywords": [
+       "Equip:2"
+      ]
+     }
+    ],
+    "lands_total": 3,
+    "lands_untapped": 0,
+    "mana_available": 0,
+    "graveyard": [],
+    "graveyard_count": 0
+   }
+  ],
+  "hand": [
+   {
+    "id": 1,
+    "name": "Trinket Mage",
+    "mana_cost": "{2}{U}",
+    "mana_value": 3,
+    "types": "Creature - Human Wizard",
+    "oracle_text": "When Trinket Mage enters, you may search your library for an artifact card with mana value 1 or less, reveal that card, put it into your hand, then shuffle.",
+    "power": 2,
+    "toughness": 2
+   },
+   {
+    "id": 2,
+    "name": "Fierce Empath",
+    "mana_cost": "{2}{G}",
+    "mana_value": 3,
+    "types": "Creature - Elf",
+    "oracle_text": "When Fierce Empath enters, you may search your library for a creature card with mana value 6 or greater, reveal it, put it into your hand, then shuffle.",
+    "power": 1,
+    "toughness": 1
+   },
+   {
+    "id": 3,
+    "name": "Primal Surge",
+    "mana_cost": "{8}{G}{G}",
+    "mana_value": 10,
+    "types": "Sorcery",
+    "oracle_text": "Exile the top card of your library. If it's a permanent card, you may put it onto the battlefield. If you do, repeat this process."
+   },
+   {
+    "id": 4,
+    "name": "Forest",
+    "mana_cost": "no cost",
+    "mana_value": 0,
+    "types": "Basic Land - Forest",
+    "oracle_text": "({T}: Add {G}.)"
+   },
+   {
+    "id": 5,
+    "name": "Island",
+    "mana_cost": "no cost",
+    "mana_value": 0,
+    "types": "Basic Land - Island",
+    "oracle_text": "({T}: Add {U}.)"
+   }
+  ],
+  "stack": [],
+  "recent_log": [],
+  "log_size": 3,
+  "known_texts": {
+   "Acidic Slime": "{3}{G}{G} [Creature - Ooze 2/2] Deathtouch (Any amount of damage this deals to a creature is enough to destroy it.)\\nWhen Acidic Slime enters, destroy target artifact, enchantment, or land.",
+   "Aethersnipe": "{5}{U} [Creature - Elemental 4/4] When Aethersnipe enters, return target nonland permanent to its owner's hand.\\nEvoke {1}{U}{U} (You may cast this spell for its evoke cost. If you do, it's sacrificed when it enters.)",
+   "Anger": "{3}{R} [Creature - Incarnation 2/2] Haste\\nAs long as Anger is in your graveyard and you control a Mountain, creatures you control have haste.",
+   "Artisan of Kozilek": "{9} [Creature - Eldrazi 10/9] When you cast this spell, you may return target creature card from your graveyard to the battlefield.\\nAnnihilator 2 (Whenever this creature attacks, defending player sacrifices two permanents.)",
+   "Avatar of Slaughter": "{6}{R}{R} [Creature - Avatar 8/8] All creatures have double strike and attack each combat if able.",
+   "Azusa, Lost but Seeking": "{2}{G} [Legendary Creature - Human Monk 1/2] You may play two additional lands on each of your turns.",
+   "Birds of Paradise": "{G} [Creature - Bird 0/1] Flying\\n{T}: Add one mana of any color.",
+   "Blightsteel Colossus": "{12} [Artifact Creature - Phyrexian Golem 11/11] Trample, infect, indestructible\\nIf Blightsteel Colossus would be put into a graveyard from anywhere, reveal Blightsteel Colossus and shuffle it into its owner's library instead.",
+   "Borderland Ranger": "{2}{G} [Creature - Human Scout Ranger 2/2] When Borderland Ranger enters, you may search your library for a basic land card, reveal it, put it into your hand, then shuffle.",
+   "Brutalizer Exarch": "{5}{G} [Creature - Phyrexian Cleric 3/3] When Brutalizer Exarch enters, choose one —\\n• Search your library for a creature card, reveal it, then shuffle and put that card on top.\\n• Put target noncreature permanent on the bottom of its owner's library.",
+   "Champion of Lambholt": "{1}{G}{G} [Creature - Human Warrior 1/1] Creatures with power less than Champion of Lambholt's power can't block creatures you control.\\nWhenever another creature you control enters, put a +1/+1 counter on Champion of Lambholt.",
+   "Civic Wayfinder": "{2}{G} [Creature - Elf Druid Warrior 2/2] When Civic Wayfinder enters, you may search your library for a basic land card, reveal it, put it into your hand, then shuffle.",
+   "Craterhoof Behemoth": "{5}{G}{G}{G} [Creature - Beast 5/5] Haste\\nWhen Craterhoof Behemoth enters, creatures you control gain trample and get +X/+X until end of turn, where X is the number of creatures you control.",
+   "Cunning Sparkmage": "{2}{R} [Creature - Human Shaman 0/1] Haste\\n{T}: Cunning Sparkmage deals 1 damage to any target.",
+   "Deadwood Treefolk": "{5}{G} [Creature - Treefolk 3/6] Vanishing 3 (This creature enters with three time counters on it. At the beginning of your upkeep, remove a time counter from it. When the last is removed, sacrifice it.)\\nWhen Deadwood Treefolk enters or leaves the battlefield, return another target creature card from your graveyard to your hand.",
+   "Deceiver Exarch": "{2}{U} [Creature - Phyrexian Cleric 1/4] Flash (You may cast this spell any time you could cast an instant.)\\nWhen Deceiver Exarch enters, choose one —\\n• Untap target permanent you control.\\n• Tap target permanent an opponent controls.",
+   "Eternal Witness": "{1}{G}{G} [Creature - Human Shaman 2/1] When Eternal Witness enters, you may return target card from your graveyard to your hand.",
+   "Farhaven Elf": "{2}{G} [Creature - Elf Druid 1/1] When Farhaven Elf enters, you may search your library for a basic land card, put it onto the battlefield tapped, then shuffle.",
+   "Fauna Shaman": "{1}{G} [Creature - Elf Shaman 2/2] {G}, {T}, Discard a creature card: Search your library for a creature card, reveal it, put it into your hand, then shuffle.",
+   "Frost Titan": "{4}{U}{U} [Creature - Giant 6/6] Whenever Frost Titan becomes the target of a spell or ability an opponent controls, counter that spell or ability unless its controller pays {2}.\\nWhenever Frost Titan enters or attacks, tap target permanent. It doesn't untap during its controller's next untap step.",
+   "Immolating Souleater": "{2} [Artifact Creature - Phyrexian Dog 1/1] {R/P}: Immolating Souleater gets +1/+0 until end of turn. ({R/P} can be paid with either {R} or 2 life.)",
+   "Indrik Stomphowler": "{4}{G} [Creature - Beast 4/4] When Indrik Stomphowler enters, destroy target artifact or enchantment.",
+   "Inferno Titan": "{4}{R}{R} [Creature - Giant 6/6] {R}: Inferno Titan gets +1/+0 until end of turn.\\nWhenever Inferno Titan enters or attacks, it deals 3 damage divided as you choose among one, two, or three targets.",
+   "Ingot Chewer": "{4}{R} [Creature - Elemental 3/3] When Ingot Chewer enters, destroy target artifact.\\nEvoke {R} (You may cast this spell for its evoke cost. If you do, it's sacrificed when it enters.)",
+   "Jin-Gitaxias, Core Augur": "{8}{U}{U} [Legendary Creature - Phyrexian Praetor 5/4] Flash\\nAt the beginning of your end step, draw seven cards.\\nEach opponent's maximum hand size is reduced by seven.",
+   "Kiki-Jiki, Mirror Breaker": "{2}{R}{R}{R} [Legendary Creature - Goblin Shaman 2/2] Haste\\n{T}: Create a token that's a copy of target nonlegendary creature you control, except it has haste. Sacrifice it at the beginning of the next end step.",
+   "Krosan Wayfarer": "{G} [Creature - Human Druid 1/1] Sacrifice Krosan Wayfarer: You may put a land card from your hand onto the battlefield.",
+   "Llanowar Elves": "{G} [Creature - Elf Druid 1/1] {T}: Add {G}.",
+   "Lotus Cobra": "{1}{G} [Creature - Snake 2/1] Landfall — Whenever a land you control enters, add one mana of any color.",
+   "Man-o'-War": "{2}{U} [Creature - Jellyfish 2/2] When Man-o'-War enters, return target creature to its owner's hand.",
+   "Memnite": "{0} [Artifact Creature - Construct 1/1] ",
+   "Moltensteel Dragon": "{4}{R/P}{R/P} [Artifact Creature - Phyrexian Dragon 4/4] ({R/P} can be paid with either {R} or 2 life.)\\nFlying\\n{R/P}: Moltensteel Dragon gets +1/+0 until end of turn.",
+   "Nullstone Gargoyle": "{9} [Artifact Creature - Gargoyle 4/5] Flying\\nWhenever the first noncreature spell of a turn is cast, counter that spell.",
+   "Ondu Giant": "{3}{G} [Creature - Giant Druid 2/4] When Ondu Giant enters, you may search your library for a basic land card, put it onto the battlefield tapped, then shuffle.",
+   "Peregrine Drake": "{4}{U} [Creature - Drake 2/3] Flying\\nWhen Peregrine Drake enters, untap up to five lands.",
+   "Phantasmal Image": "{1}{U} [Creature - Illusion 0/0] You may have Phantasmal Image enter as a copy of any creature on the battlefield, except it's an Illusion in addition to its other types and it has \"When this creature becomes the target of a spell or ability, sacrifice it.\"",
+   "Phyrexian Metamorph": "{3}{U/P} [Artifact Creature - Phyrexian Shapeshifter 0/0] ({U/P} can be paid with either {U} or 2 life.)\\nYou may have Phyrexian Metamorph enter as a copy of any artifact or creature on the battlefield, except it's an artifact in addition to its other types.",
+   "Colossal Dreadmaw": "{4}{G}{G} [Creature - Dinosaur 6/6] Trample (This creature can deal excess combat damage to the player or planeswalker it's attacking.)",
+   "Primordial Hydra": "{X}{G}{G} [Creature - Hydra 0/0] Primordial Hydra enters with X +1/+1 counters on it.\\nAt the beginning of your upkeep, double the number of +1/+1 counters on Primordial Hydra.\\nPrimordial Hydra has trample as long as it has ten or more +1/+1 counters on it.",
+   "Steel Hellkite": "{6} [Artifact Creature - Dragon 5/5] Flying\\n{2}: Steel Hellkite gets +1/+0 until end of turn.\\n{X}: Destroy each nonland permanent with mana value X whose controller was dealt combat damage by Steel Hellkite this turn. Activate only once each turn.",
+   "Sylvan Ranger": "{1}{G} [Creature - Elf Scout Ranger 1/1] When Sylvan Ranger enters, you may search your library for a basic land card, reveal it, put it into your hand, then shuffle.",
+   "Terastodon": "{6}{G}{G} [Creature - Elephant 9/9] When Terastodon enters, you may destroy up to three target noncreature permanents. For each permanent put into a graveyard this way, its controller creates a 3/3 green Elephant creature token.",
+   "Tidespout Tyrant": "{5}{U}{U}{U} [Creature - Djinn 5/5] Flying\\nWhenever you cast a spell, return target permanent to its owner's hand.",
+   "Treasure Mage": "{2}{U} [Creature - Human Wizard 2/2] When Treasure Mage enters, you may search your library for an artifact card with mana value 6 or greater, reveal it, put it into your hand, then shuffle.",
+   "Urabrask the Hidden": "{3}{R}{R} [Legendary Creature - Phyrexian Praetor 4/4] Creatures you control have haste.\\nCreatures your opponents control enter tapped.",
+   "Veteran Explorer": "{G} [Creature - Human Soldier Scout 1/1] When Veteran Explorer dies, each player may search their library for up to two basic land cards, put them onto the battlefield, then shuffle.",
+   "Viridian Shaman": "{2}{G} [Creature - Elf Shaman 2/2] When Viridian Shaman enters, destroy target artifact.",
+   "Vorinclex, Voice of Hunger": "{6}{G}{G} [Legendary Creature - Phyrexian Praetor 7/6] Trample\\nWhenever you tap a land for mana, add one mana of any type that land produced.\\nWhenever an opponent taps a land for mana, that land doesn't untap during its controller's next untap step.",
+   "Wood Elves": "{2}{G} [Creature - Elf Scout 1/1] When Wood Elves enters, search your library for a Forest card, put that card onto the battlefield, then shuffle.",
+   "Argentum Armor": "{6} [Artifact - Equipment] Equipped creature gets +6/+6.\\nWhenever equipped creature attacks, destroy target permanent.\\nEquip {6}",
+   "Basilisk Collar": "{1} [Artifact - Equipment] Equipped creature has deathtouch and lifelink.\\nEquip {2}",
+   "Expedition Map": "{1} [Artifact] {2}, {T}, Sacrifice Expedition Map: Search your library for a land card, reveal it, put it into your hand, then shuffle.",
+   "Gruul Signet": "{2} [Artifact] {1}, {T}: Add {R}{G}.",
+   "Izzet Signet": "{2} [Artifact] {1}, {T}: Add {U}{R}.",
+   "Simic Signet": "{2} [Artifact] {1}, {T}: Add {G}{U}.",
+   "Sol Ring": "{1} [Artifact] {T}: Add {C}{C}.",
+   "Great Furnace": "[Artifact Land] {T}: Add {R}.",
+   "Seat of the Synod": "[Artifact Land] (Seat of the Synod isn't a spell.)\\n{T}: Add {U}.",
+   "Smoldering Spires": "[Land] Smoldering Spires enters tapped.\\nWhen Smoldering Spires enters, target creature can't block this turn.\\n{T}: Add {R}.",
+   "Soaring Seacliff": "[Land] Soaring Seacliff enters tapped.\\nWhen Soaring Seacliff enters, target creature gains flying until end of turn.\\n{T}: Add {U}.",
+   "Tree of Tales": "[Artifact Land] (Tree of Tales isn't a spell.)\\n{T}: Add {G}."
+  }
+ },
+ "kind": {
+  "opponents": 1,
+  "their_life": {
+   "Prosper": 40
+  },
+  "won_by": [
+   "combat damage"
+  ],
+  "plays": 10,
+  "questions": 28,
+  "extra_turns": 0,
+  "shuffles": 9,
+  "attack_wins": "no",
+  "forge_ai_wins_unopposed": false,
+  "random_wins_unopposed": "0/20"
+ },
+ "measure": {},
+ "proof": {
+  "book": [
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Trinket Mage {2}{U}",
+    "of": 5,
+    "then": 1
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "",
+     "Order your simultaneous triggers: list all of them, the first to resolve first",
+     "MAIN1"
+    ],
+    "say": "Wild Pair (trigger) / Trinket Mage (trigger)",
+    "of": 1,
+    "then": 2
+   },
+   {
+    "ask": [
+     "confirm",
+     "Wild Pair",
+     "Use this optional triggered ability",
+     "MAIN1"
+    ],
+    "say": "Yes: put it on the stack",
+    "of": 2,
+    "then": 3
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "Wild Pair",
+     "Select a card from your library",
+     "MAIN1"
+    ],
+    "say": "Man-o'-War {2}{U} — Creature - Jellyfish",
+    "of": 10,
+    "then": 4
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Man-o'-War",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Man-o'-War 2/2 (yours, Battlefield)",
+    "of": 3,
+    "then": 5
+   },
+   {
+    "ask": [
+     "confirm",
+     "Trinket Mage",
+     "Use this optional triggered ability",
+     "MAIN1"
+    ],
+    "say": "Yes: put it on the stack",
+    "of": 2,
+    "then": 6
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "Trinket Mage",
+     "Select a card from your library",
+     "MAIN1"
+    ],
+    "say": "Memnite {0} — Artifact Creature - Construct",
+    "of": 8,
+    "then": 7
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Memnite {0}",
+    "of": 4,
+    "then": 8
+   },
+   {
+    "ask": [
+     "confirm",
+     "Wild Pair",
+     "Use this optional triggered ability",
+     "MAIN1"
+    ],
+    "say": "Yes: put it on the stack",
+    "of": 2,
+    "then": 9
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "Wild Pair",
+     "Select a card from your library",
+     "MAIN1"
+    ],
+    "say": "Wood Elves {2}{G} — Creature - Elf Scout",
+    "of": 9,
+    "then": 10
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "Wood Elves",
+     "Select a card from your library",
+     "MAIN1"
+    ],
+    "say": "Forest — Basic Land - Forest (12 copies)",
+    "of": 2,
+    "then": 11
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Fierce Empath {2}{G}",
+    "of": 4,
+    "then": 12
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "",
+     "Order your simultaneous triggers: list all of them, the first to resolve first",
+     "MAIN1"
+    ],
+    "say": "Wild Pair (trigger) / Fierce Empath (trigger)",
+    "of": 1,
+    "then": 13
+   },
+   {
+    "ask": [
+     "confirm",
+     "Wild Pair",
+     "Use this optional triggered ability",
+     "MAIN1"
+    ],
+    "say": "Yes: put it on the stack",
+    "of": 2,
+    "then": 14
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "Wild Pair",
+     "Select a card from your library",
+     "MAIN1"
+    ],
+    "say": "Krosan Wayfarer {G} — Creature - Human Druid",
+    "of": 8,
+    "then": 15
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 16
+   },
+   {
+    "ask": [
+     "confirm",
+     "Fierce Empath",
+     "Use this optional triggered ability",
+     "MAIN1"
+    ],
+    "say": "Yes: put it on the stack",
+    "of": 2,
+    "then": 17
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "Fierce Empath",
+     "Select a card from your library",
+     "MAIN1"
+    ],
+    "say": "Steel Hellkite {6} — Artifact Creature - Dragon",
+    "of": 18,
+    "then": 18
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Play Island",
+    "of": 4,
+    "then": 19
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Man-o'-War {2}{U}",
+    "of": 3,
+    "then": 20
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 21
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 22
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "",
+     "Order your simultaneous triggers: list all of them, the first to resolve first",
+     "MAIN1"
+    ],
+    "say": "Wild Pair (trigger) / Man-o'-War (trigger)",
+    "of": 1,
+    "then": 23
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Man-o'-War",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Memnite 1/1 (yours, Battlefield)",
+    "of": 7,
+    "then": 24
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 25
+   },
+   {
+    "ask": [
+     "confirm",
+     "Wild Pair",
+     "Use this optional triggered ability",
+     "MAIN1"
+    ],
+    "say": "Yes: put it on the stack",
+    "of": 2,
+    "then": 26
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "Wild Pair",
+     "Select a card from your library",
+     "MAIN1"
+    ],
+    "say": "Kiki-Jiki, Mirror Breaker {2}{R}{R}{R} — Legendary Creature - Goblin Shaman",
+    "of": 9,
+    "then": 27
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 28
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Memnite {0}",
+    "of": 4,
+    "then": 29
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 30
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 31
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 32
+   },
+   {
+    "ask": [
+     "confirm",
+     "Wild Pair",
+     "Use this optional triggered ability",
+     "MAIN1"
+    ],
+    "say": "Yes: put it on the stack",
+    "of": 2,
+    "then": 33
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "Wild Pair",
+     "Select a card from your library",
+     "MAIN1"
+    ],
+    "say": "Llanowar Elves {G} — Creature - Elf Druid",
+    "of": 7,
+    "then": 34
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Activate Krosan Wayfarer: Sacrifice CARDNAME: You may put a land card from your hand onto the battlefield.",
+    "of": 3,
+    "then": 35
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 36
+   },
+   {
+    "ask": [
+     "confirm",
+     "Krosan Wayfarer",
+     "Yes or no",
+     "MAIN1"
+    ],
+    "say": "Yes",
+    "of": 2,
+    "then": 37
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "Krosan Wayfarer",
+     "Select a card from your hand",
+     "MAIN1"
+    ],
+    "say": "Forest — Basic Land - Forest",
+    "of": 2,
+    "then": 38
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Steel Hellkite {6}",
+    "of": 3,
+    "then": 39
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 40
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 41
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 42
+   },
+   {
+    "ask": [
+     "confirm",
+     "Wild Pair",
+     "Use this optional triggered ability",
+     "MAIN1"
+    ],
+    "say": "Yes: put it on the stack",
+    "of": 2,
+    "then": 43
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "Wild Pair",
+     "Select a card from your library",
+     "MAIN1"
+    ],
+    "say": "Craterhoof Behemoth {5}{G}{G}{G} — Creature - Beast",
+    "of": 3,
+    "then": 44
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Activate Kiki-Jiki, Mirror Breaker: {T}: Create a token that's a copy of target nonlegendary creature you control, except it has haste. Sacrifice it at the beginning of the next end step.",
+    "of": 3,
+    "then": 45
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Kiki-Jiki, Mirror Breaker",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Craterhoof Behemoth 5/5 (yours, Battlefield)",
+    "of": 8,
+    "then": 46
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 1,
+    "then": 47
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 1,
+    "then": 48
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 1,
+    "then": 49
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority (go on to the next step)",
+    "of": 1,
+    "then": 50
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Animar, Soul of Elements 29/29 [Protection from black, Protection from white, Trample]: Attack Prosper, 40 life, 1 untapped creature(s) / Craterhoof Behemoth 27/27 [Haste, Trample] [token]: Attack Prosper, 40 life, 1 untapped creature(s) / Craterhoof Behemoth 27/27 [Haste, Trample]: Attack Prosper, 40 life, 1 untapped creature(s)",
+    "of": 8,
+    "then": 51
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Pass priority",
+    "of": 1,
+    "then": 52
+   },
+   {
+    "ask": [
+     "declare_blockers",
+     "",
+     "Declare blockers: one choice for each creature that can block",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Ulamog, the Infinite Gyre 10/10 [Annihilator:4, Indestructible, Shroud]: Block Riku of Two Reflections's Animar, Soul of Elements 29/29 [Protection from black, Protection from white, Trample] (attacking you)": 53,
+     "Ulamog, the Infinite Gyre 10/10 [Annihilator:4, Indestructible, Shroud]: Block Riku of Two Reflections's Craterhoof Behemoth 27/27 [Haste, Trample] (attacking you)": 55,
+     "Ulamog, the Infinite Gyre 10/10 [Annihilator:4, Indestructible, Shroud]: Block Riku of Two Reflections's Craterhoof Behemoth 27/27 [Haste, Trample] [token] (attacking you)": 57,
+     "Ulamog, the Infinite Gyre 10/10 [Annihilator:4, Indestructible, Shroud]: Don't block": 59
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pass priority",
+    "of": 1,
+    "then": 54
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Animar, Soul of Elements",
+     "Combat damage: 29 to divide. How much tramples over to Prosper, 40 life?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "0",
+    "of": 20,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pass priority",
+    "of": 1,
+    "then": 56
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Craterhoof Behemoth",
+     "Combat damage: 27 to divide. How much tramples over to Prosper, 40 life?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "0",
+    "of": 18,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pass priority",
+    "of": 1,
+    "then": 58
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Craterhoof Behemoth",
+     "Combat damage: 27 to divide. How much tramples over to Prosper, 40 life?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "0",
+    "of": 18,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pass priority",
+    "of": 1,
+    "then": -1
+   }
+  ],
+  "cards": [
+   "Fierce Empath",
+   "Island",
+   "Kiki-Jiki, Mirror Breaker",
+   "Krosan Wayfarer",
+   "Man-o'-War",
+   "Memnite",
+   "Steel Hellkite",
+   "Trinket Mage"
+  ],
+  "library": "shown",
+  "runs": 12,
+  "opponents_questions": 1,
+  "whole": true
+ },
+ "source": {
+  "published": "Star City Games 37: Let Me Introduce You to My Little Friend…",
+  "url": "https://articles.starcitygames.com/articles/mind-twists-2/"
+ },
+ "position": {
+  "names": [
+   "Riku of Two Reflections",
+   "Prosper"
+  ],
+  "round": 6,
+  "board": [
+   "activeplayer=p0",
+   "activephase=MAIN1",
+   "p0life=40",
+   "p0battlefield=Forest;Mountain;Island;Wild Pair;Animar, Soul of Elements",
+   "p0hand=Trinket Mage;Fierce Empath;Primal Surge;Forest;Island",
+   "p0graveyard=",
+   "p0library=Acidic Slime;Aethersnipe;Anger;Artisan of Kozilek;Avatar of Slaughter;Azusa, Lost but Seeking;Birds of Paradise;Blightsteel Colossus;Borderland Ranger;Brutalizer Exarch;Champion of Lambholt;Civic Wayfinder;Craterhoof Behemoth;Cunning Sparkmage;Deadwood Treefolk;Deceiver Exarch;Eternal Witness;Farhaven Elf;Fauna Shaman;Frost Titan;Immolating Souleater;Indrik Stomphowler;Inferno Titan;Ingot Chewer;Jin-Gitaxias, Core Augur;Kiki-Jiki, Mirror Breaker;Krosan Wayfarer;Llanowar Elves;Lotus Cobra;Man-o'-War;Memnite;Moltensteel Dragon;Nullstone Gargoyle;Ondu Giant;Peregrine Drake;Phantasmal Image;Phyrexian Metamorph;Colossal Dreadmaw;Primordial Hydra;Steel Hellkite;Sylvan Ranger;Terastodon;Tidespout Tyrant;Treasure Mage;Urabrask the Hidden;Veteran Explorer;Viridian Shaman;Vorinclex, Voice of Hunger;Wood Elves;Argentum Armor;Basilisk Collar;Expedition Map;Gruul Signet;Izzet Signet;Simic Signet;Sol Ring;Forest;Forest;Forest;Forest;Forest;Forest;Forest;Forest;Forest;Forest;Forest;Forest;Island;Island;Island;Island;Island;Island;Island;Island;Mountain;Mountain;Mountain;Mountain;Mountain;Mountain;Mountain;Mountain;Mountain;Great Furnace;Seat of the Synod;Smoldering Spires;Soaring Seacliff;Tree of Tales",
+   "p0exile=",
+   "p1life=40",
+   "p1battlefield=Island|Tapped;Mountain|Tapped;Mountain|Tapped;Sol Ring|Tapped;Ulamog, the Infinite Gyre|Id:1;Whispersilk Cloak|AttachedTo:1",
+   "p1hand=",
+   "p1graveyard=",
+   "p1library=Plains;Island;Swamp;Mountain;Forest;Plains;Island;Swamp;Mountain;Forest",
+   "p1exile=",
+   "p0command=Riku of Two Reflections|IsCommander",
+   "p1command=Prosper, Tome-Bound|IsCommander"
+  ],
+  "copies": [],
+  "commander_damage": [],
+  "commander_casts": [
+   {
+    "owner": 0,
+    "commander": "Riku of Two Reflections",
+    "n": 4
+   },
+   {
+    "owner": 1,
+    "commander": "Prosper, Tome-Bound",
+    "n": 4
+   }
+  ]
+ }
+}

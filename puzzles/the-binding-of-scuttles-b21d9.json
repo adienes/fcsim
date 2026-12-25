@@ -1,0 +1,6009 @@
+{
+ "id": "the-binding-of-scuttles-b21d9",
+ "scored": "won if the game is won before an opponent takes a turn, or by its draw from an empty library",
+ "to_move": "Rakdos",
+ "commander": [
+  "Rakdos, Lord of Riots"
+ ],
+ "theme": "the binding of scuttles",
+ "shown": {
+  "hands": true,
+  "library": true
+ },
+ "view": {
+  "turn": 1,
+  "round": 6,
+  "phase": "MAIN2",
+  "active_player": "Zur the Enchanter",
+  "priority_player": "Zur the Enchanter",
+  "viewer": "Rakdos",
+  "is_your_turn": false,
+  "players": [
+   {
+    "name": "Rakdos",
+    "life": 3,
+    "alive": true,
+    "hand_count": 3,
+    "library_count": 1,
+    "lands_played_this_turn": 0,
+    "max_land_plays": 1,
+    "command_zone": [
+     {
+      "id": 18,
+      "name": "Rakdos, Lord of Riots",
+      "mana_cost": "{B}{B}{R}{R}",
+      "mana_value": 4,
+      "types": "Legendary Creature - Demon",
+      "is_commander": true,
+      "times_cast": 4,
+      "text": "You can't cast this spell unless an opponent lost life this turn.\\nFlying, trample\\nCreature spells you cast cost {1} less to cast for each 1 life your opponents have lost this turn."
+     }
+    ],
+    "battlefield": [
+     {
+      "id": 5,
+      "name": "Scuttling Doom Engine",
+      "types": "Artifact Creature - Construct",
+      "text": "Scuttling Doom Engine can't be blocked by creatures with power 2 or less.\\nWhen Scuttling Doom Engine dies, it deals 6 damage to target opponent or planeswalker.",
+      "tapped": true,
+      "power": 7,
+      "toughness": 7,
+      "keywords": [
+       "Haste"
+      ]
+     },
+     {
+      "id": 6,
+      "name": "Hammerhand",
+      "types": "Enchantment - Aura",
+      "text": "Enchant creature\\nWhen Hammerhand enters, target creature can't block this turn.\\nEnchanted creature gets +1/+1 and has haste. (It can attack and {T} no matter when it came under your control.)",
+      "attached_to": "Scuttling Doom Engine",
+      "attached_to_id": 5,
+      "keywords": [
+       "Enchant:Creature"
+      ]
+     },
+     {
+      "id": 7,
+      "name": "Accursed Spirit",
+      "types": "Creature - Spirit",
+      "text": "Intimidate (This creature can't be blocked except by artifact creatures and/or creatures that share a color with it.)",
+      "power": 3,
+      "toughness": 2,
+      "keywords": [
+       "Intimidate"
+      ]
+     },
+     {
+      "id": 8,
+      "name": "Generator Servant",
+      "types": "Creature - Elemental",
+      "text": "{T}, Sacrifice this creature: Add {C}{C}. If any of that mana is spent on a creature spell, it gains haste until end of turn. (That creature can attack and as soon as it comes under your control.)",
+      "power": 2,
+      "toughness": 1
+     },
+     {
+      "id": 9,
+      "name": "Cruel Sadist",
+      "types": "Creature - Human Assassin",
+      "text": "{B}, {T}, Pay 1 life: Put a +1/+1 counter on Cruel Sadist.\\n{2}{B}, {T}, Remove X +1/+1 counters from Cruel Sadist: It deals X damage to target creature.",
+      "power": 1,
+      "toughness": 1
+     },
+     {
+      "id": 10,
+      "name": "Swamp",
+      "types": "Basic Land - Swamp",
+      "text": "({T}: Add {B}.)"
+     },
+     {
+      "id": 11,
+      "name": "Swamp",
+      "types": "Basic Land - Swamp",
+      "text": "({T}: Add {B}.)",
+      "tapped": true
+     },
+     {
+      "id": 12,
+      "name": "Swamp",
+      "types": "Basic Land - Swamp",
+      "text": "({T}: Add {B}.)",
+      "tapped": true
+     },
+     {
+      "id": 13,
+      "name": "Swamp",
+      "types": "Basic Land - Swamp",
+      "text": "({T}: Add {B}.)",
+      "tapped": true
+     },
+     {
+      "id": 14,
+      "name": "Swamp",
+      "types": "Basic Land - Swamp",
+      "text": "({T}: Add {B}.)",
+      "tapped": true
+     },
+     {
+      "id": 15,
+      "name": "Mountain",
+      "types": "Basic Land - Mountain",
+      "text": "({T}: Add {R}.)",
+      "tapped": true
+     },
+     {
+      "id": 16,
+      "name": "Mountain",
+      "types": "Basic Land - Mountain",
+      "text": "({T}: Add {R}.)",
+      "tapped": true
+     },
+     {
+      "id": 17,
+      "name": "Mountain",
+      "types": "Basic Land - Mountain",
+      "text": "({T}: Add {R}.)",
+      "tapped": true
+     }
+    ],
+    "lands_total": 8,
+    "lands_untapped": 1,
+    "mana_available": 3,
+    "mana_sources": [
+     "Generator Servant: {T}, Sacrifice this creature: Add {C}{C}. If any of that mana is spent on a creature spell, it gains haste until end of turn. (That creatur…",
+     "Swamp: {T}: Add {B}."
+    ],
+    "graveyard": [],
+    "graveyard_count": 0,
+    "known_library": [
+     {
+      "name": "Forge Devil",
+      "from_top": 1
+     }
+    ]
+   },
+   {
+    "name": "Zur the Enchanter",
+    "life": 9,
+    "alive": true,
+    "hand_count": 1,
+    "library_count": 10,
+    "lands_played_this_turn": 0,
+    "max_land_plays": 1,
+    "command_zone": [
+     {
+      "id": 45,
+      "name": "Zur the Enchanter",
+      "mana_cost": "{1}{W}{U}{B}",
+      "mana_value": 4,
+      "types": "Legendary Creature - Human Wizard",
+      "is_commander": true,
+      "times_cast": 4,
+      "text": "Flying\\nWhenever Zur the Enchanter attacks, you may search your library for an enchantment card with mana value 3 or less, put it onto the battlefield, then shuffle."
+     }
+    ],
+    "battlefield": [
+     {
+      "id": 33,
+      "name": "Bronze Sable",
+      "types": "Artifact Creature - Sable",
+      "power": 2,
+      "toughness": 1
+     },
+     {
+      "id": 34,
+      "name": "Wall of Frost",
+      "types": "Creature - Wall",
+      "text": "Defender\\nWhenever Wall of Frost blocks a creature, that creature doesn't untap during its controller's next untap step.",
+      "power": 0,
+      "toughness": 7,
+      "keywords": [
+       "Defender"
+      ]
+     },
+     {
+      "id": 35,
+      "name": "Siege Wurm",
+      "types": "Creature - Wurm",
+      "text": "Convoke (Your creatures can help cast this spell. Each creature you tap while casting this spell pays for {1} or one mana of that creature's color.)\\nTrample",
+      "tapped": true,
+      "power": 5,
+      "toughness": 5,
+      "keywords": [
+       "Trample",
+       "Convoke"
+      ]
+     },
+     {
+      "id": 36,
+      "name": "Yavimaya Coast",
+      "types": "Land",
+      "text": "{T}: Add {C}.\\n{T}: Add {G} or {U}. Yavimaya Coast deals 1 damage to you."
+     },
+     {
+      "id": 37,
+      "name": "Forest",
+      "types": "Basic Land - Forest",
+      "text": "({T}: Add {G}.)"
+     },
+     {
+      "id": 38,
+      "name": "Forest",
+      "types": "Basic Land - Forest",
+      "text": "({T}: Add {G}.)"
+     },
+     {
+      "id": 39,
+      "name": "Forest",
+      "types": "Basic Land - Forest",
+      "text": "({T}: Add {G}.)"
+     },
+     {
+      "id": 40,
+      "name": "Forest",
+      "types": "Basic Land - Forest",
+      "text": "({T}: Add {G}.)"
+     },
+     {
+      "id": 41,
+      "name": "Island",
+      "types": "Basic Land - Island",
+      "text": "({T}: Add {U}.)"
+     },
+     {
+      "id": 42,
+      "name": "Island",
+      "types": "Basic Land - Island",
+      "text": "({T}: Add {U}.)"
+     },
+     {
+      "id": 43,
+      "name": "Island",
+      "types": "Basic Land - Island",
+      "text": "({T}: Add {U}.)"
+     },
+     {
+      "id": 44,
+      "name": "Island",
+      "types": "Basic Land - Island",
+      "text": "({T}: Add {U}.)"
+     }
+    ],
+    "lands_total": 9,
+    "lands_untapped": 9,
+    "mana_available": 9,
+    "graveyard": [],
+    "graveyard_count": 0,
+    "known_hand": [
+     "Frost Lynx"
+    ]
+   }
+  ],
+  "hand": [
+   {
+    "id": 1,
+    "name": "Festergloom",
+    "mana_cost": "{2}{B}",
+    "mana_value": 3,
+    "types": "Sorcery",
+    "oracle_text": "Nonblack creatures get -1/-1 until end of turn."
+   },
+   {
+    "id": 2,
+    "name": "Ulcerate",
+    "mana_cost": "{B}",
+    "mana_value": 1,
+    "types": "Instant",
+    "oracle_text": "Target creature gets -3/-3 until end of turn. You lose 3 life."
+   },
+   {
+    "id": 3,
+    "name": "Eternal Thirst",
+    "mana_cost": "{1}{B}",
+    "mana_value": 2,
+    "types": "Enchantment - Aura",
+    "oracle_text": "Enchant creature\\nEnchanted creature has lifelink and \"Whenever a creature an opponent controls dies, put a +1/+1 counter on this creature.\" (Damage dealt by a creature with lifelink also causes its controller to gain that much life.)"
+   }
+  ],
+  "stack": [],
+  "recent_log": [],
+  "log_size": 3,
+  "known_texts": {
+   "Forge Devil": "{R} [Creature - Devil 1/1] When Forge Devil enters, it deals 1 damage to target creature and 1 damage to you.",
+   "Frost Lynx": "{2}{U} [Creature - Elemental Cat 2/2] When Frost Lynx enters, tap target creature an opponent controls. That creature doesn't untap during its controller's next untap step."
+  }
+ },
+ "kind": {
+  "opponents": 1,
+  "their_life": {
+   "Zur the Enchanter": 9
+  },
+  "won_by": [
+   "damage from spells and abilities"
+  ],
+  "plays": 8,
+  "questions": 23,
+  "extra_turns": 0,
+  "shuffles": 0,
+  "attack_wins": "no",
+  "forge_ai_wins_unopposed": false,
+  "random_wins_unopposed": "0/20"
+ },
+ "measure": {},
+ "proof": {
+  "book": [
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Zur the Enchanter's turn: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Pass priority",
+    "of": 5,
+    "then": 1
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Frost Lynx",
+     "Choose targets",
+     "MAIN2"
+    ],
+    "if": {
+     "Scuttling Doom Engine 7/7 (Rakdos's, Battlefield)": 2,
+     "Accursed Spirit 3/2 (Rakdos's, Battlefield)": 176,
+     "Generator Servant 2/1 (Rakdos's, Battlefield)": 350,
+     "Cruel Sadist 1/1 (Rakdos's, Battlefield)": 424
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN2"
+    ],
+    "if": {
+     "Activate Yavimaya Coast: {T}: Add {G} or {U}. CARDNAME deals 1 damage to you.": 3,
+     "Pass priority": 35
+    }
+   },
+   {
+    "ask": [
+     "choose_entity",
+     "Yavimaya Coast",
+     "Select Mana to Produce",
+     "MAIN2"
+    ],
+    "if": {
+     "green": 4,
+     "blue": 31
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Zur the Enchanter's turn: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Pass priority",
+    "of": 5,
+    "then": 5
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Zur the Enchanter's turn: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Activate Cruel Sadist: {B}, {T}, Pay 1 life: Put a +1/+1 counter on CARDNAME.",
+    "of": 5,
+    "then": 6
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Zur the Enchanter's turn: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 7
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Zur the Enchanter's turn: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 8
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Zur the Enchanter's turn: choose a play or pass",
+     "END_OF_TURN"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 9
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Eternal Thirst {1}{B}",
+    "of": 8,
+    "then": 10
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Eternal Thirst",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Cruel Sadist 2/2 (yours, Battlefield)",
+    "of": 8,
+    "then": 11
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 5,
+    "then": 12
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Forge Devil {R}",
+    "of": 7,
+    "then": 13
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 5,
+    "then": 14
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Forge Devil",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Frost Lynx 2/2 (Zur the Enchanter's, Battlefield)",
+    "of": 9,
+    "then": 15
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Activate Generator Servant: {T}, Sacrifice this creature: Add {C}{C}. If any of that mana is spent on a creature spell, it gains haste until end of turn. (That creature can attack and as soon as it comes under your control.)",
+    "of": 5,
+    "then": 16
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 4,
+    "then": 17
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Festergloom {2}{B}",
+    "of": 5,
+    "then": 18
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 4,
+    "then": 19
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 4,
+    "then": 20
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 4,
+    "then": 21
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority (go on to the next step)",
+    "of": 4,
+    "then": 22
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Accursed Spirit 3/2 [Intimidate]: Attack Zur the Enchanter, 8 life, 1 untapped creature(s) / Cruel Sadist 4/4 [Lifelink]: Don't attack",
+    "of": 4,
+    "then": 23
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Pass priority",
+    "of": 4,
+    "then": 24
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pass priority",
+    "of": 4,
+    "then": 25
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Activate Cruel Sadist: {2}{B}, {T}, Remove any number of +1/+1 counters from CARDNAME: It deals X damage to target creature.",
+    "of": 4,
+    "then": 26
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Cruel Sadist",
+     "Choose X",
+     "MAIN2"
+    ],
+    "say": "3",
+    "of": 4,
+    "then": 27
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Cruel Sadist",
+     "Choose targets",
+     "MAIN2"
+    ],
+    "say": "Scuttling Doom Engine 6/6 (yours, Battlefield)",
+    "of": 5,
+    "then": 28
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 29
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Cast Ulcerate {B}",
+    "of": 2,
+    "then": 30
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Ulcerate",
+     "Choose targets",
+     "MAIN2"
+    ],
+    "say": "Scuttling Doom Engine 6/6 (yours, Battlefield)",
+    "of": 5,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Zur the Enchanter's turn: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Pass priority",
+    "of": 5,
+    "then": 32
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Zur the Enchanter's turn: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Activate Cruel Sadist: {B}, {T}, Pay 1 life: Put a +1/+1 counter on CARDNAME.",
+    "of": 5,
+    "then": 33
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Zur the Enchanter's turn: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 34
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Zur the Enchanter's turn: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 8
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Zur the Enchanter's turn: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Pass priority",
+    "of": 5,
+    "then": 36
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN2"
+    ],
+    "if": {
+     "Activate Yavimaya Coast: {T}: Add {G} or {U}. CARDNAME deals 1 damage to you.": 37,
+     "Pass priority (go on to the next step)": 38
+    }
+   },
+   {
+    "ask": [
+     "choose_entity",
+     "Yavimaya Coast",
+     "Select Mana to Produce",
+     "MAIN2"
+    ],
+    "if": {
+     "green": 5,
+     "blue": 32
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Zur the Enchanter's turn: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Activate Cruel Sadist: {B}, {T}, Pay 1 life: Put a +1/+1 counter on CARDNAME.",
+    "of": 5,
+    "then": 39
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Zur the Enchanter's turn: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 40
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN2"
+    ],
+    "if": {
+     "Activate Yavimaya Coast: {T}: Add {G} or {U}. CARDNAME deals 1 damage to you.": 41,
+     "Pass priority": 44
+    }
+   },
+   {
+    "ask": [
+     "choose_entity",
+     "Yavimaya Coast",
+     "Select Mana to Produce",
+     "MAIN2"
+    ],
+    "if": {
+     "green": 42,
+     "blue": 43
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Zur the Enchanter's turn: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 7
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Zur the Enchanter's turn: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 34
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN2"
+    ],
+    "if": {
+     "Activate Yavimaya Coast: {T}: Add {G} or {U}. CARDNAME deals 1 damage to you.": 45,
+     "Pass priority (go on to the next step)": 46
+    }
+   },
+   {
+    "ask": [
+     "choose_entity",
+     "Yavimaya Coast",
+     "Select Mana to Produce",
+     "MAIN2"
+    ],
+    "if": {
+     "green": 7,
+     "blue": 34
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Zur the Enchanter's turn: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 47
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "END_OF_TURN"
+    ],
+    "if": {
+     "Activate Yavimaya Coast: {T}: Add {G} or {U}. CARDNAME deals 1 damage to you.": 48,
+     "Pass priority": 51
+    }
+   },
+   {
+    "ask": [
+     "choose_entity",
+     "Yavimaya Coast",
+     "Select Mana to Produce",
+     "END_OF_TURN"
+    ],
+    "if": {
+     "green": 49,
+     "blue": 50
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Zur the Enchanter's turn: choose a play or pass",
+     "END_OF_TURN"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 9
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Zur the Enchanter's turn: choose a play or pass",
+     "END_OF_TURN"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 9
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Zur the Enchanter's turn: choose a play or pass",
+     "END_OF_TURN"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 52
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Rakdos's turn: choose a play or pass",
+     "UPKEEP"
+    ],
+    "if": {
+     "Activate Yavimaya Coast: {T}: Add {G} or {U}. CARDNAME deals 1 damage to you.": 53,
+     "Pass priority": 76
+    }
+   },
+   {
+    "ask": [
+     "choose_entity",
+     "Yavimaya Coast",
+     "Select Mana to Produce",
+     "UPKEEP"
+    ],
+    "if": {
+     "green": 54,
+     "blue": 54
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Eternal Thirst {1}{B}",
+    "of": 8,
+    "then": 55
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Eternal Thirst",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Cruel Sadist 2/2 (yours, Battlefield)",
+    "of": 8,
+    "then": 56
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 5,
+    "then": 57
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Forge Devil {R}",
+    "of": 7,
+    "then": 58
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 5,
+    "then": 59
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Forge Devil",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Frost Lynx 2/2 (Zur the Enchanter's, Battlefield)",
+    "of": 9,
+    "then": 60
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Activate Generator Servant: {T}, Sacrifice this creature: Add {C}{C}. If any of that mana is spent on a creature spell, it gains haste until end of turn. (That creature can attack and as soon as it comes under your control.)",
+    "of": 5,
+    "then": 61
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 4,
+    "then": 62
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Festergloom {2}{B}",
+    "of": 5,
+    "then": 63
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 4,
+    "then": 64
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 4,
+    "then": 65
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 4,
+    "then": 66
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority (go on to the next step)",
+    "of": 4,
+    "then": 67
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Accursed Spirit 3/2 [Intimidate]: Attack Zur the Enchanter, 8 life, 1 untapped creature(s) / Cruel Sadist 4/4 [Lifelink]: Don't attack",
+    "of": 4,
+    "then": 68
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Pass priority",
+    "of": 4,
+    "then": 69
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pass priority",
+    "of": 4,
+    "then": 70
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Activate Cruel Sadist: {2}{B}, {T}, Remove any number of +1/+1 counters from CARDNAME: It deals X damage to target creature.",
+    "of": 4,
+    "then": 71
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Cruel Sadist",
+     "Choose X",
+     "MAIN2"
+    ],
+    "say": "3",
+    "of": 4,
+    "then": 72
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Cruel Sadist",
+     "Choose targets",
+     "MAIN2"
+    ],
+    "say": "Scuttling Doom Engine 6/6 (yours, Battlefield)",
+    "of": 5,
+    "then": 73
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 74
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Cast Ulcerate {B}",
+    "of": 2,
+    "then": 75
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Ulcerate",
+     "Choose targets",
+     "MAIN2"
+    ],
+    "say": "Scuttling Doom Engine 6/6 (yours, Battlefield)",
+    "of": 5,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Rakdos's turn: choose a play or pass",
+     "DRAW"
+    ],
+    "if": {
+     "Activate Yavimaya Coast: {T}: Add {G} or {U}. CARDNAME deals 1 damage to you.": 77,
+     "Pass priority": 78
+    }
+   },
+   {
+    "ask": [
+     "choose_entity",
+     "Yavimaya Coast",
+     "Select Mana to Produce",
+     "DRAW"
+    ],
+    "if": {
+     "green": 54,
+     "blue": 54
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Eternal Thirst {1}{B}",
+    "of": 8,
+    "then": 79
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Eternal Thirst",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Cruel Sadist 2/2 (yours, Battlefield)",
+    "of": 8,
+    "then": 80
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 5,
+    "then": 81
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Rakdos's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Activate Yavimaya Coast: {T}: Add {G} or {U}. CARDNAME deals 1 damage to you.": 82,
+     "Pass priority": 105
+    }
+   },
+   {
+    "ask": [
+     "choose_entity",
+     "Yavimaya Coast",
+     "Select Mana to Produce",
+     "MAIN1"
+    ],
+    "if": {
+     "green": 83,
+     "blue": 94
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 5,
+    "then": 84
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Forge Devil {R}",
+    "of": 7,
+    "then": 85
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 5,
+    "then": 86
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Forge Devil",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Frost Lynx 2/2 (Zur the Enchanter's, Battlefield)",
+    "of": 9,
+    "then": 87
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Activate Generator Servant: {T}, Sacrifice this creature: Add {C}{C}. If any of that mana is spent on a creature spell, it gains haste until end of turn. (That creature can attack and as soon as it comes under your control.)",
+    "of": 5,
+    "then": 88
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 4,
+    "then": 89
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Festergloom {2}{B}",
+    "of": 5,
+    "then": 90
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 4,
+    "then": 91
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 4,
+    "then": 92
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 4,
+    "then": 93
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority (go on to the next step)",
+    "of": 4,
+    "then": 67
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 5,
+    "then": 95
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Forge Devil {R}",
+    "of": 7,
+    "then": 96
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 5,
+    "then": 97
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Forge Devil",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Frost Lynx 2/2 (Zur the Enchanter's, Battlefield)",
+    "of": 9,
+    "then": 98
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Activate Generator Servant: {T}, Sacrifice this creature: Add {C}{C}. If any of that mana is spent on a creature spell, it gains haste until end of turn. (That creature can attack and as soon as it comes under your control.)",
+    "of": 5,
+    "then": 99
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 4,
+    "then": 100
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Festergloom {2}{B}",
+    "of": 5,
+    "then": 101
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 4,
+    "then": 102
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 4,
+    "then": 103
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 4,
+    "then": 104
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority (go on to the next step)",
+    "of": 4,
+    "then": 67
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Forge Devil {R}",
+    "of": 7,
+    "then": 106
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 5,
+    "then": 107
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Rakdos's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Activate Yavimaya Coast: {T}: Add {G} or {U}. CARDNAME deals 1 damage to you.": 108,
+     "Pass priority": 111
+    }
+   },
+   {
+    "ask": [
+     "choose_entity",
+     "Yavimaya Coast",
+     "Select Mana to Produce",
+     "MAIN1"
+    ],
+    "if": {
+     "green": 109,
+     "blue": 110
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 5,
+    "then": 86
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 5,
+    "then": 97
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Forge Devil",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Frost Lynx 2/2 (Zur the Enchanter's, Battlefield)",
+    "of": 9,
+    "then": 112
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Activate Generator Servant: {T}, Sacrifice this creature: Add {C}{C}. If any of that mana is spent on a creature spell, it gains haste until end of turn. (That creature can attack and as soon as it comes under your control.)",
+    "of": 5,
+    "then": 113
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 4,
+    "then": 114
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Rakdos's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Activate Yavimaya Coast: {T}: Add {G} or {U}. CARDNAME deals 1 damage to you.": 115,
+     "Pass priority": 118
+    }
+   },
+   {
+    "ask": [
+     "choose_entity",
+     "Yavimaya Coast",
+     "Select Mana to Produce",
+     "MAIN1"
+    ],
+    "if": {
+     "green": 116,
+     "blue": 117
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 4,
+    "then": 89
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 4,
+    "then": 100
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Festergloom {2}{B}",
+    "of": 5,
+    "then": 119
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 4,
+    "then": 120
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Rakdos's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Activate Yavimaya Coast: {T}: Add {G} or {U}. CARDNAME deals 1 damage to you.": 121,
+     "Pass priority": 124
+    }
+   },
+   {
+    "ask": [
+     "choose_entity",
+     "Yavimaya Coast",
+     "Select Mana to Produce",
+     "MAIN1"
+    ],
+    "if": {
+     "green": 122,
+     "blue": 123
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 4,
+    "then": 91
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 4,
+    "then": 102
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 4,
+    "then": 125
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Rakdos's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Activate Yavimaya Coast: {T}: Add {G} or {U}. CARDNAME deals 1 damage to you.": 126,
+     "Pass priority": 129
+    }
+   },
+   {
+    "ask": [
+     "choose_entity",
+     "Yavimaya Coast",
+     "Select Mana to Produce",
+     "MAIN1"
+    ],
+    "if": {
+     "green": 127,
+     "blue": 128
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 4,
+    "then": 92
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 4,
+    "then": 103
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 4,
+    "then": 130
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Rakdos's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Activate Yavimaya Coast: {T}: Add {G} or {U}. CARDNAME deals 1 damage to you.": 131,
+     "Pass priority": 134
+    }
+   },
+   {
+    "ask": [
+     "choose_entity",
+     "Yavimaya Coast",
+     "Select Mana to Produce",
+     "MAIN1"
+    ],
+    "if": {
+     "green": 132,
+     "blue": 133
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 4,
+    "then": 93
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 4,
+    "then": 104
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority (go on to the next step)",
+    "of": 4,
+    "then": 135
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Rakdos's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Activate Yavimaya Coast: {T}: Add {G} or {U}. CARDNAME deals 1 damage to you.": 136,
+     "Pass priority": 139
+    }
+   },
+   {
+    "ask": [
+     "choose_entity",
+     "Yavimaya Coast",
+     "Select Mana to Produce",
+     "MAIN1"
+    ],
+    "if": {
+     "green": 137,
+     "blue": 138
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority (go on to the next step)",
+    "of": 4,
+    "then": 67
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority (go on to the next step)",
+    "of": 4,
+    "then": 67
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Rakdos's turn: choose a play or pass",
+     "COMBAT_BEGIN"
+    ],
+    "if": {
+     "Activate Yavimaya Coast: {T}: Add {G} or {U}. CARDNAME deals 1 damage to you.": 140,
+     "Pass priority": 143
+    }
+   },
+   {
+    "ask": [
+     "choose_entity",
+     "Yavimaya Coast",
+     "Select Mana to Produce",
+     "COMBAT_BEGIN"
+    ],
+    "if": {
+     "green": 141,
+     "blue": 142
+    }
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Accursed Spirit 3/2 [Intimidate]: Attack Zur the Enchanter, 8 life, 1 untapped creature(s) / Cruel Sadist 4/4 [Lifelink]: Don't attack",
+    "of": 4,
+    "then": 68
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Accursed Spirit 3/2 [Intimidate]: Attack Zur the Enchanter, 8 life, 1 untapped creature(s) / Cruel Sadist 4/4 [Lifelink]: Don't attack",
+    "of": 4,
+    "then": 68
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Accursed Spirit 3/2 [Intimidate]: Attack Zur the Enchanter, 9 life, 1 untapped creature(s) / Cruel Sadist 4/4 [Lifelink]: Don't attack",
+    "of": 4,
+    "then": 144
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Pass priority",
+    "of": 4,
+    "then": 145
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Rakdos's turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "if": {
+     "Activate Yavimaya Coast: {T}: Add {G} or {U}. CARDNAME deals 1 damage to you.": 146,
+     "Pass priority": 149
+    }
+   },
+   {
+    "ask": [
+     "choose_entity",
+     "Yavimaya Coast",
+     "Select Mana to Produce",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "if": {
+     "green": 147,
+     "blue": 148
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Pass priority",
+    "of": 4,
+    "then": 69
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Pass priority",
+    "of": 4,
+    "then": 69
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pass priority",
+    "of": 4,
+    "then": 150
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Rakdos's turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Activate Yavimaya Coast: {T}: Add {G} or {U}. CARDNAME deals 1 damage to you.": 151,
+     "Pass priority": 154
+    }
+   },
+   {
+    "ask": [
+     "choose_entity",
+     "Yavimaya Coast",
+     "Select Mana to Produce",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "green": 152,
+     "blue": 153
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pass priority",
+    "of": 4,
+    "then": 70
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pass priority",
+    "of": 4,
+    "then": 70
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Rakdos's turn: choose a play or pass",
+     "COMBAT_DAMAGE"
+    ],
+    "if": {
+     "Activate Yavimaya Coast: {T}: Add {G} or {U}. CARDNAME deals 1 damage to you.": 155,
+     "Pass priority": 156
+    }
+   },
+   {
+    "ask": [
+     "choose_entity",
+     "Yavimaya Coast",
+     "Select Mana to Produce",
+     "COMBAT_DAMAGE"
+    ],
+    "if": {
+     "green": 70,
+     "blue": 70
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Rakdos's turn: choose a play or pass",
+     "COMBAT_END"
+    ],
+    "if": {
+     "Activate Yavimaya Coast: {T}: Add {G} or {U}. CARDNAME deals 1 damage to you.": 157,
+     "Pass priority": 158
+    }
+   },
+   {
+    "ask": [
+     "choose_entity",
+     "Yavimaya Coast",
+     "Select Mana to Produce",
+     "COMBAT_END"
+    ],
+    "if": {
+     "green": 70,
+     "blue": 70
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Activate Cruel Sadist: {2}{B}, {T}, Remove any number of +1/+1 counters from CARDNAME: It deals X damage to target creature.",
+    "of": 4,
+    "then": 159
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Cruel Sadist",
+     "Choose X",
+     "MAIN2"
+    ],
+    "say": "3",
+    "of": 4,
+    "then": 160
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Cruel Sadist",
+     "Choose targets",
+     "MAIN2"
+    ],
+    "say": "Scuttling Doom Engine 6/6 (yours, Battlefield)",
+    "of": 5,
+    "then": 161
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 162
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Rakdos's turn: choose a play or pass",
+     "MAIN2"
+    ],
+    "if": {
+     "Activate Yavimaya Coast: {T}: Add {G} or {U}. CARDNAME deals 1 damage to you.": 163,
+     "Pass priority": 170
+    }
+   },
+   {
+    "ask": [
+     "choose_entity",
+     "Yavimaya Coast",
+     "Select Mana to Produce",
+     "MAIN2"
+    ],
+    "if": {
+     "green": 164,
+     "blue": 167
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 165
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Cast Ulcerate {B}",
+    "of": 2,
+    "then": 166
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Ulcerate",
+     "Choose targets",
+     "MAIN2"
+    ],
+    "say": "Scuttling Doom Engine 6/6 (yours, Battlefield)",
+    "of": 5,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 168
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Cast Ulcerate {B}",
+    "of": 2,
+    "then": 169
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Ulcerate",
+     "Choose targets",
+     "MAIN2"
+    ],
+    "say": "Scuttling Doom Engine 6/6 (yours, Battlefield)",
+    "of": 5,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Cast Ulcerate {B}",
+    "of": 2,
+    "then": 171
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Ulcerate",
+     "Choose targets",
+     "MAIN2"
+    ],
+    "say": "Scuttling Doom Engine 6/6 (yours, Battlefield)",
+    "of": 5,
+    "then": 172
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Rakdos's turn: choose a play or pass",
+     "MAIN2"
+    ],
+    "if": {
+     "Activate Yavimaya Coast: {T}: Add {G} or {U}. CARDNAME deals 1 damage to you.": 173,
+     "Pass priority": 174
+    }
+   },
+   {
+    "ask": [
+     "choose_entity",
+     "Yavimaya Coast",
+     "Select Mana to Produce",
+     "MAIN2"
+    ],
+    "if": {
+     "green": -1,
+     "blue": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Rakdos's turn: choose a play or pass",
+     "MAIN2"
+    ],
+    "if": {
+     "Activate Yavimaya Coast: {T}: Add {G} or {U}. CARDNAME deals 1 damage to you.": 175,
+     "Pass priority": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_entity",
+     "Yavimaya Coast",
+     "Select Mana to Produce",
+     "MAIN2"
+    ],
+    "if": {
+     "green": -1,
+     "blue": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN2"
+    ],
+    "if": {
+     "Activate Yavimaya Coast: {T}: Add {G} or {U}. CARDNAME deals 1 damage to you.": 177,
+     "Pass priority": 209
+    }
+   },
+   {
+    "ask": [
+     "choose_entity",
+     "Yavimaya Coast",
+     "Select Mana to Produce",
+     "MAIN2"
+    ],
+    "if": {
+     "green": 178,
+     "blue": 205
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Zur the Enchanter's turn: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Pass priority",
+    "of": 5,
+    "then": 179
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Zur the Enchanter's turn: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Activate Cruel Sadist: {B}, {T}, Pay 1 life: Put a +1/+1 counter on CARDNAME.",
+    "of": 5,
+    "then": 180
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Zur the Enchanter's turn: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 181
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Zur the Enchanter's turn: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 182
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Zur the Enchanter's turn: choose a play or pass",
+     "END_OF_TURN"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 183
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Eternal Thirst {1}{B}",
+    "of": 8,
+    "then": 184
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Eternal Thirst",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Cruel Sadist 2/2 (yours, Battlefield)",
+    "of": 8,
+    "then": 185
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 5,
+    "then": 186
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Forge Devil {R}",
+    "of": 7,
+    "then": 187
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 5,
+    "then": 188
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Forge Devil",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Frost Lynx 2/2 (Zur the Enchanter's, Battlefield)",
+    "of": 9,
+    "then": 189
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Activate Generator Servant: {T}, Sacrifice this creature: Add {C}{C}. If any of that mana is spent on a creature spell, it gains haste until end of turn. (That creature can attack and as soon as it comes under your control.)",
+    "of": 5,
+    "then": 190
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 4,
+    "then": 191
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Festergloom {2}{B}",
+    "of": 5,
+    "then": 192
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 4,
+    "then": 193
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 4,
+    "then": 194
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 4,
+    "then": 195
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority (go on to the next step)",
+    "of": 4,
+    "then": 196
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Cruel Sadist 4/4 [Lifelink]: Don't attack / Scuttling Doom Engine 6/6 [Haste]: Attack Zur the Enchanter, 8 life, 1 untapped creature(s)",
+    "of": 4,
+    "then": 197
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Pass priority",
+    "of": 4,
+    "then": 198
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pass priority",
+    "of": 4,
+    "then": 199
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Activate Cruel Sadist: {2}{B}, {T}, Remove any number of +1/+1 counters from CARDNAME: It deals X damage to target creature.",
+    "of": 4,
+    "then": 200
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Cruel Sadist",
+     "Choose X",
+     "MAIN2"
+    ],
+    "say": "3",
+    "of": 4,
+    "then": 201
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Cruel Sadist",
+     "Choose targets",
+     "MAIN2"
+    ],
+    "say": "Scuttling Doom Engine 6/6 (yours, Battlefield)",
+    "of": 5,
+    "then": 202
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 203
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Cast Ulcerate {B}",
+    "of": 2,
+    "then": 204
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Ulcerate",
+     "Choose targets",
+     "MAIN2"
+    ],
+    "say": "Scuttling Doom Engine 6/6 (yours, Battlefield)",
+    "of": 5,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Zur the Enchanter's turn: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Pass priority",
+    "of": 5,
+    "then": 206
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Zur the Enchanter's turn: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Activate Cruel Sadist: {B}, {T}, Pay 1 life: Put a +1/+1 counter on CARDNAME.",
+    "of": 5,
+    "then": 207
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Zur the Enchanter's turn: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 208
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Zur the Enchanter's turn: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 182
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Zur the Enchanter's turn: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Pass priority",
+    "of": 5,
+    "then": 210
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN2"
+    ],
+    "if": {
+     "Activate Yavimaya Coast: {T}: Add {G} or {U}. CARDNAME deals 1 damage to you.": 211,
+     "Pass priority (go on to the next step)": 212
+    }
+   },
+   {
+    "ask": [
+     "choose_entity",
+     "Yavimaya Coast",
+     "Select Mana to Produce",
+     "MAIN2"
+    ],
+    "if": {
+     "green": 179,
+     "blue": 206
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Zur the Enchanter's turn: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Activate Cruel Sadist: {B}, {T}, Pay 1 life: Put a +1/+1 counter on CARDNAME.",
+    "of": 5,
+    "then": 213
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Zur the Enchanter's turn: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 214
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN2"
+    ],
+    "if": {
+     "Activate Yavimaya Coast: {T}: Add {G} or {U}. CARDNAME deals 1 damage to you.": 215,
+     "Pass priority": 218
+    }
+   },
+   {
+    "ask": [
+     "choose_entity",
+     "Yavimaya Coast",
+     "Select Mana to Produce",
+     "MAIN2"
+    ],
+    "if": {
+     "green": 216,
+     "blue": 217
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Zur the Enchanter's turn: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 181
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Zur the Enchanter's turn: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 208
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN2"
+    ],
+    "if": {
+     "Activate Yavimaya Coast: {T}: Add {G} or {U}. CARDNAME deals 1 damage to you.": 219,
+     "Pass priority (go on to the next step)": 220
+    }
+   },
+   {
+    "ask": [
+     "choose_entity",
+     "Yavimaya Coast",
+     "Select Mana to Produce",
+     "MAIN2"
+    ],
+    "if": {
+     "green": 181,
+     "blue": 208
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Zur the Enchanter's turn: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 221
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "END_OF_TURN"
+    ],
+    "if": {
+     "Activate Yavimaya Coast: {T}: Add {G} or {U}. CARDNAME deals 1 damage to you.": 222,
+     "Pass priority": 225
+    }
+   },
+   {
+    "ask": [
+     "choose_entity",
+     "Yavimaya Coast",
+     "Select Mana to Produce",
+     "END_OF_TURN"
+    ],
+    "if": {
+     "green": 223,
+     "blue": 224
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Zur the Enchanter's turn: choose a play or pass",
+     "END_OF_TURN"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 183
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Zur the Enchanter's turn: choose a play or pass",
+     "END_OF_TURN"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 183
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Zur the Enchanter's turn: choose a play or pass",
+     "END_OF_TURN"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 226
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Rakdos's turn: choose a play or pass",
+     "UPKEEP"
+    ],
+    "if": {
+     "Activate Yavimaya Coast: {T}: Add {G} or {U}. CARDNAME deals 1 damage to you.": 227,
+     "Pass priority": 250
+    }
+   },
+   {
+    "ask": [
+     "choose_entity",
+     "Yavimaya Coast",
+     "Select Mana to Produce",
+     "UPKEEP"
+    ],
+    "if": {
+     "green": 228,
+     "blue": 228
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Eternal Thirst {1}{B}",
+    "of": 8,
+    "then": 229
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Eternal Thirst",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Cruel Sadist 2/2 (yours, Battlefield)",
+    "of": 8,
+    "then": 230
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 5,
+    "then": 231
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Forge Devil {R}",
+    "of": 7,
+    "then": 232
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 5,
+    "then": 233
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Forge Devil",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Frost Lynx 2/2 (Zur the Enchanter's, Battlefield)",
+    "of": 9,
+    "then": 234
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Activate Generator Servant: {T}, Sacrifice this creature: Add {C}{C}. If any of that mana is spent on a creature spell, it gains haste until end of turn. (That creature can attack and as soon as it comes under your control.)",
+    "of": 5,
+    "then": 235
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 4,
+    "then": 236
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Festergloom {2}{B}",
+    "of": 5,
+    "then": 237
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 4,
+    "then": 238
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 4,
+    "then": 239
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 4,
+    "then": 240
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority (go on to the next step)",
+    "of": 4,
+    "then": 241
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Cruel Sadist 4/4 [Lifelink]: Don't attack / Scuttling Doom Engine 6/6 [Haste]: Attack Zur the Enchanter, 8 life, 1 untapped creature(s)",
+    "of": 4,
+    "then": 242
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Pass priority",
+    "of": 4,
+    "then": 243
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pass priority",
+    "of": 4,
+    "then": 244
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Activate Cruel Sadist: {2}{B}, {T}, Remove any number of +1/+1 counters from CARDNAME: It deals X damage to target creature.",
+    "of": 4,
+    "then": 245
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Cruel Sadist",
+     "Choose X",
+     "MAIN2"
+    ],
+    "say": "3",
+    "of": 4,
+    "then": 246
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Cruel Sadist",
+     "Choose targets",
+     "MAIN2"
+    ],
+    "say": "Scuttling Doom Engine 6/6 (yours, Battlefield)",
+    "of": 5,
+    "then": 247
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 248
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Cast Ulcerate {B}",
+    "of": 2,
+    "then": 249
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Ulcerate",
+     "Choose targets",
+     "MAIN2"
+    ],
+    "say": "Scuttling Doom Engine 6/6 (yours, Battlefield)",
+    "of": 5,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Rakdos's turn: choose a play or pass",
+     "DRAW"
+    ],
+    "if": {
+     "Activate Yavimaya Coast: {T}: Add {G} or {U}. CARDNAME deals 1 damage to you.": 251,
+     "Pass priority": 252
+    }
+   },
+   {
+    "ask": [
+     "choose_entity",
+     "Yavimaya Coast",
+     "Select Mana to Produce",
+     "DRAW"
+    ],
+    "if": {
+     "green": 228,
+     "blue": 228
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Eternal Thirst {1}{B}",
+    "of": 8,
+    "then": 253
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Eternal Thirst",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Cruel Sadist 2/2 (yours, Battlefield)",
+    "of": 8,
+    "then": 254
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 5,
+    "then": 255
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Rakdos's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Activate Yavimaya Coast: {T}: Add {G} or {U}. CARDNAME deals 1 damage to you.": 256,
+     "Pass priority": 279
+    }
+   },
+   {
+    "ask": [
+     "choose_entity",
+     "Yavimaya Coast",
+     "Select Mana to Produce",
+     "MAIN1"
+    ],
+    "if": {
+     "green": 257,
+     "blue": 268
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 5,
+    "then": 258
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Forge Devil {R}",
+    "of": 7,
+    "then": 259
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 5,
+    "then": 260
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Forge Devil",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Frost Lynx 2/2 (Zur the Enchanter's, Battlefield)",
+    "of": 9,
+    "then": 261
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Activate Generator Servant: {T}, Sacrifice this creature: Add {C}{C}. If any of that mana is spent on a creature spell, it gains haste until end of turn. (That creature can attack and as soon as it comes under your control.)",
+    "of": 5,
+    "then": 262
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 4,
+    "then": 263
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Festergloom {2}{B}",
+    "of": 5,
+    "then": 264
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 4,
+    "then": 265
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 4,
+    "then": 266
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 4,
+    "then": 267
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority (go on to the next step)",
+    "of": 4,
+    "then": 241
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 5,
+    "then": 269
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Forge Devil {R}",
+    "of": 7,
+    "then": 270
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 5,
+    "then": 271
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Forge Devil",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Frost Lynx 2/2 (Zur the Enchanter's, Battlefield)",
+    "of": 9,
+    "then": 272
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Activate Generator Servant: {T}, Sacrifice this creature: Add {C}{C}. If any of that mana is spent on a creature spell, it gains haste until end of turn. (That creature can attack and as soon as it comes under your control.)",
+    "of": 5,
+    "then": 273
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 4,
+    "then": 274
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Festergloom {2}{B}",
+    "of": 5,
+    "then": 275
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 4,
+    "then": 276
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 4,
+    "then": 277
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 4,
+    "then": 278
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority (go on to the next step)",
+    "of": 4,
+    "then": 241
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Forge Devil {R}",
+    "of": 7,
+    "then": 280
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 5,
+    "then": 281
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Rakdos's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Activate Yavimaya Coast: {T}: Add {G} or {U}. CARDNAME deals 1 damage to you.": 282,
+     "Pass priority": 285
+    }
+   },
+   {
+    "ask": [
+     "choose_entity",
+     "Yavimaya Coast",
+     "Select Mana to Produce",
+     "MAIN1"
+    ],
+    "if": {
+     "green": 283,
+     "blue": 284
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 5,
+    "then": 260
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 5,
+    "then": 271
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Forge Devil",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Frost Lynx 2/2 (Zur the Enchanter's, Battlefield)",
+    "of": 9,
+    "then": 286
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Activate Generator Servant: {T}, Sacrifice this creature: Add {C}{C}. If any of that mana is spent on a creature spell, it gains haste until end of turn. (That creature can attack and as soon as it comes under your control.)",
+    "of": 5,
+    "then": 287
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 4,
+    "then": 288
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Rakdos's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Activate Yavimaya Coast: {T}: Add {G} or {U}. CARDNAME deals 1 damage to you.": 289,
+     "Pass priority": 292
+    }
+   },
+   {
+    "ask": [
+     "choose_entity",
+     "Yavimaya Coast",
+     "Select Mana to Produce",
+     "MAIN1"
+    ],
+    "if": {
+     "green": 290,
+     "blue": 291
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 4,
+    "then": 263
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 4,
+    "then": 274
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Festergloom {2}{B}",
+    "of": 5,
+    "then": 293
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 4,
+    "then": 294
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Rakdos's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Activate Yavimaya Coast: {T}: Add {G} or {U}. CARDNAME deals 1 damage to you.": 295,
+     "Pass priority": 298
+    }
+   },
+   {
+    "ask": [
+     "choose_entity",
+     "Yavimaya Coast",
+     "Select Mana to Produce",
+     "MAIN1"
+    ],
+    "if": {
+     "green": 296,
+     "blue": 297
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 4,
+    "then": 265
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 4,
+    "then": 276
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 4,
+    "then": 299
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Rakdos's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Activate Yavimaya Coast: {T}: Add {G} or {U}. CARDNAME deals 1 damage to you.": 300,
+     "Pass priority": 303
+    }
+   },
+   {
+    "ask": [
+     "choose_entity",
+     "Yavimaya Coast",
+     "Select Mana to Produce",
+     "MAIN1"
+    ],
+    "if": {
+     "green": 301,
+     "blue": 302
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 4,
+    "then": 266
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 4,
+    "then": 277
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 4,
+    "then": 304
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Rakdos's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Activate Yavimaya Coast: {T}: Add {G} or {U}. CARDNAME deals 1 damage to you.": 305,
+     "Pass priority": 308
+    }
+   },
+   {
+    "ask": [
+     "choose_entity",
+     "Yavimaya Coast",
+     "Select Mana to Produce",
+     "MAIN1"
+    ],
+    "if": {
+     "green": 306,
+     "blue": 307
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 4,
+    "then": 267
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 4,
+    "then": 278
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority (go on to the next step)",
+    "of": 4,
+    "then": 309
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Rakdos's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Activate Yavimaya Coast: {T}: Add {G} or {U}. CARDNAME deals 1 damage to you.": 310,
+     "Pass priority": 313
+    }
+   },
+   {
+    "ask": [
+     "choose_entity",
+     "Yavimaya Coast",
+     "Select Mana to Produce",
+     "MAIN1"
+    ],
+    "if": {
+     "green": 311,
+     "blue": 312
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority (go on to the next step)",
+    "of": 4,
+    "then": 241
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority (go on to the next step)",
+    "of": 4,
+    "then": 241
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Rakdos's turn: choose a play or pass",
+     "COMBAT_BEGIN"
+    ],
+    "if": {
+     "Activate Yavimaya Coast: {T}: Add {G} or {U}. CARDNAME deals 1 damage to you.": 314,
+     "Pass priority": 317
+    }
+   },
+   {
+    "ask": [
+     "choose_entity",
+     "Yavimaya Coast",
+     "Select Mana to Produce",
+     "COMBAT_BEGIN"
+    ],
+    "if": {
+     "green": 315,
+     "blue": 316
+    }
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Cruel Sadist 4/4 [Lifelink]: Don't attack / Scuttling Doom Engine 6/6 [Haste]: Attack Zur the Enchanter, 8 life, 1 untapped creature(s)",
+    "of": 4,
+    "then": 242
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Cruel Sadist 4/4 [Lifelink]: Don't attack / Scuttling Doom Engine 6/6 [Haste]: Attack Zur the Enchanter, 8 life, 1 untapped creature(s)",
+    "of": 4,
+    "then": 242
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Cruel Sadist 4/4 [Lifelink]: Don't attack / Scuttling Doom Engine 6/6 [Haste]: Attack Zur the Enchanter, 9 life, 1 untapped creature(s)",
+    "of": 4,
+    "then": 318
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Pass priority",
+    "of": 4,
+    "then": 319
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Rakdos's turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "if": {
+     "Activate Yavimaya Coast: {T}: Add {G} or {U}. CARDNAME deals 1 damage to you.": 320,
+     "Pass priority": 323
+    }
+   },
+   {
+    "ask": [
+     "choose_entity",
+     "Yavimaya Coast",
+     "Select Mana to Produce",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "if": {
+     "green": 321,
+     "blue": 322
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Pass priority",
+    "of": 4,
+    "then": 243
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Pass priority",
+    "of": 4,
+    "then": 243
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pass priority",
+    "of": 4,
+    "then": 324
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Rakdos's turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Activate Yavimaya Coast: {T}: Add {G} or {U}. CARDNAME deals 1 damage to you.": 325,
+     "Pass priority": 328
+    }
+   },
+   {
+    "ask": [
+     "choose_entity",
+     "Yavimaya Coast",
+     "Select Mana to Produce",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "green": 326,
+     "blue": 327
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pass priority",
+    "of": 4,
+    "then": 244
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pass priority",
+    "of": 4,
+    "then": 244
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Rakdos's turn: choose a play or pass",
+     "COMBAT_DAMAGE"
+    ],
+    "if": {
+     "Activate Yavimaya Coast: {T}: Add {G} or {U}. CARDNAME deals 1 damage to you.": 329,
+     "Pass priority": 330
+    }
+   },
+   {
+    "ask": [
+     "choose_entity",
+     "Yavimaya Coast",
+     "Select Mana to Produce",
+     "COMBAT_DAMAGE"
+    ],
+    "if": {
+     "green": 244,
+     "blue": 244
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Rakdos's turn: choose a play or pass",
+     "COMBAT_END"
+    ],
+    "if": {
+     "Activate Yavimaya Coast: {T}: Add {G} or {U}. CARDNAME deals 1 damage to you.": 331,
+     "Pass priority": 332
+    }
+   },
+   {
+    "ask": [
+     "choose_entity",
+     "Yavimaya Coast",
+     "Select Mana to Produce",
+     "COMBAT_END"
+    ],
+    "if": {
+     "green": 244,
+     "blue": 244
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Activate Cruel Sadist: {2}{B}, {T}, Remove any number of +1/+1 counters from CARDNAME: It deals X damage to target creature.",
+    "of": 4,
+    "then": 333
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Cruel Sadist",
+     "Choose X",
+     "MAIN2"
+    ],
+    "say": "3",
+    "of": 4,
+    "then": 334
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Cruel Sadist",
+     "Choose targets",
+     "MAIN2"
+    ],
+    "say": "Scuttling Doom Engine 6/6 (yours, Battlefield)",
+    "of": 5,
+    "then": 335
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 336
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Rakdos's turn: choose a play or pass",
+     "MAIN2"
+    ],
+    "if": {
+     "Activate Yavimaya Coast: {T}: Add {G} or {U}. CARDNAME deals 1 damage to you.": 337,
+     "Pass priority": 344
+    }
+   },
+   {
+    "ask": [
+     "choose_entity",
+     "Yavimaya Coast",
+     "Select Mana to Produce",
+     "MAIN2"
+    ],
+    "if": {
+     "green": 338,
+     "blue": 341
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 339
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Cast Ulcerate {B}",
+    "of": 2,
+    "then": 340
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Ulcerate",
+     "Choose targets",
+     "MAIN2"
+    ],
+    "say": "Scuttling Doom Engine 6/6 (yours, Battlefield)",
+    "of": 5,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 342
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Cast Ulcerate {B}",
+    "of": 2,
+    "then": 343
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Ulcerate",
+     "Choose targets",
+     "MAIN2"
+    ],
+    "say": "Scuttling Doom Engine 6/6 (yours, Battlefield)",
+    "of": 5,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Cast Ulcerate {B}",
+    "of": 2,
+    "then": 345
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Ulcerate",
+     "Choose targets",
+     "MAIN2"
+    ],
+    "say": "Scuttling Doom Engine 6/6 (yours, Battlefield)",
+    "of": 5,
+    "then": 346
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Rakdos's turn: choose a play or pass",
+     "MAIN2"
+    ],
+    "if": {
+     "Activate Yavimaya Coast: {T}: Add {G} or {U}. CARDNAME deals 1 damage to you.": 347,
+     "Pass priority": 348
+    }
+   },
+   {
+    "ask": [
+     "choose_entity",
+     "Yavimaya Coast",
+     "Select Mana to Produce",
+     "MAIN2"
+    ],
+    "if": {
+     "green": -1,
+     "blue": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Rakdos's turn: choose a play or pass",
+     "MAIN2"
+    ],
+    "if": {
+     "Activate Yavimaya Coast: {T}: Add {G} or {U}. CARDNAME deals 1 damage to you.": 349,
+     "Pass priority": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_entity",
+     "Yavimaya Coast",
+     "Select Mana to Produce",
+     "MAIN2"
+    ],
+    "if": {
+     "green": -1,
+     "blue": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN2"
+    ],
+    "if": {
+     "Activate Yavimaya Coast: {T}: Add {G} or {U}. CARDNAME deals 1 damage to you.": 351,
+     "Pass priority": 365
+    }
+   },
+   {
+    "ask": [
+     "choose_entity",
+     "Yavimaya Coast",
+     "Select Mana to Produce",
+     "MAIN2"
+    ],
+    "if": {
+     "green": 352,
+     "blue": 363
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Zur the Enchanter's turn: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Pass priority",
+    "of": 5,
+    "then": 353
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Zur the Enchanter's turn: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 354
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Zur the Enchanter's turn: choose a play or pass",
+     "END_OF_TURN"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 355
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Forge Devil {R}",
+    "of": 7,
+    "then": 356
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 4,
+    "then": 357
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Forge Devil",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Bronze Sable 2/1 (Zur the Enchanter's, Battlefield)",
+    "of": 9,
+    "then": 358
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 4,
+    "then": 359
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority (go on to the next step)",
+    "of": 6,
+    "then": 360
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Accursed Spirit 3/2 [Intimidate]: Attack Zur the Enchanter, 8 life, 2 untapped creature(s) / Cruel Sadist 1/1: Don't attack / Scuttling Doom Engine 7/7 [Haste]: Attack Zur the Enchanter, 8 life, 2 untapped creature(s)",
+    "of": 8,
+    "then": 361
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Pass priority",
+    "of": 4,
+    "then": 362
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pass priority",
+    "of": 4,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Zur the Enchanter's turn: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Pass priority",
+    "of": 5,
+    "then": 364
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Zur the Enchanter's turn: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 354
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Zur the Enchanter's turn: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Pass priority",
+    "of": 5,
+    "then": 366
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN2"
+    ],
+    "if": {
+     "Activate Yavimaya Coast: {T}: Add {G} or {U}. CARDNAME deals 1 damage to you.": 367,
+     "Pass priority (go on to the next step)": 368
+    }
+   },
+   {
+    "ask": [
+     "choose_entity",
+     "Yavimaya Coast",
+     "Select Mana to Produce",
+     "MAIN2"
+    ],
+    "if": {
+     "green": 353,
+     "blue": 364
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Zur the Enchanter's turn: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 369
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "END_OF_TURN"
+    ],
+    "if": {
+     "Activate Yavimaya Coast: {T}: Add {G} or {U}. CARDNAME deals 1 damage to you.": 370,
+     "Pass priority": 373
+    }
+   },
+   {
+    "ask": [
+     "choose_entity",
+     "Yavimaya Coast",
+     "Select Mana to Produce",
+     "END_OF_TURN"
+    ],
+    "if": {
+     "green": 371,
+     "blue": 372
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Zur the Enchanter's turn: choose a play or pass",
+     "END_OF_TURN"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 355
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Zur the Enchanter's turn: choose a play or pass",
+     "END_OF_TURN"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 355
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Zur the Enchanter's turn: choose a play or pass",
+     "END_OF_TURN"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 374
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Rakdos's turn: choose a play or pass",
+     "UPKEEP"
+    ],
+    "if": {
+     "Activate Yavimaya Coast: {T}: Add {G} or {U}. CARDNAME deals 1 damage to you.": 375,
+     "Pass priority": 384
+    }
+   },
+   {
+    "ask": [
+     "choose_entity",
+     "Yavimaya Coast",
+     "Select Mana to Produce",
+     "UPKEEP"
+    ],
+    "if": {
+     "green": 376,
+     "blue": 376
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Forge Devil {R}",
+    "of": 7,
+    "then": 377
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 4,
+    "then": 378
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Forge Devil",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Bronze Sable 2/1 (Zur the Enchanter's, Battlefield)",
+    "of": 9,
+    "then": 379
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 4,
+    "then": 380
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority (go on to the next step)",
+    "of": 6,
+    "then": 381
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Accursed Spirit 3/2 [Intimidate]: Attack Zur the Enchanter, 8 life, 2 untapped creature(s) / Cruel Sadist 1/1: Don't attack / Scuttling Doom Engine 7/7 [Haste]: Attack Zur the Enchanter, 8 life, 2 untapped creature(s)",
+    "of": 8,
+    "then": 382
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Pass priority",
+    "of": 4,
+    "then": 383
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pass priority",
+    "of": 4,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Rakdos's turn: choose a play or pass",
+     "DRAW"
+    ],
+    "if": {
+     "Activate Yavimaya Coast: {T}: Add {G} or {U}. CARDNAME deals 1 damage to you.": 385,
+     "Pass priority": 386
+    }
+   },
+   {
+    "ask": [
+     "choose_entity",
+     "Yavimaya Coast",
+     "Select Mana to Produce",
+     "DRAW"
+    ],
+    "if": {
+     "green": 376,
+     "blue": 376
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Forge Devil {R}",
+    "of": 7,
+    "then": 387
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 4,
+    "then": 388
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Rakdos's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Activate Yavimaya Coast: {T}: Add {G} or {U}. CARDNAME deals 1 damage to you.": 389,
+     "Pass priority": 398
+    }
+   },
+   {
+    "ask": [
+     "choose_entity",
+     "Yavimaya Coast",
+     "Select Mana to Produce",
+     "MAIN1"
+    ],
+    "if": {
+     "green": 390,
+     "blue": 394
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 4,
+    "then": 391
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Forge Devil",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Bronze Sable 2/1 (Zur the Enchanter's, Battlefield)",
+    "of": 9,
+    "then": 392
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 4,
+    "then": 393
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority (go on to the next step)",
+    "of": 6,
+    "then": 381
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 4,
+    "then": 395
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Forge Devil",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Bronze Sable 2/1 (Zur the Enchanter's, Battlefield)",
+    "of": 9,
+    "then": 396
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 4,
+    "then": 397
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority (go on to the next step)",
+    "of": 6,
+    "then": 381
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Forge Devil",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Bronze Sable 2/1 (Zur the Enchanter's, Battlefield)",
+    "of": 9,
+    "then": 399
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 4,
+    "then": 400
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Rakdos's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Activate Yavimaya Coast: {T}: Add {G} or {U}. CARDNAME deals 1 damage to you.": 401,
+     "Pass priority": 404
+    }
+   },
+   {
+    "ask": [
+     "choose_entity",
+     "Yavimaya Coast",
+     "Select Mana to Produce",
+     "MAIN1"
+    ],
+    "if": {
+     "green": 402,
+     "blue": 403
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 4,
+    "then": 393
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 4,
+    "then": 397
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority (go on to the next step)",
+    "of": 6,
+    "then": 405
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Rakdos's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Activate Yavimaya Coast: {T}: Add {G} or {U}. CARDNAME deals 1 damage to you.": 406,
+     "Pass priority": 409
+    }
+   },
+   {
+    "ask": [
+     "choose_entity",
+     "Yavimaya Coast",
+     "Select Mana to Produce",
+     "MAIN1"
+    ],
+    "if": {
+     "green": 407,
+     "blue": 408
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority (go on to the next step)",
+    "of": 6,
+    "then": 381
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority (go on to the next step)",
+    "of": 6,
+    "then": 381
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Rakdos's turn: choose a play or pass",
+     "COMBAT_BEGIN"
+    ],
+    "if": {
+     "Activate Yavimaya Coast: {T}: Add {G} or {U}. CARDNAME deals 1 damage to you.": 410,
+     "Pass priority": 413
+    }
+   },
+   {
+    "ask": [
+     "choose_entity",
+     "Yavimaya Coast",
+     "Select Mana to Produce",
+     "COMBAT_BEGIN"
+    ],
+    "if": {
+     "green": 411,
+     "blue": 412
+    }
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Accursed Spirit 3/2 [Intimidate]: Attack Zur the Enchanter, 8 life, 2 untapped creature(s) / Cruel Sadist 1/1: Don't attack / Scuttling Doom Engine 7/7 [Haste]: Attack Zur the Enchanter, 8 life, 2 untapped creature(s)",
+    "of": 8,
+    "then": 382
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Accursed Spirit 3/2 [Intimidate]: Attack Zur the Enchanter, 8 life, 2 untapped creature(s) / Cruel Sadist 1/1: Don't attack / Scuttling Doom Engine 7/7 [Haste]: Attack Zur the Enchanter, 8 life, 2 untapped creature(s)",
+    "of": 8,
+    "then": 382
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Accursed Spirit 3/2 [Intimidate]: Attack Zur the Enchanter, 9 life, 2 untapped creature(s) / Cruel Sadist 1/1: Don't attack / Scuttling Doom Engine 7/7 [Haste]: Attack Zur the Enchanter, 9 life, 2 untapped creature(s)",
+    "of": 8,
+    "then": 414
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Pass priority",
+    "of": 4,
+    "then": 415
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Rakdos's turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "if": {
+     "Activate Yavimaya Coast: {T}: Add {G} or {U}. CARDNAME deals 1 damage to you.": 416,
+     "Pass priority": 419
+    }
+   },
+   {
+    "ask": [
+     "choose_entity",
+     "Yavimaya Coast",
+     "Select Mana to Produce",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "if": {
+     "green": 417,
+     "blue": 418
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Pass priority",
+    "of": 4,
+    "then": 383
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Pass priority",
+    "of": 4,
+    "then": 383
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pass priority",
+    "of": 4,
+    "then": 420
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Rakdos's turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Activate Yavimaya Coast: {T}: Add {G} or {U}. CARDNAME deals 1 damage to you.": 421,
+     "Pass priority": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_entity",
+     "Yavimaya Coast",
+     "Select Mana to Produce",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "green": 422,
+     "blue": 423
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pass priority",
+    "of": 4,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pass priority",
+    "of": 4,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN2"
+    ],
+    "if": {
+     "Activate Yavimaya Coast: {T}: Add {G} or {U}. CARDNAME deals 1 damage to you.": 425,
+     "Pass priority": 439
+    }
+   },
+   {
+    "ask": [
+     "choose_entity",
+     "Yavimaya Coast",
+     "Select Mana to Produce",
+     "MAIN2"
+    ],
+    "if": {
+     "green": 426,
+     "blue": 437
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Zur the Enchanter's turn: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Pass priority",
+    "of": 5,
+    "then": 427
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Zur the Enchanter's turn: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 428
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Zur the Enchanter's turn: choose a play or pass",
+     "END_OF_TURN"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 429
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Forge Devil {R}",
+    "of": 6,
+    "then": 430
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 431
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Forge Devil",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Bronze Sable 2/1 (Zur the Enchanter's, Battlefield)",
+    "of": 9,
+    "then": 432
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 433
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority (go on to the next step)",
+    "of": 5,
+    "then": 434
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Accursed Spirit 3/2 [Intimidate]: Attack Zur the Enchanter, 8 life, 2 untapped creature(s) / Generator Servant 2/1: Don't attack / Scuttling Doom Engine 7/7 [Haste]: Attack Zur the Enchanter, 8 life, 2 untapped creature(s)",
+    "of": 8,
+    "then": 435
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 436
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Zur the Enchanter's turn: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Pass priority",
+    "of": 5,
+    "then": 438
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Zur the Enchanter's turn: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 428
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Zur the Enchanter's turn: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Pass priority",
+    "of": 5,
+    "then": 440
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN2"
+    ],
+    "if": {
+     "Activate Yavimaya Coast: {T}: Add {G} or {U}. CARDNAME deals 1 damage to you.": 441,
+     "Pass priority (go on to the next step)": 442
+    }
+   },
+   {
+    "ask": [
+     "choose_entity",
+     "Yavimaya Coast",
+     "Select Mana to Produce",
+     "MAIN2"
+    ],
+    "if": {
+     "green": 427,
+     "blue": 438
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Zur the Enchanter's turn: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 443
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "END_OF_TURN"
+    ],
+    "if": {
+     "Activate Yavimaya Coast: {T}: Add {G} or {U}. CARDNAME deals 1 damage to you.": 444,
+     "Pass priority": 447
+    }
+   },
+   {
+    "ask": [
+     "choose_entity",
+     "Yavimaya Coast",
+     "Select Mana to Produce",
+     "END_OF_TURN"
+    ],
+    "if": {
+     "green": 445,
+     "blue": 446
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Zur the Enchanter's turn: choose a play or pass",
+     "END_OF_TURN"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 429
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Zur the Enchanter's turn: choose a play or pass",
+     "END_OF_TURN"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 429
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Zur the Enchanter's turn: choose a play or pass",
+     "END_OF_TURN"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 448
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Rakdos's turn: choose a play or pass",
+     "UPKEEP"
+    ],
+    "if": {
+     "Activate Yavimaya Coast: {T}: Add {G} or {U}. CARDNAME deals 1 damage to you.": 449,
+     "Pass priority": 458
+    }
+   },
+   {
+    "ask": [
+     "choose_entity",
+     "Yavimaya Coast",
+     "Select Mana to Produce",
+     "UPKEEP"
+    ],
+    "if": {
+     "green": 450,
+     "blue": 450
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Forge Devil {R}",
+    "of": 6,
+    "then": 451
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 452
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Forge Devil",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Bronze Sable 2/1 (Zur the Enchanter's, Battlefield)",
+    "of": 9,
+    "then": 453
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 454
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority (go on to the next step)",
+    "of": 5,
+    "then": 455
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Accursed Spirit 3/2 [Intimidate]: Attack Zur the Enchanter, 8 life, 2 untapped creature(s) / Generator Servant 2/1: Don't attack / Scuttling Doom Engine 7/7 [Haste]: Attack Zur the Enchanter, 8 life, 2 untapped creature(s)",
+    "of": 8,
+    "then": 456
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 457
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Rakdos's turn: choose a play or pass",
+     "DRAW"
+    ],
+    "if": {
+     "Activate Yavimaya Coast: {T}: Add {G} or {U}. CARDNAME deals 1 damage to you.": 459,
+     "Pass priority": 460
+    }
+   },
+   {
+    "ask": [
+     "choose_entity",
+     "Yavimaya Coast",
+     "Select Mana to Produce",
+     "DRAW"
+    ],
+    "if": {
+     "green": 450,
+     "blue": 450
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Forge Devil {R}",
+    "of": 6,
+    "then": 461
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 462
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Rakdos's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Activate Yavimaya Coast: {T}: Add {G} or {U}. CARDNAME deals 1 damage to you.": 463,
+     "Pass priority": 472
+    }
+   },
+   {
+    "ask": [
+     "choose_entity",
+     "Yavimaya Coast",
+     "Select Mana to Produce",
+     "MAIN1"
+    ],
+    "if": {
+     "green": 464,
+     "blue": 468
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 465
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Forge Devil",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Bronze Sable 2/1 (Zur the Enchanter's, Battlefield)",
+    "of": 9,
+    "then": 466
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 467
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority (go on to the next step)",
+    "of": 5,
+    "then": 455
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 469
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Forge Devil",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Bronze Sable 2/1 (Zur the Enchanter's, Battlefield)",
+    "of": 9,
+    "then": 470
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 471
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority (go on to the next step)",
+    "of": 5,
+    "then": 455
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Forge Devil",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Bronze Sable 2/1 (Zur the Enchanter's, Battlefield)",
+    "of": 9,
+    "then": 473
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 474
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Rakdos's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Activate Yavimaya Coast: {T}: Add {G} or {U}. CARDNAME deals 1 damage to you.": 475,
+     "Pass priority": 478
+    }
+   },
+   {
+    "ask": [
+     "choose_entity",
+     "Yavimaya Coast",
+     "Select Mana to Produce",
+     "MAIN1"
+    ],
+    "if": {
+     "green": 476,
+     "blue": 477
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 467
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 471
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority (go on to the next step)",
+    "of": 5,
+    "then": 479
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Rakdos's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Activate Yavimaya Coast: {T}: Add {G} or {U}. CARDNAME deals 1 damage to you.": 480,
+     "Pass priority": 483
+    }
+   },
+   {
+    "ask": [
+     "choose_entity",
+     "Yavimaya Coast",
+     "Select Mana to Produce",
+     "MAIN1"
+    ],
+    "if": {
+     "green": 481,
+     "blue": 482
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority (go on to the next step)",
+    "of": 5,
+    "then": 455
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority (go on to the next step)",
+    "of": 5,
+    "then": 455
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Rakdos's turn: choose a play or pass",
+     "COMBAT_BEGIN"
+    ],
+    "if": {
+     "Activate Yavimaya Coast: {T}: Add {G} or {U}. CARDNAME deals 1 damage to you.": 484,
+     "Pass priority": 487
+    }
+   },
+   {
+    "ask": [
+     "choose_entity",
+     "Yavimaya Coast",
+     "Select Mana to Produce",
+     "COMBAT_BEGIN"
+    ],
+    "if": {
+     "green": 485,
+     "blue": 486
+    }
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Accursed Spirit 3/2 [Intimidate]: Attack Zur the Enchanter, 8 life, 2 untapped creature(s) / Generator Servant 2/1: Don't attack / Scuttling Doom Engine 7/7 [Haste]: Attack Zur the Enchanter, 8 life, 2 untapped creature(s)",
+    "of": 8,
+    "then": 456
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Accursed Spirit 3/2 [Intimidate]: Attack Zur the Enchanter, 8 life, 2 untapped creature(s) / Generator Servant 2/1: Don't attack / Scuttling Doom Engine 7/7 [Haste]: Attack Zur the Enchanter, 8 life, 2 untapped creature(s)",
+    "of": 8,
+    "then": 456
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Accursed Spirit 3/2 [Intimidate]: Attack Zur the Enchanter, 9 life, 2 untapped creature(s) / Generator Servant 2/1: Don't attack / Scuttling Doom Engine 7/7 [Haste]: Attack Zur the Enchanter, 9 life, 2 untapped creature(s)",
+    "of": 8,
+    "then": 488
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 489
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Rakdos's turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "if": {
+     "Activate Yavimaya Coast: {T}: Add {G} or {U}. CARDNAME deals 1 damage to you.": 490,
+     "Pass priority": 493
+    }
+   },
+   {
+    "ask": [
+     "choose_entity",
+     "Yavimaya Coast",
+     "Select Mana to Produce",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "if": {
+     "green": 491,
+     "blue": 492
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 457
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 457
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 494
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Rakdos's turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Activate Yavimaya Coast: {T}: Add {G} or {U}. CARDNAME deals 1 damage to you.": 495,
+     "Pass priority": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_entity",
+     "Yavimaya Coast",
+     "Select Mana to Produce",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "green": 496,
+     "blue": 497
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": -1
+   }
+  ],
+  "cards": [
+   "Cruel Sadist",
+   "Eternal Thirst",
+   "Festergloom",
+   "Forge Devil",
+   "Generator Servant",
+   "Ulcerate",
+   "Yavimaya Coast"
+  ],
+  "library": "shown",
+  "runs": 296,
+  "opponents_questions": 133,
+  "whole": true
+ },
+ "source": {
+  "published": "Perplexing Chimera 5: the binding of scuttles",
+  "url": "https://perplexingchimera.com/"
+ },
+ "position": {
+  "names": [
+   "Rakdos",
+   "Zur the Enchanter"
+  ],
+  "round": 6,
+  "board": [
+   "activeplayer=p1",
+   "activephase=MAIN2",
+   "p0life=3",
+   "p0battlefield=Scuttling Doom Engine|Id:1|Tapped;Hammerhand|AttachedTo:1|NoETBTrigs;Accursed Spirit;Generator Servant;Cruel Sadist;Swamp;Swamp|Tapped;Swamp|Tapped;Swamp|Tapped;Swamp|Tapped;Mountain|Tapped;Mountain|Tapped;Mountain|Tapped",
+   "p0hand=Festergloom;Ulcerate;Eternal Thirst",
+   "p0graveyard=",
+   "p0library=Forge Devil",
+   "p0exile=",
+   "p1life=9",
+   "p1battlefield=Bronze Sable;Wall of Frost;Siege Wurm|Tapped;Yavimaya Coast;Forest;Forest;Forest;Forest;Island;Island;Island;Island",
+   "p1hand=Frost Lynx",
+   "p1graveyard=",
+   "p1library=Plains;Island;Swamp;Mountain;Forest;Plains;Island;Swamp;Mountain;Forest",
+   "p1exile=",
+   "p0command=Rakdos, Lord of Riots|IsCommander",
+   "p1command=Zur the Enchanter|IsCommander"
+  ],
+  "copies": [],
+  "commander_damage": [],
+  "commander_casts": [
+   {
+    "owner": 0,
+    "commander": "Rakdos, Lord of Riots",
+    "n": 4
+   },
+   {
+    "owner": 1,
+    "commander": "Zur the Enchanter",
+    "n": 4
+   }
+  ],
+  "opening": [
+   "Cast Frost Lynx"
+  ]
+ }
+}

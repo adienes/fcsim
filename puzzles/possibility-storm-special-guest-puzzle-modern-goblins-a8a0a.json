@@ -1,0 +1,1177 @@
+{
+ "id": "possibility-storm-special-guest-puzzle-modern-goblins-a8a0a",
+ "scored": "won if the game is won before an opponent takes a turn, or by its draw from an empty library",
+ "to_move": "Rakdos",
+ "commander": [
+  "Rakdos, Lord of Riots"
+ ],
+ "theme": "Possibility Storm - Special Guest Puzzle - Modern Goblins",
+ "shown": {
+  "hands": true,
+  "library": true
+ },
+ "view": {
+  "turn": 1,
+  "round": 6,
+  "phase": "MAIN1",
+  "active_player": "Rakdos",
+  "priority_player": "Rakdos",
+  "viewer": "Rakdos",
+  "is_your_turn": true,
+  "players": [
+   {
+    "name": "Rakdos",
+    "life": 20,
+    "alive": true,
+    "hand_count": 6,
+    "library_count": 5,
+    "lands_played_this_turn": 0,
+    "max_land_plays": 1,
+    "command_zone": [
+     {
+      "id": 20,
+      "name": "Rakdos, Lord of Riots",
+      "mana_cost": "{B}{B}{R}{R}",
+      "mana_value": 4,
+      "types": "Legendary Creature - Demon",
+      "is_commander": true,
+      "times_cast": 4,
+      "text": "You can't cast this spell unless an opponent lost life this turn.\\nFlying, trample\\nCreature spells you cast cost {1} less to cast for each 1 life your opponents have lost this turn."
+     }
+    ],
+    "battlefield": [
+     {
+      "id": 12,
+      "name": "Pashalik Mons",
+      "types": "Legendary Creature - Goblin Warrior",
+      "text": "Whenever Pashalik Mons or another Goblin you control dies, Pashalik Mons deals 1 damage to any target.\\n{3}{R}, Sacrifice a Goblin: Create two 1/1 red Goblin creature tokens.",
+      "power": 1,
+      "toughness": 1
+     },
+     {
+      "id": 13,
+      "name": "Goblin Guide",
+      "types": "Creature - Goblin Scout",
+      "text": "Haste\\nWhenever Goblin Guide attacks, defending player reveals the top card of their library. If it's a land card, that player puts it into their hand.",
+      "power": 1,
+      "toughness": 1,
+      "keywords": [
+       "Haste"
+      ]
+     },
+     {
+      "id": 14,
+      "name": "Kiki-Jiki, Mirror Breaker",
+      "types": "Legendary Creature - Goblin Shaman",
+      "text": "Haste\\n{T}: Create a token that's a copy of target nonlegendary creature you control, except it has haste. Sacrifice it at the beginning of the next end step.",
+      "power": 1,
+      "toughness": 1,
+      "keywords": [
+       "Haste"
+      ]
+     },
+     {
+      "id": 15,
+      "name": "Mountain",
+      "types": "Basic Land - Mountain",
+      "text": "({T}: Add {R}.)"
+     },
+     {
+      "id": 16,
+      "name": "Mountain",
+      "types": "Basic Land - Mountain",
+      "text": "({T}: Add {R}.)"
+     },
+     {
+      "id": 17,
+      "name": "Mountain",
+      "types": "Basic Land - Mountain",
+      "text": "({T}: Add {R}.)"
+     },
+     {
+      "id": 18,
+      "name": "Blood Crypt",
+      "types": "Land - Swamp Mountain",
+      "text": "({T}: Add {B} or {R}.)\\nAs Blood Crypt enters, you may pay 2 life. If you don't, it enters tapped."
+     },
+     {
+      "id": 19,
+      "name": "Blood Crypt",
+      "types": "Land - Swamp Mountain",
+      "text": "({T}: Add {B} or {R}.)\\nAs Blood Crypt enters, you may pay 2 life. If you don't, it enters tapped."
+     }
+    ],
+    "lands_total": 5,
+    "lands_untapped": 5,
+    "mana_available": 5,
+    "mana_sources": [
+     "Mountain: {T}: Add {R}.",
+     "Mountain: {T}: Add {R}.",
+     "Mountain: {T}: Add {R}.",
+     "Blood Crypt: {T}: Add {B}. / {T}: Add {R}.",
+     "Blood Crypt: {T}: Add {B}. / {T}: Add {R}."
+    ],
+    "graveyard": [],
+    "graveyard_count": 0,
+    "known_library": [
+     {
+      "name": "Plains",
+      "from_top": 1
+     },
+     {
+      "name": "Forest",
+      "from_bottom": 1
+     },
+     {
+      "name": "Island",
+      "from_top": 2
+     },
+     {
+      "name": "Mountain",
+      "from_bottom": 2
+     },
+     {
+      "name": "Swamp",
+      "from_top": 3
+     }
+    ]
+   },
+   {
+    "name": "Sisay",
+    "life": 19,
+    "alive": true,
+    "hand_count": 0,
+    "library_count": 10,
+    "lands_played_this_turn": 0,
+    "max_land_plays": 1,
+    "command_zone": [
+     {
+      "id": 37,
+      "name": "Sisay, Weatherlight Captain",
+      "mana_cost": "{2}{W}",
+      "mana_value": 3,
+      "types": "Legendary Creature - Human Soldier",
+      "is_commander": true,
+      "times_cast": 4,
+      "text": "Sisay, Weatherlight Captain gets +1/+1 for each color among other legendary permanents you control.\\n{W}{U}{B}{R}{G}: Search your library for a legendary permanent card with mana value less than Sisay's power, put that card onto the battlefield, then shuffle."
+     }
+    ],
+    "battlefield": [
+     {
+      "id": 33,
+      "name": "Plague Engineer",
+      "types": "Creature - Phyrexian Carrier",
+      "text": "Deathtouch\\nAs Plague Engineer enters, choose a creature type.\\nCreatures of the chosen type your opponents control get -1/-1.",
+      "power": 4,
+      "toughness": 5,
+      "equipped_by": [
+       "Sylvok Lifestaff",
+       "Sylvok Lifestaff",
+       "Accorder's Shield"
+      ],
+      "keywords": [
+       "Deathtouch",
+       "ETBReplacement:Other:ChooseCT",
+       "Vigilance"
+      ],
+      "chosen_type": "Goblin"
+     },
+     {
+      "id": 34,
+      "name": "Sylvok Lifestaff",
+      "types": "Artifact - Equipment",
+      "text": "Equipped creature gets +1/+0.\\nWhenever equipped creature dies, you gain 3 life.\\nEquip {1}",
+      "attached_to": "Plague Engineer",
+      "attached_to_id": 33,
+      "keywords": [
+       "Equip:1"
+      ]
+     },
+     {
+      "id": 35,
+      "name": "Sylvok Lifestaff",
+      "types": "Artifact - Equipment",
+      "text": "Equipped creature gets +1/+0.\\nWhenever equipped creature dies, you gain 3 life.\\nEquip {1}",
+      "attached_to": "Plague Engineer",
+      "attached_to_id": 33,
+      "keywords": [
+       "Equip:1"
+      ]
+     },
+     {
+      "id": 36,
+      "name": "Accorder's Shield",
+      "types": "Artifact - Equipment",
+      "text": "Equipped creature gets +0/+3 and has vigilance. (Attacking doesn't cause it to tap.)\\nEquip {3} ({3}: Attach to target creature you control. Equip only as a sorcery.)",
+      "attached_to": "Plague Engineer",
+      "attached_to_id": 33,
+      "keywords": [
+       "Equip:3"
+      ]
+     }
+    ],
+    "lands_total": 0,
+    "lands_untapped": 0,
+    "mana_available": 0,
+    "graveyard": [],
+    "graveyard_count": 0
+   }
+  ],
+  "hand": [
+   {
+    "id": 1,
+    "name": "Krenko, Mob Boss",
+    "mana_cost": "{2}{R}{R}",
+    "mana_value": 4,
+    "types": "Legendary Creature - Goblin Warrior",
+    "oracle_text": "{T}: Create X 1/1 red Goblin creature tokens, where X is the number of Goblins you control.",
+    "power": 3,
+    "toughness": 3
+   },
+   {
+    "id": 2,
+    "name": "Sling-Gang Lieutenant",
+    "mana_cost": "{3}{B}",
+    "mana_value": 4,
+    "types": "Creature - Goblin",
+    "oracle_text": "When Sling-Gang Lieutenant enters, create two 1/1 red Goblin creature tokens.\\nSacrifice a Goblin: Target player loses 1 life and you gain 1 life.",
+    "power": 1,
+    "toughness": 1
+   },
+   {
+    "id": 3,
+    "name": "Munitions Expert",
+    "mana_cost": "{B}{R}",
+    "mana_value": 2,
+    "types": "Creature - Goblin",
+    "oracle_text": "Flash\\nWhen Munitions Expert enters, you may have it deal damage to target creature or planeswalker equal to the number of Goblins you control.",
+    "power": 1,
+    "toughness": 1
+   },
+   {
+    "id": 4,
+    "name": "Goblin Warchief",
+    "mana_cost": "{1}{R}{R}",
+    "mana_value": 3,
+    "types": "Creature - Goblin Warrior",
+    "oracle_text": "Goblin spells you cast cost {1} less to cast.\\nGoblins you control have haste.",
+    "power": 2,
+    "toughness": 2
+   },
+   {
+    "id": 5,
+    "name": "Goblin Piledriver",
+    "mana_cost": "{1}{R}",
+    "mana_value": 2,
+    "types": "Creature - Goblin Warrior",
+    "oracle_text": "Protection from blue (This creature can't be blocked, targeted, dealt damage, or enchanted by anything blue.)\\nWhenever Goblin Piledriver attacks, it gets +2/+0 until end of turn for each other attacking Goblin.",
+    "power": 1,
+    "toughness": 2
+   },
+   {
+    "id": 6,
+    "name": "Skirk Prospector",
+    "mana_cost": "{R}",
+    "mana_value": 1,
+    "types": "Creature - Goblin",
+    "oracle_text": "Sacrifice a Goblin: Add {R}.",
+    "power": 1,
+    "toughness": 1
+   }
+  ],
+  "stack": [],
+  "recent_log": [],
+  "log_size": 4
+ },
+ "kind": {
+  "opponents": 1,
+  "their_life": {
+   "Sisay": 19
+  },
+  "won_by": [
+   "combat damage"
+  ],
+  "plays": 4,
+  "questions": 7,
+  "extra_turns": 0,
+  "shuffles": 0,
+  "attack_wins": "no",
+  "forge_ai_wins_unopposed": false,
+  "random_wins_unopposed": "0/20"
+ },
+ "measure": {},
+ "proof": {
+  "book": [
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Goblin Warchief {1}{R}{R}",
+    "of": 9,
+    "then": 1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 2
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Goblin Piledriver {1}{R}",
+    "of": 5,
+    "then": 3
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 4
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Activate Kiki-Jiki, Mirror Breaker: {T}: Create a token that's a copy of target nonlegendary creature you control, except it has haste. Sacrifice it at the beginning of the next end step.",
+    "of": 3,
+    "then": 5
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Kiki-Jiki, Mirror Breaker",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Goblin Piledriver 0/1 (yours, Battlefield)",
+    "of": 3,
+    "then": 6
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority (go on to the next step)",
+    "of": 2,
+    "then": 7
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Goblin Guide 1/1 [Haste]: Attack Sisay, 19 life, 1 untapped creature(s) / Goblin Piledriver 0/1 [Haste, Protection from blue] [token]: Attack Sisay, 19 life, 1 untapped creature(s) / Goblin Piledriver 0/1 [Haste, Protection from blue]: Attack Sisay, 19 life, 1 untapped creature(s) / Goblin Warchief 1/1 [Haste]: Attack Sisay, 19 life, 1 untapped creature(s) / Pashalik Mons 1/1 [Haste]: Attack Sisay, 19 life, 1 untapped creature(s)",
+    "of": 32,
+    "then": 8
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "",
+     "Order your simultaneous triggers: list all of them, the first to resolve first",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Goblin Guide (trigger) / Goblin Piledriver (trigger) (2 copies) / Goblin Piledriver (trigger) (2 copies)",
+    "of": 3,
+    "then": 9
+   },
+   {
+    "ask": [
+     "declare_blockers",
+     "",
+     "Declare blockers: one choice for each creature that can block",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Plague Engineer 4/5 [Deathtouch, ETBReplacement:Other:ChooseCT, Vigilance]: Block Rakdos's Pashalik Mons 1/1 [Haste] (attacking you)": 10,
+     "Plague Engineer 4/5 [Deathtouch, ETBReplacement:Other:ChooseCT, Vigilance]: Block Rakdos's Goblin Guide 1/1 [Haste] (attacking you)": 11,
+     "Plague Engineer 4/5 [Deathtouch, ETBReplacement:Other:ChooseCT, Vigilance]: Block Rakdos's Goblin Warchief 1/1 [Haste] (attacking you)": 12,
+     "Plague Engineer 4/5 [Deathtouch, ETBReplacement:Other:ChooseCT, Vigilance]: Block Rakdos's Goblin Piledriver 8/1 [Haste, Protection from blue] (attacking you)": 13,
+     "Plague Engineer 4/5 [Deathtouch, ETBReplacement:Other:ChooseCT, Vigilance]: Block Rakdos's Goblin Piledriver 8/1 [Haste, Protection from blue] [token] (attacking you)": 62,
+     "Plague Engineer 4/5 [Deathtouch, ETBReplacement:Other:ChooseCT, Vigilance]: Don't block": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Pashalik Mons",
+     "Choose targets",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "Sisay, 1 life",
+    "of": 8,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Pashalik Mons",
+     "Choose targets",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "Sisay, 1 life",
+    "of": 8,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Pashalik Mons",
+     "Choose targets",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "Sisay, 1 life",
+    "of": 8,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Pashalik Mons",
+     "Choose targets",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "Sisay, 8 life",
+    "of": 7,
+    "then": 14
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Cast Skirk Prospector {R}",
+    "of": 2,
+    "then": 15
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Activate Skirk Prospector: Sacrifice a Goblin: Add {R}.",
+    "of": 2,
+    "then": 16
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "Skirk Prospector",
+     "Sacrifice 1 to pay: Sacrifice a Goblin",
+     "MAIN2"
+    ],
+    "say": "Goblin Guide {R} — Creature - Goblin Scout",
+    "of": 6,
+    "then": 17
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Pashalik Mons",
+     "Choose targets",
+     "MAIN2"
+    ],
+    "say": "Sisay, 13 life",
+    "of": 7,
+    "then": 18
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Activate Skirk Prospector: Sacrifice a Goblin: Add {R}.",
+    "of": 2,
+    "then": 19
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "Skirk Prospector",
+     "Sacrifice 1 to pay: Sacrifice a Goblin",
+     "MAIN2"
+    ],
+    "say": "Kiki-Jiki, Mirror Breaker {2}{R}{R}{R} — Legendary Creature - Goblin Shaman",
+    "of": 5,
+    "then": 20
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Pashalik Mons",
+     "Choose targets",
+     "MAIN2"
+    ],
+    "say": "Sisay, 13 life",
+    "of": 6,
+    "then": 21
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Activate Skirk Prospector: Sacrifice a Goblin: Add {R}.",
+    "of": 2,
+    "then": 22
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "Skirk Prospector",
+     "Sacrifice 1 to pay: Sacrifice a Goblin",
+     "MAIN2"
+    ],
+    "say": "Goblin Piledriver {1}{R} — Creature - Goblin Warrior",
+    "of": 4,
+    "then": 23
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Pashalik Mons",
+     "Choose targets",
+     "MAIN2"
+    ],
+    "say": "Sisay, 13 life",
+    "of": 5,
+    "then": 24
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 25
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 26
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 27
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Cast Krenko, Mob Boss {2}{R}{R}",
+    "of": 3,
+    "then": 28
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 29
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Activate Krenko, Mob Boss: {T}: Create X 1/1 red Goblin creature tokens, where X is the number of Goblins you control.",
+    "of": 3,
+    "then": 30
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 31
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Activate Skirk Prospector: Sacrifice a Goblin: Add {R}.",
+    "of": 2,
+    "then": 32
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "Skirk Prospector",
+     "Sacrifice 1 to pay: Sacrifice a Goblin",
+     "MAIN2"
+    ],
+    "say": "Krenko, Mob Boss {2}{R}{R} — Legendary Creature - Goblin Warrior",
+    "of": 5,
+    "then": 33
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Pashalik Mons",
+     "Choose targets",
+     "MAIN2"
+    ],
+    "say": "Sisay, 10 life",
+    "of": 6,
+    "then": 34
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Activate Skirk Prospector: Sacrifice a Goblin: Add {R}.",
+    "of": 2,
+    "then": 35
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "Skirk Prospector",
+     "Sacrifice 1 to pay: Sacrifice a Goblin",
+     "MAIN2"
+    ],
+    "say": "Goblin Token — Creature - Goblin (4 copies)",
+    "of": 4,
+    "then": 36
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Pashalik Mons",
+     "Choose targets",
+     "MAIN2"
+    ],
+    "say": "Sisay, 10 life",
+    "of": 6,
+    "then": 37
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Activate Skirk Prospector: Sacrifice a Goblin: Add {R}.",
+    "of": 2,
+    "then": 38
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "Skirk Prospector",
+     "Sacrifice 1 to pay: Sacrifice a Goblin",
+     "MAIN2"
+    ],
+    "say": "Goblin Token — Creature - Goblin (3 copies)",
+    "of": 4,
+    "then": 39
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Pashalik Mons",
+     "Choose targets",
+     "MAIN2"
+    ],
+    "say": "Sisay, 10 life",
+    "of": 6,
+    "then": 40
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Activate Skirk Prospector: Sacrifice a Goblin: Add {R}.",
+    "of": 2,
+    "then": 41
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "Skirk Prospector",
+     "Sacrifice 1 to pay: Sacrifice a Goblin",
+     "MAIN2"
+    ],
+    "say": "Goblin Token — Creature - Goblin (2 copies)",
+    "of": 4,
+    "then": 42
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Pashalik Mons",
+     "Choose targets",
+     "MAIN2"
+    ],
+    "say": "Sisay, 10 life",
+    "of": 6,
+    "then": 43
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Activate Pashalik Mons: {3}{R}, Sacrifice a Goblin: Create two 1/1 red Goblin creature tokens.",
+    "of": 3,
+    "then": 44
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "Pashalik Mons",
+     "Sacrifice 1 to pay: Sacrifice a Goblin",
+     "MAIN2"
+    ],
+    "say": "Goblin Token — Creature - Goblin",
+    "of": 4,
+    "then": 45
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Pashalik Mons",
+     "Choose targets",
+     "MAIN2"
+    ],
+    "say": "Sisay, 10 life",
+    "of": 5,
+    "then": 46
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 47
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 48
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Activate Skirk Prospector: Sacrifice a Goblin: Add {R}.",
+    "of": 2,
+    "then": 49
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "Skirk Prospector",
+     "Sacrifice 1 to pay: Sacrifice a Goblin",
+     "MAIN2"
+    ],
+    "say": "Goblin Warchief {1}{R}{R} — Creature - Goblin Warrior",
+    "of": 4,
+    "then": 50
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Pashalik Mons",
+     "Choose targets",
+     "MAIN2"
+    ],
+    "say": "Sisay, 9 life",
+    "of": 5,
+    "then": 51
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Activate Skirk Prospector: Sacrifice a Goblin: Add {R}.",
+    "of": 2,
+    "then": 52
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "Skirk Prospector",
+     "Sacrifice 1 to pay: Sacrifice a Goblin",
+     "MAIN2"
+    ],
+    "say": "Goblin Token — Creature - Goblin (2 copies)",
+    "of": 3,
+    "then": 53
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Pashalik Mons",
+     "Choose targets",
+     "MAIN2"
+    ],
+    "say": "Sisay, 9 life",
+    "of": 5,
+    "then": 54
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Activate Skirk Prospector: Sacrifice a Goblin: Add {R}.",
+    "of": 2,
+    "then": 55
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "Skirk Prospector",
+     "Sacrifice 1 to pay: Sacrifice a Goblin",
+     "MAIN2"
+    ],
+    "say": "Goblin Token — Creature - Goblin",
+    "of": 3,
+    "then": 56
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Pashalik Mons",
+     "Choose targets",
+     "MAIN2"
+    ],
+    "say": "Sisay, 9 life",
+    "of": 4,
+    "then": 57
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Activate Skirk Prospector: Sacrifice a Goblin: Add {R}.",
+    "of": 2,
+    "then": 58
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "Skirk Prospector",
+     "Sacrifice 1 to pay: Sacrifice a Goblin",
+     "MAIN2"
+    ],
+    "say": "Skirk Prospector {R} — Creature - Goblin",
+    "of": 2,
+    "then": 59
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Pashalik Mons",
+     "Choose targets",
+     "MAIN2"
+    ],
+    "say": "Sisay, 9 life",
+    "of": 3,
+    "then": 60
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Activate Pashalik Mons: {3}{R}, Sacrifice a Goblin: Create two 1/1 red Goblin creature tokens.",
+    "of": 2,
+    "then": 61
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Pashalik Mons",
+     "Choose targets",
+     "MAIN2"
+    ],
+    "say": "Sisay, 9 life",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Pashalik Mons",
+     "Choose targets",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "Sisay, 8 life",
+    "of": 7,
+    "then": 63
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Cast Skirk Prospector {R}",
+    "of": 2,
+    "then": 64
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Activate Skirk Prospector: Sacrifice a Goblin: Add {R}.",
+    "of": 2,
+    "then": 65
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "Skirk Prospector",
+     "Sacrifice 1 to pay: Sacrifice a Goblin",
+     "MAIN2"
+    ],
+    "say": "Goblin Guide {R} — Creature - Goblin Scout",
+    "of": 6,
+    "then": 66
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Pashalik Mons",
+     "Choose targets",
+     "MAIN2"
+    ],
+    "say": "Sisay, 13 life",
+    "of": 7,
+    "then": 67
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Activate Skirk Prospector: Sacrifice a Goblin: Add {R}.",
+    "of": 2,
+    "then": 68
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "Skirk Prospector",
+     "Sacrifice 1 to pay: Sacrifice a Goblin",
+     "MAIN2"
+    ],
+    "say": "Kiki-Jiki, Mirror Breaker {2}{R}{R}{R} — Legendary Creature - Goblin Shaman",
+    "of": 5,
+    "then": 69
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Pashalik Mons",
+     "Choose targets",
+     "MAIN2"
+    ],
+    "say": "Sisay, 13 life",
+    "of": 6,
+    "then": 70
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Activate Skirk Prospector: Sacrifice a Goblin: Add {R}.",
+    "of": 2,
+    "then": 71
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "Skirk Prospector",
+     "Sacrifice 1 to pay: Sacrifice a Goblin",
+     "MAIN2"
+    ],
+    "say": "Goblin Piledriver {1}{R} — Creature - Goblin Warrior",
+    "of": 4,
+    "then": 72
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Pashalik Mons",
+     "Choose targets",
+     "MAIN2"
+    ],
+    "say": "Sisay, 13 life",
+    "of": 5,
+    "then": 73
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 25
+   }
+  ],
+  "cards": [
+   "Goblin Piledriver",
+   "Goblin Warchief",
+   "Kiki-Jiki, Mirror Breaker",
+   "Krenko, Mob Boss",
+   "Pashalik Mons",
+   "Skirk Prospector"
+  ],
+  "library": "shown",
+  "runs": 18,
+  "opponents_questions": 1,
+  "whole": true
+ },
+ "source": {
+  "published": "Possibility Storm - Special Guest Puzzle - Modern Goblins",
+  "url": "http://www.possibilitystorm.com/wp-content/uploads/2019/09/129.-FK01.jpg"
+ },
+ "position": {
+  "names": [
+   "Rakdos",
+   "Sisay"
+  ],
+  "round": 6,
+  "board": [
+   "p0life=20",
+   "p1life=19",
+   "turn=1",
+   "activeplayer=p0",
+   "activephase=MAIN1",
+   "p0hand=Krenko, Mob Boss;Sling-Gang Lieutenant;Munitions Expert;Goblin Warchief;Goblin Piledriver;Skirk Prospector",
+   "p0battlefield=Pashalik Mons;Goblin Guide;Kiki-Jiki, Mirror Breaker;Mountain;Mountain;Mountain;Blood Crypt|NoETBTrigs;Blood Crypt|NoETBTrigs",
+   "p1battlefield=Plague Engineer|ChosenType:Goblin|Id:1;Sylvok Lifestaff|AttachedTo:1;Sylvok Lifestaff|AttachedTo:1;Accorder's Shield|AttachedTo:1",
+   "p0library=Plains;Island;Swamp;Mountain;Forest",
+   "p1library=Plains;Island;Swamp;Mountain;Forest;Plains;Island;Swamp;Mountain;Forest",
+   "p0command=Rakdos, Lord of Riots|IsCommander",
+   "p1command=Sisay, Weatherlight Captain|IsCommander"
+  ],
+  "copies": [],
+  "commander_damage": [],
+  "commander_casts": [
+   {
+    "owner": 0,
+    "commander": "Rakdos, Lord of Riots",
+    "n": 4
+   },
+   {
+    "owner": 1,
+    "commander": "Sisay, Weatherlight Captain",
+    "n": 4
+   }
+  ]
+ }
+}
