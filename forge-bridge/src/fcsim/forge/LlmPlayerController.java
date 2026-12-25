@@ -94,6 +94,7 @@ import org.apache.commons.lang3.tuple.ImmutablePair;
 import org.apache.commons.lang3.tuple.Pair;
 
 import forge.game.staticability.StaticAbilityBlockRestrict;
+import forge.game.staticability.StaticAbilityMode;
 
 import java.util.ArrayList;
 import java.util.Collection;
@@ -1625,7 +1626,7 @@ public final class LlmPlayerController extends PlayerControllerAi {
                 if (!sa.canPlay() || sa.isForbidden(player)) {
                     continue;
                 }
-                if (!ComputerUtilCost.canPayCost(sa, player, false) && !paysAsItIsCast(sa) || lacksModeOrX(sa) || lacksLaterTarget(sa)) {
+                if (!payableInSomeWay(sa) || lacksModeOrX(sa) || lacksLaterTarget(sa)) {
                     continue;
                 }
                 // If spell requires targets, verify at least one legal target exists (handles both stack & non-stack targets)
@@ -3322,6 +3323,9 @@ public final class LlmPlayerController extends PlayerControllerAi {
                 max = Math.min(max, Math.max(1, sa.getDividedValue())); // at least one to each target
             }
             List<GameObject> cands = targetCandidates(sa, null);
+            if (sa.getHostCard().equals(casting) && max == 1 && !chainTargets(sa.getSubAbility()) && !sa.isTrigger() && pricedByTarget(sa.getRootAbility())) {
+                cands = payableTargets(sa, cands);
+            }
             if (cands.size() < min) {
                 return false;
             }
@@ -3432,6 +3436,76 @@ public final class LlmPlayerController extends PlayerControllerAi {
         int least = AbilityUtils.calculateAmount(sa.getHostCard(), sa.getParamOrDefault("MinCharmNum", num), sa);
         List<AbilitySub> possible = CharmEffect.makePossibleOptions(sa);
         return least > 0 && (possible.size() < least || payableModes(sa, possible, least, most).modes().isEmpty());
+    }
+
+    /** Whether a play can be paid for, with some target where they set its price. */
+    private boolean payableInSomeWay(SpellAbility sa) {
+        if (!pricedByTarget(sa)) {
+            return ComputerUtilCost.canPayCost(sa, player, false) || paysAsItIsCast(sa);
+        }
+        List<SpellAbility> ways = new ArrayList<>();
+        if (sa.getApi() == ApiType.Charm) {
+            for (AbilitySub mode : CharmEffect.makePossibleOptions(sa)) {
+                SpellAbility tried = sa.copy(player);
+                tried.setSubAbility(null);
+                CharmEffect.chainAbilities(tried, new ArrayList<>(List.of(mode)));
+                ways.add(tried);
+            }
+        } else {
+            ways.add(sa);
+        }
+        for (SpellAbility way : ways) {
+            boolean aims = false;
+            for (SpellAbility part = way; part != null; part = part.getSubAbility()) {
+                part.setActivatingPlayer(player);
+                if (part.usesTargeting()) {
+                    aims |= part.getTargetRestrictions().getMinTargets(part.getHostCard(), part) > 0;
+                    if (!payableTargets(part, targetCandidates(part, null)).isEmpty()) {
+                        return true;
+                    }
+                }
+            }
+            if (!aims && (ComputerUtilCost.canPayCost(way, player, false) || paysAsItIsCast(way))) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    /** Whether what a play costs depends on its targets: Belt of Giant Strength equips a creature of power 10 for nothing, and to
+     *  aim at Charix costs {2} more. Until 2026-12-25 the first was offered only to one who could pay the full price, and the
+     *  second to one who could not, whose play was then taken back. */
+    private boolean pricedByTarget(SpellAbility sa) {
+        if (sa.getApi() != ApiType.Charm && !chainTargets(sa)) {
+            return false;
+        }
+        if (sa.hasParam("ReduceCost") && sa.getSVar(sa.getParam("ReduceCost")).contains("Targeted")) {
+            return true;
+        }
+        CardCollection pricing = new CardCollection(game.getCardsIn(List.of(ZoneType.Battlefield, ZoneType.Stack, ZoneType.Command)));
+        pricing.add(sa.getHostCard());
+        return pricing.stream().anyMatch(c -> c.getStaticAbilities().stream().anyMatch(st ->
+                (st.checkMode(StaticAbilityMode.ReduceCost) || st.checkMode(StaticAbilityMode.RaiseCost))
+                        && (st.hasParam("ValidTarget") || st.hasParam("UnlessValidTarget") || st.getSVar(st.getParamOrDefault("Amount", "")).contains("Targeted"))));
+    }
+
+    /** Those of the targets with one of which the play can be paid for. */
+    private List<GameObject> payableTargets(SpellAbility part, List<GameObject> targets) {
+        TargetChoices before = part.getTargets();
+        List<GameObject> payable = new ArrayList<>();
+        try {
+            for (GameObject target : targets) {
+                part.setTargets(new TargetChoices());
+                part.getTargets().add(target);
+                SpellAbility play = part.getRootAbility();
+                if (ComputerUtilCost.canPayCost(play, player, false) || paysAsItIsCast(play)) {
+                    payable.add(target);
+                }
+            }
+        } finally {
+            part.setTargets(before);
+        }
+        return payable;
     }
 
     /** Of a later target's description: it says something of the earlier ones, of X, or of what is known only as it resolves. */

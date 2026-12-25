@@ -2007,6 +2007,36 @@ def test_a_plan_goes_on_where_a_question_is_no_longer_asked_or_a_label_says_more
     assert plan.proved and plan.says({"decision": "choose_action"}, ["Pass priority", "Cast Shock {R}"]) == 1
 
 
+@pytest.mark.parametrize("mine, theirs, play, among, target", [
+    # free on a creature of power 10, and more than there is mana for on the other
+    ("Belt of Giant Strength;Bramblewood Paragon|Counters:P1P1=8;Grizzly Bears", "", "Activate Belt of Giant Strength", 0, None),
+    ("Belt of Giant Strength;Bramblewood Paragon|Counters:P1P1=8;Hill Giant|Counters:P1P1=7;Grizzly Bears", "", "Activate Belt of Giant Strength", 2, "Hill Giant"),
+    ("Plains;Plains", "Hill Giant|Tapped;Grizzly Bears", "Cast Ride's End", 0, None),  # {3} less for a tapped one
+    ("Plains;Plains", "Hill Giant;Grizzly Bears", None, 0, None),
+    ("Mountain", "Charix, the Raging Isle;Grizzly Bears", "Cast Shock", 3, "Grizzly Bears"),  # {2} more for Charix; two players and the Bears
+    ("Mountain;Mountain;Mountain", "Charix, the Raging Isle;Grizzly Bears", "Cast Shock", 4, "Charix, the Raging Isle"),
+])
+def test_a_play_is_offered_with_the_targets_that_make_it_payable(worker, mine, theirs, play, among, target):
+    """An Equipment that costs less for a strong creature was not offered at all, and Charix was offered to who could not pay (AFR 1, 2026-12-25)."""
+    from fcsim.forge.solve import Search
+
+    position = _position({"battlefield": mine, "hand": "Ride's End;Shock"}, {"life": 30, "battlefield": theirs}) | {"round": 6}
+    asked = []
+
+    def answer(frame):
+        asked.append(frame)
+        at = next((i for i, o in enumerate(frame["options"]) if o["label"].startswith((play or "Pass", target or play or "Pass"))), None)
+        return {"end_game": True} if at is None or play is None or len(asked) > 2 else {"choices": [at]}
+
+    Search(worker, position, 0, max_seconds=20).play(answer, answer)
+    offered = [o["label"] for o in asked[0]["options"]] if asked else []
+    assert any(label.startswith(play) for label in offered) if play else not any("Ride's End" in label for label in offered)
+    if among:
+        assert asked[1]["decision"] == "choose_targets" and len(asked[1]["options"]) == among
+    elif play and len(asked) > 1:
+        assert asked[1]["decision"] != "choose_targets" and not asked[1].get("undone")
+
+
 def test_cards_that_go_under_an_empty_library_are_put_in_order(worker):
     """Battlefield Scrounger's cost put them there as they lay in the graveyard, the oldest on top (Pauper Puzzles 10, 2026-12-25)."""
     from fcsim.forge.solve import Search
