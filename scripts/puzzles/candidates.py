@@ -1,6 +1,8 @@
 """Writes candidates.jsonl, what `fcsim forge puzzles gather` makes the suite of: every published puzzle that is proved, then the
-generated ones that a model got wrong, those that the stronger one missed too before the others."""
+generated ones that a model got wrong, those that the stronger one missed too before the others. Each has the strategy that the
+latest gathering found for it: with its first one, a puzzle is searched anew for every change in what Forge asks."""
 import json, re
+from functools import cache
 
 from common import DATA, FORGE, rows as read
 
@@ -8,9 +10,14 @@ COLUMNS = {"chimera": "Perplexing Chimera", "pauper": "Pauper Puzzles", "scg": "
 PUZZLES = FORGE / "forge-gui/res/puzzle"
 
 
+@cache
+def newest() -> dict[str, list]:
+    return {json.dumps(r["puzzle"]["position"]): r["puzzle"]["proof"]["book"] for r in read("gathered/admitted.jsonl") if "puzzle" in r}
+
+
 def candidate(key: str, name: str, row: dict, source: dict) -> dict:
     position = {k: v for k, v in row["position"].items() if k != "clock"}
-    return {"key": key, "name": name, "position": position, "book": row["book"], "measure": row.get("measure"), "source": source}
+    return {"key": key, "name": name, "position": position, "book": newest().get(json.dumps(position), row["book"]), "measure": row.get("measure"), "source": source}
 
 
 def published() -> list[dict]:

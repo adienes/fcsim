@@ -930,7 +930,8 @@ def test_live_game_tracker_finish_order_and_initial_pos(live_worker: ForgeWorker
         assert 1.0 <= seat["finish_rank"] <= 4.0
 
 
-def test_live_branch_at_draw_matched_control_rng_neutrality_and_multicopy(live_worker: ForgeWorker):
+@pytest.mark.parametrize("first", (203, 210))  # four games each at the least, which can run at the same time
+def test_live_branch_at_draw_matched_control_rng_neutrality_and_multicopy(live_worker: ForgeWorker, first: int):
     """End-to-end verification of Multi-Slot Branch-at-Draw via GameCopier:
     1. RNG neutrality: base game with K captures matches a plain run_game on the same seed identically!
     2. Matched control double-fork: GAME_COPIER branches emit control fields and no-op swaps match control 100%!
@@ -947,6 +948,7 @@ def test_live_branch_at_draw_matched_control_rng_neutrality_and_multicopy(live_w
         {"id": "noop-guide", "out": "Goblin Guide", "in": "Goblin Guide"},
         {"id": "guide-to-hammer", "out": "Goblin Guide", "in": "Volcanic Hammer"},
         {"id": "noop-strike", "out": "Lightning Strike", "in": "Lightning Strike"},
+        {"id": "strike-to-jet", "out": "Lightning Strike", "in": "Magma Jet"},
         {"id": "one-mountain-to-ring", "out": "Mountain", "in": "Fire Diamond"},
         {"id": "bad-swap", "out": "Lightning Bolt", "in": "Totally Fake Nonexistent Card XYZ"},
     ]
@@ -958,7 +960,7 @@ def test_live_branch_at_draw_matched_control_rng_neutrality_and_multicopy(live_w
     untouched_replays = 0
     records = []
 
-    for seed in range(200, 220):
+    for seed in range(first, first + 10):
         res = live_worker.run_counterfactual(
             game_id=f"cf-live-{seed}",
             seed=seed,
@@ -1014,13 +1016,13 @@ def test_live_branch_at_draw_matched_control_rng_neutrality_and_multicopy(live_w
             if b["touch_reason"] in ("opening_hand", "mulligan_hand"):
                 saw_opening_hand = True
 
-        if had_copy_this_seed and len(records) <= 5:
+        if had_copy_this_seed and len(records) <= 3:
             plain = live_worker.run_game(game_id=f"plain-{seed}", seed=seed, seats=seats, max_rounds=10, include_log=False)
             assert plain.get("winner") == res["base"].get("winner")
             assert plain["stats"]["rounds"] == res["base"]["rounds"]
             assert plain["stats"]["finish_order"] == res["base"]["finish_order"]
 
-        if saw_game_copier_noop and saw_game_copier_real and saw_opening_hand and len(records) >= 8:
+        if saw_game_copier_noop and saw_game_copier_real and saw_opening_hand and len(records) >= 4:
             break
 
     assert saw_game_copier_noop, "Expected at least one mid-game GameCopier no-op fork"
