@@ -204,6 +204,21 @@ def test_every_answer_to_a_block_is_tried_once():
     assert [r["choices"] for r in replies(frame)] == [[0, 3], [0, 4], [1, 3], [1, 4], [1, 5]], "either giant, but both on one is another block than one on each"
 
 
+def test_every_order_an_opponent_can_put_its_triggers_in_is_a_defence():
+    from fcsim.forge.solve import TooWide, answers, said
+
+    def ask(labels: str) -> dict:
+        return {"decision": "order_triggers", "ordered": True, "min": len(labels), "max": len(labels), "options": [{"label": label} for label in labels]}
+
+    assert len({said(ask("abcd"), way) for way in answers(ask("abcd"), mine=False)}) == 24, "of four, only the order they came in was tried (2026-12-24)"
+    assert len(answers(ask("aabb"), mine=False)) == 6 and len(answers(ask("a" * 12), mine=False)) == 1, "those that read the same are one"
+    alike = ask("ab") | {"min": 3, "max": 3, "repeats": True, "options": [{"label": "a", "copies": 2}, {"label": "b"}]}
+    assert [way["choices"] for way in answers(alike, mine=False)] == [[0, 0, 1], [0, 1, 0], [1, 0, 0]]
+    with pytest.raises(TooWide):
+        answers(ask("abcdefgh"), mine=False)
+    assert len(answers(ask("abcdefgh"), mine=True)) == 6, "for oneself some of them do"
+
+
 @pytest.mark.parametrize("path", PUZZLES, ids=lambda p: p.stem)
 def test_a_puzzle_in_the_library_says_what_it_is(path):
     puzzle = read_puzzle(path)

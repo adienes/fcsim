@@ -69,6 +69,24 @@ def picks(options: list[dict], room: list[int], n: int) -> Iterator[list[int]]:
     return rest(0, n)
 
 
+def orders(options: list[dict], room: list[int], n: int) -> Iterator[list[int]]:
+    """The different ways to put `n` of the options in order, each up to `room` times and those that say the same being one."""
+    alike: dict[str, list[int]] = {}
+    for i, o in enumerate(options):
+        alike.setdefault(o["label"], []).extend([i] * room[i])
+
+    def rest(used: tuple[int, ...], n: int) -> Iterator[list[int]]:
+        if n == 0:
+            yield []
+            return
+        for k, same in enumerate(alike.values()):
+            if used[k] < len(same):
+                for more in rest((*used[:k], used[k] + 1, *used[k + 1:]), n - 1):
+                    yield [same[used[k]], *more]
+
+    return rest((0,) * len(alike), n)
+
+
 def spread(ways: list[list[int]], most: int) -> list[list[int]]:
     """At most `most` of them, of every number of cards: the first and the last, and evenly between."""
     sizes: dict[int, list[list[int]]] = {}
@@ -126,11 +144,13 @@ def answers(frame: Mapping, *, mine: bool, combats: int = MOST_COMBATS, by_hand:
         done = next(i for i, o in enumerate(options) if o.get("action") == "pass")
         return [{"choices": [i]} for i in (*plays, done)]
     lo, hi = int(frame.get("min", 1)), int(frame.get("max", 1))
-    if frame.get("ordered") and lo == hi == len(options):
-        orders = list(itertools.islice(itertools.permutations(range(len(options))), 7))
-        return [{"choices": list(o)} for o in (orders if len(orders) <= 6 else orders[:1])]
     once = 1 if any("copies" in o for o in options) else hi  # one mode of Fiery Confluence, three times
     room = [min(hi, o.get("copies", once)) if frame.get("repeats") else 1 for o in options]
+    if frame.get("ordered"):  # until 2026-12-24 an opponent's four triggers, or two alike and a third, were put in one order only
+        ways = list(itertools.islice((way for n in range(min(hi, sum(room)), lo - 1, -1) for way in orders(options, room, n)), 5_000))
+        if len(ways) > most and not mine:
+            raise TooWide(frame.get("title", ""))
+        return [{"choices": way} for way in (spread(ways, 6 if lo == sum(room) else most) if mine else ways)]
     ways = [way for n in range(min(hi, sum(room)), lo - 1, -1) for way in itertools.islice(picks(options, room, n), 20_000)]
     if len(ways) > most:
         if not mine:
