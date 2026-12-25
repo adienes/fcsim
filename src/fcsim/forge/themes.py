@@ -104,6 +104,10 @@ ALL_ALIKE = either(spells(r"o:/(each|all|any number of target|other) creatures?.
                    spells(r"o:/(creatures you control|attacking creatures|all creatures|each creature you control) (get|gain|have|gets|gains) / mv<=6"), r"o:/creatures you control (get|gain) .* until end of turn/ mv<=5 -t:land")
 BUT_ONE = either(r"t:land o:/becomes? an? .*\d\/\d.* creature/", r"t:creature kw:/morph|megamorph|disguise|manifest|cloak/ mv<=5", r"t:vehicle mv<=4", permanents(r"o:/(has|have|with|becomes? .*) base power and toughness \d\/\d/ mv<=4"), permanents(r"o:/switch .*power and toughness/ mv<=4"))
 MAKE_ONE = either(spells(r"o:/base power and toughness \d\/\d/ mv<=4"), spells(r"o:/switch .*power and toughness/ mv<=4"), spells(r"o:/(land|artifact|enchantment)s?.* becomes? .*\d\/\d .*creature/ mv<=4"))
+# what leaves the choice to the opponent: a plan has to win whichever they take (2026-12-24)
+UNLESS = r"o:/loses? \d+ life unless|sacrifices (it|this creature|a creature|that creature|them) unless (they|that player|any player)|any (player|opponent) may (pay|have|sacrifice|discard)|(target|an|each) opponent may (have|pay|sacrifice|discard)|opponent chooses (one|two|a card|a creature)|unless (that player|they|target opponent|an opponent|any player) (pays?|sacrifices?|discards?|has|have) (?!\{)/"
+THEIR_CHOICE = spells(UNLESS + " mv<=6")
+CHOICE_ON_BOARD = permanents(UNLESS + " mv<=5")
 ANY_SPELL = spells("mv<=7")
 ANY_CREATURE = r"t:creature mv<=7"
 ANY_PERMANENT = either(ANY_CREATURE, r"t:artifact mv<=6", r"t:enchantment mv<=6", r"t:planeswalker mv<=6")
@@ -166,6 +170,8 @@ THEMES = [
           (("battlefield", 1, 2, BLOCKERS), ("graveyard", 0, 3, ANYTHING), ("hand", 0, 1, either(TRICKS, REMOVAL))), (3, 6), "WUB", (1, 2), span=(4, 40)),
     Theme("all but one", "GWUR", (("hand", 1, 2, ALL_ALIKE), ("battlefield", 1, 2, BUT_ONE), ("battlefield", 2, 3, ATTACKERS), ("hand", 0, 1, either(MAKE_ONE, PUMP))),
           (("battlefield", 2, 3, either(BLOCKERS, FATTIES)), ("hand", 0, 1, TRICKS)), (5, 8), "WUG", (0, 2), span=(3, 40)),
+    Theme("their choice", "BRG", (("hand", 1, 2, THEIR_CHOICE), ("hand", 0, 2, either(BURN, PUMP, FLING, CHOICE_ON_BOARD)), ("battlefield", 1, 2, either(ENGINES, OUTLETS, CHOICE_ON_BOARD)), ("battlefield", 1, 2, ATTACKERS)),
+          (("battlefield", 1, 3, BLOCKERS), ("hand", 0, 2, either(TRICKS, ANYTHING))), (4, 7), "WUG", (0, 2), span=(3, 40)),
     Theme("borrow and give back", "BR", (("hand", 1, 2, STEAL), ("battlefield", 1, 2, either(OUTLETS, ATTACKERS)), ("hand", 1, 1, either(FLING, COMBATS, PUMP))),
           (("battlefield", 2, 3, either(FATTIES, BLOCKERS)), ("hand", 0, 1, TRICKS)), (4, 7), "WU", (0, 2)),
     Theme("tricks in combat", "RWG", (("hand", 2, 3, PUMP), ("battlefield", 2, 3, ATTACKERS)),

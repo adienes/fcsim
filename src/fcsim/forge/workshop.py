@@ -216,8 +216,8 @@ class Script:
         self.todo = [((m := self.WHEN.match(item)) and m.group(1) or "", self.parts(item[m.end():] if m else item)) for item in items]
 
     def parts(self, item: str) -> list[str] | frozenset[str]:
-        """What an answer has to hold; or, for an attack, the only creatures to send."""
-        only = re.match("only (.*) attacks?$", item)
+        """What an answer has to hold; or, with "only", all that is chosen: the creatures to attack with, or so many cards."""
+        only = re.match("only (.*?)( attacks?)?$", item)
         return frozenset(self.plain(n) for n in only[1].split(" + ")) if only else [self.plain(p) for p in item.split(" + ")]
 
     def plain(self, text: str) -> str:
@@ -234,8 +234,10 @@ class Script:
 
     def fits(self, word: str) -> bool:
         if isinstance(self.todo[0][1], frozenset):
-            each = [one.partition(": ") for one in self.plain(word).split(" / ")]
-            return all(does.startswith(("attack", "don't attack")) and does.startswith("attack") == who.startswith(tuple(self.todo[0][1])) for who, _, does in each)
+            only, each = tuple(self.todo[0][1]), [one.partition(": ") for one in self.plain(word).split(" / ")]
+            if not any(does for _, _, does in each):
+                return len(each) == len(only) and all(who.startswith(only) for who, _, _ in each)
+            return all(does.startswith(("attack", "don't attack")) and does.startswith("attack") == who.startswith(only) for who, _, does in each)
         life = re.search(r", -?\d+ life$", word)
         return all(bool(life) and ("(you)" in word) == (part == "me") if part in ("me", "opponent") else part in (word.lower() if "[" in part else self.plain(word))
                    for part in self.todo[0][1])
@@ -281,7 +283,8 @@ def rehearsed(worker: ForgeWorker, design: Mapping, line: Mapping | None = None)
     "play": [...]}, against one who does what "they" says. Each item is part of an option's text, "+" between the parts where
     several things are chosen at once; "opponent" and "me" are the players as targets. Before an item, "then" waits until the
     stack is empty, "in answer" until something is on it, "to theirs" until they have done all that "they" says, "after
-    blocks" and "after combat" for those moments. "only Bear Cub + Giant Spider attack": of the creatures that can attack, those. "still a land. [Land" is the Mutavault that is no creature yet, as the option tells it
+    blocks" and "after combat" for those moments. "only Bear Cub + Giant Spider attack": of the creatures that can attack, those; without
+    "attack", of the cards that can be chosen. "still a land. [Land" is the Mutavault that is no creature yet, as the option tells it
     from the others. What no item speaks of is passed, not paid, or answered with the first there is.
 
     A designer mostly knows the line, and a search that has to stumble on seven plays in a row does not get there (2026-12-24)."""

@@ -84,3 +84,9 @@ def test_a_line_names_the_only_creatures_that_attack():
     assert script.fits(both + " / Hill Giant 3/3: Don't attack") and script.fits("Memnite 1/1: Attack Talrand, 9 life, 0 untapped creature(s)")
     assert not script.fits(both.replace("Bear Cub 2/2: Attack Talrand, 9 life, 0 untapped creature(s)", "Bear Cub 2/2: Don't attack")) and not script.fits("Pass priority")
     assert not script.fits(both + " / Hill Giant 3/3: Attack Talrand, 9 life, 0 untapped creature(s)")
+
+
+def test_a_line_names_all_that_is_chosen():
+    script = workshop.Script(["only Blood Artist + Barbtooth Wurm"], ["Edgar Markov"])
+    two = "Barbtooth Wurm {5}{G} — Creature - Wurm / Blood Artist {1}{B} — Creature - Vampire"
+    assert script.fits(two) and not script.fits(two + " / Hill Giant {3}{R} — Creature - Giant") and not script.fits("Blood Artist {1}{B} — Creature - Vampire")

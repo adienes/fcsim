@@ -643,6 +643,24 @@ public final class LlmPlayerController extends PlayerControllerAi {
         return cost.startsWith("{") || (!cost.isEmpty() && Character.isDigit(cost.charAt(0))) ? "Pay " + cost : cost;
     }
 
+    /** What a cost comes to: Killing Wave's was "Pay Y life", which tells the one who has to pay nothing (2026-12-24). */
+    private static String amountIn(String words, CostPart part, SpellAbility sa) {
+        String amount = part.getAmount();
+        if (words == null || sa == null || part instanceof CostPartMana || amount == null || !amount.matches("[A-Za-z]\\w*")) {
+            return words;
+        }
+        return words.replaceAll("\\b" + amount + "\\b", String.valueOf(part.getAbilityAmount(sa)));
+    }
+
+    private static String inWords(Cost cost, SpellAbility sa) {
+        String simple = cost.toSimpleString();
+        String words = simple != null && !simple.isEmpty() ? simple : cost.toString();
+        for (CostPart part : cost.getCostParts()) {
+            words = amountIn(words, part, sa);
+        }
+        return words;
+    }
+
     /** One of a list of named things (types, colors, piles, votes, numbers); "Choose none" last when optional. -1 is none. */
     private Integer chooseLabel(String source, String title, List<String> labels, boolean optional) {
         JsonArray opts = new JsonArray();
@@ -4258,14 +4276,12 @@ public final class LlmPlayerController extends PlayerControllerAi {
                 return false;
             }
             Card host = sa != null ? sa.getHostCard() : null;
-            String costDesc = cost.toSimpleString();
+            String what = inWords(cost, sa);
             String saDesc = sa != null ? StateSerializer.clip(sa.getDescription(), 200) : "";
             if (saDesc.isEmpty() && host != null) {
                 saDesc = StateSerializer.clip(host.getOracleText(), 200);
             }
-            String msg = "Pay " + (costDesc != null && !costDesc.isEmpty() ? costDesc : cost.toString())
-                    + " to prevent effect" + (!saDesc.isEmpty() ? (": " + saDesc) : "");
-            String what = costDesc != null && !costDesc.isEmpty() ? costDesc : cost.toString();
+            String msg = "Pay " + what + " to prevent effect" + (!saDesc.isEmpty() ? (": " + saDesc) : "");
             Boolean pay = chooseYesNo(host != null ? host.getName() : "", "Pay to prevent an effect", saDesc, payLabel(what), "Don't pay");
             if (pay != null) {
                 if (!pay) {
@@ -4291,7 +4307,7 @@ public final class LlmPlayerController extends PlayerControllerAi {
                 return false;
             }
             Card host = sa != null ? sa.getHostCard() : null;
-            String what = StateSerializer.clip(costPart.toString(), 200);
+            String what = StateSerializer.clip(amountIn(costPart.toString(), costPart, sa), 200);
             Boolean pay = chooseYesNo(sourceName(sa), "Pay an optional cost", prompt != null ? StateSerializer.clip(prompt, 260) : "",
                     payLabel(what), "Don't pay");
             if (pay != null) {

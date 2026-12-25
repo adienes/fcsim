@@ -1054,3 +1054,12 @@ def test_an_opponent_may_tap_a_land_for_what_else_it_does(worker, tmp_path):
     mine = {"battlefield": ["Mountain"] * 4, "hand": ["Hidetsugu's Second Rite"]}
     for land, won in (("Plains", True), ("Adarkar Wastes", False), ("City of Brass", False), ("Mana Confluence", False), ("Adarkar Wastes|Tapped", True)):
         assert Search(worker, position_of(tmp_path, mine, {"life": 10, "battlefield": [land]}), 0, max_seconds=60).solve() is won, land
+
+
+def test_a_price_is_told_as_what_it_comes_to(worker, tmp_path):
+    """Killing Wave asked to "Pay Y life" for the creatures one keeps (2026-12-24)."""
+    from fcsim.forge.workshop import rehearsed
+
+    position = position_of(tmp_path, {"life": 9, "battlefield": ["Swamp"] * 3 + ["Hill Giant", "Horned Turtle"], "hand": ["Killing Wave"]}, {"battlefield": ["Yoked Ox"]})
+    game = rehearsed(worker, {"position": position, "play": ["Cast Killing Wave", "2", "only Hill Giant + Horned Turtle", "Pay"]})
+    assert any("Pay 4 life" in t for t in game.told) and not any("Y life" in t for t in game.told), game.told
