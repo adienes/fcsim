@@ -151,7 +151,8 @@ def answers(frame: Mapping, *, mine: bool, combats: int = MOST_COMBATS, by_hand:
         ways = list(itertools.islice((way for n in range(min(hi, sum(room)), lo - 1, -1) for way in orders(options, room, n)), 5_000))
         if len(ways) > most and not mine:
             raise TooWide(frame.get("title", ""))
-        return [{"choices": way} for way in (spread(ways, 6 if lo == sum(room) else most) if mine else ways)]
+        few = 6 if lo == sum(room) and most <= MOST_REPLIES else most  # a search tries few orders of its own triggers; a line may name any
+        return [{"choices": way} for way in (spread(ways, few) if mine else ways)]
     ways = [way for n in range(min(hi, sum(room)), lo - 1, -1) for way in itertools.islice(picks(options, room, n), 20_000)]
     if "least" in frame:  # creatures to crew with: all of them, or none that is not needed
         worth = [sum(options[i]["worth"] for i in way) for way in ways]

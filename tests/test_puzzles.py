@@ -845,6 +845,17 @@ def test_a_line_may_float_mana_and_pay_with_everything(worker, tmp_path):
     assert not without.won and without.missed == "activate swamp"
 
 
+def test_a_strategy_may_name_any_order_of_its_own_triggers():
+    """A search tries six orders of them. So did what plays a strategy, and one found along another line could not be checked (2026-12-25)."""
+    from fcsim.forge.solve import Follower, answers, said
+
+    frame = {"decision": "choose_cards", "title": "Order your simultaneous triggers", "ordered": True, "min": 6, "max": 6, "options": [{"label": x} for x in "ABCDEF"]}
+    assert len(answers(frame, mine=True)) == 6
+    for order in ([5, 4, 3, 2, 1, 0], [2, 0, 5, 1, 4, 3]):
+        book = [{"ask": ["choose_cards", "", frame["title"], ""], "say": said(frame, {"choices": order}), "of": 6, "then": 1}]
+        assert Follower(book).solver(frame) == {"choices": order}
+
+
 def test_a_line_puts_its_triggers_in_the_order_it_names():
     """"Runed Servitor + Deathrender" took the first order there was, so the card was drawn too late (Perplexing Chimera 42, 2026-12-25)."""
     from fcsim.forge.workshop import Script
