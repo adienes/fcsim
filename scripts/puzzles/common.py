@@ -15,7 +15,7 @@ DATA, WORK = ROOT / "games/puzzles", ROOT / "games/puzzles/work"
 FORGE = Path(os.environ.setdefault("FCSIM_FORGE_DIR", str(Path.home() / "Documents/code/forge-fcsim")))
 os.environ.setdefault("FCSIM_DATA", str(ROOT / "data"))
 os.chdir(ROOT)
-NEON, FLOOR = "gemini-4-neon-high", 30  # nothing new is begun with less than FLOOR per cent of the week's limit left
+NEON, FLOOR = "gemini-4-neon-high", 20  # nothing new is begun with less than FLOOR per cent of the week's limit left
 CARD, TEST = HERE / "tools/card", HERE / "tools/test"
 
 
