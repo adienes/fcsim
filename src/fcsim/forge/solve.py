@@ -667,6 +667,18 @@ def doing(frame: Mapping, word: str) -> int:
     return sum("Don't block" not in one for one in word.split(" / ")) if frame["decision"] == "declare_blockers" else 0
 
 
+def near(word: str, words: Collection[str]) -> str | None:
+    """This answer among these: as it is, or the one with most of its marks in brackets, which change with the bridge."""
+    if word in words:
+        return word
+
+    def marks(one: str) -> set[str]:
+        return {mark for bracket in re.findall(r" \[([^\]]*)\]", one) for mark in bracket.split(", ")}
+
+    plain = re.sub(r" \[[^\]]*\]", "", word)
+    return max((one for one in words if re.sub(r" \[[^\]]*\]", "", one) == plain), key=lambda one: (len(marks(one) & marks(word)), -len(marks(one))), default=None)
+
+
 class Along:
     """A strategy found before as a search's line: also in a position that has changed since, where it goes on with its plan as far
     as it can when the opponent does what it has no answer to, or other cards are drawn than those it names."""
@@ -678,31 +690,47 @@ class Along:
     def hears(self, frame: Mapping, word: str, mine: bool) -> None:
         if self.left or not 0 <= self.at < len(self.book):
             return
+        self.at = self.asked_now(frame, mine)
         page = self.book[self.at]
         if mine != ("say" in page):
             return  # a question the strategy does not know
-        as_told = word == page["say"] if mine else word in page["if"]
-        if mine and not as_told and not self.drawn_otherwise(frame, page):
+        told = near(word, [page["say"]] if mine else list(page["if"]))
+        if mine and told is None and not self.drawn_otherwise(frame, page):
             self.left = page["ask"][0] == frame["decision"]  # another way than the strategy's
             return
         self.heard += 1
-        self.proved = self.proved and as_told
-        self.at = page["then"] if mine else page["if"].get(word, page["if"][idle(page["if"])])
+        self.proved = self.proved and told is not None
+        self.at = page["then"] if mine else page["if"][told if told is not None else idle(page["if"])]
+
+    def asked_now(self, frame: Mapping, mine: bool) -> int:
+        """The page of this question: the next one, or one behind questions that are no longer asked, such as for an X that can
+        only be 1. That a play is to be chosen is always asked."""
+        def fits(at: int) -> bool:
+            return at >= 0 and self.book[at]["ask"][:2] == [frame["decision"], frame.get("source", "")] and mine == ("say" in self.book[at])
+
+        ahead = [self.at]
+        for at in ahead:
+            if fits(at):
+                return at
+            if at >= 0 and self.book[at]["ask"][0] != "choose_action":
+                after = [self.book[at]["then"]] if "say" in self.book[at] else self.book[at]["if"].values()
+                ahead += [n for n in dict.fromkeys(after) if n not in ahead]
+        return self.at
 
     def says(self, frame: Mapping, words: list[str]) -> int | None:
-        page = self.book[self.at] if not self.left and 0 <= self.at < len(self.book) else {}
+        page = self.book[self.asked_now(frame, True)] if not self.left and 0 <= self.at < len(self.book) else {}
         if "say" in page and self.drawn_otherwise(frame, page):
             named, later = page["say"].split(" / "), " / ".join(p.get("say", "") for p in self.book[self.at + 1:])
             kinds = Counter(kind for card in named for kind in card.partition(" \u2014 ")[2].split())
 
-            def near(word: str) -> tuple[int, int, int]:
+            def like(word: str) -> tuple[int, int, int]:
                 """The cards it has in common with what the plan says, then the fewer that the plan has a use for, then of the same kinds."""
                 cards = word.split(" / ")
                 return ((Counter(cards) & Counter(named)).total(), -sum(re.split(r" [{(\u2014]", card)[0] in later for card in cards),
                         (Counter(kind for card in cards for kind in card.partition(" \u2014 ")[2].split()) & kinds).total())
 
-            return words.index(max(words, key=near))
-        return words.index(page["say"]) if page.get("say") in words else None
+            return words.index(max(words, key=like))
+        return None if "say" not in page or (word := near(page["say"], words)) is None else words.index(word)
 
     @staticmethod
     def drawn_otherwise(frame: Mapping, page: Mapping) -> bool:

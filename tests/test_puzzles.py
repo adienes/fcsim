@@ -1991,6 +1991,22 @@ def test_a_plan_goes_on_when_other_cards_are_drawn_than_it_names():
     assert plan.says({"decision": "choose_action", "options": []}, ["Pass priority", "Cast Shock {R}"]) == 1 and not plan.proved
 
 
+def test_a_plan_goes_on_where_a_question_is_no_longer_asked_or_a_label_says_more():
+    """Three proofs were lost to a build that asks for no X that can only be 1 and tells two Angels apart (chimera 34 and 49, 2026-12-25)."""
+    from fcsim.forge.solve import Along
+
+    plan = Along([{"ask": ["choose_number", "Simic Manipulator", "Choose X", "MAIN1"], "say": "1", "then": 1},
+                  {"ask": ["choose_targets", "Simic Manipulator", "Choose targets", "MAIN1"], "say": "Angel 5/5 (theirs) [tapped]", "then": 2},
+                  {"ask": ["choose_modes", "Restoration Magic", "", "MAIN1"], "if": {"Hexproof": 3}},
+                  {"ask": ["choose_targets", "Restoration Magic", "", "MAIN1"], "if": {"Island": 4, "Plains": -1}},
+                  {"ask": ["choose_action", "", "", "MAIN1"], "say": "Cast Shock {R}", "then": -1}])
+    frame, words = {"decision": "choose_targets", "source": "Simic Manipulator"}, ["Angel 5/5 (theirs) [token]", "Angel 5/5 (theirs) [has: In your upkeep, draw a card., tapped]"]
+    assert plan.says(frame, words) == 1
+    plan.hears(frame, words[1], True)
+    plan.hears({"decision": "choose_targets", "source": "Restoration Magic"}, "Island", False)
+    assert plan.proved and plan.says({"decision": "choose_action"}, ["Pass priority", "Cast Shock {R}"]) == 1
+
+
 def test_cards_that_go_under_an_empty_library_are_put_in_order(worker):
     """Battlefield Scrounger's cost put them there as they lay in the graveyard, the oldest on top (Pauper Puzzles 10, 2026-12-25)."""
     from fcsim.forge.solve import Search
