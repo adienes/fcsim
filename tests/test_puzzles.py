@@ -1384,3 +1384,18 @@ def test_a_line_names_as_many_targets_as_it_means(worker, tmp_path):
 
     (tmp_path / "it.json").write_text(json.dumps([design]), encoding="utf-8")
     assert workshop.rehearsed(worker, workshop.read_designs(tmp_path / "it.json")[0]).won
+
+
+def test_a_source_of_damage_is_chosen_among_sources(worker, tmp_path):
+    """Forge heads its list "--PERMANENTS:--" for a person to read; a pilot that took the heading was asked again for ever (2026-12-24)."""
+    position = position_of(tmp_path, {"battlefield": ["Scroll Thief|Id:7", "Kithkin Armor|AttachedTo:7"]}, {"battlefield": ["Craw Wurm"]})
+    asked = []
+
+    def answer(frame):
+        labels = [o["label"] for o in frame["options"]]
+        if frame["decision"] == "choose_entity":
+            asked.append(labels)
+        return {"choices": [next((i for i, label in enumerate(labels) if label.startswith("Activate Kithkin")), next((i for i, o in enumerate(frame["options"]) if o.get("action") == "pass"), 0))]}
+
+    worker.run_puzzle({"state": position, "solver": 0, "seed": 1, "timeout_seconds": 10}, answer)
+    assert len(asked) == 1 and not any(label.startswith("--") for label in asked[0]), asked[:2]
