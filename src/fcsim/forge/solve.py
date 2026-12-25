@@ -883,16 +883,22 @@ def along(worker: ForgeWorker, position: Mapping, book: list[dict], seconds: flo
     return None, why
 
 
-def adapted(worker: ForgeWorker, position: Mapping, book: list[dict], seed: int, *, most: int = 80, seconds: float = 60.0) -> tuple[bool, str, int]:
-    """Whether the position is won after another shuffle where the strategy does not fit what is drawn, as `check_book` tells it.
-    A search knows what a shuffle will bring, and a player does not: until the strategy no longer fits, it has to be kept to."""
+def adapted(worker: ForgeWorker, position: Mapping, book: list[dict], seed: int, *, most: int = 80, seconds: float = 60.0,
+            known: list[dict] | None = None) -> tuple[bool, str, int, list[dict] | None]:
+    """Whether the position is won after another shuffle where the strategy does not fit what is drawn, as `check_book` tells it,
+    and by which other strategy; `known`: the one that did it before. A search knows what a shuffle will bring, and a player does
+    not: until the strategy no longer fits, it has to be kept to."""
     before = played_out(Search(worker, position, 0, seed=seed), book)
     kept = before.told[: before.fitted]
-    search, why = along(worker, position, book, seconds, seed=seed)
+    if known and played_out(Search(worker, position, 0, seed=seed), known).told[: len(kept)] == kept:
+        sure, why, games = check_book(worker, position, 0, known, most=most, seed=seed)
+        if sure:
+            return sure, why, games, known
+    search, why = along(worker, position, known or book, seconds, seed=seed)
     if search is None:
-        return False, why, 0
+        return False, why, 0, None
     after = played_out(Search(worker, position, 0, seed=seed), other := search.book())
     if after.told[: len(kept)] != kept:
         was, now = next((a[2], b[2]) for a, b in zip(kept, after.told) if a != b)
-        return False, f"it is won only by who knows what will be drawn: {now} instead of {was}", 0
-    return check_book(worker, position, 0, other, most=most, seed=seed)
+        return False, f"it is won only by who knows what will be drawn: {now} instead of {was}", 0, None
+    return *check_book(worker, position, 0, other, most=most, seed=seed), other

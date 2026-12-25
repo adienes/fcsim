@@ -150,7 +150,10 @@ def test_what_is_drawn_after_a_shuffle_may_be_answered_but_not_foreseen(worker):
         search = Search(worker, position, 0, max_seconds=60)
         assert search.solve()
         book = search.book()
-        return [adapted(worker, position, book, seed)[:2] for seed in range(2, 9) if not check_book(worker, position, 0, book, seed=seed)[0]]
+        found = {seed: adapted(worker, position, book, seed) for seed in range(2, 9) if not check_book(worker, position, 0, book, seed=seed)[0]}
+        for seed, (sure, _, _, other) in found.items():  # what won once is not looked for again
+            assert not sure or adapted(worker, position, book, seed, known=other, seconds=0)[0]
+        return [(sure, why) for sure, why, *_ in found.values()]
 
     shuffled_in = {"battlefield": "Island;Island;Island;Island;Mountain", "hand": "Reminisce;Quicken", "library": ""}
     either = tried(**shuffled_in, graveyard="Lightning Bolt;Lava Spike")

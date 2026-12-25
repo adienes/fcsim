@@ -465,15 +465,16 @@ def alike(one: Mapping, other: Mapping) -> float:
 
 def admit(worker: ForgeWorker, made: Mapping) -> tuple[dict | None, str]:
     """A composed position as a puzzle of the library, or why it is not one: it has to be won after other shuffles too, by its
-    strategy or, where that depends on the card drawn after one, by another."""
+    strategy or, where that depends on what is drawn after one, by another ("other_draws", by the seed of the shuffle)."""
     position, book = made["position"], made["book"]
+    known, others = made.get("other_draws") or {}, {}
     survive = position.get("goal") == "survive"
     games = 0
     for seed, most in ((1, 1500), (2, 80), (3, 80)):
         try:
             sure, why, n = check_book(worker, position, 0, book, most=most, seed=seed)
             if not sure and seed > 1:
-                sure, why, n = adapted(worker, position, book, seed, most=most)
+                sure, why, n, others[str(seed)] = adapted(worker, position, book, seed, most=most, known=known.get(str(seed)))
         except (TooWide, OutOfBudget):
             return None, "too deep to check"
         games += n
@@ -504,5 +505,5 @@ def admit(worker: ForgeWorker, made: Mapping) -> tuple[dict | None, str]:
                  "plays": sum(not w.startswith("Pass") for w in line), "questions": len(line), "extra_turns": lean["extra_turns"], "shuffles": lean["shuffles"],
                  "attack_wins": "unopposed" if naive["attack_with_everything"] else "no", "forge_ai_wins_unopposed": naive["forge_ai"], "random_wins_unopposed": naive["random"]},
         "measure": made.get("measure") or {},
-        "proof": {"book": book, "cards": cards, "library": "shown", "runs": games, "opponents_questions": sum(len(p.get("if", ())) > 1 for p in book), "whole": made["checked"][0] == "every defence loses"},
+        "proof": {"book": book, "cards": cards, "library": "shown", "runs": games, "opponents_questions": sum(len(p.get("if", ())) > 1 for p in book), "whole": made["checked"][0] == "every defence loses"} | ({"other_draws": others} if others else {}),
         "source": made.get("source") or {"composed": made["theme"], "seed": made["seed"]}, "position": position}, "admitted"

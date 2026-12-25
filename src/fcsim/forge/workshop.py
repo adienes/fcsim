@@ -518,9 +518,9 @@ def commander_of(position: Mapping) -> str:
 
 
 def gather(candidates: Iterable[Mapping], out: Path, *, workers: int = 3, echo: Callable[[str], None] = _say) -> list[dict]:
-    """The suite, out of {"key", "name", "position", "book", "source"}: each proved again on the build of today and with other
-    shuffles (`out`/admitted.jsonl). Whatever people published stays. A generated one stays if what it plays is not mostly
-    what one already there plays, so they are to come in order, the best first."""
+    """The suite, out of {"key", "name", "position", "book", "source"}, with "other_draws" where there are any: each proved again
+    on the build of today and with other shuffles (`out`/admitted.jsonl). Whatever people published stays. A generated one stays
+    if what it plays is not mostly what one already there plays, so they are to come in order, the best first."""
     _end_if_it_grows()
     build = pinned_build().name
 
@@ -528,7 +528,7 @@ def gather(candidates: Iterable[Mapping], out: Path, *, workers: int = 3, echo: 
         proof, why = proved_again(worker, row)
         puzzle = None
         if proof:
-            puzzle, why = admit(worker, {"theme": row["name"], "commander": commander_of(row["position"]), "position": row["position"], "source": row["source"]} | proof)
+            puzzle, why = admit(worker, {"theme": row["name"], "commander": commander_of(row["position"]), "position": row["position"], "source": row["source"], "other_draws": row.get("other_draws")} | proof)
         return {"result": f"{row['key']}: {why}"} | ({"puzzle": puzzle} if puzzle else {})
 
     rows = {f"{row['key']} {hashlib.sha1(json.dumps([row['position'], row['book']]).encode()).hexdigest()[:6]} on {build}": row for row in candidates}
