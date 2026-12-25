@@ -166,8 +166,9 @@ def sides(design: Mapping) -> list[dict]:
 def read_designs(path: Path) -> list[dict]:
     """Positions thought up by a person or a model: a JSON list of {"name", "idea", "me", "them"}, "them" a list where there is
     more than one opponent. Each side has its "life", its zones as lists of cards (as in Forge's state files: "Bear Cub|Tapped",
-    "Walking Ballista|Counters:P1P1=2"; "Clone|CopyOf:Bear Cub", or any token with it, is a copy), "poison", "mana" that floats as it begins ("G G G"), and "empty_library": true where
-    it has no card to draw: a library that is not given is filled.
+    "Walking Ballista|Counters:P1P1=2"; "Clone|CopyOf:Bear Cub", or any token with it, is a copy), "poison", "mana" that floats as it begins ("G G G"),
+    "stack", what of its own is on the stack as it begins: a card that is cast, or "Grimoire of the Dead:2" for its second ability,
+    and "empty_library": true where it has no card to draw: a library that is not given is filled.
 
     "play": the winning line, and "answers": what wins against other defences, as `rehearsed` reads them. "loose": "play" is
     only where to look first. "tap_by_hand": the win needs lands tapped for mana that floats, which a search otherwise does
@@ -189,6 +190,8 @@ def read_designs(path: Path) -> list[dict]:
                 board.append(f"p{seat}counters=POISON={side['poison']}")
             if side.get("mana"):
                 board.append(f"p{seat}manapool={side['mana']}")
+            if side.get("stack"):
+                board.append(f"p{seat}putonstack={';'.join(side['stack'])}")
             for zone in ZONES:
                 cards = side.get(zone) or (FILLER * (seat + 1) if zone == "library" and not side.get("empty_library") else [])
                 board.append(f"p{seat}{zone}={';'.join(cards)}")
@@ -375,7 +378,7 @@ def proved(worker: ForgeWorker, design: Mapping, seconds: float) -> tuple[Search
         few = max(sum(word.startswith(("Cast", "Activate", "Play")) for word in line.words) for line in lines)
     for plays, share in ((few, 0.35), (few + 2, 0.6), (None, 1.0)):
         search = Search(worker, design["position"], 0, max_seconds=(end - time.monotonic()) * share)
-        search.combats, search.hints, search.plays = 400, hints, plays
+        search.hints, search.plays = hints, plays
         search.steered([{"say": word} for line in lines for word in line.words])
         try:
             search.lines = [partial(Line, line, design["position"]["names"]) for line in (design, *(design.get("answers") or [])) if line.get("play")]

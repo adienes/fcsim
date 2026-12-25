@@ -667,10 +667,10 @@ def test_a_position_played_again_is_paid_for_with_the_same_lands(worker) -> None
     assert game() == game()
 
 
-def position_of(tmp_path, me: dict, them: dict, phase: str = "MAIN1") -> dict:
+def position_of(tmp_path, me: dict, them: dict, phase: str = "MAIN1", **more: str) -> dict:
     from fcsim.forge import workshop
 
-    (tmp_path / "it.json").write_text(json.dumps([{"name": "it", "idea": "", "me": me, "them": them, "phase": phase}]), encoding="utf-8")
+    (tmp_path / "it.json").write_text(json.dumps([{"name": "it", "idea": "", "me": me, "them": them, "phase": phase} | more]), encoding="utf-8")
     return workshop.read_designs(tmp_path / "it.json")[0]["position"]
 
 
@@ -853,6 +853,27 @@ def test_a_design_says_what_wins_against_each_defence(worker, tmp_path):
     assert blocked.won and not blocked.missed and any(line.startswith("THEY, ") and "Hill Giant 3/3 (attacking you)" in line for line in blocked.told), blocked.told
     search, why = workshop.proved(worker, design, 30)
     assert search and search.runs < 40, why
+
+
+def test_blockers_that_are_alike_are_counted_once_and_no_block_is_left_out():
+    """Three alike and two alike, with seven things each may do, were 16,807 ways to block and given up as too many (Pauper Puzzles 11, 2026-12-25)."""
+    import random
+
+    from fcsim.forge.solve import answers, as_done
+
+    r = random.Random(1)
+    for _ in range(300):
+        attackers = r.choices(["Bear 2/2", "Wolf 1/1", "Elf 1/1"], k=r.randint(1, 4))
+        blocks = [f"Block {a}{f' #{attackers[:i].count(a) + 1}' if attackers.count(a) > 1 else ''} (attacking you)" for i, a in enumerate(attackers)]
+        groups = [{"group": n, "label": r.choice(["Wall 0/4", "Wall 0/4", "Cat 1/1"])} for n in range(r.randint(1, 4))]
+        options = [{"group": g["group"], "label": does} for g in groups for does in ["Don't block", *(blocks[:1] if g["label"] == "Cat 1/1" else blocks)]]
+
+        def told(ways) -> list[str]:
+            return sorted(as_done([(g["label"], options[i]["label"]) for g, i in zip(groups, way)]) for way in ways)
+
+        every = itertools.product(*([i for i, o in enumerate(options) if o["group"] == g["group"]] for g in groups))
+        found = answers({"decision": "declare_blockers", "title": "", "groups": groups, "options": options}, mine=False)
+        assert told(way["choices"] for way in found) == sorted(set(told(every)))
 
 
 def test_blocking_each_of_two_alike_is_not_blocking_one_twice(worker, tmp_path):
@@ -1482,6 +1503,24 @@ def test_a_puzzle_can_begin_with_a_spell_of_the_opponents_on_the_stack(worker, t
     assert played(design, ["Counterspell", "Attack"])[0]["won"]  # the solver's next turn is still to come
     res, _ = played(design | {"opening": ["Cast Fireblast"]}, [])
     assert not res["won"] and "Cast Lava Axe" in res["error"]
+
+
+def test_a_puzzle_can_begin_with_an_ability_on_the_stack(worker, tmp_path):
+    """The second ability of Grimoire of the Dead, whose cost is long paid: named by its place on the card, and the first one is
+    another ability (2026-12-25: a puzzle was proved with the wrong one on the stack)."""
+    asked = []
+
+    def answer(frame):
+        asked.append((frame["seat"], str(frame["state"]["stack"])))
+        return {"end_game": True}
+
+    for n in (1, 2):
+        position = position_of(tmp_path, {"life": 5, "battlefield": ["Island"], "hand": ["Opt"]},
+                               {"life": 2, "graveyard": ["Grimoire of the Dead", "Grizzly Bears"], "stack": [f"Grimoire of the Dead:{n}"]}, turn="theirs")
+        worker.run_puzzle({"state": position, "solver": 0, "seed": 1}, answer)
+    (_, study), (seat, dead) = asked
+    assert "study counter" in study and "all creature cards" not in study
+    assert seat == 0 and "Put all creature cards in all graveyards onto the battlefield" in dead
 
 
 def test_the_pilot_says_which_floating_mana_pays(worker, tmp_path):

@@ -26,7 +26,8 @@ from fcsim.forge.runtime import ForgeWorker, in_order
 MOST_COMBATS = 1500  # ways to block that are tried
 MOST_QUESTIONS = 200  # in one game; a win further off than that is not looked for
 OUT_OF_THE_WAY = 1e6  # how far from won a play looks beside one that is known to win if nobody resists
-MOST_REPLIES = 60  # answers tried to one question; more of the opponents', and the position cannot be proved
+MOST_REPLIES = 60  # answers tried to one question
+MOST_ANSWERED = 120  # of the opponents': more, and the position cannot be proved; five triggers go in so many orders
 
 
 class TooWide(RuntimeError):
@@ -131,12 +132,17 @@ def answers(frame: Mapping, *, mine: bool, combats: int = MOST_COMBATS, by_hand:
                 if o["group"] == g["group"]:
                     seen.setdefault(o["label"], i)
             per.append(list(seen.values())[1:] + list(seen.values())[:1])  # attack or block before staying back
-        if math.prod(map(len, per)) > 12 * combats and not mine:
+        alike: dict[tuple[str, ...], list[int]] = {}  # of creatures that are alike it does not matter which does what
+        for n, (g, may) in enumerate(zip(frame["groups"], per)):
+            alike.setdefault((g["label"], *(options[i]["label"] for i in may)), []).append(n)
+        if math.prod(math.comb(len(per[who[0]]) + len(who) - 1, len(who)) for who in alike.values()) > 12 * combats and not mine:
             raise TooWide(frame["decision"])
-        ways = itertools.islice(itertools.product(*per), combats if mine else None)
+        shares = itertools.product(*(itertools.combinations_with_replacement(range(len(per[who[0]])), len(who)) for who in alike.values()))
         distinct: dict[str, dict] = {}
-        for way in ways:  # creatures that are alike and do alike are one answer
-            distinct.setdefault(as_done([(g["label"], options[i]["label"]) for g, i in zip(frame["groups"], way)]), {"choices": list(way)})
+        for share in itertools.islice(shares, combats if mine else None):
+            does = {n: per[n][k] for who, ks in zip(alike.values(), share) for n, k in zip(who, ks)}
+            way = [does[n] for n in range(len(per))]
+            distinct.setdefault(as_done([(g["label"], options[i]["label"]) for g, i in zip(frame["groups"], way)]), {"choices": way})
             if len(distinct) > combats:
                 raise TooWide(frame["decision"])
         return list(distinct.values())[: most if mine else None]
@@ -256,7 +262,7 @@ class Search:
     doings: int | None = None  # the most the opponents may do, each a play or a creature that blocks: what wins against one is not always won
 
     def _ways(self, frame: dict, mine: bool) -> list[dict]:
-        ways = answers(frame, mine=mine, combats=self.combats, by_hand=self.by_hand and mine, most=self.replies)
+        ways = answers(frame, mine=mine, combats=self.combats, by_hand=self.by_hand and mine, most=self.replies if mine else max(self.replies, MOST_ANSWERED))
         if mine and self.plays is not None and frame.get("ordered") and frame.get("min") == len(frame["options"]):
             # the order of my own triggers seldom matters, and each doubled all that came after it: at first only what a line says
             ways = [w for i, w in enumerate(ways) if i == 0 or (True, hash(said(frame, w))) in self.luck]
@@ -867,7 +873,6 @@ def along(worker: ForgeWorker, position: Mapping, book: list[dict], seconds: flo
     """A position won along the lines of a strategy that does not quite fit it any more, then from the beginning; or why it is not."""
     for share in (0.7, 1.0):
         search = Search(worker, position, 0, max_seconds=seconds * share, **options)
-        search.combats = 400
         if share < 1:
             search.steered(book)
             search.lines = [lambda: Along(book)]
