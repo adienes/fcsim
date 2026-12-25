@@ -974,6 +974,8 @@ def attempt(worker: ForgeWorker, puzzle: Mapping, new_runner: Callable[[], Runne
         row["fallbacks"] += pilot.fallbacks
         row["cost_usd"] = round(row["cost_usd"] + pilot.cost_usd, 6)
         row["games"].append({"won": result["won"], "ended": result["ended"], "answers": [{k: v for k, v in a.items() if k not in ("options", "groups")} for a in told]})
+        if result.get("error"):
+            return row | {"why": f"broke off: {result['error']}"}
         if not result["won"]:
             row["solved"] = False
             row["why"] = row["why"] or f"no win: {result['ended']}"

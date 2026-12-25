@@ -145,6 +145,8 @@ def attempt(worker: ForgeWorker, helper: ForgeWorker, puzzle: Mapping, new_runne
         row["fallbacks"] += pilot.fallbacks
         row["cost_usd"] = round(row["cost_usd"] + pilot.cost_usd, 6)
         row["games"].append({"won": result["won"], "ended": result["ended"], "opponents": theirs, "answers": [{k: v for k, v in a.items() if k not in ("options", "groups")} for a in told]})
+        if result.get("error"):
+            return row | {"solved": None, "why": f"broke off: {result['error']}"}
         if not result["won"]:
             if turning:
                 play, since = turning[0]
@@ -160,7 +162,8 @@ def play_set(puzzles: list[dict], out, new_runner: Callable[[], Runner], *, repe
     def work(worker: ForgeWorker, puzzle: dict) -> dict:
         with ForgeWorker(one_core=True) as helper:
             row = attempt(worker, helper, puzzle, new_runner)
-        return row | {"result": f"{puzzle['id']}: {'SOLVED' if row['solved'] else 'missed'}, {row['why'][:200]} ({row['moves']} moves, ${row['cost_usd']:.2f})"}
+        said = {True: "SOLVED", False: "missed", None: "not judged"}[row["solved"]]
+        return row | {"result": f"{puzzle['id']}: {said}, {row['why'][:200]} ({row['moves']} moves, ${row['cost_usd']:.2f})"}
 
     _in_parallel([(f"{p['id']}#{n}", p) for n in range(1, repeat + 1) for p in puzzles], out / "attempts.jsonl", work, workers=workers, echo=echo)
     return read_journal(out / "attempts.jsonl")

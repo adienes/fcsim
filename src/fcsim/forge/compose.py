@@ -23,15 +23,15 @@ from fcsim.forge.solve import OutOfBudget, Search, TooWide, Unopposed, check_boo
 from fcsim.forge.themes import Theme
 
 BASICS = {"W": "Plains", "U": "Island", "B": "Swamp", "R": "Mountain", "G": "Forest"}
-COMMANDERS = {  # by colour identity: someone the solver's cards could belong to, too dear to cast from the command zone
+COMMANDERS = {  # by colour identity: someone the solver's cards could belong to, too dear to cast from the command zone and nothing to anyone there
     "UR": "Mizzix of the Izmagnus", "UB": "Lazav, Dimir Mastermind", "BR": "Rakdos, Lord of Riots", "WU": "Brago, King Eternal", "RG": "Xenagos, God of Revels",
     "WB": "Teysa Karlov", "BG": "Meren of Clan Nel Toth", "WG": "Trostani, Selesnya's Voice", "WR": "Winota, Joiner of Forces", "UG": "Kinnan, Bonder Prodigy",
-    "UBR": "Kess, Dissident Mage", "WUR": "Narset, Enlightened Master", "WUB": "Oloro, Ageless Ascetic", "BRG": "Korvold, Fae-Cursed King", "WBR": "Kaalia of the Vast",
-    "WUG": "Derevi, Empyrial Tactician", "UBG": "Muldrotha, the Gravetide", "WRG": "Marath, Will of the Wild", "URG": "Riku of Two Reflections", "WBG": "Karador, Ghost Chieftain",
+    "UBR": "Kess, Dissident Mage", "WUR": "Narset, Enlightened Master", "WUB": "Alela, Artful Provocateur", "BRG": "Korvold, Fae-Cursed King", "WBR": "Kaalia of the Vast",
+    "WUG": "Rafiq of the Many", "UBG": "Muldrotha, the Gravetide", "WRG": "Marath, Will of the Wild", "URG": "Riku of Two Reflections", "WBG": "Karador, Ghost Chieftain",
     "UBRG": "Yidris, Maelstrom Wielder", "WUBR": "Breya, Etherium Shaper", "WUBG": "Atraxa, Praetors' Voice", "WURG": "Kynaios and Tiro of Meletis", "WBRG": "Saskia the Unyielding",
     "WUBRG": "Kenrith, the Returned King"}
-OPPONENTS = ["Talrand, Sky Summoner", "Heliod, Sun-Crowned", "Krenko, Mob Boss", "Azusa, Lost but Seeking", "Urza, Lord High Artificer", "Yuriko, the Tiger's Shadow",
-             "Edgar Markov", "Lathril, Blade of the Elves", "Sisay, Weatherlight Captain", "Tymna the Weaver", "Zur the Enchanter", "Prosper, Tome-Bound", "Chulane, Teller of Tales"]
+OPPONENTS = ["Talrand, Sky Summoner", "Heliod, Sun-Crowned", "Krenko, Mob Boss", "Azusa, Lost but Seeking", "Urza, Lord High Artificer", "Wrexial, the Risen Deep",
+             "Olivia Voldaren", "Lathril, Blade of the Elves", "Sisay, Weatherlight Captain", "Tymna the Weaver", "Zur the Enchanter", "Prosper, Tome-Bound", "Chulane, Teller of Tales"]
 FILLER = ["Plains", "Island", "Swamp", "Mountain", "Forest"]
 
 

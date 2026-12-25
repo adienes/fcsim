@@ -268,9 +268,9 @@ final class PositionKey {
         if (c.getEntityAttachedTo() != null) {
             s.append("on").append(c.getEntityAttachedTo() instanceof Card on ? on.getController() : "").append(c.getEntityAttachedTo().getName());
         }
-        for (SpellAbility sa : c.getSpellAbilities()) { // once a turn, a loyalty ability
-            if (sa.getActivationsThisTurn() > 0) {
-                s.append('a').append(sa.getActivationsThisTurn());
+        for (SpellAbility sa : c.getSpellAbilities()) {
+            if (sa.getActivationsThisGame() > 0 && counted(sa)) {
+                s.append('a').append(sa.getActivationsThisTurn()).append('/').append(sa.getActivationsThisGame());
             }
         }
         for (Trigger t : c.getTriggers()) { // once a turn, once a game
@@ -285,6 +285,18 @@ final class PositionKey {
             c.getCastSA().getOptionalCosts().forEach(s::append); // kicked: its enter trigger is still to come
         }
         return s.toString();
+    }
+
+    /** Whether it matters how often it has been activated: once a turn, once a game, a loyalty ability, or Dragon Whelp's. Of any
+     *  other it says nothing: until 2026-12-25 moving Lightning Greaves there and back came to a new position every time. */
+    private static boolean counted(SpellAbility ability) {
+        for (SpellAbility sa = ability; sa != null; sa = sa.getSubAbility()) {
+            boolean limited = sa.getRestrictions() != null && (sa.getRestrictions().getLimitToCheck() != null || sa.getRestrictions().getGameLimitToCheck() != null);
+            if (limited || sa.isPwAbility() || sa.isBoast() || sa.isExhaust() || sa.isPowerUp() || sa.getConditions() != null && sa.getConditions().getLimitToCheck() != null) {
+                return true;
+            }
+        }
+        return false;
     }
 
     private static String counters(Card c) {

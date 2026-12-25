@@ -157,7 +157,10 @@ public final class LlmPlayerController extends PlayerControllerAi {
     private final Set<String> passedStackKinds = new HashSet<>();
     private int actionsTakenThisTurn = 0;
     private int actionsTurnNumber = -1;
-    private static final int MAX_ACTIONS_PER_TURN = 40;
+    /** After so many plays a turn goes on only as long as it gets somewhere: what positions it has come to since, and how often. */
+    private static final int LONG_TURN = 40;
+    private static final int MOST_RETURNS = 3;
+    private final Map<String, Integer> comeTo = new HashMap<>();
     private static final int MAX_LOOP_ITERATIONS = 100;
     private static final int MAX_LOOP_ACTIONS = 300;
     private ActiveLoop activeLoop = null;
@@ -418,6 +421,7 @@ public final class LlmPlayerController extends PlayerControllerAi {
         if (turn != actionsTurnNumber) {
             actionsTurnNumber = turn;
             actionsTakenThisTurn = 0;
+            comeTo.clear();
             passedStateKeys.clear();
             passedTriggerKeys.clear();
             forgetPassedStack();
@@ -1422,7 +1426,8 @@ public final class LlmPlayerController extends PlayerControllerAi {
                     bestScore = score;
                     best = ma;
                 }
-            } catch (Exception ignored) {
+            } catch (Exception e) {
+                fallback("bridge: the mana of " + c.getName() + ": " + e);
             }
         }
         return best;
@@ -1449,7 +1454,8 @@ public final class LlmPlayerController extends PlayerControllerAi {
                 try {
                     best.setActivatingPlayer(player);
                     ComputerUtil.playNoStack(player, best, game, false);
-                } catch (Exception ignored) {
+                } catch (Exception e) {
+                    fallback("bridge: tapping " + c.getName() + ": " + e);
                 }
             }
         }
@@ -1656,8 +1662,8 @@ public final class LlmPlayerController extends PlayerControllerAi {
                 if (!blocked && seen.add(key)) {
                     results.add(sa);
                 }
-            } catch (Exception ignored) {
-                // Skip abilities that throw during speculative legality checks
+            } catch (Exception e) {
+                fallback("bridge: whether to offer " + sourceName(sa) + ": " + e);
             }
         }
         // Mana abilities that cost more than a tap are plays too: what they give up is the point of them (Ashnod's Altar in a
@@ -1687,8 +1693,8 @@ public final class LlmPlayerController extends PlayerControllerAi {
                             continue;
                         }
                         results.add(ma);
-                    } catch (Exception ignored) {
-                        // as above
+                    } catch (Exception e) {
+                        fallback("bridge: whether to offer the mana of " + c.getName() + ": " + e);
                     }
                 }
             }
@@ -2176,8 +2182,8 @@ public final class LlmPlayerController extends PlayerControllerAi {
             stackUsedAtBegin = game.getPhaseHandler().getTurn();
         }
 
-        // Guard against runaway activation loops on one turn
-        if (actionsTakenThisTurn >= MAX_ACTIONS_PER_TURN) {
+        // Going round in circles, as with free equipment. Until 2026-12-25 any turn ended at its 40th play, a storm of spells too
+        if (actionsTakenThisTurn >= LONG_TURN && comeTo.merge(PositionKey.of(game), 1, Integer::sum) > MOST_RETURNS) {
             seat.autoPasses++;
             return null;
         }

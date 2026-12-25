@@ -27,6 +27,16 @@ def test_a_design_becomes_a_position(design):
     assert any(line.startswith("p0library=Plains") for line in board)  # an empty library would lose to a draw
 
 
+def test_the_commanders_added_to_a_puzzle_do_nothing_from_the_command_zone():
+    """Derevi could be put into play from there for four mana, in puzzles that had no Derevi (2026-12-25)."""
+    from fcsim.forge.compose import COMMANDERS, OPPONENTS
+
+    db = CardDatabase()
+    for name in (*COMMANDERS.values(), *OPPONENTS):
+        text = " ".join(face.oracle_text for face in db.get(name).faces).lower()
+        assert "command zone" not in text and "eminence" not in text and "commander ninjutsu" not in text, name
+
+
 def test_a_design_may_say_how_many_turns_there_are(design, tmp_path):
     (tmp_path / "it.json").write_text(json.dumps([DESIGN | {"turns": 2}]), encoding="utf-8")
     assert workshop.read_designs(tmp_path / "it.json")[0]["position"] == design["position"] | {"turns": 2} and "turns" not in design["position"]

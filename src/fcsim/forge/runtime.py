@@ -181,6 +181,9 @@ def keywords_in_order(frame: dict) -> dict:
     return frame
 
 
+BROKE_DOWN = re.compile(r": bridge: .*?(\w+\.)+\w*(Exception|Error)\b")  # of the reasons why Forge's AI answered: something in the bridge was thrown
+
+
 class ForgeWorker:
     """A persistent headless Forge JVM process communicating via newline-delimited JSON-RPC.
 
@@ -470,7 +473,8 @@ class ForgeWorker:
     def run_puzzle(self, cmd: dict, on_decision: Callable[[dict], dict], *, watchdog_seconds: float | None = 240.0) -> dict:
         """Play a saved position (see BridgePuzzle.java): every seat's questions go to `on_decision`. What it raises ends the
         game and is raised here. In a whole game Forge's AI answers instead, so that the game goes on; in a puzzle that would
-        be an answer no one gave, in a proof or in a model's attempt."""
+        be an answer no one gave, in a proof or in a model's attempt. So it is where the bridge itself broke down on a question:
+        such a game is not won, and its "error" says why. Until 2026-12-25 a defence that was never asked for counted as beaten."""
         failed: list[Exception] = []
         broken_off = False
 
@@ -494,6 +498,9 @@ class ForgeWorker:
             raise failed[0]
         if broken_off:  # Forge may have called it a win on the way out
             result |= {"won": False, "ended": "broken off"}
+        broke_down = next((why for why in result.get("fallback_reasons") or {} if BROKE_DOWN.search(why)), None)
+        if broke_down and not result.get("error"):
+            result |= {"won": False, "error": broke_down}
         return result
 
     def _converse(

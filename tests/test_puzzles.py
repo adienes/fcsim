@@ -657,6 +657,35 @@ def test_what_the_board_does_not_show_is_part_of_a_position(worker, mine: dict, 
     assert key(one) == key(one) != key(other)
 
 
+def test_how_often_an_ability_was_activated_is_part_of_a_position_only_if_it_counts(worker) -> None:
+    """Moving a free equipment there and back came to a new position every time, so nothing told that it got nowhere (2026-12-25)."""
+
+    def key(battlefield: str, times: int, *targets: str) -> str:
+        """The position after so many activations, each resolved."""
+        todo, aimed, after = ["Activate"] * times, list(targets), []
+
+        def answer(frame: dict) -> dict:
+            labels = [o["label"] for o in frame["options"]]
+            if frame["decision"] != "choose_action":
+                want = aimed.pop(0)
+            elif any(x.startswith("Pass until the stack") for x in labels):
+                want = "Pass priority"
+            elif todo:
+                want = todo.pop()
+            else:
+                after.append(frame["key"])
+                return {"end_game": True}
+            return {"choices": [next(i for i, x in enumerate(labels) if x.startswith(want))]}
+
+        worker.run_puzzle({"state": _position({"battlefield": battlefield + ";Mountain", "hand": "Shock"}, {"life": 20}) | {"round": 6}, "solver": 0, "seed": 1, "timeout_seconds": 20, "lean": True}, answer)
+        return after[0]
+
+    greaves = "Lightning Greaves;Grizzly Bears;Hill Giant"
+    assert key(greaves, 1, "Grizzly") == key(greaves, 3, "Grizzly", "Hill", "Grizzly") != key(greaves, 2, "Grizzly", "Hill")
+    untaps_once = "Grizzly Bears|Id:1;Instill Energy|AttachedTo:1"  # it is untapped before and after
+    assert key(untaps_once, 0) != key(untaps_once, 1)
+
+
 def test_a_position_played_again_is_paid_for_with_the_same_lands(worker) -> None:
     # The second game takes its options from the first and tries no payment. Trying one had marked Ancient Tomb as worse than
     # another land, so the second game tapped it, for 2 life (2026-12-24)
@@ -1346,6 +1375,42 @@ def test_who_crews_is_enough_of_them_and_no_one_for_nothing():
     assert ways == [[0, 1], [0, 1, 2, 3], [0, 2], [0, 3], [1, 2]]
     assert check_answer(frame, {"choices": [1, 3], "why": ""}) == "the options chosen add up to 3 where 4 or more is needed"
     assert check_answer(frame, {"choices": [1, 2, 3], "why": ""}) is None and check_answer(frame, first_answer(frame)) is None
+
+
+def test_a_puzzle_in_which_the_bridge_broke_down_is_not_won(monkeypatch):
+    """Forge's AI answers where the bridge throws something. In a proof that was a defence nobody tried, and it counted as beaten (2026-12-25)."""
+    from fcsim.forge.runtime import ForgeWorker
+
+    def game(*reasons: str) -> dict:
+        monkeypatch.setattr(ForgeWorker, "_converse", lambda *_, **__: {"won": True, "ended": "won", "fallback_reasons": dict.fromkeys(reasons, 1)})
+        return worker.run_puzzle({}, first_answer)
+
+    worker = ForgeWorker.__new__(ForgeWorker)
+    monkeypatch.setattr(ForgeWorker, "start", lambda _: None)
+    monkeypatch.setattr(ForgeWorker, "_send", lambda *_: None)
+    assert game()["won"] and game("You: bridge: declare_blockers: a creature blocks twice")["won"]
+    broken = game("You: cost: Forge's AI chooses the cards tapped", "You: bridge: declareBlockers: java.lang.NullPointerException: because it is null")
+    assert not broken["won"] and "NullPointerException" in broken["error"]
+
+
+def test_a_long_turn_goes_on_as_long_as_it_gets_somewhere(worker, tmp_path):
+    """Any turn ended at its 40th play: Dream Halls' 43 spells could not be cast (Star City Games 48, 2026-12-25)."""
+    plays: list[str] = []
+
+    def always(word: str):
+        def me(frame: dict) -> dict:
+            assert len(plays) < 200, "it never ends"
+            at = next((i for i, o in enumerate(frame["options"]) if word in o["label"]), None) if frame["decision"] == "choose_action" else None
+            plays.extend([word] if at is not None else [])
+            return first_answer(frame) if at is None else {"choices": [at]}
+        return me
+
+    play(worker, position_of(tmp_path, {"battlefield": [], "hand": ["Memnite"] * 44}, {}), 0, always("Cast Memnite"), first_answer, seed=1)
+    assert len(plays) == 44
+    plays.clear()
+    there_and_back = {"battlefield": ["Lightning Greaves", "Grizzly Bears", "Hill Giant"]}
+    play(worker, position_of(tmp_path, there_and_back, {}), 0, always("Activate Lightning Greaves"), first_answer, seed=1)
+    assert 40 <= len(plays) < 100
 
 
 def test_two_face_down_creatures_are_two_targets(worker, tmp_path):

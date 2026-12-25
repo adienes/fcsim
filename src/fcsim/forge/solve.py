@@ -346,7 +346,8 @@ class Search:
                 i = next((i for i, r in enumerate(node.replies) if r == forced[n]), None)
                 if i is None:  # an answer this search would not try, on the way to where it begins
                     if any(c >= len(frame.get("options") or []) for c in forced[n].get("choices", ())):
-                        raise ValueError(f"the game went another way than before: asked {frame['decision']} {frame.get('source', '')}")
+                        raise ValueError(f"the game went another way than before: asked {frame['decision']} {frame.get('source', '')} {frame.get('title', '')} with "
+                                         f"{len(labels)} options, not {forced[n]}, after {' > '.join(self.nodes[k].word(at) for k, at in path[-12:])}")
                     node.replies.append(forced[n])
                     node.marks.append(hash(said(node.frame, forced[n])))
                     node.then.append(None)
@@ -387,6 +388,8 @@ class Search:
         if not stop and path:
             key, i = path[-1]
             self.nodes[key].then[i] = won = bool(result["won"]) and not result.get("error")
+            if result.get("error"):
+                self.nodes[key].unsure.add(i)
             if won and lines:  # the line went on to a win, so that is what to look into first here
                 for k, j in path[len(forced):]:
                     if self.nodes[k].mine and not self.nodes[k].shown:
