@@ -1,5 +1,6 @@
 package fcsim.forge;
 
+import forge.game.keyword.Keyword;
 import forge.game.mana.ManaConversionMatrix;
 import com.google.common.collect.ListMultimap;
 import com.google.gson.JsonArray;
@@ -685,18 +686,26 @@ public final class LlmPlayerController extends PlayerControllerAi {
         return null;
     }
 
+    /** One of these numbers, in ascending order; where they are many, any between the first and the last. Null: no answer. */
+    private Integer chooseNumberOf(String source, String title, String description, List<Integer> values) {
+        if (values.size() > MAX_LISTED_NUMBERS) {
+            return chooseNumberIn(source, title, description, values.get(0), values.get(values.size() - 1));
+        }
+        JsonArray opts = new JsonArray();
+        for (int v : values) {
+            option(opts, String.valueOf(v)).addProperty("value", v);
+        }
+        List<Integer> picked = choose("choose_number", frame(source, title, description, opts, 1, 1));
+        return picked == null ? null : values.get(picked.get(0));
+    }
+
     /** A number from min to max: listed as options when there are few, else asked as a bounded number. Null: no answer. */
     private Integer chooseNumberIn(String source, String title, String description, int min, int max) {
         // in long: Forge asks how often to pay multikicker with a maximum of Integer.MAX_VALUE, and max - min + 1 in int wrapped
         // to a negative count, which listed two billion options until the JVM ran out of memory (pod 1302 of the 2026-12-19
         // Sonnet suite, Urza casting Everflowing Chalice)
         if ((long) max - min + 1 <= MAX_LISTED_NUMBERS) {
-            JsonArray opts = new JsonArray();
-            for (int v = min; v <= max; v++) {
-                option(opts, String.valueOf(v)).addProperty("value", v);
-            }
-            List<Integer> picked = choose("choose_number", frame(source, title, description, opts, 1, 1));
-            return picked == null ? null : min + picked.get(0);
+            return chooseNumberOf(source, title, description, java.util.stream.IntStream.rangeClosed(min, max).boxed().toList());
         }
         JsonObject f = new JsonObject();
         f.addProperty("source", source != null ? source : "");
@@ -1602,7 +1611,7 @@ public final class LlmPlayerController extends PlayerControllerAi {
                 if (!sa.canPlay() || sa.isForbidden(player)) {
                     continue;
                 }
-                if (!ComputerUtilCost.canPayCost(sa, player, false)) {
+                if (!ComputerUtilCost.canPayCost(sa, player, false) || lacksModeOrX(sa)) {
                     continue;
                 }
                 // If spell requires targets, verify at least one legal target exists (handles both stack & non-stack targets)
@@ -1716,7 +1725,8 @@ public final class LlmPlayerController extends PlayerControllerAi {
         return results;
     }
 
-    private static final Set<ApiType> UNTAPS = Set.of(ApiType.Untap, ApiType.UntapAll, ApiType.TapOrUntap, ApiType.TapOrUntapAll);
+    // an EnumSet, which may be asked for null: a spell cast face down has no api, and Set.of() threw (2026-12-25)
+    private static final Set<ApiType> UNTAPS = java.util.EnumSet.of(ApiType.Untap, ApiType.UntapAll, ApiType.TapOrUntap, ApiType.TapOrUntapAll);
 
     /** Whether to tap lands before something on the stack resolves may be worth it: it is not one's own, and may do anything to
      *  them, or it untaps permanents, also between two such (Early Harvest and its copy). For the rest of one's own they could
@@ -3360,8 +3370,64 @@ public final class LlmPlayerController extends PlayerControllerAi {
         return frame(sourceName(sa), prefix != null ? prefix : "Choose targets", desc, opts, min, max);
     }
 
+    /** Modes to choose from, and how many at most. */
+    private record Modes(List<AbilitySub> modes, int most) { }
+
+    /** Of modes that cost more mana (spree, tiered, escalate), those that can be paid for in some allowed choice. Until
+     *  2026-12-25 all of them were offered, and a choice that was too dear took the whole cast back. */
+    private Modes payableModes(SpellAbility sa, List<AbilitySub> possible, int min, int num) {
+        boolean priced = sa.getHostCard().hasKeyword(Keyword.ESCALATE) || possible.stream().anyMatch(m -> m.hasParam("ModeCost"));
+        if (!priced || sa.isCopied() || possible.size() > 6) {
+            return new Modes(possible, num);
+        }
+        Set<AbilitySub> some = new HashSet<>();
+        int most = 0;
+        for (int set = 1; set < 1 << possible.size(); set++) {
+            if (Integer.bitCount(set) < min || Integer.bitCount(set) > num) {
+                continue;
+            }
+            List<AbilitySub> chosen = new ArrayList<>();
+            for (int i = 0; i < possible.size(); i++) {
+                if ((set >> i & 1) == 1) {
+                    chosen.add(possible.get(i));
+                }
+            }
+            SpellAbility tried = sa.copy(player);
+            tried.setSubAbility(null);
+            CharmEffect.chainAbilities(tried, new ArrayList<>(chosen));
+            if (ComputerUtilCost.canPayCost(tried, player, false)) {
+                some.addAll(chosen);
+                most = Math.max(most, chosen.size());
+            }
+        }
+        return new Modes(possible.stream().filter(some::contains).toList(), most);
+    }
+
+    /** Whether the play cannot be made because there is no mode with a target that can be paid for, or no X: Red Elemental
+     *  Blast was offered with nothing blue in sight, and Gogo's {X}{X} (X can't be 0) with one land, until 2026-12-25. */
+    private boolean lacksModeOrX(SpellAbility sa) {
+        if (choosesX(sa)) {
+            return valuesOfX(sa).isEmpty();
+        }
+        if (sa.getApi() != ApiType.Charm || sa.hasParam("CanRepeatModes") || sa.hasParam("Optional")) {
+            return false;
+        }
+        String num = sa.getParamOrDefault("CharmNum", "1");
+        int most = AbilityUtils.calculateAmount(sa.getHostCard(), num, sa);
+        int least = AbilityUtils.calculateAmount(sa.getHostCard(), sa.getParamOrDefault("MinCharmNum", num), sa);
+        List<AbilitySub> possible = CharmEffect.makePossibleOptions(sa);
+        return least > 0 && (possible.size() < least || payableModes(sa, possible, least, most).modes().isEmpty());
+    }
+
     @Override
     public List<AbilitySub> chooseModeForAbility(SpellAbility sa, List<AbilitySub> possible, int min, int num, boolean allowRepeat) {
+        if (!bypassLlm() && possible != null) {
+            Modes payable = payableModes(sa, possible, min, num);
+            if (!payable.modes().isEmpty()) {
+                possible = payable.modes();
+                num = payable.most();
+            }
+        }
         if (!bypassLlm() && forced(possible, min) && !allowRepeat) {
             return new ArrayList<>(possible); // "choose both" went to Forge's AI, which chose none, until 2026-12-25: Go Nuts! with teamwork did nothing
         }
@@ -4047,17 +4113,17 @@ public final class LlmPlayerController extends PlayerControllerAi {
      *  equip cost {X} is its mana value (we asked until 2026-12-25). */
     private static boolean choosesX(SpellAbility sa) {
         String x = sa.getParamOrDefault("XAlternative", sa.getSVar("X"));
-        return sa.getPayCosts().hasXInAnyCostPart() && (x.isEmpty() || "Count$xPaid".equals(x));
+        return ComputerUtilCost.paysWithManaValueX(sa) || sa.getPayCosts().hasXInAnyCostPart() && (x.isEmpty() || "Count$xPaid".equals(x));
     }
 
-    /** The least and the largest X that the play can be paid with and has targets for, null where there is none. */
-    private int[] rangeOfX(SpellAbility sa) {
+    /** Every X that the play can be paid with and has targets for, in ascending order. */
+    private List<Integer> valuesOfX(SpellAbility sa) {
         Card host = sa.getHostCard();
-        int minX = 0;
-        int maxX = -1;
+        List<Integer> values = new ArrayList<>();
         CostPartMana cpm = sa.getPayCosts().getCostMana();
-        if (cpm != null && cpm.getAmountOfX() > 0) {
-            minX = Math.max(0, cpm.getXMin());
+        if (ComputerUtilCost.paysWithManaValueX(sa)) {
+            values = ComputerUtilCost.payableX(sa, player); // Nahiri's Sacrifice was cast for 0 and undone again until 2026-12-25
+        } else if (cpm != null && cpm.getAmountOfX() > 0) {
             // the largest X there is mana for: for {X}{X} Forge has counted two mana a step already. It was divided by the
             // number of X's once more until 2026-12-23, and Crackle with Power was cast for 0 with seven lands, unasked
             int byMana = ComputerUtilMana.determineLeftoverMana(sa, player, false);
@@ -4077,24 +4143,23 @@ public final class LlmPlayerController extends PlayerControllerAi {
                     }
                 }
             }
-            maxX = Math.max(minX, byMana + helpers / cpm.getAmountOfX());
+            int least = Math.max(0, cpm.getXMin());
+            for (int x = least; x <= byMana + helpers / cpm.getAmountOfX(); x++) {
+                values.add(x);
+            }
         } else {
-            Integer nonManaMax = sa.getPayCosts().getMaxForNonManaX(sa, player, false);
-            if (nonManaMax != null) {
-                maxX = nonManaMax;
-                if (sa.getPayCosts().hasSpecificCostType(CostPayLife.class)) {
-                    maxX = Math.min(maxX, Math.max(0, player.getLife() - 1));
-                }
-                minX = Math.max(0, ComputerUtilCost.leastPayableX(sa, player)); // Torgaar: too few sacrificed, and it costs too much
+            Integer most = sa.getPayCosts().getMaxForNonManaX(sa, player, false);
+            if (most != null && sa.getPayCosts().hasSpecificCostType(CostPayLife.class)) {
+                most = Math.min(most, Math.max(0, player.getLife() - 1));
+            }
+            List<Integer> payable = ComputerUtilCost.payableX(sa, player); // Torgaar: too few sacrificed, and it costs too much
+            int least = cpm == null ? 0 : Math.max(0, cpm.getXMin()); // craft with four or more
+            for (int x = payable.isEmpty() ? least : Math.max(least, payable.get(0)); most != null && x <= most; x++) {
+                values.add(x);
             }
         }
-        while (minX <= maxX && !hasTargetsWith(sa, minX)) {
-            minX++;
-        }
-        while (minX <= maxX && !hasTargetsWith(sa, maxX)) {
-            maxX--;
-        }
-        return maxX < minX ? null : new int[] {minX, maxX};
+        values.removeIf(x -> !hasTargetsWith(sa, x));
+        return values;
     }
 
     private boolean hasTargetsWith(SpellAbility sa, int x) {
@@ -4118,11 +4183,11 @@ public final class LlmPlayerController extends PlayerControllerAi {
         if (found != null && found.size() >= needed || sa.getPayCosts() == null || !choosesX(sa) || sa.getXManaCostPaid() != null) {
             return found;
         }
-        int[] range = rangeOfX(sa);
-        if (range == null) {
+        List<Integer> values = valuesOfX(sa);
+        if (values.isEmpty()) {
             return found;
         }
-        sa.setXManaCostPaid(range[0]);
+        sa.setXManaCostPaid(values.get(0));
         try {
             return targets.get();
         } finally {
@@ -4139,17 +4204,13 @@ public final class LlmPlayerController extends PlayerControllerAi {
         }
         try {
             sa.setActivatingPlayer(player);
-            int[] range = rangeOfX(sa);
-            if (range == null) {
+            List<Integer> values = valuesOfX(sa);
+            if (values.isEmpty()) {
                 return;
             }
-            int minX = range[0], maxX = range[1];
-            if (maxX == minX || inLoop("X")) {
-                sa.setXManaCostPaid(maxX);
-                return;
-            }
-            Integer val = chooseNumberIn(sourceName(sa), "Choose X", spellText(sa), minX, maxX);
-            sa.setXManaCostPaid(val != null ? val : maxX);
+            int most = values.get(values.size() - 1);
+            Integer val = values.size() == 1 || inLoop("X") ? null : chooseNumberOf(sourceName(sa), "Choose X", spellText(sa), values);
+            sa.setXManaCostPaid(val != null ? val : most);
         } catch (Exception e) {
             System.err.println("[fcsim-bridge] chooseXValueIfNeeded fallback: " + e);
             fallback("bridge: chooseXValueIfNeeded: " + e);

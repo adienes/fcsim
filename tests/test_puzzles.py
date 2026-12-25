@@ -1554,6 +1554,88 @@ def test_torgaar_is_cast_for_its_sacrifices_and_halves_twenty(worker, tmp_path):
     assert "starting_life" not in usual
 
 
+def test_a_creature_is_cast_face_down_with_nothing_else_to_play(worker, tmp_path):
+    """The game broke off: whether to tap lands in answer was asked of a spell that has no effect to look up (PS_TSR1, 2026-12-25)."""
+    position = position_of(tmp_path, {"battlefield": ["Forest"] * 3, "hand": ["Thelonite Hermit"]}, {"life": 20, "battlefield": ["Ornithopter"]})
+    cast = []
+
+    def answer(frame):
+        hit = [i for i, o in enumerate(frame["options"]) if o["label"] == "Cast Thelonite Hermit {3}"]
+        cast.extend(hit)
+        return {"choices": hit[:1]} if hit else first_answer(frame)
+
+    res = worker.run_puzzle({"state": position, "solver": 0, "seed": 1, "tap_by_hand": True}, answer)
+    assert cast and not res.get("error"), res.get("error")
+
+
+@pytest.mark.parametrize(("lands", "hand", "theirs", "modes"), [
+    (["Mountain"], "Red Elemental Blast", ["Grizzly Bears"], None),  # nothing blue in sight
+    (["Mountain"], "Red Elemental Blast", ["Grizzly Bears", "Air Elemental"], []),  # one mode has a target: no question
+    (["Forest"], "Tifa's Limit Break", ["Grizzly Bears"], []),  # {0} more is all that a Forest can pay
+    (["Forest"] * 4, "Tifa's Limit Break", ["Grizzly Bears"], [(1, 1, 2)]),
+    (["Mountain"], "Borrowed Hostility", ["Grizzly Bears"], [(1, 1, 2)]),  # one of the two: escalate {3}
+    (["Mountain"] * 4, "Borrowed Hostility", ["Grizzly Bears"], [(1, 2, 2)]),
+])
+def test_only_modes_that_can_be_chosen_and_paid_for_are_offered(worker, tmp_path, lands, hand, theirs, modes):
+    """All were, and the cast was taken back without a word when one was too dear or had no target (2026-12-25)."""
+    position = position_of(tmp_path, {"battlefield": [*lands, "Bear Cub"], "hand": [hand]}, {"life": 20, "battlefield": theirs})
+    offered, asked = [], []
+
+    def answer(frame):
+        words = [str(o["label"]) for o in frame["options"]]
+        if frame["decision"] == "choose_modes":
+            asked.append((frame["min"], frame["max"], len(words)))
+        hit = [i for i, w in enumerate(words) if w.startswith("Cast")]
+        offered.extend(hit)
+        return {"choices": hit[:1]} if hit else first_answer(frame)
+
+    res = worker.run_puzzle({"state": position, "solver": 0, "seed": 1, "lean": True}, lambda f: answer(f) if not f.get("undone") else pytest.fail("taken back"))
+    assert not res.get("error"), res["error"]
+    assert (asked if offered else None) == modes
+
+
+@pytest.mark.parametrize(("lands", "offered"), [(["Island"], False), (["Island"] * 2, True)])
+def test_an_x_that_cannot_be_zero_is_paid_for_or_not_offered(worker, tmp_path, lands, offered):
+    """Gogo's {X}{X}, {T} was offered with one land, for an X of 1 (2026-12-25)."""
+    position = position_of(tmp_path, {"battlefield": [*lands, "Gogo, Master of Mimicry", "Arcanis the Omnipotent"]}, {"life": 20, "battlefield": ["Ornithopter"]})
+    seen = []
+
+    def answer(frame):
+        words = [str(o["label"]) for o in frame["options"]]
+        if seen:
+            return {"end_game": True}
+        if frame.get("stack_size"):
+            seen.append(any(w.startswith("Activate Gogo") for w in words))
+        hit = [i for i, w in enumerate(words) if w.startswith("Activate Arcanis the Omnipotent: {T}")]
+        return {"choices": hit[:1]} if hit else first_answer(frame)
+
+    worker.run_puzzle({"state": position, "solver": 0, "seed": 1}, answer)
+    assert (True in seen) == offered, seen
+
+
+def test_x_is_chosen_before_the_card_whose_mana_value_it_is(worker, tmp_path):
+    """Nahiri's Sacrifice divides X damage, X the mana value of what is sacrificed. Nobody was asked for X, so there was
+    nothing to divide and the cast was undone without a word (2026-12-25)."""
+    position = position_of(tmp_path, {"battlefield": ["Mountain", "Mountain", "Hill Giant", "Craw Wurm", "Grizzly Bears", "Bear Cub"], "hand": ["Nahiri's Sacrifice"]},
+                           {"life": 20, "battlefield": ["Centaur Courser", "Ornithopter"]})
+    asked, wanted = [], ["Cast Nahiri's Sacrifice", "2", "Centaur Courser", "Bear Cub"]
+
+    def answer(frame):
+        words = [str(o["label"]) for o in frame["options"]]
+        if frame["source"] == "Nahiri's Sacrifice":
+            asked.append((frame["title"].split(":")[0], words))
+        hit = [i for i, w in enumerate(words) if wanted and w.startswith(wanted[0])]
+        if hit:
+            wanted.pop(0)
+            return {"choices": hit[:1]}
+        return first_answer(frame) if wanted else {"end_game": True}
+
+    worker.run_puzzle({"state": position, "solver": 0, "seed": 1}, answer)
+    assert not wanted, (wanted, asked)
+    assert asked[0] == ("Choose X", ["2", "4", "6"]), asked
+    assert [len(words) for title, words in asked if title.startswith("Sacrifice")] == [2], asked
+
+
 def test_what_mana_may_be_spent_as_is_asked_of_this_payment(worker, tmp_path):
     """Agatha's Soul Cauldron lets mana of any color pay for abilities of creatures only. Whether the pilot was asked what of
     the floating mana pays was decided by what the payment before had allowed (2026-12-25)."""
@@ -1854,7 +1936,7 @@ def test_a_target_that_depends_on_x_is_looked_for_with_every_x(worker):
         return {"choices": [0]} if len(asked) < 3 else {"end_game": True}
 
     worker.run_puzzle({"state": _position(mine, {"life": 3}) | {"round": 6}, "solver": 0, "seed": 1}, answer)
-    assert asked[1] == ("Choose X", ["2", "3", "4"]), "no card of mana value 0 or 1 to return"
+    assert asked[1] == ("Choose X", ["2", "4"]), "the mana values of the cards there are to return"
 
 
 def test_lands_are_tapped_between_a_copy_that_untaps_them_and_its_original(worker):
