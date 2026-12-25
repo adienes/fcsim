@@ -108,6 +108,7 @@ import java.util.Map;
 import java.util.Set;
 import java.util.TreeMap;
 import java.util.function.Predicate;
+import java.util.function.ToIntFunction;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
@@ -1103,6 +1104,32 @@ public final class LlmPlayerController extends PlayerControllerAi {
         }
         List<Integer> picked = choose("choose_cards", withCopies(f, groups));
         return picked == null ? null : expand(picked, groups);
+    }
+
+    /**
+     * The cards the pilot chooses that together are worth at least so much: creatures of so much power to crew with, cards of
+     * so much mana value as evidence. Null where it gave no answer, or one worth less.
+     */
+    private List<Card> pickWorth(String source, String title, Collection<Card> cards, int least, String word, ToIntFunction<Card> worth) {
+        List<List<Card>> groups = groupSame(cards);
+        JsonArray opts = new JsonArray();
+        for (List<Card> g : groups) {
+            cardOption(opts, g.get(0), groups.size() <= 15);
+            JsonObject o = opts.get(opts.size() - 1).getAsJsonObject();
+            int each = worth.applyAsInt(g.get(0));
+            o.addProperty("label", o.get("label").getAsString() + ", " + word + " " + each);
+            o.addProperty("worth", each);
+        }
+        tellApart(opts, firsts(groups));
+        JsonObject f = frame(source, title, "Any number of them, of total " + word + " " + least + " or more.", opts, 1, cards.size());
+        f.addProperty("least", least);
+        List<Integer> picked = choose("choose_cards", withCopies(f, groups));
+        List<Card> chosen = picked == null ? null : expand(picked, groups);
+        if (chosen != null && chosen.stream().mapToInt(worth).sum() < least) {
+            fallback("cost: the cards chosen are of less than total " + word + " " + least);
+            return null;
+        }
+        return chosen;
     }
 
     /** A play to make with priority: what it is, what it costs, where the card is. */
@@ -4636,6 +4663,10 @@ public final class LlmPlayerController extends PlayerControllerAi {
             return CardLists.getValidCards(cards, part.getType().split(";"), player, source, ability);
         }
 
+        /** Until 2026-12-25 any "shares" was taken for one: the card that Dream Halls takes, of the spell's color, was the AI's choice. */
+        private static final Pattern ACROSS_CARDS = Pattern.compile(
+                "\\+with(Total|Shared|Types|Same|Different)|sharesCreatureTypeWith|^random$", Pattern.CASE_INSENSITIVE);
+
         /**
          * Forge's AI works out how many cards the cost takes and whether it can be paid; the pilot then chooses which,
          * from the cards that fit. A cost with a rule across its cards (total power, shared names or types) stays with
@@ -4651,9 +4682,7 @@ public final class LlmPlayerController extends PlayerControllerAi {
             if (cards.size() <= n || groupSame(cards).size() == 1) {
                 return ai; // all of them, or any alike
             }
-            String lower = type.toLowerCase();
-            if (lower.contains("+with") || lower.contains("shares") || lower.contains("different") || lower.equals("random")
-                    || !cards.containsAll(ai.cards)) {
+            if (ACROSS_CARDS.matcher(type).find() || !cards.containsAll(ai.cards)) {
                 fallback("cost: Forge's AI chooses the cards " + verb + " for " + part + " (" + type + ")");
                 return ai;
             }
@@ -4675,7 +4704,25 @@ public final class LlmPlayerController extends PlayerControllerAi {
             if ("Hand".equals(part.getType()) || "LastDrawn".equals(part.getType())) {
                 return super.visit(part);
             }
+            if (part.getType().contains("+WithSameName")) {
+                return discardAlike(part);
+            }
             return pilotPays(part, super.visit(part), pool(part, List.of(ZoneType.Hand), false), "Discard");
+        }
+
+        /** "Discard two nonland cards with the same name" (Sphinx of the Chimes), which Forge's AI never pays: the pilot says which name. */
+        private PaymentDecision discardAlike(CostDiscard part) {
+            int n = part.getAbilityAmount(ability);
+            CardCollection fit = CardLists.getValidCards(player.getCardsIn(ZoneType.Hand), part.getType().replace("+WithSameName", "").split(";"), player, source, ability);
+            Map<String, List<Card>> named = new LinkedHashMap<>();
+            fit.forEach(c -> named.computeIfAbsent(c.getName(), k -> new ArrayList<>()).add(c));
+            named.values().removeIf(cards -> cards.size() < n);
+            if (named.isEmpty()) {
+                return null;
+            }
+            List<Card> one = named.values().stream().map(cards -> cards.get(0)).toList();
+            List<Card> said = one.size() == 1 ? one : pickCards(sourceName(ability), "Discard " + n + " with the same name to pay: say which name", spellText(ability), one, 1, 1, false);
+            return PaymentDecision.card(new CardCollection(named.get((said == null || said.isEmpty() ? one : said).get(0).getName()).subList(0, n)));
         }
 
         @Override
@@ -4717,9 +4764,28 @@ public final class LlmPlayerController extends PlayerControllerAi {
 
         @Override
         public PaymentDecision visit(CostTapType part) {
+            if (part.getType().contains("+withTotalPowerGE")) {
+                return crew(part);
+            }
             CardCollectionView pool = CardLists.filter(pool(part, List.of(ZoneType.Battlefield), false),
                     ability.isCrew() ? CardPredicates.CAN_CREW : CardPredicates.CAN_TAP);
             return pilotPays(part, super.visit(part), pool, "Tap");
+        }
+
+        /** Crew, saddle, teamwork: Forge's AI said which creatures until 2026-12-25, and Llanowar Elves crewed before they gave mana. */
+        private PaymentDecision crew(CostTapType part) {
+            PaymentDecision ai = super.visit(part);
+            String[] type = part.getType().split("\\+withTotalPowerGE");
+            List<Card> can = CardLists.filter(CardLists.getValidCards(player.getCardsIn(ZoneType.Battlefield), type[0].split(";"), player, source, ability),
+                    ability.isCrew() ? CardPredicates.CAN_CREW : CardPredicates.CAN_TAP);
+            int least = Integer.parseInt(type[1]);
+            ToIntFunction<Card> power = c -> CardLists.getTotalPower(List.of(c), ability);
+            if (ai == null || ai.cards.isEmpty() || can.size() < 2 || can.stream().mapToInt(power).sum() - can.stream().mapToInt(power).min().orElse(0) < least
+                    && can.stream().allMatch(c -> power.applyAsInt(c) > 0) || inLoop("the crew")) {
+                return ai; // all of them, where none can be left out
+            }
+            List<Card> chosen = pickWorth(sourceName(ability), "Tap creatures to pay: " + spellText(ability).split(" \\(")[0], can, least, "power", power);
+            return chosen == null ? ai : PaymentDecision.card(chosen);
         }
 
         @Override
@@ -4810,13 +4876,8 @@ public final class LlmPlayerController extends PlayerControllerAi {
             if (ai == null || dead.size() == ai.cards.size() || inLoop("the evidence collected")) {
                 return ai;
             }
-            List<Card> chosen = pickCards(sourceName(ability), "Exile cards from your graveyard to pay: " + part, "Their mana values must add up to "
-                    + least + " or more.", dead, 1, dead.size(), false);
-            if (chosen != null && chosen.stream().mapToInt(Card::getCMC).sum() >= least) {
-                return PaymentDecision.card(chosen);
-            }
-            fallback("cost: the evidence chosen was less than " + least);
-            return ai;
+            List<Card> chosen = pickWorth(sourceName(ability), "Exile cards from your graveyard to pay: " + part, dead, least, "mana value", Card::getCMC);
+            return chosen == null ? ai : PaymentDecision.card(chosen);
         }
 
         @Override

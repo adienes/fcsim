@@ -1296,6 +1296,15 @@ def test_the_pilot_says_which_creatures_convoke(worker, tmp_path):
     # Power Conduit: the AI said which counter
     ({"battlefield": ["Power Conduit", "Pentad Prism|Counters:CHARGE=2", "Everflowing Chalice|Counters:CHARGE=1"], "hand": []}, {"battlefield": []},
      "Activate Power Conduit", "Remove 1 counter(s)", "Charge counter of Everflowing Chalice", lambda me, them: "Everflowing Chalice" not in str([c for c in me["battlefield"] if c.get("counters")])),
+    # Dream Halls: the AI said which card of the spell's color
+    ({"battlefield": ["Dream Halls"], "hand": ["Doran, the Siege Tower", "Wheel of Sun and Moon", "Restock"], "graveyard": ["Shock", "Lava Spike"]}, {"battlefield": []},
+     "Cast Restock", "Discard 1", "Wheel of Sun and Moon", lambda me, them: "Wheel of Sun and Moon" in me["graveyard"]),
+    # Sphinx of the Chimes: the AI never paid it
+    ({"battlefield": ["Sphinx of the Chimes"], "hand": ["Opt", "Shock", "Shock", "Negate", "Negate"]}, {"battlefield": []},
+     "Activate Sphinx of the Chimes", "Discard 2 with the same name", "Negate", lambda me, them: me["graveyard"] == ["Negate", "Negate"]),
+    # a Vehicle: the AI said who crews, and took the creature that gives mana
+    ({"battlefield": ["Smuggler's Copter", "Hill Giant", "Llanowar Elves"], "hand": []}, {"battlefield": []},
+     "Activate Smuggler's Copter: Crew", "Tap creatures to pay", "Hill Giant", lambda me, them: [c["name"] for c in me["battlefield"] if c.get("tapped")] == ["Hill Giant"]),
 ])
 def test_what_a_cost_takes_is_the_pilots_to_say(worker, tmp_path, mine, theirs, play, title, wanted, after):
     position = position_of(tmp_path, {"life": 5} | mine, {"life": 5} | theirs)
@@ -1315,6 +1324,18 @@ def test_what_a_cost_takes_is_the_pilots_to_say(worker, tmp_path, mine, theirs, 
     worker.run_puzzle({"state": position, "solver": 0, "seed": 1}, answer)
     me, them = (next(p for p in states[-1]["players"] if p["name"] == name) for name in position["names"])
     assert asked and after(me, them), (asked, them["graveyard"], [f["name"] for f in me["battlefield"] if f.get("counters")])
+
+
+def test_who_crews_is_enough_of_them_and_no_one_for_nothing():
+    from fcsim.forge.agent import check_answer
+    from fcsim.forge.solve import answers
+
+    names = {"Hill Giant": 3, "Grizzly Bears": 2, "Bear Cub": 2, "Llanowar Elves": 1}
+    frame = {"decision": "choose_cards", "title": "Tap creatures to pay", "min": 1, "max": 4, "least": 4, "options": [{"label": n, "worth": w} for n, w in names.items()]}
+    ways = sorted(sorted(way["choices"]) for way in answers(frame, mine=False))
+    assert ways == [[0, 1], [0, 1, 2, 3], [0, 2], [0, 3], [1, 2]]
+    assert check_answer(frame, {"choices": [1, 3], "why": ""}) == "the options chosen add up to 3 where 4 or more is needed"
+    assert check_answer(frame, {"choices": [1, 2, 3], "why": ""}) is None and check_answer(frame, first_answer(frame)) is None
 
 
 def test_two_face_down_creatures_are_two_targets(worker, tmp_path):

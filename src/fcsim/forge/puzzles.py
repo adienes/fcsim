@@ -170,6 +170,9 @@ def first_answer(frame: Mapping) -> dict:
     picked: list[int] = []
     for i, option in enumerate(options):  # an option that stands for several alike counts once for each
         picked += [i] * (option.get("copies", 1) if frame.get("repeats") else 1)
+    if "least" in frame:  # so many as together are worth enough
+        picked.sort(key=lambda i: -options[i]["worth"])
+        lo = next(n for n in range(1, len(picked) + 1) if sum(options[i]["worth"] for i in picked[:n]) >= frame["least"])
     return {"choices": picked[:lo], "why": "default"}
 
 

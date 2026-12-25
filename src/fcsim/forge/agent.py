@@ -103,6 +103,8 @@ def check_answer(frame: dict, data: object) -> str | None:
     lo, hi = choice_bounds(frame)
     if not lo <= len(choices) <= hi:
         return f"{len(choices)} choices where {lo} to {hi} are allowed"
+    if (worth := sum(options[c].get("worth", 0) for c in choices)) < frame.get("least", 0):
+        return f"the options chosen add up to {worth} where {frame['least']} or more is needed"
     return None
 
 
