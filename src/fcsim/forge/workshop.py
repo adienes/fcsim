@@ -504,7 +504,7 @@ def gather(candidates: Iterable[Mapping], out: Path, *, workers: int = 3, echo: 
             puzzle, why = admit(worker, {"theme": row["name"], "commander": commander, "position": row["position"], "source": row["source"]} | proof)
         return {"result": f"{row['key']}: {why}"} | ({"puzzle": puzzle} if puzzle else {})
 
-    rows = {f"{row['key']} on {build}": row for row in candidates}
+    rows = {f"{row['key']} {hashlib.sha1(json.dumps([row['position'], row['book']]).encode()).hexdigest()[:6]} on {build}": row for row in candidates}
     _in_parallel(list(rows.items()), out / "admitted.jsonl", look, workers=workers, echo=echo)
     held = {row["key"]: row["puzzle"] for row in read_journal(out / "admitted.jsonl") if "puzzle" in row}
     puzzles = [held[key] for key in rows if key in held]
