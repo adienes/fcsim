@@ -1,0 +1,1135 @@
+{
+ "id": "possibility-storm-magic-core-set-two-minutes-for-instigating-31a79",
+ "scored": "won if the game is won before an opponent takes a turn, or by its draw from an empty library",
+ "to_move": "Kinnan",
+ "commander": [
+  "Kinnan, Bonder Prodigy"
+ ],
+ "theme": "Possibility Storm - Magic Core Set 2021 #01: Two Minutes for Instigating",
+ "shown": {
+  "hands": true,
+  "library": true
+ },
+ "view": {
+  "turn": 1,
+  "round": 6,
+  "phase": "MAIN1",
+  "active_player": "Kinnan",
+  "priority_player": "Kinnan",
+  "viewer": "Kinnan",
+  "is_your_turn": true,
+  "players": [
+   {
+    "name": "Kinnan",
+    "life": 15,
+    "alive": true,
+    "hand_count": 5,
+    "library_count": 20,
+    "lands_played_this_turn": 0,
+    "max_land_plays": 1,
+    "command_zone": [
+     {
+      "id": 35,
+      "name": "Kinnan, Bonder Prodigy",
+      "mana_cost": "{G}{U}",
+      "mana_value": 2,
+      "types": "Legendary Creature - Human Druid",
+      "is_commander": true,
+      "times_cast": 4,
+      "text": "Whenever you tap a nonland permanent for mana, add one mana of any type that permanent produced.\\n{5}{G}{U}: Look at the top five cards of your library. You may put a non-Human creature card from among them onto the battlefield. Put the rest on the bottom of your library in a random order."
+     }
+    ],
+    "battlefield": [
+     {
+      "id": 26,
+      "name": "Canopy Stalker",
+      "types": "Creature - Cat",
+      "text": "Canopy Stalker must be blocked if able.\\nWhen Canopy Stalker dies, you gain 1 life for each creature that died this turn.",
+      "power": 4,
+      "toughness": 2
+     },
+     {
+      "id": 27,
+      "name": "Protean Thaumaturge",
+      "types": "Creature - Human Wizard",
+      "text": "Constellation — Whenever an enchantment you control enters, you may have Protean Thaumaturge become a copy of another target creature, except it has this ability.",
+      "power": 1,
+      "toughness": 1
+     },
+     {
+      "id": 28,
+      "name": "Paradise Druid",
+      "types": "Creature - Elf Druid",
+      "text": "Paradise Druid has hexproof as long as it's untapped. (It can't be the target of spells or abilities your opponents control.)\\n{T}: Add one mana of any color.",
+      "power": 2,
+      "toughness": 1,
+      "keywords": [
+       "Hexproof"
+      ]
+     },
+     {
+      "id": 29,
+      "name": "Forest",
+      "types": "Basic Land - Forest",
+      "text": "({T}: Add {G}.)"
+     },
+     {
+      "id": 30,
+      "name": "Forest",
+      "types": "Basic Land - Forest",
+      "text": "({T}: Add {G}.)"
+     },
+     {
+      "id": 31,
+      "name": "Forest",
+      "types": "Basic Land - Forest",
+      "text": "({T}: Add {G}.)"
+     },
+     {
+      "id": 32,
+      "name": "Island",
+      "types": "Basic Land - Island",
+      "text": "({T}: Add {U}.)"
+     },
+     {
+      "id": 33,
+      "name": "Island",
+      "types": "Basic Land - Island",
+      "text": "({T}: Add {U}.)"
+     },
+     {
+      "id": 34,
+      "name": "Island",
+      "types": "Basic Land - Island",
+      "text": "({T}: Add {U}.)"
+     }
+    ],
+    "lands_total": 6,
+    "lands_untapped": 6,
+    "mana_available": 7,
+    "mana_sources": [
+     "Paradise Druid: {T}: Add one mana of any color.",
+     "Forest: {T}: Add {G}.",
+     "Forest: {T}: Add {G}.",
+     "Forest: {T}: Add {G}.",
+     "Island: {T}: Add {U}.",
+     "Island: {T}: Add {U}.",
+     "Island: {T}: Add {U}."
+    ],
+    "graveyard": [],
+    "graveyard_count": 0,
+    "known_library": [
+     {
+      "name": "Plains",
+      "from_top": 1
+     },
+     {
+      "name": "Forest",
+      "from_bottom": 1
+     },
+     {
+      "name": "Island",
+      "from_top": 2
+     },
+     {
+      "name": "Mountain",
+      "from_bottom": 2
+     },
+     {
+      "name": "Swamp",
+      "from_top": 3
+     },
+     {
+      "name": "Swamp",
+      "from_bottom": 3
+     },
+     {
+      "name": "Mountain",
+      "from_top": 4
+     },
+     {
+      "name": "Island",
+      "from_bottom": 4
+     },
+     {
+      "name": "Forest",
+      "from_top": 5
+     },
+     {
+      "name": "Plains",
+      "from_bottom": 5
+     },
+     {
+      "name": "Plains",
+      "from_top": 6
+     },
+     {
+      "name": "Forest",
+      "from_bottom": 6
+     },
+     {
+      "name": "Island",
+      "from_top": 7
+     },
+     {
+      "name": "Mountain",
+      "from_bottom": 7
+     },
+     {
+      "name": "Swamp",
+      "from_top": 8
+     },
+     {
+      "name": "Swamp",
+      "from_bottom": 8
+     },
+     {
+      "name": "Mountain",
+      "from_top": 9
+     },
+     {
+      "name": "Island",
+      "from_bottom": 9
+     },
+     {
+      "name": "Forest",
+      "from_top": 10
+     },
+     {
+      "name": "Plains",
+      "from_bottom": 10
+     }
+    ]
+   },
+   {
+    "name": "Prosper",
+    "life": 19,
+    "alive": true,
+    "hand_count": 0,
+    "library_count": 20,
+    "lands_played_this_turn": 0,
+    "max_land_plays": 1,
+    "command_zone": [
+     {
+      "id": 61,
+      "name": "Prosper, Tome-Bound",
+      "mana_cost": "{2}{B}{R}",
+      "mana_value": 4,
+      "types": "Legendary Creature - Tiefling Warlock",
+      "is_commander": true,
+      "times_cast": 4,
+      "text": "Deathtouch\\nMystic Arcanum — At the beginning of your end step, exile the top card of your library. Until the end of your next turn, you may play that card.\\nPact Boon — Whenever you play a card from exile, create a Treasure token."
+     }
+    ],
+    "battlefield": [
+     {
+      "id": 58,
+      "name": "Basri Ket",
+      "types": "Legendary Planeswalker - Basri",
+      "text": "[+1]: Put a +1/+1 counter on up to one target creature. It gains indestructible until end of turn.\\n[-2]: Whenever one or more nontoken creatures attack this turn, create that many 1/1 white Soldier creature tokens that are tapped and attacking.\\n[-6]: You get an emblem with \"At the beginning of combat on your turn, create a 1/1 white Soldier creature token, then put a +1/+1 counter on each creature you control.\"",
+      "counters": {
+       "Loyalty": 6
+      }
+     },
+     {
+      "id": 59,
+      "name": "Brash Taunter",
+      "types": "Creature - Goblin",
+      "text": "Indestructible\\nWhenever Brash Taunter is dealt damage, it deals that much damage to target opponent.\\n{2}{R}, {T}: Brash Taunter fights another target creature.",
+      "power": 2,
+      "toughness": 2,
+      "keywords": [
+       "Indestructible"
+      ],
+      "counters": {
+       "+1/+1": 1
+      }
+     },
+     {
+      "id": 60,
+      "name": "Chandra's Incinerator",
+      "types": "Creature - Elemental",
+      "text": "This spell costs {X} less to cast, where X is the total amount of noncombat damage dealt to your opponents this turn.\\nTrample\\nWhenever a source you control deals noncombat damage to an opponent, Chandra's Incinerator deals that much damage to target creature or planeswalker that player controls.",
+      "power": 6,
+      "toughness": 6,
+      "keywords": [
+       "Trample"
+      ]
+     }
+    ],
+    "lands_total": 0,
+    "lands_untapped": 0,
+    "mana_available": 0,
+    "graveyard": [],
+    "graveyard_count": 0
+   }
+  ],
+  "hand": [
+   {
+    "id": 1,
+    "name": "Starlit Mantle",
+    "mana_cost": "{1}{U}",
+    "mana_value": 2,
+    "types": "Enchantment - Aura",
+    "oracle_text": "Flash\\nEnchant creature you control\\nWhen Starlit Mantle enters, enchanted creature gains hexproof until end of turn. (It can't be the target of spells or abilities your opponents control.)\\nEnchanted creature gets +1/+1."
+   },
+   {
+    "id": 2,
+    "name": "Destiny Spinner",
+    "mana_cost": "{1}{G}",
+    "mana_value": 2,
+    "types": "Enchantment Creature - Human",
+    "oracle_text": "Creature and enchantment spells you control can't be countered.\\n{3}{G}: Target land you control becomes an X/X Elemental creature with trample and haste until end of turn, where X is the number of enchantments you control. It's still a land.",
+    "power": 2,
+    "toughness": 3
+   },
+   {
+    "id": 3,
+    "name": "Wolfwillow Haven",
+    "mana_cost": "{1}{G}",
+    "mana_value": 2,
+    "types": "Enchantment - Aura",
+    "oracle_text": "Enchant land\\nWhenever enchanted land is tapped for mana, its controller adds an additional {G}.\\n{4}{G}, Sacrifice Wolfwillow Haven: Create a 2/2 green Wolf creature token. Activate only during your turn."
+   },
+   {
+    "id": 4,
+    "name": "Repudiate // Replicate",
+    "mana_cost": "{G/U}{G/U} // {1}{G}{U}",
+    "mana_value": 5,
+    "types": "Instant Sorcery",
+    "oracle_text": "(Repudiate) Counter target activated or triggered ability. (Mana abilities can't be targeted.)\n\n(Replicate) Create a token that's a copy of target creature you control.",
+    "faces": [
+     {
+      "name": "Repudiate",
+      "mana_cost": "{G/U}{G/U}",
+      "types": "Instant",
+      "oracle_text": "Counter target activated or triggered ability. (Mana abilities can't be targeted.)"
+     },
+     {
+      "name": "Replicate",
+      "mana_cost": "{1}{G}{U}",
+      "types": "Sorcery",
+      "oracle_text": "Create a token that's a copy of target creature you control."
+     }
+    ]
+   },
+   {
+    "id": 5,
+    "name": "Capture Sphere",
+    "mana_cost": "{3}{U}",
+    "mana_value": 4,
+    "types": "Enchantment - Aura",
+    "oracle_text": "Flash (You may cast this spell any time you could cast an instant.)\\nEnchant creature\\nWhen Capture Sphere enters, tap enchanted creature.\\nEnchanted creature doesn't untap during its controller's untap step."
+   }
+  ],
+  "stack": [],
+  "recent_log": [],
+  "log_size": 4
+ },
+ "kind": {
+  "opponents": 1,
+  "their_life": {
+   "Prosper": 19
+  },
+  "won_by": [
+   "damage from spells and abilities"
+  ],
+  "plays": 10,
+  "questions": 21,
+  "extra_turns": 0,
+  "shuffles": 0,
+  "attack_wins": "no",
+  "forge_ai_wins_unopposed": false,
+  "random_wins_unopposed": "0/20"
+ },
+ "measure": {},
+ "proof": {
+  "book": [
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Activate Forest: {T}: Add {G}.",
+    "of": 9,
+    "then": 1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Activate Forest: {T}: Add {G}.",
+    "of": 9,
+    "then": 2
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Wolfwillow Haven {1}{G}",
+    "of": 9,
+    "then": 3
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Wolfwillow Haven",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Island (yours, Battlefield) (3 copies)",
+    "of": 3,
+    "then": 4
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 7,
+    "then": 5
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Protean Thaumaturge",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Canopy Stalker 4/2 (yours, Battlefield)",
+    "of": 4,
+    "then": 6
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 9,
+    "then": 7
+   },
+   {
+    "ask": [
+     "confirm",
+     "Protean Thaumaturge",
+     "Yes or no",
+     "MAIN1"
+    ],
+    "say": "Yes",
+    "of": 2,
+    "then": 8
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Activate Island: {T}: Add {U}. [with Wolfwillow Haven]",
+    "of": 10,
+    "then": 9
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Activate Forest: {T}: Add {G}.",
+    "of": 9,
+    "then": 10
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Replicate (Repudiate // Replicate) {1}{G}{U}",
+    "of": 8,
+    "then": 11
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Replicate",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Canopy Stalker 4/2 (yours, Battlefield) [has: Constellation — Whenever an enchantment you control enters,…]",
+    "of": 3,
+    "then": 12
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 4,
+    "then": 13
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority (go on to the next step)",
+    "of": 5,
+    "then": 14
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Canopy Stalker 4/2 [has: Constellation — Whenever an enchantment you control enters,…]: Attack Prosper, 19 life, 2 untapped creature(s) / Canopy Stalker 4/2: Attack Prosper, 19 life, 2 untapped creature(s) / Paradise Druid 2/1 [Hexproof]: Don't attack",
+    "of": 27,
+    "then": 15
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Pass priority",
+    "of": 4,
+    "then": 16
+   },
+   {
+    "ask": [
+     "declare_blockers",
+     "",
+     "Declare blockers: one choice for each creature that can block",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Brash Taunter 2/2 [Indestructible]: Block Kinnan's Canopy Stalker 4/2 (attacking you) / Chandra's Incinerator 6/6 [Trample]: Block Kinnan's Canopy Stalker 4/2 (attacking you)": -1,
+     "Brash Taunter 2/2 [Indestructible]: Block Kinnan's Canopy Stalker 4/2 (attacking you) / Chandra's Incinerator 6/6 [Trample]: Block Kinnan's Canopy Stalker 4/2 [has: Constellation — Whenever an enchantment you control enters,…] (attacking you)": 17,
+     "Brash Taunter 2/2 [Indestructible]: Block Kinnan's Canopy Stalker 4/2 (attacking you) / Chandra's Incinerator 6/6 [Trample]: Don't block": -1,
+     "Brash Taunter 2/2 [Indestructible]: Block Kinnan's Canopy Stalker 4/2 [has: Constellation — Whenever an enchantment you control enters,…] (attacking you) / Chandra's Incinerator 6/6 [Trample]: Block Kinnan's Canopy Stalker 4/2 (attacking you)": 36,
+     "Brash Taunter 2/2 [Indestructible]: Block Kinnan's Canopy Stalker 4/2 [has: Constellation — Whenever an enchantment you control enters,…] (attacking you) / Chandra's Incinerator 6/6 [Trample]: Block Kinnan's Canopy Stalker 4/2 [has: Constellation — Whenever an enchantment you control enters,…] (attacking you)": -1,
+     "Brash Taunter 2/2 [Indestructible]: Block Kinnan's Canopy Stalker 4/2 [has: Constellation — Whenever an enchantment you control enters,…] (attacking you) / Chandra's Incinerator 6/6 [Trample]: Don't block": -1,
+     "Brash Taunter 2/2 [Indestructible]: Don't block / Chandra's Incinerator 6/6 [Trample]: Block Kinnan's Canopy Stalker 4/2 (attacking you)": -1,
+     "Brash Taunter 2/2 [Indestructible]: Don't block / Chandra's Incinerator 6/6 [Trample]: Block Kinnan's Canopy Stalker 4/2 [has: Constellation — Whenever an enchantment you control enters,…] (attacking you)": -1,
+     "Brash Taunter 2/2 [Indestructible]: Don't block / Chandra's Incinerator 6/6 [Trample]: Don't block": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Activate Island: {T}: Add {U}.",
+    "of": 4,
+    "then": 18
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Activate Island: {T}: Add {U}.",
+    "of": 4,
+    "then": 19
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Cast Starlit Mantle {1}{U}",
+    "of": 3,
+    "then": 20
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Starlit Mantle",
+     "Choose targets",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Canopy Stalker 4/2 (yours, Battlefield) [summoning sick, token]",
+    "of": 4,
+    "then": 21
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "",
+     "Order your simultaneous triggers: list all of them, the first to resolve first",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Canopy Stalker (trigger) (2 copies) / Canopy Stalker (trigger) (2 copies) / Starlit Mantle (trigger)",
+    "of": 3,
+    "then": 22
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Canopy Stalker",
+     "Choose targets",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Chandra's Incinerator 6/6 (Prosper's, Battlefield)",
+    "of": 5,
+    "then": 23
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Canopy Stalker",
+     "Choose targets",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Brash Taunter 2/2 (Prosper's, Battlefield)",
+    "of": 5,
+    "then": 24
+   },
+   {
+    "ask": [
+     "confirm",
+     "Canopy Stalker",
+     "Yes or no",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Yes",
+    "of": 2,
+    "then": 25
+   },
+   {
+    "ask": [
+     "confirm",
+     "Canopy Stalker",
+     "Yes or no",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Yes",
+    "of": 2,
+    "then": 26
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "",
+     "Order your simultaneous triggers: list all of them, the first to resolve first",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "Brash Taunter (trigger) / Canopy Stalker (trigger)",
+    "of": 1,
+    "then": 27
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "Pass priority",
+    "of": 1,
+    "then": 28
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "Pass priority",
+    "of": 1,
+    "then": 29
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Chandra's Incinerator",
+     "Choose targets",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "Brash Taunter 2/2 (Prosper's, Battlefield)",
+    "of": 3,
+    "then": 30
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "Pass priority",
+    "of": 1,
+    "then": 31
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "Pass priority",
+    "of": 1,
+    "then": 32
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Chandra's Incinerator",
+     "Choose targets",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "Basri Ket (Prosper's, Battlefield)",
+    "of": 3,
+    "then": 33
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Chandra's Incinerator",
+     "Choose targets",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "Brash Taunter 2/2 (Prosper's, Battlefield)",
+    "of": 3,
+    "then": 34
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "Pass priority",
+    "of": 1,
+    "then": 35
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "Pass priority",
+    "of": 1,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Activate Island: {T}: Add {U}.",
+    "of": 4,
+    "then": 37
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Activate Island: {T}: Add {U}.",
+    "of": 4,
+    "then": 38
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Cast Starlit Mantle {1}{U}",
+    "of": 3,
+    "then": 39
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Starlit Mantle",
+     "Choose targets",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Canopy Stalker 4/2 (yours, Battlefield) [attacking Prosper, blocked by Brash Taunter, has: Constellation — Whenever an enchantment you control enters,…, tapped]",
+    "of": 4,
+    "then": 40
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "",
+     "Order your simultaneous triggers: list all of them, the first to resolve first",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Canopy Stalker (trigger) (2 copies) / Canopy Stalker (trigger) (2 copies) / Starlit Mantle (trigger)",
+    "of": 3,
+    "then": 41
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Canopy Stalker",
+     "Choose targets",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Brash Taunter 2/2 (Prosper's, Battlefield)",
+    "of": 5,
+    "then": 42
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Canopy Stalker",
+     "Choose targets",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Chandra's Incinerator 6/6 (Prosper's, Battlefield)",
+    "of": 5,
+    "then": 43
+   },
+   {
+    "ask": [
+     "confirm",
+     "Canopy Stalker",
+     "Yes or no",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Yes",
+    "of": 2,
+    "then": 44
+   },
+   {
+    "ask": [
+     "confirm",
+     "Canopy Stalker",
+     "Yes or no",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Yes",
+    "of": 2,
+    "then": 45
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Chandra's Incinerator",
+     "Combat damage: 7 to divide. How much tramples over to Prosper, 19 life?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "5",
+    "of": 6,
+    "then": 46
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "Pass priority",
+    "of": 1,
+    "then": 47
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "Pass priority",
+    "of": 1,
+    "then": 48
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Chandra's Incinerator",
+     "Choose targets",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "Brash Taunter 2/2 (Prosper's, Battlefield)",
+    "of": 3,
+    "then": 49
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "Pass priority",
+    "of": 1,
+    "then": 50
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "Pass priority",
+    "of": 1,
+    "then": 51
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Chandra's Incinerator",
+     "Choose targets",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "Brash Taunter 2/2 (Prosper's, Battlefield)",
+    "of": 3,
+    "then": 52
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "Pass priority",
+    "of": 1,
+    "then": 53
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "Pass priority",
+    "of": 1,
+    "then": 54
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Chandra's Incinerator",
+     "Choose targets",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "Brash Taunter 2/2 (Prosper's, Battlefield)",
+    "of": 3,
+    "then": 55
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "Pass priority",
+    "of": 1,
+    "then": 56
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "Pass priority",
+    "of": 1,
+    "then": 57
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Chandra's Incinerator",
+     "Choose targets",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "Brash Taunter 2/2 (Prosper's, Battlefield)",
+    "of": 3,
+    "then": 58
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "Pass priority",
+    "of": 1,
+    "then": 59
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "Pass priority",
+    "of": 1,
+    "then": 60
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Chandra's Incinerator",
+     "Choose targets",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "Brash Taunter 2/2 (Prosper's, Battlefield)",
+    "of": 3,
+    "then": 61
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "Pass priority",
+    "of": 1,
+    "then": 62
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "Pass priority",
+    "of": 1,
+    "then": 63
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Chandra's Incinerator",
+     "Choose targets",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "Brash Taunter 2/2 (Prosper's, Battlefield)",
+    "of": 3,
+    "then": 64
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "Pass priority",
+    "of": 1,
+    "then": 65
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "Pass priority",
+    "of": 1,
+    "then": -1
+   }
+  ],
+  "cards": [
+   "Forest",
+   "Island",
+   "Replicate",
+   "Starlit Mantle",
+   "Wolfwillow Haven"
+  ],
+  "library": "shown",
+  "runs": 27,
+  "opponents_questions": 1,
+  "whole": true
+ },
+ "source": {
+  "published": "Possibility Storm - Magic Core Set 2021 #01: Two Minutes for Instigating",
+  "url": "https://i1.wp.com/www.possibilitystorm.com/wp-content/uploads/2020/08/156.-M211-scaled.jpg"
+ },
+ "position": {
+  "names": [
+   "Kinnan",
+   "Prosper"
+  ],
+  "round": 6,
+  "board": [
+   "p0life=15",
+   "p1life=19",
+   "turn=1",
+   "activeplayer=p0",
+   "activephase=MAIN1",
+   "p0hand=Starlit Mantle;Destiny Spinner;Wolfwillow Haven;Repudiate // Replicate;Capture Sphere",
+   "p0battlefield=Canopy Stalker;Protean Thaumaturge;Paradise Druid;Forest;Forest;Forest;Island;Island;Island",
+   "p1battlefield=Basri Ket|Counters:LOYALTY=6;Brash Taunter|Counters:P1P1=1;Chandra's Incinerator",
+   "p0library=Plains;Island;Swamp;Mountain;Forest;Plains;Island;Swamp;Mountain;Forest;Plains;Island;Swamp;Mountain;Forest;Plains;Island;Swamp;Mountain;Forest",
+   "p1library=Plains;Island;Swamp;Mountain;Forest;Plains;Island;Swamp;Mountain;Forest;Plains;Island;Swamp;Mountain;Forest;Plains;Island;Swamp;Mountain;Forest",
+   "p0command=Kinnan, Bonder Prodigy|IsCommander",
+   "p1command=Prosper, Tome-Bound|IsCommander"
+  ],
+  "copies": [],
+  "commander_damage": [],
+  "commander_casts": [
+   {
+    "owner": 0,
+    "commander": "Kinnan, Bonder Prodigy",
+    "n": 4
+   },
+   {
+    "owner": 1,
+    "commander": "Prosper, Tome-Bound",
+    "n": 4
+   }
+  ],
+  "tap_by_hand": true
+ }
+}

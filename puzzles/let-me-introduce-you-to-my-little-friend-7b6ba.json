@@ -663,20 +663,7 @@
   "forge_ai_wins_unopposed": false,
   "random_wins_unopposed": "0/20"
  },
- "measure": {
-  "score": 6.0,
-  "bits": 4.0,
-  "decisions": 54,
-  "losing": 2,
-  "trapped": 0,
-  "plays": 9,
-  "forks": 1,
-  "first": [
-   5,
-   5
-  ],
-  "pages": 60
- },
+ "measure": {},
  "proof": {
   "book": [
    {

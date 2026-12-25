@@ -1,0 +1,690 @@
+{
+ "id": "possibility-storm-war-of-the-spark-1c704",
+ "scored": "won if the game is won before an opponent takes a turn, or by its draw from an empty library",
+ "to_move": "Mizzix of the Izmagnus",
+ "commander": [
+  "Mizzix of the Izmagnus"
+ ],
+ "theme": "Possibility Storm - War of the Spark #09",
+ "shown": {
+  "hands": true,
+  "library": true
+ },
+ "view": {
+  "turn": 3,
+  "round": 6,
+  "phase": "UPKEEP",
+  "active_player": "Mizzix of the Izmagnus",
+  "priority_player": "Mizzix of the Izmagnus",
+  "viewer": "Mizzix of the Izmagnus",
+  "is_your_turn": true,
+  "players": [
+   {
+    "name": "Mizzix of the Izmagnus",
+    "life": 20,
+    "alive": true,
+    "hand_count": 4,
+    "library_count": 20,
+    "lands_played_this_turn": 0,
+    "max_land_plays": 1,
+    "command_zone": [
+     {
+      "id": 45,
+      "name": "Mizzix of the Izmagnus",
+      "mana_cost": "{2}{U}{R}",
+      "mana_value": 4,
+      "types": "Legendary Creature - Goblin Wizard",
+      "is_commander": true,
+      "times_cast": 4,
+      "text": "Whenever you cast an instant or sorcery spell with mana value greater than the number of experience counters you have, you get an experience counter.\\nInstant and sorcery spells you cast cost {1} less to cast for each experience counter you have."
+     }
+    ],
+    "battlefield": [
+     {
+      "id": 29,
+      "name": "God-Eternal Kefnet",
+      "types": "Legendary Creature - Zombie God",
+      "text": "Flying\\nYou may reveal the first card you draw each turn as you draw it. Whenever you reveal an instant or sorcery card this way, copy that card and you may cast the copy. That copy costs {2} less to cast.\\nWhen God-Eternal Kefnet dies or is put into exile from the battlefield, you may put it into its owner's library third from the top.",
+      "power": 4,
+      "toughness": 5,
+      "keywords": [
+       "Flying"
+      ]
+     },
+     {
+      "id": 30,
+      "name": "Etali, Primal Storm",
+      "types": "Legendary Creature - Elder Dinosaur",
+      "text": "Whenever Etali, Primal Storm attacks, exile the top card of each player's library, then you may cast any number of spells from among those cards without paying their mana costs.",
+      "power": 6,
+      "toughness": 6
+     },
+     {
+      "id": 31,
+      "name": "Jaya, Venerated Firemage",
+      "types": "Legendary Planeswalker - Jaya",
+      "text": "If another red source you control would deal damage to a permanent or player, it deals that much damage plus 1 to that permanent or player instead.\\n[-2]: Jaya, Venerated Firemage deals 2 damage to any target.",
+      "counters": {
+       "Loyalty": 3
+      }
+     },
+     {
+      "id": 32,
+      "name": "Dreadhorde Arcanist",
+      "types": "Creature - Zombie Wizard",
+      "text": "Trample\\nWhenever Dreadhorde Arcanist attacks, you may cast target instant or sorcery card with mana value less than or equal to Dreadhorde Arcanist's power from your graveyard without paying its mana cost. If that spell would be put into your graveyard this turn, exile it instead.",
+      "power": 1,
+      "toughness": 3,
+      "keywords": [
+       "Trample"
+      ]
+     },
+     {
+      "id": 33,
+      "name": "Emergence Zone",
+      "types": "Land",
+      "text": "{T}: Add {C}.\\n{1}, {T}, Sacrifice Emergence Zone: You may cast spells this turn as though they had flash."
+     },
+     {
+      "id": 34,
+      "name": "Island",
+      "types": "Basic Land - Island",
+      "text": "({T}: Add {U}.)"
+     },
+     {
+      "id": 35,
+      "name": "Island",
+      "types": "Basic Land - Island",
+      "text": "({T}: Add {U}.)"
+     },
+     {
+      "id": 36,
+      "name": "Island",
+      "types": "Basic Land - Island",
+      "text": "({T}: Add {U}.)"
+     },
+     {
+      "id": 37,
+      "name": "Island",
+      "types": "Basic Land - Island",
+      "text": "({T}: Add {U}.)"
+     },
+     {
+      "id": 38,
+      "name": "Island",
+      "types": "Basic Land - Island",
+      "text": "({T}: Add {U}.)"
+     },
+     {
+      "id": 39,
+      "name": "Mountain",
+      "types": "Basic Land - Mountain",
+      "text": "({T}: Add {R}.)"
+     },
+     {
+      "id": 40,
+      "name": "Mountain",
+      "types": "Basic Land - Mountain",
+      "text": "({T}: Add {R}.)"
+     },
+     {
+      "id": 41,
+      "name": "Mountain",
+      "types": "Basic Land - Mountain",
+      "text": "({T}: Add {R}.)"
+     },
+     {
+      "id": 42,
+      "name": "Mountain",
+      "types": "Basic Land - Mountain",
+      "text": "({T}: Add {R}.)"
+     },
+     {
+      "id": 43,
+      "name": "Mountain",
+      "types": "Basic Land - Mountain",
+      "text": "({T}: Add {R}.)"
+     },
+     {
+      "id": 44,
+      "name": "Mountain",
+      "types": "Basic Land - Mountain",
+      "text": "({T}: Add {R}.)"
+     }
+    ],
+    "lands_total": 12,
+    "lands_untapped": 12,
+    "mana_available": 12,
+    "mana_sources": [
+     "Emergence Zone: {T}: Add {C}.",
+     "Island: {T}: Add {U}.",
+     "Island: {T}: Add {U}.",
+     "Island: {T}: Add {U}.",
+     "Island: {T}: Add {U}.",
+     "Island: {T}: Add {U}.",
+     "Mountain: {T}: Add {R}.",
+     "Mountain: {T}: Add {R}.",
+     "Mountain: {T}: Add {R}.",
+     "Mountain: {T}: Add {R}.",
+     "Mountain: {T}: Add {R}.",
+     "Mountain: {T}: Add {R}."
+    ],
+    "graveyard": [
+     "Thud",
+     "Rubble Reading",
+     "Run Aground",
+     "Beacon Bolt"
+    ],
+    "graveyard_details": [
+     {
+      "name": "Thud",
+      "types": "Sorcery",
+      "mana_value": 1
+     },
+     {
+      "name": "Rubble Reading",
+      "types": "Sorcery",
+      "mana_value": 4
+     },
+     {
+      "name": "Run Aground",
+      "types": "Instant",
+      "mana_value": 4
+     },
+     {
+      "name": "Beacon Bolt",
+      "types": "Sorcery",
+      "mana_value": 3
+     }
+    ],
+    "graveyard_count": 4,
+    "known_library": [
+     {
+      "name": "Run Aground",
+      "from_top": 1
+     },
+     {
+      "name": "Opt",
+      "from_bottom": 1
+     },
+     {
+      "name": "Electrodominance",
+      "from_top": 2
+     },
+     {
+      "name": "Opt",
+      "from_bottom": 2
+     },
+     {
+      "name": "Opt",
+      "from_top": 3
+     },
+     {
+      "name": "Opt",
+      "from_bottom": 3
+     },
+     {
+      "name": "Opt",
+      "from_top": 4
+     },
+     {
+      "name": "Opt",
+      "from_bottom": 4
+     },
+     {
+      "name": "Opt",
+      "from_top": 5
+     },
+     {
+      "name": "Opt",
+      "from_bottom": 5
+     },
+     {
+      "name": "Opt",
+      "from_top": 6
+     },
+     {
+      "name": "Opt",
+      "from_bottom": 6
+     },
+     {
+      "name": "Opt",
+      "from_top": 7
+     },
+     {
+      "name": "Opt",
+      "from_bottom": 7
+     },
+     {
+      "name": "Opt",
+      "from_top": 8
+     },
+     {
+      "name": "Opt",
+      "from_bottom": 8
+     },
+     {
+      "name": "Opt",
+      "from_top": 9
+     },
+     {
+      "name": "Opt",
+      "from_bottom": 9
+     },
+     {
+      "name": "Opt",
+      "from_top": 10
+     },
+     {
+      "name": "Opt",
+      "from_bottom": 10
+     }
+    ]
+   },
+   {
+    "name": "Chulane",
+    "life": 16,
+    "alive": true,
+    "hand_count": 0,
+    "library_count": 20,
+    "lands_played_this_turn": 0,
+    "max_land_plays": 1,
+    "command_zone": [
+     {
+      "id": 72,
+      "name": "Chulane, Teller of Tales",
+      "mana_cost": "{2}{G}{W}{U}",
+      "mana_value": 5,
+      "types": "Legendary Creature - Human Druid",
+      "is_commander": true,
+      "times_cast": 4,
+      "text": "Vigilance\\nWhenever you cast a creature spell, draw a card, then you may put a land card from your hand onto the battlefield.\\n{3}, {T}: Return target creature you control to its owner's hand."
+     }
+    ],
+    "effects": [
+     "Forbidding Spirit (75)'s Effect: Until your next turn, creatures can't attack you or a planeswalker you control unless their controller pays {2} for each of those creatures."
+    ],
+    "battlefield": [
+     {
+      "id": 68,
+      "name": "Forbidding Spirit",
+      "types": "Creature - Spirit Cleric",
+      "text": "When Forbidding Spirit enters, until your next turn, creatures can't attack you or planeswalkers you control unless their controller pays {2} for each of those creatures.",
+      "power": 3,
+      "toughness": 3
+     },
+     {
+      "id": 69,
+      "name": "Teferi, Time Raveler",
+      "types": "Legendary Planeswalker - Teferi",
+      "text": "Each opponent can cast spells only any time they could cast a sorcery.\\n[+1]: Until your next turn, you may cast sorcery spells as though they had flash.\\n[-3]: Return up to one target artifact, creature, or enchantment to its owner's hand. Draw a card.",
+      "counters": {
+       "Loyalty": 6
+      }
+     },
+     {
+      "id": 70,
+      "name": "Lavinia, Azorius Renegade",
+      "types": "Legendary Creature - Human Soldier",
+      "text": "Each opponent can't cast noncreature spells with mana value greater than the number of lands that player controls.\\nWhenever an opponent casts a spell, if no mana was spent to cast it, counter that spell.",
+      "power": 2,
+      "toughness": 2
+     },
+     {
+      "id": 71,
+      "name": "Raff Capashen, Ship's Mage",
+      "types": "Legendary Creature - Human Wizard",
+      "text": "Flash\\nFlying\\nYou may cast historic spells as though they had flash. (Artifacts, legendaries, and Sagas are historic.)",
+      "power": 3,
+      "toughness": 3,
+      "keywords": [
+       "Flash",
+       "Flying"
+      ]
+     }
+    ],
+    "lands_total": 0,
+    "lands_untapped": 0,
+    "mana_available": 0,
+    "graveyard": [],
+    "graveyard_count": 0
+   }
+  ],
+  "hand": [
+   {
+    "id": 1,
+    "name": "Finale of Promise",
+    "mana_cost": "{X}{R}{R}",
+    "mana_value": 2,
+    "types": "Sorcery",
+    "oracle_text": "You may cast up to one target instant card and/or up to one target sorcery card from your graveyard each with mana value X or less without paying their mana costs. If a spell cast this way would be put into your graveyard this turn, exile it instead. If X is 10 or more, copy each of those spells twice. You may choose new targets for the copies."
+   },
+   {
+    "id": 2,
+    "name": "Release to the Wind",
+    "mana_cost": "{2}{U}",
+    "mana_value": 3,
+    "types": "Instant",
+    "oracle_text": "Exile target nonland permanent. For as long as that card remains exiled, its owner may cast it without paying its mana cost."
+   },
+   {
+    "id": 3,
+    "name": "Maximize Velocity",
+    "mana_cost": "{R}",
+    "mana_value": 1,
+    "types": "Sorcery",
+    "oracle_text": "Target creature gets +1/+1 and gains haste until end of turn.\\nJump-start (You may cast this card from your graveyard by discarding a card in addition to paying its other costs. Then exile this card.)"
+   },
+   {
+    "id": 4,
+    "name": "Act of Treason",
+    "mana_cost": "{2}{R}",
+    "mana_value": 3,
+    "types": "Sorcery",
+    "oracle_text": "Gain control of target creature until end of turn. Untap that creature. It gains haste until end of turn. (It can attack and {T} this turn.)"
+   }
+  ],
+  "stack": [],
+  "recent_log": [],
+  "log_size": 5,
+  "known_texts": {
+   "Run Aground": "{3}{U} [Instant] Put target artifact or creature on top of its owner's library.",
+   "Electrodominance": "{X}{R}{R} [Instant] Electrodominance deals X damage to any target. You may cast a spell with mana value X or less from your hand without paying its mana cost.",
+   "Opt": "{U} [Instant] Scry 1.\\nDraw a card.",
+   "Thud": "{R} [Sorcery] As an additional cost to cast this spell, sacrifice a creature.\\nThud deals damage equal to the sacrificed creature's power to any target.",
+   "Rubble Reading": "{3}{R} [Sorcery] Destroy target land. Scry 2.",
+   "Beacon Bolt": "{1}{U}{R} [Sorcery] Beacon Bolt deals damage to target creature equal to the total number of instant and sorcery cards you own in exile and in your graveyard.\\nJump-start (You may cast this card from your graveyard by discarding a card in addition to paying its other costs. Then exile this card.)"
+  }
+ },
+ "kind": {
+  "opponents": 1,
+  "their_life": {
+   "Chulane": 16
+  },
+  "won_by": [
+   "combat damage"
+  ],
+  "plays": 4,
+  "questions": 9,
+  "extra_turns": 0,
+  "shuffles": 0,
+  "attack_wins": "no",
+  "forge_ai_wins_unopposed": false,
+  "random_wins_unopposed": "0/20"
+ },
+ "measure": {},
+ "proof": {
+  "book": [
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "UPKEEP"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 1
+   },
+   {
+    "ask": [
+     "confirm",
+     "God-Eternal Kefnet",
+     "Use this optional triggered ability",
+     "DRAW"
+    ],
+    "say": "No: skip it",
+    "of": 2,
+    "then": 2
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Activate Jaya, Venerated Firemage: -2: CARDNAME deals 2 damage to any target.",
+    "of": 10,
+    "then": 3
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Jaya, Venerated Firemage",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Lavinia, Azorius Renegade 2/2 (Chulane's, Battlefield)",
+    "of": 10,
+    "then": 4
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 5
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Act of Treason {2}{R}",
+    "of": 9,
+    "then": 6
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Act of Treason",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Raff Capashen, Ship's Mage 3/3 (Chulane's, Battlefield)",
+    "of": 5,
+    "then": 7
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 8
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Release to the Wind {2}{U}",
+    "of": 7,
+    "then": 9
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Release to the Wind",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Teferi, Time Raveler (Chulane's, Battlefield)",
+    "of": 7,
+    "then": 10
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 11
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority (go on to the next step)",
+    "of": 6,
+    "then": 12
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Dreadhorde Arcanist 1/3 [Trample]: Attack Chulane, 16 life, 1 untapped creature(s) / Etali, Primal Storm 6/6: Attack Chulane, 16 life, 1 untapped creature(s) / God-Eternal Kefnet 4/5 [Flying]: Attack Chulane, 16 life, 1 untapped creature(s) / Raff Capashen, Ship's Mage 3/3 [Flash, Flying, Haste]: Don't attack",
+    "of": 16,
+    "then": 13
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "",
+     "Order your simultaneous triggers: list all of them, the first to resolve first",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Etali, Primal Storm (trigger) / Dreadhorde Arcanist (trigger)",
+    "of": 1,
+    "then": 14
+   },
+   {
+    "ask": [
+     "choose_entity",
+     "Etali, Primal Storm",
+     "Select a card to play",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Cast Electrodominance without paying its mana cost",
+    "of": 3,
+    "then": 15
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Electrodominance",
+     "Choose targets",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Chulane, 16 life",
+    "of": 8,
+    "then": 16
+   },
+   {
+    "ask": [
+     "choose_entity",
+     "Etali, Primal Storm",
+     "Select a card to play",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Cast Benalish Marshal without paying its mana cost",
+    "of": 2,
+    "then": 17
+   },
+   {
+    "ask": [
+     "confirm",
+     "Dreadhorde Arcanist",
+     "Cast the card this effect offers, or decline",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Cast Thud without paying its mana cost",
+    "of": 2,
+    "then": 18
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Thud",
+     "Choose targets",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Forbidding Spirit 3/3 (Chulane's, Battlefield)",
+    "of": 9,
+    "then": 19
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "Thud",
+     "Sacrifice 1 to pay: Sacrifice a creature",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Raff Capashen, Ship's Mage {2}{W}{U} — Legendary Creature - Human Wizard",
+    "of": 5,
+    "then": -1
+   }
+  ],
+  "cards": [
+   "Act of Treason",
+   "Jaya, Venerated Firemage",
+   "Release to the Wind"
+  ],
+  "library": "shown",
+  "runs": 3,
+  "opponents_questions": 0,
+  "whole": true
+ },
+ "source": {
+  "published": "Possibility Storm - War of the Spark #09",
+  "url": "http://www.possibilitystorm.com/wp-content/uploads/2019/06/119.-WAR9-2.jpg"
+ },
+ "position": {
+  "names": [
+   "Mizzix of the Izmagnus",
+   "Chulane"
+  ],
+  "round": 6,
+  "board": [
+   "p0life=20",
+   "p1life=16",
+   "turn=3",
+   "activeplayer=p0",
+   "activephase=UPKEEP",
+   "p0hand=Finale of Promise;Release to the Wind;Maximize Velocity;Act of Treason",
+   "p0library=Run Aground;Electrodominance;Opt;Opt;Opt;Opt;Opt;Opt;Opt;Opt;Opt;Opt;Opt;Opt;Opt;Opt;Opt;Opt;Opt;Opt",
+   "p0graveyard=Thud;Rubble Reading;Run Aground;Beacon Bolt",
+   "p0battlefield=God-Eternal Kefnet;Etali, Primal Storm;Jaya, Venerated Firemage|Counters:LOYALTY=3;Dreadhorde Arcanist;Emergence Zone;Island;Island;Island;Island;Island;Mountain;Mountain;Mountain;Mountain;Mountain;Mountain",
+   "p1library=Benalish Marshal;Opt;Opt;Opt;Opt;Opt;Opt;Opt;Opt;Opt;Opt;Opt;Opt;Opt;Opt;Opt;Opt;Opt;Opt;Opt",
+   "p1battlefield=Forbidding Spirit;Teferi, Time Raveler|Counters:LOYALTY=6;Lavinia, Azorius Renegade;Raff Capashen, Ship's Mage",
+   "p1precast=Forbidding Spirit:TempAttackTax",
+   "p0command=Mizzix of the Izmagnus|IsCommander",
+   "p1command=Chulane, Teller of Tales|IsCommander"
+  ],
+  "copies": [],
+  "commander_damage": [],
+  "commander_casts": [
+   {
+    "owner": 0,
+    "commander": "Mizzix of the Izmagnus",
+    "n": 4
+   },
+   {
+    "owner": 1,
+    "commander": "Chulane, Teller of Tales",
+    "n": 4
+   }
+  ]
+ }
+}

@@ -381,10 +381,10 @@
   "random_wins_unopposed": "11/20"
  },
  "measure": {
-  "score": 0.0,
-  "bits": 0.0,
-  "decisions": 32,
-  "losing": 0,
+  "score": 0.2,
+  "bits": 0.3,
+  "decisions": 30,
+  "losing": 1,
   "trapped": 0,
   "plays": 11,
   "forks": 0,
@@ -392,7 +392,7 @@
    5,
    5
   ],
-  "pages": 33
+  "pages": 89
  },
  "proof": {
   "book": [

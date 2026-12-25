@@ -1,0 +1,884 @@
+{
+ "id": "possibility-storm-edge-of-eternities-30f07",
+ "scored": "won if the game is won before an opponent takes a turn, or by its draw from an empty library",
+ "to_move": "Yidris",
+ "commander": [
+  "Yidris, Maelstrom Wielder"
+ ],
+ "theme": "Possibility Storm - Edge of Eternities #02",
+ "shown": {
+  "hands": true,
+  "library": true
+ },
+ "view": {
+  "turn": 1,
+  "round": 6,
+  "phase": "MAIN1",
+  "active_player": "Yidris",
+  "priority_player": "Yidris",
+  "viewer": "Yidris",
+  "is_your_turn": true,
+  "players": [
+   {
+    "name": "Yidris",
+    "life": 20,
+    "alive": true,
+    "hand_count": 6,
+    "library_count": 20,
+    "lands_played_this_turn": 0,
+    "max_land_plays": 1,
+    "command_zone": [
+     {
+      "id": 36,
+      "name": "Yidris, Maelstrom Wielder",
+      "mana_cost": "{U}{B}{R}{G}",
+      "mana_value": 4,
+      "types": "Legendary Creature - Ogre Wizard",
+      "is_commander": true,
+      "times_cast": 4,
+      "text": "Trample\\nWhenever Yidris, Maelstrom Wielder deals combat damage to a player, as you cast spells from your hand this turn, they gain cascade. (When you cast the spell, exile cards from the top of your library until you exile a nonland card that costs less. You may cast it without paying its mana cost. Put the exiled cards on the bottom in a random order.)"
+     }
+    ],
+    "battlefield": [
+     {
+      "id": 27,
+      "name": "Xu-Ifit, Osteoharmonist",
+      "types": "Legendary Creature - Human Wizard",
+      "text": "{T}: Return target creature card from your graveyard to the battlefield. It's a Skeleton in addition to its other types and has no abilities. Activate only as a sorcery.",
+      "power": 2,
+      "toughness": 3
+     },
+     {
+      "id": 28,
+      "name": "Umbral Collar Zealot",
+      "types": "Creature - Human Cleric",
+      "text": "Sacrifice another creature or artifact: Surveil 1. (Look at the top card of your library. You may put it into your graveyard.)",
+      "power": 3,
+      "toughness": 2
+     },
+     {
+      "id": 29,
+      "name": "Kavaron Turbodrone",
+      "types": "Artifact Creature - Robot Scout",
+      "text": "{T}: Target creature you control gets +1/+1 and gains haste until end of turn. Activate only as a sorcery.",
+      "power": 2,
+      "toughness": 3
+     },
+     {
+      "id": 30,
+      "name": "Swamp",
+      "types": "Basic Land - Swamp",
+      "text": "({T}: Add {B}.)"
+     },
+     {
+      "id": 31,
+      "name": "Swamp",
+      "types": "Basic Land - Swamp",
+      "text": "({T}: Add {B}.)"
+     },
+     {
+      "id": 32,
+      "name": "Mountain",
+      "types": "Basic Land - Mountain",
+      "text": "({T}: Add {R}.)"
+     },
+     {
+      "id": 33,
+      "name": "Mountain",
+      "types": "Basic Land - Mountain",
+      "text": "({T}: Add {R}.)"
+     },
+     {
+      "id": 34,
+      "name": "Mountain",
+      "types": "Basic Land - Mountain",
+      "text": "({T}: Add {R}.)"
+     },
+     {
+      "id": 35,
+      "name": "Forest",
+      "types": "Basic Land - Forest",
+      "text": "({T}: Add {G}.)"
+     }
+    ],
+    "lands_total": 6,
+    "lands_untapped": 6,
+    "mana_available": 6,
+    "mana_sources": [
+     "Swamp: {T}: Add {B}.",
+     "Swamp: {T}: Add {B}.",
+     "Mountain: {T}: Add {R}.",
+     "Mountain: {T}: Add {R}.",
+     "Mountain: {T}: Add {R}.",
+     "Forest: {T}: Add {G}."
+    ],
+    "graveyard": [],
+    "graveyard_count": 0,
+    "known_library": [
+     {
+      "name": "Opt",
+      "from_top": 1
+     },
+     {
+      "name": "Opt",
+      "from_bottom": 1
+     },
+     {
+      "name": "Opt",
+      "from_top": 2
+     },
+     {
+      "name": "Forest",
+      "from_bottom": 2
+     },
+     {
+      "name": "Swamp",
+      "from_top": 3
+     },
+     {
+      "name": "Mountain",
+      "from_bottom": 3
+     },
+     {
+      "name": "Opt",
+      "from_top": 4
+     },
+     {
+      "name": "Opt",
+      "from_bottom": 4
+     },
+     {
+      "name": "Opt",
+      "from_top": 5
+     },
+     {
+      "name": "Mountain",
+      "from_bottom": 5
+     },
+     {
+      "name": "Swamp",
+      "from_top": 6
+     },
+     {
+      "name": "Swamp",
+      "from_bottom": 6
+     },
+     {
+      "name": "Opt",
+      "from_top": 7
+     },
+     {
+      "name": "Forest",
+      "from_bottom": 7
+     },
+     {
+      "name": "Opt",
+      "from_top": 8
+     },
+     {
+      "name": "Mountain",
+      "from_bottom": 8
+     },
+     {
+      "name": "Forest",
+      "from_top": 9
+     },
+     {
+      "name": "Opt",
+      "from_bottom": 9
+     },
+     {
+      "name": "Opt",
+      "from_top": 10
+     },
+     {
+      "name": "Opt",
+      "from_bottom": 10
+     }
+    ]
+   },
+   {
+    "name": "Prosper",
+    "life": 9,
+    "alive": true,
+    "hand_count": 0,
+    "library_count": 20,
+    "lands_played_this_turn": 0,
+    "max_land_plays": 1,
+    "command_zone": [
+     {
+      "id": 63,
+      "name": "Prosper, Tome-Bound",
+      "mana_cost": "{2}{B}{R}",
+      "mana_value": 4,
+      "types": "Legendary Creature - Tiefling Warlock",
+      "is_commander": true,
+      "times_cast": 4,
+      "text": "Deathtouch\\nMystic Arcanum — At the beginning of your end step, exile the top card of your library. Until the end of your next turn, you may play that card.\\nPact Boon — Whenever you play a card from exile, create a Treasure token."
+     }
+    ],
+    "battlefield": [
+     {
+      "id": 59,
+      "name": "Wizard Token",
+      "types": "Creature - Wizard",
+      "text": "Whenever you cast a noncreature spell, this token deals 1 damage to each opponent.",
+      "power": 0,
+      "toughness": 1
+     },
+     {
+      "id": 60,
+      "name": "Wizard Token",
+      "types": "Creature - Wizard",
+      "text": "Whenever you cast a noncreature spell, this token deals 1 damage to each opponent.",
+      "power": 0,
+      "toughness": 1
+     },
+     {
+      "id": 61,
+      "name": "Wizard Token",
+      "types": "Creature - Wizard",
+      "text": "Whenever you cast a noncreature spell, this token deals 1 damage to each opponent.",
+      "tapped": true,
+      "power": 0,
+      "toughness": 1
+     },
+     {
+      "id": 62,
+      "name": "Trance Kuja, Fate Defied",
+      "types": "Legendary Creature - Avatar Wizard",
+      "text": "Flare Star — If a Wizard you control would deal damage to a permanent or player, it deals double that damage instead.",
+      "power": 4,
+      "toughness": 6
+     }
+    ],
+    "lands_total": 0,
+    "lands_untapped": 0,
+    "mana_available": 0,
+    "graveyard": [],
+    "graveyard_count": 0
+   }
+  ],
+  "hand": [
+   {
+    "id": 1,
+    "name": "Crash Through",
+    "mana_cost": "{R}",
+    "mana_value": 1,
+    "types": "Sorcery",
+    "oracle_text": "Creatures you control gain trample until end of turn. (A creature with trample can deal excess combat damage to the player or planeswalker it's attacking.)\\nDraw a card."
+   },
+   {
+    "id": 2,
+    "name": "Abrade",
+    "mana_cost": "{1}{R}",
+    "mana_value": 2,
+    "types": "Instant",
+    "oracle_text": "Choose one —\\n• Abrade deals 3 damage to target creature.\\n• Destroy target artifact."
+   },
+   {
+    "id": 3,
+    "name": "Poison the Waters",
+    "mana_cost": "{1}{B}",
+    "mana_value": 2,
+    "types": "Sorcery",
+    "oracle_text": "Choose one —\\n• All creatures get -1/-1 until end of turn.\\n• Target player reveals their hand. You choose an artifact or creature card from it. That player discards that card."
+   },
+   {
+    "id": 4,
+    "name": "Frantic Scapegoat",
+    "mana_cost": "{R}",
+    "mana_value": 1,
+    "types": "Creature - Goat",
+    "oracle_text": "Haste\\nWhen Frantic Scapegoat enters, suspect it. (It has menace and can't block.)\\nWhenever one or more other creatures you control enter, if Frantic Scapegoat is suspected, you may suspect one of the other creatures. If you do, Frantic Scapegoat is no longer suspected.",
+    "power": 1,
+    "toughness": 1
+   },
+   {
+    "id": 5,
+    "name": "Ygra, Eater of All",
+    "mana_cost": "{3}{B}{G}",
+    "mana_value": 5,
+    "types": "Legendary Creature - Elemental Cat",
+    "oracle_text": "Ward—Sacrifice a Food.\\nOther creatures are Food artifacts in addition to their other types and have \"{2}, {T}, Sacrifice this permanent: You gain 3 life.\"\\nWhenever a Food is put into a graveyard from the battlefield, put two +1/+1 counters on Ygra, Eater of All.",
+    "power": 6,
+    "toughness": 6
+   },
+   {
+    "id": 6,
+    "name": "Hill Gigas",
+    "mana_cost": "{4}{R}{R}",
+    "mana_value": 6,
+    "types": "Creature - Giant",
+    "oracle_text": "Trample, haste\\nMountaincycling {2} ({2}, Discard this card: Search your library for a Mountain card, reveal it, put it into your hand, then shuffle.)",
+    "power": 5,
+    "toughness": 4
+   }
+  ],
+  "stack": [],
+  "recent_log": [],
+  "log_size": 3,
+  "known_texts": {
+   "Opt": "{U} [Instant] Scry 1.\\nDraw a card."
+  }
+ },
+ "kind": {
+  "opponents": 1,
+  "their_life": {
+   "Prosper": 9
+  },
+  "won_by": [
+   "combat damage"
+  ],
+  "plays": 13,
+  "questions": 24,
+  "extra_turns": 0,
+  "shuffles": 0,
+  "attack_wins": "no",
+  "forge_ai_wins_unopposed": false,
+  "random_wins_unopposed": "0/20"
+ },
+ "measure": {},
+ "proof": {
+  "book": [
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Activate Swamp: {T}: Add {B}.",
+    "of": 13,
+    "then": 1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Activate Forest: {T}: Add {G}.",
+    "of": 13,
+    "then": 2
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Poison the Waters {1}{B}",
+    "of": 12,
+    "then": 3
+   },
+   {
+    "ask": [
+     "choose_modes",
+     "Poison the Waters",
+     "Choose modes",
+     "MAIN1"
+    ],
+    "say": "Target player reveals their hand. You choose an artifact or creature card from it. That player discards that card.",
+    "of": 2,
+    "then": 4
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Poison the Waters",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Yidris (you), 20 life",
+    "of": 2,
+    "then": 5
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 6,
+    "then": 6
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "Poison the Waters",
+     "Choose 1 card(s) to discard",
+     "MAIN1"
+    ],
+    "say": "Ygra, Eater of All {3}{B}{G} — Legendary Creature - Elemental Cat",
+    "of": 3,
+    "then": 7
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Activate Mountain: {T}: Add {R}.",
+    "of": 10,
+    "then": 8
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Frantic Scapegoat {R}",
+    "of": 10,
+    "then": 9
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 6,
+    "then": 10
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 6,
+    "then": 11
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Activate Xu-Ifit, Osteoharmonist: {T}: Return target creature card from your graveyard to the battlefield. It's a Skeleton in addition to its other types and has no abilities. Activate only as a sorcery.",
+    "of": 9,
+    "then": 12
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 6,
+    "then": 13
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 9,
+    "then": 14
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "Frantic Scapegoat",
+     "Choose a card ",
+     "MAIN1"
+    ],
+    "say": "Ygra, Eater of All {3}{B}{G} — Legendary Creature - Elemental Cat Skeleton",
+    "of": 2,
+    "then": 15
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Activate Swamp: {T}: Add {B}.",
+    "of": 11,
+    "then": 16
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Activate Mountain: {T}: Add {R}.",
+    "of": 10,
+    "then": 17
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Abrade {1}{R}",
+    "of": 10,
+    "then": 18
+   },
+   {
+    "ask": [
+     "choose_modes",
+     "Abrade",
+     "Choose modes",
+     "MAIN1"
+    ],
+    "say": "Destroy target artifact.",
+    "of": 2,
+    "then": 19
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Abrade",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Trance Kuja, Fate Defied 4/6 (Prosper's, Battlefield)",
+    "of": 7,
+    "then": 20
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 21
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Activate Kavaron Turbodrone: {T}: Target creature you control gets +1/+1 and gains haste until end of turn. Activate only as a sorcery.",
+    "of": 5,
+    "then": 22
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Kavaron Turbodrone",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Ygra, Eater of All 6/6 (yours, Battlefield)",
+    "of": 5,
+    "then": 23
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 24
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Activate Mountain: {T}: Add {R}.",
+    "of": 4,
+    "then": 25
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Crash Through {R}",
+    "of": 3,
+    "then": 26
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 1,
+    "then": 27
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority (go on to the next step)",
+    "of": 1,
+    "then": 28
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Frantic Scapegoat 1/1 [Haste, Trample]: Attack Prosper, 9 life, 2 untapped creature(s) / Umbral Collar Zealot 3/2 [Trample]: Attack Prosper, 9 life, 2 untapped creature(s) / Ygra, Eater of All 7/7 [Haste, Menace, Trample]: Attack Prosper, 9 life, 2 untapped creature(s)",
+    "of": 8,
+    "then": 29
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Pass priority",
+    "of": 1,
+    "then": 30
+   },
+   {
+    "ask": [
+     "declare_blockers",
+     "",
+     "Declare blockers: one choice for each creature that can block",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Wizard Token 0/1: Block Yidris's Umbral Collar Zealot 3/2 [Trample] (attacking you) / Wizard Token 0/1: Block Yidris's Umbral Collar Zealot 3/2 [Trample] (attacking you)": 31,
+     "Wizard Token 0/1: Block Yidris's Frantic Scapegoat 1/1 [Haste, Trample] (attacking you) / Wizard Token 0/1: Block Yidris's Umbral Collar Zealot 3/2 [Trample] (attacking you)": 33,
+     "Wizard Token 0/1: Block Yidris's Umbral Collar Zealot 3/2 [Trample] (attacking you) / Wizard Token 0/1: Block Yidris's Ygra, Eater of All 7/7 [Haste, Menace, Trample] (attacking you)": -1,
+     "Wizard Token 0/1: Block Yidris's Umbral Collar Zealot 3/2 [Trample] (attacking you) / Wizard Token 0/1: Don't block": 35,
+     "Wizard Token 0/1: Block Yidris's Frantic Scapegoat 1/1 [Haste, Trample] (attacking you) / Wizard Token 0/1: Block Yidris's Frantic Scapegoat 1/1 [Haste, Trample] (attacking you)": 37,
+     "Wizard Token 0/1: Block Yidris's Frantic Scapegoat 1/1 [Haste, Trample] (attacking you) / Wizard Token 0/1: Block Yidris's Ygra, Eater of All 7/7 [Haste, Menace, Trample] (attacking you)": -1,
+     "Wizard Token 0/1: Block Yidris's Frantic Scapegoat 1/1 [Haste, Trample] (attacking you) / Wizard Token 0/1: Don't block": 39,
+     "Wizard Token 0/1: Block Yidris's Ygra, Eater of All 7/7 [Haste, Menace, Trample] (attacking you) / Wizard Token 0/1: Block Yidris's Ygra, Eater of All 7/7 [Haste, Menace, Trample] (attacking you)": 40,
+     "Wizard Token 0/1: Block Yidris's Ygra, Eater of All 7/7 [Haste, Menace, Trample] (attacking you) / Wizard Token 0/1: Don't block": -1,
+     "Wizard Token 0/1: Don't block / Wizard Token 0/1: Don't block": 42
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pass priority",
+    "of": 1,
+    "then": 32
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Umbral Collar Zealot",
+     "Combat damage: 3 to divide. How much tramples over to Prosper, 9 life?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "1",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pass priority",
+    "of": 1,
+    "then": 34
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Umbral Collar Zealot",
+     "Combat damage: 3 to divide. How much tramples over to Prosper, 9 life?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "2",
+    "of": 3,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pass priority",
+    "of": 1,
+    "then": 36
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Umbral Collar Zealot",
+     "Combat damage: 3 to divide. How much tramples over to Prosper, 9 life?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "2",
+    "of": 3,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pass priority",
+    "of": 1,
+    "then": 38
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Frantic Scapegoat",
+     "Combat damage: 1 to divide among the blockers. How much to Wizard Token 0/1 (Prosper's, Battlefield) (lethal is 1)?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "0",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pass priority",
+    "of": 1,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pass priority",
+    "of": 1,
+    "then": 41
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Ygra, Eater of All",
+     "Combat damage: 7 to divide. How much tramples over to Prosper, 9 life?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "5",
+    "of": 6,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pass priority",
+    "of": 1,
+    "then": -1
+   }
+  ],
+  "cards": [
+   "Abrade",
+   "Crash Through",
+   "Forest",
+   "Frantic Scapegoat",
+   "Kavaron Turbodrone",
+   "Mountain",
+   "Poison the Waters",
+   "Swamp",
+   "Xu-Ifit, Osteoharmonist"
+  ],
+  "library": "shown",
+  "runs": 30,
+  "opponents_questions": 1,
+  "whole": true
+ },
+ "source": {
+  "published": "Possibility Storm - Edge of Eternities #02",
+  "url": "https://i2.wp.com/www.possibilitystorm.com/wp-content/uploads/2025/08/latest-1-scaled.jpg?ssl=1"
+ },
+ "position": {
+  "names": [
+   "Yidris",
+   "Prosper"
+  ],
+  "round": 6,
+  "board": [
+   "turn=1",
+   "activeplayer=p0",
+   "activephase=MAIN1",
+   "p0life=20",
+   "p0hand=Crash Through;Abrade;Poison the Waters;Frantic Scapegoat;Ygra, Eater of All;Hill Gigas",
+   "p0library=Opt;Opt;Opt;Opt;Opt;Opt;Opt;Opt;Opt;Opt;Opt;Forest;Forest;Forest;Swamp;Swamp;Swamp;Mountain;Mountain;Mountain",
+   "p0battlefield=Xu-Ifit, Osteoharmonist;Umbral Collar Zealot;Kavaron Turbodrone;Swamp;Swamp;Mountain;Mountain;Mountain;Forest",
+   "p1life=9",
+   "p1battlefield=T:b_0_1_wizard_snipe;T:b_0_1_wizard_snipe;T:b_0_1_wizard_snipe|Tapped;Kuja, Genome Sorcerer|Transformed",
+   "p0precast=Ancestral Knowledge:TrigShuffle",
+   "p1library=Plains;Island;Swamp;Mountain;Forest;Plains;Island;Swamp;Mountain;Forest;Plains;Island;Swamp;Mountain;Forest;Plains;Island;Swamp;Mountain;Forest",
+   "p0command=Yidris, Maelstrom Wielder|IsCommander",
+   "p1command=Prosper, Tome-Bound|IsCommander"
+  ],
+  "copies": [],
+  "commander_damage": [],
+  "commander_casts": [
+   {
+    "owner": 0,
+    "commander": "Yidris, Maelstrom Wielder",
+    "n": 4
+   },
+   {
+    "owner": 1,
+    "commander": "Prosper, Tome-Bound",
+    "n": 4
+   }
+  ],
+  "tap_by_hand": true
+ }
+}

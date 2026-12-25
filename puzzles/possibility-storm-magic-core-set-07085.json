@@ -1,0 +1,749 @@
+{
+ "id": "possibility-storm-magic-core-set-07085",
+ "scored": "won if the game is won before an opponent takes a turn, or by its draw from an empty library",
+ "to_move": "Atraxa",
+ "commander": [
+  "Atraxa, Praetors' Voice"
+ ],
+ "theme": "Possibility Storm - Magic Core Set 2019 #04",
+ "shown": {
+  "hands": true,
+  "library": true
+ },
+ "view": {
+  "turn": 1,
+  "round": 6,
+  "phase": "MAIN1",
+  "active_player": "Atraxa",
+  "priority_player": "Atraxa",
+  "viewer": "Atraxa",
+  "is_your_turn": true,
+  "players": [
+   {
+    "name": "Atraxa",
+    "life": 4,
+    "alive": true,
+    "hand_count": 5,
+    "library_count": 30,
+    "lands_played_this_turn": 0,
+    "max_land_plays": 1,
+    "command_zone": [
+     {
+      "id": 50,
+      "name": "Atraxa, Praetors' Voice",
+      "mana_cost": "{G}{W}{U}{B}",
+      "mana_value": 4,
+      "types": "Legendary Creature - Phyrexian Angel Horror",
+      "is_commander": true,
+      "times_cast": 4,
+      "text": "Flying, vigilance, deathtouch, lifelink\\nAt the beginning of your end step, proliferate. (Choose any number of permanents and/or players, then give each another counter of each kind already there.)"
+     }
+    ],
+    "battlefield": [
+     {
+      "id": 36,
+      "name": "Panharmonicon",
+      "types": "Artifact",
+      "text": "If an artifact or creature entering causes a triggered ability of a permanent you control to trigger, that ability triggers an additional time."
+     },
+     {
+      "id": 37,
+      "name": "Desecrated Tomb",
+      "types": "Artifact",
+      "text": "Whenever one or more creature cards leave your graveyard, create a 1/1 black Bat creature token with flying."
+     },
+     {
+      "id": 38,
+      "name": "Ajani's Welcome",
+      "types": "Enchantment",
+      "text": "Whenever a creature you control enters, you gain 1 life."
+     },
+     {
+      "id": 39,
+      "name": "Torrential Gearhulk",
+      "types": "Artifact Creature - Construct",
+      "text": "Flash\\nWhen Torrential Gearhulk enters, you may cast target instant card from your graveyard without paying its mana cost. If that spell would be put into your graveyard this turn, exile it instead.",
+      "power": 5,
+      "toughness": 6,
+      "keywords": [
+       "Flash"
+      ]
+     },
+     {
+      "id": 40,
+      "name": "Epicure of Blood",
+      "types": "Creature - Vampire",
+      "text": "Whenever you gain life, each opponent loses 1 life.",
+      "power": 4,
+      "toughness": 4
+     },
+     {
+      "id": 41,
+      "name": "Spire of Industry",
+      "types": "Land",
+      "text": "{T}: Add {C}.\\n{T}, Pay 1 life: Add one mana of any color. Activate only if you control an artifact."
+     },
+     {
+      "id": 42,
+      "name": "Spire of Industry",
+      "types": "Land",
+      "text": "{T}: Add {C}.\\n{T}, Pay 1 life: Add one mana of any color. Activate only if you control an artifact."
+     },
+     {
+      "id": 43,
+      "name": "Spire of Industry",
+      "types": "Land",
+      "text": "{T}: Add {C}.\\n{T}, Pay 1 life: Add one mana of any color. Activate only if you control an artifact."
+     },
+     {
+      "id": 44,
+      "name": "Spire of Industry",
+      "types": "Land",
+      "text": "{T}: Add {C}.\\n{T}, Pay 1 life: Add one mana of any color. Activate only if you control an artifact."
+     },
+     {
+      "id": 45,
+      "name": "Swamp",
+      "types": "Basic Land - Swamp",
+      "text": "({T}: Add {B}.)"
+     },
+     {
+      "id": 46,
+      "name": "Swamp",
+      "types": "Basic Land - Swamp",
+      "text": "({T}: Add {B}.)"
+     },
+     {
+      "id": 47,
+      "name": "Swamp",
+      "types": "Basic Land - Swamp",
+      "text": "({T}: Add {B}.)"
+     },
+     {
+      "id": 48,
+      "name": "Swamp",
+      "types": "Basic Land - Swamp",
+      "text": "({T}: Add {B}.)"
+     },
+     {
+      "id": 49,
+      "name": "Swamp",
+      "types": "Basic Land - Swamp",
+      "text": "({T}: Add {B}.)"
+     }
+    ],
+    "lands_total": 9,
+    "lands_untapped": 9,
+    "mana_available": 9,
+    "mana_sources": [
+     "Spire of Industry: {T}: Add {C}. / {T}, Pay 1 life: Add one mana of any color. Activate only if you control an artifact.",
+     "Spire of Industry: {T}: Add {C}. / {T}, Pay 1 life: Add one mana of any color. Activate only if you control an artifact.",
+     "Spire of Industry: {T}: Add {C}. / {T}, Pay 1 life: Add one mana of any color. Activate only if you control an artifact.",
+     "Spire of Industry: {T}: Add {C}. / {T}, Pay 1 life: Add one mana of any color. Activate only if you control an artifact.",
+     "Swamp: {T}: Add {B}.",
+     "Swamp: {T}: Add {B}.",
+     "Swamp: {T}: Add {B}.",
+     "Swamp: {T}: Add {B}.",
+     "Swamp: {T}: Add {B}."
+    ],
+    "graveyard": [],
+    "graveyard_count": 0,
+    "known_library": [
+     {
+      "name": "Treasure Map",
+      "from_top": 1
+     },
+     {
+      "name": "Treasure Map",
+      "from_bottom": 1
+     },
+     {
+      "name": "Treasure Map",
+      "from_top": 2
+     },
+     {
+      "name": "Treasure Map",
+      "from_bottom": 2
+     },
+     {
+      "name": "Treasure Map",
+      "from_top": 3
+     },
+     {
+      "name": "Treasure Map",
+      "from_bottom": 3
+     },
+     {
+      "name": "Treasure Map",
+      "from_top": 4
+     },
+     {
+      "name": "Treasure Map",
+      "from_bottom": 4
+     },
+     {
+      "name": "Treasure Map",
+      "from_top": 5
+     },
+     {
+      "name": "Treasure Map",
+      "from_bottom": 5
+     },
+     {
+      "name": "Treasure Map",
+      "from_top": 6
+     },
+     {
+      "name": "Treasure Map",
+      "from_bottom": 6
+     },
+     {
+      "name": "Treasure Map",
+      "from_top": 7
+     },
+     {
+      "name": "Treasure Map",
+      "from_bottom": 7
+     },
+     {
+      "name": "Treasure Map",
+      "from_top": 8
+     },
+     {
+      "name": "Treasure Map",
+      "from_bottom": 8
+     },
+     {
+      "name": "Treasure Map",
+      "from_top": 9
+     },
+     {
+      "name": "Treasure Map",
+      "from_bottom": 9
+     },
+     {
+      "name": "Treasure Map",
+      "from_top": 10
+     },
+     {
+      "name": "Treasure Map",
+      "from_bottom": 10
+     },
+     {
+      "name": "Treasure Map",
+      "from_top": 11
+     },
+     {
+      "name": "Treasure Map",
+      "from_bottom": 11
+     },
+     {
+      "name": "Treasure Map",
+      "from_top": 12
+     },
+     {
+      "name": "Treasure Map",
+      "from_bottom": 12
+     },
+     {
+      "name": "Treasure Map",
+      "from_top": 13
+     },
+     {
+      "name": "Treasure Map",
+      "from_bottom": 13
+     },
+     {
+      "name": "Treasure Map",
+      "from_top": 14
+     },
+     {
+      "name": "Treasure Map",
+      "from_bottom": 14
+     },
+     {
+      "name": "Treasure Map",
+      "from_top": 15
+     },
+     {
+      "name": "Treasure Map",
+      "from_bottom": 15
+     }
+    ]
+   },
+   {
+    "name": "Olivia Voldaren",
+    "life": 6,
+    "alive": true,
+    "hand_count": 0,
+    "library_count": 30,
+    "lands_played_this_turn": 0,
+    "max_land_plays": 1,
+    "command_zone": [
+     {
+      "id": 87,
+      "name": "Olivia Voldaren",
+      "mana_cost": "{2}{B}{R}",
+      "mana_value": 4,
+      "types": "Legendary Creature - Vampire",
+      "is_commander": true,
+      "times_cast": 4,
+      "text": "Flying\\n{1}{R}: Olivia Voldaren deals 1 damage to another target creature. That creature becomes a Vampire in addition to its other types. Put a +1/+1 counter on Olivia Voldaren.\\n{3}{B}{B}: Gain control of target Vampire for as long as you control Olivia Voldaren."
+     }
+    ],
+    "battlefield": [
+     {
+      "id": 83,
+      "name": "Open the Graves",
+      "types": "Enchantment",
+      "text": "Whenever a nontoken creature you control dies, create a 2/2 black Zombie creature token."
+     },
+     {
+      "id": 84,
+      "name": "Child of Night",
+      "types": "Creature - Vampire",
+      "text": "Lifelink",
+      "power": 2,
+      "toughness": 1,
+      "keywords": [
+       "Lifelink"
+      ]
+     },
+     {
+      "id": 85,
+      "name": "Death Baron",
+      "types": "Creature - Zombie Wizard",
+      "text": "Skeletons you control and other Zombies you control get +1/+1 and have deathtouch.",
+      "power": 2,
+      "toughness": 2
+     },
+     {
+      "id": 86,
+      "name": "Skeleton Archer",
+      "types": "Creature - Skeleton Archer",
+      "text": "When Skeleton Archer enters, it deals 1 damage to any target.",
+      "power": 4,
+      "toughness": 4,
+      "keywords": [
+       "Deathtouch"
+      ]
+     }
+    ],
+    "lands_total": 0,
+    "lands_untapped": 0,
+    "mana_available": 0,
+    "graveyard": [],
+    "graveyard_count": 0
+   }
+  ],
+  "hand": [
+   {
+    "id": 1,
+    "name": "Sheltering Light",
+    "mana_cost": "{W}",
+    "mana_value": 1,
+    "types": "Instant",
+    "oracle_text": "Target creature gains indestructible until end of turn. Scry 1. (Damage and effects that say \"destroy\" don't destroy the creature.)"
+   },
+   {
+    "id": 2,
+    "name": "Titanic Growth",
+    "mana_cost": "{1}{G}",
+    "mana_value": 2,
+    "types": "Instant",
+    "oracle_text": "Target creature gets +4/+4 until end of turn."
+   },
+   {
+    "id": 3,
+    "name": "Journey to Eternity",
+    "mana_cost": "{1}{B}{G}",
+    "mana_value": 3,
+    "types": "Legendary Enchantment - Aura",
+    "oracle_text": "Enchant creature you control\\nWhen enchanted creature dies, return it to the battlefield under your control, then return Journey to Eternity to the battlefield transformed under your control.",
+    "faces": [
+     {
+      "name": "Journey to Eternity",
+      "mana_cost": "{1}{B}{G}",
+      "types": "Legendary Enchantment - Aura",
+      "oracle_text": "Enchant creature you control\\nWhen enchanted creature dies, return it to the battlefield under your control, then return Journey to Eternity to the battlefield transformed under your control."
+     },
+     {
+      "name": "Atzal, Cave of Eternity",
+      "mana_cost": "no cost",
+      "types": "Legendary Land",
+      "oracle_text": "(Transforms from Journey to Eternity.)\\n{T}: Add one mana of any color.\\n{3}{B}{G}, {T}: Return target creature card from your graveyard to the battlefield."
+     }
+    ]
+   },
+   {
+    "id": 4,
+    "name": "Naturalize",
+    "mana_cost": "{1}{G}",
+    "mana_value": 2,
+    "types": "Instant",
+    "oracle_text": "Destroy target artifact or enchantment."
+   },
+   {
+    "id": 5,
+    "name": "Commit // Memory",
+    "mana_cost": "{3}{U} // {4}{U}{U}",
+    "mana_value": 10,
+    "types": "Instant Sorcery",
+    "oracle_text": "(Commit) Put target spell or nonland permanent into its owner's library second from the top.\n\n(Memory) Aftermath (Cast this spell only from your graveyard. Then exile it.)\\nEach player shuffles their hand and graveyard into their library, then draws seven cards.",
+    "faces": [
+     {
+      "name": "Commit",
+      "mana_cost": "{3}{U}",
+      "types": "Instant",
+      "oracle_text": "Put target spell or nonland permanent into its owner's library second from the top."
+     },
+     {
+      "name": "Memory",
+      "mana_cost": "{4}{U}{U}",
+      "types": "Sorcery",
+      "oracle_text": "Aftermath (Cast this spell only from your graveyard. Then exile it.)\\nEach player shuffles their hand and graveyard into their library, then draws seven cards."
+     }
+    ]
+   }
+  ],
+  "stack": [],
+  "recent_log": [],
+  "log_size": 3,
+  "known_texts": {
+   "Treasure Map": "Treasure Map {2} [Artifact] {1}, {T}: Scry 1. Put a landmark counter on Treasure Map. Then if there are three or more landmark counters on it, remove those counters, transform Treasure Map, and create three Treasure tokens. (They're artifacts with \"{T}, Sacrifice this token: Add one mana of any color.\") // Treasure Cove [Land] (Transforms from Treasure Map.)\\n{T}: Add {C}.\\n{T}, Sacrifice a Treasure: Draw a card."
+  }
+ },
+ "kind": {
+  "opponents": 1,
+  "their_life": {
+   "Olivia Voldaren": 6
+  },
+  "won_by": [
+   "life loss"
+  ],
+  "plays": 3,
+  "questions": 13,
+  "extra_turns": 0,
+  "shuffles": 2,
+  "attack_wins": "unopposed",
+  "forge_ai_wins_unopposed": false,
+  "random_wins_unopposed": "8/20"
+ },
+ "measure": {},
+ "proof": {
+  "book": [
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Commit (Commit // Memory) {3}{U}",
+    "of": 7,
+    "then": 1
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Commit",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Skeleton Archer 4/4 (Olivia Voldaren's, Battlefield)",
+    "of": 9,
+    "then": 2
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 5,
+    "then": 3
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Journey to Eternity {1}{B}{G}",
+    "of": 6,
+    "then": 4
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Journey to Eternity",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Torrential Gearhulk 5/6 (yours, Battlefield)",
+    "of": 2,
+    "then": 5
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 5,
+    "then": 6
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Naturalize {1}{G}",
+    "of": 5,
+    "then": 7
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Naturalize",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Torrential Gearhulk 5/6 (yours, Battlefield)",
+    "of": 6,
+    "then": 8
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "",
+     "Order your simultaneous triggers: list all of them, the first to resolve first",
+     "MAIN1"
+    ],
+    "say": "Ajani's Welcome (trigger) (2 copies) / Ajani's Welcome (trigger) (2 copies) / Torrential Gearhulk (trigger) (2 copies) / Torrential Gearhulk (trigger) (2 copies) / Desecrated Tomb (trigger) (2 copies) / Desecrated Tomb (trigger) (2 copies)",
+    "of": 6,
+    "then": 9
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Torrential Gearhulk",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Commit // Memory (yours, Graveyard)",
+    "of": 2,
+    "then": 10
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Torrential Gearhulk",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Naturalize (yours, Graveyard)",
+    "of": 2,
+    "then": 11
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 12
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 13
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 14
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 15
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 16
+   },
+   {
+    "ask": [
+     "confirm",
+     "Torrential Gearhulk",
+     "Cast the card this effect offers, or decline",
+     "MAIN1"
+    ],
+    "say": "Cast Naturalize without paying its mana cost",
+    "of": 2,
+    "then": 17
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Naturalize",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Torrential Gearhulk 5/6 (yours, Battlefield)",
+    "of": 5,
+    "then": 18
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 19
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 20
+   },
+   {
+    "ask": [
+     "confirm",
+     "Torrential Gearhulk",
+     "Cast the card this effect offers, or decline",
+     "MAIN1"
+    ],
+    "say": "Cast Commit // Memory without paying its mana cost",
+    "of": 2,
+    "then": 21
+   },
+   {
+    "ask": [
+     "choose_entity",
+     "Commit // Memory",
+     "Choose how to play this card",
+     "MAIN1"
+    ],
+    "say": "Cast Memory (Commit // Memory) {4}{U}{U} from graveyard",
+    "of": 2,
+    "then": 22
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 23
+   },
+   {
+    "ask": [
+     "choose_entity",
+     "",
+     "Choose the replacement effect to apply first",
+     "MAIN1"
+    ],
+    "say": "Torrential Gearhulk's Effect: If that card would be put into your graveyard this turn, exile it instead.",
+    "of": 2,
+    "then": -1
+   }
+  ],
+  "cards": [
+   "Commit",
+   "Journey to Eternity",
+   "Naturalize"
+  ],
+  "library": "shown",
+  "runs": 3,
+  "opponents_questions": 0,
+  "whole": true
+ },
+ "source": {
+  "published": "Possibility Storm - Magic Core Set 2019 #04",
+  "url": "https://i0.wp.com/www.possibilitystorm.com/wp-content/uploads/2018/08/074.-M194.jpg"
+ },
+ "position": {
+  "names": [
+   "Atraxa",
+   "Olivia Voldaren"
+  ],
+  "round": 6,
+  "board": [
+   "p0life=4",
+   "p1life=6",
+   "turn=1",
+   "activeplayer=p0",
+   "activephase=MAIN1",
+   "p0hand=Sheltering Light;Titanic Growth;Journey to Eternity;Naturalize;Commit // Memory",
+   "p0library=Treasure Map;Treasure Map;Treasure Map;Treasure Map;Treasure Map;Treasure Map;Treasure Map;Treasure Map;Treasure Map;Treasure Map;Treasure Map;Treasure Map;Treasure Map;Treasure Map;Treasure Map;Treasure Map;Treasure Map;Treasure Map;Treasure Map;Treasure Map;Treasure Map;Treasure Map;Treasure Map;Treasure Map;Treasure Map;Treasure Map;Treasure Map;Treasure Map;Treasure Map;Treasure Map",
+   "p0battlefield=Panharmonicon;Desecrated Tomb;Ajani's Welcome;Torrential Gearhulk;Epicure of Blood;Spire of Industry;Spire of Industry;Spire of Industry;Spire of Industry;Swamp|Set:M19;Swamp|Set:M19;Swamp|Set:M19;Swamp|Set:M19;Swamp|Set:M19",
+   "p1library=Treasure Map;Treasure Map;Treasure Map;Treasure Map;Treasure Map;Treasure Map;Treasure Map;Treasure Map;Treasure Map;Treasure Map;Treasure Map;Treasure Map;Treasure Map;Treasure Map;Treasure Map;Treasure Map;Treasure Map;Treasure Map;Treasure Map;Treasure Map;Treasure Map;Treasure Map;Treasure Map;Treasure Map;Treasure Map;Treasure Map;Treasure Map;Treasure Map;Treasure Map;Treasure Map",
+   "p1battlefield=Open the Graves;Child of Night;Death Baron;Skeleton Archer",
+   "p0command=Atraxa, Praetors' Voice|IsCommander",
+   "p1command=Olivia Voldaren|IsCommander"
+  ],
+  "copies": [],
+  "commander_damage": [],
+  "commander_casts": [
+   {
+    "owner": 0,
+    "commander": "Atraxa, Praetors' Voice",
+    "n": 4
+   },
+   {
+    "owner": 1,
+    "commander": "Olivia Voldaren",
+    "n": 4
+   }
+  ]
+ }
+}

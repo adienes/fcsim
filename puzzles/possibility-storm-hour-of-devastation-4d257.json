@@ -1,0 +1,838 @@
+{
+ "id": "possibility-storm-hour-of-devastation-4d257",
+ "scored": "won if the game is won before an opponent takes a turn, or by its draw from an empty library",
+ "to_move": "Lazav",
+ "commander": [
+  "Lazav, Dimir Mastermind"
+ ],
+ "theme": "Possibility Storm - Hour of Devastation #07",
+ "shown": {
+  "hands": true,
+  "library": true
+ },
+ "view": {
+  "turn": 1,
+  "round": 6,
+  "phase": "MAIN1",
+  "active_player": "Lazav",
+  "priority_player": "Lazav",
+  "viewer": "Lazav",
+  "is_your_turn": true,
+  "players": [
+   {
+    "name": "Lazav",
+    "life": 20,
+    "alive": true,
+    "hand_count": 5,
+    "library_count": 7,
+    "lands_played_this_turn": 0,
+    "max_land_plays": 1,
+    "command_zone": [
+     {
+      "id": 23,
+      "name": "Lazav, Dimir Mastermind",
+      "mana_cost": "{U}{U}{B}{B}",
+      "mana_value": 4,
+      "types": "Legendary Creature - Shapeshifter",
+      "is_commander": true,
+      "times_cast": 4,
+      "text": "Hexproof\\nWhenever a creature card is put into an opponent's graveyard from anywhere, you may have Lazav, Dimir Mastermind become a copy of that card, except its name is Lazav, Dimir Mastermind, it's legendary in addition to its other types, and it has hexproof and this ability."
+     }
+    ],
+    "battlefield": [
+     {
+      "id": 14,
+      "name": "Island",
+      "types": "Basic Land - Island",
+      "text": "({T}: Add {U}.)"
+     },
+     {
+      "id": 15,
+      "name": "Island",
+      "types": "Basic Land - Island",
+      "text": "({T}: Add {U}.)"
+     },
+     {
+      "id": 16,
+      "name": "Metalwork Colossus",
+      "types": "Artifact Creature - Construct",
+      "text": "This spell costs {X} less to cast, where X is the total mana value of noncreature artifacts you control.\\nSacrifice two artifacts: Return Metalwork Colossus from your graveyard to your hand.",
+      "power": 10,
+      "toughness": 10
+     },
+     {
+      "id": 17,
+      "name": "Cultivator's Caravan",
+      "types": "Artifact - Vehicle",
+      "text": "{T}: Add one mana of any color.\\nCrew 3 (Tap any number of creatures you control with total power 3 or more: This Vehicle becomes an artifact creature until end of turn.)",
+      "keywords": [
+       "Crew 3"
+      ]
+     },
+     {
+      "id": 18,
+      "name": "Cultivator's Caravan",
+      "types": "Artifact - Vehicle",
+      "text": "{T}: Add one mana of any color.\\nCrew 3 (Tap any number of creatures you control with total power 3 or more: This Vehicle becomes an artifact creature until end of turn.)",
+      "keywords": [
+       "Crew 3"
+      ]
+     },
+     {
+      "id": 19,
+      "name": "Hedron Archive",
+      "types": "Artifact",
+      "text": "{T}: Add {C}{C}.\\n{2}, {T}, Sacrifice Hedron Archive: Draw two cards."
+     },
+     {
+      "id": 20,
+      "name": "Hedron Archive",
+      "types": "Artifact",
+      "text": "{T}: Add {C}{C}.\\n{2}, {T}, Sacrifice Hedron Archive: Draw two cards."
+     },
+     {
+      "id": 21,
+      "name": "Banewhip Punisher",
+      "types": "Creature - Human Warrior",
+      "text": "When Banewhip Punisher enters, you may put a -1/-1 counter on target creature.\\n{B}, Sacrifice Banewhip Punisher: Destroy target creature that has a -1/-1 counter on it.",
+      "power": 0,
+      "toughness": 1
+     },
+     {
+      "id": 22,
+      "name": "Fetid Pools",
+      "types": "Land - Island Swamp",
+      "text": "({T}: Add {U} or {B}.)\\nFetid Pools enters tapped.\\nCycling {2} ({2}, Discard this card: Draw a card.)",
+      "keywords": [
+       "Cycling {2}"
+      ]
+     }
+    ],
+    "lands_total": 3,
+    "lands_untapped": 3,
+    "mana_available": 9,
+    "mana_sources": [
+     "Island: {T}: Add {U}.",
+     "Island: {T}: Add {U}.",
+     "Cultivator's Caravan: {T}: Add one mana of any color.",
+     "Cultivator's Caravan: {T}: Add one mana of any color.",
+     "Hedron Archive: {T}: Add {C}{C}.",
+     "Hedron Archive: {T}: Add {C}{C}.",
+     "Fetid Pools: {T}: Add {U}. / {T}: Add {B}."
+    ],
+    "graveyard": [
+     "Metalwork Colossus"
+    ],
+    "graveyard_details": [
+     {
+      "name": "Metalwork Colossus",
+      "types": "Artifact Creature - Construct",
+      "mana_value": 11
+     }
+    ],
+    "graveyard_count": 1,
+    "known_library": [
+     {
+      "name": "Island",
+      "from_top": 1
+     },
+     {
+      "name": "Island",
+      "from_bottom": 1
+     },
+     {
+      "name": "Island",
+      "from_top": 2
+     },
+     {
+      "name": "Island",
+      "from_bottom": 2
+     },
+     {
+      "name": "Island",
+      "from_top": 3
+     },
+     {
+      "name": "Island",
+      "from_bottom": 3
+     },
+     {
+      "name": "Island",
+      "from_top": 4
+     }
+    ]
+   },
+   {
+    "name": "Tymna the Weaver",
+    "life": 15,
+    "alive": true,
+    "hand_count": 0,
+    "library_count": 20,
+    "lands_played_this_turn": 0,
+    "max_land_plays": 1,
+    "command_zone": [
+     {
+      "id": 54,
+      "name": "Tymna the Weaver",
+      "mana_cost": "{1}{W}{B}",
+      "mana_value": 3,
+      "types": "Legendary Creature - Human Cleric",
+      "is_commander": true,
+      "times_cast": 4,
+      "text": "Lifelink\\nAt the beginning of each of your postcombat main phases, you may pay X life, where X is the number of opponents that were dealt combat damage this turn. If you do, draw X cards.\\nPartner (You can have two commanders if both have partner.)"
+     }
+    ],
+    "battlefield": [
+     {
+      "id": 49,
+      "name": "Zombie",
+      "types": "Creature - Zombie",
+      "power": 2,
+      "toughness": 2
+     },
+     {
+      "id": 50,
+      "name": "Zombie",
+      "types": "Creature - Zombie",
+      "power": 2,
+      "toughness": 2
+     },
+     {
+      "id": 51,
+      "name": "Zombie",
+      "types": "Creature - Zombie",
+      "power": 2,
+      "toughness": 2
+     },
+     {
+      "id": 52,
+      "name": "Zombie",
+      "types": "Creature - Zombie",
+      "power": 2,
+      "toughness": 2
+     },
+     {
+      "id": 53,
+      "name": "Zombie",
+      "types": "Creature - Zombie",
+      "power": 2,
+      "toughness": 2
+     },
+     {
+      "id": 46,
+      "name": "Kalitas, Traitor of Ghet",
+      "types": "Legendary Creature - Vampire Warrior",
+      "text": "Lifelink\\nIf a nontoken creature an opponent controls would die, instead exile that card and create a 2/2 black Zombie creature token.\\n{2}{B}, Sacrifice another Vampire or Zombie: Put two +1/+1 counters on Kalitas, Traitor of Ghet.",
+      "power": 3,
+      "toughness": 4,
+      "keywords": [
+       "Lifelink"
+      ]
+     },
+     {
+      "id": 47,
+      "name": "Ammit Eternal",
+      "types": "Creature - Zombie Crocodile Demon",
+      "text": "Afflict 3 (Whenever this creature becomes blocked, defending player loses 3 life.)\\nWhenever an opponent casts a spell, put a -1/-1 counter on Ammit Eternal.\\nWhenever Ammit Eternal deals combat damage to a player, remove all -1/-1 counters from it.",
+      "power": 5,
+      "toughness": 5,
+      "keywords": [
+       "Afflict 3"
+      ]
+     },
+     {
+      "id": 48,
+      "name": "Liliana, the Last Hope",
+      "types": "Legendary Planeswalker - Liliana",
+      "text": "[+1]: Up to one target creature gets -2/-1 until your next turn.\\n[-2]: Mill two cards, then you may return a creature card from your graveyard to your hand.\\n[-7]: You get an emblem with \"At the beginning of your end step, create X 2/2 black Zombie creature tokens, where X is two plus the number of Zombies you control.\"",
+      "counters": {
+       "Loyalty": 3
+      }
+     }
+    ],
+    "lands_total": 0,
+    "lands_untapped": 0,
+    "mana_available": 0,
+    "graveyard": [],
+    "graveyard_count": 0
+   }
+  ],
+  "hand": [
+   {
+    "id": 1,
+    "name": "Elder Deep-Fiend",
+    "mana_cost": "{8}",
+    "mana_value": 8,
+    "types": "Creature - Eldrazi Octopus",
+    "oracle_text": "Flash\\nEmerge {5}{U}{U} (You may cast this spell by sacrificing a creature and paying the emerge cost reduced by that creature's mana value.)\\nWhen you cast this spell, tap up to four target permanents.",
+    "power": 5,
+    "toughness": 6
+   },
+   {
+    "id": 2,
+    "name": "Elder Deep-Fiend",
+    "mana_cost": "{8}",
+    "mana_value": 8,
+    "types": "Creature - Eldrazi Octopus",
+    "oracle_text": "Flash\\nEmerge {5}{U}{U} (You may cast this spell by sacrificing a creature and paying the emerge cost reduced by that creature's mana value.)\\nWhen you cast this spell, tap up to four target permanents.",
+    "power": 5,
+    "toughness": 6
+   },
+   {
+    "id": 3,
+    "name": "Void Winnower",
+    "mana_cost": "{9}",
+    "mana_value": 9,
+    "types": "Creature - Eldrazi",
+    "oracle_text": "Your opponents can't cast spells with even mana values. (Zero is even.)\\nYour opponents can't block with creatures with even mana values.",
+    "power": 11,
+    "toughness": 9
+   },
+   {
+    "id": 4,
+    "name": "Fleetwheel Cruiser",
+    "mana_cost": "{4}",
+    "mana_value": 4,
+    "types": "Artifact - Vehicle",
+    "oracle_text": "Trample, haste\\nWhen Fleetwheel Cruiser enters, it becomes an artifact creature until end of turn.\\nCrew 2 (Tap any number of creatures you control with total power 2 or more: This Vehicle becomes an artifact creature until end of turn.)"
+   },
+   {
+    "id": 5,
+    "name": "Metalwork Colossus",
+    "mana_cost": "{11}",
+    "mana_value": 11,
+    "types": "Artifact Creature - Construct",
+    "oracle_text": "This spell costs {X} less to cast, where X is the total mana value of noncreature artifacts you control.\\nSacrifice two artifacts: Return Metalwork Colossus from your graveyard to your hand.",
+    "power": 10,
+    "toughness": 10
+   }
+  ],
+  "stack": [],
+  "recent_log": [],
+  "log_size": 5,
+  "known_texts": {
+   "Metalwork Colossus": "{11} [Artifact Creature - Construct 10/10] This spell costs {X} less to cast, where X is the total mana value of noncreature artifacts you control.\\nSacrifice two artifacts: Return Metalwork Colossus from your graveyard to your hand."
+  }
+ },
+ "kind": {
+  "opponents": 1,
+  "their_life": {
+   "Tymna the Weaver": 15
+  },
+  "won_by": [
+   "combat damage"
+  ],
+  "plays": 14,
+  "questions": 33,
+  "extra_turns": 0,
+  "shuffles": 0,
+  "attack_wins": "no",
+  "forge_ai_wins_unopposed": false,
+  "random_wins_unopposed": "0/20"
+ },
+ "measure": {},
+ "proof": {
+  "book": [
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Activate Hedron Archive: {T}: Add {C}{C}.",
+    "of": 18,
+    "then": 1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Activate Hedron Archive: {T}: Add {C}{C}.",
+    "of": 17,
+    "then": 2
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Fleetwheel Cruiser {4}",
+    "of": 15,
+    "then": 3
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 10,
+    "then": 4
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 11,
+    "then": 5
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Activate Cultivator's Caravan: {T}: Add one mana of any color.",
+    "of": 12,
+    "then": 6
+   },
+   {
+    "ask": [
+     "choose_entity",
+     "Cultivator's Caravan",
+     "Select Mana to Produce",
+     "MAIN1"
+    ],
+    "say": "blue",
+    "of": 5,
+    "then": 7
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Activate Metalwork Colossus from graveyard: Sacrifice two artifacts: Return CARDNAME from your graveyard to your hand.",
+    "of": 12,
+    "then": 8
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "Metalwork Colossus",
+     "Sacrifice 2 to pay: Sacrifice two artifacts",
+     "MAIN1"
+    ],
+    "say": "Cultivator's Caravan {3} — Artifact - Vehicle [tapped] / Fleetwheel Cruiser {4} — Artifact - Vehicle",
+    "of": 11,
+    "then": 9
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 10,
+    "then": 10
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 9,
+    "then": 11
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Metalwork Colossus {11}",
+    "of": 11,
+    "then": 12
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 9,
+    "then": 13
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 9,
+    "then": 14
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Metalwork Colossus {11}",
+    "of": 10,
+    "then": 15
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 9,
+    "then": 16
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 9,
+    "then": 17
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Activate Island: {T}: Add {U}.",
+    "of": 9,
+    "then": 18
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Elder Deep-Fiend {5}{U}{U}",
+    "of": 9,
+    "then": 19
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "Elder Deep-Fiend",
+     "Sacrifice this to cast the spell, which then costs less by what it cost",
+     "MAIN1"
+    ],
+    "say": "Metalwork Colossus {11} — Artifact Creature - Construct [summoning sick] (2 copies)",
+    "of": 3,
+    "then": 20
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Elder Deep-Fiend",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Kalitas, Traitor of Ghet 3/4 (Tymna the Weaver's, Battlefield) / Zombie 2/2 (Tymna the Weaver's, Battlefield) (5 copies) / Zombie 2/2 (Tymna the Weaver's, Battlefield) (5 copies) / Zombie 2/2 (Tymna the Weaver's, Battlefield) (5 copies)",
+    "of": 61,
+    "then": 21
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 8,
+    "then": 22
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 8,
+    "then": 23
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 8,
+    "then": 24
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Activate Island: {T}: Add {U}.",
+    "of": 8,
+    "then": 25
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Activate Fetid Pools: {T}: Add {U}.",
+    "of": 7,
+    "then": 26
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Elder Deep-Fiend {5}{U}{U}",
+    "of": 5,
+    "then": 27
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "Elder Deep-Fiend",
+     "Sacrifice this to cast the spell, which then costs less by what it cost",
+     "MAIN1"
+    ],
+    "say": "Elder Deep-Fiend {8} — Creature - Eldrazi Octopus",
+    "of": 3,
+    "then": 28
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Elder Deep-Fiend",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Zombie 2/2 (Tymna the Weaver's, Battlefield) (2 copies) / Zombie 2/2 (Tymna the Weaver's, Battlefield) (2 copies) / Zombie Token 2/2 (Tymna the Weaver's, Battlefield) (2 copies) / Zombie Token 2/2 (Tymna the Weaver's, Battlefield) (2 copies)",
+    "of": 61,
+    "then": 29
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 4,
+    "then": 30
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 31
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 32
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Activate Cultivator's Caravan: Crew 3 (Tap any number of creatures you control with total power 3 or more: CARDNAME becomes an artifact creature until end of turn.)",
+    "of": 3,
+    "then": 33
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "Cultivator's Caravan",
+     "Tap creatures to pay: Crew 3",
+     "MAIN1"
+    ],
+    "say": "Elder Deep-Fiend {8} — Creature - Eldrazi Octopus, power 5",
+    "of": 4,
+    "then": 34
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 1,
+    "then": 35
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority (go on to the next step)",
+    "of": 1,
+    "then": 36
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_BEGIN"
+    ],
+    "say": "Pass priority",
+    "of": 1,
+    "then": 37
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Banewhip Punisher 0/1: Don't attack / Cultivator's Caravan 5/5 [Crew 3]: Attack Tymna the Weaver, 15 life, 0 untapped creature(s) / Metalwork Colossus 10/10: Attack Tymna the Weaver, 15 life, 0 untapped creature(s)",
+    "of": 27,
+    "then": 38
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Pass priority",
+    "of": 1,
+    "then": 39
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pass priority",
+    "of": 1,
+    "then": -1
+   }
+  ],
+  "cards": [
+   "Cultivator's Caravan",
+   "Elder Deep-Fiend",
+   "Fetid Pools",
+   "Fleetwheel Cruiser",
+   "Hedron Archive",
+   "Island",
+   "Metalwork Colossus"
+  ],
+  "library": "shown",
+  "runs": 3,
+  "opponents_questions": 0,
+  "whole": true
+ },
+ "source": {
+  "published": "Possibility Storm - Hour of Devastation #07",
+  "url": "http://www.possibilitystorm.com/wp-content/uploads/2017/08/HOU7-v2.jpg"
+ },
+ "position": {
+  "names": [
+   "Lazav",
+   "Tymna the Weaver"
+  ],
+  "round": 6,
+  "board": [
+   "p0life=20",
+   "p1life=15",
+   "activeplayer=p0",
+   "activephase=MAIN1",
+   "p0hand=Elder Deep-Fiend;Elder Deep-Fiend;Void Winnower;Fleetwheel Cruiser;Metalwork Colossus",
+   "p0library=Island|Set:AKH;Island|Set:AKH;Island|Set:AKH;Island|Set:AKH;Island|Set:AKH;Island|Set:AKH;Island|Set:AKH",
+   "p0graveyard=Metalwork Colossus",
+   "p0battlefield=Island|Set:AKH;Island|Set:AKH;Metalwork Colossus;Cultivator's Caravan;Cultivator's Caravan;Hedron Archive;Hedron Archive;Banewhip Punisher|Id:420;Fetid Pools;",
+   "p0exile=",
+   "p0command=",
+   "p1hand=",
+   "p1graveyard=",
+   "p1battlefield=Kalitas, Traitor of Ghet;Ammit Eternal;Liliana, the Last Hope|Counters:LOYALTY=3;t:Zombie,P:2,T:2,Cost:no cost,Color:B,Types:Creature-Zombie,Keywords:,Image:b_2_2_zombie_OGW;t:Zombie,P:2,T:2,Cost:no cost,Color:B,Types:Creature-Zombie,Keywords:,Image:b_2_2_zombie_OGW;t:Zombie,P:2,T:2,Cost:no cost,Color:B,Types:Creature-Zombie,Keywords:,Image:b_2_2_zombie_OGW;t:Zombie,P:2,T:2,Cost:no cost,Color:B,Types:Creature-Zombie,Keywords:,Image:b_2_2_zombie_OGW;t:Zombie,P:2,T:2,Cost:no cost,Color:B,Types:Creature-Zombie,Keywords:,Image:b_2_2_zombie_OGW;",
+   "p1precast=Liliana, the Last Hope:1->420",
+   "p1exile=",
+   "p1command=",
+   "p1library=Plains;Island;Swamp;Mountain;Forest;Plains;Island;Swamp;Mountain;Forest;Plains;Island;Swamp;Mountain;Forest;Plains;Island;Swamp;Mountain;Forest",
+   "p0command=Lazav, Dimir Mastermind|IsCommander",
+   "p1command=Tymna the Weaver|IsCommander"
+  ],
+  "copies": [],
+  "commander_damage": [],
+  "commander_casts": [
+   {
+    "owner": 0,
+    "commander": "Lazav, Dimir Mastermind",
+    "n": 4
+   },
+   {
+    "owner": 1,
+    "commander": "Tymna the Weaver",
+    "n": 4
+   }
+  ],
+  "tap_by_hand": true
+ }
+}

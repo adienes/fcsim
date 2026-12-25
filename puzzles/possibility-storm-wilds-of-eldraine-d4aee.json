@@ -1,0 +1,4063 @@
+{
+ "id": "possibility-storm-wilds-of-eldraine-d4aee",
+ "scored": "won if the game is won before an opponent takes a turn, or by its draw from an empty library",
+ "to_move": "Xenagos",
+ "commander": [
+  "Xenagos, God of Revels"
+ ],
+ "theme": "Possibility Storm - Wilds of Eldraine #02",
+ "shown": {
+  "hands": true,
+  "library": true
+ },
+ "view": {
+  "turn": 1,
+  "round": 6,
+  "phase": "MAIN1",
+  "active_player": "Xenagos",
+  "priority_player": "Xenagos",
+  "viewer": "Xenagos",
+  "is_your_turn": true,
+  "players": [
+   {
+    "name": "Xenagos",
+    "life": 20,
+    "alive": true,
+    "hand_count": 3,
+    "library_count": 20,
+    "lands_played_this_turn": 0,
+    "max_land_plays": 1,
+    "command_zone": [
+     {
+      "id": 31,
+      "name": "Xenagos, God of Revels",
+      "mana_cost": "{3}{R}{G}",
+      "mana_value": 5,
+      "types": "Legendary Enchantment Creature - God",
+      "is_commander": true,
+      "times_cast": 4,
+      "text": "Indestructible\\nAs long as your devotion to red and green is less than seven, Xenagos isn't a creature.\\nAt the beginning of combat on your turn, another target creature you control gains haste and gets +X/+X until end of turn, where X is that creature's power."
+     }
+    ],
+    "battlefield": [
+     {
+      "id": 24,
+      "name": "Gruff Triplets",
+      "types": "Creature - Satyr Warrior",
+      "text": "Trample\\nWhen Gruff Triplets enters, if it isn't a token, create two tokens that are copies of it.\\nWhen Gruff Triplets dies, put a number of +1/+1 counters equal to its power on each creature you control named Gruff Triplets.",
+      "power": 3,
+      "toughness": 3,
+      "keywords": [
+       "Trample"
+      ]
+     },
+     {
+      "id": 25,
+      "name": "Copperline Gorge",
+      "types": "Land",
+      "text": "Copperline Gorge enters tapped unless you control two or fewer other lands.\\n{T}: Add {R} or {G}."
+     },
+     {
+      "id": 26,
+      "name": "Copperline Gorge",
+      "types": "Land",
+      "text": "Copperline Gorge enters tapped unless you control two or fewer other lands.\\n{T}: Add {R} or {G}."
+     },
+     {
+      "id": 27,
+      "name": "Copperline Gorge",
+      "types": "Land",
+      "text": "Copperline Gorge enters tapped unless you control two or fewer other lands.\\n{T}: Add {R} or {G}."
+     },
+     {
+      "id": 28,
+      "name": "Mountain",
+      "types": "Basic Land - Mountain",
+      "text": "({T}: Add {R}.)"
+     },
+     {
+      "id": 29,
+      "name": "Mountain",
+      "types": "Basic Land - Mountain",
+      "text": "({T}: Add {R}.)"
+     },
+     {
+      "id": 30,
+      "name": "Mountain",
+      "types": "Basic Land - Mountain",
+      "text": "({T}: Add {R}.)"
+     },
+     {
+      "id": 62,
+      "name": "Gruff Triplets",
+      "types": "Creature - Satyr Warrior",
+      "text": "Trample\\nWhen Gruff Triplets enters, if it isn't a token, create two tokens that are copies of it.\\nWhen Gruff Triplets dies, put a number of +1/+1 counters equal to its power on each creature you control named Gruff Triplets.",
+      "power": 3,
+      "toughness": 3,
+      "keywords": [
+       "Trample"
+      ]
+     },
+     {
+      "id": 63,
+      "name": "Gruff Triplets",
+      "types": "Creature - Satyr Warrior",
+      "text": "Trample\\nWhen Gruff Triplets enters, if it isn't a token, create two tokens that are copies of it.\\nWhen Gruff Triplets dies, put a number of +1/+1 counters equal to its power on each creature you control named Gruff Triplets.",
+      "power": 3,
+      "toughness": 3,
+      "keywords": [
+       "Trample"
+      ]
+     }
+    ],
+    "lands_total": 6,
+    "lands_untapped": 6,
+    "mana_available": 6,
+    "mana_sources": [
+     "Copperline Gorge: {T}: Add {R} or {G}.",
+     "Copperline Gorge: {T}: Add {R} or {G}.",
+     "Copperline Gorge: {T}: Add {R} or {G}.",
+     "Mountain: {T}: Add {R}.",
+     "Mountain: {T}: Add {R}.",
+     "Mountain: {T}: Add {R}."
+    ],
+    "graveyard": [],
+    "graveyard_count": 0,
+    "known_library": [
+     {
+      "name": "Plains",
+      "from_top": 1
+     },
+     {
+      "name": "Forest",
+      "from_bottom": 1
+     },
+     {
+      "name": "Island",
+      "from_top": 2
+     },
+     {
+      "name": "Mountain",
+      "from_bottom": 2
+     },
+     {
+      "name": "Swamp",
+      "from_top": 3
+     },
+     {
+      "name": "Swamp",
+      "from_bottom": 3
+     },
+     {
+      "name": "Mountain",
+      "from_top": 4
+     },
+     {
+      "name": "Island",
+      "from_bottom": 4
+     },
+     {
+      "name": "Forest",
+      "from_top": 5
+     },
+     {
+      "name": "Plains",
+      "from_bottom": 5
+     },
+     {
+      "name": "Plains",
+      "from_top": 6
+     },
+     {
+      "name": "Forest",
+      "from_bottom": 6
+     },
+     {
+      "name": "Island",
+      "from_top": 7
+     },
+     {
+      "name": "Mountain",
+      "from_bottom": 7
+     },
+     {
+      "name": "Swamp",
+      "from_top": 8
+     },
+     {
+      "name": "Swamp",
+      "from_bottom": 8
+     },
+     {
+      "name": "Mountain",
+      "from_top": 9
+     },
+     {
+      "name": "Island",
+      "from_bottom": 9
+     },
+     {
+      "name": "Forest",
+      "from_top": 10
+     },
+     {
+      "name": "Plains",
+      "from_bottom": 10
+     }
+    ]
+   },
+   {
+    "name": "Chulane",
+    "life": 9,
+    "alive": true,
+    "hand_count": 0,
+    "library_count": 20,
+    "lands_played_this_turn": 0,
+    "max_land_plays": 1,
+    "command_zone": [
+     {
+      "id": 57,
+      "name": "Chulane, Teller of Tales",
+      "mana_cost": "{2}{G}{W}{U}",
+      "mana_value": 5,
+      "types": "Legendary Creature - Human Druid",
+      "is_commander": true,
+      "times_cast": 4,
+      "text": "Vigilance\\nWhenever you cast a creature spell, draw a card, then you may put a land card from your hand onto the battlefield.\\n{3}, {T}: Return target creature you control to its owner's hand."
+     }
+    ],
+    "battlefield": [
+     {
+      "id": 54,
+      "name": "Gavony Dawnguard",
+      "types": "Creature - Human Soldier",
+      "text": "Ward {1}\\nIf it's neither day nor night, it becomes day as Gavony Dawnguard enters.\\nWhenever day becomes night or night becomes day, look at the top four cards of your library. You may reveal a creature card with mana value 3 or less from among them and put it into your hand. Put the rest on the bottom of your library in any order.",
+      "power": 3,
+      "toughness": 3,
+      "keywords": [
+       "Ward {1}"
+      ]
+     },
+     {
+      "id": 55,
+      "name": "Archive Dragon",
+      "types": "Creature - Dragon Wizard",
+      "text": "Flying\\nWard {2} (Whenever this creature becomes the target of a spell or ability an opponent controls, counter it unless that player pays {2}.)\\nWhen Archive Dragon enters, scry 2.",
+      "power": 4,
+      "toughness": 6,
+      "keywords": [
+       "Flying",
+       "Ward {2}"
+      ]
+     },
+     {
+      "id": 56,
+      "name": "Interdisciplinary Mascot",
+      "types": "Creature - Elemental Fractal",
+      "text": "Convoke (Your creatures can help cast this spell. Each creature you tap while casting this spell pays for {1} or one mana of that creature's color.)\\nWard {3}\\nWhen Interdisciplinary Mascot enters, look at the top four cards of your library. Put one of them into your hand and the rest on the bottom of your library in a random order.",
+      "power": 9,
+      "toughness": 9,
+      "keywords": [
+       "Convoke",
+       "Ward {3}"
+      ],
+      "counters": {
+       "+1/+1": 4
+      }
+     }
+    ],
+    "lands_total": 0,
+    "lands_untapped": 0,
+    "mana_available": 0,
+    "graveyard": [],
+    "graveyard_count": 0
+   }
+  ],
+  "hand": [
+   {
+    "id": 1,
+    "name": "Whirling Strike",
+    "mana_cost": "{1}{R}",
+    "mana_value": 2,
+    "types": "Instant",
+    "oracle_text": "Target creature gets +2/+0 and gains first strike and trample until end of turn."
+   },
+   {
+    "id": 2,
+    "name": "Burn Down the House",
+    "mana_cost": "{3}{R}{R}",
+    "mana_value": 5,
+    "types": "Sorcery",
+    "oracle_text": "Choose one —\\n• Burn Down the House deals 5 damage to each creature and each planeswalker.\\n• Create three 1/1 red Devil creature tokens with \"When this token dies, it deals 1 damage to any target.\" They gain haste until end of turn."
+   },
+   {
+    "id": 3,
+    "name": "Torch the Tower",
+    "mana_cost": "{R}",
+    "mana_value": 1,
+    "types": "Instant",
+    "oracle_text": "Bargain (You may sacrifice an artifact, enchantment, or token as you cast this spell.)\\nTorch the Tower deals 2 damage to target creature or planeswalker. If this spell was bargained, instead it deals 3 damage to that permanent and you scry 1.\\nIf a permanent dealt damage by Torch the Tower would die this turn, exile it instead."
+   }
+  ],
+  "stack": [],
+  "recent_log": [],
+  "log_size": 6
+ },
+ "kind": {
+  "opponents": 1,
+  "their_life": {
+   "Chulane": 9
+  },
+  "won_by": [
+   "combat damage"
+  ],
+  "plays": 3,
+  "questions": 7,
+  "extra_turns": 0,
+  "shuffles": 0,
+  "attack_wins": "unopposed",
+  "forge_ai_wins_unopposed": false,
+  "random_wins_unopposed": "4/20"
+ },
+ "measure": {},
+ "proof": {
+  "book": [
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority (go on to the next step)",
+    "of": 5,
+    "then": 1
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Gruff Triplets 3/3 [Trample] [token]: Attack Chulane, 9 life, 3 untapped creature(s) / Gruff Triplets 3/3 [Trample] [token]: Attack Chulane, 9 life, 3 untapped creature(s) / Gruff Triplets 3/3 [Trample]: Attack Chulane, 9 life, 3 untapped creature(s)",
+    "of": 6,
+    "then": 2
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Pass priority",
+    "of": 4,
+    "then": 3
+   },
+   {
+    "ask": [
+     "declare_blockers",
+     "",
+     "Declare blockers: one choice for each creature that can block",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Archive Dragon 4/6 [Flying, Ward {2}]: Block Xenagos's Gruff Triplets 3/3 [Trample] (attacking you) / Gavony Dawnguard 3/3 [Ward {1}]: Block Xenagos's Gruff Triplets 3/3 [Trample] (attacking you) / Interdisciplinary Mascot 9/9 [Convoke, Ward {3}]: Block Xenagos's Gruff Triplets 3/3 [Trample] (attacking you)": 4,
+     "Archive Dragon 4/6 [Flying, Ward {2}]: Block Xenagos's Gruff Triplets 3/3 [Trample] (attacking you) / Gavony Dawnguard 3/3 [Ward {1}]: Block Xenagos's Gruff Triplets 3/3 [Trample] (attacking you) / Interdisciplinary Mascot 9/9 [Convoke, Ward {3}]: Block Xenagos's Gruff Triplets 3/3 [Trample] [token] #1 (attacking you)": 14,
+     "Archive Dragon 4/6 [Flying, Ward {2}]: Block Xenagos's Gruff Triplets 3/3 [Trample] (attacking you) / Gavony Dawnguard 3/3 [Ward {1}]: Block Xenagos's Gruff Triplets 3/3 [Trample] (attacking you) / Interdisciplinary Mascot 9/9 [Convoke, Ward {3}]: Don't block": 24,
+     "Archive Dragon 4/6 [Flying, Ward {2}]: Block Xenagos's Gruff Triplets 3/3 [Trample] [token] #1 (attacking you) / Gavony Dawnguard 3/3 [Ward {1}]: Block Xenagos's Gruff Triplets 3/3 [Trample] (attacking you) / Interdisciplinary Mascot 9/9 [Convoke, Ward {3}]: Block Xenagos's Gruff Triplets 3/3 [Trample] (attacking you)": 34,
+     "Archive Dragon 4/6 [Flying, Ward {2}]: Block Xenagos's Gruff Triplets 3/3 [Trample] [token] #1 (attacking you) / Gavony Dawnguard 3/3 [Ward {1}]: Block Xenagos's Gruff Triplets 3/3 [Trample] (attacking you) / Interdisciplinary Mascot 9/9 [Convoke, Ward {3}]: Block Xenagos's Gruff Triplets 3/3 [Trample] [token] #1 (attacking you)": 45,
+     "Archive Dragon 4/6 [Flying, Ward {2}]: Block Xenagos's Gruff Triplets 3/3 [Trample] [token] #1 (attacking you) / Gavony Dawnguard 3/3 [Ward {1}]: Block Xenagos's Gruff Triplets 3/3 [Trample] (attacking you) / Interdisciplinary Mascot 9/9 [Convoke, Ward {3}]: Block Xenagos's Gruff Triplets 3/3 [Trample] [token] #2 (attacking you)": 53,
+     "Archive Dragon 4/6 [Flying, Ward {2}]: Block Xenagos's Gruff Triplets 3/3 [Trample] [token] #1 (attacking you) / Gavony Dawnguard 3/3 [Ward {1}]: Block Xenagos's Gruff Triplets 3/3 [Trample] (attacking you) / Interdisciplinary Mascot 9/9 [Convoke, Ward {3}]: Don't block": 63,
+     "Archive Dragon 4/6 [Flying, Ward {2}]: Don't block / Gavony Dawnguard 3/3 [Ward {1}]: Block Xenagos's Gruff Triplets 3/3 [Trample] (attacking you) / Interdisciplinary Mascot 9/9 [Convoke, Ward {3}]: Block Xenagos's Gruff Triplets 3/3 [Trample] (attacking you)": 71,
+     "Archive Dragon 4/6 [Flying, Ward {2}]: Don't block / Gavony Dawnguard 3/3 [Ward {1}]: Block Xenagos's Gruff Triplets 3/3 [Trample] (attacking you) / Interdisciplinary Mascot 9/9 [Convoke, Ward {3}]: Block Xenagos's Gruff Triplets 3/3 [Trample] [token] #1 (attacking you)": 80,
+     "Archive Dragon 4/6 [Flying, Ward {2}]: Don't block / Gavony Dawnguard 3/3 [Ward {1}]: Block Xenagos's Gruff Triplets 3/3 [Trample] (attacking you) / Interdisciplinary Mascot 9/9 [Convoke, Ward {3}]: Don't block": 88,
+     "Archive Dragon 4/6 [Flying, Ward {2}]: Block Xenagos's Gruff Triplets 3/3 [Trample] (attacking you) / Gavony Dawnguard 3/3 [Ward {1}]: Block Xenagos's Gruff Triplets 3/3 [Trample] [token] #1 (attacking you) / Interdisciplinary Mascot 9/9 [Convoke, Ward {3}]: Block Xenagos's Gruff Triplets 3/3 [Trample] (attacking you)": 95,
+     "Archive Dragon 4/6 [Flying, Ward {2}]: Block Xenagos's Gruff Triplets 3/3 [Trample] (attacking you) / Gavony Dawnguard 3/3 [Ward {1}]: Block Xenagos's Gruff Triplets 3/3 [Trample] [token] #1 (attacking you) / Interdisciplinary Mascot 9/9 [Convoke, Ward {3}]: Block Xenagos's Gruff Triplets 3/3 [Trample] [token] #1 (attacking you)": 106,
+     "Archive Dragon 4/6 [Flying, Ward {2}]: Block Xenagos's Gruff Triplets 3/3 [Trample] (attacking you) / Gavony Dawnguard 3/3 [Ward {1}]: Block Xenagos's Gruff Triplets 3/3 [Trample] [token] #1 (attacking you) / Interdisciplinary Mascot 9/9 [Convoke, Ward {3}]: Block Xenagos's Gruff Triplets 3/3 [Trample] [token] #2 (attacking you)": 115,
+     "Archive Dragon 4/6 [Flying, Ward {2}]: Block Xenagos's Gruff Triplets 3/3 [Trample] (attacking you) / Gavony Dawnguard 3/3 [Ward {1}]: Block Xenagos's Gruff Triplets 3/3 [Trample] [token] #1 (attacking you) / Interdisciplinary Mascot 9/9 [Convoke, Ward {3}]: Don't block": 125,
+     "Archive Dragon 4/6 [Flying, Ward {2}]: Block Xenagos's Gruff Triplets 3/3 [Trample] [token] #1 (attacking you) / Gavony Dawnguard 3/3 [Ward {1}]: Block Xenagos's Gruff Triplets 3/3 [Trample] [token] #1 (attacking you) / Interdisciplinary Mascot 9/9 [Convoke, Ward {3}]: Block Xenagos's Gruff Triplets 3/3 [Trample] (attacking you)": 134,
+     "Archive Dragon 4/6 [Flying, Ward {2}]: Block Xenagos's Gruff Triplets 3/3 [Trample] [token] #1 (attacking you) / Gavony Dawnguard 3/3 [Ward {1}]: Block Xenagos's Gruff Triplets 3/3 [Trample] [token] #1 (attacking you) / Interdisciplinary Mascot 9/9 [Convoke, Ward {3}]: Block Xenagos's Gruff Triplets 3/3 [Trample] [token] #1 (attacking you)": 145,
+     "Archive Dragon 4/6 [Flying, Ward {2}]: Block Xenagos's Gruff Triplets 3/3 [Trample] [token] #1 (attacking you) / Gavony Dawnguard 3/3 [Ward {1}]: Block Xenagos's Gruff Triplets 3/3 [Trample] [token] #1 (attacking you) / Interdisciplinary Mascot 9/9 [Convoke, Ward {3}]: Block Xenagos's Gruff Triplets 3/3 [Trample] [token] #2 (attacking you)": 154,
+     "Archive Dragon 4/6 [Flying, Ward {2}]: Block Xenagos's Gruff Triplets 3/3 [Trample] [token] #1 (attacking you) / Gavony Dawnguard 3/3 [Ward {1}]: Block Xenagos's Gruff Triplets 3/3 [Trample] [token] #1 (attacking you) / Interdisciplinary Mascot 9/9 [Convoke, Ward {3}]: Don't block": 165,
+     "Archive Dragon 4/6 [Flying, Ward {2}]: Block Xenagos's Gruff Triplets 3/3 [Trample] [token] #2 (attacking you) / Gavony Dawnguard 3/3 [Ward {1}]: Block Xenagos's Gruff Triplets 3/3 [Trample] [token] #1 (attacking you) / Interdisciplinary Mascot 9/9 [Convoke, Ward {3}]: Block Xenagos's Gruff Triplets 3/3 [Trample] (attacking you)": 174,
+     "Archive Dragon 4/6 [Flying, Ward {2}]: Block Xenagos's Gruff Triplets 3/3 [Trample] [token] #2 (attacking you) / Gavony Dawnguard 3/3 [Ward {1}]: Block Xenagos's Gruff Triplets 3/3 [Trample] [token] #1 (attacking you) / Interdisciplinary Mascot 9/9 [Convoke, Ward {3}]: Block Xenagos's Gruff Triplets 3/3 [Trample] [token] #1 (attacking you)": 185,
+     "Archive Dragon 4/6 [Flying, Ward {2}]: Block Xenagos's Gruff Triplets 3/3 [Trample] [token] #2 (attacking you) / Gavony Dawnguard 3/3 [Ward {1}]: Block Xenagos's Gruff Triplets 3/3 [Trample] [token] #1 (attacking you) / Interdisciplinary Mascot 9/9 [Convoke, Ward {3}]: Block Xenagos's Gruff Triplets 3/3 [Trample] [token] #2 (attacking you)": 194,
+     "Archive Dragon 4/6 [Flying, Ward {2}]: Block Xenagos's Gruff Triplets 3/3 [Trample] [token] #2 (attacking you) / Gavony Dawnguard 3/3 [Ward {1}]: Block Xenagos's Gruff Triplets 3/3 [Trample] [token] #1 (attacking you) / Interdisciplinary Mascot 9/9 [Convoke, Ward {3}]: Don't block": 203,
+     "Archive Dragon 4/6 [Flying, Ward {2}]: Don't block / Gavony Dawnguard 3/3 [Ward {1}]: Block Xenagos's Gruff Triplets 3/3 [Trample] [token] #1 (attacking you) / Interdisciplinary Mascot 9/9 [Convoke, Ward {3}]: Block Xenagos's Gruff Triplets 3/3 [Trample] (attacking you)": 212,
+     "Archive Dragon 4/6 [Flying, Ward {2}]: Don't block / Gavony Dawnguard 3/3 [Ward {1}]: Block Xenagos's Gruff Triplets 3/3 [Trample] [token] #1 (attacking you) / Interdisciplinary Mascot 9/9 [Convoke, Ward {3}]: Block Xenagos's Gruff Triplets 3/3 [Trample] [token] #1 (attacking you)": 223,
+     "Archive Dragon 4/6 [Flying, Ward {2}]: Don't block / Gavony Dawnguard 3/3 [Ward {1}]: Block Xenagos's Gruff Triplets 3/3 [Trample] [token] #1 (attacking you) / Interdisciplinary Mascot 9/9 [Convoke, Ward {3}]: Block Xenagos's Gruff Triplets 3/3 [Trample] [token] #2 (attacking you)": 232,
+     "Archive Dragon 4/6 [Flying, Ward {2}]: Don't block / Gavony Dawnguard 3/3 [Ward {1}]: Block Xenagos's Gruff Triplets 3/3 [Trample] [token] #1 (attacking you) / Interdisciplinary Mascot 9/9 [Convoke, Ward {3}]: Don't block": 241,
+     "Archive Dragon 4/6 [Flying, Ward {2}]: Block Xenagos's Gruff Triplets 3/3 [Trample] (attacking you) / Gavony Dawnguard 3/3 [Ward {1}]: Don't block / Interdisciplinary Mascot 9/9 [Convoke, Ward {3}]: Block Xenagos's Gruff Triplets 3/3 [Trample] (attacking you)": 249,
+     "Archive Dragon 4/6 [Flying, Ward {2}]: Block Xenagos's Gruff Triplets 3/3 [Trample] (attacking you) / Gavony Dawnguard 3/3 [Ward {1}]: Don't block / Interdisciplinary Mascot 9/9 [Convoke, Ward {3}]: Block Xenagos's Gruff Triplets 3/3 [Trample] [token] #1 (attacking you)": 259,
+     "Archive Dragon 4/6 [Flying, Ward {2}]: Block Xenagos's Gruff Triplets 3/3 [Trample] (attacking you) / Gavony Dawnguard 3/3 [Ward {1}]: Don't block / Interdisciplinary Mascot 9/9 [Convoke, Ward {3}]: Don't block": 268,
+     "Archive Dragon 4/6 [Flying, Ward {2}]: Block Xenagos's Gruff Triplets 3/3 [Trample] [token] #1 (attacking you) / Gavony Dawnguard 3/3 [Ward {1}]: Don't block / Interdisciplinary Mascot 9/9 [Convoke, Ward {3}]: Block Xenagos's Gruff Triplets 3/3 [Trample] (attacking you)": 276,
+     "Archive Dragon 4/6 [Flying, Ward {2}]: Block Xenagos's Gruff Triplets 3/3 [Trample] [token] #1 (attacking you) / Gavony Dawnguard 3/3 [Ward {1}]: Don't block / Interdisciplinary Mascot 9/9 [Convoke, Ward {3}]: Block Xenagos's Gruff Triplets 3/3 [Trample] [token] #1 (attacking you)": 286,
+     "Archive Dragon 4/6 [Flying, Ward {2}]: Block Xenagos's Gruff Triplets 3/3 [Trample] [token] #1 (attacking you) / Gavony Dawnguard 3/3 [Ward {1}]: Don't block / Interdisciplinary Mascot 9/9 [Convoke, Ward {3}]: Block Xenagos's Gruff Triplets 3/3 [Trample] [token] #2 (attacking you)": 295,
+     "Archive Dragon 4/6 [Flying, Ward {2}]: Block Xenagos's Gruff Triplets 3/3 [Trample] [token] #1 (attacking you) / Gavony Dawnguard 3/3 [Ward {1}]: Don't block / Interdisciplinary Mascot 9/9 [Convoke, Ward {3}]: Don't block": 304,
+     "Archive Dragon 4/6 [Flying, Ward {2}]: Don't block / Gavony Dawnguard 3/3 [Ward {1}]: Don't block / Interdisciplinary Mascot 9/9 [Convoke, Ward {3}]: Block Xenagos's Gruff Triplets 3/3 [Trample] (attacking you)": 313,
+     "Archive Dragon 4/6 [Flying, Ward {2}]: Don't block / Gavony Dawnguard 3/3 [Ward {1}]: Don't block / Interdisciplinary Mascot 9/9 [Convoke, Ward {3}]: Block Xenagos's Gruff Triplets 3/3 [Trample] [token] #1 (attacking you)": 322,
+     "Archive Dragon 4/6 [Flying, Ward {2}]: Don't block / Gavony Dawnguard 3/3 [Ward {1}]: Don't block / Interdisciplinary Mascot 9/9 [Convoke, Ward {3}]: Don't block": 331
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Cast Whirling Strike {1}{R}",
+    "of": 4,
+    "then": 5
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Whirling Strike",
+     "Choose targets",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Gruff Triplets 3/3 (yours, Battlefield) [token, unblocked] (2 copies)",
+    "of": 5,
+    "then": 6
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 7
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 8
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_FIRST_STRIKE_DAMAGE"
+    ],
+    "say": "Cast Torch the Tower with Bargain {R}, Sacrifice an artifact, enchantment or token",
+    "of": 3,
+    "then": 9
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Torch the Tower",
+     "Choose targets",
+     "COMBAT_FIRST_STRIKE_DAMAGE"
+    ],
+    "say": "Gavony Dawnguard 3/3 (Chulane's, Battlefield)",
+    "of": 6,
+    "then": 10
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "Torch the Tower",
+     "Sacrifice 1 to pay: Sacrifice an artifact, enchantment or token",
+     "COMBAT_FIRST_STRIKE_DAMAGE"
+    ],
+    "say": "Gruff Triplets {3}{G}{G}{G} — Creature - Satyr Warrior [First Strike]",
+    "of": 2,
+    "then": 11
+   },
+   {
+    "ask": [
+     "confirm",
+     "Gavony Dawnguard",
+     "Pay to prevent an effect",
+     "COMBAT_FIRST_STRIKE_DAMAGE"
+    ],
+    "say": "Pay {1}",
+    "of": 2,
+    "then": 12
+   },
+   {
+    "ask": [
+     "confirm",
+     "",
+     "Scry 1: Plains",
+     "COMBAT_FIRST_STRIKE_DAMAGE"
+    ],
+    "say": "Keep Plains on top of your library",
+    "of": 2,
+    "then": 13
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Gruff Triplets",
+     "Combat damage: 8 to divide among the blockers. How much to Archive Dragon 4/6 (Chulane's, Battlefield) (lethal is 6)?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "0",
+    "of": 9,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Cast Whirling Strike {1}{R}",
+    "of": 4,
+    "then": 15
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Whirling Strike",
+     "Choose targets",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Gruff Triplets 3/3 (yours, Battlefield) [blocked by Interdisciplinary Mascot, token]",
+    "of": 6,
+    "then": 16
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 17
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 18
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_FIRST_STRIKE_DAMAGE"
+    ],
+    "say": "Cast Torch the Tower with Bargain {R}, Sacrifice an artifact, enchantment or token",
+    "of": 3,
+    "then": 19
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Torch the Tower",
+     "Choose targets",
+     "COMBAT_FIRST_STRIKE_DAMAGE"
+    ],
+    "say": "Gavony Dawnguard 3/3 (Chulane's, Battlefield)",
+    "of": 6,
+    "then": 20
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "Torch the Tower",
+     "Sacrifice 1 to pay: Sacrifice an artifact, enchantment or token",
+     "COMBAT_FIRST_STRIKE_DAMAGE"
+    ],
+    "say": "Gruff Triplets {3}{G}{G}{G} — Creature - Satyr Warrior [First Strike, blocked by Interdisciplinary Mascot]",
+    "of": 2,
+    "then": 21
+   },
+   {
+    "ask": [
+     "confirm",
+     "Gavony Dawnguard",
+     "Pay to prevent an effect",
+     "COMBAT_FIRST_STRIKE_DAMAGE"
+    ],
+    "say": "Pay {1}",
+    "of": 2,
+    "then": 22
+   },
+   {
+    "ask": [
+     "confirm",
+     "",
+     "Scry 1: Plains",
+     "COMBAT_FIRST_STRIKE_DAMAGE"
+    ],
+    "say": "Keep Plains on top of your library",
+    "of": 2,
+    "then": 23
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Gruff Triplets",
+     "Combat damage: 8 to divide. How much tramples over to Chulane, 9 life?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "1",
+    "of": 3,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Cast Whirling Strike {1}{R}",
+    "of": 4,
+    "then": 25
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Whirling Strike",
+     "Choose targets",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Gruff Triplets 3/3 (yours, Battlefield) [token, unblocked] (2 copies)",
+    "of": 5,
+    "then": 26
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 27
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 28
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_FIRST_STRIKE_DAMAGE"
+    ],
+    "say": "Cast Torch the Tower with Bargain {R}, Sacrifice an artifact, enchantment or token",
+    "of": 3,
+    "then": 29
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Torch the Tower",
+     "Choose targets",
+     "COMBAT_FIRST_STRIKE_DAMAGE"
+    ],
+    "say": "Gavony Dawnguard 3/3 (Chulane's, Battlefield)",
+    "of": 6,
+    "then": 30
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "Torch the Tower",
+     "Sacrifice 1 to pay: Sacrifice an artifact, enchantment or token",
+     "COMBAT_FIRST_STRIKE_DAMAGE"
+    ],
+    "say": "Gruff Triplets {3}{G}{G}{G} — Creature - Satyr Warrior [First Strike]",
+    "of": 2,
+    "then": 31
+   },
+   {
+    "ask": [
+     "confirm",
+     "Gavony Dawnguard",
+     "Pay to prevent an effect",
+     "COMBAT_FIRST_STRIKE_DAMAGE"
+    ],
+    "say": "Pay {1}",
+    "of": 2,
+    "then": 32
+   },
+   {
+    "ask": [
+     "confirm",
+     "",
+     "Scry 1: Plains",
+     "COMBAT_FIRST_STRIKE_DAMAGE"
+    ],
+    "say": "Keep Plains on top of your library",
+    "of": 2,
+    "then": 33
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Gruff Triplets",
+     "Combat damage: 8 to divide. How much tramples over to Chulane, 4 life?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "0",
+    "of": 3,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Cast Whirling Strike {1}{R}",
+    "of": 4,
+    "then": 35
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Whirling Strike",
+     "Choose targets",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Gruff Triplets 3/3 (yours, Battlefield) [token, unblocked]",
+    "of": 6,
+    "then": 36
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 37
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 38
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_FIRST_STRIKE_DAMAGE"
+    ],
+    "say": "Cast Torch the Tower with Bargain {R}, Sacrifice an artifact, enchantment or token",
+    "of": 3,
+    "then": 39
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Torch the Tower",
+     "Choose targets",
+     "COMBAT_FIRST_STRIKE_DAMAGE"
+    ],
+    "say": "Archive Dragon 4/6 (Chulane's, Battlefield)",
+    "of": 6,
+    "then": 40
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "Torch the Tower",
+     "Sacrifice 1 to pay: Sacrifice an artifact, enchantment or token",
+     "COMBAT_FIRST_STRIKE_DAMAGE"
+    ],
+    "say": "Gruff Triplets {3}{G}{G}{G} — Creature - Satyr Warrior [First Strike, unblocked]",
+    "of": 2,
+    "then": 41
+   },
+   {
+    "ask": [
+     "confirm",
+     "Archive Dragon",
+     "Pay to prevent an effect",
+     "COMBAT_FIRST_STRIKE_DAMAGE"
+    ],
+    "say": "Pay {2}",
+    "of": 2,
+    "then": 42
+   },
+   {
+    "ask": [
+     "confirm",
+     "",
+     "Scry 1: Plains",
+     "COMBAT_FIRST_STRIKE_DAMAGE"
+    ],
+    "say": "Keep Plains on top of your library",
+    "of": 2,
+    "then": 43
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Gruff Triplets",
+     "Combat damage: 8 to divide among the blockers. How much to Gavony Dawnguard 3/3 (Chulane's, Battlefield) (lethal is 3)?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "0",
+    "of": 9,
+    "then": 44
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Gruff Triplets",
+     "Combat damage: 8 to divide. How much tramples over to Chulane, 4 life?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "4",
+    "of": 6,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Cast Whirling Strike {1}{R}",
+    "of": 4,
+    "then": 46
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Whirling Strike",
+     "Choose targets",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Gruff Triplets 3/3 (yours, Battlefield) [blocked by Gavony Dawnguard]",
+    "of": 6,
+    "then": 47
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 48
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Cast Torch the Tower with Bargain {R}, Sacrifice an artifact, enchantment or token",
+    "of": 3,
+    "then": 49
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Torch the Tower",
+     "Choose targets",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Gavony Dawnguard 3/3 (Chulane's, Battlefield)",
+    "of": 6,
+    "then": 50
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "Torch the Tower",
+     "Sacrifice 1 to pay: Sacrifice an artifact, enchantment or token",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Gruff Triplets {3}{G}{G}{G} — Creature - Satyr Warrior [blocked by Archive Dragon and Interdisciplinary Mascot]",
+    "of": 2,
+    "then": 51
+   },
+   {
+    "ask": [
+     "confirm",
+     "Gavony Dawnguard",
+     "Pay to prevent an effect",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pay {1}",
+    "of": 2,
+    "then": 52
+   },
+   {
+    "ask": [
+     "confirm",
+     "",
+     "Scry 1: Plains",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Keep Plains on top of your library",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Cast Whirling Strike {1}{R}",
+    "of": 4,
+    "then": 54
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Whirling Strike",
+     "Choose targets",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Gruff Triplets 3/3 (yours, Battlefield) [blocked by Interdisciplinary Mascot, token]",
+    "of": 6,
+    "then": 55
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 56
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 57
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_FIRST_STRIKE_DAMAGE"
+    ],
+    "say": "Cast Torch the Tower with Bargain {R}, Sacrifice an artifact, enchantment or token",
+    "of": 3,
+    "then": 58
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Torch the Tower",
+     "Choose targets",
+     "COMBAT_FIRST_STRIKE_DAMAGE"
+    ],
+    "say": "Gavony Dawnguard 3/3 (Chulane's, Battlefield)",
+    "of": 6,
+    "then": 59
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "Torch the Tower",
+     "Sacrifice 1 to pay: Sacrifice an artifact, enchantment or token",
+     "COMBAT_FIRST_STRIKE_DAMAGE"
+    ],
+    "say": "Gruff Triplets {3}{G}{G}{G} — Creature - Satyr Warrior [First Strike, blocked by Interdisciplinary Mascot]",
+    "of": 2,
+    "then": 60
+   },
+   {
+    "ask": [
+     "confirm",
+     "Gavony Dawnguard",
+     "Pay to prevent an effect",
+     "COMBAT_FIRST_STRIKE_DAMAGE"
+    ],
+    "say": "Pay {1}",
+    "of": 2,
+    "then": 61
+   },
+   {
+    "ask": [
+     "confirm",
+     "",
+     "Scry 1: Plains",
+     "COMBAT_FIRST_STRIKE_DAMAGE"
+    ],
+    "say": "Keep Plains on top of your library",
+    "of": 2,
+    "then": 62
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Gruff Triplets",
+     "Combat damage: 8 to divide. How much tramples over to Chulane, 9 life?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "1",
+    "of": 3,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Cast Whirling Strike {1}{R}",
+    "of": 4,
+    "then": 64
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Whirling Strike",
+     "Choose targets",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Gruff Triplets 3/3 (yours, Battlefield) [blocked by Gavony Dawnguard]",
+    "of": 6,
+    "then": 65
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 66
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Cast Torch the Tower with Bargain {R}, Sacrifice an artifact, enchantment or token",
+    "of": 3,
+    "then": 67
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Torch the Tower",
+     "Choose targets",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Gavony Dawnguard 3/3 (Chulane's, Battlefield)",
+    "of": 6,
+    "then": 68
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "Torch the Tower",
+     "Sacrifice 1 to pay: Sacrifice an artifact, enchantment or token",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Gruff Triplets {3}{G}{G}{G} — Creature - Satyr Warrior [blocked by Archive Dragon]",
+    "of": 2,
+    "then": 69
+   },
+   {
+    "ask": [
+     "confirm",
+     "Gavony Dawnguard",
+     "Pay to prevent an effect",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pay {1}",
+    "of": 2,
+    "then": 70
+   },
+   {
+    "ask": [
+     "confirm",
+     "",
+     "Scry 1: Plains",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Keep Plains on top of your library",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Cast Whirling Strike {1}{R}",
+    "of": 4,
+    "then": 72
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Whirling Strike",
+     "Choose targets",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Gruff Triplets 3/3 (yours, Battlefield) [token, unblocked] (2 copies)",
+    "of": 5,
+    "then": 73
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 74
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 75
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_FIRST_STRIKE_DAMAGE"
+    ],
+    "say": "Cast Torch the Tower with Bargain {R}, Sacrifice an artifact, enchantment or token",
+    "of": 3,
+    "then": 76
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Torch the Tower",
+     "Choose targets",
+     "COMBAT_FIRST_STRIKE_DAMAGE"
+    ],
+    "say": "Gavony Dawnguard 3/3 (Chulane's, Battlefield)",
+    "of": 6,
+    "then": 77
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "Torch the Tower",
+     "Sacrifice 1 to pay: Sacrifice an artifact, enchantment or token",
+     "COMBAT_FIRST_STRIKE_DAMAGE"
+    ],
+    "say": "Gruff Triplets {3}{G}{G}{G} — Creature - Satyr Warrior [First Strike]",
+    "of": 2,
+    "then": 78
+   },
+   {
+    "ask": [
+     "confirm",
+     "Gavony Dawnguard",
+     "Pay to prevent an effect",
+     "COMBAT_FIRST_STRIKE_DAMAGE"
+    ],
+    "say": "Pay {1}",
+    "of": 2,
+    "then": 79
+   },
+   {
+    "ask": [
+     "confirm",
+     "",
+     "Scry 1: Plains",
+     "COMBAT_FIRST_STRIKE_DAMAGE"
+    ],
+    "say": "Keep Plains on top of your library",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Cast Whirling Strike {1}{R}",
+    "of": 4,
+    "then": 81
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Whirling Strike",
+     "Choose targets",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Gruff Triplets 3/3 (yours, Battlefield) [blocked by Gavony Dawnguard]",
+    "of": 6,
+    "then": 82
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 83
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Cast Torch the Tower with Bargain {R}, Sacrifice an artifact, enchantment or token",
+    "of": 3,
+    "then": 84
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Torch the Tower",
+     "Choose targets",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Gavony Dawnguard 3/3 (Chulane's, Battlefield)",
+    "of": 6,
+    "then": 85
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "Torch the Tower",
+     "Sacrifice 1 to pay: Sacrifice an artifact, enchantment or token",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Gruff Triplets {3}{G}{G}{G} — Creature - Satyr Warrior [blocked by Interdisciplinary Mascot]",
+    "of": 2,
+    "then": 86
+   },
+   {
+    "ask": [
+     "confirm",
+     "Gavony Dawnguard",
+     "Pay to prevent an effect",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pay {1}",
+    "of": 2,
+    "then": 87
+   },
+   {
+    "ask": [
+     "confirm",
+     "",
+     "Scry 1: Plains",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Keep Plains on top of your library",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Cast Whirling Strike {1}{R}",
+    "of": 4,
+    "then": 89
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Whirling Strike",
+     "Choose targets",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Gruff Triplets 3/3 (yours, Battlefield) [blocked by Gavony Dawnguard]",
+    "of": 5,
+    "then": 90
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 91
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Cast Torch the Tower {R}",
+    "of": 3,
+    "then": 92
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Torch the Tower",
+     "Choose targets",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Gavony Dawnguard 3/3 (Chulane's, Battlefield)",
+    "of": 5,
+    "then": 93
+   },
+   {
+    "ask": [
+     "confirm",
+     "Gavony Dawnguard",
+     "Pay to prevent an effect",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pay {1}",
+    "of": 2,
+    "then": 94
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Gruff Triplets",
+     "Combat damage: 5 to divide. How much tramples over to Chulane, 9 life?",
+     "COMBAT_FIRST_STRIKE_DAMAGE"
+    ],
+    "say": "3",
+    "of": 5,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Cast Whirling Strike {1}{R}",
+    "of": 4,
+    "then": 96
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Whirling Strike",
+     "Choose targets",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Gruff Triplets 3/3 (yours, Battlefield) [blocked by Gavony Dawnguard, token]",
+    "of": 6,
+    "then": 97
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 98
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 99
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Gruff Triplets",
+     "Combat damage: 5 to divide. How much tramples over to Chulane, 9 life?",
+     "COMBAT_FIRST_STRIKE_DAMAGE"
+    ],
+    "say": "1",
+    "of": 3,
+    "then": 100
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_FIRST_STRIKE_DAMAGE"
+    ],
+    "say": "Cast Torch the Tower with Bargain {R}, Sacrifice an artifact, enchantment or token",
+    "of": 3,
+    "then": 101
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Torch the Tower",
+     "Choose targets",
+     "COMBAT_FIRST_STRIKE_DAMAGE"
+    ],
+    "say": "Archive Dragon 4/6 (Chulane's, Battlefield)",
+    "of": 5,
+    "then": 102
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "Torch the Tower",
+     "Sacrifice 1 to pay: Sacrifice an artifact, enchantment or token",
+     "COMBAT_FIRST_STRIKE_DAMAGE"
+    ],
+    "say": "Gruff Triplets {3}{G}{G}{G} — Creature - Satyr Warrior [First Strike, blocked]",
+    "of": 2,
+    "then": 103
+   },
+   {
+    "ask": [
+     "confirm",
+     "Archive Dragon",
+     "Pay to prevent an effect",
+     "COMBAT_FIRST_STRIKE_DAMAGE"
+    ],
+    "say": "Pay {2}",
+    "of": 2,
+    "then": 104
+   },
+   {
+    "ask": [
+     "confirm",
+     "",
+     "Scry 1: Plains",
+     "COMBAT_FIRST_STRIKE_DAMAGE"
+    ],
+    "say": "Keep Plains on top of your library",
+    "of": 2,
+    "then": 105
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Gruff Triplets",
+     "Combat damage: 8 to divide among the blockers. How much to Archive Dragon 4/6 (Chulane's, Battlefield) (lethal is 3)?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "0",
+    "of": 9,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Cast Whirling Strike {1}{R}",
+    "of": 4,
+    "then": 107
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Whirling Strike",
+     "Choose targets",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Gruff Triplets 3/3 (yours, Battlefield) [blocked by Archive Dragon]",
+    "of": 6,
+    "then": 108
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 109
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Cast Torch the Tower with Bargain {R}, Sacrifice an artifact, enchantment or token",
+    "of": 3,
+    "then": 110
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Torch the Tower",
+     "Choose targets",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Archive Dragon 4/6 (Chulane's, Battlefield)",
+    "of": 6,
+    "then": 111
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "Torch the Tower",
+     "Sacrifice 1 to pay: Sacrifice an artifact, enchantment or token",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Gruff Triplets {3}{G}{G}{G} — Creature - Satyr Warrior [blocked by Gavony Dawnguard and Interdisciplinary Mascot]",
+    "of": 2,
+    "then": 112
+   },
+   {
+    "ask": [
+     "confirm",
+     "Archive Dragon",
+     "Pay to prevent an effect",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pay {2}",
+    "of": 2,
+    "then": 113
+   },
+   {
+    "ask": [
+     "confirm",
+     "",
+     "Scry 1: Plains",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Keep Plains on top of your library",
+    "of": 2,
+    "then": 114
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Gruff Triplets",
+     "Combat damage: 8 to divide. How much tramples over to Chulane, 9 life?",
+     "COMBAT_FIRST_STRIKE_DAMAGE"
+    ],
+    "say": "3",
+    "of": 6,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Cast Whirling Strike {1}{R}",
+    "of": 4,
+    "then": 116
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Whirling Strike",
+     "Choose targets",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Gruff Triplets 3/3 (yours, Battlefield) [blocked by Interdisciplinary Mascot, token]",
+    "of": 6,
+    "then": 117
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 118
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 119
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_FIRST_STRIKE_DAMAGE"
+    ],
+    "say": "Cast Torch the Tower with Bargain {R}, Sacrifice an artifact, enchantment or token",
+    "of": 3,
+    "then": 120
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Torch the Tower",
+     "Choose targets",
+     "COMBAT_FIRST_STRIKE_DAMAGE"
+    ],
+    "say": "Gavony Dawnguard 3/3 (Chulane's, Battlefield)",
+    "of": 6,
+    "then": 121
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "Torch the Tower",
+     "Sacrifice 1 to pay: Sacrifice an artifact, enchantment or token",
+     "COMBAT_FIRST_STRIKE_DAMAGE"
+    ],
+    "say": "Gruff Triplets {3}{G}{G}{G} — Creature - Satyr Warrior [First Strike, blocked by Interdisciplinary Mascot]",
+    "of": 2,
+    "then": 122
+   },
+   {
+    "ask": [
+     "confirm",
+     "Gavony Dawnguard",
+     "Pay to prevent an effect",
+     "COMBAT_FIRST_STRIKE_DAMAGE"
+    ],
+    "say": "Pay {1}",
+    "of": 2,
+    "then": 123
+   },
+   {
+    "ask": [
+     "confirm",
+     "",
+     "Scry 1: Plains",
+     "COMBAT_FIRST_STRIKE_DAMAGE"
+    ],
+    "say": "Keep Plains on top of your library",
+    "of": 2,
+    "then": 124
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Gruff Triplets",
+     "Combat damage: 8 to divide. How much tramples over to Chulane, 9 life?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "1",
+    "of": 3,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Cast Whirling Strike {1}{R}",
+    "of": 4,
+    "then": 126
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Whirling Strike",
+     "Choose targets",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Gruff Triplets 3/3 (yours, Battlefield) [blocked by Archive Dragon]",
+    "of": 6,
+    "then": 127
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 128
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Cast Torch the Tower with Bargain {R}, Sacrifice an artifact, enchantment or token",
+    "of": 3,
+    "then": 129
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Torch the Tower",
+     "Choose targets",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Archive Dragon 4/6 (Chulane's, Battlefield)",
+    "of": 6,
+    "then": 130
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "Torch the Tower",
+     "Sacrifice 1 to pay: Sacrifice an artifact, enchantment or token",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Gruff Triplets {3}{G}{G}{G} — Creature - Satyr Warrior [blocked by Gavony Dawnguard]",
+    "of": 2,
+    "then": 131
+   },
+   {
+    "ask": [
+     "confirm",
+     "Archive Dragon",
+     "Pay to prevent an effect",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pay {2}",
+    "of": 2,
+    "then": 132
+   },
+   {
+    "ask": [
+     "confirm",
+     "",
+     "Scry 1: Plains",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Keep Plains on top of your library",
+    "of": 2,
+    "then": 133
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Gruff Triplets",
+     "Combat damage: 8 to divide. How much tramples over to Chulane, 9 life?",
+     "COMBAT_FIRST_STRIKE_DAMAGE"
+    ],
+    "say": "3",
+    "of": 6,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Cast Whirling Strike {1}{R}",
+    "of": 4,
+    "then": 135
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Whirling Strike",
+     "Choose targets",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Gruff Triplets 3/3 (yours, Battlefield) [blocked by Archive Dragon and Gavony Dawnguard, token]",
+    "of": 6,
+    "then": 136
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 137
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 138
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Gruff Triplets",
+     "Combat damage: 5 to divide among the blockers. How much to Archive Dragon 4/6 (Chulane's, Battlefield) (lethal is 6)?",
+     "COMBAT_FIRST_STRIKE_DAMAGE"
+    ],
+    "say": "0",
+    "of": 6,
+    "then": 139
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_FIRST_STRIKE_DAMAGE"
+    ],
+    "say": "Cast Torch the Tower with Bargain {R}, Sacrifice an artifact, enchantment or token",
+    "of": 3,
+    "then": 140
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Torch the Tower",
+     "Choose targets",
+     "COMBAT_FIRST_STRIKE_DAMAGE"
+    ],
+    "say": "Interdisciplinary Mascot 9/9 (Chulane's, Battlefield)",
+    "of": 5,
+    "then": 141
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "Torch the Tower",
+     "Sacrifice 1 to pay: Sacrifice an artifact, enchantment or token",
+     "COMBAT_FIRST_STRIKE_DAMAGE"
+    ],
+    "say": "Gruff Triplets {3}{G}{G}{G} — Creature - Satyr Warrior [First Strike, blocked by Archive Dragon]",
+    "of": 2,
+    "then": 142
+   },
+   {
+    "ask": [
+     "confirm",
+     "Interdisciplinary Mascot",
+     "Pay to prevent an effect",
+     "COMBAT_FIRST_STRIKE_DAMAGE"
+    ],
+    "say": "Pay {3}",
+    "of": 2,
+    "then": 143
+   },
+   {
+    "ask": [
+     "confirm",
+     "",
+     "Scry 1: Plains",
+     "COMBAT_FIRST_STRIKE_DAMAGE"
+    ],
+    "say": "Keep Plains on top of your library",
+    "of": 2,
+    "then": 144
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Gruff Triplets",
+     "Combat damage: 8 to divide. How much tramples over to Chulane, 9 life?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "1",
+    "of": 3,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Cast Whirling Strike {1}{R}",
+    "of": 4,
+    "then": 146
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Whirling Strike",
+     "Choose targets",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Gruff Triplets 3/3 (yours, Battlefield) [unblocked]",
+    "of": 6,
+    "then": 147
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 148
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 149
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_FIRST_STRIKE_DAMAGE"
+    ],
+    "say": "Cast Torch the Tower with Bargain {R}, Sacrifice an artifact, enchantment or token",
+    "of": 3,
+    "then": 150
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Torch the Tower",
+     "Choose targets",
+     "COMBAT_FIRST_STRIKE_DAMAGE"
+    ],
+    "say": "Gavony Dawnguard 3/3 (Chulane's, Battlefield)",
+    "of": 6,
+    "then": 151
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "Torch the Tower",
+     "Sacrifice 1 to pay: Sacrifice an artifact, enchantment or token",
+     "COMBAT_FIRST_STRIKE_DAMAGE"
+    ],
+    "say": "Gruff Triplets {3}{G}{G}{G} — Creature - Satyr Warrior [blocked by Archive Dragon and Gavony Dawnguard and Interdisciplinary Mascot]",
+    "of": 2,
+    "then": 152
+   },
+   {
+    "ask": [
+     "confirm",
+     "Gavony Dawnguard",
+     "Pay to prevent an effect",
+     "COMBAT_FIRST_STRIKE_DAMAGE"
+    ],
+    "say": "Pay {1}",
+    "of": 2,
+    "then": 153
+   },
+   {
+    "ask": [
+     "confirm",
+     "",
+     "Scry 1: Plains",
+     "COMBAT_FIRST_STRIKE_DAMAGE"
+    ],
+    "say": "Keep Plains on top of your library",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Cast Whirling Strike {1}{R}",
+    "of": 4,
+    "then": 155
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Whirling Strike",
+     "Choose targets",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Gruff Triplets 3/3 (yours, Battlefield) [blocked by Archive Dragon and Gavony Dawnguard, token]",
+    "of": 6,
+    "then": 156
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 157
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 158
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Gruff Triplets",
+     "Combat damage: 5 to divide among the blockers. How much to Archive Dragon 4/6 (Chulane's, Battlefield) (lethal is 6)?",
+     "COMBAT_FIRST_STRIKE_DAMAGE"
+    ],
+    "say": "0",
+    "of": 6,
+    "then": 159
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_FIRST_STRIKE_DAMAGE"
+    ],
+    "say": "Cast Torch the Tower with Bargain {R}, Sacrifice an artifact, enchantment or token",
+    "of": 3,
+    "then": 160
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Torch the Tower",
+     "Choose targets",
+     "COMBAT_FIRST_STRIKE_DAMAGE"
+    ],
+    "say": "Interdisciplinary Mascot 9/9 (Chulane's, Battlefield)",
+    "of": 5,
+    "then": 161
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "Torch the Tower",
+     "Sacrifice 1 to pay: Sacrifice an artifact, enchantment or token",
+     "COMBAT_FIRST_STRIKE_DAMAGE"
+    ],
+    "say": "Gruff Triplets {3}{G}{G}{G} — Creature - Satyr Warrior [First Strike, blocked by Archive Dragon]",
+    "of": 2,
+    "then": 162
+   },
+   {
+    "ask": [
+     "confirm",
+     "Interdisciplinary Mascot",
+     "Pay to prevent an effect",
+     "COMBAT_FIRST_STRIKE_DAMAGE"
+    ],
+    "say": "Pay {3}",
+    "of": 2,
+    "then": 163
+   },
+   {
+    "ask": [
+     "confirm",
+     "",
+     "Scry 1: Plains",
+     "COMBAT_FIRST_STRIKE_DAMAGE"
+    ],
+    "say": "Keep Plains on top of your library",
+    "of": 2,
+    "then": 164
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Gruff Triplets",
+     "Combat damage: 8 to divide. How much tramples over to Chulane, 9 life?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "1",
+    "of": 3,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Cast Whirling Strike {1}{R}",
+    "of": 4,
+    "then": 166
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Whirling Strike",
+     "Choose targets",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Gruff Triplets 3/3 (yours, Battlefield) [unblocked]",
+    "of": 6,
+    "then": 167
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 168
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 169
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_FIRST_STRIKE_DAMAGE"
+    ],
+    "say": "Cast Torch the Tower with Bargain {R}, Sacrifice an artifact, enchantment or token",
+    "of": 3,
+    "then": 170
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Torch the Tower",
+     "Choose targets",
+     "COMBAT_FIRST_STRIKE_DAMAGE"
+    ],
+    "say": "Gavony Dawnguard 3/3 (Chulane's, Battlefield)",
+    "of": 6,
+    "then": 171
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "Torch the Tower",
+     "Sacrifice 1 to pay: Sacrifice an artifact, enchantment or token",
+     "COMBAT_FIRST_STRIKE_DAMAGE"
+    ],
+    "say": "Gruff Triplets {3}{G}{G}{G} — Creature - Satyr Warrior [blocked by Archive Dragon and Gavony Dawnguard]",
+    "of": 2,
+    "then": 172
+   },
+   {
+    "ask": [
+     "confirm",
+     "Gavony Dawnguard",
+     "Pay to prevent an effect",
+     "COMBAT_FIRST_STRIKE_DAMAGE"
+    ],
+    "say": "Pay {1}",
+    "of": 2,
+    "then": 173
+   },
+   {
+    "ask": [
+     "confirm",
+     "",
+     "Scry 1: Plains",
+     "COMBAT_FIRST_STRIKE_DAMAGE"
+    ],
+    "say": "Keep Plains on top of your library",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Cast Whirling Strike {1}{R}",
+    "of": 4,
+    "then": 175
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Whirling Strike",
+     "Choose targets",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Interdisciplinary Mascot 9/9 (Chulane's, Battlefield)",
+    "of": 6,
+    "then": 176
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 177
+   },
+   {
+    "ask": [
+     "confirm",
+     "Interdisciplinary Mascot",
+     "Pay to prevent an effect",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pay {3}",
+    "of": 2,
+    "then": 178
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 179
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 180
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_FIRST_STRIKE_DAMAGE"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 181
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_FIRST_STRIKE_DAMAGE"
+    ],
+    "say": "Cast Torch the Tower with Bargain {R}, Sacrifice an artifact, enchantment or token",
+    "of": 3,
+    "then": 182
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Torch the Tower",
+     "Choose targets",
+     "COMBAT_FIRST_STRIKE_DAMAGE"
+    ],
+    "say": "Interdisciplinary Mascot 11/9 (Chulane's, Battlefield)",
+    "of": 5,
+    "then": 183
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "Torch the Tower",
+     "Sacrifice 1 to pay: Sacrifice an artifact, enchantment or token",
+     "COMBAT_FIRST_STRIKE_DAMAGE"
+    ],
+    "say": "Gruff Triplets {3}{G}{G}{G} — Creature - Satyr Warrior [blocked by Archive Dragon]",
+    "of": 2,
+    "then": 184
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Gruff Triplets",
+     "Combat damage: 12 to divide. How much tramples over to Chulane, 9 life?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "9",
+    "of": 10,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Cast Whirling Strike {1}{R}",
+    "of": 4,
+    "then": 186
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Whirling Strike",
+     "Choose targets",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Gruff Triplets 3/3 (yours, Battlefield) [unblocked]",
+    "of": 6,
+    "then": 187
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 188
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Cast Torch the Tower with Bargain {R}, Sacrifice an artifact, enchantment or token",
+    "of": 3,
+    "then": 189
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Torch the Tower",
+     "Choose targets",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Archive Dragon 4/6 (Chulane's, Battlefield)",
+    "of": 6,
+    "then": 190
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "Torch the Tower",
+     "Sacrifice 1 to pay: Sacrifice an artifact, enchantment or token",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Gruff Triplets {3}{G}{G}{G} — Creature - Satyr Warrior [blocked by Gavony Dawnguard and Interdisciplinary Mascot]",
+    "of": 2,
+    "then": 191
+   },
+   {
+    "ask": [
+     "confirm",
+     "Archive Dragon",
+     "Pay to prevent an effect",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pay {2}",
+    "of": 2,
+    "then": 192
+   },
+   {
+    "ask": [
+     "confirm",
+     "",
+     "Scry 1: Plains",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Keep Plains on top of your library",
+    "of": 2,
+    "then": 193
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Gruff Triplets",
+     "Combat damage: 6 to divide. How much tramples over to Chulane, 1 life?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "3",
+    "of": 4,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Cast Whirling Strike {1}{R}",
+    "of": 4,
+    "then": 195
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Whirling Strike",
+     "Choose targets",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Gruff Triplets 3/3 (yours, Battlefield) [unblocked]",
+    "of": 6,
+    "then": 196
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 197
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 198
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_FIRST_STRIKE_DAMAGE"
+    ],
+    "say": "Cast Torch the Tower with Bargain {R}, Sacrifice an artifact, enchantment or token",
+    "of": 3,
+    "then": 199
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Torch the Tower",
+     "Choose targets",
+     "COMBAT_FIRST_STRIKE_DAMAGE"
+    ],
+    "say": "Gavony Dawnguard 3/3 (Chulane's, Battlefield)",
+    "of": 6,
+    "then": 200
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "Torch the Tower",
+     "Sacrifice 1 to pay: Sacrifice an artifact, enchantment or token",
+     "COMBAT_FIRST_STRIKE_DAMAGE"
+    ],
+    "say": "Gruff Triplets {3}{G}{G}{G} — Creature - Satyr Warrior [blocked by Archive Dragon and Interdisciplinary Mascot]",
+    "of": 2,
+    "then": 201
+   },
+   {
+    "ask": [
+     "confirm",
+     "Gavony Dawnguard",
+     "Pay to prevent an effect",
+     "COMBAT_FIRST_STRIKE_DAMAGE"
+    ],
+    "say": "Pay {1}",
+    "of": 2,
+    "then": 202
+   },
+   {
+    "ask": [
+     "confirm",
+     "",
+     "Scry 1: Plains",
+     "COMBAT_FIRST_STRIKE_DAMAGE"
+    ],
+    "say": "Keep Plains on top of your library",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Cast Whirling Strike {1}{R}",
+    "of": 4,
+    "then": 204
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Whirling Strike",
+     "Choose targets",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Gruff Triplets 3/3 (yours, Battlefield) [unblocked]",
+    "of": 6,
+    "then": 205
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 206
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 207
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_FIRST_STRIKE_DAMAGE"
+    ],
+    "say": "Cast Torch the Tower with Bargain {R}, Sacrifice an artifact, enchantment or token",
+    "of": 3,
+    "then": 208
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Torch the Tower",
+     "Choose targets",
+     "COMBAT_FIRST_STRIKE_DAMAGE"
+    ],
+    "say": "Gavony Dawnguard 3/3 (Chulane's, Battlefield)",
+    "of": 6,
+    "then": 209
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "Torch the Tower",
+     "Sacrifice 1 to pay: Sacrifice an artifact, enchantment or token",
+     "COMBAT_FIRST_STRIKE_DAMAGE"
+    ],
+    "say": "Gruff Triplets {3}{G}{G}{G} — Creature - Satyr Warrior [blocked by Archive Dragon]",
+    "of": 2,
+    "then": 210
+   },
+   {
+    "ask": [
+     "confirm",
+     "Gavony Dawnguard",
+     "Pay to prevent an effect",
+     "COMBAT_FIRST_STRIKE_DAMAGE"
+    ],
+    "say": "Pay {1}",
+    "of": 2,
+    "then": 211
+   },
+   {
+    "ask": [
+     "confirm",
+     "",
+     "Scry 1: Plains",
+     "COMBAT_FIRST_STRIKE_DAMAGE"
+    ],
+    "say": "Keep Plains on top of your library",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Cast Whirling Strike {1}{R}",
+    "of": 4,
+    "then": 213
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Whirling Strike",
+     "Choose targets",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Gruff Triplets 3/3 (yours, Battlefield) [blocked by Gavony Dawnguard, token]",
+    "of": 6,
+    "then": 214
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 215
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 216
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Gruff Triplets",
+     "Combat damage: 5 to divide. How much tramples over to Chulane, 9 life?",
+     "COMBAT_FIRST_STRIKE_DAMAGE"
+    ],
+    "say": "0",
+    "of": 3,
+    "then": 217
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_FIRST_STRIKE_DAMAGE"
+    ],
+    "say": "Cast Torch the Tower with Bargain {R}, Sacrifice an artifact, enchantment or token",
+    "of": 3,
+    "then": 218
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Torch the Tower",
+     "Choose targets",
+     "COMBAT_FIRST_STRIKE_DAMAGE"
+    ],
+    "say": "Interdisciplinary Mascot 9/9 (Chulane's, Battlefield)",
+    "of": 5,
+    "then": 219
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "Torch the Tower",
+     "Sacrifice 1 to pay: Sacrifice an artifact, enchantment or token",
+     "COMBAT_FIRST_STRIKE_DAMAGE"
+    ],
+    "say": "Gruff Triplets {3}{G}{G}{G} — Creature - Satyr Warrior [First Strike, blocked]",
+    "of": 2,
+    "then": 220
+   },
+   {
+    "ask": [
+     "confirm",
+     "Interdisciplinary Mascot",
+     "Pay to prevent an effect",
+     "COMBAT_FIRST_STRIKE_DAMAGE"
+    ],
+    "say": "Pay {3}",
+    "of": 2,
+    "then": 221
+   },
+   {
+    "ask": [
+     "confirm",
+     "",
+     "Scry 1: Plains",
+     "COMBAT_FIRST_STRIKE_DAMAGE"
+    ],
+    "say": "Keep Plains on top of your library",
+    "of": 2,
+    "then": 222
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Gruff Triplets",
+     "Combat damage: 8 to divide. How much tramples over to Chulane, 9 life?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "1",
+    "of": 3,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Cast Whirling Strike {1}{R}",
+    "of": 4,
+    "then": 224
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Whirling Strike",
+     "Choose targets",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Gruff Triplets 3/3 (yours, Battlefield) [unblocked]",
+    "of": 6,
+    "then": 225
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 226
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 227
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_FIRST_STRIKE_DAMAGE"
+    ],
+    "say": "Cast Torch the Tower with Bargain {R}, Sacrifice an artifact, enchantment or token",
+    "of": 3,
+    "then": 228
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Torch the Tower",
+     "Choose targets",
+     "COMBAT_FIRST_STRIKE_DAMAGE"
+    ],
+    "say": "Gavony Dawnguard 3/3 (Chulane's, Battlefield)",
+    "of": 6,
+    "then": 229
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "Torch the Tower",
+     "Sacrifice 1 to pay: Sacrifice an artifact, enchantment or token",
+     "COMBAT_FIRST_STRIKE_DAMAGE"
+    ],
+    "say": "Gruff Triplets {3}{G}{G}{G} — Creature - Satyr Warrior [blocked by Gavony Dawnguard and Interdisciplinary Mascot]",
+    "of": 2,
+    "then": 230
+   },
+   {
+    "ask": [
+     "confirm",
+     "Gavony Dawnguard",
+     "Pay to prevent an effect",
+     "COMBAT_FIRST_STRIKE_DAMAGE"
+    ],
+    "say": "Pay {1}",
+    "of": 2,
+    "then": 231
+   },
+   {
+    "ask": [
+     "confirm",
+     "",
+     "Scry 1: Plains",
+     "COMBAT_FIRST_STRIKE_DAMAGE"
+    ],
+    "say": "Keep Plains on top of your library",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Cast Whirling Strike {1}{R}",
+    "of": 4,
+    "then": 233
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Whirling Strike",
+     "Choose targets",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Gruff Triplets 3/3 (yours, Battlefield) [unblocked]",
+    "of": 6,
+    "then": 234
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 235
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 236
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_FIRST_STRIKE_DAMAGE"
+    ],
+    "say": "Cast Torch the Tower with Bargain {R}, Sacrifice an artifact, enchantment or token",
+    "of": 3,
+    "then": 237
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Torch the Tower",
+     "Choose targets",
+     "COMBAT_FIRST_STRIKE_DAMAGE"
+    ],
+    "say": "Gavony Dawnguard 3/3 (Chulane's, Battlefield)",
+    "of": 6,
+    "then": 238
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "Torch the Tower",
+     "Sacrifice 1 to pay: Sacrifice an artifact, enchantment or token",
+     "COMBAT_FIRST_STRIKE_DAMAGE"
+    ],
+    "say": "Gruff Triplets {3}{G}{G}{G} — Creature - Satyr Warrior [blocked by Interdisciplinary Mascot]",
+    "of": 2,
+    "then": 239
+   },
+   {
+    "ask": [
+     "confirm",
+     "Gavony Dawnguard",
+     "Pay to prevent an effect",
+     "COMBAT_FIRST_STRIKE_DAMAGE"
+    ],
+    "say": "Pay {1}",
+    "of": 2,
+    "then": 240
+   },
+   {
+    "ask": [
+     "confirm",
+     "",
+     "Scry 1: Plains",
+     "COMBAT_FIRST_STRIKE_DAMAGE"
+    ],
+    "say": "Keep Plains on top of your library",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Cast Whirling Strike {1}{R}",
+    "of": 4,
+    "then": 242
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Whirling Strike",
+     "Choose targets",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Gruff Triplets 3/3 (yours, Battlefield) [unblocked]",
+    "of": 6,
+    "then": 243
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 244
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 245
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_FIRST_STRIKE_DAMAGE"
+    ],
+    "say": "Cast Torch the Tower {R}",
+    "of": 3,
+    "then": 246
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Torch the Tower",
+     "Choose targets",
+     "COMBAT_FIRST_STRIKE_DAMAGE"
+    ],
+    "say": "Gavony Dawnguard 3/3 (Chulane's, Battlefield)",
+    "of": 6,
+    "then": 247
+   },
+   {
+    "ask": [
+     "confirm",
+     "Gavony Dawnguard",
+     "Pay to prevent an effect",
+     "COMBAT_FIRST_STRIKE_DAMAGE"
+    ],
+    "say": "Pay {1}",
+    "of": 2,
+    "then": 248
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Gruff Triplets",
+     "Combat damage: 3 to divide. How much tramples over to Chulane, 4 life?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "1",
+    "of": 3,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Cast Whirling Strike {1}{R}",
+    "of": 4,
+    "then": 250
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Whirling Strike",
+     "Choose targets",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Gruff Triplets 3/3 (yours, Battlefield) [token, unblocked] (2 copies)",
+    "of": 5,
+    "then": 251
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 252
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 253
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_FIRST_STRIKE_DAMAGE"
+    ],
+    "say": "Cast Torch the Tower with Bargain {R}, Sacrifice an artifact, enchantment or token",
+    "of": 3,
+    "then": 254
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Torch the Tower",
+     "Choose targets",
+     "COMBAT_FIRST_STRIKE_DAMAGE"
+    ],
+    "say": "Gavony Dawnguard 3/3 (Chulane's, Battlefield)",
+    "of": 6,
+    "then": 255
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "Torch the Tower",
+     "Sacrifice 1 to pay: Sacrifice an artifact, enchantment or token",
+     "COMBAT_FIRST_STRIKE_DAMAGE"
+    ],
+    "say": "Gruff Triplets {3}{G}{G}{G} — Creature - Satyr Warrior [First Strike]",
+    "of": 2,
+    "then": 256
+   },
+   {
+    "ask": [
+     "confirm",
+     "Gavony Dawnguard",
+     "Pay to prevent an effect",
+     "COMBAT_FIRST_STRIKE_DAMAGE"
+    ],
+    "say": "Pay {1}",
+    "of": 2,
+    "then": 257
+   },
+   {
+    "ask": [
+     "confirm",
+     "",
+     "Scry 1: Plains",
+     "COMBAT_FIRST_STRIKE_DAMAGE"
+    ],
+    "say": "Keep Plains on top of your library",
+    "of": 2,
+    "then": 258
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Gruff Triplets",
+     "Combat damage: 8 to divide among the blockers. How much to Archive Dragon 4/6 (Chulane's, Battlefield) (lethal is 6)?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "0",
+    "of": 9,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Cast Whirling Strike {1}{R}",
+    "of": 4,
+    "then": 260
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Whirling Strike",
+     "Choose targets",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Gruff Triplets 3/3 (yours, Battlefield) [blocked by Archive Dragon]",
+    "of": 6,
+    "then": 261
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 262
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Cast Torch the Tower with Bargain {R}, Sacrifice an artifact, enchantment or token",
+    "of": 3,
+    "then": 263
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Torch the Tower",
+     "Choose targets",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Archive Dragon 4/6 (Chulane's, Battlefield)",
+    "of": 6,
+    "then": 264
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "Torch the Tower",
+     "Sacrifice 1 to pay: Sacrifice an artifact, enchantment or token",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Gruff Triplets {3}{G}{G}{G} — Creature - Satyr Warrior [blocked by Interdisciplinary Mascot]",
+    "of": 2,
+    "then": 265
+   },
+   {
+    "ask": [
+     "confirm",
+     "Archive Dragon",
+     "Pay to prevent an effect",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pay {2}",
+    "of": 2,
+    "then": 266
+   },
+   {
+    "ask": [
+     "confirm",
+     "",
+     "Scry 1: Plains",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Keep Plains on top of your library",
+    "of": 2,
+    "then": 267
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Gruff Triplets",
+     "Combat damage: 8 to divide. How much tramples over to Chulane, 9 life?",
+     "COMBAT_FIRST_STRIKE_DAMAGE"
+    ],
+    "say": "3",
+    "of": 6,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Cast Whirling Strike {1}{R}",
+    "of": 4,
+    "then": 269
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Whirling Strike",
+     "Choose targets",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Gruff Triplets 3/3 (yours, Battlefield) [blocked by Archive Dragon]",
+    "of": 5,
+    "then": 270
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 271
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Cast Torch the Tower with Bargain {R}, Sacrifice an artifact, enchantment or token",
+    "of": 3,
+    "then": 272
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Torch the Tower",
+     "Choose targets",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Archive Dragon 4/6 (Chulane's, Battlefield)",
+    "of": 5,
+    "then": 273
+   },
+   {
+    "ask": [
+     "confirm",
+     "Archive Dragon",
+     "Pay to prevent an effect",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pay {2}",
+    "of": 2,
+    "then": 274
+   },
+   {
+    "ask": [
+     "confirm",
+     "",
+     "Scry 1: Plains",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Keep Plains on top of your library",
+    "of": 2,
+    "then": 275
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Gruff Triplets",
+     "Combat damage: 8 to divide. How much tramples over to Chulane, 9 life?",
+     "COMBAT_FIRST_STRIKE_DAMAGE"
+    ],
+    "say": "3",
+    "of": 6,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Cast Whirling Strike {1}{R}",
+    "of": 4,
+    "then": 277
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Whirling Strike",
+     "Choose targets",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Gruff Triplets 3/3 (yours, Battlefield) [blocked by Archive Dragon, token]",
+    "of": 6,
+    "then": 278
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 279
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 280
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_FIRST_STRIKE_DAMAGE"
+    ],
+    "say": "Cast Torch the Tower with Bargain {R}, Sacrifice an artifact, enchantment or token",
+    "of": 3,
+    "then": 281
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Torch the Tower",
+     "Choose targets",
+     "COMBAT_FIRST_STRIKE_DAMAGE"
+    ],
+    "say": "Interdisciplinary Mascot 9/9 (Chulane's, Battlefield)",
+    "of": 6,
+    "then": 282
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "Torch the Tower",
+     "Sacrifice 1 to pay: Sacrifice an artifact, enchantment or token",
+     "COMBAT_FIRST_STRIKE_DAMAGE"
+    ],
+    "say": "Gruff Triplets {3}{G}{G}{G} — Creature - Satyr Warrior [First Strike, blocked by Archive Dragon]",
+    "of": 2,
+    "then": 283
+   },
+   {
+    "ask": [
+     "confirm",
+     "Interdisciplinary Mascot",
+     "Pay to prevent an effect",
+     "COMBAT_FIRST_STRIKE_DAMAGE"
+    ],
+    "say": "Pay {3}",
+    "of": 2,
+    "then": 284
+   },
+   {
+    "ask": [
+     "confirm",
+     "",
+     "Scry 1: Plains",
+     "COMBAT_FIRST_STRIKE_DAMAGE"
+    ],
+    "say": "Keep Plains on top of your library",
+    "of": 2,
+    "then": 285
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Gruff Triplets",
+     "Combat damage: 8 to divide. How much tramples over to Chulane, 9 life?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "1",
+    "of": 3,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Cast Whirling Strike {1}{R}",
+    "of": 4,
+    "then": 287
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Whirling Strike",
+     "Choose targets",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Gruff Triplets 3/3 (yours, Battlefield) [unblocked]",
+    "of": 6,
+    "then": 288
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 289
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 290
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_FIRST_STRIKE_DAMAGE"
+    ],
+    "say": "Cast Torch the Tower with Bargain {R}, Sacrifice an artifact, enchantment or token",
+    "of": 3,
+    "then": 291
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Torch the Tower",
+     "Choose targets",
+     "COMBAT_FIRST_STRIKE_DAMAGE"
+    ],
+    "say": "Gavony Dawnguard 3/3 (Chulane's, Battlefield)",
+    "of": 6,
+    "then": 292
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "Torch the Tower",
+     "Sacrifice 1 to pay: Sacrifice an artifact, enchantment or token",
+     "COMBAT_FIRST_STRIKE_DAMAGE"
+    ],
+    "say": "Gruff Triplets {3}{G}{G}{G} — Creature - Satyr Warrior [blocked by Archive Dragon and Interdisciplinary Mascot]",
+    "of": 2,
+    "then": 293
+   },
+   {
+    "ask": [
+     "confirm",
+     "Gavony Dawnguard",
+     "Pay to prevent an effect",
+     "COMBAT_FIRST_STRIKE_DAMAGE"
+    ],
+    "say": "Pay {1}",
+    "of": 2,
+    "then": 294
+   },
+   {
+    "ask": [
+     "confirm",
+     "",
+     "Scry 1: Plains",
+     "COMBAT_FIRST_STRIKE_DAMAGE"
+    ],
+    "say": "Keep Plains on top of your library",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Cast Whirling Strike {1}{R}",
+    "of": 4,
+    "then": 296
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Whirling Strike",
+     "Choose targets",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Gruff Triplets 3/3 (yours, Battlefield) [unblocked]",
+    "of": 6,
+    "then": 297
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 298
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Cast Torch the Tower with Bargain {R}, Sacrifice an artifact, enchantment or token",
+    "of": 3,
+    "then": 299
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Torch the Tower",
+     "Choose targets",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Archive Dragon 4/6 (Chulane's, Battlefield)",
+    "of": 6,
+    "then": 300
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "Torch the Tower",
+     "Sacrifice 1 to pay: Sacrifice an artifact, enchantment or token",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Gruff Triplets {3}{G}{G}{G} — Creature - Satyr Warrior [blocked by Interdisciplinary Mascot]",
+    "of": 2,
+    "then": 301
+   },
+   {
+    "ask": [
+     "confirm",
+     "Archive Dragon",
+     "Pay to prevent an effect",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pay {2}",
+    "of": 2,
+    "then": 302
+   },
+   {
+    "ask": [
+     "confirm",
+     "",
+     "Scry 1: Plains",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Keep Plains on top of your library",
+    "of": 2,
+    "then": 303
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Gruff Triplets",
+     "Combat damage: 6 to divide. How much tramples over to Chulane, 1 life?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "3",
+    "of": 4,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Cast Whirling Strike {1}{R}",
+    "of": 4,
+    "then": 305
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Whirling Strike",
+     "Choose targets",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Gruff Triplets 3/3 (yours, Battlefield) [unblocked]",
+    "of": 6,
+    "then": 306
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 307
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 308
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_FIRST_STRIKE_DAMAGE"
+    ],
+    "say": "Cast Torch the Tower with Bargain {R}, Sacrifice an artifact, enchantment or token",
+    "of": 3,
+    "then": 309
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Torch the Tower",
+     "Choose targets",
+     "COMBAT_FIRST_STRIKE_DAMAGE"
+    ],
+    "say": "Gavony Dawnguard 3/3 (Chulane's, Battlefield)",
+    "of": 6,
+    "then": 310
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "Torch the Tower",
+     "Sacrifice 1 to pay: Sacrifice an artifact, enchantment or token",
+     "COMBAT_FIRST_STRIKE_DAMAGE"
+    ],
+    "say": "Gruff Triplets {3}{G}{G}{G} — Creature - Satyr Warrior [blocked by Archive Dragon]",
+    "of": 2,
+    "then": 311
+   },
+   {
+    "ask": [
+     "confirm",
+     "Gavony Dawnguard",
+     "Pay to prevent an effect",
+     "COMBAT_FIRST_STRIKE_DAMAGE"
+    ],
+    "say": "Pay {1}",
+    "of": 2,
+    "then": 312
+   },
+   {
+    "ask": [
+     "confirm",
+     "",
+     "Scry 1: Plains",
+     "COMBAT_FIRST_STRIKE_DAMAGE"
+    ],
+    "say": "Keep Plains on top of your library",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Cast Whirling Strike {1}{R}",
+    "of": 4,
+    "then": 314
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Whirling Strike",
+     "Choose targets",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Gruff Triplets 3/3 (yours, Battlefield) [token, unblocked] (2 copies)",
+    "of": 5,
+    "then": 315
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 316
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 317
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_FIRST_STRIKE_DAMAGE"
+    ],
+    "say": "Cast Torch the Tower with Bargain {R}, Sacrifice an artifact, enchantment or token",
+    "of": 3,
+    "then": 318
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Torch the Tower",
+     "Choose targets",
+     "COMBAT_FIRST_STRIKE_DAMAGE"
+    ],
+    "say": "Gavony Dawnguard 3/3 (Chulane's, Battlefield)",
+    "of": 6,
+    "then": 319
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "Torch the Tower",
+     "Sacrifice 1 to pay: Sacrifice an artifact, enchantment or token",
+     "COMBAT_FIRST_STRIKE_DAMAGE"
+    ],
+    "say": "Gruff Triplets {3}{G}{G}{G} — Creature - Satyr Warrior [First Strike]",
+    "of": 2,
+    "then": 320
+   },
+   {
+    "ask": [
+     "confirm",
+     "Gavony Dawnguard",
+     "Pay to prevent an effect",
+     "COMBAT_FIRST_STRIKE_DAMAGE"
+    ],
+    "say": "Pay {1}",
+    "of": 2,
+    "then": 321
+   },
+   {
+    "ask": [
+     "confirm",
+     "",
+     "Scry 1: Plains",
+     "COMBAT_FIRST_STRIKE_DAMAGE"
+    ],
+    "say": "Keep Plains on top of your library",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Cast Whirling Strike {1}{R}",
+    "of": 4,
+    "then": 323
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Whirling Strike",
+     "Choose targets",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Gruff Triplets 3/3 (yours, Battlefield) [unblocked]",
+    "of": 6,
+    "then": 324
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 325
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 326
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_FIRST_STRIKE_DAMAGE"
+    ],
+    "say": "Cast Torch the Tower with Bargain {R}, Sacrifice an artifact, enchantment or token",
+    "of": 3,
+    "then": 327
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Torch the Tower",
+     "Choose targets",
+     "COMBAT_FIRST_STRIKE_DAMAGE"
+    ],
+    "say": "Gavony Dawnguard 3/3 (Chulane's, Battlefield)",
+    "of": 6,
+    "then": 328
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "Torch the Tower",
+     "Sacrifice 1 to pay: Sacrifice an artifact, enchantment or token",
+     "COMBAT_FIRST_STRIKE_DAMAGE"
+    ],
+    "say": "Gruff Triplets {3}{G}{G}{G} — Creature - Satyr Warrior [blocked by Interdisciplinary Mascot]",
+    "of": 2,
+    "then": 329
+   },
+   {
+    "ask": [
+     "confirm",
+     "Gavony Dawnguard",
+     "Pay to prevent an effect",
+     "COMBAT_FIRST_STRIKE_DAMAGE"
+    ],
+    "say": "Pay {1}",
+    "of": 2,
+    "then": 330
+   },
+   {
+    "ask": [
+     "confirm",
+     "",
+     "Scry 1: Plains",
+     "COMBAT_FIRST_STRIKE_DAMAGE"
+    ],
+    "say": "Keep Plains on top of your library",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pass priority",
+    "of": 4,
+    "then": -1
+   }
+  ],
+  "cards": [
+   "Torch the Tower",
+   "Whirling Strike"
+  ],
+  "library": "shown",
+  "runs": 108,
+  "opponents_questions": 1,
+  "whole": true
+ },
+ "source": {
+  "published": "Possibility Storm - Wilds of Eldraine #02",
+  "url": "https://i2.wp.com/www.possibilitystorm.com/wp-content/uploads/2023/09/latest-1-scaled.jpg?ssl=1"
+ },
+ "position": {
+  "names": [
+   "Xenagos",
+   "Chulane"
+  ],
+  "round": 6,
+  "board": [
+   "turn=1",
+   "activeplayer=p0",
+   "activephase=MAIN1",
+   "p0life=20",
+   "p0hand=Whirling Strike;Burn Down the House;Torch the Tower",
+   "p0battlefield=Gruff Triplets;Copperline Gorge;Copperline Gorge;Copperline Gorge;Mountain;Mountain;Mountain",
+   "p1life=9",
+   "p1battlefield=Gavony Dawnguard|NoETBTrigs;Archive Dragon;Interdisciplinary Mascot|Counters:P1P1=4",
+   "removesummoningsickness=true",
+   "p0precast=Gruff Triplets:CustomScript:DB$ CopyPermanent | Defined$ Self | NumCopies$ 2",
+   "p0library=Plains;Island;Swamp;Mountain;Forest;Plains;Island;Swamp;Mountain;Forest;Plains;Island;Swamp;Mountain;Forest;Plains;Island;Swamp;Mountain;Forest",
+   "p1library=Plains;Island;Swamp;Mountain;Forest;Plains;Island;Swamp;Mountain;Forest;Plains;Island;Swamp;Mountain;Forest;Plains;Island;Swamp;Mountain;Forest",
+   "p0command=Xenagos, God of Revels|IsCommander",
+   "p1command=Chulane, Teller of Tales|IsCommander"
+  ],
+  "copies": [],
+  "commander_damage": [],
+  "commander_casts": [
+   {
+    "owner": 0,
+    "commander": "Xenagos, God of Revels",
+    "n": 4
+   },
+   {
+    "owner": 1,
+    "commander": "Chulane, Teller of Tales",
+    "n": 4
+   }
+  ]
+ }
+}

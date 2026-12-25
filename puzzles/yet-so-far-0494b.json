@@ -381,11 +381,11 @@
   "random_wins_unopposed": "12/20"
  },
  "measure": {
-  "score": 1.6,
-  "bits": 1.0,
+  "score": 0.0,
+  "bits": 0.0,
   "decisions": 18,
-  "losing": 1,
-  "trapped": 1,
+  "losing": 0,
+  "trapped": 0,
   "plays": 10,
   "forks": 0,
   "first": [

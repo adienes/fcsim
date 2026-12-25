@@ -1,0 +1,720 @@
+{
+ "id": "possibility-storm-dominaria-4342e",
+ "scored": "won if the game is won before an opponent takes a turn, or by its draw from an empty library",
+ "to_move": "Rafiq of the Many",
+ "commander": [
+  "Rafiq of the Many"
+ ],
+ "theme": "Possibility Storm - Dominaria #09",
+ "shown": {
+  "hands": true,
+  "library": true
+ },
+ "view": {
+  "turn": 1,
+  "round": 6,
+  "phase": "MAIN1",
+  "active_player": "Rafiq of the Many",
+  "priority_player": "Rafiq of the Many",
+  "viewer": "Rafiq of the Many",
+  "is_your_turn": true,
+  "players": [
+   {
+    "name": "Rafiq of the Many",
+    "life": 20,
+    "alive": true,
+    "hand_count": 4,
+    "library_count": 20,
+    "lands_played_this_turn": 0,
+    "max_land_plays": 1,
+    "command_zone": [
+     {
+      "id": 36,
+      "name": "Rafiq of the Many",
+      "mana_cost": "{1}{G}{W}{U}",
+      "mana_value": 4,
+      "types": "Legendary Creature - Human Knight",
+      "is_commander": true,
+      "times_cast": 4,
+      "text": "Exalted (Whenever a creature you control attacks alone, that creature gets +1/+1 until end of turn.)\\nWhenever a creature you control attacks alone, it gains double strike until end of turn."
+     }
+    ],
+    "battlefield": [
+     {
+      "id": 26,
+      "name": "Deep Freeze",
+      "types": "Enchantment - Aura",
+      "text": "Enchant creature\\nEnchanted creature has base power and toughness 0/4, has defender, loses all other abilities, and is a blue Wall in addition to its other colors and types.",
+      "attached_to": "Lyra Dawnbringer",
+      "attached_to_id": 62,
+      "keywords": [
+       "Enchant creature"
+      ]
+     },
+     {
+      "id": 27,
+      "name": "Slippery Scoundrel",
+      "types": "Creature - Human Pirate",
+      "text": "Ascend (If you control ten or more permanents, you get the city's blessing for the rest of the game.)\\nAs long as you have the city's blessing, Slippery Scoundrel has hexproof and can't be blocked.",
+      "power": 2,
+      "toughness": 2,
+      "keywords": [
+       "Ascend",
+       "Hexproof"
+      ]
+     },
+     {
+      "id": 28,
+      "name": "Rhonas's Stalwart",
+      "types": "Creature - Human Warrior",
+      "text": "You may exert Rhonas's Stalwart as it attacks. When you do, it gets +1/+1 until end of turn and can't be blocked by creatures with power 2 or less this turn. (An exerted creature won't untap during your next untap step.)",
+      "power": 2,
+      "toughness": 2
+     },
+     {
+      "id": 29,
+      "name": "Plains",
+      "types": "Basic Land - Plains",
+      "text": "({T}: Add {W}.)"
+     },
+     {
+      "id": 30,
+      "name": "Hinterland Harbor",
+      "types": "Land",
+      "text": "Hinterland Harbor enters tapped unless you control a Forest or an Island.\\n{T}: Add {G} or {U}."
+     },
+     {
+      "id": 31,
+      "name": "Hinterland Harbor",
+      "types": "Land",
+      "text": "Hinterland Harbor enters tapped unless you control a Forest or an Island.\\n{T}: Add {G} or {U}."
+     },
+     {
+      "id": 32,
+      "name": "Hinterland Harbor",
+      "types": "Land",
+      "text": "Hinterland Harbor enters tapped unless you control a Forest or an Island.\\n{T}: Add {G} or {U}."
+     },
+     {
+      "id": 33,
+      "name": "Glacial Fortress",
+      "types": "Land",
+      "text": "Glacial Fortress enters tapped unless you control a Plains or an Island.\\n{T}: Add {W} or {U}."
+     },
+     {
+      "id": 34,
+      "name": "Glacial Fortress",
+      "types": "Land",
+      "text": "Glacial Fortress enters tapped unless you control a Plains or an Island.\\n{T}: Add {W} or {U}."
+     },
+     {
+      "id": 35,
+      "name": "Glacial Fortress",
+      "types": "Land",
+      "text": "Glacial Fortress enters tapped unless you control a Plains or an Island.\\n{T}: Add {W} or {U}."
+     }
+    ],
+    "lands_total": 7,
+    "lands_untapped": 7,
+    "mana_available": 7,
+    "mana_sources": [
+     "Plains: {T}: Add {W}.",
+     "Hinterland Harbor: {T}: Add {G} or {U}.",
+     "Hinterland Harbor: {T}: Add {G} or {U}.",
+     "Hinterland Harbor: {T}: Add {G} or {U}.",
+     "Glacial Fortress: {T}: Add {W} or {U}.",
+     "Glacial Fortress: {T}: Add {W} or {U}.",
+     "Glacial Fortress: {T}: Add {W} or {U}."
+    ],
+    "graveyard": [],
+    "graveyard_count": 0,
+    "exile": [
+     "Thrashing Brontodon"
+    ],
+    "known_library": [
+     {
+      "name": "Plains",
+      "from_top": 1
+     },
+     {
+      "name": "Forest",
+      "from_bottom": 1
+     },
+     {
+      "name": "Island",
+      "from_top": 2
+     },
+     {
+      "name": "Mountain",
+      "from_bottom": 2
+     },
+     {
+      "name": "Swamp",
+      "from_top": 3
+     },
+     {
+      "name": "Swamp",
+      "from_bottom": 3
+     },
+     {
+      "name": "Mountain",
+      "from_top": 4
+     },
+     {
+      "name": "Island",
+      "from_bottom": 4
+     },
+     {
+      "name": "Forest",
+      "from_top": 5
+     },
+     {
+      "name": "Plains",
+      "from_bottom": 5
+     },
+     {
+      "name": "Plains",
+      "from_top": 6
+     },
+     {
+      "name": "Forest",
+      "from_bottom": 6
+     },
+     {
+      "name": "Island",
+      "from_top": 7
+     },
+     {
+      "name": "Mountain",
+      "from_bottom": 7
+     },
+     {
+      "name": "Swamp",
+      "from_top": 8
+     },
+     {
+      "name": "Swamp",
+      "from_bottom": 8
+     },
+     {
+      "name": "Mountain",
+      "from_top": 9
+     },
+     {
+      "name": "Island",
+      "from_bottom": 9
+     },
+     {
+      "name": "Forest",
+      "from_top": 10
+     },
+     {
+      "name": "Plains",
+      "from_bottom": 10
+     }
+    ]
+   },
+   {
+    "name": "Azusa",
+    "life": 2,
+    "alive": true,
+    "hand_count": 0,
+    "library_count": 20,
+    "lands_played_this_turn": 0,
+    "max_land_plays": 1,
+    "command_zone": [
+     {
+      "id": 64,
+      "name": "Azusa, Lost but Seeking",
+      "mana_cost": "{2}{G}",
+      "mana_value": 3,
+      "types": "Legendary Creature - Human Monk",
+      "is_commander": true,
+      "times_cast": 4,
+      "text": "You may play two additional lands on each of your turns."
+     }
+    ],
+    "battlefield": [
+     {
+      "id": 60,
+      "name": "Evra, Halcyon Witness",
+      "types": "Legendary Creature - Avatar",
+      "text": "Lifelink\\n{4}: Exchange your life total with Evra, Halcyon Witness's power.",
+      "power": 4,
+      "toughness": 4,
+      "keywords": [
+       "Lifelink"
+      ]
+     },
+     {
+      "id": 61,
+      "name": "Ninth Bridge Patrol",
+      "types": "Creature - Dwarf Soldier",
+      "text": "Whenever another creature you control leaves the battlefield, put a +1/+1 counter on Ninth Bridge Patrol.",
+      "power": 2,
+      "toughness": 2,
+      "counters": {
+       "+1/+1": 1
+      }
+     },
+     {
+      "id": 62,
+      "name": "Lyra Dawnbringer",
+      "types": "Legendary Creature - Angel Wall",
+      "text": "Flying, first strike, lifelink\\nOther Angels you control get +1/+1 and have lifelink.",
+      "power": 0,
+      "toughness": 4,
+      "keywords": [
+       "Defender"
+      ]
+     },
+     {
+      "id": 63,
+      "name": "Cast Out",
+      "types": "Enchantment",
+      "text": "Flash\\nWhen Cast Out enters, exile target nonland permanent an opponent controls until Cast Out leaves the battlefield.\\nCycling {W} ({W}, Discard this card: Draw a card.)",
+      "keywords": [
+       "Flash",
+       "Cycling {W}"
+      ]
+     }
+    ],
+    "lands_total": 0,
+    "lands_untapped": 0,
+    "mana_available": 4,
+    "graveyard": [],
+    "graveyard_count": 0,
+    "mana_pool": "4C (total 4)"
+   }
+  ],
+  "hand": [
+   {
+    "id": 1,
+    "name": "Demystify",
+    "mana_cost": "{W}",
+    "mana_value": 1,
+    "types": "Instant",
+    "oracle_text": "Destroy target enchantment."
+   },
+   {
+    "id": 2,
+    "name": "Ixalan's Binding",
+    "mana_cost": "{3}{W}",
+    "mana_value": 4,
+    "types": "Enchantment",
+    "oracle_text": "When Ixalan's Binding enters, exile target nonland permanent an opponent controls until Ixalan's Binding leaves the battlefield.\\nYour opponents can't cast spells with the same name as the exiled card."
+   },
+   {
+    "id": 3,
+    "name": "Nissa, Vital Force",
+    "mana_cost": "{3}{G}{G}",
+    "mana_value": 5,
+    "types": "Legendary Planeswalker - Nissa",
+    "oracle_text": "[+1]: Untap target land you control. Until your next turn, it becomes a 5/5 Elemental creature with haste. It's still a land.\\n[-3]: Return target permanent card from your graveyard to your hand.\\n[-6]: You get an emblem with \"Whenever a land you control enters, you may draw a card.\""
+   },
+   {
+    "id": 4,
+    "name": "Dive Down",
+    "mana_cost": "{U}",
+    "mana_value": 1,
+    "types": "Instant",
+    "oracle_text": "Target creature you control gets +0/+3 and gains hexproof until end of turn. (It can't be the target of spells or abilities your opponents control.)"
+   }
+  ],
+  "stack": [],
+  "recent_log": [],
+  "log_size": 10
+ },
+ "kind": {
+  "opponents": 1,
+  "their_life": {
+   "Azusa": 2
+  },
+  "won_by": [
+   "combat damage"
+  ],
+  "plays": 3,
+  "questions": 12,
+  "extra_turns": 0,
+  "shuffles": 0,
+  "attack_wins": "unopposed",
+  "forge_ai_wins_unopposed": true,
+  "random_wins_unopposed": "17/20"
+ },
+ "measure": {},
+ "proof": {
+  "book": [
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Ixalan's Binding {3}{W}",
+    "of": 5,
+    "then": 1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 2
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Rafiq of the Many's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Activate Evra, Halcyon Witness: {4}: Exchange your life total with CARDNAME's power.": 3,
+     "Pass priority": 16
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 4
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 5
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Ixalan's Binding",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Evra, Halcyon Witness 2/4 (Azusa's, Battlefield)",
+    "of": 4,
+    "then": 6
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Demystify {W}",
+    "of": 3,
+    "then": 7
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Demystify",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Ixalan's Binding (yours, Battlefield)",
+    "of": 3,
+    "then": 8
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 1,
+    "then": 9
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 1,
+    "then": 10
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority (go on to the next step)",
+    "of": 1,
+    "then": 11
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Rhonas's Stalwart 2/2: Attack Azusa, 4 life, 3 untapped creature(s) / Slippery Scoundrel 2/2 [Ascend, Hexproof]: Attack Azusa, 4 life, 3 untapped creature(s)",
+    "of": 4,
+    "then": 12
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "",
+     "Choose the attackers to exert, if any",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Rhonas's Stalwart {1}{G} — Creature - Human Warrior",
+    "of": 2,
+    "then": 13
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Pass priority",
+    "of": 1,
+    "then": 14
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Pass priority",
+    "of": 1,
+    "then": 15
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pass priority",
+    "of": 1,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Ixalan's Binding",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Evra, Halcyon Witness 4/4 (Azusa's, Battlefield)",
+    "of": 4,
+    "then": 17
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 18
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Rafiq of the Many's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Activate Evra, Halcyon Witness: {4}: Exchange your life total with CARDNAME's power.": 19,
+     "Pass priority": 20
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 6
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 21
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority (go on to the next step)",
+    "of": 3,
+    "then": 22
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Rhonas's Stalwart 2/2: Attack Azusa, 2 life, 2 untapped creature(s) / Slippery Scoundrel 2/2 [Ascend, Hexproof]: Attack Azusa, 2 life, 2 untapped creature(s)",
+    "of": 4,
+    "then": 23
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "",
+     "Choose the attackers to exert, if any",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Rhonas's Stalwart {1}{G} — Creature - Human Warrior",
+    "of": 2,
+    "then": 24
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 25
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 26
+   },
+   {
+    "ask": [
+     "declare_blockers",
+     "",
+     "Declare blockers: one choice for each creature that can block",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Ninth Bridge Patrol 3/3: Block Rafiq of the Many's Rhonas's Stalwart 3/3 (attacking you)": 27,
+     "Ninth Bridge Patrol 3/3: Don't block": 28
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": -1
+   }
+  ],
+  "cards": [
+   "Demystify",
+   "Evra, Halcyon Witness",
+   "Ixalan's Binding"
+  ],
+  "library": "shown",
+  "runs": 12,
+  "opponents_questions": 3,
+  "whole": true
+ },
+ "source": {
+  "published": "Possibility Storm - Dominaria #09",
+  "url": "http://www.possibilitystorm.com/wp-content/uploads/2018/06/068.-DOM9.jpg"
+ },
+ "position": {
+  "names": [
+   "Rafiq of the Many",
+   "Azusa"
+  ],
+  "round": 6,
+  "board": [
+   "p0life=20",
+   "p1life=2",
+   "p1persistentmana=C C C C",
+   "turn=1",
+   "activeplayer=p0",
+   "activephase=MAIN1",
+   "p0hand=Demystify;Ixalan's Binding;Nissa, Vital Force;Dive Down",
+   "p0battlefield=Thrashing Brontodon|Id:999;Deep Freeze|AttachedTo:3;Slippery Scoundrel;Rhonas's Stalwart;Plains|Set:DOM;Hinterland Harbor;Hinterland Harbor;Hinterland Harbor;Glacial Fortress;Glacial Fortress;Glacial Fortress",
+   "p1battlefield=Evra, Halcyon Witness;Ninth Bridge Patrol|Counters:P1P1=1;Lyra Dawnbringer|Id:3;Cast Out|ExecuteScript:TrigExile->999",
+   "p0library=Plains;Island;Swamp;Mountain;Forest;Plains;Island;Swamp;Mountain;Forest;Plains;Island;Swamp;Mountain;Forest;Plains;Island;Swamp;Mountain;Forest",
+   "p1library=Plains;Island;Swamp;Mountain;Forest;Plains;Island;Swamp;Mountain;Forest;Plains;Island;Swamp;Mountain;Forest;Plains;Island;Swamp;Mountain;Forest",
+   "p0command=Rafiq of the Many|IsCommander",
+   "p1command=Azusa, Lost but Seeking|IsCommander"
+  ],
+  "copies": [],
+  "commander_damage": [],
+  "commander_casts": [
+   {
+    "owner": 0,
+    "commander": "Rafiq of the Many",
+    "n": 4
+   },
+   {
+    "owner": 1,
+    "commander": "Azusa, Lost but Seeking",
+    "n": 4
+   }
+  ]
+ }
+}

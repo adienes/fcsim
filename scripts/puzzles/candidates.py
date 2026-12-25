@@ -12,12 +12,14 @@ PUZZLES = FORGE / "forge-gui/res/puzzle"
 
 @cache
 def newest() -> dict[str, dict]:
-    return {json.dumps(r["puzzle"]["position"]): r["puzzle"]["proof"] for r in read("gathered/admitted.jsonl") if "puzzle" in r}
+    """What the latest gathering made of each: none where it did not get through, so that one proved by itself since is taken."""
+    return {r["key"].rsplit(" ", 3)[0]: r.get("puzzle") for r in read("gathered/admitted.jsonl")}
 
 
 def candidate(key: str, name: str, row: dict, source: dict) -> dict:
     position = {k: v for k, v in row["position"].items() if k != "clock"}
-    proof = newest().get(json.dumps(position), row)
+    made = newest().get(key)
+    proof = made["proof"] if made and made["position"] == position else row
     return {"key": key, "name": name, "position": position, "measure": row.get("measure"), "source": source} | {k: proof[k] for k in ("book", "other_draws") if k in proof}
 
 
