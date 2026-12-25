@@ -3728,6 +3728,9 @@ public final class LlmPlayerController extends PlayerControllerAi {
         if (bypassLlm()) {
             return super.confirmAction(sa, mode, message, options, cardToShow, params);
         }
+        if (mode == PlayerActionConfirmMode.OptionalChoose && forge.util.Localizer.getInstance().getMessage("lblCancelChooseConfirm").equals(message)) {
+            return true; // the pilot chose none; with No, Slaughter the Strong asked the same again for ever (2026-12-24)
+        }
         if (mode == PlayerActionConfirmMode.ChangeZoneGeneral && declinedMove) {
             declinedMove = false;
             return true; // the pilot chose no card: it stops searching

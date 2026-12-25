@@ -1360,3 +1360,27 @@ def test_the_pilot_says_what_is_spliced_and_where_it_goes(worker, tmp_path):
     res = run(True)
     assert res["won"] and any(t.startswith("Splice") for t in asked), (res.get("fallback_reasons"), asked)
     assert not run(False)["won"]
+
+
+def test_to_choose_none_is_not_asked_about_again(worker, tmp_path):
+    """Slaughter the Strong: "Choose none", then "Cancel Choose?", and with No the same from the start, for ever (2026-12-24)."""
+    position = position_of(tmp_path, {"battlefield": ["Plains"] * 3 + ["Grizzly Bears"], "hand": ["Slaughter the Strong"]}, {"battlefield": ["Hill Giant"]})
+    asked = []
+
+    def answer(frame):
+        labels = [o["label"] for o in frame["options"]]
+        asked.append(frame["decision"])
+        return {"choices": [next((i for part in ("Cast Slaughter", "Choose none", "No") for i, label in enumerate(labels) if label.startswith(part)),
+                                 next((i for i, o in enumerate(frame["options"]) if o.get("action") == "pass"), 0))]}
+
+    assert "error" not in worker.run_puzzle({"state": position, "solver": 0, "seed": 1, "timeout_seconds": 10}, answer)
+    assert asked.count("choose_entity") == 2 and "confirm" not in asked
+
+
+def test_a_line_names_as_many_targets_as_it_means(worker, tmp_path):
+    design = {"name": "it", "idea": "", "me": {"life": 5, "battlefield": ["Plains", "Forest", "Island", "Hill Giant"], "hand": ["Lagrella, the Magpie"]},
+              "them": {"life": 3, "battlefield": ["Craw Wurm"]}, "play": ["Cast Lagrella", "Craw Wurm", "then Pass", "only Hill Giant attacks"]}
+    from fcsim.forge import workshop
+
+    (tmp_path / "it.json").write_text(json.dumps([design]), encoding="utf-8")
+    assert workshop.rehearsed(worker, workshop.read_designs(tmp_path / "it.json")[0]).won
