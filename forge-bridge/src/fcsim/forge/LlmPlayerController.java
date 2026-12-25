@@ -1043,6 +1043,11 @@ public final class LlmPlayerController extends PlayerControllerAi {
         return out;
     }
 
+    /** Whether all there are have to be chosen, so that nobody need be asked: Forge's AI, which was, may decline or choose fewer. */
+    private static boolean forced(Collection<?> choices, int min) {
+        return choices != null && !choices.isEmpty() && choices.size() <= min;
+    }
+
     /** The objects in groups of interchangeable cards, in the order first met from this seat; anything else is a group of its own. */
     private <T> List<List<T>> groupSame(Collection<T> items) {
         Map<String, List<T>> groups = new LinkedHashMap<>();
@@ -1092,8 +1097,9 @@ public final class LlmPlayerController extends PlayerControllerAi {
                                  boolean ordered) {
         List<List<Card>> groups = groupSame(cards);
         max = Math.min(max, cards.size());
-        if (min >= max && (cards.size() <= min || groups.size() == 1) && !ordered) {
-            return new ArrayList<>(cards).subList(0, Math.min(min, cards.size())); // all of them, or copies alike
+        min = Math.min(min, max);
+        if (min == max && (groups.size() == 1 || min == cards.size() && !ordered)) {
+            return new ArrayList<>(cards).subList(0, min); // all of them, or copies alike
         }
         JsonArray opts = new JsonArray();
         for (List<Card> g : groups) {
@@ -3356,7 +3362,10 @@ public final class LlmPlayerController extends PlayerControllerAi {
 
     @Override
     public List<AbilitySub> chooseModeForAbility(SpellAbility sa, List<AbilitySub> possible, int min, int num, boolean allowRepeat) {
-        if (bypassLlm() || possible == null || possible.isEmpty() || (possible.size() <= min && !allowRepeat)) {
+        if (!bypassLlm() && forced(possible, min) && !allowRepeat) {
+            return new ArrayList<>(possible); // "choose both" went to Forge's AI, which chose none, until 2026-12-25: Go Nuts! with teamwork did nothing
+        }
+        if (bypassLlm() || possible == null || possible.isEmpty()) {
             return super.chooseModeForAbility(sa, possible, min, num, allowRepeat);
         }
         try {
@@ -3384,8 +3393,10 @@ public final class LlmPlayerController extends PlayerControllerAi {
     @Override
     public CardCollectionView chooseCardsForEffect(CardCollectionView sourceList, SpellAbility sa, String title,
                                                    int min, int max, boolean isOptional, Map<String, Object> params) {
-        if (bypassLlm() || sourceList == null || sourceList.isEmpty() || (sourceList.size() <= min && !isOptional)
-                || inLoop("cards for an effect")) {
+        if (!bypassLlm() && forced(sourceList, min) && !isOptional) {
+            return new CardCollection(sourceList);
+        }
+        if (bypassLlm() || sourceList == null || sourceList.isEmpty() || inLoop("cards for an effect")) {
             return super.chooseCardsForEffect(sourceList, sa, title, min, max, isOptional, params);
         }
         try {
@@ -4245,8 +4256,7 @@ public final class LlmPlayerController extends PlayerControllerAi {
                                                CardCollection fetchList, int min, int max, DelayedReveal delayedReveal,
                                                String selectPrompt, Player decider) {
         List<Card> chosen = null;
-        if (!bypassLlm() && fetchList != null && !fetchList.isEmpty() && !(fetchList.size() <= min && min > 0)
-                && !inLoop("cards to move")) {
+        if (!bypassLlm() && fetchList != null && !fetchList.isEmpty() && !inLoop("cards to move")) {
             if (delayedReveal != null) {
                 reveal(delayedReveal);
             }
@@ -4262,7 +4272,7 @@ public final class LlmPlayerController extends PlayerControllerAi {
                 fallback("bridge: chooseCardsForZoneChange: " + e);
             }
         }
-        if (chosen == null || chosen.size() < min) {
+        if (chosen == null || chosen.size() < Math.min(min, fetchList.size())) {
             chosen = super.chooseCardsForZoneChange(destination, origin, sa, fetchList, min, max, delayedReveal, selectPrompt, decider);
         }
         if (destination == ZoneType.Library && chosen != null) {
@@ -4393,12 +4403,14 @@ public final class LlmPlayerController extends PlayerControllerAi {
     public <T extends GameEntity> List<T> chooseEntitiesForEffect(FCollectionView<T> optionList, int min, int max,
                                                                   DelayedReveal delayedReveal, SpellAbility sa, String title,
                                                                   Player targetedPlayer, Map<String, Object> params) {
-        if (bypassLlm() || optionList == null || optionList.isEmpty()
-                || (optionList.size() <= min && min > 0) || inLoop("players or cards for an effect")) {
+        if (bypassLlm() || optionList == null || optionList.isEmpty() || !forced(optionList, min) && inLoop("players or cards for an effect")) {
             return super.chooseEntitiesForEffect(optionList, min, max, delayedReveal, sa, title, targetedPlayer, params);
         }
         if (delayedReveal != null) {
             reveal(delayedReveal);
+        }
+        if (forced(optionList, min)) {
+            return new ArrayList<>(optionList);
         }
         try {
             List<T> list = new ArrayList<>(optionList);
@@ -4432,7 +4444,10 @@ public final class LlmPlayerController extends PlayerControllerAi {
     @Override
     public CardCollectionView choosePermanentsToSacrifice(SpellAbility sa, int min, int max,
                                                           CardCollectionView valid, String message) {
-        if (bypassLlm() || valid == null || valid.isEmpty() || (valid.size() <= min && min > 0) || inLoop("choosePermanentsToSacrifice")) {
+        if (!bypassLlm() && forced(valid, min)) {
+            return new CardCollection(valid);
+        }
+        if (bypassLlm() || valid == null || valid.isEmpty() || inLoop("choosePermanentsToSacrifice")) {
             return super.choosePermanentsToSacrifice(sa, min, max, valid, message);
         }
         try {
@@ -5097,7 +5112,10 @@ public final class LlmPlayerController extends PlayerControllerAi {
     @Override
     public CardCollectionView choosePermanentsToDestroy(SpellAbility sa, int min, int max,
                                                         CardCollectionView valid, String message) {
-        if (bypassLlm() || valid == null || valid.isEmpty() || (valid.size() <= min && min > 0) || inLoop("choosePermanentsToDestroy")) {
+        if (!bypassLlm() && forced(valid, min)) {
+            return new CardCollection(valid);
+        }
+        if (bypassLlm() || valid == null || valid.isEmpty() || inLoop("choosePermanentsToDestroy")) {
             return super.choosePermanentsToDestroy(sa, min, max, valid, message);
         }
         try {

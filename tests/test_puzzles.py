@@ -1554,6 +1554,24 @@ def test_torgaar_is_cast_for_its_sacrifices_and_halves_twenty(worker, tmp_path):
     assert "starting_life" not in usual
 
 
+def test_a_choice_of_all_there_is_is_made(worker, tmp_path):
+    """"Choose both": with as many modes as have to be chosen Forge's AI was asked, which chose none, and Go Nuts! with
+    teamwork resolved without a word (2026-12-25)."""
+    asked = []
+
+    def answer(frame):
+        words = [str(o["label"]) for o in frame["options"]]
+        asked.append((frame["decision"], frame["source"]))
+        if frame["decision"] == "declare_attackers":
+            return {"end_game": True}
+        wanted = [i for i, w in enumerate(words) if w.startswith(("Cast Go Nuts! with Teamwork", "Hill Giant", "Grizzly Bears", "Ornithopter"))]
+        return {"choices": wanted[:1]} if wanted else first_answer(frame)
+
+    res = worker.run_puzzle({"state": position_of(tmp_path, {"life": 5, "battlefield": ["Forest", "Hill Giant", "Grizzly Bears"], "hand": ["Go Nuts!"]},
+                                                  {"life": 3, "battlefield": ["Ornithopter"]}), "solver": 0, "seed": 1}, answer)
+    assert [d for d, source in asked if source == "Go Nuts!"].count("choose_targets") >= 2, (asked, res.get("error"))
+
+
 def test_a_copy_that_kept_an_ability_is_not_the_creature_it_copies(worker, tmp_path):
     """Protean Thaumaturge as a second Canopy Stalker, "except it has this ability": both were one target, "2 copies", and the
     spell went to the wrong one (PS_M211, 2026-12-25)."""
