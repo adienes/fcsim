@@ -1,0 +1,87 @@
+1 An Offer You Can't Refuse
+1 Barkchannel Pathway
+1 Birds of Paradise
+1 Boseiju, Who Shelters All
+1 Botanical Sanctum
+1 Brainstorm
+1 Breeding Pool
+1 Cankerbloom
+1 Careful Study
+1 Chart a Course
+1 Command Tower
+1 Consider
+1 Contentious Plan
+1 Dreamtide Whale
+1 Elvish Mystic
+1 Elvish Spirit Guide
+1 Everflowing Chalice
+1 Evolution Sage
+1 Expand the Sphere
+1 Experimental Augury
+1 Ezuri, Stalker of Spheres
+1 Flooded Grove
+1 Flux Channeler
+6 Forest
+1 Frantic Search
+1 Gitaxian Probe
+1 Glistening Sphere
+1 Growth Spiral
+1 High Tide
+1 Hinterland Harbor
+1 Ichormoon Gauntlet
+1 Infectious Bite
+15 Island
+1 Llanowar Elves
+1 Lórien Revealed
+1 Lotus Petal
+1 Mental Misstep
+1 Merchant Scroll
+1 Mishra's Bauble
+1 Misty Rainforest
+1 Mox Amber
+1 Muddle the Mixture
+1 Mutational Advantage
+1 Mystic Remora
+1 Mystical Tutor
+1 Noxious Revival
+1 Obscuring Haze
+1 Ojer Pakpatiq, Deepest Epoch
+1 Opt
+1 Pact of Negation
+1 Pentad Prism
+1 Ponder
+1 Preordain
+1 Prologue to Phyresis
+1 Radstorm
+1 Rejuvenating Springs
+1 Ripples of Potential
+1 Sapphire Medallion
+1 Serum Visions
+1 Sol Ring
+1 Solve the Equation
+1 Spellseeker
+1 Spore Frog
+1 Teferi, Master of Time
+1 Tekuthal, Inquiry Dominus
+1 Temporal Trespass
+1 Tezzeret's Gambit
+1 Thirsting Roots
+1 Treasure Cruise
+1 Turnabout
+1 Unnatural Restoration
+1 Unwind
+1 Urza's Bauble
+1 Utopia Sprawl
+1 Veil of Summer
+1 Vineglimmer Snarl
+1 Waterlogged Grove
+1 Wild Growth
+1 Willowrush Verge
+1 Yavimaya Coast
+
+SIDEBOARD:
+1 Expansion Algorithm
+1 Fog
+1 Venerated Rotpriest
+
+1 Tamiyo, Inquisitive Student
