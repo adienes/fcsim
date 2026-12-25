@@ -25,6 +25,11 @@ REPO = a.repo
 OUT = Path(REPO) / "games" / a.out
 DECK = str(OUT / a.deck)
 
+# every game of the batch plays on the build of the bridge there is now
+if not os.environ.get("FCSIM_BRIDGE"):
+    os.environ["FCSIM_BRIDGE"] = subprocess.run(["uv", "--directory", REPO, "run", "python", "-c", "from fcsim.forge.runtime import pinned_build; print(pinned_build())"],
+                                                capture_output=True, text=True, check=True).stdout.strip()
+
 def done(log):
     return log.exists() and any(l.strip().startswith("[  1/1]") for l in log.read_text(errors="replace").splitlines())
 

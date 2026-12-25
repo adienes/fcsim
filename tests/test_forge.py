@@ -539,8 +539,8 @@ def test_a_game_a_limit_stopped_is_left_out_and_fallback_reasons_are_summed(tmp_
 
 def test_cli_parses_forge_subcommands():
     p = parser()
-    a1 = p.parse_args(["forge", "setup", "--rebuild"])
-    assert a1.command == "forge" and a1.forge_action == "setup" and a1.rebuild is True
+    a1 = p.parse_args(["forge", "setup"])
+    assert a1.command == "forge" and a1.forge_action == "setup"
 
     a2 = p.parse_args(["forge", "pod", "d1.txt", "d2.txt", "--games", "10", "--workers", "4", "--llm", "0"])
     assert a2.games == 10 and a2.workers == 4 and a2.llm == "0"
@@ -1554,15 +1554,29 @@ def test_bridge_a_face_down_exiled_card_is_named_only_to_a_player_who_may_look_a
     assert res["opponent_sees"] == ["a face-down card", "a face-down card"]
 
 
-def test_the_bridge_build_keeps_only_its_own_classes(tmp_path: Path):
-    # Classes of another package in the build directory would replace the Forge jar's; fixes to Forge go in the fork.
-    from fcsim.forge.runtime import _foreign_build_entries
+def test_a_build_of_the_bridge_is_never_changed(tmp_path: Path, monkeypatch):
+    """An edit to the bridge was compiled into the one build there was, under a screen of 80 games that played on it
+    (2026-12-24). A build is named after what is in it, and a command keeps the one it started with."""
+    from fcsim.forge import runtime
 
-    build = tmp_path / "build"
-    for rel in ("fcsim/forge/Bridge.class", "forge/ai/simulation/GameCopier.class"):
-        (build / rel).parent.mkdir(parents=True, exist_ok=True)
-        (build / rel).write_text("")
-    assert [p.name for p in _foreign_build_entries(build)] == ["forge"]
+    source, jar = tmp_path / "src" / "fcsim" / "forge" / "It.java", tmp_path / "forge-1.jar"
+    source.parent.mkdir(parents=True)
+    source.write_text("package fcsim.forge; class It { }")
+    jar.write_bytes(b"PK\x05\x06" + b"\0" * 18)  # an empty jar
+    for name, value in (("bridge_root", tmp_path), ("forge_dir", tmp_path), ("forge_jar", jar)):
+        monkeypatch.setattr(runtime, name, lambda *_, value=value: value)
+    monkeypatch.setenv("FCSIM_BRIDGE", "")
+    first = runtime.pinned_build()
+    assert (first / "fcsim" / "forge" / "It.class").is_file() and (first / runtime.FORGE_JAR).read_bytes() == jar.read_bytes()
+    source.write_text("package fcsim.forge; class It { int x; }")
+    second = runtime.ensure_bridge_compiled()
+    jar.write_bytes(jar.read_bytes()[:-2] + b"\1\0" + b" ")  # a comment in it
+    third = runtime.ensure_bridge_compiled()
+    assert len({first, second, third}) == 3 and runtime.pinned_build() == first and runtime.ensure_bridge_compiled() == third
+    os.utime(second, (0, 0))
+    source.write_text("package fcsim.forge; class It { int y; }")
+    runtime.ensure_bridge_compiled()
+    assert first.is_dir() and not second.exists() and len(list((tmp_path / "builds").iterdir())) == 3
 
 
 def test_bridge_a_game_copy_keeps_the_extra_turns_a_player_is_owed(forge_worker):
@@ -1903,7 +1917,7 @@ def test_a_worker_that_crashes_loses_its_game_and_plays_the_next(monkeypatch, tm
     monkeypatch.setattr(runtime, "forge_dir", lambda root=None: tmp_path)
     monkeypatch.setattr(runtime, "forge_workdir", lambda root: tmp_path)
     monkeypatch.setattr(runtime, "forge_jar", lambda root: tmp_path / "forge.jar")
-    monkeypatch.setattr(runtime, "ensure_bridge_compiled", lambda root: tmp_path)
+    monkeypatch.setenv("FCSIM_BRIDGE", str(tmp_path))
     monkeypatch.setattr(runtime, "find_java_bin", lambda tool="java": "java")
     monkeypatch.setattr(runtime.subprocess, "Popen", lambda cmd, **kw: real([sys.executable, str(script)], **kw))
     seats = [{"name": "A"}, {"name": "B"}]

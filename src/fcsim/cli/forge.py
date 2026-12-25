@@ -178,7 +178,6 @@ def parsers(commands) -> None:
 
     setup = sub.add_parser("setup", help="Verify Java 17+, local MTG Forge fork build, and compile the Java bridge")
     setup.add_argument("--forge-dir", help="Path to local MTG Forge fork checkout (default: ../forge or $FCSIM_FORGE_DIR)")
-    setup.add_argument("--rebuild", action="store_true", help="Force recompile of the Java bridge")
 
     chk = sub.add_parser("check", help="Check that every card in one or more decklists exists in MTG Forge's card database")
     chk.add_argument("decks", nargs="+", help="Decklists or deck projects to check against Forge")
@@ -445,7 +444,7 @@ def _run_forge(args: argparse.Namespace) -> int:
         root = forge_dir(args.forge_dir)
         jar = forge_jar(root)
         workdir = forge_workdir(root)
-        build = ensure_bridge_compiled(root, force=args.rebuild)
+        build = ensure_bridge_compiled(root)
         print(f"Java:        {java}")
         print(f"Javac:       {javac}")
         print(f"Forge dir:   {root}")

@@ -2,12 +2,15 @@
 
 from __future__ import annotations
 
+import contextlib
+import hashlib
 import json
 import os
 import re
 import selectors
 import shutil
 import subprocess
+import tempfile
 import threading
 import time
 from collections.abc import Callable
@@ -21,6 +24,10 @@ JAVA_SEARCH_PATHS = (
     "/usr/local/opt/openjdk@21/bin",
     "/usr/local/opt/openjdk/bin",
 )
+
+
+FORGE_JAR = "forge.jar"  # Forge as it was, in a build of the bridge
+BUILDS_KEPT_DAYS = 7  # since the last command that used one
 
 
 class ForgeError(RuntimeError):
@@ -115,38 +122,46 @@ def bridge_root() -> Path:
     return path
 
 
-def _foreign_build_entries(build_dir: Path) -> list[Path]:
-    """What `build_dir` holds outside `fcsim/`: classes of other packages put first on the classpath would replace the
-    Forge jar's, so none may stay (fixes to Forge belong in the Forge fork, not here)."""
-    return [p for p in build_dir.iterdir() if p.name != "fcsim"] if build_dir.is_dir() else []
-
-
-def ensure_bridge_compiled(forge_root: Path | None = None, *, force: bool = False) -> Path:
-    """Compile `forge-bridge/src/fcsim/forge/*.java` into `forge-bridge/build` if stale or missing."""
-    root = forge_dir(forge_root)
-    jar = forge_jar(root)
+def ensure_bridge_compiled(forge_root: Path | None = None) -> Path:
+    """The build of the bridge's sources as they are now with Forge's jar as it is now: `forge-bridge/builds/<hash of both>/`,
+    the classes and a copy of the jar. None is ever changed, so neither an edit nor a new jar reaches a game that is
+    running; until 2026-12-24 there was one build, compiled anew under whatever was playing on it."""
+    jar = forge_jar(forge_dir(forge_root))
     broot = bridge_root()
-    src_dir = broot / "src" / "fcsim" / "forge"
-    build_dir = broot / "build"
-    sources = sorted(src_dir.glob("*.java"))
+    sources = sorted((broot / "src" / "fcsim" / "forge").glob("*.java"))
     if not sources:
-        raise ForgeError(f"No Java sources found in {src_dir}.")
+        raise ForgeError(f"No Java sources found in {broot}.")
+    digest = hashlib.sha256()
+    for path in (*sources, jar):
+        digest.update(path.name.encode() + b"\0" + path.read_bytes() + b"\0")
+    builds = broot / "builds"
+    build = builds / digest.hexdigest()[:12]
+    if not build.is_dir():
+        builds.mkdir(exist_ok=True)
+        with tempfile.TemporaryDirectory(dir=builds, prefix=".") as made:
+            cmd = [find_java_bin("javac"), "-nowarn", "-cp", str(jar), "-d", made, *(str(s) for s in sources)]
+            done = subprocess.run(cmd, capture_output=True, text=True, check=False)
+            if done.returncode != 0:
+                raise ForgeError(f"Failed to compile Forge bridge:\n{done.stderr or done.stdout}")
+            shutil.copyfile(jar, Path(made) / FORGE_JAR)
+            with contextlib.suppress(OSError):  # another command got there first, and its build is as good
+                os.rename(made, build)
+        _drop_old_builds(builds)
+    os.utime(build)
+    return build
 
-    newest_input = max(*(p.stat().st_mtime for p in sources), jar.stat().st_mtime)
-    classes = list((build_dir / "fcsim" / "forge").glob("*.class")) if (build_dir / "fcsim" / "forge").is_dir() else []
-    oldest_cls = min((p.stat().st_mtime for p in classes), default=0.0)
-    foreign = _foreign_build_entries(build_dir)
 
-    if force or not classes or foreign or newest_input > oldest_cls:
-        for entry in foreign:
-            shutil.rmtree(entry) if entry.is_dir() else entry.unlink()
-        build_dir.mkdir(parents=True, exist_ok=True)
-        javac = find_java_bin("javac")
-        cmd = [javac, "-nowarn", "-cp", str(jar), "-d", str(build_dir), *(str(s) for s in sources)]
-        done = subprocess.run(cmd, capture_output=True, text=True, check=False)
-        if done.returncode != 0:
-            raise ForgeError(f"Failed to compile Forge bridge:\n{done.stderr or done.stdout}")
-    return build_dir
+def _drop_old_builds(builds: Path) -> None:
+    for old in builds.iterdir():
+        if old.stat().st_mtime < time.time() - BUILDS_KEPT_DAYS * 86400:
+            shutil.rmtree(old, ignore_errors=True)
+
+
+def pinned_build(forge_root: Path | None = None) -> Path:
+    """The build this command plays on, from its first game to its last, and all that it starts (FCSIM_BRIDGE)."""
+    if not os.environ.get("FCSIM_BRIDGE"):
+        os.environ["FCSIM_BRIDGE"] = str(ensure_bridge_compiled(forge_root))
+    return Path(os.environ["FCSIM_BRIDGE"])
 
 
 _KEYWORDS = re.compile(r"\[([^\[\]]*, [^\[\]]*)\]")
@@ -179,10 +194,10 @@ class ForgeWorker:
         self.forge_root = forge_dir(forge_root)
         self.workdir = forge_workdir(self.forge_root)
         self.jar = forge_jar(self.forge_root)
-        # `bridge`: the compiled classes of another version of the bridge, to replay a game played on it
-        # (FCSIM_BRIDGE does the same for a whole command: a changed bridge is tried without rebuilding the one games are running on)
-        bridge = bridge or os.environ.get("FCSIM_BRIDGE")
-        self.build_dir = Path(bridge) if bridge else ensure_bridge_compiled(self.forge_root)
+        # `bridge`: another build, to replay a game played on it
+        self.build_dir = Path(bridge) if bridge else pinned_build(self.forge_root)
+        if (self.build_dir / FORGE_JAR).is_file():
+            self.jar = self.build_dir / FORGE_JAR
         self.heap_mb = heap_mb
         self.boot_timeout_seconds = boot_timeout_seconds
         self.proc: subprocess.Popen[bytes] | None = None
