@@ -170,15 +170,18 @@ def read_designs(path: Path) -> list[dict]:
 
     "play": the winning line, and "answers": what wins against other defences, as `rehearsed` reads them. "loose": "play" is
     only where to look first. "tap_by_hand": the win needs lands tapped for mana that floats, which a search otherwise does
-    not try. "phase": "MAIN2" where combat is over. "turns": how many of its own turns the player to move has, where that is
-    more than this one. "goal": "survive" where it has to live to its next turn instead. "turn": "theirs" where it is the
-    opponent's: "opening" is what the opponent does before it passes, each a part of the label to choose ("Cast Distress",
+    not try. "phase": "MAIN2" where combat is over, "UPKEEP" where that step only begins, "COMBAT_DECLARE_ATTACKERS" where the
+    cards with "|Attacking" have just been declared to attack. "turns": how many of its own turns the player to move has, where
+    that is more than this one. "goal": "survive" where it has to live to its next turn instead. "turn": "theirs" where it is
+    the opponent's: "opening" is what the opponent does before it passes, each a part of the label to choose ("Cast Distress",
     then its target; "me" is the player to move). "commanders": those of the position it is made from, where a strategy for
     that one is to be followed."""
     designs = json.loads(path.read_text(encoding="utf-8"))
     for design in designs:
         theirs = design.get("turn") == "theirs"
-        board = [f"activeplayer=p{int(theirs)}", f"activephase={design.get('phase', 'MAIN1')}"]
+        phase = design.get("phase", "MAIN1")
+        begins = ["turn=2", "activephase=UNTAP", "activephaseadvance=UPKEEP"] if phase == "UPKEEP" else [f"activephase={phase}"]  # turn 1 has no draw
+        board = [f"activeplayer=p{int(theirs)}", *begins]
         for seat, side in enumerate(sides(design)):
             board.append(f"p{seat}life={side.get('life', 20)}")
             if side.get("poison"):

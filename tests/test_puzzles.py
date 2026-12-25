@@ -1641,3 +1641,109 @@ def test_a_permanent_says_what_it_was_given_and_what_it_lost(worker):
     assert "Grizzly Bears (2/2; Deathtouch; also has: \"When this creature dies, return it to the battlefield tapped under its owner's control.\")" in given, given
     lost = told({"battlefield": "Island;Island;Island;Mountain;Serra Angel", "hand": "Snakeform;Shock"}, "Cast Snakeform")
     assert "Serra Angel (1/1; has lost its abilities)" in lost, lost
+
+
+@pytest.mark.parametrize("mine", [
+    {"battlefield": "Bear Cub;Swamp;Swamp", "hand": "Dismember"},  # with both Swamps for its black mana, nothing paid the {1}
+    {"battlefield": "Bear Cub;Swamp;Swamp;Mountain", "hand": "Dismember;Shock"},  # the Mountain is needed, though the mana would do
+    {"battlefield": "K'rrik, Son of Yawgmoth;Swamp;Swamp", "hand": "Murder"},
+])
+def test_life_is_paid_for_mana_that_is_needed_elsewhere(worker, mine):
+    """Dismember was not to be cast with a Swamp and a Treasure (Possibility Storm's ONE1, 2026-12-25)."""
+    from fcsim.forge.solve import Search
+
+    position = _position(mine, {"life": 4 if "Shock" in mine["hand"] else 2, "battlefield": "Hill Giant"}) | {"round": 6}
+    assert Search(worker, position, 0, max_seconds=30).solve()
+
+
+def test_life_pays_where_the_ai_would_rather_not(worker):
+    """Forge's AI casts Gut Shot for life only to finish someone, and Mental Misstep never: that is not the rule."""
+    from fcsim.forge.solve import Search
+
+    position = _position({"battlefield": "Guttersnipe", "hand": "Gut Shot"}, {"life": 3, "battlefield": "Wall of Air"}) | {"round": 6}
+    assert Search(worker, position, 0, max_seconds=30).solve()
+
+
+def test_a_target_that_depends_on_x_is_looked_for_with_every_x(worker):
+    """Postmortem Lunge was offered only with a creature of mana value 0 in the graveyard (Star City Games 49, 2026-12-25)."""
+    from fcsim.forge.solve import Search
+
+    mine = {"battlefield": "Swamp;Swamp;Swamp;Swamp", "hand": "Postmortem Lunge", "graveyard": "Bear Cub;Hill Giant"}
+    assert Search(worker, _position(mine, {"life": 3}) | {"round": 6}, 0, max_seconds=30).solve()  # the Giant, for {4} and 2 life
+    asked = []
+
+    def answer(frame):
+        labels = [o["label"] for o in frame["options"]]
+        asked.append((frame.get("title"), labels))
+        return {"choices": [0]} if len(asked) < 3 else {"end_game": True}
+
+    worker.run_puzzle({"state": _position(mine, {"life": 3}) | {"round": 6}, "solver": 0, "seed": 1}, answer)
+    assert asked[1] == ("Choose X", ["2", "3", "4"]), "no card of mana value 0 or 1 to return"
+
+
+def test_lands_are_tapped_between_a_copy_that_untaps_them_and_its_original(worker):
+    """With only sorceries in hand nobody was asked between the two (Star City Games 31, 2026-12-25)."""
+    asked = []
+
+    def answer(frame):
+        labels = [o["label"] for o in frame["options"]]
+        if frame["decision"] == "choose_action" and frame["stack_size"]:
+            asked.append(frame["stack_size"])
+        wanted = next((i for i, label in enumerate(labels) if label.startswith(("Cast Early Harvest", "Yes", "Me (you)"))), None)
+        return {"choices": [labels.index("Pass priority") if wanted is None and "Pass priority" in labels else wanted or 0]} if len(asked) < 9 else {"end_game": True}
+
+    position = _position({"battlefield": "Riku of Two Reflections;Forest;Forest;Forest;Forest;Island;Mountain", "hand": "Early Harvest;Blaze"}, {}) | {"round": 6}
+    worker.run_puzzle({"state": position, "solver": 0, "seed": 1, "tap_by_hand": True}, answer)
+    assert asked[-1] == 1 and 2 in asked, asked
+
+
+def test_a_design_that_begins_in_the_upkeep_begins_with_its_triggers(worker, tmp_path):
+    """It stood in that step with its triggers past, was passed at once, and drew no card (Star City Games 49, 2026-12-25)."""
+    from fcsim.forge.solve import Search
+    from fcsim.forge.workshop import read_designs
+
+    path = tmp_path / "design.json"
+    path.write_text(json.dumps([{"name": "Pit", "idea": "", "phase": "UPKEEP", "them": {"life": 4, "battlefield": ["Wall of Air", "Wall of Air"]},
+                                 "me": {"battlefield": ["Liege of the Pit", "Cadaver Imp", "Blood Artist", "Mountain"], "library": ["Lightning Bolt", "Mountain"]}}]))
+    position = read_designs(path)[0]["position"]
+    assert Search(worker, position, 0, max_seconds=30).solve()
+    asked = []
+    worker.run_puzzle({"state": position, "solver": 0, "seed": 1}, lambda frame: asked.append((frame["decision"], frame["state"]["phase"])) or {"end_game": True})
+    assert asked[0][1] == "UPKEEP"
+
+
+def test_lands_may_be_tapped_by_hand_in_the_opponents_turn_too(worker):
+    """What pays for what matters there as well: Eye of Ramos was sacrificed for mana that a land had (Perplexing Chimera 38, 2026-12-25)."""
+    asked = []
+    position = _position({"battlefield": "Eye of Ramos;Ancient Spring;Island", "hand": "Opt"}, {}) | {"round": 6}
+    position["board"][1:3] = ["activeplayer=p1", "activephase=END_OF_TURN"]
+    worker.run_puzzle({"state": position, "solver": 0, "seed": 1, "tap_by_hand": True},
+                      lambda frame: asked.append([o["label"] for o in frame["options"]]) or {"end_game": True})
+    assert {"Activate Island: {T}: Add {U}.", "Activate Ancient Spring: {T}: Add {U}."} <= set(asked[0])
+
+
+def test_a_shield_too_small_for_all_the_damage_takes_some_of_it(worker):
+    """Harm's Way took none of what Cave-In dealt to a player and its creature at once (Perplexing Chimera 46, 2026-12-25)."""
+    from fcsim.forge.solve import Search
+
+    position = _position({"battlefield": "Plains;Bear Cub|Tapped", "hand": "Cave-In;Harm's Way;Hill Giant"}, {"life": 4}) | {"round": 6}
+    assert Search(worker, position, 0, max_seconds=30).solve()
+
+
+def test_an_untap_is_offered_for_what_it_costs(worker):
+    """Quirion Ranger returns a Forest to play it once more, with no creature tapped (Pauper Puzzles 13, 2026-12-25)."""
+    from fcsim.forge.solve import Search
+
+    position = _position({"battlefield": "Quirion Ranger;Forest", "hand": "Giant Growth;Giant Growth"}, {"life": 7}) | {"round": 6}
+    assert Search(worker, position, 0, max_seconds=30).solve()
+
+
+@pytest.mark.parametrize("hand, lives", [(["Fog"], True), (["Giant Growth"], False)])
+def test_a_design_may_begin_after_attackers_were_declared(worker, tmp_path, hand, lives):
+    from fcsim.forge.solve import Search
+    from fcsim.forge.workshop import read_designs
+
+    path = tmp_path / "design.json"
+    path.write_text(json.dumps([{"name": "Attacked", "idea": "", "turn": "theirs", "phase": "COMBAT_DECLARE_ATTACKERS", "goal": "survive",
+                                 "me": {"life": 3, "battlefield": ["Forest"], "hand": hand}, "them": {"battlefield": ["Hill Giant|Attacking|Tapped"]}}]))
+    assert Search(worker, read_designs(path)[0]["position"], 0, max_seconds=30).solve() is lives

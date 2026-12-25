@@ -416,6 +416,9 @@ final class BridgePuzzle {
                 if (cmd.has("tap_by_hand") && cmd.get("tap_by_hand").getAsBoolean()) {
                     pilot.tapByHand();
                 }
+                if (game.getPhaseHandler().getPhase() == PhaseType.UPKEEP) {
+                    lobbies.forEach(lp -> lp.getLastController().askInUpkeep());
+                }
                 if (!cmd.has("lean")) {
                     JsonArray views = new JsonArray();
                     lobbies.forEach(lp -> views.add(lp.getLastController().view()));

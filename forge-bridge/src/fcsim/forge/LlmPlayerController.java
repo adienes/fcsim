@@ -108,6 +108,7 @@ import java.util.Map;
 import java.util.Set;
 import java.util.TreeMap;
 import java.util.function.Predicate;
+import java.util.function.Supplier;
 import java.util.function.ToIntFunction;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
@@ -1604,12 +1605,11 @@ public final class LlmPlayerController extends PlayerControllerAi {
                         int minT = tgt.getMinTargets(sa.getHostCard(), sa);
                         boolean stackTarget = onlyStackTargets(tgt);
                         if (stackTarget) {
-                            List<SpellAbilityStackInstance> stackCands = getLegalStackTargets(sa);
-                            if (stackCands.size() < minT) {
+                            if (targetsWithSomeX(sa, minT, () -> getLegalStackTargets(sa)).size() < minT) {
                                 continue;
                             }
                         } else {
-                            List<GameEntity> cands = tgt.getAllCandidates(sa, false);
+                            List<GameEntity> cands = targetsWithSomeX(sa, minT, () -> tgt.getAllCandidates(sa, false));
                             if (cands == null || cands.size() < minT) {
                                 continue;
                             }
@@ -1619,9 +1619,10 @@ public final class LlmPlayerController extends PlayerControllerAi {
                                     && host.isEquipping() && cands.size() == 1 && cands.get(0).equals(host.getEquipping())) {
                                 continue;
                             }
-                            // Skip no-op activated Untap (e.g. Voltaic Key) when no legal target is tapped
-                            if (!ignoreFailedPhase && !sa.isSpell() && sa.getApi() == ApiType.Untap
-                                    && sa.getSubAbility() == null) {
+                            // Skip no-op activated Untap (e.g. Voltaic Key) when no legal target is tapped; what else it costs may
+                            // be the point of it (Quirion Ranger's Forest)
+                            if (!ignoreFailedPhase && !offersEveryMana && !sa.isSpell() && sa.getApi() == ApiType.Untap
+                                    && sa.getSubAbility() == null && !givesUpMore(sa)) {
                                 boolean anyTapped = false;
                                 for (GameEntity cand : cands) {
                                     if (cand instanceof Card cc && cc.isTapped()) {
@@ -1668,6 +1669,7 @@ public final class LlmPlayerController extends PlayerControllerAi {
         // themselves only on its own turn, or in a puzzle, where every answer of an opponent is to be tried.
         boolean mine = game.getPhaseHandler().isPlayerTurn(player);
         if (!results.isEmpty() || mine || offersEveryMana) {
+            boolean worthTapping = !results.isEmpty() || mayTapInAnswer();
             Set<String> alikeMana = new HashSet<>();
             for (Card c : player.getCardsIn(ZoneType.Battlefield)) {
                 for (SpellAbility ma : c.getManaAbilities()) {
@@ -1675,7 +1677,7 @@ public final class LlmPlayerController extends PlayerControllerAi {
                         ma.setActivatingPlayer(player);
                         told.put(ma, new PuzzleReplay.Play(c.getId(), PuzzleReplay.Kind.MANA, saKey(ma), met.merge("mana " + saKey(ma), 1, Integer::sum) - 1));
                         boolean ownWay = givesUpMore(ma);
-                        boolean byHand = tapsByHand && mine && !results.isEmpty() && ma.getPayCosts() != null
+                        boolean byHand = tapsByHand && worthTapping && ma.getPayCosts() != null
                                 // Mana Confluence too, and Yurlok's {1}, {T}, which gives every player mana
                                 && ma.getPayCosts().getCostParts().stream().allMatch(p -> p instanceof CostTap || p instanceof CostPayLife || p instanceof CostPartMana);
                         // one that sacrifices its source asks too where every mana ability is offered: Heart of Ramos may be
@@ -1705,6 +1707,23 @@ public final class LlmPlayerController extends PlayerControllerAi {
             return !shown.add(o.get("card_id").getAsInt() + "|" + o.get("label").getAsString());
         });
         return results;
+    }
+
+    /** Whether to tap lands before something on the stack resolves may be worth it: it is not one's own, and may do anything to
+     *  them, or it untaps permanents, also between two such (Early Harvest and its copy). For the rest of one's own they could
+     *  be tapped before it was cast. */
+    private boolean mayTapInAnswer() {
+        for (SpellAbilityStackInstance si : game.getStack()) {
+            if (si.getActivatingPlayer() != player) {
+                return true;
+            }
+            for (SpellAbility part = si.getSpellAbility(); part != null; part = part.getSubAbility()) {
+                if (part.getApi() == ApiType.Untap || part.getApi() == ApiType.UntapAll) {
+                    return true;
+                }
+            }
+        }
+        return false;
     }
 
     /** In a puzzle every seat is offered its mana abilities whenever it has priority. */
@@ -1748,6 +1767,11 @@ public final class LlmPlayerController extends PlayerControllerAi {
     private boolean tapsByHand = false;
 
     void tapByHand() { tapsByHand = true; }
+
+    /** In a puzzle that begins in the upkeep, that step is one to act in like any other. */
+    private boolean asksInUpkeep = false;
+
+    void askInUpkeep() { asksInUpkeep = true; }
 
     /** Whether a mana ability costs something other than a tap, mana, or its own source: another card, life, counters
      *  without a tap (Workhorse) or as many as one likes (Calciform Pools), or nothing at all. */
@@ -2295,7 +2319,7 @@ public final class LlmPlayerController extends PlayerControllerAi {
                 return null;
             }
             // with no card left to draw, this is the last the seat gets to do
-            if (phase == PhaseType.UPKEEP && !hasPreDrawLibraryPlay(options) && !player.getCardsIn(ZoneType.Library).isEmpty()) {
+            if (phase == PhaseType.UPKEEP && !asksInUpkeep && !hasPreDrawLibraryPlay(options) && !player.getCardsIn(ZoneType.Library).isEmpty()) {
                 seat.autoPasses++;
                 return null;
             }
@@ -3538,6 +3562,33 @@ public final class LlmPlayerController extends PlayerControllerAi {
         return super.assignCombatDamage(attacker, blockers, remaining, damageDealt, defender, overrideOrder);
     }
 
+    /** Whose damage a shield takes that is too small for all of it (Harm's Way under Cave-In): the pilot says for each but the last. */
+    @Override
+    public Map<GameEntity, Integer> divideShield(Card source, Map<GameEntity, Integer> affected, int shield) {
+        if (bypassLlm() || inLoop("division of a shield")) {
+            return super.divideShield(source, affected, shield);
+        }
+        List<GameEntity> list = new ArrayList<>(affected.keySet());
+        list.sort(Comparator.comparing((GameEntity ge) -> ge instanceof Card).thenComparing(GameEntity::getId));
+        Map<GameEntity, Integer> out = new LinkedHashMap<>();
+        int left = shield;
+        int after = affected.values().stream().mapToInt(Integer::intValue).sum();
+        for (GameEntity ge : list) {
+            int damage = affected.get(ge);
+            after -= damage;
+            int min = Math.max(0, left - after);
+            int max = Math.min(damage, left);
+            Integer v = min >= max ? Integer.valueOf(min) : chooseNumberIn(source.getName(), "It takes " + shield + " of the damage. How much of the "
+                    + damage + " to " + entityLabel(ge) + "?", left + " left for it and the rest", min, max);
+            if (v == null) {
+                return super.divideShield(source, affected, shield);
+            }
+            out.put(ge, v);
+            left -= v;
+        }
+        return out;
+    }
+
     /** What to do with cards in the opening hand that may act before the game (Leyline, Chancellor, Gemstone Caverns). */
     @Override
     public List<SpellAbility> chooseSaToActivateFromOpeningHand(List<SpellAbility> usable) {
@@ -3978,6 +4029,85 @@ public final class LlmPlayerController extends PlayerControllerAi {
         chooseXValueIfNeeded(sa);
     }
 
+    /** The least and the largest X that the play can be paid with and has targets for, null where there is none. */
+    private int[] rangeOfX(SpellAbility sa) {
+        Card host = sa.getHostCard();
+        int minX = 0;
+        int maxX = -1;
+        CostPartMana cpm = sa.getPayCosts().getCostMana();
+        if (cpm != null && cpm.getAmountOfX() > 0) {
+            minX = Math.max(0, cpm.getXMin());
+            // the largest X there is mana for: for {X}{X} Forge has counted two mana a step already. It was divided by the
+            // number of X's once more until 2026-12-23, and Crackle with Power was cast for 0 with seven lands, unasked
+            int byMana = ComputerUtilMana.determineLeftoverMana(sa, player, false);
+            int helpers = 0;
+            // Add non-mana untapped artifacts/creatures for Improvise/Convoke (e.g. Whir of Invention)
+            if (host != null && host.hasKeyword("Improvise")) {
+                for (Card c : player.getCardsIn(ZoneType.Battlefield)) {
+                    if (!c.isTapped() && c.isArtifact() && !c.isLand() && ComputerUtilMana.getAIPlayableMana(c).isEmpty()) {
+                        helpers++;
+                    }
+                }
+            }
+            if (host != null && host.hasKeyword("Convoke")) {
+                for (Card c : player.getCardsIn(ZoneType.Battlefield)) {
+                    if (!c.isTapped() && c.isCreature() && ComputerUtilMana.getAIPlayableMana(c).isEmpty()) {
+                        helpers++;
+                    }
+                }
+            }
+            maxX = Math.max(minX, byMana + helpers / cpm.getAmountOfX());
+        } else {
+            Integer nonManaMax = sa.getPayCosts().getMaxForNonManaX(sa, player, false);
+            if (nonManaMax != null) {
+                maxX = nonManaMax;
+                if (sa.getPayCosts().hasSpecificCostType(CostPayLife.class)) {
+                    maxX = Math.min(maxX, Math.max(0, player.getLife() - 1));
+                }
+            }
+        }
+        while (minX <= maxX && !hasTargetsWith(sa, minX)) {
+            minX++;
+        }
+        while (minX <= maxX && !hasTargetsWith(sa, maxX)) {
+            maxX--;
+        }
+        return maxX < minX ? null : new int[] {minX, maxX};
+    }
+
+    private boolean hasTargetsWith(SpellAbility sa, int x) {
+        TargetRestrictions tgt = sa.usesTargeting() ? sa.getTargetRestrictions() : null;
+        if (tgt == null) {
+            return true;
+        }
+        sa.setXManaCostPaid(x);
+        try {
+            int needed = tgt.getMinTargets(sa.getHostCard(), sa);
+            return needed <= 0 || needed <= (onlyStackTargets(tgt) ? getLegalStackTargets(sa).size() : tgt.getAllCandidates(sa, false).size());
+        } finally {
+            sa.setXManaCostPaid(null);
+        }
+    }
+
+    /** The targets there are, where they depend on X with the first X that has enough: Postmortem Lunge was offered only with a
+     *  creature of mana value 0 in the graveyard, until 2026-12-25. */
+    private <T> List<T> targetsWithSomeX(SpellAbility sa, int needed, Supplier<List<T>> targets) {
+        List<T> found = targets.get();
+        if (found != null && found.size() >= needed || sa.getPayCosts() == null || !sa.getPayCosts().hasXInAnyCostPart() || sa.getXManaCostPaid() != null) {
+            return found;
+        }
+        int[] range = rangeOfX(sa);
+        if (range == null) {
+            return found;
+        }
+        sa.setXManaCostPaid(range[0]);
+        try {
+            return targets.get();
+        } finally {
+            sa.setXManaCostPaid(null);
+        }
+    }
+
     private void chooseXValueIfNeeded(SpellAbility sa) {
         if (bypassLlm() || sa == null || sa.getPayCosts() == null) {
             return;
@@ -3987,49 +4117,16 @@ public final class LlmPlayerController extends PlayerControllerAi {
         }
         try {
             sa.setActivatingPlayer(player);
-            Card host = sa.getHostCard();
-            int minX = 0;
-            int maxX = -1;
-            CostPartMana cpm = sa.getPayCosts().getCostMana();
-            if (cpm != null && cpm.getAmountOfX() > 0) {
-                minX = Math.max(0, cpm.getXMin());
-                // the largest X there is mana for: for {X}{X} Forge has counted two mana a step already. It was divided by the
-                // number of X's once more until 2026-12-23, and Crackle with Power was cast for 0 with seven lands, unasked
-                int byMana = ComputerUtilMana.determineLeftoverMana(sa, player, false);
-                int helpers = 0;
-                // Add non-mana untapped artifacts/creatures for Improvise/Convoke (e.g. Whir of Invention)
-                if (host != null && host.hasKeyword("Improvise")) {
-                    for (Card c : player.getCardsIn(ZoneType.Battlefield)) {
-                        if (!c.isTapped() && c.isArtifact() && !c.isLand() && ComputerUtilMana.getAIPlayableMana(c).isEmpty()) {
-                            helpers++;
-                        }
-                    }
-                }
-                if (host != null && host.hasKeyword("Convoke")) {
-                    for (Card c : player.getCardsIn(ZoneType.Battlefield)) {
-                        if (!c.isTapped() && c.isCreature() && ComputerUtilMana.getAIPlayableMana(c).isEmpty()) {
-                            helpers++;
-                        }
-                    }
-                }
-                maxX = Math.max(minX, byMana + helpers / cpm.getAmountOfX());
-            } else {
-                Integer nonManaMax = sa.getPayCosts().getMaxForNonManaX(sa, player, false);
-                if (nonManaMax != null) {
-                    maxX = nonManaMax;
-                    if (sa.getPayCosts().hasSpecificCostType(CostPayLife.class)) {
-                        maxX = Math.min(maxX, Math.max(0, player.getLife() - 1));
-                    }
-                }
-            }
-            if (maxX < minX) {
+            int[] range = rangeOfX(sa);
+            if (range == null) {
                 return;
             }
+            int minX = range[0], maxX = range[1];
             if (maxX == minX || inLoop("X")) {
                 sa.setXManaCostPaid(maxX);
                 return;
             }
-            Integer val = chooseNumberIn(host != null ? host.getName() : "", "Choose X", spellText(sa), minX, maxX);
+            Integer val = chooseNumberIn(sourceName(sa), "Choose X", spellText(sa), minX, maxX);
             sa.setXManaCostPaid(val != null ? val : maxX);
         } catch (Exception e) {
             System.err.println("[fcsim-bridge] chooseXValueIfNeeded fallback: " + e);
@@ -4534,6 +4631,23 @@ public final class LlmPlayerController extends PlayerControllerAi {
         } finally {
             stays = before;
         }
+    }
+
+    /** Phyrexian mana, or {B} with K'rrik: which of it is paid with life. Forge's payer took mana wherever there was some. */
+    @Override
+    public List<ManaCostShard> chooseShardsToPayWithLife(SpellAbility sa, ManaCostBeingPaid cost, List<List<ManaCostShard>> ways) {
+        if (bypassLlm() || sa.isManaAbility() || inLoop("life for mana")) {
+            return super.chooseShardsToPayWithLife(sa, cost, ways);
+        }
+        JsonArray opts = new JsonArray();
+        for (List<ManaCostShard> way : ways) {
+            ManaCostBeingPaid rest = new ManaCostBeingPaid(cost);
+            way.forEach(shard -> rest.decreaseShard(shard, 1));
+            String mana = rest.isPaid() ? "" : rest.toString().replace("/P}", "}");
+            option(opts, "Pay " + (way.isEmpty() ? mana : (mana.isEmpty() ? "" : mana + " and ") + 2 * way.size() + " life"));
+        }
+        List<Integer> picked = choose("choose_modes", frame(sourceName(sa), "What to pay for " + cost, spellText(sa), opts, 1, 1));
+        return picked == null ? super.chooseShardsToPayWithLife(sa, cost, ways) : ways.get(picked.get(0));
     }
 
     /** What the pilot keeps, by colour, of more floating mana than the cost being paid needs; null where it was not asked. */
