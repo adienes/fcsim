@@ -463,7 +463,7 @@ final class BridgePuzzle {
      * where a puzzle is otherwise to win before an opponent's turn begins, or at its draw from an empty library; "turns"
      * ({@link Loader#turns}); "opening", what the player whose turn it is does first, unasked, before it passes (a spell
      * of theirs is on the stack as the puzzle begins). "lean": questions carry a key of the position instead
-     * of the board, for a search. "tap_by_hand": the solver may tap its lands for mana one by one. "show_hands",
+     * of the board, for a search; "whole_keys": the text it is made from. "tap_by_hand": the solver may tap its lands for mana one by one. "show_hands",
      * "show_library": the solver is told the opponents' hands and the order of its own library.
      */
     static JsonObject run(JsonObject cmd, BridgeProtocol protocol) {
@@ -497,6 +497,7 @@ final class BridgePuzzle {
         game.subscribeToEvents(referee);
         lobbies.forEach(lp -> lp.getLastController().setMuted(true)); // what is asked while the cards are put back
 
+        PositionKey.whole = cmd.has("whole_keys");
         PuzzleReplay earlier = cmd.has("lean") && cmd.get("lean").getAsBoolean() && !cmd.has("no_replay") ? PuzzleReplay.of(cmd.toString()) : null;
 
         LlmPlayerController.undone = false;

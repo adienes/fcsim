@@ -17,6 +17,7 @@ import random
 import re
 import sys
 import time
+from collections import Counter
 from collections.abc import Callable, Collection, Iterator, Mapping, Sequence
 from dataclasses import dataclass, field
 
@@ -240,7 +241,7 @@ class Search:
         self.max_runs, self.deadline = max_runs, time.monotonic() + max_seconds
         self.nodes: dict[str, Node] = {}
         self.runs = 0
-        self.strays = 0  # games that came to other positions than the same answers had led to: a key leaves something out, or Forge chose by chance
+        self.strays: list[tuple[tuple[dict, ...], tuple[dict, ...]]] = []  # two ways to positions taken for one, after which the same answer led to two (`told_apart`)
         self.root: str | None = None
         self.steer = 2.0  # how much further off an answer counts that has seldom been on the winning side
         self.stopped_at: str | None = None  # the position the last game was broken off in, there being nothing new to learn
@@ -271,9 +272,11 @@ class Search:
             cmd["lean"] = True
         return self.worker.run_puzzle(cmd, lambda frame: (solver if frame["seat"] == self.solver else others)(frame), watchdog_seconds=30)
 
-    def _game(self, forced: tuple[dict, ...]) -> list[tuple[str, int]]:
+    def _game(self, forced: tuple[dict, ...], through: Sequence[str] = ()) -> list[tuple[str, int]]:
         """One game: the forced answers, then at each question the answer that has done best so far, to the end or to a
-        position that is settled. Every new position on the way is added; returns the path."""
+        position that is settled. Every new position on the way is added; returns the path. `through`: the positions that the
+        last of the forced answers are for, as remembered. A game that comes to another one has nothing to do with the rest."""
+        sure = len(forced) - len(through)
         path: list[tuple[str, int]] = []
         way: list[dict] = []
         met: set[str] = set()
@@ -292,7 +295,7 @@ class Search:
             stop.append(why)
 
         def answer(frame: dict) -> dict:
-            nonlocal used, done
+            nonlocal used, done, forced
             if stop:
                 return {"end_game": True}
             if len(way) >= MOST_QUESTIONS:  # a combo without an end: every position keeps the way to it, and gigabytes went on that
@@ -342,6 +345,9 @@ class Search:
                 if self.nodes[before].then[i] is None or self.nodes[before].value is None:  # what a settled position rests on stays
                     self.nodes[before].then[i] = key if key not in met else False  # round in a circle, nothing is won
             n = len(way)
+            if sure <= n < len(forced) and key != through[n - sure]:
+                self.strays.append((self.nodes[through[n - sure]].way, tuple(way)))
+                forced = forced[:n]
             if n < len(forced):
                 i = next((i for i, r in enumerate(node.replies) if r == forced[n]), None)
                 if i is None:  # an answer this search would not try, on the way to where it begins
@@ -503,8 +509,7 @@ class Search:
                 key = after
             if walk and self.nodes[walk[-1][0]].then[walk[-1][1]] is None:
                 idle = 0
-                path = self._game((*top.way, *(self.nodes[k].replies[i] for k, i in walk)))
-                self.strays += any(k != came for (k, _), (came, _) in zip(walk, path[len(top.way):]))
+                path = self._game((*top.way, *(self.nodes[k].replies[i] for k, i in walk)), [k for k, _ in walk])
                 for k, _ in reversed(path[len(top.way):]):
                     self._weigh(k)
             for k, _ in reversed(walk):
@@ -697,6 +702,34 @@ def scouted(search: Search, seconds: float) -> bool | None:
     return found
 
 
+def told_apart(search: Search, most: int = 8) -> list[str]:
+    """What the bridge's key of a position leaves out (PositionKey.java), by where the search strayed: the positions that one answer
+    in what was taken for one position led to, and in what they differ."""
+
+    def at_the_end(way: tuple[dict, ...]) -> tuple[str, str]:
+        """What there is to know where these answers lead, and the last of them in words."""
+        met: list[dict] = []
+
+        def answer(frame: dict) -> dict:
+            met.append(frame)
+            return Sorted(frame).given(way[len(met) - 1]) if len(met) <= len(way) else {"end_game": True}
+
+        search.play(answer, answer, whole_keys=True)
+        asked = Sorted(met[-1]).frame
+        offered = [f"{'group' if o in (asked.get('groups') or []) else 'option'} {o['label']}" for o in (*(asked.get("groups") or []), *(asked.get("options") or []))]
+        return "~".join([met[-1]["key"], asked["decision"], asked.get("source", ""), asked.get("title", ""), *offered]), said(Sorted(met[-2]).frame, way[-1]) if len(met) > 1 else ""
+
+    def pieces(key: str) -> Counter[str]:
+        return Counter(re.split(r"[~\n]", key))
+
+    found = []
+    for remembered, came in search.strays[:most]:
+        (was, _), (now, word) = at_the_end(remembered), at_the_end(came)
+        less, more = pieces(was) - pieces(now), pieces(now) - pieces(was)
+        found.append(f"after {word}: {' ~ '.join(less) or 'nothing'} BUT NOW {' ~ '.join(more) or 'nothing'}")
+    return found
+
+
 class Follower:
     """Plays a book: says what it says for the solver, and turns the page by what the opponents answer."""
 
@@ -744,6 +777,7 @@ class PlayedOut:
     told: list[tuple[str, str, str]]  # whose question, or "" for an opponent's: the decision, the phase, and what was said
     void: bool  # Forge took an opponent's play back, having no legal target: there is no such defence
     lost_its_place: str
+    fitted: int = 0  # how much of what was told went by the strategy: having lost its place it passes
 
 
 def played_out(search: Search, book: list[dict], plan: Sequence[int] = ()) -> PlayedOut:
@@ -765,6 +799,7 @@ def played_out(search: Search, book: list[dict], plan: Sequence[int] = ()) -> Pl
             return {"end_game": True}
         reply = follow.solver(frame)
         game.told.append((frame["decision"], frame.get("phase", ""), said(frame, reply)))
+        game.fitted += not follow.lost_its_place
         return reply
 
     def theirs(frame: dict) -> dict:
@@ -776,6 +811,7 @@ def played_out(search: Search, book: list[dict], plan: Sequence[int] = ()) -> Pl
         reply = can[game.given[n]]
         follow.heard(frame, reply)
         game.told.append(("", frame.get("phase", ""), said(frame, reply)))
+        game.fitted += not follow.lost_its_place
         return reply
 
     game.result = search.play(mine, theirs)
@@ -806,3 +842,33 @@ def check_book(worker: ForgeWorker, position: Mapping, solver: int, book: list[d
         for n in range(len(plan), len(game.ways)):
             todo += [(*plan, *([0] * (n - len(plan))), i) for i in range(1, game.ways[n])]
     return True, f"{games} defences lose, of more" if todo else "every defence loses", games
+
+
+def along(worker: ForgeWorker, position: Mapping, book: list[dict], seconds: float = 150.0, **options: object) -> tuple[Search | None, str]:
+    """A position won along the lines of a strategy that does not quite fit it any more, then from the beginning; or why it is not."""
+    for share in (0.7, 1.0):
+        search = Search(worker, position, 0, max_seconds=seconds * share, **options)
+        search.combats = 400
+        if share < 1:
+            search.steered(book)
+            search.lines = [lambda: Along(book)]
+        try:
+            return (search, "") if search.solve() else (None, "the opponent can stop every line: " + " > ".join(search.refuted()))
+        except OutOfBudget as exc:
+            why = f"not settled, {exc}"
+    return None, why
+
+
+def adapted(worker: ForgeWorker, position: Mapping, book: list[dict], seed: int, *, most: int = 80, seconds: float = 60.0) -> tuple[bool, str, int]:
+    """Whether the position is won after another shuffle where the strategy does not fit what is drawn, as `check_book` tells it.
+    A search knows what a shuffle will bring, and a player does not: until the strategy no longer fits, it has to be kept to."""
+    before = played_out(Search(worker, position, 0, seed=seed), book)
+    kept = before.told[: before.fitted]
+    search, why = along(worker, position, book, seconds, seed=seed)
+    if search is None:
+        return False, why, 0
+    after = played_out(Search(worker, position, 0, seed=seed), other := search.book())
+    if after.told[: len(kept)] != kept:
+        was, now = next((a[2], b[2]) for a, b in zip(kept, after.told) if a != b)
+        return False, f"it is won only by who knows what will be drawn: {now} instead of {was}", 0
+    return check_book(worker, position, 0, other, most=most, seed=seed)

@@ -202,6 +202,28 @@ def test_the_suite_keeps_what_people_published_and_no_generated_puzzle_twice(wor
     assert not check_puzzle(worker, puzzle | {"position": puzzle["position"] | {"board": healed}})[0]
 
 
+def test_what_is_drawn_after_a_shuffle_may_be_answered_but_not_foreseen(worker):
+    """"Draw whatever", says the printed solution of Star City Games 39: a stored strategy knew one draw only (2026-12-25)."""
+    from fcsim.forge.solve import Search, adapted, check_book
+
+    def tried(**mine: str) -> list[tuple[bool, str]]:
+        """What becomes of the strategy after each shuffle that it does not fit."""
+        position = _position({"hand": "Quicken"} | mine, {"life": 3}) | {"round": 6}
+        search = Search(worker, position, 0, max_seconds=60)
+        assert search.solve()
+        book = search.book()
+        return [adapted(worker, position, book, seed)[:2] for seed in range(2, 9) if not check_book(worker, position, 0, book, seed=seed)[0]]
+
+    shuffled_in = {"battlefield": "Island;Island;Island;Island;Mountain", "hand": "Reminisce;Quicken", "library": ""}
+    either = tried(**shuffled_in, graveyard="Lightning Bolt;Lava Spike")
+    assert either and all(sure for sure, _ in either), either
+    luck = tried(**shuffled_in, graveyard="Storm Crow;Lightning Bolt")
+    assert luck and not any(sure for sure, _ in luck), luck
+    bet = tried(battlefield="Island;Bloodstained Mire", library="Swamp;Mountain;Bump in the Night;Lightning Bolt;Lightning Bolt;Bump in the Night")
+    assert bet and not any(sure for sure, _ in bet), bet
+    assert any("knows what will be drawn" in why for _, why in bet), bet
+
+
 def test_every_answer_to_a_block_is_tried_once():
     frame = {"decision": "declare_blockers", "groups": [{"group": 0, "label": "Bear"}, {"group": 1, "label": "Elf"}],
              "options": [{"group": g, "label": label} for g in (0, 1) for label in ("Don't block", "Block Giant #1", "Block Giant #2")]}
@@ -631,7 +653,13 @@ def test_a_game_ended_at_a_payment_ends(worker) -> None:
     ({"battlefield": "Island;Kira, Great Glass-Spinner;Grizzly Bears", "hand": "Triton Tactics"},  # who has been a target this turn
      ["Cast Triton", "Kira", "Pass priority"], ["Cast Triton", "Grizzly", "Pass priority"]),
     ({"battlefield": "Island;Island;Island", "hand": "Snapcaster Mage", "graveyard": "Opt;Consider"},  # which card has flashback
-     ["Cast Snapcaster", "Pass priority", "Opt", "Pass priority"], ["Cast Snapcaster", "Pass priority", "Consider", "Pass priority"])])
+     ["Cast Snapcaster", "Pass priority", "Opt", "Pass priority"], ["Cast Snapcaster", "Pass priority", "Consider", "Pass priority"]),
+    ({"battlefield": "Getaway Car;Smuggler's Copter;Grizzly Bears;Trained Armodon"},  # who crewed the car that returns one of them
+     ["Activate Getaway", "Grizzly", "Pass priority", "Activate Smuggler", "Trained", "Pass priority"],
+     ["Activate Getaway", "Trained", "Pass priority", "Activate Smuggler", "Grizzly", "Pass priority"]),
+    ({"battlefield": "Plains;Plains;Grizzly Bears;Grizzly Bears", "hand": "Cloudshift;Cloudshift"},  # two spells at one of two alike, or at each
+     ["Cast Cloudshift", "Grizzly", "Cast Cloudshift", "Grizzly Bears 2/2 (yours, Battlefield) [targeted"],
+     ["Cast Cloudshift", "Grizzly", "Cast Cloudshift", "Grizzly Bears 2/2 (yours, Battlefield)$"])])
 def test_what_the_board_does_not_show_is_part_of_a_position(worker, mine: dict, one: list, other: list) -> None:
     # How damage is divided, what was sacrificed as a cost, what a creature died with, an ability it was given: two positions
     # had one key, and the search went on in the wrong one (2026-12-24)
@@ -646,6 +674,7 @@ def test_what_the_board_does_not_show_is_part_of_a_position(worker, mine: dict, 
                 after.append(frame["key"])
                 return {"end_game": True}
             want = (todo[0],) if isinstance(todo[0], str) else todo[0]
+            labels = [x + "$" for x in labels]  # so that one can be named to its end
             if frame["decision"] == "choose_action" and not any(x.startswith(want) for x in labels):
                 return {"choices": [next(i for i, x in enumerate(labels) if x.startswith("Pass priority"))]}
             todo.pop(0)
@@ -827,12 +856,16 @@ def test_a_line_puts_its_triggers_in_the_order_it_names():
 
 
 def test_a_line_names_the_untapped_one_of_several():
-    """Once one Angel token was tapped, a line had no way to name one of the others (Star City Games 12, 2026-12-25)."""
+    """Once one Angel token was tapped, a line had no way to name one of the others, and a copied spell was aimed at the same
+    one as the spell itself (Star City Games 12, 2026-12-25)."""
     from fcsim.forge.workshop import Script
 
     words = ["Angel Token 4/4 (You's, Battlefield) [tapped] (2 copies)", "Angel Token 4/4 (You's, Battlefield)"]
     frame = {"decision": "choose_targets", "options": [{"label": word} for word in words]}
     for line, at in (("Angel Token", 0), ("untapped Angel Token", 1), ("Angel Token + [tapped]", 0)):
+        assert Script([line], ["Me", "You"]).says(frame, words, True) == at, line
+    words = ["Angel Token 4/4 (You's, Battlefield) [targeted by Sift Through Sands]", *words]
+    for line, at in (("Angel Token", 1), ("untapped Angel Token", 2), ("Angel Token + [targeted by Sift", 0)):
         assert Script([line], ["Me", "You"]).says(frame, words, True) == at, line
 
 

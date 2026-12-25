@@ -25,7 +25,7 @@ from fcsim.forge import themes
 from fcsim.forge.compose import BASICS, COMMANDERS, FILLER, OPPONENTS, Draft, admit, alike, compose, identities, measure, shortest
 from fcsim.forge.puzzles import _in_parallel, read_journal
 from fcsim.forge.runtime import ForgeWorker, forge_dir, pinned_build
-from fcsim.forge.solve import Along, OutOfBudget, Search, Sorted, TooWide, Unopposed, check_book, said, scouted
+from fcsim.forge.solve import OutOfBudget, Search, Sorted, TooWide, Unopposed, along, check_book, said, scouted
 
 ALIKE = 0.6  # two puzzles with more than this of their played cards in common are one puzzle twice
 LIMIT_GB = 5.0
@@ -273,9 +273,10 @@ class Script:
     def says(self, frame: Mapping, words: list[str], theirs: bool) -> int:
         """Which to say: the line's next, if it is time for it and there it is; else to pass, not to pay, an opponent as the target, or the first."""
         fitting = [i for i, word in enumerate(words) if self.fits(word)] if self.due(frame, theirs) else []
-        # the first; of cards to choose, as few as were named: "any number of targets" was always as many as could be; and of
-        # triggers to order, in the order they were named
-        at = min(fitting, key=lambda i: (bool(frame.get("ordered")) and not self.in_order(words[i]), 0 if frame.get("groups") else words[i].count(" / ")), default=None)
+        # the first; of cards to choose, as few as were named: "any number of targets" was always as many as could be; of
+        # triggers to order, in the order they were named; and of several alike, one that nothing on the stack is aimed at yet
+        at = min(fitting, key=lambda i: (bool(frame.get("ordered")) and not self.in_order(words[i]), 0 if frame.get("groups") else words[i].count(" / "),
+                                         words[i].count("[targeted by ")), default=None)
         if at is None and frame["decision"] == "choose_action":
             at = next(i for i, word in enumerate(words) if word.startswith("Pass"))
         return at if at is not None else next((i for i, word in enumerate(words) if word == "Don't pay" or re.search(r"^(?!.* / ).*(?<!\(you\)), -?\d+ life$", word)), 0)
@@ -378,7 +379,7 @@ def proved(worker: ForgeWorker, design: Mapping, seconds: float) -> tuple[Search
             why = f"not settled, {type(exc).__name__} {exc}"
         finally:
             if search.strays:
-                design["strays"] = design.get("strays", 0) + search.strays  # goes into the journal: `conflate.py` names the positions
+                design["strays"] = design.get("strays", 0) + len(search.strays)  # goes into the journal
     return None, why
 
 
@@ -478,19 +479,9 @@ def proved_again(worker: ForgeWorker, row: Mapping, seconds: float = 150) -> tup
     if sure:
         return {"book": row["book"], "measure": row.get("measure") or {}, "checked": checked}, ""
     try:
-        for share in (0.7, 1.0):
-            search = Search(worker, position, 0, max_seconds=seconds * share)
-            search.combats = 400
-            if share < 1:
-                search.steered(row["book"])
-                search.lines = [lambda: Along(row["book"])]
-            try:
-                if not search.solve():
-                    return None, "the opponent can stop every line: " + " > ".join(search.refuted())
-                break
-            except OutOfBudget as exc:
-                if share == 1.0:
-                    return None, f"not settled, {exc}"
+        search, why = along(worker, position, row["book"], seconds)
+        if search is None:
+            return None, why
         search.deadline = time.monotonic() + 60
         found = measure(search, None)
     except (TooWide, OutOfBudget) as exc:

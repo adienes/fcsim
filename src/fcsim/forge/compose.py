@@ -19,7 +19,7 @@ from dataclasses import dataclass, field, replace
 from fcsim.cards import CardDatabase
 from fcsim.cards.database import CardsError
 from fcsim.forge.runtime import ForgeError, ForgeWorker
-from fcsim.forge.solve import OutOfBudget, Search, TooWide, Unopposed, check_book, fewest_plays, played_out
+from fcsim.forge.solve import OutOfBudget, Search, TooWide, Unopposed, adapted, check_book, fewest_plays, played_out
 from fcsim.forge.themes import Theme
 
 BASICS = {"W": "Plains", "U": "Island", "B": "Swamp", "R": "Mountain", "G": "Forest"}
@@ -464,15 +464,17 @@ def alike(one: Mapping, other: Mapping) -> float:
 
 
 def admit(worker: ForgeWorker, made: Mapping) -> tuple[dict | None, str]:
-    """A composed position as a puzzle of the library, or why it is not one: its strategy has to win every game with other
-    shuffles too, and to have something in it."""
+    """A composed position as a puzzle of the library, or why it is not one: it has to be won after other shuffles too, by its
+    strategy or, where that depends on the card drawn after one, by another."""
     position, book = made["position"], made["book"]
     survive = position.get("goal") == "survive"
     games = 0
     for seed, most in ((1, 1500), (2, 80), (3, 80)):
         try:
             sure, why, n = check_book(worker, position, 0, book, most=most, seed=seed)
-        except OutOfBudget:
+            if not sure and seed > 1:
+                sure, why, n = adapted(worker, position, book, seed, most=most)
+        except (TooWide, OutOfBudget):
             return None, "too deep to check"
         games += n
         if not sure:
