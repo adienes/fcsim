@@ -834,6 +834,18 @@ def test_a_line_may_name_a_player_among_several_targets():
         assert Script([line], ["Me", "You"]).says(frame, words, True) == at, line
 
 
+def test_a_strategy_that_waits_for_the_opponent_loses_its_place_when_the_solver_is_asked():
+    """On a newer build a question of the same name came to the other side, and the check crashed (chimera 27, 2026-12-25)."""
+    from fcsim.forge.solve import Follower
+
+    frame = {"decision": "choose_targets", "source": "Shock", "title": "Choose targets", "options": [{"id": 0, "label": "Bog Imp"}, {"id": 1, "label": "Me"}], "min": 1, "max": 1}
+    ask = [frame["decision"], frame["source"], frame["title"], "MAIN1"]
+    waiting, speaking = Follower([{"ask": ask, "if": {"Bog Imp": -1}}]), Follower([{"ask": ask, "say": "Bog Imp", "then": -1, "of": 2}])
+    waiting.solver(frame)
+    speaking.heard(frame, {"choices": [0]})
+    assert waiting.lost_its_place and speaking.lost_its_place
+
+
 def test_a_line_means_the_plainest_of_several_alike():
     from fcsim.forge.workshop import Script
 

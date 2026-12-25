@@ -764,17 +764,17 @@ class Follower:
         self.at = 0
         self.lost_its_place = ""
 
-    def _page(self, frame: Mapping) -> dict | None:
+    def _page(self, frame: Mapping, mine: bool) -> dict | None:
         if self.at < 0 or self.lost_its_place:
             return None
         page = self.book[self.at]
-        if [frame["decision"], frame.get("source", ""), frame.get("title", "")] != page["ask"][:3]:
+        if mine != ("say" in page) or [frame["decision"], frame.get("source", ""), frame.get("title", "")] != page["ask"][:3]:
             self.lost_its_place = f"page {self.at} is {page['ask']}, asked {frame['decision']} {frame.get('source', '')} {frame.get('title', '')}"
             return None
         return page
 
     def solver(self, frame: dict) -> dict:
-        page = self._page(frame)
+        page = self._page(frame, True)
         for reply in answers(frame, mine=True, by_hand=True, most=100_000):  # what it says may not be among the first
             if page and said(frame, reply) == page["say"]:
                 self.at = page["then"]
@@ -783,7 +783,7 @@ class Follower:
         return answers(frame, mine=True)[-1]
 
     def heard(self, frame: dict, reply: dict) -> None:
-        page = self._page(frame)
+        page = self._page(frame, False)
         if page:
             word = said(frame, reply)
             if word in page["if"]:
