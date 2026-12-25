@@ -1108,6 +1108,28 @@ def test_flash_that_depends_on_the_target_is_not_for_every_target(worker, tmp_pa
         assert Search(worker, position_of(tmp_path, mine, {"life": 2, "battlefield": ["Mountain"], "hand": ["Shock"]}), 0, max_seconds=60).solve() is won, hound
 
 
+def test_what_is_destroyed_together_is_destroyed_at_once(worker, tmp_path):
+    """Umbra Mystic, taken with Control Magic, gives what is on its side umbra armor. As Day of Judgment destroyed Control
+    Magic in its place, the Mystic went home and saved the opponent's Bears from the same sweep, and a printed solution lost
+    (Perplexing Chimera 36, 2026-12-24)."""
+    from fcsim.forge.solve import Search
+
+    mine = {"battlefield": ["Plains"] * 4 + ["Goblin Piker|Id:1", "Holy Strength|AttachedTo:1", "Control Magic|AttachedTo:5"], "hand": ["Day of Judgment"]}
+    for bears, won in (("Grizzly Bears|Id:3", True), ("Darksteel Myr|Id:3", False)):
+        theirs = {"life": 2, "battlefield": [bears, "Holy Strength|AttachedTo:3", "Umbra Mystic|Id:5|Tapped"]}
+        assert Search(worker, position_of(tmp_path, mine, theirs), 0, max_seconds=60).solve() is won, bears
+
+
+def test_a_bestowed_card_on_a_creature_is_no_creature(worker, tmp_path):
+    """Set up on a creature, Hypnotic Siren came in beside it as one more flier (Perplexing Chimera 39, 2026-12-24)."""
+    from fcsim.forge.solve import Search
+
+    # nor is the creature it took summoning sick, unless the board says so
+    for life, giant, won in ((4, "Hill Giant|Id:3", True), (5, "Hill Giant|Id:3", False), (4, "Hill Giant|Id:3|SummonSick", False)):
+        theirs = {"life": life, "battlefield": [giant, "Yoked Ox"]}
+        assert Search(worker, position_of(tmp_path, {"battlefield": ["Hypnotic Siren|AttachedTo:3"]}, theirs), 0, max_seconds=60).solve() is won, (life, giant)
+
+
 def test_a_storage_land_gives_what_it_stored(worker, tmp_path):
     """Calciform Pools' "Remove X storage counters" was never offered, so what it had stored was lost (2026-12-24)."""
     from fcsim.forge.solve import Search
