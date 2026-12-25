@@ -204,6 +204,27 @@ def test_every_answer_to_a_block_is_tried_once():
     assert [r["choices"] for r in replies(frame)] == [[0, 3], [0, 4], [1, 3], [1, 4], [1, 5]], "either giant, but both on one is another block than one on each"
 
 
+def test_a_play_that_forge_takes_back_is_no_defence_and_no_part_of_a_win():
+    from fcsim.forge.solve import played_out
+
+    ask = {"decision": "choose_action", "phase": "MAIN1", "options": [{"label": "Cast Fling"}, {"label": "Pass", "action": "pass"}]}
+    pages = {"ask": ["choose_action", "", "", "MAIN1"]}
+
+    class Game:
+        def __init__(self, seat: int) -> None:
+            self.seat = seat
+
+        def play(self, *players) -> dict:
+            assert players[self.seat](ask)["choices"] == [0]
+            assert all(player(ask | {"undone": self.seat == who}) == {"end_game": True} for who, player in sorted(enumerate(players), key=lambda x: x[0] != self.seat))
+            return {"won": False}
+
+    theirs = played_out(Game(1), [pages | {"if": {"Cast Fling": -1, "Pass": -1}}])
+    assert theirs.void and not theirs.lost_its_place and theirs.ways == [2]
+    mine = played_out(Game(0), [pages | {"say": "Cast Fling", "of": 2, "then": -1}])
+    assert not mine.void and mine.lost_its_place == "cannot be played: Cast Fling", "until 2026-12-24 the check passed over such a game"
+
+
 def test_every_order_an_opponent_can_put_its_triggers_in_is_a_defence():
     from fcsim.forge.solve import TooWide, answers, said
 

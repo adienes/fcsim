@@ -137,7 +137,7 @@ def prove_published(journal: Path, *, max_seconds: float = 240.0, workers: int =
             row["won"] = scouted(search, max_seconds / 4) is not False and search.solve()
             if row["won"]:
                 book = search.book()
-                row["checked"] = check_book(worker, position, 0, book, most=1500, max_seconds=60)
+                row["checked"] = check_book(worker, position, 0, book)
                 if row["checked"][0]:
                     row |= {"book": book, "position": position}
         except (TooWide, OutOfBudget) as exc:
@@ -417,7 +417,7 @@ def prove_designed(files: list[Path], journal: Path, *, max_seconds: float = 60.
         except (TooWide, OutOfBudget) as exc:
             return row | {"book": search.book(), "result": f"{design['name']}: won, but not measured, {type(exc).__name__} {exc}"}
         void: set[str] = set()
-        sure = check_book(worker, design["position"], 0, found.book, most=1500, max_seconds=60, taken_back=void)
+        sure = check_book(worker, design["position"], 0, found.book, taken_back=void)
         told = found.told()
         if not sure[0]:
             return row | {"result": f"{design['name']}: the strategy fails, {sure[1]}"}
@@ -464,7 +464,7 @@ def proved_again(worker: ForgeWorker, row: Mapping, seconds: float = 150) -> tup
     """The proof of a position proved before, perhaps on an older build: tried first as it is, then found again along its lines,
     then from the beginning."""
     position = row["position"]
-    sure, *checked = check_book(worker, position, 0, row["book"], most=1500, max_seconds=60)
+    sure, *checked = check_book(worker, position, 0, row["book"])
     if sure:
         return {"book": row["book"], "measure": row.get("measure") or {}, "checked": checked}, ""
     try:
@@ -485,7 +485,7 @@ def proved_again(worker: ForgeWorker, row: Mapping, seconds: float = 150) -> tup
         found = measure(search, None)
     except (TooWide, OutOfBudget) as exc:
         return None, f"{type(exc).__name__} {exc}"
-    sure, *checked = check_book(worker, position, 0, found.book, most=1500, max_seconds=60)
+    sure, *checked = check_book(worker, position, 0, found.book)
     return ({"book": found.book, "measure": found.told(), "checked": checked}, "") if sure else (None, f"the strategy fails: {checked[0]}")
 
 

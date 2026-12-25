@@ -19,7 +19,7 @@ from dataclasses import dataclass, field, replace
 from fcsim.cards import CardDatabase
 from fcsim.cards.database import CardsError
 from fcsim.forge.runtime import ForgeError, ForgeWorker
-from fcsim.forge.solve import Follower, OutOfBudget, Search, TooWide, Unopposed, answers, check_book, fewest_plays, said
+from fcsim.forge.solve import OutOfBudget, Search, TooWide, Unopposed, check_book, fewest_plays, played_out
 from fcsim.forge.themes import Theme
 
 BASICS = {"W": "Plains", "U": "Island", "B": "Swamp", "R": "Mountain", "G": "Forest"}
@@ -471,7 +471,7 @@ def admit(worker: ForgeWorker, made: Mapping) -> tuple[dict | None, str]:
     games = 0
     for seed, most in ((1, 1500), (2, 80), (3, 80)):
         try:
-            sure, why, n = check_book(worker, position, 0, book, most=most, max_seconds=60, seed=seed)
+            sure, why, n = check_book(worker, position, 0, book, most=most, seed=seed)
         except OutOfBudget:
             return None, "too deep to check"
         games += n
@@ -479,24 +479,14 @@ def admit(worker: ForgeWorker, made: Mapping) -> tuple[dict | None, str]:
             return None, ("needs luck: " if seed > 1 else "") + why[:160]
     from fcsim.forge.puzzles import how_won, naive_wins
 
-    follow = Follower(book)
-    line: list[tuple[str, str]] = []
-
-    def mine(frame: dict) -> dict:
-        reply = follow.solver(frame)
-        if frame["decision"] in ("choose_action", "declare_attackers"):
-            line.append((frame["phase"], said(frame, reply)))
-        return reply
-
-    def theirs(frame: dict) -> dict:
-        reply = answers(frame, mine=False)[0]  # they do something wherever they can
-        follow.heard(frame, reply)
-        return reply
-
-    lean = Search(worker, position, 0).play(mine, theirs)
+    plan: list[int] = []  # the opponents do something wherever they can
+    while (game := played_out(Search(worker, position, 0), book, plan)).void:  # their last play was none: the next they have then
+        at = max(n for n, ways in enumerate(game.ways) if game.given[n] + 1 < ways)
+        plan = [*game.given[:at], game.given[at] + 1]
+    lean, line = game.result, [words for decision, _, words in game.told if decision in ("choose_action", "declare_attackers")]
     shown = worker.run_puzzle({"state": position, "solver": 0, "seed": 1, "show_hands": True, "show_library": True}, lambda _: {"end_game": True})
     if not lean["won"] or "views" not in shown:
-        return None, f"does not play through: {lean.get('error') or shown.get('error') or follow.lost_its_place}"
+        return None, f"does not play through: {lean.get('error') or shown.get('error') or game.lost_its_place}"
     names = position["names"]
     view = shown["views"][0]
     naive = naive_wins(worker, position, 0)
@@ -509,7 +499,7 @@ def admit(worker: ForgeWorker, made: Mapping) -> tuple[dict | None, str]:
         "to_move": names[0], "commander": [made["commander"]], "theme": made["theme"], "shown": {"hands": True, "library": True}, "view": view,
         "kind": {"opponents": len(names) - 1, "their_life": {p["name"]: p["life"] for p in view["players"] if p["name"] != names[0]},
                  "won_by": ["living through their turn"] if survive else how_won(lean, names[0]),
-                 "plays": sum(not w.startswith("Pass") for _, w in line), "questions": len(line), "extra_turns": lean["extra_turns"], "shuffles": lean["shuffles"],
+                 "plays": sum(not w.startswith("Pass") for w in line), "questions": len(line), "extra_turns": lean["extra_turns"], "shuffles": lean["shuffles"],
                  "attack_wins": "unopposed" if naive["attack_with_everything"] else "no", "forge_ai_wins_unopposed": naive["forge_ai"], "random_wins_unopposed": naive["random"]},
         "measure": made.get("measure") or {},
         "proof": {"book": book, "cards": cards, "library": "shown", "runs": games, "opponents_questions": sum(len(p.get("if", ())) > 1 for p in book), "whole": made["checked"][0] == "every defence loses"},

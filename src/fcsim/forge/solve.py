@@ -17,7 +17,7 @@ import random
 import re
 import sys
 import time
-from collections.abc import Callable, Collection, Iterator, Mapping
+from collections.abc import Callable, Collection, Iterator, Mapping, Sequence
 from dataclasses import dataclass, field
 
 from fcsim.forge.runtime import ForgeWorker, in_order
@@ -727,8 +727,57 @@ class Follower:
                 self.lost_its_place = f"page {self.at}: no answer to {word}"
 
 
-def check_book(worker: ForgeWorker, position: Mapping, solver: int, book: list[dict], *, most: int = 3000,
-               max_seconds: float = 600.0, seed: int = 1, taken_back: set[str] | None = None) -> tuple[bool, str, int]:
+@dataclass
+class PlayedOut:
+    """One game of a strategy against a plan of the opponents' answers."""
+
+    result: dict
+    given: list[int]  # which of its answers an opponent gave, question by question
+    ways: list[int]  # and how many it had
+    told: list[tuple[str, str, str]]  # whose question, or "" for an opponent's: the decision, the phase, and what was said
+    void: bool  # Forge took an opponent's play back, having no legal target: there is no such defence
+    lost_its_place: str
+
+
+def played_out(search: Search, book: list[dict], plan: Sequence[int] = ()) -> PlayedOut:
+    """The strategy against the opponents' answers of this plan, and the first they have where it ends."""
+    follow = Follower(book)
+    game = PlayedOut({}, [], [], [], False, "")
+
+    def over(frame: dict) -> bool:
+        """Whether the last play was taken back: one of the strategy's own would be a hole in it."""
+        if frame.get("undone") and not game.void and not game.lost_its_place:
+            if game.told[-1][0]:
+                game.lost_its_place = f"cannot be played: {game.told[-1][2]}"
+            else:
+                game.void = True
+        return game.void or bool(game.lost_its_place)
+
+    def mine(frame: dict) -> dict:
+        if over(frame):
+            return {"end_game": True}
+        reply = follow.solver(frame)
+        game.told.append((frame["decision"], frame.get("phase", ""), said(frame, reply)))
+        return reply
+
+    def theirs(frame: dict) -> dict:
+        if over(frame):
+            return {"end_game": True}
+        can, n = answers(frame, mine=False), len(game.given)
+        game.given.append(plan[n] if n < len(plan) else 0)
+        game.ways.append(len(can))
+        reply = can[game.given[n]]
+        follow.heard(frame, reply)
+        game.told.append(("", frame.get("phase", ""), said(frame, reply)))
+        return reply
+
+    game.result = search.play(mine, theirs)
+    game.lost_its_place = game.lost_its_place or follow.lost_its_place
+    return game
+
+
+def check_book(worker: ForgeWorker, position: Mapping, solver: int, book: list[dict], *, most: int = 1500,
+               max_seconds: float = 240.0, seed: int = 1, taken_back: set[str] | None = None) -> tuple[bool, str, int]:
     """Plays the book out to the end against the opponents' answers, all of them if they are at most `most` games, else that
     many drawn at random: (whether it always won, why not, the games played). `taken_back` gets the opponents' plays that Forge
     took back, each with what was said before it, to be looked over: a legal one would be a defence nobody tried."""
@@ -736,47 +785,17 @@ def check_book(worker: ForgeWorker, position: Mapping, solver: int, book: list[d
     todo: list[tuple[int, ...]] = [()]
     games = 0
     rng = random.Random(1)
-    whole = True
     while todo and games < most:
         plan = todo.pop(rng.randrange(len(todo)) if len(todo) > most else -1)
-        follow = Follower(book)
-        asked: list[int] = []
-        told: list[str] = []
-        void: list[bool] = []  # the opponent's last play was taken back, having no legal target: there is no such defence
-
-        def over(frame: dict, told: list[str] = told, void: list[bool] = void) -> bool:
-            if frame.get("undone") and not void:
-                void.append(True)
-                if taken_back is not None:
-                    taken_back.add(" > ".join(told[-6:]))
-            return bool(void)
-
-        def mine(frame: dict, follow: Follower = follow, told: list[str] = told, over: Callable = over) -> dict:
-            if over(frame):
-                return {"end_game": True}
-            reply = follow.solver(frame)
-            told.append(said(frame, reply))
-            return reply
-
-        def other(frame: dict, plan: tuple[int, ...] = plan, follow: Follower = follow, asked: list[int] = asked, told: list[str] = told, over: Callable = over) -> dict:
-            if over(frame):
-                return {"end_game": True}
-            ways = answers(frame, mine=False)
-            n = len(asked)
-            i = plan[n] if n < len(plan) else 0
-            asked.append(len(ways))
-            follow.heard(frame, ways[i])
-            told.append("THEY: " + said(frame, ways[i]))
-            return ways[i]
-
         try:
-            result = search.play(mine, other)
+            game = played_out(search, book, plan)
         except TooWide as exc:
             return False, f"more answers than can be tried: {exc}", games
         games += 1
-        if not result["won"] and not void:
-            return False, follow.lost_its_place or f"lost to {plan}: {result.get('error') or result['ended']}", games
-        for n in range(len(plan), len(asked)):
-            todo += [(*plan, *([0] * (n - len(plan))), i) for i in range(1, asked[n])]
-    whole = not todo
-    return True, "every defence loses" if whole else f"{games} defences lose, of more", games
+        if game.void and taken_back is not None:
+            taken_back.add(" > ".join(words if decision else f"THEY: {words}" for decision, _, words in game.told[-6:]))
+        if not game.result["won"] and not game.void:
+            return False, game.lost_its_place or f"lost to {plan}: {game.result.get('error') or game.result['ended']}", games
+        for n in range(len(plan), len(game.ways)):
+            todo += [(*plan, *([0] * (n - len(plan))), i) for i in range(1, game.ways[n])]
+    return True, f"{games} defences lose, of more" if todo else "every defence loses", games
