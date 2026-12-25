@@ -1,0 +1,5 @@
+schema = 1
+id = "magda-brazen-outlaw"
+name = "magda-brazen-outlaw"
+commanders = ["Magda, Brazen Outlaw"]
+tags = ["artifacts", "big-mana", "combo", "tribal"]

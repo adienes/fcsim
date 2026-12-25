@@ -1,0 +1,5 @@
+schema = 1
+id = "giada-font-of-hope"
+name = "giada-font-of-hope"
+commanders = ["Giada, Font of Hope"]
+tags = ["aggro", "battlecruiser", "lifegain", "tribal"]

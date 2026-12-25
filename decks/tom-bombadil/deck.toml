@@ -1,0 +1,5 @@
+schema = 1
+id = "tom-bombadil"
+name = "tom-bombadil"
+commanders = ["Tom Bombadil"]
+tags = ["control", "enchantress", "midrange"]

@@ -1,0 +1,88 @@
+1 Abundance
+1 Anger
+1 Arcane Signet
+1 Avenger of Zendikar
+1 Azusa, Lost but Seeking
+1 Beast Within
+1 Birds of Paradise
+1 Birgi, God of Storytelling
+1 Bountiful Landscape
+1 Brain Freeze
+1 Breeding Pool
+1 Case of the Locked Hothouse
+1 Chaos Warp
+1 Cinder Glade
+1 Command Tower
+1 Conduit of Worlds
+1 Containment Construct
+1 Courser of Kruphix
+1 Crop Rotation
+1 Crucible of Worlds
+1 Cultivate
+1 Dreamroot Cascade
+1 Druid Class
+1 Dryad of the Ilysian Grove
+1 Eruth, Tormented Prophet
+1 Evolving Wilds
+1 Exotic Orchard
+1 Exploration
+1 Explore
+1 Fabled Passage
+1 Faithless Looting
+1 Farseek
+7 Forest
+1 Frantic Search
+1 Frontier Bivouac
+1 Grapeshot
+1 Growth Spiral
+1 Hinterland Harbor
+1 Icetill Explorer
+4 Island
+1 Jeska's Will
+1 Ketria Triome
+1 Life from the Loam
+1 Loot, Exuberant Explorer
+1 Lotus Cobra
+1 Lotus Petal
+1 Mina and Denn, Wildborn
+1 Mishra's Bauble
+1 Misty Rainforest
+5 Mountain
+1 Mox Amber
+1 Nature's Lore
+1 Noxious Revival
+1 Omnath, Locus of Rage
+1 Oracle of Mul Daya
+1 Ornithopter
+1 Pongify
+1 Rampaging Baloths
+1 Rampant Growth
+1 Ramunap Excavator
+1 Rejuvenating Springs
+1 Rograkh, Son of Rohgahh
+1 Rootbound Crag
+1 Scalding Tarn
+1 Scute Swarm
+1 Sensei's Divining Top
+1 Six
+1 Sol Ring
+1 Song of Creation
+1 Steam Vents
+1 Stomping Ground
+1 Strike It Rich
+1 Sulfur Falls
+1 Summer Bloom
+1 Tatyova, Benthic Druid
+1 Three Visits
+1 Tireless Provisioner
+1 Tormod's Crypt
+1 Underworld Breach
+1 Valakut Exploration
+1 Wayward Swordtooth
+1 Wild Growth
+1 Wonder
+1 Wooded Foothills
+1 Yavimaya Coast
+1 Zuran Orb
+
+1 Flubs, the Fool

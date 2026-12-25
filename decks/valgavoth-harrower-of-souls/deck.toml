@@ -1,0 +1,5 @@
+schema = 1
+id = "valgavoth-harrower-of-souls"
+name = "valgavoth-harrower-of-souls"
+commanders = ["Valgavoth, Harrower of Souls"]
+tags = ["burn", "control", "midrange", "stax"]

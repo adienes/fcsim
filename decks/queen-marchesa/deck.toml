@@ -1,0 +1,5 @@
+schema = 1
+id = "queen-marchesa"
+name = "queen-marchesa"
+commanders = ["Queen Marchesa"]
+tags = ["burn", "control", "midrange", "stax"]

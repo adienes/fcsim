@@ -1,0 +1,5 @@
+schema = 1
+id = "teval-the-balanced-scale"
+name = "teval-the-balanced-scale"
+commanders = ["Teval, the Balanced Scale"]
+tags = ["graveyard", "lands", "reanimator", "tokens"]

@@ -1,0 +1,5 @@
+schema = 1
+id = "maralen-fae-ascendant"
+name = "maralen-fae-ascendant"
+commanders = ["Maralen, Fae Ascendant"]
+tags = ["midrange", "theft", "tribal"]

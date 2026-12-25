@@ -1,0 +1,5 @@
+schema = 1
+id = "the-wandering-minstrel"
+name = "the-wandering-minstrel"
+commanders = ["The Wandering Minstrel"]
+tags = ["big-mana", "combo", "lands", "midrange"]

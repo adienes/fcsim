@@ -1,0 +1,5 @@
+schema = 1
+id = "urza-lord-high-artificer"
+name = "urza-lord-high-artificer"
+commanders = ["Urza, Lord High Artificer"]
+tags = ["artifacts", "combo", "control", "stax"]

@@ -1,0 +1,84 @@
+1 Academy Manufactor
+1 Arcane Signet
+1 Ashnod's Altar
+1 Assassin's Trophy
+1 Bane of Progress
+1 Beast Within
+1 Birds of Paradise
+1 Blood Artist
+1 Bojuka Bog
+1 Braids, Arisen Nightmare
+1 Camellia, the Seedmiser
+1 Cauldron Familiar
+1 Chatterfang, Squirrel General
+1 Collective Resistance
+1 Command Tower
+1 Creeping Corrosion
+1 Cultivate
+1 Dark Ritual
+1 Deadly Dispute
+1 Deathcap Glade
+1 Doubling Season
+1 Elanor Gardner
+1 Exotic Orchard
+1 Experimental Confectioner
+1 Fade from History
+11 Forest
+1 Gilded Goose
+1 Golgari Rot Farm
+1 Greta, Sweettooth Scourge
+1 Gyome, Master Chef
+1 Hazel's Brewmaster
+1 Heaped Harvest
+1 Heroic Intervention
+1 Honored Dreyleader
+1 Kodama's Reach
+1 Lightning Greaves
+1 Llanowar Elves
+1 Llanowar Wastes
+1 Manglehorn
+1 Many Partings
+1 Marionette Apprentice
+1 Mirkwood Bats
+1 Moldervine Reclamation
+1 Nature's Claim
+1 Nature's Lore
+1 Necroblossom Snarl
+1 Night of the Sweets' Revenge
+1 Ninja Pizza
+1 Nuka-Cola Vending Machine
+1 Overgrown Tomb
+1 Peregrin Took
+1 Pest Infestation
+1 Pitiless Plunderer
+1 Putrefy
+1 Rampant Growth
+1 Rapacious Guest
+1 Ravenous Squirrel
+1 Restless Cottage
+1 Revitalizing Repast
+1 Rogue's Passage
+1 Sakura-Tribe Elder
+1 Savvy Hunter
+1 Scavenger's Talent
+1 Season of Gathering
+1 Skullclamp
+1 Sol Ring
+8 Swamp
+1 Swiftfoot Boots
+1 Tainted Wood
+1 Temple of Malady
+1 The Shire
+1 Thornvault Forager
+1 Tireless Provisioner
+1 Toxic Deluge
+1 Trail of Crumbs
+1 Twilight Mire
+1 Undergrowth Stadium
+1 Viridian Revel
+1 Viscera Seer
+1 Witch's Oven
+1 Woodland Cemetery
+1 Zulaport Cutthroat
+
+1 Ygra, Eater of All

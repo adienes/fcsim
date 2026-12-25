@@ -1,0 +1,12 @@
+## Gameplan
+
+A Golgari Elfball Tribal Aggro & Combo deck built around **Lathril, Blade of the Elves** (`{2}{B}{G}`).
+
+- **Mulligans:** Keep 2–4 lands with green mana plus 1–2 early mana Elves (`Llanowar Elves`, `Elvish Mystic`, `Fyndhorn Elves`, `Elves of Deep Shadow`) or `Sol Ring` and a card-draw or payoff Elf (`Beast Whisperer`, `Leaf-Crowned Visionary`, `Skullclamp`, `Priest of Titania`, `Elvish Archdruid`). Mulligan hands with 0–1 lands, no green mana, or only 4+ MV spells.
+- **Core engine:** Flood cheap Elves turns 1–3, then land **Lathril, Blade of the Elves** (she has menace) and connect against an open opponent to swarm 1/1 Elf Warriors. Scale mana exponentially with `Priest of Titania`, `Elvish Archdruid`, `Marwyn, the Nurturer`, `Circle of Dreams Druid`, `Wirewood Channeler`, and `Growing Rites of Itlimoc`. Protect Lathril and grant haste/unblockability with `Lightning Greaves`, `Swiftfoot Boots`, `Rogue's Passage`, and `Elvish Champion`.
+- **Card draw & untap:** Refill your hand off cheap Elves with `Beast Whisperer`, `Leaf-Crowned Visionary`, `Skullclamp`, `Shamanic Revelation`, `Pact of the Serpent`, and `Realmwalker`. `Dionus, Elvish Archdruid`, `Vitalize`, and `Wirewood Lodge` untap your mana dorks or let you activate Lathril's tap-10 ability twice in one turn.
+- **Win conditions & combos:**
+  1. **Staff of Domination loop:** Pair `Staff of Domination` with any Elf tapping for 5+ mana (`Priest of Titania`, `Elvish Archdruid`, `Marwyn, the Nurturer`, `Circle of Dreams Druid`, `Wirewood Channeler`) for infinite mana, infinite life, and infinite card draw — finish with `Finale of Devastation`, `Craterhoof Behemoth`, or `Shaman of the Pack`.
+  2. **Overrun lethal:** Cast `Craterhoof Behemoth`, `Finale of Devastation` (X ≥ 10), `Banner of Kinship`, or pump repeatedly with `Ezuri, Renegade Leader` to trample the table in one combat.
+  3. **Noncombat Elf drain:** Tap 10 Elves with **Lathril, Blade of the Elves** (each opponent loses 10 life), or cast `Shaman of the Pack` / `Skemfar Shadowsage` and punish wipes with `Poison-Tip Archer`.
+- **Interaction & threat assessment:** Do NOT overextend your entire hand into a telegraphed board wipe unless you hold `Heroic Intervention`, `Golgari Charm`, or `Ezuri, Renegade Leader` regeneration mana. Save `Assassin's Trophy`, `Beast Within`, `Putrefy`, `Casualties of War`, and `Reclamation Sage` for combo pieces and stax locks; `Kindred Dominance` naming Elf is a one-sided wipe.

@@ -1,0 +1,99 @@
+1 Adventurer's Inn
+1 Aesi, Tyrant of Gyre Strait
+1 Aftermath Analyst
+1 An Offer You Can't Refuse
+1 Ancient Greenwarden
+1 Arcane Signet
+1 Avenger of Zendikar
+1 Azusa, Lost but Seeking
+1 Balamb Garden, SeeD Academy
+1 Baron, Airship Kingdom
+1 Beast Within
+1 Birds of Paradise
+1 Burgeoning
+1 Capital City
+1 Chocobo Racetrack
+1 Chromatic Lantern
+1 Clive's Hideaway
+1 Command Tower
+1 Counterspell
+1 Crop Rotation
+1 Crossroads Village
+1 Demonic Tutor
+1 Dimir Aqueduct
+1 Druid Class
+1 Dryad of the Ilysian Grove
+1 Eden, Seat of the Sanctum
+1 Exotic Orchard
+1 Expedition Map
+1 Exploration
+1 Explore
+1 Farseek
+1 Felidar Retreat
+2 Forest
+1 Gladiolus Amicitia
+1 Gohn, Town of Ruin
+1 Golgari Rot Farm
+1 Gongaga, Reactor Town
+1 Growth Spiral
+1 Gruul Turf
+1 Guadosalam, Farplane Gateway
+1 Heroic Intervention
+1 Icetill Explorer
+1 Insomnia, Crown City
+1 Ishgard, the Holy See
+2 Island
+1 Jidoor, Aristocratic Capital
+1 Lindblum, Industrial Regency
+1 Loot, Exuberant Explorer
+1 Lotus Cobra
+1 Lumra, Bellow of the Woods
+1 Midgar, City of Mako
+1 Mountain
+1 Mystic Remora
+1 Omnath, Locus of Creation
+1 Omnath, Locus of Rage
+1 Oracle of Mul Daya
+1 Path to Exile
+1 Plains
+1 Planar Genesis
+1 Prishe's Wanderings
+1 PuPu UFO
+1 Rabanastre, Royal City
+1 Rampaging Baloths
+1 Reach the Horizon
+1 Reshape the Earth
+1 Rhystic Study
+1 Sabotender
+1 Sazh's Chocobo
+1 Scapeshift
+1 Scute Swarm
+1 Selesnya Sanctuary
+1 Sharlayan, Nation of Scholars
+1 Simic Growth Chamber
+1 Simic Guildgate
+1 Sol Ring
+1 Splendid Reclamation
+1 Starting Town
+1 Swamp
+1 Swords to Plowshares
+1 Sylvan Scrying
+1 Tatyova, Benthic Druid
+1 Tempt with Discovery
+1 The Gold Saucer
+1 The Necrobloom
+1 The Regalia
+1 Tireless Provisioner
+1 Town Greeter
+1 Travel the Overworld
+1 Traveling Chocobo
+1 Treno, Dark City
+1 Vector, Imperial Capital
+1 Vesuva
+1 Windurst, Federation Center
+1 World Map
+1 Zanarkand, Ancient Metropolis
+1 Zell Dincht
+1 Zuran Orb
+
+1 The Wandering Minstrel

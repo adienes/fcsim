@@ -1,0 +1,84 @@
+1 An Offer You Can't Refuse
+1 Arcane Denial
+1 Arcane Signet
+1 Archmage of Echoes
+1 Bender's Waterskin
+1 Bitterbloom Bearer
+1 Bitterblossom
+1 Blightwing Bandit
+1 Bojuka Bog
+1 Brainstorm
+1 Brazen Borrower
+1 Choked Estuary
+1 Command Tower
+1 Consider
+1 Counterspell
+1 Cyclonic Rift
+1 Darkwater Catacombs
+1 Deadly Rollick
+1 Dimir Aqueduct
+1 Dimir Signet
+1 Distant Melody
+1 Drowned Catacomb
+1 Enduring Curiosity
+1 Exotic Orchard
+1 Faerie Bladecrafter
+1 Faerie Conclave
+1 Faerie Fencing
+1 Faerie Harbinger
+1 Faerie Mastermind
+1 Fellwar Stone
+1 Frantic Search
+1 Glen Elendra Archmage
+1 Glen Elendra Liege
+1 Harmonized Crescendo
+1 High Fae Trickster
+1 Infernal Grasp
+11 Island
+1 Keep Watch
+1 Kindred Discovery
+1 Kindred Dominance
+1 Leyline of Anticipation
+1 Malleable Impostor
+1 Misleading Signpost
+1 Mocking Sprite
+1 Negate
+1 Notorious Throng
+1 Nymris, Oona's Trickster
+1 Obyra, Dreaming Duelist
+1 Oona's Blackguard
+1 Opt
+1 Path of Ancestry
+1 Pongify
+1 Rankle, Master of Pranks
+1 Rapid Hybridization
+1 Reality Shift
+1 Reconnaissance Mission
+1 Reflections of Littjara
+1 Reliquary Tower
+1 Run Away Together
+1 Scion of Oona
+1 Secluded Glen
+1 Shadow Puppeteers
+1 Shipwreck Marsh
+1 Skullclamp
+1 Snap
+1 Sol Ring
+1 Spell Stutter
+1 Spellstutter Sprite
+1 Sunken Hollow
+8 Swamp
+1 Tainted Isle
+1 Talion, the Kindly Lord
+1 Talisman of Dominance
+1 Tegwyll's Scouring
+1 Tegwyll, Duke of Splendor
+1 Thought Vessel
+1 Underground River
+1 Unwind
+1 Voracious Tome-Skimmer
+1 Waterlogged Teachings
+1 Watery Grave
+1 Wavebreak Hippocamp
+
+1 Alela, Cunning Conqueror

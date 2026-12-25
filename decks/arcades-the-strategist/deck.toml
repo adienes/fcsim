@@ -1,0 +1,5 @@
+schema = 1
+id = "arcades-the-strategist"
+name = "arcades-the-strategist"
+commanders = ["Arcades, the Strategist"]
+tags = ["aggro", "go-wide", "midrange", "tribal"]

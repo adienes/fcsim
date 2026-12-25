@@ -1,0 +1,5 @@
+schema = 1
+id = "frodo-adventurous-hobbit-sam-loyal-attendant"
+name = "frodo-adventurous-hobbit-sam-loyal-attendant"
+commanders = ["Frodo, Adventurous Hobbit", "Sam, Loyal Attendant"]
+tags = ["lifegain", "midrange", "tokens", "tribal"]
