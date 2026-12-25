@@ -325,6 +325,12 @@ public final class LlmPlayerController extends PlayerControllerAi {
         return state;
     }
 
+    /** The pilot decides what a play is worth: Forge's AI kept back a planeswalker's last loyalty, by the toss of a coin (2026-12-25). */
+    @Override
+    public boolean weighsCosts() {
+        return bypassLlm();
+    }
+
     private boolean bypassLlm() {
         return muted || game == null || game.isSimulationCopy() || game.isGameOver() || protocol == null;
     }

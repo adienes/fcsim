@@ -1125,6 +1125,34 @@ def test_what_is_forbidden_is_not_offered(worker, tmp_path):
         assert Search(worker, position_of(tmp_path, mine, {"life": life, "battlefield": [theirs, "Horned Turtle"]}), 0, max_seconds=60).solve() is won, (theirs, life)
 
 
+def test_a_planeswalkers_last_loyalty_is_the_players_to_spend(worker, tmp_path):
+    """Forge's AI keeps a walker nothing threatens, and otherwise tosses a coin: the ability that costs all a planeswalker
+    has was offered or not by chance, in real games too (2026-12-25)."""
+    from fcsim.forge.solve import Search
+
+    for loyalty, theirs, won in ((8, [], True), (8, ["Horned Turtle|Tapped"], True), (7, [], False)):
+        mine = {"battlefield": [f"Chandra Nalaar|Counters:LOYALTY={loyalty}"]}
+        assert Search(worker, position_of(tmp_path, mine, {"life": 10, "battlefield": theirs}), 0, max_seconds=60).solve() is won, (loyalty, theirs)
+
+
+def test_a_card_in_an_opponents_graveyard_can_be_cast(worker, tmp_path):
+    """Havengul Lich lets a player cast a creature card from any graveyard, and only the player's own was looked through (2026-12-25)."""
+    from fcsim.forge.solve import Search
+
+    for lands, won in (("Mountain", True), ("Island", False)):
+        mine = {"battlefield": [lands] * 2 + ["Havengul Lich|Tapped"]}
+        assert Search(worker, position_of(tmp_path, mine, {"life": 2, "graveyard": ["Goblin Guide"]}), 0, max_seconds=60).solve() is won, lands
+
+
+def test_a_player_has_the_keywords_its_permanents_give_it(worker, tmp_path):
+    """The command zone, where a player's own keywords are kept, was set up after the battlefield and wiped them (2026-12-25)."""
+    from fcsim.forge.solve import Search
+
+    for theirs, won in (("Grizzly Bears", True), ("Ivory Mask", False), ("Aegis of the Gods", False), ("Runed Halo|NamedCard:Lava Spike", False)):
+        mine = {"battlefield": ["Mountain"], "hand": ["Lava Spike"]}
+        assert Search(worker, position_of(tmp_path, mine, {"life": 3, "battlefield": [theirs]}), 0, max_seconds=60).solve() is won, theirs
+
+
 def test_flash_that_depends_on_the_target_is_not_for_every_target(worker, tmp_path):
     """Timely Ward has flash if it targets a commander. It was offered at instant speed and then aimed at anything (2026-12-24)."""
     from fcsim.forge.solve import Search
