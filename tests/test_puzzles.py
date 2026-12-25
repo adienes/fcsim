@@ -807,10 +807,10 @@ def test_a_line_names_the_untapped_one_of_several():
 
     words = ["Angel Token 4/4 (You's, Battlefield) [tapped] (2 copies)", "Angel Token 4/4 (You's, Battlefield)"]
     frame = {"decision": "choose_targets", "options": [{"label": word} for word in words]}
-    for line, at in (("Angel Token", 0), ("untapped Angel Token", 1), ("Angel Token + [tapped]", 0)):
+    for line, at in (("Angel Token", 1), ("untapped Angel Token", 1), ("Angel Token + [tapped]", 0)):
         assert Script([line], ["Me", "You"]).says(frame, words, True) == at, line
     words = ["Angel Token 4/4 (You's, Battlefield) [targeted by Sift Through Sands]", *words]
-    for line, at in (("Angel Token", 1), ("untapped Angel Token", 2), ("Angel Token + [targeted by Sift", 0)):
+    for line, at in (("Angel Token", 2), ("untapped Angel Token", 2), ("Angel Token + [targeted by Sift", 0)):
         assert Script([line], ["Me", "You"]).says(frame, words, True) == at, line
 
 
@@ -832,6 +832,15 @@ def test_a_line_may_name_a_player_among_several_targets():
     frame = {"decision": "choose_targets", "options": [{"label": word} for word in words]}
     for line, at in (("Bog Imp + opponent", 2), ("Bog Imp + me", 1), ("Bog Imp", 0)):
         assert Script([line], ["Me", "You"]).says(frame, words, True) == at, line
+
+
+def test_a_line_means_the_plainest_of_several_alike():
+    from fcsim.forge.workshop import Script
+
+    words = ["Illusion Token 1/1 (Olivia's, Battlefield) [can't block]", "Illusion Token 1/1 (Olivia's, Battlefield) (2 copies)", "Illusion Token 1/1 (Olivia's, Battlefield) [targeted by Shock]"]
+    frame = {"decision": "choose_targets", "options": [{"label": word} for word in words]}
+    for line, at in (("Illusion", 1), ("Illusion Token 1/1 (Olivia's, Battlefield) [can't", 0)):
+        assert Script([line], ["Me", "Olivia"]).says(frame, words, True) == at, line
 
 
 def test_a_line_may_choose_nothing():
@@ -1657,6 +1666,23 @@ def test_a_land_that_can_be_animated_only_with_its_own_mana_is_said_to_be_tapped
 
         worker.run_puzzle({"state": position, "solver": 0, "seed": 1, "lean": True}, answer)
     assert ["tapping it for the mana" in label for lands in (3, 4) for label in seen[lands]] == [True, False], seen
+
+
+def test_damage_is_divided_among_blockers_in_one_order_however_they_were_declared(worker, tmp_path):
+    asked = []
+    for names in (["Windreader Sphinx", "Ripjaw Raptor", "Dream Eater"], ["Dream Eater", "Ripjaw Raptor", "Windreader Sphinx"]):
+        position = position_of(tmp_path, {"life": 20, "battlefield": ["Ochran Assassin"]}, {"life": 20, "battlefield": names})
+        asked.append([])
+
+        def answer(frame):
+            if "to divide among" in frame["title"]:
+                asked[-1].append(frame["title"].partition("How much to ")[2].partition(" (")[0])
+            if frame["decision"] == "declare_attackers":
+                return {"choices": [next(i for i, o in enumerate(frame["options"]) if str(o["label"]).startswith("Attack"))]}
+            return first_answer(frame)
+
+        worker.run_puzzle({"state": position, "solver": 0, "seed": 1, "lean": True}, answer)
+    assert asked[0] and asked[0] == asked[1] == sorted(asked[0]), asked
 
 
 def test_mana_that_costs_more_than_a_tap_can_be_made_by_hand(worker, tmp_path):

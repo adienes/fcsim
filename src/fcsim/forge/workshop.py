@@ -297,9 +297,9 @@ class Script:
         """Which to say: the line's next, if it is time for it and there it is; else to pass, not to pay, an opponent as the target, or the first."""
         fitting = [i for i, word in enumerate(words) if self.fits(word)] if self.due(frame, theirs) else []
         # the first; of cards to choose, as few as were named: "any number of targets" was always as many as could be; of
-        # triggers to order, in the order they were named; and of several alike, one that nothing on the stack is aimed at yet
+        # triggers to order, in the order they were named; and of several alike, the plainest, that nothing is aimed at or done to yet
         at = min(fitting, key=lambda i: (bool(frame.get("ordered")) and not self.in_order(words[i]), 0 if frame.get("groups") else words[i].count(" / "),
-                                         words[i].count("[targeted by ")), default=None)
+                                         sum(map(len, re.findall(r"\[.*?\]", words[i])))), default=None)
         if at is None and frame["decision"] == "choose_action":
             at = next(i for i, word in enumerate(words) if word.startswith("Pass"))
         return at if at is not None else next((i for i, word in enumerate(words) if word == "Don't pay" or re.search(r"^(?!.* / ).*(?<!\(you\)), -?\d+ life$", word)), 0)

@@ -107,6 +107,7 @@ import java.util.LinkedHashSet;
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
+import java.util.TreeSet;
 import java.util.TreeMap;
 import java.util.function.Predicate;
 import java.util.function.Supplier;
@@ -892,7 +893,9 @@ public final class LlmPlayerController extends PlayerControllerAi {
         for (KeywordInterface k : c.getKeywords()) {
             out.add(k.getOriginal());
         }
-        c.getHiddenExtrinsicKeywords().forEach(k -> out.add(k.replace("CARDNAME ", "").replace("This card ", "")));
+        Set<String> rules = new TreeSet<>(); // each once: "can't block" twice over is no more than once
+        c.getHiddenExtrinsicKeywords().forEach(k -> rules.add(k.replace("CARDNAME ", "").replace("This card ", "").replaceAll("\\.$", "")));
+        out.addAll(rules);
         StateSerializer.gained(c).forEach(t -> out.add("has: " + StateSerializer.clip(t, 60)));
         out.addAll(inCombat(c));
         if (c.getEntityAttachedTo() != null) {
@@ -3625,6 +3628,8 @@ public final class LlmPlayerController extends PlayerControllerAi {
         try {
             boolean deathtouch = attacker.hasKeyword(forge.game.keyword.Keyword.DEATHTOUCH);
             List<Card> list = new ArrayList<>(blockers);
+            // in one order, however the blocks were declared: a recorded line did not fit when it was another (PS_GRN4, 2026-12-25)
+            list.sort(Comparator.comparing((Card b) -> entityLabel(b)).thenComparing(Card::getId));
             int[] lethal = new int[list.size()];
             int lethalAll = 0;
             for (int i = 0; i < list.size(); i++) {
