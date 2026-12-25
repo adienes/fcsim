@@ -255,6 +255,10 @@ class Script:
         return all(bool(life) and ("(you)" in word) == (part == "me") if part in ("me", "opponent") else part in (word.lower() if "[" in part else self.plain(word))
                    for part in self.todo[0][1])
 
+    def in_order(self, word: str) -> bool:
+        at = [(word.lower() if "[" in part else self.plain(word)).find(part) for part in self.todo[0][1]]
+        return at == sorted(at)
+
     def hears(self, frame: Mapping, word: str, theirs: bool) -> None:
         """What has been said for this side, by the line or not."""
         if self.due(frame, theirs) and self.fits(word):
@@ -264,8 +268,9 @@ class Script:
     def says(self, frame: Mapping, words: list[str], theirs: bool) -> int:
         """Which to say: the line's next, if it is time for it and there it is; else to pass, not to pay, an opponent as the target, or the first."""
         fitting = [i for i, word in enumerate(words) if self.fits(word)] if self.due(frame, theirs) else []
-        # the first; of cards to choose, as few as were named: "any number of targets" was always as many as could be
-        at = min(fitting, key=lambda i: 0 if frame.get("groups") else words[i].count(" / "), default=None)
+        # the first; of cards to choose, as few as were named: "any number of targets" was always as many as could be; and of
+        # triggers to order, in the order they were named
+        at = min(fitting, key=lambda i: (bool(frame.get("ordered")) and not self.in_order(words[i]), 0 if frame.get("groups") else words[i].count(" / ")), default=None)
         if at is None and frame["decision"] == "choose_action":
             at = next(i for i, word in enumerate(words) if word.startswith("Pass"))
         return at if at is not None else next((i for i, word in enumerate(words) if word == "Don't pay" or re.search(r"^(?!.* / ).*(?<!\(you\)), -?\d+ life$", word)), 0)

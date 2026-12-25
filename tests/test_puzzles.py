@@ -9,7 +9,7 @@ from pathlib import Path
 import pytest
 
 from fcsim.agents import Reply
-from fcsim.forge.puzzles import BOARD, Line, attempt, differences, first_answer, play, prove, read_journal, read_puzzle, render_book, replies
+from fcsim.forge.puzzles import BOARD, Line, attempt, check_puzzle, differences, first_answer, play, prove, read_journal, read_puzzle, render_book, replies
 
 PUZZLES = sorted((Path(__file__).parent.parent / "puzzles").glob("*.json"))
 
@@ -196,6 +196,10 @@ def test_the_suite_keeps_what_people_published_and_no_generated_puzzle_twice(wor
     assert [p["source"].get("published") or p["source"]["designed"] for p in chosen] == ["Bolt", "Spike"], [r["result"] for r in read_journal(tmp_path / "out/admitted.jsonl")]
     workshop.write_suite(chosen, tmp_path / "library")
     assert sorted(read_puzzle(f)["id"] for f in (tmp_path / "library").glob("*.json")) == sorted(p["id"] for p in chosen)
+    puzzle = chosen[0]
+    assert check_puzzle(worker, puzzle)[0]
+    healed = [line.replace("p1life=3", "p1life=4") for line in puzzle["position"]["board"]]
+    assert not check_puzzle(worker, puzzle | {"position": puzzle["position"] | {"board": healed}})[0]
 
 
 def test_every_answer_to_a_block_is_tried_once():
@@ -781,6 +785,16 @@ def test_a_line_may_float_mana_and_pay_with_everything(worker, tmp_path):
     assert whole.won and not whole.missed, whole.told
     without = rehearse(tap_by_hand=False)
     assert not without.won and without.missed == "activate swamp"
+
+
+def test_a_line_puts_its_triggers_in_the_order_it_names():
+    """"Runed Servitor + Deathrender" took the first order there was, so the card was drawn too late (Perplexing Chimera 42, 2026-12-25)."""
+    from fcsim.forge.workshop import Script
+
+    words = ["Deathrender (trigger) / Runed Servitor (trigger)", "Runed Servitor (trigger) / Deathrender (trigger)"]
+    frame = {"decision": "order_triggers", "ordered": True, "options": [{"label": "Deathrender (trigger)"}, {"label": "Runed Servitor (trigger)"}]}
+    for line, at in (("Runed Servitor + Deathrender", 1), ("Deathrender + Runed Servitor", 0), ("Runed Servitor", 0)):
+        assert Script([line], ["Me", "You"]).says(frame, words, True) == at, line
 
 
 def test_a_design_says_what_wins_against_each_defence(worker, tmp_path):

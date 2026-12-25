@@ -39,7 +39,7 @@ from fcsim.forge.agent import (
 )
 from fcsim.forge.pod import _load_seat_specs
 from fcsim.forge.runtime import ForgeError, ForgeWorker
-from fcsim.forge.solve import as_done
+from fcsim.forge.solve import as_done, check_book
 
 
 T = TypeVar("T")
@@ -867,11 +867,15 @@ def read_puzzle(path: Path) -> dict:
     return json.loads(Path(path).read_text(encoding="utf-8"))
 
 
-def check_puzzle(worker: ForgeWorker, puzzle: Mapping, *, max_runs: int = 4000, max_seconds: float = 600.0) -> Proof:
-    """Proves a puzzle's own line again: a change to Forge or to the bridge may have broken it."""
-    how = puzzle["proof"]
-    return prove(worker, puzzle["position"], puzzle["position"]["names"].index(puzzle["to_move"]),
-                 lambda: Line(how["line"], frozenset(how["dropped"]), how["to_the_letter"]), max_runs=max_runs, max_seconds=max_seconds)
+def check_puzzle(worker: ForgeWorker, puzzle: Mapping, *, max_runs: int = 4000, max_seconds: float = 600.0) -> tuple[bool, str, int]:
+    """Whether a puzzle's own way to win still does, what was found, and in how many games: a change to Forge or to the
+    bridge may have broken it."""
+    how, solver = puzzle["proof"], puzzle["position"]["names"].index(puzzle["to_move"])
+    if "book" in how:
+        return check_book(worker, _board(puzzle["position"]), solver, how["book"], most=max_runs, max_seconds=max_seconds)
+    proof = prove(worker, puzzle["position"], solver, lambda: Line(how["line"], frozenset(how["dropped"]), how["to_the_letter"]),
+                  max_runs=max_runs, max_seconds=max_seconds)
+    return proof.won, proof.why + "".join(f"\n  {r}" for r in proof.refutation), proof.runs
 
 
 def render_library(puzzles: list[dict]) -> str:

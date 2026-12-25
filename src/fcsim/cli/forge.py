@@ -127,9 +127,9 @@ def _puzzles(args: argparse.Namespace) -> int:
         for puzzle in found:
             if args.ids and puzzle["id"] not in args.ids:
                 continue
-            proof = puzzles.check_puzzle(worker, puzzle)
-            broken += not proof.won
-            print(f"{puzzle['id']}: {proof.why} ({proof.runs} games)" + "".join(f"\n  {r}" for r in proof.refutation))
+            won, found_out, games = puzzles.check_puzzle(worker, puzzle)
+            broken += not won
+            print(f"{puzzle['id']}: {found_out} ({games} games)")
     return 1 if broken else 0
 
 
