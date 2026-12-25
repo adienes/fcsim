@@ -26,6 +26,7 @@ import forge.game.ability.ApiType;
 import forge.game.ability.effects.CharmEffect;
 import forge.game.card.Card;
 import forge.game.card.CardCollection;
+import forge.game.card.CardCopyService;
 import forge.game.card.CardCollectionView;
 import forge.game.card.CardLists;
 import forge.game.card.CardPredicates;
@@ -51,6 +52,7 @@ import forge.game.cost.CostPartWithList;
 import forge.game.cost.CostPayLife;
 import forge.game.cost.CostPayment;
 import forge.game.cost.CostPutCardToLib;
+import forge.game.cost.CostRemoveCounter;
 import forge.game.cost.CostReturn;
 import forge.game.cost.CostReveal;
 import forge.game.cost.CostSacrifice;
@@ -68,6 +70,7 @@ import forge.game.replacement.ReplacementEffect;
 import forge.game.spellability.AbilitySub;
 import forge.game.spellability.OptionalCost;
 import forge.game.spellability.OptionalCostValue;
+import forge.game.spellability.Spell;
 import forge.game.spellability.SpellAbility;
 import forge.game.spellability.SpellAbilityStackInstance;
 import forge.game.spellability.TargetChoices;
@@ -1268,7 +1271,7 @@ public final class LlmPlayerController extends PlayerControllerAi {
             if (ma == null || !ma.isManaAbility()) continue;
             try {
                 ma.setActivatingPlayer(player);
-                if (!ma.canPlay()) continue;
+                if (!ma.canPlay() || forbidden(ma)) continue;
                 if (ma.getPayCosts() == null || !ma.getPayCosts().hasOnlySpecificCostType(CostTap.class)) {
                     continue;
                 }
@@ -1463,7 +1466,7 @@ public final class LlmPlayerController extends PlayerControllerAi {
             }
             try {
                 sa.setActivatingPlayer(player);
-                if (!sa.canPlay()) {
+                if (!sa.canPlay() || forbidden(sa)) {
                     continue;
                 }
                 if (!ComputerUtilCost.canPayCost(sa, player, false)) {
@@ -1556,7 +1559,7 @@ public final class LlmPlayerController extends PlayerControllerAi {
                         // Wastes is an answer to Hidetsugu's Second Rite (2026-12-24)
                         boolean forItself = offersEveryMana && doesMore(ma);
                         if (!ownWay && !byHand && !forItself && !(sacrificesItself(ma) && (offersEveryMana || !results.isEmpty())) || failedKeysInState.contains(saKey(ma))
-                                || !ma.canPlay() || !ComputerUtilCost.canPayCost(ma, player, false)
+                                || !ma.canPlay() || forbidden(ma) || !ComputerUtilCost.canPayCost(ma, player, false)
                                 || !alikeMana.add(sameKey(c) + ma.getDescription())) {
                             continue;
                         }
@@ -1621,14 +1624,50 @@ public final class LlmPlayerController extends PlayerControllerAi {
 
     void tapByHand() { tapsByHand = true; }
 
-    /** Whether a mana ability costs something other than a tap, mana, or its own source: another card, life, or nothing at all. */
+    /**
+     * Whether something on the table forbids it: Meddling Mage, Rule of Law, Silence, Pithing Needle, Cursed Totem. canPlay()
+     * does not ask that. Forge's AI and its human players do before a play is made, as here, of the card as it would be on
+     * the stack; the pilots were not asked until 2026-12-24, and Rule of Law stopped nobody. A spell with {X} is offered if
+     * some X is allowed (Void Winnower); Forge asks again when it is known.
+     */
+    private boolean forbidden(SpellAbility sa) {
+        Card host = sa.getHostCard();
+        if (!(sa instanceof Spell spell)) {
+            return !sa.checkRestrictions(host, player);
+        }
+        Card face = java.util.Objects.requireNonNullElse(spell.getAlternateHost(host), host);
+        Card cast = face.isLKI() ? face : CardCopyService.getLKICopy(face);
+        cast.setLKICMC(-1);
+        cast.setLastKnownZone(game.getStackZone());
+        cast.setCastFrom(host.getZone());
+        if (!sa.costHasManaX() || sa.getXManaCostPaid() != null) {
+            return !sa.checkRestrictions(cast, player);
+        }
+        try {
+            for (int x = 0; x < 2; x++) {
+                sa.setXManaCostPaid(x);
+                if (sa.checkRestrictions(cast, player)) {
+                    return false;
+                }
+            }
+            return true;
+        } finally {
+            sa.setXManaCostPaid(null);
+        }
+    }
+
+    /** Whether a mana ability costs something other than a tap, mana, or its own source: another card, life, counters
+     *  without a tap (Workhorse) or as many as one likes (Calciform Pools), or nothing at all. */
     private static boolean givesUpMore(SpellAbility ma) {
         Cost cost = ma.getPayCosts();
         if (cost == null || cost.isFree() && !cost.hasTapCost()) {
             return cost != null; // Vivi Ornitier's {0}
         }
         for (forge.game.cost.CostPart part : cost.getCostParts()) {
-            if (part instanceof CostPartWithList && !part.payCostFromSource() && !(part instanceof CostTapType)) {
+            if (part instanceof CostPartWithList && !part.payCostFromSource() && !(part instanceof CostTapType)
+                    || !(part instanceof CostPartMana) && "X".equals(part.getAmount())
+                    // Workhorse: again and again, and Forge's payer counts it once
+                    || part instanceof CostRemoveCounter && !cost.hasTapCost()) {
                 return true;
             }
         }

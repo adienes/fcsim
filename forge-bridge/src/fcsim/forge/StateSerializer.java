@@ -272,7 +272,7 @@ public final class StateSerializer {
                     List<String> adds = new ArrayList<>();
                     for (SpellAbility ma : c.getManaAbilities()) {
                         ma.setActivatingPlayer(p);
-                        if (ma.canPlay()) {
+                        if (ma.canPlay() && ma.checkRestrictions(p)) {
                             adds.add(clip(ma.getDescription().replace("CARDNAME", c.getName()), 140));
                         }
                     }

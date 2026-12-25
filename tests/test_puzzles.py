@@ -198,7 +198,8 @@ def test_every_answer_to_a_block_is_tried_once():
 @pytest.mark.parametrize("path", PUZZLES, ids=lambda p: p.stem)
 def test_a_puzzle_in_the_library_says_what_it_is(path):
     puzzle = read_puzzle(path)
-    assert puzzle["id"] == path.stem and set(BOARD) <= set(puzzle["position"])
+    # "turns" is there only where the solver has more than one
+    assert puzzle["id"] == path.stem and set(BOARD) - {"turns"} <= set(puzzle["position"])
     assert puzzle["to_move"] in puzzle["position"]["names"] and len(puzzle["position"]["names"]) == puzzle["kind"]["opponents"] + 1
     assert puzzle["proof"].get("line") or puzzle["proof"].get("book")
     assert puzzle["proof"]["library"] in ("any", "shown")
@@ -1079,6 +1080,41 @@ def test_a_search_may_ask_to_be_told_the_board(worker, tmp_path):
         if told:
             mine, theirs = asked[0]["board"]["sides"]
             assert (mine["life"], mine["creatures"], theirs["life"], theirs["creatures"]) == (5, ["Grizzly Bears"], 4, ["Hill Giant"])
+
+
+def test_what_is_forbidden_is_not_offered(worker, tmp_path):
+    """Rule of Law let a second spell be cast, and Meddling Mage and Pithing Needle stopped nothing: the bridge asked whether
+    a play could be made and not whether anything forbids it (2026-12-24)."""
+    from fcsim.forge.solve import Search
+
+    burn, pinger = {"battlefield": ["Mountain"] * 2, "hand": ["Shock", "Lava Spike"]}, {"battlefield": ["Prodigal Pyromancer"]}
+    for mine, life, theirs, won in (
+            (burn, 5, "Grizzly Bears", True), (burn, 5, "Rule of Law", False), (burn, 5, "Meddling Mage|NamedCard:Shock", False),
+            (burn, 3, "Meddling Mage|NamedCard:Shock", True), (pinger, 1, "Grizzly Bears", True),
+            (pinger, 1, "Pithing Needle|NamedCard:Prodigal Pyromancer", False), (pinger, 1, "Cursed Totem", False),
+            # an even mana value can't be cast, and which one it is depends on X
+            ({"battlefield": ["Mountain"] * 4, "hand": ["Blaze"]}, 2, "Void Winnower", True),
+            ({"battlefield": ["Mountain"] * 4, "hand": ["Blaze"]}, 3, "Void Winnower", False),
+            ({"battlefield": ["Mountain"] * 4, "hand": ["Blaze"]}, 3, "Gaddock Teeg", False)):
+        assert Search(worker, position_of(tmp_path, mine, {"life": life, "battlefield": [theirs, "Horned Turtle"]}), 0, max_seconds=60).solve() is won, (theirs, life)
+
+
+def test_a_storage_land_gives_what_it_stored(worker, tmp_path):
+    """Calciform Pools' "Remove X storage counters" was never offered, so what it had stored was lost (2026-12-24)."""
+    from fcsim.forge.solve import Search
+
+    for stored, won in ((1, False), (3, True)):
+        mine = {"battlefield": [f"Calciform Pools|Counters:STORAGE={stored}", "Island"], "hand": ["Psionic Blast"]}
+        assert Search(worker, position_of(tmp_path, mine, {"life": 4}), 0, max_seconds=60).solve() is won, stored
+
+
+def test_an_ability_without_a_tap_gives_mana_again_and_again(worker, tmp_path):
+    """Workhorse's counters are a mana each. Forge's payer counts one, and the ability was not a play of its own (2026-12-24)."""
+    from fcsim.forge.solve import Search
+
+    for counters, won in ((1, False), (2, True)):
+        mine = {"battlefield": [f"Workhorse|Counters:P1P1={counters}|SummonSick", "Island"], "hand": ["Psionic Blast"]}
+        assert Search(worker, position_of(tmp_path, mine, {"life": 4}), 0, max_seconds=60).solve() is won, counters
 
 
 def test_a_position_may_leave_more_than_one_turn(worker, tmp_path):
