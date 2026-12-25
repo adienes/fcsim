@@ -106,13 +106,6 @@ def published_design(name: str) -> dict:
     return {"name": name, "idea": about.get("Description", ""), "url": about.get("URL", ""), "me": me, "them": them, "position": position}
 
 
-def with_clock(position: Mapping) -> dict:
-    """The position with a visible reason to win now: the opponent has an emblem that wins them the game when their next turn
-    begins. No one is told that there is a win to find; without this, a player who meant to win a turn later played well and was
-    counted as failing."""
-    return {**position, "clock": 1}
-
-
 def seated(board: list[str], names: list[str] | None = None) -> dict:
     """A published board as a table of ours: each side with a commander's name, and that commander in the command zone, too dear
     to cast, as in composed puzzles. The players were "You" and "Opponent", which reads oddly in a prompt. `names`: the commanders
@@ -249,11 +242,11 @@ class Script:
             self.heard += 1
 
     def says(self, frame: Mapping, words: list[str], theirs: bool) -> int:
-        """Which to say: the line's next, if it is time for it and there it is; else to pass, not to pay, or the first."""
+        """Which to say: the line's next, if it is time for it and there it is; else to pass, not to pay, an opponent as the target, or the first."""
         at = next((i for i, word in enumerate(words) if self.fits(word)), None) if self.due(frame, theirs) else None
         if at is None and frame["decision"] == "choose_action":
             at = next(i for i, word in enumerate(words) if word.startswith("Pass"))
-        return at if at is not None else next((i for i, word in enumerate(words) if word == "Don't pay"), 0)
+        return at if at is not None else next((i for i, word in enumerate(words) if word == "Don't pay" or re.search(r"^(?!.* / ).*(?<!\(you\)), -?\d+ life$", word)), 0)
 
 
 class Line:

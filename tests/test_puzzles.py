@@ -839,18 +839,6 @@ def test_every_number_of_cards_and_every_extreme_is_among_the_ways_to_choose():
     assert len(answers(cards, mine=True, most=1000)) == 66 + 12 + 1
 
 
-def test_a_clock_says_that_there_is_no_other_turn(worker, tmp_path):
-    """Nothing said that the solver had to win now, and one planned to win next turn: sensible, and a miss (2026-12-24)."""
-    from fcsim.forge import workshop
-
-    position = workshop.with_clock(position_of(tmp_path, {"life": 5}, {"life": 5, "battlefield": ["Island"]}))
-    assert workshop.with_clock(position) == position
-    view = worker.run_puzzle({"state": position, "solver": 0, "goal": "win", "seed": 1}, lambda _: {"end_game": True})["views"][0]
-    assert ["At the beginning of your upkeep, you win the game." in json.dumps(p.get("effects", "")) for p in view["players"]] == [False, True]
-    told = worker.run_puzzle({"state": position, "solver": 1, "goal": "win", "seed": 1}, lambda frame: {"choices": [next((i for i, o in enumerate(frame["options"]) if o.get("action") == "pass"), 0)]})
-    assert told["won"], told
-
-
 def test_a_published_puzzle_reads_as_a_design(worker):
     from fcsim.forge import workshop
 
@@ -1063,3 +1051,18 @@ def test_a_price_is_told_as_what_it_comes_to(worker, tmp_path):
     position = position_of(tmp_path, {"life": 9, "battlefield": ["Swamp"] * 3 + ["Hill Giant", "Horned Turtle"], "hand": ["Killing Wave"]}, {"battlefield": ["Yoked Ox"]})
     game = rehearsed(worker, {"position": position, "play": ["Cast Killing Wave", "2", "only Hill Giant + Horned Turtle", "Pay"]})
     assert any("Pay 4 life" in t for t in game.told) and not any("Y life" in t for t in game.told), game.told
+
+
+def test_a_position_may_leave_more_than_one_turn(worker, tmp_path):
+    """The opponent takes the turns in between. No one is told how many there are (2026-12-24)."""
+    from fcsim.forge.solve import Search
+
+    land = {"library": ["Forest"] * 4}
+    bear = position_of(tmp_path, {"life": 5, "battlefield": ["Grizzly Bears"], **land}, {"life": 4, **land})
+    walled = position_of(tmp_path, {"life": 5, "battlefield": ["Grizzly Bears"], **land}, {"life": 4, "battlefield": ["Forest"] * 2, "library": ["Grizzly Bears"] + ["Forest"] * 3})
+    for position, turns, won in ((bear, 1, False), (bear, 2, True), (walled, 2, False)):  # it draws a creature that blocks
+        assert Search(worker, position | {"turns": turns}, 0, max_seconds=60).solve() is won
+    shown = []
+    worker.run_puzzle({"state": bear | {"turns": 2}, "solver": 0, "goal": "win", "seed": 1, "show_hands": True, "show_library": True},
+                      lambda f: shown.append(f["state"]) or {"end_game": True})
+    assert len(shown[0]["players"][1]["known_library"]) == 4 and not any(p.get("effects") for p in shown[0]["players"])

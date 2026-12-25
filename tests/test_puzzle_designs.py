@@ -90,3 +90,10 @@ def test_a_line_names_all_that_is_chosen():
     script = workshop.Script(["only Blood Artist + Barbtooth Wurm"], ["Edgar Markov"])
     two = "Barbtooth Wurm {5}{G} — Creature - Wurm / Blood Artist {1}{B} — Creature - Vampire"
     assert script.fits(two) and not script.fits(two + " / Hill Giant {3}{R} — Creature - Giant") and not script.fits("Blood Artist {1}{B} — Creature - Vampire")
+
+
+def test_what_a_line_does_not_speak_of_is_aimed_at_the_opponent():
+    script = workshop.Script([], ["Edgar Markov"])
+    ask = {"decision": "choose_entity", "options": []}
+    both = ["Edgar Markov (you), 3 life", "Edgar Markov (you), 3 life / Talrand, 9 life", "Talrand, 9 life", "Hill Giant 3/3 (yours, Battlefield)"]
+    assert script.says(ask, both, False) == 2 and script.says(ask, both[3:], False) == 0 and script.says(ask, ["Pay 2 life", "Don't pay"], False) == 1

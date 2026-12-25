@@ -310,26 +310,11 @@ final class BridgePuzzle {
                     players.get(o.get("to").getAsInt()).addCommanderDamage(c, o.get("n").getAsInt());
                 }
             }
-            if (saved.has("clock")) {
-                clock(game, players.get(saved.get("clock").getAsInt()));
-            }
         }
 
-        /**
-         * A visible reason why there is no other turn: this player has an emblem that wins them the game at their upkeep. It was
-         * a Darksteel Reactor on their side, and a solver stole that (2026-12-24); an emblem is in nobody's reach.
-         */
-        private static void clock(Game game, Player owner) {
-            Card emblem = new Card(game.nextCardId(), game);
-            emblem.setName("Emblem");
-            emblem.setEmblem(true);
-            emblem.setOwner(owner);
-            emblem.setGamePieceType(GamePieceType.EFFECT);
-            String text = "At the beginning of your upkeep, you win the game.";
-            emblem.setSVar("Win", "DB$ WinsGame | Defined$ You");
-            emblem.addTrigger(TriggerHandler.parseTrigger("Mode$ Phase | Phase$ Upkeep | ValidPlayer$ You | TriggerZones$ Command | Execute$ Win | TriggerDescription$ " + text, emblem, true));
-            emblem.setOracleText(text);
-            game.getAction().moveToCommand(emblem, null);
+        /** How many turns the solver has to win in, this one included: one, unless the position says more. No player is told. */
+        static int turns(JsonObject saved) {
+            return saved.has("turns") ? saved.get("turns").getAsInt() : 1;
         }
 
         /** Makes a permanent the copy it was: the copied card's own characteristics, with the exceptions of what copied it. */
@@ -393,11 +378,14 @@ final class BridgePuzzle {
         /** The solver has to live to its next turn, not to win before anyone else's. */
         private final boolean survive;
         private boolean survived;
+        /** The solver's turns that are left, this one included. */
+        private int turns;
 
-        Referee(Game game, Player solver, boolean survive, long deadlineMs, java.util.function.LongSupplier waited) {
+        Referee(Game game, Player solver, boolean survive, int turns, long deadlineMs, java.util.function.LongSupplier waited) {
             this.game = game;
             this.solver = solver;
             this.survive = survive;
+            this.turns = turns;
             this.deadlineMs = deadlineMs;
             this.waited = waited;
         }
@@ -424,7 +412,7 @@ final class BridgePuzzle {
                 extraTurns++;
             } else if (now.getCardsIn(ZoneType.Library).isEmpty()) {
                 drawing = true; // until 2026-12-23 it stopped here, and a player who had emptied the library had not won
-            } else {
+            } else if (--turns <= 0) {
                 stop("an opponent's turn began");
             }
         }
@@ -500,7 +488,7 @@ final class BridgePuzzle {
         long limitMs = 1000L * (cmd.has("timeout_seconds") ? cmd.get("timeout_seconds").getAsInt() : 120);
         long waitedAtStart = protocol.waitedMillis();
         boolean survive = cmd.has("goal") && "survive".equals(cmd.get("goal").getAsString());
-        Referee referee = new Referee(game, solver, survive, GameTracker.clockMs() + limitMs, () -> protocol.waitedMillis() - waitedAtStart);
+        Referee referee = new Referee(game, solver, survive, Loader.turns(saved), GameTracker.clockMs() + limitMs, () -> protocol.waitedMillis() - waitedAtStart);
         game.subscribeToEvents(referee);
         lobbies.forEach(lp -> lp.getLastController().setMuted(true)); // what is asked while the cards are put back
 
@@ -532,7 +520,7 @@ final class BridgePuzzle {
                     seats.stream().filter(p -> p != solver).forEach(p -> pilot.tell(p.getCardsIn(ZoneType.Hand)));
                 }
                 if (cmd.has("show_library") && cmd.get("show_library").getAsBoolean()) {
-                    pilot.tell(solver.getCardsIn(ZoneType.Library));
+                    seats.stream().filter(p -> p == solver || Loader.turns(saved) > 1).forEach(p -> pilot.tell(p.getCardsIn(ZoneType.Library)));
                 }
                 lobbies.forEach(lp -> {
                     lp.getLastController().setMuted(false);

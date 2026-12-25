@@ -1999,8 +1999,8 @@ def test_a_play_names_its_card_in_its_own_text():
 
 
 def test_an_emblem_says_whose_it_is():
-    """"At the beginning of your upkeep, you win the game" is the opponent's, and a model that skims takes it for its own (2026-12-24)."""
+    """"Creatures you control" on the opponent's emblem are the opponent's, and a model that skims takes them for its own (2026-12-24)."""
     seat = {"alive": True, "life": 6, "hand_count": 0}
     text = format_state({"turn": 1, "phase": "MAIN1", "active_player": "Marath", "viewer": "Marath", "players": [
-        {"name": "Marath", **seat}, {"name": "Sisay", **seat, "effects": ["Emblem: At the beginning of your upkeep, you win the game."]}]})
-    assert 'Emblem owned by Sisay ("you" is Sisay): At the beginning of your upkeep, you win the game.' in text
+        {"name": "Marath", **seat}, {"name": "Sisay", **seat, "effects": ["Emblem: Creatures you control get +2/+2 and have flying."]}]})
+    assert 'Emblem owned by Sisay ("you" is Sisay): Creatures you control get +2/+2 and have flying.' in text
