@@ -1,0 +1,4 @@
+#!/bin/zsh
+# test file.json [seconds]: plays a position out against every defence and says what came of it; "max" for the seconds finds the highest life of theirs that is still won
+f="${1:A}"
+exec nice -n 10 uv run --project "${0:A:h}/../../.." --no-sync python "${0:A:h:h}/tester.py" "$f" ${2:-120}

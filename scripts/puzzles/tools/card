@@ -1,0 +1,3 @@
+#!/bin/zsh
+# card "Name" ["Name" ...]: exact text of Magic cards; says ?? for a name that does not exist
+exec nice -n 10 uv run --project "${0:A:h}/../../.." --no-sync python "${0:A:h}/text.py" "$@"
