@@ -1,0 +1,95 @@
+1 Agatha of the Vile Cauldron
+1 An Offer You Can't Refuse
+1 Arcane Signet
+1 Beast Within
+1 Biomancer's Familiar
+1 Birds of Paradise
+1 Blasphemous Act
+1 Bloodstained Mire
+1 Bloom Tender
+1 Breeding Pool
+1 Chromatic Lantern
+1 City of Brass
+1 Command Tower
+1 Commander's Sphere
+1 Counterspell
+1 Cultivate
+1 Cyclonic Rift
+1 Deathrite Shaman
+1 Delighted Halfling
+1 Demonic Tutor
+1 Dryad of the Ilysian Grove
+1 Enlightened Tutor
+1 Esper Sentinel
+1 Eternal Witness
+1 Exotic Orchard
+1 Faeburrow Elder
+1 Farseek
+1 Fellwar Stone
+1 Flooded Strand
+2 Forest
+1 Ghostly Prison
+1 Gleaming Splendor
+1 Gluntch, the Bestower
+1 Godless Shrine
+1 Grand Abolisher
+1 Hallowed Fountain
+1 Heroic Intervention
+1 Humble Defector
+1 Ignoble Hierarch
+2 Island
+1 Kinnan, Bonder Prodigy
+1 Kodama's Reach
+1 Lightning Greaves
+1 Lotho, Corrupt Shirriff
+1 Lotus Petal
+1 Mana Confluence
+1 Mana Vault
+1 Marsh Flats
+1 Master of Ceremonies
+1 Misty Rainforest
+2 Mountain
+1 Mystic Remora
+1 Nature's Lore
+1 Noble Hierarch
+1 Orcish Bowmasters
+1 Overgrown Tomb
+1 Path of Ancestry
+1 Path to Exile
+3 Plains
+1 Polluted Delta
+1 Propaganda
+1 Queen Marchesa
+1 Rampant Growth
+1 Reliquary Tower
+1 Rhystic Study
+1 Sacred Foundry
+1 Sakura-Tribe Elder
+1 Scalding Tarn
+1 Seedborn Muse
+1 Selvala, Explorer Returned
+1 Smothering Tithe
+1 Sol Ring
+1 Spore Frog
+1 Steam Vents
+1 Stomping Ground
+2 Swamp
+1 Swan Song
+1 Swiftfoot Boots
+1 Swords to Plowshares
+1 Temple Garden
+1 Tempt with Discovery
+1 Thassa's Oracle
+1 The One Ring
+1 The Theorist, Jace Beleren
+1 Three Visits
+1 Training Grounds
+1 Vampiric Tutor
+1 Verdant Catacombs
+1 Watery Grave
+1 Wilderness Reclamation
+1 Windswept Heath
+1 Wooded Foothills
+1 Zirda, the Dawnwaker
+
+1 Kenrith, the Returned King

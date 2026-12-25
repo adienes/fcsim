@@ -1,0 +1,4 @@
+schema = 1
+id = "shorikai-genesis-engine"
+name = "shorikai-genesis-engine"
+commanders = ["Shorikai, Genesis Engine"]

@@ -1,0 +1,84 @@
+1 Academy Manufactor
+1 Ancient Den
+1 Apothecary White
+1 Arcane Signet
+1 Astrid Peth
+1 Authority of the Consuls
+1 Basilisk Collar
+1 Battlefield Forge
+1 Big Score
+1 Blasphemous Act
+1 Boros Charm
+1 Boros Signet
+1 Buried Ruin
+1 Caduceus, Staff of Hermes
+1 Chaos Warp
+1 Clifftop Retreat
+1 Command Tower
+1 Crime Novelist
+1 Darksteel Citadel
+1 Descent into Avernus
+1 Dispatch
+1 Foundry Inspector
+1 Furycalm Snarl
+1 Generous Gift
+1 Goblin Engineer
+1 Great Furnace
+1 Haliya, Guided by Light
+1 Ichor Wellspring
+1 Illustrious Wanderglyph
+1 Implement of Improvement
+1 Ingenious Artillerist
+1 Instant Ramen
+1 Inventors' Fair
+1 Junk Diver
+1 Krark-Clan Ironworks
+1 Lembas
+1 Leonin Elder
+1 Lightning Greaves
+1 Liquimetal Torque
+1 Loyal Apprentice
+9 Mountain
+1 Mycosynth Wellspring
+1 Myr Retriever
+1 Nimblewright Schematic
+1 Nuka-Cola Vending Machine
+1 Nutrient Block
+1 Path to Exile
+10 Plains
+1 Prized Statue
+1 Ratchet, Field Medic
+1 Reckless Fireweaver
+1 Rugged Prairie
+1 Rustvale Bridge
+1 Sacred Foundry
+1 Sami, Wildcat Captain
+1 Scrap Trawler
+1 Scrapheap
+1 Servo Schematic
+1 Sevinne's Reclamation
+1 Sheltered by Ghosts
+1 Smothering Tithe
+1 Sol Ring
+1 Solemn Simulacrum
+1 Spectator Seating
+1 Spirit Loop
+1 Stridehangar Automaton
+1 Sundown Pass
+1 Swiftfoot Boots
+1 Swords to Plowshares
+1 Syr Ginger, the Meal Ender
+1 Talisman of Conviction
+1 Tezzeret, Cruel Captain
+1 The Battle of Bywater
+1 The Gaffer
+1 Transmutation Font
+1 Treasure Nabber
+1 Treasure Vault
+1 Unexpected Windfall
+1 Vandalblast
+1 Wake the Past
+1 Weapons Manufacturing
+1 Weftstalker Ardent
+
+1 Ragost, Deft Gastronaut
