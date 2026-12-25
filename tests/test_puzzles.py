@@ -1554,6 +1554,29 @@ def test_torgaar_is_cast_for_its_sacrifices_and_halves_twenty(worker, tmp_path):
     assert "starting_life" not in usual
 
 
+def test_a_copy_that_kept_an_ability_is_not_the_creature_it_copies(worker, tmp_path):
+    """Protean Thaumaturge as a second Canopy Stalker, "except it has this ability": both were one target, "2 copies", and the
+    spell went to the wrong one (PS_M211, 2026-12-25)."""
+    aimed, seen = [], []
+
+    def answer(frame):
+        words = [str(o["label"]) for o in frame["options"]]
+        if frame["source"] == "Giant Growth":
+            aimed.extend(words)
+            seen.extend(b for b in frame["state"]["players"][0]["battlefield"] if b["name"] == "Grizzly Bears")
+            return {"end_game": True}
+        wanted = next((i for i, w in enumerate(words) if w.startswith(("Cast Fecundity", "Grizzly Bears", "Yes"))), None)
+        if wanted is None:
+            wanted = next((i for i, w in enumerate(words) if w.startswith("Cast Giant Growth") and not frame["state"]["stack"]), None)
+        return first_answer(frame) if wanted is None else {"choices": [wanted]}
+
+    worker.run_puzzle({"state": position_of(tmp_path, {"life": 5, "battlefield": ["Protean Thaumaturge", "Grizzly Bears", *["Forest"] * 4], "hand": ["Fecundity", "Giant Growth"]},
+                                            {"life": 3}), "solver": 0, "seed": 1}, answer)
+    bears = [w for w in aimed if w.startswith("Grizzly Bears")]
+    assert len(bears) == 2 and sum("has: Constellation" in w for w in bears) == 1, aimed
+    assert sorted(len(b.get("gained", ())) for b in seen) == [0, 1] and not any("lost_abilities" in b for b in seen), seen
+
+
 def test_the_pilot_says_which_floating_mana_pays(worker, tmp_path):
     """A generic mana took the red one that the next spell needed: which of it goes is for the player to say (2026-12-24)."""
     position = position_of(tmp_path, {"life": 5, "battlefield": ["Island", "Mountain", "Forest"], "hand": ["Lightning Bolt", "Elvish Visionary"]}, {"life": 3})

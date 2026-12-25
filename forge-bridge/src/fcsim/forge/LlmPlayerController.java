@@ -884,6 +884,7 @@ public final class LlmPlayerController extends PlayerControllerAi {
             out.add(k.getOriginal());
         }
         c.getHiddenExtrinsicKeywords().forEach(k -> out.add(k.replace("CARDNAME ", "").replace("This card ", "")));
+        StateSerializer.gained(c).forEach(t -> out.add("has: " + StateSerializer.clip(t, 60)));
         out.addAll(inCombat(c));
         if (c.getEntityAttachedTo() != null) {
             GameEntity on = c.getEntityAttachedTo();

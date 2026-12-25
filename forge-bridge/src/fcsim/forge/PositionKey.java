@@ -364,6 +364,9 @@ final class PositionKey {
                 }
             });
         }
+        if (!c.getCloneStates().isEmpty()) { // "except it has this ability" is a copy's own: until 2026-12-25 it was the creature it copied
+            StateSerializer.gained(c).forEach(t -> all.add(plain(t)));
+        }
         Collections.sort(all);
         return all.isEmpty() ? "" : all.toString();
     }

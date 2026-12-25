@@ -36,6 +36,7 @@ import java.util.HashMap;
 import java.util.HashSet;
 import java.util.List;
 import java.util.Map;
+import java.util.Optional;
 import java.util.Set;
 import java.util.TreeMap;
 import java.util.WeakHashMap;
@@ -420,11 +421,11 @@ public final class StateSerializer {
      * gave it. What it has from another permanent is said by that one. Until 2026-12-25 a Progenitor Mimic was the creature
      * it copied, without a word of the tokens to come.
      */
-    private static List<String> gained(Card c) {
+    static List<String> gained(Card c) {
         List<CardTraitBase> more = new ArrayList<>();
         if (!c.getCloneStates().isEmpty() && !c.isFaceDown()) {
-            Set<String> printed = printed(c);
-            traits(c.getCurrentState()).stream().filter(t -> t.isIntrinsic() && !printed.isEmpty() && !printed.contains(written(t))).forEach(more::add);
+            printed(c).ifPresent(printed ->
+                    traits(c.getCurrentState()).stream().filter(t -> t.isIntrinsic() && !printed.contains(written(t))).forEach(more::add));
         }
         for (ICardTraitChanges given : c.getChangedCardTraits().column(0L).values()) { // the others are by a permanent's static ability
             if (given instanceof CardTraitChanges changes) {
@@ -445,19 +446,23 @@ public final class StateSerializer {
         return out;
     }
 
-    private static final Map<String, Set<String>> PRINTED = new ConcurrentHashMap<>();
+    private static final Map<String, Optional<Set<String>>> PRINTED = new ConcurrentHashMap<>();
 
-    /** The abilities and keywords of the card of this name; none if there is no such card. */
-    private static Set<String> printed(Card c) {
+    /** The abilities and keywords of the card of this name, if there is such a card. Of a copied Grizzly Bears, which has none,
+     *  nothing it had kept was told, until 2026-12-25. */
+    private static Optional<Set<String>> printed(Card c) {
         return PRINTED.computeIfAbsent(c.getName(), name -> {
             IPaperCard paper = BridgeMain.lookupCard(name);
-            Card card = paper == null ? null : CardFactory.getCard(paper, c.getOwner(), c.getGame());
+            if (paper == null) {
+                return Optional.empty();
+            }
+            Card card = CardFactory.getCard(paper, c.getOwner(), c.getGame());
             Set<String> said = new HashSet<>();
-            for (CardStateName state : card == null ? List.<CardStateName>of() : card.getStates()) {
+            for (CardStateName state : card.getStates()) {
                 traits(card.getState(state)).forEach(t -> said.add(written(t)));
                 card.getState(state).getIntrinsicKeywords().forEach(k -> said.add(k.getOriginal()));
             }
-            return said;
+            return Optional.of(said);
         });
     }
 
@@ -533,7 +538,7 @@ public final class StateSerializer {
         gained(c).forEach(gained::add);
         if (gained.size() > 0) {
             o.add("gained", gained);
-        } else if (!c.isFaceDown() && traits(c.getCurrentState()).isEmpty() && c.getKeywords().isEmpty() && !printed(c).isEmpty()) {
+        } else if (!c.isFaceDown() && traits(c.getCurrentState()).isEmpty() && c.getKeywords().isEmpty() && printed(c).filter(own -> !own.isEmpty()).isPresent()) {
             o.addProperty("lost_abilities", true);
         }
         if (c.isTapped()) o.addProperty("tapped", true);
