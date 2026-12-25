@@ -526,6 +526,7 @@ final class BridgePuzzle {
                     lp.getLastController().setMuted(false);
                     lp.getLastController().offerEveryMana();
                     lp.getLastController().setLean(cmd.has("lean") && cmd.get("lean").getAsBoolean());
+                    lp.getLastController().setWithBoard(cmd.has("with_board") && cmd.get("with_board").getAsBoolean());
                     lp.getLastController().replays(earlier);
                 });
                 if (cmd.has("tap_by_hand") && cmd.get("tap_by_hand").getAsBoolean()) {

@@ -1053,6 +1053,19 @@ def test_a_price_is_told_as_what_it_comes_to(worker, tmp_path):
     assert any("Pay 4 life" in t for t in game.told) and not any("Y life" in t for t in game.told), game.told
 
 
+def test_a_search_may_ask_to_be_told_the_board(worker, tmp_path):
+    """A strategy found on paper goes by what is on the table; the search itself needs only the key of a position."""
+    land = {"library": ["Forest"] * 4}
+    position = position_of(tmp_path, {"life": 5, "battlefield": ["Grizzly Bears"], **land}, {"life": 4, "battlefield": ["Hill Giant"], **land})
+    for told in (True, False):
+        asked = []
+        worker.run_puzzle({"state": position, "solver": 0, "goal": "win", "seed": 1, "lean": True, "with_board": told}, lambda f: asked.append(f) or {"end_game": True})
+        assert ("board" in asked[0]) is told
+        if told:
+            mine, theirs = asked[0]["board"]["sides"]
+            assert (mine["life"], mine["creatures"], theirs["life"], theirs["creatures"]) == (5, ["Grizzly Bears"], 4, ["Hill Giant"])
+
+
 def test_a_position_may_leave_more_than_one_turn(worker, tmp_path):
     """The opponent takes the turns in between. No one is told how many there are (2026-12-24)."""
     from fcsim.forge.solve import Search

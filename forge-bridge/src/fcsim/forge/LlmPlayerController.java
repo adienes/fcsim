@@ -408,6 +408,9 @@ public final class LlmPlayerController extends PlayerControllerAi {
         if (lean) {
             req.addProperty("key", positionKey());
             req.addProperty("phase", String.valueOf(game.getPhaseHandler().getPhase()));
+            if (withBoard) {
+                req.add("board", board());
+            }
             if (undone) {
                 req.addProperty("undone", true);
                 undone = false;
@@ -1583,6 +1586,32 @@ public final class LlmPlayerController extends PlayerControllerAi {
 
     /** For a search of a puzzle: questions come with a key of the whole position in place of what a pilot would be shown. */
     private boolean lean = false;
+
+    /** Whether a lean question also tells the board in a few words, for a strategy that goes by it. */
+    void setWithBoard(boolean told) {
+        withBoard = told;
+    }
+
+    private boolean withBoard = false;
+
+    private JsonObject board() {
+        JsonObject o = new JsonObject();
+        o.addProperty("turn", game.getPhaseHandler().getTurn());
+        JsonArray sides = new JsonArray();
+        for (Player p : game.getRegisteredPlayers()) {
+            JsonObject side = new JsonObject();
+            side.addProperty("name", p.getName());
+            side.addProperty("life", p.getLife());
+            JsonArray creatures = new JsonArray();
+            for (Card c : p.getCreaturesInPlay()) {
+                creatures.add((c.isTapped() ? "tapped " : "") + c.getName());
+            }
+            side.add("creatures", creatures);
+            sides.add(side);
+        }
+        o.add("sides", sides);
+        return o;
+    }
 
     void setLean(boolean lean) { this.lean = lean; }
 
