@@ -825,6 +825,15 @@ def test_a_line_that_names_two_alike_means_two():
         assert Script([line], ["Me", "You"]).says(frame, words, True) == at, line
 
 
+def test_a_line_may_name_a_player_among_several_targets():
+    from fcsim.forge.workshop import Script
+
+    words = ["Bog Imp 1/1 (yours, Battlefield)", "Winota (you), 20 life / Bog Imp 1/1 (yours, Battlefield)", "Olivia, 7 life / Bog Imp 1/1 (yours, Battlefield)"]
+    frame = {"decision": "choose_targets", "options": [{"label": word} for word in words]}
+    for line, at in (("Bog Imp + opponent", 2), ("Bog Imp + me", 1), ("Bog Imp", 0)):
+        assert Script([line], ["Me", "You"]).says(frame, words, True) == at, line
+
+
 def test_a_line_may_choose_nothing():
     from fcsim.forge.workshop import Script
 
@@ -1592,6 +1601,75 @@ def test_only_modes_that_can_be_chosen_and_paid_for_are_offered(worker, tmp_path
     res = worker.run_puzzle({"state": position, "solver": 0, "seed": 1, "lean": True}, lambda f: answer(f) if not f.get("undone") else pytest.fail("taken back"))
     assert not res.get("error"), res["error"]
     assert (asked if offered else None) == modes
+
+
+def test_what_a_spell_needs_as_it_is_cast_can_be_sacrificed_to_pay_for_it(worker, tmp_path):
+    """A legendary sorcery needs a legendary creature as it is cast, and mana abilities are activated after that (CR 601.2g):
+    Squee can pay for Jaya's Immolating Inferno. One could only sacrifice before (PS_DOM6, 2026-12-25)."""
+    from fcsim.forge.solve import Search
+
+    mine = {"battlefield": ["Mountain", "Mountain", "Skirk Prospector|SummonSick", "Squee, the Immortal|SummonSick"], "hand": ["Jaya's Immolating Inferno"]}
+    assert Search(worker, position_of(tmp_path, mine, {"life": 2}), 0, max_seconds=30).solve()
+    assert Search(worker, position_of(tmp_path, mine, {"life": 3}), 0, max_seconds=30).solve() is False
+
+    def offers(hand: str) -> list[str]:
+        seen = []
+        ironworks = {"battlefield": ["Krark-Clan Ironworks", "Ornithopter", "Memnite"], "hand": [hand]}
+        worker.run_puzzle({"state": position_of(tmp_path, ironworks, {"life": 20}), "solver": 0, "seed": 1},
+                          lambda f: seen.extend(o["label"] for o in f["options"]) or {"end_game": True})
+        return [w for w in seen if w.startswith("Cast")]
+
+    assert offers("Frogmite") == ["Cast Frogmite {4}"]  # {1}, as affinity counts three artifacts
+    assert offers("Goblin Piker") == offers("Ornithopter of Paradise") == []  # as well with the mana floating
+
+
+@pytest.mark.parametrize(("mine", "graveyard", "play"), [
+    (["Llanowar Elves"], [], "Cast Giant Growth {G}"),  # with the mana of its own target
+    (["Bramblesnap", "Forest"], [], "Activate Bramblesnap"),  # which taps itself
+    (["Swamp", "Forest"], ["Bog Imp", "Plague Rats", "Grizzly Bears", "Dark Ritual"], "Cast Spinning Darkness with"),  # the top three black cards
+])
+def test_a_cost_is_paid_in_a_way_that_forges_ai_would_not(worker, tmp_path, mine, graveyard, play):
+    """The AI does not tap what it aims at or wants to keep, and never exiles from the top of the graveyard: these were
+    offered, and taken back without a word (2026-12-25)."""
+    position = position_of(tmp_path, {"life": 20, "battlefield": mine, "hand": ["Giant Growth", "Spinning Darkness"], "graveyard": graveyard}, {"life": 20, "battlefield": ["Centaur Courser"]})
+    made, after = [], []
+
+    def answer(frame):
+        words = [str(o["label"]) for o in frame["options"]]
+        if made:
+            after.append(bool(frame.get("undone")))
+        hit = [i for i, w in enumerate(words) if w.startswith(play)] if not made else []
+        made.extend(hit)
+        return {"choices": hit[:1]} if hit else first_answer(frame)
+
+    worker.run_puzzle({"state": position, "solver": 0, "seed": 1, "lean": True}, answer)
+    assert after and not any(after)
+
+
+def test_a_land_that_can_be_animated_only_with_its_own_mana_is_said_to_be_tapped_for_it(worker, tmp_path):
+    seen = {}
+    for lands in (3, 4):
+        position = position_of(tmp_path, {"life": 20, "battlefield": ["Needle Spires", "Mountain", "Plains", "Forest"][:lands] + ["Forest"], "hand": []}, {"life": 20, "battlefield": []})
+
+        def answer(frame, lands=lands):
+            seen.setdefault(lands, [str(o["label"]) for o in frame["options"] if "Needle Spires" in str(o["label"])])
+            return first_answer(frame)
+
+        worker.run_puzzle({"state": position, "solver": 0, "seed": 1, "lean": True}, answer)
+    assert ["tapping it for the mana" in label for lands in (3, 4) for label in seen[lands]] == [True, False], seen
+
+
+def test_mana_that_costs_more_than_a_tap_can_be_made_by_hand(worker, tmp_path):
+    """Oasis Ritualist, exerted for two mana, was left to Forge's payer (PS_M199, 2026-12-25)."""
+    position = position_of(tmp_path, {"life": 20, "battlefield": ["Oasis Ritualist", "Forest"], "hand": ["Giant Growth"]}, {"life": 20, "battlefield": []})
+    seen = []
+
+    def answer(frame):
+        seen.extend(str(o["label"]) for o in frame["options"])
+        return first_answer(frame)
+
+    worker.run_puzzle({"state": position, "solver": 0, "seed": 1, "lean": True, "tap_by_hand": True}, answer)
+    assert any("Exert" in label for label in seen), seen
 
 
 @pytest.mark.parametrize(("phase", "offered"), [("MAIN1", False), ("COMBAT_DECLARE_ATTACKERS", True)])

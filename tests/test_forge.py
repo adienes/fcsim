@@ -3,7 +3,6 @@
 from __future__ import annotations
 
 import json
-import math
 import os
 import sys
 from pathlib import Path
@@ -681,7 +680,7 @@ for _ in sys.stdin:
 """)
     agy.chmod(0o755)
     waited: list[float] = []
-    monkeypatch.setattr(stream.time, "sleep", waited.append)
+    monkeypatch.setattr(stream.time, "sleep", lambda s: waited.append(s) if s >= 1 else None)  # subprocess waits in milliseconds too
     schema = {"type": "object", "properties": {"choice": {"type": "integer"}}, "required": ["choice"]}
     with stream.PersistentStreamRunner("agy", budget=Budget(max_calls=20, max_cost_usd=None), executable=str(agy)) as runner:
         if times == 2:

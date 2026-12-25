@@ -90,11 +90,11 @@ def read_published(path: Path) -> tuple[dict, dict]:
     for key, value in (("activephase", "MAIN1"), ("activeplayer", "p0")):
         if not any(line.startswith(key) for line in board):
             board.insert(0, f"{key}={value}")
-    for seat, filler in enumerate((FILLER, FILLER * 2)):  # "assume any card you could draw is irrelevant": with none there, whoever draws would lose
+    for seat in (0, 1):  # "assume any card you could draw is irrelevant": with too few there, whoever draws would lose (six of five for PS_HOB2)
         library = f"p{seat}library"
         empty = not any(line.startswith(library) and line.split("=", 1)[1] for line in board)
         if empty and not (seat == 0 and re.search(r"(zero|no) (more )?cards (left )?in your library", about.get("Description", ""), re.IGNORECASE)):
-            board = [line for line in board if not line.startswith(library)] + [f"{library}=" + ";".join(filler)]
+            board = [line for line in board if not line.startswith(library)] + [f"{library}=" + ";".join(FILLER * 4)]
     return about, seated(board)
 
 
@@ -272,9 +272,9 @@ class Script:
             if not any(does for _, _, does in each):
                 return len(each) == len(only) and all(who.startswith(only) for who, _, _ in each)
             return all(does.startswith(("attack", "don't attack")) and does.startswith("attack") == who.startswith(only) for who, _, does in each)
-        life = re.search(r", -?\d+ life$", word)
-        return all(bool(life) and ("(you)" in word) == (part == "me") if part in ("me", "opponent") else
-                   self.has(word, part) and (times == 1 or sum(self.has(one, part) for one in word.split(" / ")) >= times)  # "Pestermite + Pestermite" are two
+        ones = word.split(" / ")
+        return all(any(re.search(r", -?\d+ life$", one) and ("(you)" in one) == (part == "me") for one in ones) if part in ("me", "opponent") else
+                   self.has(word, part) and (times == 1 or sum(self.has(one, part) for one in ones) >= times)  # "Pestermite + Pestermite" are two
                    for part, times in Counter(self.todo[0][1]).items())
 
     def has(self, word: str, part: str) -> bool:

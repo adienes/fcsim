@@ -1183,13 +1183,24 @@ public final class LlmPlayerController extends PlayerControllerAi {
                 // what it costs now is left out, not the play
             }
         } else {
-            o = option(opts, "Activate " + name + from + ": " + desc);
+            o = option(opts, "Activate " + name + from + ": " + desc + (paysWithItself(sa, viewer) ? " (tapping it for the mana)" : ""));
         }
         o.addProperty("kind", sa.isLandAbility() ? "play_land" : sa.isSpell() ? "cast" : sa.isManaAbility() ? "mana" : "activate");
         o.addProperty("card_id", host != null ? host.getId() : -1);
         if (sa.isManaAbility() && sa.getPayCosts() != null && sa.getPayCosts().hasOnlySpecificCostType(CostTap.class) && !doesMore(sa)) {
             o.addProperty("by_hand", true); // a land tapped for its mana: a search leaves these to Forge's payer
         }
+    }
+
+    /** Whether an ability that does not tap its source can be paid for only by tapping it: Needle Spires, animated with its own
+     *  mana, is a creature that cannot attack. */
+    private static boolean paysWithItself(SpellAbility sa, Player viewer) {
+        Card host = sa.getHostCard();
+        if (host == null || !host.isInPlay() || host.isTapped() || !sa.getPayCosts().hasManaCost() || sa.getPayCosts().hasTapCost() || sa.costHasManaX() || host.getManaAbilities().isEmpty()) {
+            return false;
+        }
+        ManaCostBeingPaid due = ComputerUtilMana.calculateManaCost(sa.getPayCosts(), sa, viewer, true, 0, false);
+        return ComputerUtilMana.getManaSourcesToPayCost(due, sa, viewer, false).contains(host);
     }
 
     /** Plays to choose from. Abilities of permanents that share a name are told apart by what else is true of these: an animated
@@ -1611,7 +1622,7 @@ public final class LlmPlayerController extends PlayerControllerAi {
                 if (!sa.canPlay() || sa.isForbidden(player)) {
                     continue;
                 }
-                if (!ComputerUtilCost.canPayCost(sa, player, false) || lacksModeOrX(sa) || lacksLaterTarget(sa)) {
+                if (!ComputerUtilCost.canPayCost(sa, player, false) && !paysAsItIsCast(sa) || lacksModeOrX(sa) || lacksLaterTarget(sa)) {
                     continue;
                 }
                 // If spell requires targets, verify at least one legal target exists (handles both stack & non-stack targets)
@@ -1693,9 +1704,7 @@ public final class LlmPlayerController extends PlayerControllerAi {
                         ma.setActivatingPlayer(player);
                         told.put(ma, new PuzzleReplay.Play(c.getId(), PuzzleReplay.Kind.MANA, saKey(ma), met.merge("mana " + saKey(ma), 1, Integer::sum) - 1));
                         boolean ownWay = givesUpMore(ma);
-                        boolean byHand = tapsByHand && worthTapping && ma.getPayCosts() != null
-                                // Mana Confluence too, and Yurlok's {1}, {T}, which gives every player mana
-                                && ma.getPayCosts().getCostParts().stream().allMatch(p -> p instanceof CostTap || p instanceof CostPayLife || p instanceof CostPartMana);
+                        boolean byHand = tapsByHand && worthTapping;
                         // one that sacrifices its source asks too where every mana ability is offered: Heart of Ramos may be
                         // worth more in the graveyard (2026-12-24)
                         // and a land that hurts or feeds someone when it is tapped: at exactly 10 life an opponent's Adarkar
@@ -4150,7 +4159,7 @@ public final class LlmPlayerController extends PlayerControllerAi {
         } else if (cpm != null && cpm.getAmountOfX() > 0) {
             // the largest X there is mana for: for {X}{X} Forge has counted two mana a step already. It was divided by the
             // number of X's once more until 2026-12-23, and Crackle with Power was cast for 0 with seven lands, unasked
-            int byMana = ComputerUtilMana.determineLeftoverMana(sa, player, false);
+            int byMana = ComputerUtilMana.determineLeftoverMana(sa, player, false) + (dependsOnTheBoard(sa) ? manaFromSacrifices() : 0) / cpm.getAmountOfX();
             int helpers = 0;
             // Add non-mana untapped artifacts/creatures for Improvise/Convoke (e.g. Whir of Invention)
             if (host != null && host.hasKeyword("Improvise")) {
@@ -4739,12 +4748,89 @@ public final class LlmPlayerController extends PlayerControllerAi {
         // worked out once: that taps what convokes, and done for the question and again for the payment it tapped more (2026-12-25)
         ManaCostBeingPaid due = ComputerUtilMana.calculateManaCost(new Cost(toPay, effect), sa, player, false, 0, effect);
         Map<Byte, Integer> before = stays;
+        while (offersEveryMana && !bypassLlm() && !ComputerUtilMana.canPayManaCost(new ManaCostBeingPaid(due), sa, player, effect)) {
+            SpellAbility more = chooseManaToSacrificeFor(sa, due);
+            if (more == null || !ComputerUtil.playNoStack(player, more, game, false)) {
+                return false;
+            }
+        }
         stays = staysOf(toPay, due, sa, effect);
         try {
             return ComputerUtilMana.payManaCost(due, sa, player, effect);
         } finally {
             stays = before;
         }
+    }
+
+    /** The mana abilities that sacrifice something else, which Forge's payer leaves alone, each kind once. */
+    private List<SpellAbility> sacrificesForMana() {
+        List<SpellAbility> ways = new ArrayList<>();
+        Set<String> alike = new HashSet<>();
+        for (Card c : player.getCardsIn(ZoneType.Battlefield)) {
+            for (SpellAbility ma : c.getManaAbilities()) {
+                ma.setActivatingPlayer(player);
+                CostSacrifice part = ma.getPayCosts().getCostPartByType(CostSacrifice.class);
+                if (part != null && !part.payCostFromSource() && ma.canPlay() && !ma.isForbidden(player)
+                        && ComputerUtilCost.canPayCost(ma, player, false) && alike.add(sameKey(c) + ma.getDescription())) {
+                    ways.add(ma);
+                }
+            }
+        }
+        return ways;
+    }
+
+    /** At most this much more mana can be made while a cost is paid: each permanent is given up once, for the most it brings. */
+    private int manaFromSacrifices() {
+        Map<Card, Integer> worth = new HashMap<>();
+        for (SpellAbility ma : offersEveryMana ? sacrificesForMana() : List.<SpellAbility>of()) {
+            String type = ma.getPayCosts().getCostPartByType(CostSacrifice.class).getType();
+            for (Card c : CardLists.getValidCards(player.getCardsIn(ZoneType.Battlefield), type.split(";"), player, ma.getHostCard(), ma)) {
+                worth.merge(c, ma.totalAmountOfManaGenerated(null, true), Math::max);
+            }
+        }
+        return worth.values().stream().mapToInt(Integer::intValue).sum();
+    }
+
+    /** Whether giving up permanents for mana first may leave a spell uncastable or dearer: a legendary sorcery needs a legendary
+     *  creature as it is cast, and affinity counts what is there then. Any other is cast just as well with the mana floating. */
+    private boolean dependsOnTheBoard(SpellAbility sa) {
+        if (!offersEveryMana || !sa.isSpell()) {
+            return false;
+        }
+        Card host = sa.getHostCard();
+        return (host.isInstant() || host.isSorcery()) && host.getType().isLegendary()
+                || ComputerUtilMana.calculateManaCost(sa.getPayCosts(), sa, player, true, 0, false).getConvertedManaCost() < sa.getPayCosts().getTotalMana().getCMC();
+    }
+
+    /** Whether a spell the mana at hand does not pay for can be paid for with what is sacrificed for mana as it is cast (CR
+     *  601.2g): Squee for the last of Jaya's Immolating Inferno, or an artifact, to Krark-Clan Ironworks, that affinity has
+     *  counted. Until 2026-12-25 one could only sacrifice before (PS_DOM6). */
+    private boolean paysAsItIsCast(SpellAbility sa) {
+        int more = dependsOnTheBoard(sa) ? manaFromSacrifices() : 0;
+        if (more == 0) {
+            return false;
+        }
+        ManaCostBeingPaid rest = ComputerUtilMana.calculateManaCost(sa.getPayCosts(), sa, player, true, 0, false);
+        for (ManaCostShard shard : new ArrayList<>(rest.getUnpaidShards())) {
+            if (more-- > 0 && shard != ManaCostShard.X) {
+                rest.decreaseShard(shard, 1);
+            }
+        }
+        return ComputerUtilMana.canPayManaCost(rest, sa, player, false) && forge.game.cost.CostPayment.canPayAdditionalCosts(sa.getPayCosts().copyWithNoMana(), sa, false);
+    }
+
+    /** What is sacrificed for mana next, in the middle of paying; null where nothing can be. */
+    private SpellAbility chooseManaToSacrificeFor(SpellAbility sa, ManaCostBeingPaid due) {
+        List<SpellAbility> ways = sacrificesForMana();
+        if (ways.size() < 2) {
+            return ways.isEmpty() ? null : ways.get(0);
+        }
+        JsonArray opts = new JsonArray();
+        for (SpellAbility ma : ways) {
+            option(opts, sourceName(ma) + ": " + StateSerializer.clip(ma.getDescription(), 160));
+        }
+        List<Integer> picked = choose("choose_modes", frame(sourceName(sa), "Choose a mana ability to go on paying " + due + " with", spellText(sa), opts, 1, 1));
+        return picked == null ? null : ways.get(picked.get(0));
     }
 
     /** Phyrexian mana, or {B} with K'rrik: which of it is paid with life. Forge's payer took mana wherever there was some. */
@@ -4915,10 +5001,16 @@ public final class LlmPlayerController extends PlayerControllerAi {
          * the AI, counted.
          */
         private PaymentDecision pilotPays(CostPartWithList part, PaymentDecision ai, CardCollectionView pool, String verb) {
+            String type = part.getType();
+            if (ai == null && !part.payCostFromSource() && !ACROSS_CARDS.matcher(type).find()) {
+                // the AI does not give up what the ability is aimed at, nor tap what it wants to keep: Slobad's last artifact
+                // could not be sacrificed to Slobad (2026-12-24), nor the last creature be tapped for Bramblesnap (2026-12-25)
+                int needed = part.getAbilityAmount(ability);
+                ai = needed > 0 && pool.size() >= needed ? PaymentDecision.card(new CardCollection(pool.subList(0, needed))) : null;
+            }
             if (ai == null || ai.cards.isEmpty() || part.payCostFromSource() || inLoop("the cards a cost is paid with")) {
                 return ai;
             }
-            String type = part.getType();
             int n = ai.cards.size();
             List<Card> cards = new ArrayList<>(pool);
             if (cards.size() <= n || groupSame(cards).size() == 1) {
@@ -4986,17 +5078,8 @@ public final class LlmPlayerController extends PlayerControllerAi {
                 CardCollectionView all = CardLists.filter(pool(part, List.of(ZoneType.Battlefield), false), CardPredicates.canBeSacrificedBy(ability, isEffect()));
                 return PaymentDecision.card(all);
             }
-            PaymentDecision ai = super.visit(part);
-            if (ai == null && !part.payCostFromSource()) {
-                // the AI does not give up what the ability is aimed at: Slobad's last artifact could not be sacrificed to Slobad
-                // with itself as the target (2026-12-24)
-                CardCollectionView can = CardLists.filter(pool(part, List.of(ZoneType.Battlefield), false), CardPredicates.canBeSacrificedBy(ability, isEffect()));
-                int n = part.getAbilityAmount(ability);
-                if (n > 0 && can.size() >= n) {
-                    ai = PaymentDecision.card(can.subList(0, n));
-                }
-            }
-            return pilotPays(part, ai, pool(part, List.of(ZoneType.Battlefield), false), "Sacrifice");
+            CardCollectionView can = CardLists.filter(pool(part, List.of(ZoneType.Battlefield), false), CardPredicates.canBeSacrificedBy(ability, isEffect()));
+            return pilotPays(part, super.visit(part), can, "Sacrifice");
         }
 
         @Override
