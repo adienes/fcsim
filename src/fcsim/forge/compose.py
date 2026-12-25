@@ -511,6 +511,6 @@ def admit(worker: ForgeWorker, made: Mapping) -> tuple[dict | None, str]:
                  "won_by": ["living through their turn"] if survive else how_won(lean, names[0]),
                  "plays": sum(not w.startswith("Pass") for _, w in line), "questions": len(line), "extra_turns": lean["extra_turns"], "shuffles": lean["shuffles"],
                  "attack_wins": "unopposed" if naive["attack_with_everything"] else "no", "forge_ai_wins_unopposed": naive["forge_ai"], "random_wins_unopposed": naive["random"]},
-        "measure": made["measure"],
+        "measure": made.get("measure") or {},
         "proof": {"book": book, "cards": cards, "library": "shown", "runs": games, "opponents_questions": sum(len(p.get("if", ())) > 1 for p in book), "whole": made["checked"][0] == "every defence loses"},
-        "source": {"composed": made["theme"], "seed": made["seed"]}, "position": position}, "admitted"
+        "source": made.get("source") or {"composed": made["theme"], "seed": made["seed"]}, "position": position}, "admitted"

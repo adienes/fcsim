@@ -1,8 +1,7 @@
 """The long runs that fill the suite: composing puzzles theme by theme, proving published ones, and gathering what they find.
 
 `compose_many` and `prove_published` write a journal, a line a position tried, and go on from it when started again.
-`gather` puts every solved position to the same test: the difficulty measured the same way, the strategy checked with other
-shuffles, and none kept that plays mostly the cards another one does.
+`gather` proves every candidate again on the build of today, and with other shuffles.
 """
 
 from __future__ import annotations
@@ -23,10 +22,10 @@ from typing import NamedTuple
 
 from fcsim.cards import CardDatabase
 from fcsim.forge import themes
-from fcsim.forge.compose import BASICS, COMMANDERS, FILLER, OPPONENTS, Draft, admit, alike, compose, hardest_way, identities, measure, score_of, shortest
-from fcsim.forge.puzzles import HARD, _in_parallel, read_journal
-from fcsim.forge.runtime import ForgeWorker, forge_dir
-from fcsim.forge.solve import OutOfBudget, Search, Sorted, TooWide, Unopposed, check_book, said, scouted
+from fcsim.forge.compose import BASICS, COMMANDERS, FILLER, OPPONENTS, Draft, admit, alike, compose, identities, measure, shortest
+from fcsim.forge.puzzles import _in_parallel, read_journal
+from fcsim.forge.runtime import ForgeWorker, forge_dir, pinned_build
+from fcsim.forge.solve import Along, OutOfBudget, Search, Sorted, TooWide, Unopposed, check_book, said, scouted
 
 ALIKE = 0.6  # two puzzles with more than this of their played cards in common are one puzzle twice
 LIMIT_GB = 5.0
@@ -461,72 +460,65 @@ def sharpen(designed: Path, journal: Path, *, minutes: float = 8.0, times: int =
 # --- Gathering ------------------------------------------------------------------------------------
 
 
-def _candidates(composed: Iterable[Path], published: Path, designed: Path) -> list[tuple[str, dict]]:
-    found = [(row["key"], row["puzzle"]) for journal in composed for row in read_journal(journal) if "puzzle" in row]
-    for row in (*read_journal(published), *verdicts(designed).values()):
-        if "checked" in row and "book" in row:
-            source = {"published": row["name"], "url": row["url"]} if "url" in row else {"designed": row["name"], "by": row["by"]}
-            found.append((row["key"], {"theme": row["name"], "seed": "", "commander": row["position"]["commander_casts"][0]["commander"], "position": row["position"], "book": row["book"],
-                                       "checked": row["checked"][-2:], "source": source}))
-    return found
+def proved_again(worker: ForgeWorker, row: Mapping, seconds: float = 150) -> tuple[dict | None, str]:
+    """The proof of a position proved before, perhaps on an older build: tried first as it is, then found again along its lines,
+    then from the beginning."""
+    position = row["position"]
+    sure, *checked = check_book(worker, position, 0, row["book"], most=1500, max_seconds=60)
+    if sure:
+        return {"book": row["book"], "measure": row.get("measure") or {}, "checked": checked}, ""
+    try:
+        for share in (0.7, 1.0):
+            search = Search(worker, position, 0, max_seconds=seconds * share)
+            search.combats = 400
+            if share < 1:
+                search.steered(row["book"])
+                search.lines = [lambda: Along(row["book"])]
+            try:
+                if not search.solve():
+                    return None, "the opponent can stop every line: " + " > ".join(search.refuted())
+                break
+            except OutOfBudget as exc:
+                if share == 1.0:
+                    return None, f"not settled, {exc}"
+        search.deadline = time.monotonic() + 60
+        found = measure(search, None)
+    except (TooWide, OutOfBudget) as exc:
+        return None, f"{type(exc).__name__} {exc}"
+    sure, *checked = check_book(worker, position, 0, found.book, most=1500, max_seconds=60)
+    return ({"book": found.book, "measure": found.told(), "checked": checked}, "") if sure else (None, f"the strategy fails: {checked[0]}")
 
 
-def measured(worker: ForgeWorker, made: Mapping, *, seconds: float = 90.0) -> dict:
-    """How hard a solved position is, by the same means whoever found it: solved again along its shortest win, then every answer
-    on the way looked into."""
-    search = shortest(worker, made["position"], seconds, made["book"])
-    search.deadline = time.monotonic() + seconds
-    m = measure(search, None)
-    return m.told() | {"book": m.book, "looked": m.looked}
-
-
-def rated(row: Mapping) -> dict:
-    """A measured row's measure by the score of today: what it was made from is in the journal, so a better score needs no
-    more games."""
-    m = row["measure"]
-    told = {**hardest_way(m["book"], {int(k): v for k, v in m["looked"].items()}), "first": m["first"], "pages": m["pages"]}
-    return {"score": score_of(told), **told}
-
-
-def gather(composed: Iterable[Path], published: Path, designed: Path, out: Path, *, workers: int = 3, echo: Callable[[str], None] = _say) -> list[dict]:
-    """Measures every solved position not measured before (`out`/measured.jsonl), checks those hard enough with other shuffles
-    (`out`/admitted.jsonl), and returns the ones that hold, no two alike, hardest first."""
+def gather(candidates: Iterable[Mapping], out: Path, *, workers: int = 3, echo: Callable[[str], None] = _say) -> list[dict]:
+    """The suite, out of {"key", "name", "position", "book", "source"}: each proved again on the build of today and with other
+    shuffles (`out`/admitted.jsonl). Whatever people published stays. A generated one stays if what it plays is not mostly
+    what one already there plays, so they are to come in order, the best first."""
     _end_if_it_grows()
+    build = pinned_build().name
 
-    def look(worker: ForgeWorker, made: dict) -> dict:
-        name = f"{made['theme']} {made['seed']}"
-        try:
-            found = measured(worker, made)
-        except (OutOfBudget, TooWide) as exc:
-            return {"result": f"{name}: not measured, {type(exc).__name__} {exc}"}
-        return {"measure": found, "result": f"{name}: {found['score']:.0f}"}
+    def look(worker: ForgeWorker, row: Mapping) -> dict:
+        proof, why = proved_again(worker, row)
+        puzzle = None
+        if proof:
+            commander = row["position"]["commander_casts"][0]["commander"]
+            puzzle, why = admit(worker, {"theme": row["name"], "commander": commander, "position": row["position"], "source": row["source"]} | proof)
+        return {"result": f"{row['key']}: {why}"} | ({"puzzle": puzzle} if puzzle else {})
 
-    def check(worker: ForgeWorker, made: dict) -> dict:
-        puzzle, why = admit(worker, made)
-        if puzzle:
-            puzzle["source"] = made.get("source") or puzzle["source"]
-        return {"result": f"{made['theme']} {made['seed']}: {made['measure']['score']:.0f}, {why}"} | ({"puzzle": puzzle} if puzzle else {})
-
-    found = dict(_candidates(composed, published, designed))
-    _in_parallel(list(found.items()), out / "measured.jsonl", look, workers=workers, echo=echo)
-    ratings = {row["key"]: rated(row) for row in read_journal(out / "measured.jsonl") if "measure" in row}
-    books = {row["key"]: row["measure"]["book"] for row in read_journal(out / "measured.jsonl") if "measure" in row}
-    hard = [(key, made | {"measure": ratings[key], "book": books[key]}) for key, made in found.items() if key in ratings and ratings[key]["score"] >= HARD]
-    _in_parallel(hard, out / "admitted.jsonl", check, workers=workers, echo=echo)
-    puzzles = [row["puzzle"] | {"measure": ratings[row["key"]]} for row in read_journal(out / "admitted.jsonl") if "puzzle" in row and ratings[row["key"]]["score"] >= HARD]
-    chosen: list[dict] = []
-    for puzzle in sorted(puzzles, key=lambda p: -p["measure"]["score"]):
-        if all(alike(puzzle, other) <= ALIKE for other in chosen):
+    rows = {f"{row['key']} on {build}": row for row in candidates}
+    _in_parallel(list(rows.items()), out / "admitted.jsonl", look, workers=workers, echo=echo)
+    held = {row["key"]: row["puzzle"] for row in read_journal(out / "admitted.jsonl") if "puzzle" in row}
+    puzzles = [held[key] for key in rows if key in held]
+    chosen = [p for p in puzzles if "published" in p["source"]]
+    for puzzle in puzzles:
+        if "published" not in puzzle["source"] and all(alike(puzzle, other) <= ALIKE for other in chosen):
             chosen.append(puzzle)
     return chosen
 
 
 def write_suite(chosen: list[dict], library: Path) -> None:
-    """Puts the puzzles into the library, and their names into its suite.txt, in the place of those an earlier gathering chose."""
-    names = {p["id"] for p in chosen}
+    """Puts these puzzles into the library in the place of those there."""
+    library.mkdir(exist_ok=True)
     for path in library.glob("*.json"):
-        if path.stem not in names and "book" in json.loads(path.read_text(encoding="utf-8"))["proof"]:
-            path.unlink()
+        path.unlink()
     for puzzle in chosen:
         (library / f"{puzzle['id']}.json").write_text(json.dumps(puzzle, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
-    (library / "suite.txt").write_text("".join(f"{name}\n" for name in sorted(names)), encoding="utf-8")

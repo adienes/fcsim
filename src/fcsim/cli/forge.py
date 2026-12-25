@@ -96,8 +96,8 @@ def _puzzles(args: argparse.Namespace) -> int:
         workshop.sharpen(Path(args.designed), Path(args.journal), minutes=args.minutes, times=args.times, workers=args.workers, hours=args.hours, only=args.names)
         return 0
     if args.puzzles_action == "gather":
-        chosen = workshop.gather([Path(c) for c in args.composed], Path(args.published), Path(args.designed), Path(args.out), workers=args.workers)
-        print(f"{len(chosen)} puzzles, no two alike")
+        chosen = workshop.gather(puzzles.read_journal(Path(args.candidates)), Path(args.out), workers=args.workers)
+        print(f"{len(chosen)} puzzles")
         if not args.dry_run:
             workshop.write_suite(chosen, library)
         return 0
@@ -105,15 +105,6 @@ def _puzzles(args: argparse.Namespace) -> int:
         print(puzzles.render_puzzle(puzzles.read_puzzle(library / f"{args.id}.json"), solution=args.solution))
         return 0
     found = [puzzles.read_puzzle(p) for p in sorted(library.glob("*.json"))]
-    if getattr(args, "named", None):
-        names = (library / f"{args.named}.txt").read_text(encoding="utf-8").split()
-        found = [p for p in found if p["id"] in names]
-    if args.puzzles_action == "choose":
-        chosen = puzzles.choose_set(found)
-        print(puzzles.render_library(chosen))
-        if not args.dry_run:
-            (library / "core.txt").write_text("".join(f"{p['id']}\n" for p in chosen), encoding="utf-8")
-        return 0
     if args.puzzles_action == "list":
         print(puzzles.render_library(found))
         return 0
@@ -366,25 +357,22 @@ def parsers(commands) -> None:
     shar.add_argument("--minutes", type=float, default=8.0, help="Time for each (default 8)")
     shar.add_argument("--times", type=int, default=2, help="How often each, with other changes (default 2)")
     shar.add_argument("--journal", default="games/puzzles/composed/sharpened.jsonl", help="Where the results go")
-    gath = steps.add_parser("gather", help="Measure all that was composed and solved the same way, and make the suite of the hard ones, no two alike")
+    gath = steps.add_parser("gather", help="Make the library out of candidates: each proved again on the build of today, and no generated one like another puzzle")
+    gath.add_argument("candidates", help='A line each: {"key", "name", "position", "book", "source"}, a generated one before those it is to be kept over')
     gath.add_argument("--dry-run", action="store_true", help="Write no puzzles")
+    gath.add_argument("--out", default="games/puzzles/gathered", help="Directory for what was proved again")
     comp.add_argument("--journal", default="games/puzzles/composed/composed.jsonl", help="Journal of the composed positions")
-    gath.add_argument("--composed", nargs="+", default=["games/puzzles/composed/composed.jsonl", "games/puzzles/composed/sharpened.jsonl"], help="Journals of the composed positions")
-    for step in (publ, gath):
-        step.add_argument("--published" if step is gath else "--journal", default="games/puzzles/published.jsonl", help="Journal of the published ones")
+    publ.add_argument("--journal", default="games/puzzles/published.jsonl", help="Journal of the published ones")
     for step in (desi, shar):
         step.add_argument("--hours", type=float, help="Begin no more after this long (default: until all are done)")
-    for step in (desi, shar, gath):
+    for step in (desi, shar):
         step.add_argument("--designed" if step is not desi else "--journal", default="games/puzzles/designed.jsonl", help="Journal of the designed ones")
-    gath.add_argument("--out", default="games/puzzles/gathered", help="Directory for what was measured and checked")
     for step in (find, make, comp, publ, desi, shar, gath):
         step.add_argument("--workers", type=int, default=3, help="Forge JVMs, a core and a third each (default 3)")
     listed = steps.add_parser("list", help="The library, the shortest lines first")
     shown = steps.add_parser("show", help="One puzzle as its player sees it")
     shown.add_argument("id")
     shown.add_argument("--solution", action="store_true", help="With the plays that win")
-    core = steps.add_parser("choose", help="Pick a varied benchmark set from the library, and write it to core.txt there")
-    core.add_argument("--dry-run", action="store_true", help="Show the set without writing it")
     again = steps.add_parser("check", help="Prove puzzles again, after a change to Forge or the bridge")
     again.add_argument("ids", nargs="*", help="Puzzles by id (default: all)")
     tried = steps.add_parser("play", help="A model plays the library: shown each board and asked for its next move, told nothing of a win")
@@ -395,9 +383,7 @@ def parsers(commands) -> None:
     tried.add_argument("--workers", type=int, default=3, help="Attempts at once (default 3)")
     tried.add_argument("--max-calls", type=int, default=3000, help="Hard limit on model calls in this run (default 3000)")
     shared.model_options(tried, audited=False, cost_default=10.0)
-    for step in (listed, tried):
-        step.add_argument("--set", dest="named", help="Only the puzzles named in this file of the library, e.g. core")
-    for step in (make, listed, shown, core, again, tried, gath):
+    for step in (make, listed, shown, again, tried, gath):
         step.add_argument("--library", default="puzzles", help="The library's directory (default puzzles)")
 
     cf = sub.add_parser(

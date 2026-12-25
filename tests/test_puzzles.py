@@ -9,7 +9,7 @@ from pathlib import Path
 import pytest
 
 from fcsim.agents import Reply
-from fcsim.forge.puzzles import BOARD, Line, attempt, choose_set, differences, first_answer, play, prove, read_puzzle, render_book, replies, tier
+from fcsim.forge.puzzles import BOARD, Line, attempt, differences, first_answer, play, prove, read_journal, read_puzzle, render_book, replies
 
 PUZZLES = sorted((Path(__file__).parent.parent / "puzzles").glob("*.json"))
 
@@ -178,15 +178,24 @@ def test_a_model_has_the_turns_a_position_leaves(worker):
     assert attempt(worker, puzzle | {"position": position | {"turns": 2}}, Waits)["solved"] is True
 
 
-def test_a_benchmark_set_is_spread_over_decks_and_tiers():
-    def puzzle(n: int, deck: str, plays: int, random_wins: int) -> dict:
-        kind = {"random_wins_unopposed": f"{random_wins}/20", "attack_wins": "no", "plays": plays, "opponents": 2, "won_by": ["combat damage"], "extra_turns": 0}
-        return {"id": f"{deck}-{n}", "to_move": deck, "kind": kind, "proof": {"opponents_questions": 0}}
+def test_the_suite_keeps_what_people_published_and_no_generated_puzzle_twice(worker, tmp_path):
+    from fcsim.forge import workshop
+    from fcsim.forge.solve import Search
 
-    library = [puzzle(n, "Gandalf", 7, 0) for n in range(9)] + [puzzle(1, "Kefka", 3, 0), puzzle(1, "Breya", 4, 1), puzzle(1, "Oloro", 1, 0), puzzle(1, "Tidus", 5, 12)]
-    assert [tier(p) for p in library[-4:]] == ["hard", "hard", "medium", "warm-up"]
-    chosen = [p["to_move"] for p in choose_set(library, {"hard": 4, "medium": 2, "warm-up": 1})]
-    assert sorted(chosen) == ["Breya", "Gandalf", "Gandalf", "Kefka", "Oloro", "Tidus"], "one of each deck before a second"
+    def candidate(name: str, source: dict, *hand: str) -> dict:
+        (tmp_path / "designs.json").write_text(json.dumps([{"name": name, "me": {"battlefield": ["Mountain", "Mountain"], "hand": [*hand]}, "them": {"life": 3}}]))
+        position = workshop.read_designs(tmp_path / "designs.json")[0]["position"]
+        search = Search(worker, position, 0, max_seconds=30)
+        assert search.solve()
+        return {"key": name, "name": name, "position": position, "book": search.book(), "source": source}
+
+    bolt = candidate("Bolt", {"published": "Bolt", "url": "https://example.org"}, "Lightning Bolt")
+    rows = [candidate("Bolt again", {"designed": "Bolt again"}, "Lightning Bolt", "Llanowar Elves"), candidate("Spike", {"designed": "Spike"}, "Lava Spike"), bolt,
+            bolt | {"key": "Broken", "position": bolt["position"] | {"board": [line.replace("p1life=3", "p1life=30") for line in bolt["position"]["board"]]}}]
+    chosen = workshop.gather(rows, tmp_path / "out", workers=1, echo=lambda _: None)
+    assert [p["source"].get("published") or p["source"]["designed"] for p in chosen] == ["Bolt", "Spike"], [r["result"] for r in read_journal(tmp_path / "out/admitted.jsonl")]
+    workshop.write_suite(chosen, tmp_path / "library")
+    assert sorted(read_puzzle(f)["id"] for f in (tmp_path / "library").glob("*.json")) == sorted(p["id"] for p in chosen)
 
 
 def test_every_answer_to_a_block_is_tried_once():
