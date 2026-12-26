@@ -83,7 +83,7 @@ final class Priority {
         boolean inMain = now.isPlayerTurn(ask.player) && now.getPhase().isMain() && game.getStack().isEmpty();
         plays.offered(options);
         Frame f = ask.playLabels.options(options);
-        List<Action> actions = actions();
+        List<Action> actions = actions(options);
         for (Action action : actions) {
             f.option(action == Action.PASS && inMain ? "Pass priority (go on to the next step)" : action.label)
                     .addProperty("action", action.name().toLowerCase());
@@ -131,7 +131,7 @@ final class Priority {
         return PASS;
     }
 
-    private List<Action> actions() {
+    private List<Action> actions(List<SpellAbility> options) {
         PhaseType phase = game.getPhaseHandler().getPhase();
         boolean mine = game.getPhaseHandler().isPlayerTurn(ask.player);
         List<Action> out = new ArrayList<>();
@@ -153,7 +153,7 @@ final class Priority {
         if (!passing.here().equals(noManaAt) && mana.canMake()) {
             out.add(Action.FLOAT_MANA);
         }
-        if (!passing.here().equals(noLoopAt)) {
+        if (!options.isEmpty() && !passing.here().equals(noLoopAt)) { // the first step of a loop has to be a play one has now
             out.add(Action.LOOP);
         }
         return out;

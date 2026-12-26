@@ -2187,6 +2187,14 @@ def test_bridge_a_loop_that_cannot_start_leaves_the_pilot_its_main_phase(forge_w
     assert "Opt" in res["zones"]["graveyard"]
 
 
+def test_bridge_no_loop_is_offered_to_one_who_has_no_play(forge_worker):
+    """The steps were asked for with none to choose from, which nobody can answer (2026-12-26): here Shock is out of reach once the
+    only land is tapped for blue."""
+    frames, _ = _turn(forge_worker, {"battlefield": ["Volcanic Island"], "hand": ["Shock"]}, ["Tap mana sources"], {"choose_mana": "Tap for {U}"})
+    before, after = (["Repeat a sequence" in o["label"] for o in f["options"]] for f in _said(frames, "choose_action")[:2])
+    assert any(before) and not any(after)
+
+
 def test_bridge_mana_that_untaps_its_source_is_a_play_and_loops(forge_worker):
     # Grand Architect taps Pili-Pala for {C}{C}, which untap it for one of any color
     frames, res = _turn(forge_worker, {"battlefield": ["Grand Architect", "Pili-Pala", "Island"], "hand": ["Blue Sun's Zenith"], "library": ["Island"] * 30},
