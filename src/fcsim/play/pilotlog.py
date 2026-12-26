@@ -186,102 +186,64 @@ def _happened(seats: list[dict], facts: list[dict]) -> None:
                 seats[cause["controller"]]["tempo"]["life_taken_in_combat" if cause.get("kind") == "combat" else "life_taken_otherwise"] -= fact["delta"]
 
 
-def pilot_record(game_dir: str | Path) -> dict:
-    """Per seat: the hand it kept, one row for each of its own turns, when it left, and totals over the turns.
-    A turn's row is begun from the table as the turn began and closed from the table as the next turn began."""
-    directory = Believed.open(game_dir)
-    names = directory.names
-    lookup = directory.card_lookup()
-    printed = directory.read("cards.json") if (directory.path / "cards.json").is_file() else {}   # the cards as the game pinned them, text and all
-    seats = [{"name": name, "kept": None, "turns": [], "left": None, "mana_costs": {}, "tempo": None} for name in names]
-    now: dict = {"turn": None, "row": None, "seat": None, "open": {}, "attackers": set(), "declared": False, "held": set(), "left": None}
-    leavers = Leavers()
+class _Cards:
+    """What the record asks of a card, by its name: the data the game pinned, and today's where a name is not in it."""
 
-    def told(name: str) -> dict:
-        return (lookup(name) if lookup else None) or {}
+    def __init__(self, directory: Believed) -> None:
+        self._lookup = directory.card_lookup()
+        self._printed = directory.read("cards.json") if (directory.path / "cards.json").is_file() else {}   # the cards as the game pinned them, text and all
 
-    def land(obj) -> bool:
-        return "land" in obj.type_line.lower() or "Land" in told(obj.name).get("types", [])
+    def told(self, name: str) -> dict:
+        return (self._lookup(name) if self._lookup else None) or {}
 
-    def quick(name: str) -> bool:
-        return "Instant" in told(name).get("types", []) or "Flash" in told(name).get("keywords", [])
+    def land(self, obj) -> bool:
+        return "land" in obj.type_line.lower() or "Land" in self.told(obj.name).get("types", [])
 
-    def needs_a_target(name: str) -> bool:
-        face = ((printed.get(name) or {}).get("faces") or [{}])[0]
+    def quick(self, name: str) -> bool:
+        return "Instant" in self.told(name).get("types", []) or "Flash" in self.told(name).get("keywords", [])
+
+    def needs_a_target(self, name: str) -> bool:
+        face = ((self._printed.get(name) or {}).get("faces") or [{}])[0]
         return asks_for_a_target(str(face.get("type_line") or ""), str(face.get("oracle_text") or ""))
 
-    def close(table: Table, cut_short: str | None = None) -> None:
-        """The turn is over and nothing of this seat's has untapped since: what it left unused. `cut_short` says why
-        a turn never ran its course (the game ended or stopped in it, or its player left): such a turn says nothing of
-        what was left undone, so nothing is told of what it left, and it is in none of the totals."""
-        game, seat, row = table.game, now["seat"], now["row"]
-        row["stayed_home"] = [attack["attacker"] for obj_id, attack in now["open"].items() if obj_id not in now["attackers"]]
-        row["in_hand"] = {name: "cast" if name in row["cast"] else verdict for name, verdict in row.get("in_hand", {}).items()}
-        cut_short = "it left the game during this turn" if game.seats[seat].status != "alive" else cut_short
-        if cut_short:
-            row["cut_short"] = cut_short
-            return
-        # What it could still have cast is what the table said it could pay for (`Table.payability`) as the turn's last event found
-        # its mana, of the cards it held while a main phase was still to be had and that take mana at all. A card whose additional
-        # cost the table cannot check, and a spell that asks for a target, are each told apart and counted in nothing.
-        left = now["left"] or {"sources": 0, "floating": 0, "payable": {}}
-        castable = [name for name, entry in left["payable"].items() if entry["can"] == "payable" and name in now["held"] and entry["needs"]]
-        row["untapped_sources"], row["mana_floating"] = left["sources"], left["floating"]   # floating: mana an effect kept past the steps it was made in
-        row["castable_left"] = [name for name in castable if not quick(name) and not needs_a_target(name)]
-        row["castable_given_a_target"] = [name for name in castable if not quick(name) and needs_a_target(name)]
-        row["castable_left_at_instant_speed"] = [name for name in castable if quick(name)]
-        row["castable_by_mana_alone"] = [name for name, entry in left["payable"].items() if entry["can"] == "mana_alone" and name in now["held"]]
-        row["hand_at_end"] = len(game.seats[seat].hand)
-        row["creatures_left_untapped"] = sum(1 for obj in mechanics.creatures(game, seat) if not obj.tapped)  # what stands between it and three opponents
-        row["life_at_end"] = game.seats[seat].life
 
-    def begin(table: Table) -> dict:
-        game, me = table.game, table.game.seats[table.game.turn.active]
-        sources = _sources(table, me.index)
-        return {"turn": game.turn.number, "round": round_of(game), "life": me.life, "hand": len(me.hand),
-                "lands": sum(1 for obj in map(game.objects.get, game.battlefield) if obj.controller == me.index and land(obj)),
-                "other_sources": sum(1 for obj in sources if not land(obj)),
-                "played_land": False, "cast": [], "could_attack": None, "attacked_with": 0, "attacked": [], "untapped_blockers": {}, "open_attacks": []}
+class _Turn:
+    """A turn while it is read, on its way to being a row of its seat's record: begun from the table as the turn began, and
+    closed from the table as the next turn began. A turn nobody's row is made of (an eliminated player's) has none."""
 
-    def before(table: Table, event: dict) -> None:
+    def __init__(self, table: Table, cards: _Cards, names: list[str], earlier: list[dict]) -> None:
         game = table.game
-        if event["tool"] == "keep" and event["seat"] is not None:
-            bottomed = set(event["args"].get("bottom") or [])
-            hand = [game.objects[i] for i in game.seats[event["seat"]].hand if i not in bottomed]
-            spells = [obj for obj in hand if not land(obj)]
-            seats[event["seat"]]["kept"] = {
-                "mulligans": game.seats[event["seat"]].mulligans, "cards": [obj.name for obj in hand], "lands": len(hand) - len(spells),
-                "mana_rocks": [obj.name for obj in spells if told(obj.name).get("produces") and "Artifact" in told(obj.name).get("types", [])],
-                # As the briefing counts it for the pilot deciding: anything of three mana or less that taps for mana, a rock or an elf.
-                "cheap_mana": [obj.name for obj in spells if told(obj.name).get("produces") and told(obj.name).get("mana_value", 99) <= 3],
-                "plays_costing_two_or_less": [obj.name for obj in spells if told(obj.name).get("mana_value", 99) <= 2]}
-        leavers.see(game)
-        if "facts" in event:
-            _happened(seats, event["facts"])
-        if game.turn.number != now["turn"]:
-            if now["row"] is not None:
-                close(table)
-            now.update(turn=game.turn.number, seat=game.turn.active, row=None, open={}, attackers=set(), declared=False, held=set(), left=None)
-            me = game.seats[game.turn.active]
-            again = next((t for t in seats[me.index]["turns"] if t["turn"] == game.turn.number), None)
-            if again is not None:
-                now["row"] = again  # a turn the game was rewound into goes on where its record stood
-            elif game.turn.number >= 1 and me.status == "alive":
-                now["row"] = begin(table)
-                seats[me.index]["turns"].append(now["row"])
-        row, seat, step = now["row"], now["seat"], game.turn.step
+        self.cards, self.names = cards, names
+        self.number, self.seat = game.turn.number, game.turn.active
+        self.open: dict = {}   # the open attacks, by the attacker's id
+        self.attackers: set = set()
+        self.declared = False
+        self.held: set[str] = set()   # what its player held while a main phase was still to come, or under way
+        self.left: dict = {"sources": 0, "floating": 0, "payable": {}}   # the mana, as the last event in or after the second main phase found it
+        me = game.seats[self.seat]
+        self.row = next((row for row in earlier if row["turn"] == self.number), None)   # a turn the game was rewound into goes on where its record stood
+        if self.row is None and self.number >= 1 and me.status == "alive":
+            mine = [obj for obj in map(game.objects.get, game.battlefield) if obj.controller == me.index]
+            self.row = {"turn": self.number, "round": round_of(game), "life": me.life, "hand": len(me.hand), "lands": sum(map(cards.land, mine)),
+                        "other_sources": sum(not cards.land(obj) for obj in _sources(table, me.index)),
+                        "played_land": False, "cast": [], "could_attack": None, "attacked_with": 0, "attacked": [], "untapped_blockers": {}, "open_attacks": []}
+            earlier.append(self.row)
+
+    def before(self, table: Table, event: dict, mana_costs: dict) -> None:
+        """The table as it stood when an event of this turn came, and the event."""
+        game, row, seat, step = table.game, self.row, self.seat, table.game.turn.step
         if row is None:
             return
-        mine = event["seat"] == seat
-        if step in _BEFORE_ATTACKERS and not now["declared"]:
+        if step in _BEFORE_ATTACKERS and not self.declared:
             # The board an attack is declared from: read again at each event, so that what stands is the board as attackers were
             # declared, or, in a turn whose player passed through combat, as the last thing happened before it.
-            seen = _attacks(table, seat, names)
-            now["open"] = seen.pop("open")
-            row.update(seen, open_attacks=list(now["open"].values()))
-        me, its_chance = game.seats[seat], step in ("main1", "main2") and game.control.kind == "priority" and game.control.seats == [seat]
-        if step not in _NO_MAIN_PHASE_LEFT:   # what it held while a main phase was still to come, or under way
-            now["held"] |= {game.objects[i].name for i in [*me.hand, *me.command]}
+            seen = _attacks(table, seat, self.names)
+            self.open = seen.pop("open")
+            row.update(seen, open_attacks=list(self.open.values()))
+        me = game.seats[seat]
+        its_chance = step in ("main1", "main2") and game.control.kind == "priority" and game.control.seats == [seat]
+        if step not in _NO_MAIN_PHASE_LEFT:
+            self.held |= {game.objects[i].name for i in [*me.hand, *me.command]}
         if table.land_play_open(seat):     # the lands it held when it could have played one: the last such moment that it held any
             row["lands_it_could_have_played"] = lands_in_hand(game, seat) or row.get("lands_it_could_have_played", [])
         if its_chance or step in _AFTER_COMBAT or (step == "main1" and "in_hand" not in row):
@@ -290,39 +252,107 @@ def pilot_record(game_dir: str | Path) -> dict:
                 # What it held as its main phase began, and the best the table said of paying for each while it could have cast it.
                 first = {name: entry["can"] for name, entry in payable.items()}
                 row["in_hand"] = {name: _better(payable[name]["can"], verdict) if name in payable else verdict for name, verdict in row.get("in_hand", first).items()}
-                seats[seat]["mana_costs"] |= {name: told(name).get("mana_cost") or "" for name in row["in_hand"]}
-            # How the turn is left: the last of these stands, the mana as the turn's last event in or after its second main phase found it.
-            now["left"] = {"sources": len(_sources(table, seat)), "floating": len(game.seats[seat].pool), "payable": payable}
-        if mine and event["tool"] == "play_land":
+                mana_costs |= {name: self.cards.told(name).get("mana_cost") or "" for name in row["in_hand"]}
+            self.left = {"sources": len(_sources(table, seat)), "floating": len(me.pool), "payable": payable}
+        if event["seat"] == seat:
+            self._did(game, event)
+
+    def _did(self, game, event: dict) -> None:
+        row, args = self.row, event["args"]
+        if event["tool"] == "play_land":
             row["played_land"] = True
-        elif mine and event["tool"] == "cast" and event["args"].get("card") in game.objects:
-            row["cast"].append(game.objects[event["args"]["card"]].name)
-        elif mine and event["tool"] == "declare_attackers":
-            attackers = [attack["attacker"] for attack in event["args"].get("attacks", [])]
-            now["declared"] = True
-            now["attackers"] |= set(attackers)
+        elif event["tool"] == "cast" and args.get("card") in game.objects:
+            row["cast"].append(game.objects[args["card"]].name)
+        elif event["tool"] == "declare_attackers":
+            attackers = [attack["attacker"] for attack in args.get("attacks", [])]
+            self.declared = True
+            self.attackers |= set(attackers)
             row["attacked"] += [game.objects[i].name for i in attackers if i in game.objects]
             row["attacked_with"] += len(attackers)
 
+    def close(self, table: Table, cut_short: str | None = None) -> None:
+        """The turn is over and nothing of this seat's has untapped since: what it left unused. `cut_short` says why
+        a turn never ran its course (the game ended or stopped in it, or its player left): such a turn says nothing of
+        what was left undone, so nothing is told of what it left, and it is in none of the totals."""
+        game, seat, row, left = table.game, self.seat, self.row, self.left
+        if row is None:
+            return
+        row["stayed_home"] = [attack["attacker"] for obj_id, attack in self.open.items() if obj_id not in self.attackers]
+        row["in_hand"] = {name: "cast" if name in row["cast"] else verdict for name, verdict in row.get("in_hand", {}).items()}
+        cut_short = "it left the game during this turn" if game.seats[seat].status != "alive" else cut_short
+        if cut_short:
+            row["cut_short"] = cut_short
+            return
+        # What it could still have cast is what the table said it could pay for (`Table.payability`) as the turn's last event found
+        # its mana, of the cards it held while a main phase was still to be had and that take mana at all. A card whose additional
+        # cost the table cannot check, and a spell that asks for a target, are each told apart and counted in nothing.
+        castable = [name for name, entry in left["payable"].items() if entry["can"] == "payable" and name in self.held and entry["needs"]]
+        slow = [name for name in castable if not self.cards.quick(name)]
+        row["untapped_sources"], row["mana_floating"] = left["sources"], left["floating"]   # floating: mana an effect kept past the steps it was made in
+        row["castable_left"] = [name for name in slow if not self.cards.needs_a_target(name)]
+        row["castable_given_a_target"] = [name for name in slow if self.cards.needs_a_target(name)]
+        row["castable_left_at_instant_speed"] = [name for name in castable if self.cards.quick(name)]
+        row["castable_by_mana_alone"] = [name for name, entry in left["payable"].items() if entry["can"] == "mana_alone" and name in self.held]
+        row["hand_at_end"] = len(game.seats[seat].hand)
+        row["creatures_left_untapped"] = sum(1 for obj in mechanics.creatures(game, seat) if not obj.tapped)  # what stands between it and three opponents
+        row["life_at_end"] = game.seats[seat].life
+
+
+def _kept(game, seat: int, bottomed: set, cards: _Cards) -> dict:
+    """The opening hand a seat kept, without what it put on the bottom."""
+    hand = [game.objects[i] for i in game.seats[seat].hand if i not in bottomed]
+    spells = [(obj.name, cards.told(obj.name)) for obj in hand if not cards.land(obj)]
+    return {"mulligans": game.seats[seat].mulligans, "cards": [obj.name for obj in hand], "lands": len(hand) - len(spells),
+            "mana_rocks": [name for name, told in spells if told.get("produces") and "Artifact" in told.get("types", [])],
+            # As the briefing counts it for the pilot deciding: anything of three mana or less that taps for mana, a rock or an elf.
+            "cheap_mana": [name for name, told in spells if told.get("produces") and told.get("mana_value", 99) <= 3],
+            "plays_costing_two_or_less": [name for name, told in spells if told.get("mana_value", 99) <= 2]}
+
+
+def _counts(turns: list[dict]) -> dict:
+    """Each measure over a seat's turns with the turns it is out of, and the same counts under the names the totals give them."""
+    counted = {name: {"count": sum(1 for t in turns if m.could(t) and m.shows(t)), "of": sum(1 for t in turns if m.could(t))} for name, m in MEASURES.items()}
+    all_in = MEASURES["all_in"]
+    return {"counted": counted, "totals": {
+        "turns": len(turns), **{m.total: counted[name]["count"] for name, m in MEASURES.items()},
+        "life_lost_after_such_turns": sum(t.get("life_lost_before_next_turn", 0) for t in turns if all_in.could(t) and all_in.shows(t))}}
+
+
+def pilot_record(game_dir: str | Path) -> dict:
+    """Per seat: the hand it kept, one row for each of its own turns, when it left, and totals over the turns."""
+    directory = Believed.open(game_dir)
+    names, cards, leavers = directory.names, _Cards(directory), Leavers()
+    seats = [{"name": name, "kept": None, "turns": [], "left": None, "mana_costs": {}, "tempo": None} for name in names]
+    turn: _Turn | None = None
+
+    def before(table: Table, event: dict) -> None:
+        nonlocal turn
+        game = table.game
+        if event["tool"] == "keep" and event["seat"] is not None:
+            seats[event["seat"]]["kept"] = _kept(game, event["seat"], set(event["args"].get("bottom") or []), cards)
+        leavers.see(game)
+        if "facts" in event:
+            _happened(seats, event["facts"])
+        if turn is None or game.turn.number != turn.number:
+            if turn is not None:
+                turn.close(table)
+            turn = _Turn(table, cards, names, seats[game.turn.active]["turns"])
+        turn.before(table, event, seats[turn.seat]["mana_costs"])
+
     table = directory.replay(before)
-    if now["row"] is not None:  # the last turn with an event in it: no later event closed it
+    if turn is not None:  # the last turn with an event in it: no later event closed it
         # A game stopped at its cap stops as the next turn begins, with nothing done in it: the turn before ran its course, and is counted.
-        close(table, "the game ended on this turn" if table.game.control.kind == "over" else
-              f"the game is void from event {directory.cut}, in this turn" if directory.cut is not None else
-              "the game was stopped during this turn" if table.game.turn.number == now["turn"] else None)
+        turn.close(table, "the game ended on this turn" if table.game.control.kind == "over" else
+                   f"the game is void from event {directory.cut}, in this turn" if directory.cut is not None else
+                   "the game was stopped during this turn" if table.game.turn.number == turn.number else None)
     leavers.close(table)  # whoever left during the last event, and whoever the table says has lost as the journal ends
     for index, gone in leavers.out.items():
         seats[index]["left"] = {"turn": gone["turn"], "round": gone["round"], "on_the_turn_of": names[gone["active"]] if gone["active"] is not None else None}
     for index, seat in enumerate(seats):
-        turns = seat["turns"]
-        for turn, later in zip(turns, [*turns[1:], None], strict=True):  # what the table did to it before it next untapped
-            after = later["life"] if later else table.game.seats[index].life
-            if "life_at_end" in turn:
-                turn["life_lost_before_next_turn"] = max(turn["life_at_end"] - after, 0)
-        # Each count with the turns it is out of, and the same counts under the names the totals give them.
-        seat["counted"] = {name: {"count": sum(1 for t in turns if m.could(t) and m.shows(t)), "of": sum(1 for t in turns if m.could(t))} for name, m in MEASURES.items()}
-        seat["totals"] = {"turns": len(turns), **{m.total: seat["counted"][name]["count"] for name, m in MEASURES.items()},
-                          "life_lost_after_such_turns": sum(t.get("life_lost_before_next_turn", 0) for t in turns if MEASURES["all_in"].could(t) and MEASURES["all_in"].shows(t))}
+        for row, later in zip(seat["turns"], [*seat["turns"][1:], None], strict=True):  # what the table did to it before it next untapped
+            if "life_at_end" in row:
+                row["life_lost_before_next_turn"] = max(row["life_at_end"] - (later["life"] if later else table.game.seats[index].life), 0)
+        seat |= _counts(seat["turns"])
     return {"directory": str(directory.path), "void": directory.void, "seats": seats}
 
 
