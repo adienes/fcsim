@@ -12,6 +12,7 @@ from ...forge.puzzles.library import gather, write_suite
 from ...forge.puzzles.play import check_puzzle, read_puzzle
 from ...forge.puzzles.prove import compose_many, prove_designed, prove_published, sharpen
 from ...forge.puzzles.show import render_attempts, render_library, render_puzzle
+from ...forge.seat.frames import ANSWER_FORM
 from .. import shared
 
 
@@ -136,5 +137,5 @@ def _play(args: argparse.Namespace) -> None:
         rows = read_lines(out / "attempts.jsonl")
     else:
         budget = shared.budget_of(args)
-        rows = play_set(found, out, lambda: shared.runner_of(args, budget, timeout=1800, persistent=True), repeat=args.repeat, workers=args.workers)
+        rows = play_set(found, out, lambda: shared.runner_of(args, budget, timeout=1800, persistent=True, answer_form=ANSWER_FORM), repeat=args.repeat, workers=args.workers)
     print(render_attempts(rows, found))

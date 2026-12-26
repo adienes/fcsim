@@ -2,8 +2,8 @@
 
 Supports:
   - `anthropic-api`: Anthropic Messages API (`ANTHROPIC_API_KEY`) with `cache_control: {"type": "ephemeral"}`
-    on the system prompt, structured outputs in one format for every decision frame (preserving the prompt cache
-    across varying option counts), client-side per-frame schema validation, and exact token + cache + USD accounting.
+    on the system prompt, structured outputs in one format for every question of a kind (`answer_form`, which
+    preserves the prompt cache), every reply checked against its own question's schema, and exact token + cache + USD accounting.
   - `gemini-api`: Google Gemini `generateContent` API (`GEMINI_API_KEY`) with `responseMimeType` +
     `responseSchema`, implicit (or optional TTL-managed explicit `cachedContents`) prefix caching,
     thinking-budget-safe `maxOutputTokens`, and USD accounting.
@@ -104,25 +104,6 @@ _GEMINI_EFFORT_BUDGETS: dict[str, int] = {
     "max": 8192,
 }
 
-# One output format for every Forge decision frame, sent byte for byte the same: the docs say changing
-# `output_config.format` invalidates the prompt cache, and the cached system prompt (deck list, primer) is most of each
-# request. So the frame's own bounds stay out of it. Strict mode could not carry most of them anyway: it rejects
-# `minimum`, `maximum`, `maxItems` and `uniqueItems` with a 400, and takes `minItems` only as 0 or 1; an `enum` of the legal
-# indices would fit, at the price of a new format, and a new cache, whenever the option count changed. The prompt states
-# the bounds, `validate_against_schema` checks them, and a miss is asked again.
-_DECISION_FORMAT: dict[str, Any] = {
-    "type": "object",
-    "additionalProperties": False,
-    "required": ["why"],
-    "properties": {
-        "why": {"type": "string", "description": "One short sentence."},
-        "choices": {"type": "array", "items": {"type": "integer"},
-                    "description": "The indices of the options chosen, for a decision that lists options."},
-        "number": {"type": "integer", "description": "The number chosen, for a decision that asks for a number."},
-        "plan": {"type": "string", "description": "The seat's plan, when it is new or has changed: a sentence or two."},
-    },
-}
-
 # What strict mode cannot carry (docs: Structured outputs schema rules). Constraints are dropped and named in the
 # description, as the SDK helpers do; the reply is still checked against the full schema here. A `pattern` goes too: some
 # regex features are a 400, and a 400 stops the run. Keywords whose meaning would be lost, or that can 400 in ways not
@@ -185,15 +166,6 @@ def _strict_form(schema: dict) -> dict | None:
 
 _REASONING_OPENAI_RE = re.compile(r"^(o[134](?:\b|-)|gpt-5(?:\b|-))", re.I)
 _VERSION_SEGMENT_RE = re.compile(r"/v\d+(?:alpha|beta)?(?:/|$)", re.I)
-
-
-def _is_forge_decision_schema(schema: dict) -> bool:
-    props = schema.get("properties")
-    req = set(schema.get("required") or ())
-    if not isinstance(props, dict):
-        return False
-    keys = set(props) - {"plan"}  # optional in every decision answer since 2026-12-20
-    return (req == {"choices", "why"} and keys == {"choices", "why"}) or (req == {"number", "why"} and keys == {"number", "why"})
 
 
 def _match_prefix(model: str, table: dict[str, Any]) -> Any | None:
@@ -576,8 +548,12 @@ ANTHROPIC_EFFORTS = ("low", "medium", "high", "xhigh", "max")
 
 class AnthropicApiRunner(_BaseApiRunner):
     """Direct Anthropic Messages API runner: the system prompt cached, the answer's shape held by structured outputs
-    (`output_config.format`) in one format for every Forge frame, effort sent as `output_config.effort`, and every reply's
-    tokens priced. Thinking is left at the model's default: adaptive and always on for current models."""
+    (`output_config.format`), effort sent as `output_config.effort`, and every reply's tokens priced. Thinking is left at the
+    model's default: adaptive and always on for current models.
+
+    `answer_form`: one schema wide enough for every answer this runner will be asked for, sent with each question in the place
+    of its own, as it stands. Another format is another prompt cache (docs: "changing `output_config.format` invalidates the
+    prompt cache"), and the cached system prompt is most of each request. A reply is still held to its question's own schema."""
 
     backend = "anthropic-api"
     _expect_priced = True
@@ -597,6 +573,7 @@ class AnthropicApiRunner(_BaseApiRunner):
         base_url: str | None = None,
         retry_delays: tuple[float, ...] = _DEFAULT_RETRY_DELAYS,
         sleep=time.sleep,
+        answer_form: dict | None = None,
     ):
         resolved_key = api_key if api_key is not None else os.environ.get("ANTHROPIC_API_KEY", "")
         if not resolved_key:
@@ -604,7 +581,7 @@ class AnthropicApiRunner(_BaseApiRunner):
         effort = effort or None
         if effort not in (None, *ANTHROPIC_EFFORTS):
             raise RunnerError(f"Unsupported effort {effort!r} for anthropic-api; use {', '.join(ANTHROPIC_EFFORTS)}.")
-        self._api_key = resolved_key
+        self._api_key, self.answer_form = resolved_key, answer_form
         resolved_base = base_url or os.environ.get("FCSIM_ANTHROPIC_BASE") or "https://api.anthropic.com"
         super().__init__(
             base_url=resolved_base,
@@ -639,8 +616,7 @@ class AnthropicApiRunner(_BaseApiRunner):
             output_config["effort"] = self.effort
         # Structured outputs, not a forced tool call: `tool_choice` "tool" and "any" are a 400 on Opus 5.5, Sonnet 5.5 and
         # Fable 5.1 and later, and the docs point a request that wants "the response itself in a fixed JSON shape" here.
-        decision = schema is not None and _is_forge_decision_schema(schema)
-        sent = _DECISION_FORMAT if decision else _strict_form(schema) if schema is not None else None
+        sent = None if schema is None else self.answer_form or _strict_form(schema)
         if sent is not None:
             output_config["format"] = {"type": "json_schema", "schema": sent}
         elif schema is not None:
@@ -683,8 +659,8 @@ class AnthropicApiRunner(_BaseApiRunner):
             b["text"] for b in body.get("content") or [] if isinstance(b, dict) and b.get("type") == "text" and isinstance(b.get("text"), str)
         ).strip()
         data = extract_json_object(text) if schema is not None else None
-        if decision and data is not None:
-            # The format is every frame's answer at once: judge this one on its own keys, whatever else it filled in.
+        if self.answer_form and data is not None:
+            # The form is every question's answer at once: judge this one on its own keys, whatever else it filled in.
             data = {k: v for k, v in data.items() if k in schema["properties"]}
         reply = Reply(data=data, text=text, cost_usd=cost, model=model_used, tokens=tokens)
 

@@ -10,6 +10,7 @@ from typing import Any
 from ...agents import Budget, Runner, make_runner
 from ...agents.stream import SESSION_TURNS
 from ..engine.pool import WorkerPool
+from ..seat.frames import ANSWER_FORM
 
 
 @dataclass(kw_only=True)
@@ -70,7 +71,7 @@ class PlaySettings:
                 model = self.opponent_model or (model if backend == self.backend else None)
                 effort = self.opponent_effort or effort
             return make_runner(backend, model=model, effort=effort, budget=budget, timeout=max(120, self.timeout),
-                               persistent=self.stream_json, max_turns=self.session_turns)
+                               persistent=self.stream_json, max_turns=self.session_turns, answer_form=ANSWER_FORM)
 
         return make
 

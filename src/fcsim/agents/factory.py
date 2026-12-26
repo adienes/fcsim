@@ -15,6 +15,7 @@ def make_runner(
     model: str | None = None,
     persistent: bool = False,
     max_turns: int = SESSION_TURNS,
+    answer_form: dict | None = None,
     **options,
 ) -> Runner:
     if persistent and backend in ("claude", "agy"):
@@ -26,7 +27,7 @@ def make_runner(
     if backend == "agy":
         return AgyRunner(model=model, **options)
     if backend == "anthropic-api":
-        return AnthropicApiRunner(model=model, **options)
+        return AnthropicApiRunner(model=model, answer_form=answer_form, **options)
     if backend == "gemini-api":
         return GeminiApiRunner(model=model, **options)
     if backend == "openai-compat":

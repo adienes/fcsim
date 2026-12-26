@@ -35,6 +35,21 @@ def choice_bounds(frame: dict) -> tuple[int, int]:
 PLAN_MAX_CHARS = 400
 _PLAN = {"type": "string", "maxLength": PLAN_MAX_CHARS}
 
+# The answer to any frame, for a backend that is to be sent the same format with each (`AnthropicApiRunner.answer_form`). A
+# frame's own bounds stay out of it: strict structured outputs reject `minimum`, `maximum`, `maxItems` and `uniqueItems` with a
+# 400, and take `minItems` only as 0 or 1; an `enum` of the legal indices would be a new format whenever the option count
+# changed. The prompt states the bounds, the frame's `answer_schema` checks them, and a miss is asked again.
+ANSWER_FORM = {
+    "type": "object", "additionalProperties": False, "required": ["why"],
+    "properties": {
+        "why": _WHY,
+        "choices": {"type": "array", "items": {"type": "integer"}, "description": "The indices of the options chosen, for a decision that lists options."},
+        "name": {"type": "string", "description": "A card's name, where an option chosen says to write one."},
+        "number": {"type": "integer", "description": "The number chosen, for a decision that asks for a number."},
+        "plan": {"type": "string", "description": "The seat's plan, when it is new or has changed: a sentence or two."},
+    },
+}
+
 
 def answer_schema(frame: dict) -> dict:
     """The JSON schema of an answer to this frame: indices into its options, as many as it allows; or a bounded number.

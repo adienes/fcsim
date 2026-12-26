@@ -20,9 +20,9 @@ from fcsim.agents import (
     UnusableReply,
     make_runner,
 )
-from fcsim.agents.api import _DECISION_FORMAT, _strict_form, anthropic_cost_usd
+from fcsim.agents.api import _strict_form, anthropic_cost_usd
 from fcsim.cli import parser
-from fcsim.forge.seat.frames import answer_schema
+from fcsim.forge.seat.frames import ANSWER_FORM, answer_schema
 from fcsim.forge.seat.pilots import SeatAgent
 
 # ---------------------------------------------------------------------------
@@ -108,6 +108,7 @@ def test_anthropic_api_cache_control_schema_cost_and_keepalive():
         {"choices": [0], "why": "Best line."},
         {"choices": [1, 4], "why": "Two targets."},
         {"number": 12, "why": "X=12."},
+        {"choices": [1], "name": "Fog", "why": "They have it."},
     ]
 
     def handle(idx: int, req: dict):
@@ -147,6 +148,7 @@ def test_anthropic_api_cache_control_schema_cost_and_keepalive():
     budget = Budget(max_calls=10, max_cost_usd=5.0)
     with _MockServer(handle) as srv:
         with AnthropicApiRunner(
+            answer_form=ANSWER_FORM,
             model="claude-haiku-5-5",
             effort="low",
             api_key="sk-ant-test",
@@ -157,13 +159,15 @@ def test_anthropic_api_cache_control_schema_cost_and_keepalive():
             r1 = runner.ask("System primer + decklist", "Turn 1 prompt", schema=_DECISION_SCHEMA)
             r2 = runner.ask("System primer + decklist", "Turn 2 prompt", schema=schema_two)
             r3 = runner.ask("System primer + decklist", "Turn 3 prompt", schema=schema_num)
+            named = answer_schema({"options": [{"label": "Island"}, {"label": "Another card", "write": True}]})
+            r4 = runner.ask("System primer + decklist", "Turn 4 prompt", schema=named)
             assert runner.connections_opened == 1  # HTTP/1.1 keep-alive reused one socket
 
-    assert r1.data == answers[0] and r2.data == answers[1] and r3.data == answers[2]
-    assert len(srv.requests) == 3
+    assert r1.data == answers[0] and r2.data == answers[1] and r3.data == answers[2] and r4.data == answers[3]
+    assert len(srv.requests) == 4
 
     # Verify cache_control, stateless single-turn messages, and ONE output format across varying frame schemas
-    req0, req1, req2 = srv.requests
+    req0, req1, req2, req3 = srv.requests
     assert req0["path"] == "/v1/messages"
     assert req0["headers"]["x-api-key"] == "sk-ant-test"
     assert req0["headers"]["anthropic-version"] == "2023-06-01"
@@ -172,10 +176,10 @@ def test_anthropic_api_cache_control_schema_cost_and_keepalive():
     # No forced tool call (a 400 on Opus 5.5, Sonnet 5.5, Fable 5.1+), no tools at all: structured outputs and effort
     assert "tool_choice" not in req0["body"] and "tools" not in req0["body"] and "thinking" not in req0["body"]
     assert req0["body"]["max_tokens"] == 16_000
-    assert req0["body"]["output_config"] == {"effort": "low", "format": {"type": "json_schema", "schema": _DECISION_FORMAT}}
-    assert req0["body"]["output_config"] == req1["body"]["output_config"] == req2["body"]["output_config"]  # prompt cache kept
+    assert req0["body"]["output_config"] == {"effort": "low", "format": {"type": "json_schema", "schema": ANSWER_FORM}}
+    assert req0["body"]["output_config"] == req1["body"]["output_config"] == req2["body"]["output_config"] == req3["body"]["output_config"]  # prompt cache kept
     fmt = req0["body"]["output_config"]["format"]["schema"]
-    assert fmt["additionalProperties"] is False and set(fmt["properties"]) == {"choices", "number", "why", "plan"} and fmt["required"] == ["why"]
+    assert fmt["additionalProperties"] is False and set(fmt["properties"]) == {"choices", "name", "number", "why", "plan"} and fmt["required"] == ["why"]
     assert len(req1["body"]["messages"]) == 1  # stateless: no history growth
 
     # Haiku 5.5 at the docs' prices for prompts up to 100,000 tokens: $0.10 in, $0.125 5-minute write, $0.01 hit, $0.50 out
@@ -183,9 +187,9 @@ def test_anthropic_api_cache_control_schema_cost_and_keepalive():
     expected_c2 = (120 * 0.10 + 2000 * 0.01 + 15 * 0.50) / 1_000_000.0
     assert r1.cost_usd == pytest.approx(expected_c1)
     assert r2.cost_usd == pytest.approx(expected_c2)
-    assert budget.calls == 3
+    assert budget.calls == 4
     assert budget.tokens["cache_creation_input_tokens"] == 2000
-    assert budget.tokens["cache_read_input_tokens"] == 4000
+    assert budget.tokens["cache_read_input_tokens"] == 6000
 
 
 def test_api_records_billed_cost_on_schema_failure():
@@ -552,7 +556,7 @@ def test_a_decision_answer_is_judged_on_its_own_frame_keys():
     """The one format is every frame's answer at once; a `number` filled in on an options frame is not this frame's key,
     and is dropped rather than failing the answer."""
     with _MockServer(lambda idx, req: _reply('{"why": "Keep.", "choices": [0], "number": 3}')) as srv:
-        with AnthropicApiRunner(model="claude-haiku-4-5", api_key="sk-ant-test", base_url=srv.url) as runner:
+        with AnthropicApiRunner(answer_form=ANSWER_FORM, model="claude-haiku-4-5", api_key="sk-ant-test", base_url=srv.url) as runner:
             reply = runner.ask("sys", "prompt", schema=answer_schema(_FRAME))
     assert reply.data == {"why": "Keep.", "choices": [0]}
 
