@@ -24,6 +24,7 @@ from common import DATA, rows
 from slots import slot
 
 from fcsim.cards import CardDatabase
+from fcsim.files import add_line
 from fcsim.forge.engine.install import forge_dir
 from fcsim.forge.engine.worker import ForgeWorker
 from fcsim.forge.puzzles.answers import TooWide
@@ -145,7 +146,9 @@ def main() -> None:
 
     def dealt(it):
         if "pzl" in it:  # a published position, which is not to be changed
-            return {k: v for k, v in it.items() if k in ("play", "answers", "loose")} | (d := published_design(it["pzl"])) | {"position": d["position"] | ({"tap_by_hand": True} if it.get("tap_by_hand") else {})}
+            theirs = published_design(it["pzl"])
+            return {k: v for k, v in it.items() if k in ("play", "answers", "loose")} | theirs | {
+                "position": theirs["position"] | ({"tap_by_hand": True} if it.get("tap_by_hand") else {})}
         one = path.with_name(f".{path.stem}.{os.getpid()}.json")
         one.write_text(json.dumps([{"name": path.stem, "idea": ""} | it]))
         try:
@@ -190,7 +193,7 @@ def main() -> None:
                 return print("WON", took, "but the strategy did not hold when played out:", sure[1][:300])
             print(f"WON {took}: every defence loses.")
         else:
-            search.deadline = time.monotonic() + 60
+            search.allow(60)
             try:
                 m = measure(search, None)
             except (OutOfBudget, TooWide) as exc:
@@ -200,14 +203,15 @@ def main() -> None:
             longest, lines = steps(m.book, m.looked)
             if not sure[0]:
                 return print("WON", took, "but the strategy did not hold when played out:", sure[1][:300])
-            print(f"WON {took}. Difficulty {told['score']:.0f}: {told['decisions']} decisions, {told['losing']} of which can lose the game, {told['trapped']} have natural answers that only a good defence beats; "
+            print(f"WON {took}. Difficulty {told['score']:.0f}: {told['decisions']} decisions, {told['losing']} of which can lose the game, "
+                  f"{told['trapped']} have natural answers that only a good defence beats; "
                   f"{told['plays']} plays; {told['first'][0]} of {told['first'][1]} first moves keep the win; the next play depends on the opponent in {told['forks']} places.")
             print("One way it goes:", longest)
             print("Decisions looked into:", *lines, sep="\n")
             row |= {"book": m.book, "measure": told,
-                    "result": f"{design['name']}: {told['score']:.0f}, won; {told['trapped']} traps, {told['losing']} of {told['decisions']} choices can lose it, {told['forks']} forks, {told['plays']} plays"}
-        with (DATA / "tested.jsonl").open("a") as fh:
-            fh.write(json.dumps(row | {"checked": sure[1:]}, ensure_ascii=False) + "\n")
+                    "result": f"{design['name']}: {told['score']:.0f}, won; {told['trapped']} traps, "
+                              f"{told['losing']} of {told['decisions']} choices can lose it, {told['forks']} forks, {told['plays']} plays"}
+        add_line(DATA / "tested.jsonl", row | {"checked": sure[1:]})
 
 
 main()

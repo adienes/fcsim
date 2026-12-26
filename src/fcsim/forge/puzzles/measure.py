@@ -3,11 +3,10 @@
 from __future__ import annotations
 
 import math
-import re
 from collections.abc import Collection, Mapping, Sequence
 from dataclasses import dataclass
 
-from .answers import TooWide
+from .answers import TooWide, played_card
 from .search import OutOfBudget, Search, Unopposed
 
 
@@ -37,7 +36,7 @@ def hardest_way(book: list[dict], looked: Mapping[int, Sequence[int]]) -> dict[s
             if "say" in page:
                 _, lose, trap = looked.get(at, (0, 0, 0))
                 play = page["ask"][0] == "choose_action" and not page["say"].startswith("Pass")
-                known[at] = tuple(a + b for a, b in zip(down(page["then"]), (page["of"] > 1, lose > 0, trap > 0, play)))
+                known[at] = tuple(a + b for a, b in zip(down(page["then"]), (page["of"] > 1, lose > 0, trap > 0, play), strict=True))
             else:
                 known[at] = max((down(then) for then in page["if"].values()), key=lambda w: (w[0] / 2 + w[1] + w[2], w))
         return known[at]
@@ -80,24 +79,21 @@ class Measure:
         return score_of(self.told()) - (0 if self.on_theme else 20)
 
 
-_PLAYED = re.compile(r"(?:Cast|Activate|Play) (.+?)(?= [{]| with | from | [(]|: |$)")
-
-
 def on_theme(search: Search, key: Collection[str]) -> bool:
     """Whether the strategy plays one of these cards."""
-    nodes = [search.nodes[k] for k in search.pages()]
-    return any(n.mine and n.frame["decision"] == "choose_action" and (m := _PLAYED.match(n.word(n.best))) and m[1] in key for n in nodes)
+    nodes = [search.tree.nodes[k] for k in search.tree.pages()]
+    return any(n.mine and n.frame["decision"] == "choose_action" and played_card(n.word(n.best)) in key for n in nodes)
 
 
 def measure(search: Search, key: Collection[str] | None, most: int = 40, looked: int = 8, games: int = 120) -> Measure:
     """Looks into every answer on the way of a won search's strategy. `key`: cards one of which the solver has to play for the
     puzzle to be on its theme."""
-    book = search.book()
-    pages = search.pages()
-    mine = [k for k in pages if search.nodes[k].mine]
+    tree = search.tree
+    book, places = tree.strategy()
+    mine = [k for k in tree.pages() if tree.nodes[k].mine]
     seen: dict[int, tuple[int, int, int]] = {}
-    for n, at in enumerate([k for k in mine if len(search.nodes[k].replies) > 1][:most]):
-        node = search.nodes[at]
+    for n, at in enumerate([k for k in mine if len(tree.nodes[k].replies) > 1][:most]):
+        node = tree.nodes[at]
         try:
             values = search.settle_all(at, games)
         except (OutOfBudget, TooWide):
@@ -112,7 +108,7 @@ def measure(search: Search, key: Collection[str] | None, most: int = 40, looked:
                     traps += free.wins_after((*node.way, node.replies[i]), 24)
             except (OutOfBudget, TooWide):
                 pass
-        seen[search.places[at]] = (len(values), len(losing), traps)
-    root = search.nodes[search.root]
-    first = [search.known(root, i) is not False for i in range(len(root.then))] if root.mine else []
+        seen[places[at]] = (len(values), len(losing), traps)
+    root = tree.nodes[tree.root]
+    first = [tree.known(root, i) is not False for i in range(len(root.then))] if root.mine else []
     return Measure(hardest_way(book, seen), (sum(first), len(first)), key is None or on_theme(search, key), book, seen)

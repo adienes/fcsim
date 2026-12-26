@@ -15,7 +15,7 @@ def render_library(puzzles: list[dict]) -> str:
         rows.append((p["id"], str(k["opponents"]), str(k["plays"]), str(k["extra_turns"]), ", ".join(k["won_by"]),
                      "shown" if p["shown"]["library"] else "any order", k["attack_wins"], k["random_wins_unopposed"]))
     widths = [max(len(row[i]) for row in rows) for i in range(len(rows[0]))]
-    return "\n".join("  ".join(cell.ljust(w) for cell, w in zip(row, widths)).rstrip() for row in rows)
+    return "\n".join("  ".join(cell.ljust(w) for cell, w in zip(row, widths, strict=True)).rstrip() for row in rows)
 
 
 def render_attempts(rows: list[dict], puzzles: list[dict]) -> str:

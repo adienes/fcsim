@@ -87,17 +87,16 @@ def proved(worker: ForgeWorker, design: Mapping, seconds: float) -> tuple[Search
     few = max(2, len(hints & own))
     why = ""
     lines: list[Rehearsal] = []
+    known = [partial(Line, line, design["position"]["names"]) for line in (design, *(design.get("answers") or [])) if line.get("play")]
     if design.get("play"):
         lines = [rehearsed(worker, design), *(rehearsed(worker, design, line) for line in design.get("answers") or [])]
         if not lines[0].won and not design.get("loose"):
             return None, "the line given does not win even if the opponent does nothing" + (f" (never offered: {lines[0].missed!r})" if lines[0].missed else "") + ": " + " | ".join(lines[0].told[-6:])
         few = max(sum(word.startswith(("Cast", "Activate", "Play")) for word in line.words) for line in lines)
     for plays, share in ((few, 0.35), (few + 2, 0.6), (None, 1.0)):
-        search = Search(worker, design["position"], 0, max_seconds=(end - time.monotonic()) * share)
-        search.hints, search.plays = hints, plays
-        search.steered([{"say": word} for line in lines for word in line.words])
+        search = Search(worker, design["position"], 0, max_seconds=(end - time.monotonic()) * share, hints=hints, plays=plays, lines=known)
+        search.try_first(word for line in lines for word in line.words)
         try:
-            search.lines = [partial(Line, line, design["position"]["names"]) for line in (design, *(design.get("answers") or [])) if line.get("play")]
             for line in lines:
                 if line.won:
                     search.shown(line.way)
@@ -106,8 +105,8 @@ def proved(worker: ForgeWorker, design: Mapping, seconds: float) -> tuple[Search
             if search.solve():
                 return search, ""
             if plays is None:
-                doubt = ", as far as they were followed" if search.nodes[search.root].doubt else ""
-                return None, f"the opponent can stop every line{doubt}: {' > '.join(search.refuted())}"
+                doubt = ", as far as they were followed" if search.tree.nodes[search.tree.root].doubt else ""
+                return None, f"the opponent can stop every line{doubt}: {' > '.join(search.tree.refuted())}"
         except (TooWide, OutOfBudget) as exc:
             why = f"not settled, {type(exc).__name__} {exc}"
         finally:
@@ -156,7 +155,7 @@ def prove_designed(files: list[Path], journal: Path, *, max_seconds: float = 60.
             return row | {"result": f"{design['name']}: {why}"}
         try:
             search = shortest(worker, design["position"], max_seconds, search.book())
-            search.deadline = time.monotonic() + max_seconds
+            search.allow(max_seconds)
             found = measure(search, None)
         except (TooWide, OutOfBudget) as exc:
             return row | {"book": search.book(), "result": f"{design['name']}: won, but not measured, {type(exc).__name__} {exc}"}

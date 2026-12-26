@@ -10,7 +10,6 @@ import threading
 import time
 from collections.abc import Callable
 from pathlib import Path
-from typing import TypeVar
 
 from ...agents import Halt
 from ...files import add_line, read_lines
@@ -18,11 +17,10 @@ from ..engine.install import ForgeError
 from ..engine.pool import WorkerPool, each
 from ..engine.worker import ForgeWorker
 
-T = TypeVar("T")
 WARMING_UP = 75.0  # seconds in which a new JVM compiles its code beside the game, on up to 0.7 of another core
 
 
-def in_parallel(jobs: list[tuple[str, T]], journal: Path, work: Callable[[ForgeWorker, T], dict], *, workers: int,
+def in_parallel[T](jobs: list[tuple[str, T]], journal: Path, work: Callable[[ForgeWorker, T], dict], *, workers: int,
                 echo: Callable[[str], None], hours: float | None = None) -> None:
     """Does `work` on every job, some at once, and writes what it returns to `journal`, a line a job, under the job's key. A
     key with a line there is not done again, so a stopped run goes on. After `hours` no job is begun. A worker is one JVM on

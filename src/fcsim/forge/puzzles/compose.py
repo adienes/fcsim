@@ -17,7 +17,7 @@ from ...cards.database import CardsError
 from ..engine.install import ForgeError
 from ..engine.worker import ForgeWorker
 from .answers import TooWide
-from .book import check_book
+from .book import check_book, own_words
 from .measure import Measure, measure, on_theme
 from .search import OutOfBudget, Search, Unopposed, fewest_plays
 from .themes import Theme
@@ -131,7 +131,7 @@ def draw(theme: Theme, rng: random.Random, identity: Mapping[str, frozenset[str]
             side[zone] = side.get(zone, []) + pick(pool, rng.randint(lo, hi), own)
         held = {c for card in side.get("hand", []) for c in identity.get(card.split("|")[0], ())} or set(theme.their_colors)
         lands = rng.randint(*theme.their_lands)
-        side["battlefield"] = [BASICS[c] for c, _ in zip(sorted(held) * lands, range(lands))] + side.get("battlefield", [])
+        side["battlefield"] = [BASICS[c] for c in (sorted(held) * lands)[:lands]] + side.get("battlefield", [])
         if rng.random() < 0.6:
             side["battlefield"] += [f"{c}|Tapped" for c in pick(junk, 1, own)]
         theirs.append(side)
@@ -165,10 +165,8 @@ def shortest(worker: ForgeWorker, position: Mapping, seconds: float, book: list[
 
     A search's first win may be a long way round, and what there is to see on it is not what a player has to see."""
     _, quick = fewest_plays(worker, position, 0, up_to=4, max_seconds=seconds / 2, combats=COMBATS)
-    search = Search(worker, position, 0, max_seconds=seconds)
-    search.combats = COMBATS
-    if quick or book:
-        search.steered(quick.book() if quick else book)
+    search = Search(worker, position, 0, max_seconds=seconds, combats=COMBATS)
+    search.try_first(own_words(quick.book() if quick else book or []))
     if not search.solve():
         raise ValueError("not won")
     return search
@@ -177,10 +175,9 @@ def shortest(worker: ForgeWorker, position: Mapping, seconds: float, book: list[
 def won(worker: ForgeWorker, draft: Draft, seconds: float, like: Search | None = None) -> Search:
     """The won search of a draft; raises where it is not won, or not in the time. `like`: the search of a draft much like it,
     which knows what tends to win here."""
-    search = Search(worker, draft.position(), 0, max_seconds=seconds)
-    search.combats = COMBATS
+    search = Search(worker, draft.position(), 0, max_seconds=seconds, combats=COMBATS)
     if like:
-        search.luck = {k: list(v) for k, v in like.luck.items()}
+        search.tree.learn_from(like.tree)
     if not search.solve():
         raise ValueError("not won")
     return search
@@ -203,7 +200,7 @@ def solved(worker: ForgeWorker, draft: Draft, seconds: float, like: Search | Non
             step //= 2
     if not on_theme(search, draft.key()):
         raise ValueError("its own cards idle")
-    search.deadline = time.monotonic() + 2.5
+    search.allow(2.5)
     return Solved(draft, search.position, search, measure(search, draft.key(), most=10, looked=10, games=20))
 
 
@@ -321,7 +318,7 @@ def compose(worker: ForgeWorker, theme: Theme, seed: str, identity: Mapping[str,
         return None, f"dull: {best.measure.score:.0f} after {tries} changes" + ("" if best.measure.on_theme else ", its own cards idle")
     try:  # by the shortest win there is, and with every answer looked into
         best.search = shortest(worker, best.position, 40, best.search.book())
-        best.search.deadline = time.monotonic() + 60
+        best.search.allow(60)
         best.measure = measure(best.search, best.draft.key())
     except (OutOfBudget, TooWide, ValueError) as exc:
         return None, f"not measured: {type(exc).__name__} {str(exc)[:60]}"

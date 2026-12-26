@@ -96,8 +96,8 @@ def read_designs(path: Path) -> list[dict]:
     cards with "|Attacking" have just been declared to attack. "turns": how many of its own turns the player to move has, where
     that is more than this one. "goal": "survive" where it has to live to its next turn instead. "turn": "theirs" where it is
     the opponent's: "opening" is what the opponent does before it passes, each a part of the label to choose ("Cast Distress",
-    then its target; "me" is the player to move). "starting_life": where a card counts from it and it was not 20. "commanders": those of the position it is made from, where a strategy for
-    that one is to be followed."""
+    then its target; "me" is the player to move). "starting_life": where a card counts from it and it was not 20.
+    "commanders": those of the position it is made from, where a strategy for that one is to be followed."""
     designs = json.loads(path.read_text(encoding="utf-8"))
     for design in designs:
         theirs = design.get("turn") == "theirs"
@@ -117,7 +117,7 @@ def read_designs(path: Path) -> list[dict]:
                 board.append(f"p{seat}{zone}={';'.join(cards)}")
         design["position"] = seated(board, design.get("commanders")) | {key: design[key] for key in ("tap_by_hand", "turns", "goal", "starting_life") if design.get(key)}
         if theirs:
-            players = dict(zip(("me", "opponent", "opponent 2", "opponent 3"), design["position"]["names"]))
+            players = dict(zip(("me", "opponent", "opponent 2", "opponent 3"), design["position"]["names"], strict=False))
             design["position"]["opening"] = [" + ".join(players.get(part, part) for part in item.split(" + ")) for item in design.get("opening", ())]
     return designs
 

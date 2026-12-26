@@ -26,7 +26,7 @@ def said(frame: Mapping, reply: Mapping) -> str:
     if "number" in reply:
         return str(reply["number"])
     if frame.get("groups"):
-        return " / ".join(sorted(f"{g['label']}: {frame['options'][i]['label']}" for g, i in zip(frame["groups"], reply["choices"])))
+        return " / ".join(sorted(f"{g['label']}: {frame['options'][i]['label']}" for g, i in zip(frame["groups"], reply["choices"], strict=True)))
     labels = [frame["options"][i]["label"] for i in reply["choices"]]
     return " / ".join(labels if frame.get("ordered") else sorted(labels))
 
@@ -113,16 +113,16 @@ def answers(frame: Mapping, *, mine: bool, combats: int = MOST_COMBATS, by_hand:
                     seen.setdefault(o["label"], i)
             per.append(list(seen.values())[1:] + list(seen.values())[:1])  # attack or block before staying back
         alike: dict[tuple[str, ...], list[int]] = {}  # of creatures that are alike it does not matter which does what
-        for n, (g, may) in enumerate(zip(frame["groups"], per)):
+        for n, (g, may) in enumerate(zip(frame["groups"], per, strict=True)):
             alike.setdefault((g["label"], *(options[i]["label"] for i in may)), []).append(n)
         if math.prod(math.comb(len(per[who[0]]) + len(who) - 1, len(who)) for who in alike.values()) > 12 * combats and not mine:
             raise TooWide(frame["decision"])
         shares = itertools.product(*(itertools.combinations_with_replacement(range(len(per[who[0]])), len(who)) for who in alike.values()))
         distinct: dict[str, dict] = {}
         for share in itertools.islice(shares, combats if mine else None):
-            does = {n: per[n][k] for who, ks in zip(alike.values(), share) for n, k in zip(who, ks)}
+            does = {n: per[n][k] for who, ks in zip(alike.values(), share, strict=True) for n, k in zip(who, ks, strict=True)}
             way = [does[n] for n in range(len(per))]
-            distinct.setdefault(as_done([(g["label"], options[i]["label"]) for g, i in zip(frame["groups"], way)]), {"choices": way})
+            distinct.setdefault(as_done([(g["label"], options[i]["label"]) for g, i in zip(frame["groups"], way, strict=True)]), {"choices": way})
             if len(distinct) > combats:
                 raise TooWide(frame["decision"])
         return list(distinct.values())[: most if mine else None]
@@ -142,7 +142,7 @@ def answers(frame: Mapping, *, mine: bool, combats: int = MOST_COMBATS, by_hand:
     ways = [way for n in range(min(hi, sum(room)), lo - 1, -1) for way in itertools.islice(picks(options, room, n), 20_000)]
     if "least" in frame:  # creatures to crew with: all of them, or none that is not needed
         worth = [sum(options[i]["worth"] for i in way) for way in ways]
-        ways = [way for way, all_told in zip(ways, worth) if all_told >= frame["least"]
+        ways = [way for way, all_told in zip(ways, worth, strict=True) if all_told >= frame["least"]
                 and (way == ways[0] or all(all_told - options[i]["worth"] < frame["least"] for i in way))]
     if len(ways) > most:
         if not mine:
@@ -182,8 +182,17 @@ class Sorted:
             return reply
         chosen = [self.order[c] for c in reply["choices"]]
         if self.groups:
-            chosen = [c for _, c in sorted(zip(self.groups, chosen))]
+            chosen = [c for _, c in sorted(zip(self.groups, chosen, strict=True))]
         return {**reply, "choices": chosen}
+
+
+_PLAYED = re.compile(r"(?:Cast|Activate|Play) (.+?)(?= [{]| with | from | [(]|: |$)")
+
+
+def played_card(word: str) -> str | None:
+    """The card an answer plays."""
+    found = _PLAYED.match(word)
+    return found[1] if found else None
 
 
 def is_play(frame: Mapping, word: str) -> bool:

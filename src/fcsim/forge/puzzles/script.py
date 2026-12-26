@@ -126,25 +126,25 @@ def rehearsed(worker: ForgeWorker, design: Mapping, line: Mapping | None = None)
     words: list[str] = []
     told: list[str] = []
     way: list[dict] = []
-    search = Unopposed(worker, design["position"], 0, max_runs=2, max_seconds=30)
-    search.replies = 100_000  # all there is to choose from, since a line says which
+    search = Unopposed(worker, design["position"], 0, max_runs=2, max_seconds=30, replies=100_000)  # all there is to choose from, since a line says which
 
     def answer(frame: dict) -> dict:
         asked, mine = Sorted(frame), frame["seat"] == 0
         try:
-            ways = Search._ways(search, frame, mine)
+            ways = Search.choices(search, frame, mine)
         except TooWide:
-            ways = search._ways(frame, mine)
+            ways = search.choices(frame, mine)
         says = [said(frame, w) for w in ways]
         at = line.says(frame, says, mine)
         if not mine and not (line.speaks(frame, False) and line.side[False].fits(says[at])):
-            quiet = search._ways(frame, False)[0]
+            quiet = search.choices(frame, False)[0]
             at = next((i for i, w in enumerate(ways) if w == quiet), len(ways) - 1)
         line.hears(frame, says[at], mine)
         if mine:
             words.append(says[at])
         if len(ways) > 1:
-            told.append(("" if mine else "THEY, ") + f"{frame.get('phase', '')}, {frame.get('title') or frame['decision']}: {says[at]}" + f" (of: {'; '.join(dict.fromkeys(o['label'][:110] for o in frame.get('options') or []))[:2400]})")
+            offered = "; ".join(dict.fromkeys(o["label"][:110] for o in frame.get("options") or []))[:2400]
+            told.append(f"{'' if mine else 'THEY, '}{frame.get('phase', '')}, {frame.get('title') or frame['decision']}: {says[at]} (of: {offered})")
         way.append(asked.kept(ways[at]))
         return ways[at]
 

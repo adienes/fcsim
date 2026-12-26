@@ -18,6 +18,11 @@ def idle(words: Collection[str]) -> str:
     return next((w for w in words if w.startswith("Pass")), None) or next((w for w in words if all("Don't block" in one for one in w.split(" / "))), None) or next(iter(words))
 
 
+def own_words(book: Collection[dict]) -> list[str]:
+    """All that a strategy says for the player to move."""
+    return [page["say"] for page in book if "say" in page]
+
+
 def near(word: str, words: Collection[str]) -> str | None:
     """This answer among these: as it is, or the one with most of its marks in brackets, which change with the bridge."""
     if word in words:
@@ -96,13 +101,12 @@ class Along:
 def scouted(search: Search, seconds: float) -> bool | None:
     """Looks for a win with no one resisting first, so the search knows which plays tend to be part of one. False: there is
     none even so; None: none was found in the time."""
-    scout = Unopposed(search.worker, search.position, search.solver, max_seconds=seconds, **search.options)
-    scout.hints = search.hints
+    scout = Unopposed(search.worker, search.position, search.solver, max_seconds=seconds, seed=search.seed, hints=search.hints)
     try:
         found: bool | None = scout.solve()
     except OutOfBudget:
         found = None
-    search.luck.update({k: list(v) for k, v in scout.luck.items() if k[0]})
+    search.tree.learn_from(scout.tree, mine=True)
     return found
 
 
@@ -248,15 +252,14 @@ def check_book(worker: ForgeWorker, position: Mapping, solver: int, book: list[d
     return True, f"{games} defences lose, of more" if todo else "every defence loses", games
 
 
-def along(worker: ForgeWorker, position: Mapping, book: list[dict], seconds: float = 150.0, **options: object) -> tuple[Search | None, str]:
+def along(worker: ForgeWorker, position: Mapping, book: list[dict], seconds: float = 150.0, *, seed: int = 1) -> tuple[Search | None, str]:
     """A position won along the lines of a strategy that does not quite fit it any more, then from the beginning; or why it is not."""
     for share in (0.7, 1.0):
-        search = Search(worker, position, 0, max_seconds=seconds * share, **options)
+        search = Search(worker, position, 0, max_seconds=seconds * share, seed=seed, lines=[lambda: Along(book)] if share < 1 else ())
         if share < 1:
-            search.steered(book)
-            search.lines = [lambda: Along(book)]
+            search.try_first(own_words(book))
         try:
-            return (search, "") if search.solve() else (None, "the opponent can stop every line: " + " > ".join(search.refuted()))
+            return (search, "") if search.solve() else (None, "the opponent can stop every line: " + " > ".join(search.tree.refuted()))
         except OutOfBudget as exc:
             why = f"not settled, {exc}"
     return None, why
@@ -278,6 +281,6 @@ def adapted(worker: ForgeWorker, position: Mapping, book: list[dict], seed: int,
         return False, why, 0, None
     after = played_out(Search(worker, position, 0, seed=seed), other := search.book())
     if after.told[: len(kept)] != kept:
-        was, now = next((a[2], b[2]) for a, b in zip(kept, after.told) if a != b)
+        was, now = next((a[2], b[2]) for a, b in zip(kept, after.told, strict=False) if a != b)
         return False, f"it is won only by who knows what will be drawn: {now} instead of {was}", 0, None
     return *check_book(worker, position, 0, other, most=most, seed=seed), other

@@ -391,21 +391,21 @@ def test_an_answer_is_the_same_in_whatever_order_a_question_lists_its_options() 
 
 
 def test_what_was_not_followed_to_the_end_is_not_shown_to_lose() -> None:
-    from fcsim.forge.puzzles.search import Node, Search
+    from fcsim.forge.puzzles.tree import Node, Tree
 
     def node(mine: bool, then: list) -> Node:
         made = Node(mine, {"decision": "choose_targets", "options": [{"label": str(i)} for i in range(len(then))]}, [{"choices": [i]} for i in range(len(then))], ())
         made.then = then
         return made
 
-    search = Search(None, {}, 0)
-    search.nodes = {"wide": node(False, [False, True]), "lost": node(False, [False, True]), "top": node(True, ["wide", "lost", False]), "both": node(False, ["wide", "lost"])}
-    search.nodes["wide"].unsure.add(0)
-    for key in search.nodes:
-        search._weigh(key)
-    assert [n.value for n in search.nodes.values()] == [False] * 4
-    assert [n.doubt for n in search.nodes.values()] == [True, False, True, False], "one sure way to lose is enough for an opponent, and the player to move needs all"
-    assert [search.known(search.nodes["top"], i) for i in range(3)] == [None, False, False]
+    tree = Tree()
+    tree.nodes = {"wide": node(False, [False, True]), "lost": node(False, [False, True]), "top": node(True, ["wide", "lost", False]), "both": node(False, ["wide", "lost"])}
+    tree.nodes["wide"].unsure.add(0)
+    for key in tree.nodes:
+        tree.weigh(key)
+    assert [n.value for n in tree.nodes.values()] == [False] * 4
+    assert [n.doubt for n in tree.nodes.values()] == [True, False, True, False], "one sure way to lose is enough for an opponent, and the player to move needs all"
+    assert [tree.known(tree.nodes["top"], i) for i in range(3)] == [None, False, False]
 
 
 def test_what_earlier_games_found_out_changes_nothing_in_the_next(worker) -> None:
@@ -415,11 +415,16 @@ def test_what_earlier_games_found_out_changes_nothing_in_the_next(worker) -> Non
     theirs = {"hand": "Counterspell;Lightning Bolt", "battlefield": "Island;Island;Mountain;Grizzly Bears", "library": "Forest;Forest;Forest", "life": 9}
     position = _position(mine, theirs) | {"round": 6}
     met = []
-    for options in ({"no_replay": True}, {}):
-        search = Search(worker, position, 0, max_runs=300, **options)
+
+    class Afresh(Search):
+        def play(self, *who, **options) -> dict:
+            return super().play(*who, no_replay=True, **options)
+
+    for kind in (Afresh, Search):
+        search = kind(worker, position, 0, max_runs=300)
         with pytest.raises(OutOfBudget):
             search.solve()
-        met.append([(k, n.then, n.replies, n.frame) for k, n in search.nodes.items()])
+        met.append([(k, n.then, n.replies, n.frame) for k, n in search.tree.nodes.items()])
     assert met[0] == met[1]
     assert len(met[0]) > 500
 
@@ -1114,7 +1119,7 @@ def test_a_line_is_taken_up_again_where_the_opponent_breaks_into_it(worker, tmp_
               "them": {"life": 15, "battlefield": ["Barbtooth Wurm", "Hill Giant", "Mountain"], "hand": ["Shock"]}}
     (tmp_path / "it.json").write_text(json.dumps([design]), encoding="utf-8")
     search, why = proved(worker, read_designs(tmp_path / "it.json")[0], 60)
-    assert search and len(search.nodes) < 1000, why
+    assert search and len(search.tree.nodes) < 1000, why
 
 
 def test_a_creature_turned_face_down_in_plain_view_keeps_its_name(worker, tmp_path):
@@ -1161,12 +1166,10 @@ def test_a_strategy_is_followed_again_on_a_board_that_has_changed(worker, tmp_pa
     theirs = {"battlefield": ["Barbtooth Wurm", "Giant Spider"], "life": 10}
     line = {"play": ["Activate Mutavault: {1}", "then Cast Mirrorweave", "Mutavault", "then still a land. [Land", "then still a land. [Land", "Mutavault 4/4: Attack"]}
     position = position_of(tmp_path, swans, theirs)
-    first = Search(worker, position, 0, max_seconds=60)
-    first.lines = [lambda: Line(line, position["names"])]
+    first = Search(worker, position, 0, max_seconds=60, lines=[lambda: Line(line, position["names"])])
     assert first.solve()
     for life in (10, 9):  # as it was, and changed
-        again = Search(worker, position_of(tmp_path, swans, theirs | {"life": life}), 0, max_seconds=20)
-        again.lines = [lambda: Along(first.book())]
+        again = Search(worker, position_of(tmp_path, swans, theirs | {"life": life}), 0, max_seconds=20, lines=[lambda: Along(first.book())])
         assert again.solve()
         assert again.runs <= first.runs + 5, (again.runs, first.runs)
 
@@ -1217,9 +1220,7 @@ def test_an_opponent_who_may_do_only_so_much(worker, tmp_path):
 
     position = position_of(tmp_path, {"battlefield": ["Bear Cub", "Bear Cub"]}, {"life": 2, "battlefield": ["Horned Turtle", "Yoked Ox"]})
     for most, won in ((0, True), (1, True), (2, False), (None, False)):
-        search = Search(worker, position, 0, max_seconds=60)
-        search.doings = most
-        assert search.solve() is won, most
+        assert Search(worker, position, 0, max_seconds=60, doings=most).solve() is won, most
 
 
 def test_an_opponent_may_tap_a_land_for_what_else_it_does(worker, tmp_path):
