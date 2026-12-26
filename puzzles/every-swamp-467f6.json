@@ -1,0 +1,634 @@
+{
+ "id": "every-swamp-467f6",
+ "scored": "won if the game is won before an opponent takes a turn, or by its draw from an empty library",
+ "to_move": "Lazav",
+ "commander": [
+  "Lazav, Dimir Mastermind"
+ ],
+ "theme": "Every Swamp",
+ "shown": {
+  "hands": true,
+  "library": true
+ },
+ "view": {
+  "turn": 1,
+  "round": 6,
+  "phase": "MAIN1",
+  "active_player": "Lazav",
+  "priority_player": "Lazav",
+  "viewer": "Lazav",
+  "is_your_turn": true,
+  "players": [
+   {
+    "name": "Lazav",
+    "life": 4,
+    "alive": true,
+    "hand_count": 4,
+    "library_count": 2,
+    "lands_played_this_turn": 0,
+    "max_land_plays": 1,
+    "command_zone": [
+     {
+      "id": 14,
+      "name": "Lazav, Dimir Mastermind",
+      "mana_cost": "{U}{U}{B}{B}",
+      "mana_value": 4,
+      "types": "Legendary Creature - Shapeshifter",
+      "is_commander": true,
+      "times_cast": 4,
+      "text": "Hexproof\\nWhenever a creature card is put into an opponent's graveyard from anywhere, you may have Lazav, Dimir Mastermind become a copy of that card, except its name is Lazav, Dimir Mastermind, it's legendary in addition to its other types, and it has hexproof and this ability."
+     }
+    ],
+    "battlefield": [
+     {
+      "id": 7,
+      "name": "Cabal Coffers",
+      "types": "Land",
+      "text": "{2}, {T}: Add {B} for each Swamp you control."
+     },
+     {
+      "id": 8,
+      "name": "Swamp",
+      "types": "Basic Land - Swamp",
+      "text": "({T}: Add {B}.)"
+     },
+     {
+      "id": 9,
+      "name": "Swamp",
+      "types": "Basic Land - Swamp",
+      "text": "({T}: Add {B}.)"
+     },
+     {
+      "id": 10,
+      "name": "Swamp",
+      "types": "Basic Land - Swamp",
+      "text": "({T}: Add {B}.)"
+     },
+     {
+      "id": 11,
+      "name": "Swamp",
+      "types": "Basic Land - Swamp",
+      "text": "({T}: Add {B}.)"
+     },
+     {
+      "id": 12,
+      "name": "Swamp",
+      "types": "Basic Land - Swamp",
+      "text": "({T}: Add {B}.)"
+     },
+     {
+      "id": 13,
+      "name": "Blood Artist",
+      "types": "Creature - Vampire",
+      "text": "Whenever Blood Artist or another creature dies, target player loses 1 life and you gain 1 life.",
+      "power": 0,
+      "toughness": 1
+     }
+    ],
+    "lands_total": 6,
+    "lands_untapped": 6,
+    "mana_available": 8,
+    "mana_sources": [
+     "Cabal Coffers: {2}, {T}: Add {B} for each Swamp you control.",
+     "Swamp: {T}: Add {B}.",
+     "Swamp: {T}: Add {B}.",
+     "Swamp: {T}: Add {B}.",
+     "Swamp: {T}: Add {B}.",
+     "Swamp: {T}: Add {B}."
+    ],
+    "graveyard": [],
+    "graveyard_count": 0,
+    "known_library": [
+     {
+      "name": "Swamp",
+      "from_top": 1
+     },
+     {
+      "name": "Swamp",
+      "from_bottom": 1
+     }
+    ]
+   },
+   {
+    "name": "Heliod",
+    "life": 21,
+    "alive": true,
+    "hand_count": 0,
+    "library_count": 10,
+    "lands_played_this_turn": 0,
+    "max_land_plays": 1,
+    "command_zone": [
+     {
+      "id": 40,
+      "name": "Heliod, Sun-Crowned",
+      "mana_cost": "{2}{W}",
+      "mana_value": 3,
+      "types": "Legendary Enchantment Creature - God",
+      "is_commander": true,
+      "times_cast": 4,
+      "text": "Indestructible\\nAs long as your devotion to white is less than five, Heliod isn't a creature.\\nWhenever you gain life, put a +1/+1 counter on target creature or enchantment you control.\\n{1}{W}: Another target creature gains lifelink until end of turn."
+     }
+    ],
+    "battlefield": [
+     {
+      "id": 27,
+      "name": "Forest",
+      "types": "Basic Land - Forest",
+      "text": "({T}: Add {G}.)"
+     },
+     {
+      "id": 28,
+      "name": "Forest",
+      "types": "Basic Land - Forest",
+      "text": "({T}: Add {G}.)"
+     },
+     {
+      "id": 29,
+      "name": "Forest",
+      "types": "Basic Land - Forest",
+      "text": "({T}: Add {G}.)"
+     },
+     {
+      "id": 30,
+      "name": "Forest",
+      "types": "Basic Land - Forest",
+      "text": "({T}: Add {G}.)"
+     },
+     {
+      "id": 31,
+      "name": "Forest",
+      "types": "Basic Land - Forest",
+      "text": "({T}: Add {G}.)"
+     },
+     {
+      "id": 32,
+      "name": "Plains",
+      "types": "Basic Land - Plains",
+      "text": "({T}: Add {W}.)"
+     },
+     {
+      "id": 33,
+      "name": "Plains",
+      "types": "Basic Land - Plains",
+      "text": "({T}: Add {W}.)"
+     },
+     {
+      "id": 34,
+      "name": "Plains",
+      "types": "Basic Land - Plains",
+      "text": "({T}: Add {W}.)"
+     },
+     {
+      "id": 35,
+      "name": "Plains",
+      "types": "Basic Land - Plains",
+      "text": "({T}: Add {W}.)"
+     },
+     {
+      "id": 36,
+      "name": "Plains",
+      "types": "Basic Land - Plains",
+      "text": "({T}: Add {W}.)"
+     },
+     {
+      "id": 37,
+      "name": "Llanowar Elves",
+      "types": "Creature - Elf Druid",
+      "text": "{T}: Add {G}.",
+      "power": 1,
+      "toughness": 1
+     },
+     {
+      "id": 38,
+      "name": "Colossal Dreadmaw",
+      "types": "Creature - Dinosaur",
+      "text": "Trample (This creature can deal excess combat damage to the player or planeswalker it's attacking.)",
+      "power": 6,
+      "toughness": 6,
+      "keywords": [
+       "Trample"
+      ]
+     },
+     {
+      "id": 39,
+      "name": "Serra Angel",
+      "types": "Creature - Angel",
+      "text": "Flying, vigilance",
+      "power": 4,
+      "toughness": 4,
+      "keywords": [
+       "Flying",
+       "Vigilance"
+      ]
+     }
+    ],
+    "lands_total": 10,
+    "lands_untapped": 10,
+    "mana_available": 11,
+    "graveyard": [],
+    "graveyard_count": 0
+   }
+  ],
+  "hand": [
+   {
+    "id": 1,
+    "name": "Urborg, Tomb of Yawgmoth",
+    "mana_cost": "no cost",
+    "mana_value": 0,
+    "types": "Legendary Land",
+    "oracle_text": "Each land is a Swamp in addition to its other land types."
+   },
+   {
+    "id": 2,
+    "name": "Kormus Bell",
+    "mana_cost": "{4}",
+    "mana_value": 4,
+    "types": "Artifact",
+    "oracle_text": "All Swamps are 1/1 black creatures that are still lands."
+   },
+   {
+    "id": 3,
+    "name": "Nausea",
+    "mana_cost": "{1}{B}",
+    "mana_value": 2,
+    "types": "Sorcery",
+    "oracle_text": "All creatures get -1/-1 until end of turn."
+   },
+   {
+    "id": 4,
+    "name": "Exsanguinate",
+    "mana_cost": "{X}{B}{B}",
+    "mana_value": 2,
+    "types": "Sorcery",
+    "oracle_text": "Each opponent loses X life. You gain life equal to the life lost this way."
+   }
+  ],
+  "stack": [],
+  "recent_log": [],
+  "log_size": 3
+ },
+ "kind": {
+  "opponents": 1,
+  "their_life": {
+   "Heliod": 21
+  },
+  "won_by": [
+   "life loss"
+  ],
+  "plays": 5,
+  "questions": 5,
+  "extra_turns": 0,
+  "shuffles": 0,
+  "attack_wins": "no",
+  "forge_ai_wins_unopposed": false,
+  "random_wins_unopposed": "0/20"
+ },
+ "measure": {
+  "score": 0.0,
+  "bits": 0.0,
+  "decisions": 25,
+  "losing": 0,
+  "trapped": 0,
+  "plays": 5,
+  "forks": 0,
+  "first": [
+   7,
+   7
+  ],
+  "pages": 25
+ },
+ "proof": {
+  "book": [
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Play Urborg, Tomb of Yawgmoth",
+    "of": 7,
+    "then": 1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Activate Cabal Coffers: {2}, {T}: Add {B} for each Swamp you control.",
+    "of": 8,
+    "then": 2
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Kormus Bell {4}",
+    "of": 6,
+    "then": 3
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Exsanguinate {X}{B}{B}",
+    "of": 4,
+    "then": 4
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Exsanguinate",
+     "Choose X",
+     "MAIN1"
+    ],
+    "say": "2",
+    "of": 5,
+    "then": 5
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Nausea {1}{B}",
+    "of": 3,
+    "then": 6
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Blood Artist",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Heliod, 19 life",
+    "of": 2,
+    "then": 7
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Blood Artist",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Heliod, 19 life",
+    "of": 2,
+    "then": 8
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Blood Artist",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Heliod, 19 life",
+    "of": 2,
+    "then": 9
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Blood Artist",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Heliod, 19 life",
+    "of": 2,
+    "then": 10
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Blood Artist",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Heliod, 19 life",
+    "of": 2,
+    "then": 11
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Blood Artist",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Heliod, 19 life",
+    "of": 2,
+    "then": 12
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Blood Artist",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Heliod, 19 life",
+    "of": 2,
+    "then": 13
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Blood Artist",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Heliod, 19 life",
+    "of": 2,
+    "then": 14
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Blood Artist",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Heliod, 19 life",
+    "of": 2,
+    "then": 15
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Blood Artist",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Heliod, 19 life",
+    "of": 2,
+    "then": 16
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Blood Artist",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Heliod, 19 life",
+    "of": 2,
+    "then": 17
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Blood Artist",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Heliod, 19 life",
+    "of": 2,
+    "then": 18
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Blood Artist",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Heliod, 19 life",
+    "of": 2,
+    "then": 19
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Blood Artist",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Heliod, 19 life",
+    "of": 2,
+    "then": 20
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Blood Artist",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Heliod, 19 life",
+    "of": 2,
+    "then": 21
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Blood Artist",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Heliod, 19 life",
+    "of": 2,
+    "then": 22
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Blood Artist",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Heliod, 19 life",
+    "of": 2,
+    "then": 23
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Blood Artist",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Heliod, 19 life",
+    "of": 2,
+    "then": 24
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Blood Artist",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Heliod, 19 life",
+    "of": 2,
+    "then": -1
+   }
+  ],
+  "cards": [
+   "Cabal Coffers",
+   "Exsanguinate",
+   "Kormus Bell",
+   "Nausea",
+   "Urborg, Tomb of Yawgmoth"
+  ],
+  "library": "shown",
+  "runs": 3,
+  "opponents_questions": 0,
+  "whole": true
+ },
+ "source": {
+  "designed": "Every Swamp",
+  "by": "claude"
+ },
+ "position": {
+  "names": [
+   "Lazav",
+   "Heliod"
+  ],
+  "round": 6,
+  "board": [
+   "activeplayer=p0",
+   "activephase=MAIN1",
+   "p0life=4",
+   "p0battlefield=Cabal Coffers;Swamp;Swamp;Swamp;Swamp;Swamp;Blood Artist",
+   "p0hand=Urborg, Tomb of Yawgmoth;Kormus Bell;Nausea;Exsanguinate",
+   "p0graveyard=",
+   "p0library=Swamp;Swamp",
+   "p0exile=",
+   "p1life=21",
+   "p1battlefield=Forest;Forest;Forest;Forest;Forest;Plains;Plains;Plains;Plains;Plains;Llanowar Elves;Colossal Dreadmaw;Serra Angel",
+   "p1hand=",
+   "p1graveyard=",
+   "p1library=Plains;Island;Swamp;Mountain;Forest;Plains;Island;Swamp;Mountain;Forest",
+   "p1exile=",
+   "p0command=Lazav, Dimir Mastermind|IsCommander",
+   "p1command=Heliod, Sun-Crowned|IsCommander"
+  ],
+  "copies": [],
+  "commander_damage": [],
+  "commander_casts": [
+   {
+    "owner": 0,
+    "commander": "Lazav, Dimir Mastermind",
+    "n": 4
+   },
+   {
+    "owner": 1,
+    "commander": "Heliod, Sun-Crowned",
+    "n": 4
+   }
+  ],
+  "tap_by_hand": true
+ }
+}

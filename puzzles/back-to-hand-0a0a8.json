@@ -1,0 +1,468 @@
+{
+ "id": "back-to-hand-0a0a8",
+ "scored": "won if the game is won before an opponent takes a turn, or by its draw from an empty library",
+ "to_move": "Mizzix of the Izmagnus",
+ "commander": [
+  "Mizzix of the Izmagnus"
+ ],
+ "theme": "Back to Hand",
+ "shown": {
+  "hands": true,
+  "library": true
+ },
+ "view": {
+  "turn": 1,
+  "round": 6,
+  "phase": "MAIN1",
+  "active_player": "Mizzix of the Izmagnus",
+  "priority_player": "Mizzix of the Izmagnus",
+  "viewer": "Mizzix of the Izmagnus",
+  "is_your_turn": true,
+  "players": [
+   {
+    "name": "Mizzix of the Izmagnus",
+    "life": 5,
+    "alive": true,
+    "hand_count": 4,
+    "library_count": 2,
+    "lands_played_this_turn": 0,
+    "max_land_plays": 1,
+    "command_zone": [
+     {
+      "id": 16,
+      "name": "Mizzix of the Izmagnus",
+      "mana_cost": "{2}{U}{R}",
+      "mana_value": 4,
+      "types": "Legendary Creature - Goblin Wizard",
+      "is_commander": true,
+      "times_cast": 4,
+      "text": "Whenever you cast an instant or sorcery spell with mana value greater than the number of experience counters you have, you get an experience counter.\\nInstant and sorcery spells you cast cost {1} less to cast for each experience counter you have."
+     }
+    ],
+    "battlefield": [
+     {
+      "id": 7,
+      "name": "Island",
+      "types": "Basic Land - Island",
+      "text": "({T}: Add {U}.)"
+     },
+     {
+      "id": 8,
+      "name": "Island",
+      "types": "Basic Land - Island",
+      "text": "({T}: Add {U}.)"
+     },
+     {
+      "id": 9,
+      "name": "Island",
+      "types": "Basic Land - Island",
+      "text": "({T}: Add {U}.)"
+     },
+     {
+      "id": 10,
+      "name": "Island",
+      "types": "Basic Land - Island",
+      "text": "({T}: Add {U}.)"
+     },
+     {
+      "id": 11,
+      "name": "Mountain",
+      "types": "Basic Land - Mountain",
+      "text": "({T}: Add {R}.)"
+     },
+     {
+      "id": 12,
+      "name": "Mountain",
+      "types": "Basic Land - Mountain",
+      "text": "({T}: Add {R}.)"
+     },
+     {
+      "id": 13,
+      "name": "Mountain",
+      "types": "Basic Land - Mountain",
+      "text": "({T}: Add {R}.)"
+     },
+     {
+      "id": 14,
+      "name": "Mountain",
+      "types": "Basic Land - Mountain",
+      "text": "({T}: Add {R}.)"
+     },
+     {
+      "id": 15,
+      "name": "Mountain",
+      "types": "Basic Land - Mountain",
+      "text": "({T}: Add {R}.)"
+     }
+    ],
+    "lands_total": 9,
+    "lands_untapped": 9,
+    "mana_available": 9,
+    "mana_sources": [
+     "Island: {T}: Add {U}.",
+     "Island: {T}: Add {U}.",
+     "Island: {T}: Add {U}.",
+     "Island: {T}: Add {U}.",
+     "Mountain: {T}: Add {R}.",
+     "Mountain: {T}: Add {R}.",
+     "Mountain: {T}: Add {R}.",
+     "Mountain: {T}: Add {R}.",
+     "Mountain: {T}: Add {R}."
+    ],
+    "graveyard": [],
+    "graveyard_count": 0,
+    "known_library": [
+     {
+      "name": "Island",
+      "from_top": 1
+     },
+     {
+      "name": "Mountain",
+      "from_bottom": 1
+     }
+    ]
+   },
+   {
+    "name": "Azusa",
+    "life": 12,
+    "alive": true,
+    "hand_count": 3,
+    "library_count": 1,
+    "lands_played_this_turn": 0,
+    "max_land_plays": 1,
+    "command_zone": [
+     {
+      "id": 40,
+      "name": "Azusa, Lost but Seeking",
+      "mana_cost": "{2}{G}",
+      "mana_value": 3,
+      "types": "Legendary Creature - Human Monk",
+      "is_commander": true,
+      "times_cast": 4,
+      "text": "You may play two additional lands on each of your turns."
+     }
+    ],
+    "battlefield": [
+     {
+      "id": 23,
+      "name": "Mountain",
+      "types": "Basic Land - Mountain",
+      "text": "({T}: Add {R}.)"
+     },
+     {
+      "id": 24,
+      "name": "Mountain",
+      "types": "Basic Land - Mountain",
+      "text": "({T}: Add {R}.)"
+     },
+     {
+      "id": 25,
+      "name": "Mountain",
+      "types": "Basic Land - Mountain",
+      "text": "({T}: Add {R}.)"
+     },
+     {
+      "id": 26,
+      "name": "Forest",
+      "types": "Basic Land - Forest",
+      "text": "({T}: Add {G}.)"
+     },
+     {
+      "id": 27,
+      "name": "Forest",
+      "types": "Basic Land - Forest",
+      "text": "({T}: Add {G}.)"
+     },
+     {
+      "id": 28,
+      "name": "Forest",
+      "types": "Basic Land - Forest",
+      "text": "({T}: Add {G}.)"
+     },
+     {
+      "id": 29,
+      "name": "Forest",
+      "types": "Basic Land - Forest",
+      "text": "({T}: Add {G}.)"
+     },
+     {
+      "id": 30,
+      "name": "Mountain",
+      "types": "Basic Land - Mountain",
+      "text": "({T}: Add {R}.)"
+     },
+     {
+      "id": 31,
+      "name": "Forest",
+      "types": "Basic Land - Forest",
+      "text": "({T}: Add {G}.)"
+     },
+     {
+      "id": 32,
+      "name": "Mountain",
+      "types": "Basic Land - Mountain",
+      "text": "({T}: Add {R}.)"
+     },
+     {
+      "id": 33,
+      "name": "Colossal Dreadmaw",
+      "types": "Creature - Dinosaur",
+      "text": "Trample (This creature can deal excess combat damage to the player or planeswalker it's attacking.)",
+      "power": 6,
+      "toughness": 6,
+      "keywords": [
+       "Trample"
+      ]
+     },
+     {
+      "id": 34,
+      "name": "Horned Turtle",
+      "types": "Creature - Turtle",
+      "power": 1,
+      "toughness": 4
+     },
+     {
+      "id": 35,
+      "name": "Grizzly Bears",
+      "types": "Creature - Bear",
+      "power": 2,
+      "toughness": 2
+     },
+     {
+      "id": 36,
+      "name": "Silvercoat Lion",
+      "types": "Creature - Cat",
+      "power": 2,
+      "toughness": 2
+     },
+     {
+      "id": 37,
+      "name": "Walking Corpse",
+      "types": "Creature - Zombie",
+      "power": 2,
+      "toughness": 2
+     },
+     {
+      "id": 38,
+      "name": "Llanowar Elves",
+      "types": "Creature - Elf Druid",
+      "text": "{T}: Add {G}.",
+      "power": 1,
+      "toughness": 1
+     },
+     {
+      "id": 39,
+      "name": "Elvish Mystic",
+      "types": "Creature - Elf Druid",
+      "text": "{T}: Add {G}.",
+      "power": 1,
+      "toughness": 1
+     }
+    ],
+    "lands_total": 10,
+    "lands_untapped": 10,
+    "mana_available": 12,
+    "graveyard": [],
+    "graveyard_count": 0,
+    "known_hand": [
+     "Lightning Bolt",
+     "Colossal Dreadmaw",
+     "Cultivate"
+    ]
+   }
+  ],
+  "hand": [
+   {
+    "id": 1,
+    "name": "Sunder",
+    "mana_cost": "{3}{U}{U}",
+    "mana_value": 5,
+    "types": "Instant",
+    "oracle_text": "Return all lands to their owners' hands."
+   },
+   {
+    "id": 2,
+    "name": "Sudden Impact",
+    "mana_cost": "{3}{R}",
+    "mana_value": 4,
+    "types": "Instant",
+    "oracle_text": "Sudden Impact deals damage to target player equal to the number of cards in that player's hand."
+   },
+   {
+    "id": 3,
+    "name": "Evacuation",
+    "mana_cost": "{3}{U}{U}",
+    "mana_value": 5,
+    "types": "Instant",
+    "oracle_text": "Return all creatures to their owners' hands."
+   },
+   {
+    "id": 4,
+    "name": "Fireball",
+    "mana_cost": "{X}{R}",
+    "mana_value": 1,
+    "types": "Sorcery",
+    "oracle_text": "This spell costs {1} more to cast for each target beyond the first.\\nFireball deals X damage divided evenly, rounded down, among any number of targets."
+   }
+  ],
+  "stack": [],
+  "recent_log": [],
+  "log_size": 3,
+  "known_texts": {
+   "Lightning Bolt": "{R} [Instant] Lightning Bolt deals 3 damage to any target.",
+   "Colossal Dreadmaw": "{4}{G}{G} [Creature - Dinosaur 6/6] Trample (This creature can deal excess combat damage to the player or planeswalker it's attacking.)",
+   "Cultivate": "{2}{G} [Sorcery] Search your library for up to two basic land cards, reveal those cards, put one onto the battlefield tapped and the other into your hand, then shuffle."
+  }
+ },
+ "kind": {
+  "opponents": 1,
+  "their_life": {
+   "Azusa": 12
+  },
+  "won_by": [
+   "damage from spells and abilities"
+  ],
+  "plays": 2,
+  "questions": 2,
+  "extra_turns": 0,
+  "shuffles": 0,
+  "attack_wins": "no",
+  "forge_ai_wins_unopposed": false,
+  "random_wins_unopposed": "0/20"
+ },
+ "measure": {
+  "score": 0.6,
+  "bits": 0.5,
+  "decisions": 3,
+  "losing": 2,
+  "trapped": 0,
+  "plays": 2,
+  "forks": 0,
+  "first": [
+   6,
+   7
+  ],
+  "pages": 5
+ },
+ "proof": {
+  "book": [
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Sudden Impact {3}{R}",
+    "of": 7,
+    "then": 1
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Sudden Impact",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Azusa, 12 life",
+    "of": 2,
+    "then": 2
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Sunder {3}{U}{U}",
+    "of": 5,
+    "then": 3
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Mizzix of the Izmagnus's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Cast Lightning Bolt {R}": 4,
+     "Pass priority": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Lightning Bolt",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "if": {
+     "Azusa (you), 12 life": -1,
+     "Mizzix of the Izmagnus, 5 life": -1,
+     "Colossal Dreadmaw 6/6 (yours, Battlefield)": -1,
+     "Horned Turtle 1/4 (yours, Battlefield)": -1,
+     "Grizzly Bears 2/2 (yours, Battlefield)": -1,
+     "Silvercoat Lion 2/2 (yours, Battlefield)": -1,
+     "Walking Corpse 2/2 (yours, Battlefield)": -1,
+     "Llanowar Elves 1/1 (yours, Battlefield)": -1,
+     "Elvish Mystic 1/1 (yours, Battlefield)": -1
+    }
+   }
+  ],
+  "cards": [
+   "Lightning Bolt",
+   "Sudden Impact",
+   "Sunder"
+  ],
+  "library": "shown",
+  "runs": 30,
+  "opponents_questions": 2,
+  "whole": true
+ },
+ "source": {
+  "designed": "Back to Hand",
+  "by": "claude"
+ },
+ "position": {
+  "names": [
+   "Mizzix of the Izmagnus",
+   "Azusa"
+  ],
+  "round": 6,
+  "board": [
+   "activeplayer=p0",
+   "activephase=MAIN1",
+   "p0life=5",
+   "p0battlefield=Island;Island;Island;Island;Mountain;Mountain;Mountain;Mountain;Mountain",
+   "p0hand=Sunder;Sudden Impact;Evacuation;Fireball",
+   "p0graveyard=",
+   "p0library=Island;Mountain",
+   "p0exile=",
+   "p1life=12",
+   "p1battlefield=Mountain;Mountain;Mountain;Forest;Forest;Forest;Forest;Mountain;Forest;Mountain;Colossal Dreadmaw;Horned Turtle;Grizzly Bears;Silvercoat Lion;Walking Corpse;Llanowar Elves;Elvish Mystic",
+   "p1hand=Lightning Bolt;Colossal Dreadmaw;Cultivate",
+   "p1graveyard=",
+   "p1library=Forest",
+   "p1exile=",
+   "p0command=Mizzix of the Izmagnus|IsCommander",
+   "p1command=Azusa, Lost but Seeking|IsCommander"
+  ],
+  "copies": [],
+  "commander_damage": [],
+  "commander_casts": [
+   {
+    "owner": 0,
+    "commander": "Mizzix of the Izmagnus",
+    "n": 4
+   },
+   {
+    "owner": 1,
+    "commander": "Azusa, Lost but Seeking",
+    "n": 4
+   }
+  ],
+  "tap_by_hand": true
+ }
+}

@@ -1,0 +1,391 @@
+{
+ "id": "gifts-f7dff",
+ "scored": "won if the game is won before an opponent takes a turn, or by its draw from an empty library",
+ "to_move": "Kess",
+ "commander": [
+  "Kess, Dissident Mage"
+ ],
+ "theme": "Gifts",
+ "shown": {
+  "hands": true,
+  "library": true
+ },
+ "view": {
+  "turn": 1,
+  "round": 6,
+  "phase": "MAIN1",
+  "active_player": "Kess",
+  "priority_player": "Kess",
+  "viewer": "Kess",
+  "is_your_turn": true,
+  "players": [
+   {
+    "name": "Kess",
+    "life": 4,
+    "alive": true,
+    "hand_count": 3,
+    "library_count": 2,
+    "lands_played_this_turn": 0,
+    "max_land_plays": 1,
+    "command_zone": [
+     {
+      "id": 14,
+      "name": "Kess, Dissident Mage",
+      "mana_cost": "{1}{U}{B}{R}",
+      "mana_value": 4,
+      "types": "Legendary Creature - Human Wizard",
+      "is_commander": true,
+      "times_cast": 4,
+      "text": "Flying\\nDuring each of your turns, you may cast an instant or sorcery spell from your graveyard. If a spell cast this way would be put into your graveyard, exile it instead."
+     }
+    ],
+    "battlefield": [
+     {
+      "id": 6,
+      "name": "Forbidden Orchard",
+      "types": "Land",
+      "text": "{T}: Add one mana of any color.\\nWhenever you tap Forbidden Orchard for mana, target opponent creates a 1/1 colorless Spirit creature token."
+     },
+     {
+      "id": 7,
+      "name": "Forbidden Orchard",
+      "types": "Land",
+      "text": "{T}: Add one mana of any color.\\nWhenever you tap Forbidden Orchard for mana, target opponent creates a 1/1 colorless Spirit creature token."
+     },
+     {
+      "id": 8,
+      "name": "Swamp",
+      "types": "Basic Land - Swamp",
+      "text": "({T}: Add {B}.)"
+     },
+     {
+      "id": 9,
+      "name": "Swamp",
+      "types": "Basic Land - Swamp",
+      "text": "({T}: Add {B}.)"
+     },
+     {
+      "id": 10,
+      "name": "Mountain",
+      "types": "Basic Land - Mountain",
+      "text": "({T}: Add {R}.)"
+     },
+     {
+      "id": 11,
+      "name": "Island",
+      "types": "Basic Land - Island",
+      "text": "({T}: Add {U}.)"
+     },
+     {
+      "id": 12,
+      "name": "Phyrexian Arena",
+      "types": "Enchantment",
+      "text": "At the beginning of your upkeep, you draw a card and you lose 1 life."
+     },
+     {
+      "id": 13,
+      "name": "Propaganda",
+      "types": "Enchantment",
+      "text": "Creatures can't attack you unless their controller pays {2} for each creature they control that's attacking you."
+     }
+    ],
+    "lands_total": 6,
+    "lands_untapped": 6,
+    "mana_available": 6,
+    "mana_sources": [
+     "Forbidden Orchard: {T}: Add one mana of any color.",
+     "Forbidden Orchard: {T}: Add one mana of any color.",
+     "Swamp: {T}: Add {B}.",
+     "Swamp: {T}: Add {B}.",
+     "Mountain: {T}: Add {R}.",
+     "Island: {T}: Add {U}."
+    ],
+    "graveyard": [],
+    "graveyard_count": 0,
+    "known_library": [
+     {
+      "name": "Swamp",
+      "from_top": 1
+     },
+     {
+      "name": "Island",
+      "from_bottom": 1
+     }
+    ]
+   },
+   {
+    "name": "Olivia Voldaren",
+    "life": 19,
+    "alive": true,
+    "hand_count": 0,
+    "library_count": 10,
+    "lands_played_this_turn": 0,
+    "max_land_plays": 1,
+    "command_zone": [
+     {
+      "id": 36,
+      "name": "Olivia Voldaren",
+      "mana_cost": "{2}{B}{R}",
+      "mana_value": 4,
+      "types": "Legendary Creature - Vampire",
+      "is_commander": true,
+      "times_cast": 4,
+      "text": "Flying\\n{1}{R}: Olivia Voldaren deals 1 damage to another target creature. That creature becomes a Vampire in addition to its other types. Put a +1/+1 counter on Olivia Voldaren.\\n{3}{B}{B}: Gain control of target Vampire for as long as you control Olivia Voldaren."
+     }
+    ],
+    "battlefield": [
+     {
+      "id": 27,
+      "name": "Parallel Lives",
+      "types": "Enchantment",
+      "text": "If an effect would create one or more tokens under your control, it creates twice that many of those tokens instead."
+     },
+     {
+      "id": 28,
+      "name": "Llanowar Elves",
+      "types": "Creature - Elf Druid",
+      "text": "{T}: Add {G}.",
+      "power": 1,
+      "toughness": 1
+     },
+     {
+      "id": 29,
+      "name": "Elvish Mystic",
+      "types": "Creature - Elf Druid",
+      "text": "{T}: Add {G}.",
+      "power": 1,
+      "toughness": 1
+     },
+     {
+      "id": 30,
+      "name": "Grizzly Bears",
+      "types": "Creature - Bear",
+      "power": 2,
+      "toughness": 2
+     },
+     {
+      "id": 31,
+      "name": "Silvercoat Lion",
+      "types": "Creature - Cat",
+      "power": 2,
+      "toughness": 2
+     },
+     {
+      "id": 32,
+      "name": "Walking Corpse",
+      "types": "Creature - Zombie",
+      "power": 2,
+      "toughness": 2
+     },
+     {
+      "id": 33,
+      "name": "Forest",
+      "types": "Basic Land - Forest",
+      "text": "({T}: Add {G}.)"
+     },
+     {
+      "id": 34,
+      "name": "Forest",
+      "types": "Basic Land - Forest",
+      "text": "({T}: Add {G}.)"
+     },
+     {
+      "id": 35,
+      "name": "Plains",
+      "types": "Basic Land - Plains",
+      "text": "({T}: Add {W}.)"
+     }
+    ],
+    "lands_total": 3,
+    "lands_untapped": 3,
+    "mana_available": 5,
+    "graveyard": [],
+    "graveyard_count": 0
+   }
+  ],
+  "hand": [
+   {
+    "id": 1,
+    "name": "Massacre Wurm",
+    "mana_cost": "{3}{B}{B}{B}",
+    "mana_value": 6,
+    "types": "Creature - Phyrexian Wurm",
+    "oracle_text": "When Massacre Wurm enters, creatures your opponents control get -2/-2 until end of turn.\\nWhenever a creature an opponent controls dies, that player loses 2 life.",
+    "power": 6,
+    "toughness": 5
+   },
+   {
+    "id": 2,
+    "name": "Hunted Phantasm",
+    "mana_cost": "{1}{U}{U}",
+    "mana_value": 3,
+    "types": "Creature - Spirit",
+    "oracle_text": "Hunted Phantasm can't be blocked.\\nWhen Hunted Phantasm enters, target opponent creates five 1/1 red Goblin creature tokens.",
+    "power": 4,
+    "toughness": 6
+   },
+   {
+    "id": 3,
+    "name": "Rakdos Charm",
+    "mana_cost": "{B}{R}",
+    "mana_value": 2,
+    "types": "Instant",
+    "oracle_text": "Choose one —\\n• Exile all cards from target player's graveyard.\\n• Destroy target artifact.\\n• Each creature deals 1 damage to its controller."
+   }
+  ],
+  "stack": [],
+  "recent_log": [],
+  "log_size": 3
+ },
+ "kind": {
+  "opponents": 1,
+  "their_life": {
+   "Olivia Voldaren": 19
+  },
+  "won_by": [
+   "damage from spells and abilities"
+  ],
+  "plays": 2,
+  "questions": 5,
+  "extra_turns": 0,
+  "shuffles": 0,
+  "attack_wins": "no",
+  "forge_ai_wins_unopposed": false,
+  "random_wins_unopposed": "0/20"
+ },
+ "measure": {
+  "score": 28.9,
+  "bits": 7.7,
+  "decisions": 6,
+  "losing": 6,
+  "trapped": 4,
+  "plays": 2,
+  "forks": 0,
+  "first": [
+   2,
+   5
+  ],
+  "pages": 6
+ },
+ "proof": {
+  "book": [
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Hunted Phantasm {1}{U}{U}",
+    "of": 5,
+    "then": 1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 2
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 3
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 4
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Rakdos Charm {B}{R}",
+    "of": 3,
+    "then": 5
+   },
+   {
+    "ask": [
+     "choose_modes",
+     "Rakdos Charm",
+     "Choose modes",
+     "MAIN1"
+    ],
+    "say": "Each creature deals 1 damage to its controller.",
+    "of": 2,
+    "then": -1
+   }
+  ],
+  "cards": [
+   "Hunted Phantasm",
+   "Rakdos Charm"
+  ],
+  "library": "shown",
+  "runs": 3,
+  "opponents_questions": 0,
+  "whole": true
+ },
+ "source": {
+  "designed": "Gifts",
+  "by": "claude"
+ },
+ "position": {
+  "names": [
+   "Kess",
+   "Olivia Voldaren"
+  ],
+  "round": 6,
+  "board": [
+   "activeplayer=p0",
+   "activephase=MAIN1",
+   "p0life=4",
+   "p0battlefield=Forbidden Orchard;Forbidden Orchard;Swamp;Swamp;Mountain;Island;Phyrexian Arena;Propaganda",
+   "p0hand=Massacre Wurm;Hunted Phantasm;Rakdos Charm",
+   "p0graveyard=",
+   "p0library=Swamp;Island",
+   "p0exile=",
+   "p1life=19",
+   "p1battlefield=Parallel Lives;Llanowar Elves;Elvish Mystic;Grizzly Bears;Silvercoat Lion;Walking Corpse;Forest;Forest;Plains",
+   "p1hand=",
+   "p1graveyard=",
+   "p1library=Plains;Island;Swamp;Mountain;Forest;Plains;Island;Swamp;Mountain;Forest",
+   "p1exile=",
+   "p0command=Kess, Dissident Mage|IsCommander",
+   "p1command=Olivia Voldaren|IsCommander"
+  ],
+  "copies": [],
+  "commander_damage": [],
+  "commander_casts": [
+   {
+    "owner": 0,
+    "commander": "Kess, Dissident Mage",
+    "n": 4
+   },
+   {
+    "owner": 1,
+    "commander": "Olivia Voldaren",
+    "n": 4
+   }
+  ]
+ }
+}

@@ -1,0 +1,1162 @@
+{
+ "id": "untouchable-ed521",
+ "scored": "won if the game is won before an opponent takes a turn, or by its draw from an empty library",
+ "to_move": "Lazav",
+ "commander": [
+  "Lazav, Dimir Mastermind"
+ ],
+ "theme": "Untouchable",
+ "shown": {
+  "hands": true,
+  "library": true
+ },
+ "view": {
+  "turn": 1,
+  "round": 6,
+  "phase": "MAIN1",
+  "active_player": "Lazav",
+  "priority_player": "Lazav",
+  "viewer": "Lazav",
+  "is_your_turn": true,
+  "players": [
+   {
+    "name": "Lazav",
+    "life": 3,
+    "alive": true,
+    "hand_count": 2,
+    "library_count": 1,
+    "lands_played_this_turn": 0,
+    "max_land_plays": 1,
+    "command_zone": [
+     {
+      "id": 16,
+      "name": "Lazav, Dimir Mastermind",
+      "mana_cost": "{U}{U}{B}{B}",
+      "mana_value": 4,
+      "types": "Legendary Creature - Shapeshifter",
+      "is_commander": true,
+      "times_cast": 4,
+      "text": "Hexproof\\nWhenever a creature card is put into an opponent's graveyard from anywhere, you may have Lazav, Dimir Mastermind become a copy of that card, except its name is Lazav, Dimir Mastermind, it's legendary in addition to its other types, and it has hexproof and this ability."
+     }
+    ],
+    "battlefield": [
+     {
+      "id": 4,
+      "name": "Swamp",
+      "types": "Basic Land - Swamp",
+      "text": "({T}: Add {B}.)"
+     },
+     {
+      "id": 5,
+      "name": "Swamp",
+      "types": "Basic Land - Swamp",
+      "text": "({T}: Add {B}.)"
+     },
+     {
+      "id": 6,
+      "name": "Swamp",
+      "types": "Basic Land - Swamp",
+      "text": "({T}: Add {B}.)"
+     },
+     {
+      "id": 7,
+      "name": "Swamp",
+      "types": "Basic Land - Swamp",
+      "text": "({T}: Add {B}.)"
+     },
+     {
+      "id": 8,
+      "name": "Swamp",
+      "types": "Basic Land - Swamp",
+      "text": "({T}: Add {B}.)"
+     },
+     {
+      "id": 9,
+      "name": "Swamp",
+      "types": "Basic Land - Swamp",
+      "text": "({T}: Add {B}.)"
+     },
+     {
+      "id": 10,
+      "name": "Swamp",
+      "types": "Basic Land - Swamp",
+      "text": "({T}: Add {B}.)"
+     },
+     {
+      "id": 11,
+      "name": "Swamp",
+      "types": "Basic Land - Swamp",
+      "text": "({T}: Add {B}.)"
+     },
+     {
+      "id": 12,
+      "name": "Swamp",
+      "types": "Basic Land - Swamp",
+      "text": "({T}: Add {B}.)"
+     },
+     {
+      "id": 13,
+      "name": "Claws of Gix",
+      "types": "Artifact",
+      "text": "{1}, Sacrifice a permanent: You gain 1 life."
+     },
+     {
+      "id": 14,
+      "name": "Lightning Greaves",
+      "types": "Artifact - Equipment",
+      "text": "Equipped creature has haste and shroud. (It can't be the target of spells or abilities.)\\nEquip {0}",
+      "keywords": [
+       "Equip {0}"
+      ]
+     },
+     {
+      "id": 15,
+      "name": "Endless Whispers",
+      "types": "Enchantment",
+      "text": "Each creature has \"When this creature dies, choose target opponent. That player puts this card from its owner's graveyard onto the battlefield under their control at the beginning of the next end step.\""
+     }
+    ],
+    "lands_total": 9,
+    "lands_untapped": 9,
+    "mana_available": 9,
+    "mana_sources": [
+     "Swamp: {T}: Add {B}.",
+     "Swamp: {T}: Add {B}.",
+     "Swamp: {T}: Add {B}.",
+     "Swamp: {T}: Add {B}.",
+     "Swamp: {T}: Add {B}.",
+     "Swamp: {T}: Add {B}.",
+     "Swamp: {T}: Add {B}.",
+     "Swamp: {T}: Add {B}.",
+     "Swamp: {T}: Add {B}."
+    ],
+    "graveyard": [],
+    "graveyard_count": 0,
+    "known_library": [
+     {
+      "name": "Swamp",
+      "from_top": 1
+     }
+    ]
+   },
+   {
+    "name": "Heliod",
+    "life": 31,
+    "alive": true,
+    "hand_count": 1,
+    "library_count": 10,
+    "lands_played_this_turn": 0,
+    "max_land_plays": 1,
+    "command_zone": [
+     {
+      "id": 33,
+      "name": "Heliod, Sun-Crowned",
+      "mana_cost": "{2}{W}",
+      "mana_value": 3,
+      "types": "Legendary Enchantment Creature - God",
+      "is_commander": true,
+      "times_cast": 4,
+      "text": "Indestructible\\nAs long as your devotion to white is less than five, Heliod isn't a creature.\\nWhenever you gain life, put a +1/+1 counter on target creature or enchantment you control.\\n{1}{W}: Another target creature gains lifelink until end of turn."
+     }
+    ],
+    "battlefield": [
+     {
+      "id": 30,
+      "name": "Colossal Dreadmaw",
+      "types": "Creature - Dinosaur",
+      "text": "Trample (This creature can deal excess combat damage to the player or planeswalker it's attacking.)",
+      "power": 6,
+      "toughness": 6,
+      "keywords": [
+       "Trample"
+      ]
+     },
+     {
+      "id": 31,
+      "name": "Serra Angel",
+      "types": "Creature - Angel",
+      "text": "Flying, vigilance",
+      "power": 4,
+      "toughness": 4,
+      "keywords": [
+       "Flying",
+       "Vigilance"
+      ]
+     },
+     {
+      "id": 32,
+      "name": "Plains",
+      "types": "Basic Land - Plains",
+      "text": "({T}: Add {W}.)"
+     }
+    ],
+    "lands_total": 1,
+    "lands_untapped": 1,
+    "mana_available": 1,
+    "graveyard": [],
+    "graveyard_count": 0,
+    "known_hand": [
+     "Swords to Plowshares"
+    ]
+   }
+  ],
+  "hand": [
+   {
+    "id": 1,
+    "name": "Phage the Untouchable",
+    "mana_cost": "{3}{B}{B}{B}{B}",
+    "mana_value": 7,
+    "types": "Legendary Creature - Avatar Minion",
+    "oracle_text": "When Phage the Untouchable enters, if you didn't cast it from your hand, you lose the game.\\nWhenever Phage deals combat damage to a creature, destroy that creature. It can't be regenerated.\\nWhenever Phage deals combat damage to a player, that player loses the game.",
+    "power": 4,
+    "toughness": 4
+   },
+   {
+    "id": 2,
+    "name": "Disfigure",
+    "mana_cost": "{B}",
+    "mana_value": 1,
+    "types": "Instant",
+    "oracle_text": "Target creature gets -2/-2 until end of turn."
+   }
+  ],
+  "stack": [],
+  "recent_log": [],
+  "log_size": 3,
+  "known_texts": {
+   "Swords to Plowshares": "{W} [Instant] Exile target creature. Its controller gains life equal to its power."
+  }
+ },
+ "kind": {
+  "opponents": 1,
+  "their_life": {
+   "Heliod": 31
+  },
+  "won_by": [
+   "an effect"
+  ],
+  "plays": 2,
+  "questions": 12,
+  "extra_turns": 0,
+  "shuffles": 0,
+  "attack_wins": "no",
+  "forge_ai_wins_unopposed": false,
+  "random_wins_unopposed": "2/20"
+ },
+ "measure": {
+  "score": 37.1,
+  "bits": 8.2,
+  "decisions": 6,
+  "losing": 6,
+  "trapped": 6,
+  "plays": 2,
+  "forks": 0,
+  "first": [
+   3,
+   4
+  ],
+  "pages": 75
+ },
+ "proof": {
+  "book": [
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Phage the Untouchable {3}{B}{B}{B}{B}",
+    "of": 4,
+    "then": 1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 2
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Lazav's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Cast Swords to Plowshares {W}": 3,
+     "Pass priority": 26
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Swords to Plowshares",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "if": {
+     "Colossal Dreadmaw 6/6 (yours, Battlefield)": 4,
+     "Serra Angel 4/4 (yours, Battlefield)": 15
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 5
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 6
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Activate Claws of Gix: {1}, Sacrifice a permanent: You gain 1 life.",
+    "of": 4,
+    "then": 7
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "Claws of Gix",
+     "Sacrifice 1 to pay: Sacrifice a permanent",
+     "MAIN1"
+    ],
+    "say": "Phage the Untouchable {3}{B}{B}{B}{B} — Legendary Creature - Avatar Minion",
+    "of": 6,
+    "then": 8
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 1,
+    "then": 9
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 1,
+    "then": 10
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority (go on to the next step)",
+    "of": 1,
+    "then": 11
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Pass priority",
+    "of": 1,
+    "then": 12
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Pass priority (go on to the next step)",
+    "of": 1,
+    "then": 13
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "END_OF_TURN"
+    ],
+    "say": "Pass priority",
+    "of": 1,
+    "then": 14
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "END_OF_TURN"
+    ],
+    "say": "Pass priority",
+    "of": 1,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 16
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 17
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Activate Claws of Gix: {1}, Sacrifice a permanent: You gain 1 life.",
+    "of": 4,
+    "then": 18
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "Claws of Gix",
+     "Sacrifice 1 to pay: Sacrifice a permanent",
+     "MAIN1"
+    ],
+    "say": "Phage the Untouchable {3}{B}{B}{B}{B} — Legendary Creature - Avatar Minion",
+    "of": 6,
+    "then": 19
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 1,
+    "then": 20
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 1,
+    "then": 21
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority (go on to the next step)",
+    "of": 1,
+    "then": 22
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Pass priority",
+    "of": 1,
+    "then": 23
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Pass priority (go on to the next step)",
+    "of": 1,
+    "then": 24
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "END_OF_TURN"
+    ],
+    "say": "Pass priority",
+    "of": 1,
+    "then": 25
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "END_OF_TURN"
+    ],
+    "say": "Pass priority",
+    "of": 1,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Activate Claws of Gix: {1}, Sacrifice a permanent: You gain 1 life.",
+    "of": 4,
+    "then": 27
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "Claws of Gix",
+     "Sacrifice 1 to pay: Sacrifice a permanent",
+     "MAIN1"
+    ],
+    "say": "Phage the Untouchable {3}{B}{B}{B}{B} — Legendary Creature - Avatar Minion",
+    "of": 6,
+    "then": 28
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 1,
+    "then": 29
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Lazav's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Cast Swords to Plowshares {W}": 30,
+     "Pass priority": 33
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Swords to Plowshares",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "if": {
+     "Colossal Dreadmaw 6/6 (yours, Battlefield)": 31,
+     "Serra Angel 4/4 (yours, Battlefield)": 32
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 1,
+    "then": 8
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 1,
+    "then": 19
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 1,
+    "then": 34
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Lazav's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Cast Swords to Plowshares {W}": 35,
+     "Pass priority": 38
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Swords to Plowshares",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "if": {
+     "Colossal Dreadmaw 6/6 (yours, Battlefield)": 36,
+     "Serra Angel 4/4 (yours, Battlefield)": 37
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 1,
+    "then": 9
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 1,
+    "then": 20
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority (go on to the next step)",
+    "of": 1,
+    "then": 39
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Lazav's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Cast Swords to Plowshares {W}": 40,
+     "Pass priority": 43
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Swords to Plowshares",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "if": {
+     "Colossal Dreadmaw 6/6 (yours, Battlefield)": 41,
+     "Serra Angel 4/4 (yours, Battlefield)": 42
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 1,
+    "then": 10
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 1,
+    "then": 21
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Lazav's turn: choose a play or pass",
+     "COMBAT_BEGIN"
+    ],
+    "if": {
+     "Cast Swords to Plowshares {W}": 44,
+     "Pass priority": 49
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Swords to Plowshares",
+     "Choose targets",
+     "COMBAT_BEGIN"
+    ],
+    "if": {
+     "Colossal Dreadmaw 6/6 (yours, Battlefield)": 45,
+     "Serra Angel 4/4 (yours, Battlefield)": 47
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_BEGIN"
+    ],
+    "say": "Pass priority",
+    "of": 1,
+    "then": 46
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_BEGIN"
+    ],
+    "say": "Pass priority",
+    "of": 1,
+    "then": 11
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_BEGIN"
+    ],
+    "say": "Pass priority",
+    "of": 1,
+    "then": 48
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_BEGIN"
+    ],
+    "say": "Pass priority",
+    "of": 1,
+    "then": 22
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Pass priority",
+    "of": 1,
+    "then": 50
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Lazav's turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "if": {
+     "Cast Swords to Plowshares {W}": 51,
+     "Pass priority": 54
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Swords to Plowshares",
+     "Choose targets",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "if": {
+     "Colossal Dreadmaw 6/6 (yours, Battlefield)": 52,
+     "Serra Angel 4/4 (yours, Battlefield)": 53
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Pass priority",
+    "of": 1,
+    "then": 11
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Pass priority",
+    "of": 1,
+    "then": 22
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Lazav's turn: choose a play or pass",
+     "COMBAT_END"
+    ],
+    "if": {
+     "Cast Swords to Plowshares {W}": 55,
+     "Pass priority": 58
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Swords to Plowshares",
+     "Choose targets",
+     "COMBAT_END"
+    ],
+    "if": {
+     "Colossal Dreadmaw 6/6 (yours, Battlefield)": 56,
+     "Serra Angel 4/4 (yours, Battlefield)": 57
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_END"
+    ],
+    "say": "Pass priority",
+    "of": 1,
+    "then": 12
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_END"
+    ],
+    "say": "Pass priority",
+    "of": 1,
+    "then": 23
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Pass priority (go on to the next step)",
+    "of": 1,
+    "then": 59
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Lazav's turn: choose a play or pass",
+     "MAIN2"
+    ],
+    "if": {
+     "Cast Swords to Plowshares {W}": 60,
+     "Pass priority": 63
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Swords to Plowshares",
+     "Choose targets",
+     "MAIN2"
+    ],
+    "if": {
+     "Colossal Dreadmaw 6/6 (yours, Battlefield)": 61,
+     "Serra Angel 4/4 (yours, Battlefield)": 62
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Pass priority",
+    "of": 1,
+    "then": 12
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Pass priority",
+    "of": 1,
+    "then": 23
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "END_OF_TURN"
+    ],
+    "say": "Pass priority",
+    "of": 1,
+    "then": 64
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Lazav's turn: choose a play or pass",
+     "END_OF_TURN"
+    ],
+    "if": {
+     "Cast Swords to Plowshares {W}": 65,
+     "Pass priority": 68
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Swords to Plowshares",
+     "Choose targets",
+     "END_OF_TURN"
+    ],
+    "if": {
+     "Colossal Dreadmaw 6/6 (yours, Battlefield)": 66,
+     "Serra Angel 4/4 (yours, Battlefield)": 67
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "END_OF_TURN"
+    ],
+    "say": "Pass priority",
+    "of": 1,
+    "then": 13
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "END_OF_TURN"
+    ],
+    "say": "Pass priority",
+    "of": 1,
+    "then": 24
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "END_OF_TURN"
+    ],
+    "say": "Pass priority",
+    "of": 1,
+    "then": 69
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Lazav's turn: choose a play or pass",
+     "END_OF_TURN"
+    ],
+    "if": {
+     "Cast Swords to Plowshares {W}": 70,
+     "Pass priority": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Swords to Plowshares",
+     "Choose targets",
+     "END_OF_TURN"
+    ],
+    "if": {
+     "Colossal Dreadmaw 6/6 (yours, Battlefield)": 71,
+     "Serra Angel 4/4 (yours, Battlefield)": 72,
+     "Phage the Untouchable 4/4 (yours, Battlefield)": 73
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "END_OF_TURN"
+    ],
+    "say": "Pass priority",
+    "of": 1,
+    "then": 14
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "END_OF_TURN"
+    ],
+    "say": "Pass priority",
+    "of": 1,
+    "then": 25
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "END_OF_TURN"
+    ],
+    "say": "Pass priority",
+    "of": 1,
+    "then": 74
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "END_OF_TURN"
+    ],
+    "say": "Pass priority",
+    "of": 1,
+    "then": -1
+   }
+  ],
+  "cards": [
+   "Claws of Gix",
+   "Phage the Untouchable",
+   "Swords to Plowshares"
+  ],
+  "library": "shown",
+  "runs": 66,
+  "opponents_questions": 20,
+  "whole": true
+ },
+ "source": {
+  "designed": "Untouchable",
+  "by": "claude"
+ },
+ "position": {
+  "names": [
+   "Lazav",
+   "Heliod"
+  ],
+  "round": 6,
+  "board": [
+   "activeplayer=p0",
+   "activephase=MAIN1",
+   "p0life=3",
+   "p0battlefield=Swamp;Swamp;Swamp;Swamp;Swamp;Swamp;Swamp;Swamp;Swamp;Claws of Gix;Lightning Greaves;Endless Whispers",
+   "p0hand=Phage the Untouchable;Disfigure",
+   "p0graveyard=",
+   "p0library=Swamp",
+   "p0exile=",
+   "p1life=31",
+   "p1battlefield=Colossal Dreadmaw;Serra Angel;Plains",
+   "p1hand=Swords to Plowshares",
+   "p1graveyard=",
+   "p1library=Plains;Island;Swamp;Mountain;Forest;Plains;Island;Swamp;Mountain;Forest",
+   "p1exile=",
+   "p0command=Lazav, Dimir Mastermind|IsCommander",
+   "p1command=Heliod, Sun-Crowned|IsCommander"
+  ],
+  "copies": [],
+  "commander_damage": [],
+  "commander_casts": [
+   {
+    "owner": 0,
+    "commander": "Lazav, Dimir Mastermind",
+    "n": 4
+   },
+   {
+    "owner": 1,
+    "commander": "Heliod, Sun-Crowned",
+    "n": 4
+   }
+  ]
+ }
+}

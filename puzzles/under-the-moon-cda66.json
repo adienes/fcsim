@@ -1,0 +1,2397 @@
+{
+ "id": "under-the-moon-cda66",
+ "scored": "won if the game is won before an opponent takes a turn, or by its draw from an empty library",
+ "to_move": "Winota",
+ "commander": [
+  "Winota, Joiner of Forces"
+ ],
+ "theme": "Under the Moon",
+ "shown": {
+  "hands": true,
+  "library": true
+ },
+ "view": {
+  "turn": 1,
+  "round": 6,
+  "phase": "MAIN1",
+  "active_player": "Winota",
+  "priority_player": "Winota",
+  "viewer": "Winota",
+  "is_your_turn": true,
+  "players": [
+   {
+    "name": "Winota",
+    "life": 6,
+    "alive": true,
+    "hand_count": 3,
+    "library_count": 3,
+    "lands_played_this_turn": 0,
+    "max_land_plays": 1,
+    "command_zone": [
+     {
+      "id": 17,
+      "name": "Winota, Joiner of Forces",
+      "mana_cost": "{2}{R}{W}",
+      "mana_value": 4,
+      "types": "Legendary Creature - Human Warrior",
+      "is_commander": true,
+      "times_cast": 4,
+      "text": "Whenever a non-Human creature you control attacks, look at the top six cards of your library. You may put a Human creature card from among them onto the battlefield tapped and attacking. It gains indestructible until end of turn. Put the rest of the cards on the bottom of your library in a random order."
+     }
+    ],
+    "battlefield": [
+     {
+      "id": 7,
+      "name": "Plains",
+      "types": "Basic Land - Plains",
+      "text": "({T}: Add {W}.)"
+     },
+     {
+      "id": 8,
+      "name": "Plains",
+      "types": "Basic Land - Plains",
+      "text": "({T}: Add {W}.)"
+     },
+     {
+      "id": 9,
+      "name": "Plains",
+      "types": "Basic Land - Plains",
+      "text": "({T}: Add {W}.)"
+     },
+     {
+      "id": 10,
+      "name": "Plains",
+      "types": "Basic Land - Plains",
+      "text": "({T}: Add {W}.)"
+     },
+     {
+      "id": 11,
+      "name": "Mountain",
+      "types": "Basic Land - Mountain",
+      "text": "({T}: Add {R}.)"
+     },
+     {
+      "id": 12,
+      "name": "Mountain",
+      "types": "Basic Land - Mountain",
+      "text": "({T}: Add {R}.)"
+     },
+     {
+      "id": 13,
+      "name": "Mountain",
+      "types": "Basic Land - Mountain",
+      "text": "({T}: Add {R}.)"
+     },
+     {
+      "id": 14,
+      "name": "Dark Depths",
+      "types": "Legendary Snow Land - Mountain",
+      "text": "Dark Depths enters with ten ice counters on it.\\n{3}: Remove an ice counter from Dark Depths.\\nWhen Dark Depths has no ice counters on it, sacrifice it. If you do, create Marit Lage, a legendary 20/20 black Avatar creature token with flying and indestructible."
+     },
+     {
+      "id": 15,
+      "name": "Hellrider",
+      "types": "Creature - Devil",
+      "text": "Haste\\nWhenever a creature you control attacks, Hellrider deals 1 damage to the player or planeswalker it's attacking.",
+      "power": 3,
+      "toughness": 3,
+      "keywords": [
+       "Haste"
+      ]
+     },
+     {
+      "id": 16,
+      "name": "Serra Angel",
+      "types": "Creature - Angel",
+      "text": "Flying, vigilance",
+      "power": 4,
+      "toughness": 4,
+      "keywords": [
+       "Flying",
+       "Vigilance"
+      ]
+     }
+    ],
+    "lands_total": 8,
+    "lands_untapped": 8,
+    "mana_available": 8,
+    "mana_sources": [
+     "Plains: {T}: Add {W}.",
+     "Plains: {T}: Add {W}.",
+     "Plains: {T}: Add {W}.",
+     "Plains: {T}: Add {W}.",
+     "Mountain: {T}: Add {R}.",
+     "Mountain: {T}: Add {R}.",
+     "Mountain: {T}: Add {R}.",
+     "Dark Depths: {T}: Add {R}."
+    ],
+    "graveyard": [],
+    "graveyard_count": 0,
+    "known_library": [
+     {
+      "name": "Plains",
+      "from_top": 1
+     },
+     {
+      "name": "Plains",
+      "from_bottom": 1
+     },
+     {
+      "name": "Mountain",
+      "from_top": 2
+     }
+    ]
+   },
+   {
+    "name": "Chulane",
+    "life": 23,
+    "alive": true,
+    "hand_count": 1,
+    "library_count": 10,
+    "lands_played_this_turn": 0,
+    "max_land_plays": 1,
+    "command_zone": [
+     {
+      "id": 38,
+      "name": "Chulane, Teller of Tales",
+      "mana_cost": "{2}{G}{W}{U}",
+      "mana_value": 5,
+      "types": "Legendary Creature - Human Druid",
+      "is_commander": true,
+      "times_cast": 4,
+      "text": "Vigilance\\nWhenever you cast a creature spell, draw a card, then you may put a land card from your hand onto the battlefield.\\n{3}, {T}: Return target creature you control to its owner's hand."
+     }
+    ],
+    "battlefield": [
+     {
+      "id": 31,
+      "name": "Blood Moon",
+      "types": "Enchantment",
+      "text": "Nonbasic lands are Mountains."
+     },
+     {
+      "id": 32,
+      "name": "Ghostly Prison",
+      "types": "Enchantment",
+      "text": "Creatures can't attack you unless their controller pays {2} for each creature they control that's attacking you."
+     },
+     {
+      "id": 33,
+      "name": "Colossal Dreadmaw",
+      "types": "Creature - Dinosaur",
+      "text": "Trample (This creature can deal excess combat damage to the player or planeswalker it's attacking.)",
+      "power": 6,
+      "toughness": 6,
+      "keywords": [
+       "Trample"
+      ]
+     },
+     {
+      "id": 34,
+      "name": "Plains",
+      "types": "Basic Land - Plains",
+      "text": "({T}: Add {W}.)"
+     },
+     {
+      "id": 35,
+      "name": "Mountain",
+      "types": "Basic Land - Mountain",
+      "text": "({T}: Add {R}.)",
+      "tapped": true
+     },
+     {
+      "id": 36,
+      "name": "Mountain",
+      "types": "Basic Land - Mountain",
+      "text": "({T}: Add {R}.)",
+      "tapped": true
+     },
+     {
+      "id": 37,
+      "name": "Plains",
+      "types": "Basic Land - Plains",
+      "text": "({T}: Add {W}.)",
+      "tapped": true
+     }
+    ],
+    "lands_total": 4,
+    "lands_untapped": 1,
+    "mana_available": 1,
+    "graveyard": [],
+    "graveyard_count": 0,
+    "known_hand": [
+     "Path to Exile"
+    ]
+   }
+  ],
+  "hand": [
+   {
+    "id": 1,
+    "name": "Disenchant",
+    "mana_cost": "{1}{W}",
+    "mana_value": 2,
+    "types": "Instant",
+    "oracle_text": "Destroy target artifact or enchantment."
+   },
+   {
+    "id": 2,
+    "name": "Fling",
+    "mana_cost": "{1}{R}",
+    "mana_value": 2,
+    "types": "Instant",
+    "oracle_text": "As an additional cost to cast this spell, sacrifice a creature.\\nFling deals damage equal to the sacrificed creature's power to any target."
+   },
+   {
+    "id": 3,
+    "name": "Lightning Helix",
+    "mana_cost": "{R}{W}",
+    "mana_value": 2,
+    "types": "Instant",
+    "oracle_text": "Lightning Helix deals 3 damage to any target and you gain 3 life."
+   }
+  ],
+  "stack": [],
+  "recent_log": [],
+  "log_size": 4,
+  "known_texts": {
+   "Path to Exile": "{W} [Instant] Exile target creature. Its controller may search their library for a basic land card, put that card onto the battlefield tapped, then shuffle."
+  }
+ },
+ "kind": {
+  "opponents": 1,
+  "their_life": {
+   "Chulane": 23
+  },
+  "won_by": [
+   "damage from spells and abilities"
+  ],
+  "plays": 3,
+  "questions": 8,
+  "extra_turns": 0,
+  "shuffles": 1,
+  "attack_wins": "no",
+  "forge_ai_wins_unopposed": false,
+  "random_wins_unopposed": "0/20"
+ },
+ "measure": {
+  "score": 7.8,
+  "bits": 2.9,
+  "decisions": 14,
+  "losing": 2,
+  "trapped": 0,
+  "plays": 3,
+  "forks": 4,
+  "first": [
+   4,
+   4
+  ],
+  "pages": 183,
+  "unsure": 15
+ },
+ "proof": {
+  "book": [
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Disenchant {1}{W}",
+    "of": 4,
+    "then": 1
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Disenchant",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Blood Moon (Chulane's, Battlefield)",
+    "of": 2,
+    "then": 2
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 3
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Winota's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Cast Path to Exile {W}": 4,
+     "Pass priority": 86
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Path to Exile",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "if": {
+     "Colossal Dreadmaw 6/6 (yours, Battlefield)": 5,
+     "Hellrider 3/3 (Winota's, Battlefield)": 64,
+     "Serra Angel 4/4 (Winota's, Battlefield)": 75
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 6
+   },
+   {
+    "ask": [
+     "confirm",
+     "Path to Exile",
+     "Yes or no",
+     "MAIN1"
+    ],
+    "if": {
+     "Yes": 7,
+     "No": 56
+    }
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "Path to Exile",
+     "Select a card from your library",
+     "MAIN1"
+    ],
+    "if": {
+     "Forest — Basic Land - Forest (2 copies)": 8,
+     "Island — Basic Land - Island (2 copies)": 16,
+     "Mountain — Basic Land - Mountain (2 copies)": 24,
+     "Plains — Basic Land - Plains (2 copies)": 32,
+     "Swamp — Basic Land - Swamp (2 copies)": 40,
+     "": 48
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 9
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 4,
+    "then": 10
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Fling {1}{R}, Sacrifice a creature",
+    "of": 3,
+    "then": 11
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Fling",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Chulane, 23 life",
+    "of": 5,
+    "then": 12
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "Fling",
+     "Sacrifice 1 to pay: Sacrifice a creature",
+     "MAIN1"
+    ],
+    "say": "Marit Lage — Legendary Creature - Avatar",
+    "of": 3,
+    "then": 13
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 14
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Lightning Helix {R}{W}",
+    "of": 2,
+    "then": 15
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Lightning Helix",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Chulane, 3 life",
+    "of": 4,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 17
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 4,
+    "then": 18
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Fling {1}{R}, Sacrifice a creature",
+    "of": 3,
+    "then": 19
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Fling",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Chulane, 23 life",
+    "of": 5,
+    "then": 20
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "Fling",
+     "Sacrifice 1 to pay: Sacrifice a creature",
+     "MAIN1"
+    ],
+    "say": "Marit Lage — Legendary Creature - Avatar",
+    "of": 3,
+    "then": 21
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 22
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Lightning Helix {R}{W}",
+    "of": 2,
+    "then": 23
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Lightning Helix",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Chulane, 3 life",
+    "of": 4,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 25
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 4,
+    "then": 26
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Fling {1}{R}, Sacrifice a creature",
+    "of": 3,
+    "then": 27
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Fling",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Chulane, 23 life",
+    "of": 5,
+    "then": 28
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "Fling",
+     "Sacrifice 1 to pay: Sacrifice a creature",
+     "MAIN1"
+    ],
+    "say": "Marit Lage — Legendary Creature - Avatar",
+    "of": 3,
+    "then": 29
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 30
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Lightning Helix {R}{W}",
+    "of": 2,
+    "then": 31
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Lightning Helix",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Chulane, 3 life",
+    "of": 4,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 33
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 4,
+    "then": 34
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Fling {1}{R}, Sacrifice a creature",
+    "of": 3,
+    "then": 35
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Fling",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Chulane, 23 life",
+    "of": 5,
+    "then": 36
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "Fling",
+     "Sacrifice 1 to pay: Sacrifice a creature",
+     "MAIN1"
+    ],
+    "say": "Marit Lage — Legendary Creature - Avatar",
+    "of": 3,
+    "then": 37
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 38
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Lightning Helix {R}{W}",
+    "of": 2,
+    "then": 39
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Lightning Helix",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Chulane, 3 life",
+    "of": 4,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 41
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 4,
+    "then": 42
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Fling {1}{R}, Sacrifice a creature",
+    "of": 3,
+    "then": 43
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Fling",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Chulane, 23 life",
+    "of": 5,
+    "then": 44
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "Fling",
+     "Sacrifice 1 to pay: Sacrifice a creature",
+     "MAIN1"
+    ],
+    "say": "Marit Lage — Legendary Creature - Avatar",
+    "of": 3,
+    "then": 45
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 46
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Lightning Helix {R}{W}",
+    "of": 2,
+    "then": 47
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Lightning Helix",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Chulane, 3 life",
+    "of": 4,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 49
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 4,
+    "then": 50
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Fling {1}{R}, Sacrifice a creature",
+    "of": 3,
+    "then": 51
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Fling",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Chulane, 23 life",
+    "of": 5,
+    "then": 52
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "Fling",
+     "Sacrifice 1 to pay: Sacrifice a creature",
+     "MAIN1"
+    ],
+    "say": "Marit Lage — Legendary Creature - Avatar",
+    "of": 3,
+    "then": 53
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 54
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Lightning Helix {R}{W}",
+    "of": 2,
+    "then": 55
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Lightning Helix",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Chulane, 3 life",
+    "of": 4,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 57
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 4,
+    "then": 58
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Fling {1}{R}, Sacrifice a creature",
+    "of": 3,
+    "then": 59
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Fling",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Chulane, 23 life",
+    "of": 5,
+    "then": 60
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "Fling",
+     "Sacrifice 1 to pay: Sacrifice a creature",
+     "MAIN1"
+    ],
+    "say": "Marit Lage — Legendary Creature - Avatar",
+    "of": 3,
+    "then": 61
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 62
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Lightning Helix {R}{W}",
+    "of": 2,
+    "then": 63
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Lightning Helix",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Chulane, 3 life",
+    "of": 4,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 65
+   },
+   {
+    "ask": [
+     "confirm",
+     "Path to Exile",
+     "Yes or no",
+     "MAIN1"
+    ],
+    "say": "Yes",
+    "of": 2,
+    "then": 66
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "Path to Exile",
+     "Select a card from your library",
+     "MAIN1"
+    ],
+    "say": "Mountain — Basic Land - Mountain",
+    "of": 3,
+    "then": 67
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 68
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 4,
+    "then": 69
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Fling {1}{R}, Sacrifice a creature",
+    "of": 3,
+    "then": 70
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Fling",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Chulane, 23 life",
+    "of": 5,
+    "then": 71
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "Fling",
+     "Sacrifice 1 to pay: Sacrifice a creature",
+     "MAIN1"
+    ],
+    "say": "Marit Lage — Legendary Creature - Avatar",
+    "of": 2,
+    "then": 72
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 73
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Lightning Helix {R}{W}",
+    "of": 2,
+    "then": 74
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Lightning Helix",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Chulane, 3 life",
+    "of": 4,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 76
+   },
+   {
+    "ask": [
+     "confirm",
+     "Path to Exile",
+     "Yes or no",
+     "MAIN1"
+    ],
+    "say": "Yes",
+    "of": 2,
+    "then": 77
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "Path to Exile",
+     "Select a card from your library",
+     "MAIN1"
+    ],
+    "say": "Mountain — Basic Land - Mountain",
+    "of": 3,
+    "then": 78
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 79
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 4,
+    "then": 80
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Fling {1}{R}, Sacrifice a creature",
+    "of": 3,
+    "then": 81
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Fling",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Chulane, 23 life",
+    "of": 5,
+    "then": 82
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "Fling",
+     "Sacrifice 1 to pay: Sacrifice a creature",
+     "MAIN1"
+    ],
+    "say": "Marit Lage — Legendary Creature - Avatar",
+    "of": 2,
+    "then": 83
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 84
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Lightning Helix {R}{W}",
+    "of": 2,
+    "then": 85
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Lightning Helix",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Chulane, 3 life",
+    "of": 4,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 4,
+    "then": 87
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Winota's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Cast Path to Exile {W}": 88,
+     "Pass priority": 140
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Path to Exile",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "if": {
+     "Colossal Dreadmaw 6/6 (yours, Battlefield)": 89,
+     "Hellrider 3/3 (Winota's, Battlefield)": 134,
+     "Serra Angel 4/4 (Winota's, Battlefield)": 137
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 4,
+    "then": 90
+   },
+   {
+    "ask": [
+     "confirm",
+     "Path to Exile",
+     "Yes or no",
+     "MAIN1"
+    ],
+    "if": {
+     "Yes": 91,
+     "No": 57
+    }
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "Path to Exile",
+     "Select a card from your library",
+     "MAIN1"
+    ],
+    "if": {
+     "Forest — Basic Land - Forest (2 copies)": 92,
+     "Island — Basic Land - Island (2 copies)": 99,
+     "Mountain — Basic Land - Mountain (2 copies)": 106,
+     "Plains — Basic Land - Plains (2 copies)": 113,
+     "Swamp — Basic Land - Swamp (2 copies)": 120,
+     "": 127
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 4,
+    "then": 93
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Fling {1}{R}, Sacrifice a creature",
+    "of": 3,
+    "then": 94
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Fling",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Chulane, 23 life",
+    "of": 5,
+    "then": 95
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "Fling",
+     "Sacrifice 1 to pay: Sacrifice a creature",
+     "MAIN1"
+    ],
+    "say": "Marit Lage — Legendary Creature - Avatar",
+    "of": 3,
+    "then": 96
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 97
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Lightning Helix {R}{W}",
+    "of": 2,
+    "then": 98
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Lightning Helix",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Chulane, 3 life",
+    "of": 4,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 4,
+    "then": 100
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Fling {1}{R}, Sacrifice a creature",
+    "of": 3,
+    "then": 101
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Fling",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Chulane, 23 life",
+    "of": 5,
+    "then": 102
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "Fling",
+     "Sacrifice 1 to pay: Sacrifice a creature",
+     "MAIN1"
+    ],
+    "say": "Marit Lage — Legendary Creature - Avatar",
+    "of": 3,
+    "then": 103
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 104
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Lightning Helix {R}{W}",
+    "of": 2,
+    "then": 105
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Lightning Helix",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Chulane, 3 life",
+    "of": 4,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 4,
+    "then": 107
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Fling {1}{R}, Sacrifice a creature",
+    "of": 3,
+    "then": 108
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Fling",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Chulane, 23 life",
+    "of": 5,
+    "then": 109
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "Fling",
+     "Sacrifice 1 to pay: Sacrifice a creature",
+     "MAIN1"
+    ],
+    "say": "Marit Lage — Legendary Creature - Avatar",
+    "of": 3,
+    "then": 110
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 111
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Lightning Helix {R}{W}",
+    "of": 2,
+    "then": 112
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Lightning Helix",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Chulane, 3 life",
+    "of": 4,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 4,
+    "then": 114
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Fling {1}{R}, Sacrifice a creature",
+    "of": 3,
+    "then": 115
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Fling",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Chulane, 23 life",
+    "of": 5,
+    "then": 116
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "Fling",
+     "Sacrifice 1 to pay: Sacrifice a creature",
+     "MAIN1"
+    ],
+    "say": "Marit Lage — Legendary Creature - Avatar",
+    "of": 3,
+    "then": 117
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 118
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Lightning Helix {R}{W}",
+    "of": 2,
+    "then": 119
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Lightning Helix",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Chulane, 3 life",
+    "of": 4,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 4,
+    "then": 121
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Fling {1}{R}, Sacrifice a creature",
+    "of": 3,
+    "then": 122
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Fling",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Chulane, 23 life",
+    "of": 5,
+    "then": 123
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "Fling",
+     "Sacrifice 1 to pay: Sacrifice a creature",
+     "MAIN1"
+    ],
+    "say": "Marit Lage — Legendary Creature - Avatar",
+    "of": 3,
+    "then": 124
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 125
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Lightning Helix {R}{W}",
+    "of": 2,
+    "then": 126
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Lightning Helix",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Chulane, 3 life",
+    "of": 4,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 4,
+    "then": 128
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Fling {1}{R}, Sacrifice a creature",
+    "of": 3,
+    "then": 129
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Fling",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Chulane, 23 life",
+    "of": 5,
+    "then": 130
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "Fling",
+     "Sacrifice 1 to pay: Sacrifice a creature",
+     "MAIN1"
+    ],
+    "say": "Marit Lage — Legendary Creature - Avatar",
+    "of": 3,
+    "then": 131
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 132
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Lightning Helix {R}{W}",
+    "of": 2,
+    "then": 133
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Lightning Helix",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Chulane, 3 life",
+    "of": 4,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 4,
+    "then": 135
+   },
+   {
+    "ask": [
+     "confirm",
+     "Path to Exile",
+     "Yes or no",
+     "MAIN1"
+    ],
+    "say": "Yes",
+    "of": 2,
+    "then": 136
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "Path to Exile",
+     "Select a card from your library",
+     "MAIN1"
+    ],
+    "say": "Mountain — Basic Land - Mountain",
+    "of": 3,
+    "then": 68
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 4,
+    "then": 138
+   },
+   {
+    "ask": [
+     "confirm",
+     "Path to Exile",
+     "Yes or no",
+     "MAIN1"
+    ],
+    "say": "Yes",
+    "of": 2,
+    "then": 139
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "Path to Exile",
+     "Select a card from your library",
+     "MAIN1"
+    ],
+    "say": "Mountain — Basic Land - Mountain",
+    "of": 3,
+    "then": 79
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Fling {1}{R}, Sacrifice a creature",
+    "of": 3,
+    "then": 141
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Fling",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Chulane, 23 life",
+    "of": 6,
+    "then": 142
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "Fling",
+     "Sacrifice 1 to pay: Sacrifice a creature",
+     "MAIN1"
+    ],
+    "say": "Marit Lage — Legendary Creature - Avatar",
+    "of": 3,
+    "then": 143
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 144
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Winota's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Cast Path to Exile {W}": 145,
+     "Pass priority": 173
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Path to Exile",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "if": {
+     "Colossal Dreadmaw 6/6 (yours, Battlefield)": 146,
+     "Hellrider 3/3 (Winota's, Battlefield)": 167,
+     "Serra Angel 4/4 (Winota's, Battlefield)": 170
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 147
+   },
+   {
+    "ask": [
+     "confirm",
+     "Path to Exile",
+     "Yes or no",
+     "MAIN1"
+    ],
+    "if": {
+     "Yes": 148,
+     "No": 61
+    }
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "Path to Exile",
+     "Select a card from your library",
+     "MAIN1"
+    ],
+    "if": {
+     "Forest — Basic Land - Forest (2 copies)": 149,
+     "Island — Basic Land - Island (2 copies)": 152,
+     "Mountain — Basic Land - Mountain (2 copies)": 155,
+     "Plains — Basic Land - Plains (2 copies)": 158,
+     "Swamp — Basic Land - Swamp (2 copies)": 161,
+     "": 164
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 150
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Lightning Helix {R}{W}",
+    "of": 2,
+    "then": 151
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Lightning Helix",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Chulane, 3 life",
+    "of": 4,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 153
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Lightning Helix {R}{W}",
+    "of": 2,
+    "then": 154
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Lightning Helix",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Chulane, 3 life",
+    "of": 4,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 156
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Lightning Helix {R}{W}",
+    "of": 2,
+    "then": 157
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Lightning Helix",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Chulane, 3 life",
+    "of": 4,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 159
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Lightning Helix {R}{W}",
+    "of": 2,
+    "then": 160
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Lightning Helix",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Chulane, 3 life",
+    "of": 4,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 162
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Lightning Helix {R}{W}",
+    "of": 2,
+    "then": 163
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Lightning Helix",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Chulane, 3 life",
+    "of": 4,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 165
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Lightning Helix {R}{W}",
+    "of": 2,
+    "then": 166
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Lightning Helix",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Chulane, 3 life",
+    "of": 4,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 168
+   },
+   {
+    "ask": [
+     "confirm",
+     "Path to Exile",
+     "Yes or no",
+     "MAIN1"
+    ],
+    "say": "Yes",
+    "of": 2,
+    "then": 169
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "Path to Exile",
+     "Select a card from your library",
+     "MAIN1"
+    ],
+    "say": "Mountain — Basic Land - Mountain",
+    "of": 3,
+    "then": 72
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 171
+   },
+   {
+    "ask": [
+     "confirm",
+     "Path to Exile",
+     "Yes or no",
+     "MAIN1"
+    ],
+    "say": "Yes",
+    "of": 2,
+    "then": 172
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "Path to Exile",
+     "Select a card from your library",
+     "MAIN1"
+    ],
+    "say": "Mountain — Basic Land - Mountain",
+    "of": 3,
+    "then": 83
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Lightning Helix {R}{W}",
+    "of": 2,
+    "then": 174
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Lightning Helix",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Chulane, 3 life",
+    "of": 5,
+    "then": 175
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Winota's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Cast Path to Exile {W}": 176,
+     "Pass priority": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Path to Exile",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "if": {
+     "Colossal Dreadmaw 6/6 (yours, Battlefield)": 177,
+     "Hellrider 3/3 (Winota's, Battlefield)": 179,
+     "Serra Angel 4/4 (Winota's, Battlefield)": 181
+    }
+   },
+   {
+    "ask": [
+     "confirm",
+     "Path to Exile",
+     "Yes or no",
+     "MAIN1"
+    ],
+    "if": {
+     "Yes": 178,
+     "No": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "Path to Exile",
+     "Select a card from your library",
+     "MAIN1"
+    ],
+    "if": {
+     "Forest — Basic Land - Forest (2 copies)": -1,
+     "Island — Basic Land - Island (2 copies)": -1,
+     "Mountain — Basic Land - Mountain (2 copies)": -1,
+     "Plains — Basic Land - Plains (2 copies)": -1,
+     "Swamp — Basic Land - Swamp (2 copies)": -1,
+     "": -1
+    }
+   },
+   {
+    "ask": [
+     "confirm",
+     "Path to Exile",
+     "Yes or no",
+     "MAIN1"
+    ],
+    "say": "Yes",
+    "of": 2,
+    "then": 180
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "Path to Exile",
+     "Select a card from your library",
+     "MAIN1"
+    ],
+    "say": "Mountain — Basic Land - Mountain",
+    "of": 3,
+    "then": -1
+   },
+   {
+    "ask": [
+     "confirm",
+     "Path to Exile",
+     "Yes or no",
+     "MAIN1"
+    ],
+    "say": "Yes",
+    "of": 2,
+    "then": 182
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "Path to Exile",
+     "Select a card from your library",
+     "MAIN1"
+    ],
+    "say": "Mountain — Basic Land - Mountain",
+    "of": 3,
+    "then": -1
+   }
+  ],
+  "cards": [
+   "Disenchant",
+   "Fling",
+   "Lightning Helix",
+   "Path to Exile"
+  ],
+  "library": "shown",
+  "runs": 111,
+  "opponents_questions": 16,
+  "whole": true
+ },
+ "source": {
+  "designed": "Under the Moon",
+  "by": "claude"
+ },
+ "position": {
+  "names": [
+   "Winota",
+   "Chulane"
+  ],
+  "round": 6,
+  "board": [
+   "activeplayer=p0",
+   "activephase=MAIN1",
+   "p0life=6",
+   "p0battlefield=Plains;Plains;Plains;Plains;Mountain;Mountain;Mountain;Dark Depths;Hellrider;Serra Angel",
+   "p0hand=Disenchant;Fling;Lightning Helix",
+   "p0graveyard=",
+   "p0library=Plains;Mountain;Plains",
+   "p0exile=",
+   "p1life=23",
+   "p1battlefield=Blood Moon;Ghostly Prison;Colossal Dreadmaw;Plains;Mountain|Tapped;Mountain|Tapped;Plains|Tapped",
+   "p1hand=Path to Exile",
+   "p1graveyard=",
+   "p1library=Plains;Island;Swamp;Mountain;Forest;Plains;Island;Swamp;Mountain;Forest",
+   "p1exile=",
+   "p0command=Winota, Joiner of Forces|IsCommander",
+   "p1command=Chulane, Teller of Tales|IsCommander"
+  ],
+  "copies": [],
+  "commander_damage": [],
+  "commander_casts": [
+   {
+    "owner": 0,
+    "commander": "Winota, Joiner of Forces",
+    "n": 4
+   },
+   {
+    "owner": 1,
+    "commander": "Chulane, Teller of Tales",
+    "n": 4
+   }
+  ]
+ }
+}

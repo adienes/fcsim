@@ -1,0 +1,527 @@
+{
+ "id": "the-other-side-812a0",
+ "scored": "won if the game is won before an opponent takes a turn, or by its draw from an empty library",
+ "to_move": "Mizzix of the Izmagnus",
+ "commander": [
+  "Mizzix of the Izmagnus"
+ ],
+ "theme": "The Other Side",
+ "shown": {
+  "hands": true,
+  "library": true
+ },
+ "view": {
+  "turn": 2,
+  "round": 6,
+  "phase": "UPKEEP",
+  "active_player": "Mizzix of the Izmagnus",
+  "priority_player": "Mizzix of the Izmagnus",
+  "viewer": "Mizzix of the Izmagnus",
+  "is_your_turn": true,
+  "players": [
+   {
+    "name": "Mizzix of the Izmagnus",
+    "life": 9,
+    "alive": true,
+    "hand_count": 3,
+    "library_count": 2,
+    "lands_played_this_turn": 0,
+    "max_land_plays": 1,
+    "command_zone": [
+     {
+      "id": 11,
+      "name": "Mizzix of the Izmagnus",
+      "mana_cost": "{2}{U}{R}",
+      "mana_value": 4,
+      "types": "Legendary Creature - Goblin Wizard",
+      "is_commander": true,
+      "times_cast": 4,
+      "text": "Whenever you cast an instant or sorcery spell with mana value greater than the number of experience counters you have, you get an experience counter.\\nInstant and sorcery spells you cast cost {1} less to cast for each experience counter you have."
+     }
+    ],
+    "battlefield": [
+     {
+      "id": 6,
+      "name": "Mirror Universe",
+      "types": "Artifact",
+      "text": "{T}, Sacrifice Mirror Universe: Exchange life totals with target opponent. Activate only during your upkeep."
+     },
+     {
+      "id": 7,
+      "name": "City of Brass",
+      "types": "Land",
+      "text": "Whenever City of Brass becomes tapped, it deals 1 damage to you.\\n{T}: Add one mana of any color."
+     },
+     {
+      "id": 8,
+      "name": "Mana Confluence",
+      "types": "Land",
+      "text": "{T}, Pay 1 life: Add one mana of any color."
+     },
+     {
+      "id": 9,
+      "name": "Mountain",
+      "types": "Basic Land - Mountain",
+      "text": "({T}: Add {R}.)"
+     },
+     {
+      "id": 10,
+      "name": "Mountain",
+      "types": "Basic Land - Mountain",
+      "text": "({T}: Add {R}.)"
+     }
+    ],
+    "lands_total": 4,
+    "lands_untapped": 4,
+    "mana_available": 4,
+    "mana_sources": [
+     "City of Brass: {T}: Add one mana of any color.",
+     "Mana Confluence: {T}, Pay 1 life: Add one mana of any color.",
+     "Mountain: {T}: Add {R}.",
+     "Mountain: {T}: Add {R}."
+    ],
+    "graveyard": [],
+    "graveyard_count": 0,
+    "known_library": [
+     {
+      "name": "Plains",
+      "from_top": 1
+     },
+     {
+      "name": "Mountain",
+      "from_bottom": 1
+     }
+    ]
+   },
+   {
+    "name": "Prosper",
+    "life": 25,
+    "alive": true,
+    "hand_count": 1,
+    "library_count": 1,
+    "lands_played_this_turn": 0,
+    "max_land_plays": 1,
+    "command_zone": [
+     {
+      "id": 21,
+      "name": "Prosper, Tome-Bound",
+      "mana_cost": "{2}{B}{R}",
+      "mana_value": 4,
+      "types": "Legendary Creature - Tiefling Warlock",
+      "is_commander": true,
+      "times_cast": 4,
+      "text": "Deathtouch\\nMystic Arcanum — At the beginning of your end step, exile the top card of your library. Until the end of your next turn, you may play that card.\\nPact Boon — Whenever you play a card from exile, create a Treasure token."
+     }
+    ],
+    "battlefield": [
+     {
+      "id": 16,
+      "name": "Plains",
+      "types": "Basic Land - Plains",
+      "text": "({T}: Add {W}.)"
+     },
+     {
+      "id": 17,
+      "name": "Plains",
+      "types": "Basic Land - Plains",
+      "text": "({T}: Add {W}.)"
+     },
+     {
+      "id": 18,
+      "name": "Colossal Dreadmaw",
+      "types": "Creature - Dinosaur",
+      "text": "Trample (This creature can deal excess combat damage to the player or planeswalker it's attacking.)",
+      "power": 6,
+      "toughness": 6,
+      "keywords": [
+       "Trample"
+      ]
+     },
+     {
+      "id": 19,
+      "name": "Serra Angel",
+      "types": "Creature - Angel",
+      "text": "Flying, vigilance",
+      "power": 4,
+      "toughness": 4,
+      "keywords": [
+       "Flying",
+       "Vigilance"
+      ]
+     },
+     {
+      "id": 20,
+      "name": "Horned Turtle",
+      "types": "Creature - Turtle",
+      "power": 1,
+      "toughness": 4
+     }
+    ],
+    "lands_total": 2,
+    "lands_untapped": 2,
+    "mana_available": 2,
+    "graveyard": [],
+    "graveyard_count": 0,
+    "known_hand": [
+     "Disenchant"
+    ]
+   }
+  ],
+  "hand": [
+   {
+    "id": 1,
+    "name": "Lightning Bolt",
+    "mana_cost": "{R}",
+    "mana_value": 1,
+    "types": "Instant",
+    "oracle_text": "Lightning Bolt deals 3 damage to any target."
+   },
+   {
+    "id": 2,
+    "name": "Shock",
+    "mana_cost": "{R}",
+    "mana_value": 1,
+    "types": "Instant",
+    "oracle_text": "Shock deals 2 damage to any target."
+   },
+   {
+    "id": 3,
+    "name": "Lava Dart",
+    "mana_cost": "{R}",
+    "mana_value": 1,
+    "types": "Instant",
+    "oracle_text": "Lava Dart deals 1 damage to any target.\\nFlashback—Sacrifice a Mountain. (You may cast this card from your graveyard for its flashback cost. Then exile it.)"
+   }
+  ],
+  "stack": [],
+  "recent_log": [],
+  "log_size": 4,
+  "known_texts": {
+   "Disenchant": "{1}{W} [Instant] Destroy target artifact or enchantment."
+  }
+ },
+ "kind": {
+  "opponents": 1,
+  "their_life": {
+   "Prosper": 25
+  },
+  "won_by": [
+   "damage from spells and abilities"
+  ],
+  "plays": 7,
+  "questions": 14,
+  "extra_turns": 0,
+  "shuffles": 0,
+  "attack_wins": "no",
+  "forge_ai_wins_unopposed": false,
+  "random_wins_unopposed": "0/20"
+ },
+ "measure": {
+  "score": 0.0,
+  "bits": 0.0,
+  "decisions": 21,
+  "losing": 0,
+  "trapped": 0,
+  "plays": 7,
+  "forks": 0,
+  "first": [
+   8,
+   8
+  ],
+  "pages": 21,
+  "unsure": 23
+ },
+ "proof": {
+  "book": [
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "UPKEEP"
+    ],
+    "say": "Activate Mirror Universe: {T}, Sacrifice CARDNAME: Exchange life totals with target opponent. Activate only during your upkeep.",
+    "of": 8,
+    "then": 1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "UPKEEP"
+    ],
+    "say": "Activate City of Brass: {T}: Add one mana of any color.",
+    "of": 7,
+    "then": 2
+   },
+   {
+    "ask": [
+     "choose_entity",
+     "City of Brass",
+     "Select Mana to Produce",
+     "UPKEEP"
+    ],
+    "say": "red",
+    "of": 5,
+    "then": 3
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "UPKEEP"
+    ],
+    "say": "Cast Lightning Bolt {R}",
+    "of": 6,
+    "then": 4
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Lightning Bolt",
+     "Choose targets",
+     "UPKEEP"
+    ],
+    "say": "Mizzix of the Izmagnus (you), 9 life",
+    "of": 5,
+    "then": 5
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "UPKEEP"
+    ],
+    "say": "Activate Mana Confluence: {T}, Pay 1 life: Add one mana of any color.",
+    "of": 5,
+    "then": 6
+   },
+   {
+    "ask": [
+     "choose_entity",
+     "Mana Confluence",
+     "Select Mana to Produce",
+     "UPKEEP"
+    ],
+    "say": "red",
+    "of": 5,
+    "then": 7
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "UPKEEP"
+    ],
+    "say": "Cast Shock {R}",
+    "of": 4,
+    "then": 8
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Shock",
+     "Choose targets",
+     "UPKEEP"
+    ],
+    "say": "Mizzix of the Izmagnus (you), 8 life",
+    "of": 5,
+    "then": 9
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "UPKEEP"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 10
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "UPKEEP"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 11
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "UPKEEP"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 12
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "UPKEEP"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 13
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "UPKEEP"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 14
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority (go on to the next step)",
+    "of": 4,
+    "then": 15
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 16
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Cast Lava Dart {R}",
+    "of": 4,
+    "then": 17
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Lava Dart",
+     "Choose targets",
+     "MAIN2"
+    ],
+    "say": "Prosper, 2 life",
+    "of": 5,
+    "then": 18
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Cast Lava Dart {0}, Sacrifice a Mountain from graveyard",
+    "of": 4,
+    "then": 19
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Lava Dart",
+     "Choose targets",
+     "MAIN2"
+    ],
+    "say": "Prosper, 1 life",
+    "of": 5,
+    "then": 20
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "Lava Dart",
+     "Sacrifice 1 to pay: Sacrifice a Mountain",
+     "MAIN2"
+    ],
+    "say": "Mountain — Basic Land - Mountain [tapped]",
+    "of": 2,
+    "then": -1
+   }
+  ],
+  "cards": [
+   "City of Brass",
+   "Lava Dart",
+   "Lightning Bolt",
+   "Mana Confluence",
+   "Mirror Universe",
+   "Shock"
+  ],
+  "library": "shown",
+  "runs": 3,
+  "opponents_questions": 0,
+  "whole": true
+ },
+ "source": {
+  "designed": "The Other Side",
+  "by": "claude"
+ },
+ "position": {
+  "names": [
+   "Mizzix of the Izmagnus",
+   "Prosper"
+  ],
+  "round": 6,
+  "board": [
+   "activeplayer=p0",
+   "turn=2",
+   "activephase=UNTAP",
+   "activephaseadvance=UPKEEP",
+   "p0life=9",
+   "p0battlefield=Mirror Universe;City of Brass;Mana Confluence;Mountain;Mountain",
+   "p0hand=Lightning Bolt;Shock;Lava Dart",
+   "p0graveyard=",
+   "p0library=Plains;Mountain",
+   "p0exile=",
+   "p1life=25",
+   "p1battlefield=Plains;Plains;Colossal Dreadmaw;Serra Angel;Horned Turtle",
+   "p1hand=Disenchant",
+   "p1graveyard=",
+   "p1library=Plains",
+   "p1exile=",
+   "p0command=Mizzix of the Izmagnus|IsCommander",
+   "p1command=Prosper, Tome-Bound|IsCommander"
+  ],
+  "copies": [],
+  "commander_damage": [],
+  "commander_casts": [
+   {
+    "owner": 0,
+    "commander": "Mizzix of the Izmagnus",
+    "n": 4
+   },
+   {
+    "owner": 1,
+    "commander": "Prosper, Tome-Bound",
+    "n": 4
+   }
+  ],
+  "tap_by_hand": true
+ }
+}

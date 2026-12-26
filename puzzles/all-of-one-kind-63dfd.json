@@ -1,0 +1,535 @@
+{
+ "id": "all-of-one-kind-63dfd",
+ "scored": "won if the game is won before an opponent takes a turn, or by its draw from an empty library",
+ "to_move": "Rafiq of the Many",
+ "commander": [
+  "Rafiq of the Many"
+ ],
+ "theme": "All of One Kind",
+ "shown": {
+  "hands": true,
+  "library": true
+ },
+ "view": {
+  "turn": 1,
+  "round": 6,
+  "phase": "MAIN1",
+  "active_player": "Rafiq of the Many",
+  "priority_player": "Rafiq of the Many",
+  "viewer": "Rafiq of the Many",
+  "is_your_turn": true,
+  "players": [
+   {
+    "name": "Rafiq of the Many",
+    "life": 5,
+    "alive": true,
+    "hand_count": 2,
+    "library_count": 4,
+    "lands_played_this_turn": 0,
+    "max_land_plays": 1,
+    "command_zone": [
+     {
+      "id": 18,
+      "name": "Rafiq of the Many",
+      "mana_cost": "{1}{G}{W}{U}",
+      "mana_value": 4,
+      "types": "Legendary Creature - Human Knight",
+      "is_commander": true,
+      "times_cast": 4,
+      "text": "Exalted (Whenever a creature you control attacks alone, that creature gets +1/+1 until end of turn.)\\nWhenever a creature you control attacks alone, it gains double strike until end of turn."
+     }
+    ],
+    "battlefield": [
+     {
+      "id": 9,
+      "name": "Island",
+      "types": "Basic Land - Island",
+      "text": "({T}: Add {U}.)"
+     },
+     {
+      "id": 10,
+      "name": "Island",
+      "types": "Basic Land - Island",
+      "text": "({T}: Add {U}.)"
+     },
+     {
+      "id": 11,
+      "name": "Plains",
+      "types": "Basic Land - Plains",
+      "text": "({T}: Add {W}.)"
+     },
+     {
+      "id": 12,
+      "name": "Plains",
+      "types": "Basic Land - Plains",
+      "text": "({T}: Add {W}.)"
+     },
+     {
+      "id": 13,
+      "name": "Forest",
+      "types": "Basic Land - Forest",
+      "text": "({T}: Add {G}.)"
+     },
+     {
+      "id": 14,
+      "name": "Forest",
+      "types": "Basic Land - Forest",
+      "text": "({T}: Add {G}.)"
+     },
+     {
+      "id": 15,
+      "name": "Kalonian Hydra",
+      "types": "Creature - Hydra",
+      "text": "Trample\\nKalonian Hydra enters with four +1/+1 counters on it.\\nWhenever Kalonian Hydra attacks, double the number of +1/+1 counters on each creature you control.",
+      "power": 4,
+      "toughness": 4,
+      "keywords": [
+       "Trample"
+      ],
+      "counters": {
+       "+1/+1": 4
+      }
+     },
+     {
+      "id": 16,
+      "name": "Scavenging Ooze",
+      "types": "Creature - Ooze",
+      "text": "{G}: Exile target card from a graveyard. If it was a creature card, put a +1/+1 counter on Scavenging Ooze and you gain 1 life.",
+      "power": 3,
+      "toughness": 3,
+      "counters": {
+       "+1/+1": 1
+      }
+     },
+     {
+      "id": 17,
+      "name": "Walking Ballista",
+      "types": "Artifact Creature - Construct",
+      "text": "Walking Ballista enters with X +1/+1 counters on it.\\n{4}: Put a +1/+1 counter on Walking Ballista.\\nRemove a +1/+1 counter from Walking Ballista: It deals 1 damage to any target.",
+      "power": 2,
+      "toughness": 2,
+      "sick": true,
+      "counters": {
+       "+1/+1": 2
+      }
+     }
+    ],
+    "lands_total": 6,
+    "lands_untapped": 6,
+    "mana_available": 6,
+    "mana_sources": [
+     "Island: {T}: Add {U}.",
+     "Island: {T}: Add {U}.",
+     "Plains: {T}: Add {W}.",
+     "Plains: {T}: Add {W}.",
+     "Forest: {T}: Add {G}.",
+     "Forest: {T}: Add {G}."
+    ],
+    "graveyard": [
+     "Llanowar Elves",
+     "Cultivate"
+    ],
+    "graveyard_details": [
+     {
+      "name": "Llanowar Elves",
+      "types": "Creature - Elf Druid",
+      "mana_value": 1
+     },
+     {
+      "name": "Cultivate",
+      "types": "Sorcery",
+      "mana_value": 3
+     }
+    ],
+    "graveyard_count": 2,
+    "known_library": [
+     {
+      "name": "Forest",
+      "from_top": 1
+     },
+     {
+      "name": "Forest",
+      "from_bottom": 1
+     },
+     {
+      "name": "Island",
+      "from_top": 2
+     },
+     {
+      "name": "Plains",
+      "from_bottom": 2
+     }
+    ]
+   },
+   {
+    "name": "Talrand",
+    "life": 30,
+    "alive": true,
+    "hand_count": 0,
+    "library_count": 10,
+    "lands_played_this_turn": 0,
+    "max_land_plays": 1,
+    "command_zone": [
+     {
+      "id": 38,
+      "name": "Talrand, Sky Summoner",
+      "mana_cost": "{2}{U}{U}",
+      "mana_value": 4,
+      "types": "Legendary Creature - Merfolk Wizard",
+      "is_commander": true,
+      "times_cast": 4,
+      "text": "Whenever you cast an instant or sorcery spell, create a 2/2 blue Drake creature token with flying."
+     }
+    ],
+    "battlefield": [
+     {
+      "id": 32,
+      "name": "Colossal Dreadmaw",
+      "types": "Creature - Dinosaur",
+      "text": "Trample (This creature can deal excess combat damage to the player or planeswalker it's attacking.)",
+      "power": 6,
+      "toughness": 6,
+      "keywords": [
+       "Trample"
+      ]
+     },
+     {
+      "id": 33,
+      "name": "Serra Angel",
+      "types": "Creature - Angel",
+      "text": "Flying, vigilance",
+      "power": 4,
+      "toughness": 4,
+      "keywords": [
+       "Flying",
+       "Vigilance"
+      ]
+     },
+     {
+      "id": 34,
+      "name": "Stormbreath Dragon",
+      "types": "Creature - Dragon",
+      "text": "Flying, haste, protection from white\\n{5}{R}{R}: Monstrosity 3. (If this creature isn't monstrous, put three +1/+1 counters on it and it becomes monstrous.)\\nWhen Stormbreath Dragon becomes monstrous, it deals damage to each opponent equal to the number of cards in that player's hand.",
+      "power": 4,
+      "toughness": 4,
+      "keywords": [
+       "Flying",
+       "Haste",
+       "Protection from from white"
+      ]
+     },
+     {
+      "id": 35,
+      "name": "Horned Turtle",
+      "types": "Creature - Turtle",
+      "power": 1,
+      "toughness": 4
+     },
+     {
+      "id": 36,
+      "name": "Mountain",
+      "types": "Basic Land - Mountain",
+      "text": "({T}: Add {R}.)"
+     },
+     {
+      "id": 37,
+      "name": "Forest",
+      "types": "Basic Land - Forest",
+      "text": "({T}: Add {G}.)"
+     }
+    ],
+    "lands_total": 2,
+    "lands_untapped": 2,
+    "mana_available": 2,
+    "graveyard": [
+     "Grizzly Bears"
+    ],
+    "graveyard_details": [
+     {
+      "name": "Grizzly Bears",
+      "types": "Creature - Bear",
+      "mana_value": 2
+     }
+    ],
+    "graveyard_count": 1
+   }
+  ],
+  "hand": [
+   {
+    "id": 1,
+    "name": "Mirrorweave",
+    "mana_cost": "{2}{W/U}{W/U}",
+    "mana_value": 4,
+    "types": "Instant",
+    "oracle_text": "Each other creature becomes a copy of target nonlegendary creature until end of turn."
+   },
+   {
+    "id": 2,
+    "name": "Inspiring Call",
+    "mana_cost": "{2}{G}",
+    "mana_value": 3,
+    "types": "Instant",
+    "oracle_text": "Draw a card for each creature you control with a +1/+1 counter on it. Those creatures gain indestructible until end of turn."
+   }
+  ],
+  "stack": [],
+  "recent_log": [],
+  "log_size": 5,
+  "known_texts": {
+   "Llanowar Elves": "{G} [Creature - Elf Druid 1/1] {T}: Add {G}.",
+   "Cultivate": "{2}{G} [Sorcery] Search your library for up to two basic land cards, reveal those cards, put one onto the battlefield tapped and the other into your hand, then shuffle.",
+   "Grizzly Bears": "{1}{G} [Creature - Bear 2/2] "
+  }
+ },
+ "kind": {
+  "opponents": 1,
+  "their_life": {
+   "Talrand": 30
+  },
+  "won_by": [
+   "combat damage"
+  ],
+  "plays": 6,
+  "questions": 10,
+  "extra_turns": 0,
+  "shuffles": 0,
+  "attack_wins": "no",
+  "forge_ai_wins_unopposed": false,
+  "random_wins_unopposed": "0/20"
+ },
+ "measure": {
+  "score": 0.0,
+  "bits": 0.0,
+  "decisions": 15,
+  "losing": 0,
+  "trapped": 0,
+  "plays": 5,
+  "forks": 0,
+  "first": [
+   6,
+   6
+  ],
+  "pages": 15
+ },
+ "proof": {
+  "book": [
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Activate Scavenging Ooze: {G}: Exile target card from a graveyard. If it was a creature card, put a +1/+1 counter on CARDNAME and you gain 1 life.",
+    "of": 6,
+    "then": 1
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Scavenging Ooze",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Grizzly Bears 2/2 (Talrand's, Graveyard)",
+    "of": 3,
+    "then": 2
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 6,
+    "then": 3
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Activate Scavenging Ooze: {G}: Exile target card from a graveyard. If it was a creature card, put a +1/+1 counter on CARDNAME and you gain 1 life.",
+    "of": 6,
+    "then": 4
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Scavenging Ooze",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Llanowar Elves 1/1 (yours, Graveyard)",
+    "of": 2,
+    "then": 5
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 4,
+    "then": 6
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Activate Walking Ballista: Remove a +1/+1 counter from CARDNAME: It deals 1 damage to any target.",
+    "of": 4,
+    "then": 7
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Walking Ballista",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Talrand, 30 life",
+    "of": 9,
+    "then": 8
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 4,
+    "then": 9
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Activate Walking Ballista: Remove a +1/+1 counter from CARDNAME: It deals 1 damage to any target.",
+    "of": 4,
+    "then": 10
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Walking Ballista",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Talrand, 29 life",
+    "of": 9,
+    "then": 11
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 12
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Mirrorweave {2}{W/U}{W/U}",
+    "of": 2,
+    "then": 13
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Mirrorweave",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Kalonian Hydra 4/4 (yours, Battlefield)",
+    "of": 5,
+    "then": 14
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Kalonian Hydra 3/3 [Trample]: Attack Talrand, 28 life, 0 untapped creature(s) / Kalonian Hydra 4/4 [Trample]: Attack Talrand, 28 life, 0 untapped creature(s)",
+    "of": 4,
+    "then": -1
+   }
+  ],
+  "cards": [
+   "Mirrorweave",
+   "Scavenging Ooze",
+   "Walking Ballista"
+  ],
+  "library": "shown",
+  "runs": 3,
+  "opponents_questions": 0,
+  "whole": true
+ },
+ "source": {
+  "designed": "All of One Kind",
+  "by": "claude"
+ },
+ "position": {
+  "names": [
+   "Rafiq of the Many",
+   "Talrand"
+  ],
+  "round": 6,
+  "board": [
+   "activeplayer=p0",
+   "activephase=MAIN1",
+   "p0life=5",
+   "p0battlefield=Island;Island;Plains;Plains;Forest;Forest;Kalonian Hydra|Counters:P1P1=4;Scavenging Ooze|Counters:P1P1=1;Walking Ballista|Counters:P1P1=2|SummonSick",
+   "p0hand=Mirrorweave;Inspiring Call",
+   "p0graveyard=Llanowar Elves;Cultivate",
+   "p0library=Forest;Island;Plains;Forest",
+   "p0exile=",
+   "p1life=30",
+   "p1battlefield=Colossal Dreadmaw;Serra Angel;Stormbreath Dragon;Horned Turtle;Mountain;Forest",
+   "p1hand=",
+   "p1graveyard=Grizzly Bears",
+   "p1library=Plains;Island;Swamp;Mountain;Forest;Plains;Island;Swamp;Mountain;Forest",
+   "p1exile=",
+   "p0command=Rafiq of the Many|IsCommander",
+   "p1command=Talrand, Sky Summoner|IsCommander"
+  ],
+  "copies": [],
+  "commander_damage": [],
+  "commander_casts": [
+   {
+    "owner": 0,
+    "commander": "Rafiq of the Many",
+    "n": 4
+   },
+   {
+    "owner": 1,
+    "commander": "Talrand, Sky Summoner",
+    "n": 4
+   }
+  ]
+ }
+}

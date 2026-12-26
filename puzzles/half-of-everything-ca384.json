@@ -1,0 +1,880 @@
+{
+ "id": "half-of-everything-ca384",
+ "scored": "won if the game is won before an opponent takes a turn, or by its draw from an empty library",
+ "to_move": "Xenagos",
+ "commander": [
+  "Xenagos, God of Revels"
+ ],
+ "theme": "Half of Everything",
+ "shown": {
+  "hands": true,
+  "library": true
+ },
+ "view": {
+  "turn": 1,
+  "round": 6,
+  "phase": "MAIN1",
+  "active_player": "Xenagos",
+  "priority_player": "Xenagos",
+  "viewer": "Xenagos",
+  "is_your_turn": true,
+  "players": [
+   {
+    "name": "Xenagos",
+    "life": 19,
+    "alive": true,
+    "hand_count": 1,
+    "library_count": 2,
+    "lands_played_this_turn": 0,
+    "max_land_plays": 1,
+    "command_zone": [
+     {
+      "id": 10,
+      "name": "Xenagos, God of Revels",
+      "mana_cost": "{3}{R}{G}",
+      "mana_value": 5,
+      "types": "Legendary Enchantment Creature - God",
+      "is_commander": true,
+      "times_cast": 4,
+      "text": "Indestructible\\nAs long as your devotion to red and green is less than seven, Xenagos isn't a creature.\\nAt the beginning of combat on your turn, another target creature you control gains haste and gets +X/+X until end of turn, where X is that creature's power."
+     }
+    ],
+    "battlefield": [
+     {
+      "id": 4,
+      "name": "Mountain",
+      "types": "Basic Land - Mountain",
+      "text": "({T}: Add {R}.)"
+     },
+     {
+      "id": 5,
+      "name": "Mountain",
+      "types": "Basic Land - Mountain",
+      "text": "({T}: Add {R}.)"
+     },
+     {
+      "id": 6,
+      "name": "City of Brass",
+      "types": "Land",
+      "text": "Whenever City of Brass becomes tapped, it deals 1 damage to you.\\n{T}: Add one mana of any color."
+     },
+     {
+      "id": 7,
+      "name": "Scalding Tarn",
+      "types": "Land",
+      "text": "{T}, Pay 1 life, Sacrifice Scalding Tarn: Search your library for an Island or Mountain card, put it onto the battlefield, then shuffle."
+     },
+     {
+      "id": 8,
+      "name": "Grove of the Burnwillows",
+      "types": "Land",
+      "text": "{T}: Add {C}.\\n{T}: Add {R} or {G}. Each opponent gains 1 life."
+     },
+     {
+      "id": 9,
+      "name": "Heartless Hidetsugu",
+      "types": "Legendary Creature - Ogre Shaman",
+      "text": "{T}: Heartless Hidetsugu deals damage to each player equal to half that player's life total, rounded down.",
+      "power": 4,
+      "toughness": 3
+     }
+    ],
+    "lands_total": 5,
+    "lands_untapped": 5,
+    "mana_available": 4,
+    "mana_sources": [
+     "Mountain: {T}: Add {R}.",
+     "Mountain: {T}: Add {R}.",
+     "City of Brass: {T}: Add one mana of any color.",
+     "Grove of the Burnwillows: {T}: Add {C}. / {T}: Add {R} or {G}."
+    ],
+    "graveyard": [],
+    "graveyard_count": 0,
+    "known_library": [
+     {
+      "name": "Mountain",
+      "from_top": 1
+     },
+     {
+      "name": "Mountain",
+      "from_bottom": 1
+     }
+    ]
+   },
+   {
+    "name": "Lathril",
+    "life": 38,
+    "alive": true,
+    "hand_count": 0,
+    "library_count": 3,
+    "lands_played_this_turn": 0,
+    "max_land_plays": 1,
+    "command_zone": [
+     {
+      "id": 20,
+      "name": "Lathril, Blade of the Elves",
+      "mana_cost": "{2}{B}{G}",
+      "mana_value": 4,
+      "types": "Legendary Creature - Elf Noble",
+      "is_commander": true,
+      "times_cast": 4,
+      "text": "Menace\\nWhenever Lathril, Blade of the Elves deals combat damage to a player, create that many 1/1 green Elf Warrior creature tokens.\\n{T}, Tap ten untapped Elves you control: Each opponent loses 10 life and you gain 10 life."
+     }
+    ],
+    "battlefield": [
+     {
+      "id": 16,
+      "name": "Arid Mesa",
+      "types": "Land",
+      "text": "{T}, Pay 1 life, Sacrifice Arid Mesa: Search your library for a Mountain or Plains card, put it onto the battlefield, then shuffle."
+     },
+     {
+      "id": 17,
+      "name": "Colossal Dreadmaw",
+      "types": "Creature - Dinosaur",
+      "text": "Trample (This creature can deal excess combat damage to the player or planeswalker it's attacking.)",
+      "power": 6,
+      "toughness": 6,
+      "keywords": [
+       "Trample"
+      ]
+     },
+     {
+      "id": 18,
+      "name": "Horned Turtle",
+      "types": "Creature - Turtle",
+      "power": 1,
+      "toughness": 4
+     },
+     {
+      "id": 19,
+      "name": "Serra Angel",
+      "types": "Creature - Angel",
+      "text": "Flying, vigilance",
+      "power": 4,
+      "toughness": 4,
+      "keywords": [
+       "Flying",
+       "Vigilance"
+      ]
+     }
+    ],
+    "lands_total": 1,
+    "lands_untapped": 1,
+    "mana_available": 0,
+    "graveyard": [],
+    "graveyard_count": 0
+   }
+  ],
+  "hand": [
+   {
+    "id": 1,
+    "name": "Furnace of Rath",
+    "mana_cost": "{1}{R}{R}{R}",
+    "mana_value": 4,
+    "types": "Enchantment",
+    "oracle_text": "If a source would deal damage to a permanent or player, it deals double that damage to that permanent or player instead."
+   }
+  ],
+  "stack": [],
+  "recent_log": [],
+  "log_size": 3
+ },
+ "kind": {
+  "opponents": 1,
+  "their_life": {
+   "Lathril": 38
+  },
+  "won_by": [
+   "damage from spells and abilities"
+  ],
+  "plays": 6,
+  "questions": 11,
+  "extra_turns": 0,
+  "shuffles": 2,
+  "attack_wins": "no",
+  "forge_ai_wins_unopposed": false,
+  "random_wins_unopposed": "0/20"
+ },
+ "measure": {
+  "score": 25.6,
+  "bits": 10.3,
+  "decisions": 14,
+  "losing": 7,
+  "trapped": 2,
+  "plays": 6,
+  "forks": 1,
+  "first": [
+   8,
+   8
+  ],
+  "pages": 54
+ },
+ "proof": {
+  "book": [
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Activate Scalding Tarn: {T}, Pay 1 life, Sacrifice CARDNAME: Search your library for a Island or Mountain card, put it onto the battlefield, then shuffle.",
+    "of": 8,
+    "then": 1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Activate Mountain: {T}: Add {R}.",
+    "of": 6,
+    "then": 2
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 6,
+    "then": 3
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Xenagos's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Activate Arid Mesa: {T}, Pay 1 life, Sacrifice CARDNAME: Search your library for a Mountain or Plains card, put it onto the battlefield, then shuffle.": 4,
+     "Pass priority": 36
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 6,
+    "then": 5
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "Arid Mesa",
+     "Select a card from your library",
+     "MAIN1"
+    ],
+    "if": {
+     "Mountain — Basic Land - Mountain (2 copies)": 6,
+     "Plains — Basic Land - Plains": 16,
+     "": 26
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 6,
+    "then": 7
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "Scalding Tarn",
+     "Select a card from your library",
+     "MAIN1"
+    ],
+    "say": "Mountain — Basic Land - Mountain (2 copies)",
+    "of": 2,
+    "then": 8
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Activate City of Brass: {T}: Add one mana of any color.",
+    "of": 7,
+    "then": 9
+   },
+   {
+    "ask": [
+     "choose_entity",
+     "City of Brass",
+     "Select Mana to Produce",
+     "MAIN1"
+    ],
+    "say": "red",
+    "of": 5,
+    "then": 10
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 5,
+    "then": 11
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Furnace of Rath {1}{R}{R}{R}",
+    "of": 6,
+    "then": 12
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 4,
+    "then": 13
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Activate Heartless Hidetsugu: {T}: CARDNAME deals damage to each player equal to half that player's life total, rounded down.",
+    "of": 4,
+    "then": 14
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Activate Grove of the Burnwillows: {T}: Add {R} or {G}.",
+    "of": 2,
+    "then": 15
+   },
+   {
+    "ask": [
+     "choose_entity",
+     "Grove of the Burnwillows",
+     "Select Mana to Produce",
+     "MAIN1"
+    ],
+    "say": "red",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 6,
+    "then": 17
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "Scalding Tarn",
+     "Select a card from your library",
+     "MAIN1"
+    ],
+    "say": "Mountain — Basic Land - Mountain (2 copies)",
+    "of": 2,
+    "then": 18
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Activate City of Brass: {T}: Add one mana of any color.",
+    "of": 7,
+    "then": 19
+   },
+   {
+    "ask": [
+     "choose_entity",
+     "City of Brass",
+     "Select Mana to Produce",
+     "MAIN1"
+    ],
+    "say": "red",
+    "of": 5,
+    "then": 20
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 5,
+    "then": 21
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Furnace of Rath {1}{R}{R}{R}",
+    "of": 6,
+    "then": 22
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 4,
+    "then": 23
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Activate Heartless Hidetsugu: {T}: CARDNAME deals damage to each player equal to half that player's life total, rounded down.",
+    "of": 4,
+    "then": 24
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Activate Grove of the Burnwillows: {T}: Add {R} or {G}.",
+    "of": 2,
+    "then": 25
+   },
+   {
+    "ask": [
+     "choose_entity",
+     "Grove of the Burnwillows",
+     "Select Mana to Produce",
+     "MAIN1"
+    ],
+    "say": "red",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 6,
+    "then": 27
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "Scalding Tarn",
+     "Select a card from your library",
+     "MAIN1"
+    ],
+    "say": "Mountain — Basic Land - Mountain (2 copies)",
+    "of": 2,
+    "then": 28
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Activate City of Brass: {T}: Add one mana of any color.",
+    "of": 7,
+    "then": 29
+   },
+   {
+    "ask": [
+     "choose_entity",
+     "City of Brass",
+     "Select Mana to Produce",
+     "MAIN1"
+    ],
+    "say": "red",
+    "of": 5,
+    "then": 30
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 5,
+    "then": 31
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Furnace of Rath {1}{R}{R}{R}",
+    "of": 6,
+    "then": 32
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 4,
+    "then": 33
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Activate Heartless Hidetsugu: {T}: CARDNAME deals damage to each player equal to half that player's life total, rounded down.",
+    "of": 4,
+    "then": 34
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Activate Grove of the Burnwillows: {T}: Add {R} or {G}.",
+    "of": 2,
+    "then": 35
+   },
+   {
+    "ask": [
+     "choose_entity",
+     "Grove of the Burnwillows",
+     "Select Mana to Produce",
+     "MAIN1"
+    ],
+    "say": "red",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "Scalding Tarn",
+     "Select a card from your library",
+     "MAIN1"
+    ],
+    "say": "Mountain — Basic Land - Mountain (2 copies)",
+    "of": 2,
+    "then": 37
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Activate City of Brass: {T}: Add one mana of any color.",
+    "of": 7,
+    "then": 38
+   },
+   {
+    "ask": [
+     "choose_entity",
+     "City of Brass",
+     "Select Mana to Produce",
+     "MAIN1"
+    ],
+    "say": "red",
+    "of": 5,
+    "then": 39
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 5,
+    "then": 40
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Xenagos's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Activate Arid Mesa: {T}, Pay 1 life, Sacrifice CARDNAME: Search your library for a Mountain or Plains card, put it onto the battlefield, then shuffle.": 41,
+     "Pass priority": 43
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 5,
+    "then": 42
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "Arid Mesa",
+     "Select a card from your library",
+     "MAIN1"
+    ],
+    "if": {
+     "Mountain — Basic Land - Mountain (2 copies)": 10,
+     "Plains — Basic Land - Plains": 20,
+     "": 30
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Furnace of Rath {1}{R}{R}{R}",
+    "of": 6,
+    "then": 44
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 4,
+    "then": 45
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Xenagos's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Activate Arid Mesa: {T}, Pay 1 life, Sacrifice CARDNAME: Search your library for a Mountain or Plains card, put it onto the battlefield, then shuffle.": 46,
+     "Pass priority": 48
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 4,
+    "then": 47
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "Arid Mesa",
+     "Select a card from your library",
+     "MAIN1"
+    ],
+    "if": {
+     "Mountain — Basic Land - Mountain (2 copies)": 12,
+     "Plains — Basic Land - Plains": 22,
+     "": 32
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Activate Heartless Hidetsugu: {T}: CARDNAME deals damage to each player equal to half that player's life total, rounded down.",
+    "of": 4,
+    "then": 49
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 50
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Xenagos's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Activate Arid Mesa: {T}, Pay 1 life, Sacrifice CARDNAME: Search your library for a Mountain or Plains card, put it onto the battlefield, then shuffle.": 51,
+     "Pass priority": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Activate Grove of the Burnwillows: {T}: Add {R} or {G}.",
+    "of": 3,
+    "then": 52
+   },
+   {
+    "ask": [
+     "choose_entity",
+     "Grove of the Burnwillows",
+     "Select Mana to Produce",
+     "MAIN1"
+    ],
+    "say": "red",
+    "of": 2,
+    "then": 53
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "Arid Mesa",
+     "Select a card from your library",
+     "MAIN1"
+    ],
+    "if": {
+     "Mountain — Basic Land - Mountain (2 copies)": -1,
+     "Plains — Basic Land - Plains": -1,
+     "": -1
+    }
+   }
+  ],
+  "cards": [
+   "Arid Mesa",
+   "City of Brass",
+   "Furnace of Rath",
+   "Grove of the Burnwillows",
+   "Heartless Hidetsugu",
+   "Mountain",
+   "Scalding Tarn"
+  ],
+  "library": "shown",
+  "runs": 39,
+  "opponents_questions": 8,
+  "whole": true
+ },
+ "source": {
+  "designed": "Half of Everything",
+  "by": "claude"
+ },
+ "position": {
+  "names": [
+   "Xenagos",
+   "Lathril"
+  ],
+  "round": 6,
+  "board": [
+   "activeplayer=p0",
+   "activephase=MAIN1",
+   "p0life=19",
+   "p0battlefield=Mountain;Mountain;City of Brass;Scalding Tarn;Grove of the Burnwillows;Heartless Hidetsugu",
+   "p0hand=Furnace of Rath",
+   "p0graveyard=",
+   "p0library=Mountain;Mountain",
+   "p0exile=",
+   "p1life=38",
+   "p1battlefield=Arid Mesa;Colossal Dreadmaw;Horned Turtle;Serra Angel",
+   "p1hand=",
+   "p1graveyard=",
+   "p1library=Mountain;Plains;Mountain",
+   "p1exile=",
+   "p0command=Xenagos, God of Revels|IsCommander",
+   "p1command=Lathril, Blade of the Elves|IsCommander"
+  ],
+  "copies": [],
+  "commander_damage": [],
+  "commander_casts": [
+   {
+    "owner": 0,
+    "commander": "Xenagos, God of Revels",
+    "n": 4
+   },
+   {
+    "owner": 1,
+    "commander": "Lathril, Blade of the Elves",
+    "n": 4
+   }
+  ],
+  "tap_by_hand": true
+ }
+}

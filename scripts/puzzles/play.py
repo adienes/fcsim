@@ -1,5 +1,5 @@
-"""Has Gemini play the proven puzzles that nobody published once each, in a sandbox, to find those a model misses, since only
-those stay: filter/played.jsonl.
+"""Has Gemini play the proven puzzles that nobody published once each, in a sandbox, to see how hard they are:
+filter/played.jsonl. It does not decide which of them go into the suite (`candidates.generated`).
 
 play.py [--at-once N] [--most N] [--only TEXT] : the ones not played yet, those of the newest designs first."""
 import argparse

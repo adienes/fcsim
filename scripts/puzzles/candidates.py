@@ -1,6 +1,6 @@
-"""Writes candidates.jsonl, what `fcsim forge puzzles gather` makes the suite of: every published puzzle that is proved, then the
-generated ones that a model got wrong, those that the stronger one missed too before the others. Each has the strategy that the
-latest gathering found for it: with its first one, a puzzle is searched anew for every change in what Forge asks."""
+"""Writes candidates.jsonl, what `fcsim forge puzzles gather` makes the suite of: every published puzzle that is proved, then our own, chosen
+for their ideas (ours.json). Each has the strategy that the latest gathering found for it: with its first one, a puzzle is searched
+anew for every change in what Forge asks."""
 import json
 import re
 from functools import cache
@@ -47,21 +47,19 @@ def published() -> list[dict]:
 
 
 def generated() -> list[dict]:
+    """Our own, as ours.json names them, by their key with their title: each is there for its idea. What models make of one is a
+    result and no reason to take it or leave it out, or the suite would measure what some model once got wrong (the owner, 2026-12-26)."""
     from play import rows
 
-    missed: dict[str, int] = {}
-    for r in read("filter/played.jsonl"):
-        if r.get("solved") is False:
-            missed[r["key"]] = missed.get(r["key"], 0) + 1 + ("neon" in r["model"])
     pool = rows()
-    return [candidate(key, pool[key]["name"], pool[key], {"played": pool[key]["source"]["batch"].split("/")[-1], "turn": pool[key]["source"]["turn"]} if pool[key]["by"] == "game"
-                      else {"designed": pool[key]["name"], "by": pool[key]["by"]})
-            for key in sorted(missed, key=lambda k: -missed[k]) if key in pool and pool[key]["by"] not in ("pub", "column")]
+    return [candidate(key, title, pool[key], {"played": pool[key]["source"]["batch"].split("/")[-1], "turn": pool[key]["source"]["turn"]} if pool[key]["by"] == "game"
+                      else {"designed": title, "by": pool[key]["by"]})
+            for key, title in json.loads((DATA / "ours.json").read_text()).items()]
 
 
 if __name__ == "__main__":
     people, ours = published(), generated()
     (DATA / "candidates.jsonl").write_text("".join(json.dumps(c, ensure_ascii=False) + "\n" for c in (*people, *ours)))
-    print(len(people), "published,", len(ours), "generated and missed by a model")
+    print(len(people), "published,", len(ours), "of our own")
     print(", ".join(c["source"]["published"] for c in people))
     print(", ".join(c["name"] for c in ours))

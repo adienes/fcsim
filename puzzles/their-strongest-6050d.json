@@ -1,0 +1,401 @@
+{
+ "id": "their-strongest-6050d",
+ "scored": "won if the game is won before an opponent takes a turn, or by its draw from an empty library",
+ "to_move": "Korvold",
+ "commander": [
+  "Korvold, Fae-Cursed King"
+ ],
+ "theme": "Their Strongest",
+ "shown": {
+  "hands": true,
+  "library": true
+ },
+ "view": {
+  "turn": 1,
+  "round": 6,
+  "phase": "MAIN1",
+  "active_player": "Korvold",
+  "priority_player": "Korvold",
+  "viewer": "Korvold",
+  "is_your_turn": true,
+  "players": [
+   {
+    "name": "Korvold",
+    "life": 3,
+    "alive": true,
+    "hand_count": 2,
+    "library_count": 2,
+    "lands_played_this_turn": 0,
+    "max_land_plays": 1,
+    "command_zone": [
+     {
+      "id": 12,
+      "name": "Korvold, Fae-Cursed King",
+      "mana_cost": "{2}{B}{R}{G}",
+      "mana_value": 5,
+      "types": "Legendary Creature - Dragon Noble",
+      "is_commander": true,
+      "times_cast": 4,
+      "text": "Flying\\nWhenever Korvold, Fae-Cursed King enters or attacks, sacrifice another permanent.\\nWhenever you sacrifice a permanent, put a +1/+1 counter on Korvold and draw a card."
+     }
+    ],
+    "battlefield": [
+     {
+      "id": 5,
+      "name": "Forest",
+      "types": "Basic Land - Forest",
+      "text": "({T}: Add {G}.)"
+     },
+     {
+      "id": 6,
+      "name": "Swamp",
+      "types": "Basic Land - Swamp",
+      "text": "({T}: Add {B}.)"
+     },
+     {
+      "id": 7,
+      "name": "Mountain",
+      "types": "Basic Land - Mountain",
+      "text": "({T}: Add {R}.)"
+     },
+     {
+      "id": 8,
+      "name": "Forest",
+      "types": "Basic Land - Forest",
+      "text": "({T}: Add {G}.)"
+     },
+     {
+      "id": 9,
+      "name": "Leatherback Baloth",
+      "types": "Creature - Beast",
+      "power": 4,
+      "toughness": 5
+     },
+     {
+      "id": 10,
+      "name": "Leatherback Baloth",
+      "types": "Creature - Beast",
+      "power": 4,
+      "toughness": 5
+     },
+     {
+      "id": 11,
+      "name": "Centaur Courser",
+      "types": "Creature - Centaur Warrior",
+      "power": 3,
+      "toughness": 3
+     }
+    ],
+    "lands_total": 4,
+    "lands_untapped": 4,
+    "mana_available": 4,
+    "mana_sources": [
+     "Forest: {T}: Add {G}.",
+     "Swamp: {T}: Add {B}.",
+     "Mountain: {T}: Add {R}.",
+     "Forest: {T}: Add {G}."
+    ],
+    "graveyard": [],
+    "graveyard_count": 0,
+    "known_library": [
+     {
+      "name": "Forest",
+      "from_top": 1
+     },
+     {
+      "name": "Swamp",
+      "from_bottom": 1
+     }
+    ]
+   },
+   {
+    "name": "Olivia Voldaren",
+    "life": 24,
+    "alive": true,
+    "hand_count": 1,
+    "library_count": 10,
+    "lands_played_this_turn": 0,
+    "max_land_plays": 1,
+    "command_zone": [
+     {
+      "id": 29,
+      "name": "Olivia Voldaren",
+      "mana_cost": "{2}{B}{R}",
+      "mana_value": 4,
+      "types": "Legendary Creature - Vampire",
+      "is_commander": true,
+      "times_cast": 4,
+      "text": "Flying\\n{1}{R}: Olivia Voldaren deals 1 damage to another target creature. That creature becomes a Vampire in addition to its other types. Put a +1/+1 counter on Olivia Voldaren.\\n{3}{B}{B}: Gain control of target Vampire for as long as you control Olivia Voldaren."
+     }
+    ],
+    "battlefield": [
+     {
+      "id": 26,
+      "name": "Ghalta, Primal Hunger",
+      "types": "Legendary Creature - Elder Dinosaur",
+      "text": "This spell costs {X} less to cast, where X is the total power of creatures you control.\\nTrample",
+      "power": 12,
+      "toughness": 12,
+      "keywords": [
+       "Trample"
+      ]
+     },
+     {
+      "id": 27,
+      "name": "Horned Turtle",
+      "types": "Creature - Turtle",
+      "power": 1,
+      "toughness": 4
+     },
+     {
+      "id": 28,
+      "name": "Forest",
+      "types": "Basic Land - Forest",
+      "text": "({T}: Add {G}.)"
+     }
+    ],
+    "lands_total": 1,
+    "lands_untapped": 1,
+    "mana_available": 1,
+    "graveyard": [],
+    "graveyard_count": 0,
+    "known_hand": [
+     "Fog"
+    ]
+   }
+  ],
+  "hand": [
+   {
+    "id": 1,
+    "name": "Berserk",
+    "mana_cost": "{G}",
+    "mana_value": 1,
+    "types": "Instant",
+    "oracle_text": "Cast this spell only before the combat damage step.\\nTarget creature gains trample and gets +X/+0 until end of turn, where X is its power. At the beginning of the next end step, destroy that creature if it attacked this turn."
+   },
+   {
+    "id": 2,
+    "name": "Backlash",
+    "mana_cost": "{1}{B}{R}",
+    "mana_value": 3,
+    "types": "Instant",
+    "oracle_text": "Tap target untapped creature. That creature deals damage equal to its power to its controller."
+   }
+  ],
+  "stack": [],
+  "recent_log": [],
+  "log_size": 3,
+  "known_texts": {
+   "Fog": "{G} [Instant] Prevent all combat damage that would be dealt this turn."
+  }
+ },
+ "kind": {
+  "opponents": 1,
+  "their_life": {
+   "Olivia Voldaren": 24
+  },
+  "won_by": [
+   "damage from spells and abilities"
+  ],
+  "plays": 2,
+  "questions": 5,
+  "extra_turns": 0,
+  "shuffles": 0,
+  "attack_wins": "no",
+  "forge_ai_wins_unopposed": false,
+  "random_wins_unopposed": "1/20"
+ },
+ "measure": {
+  "score": 8.5,
+  "bits": 5.0,
+  "decisions": 7,
+  "losing": 4,
+  "trapped": 0,
+  "plays": 2,
+  "forks": 0,
+  "first": [
+   3,
+   3
+  ],
+  "pages": 11
+ },
+ "proof": {
+  "book": [
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Berserk {G}",
+    "of": 3,
+    "then": 1
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Berserk",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Ghalta, Primal Hunger 12/12 (Olivia Voldaren's, Battlefield)",
+    "of": 4,
+    "then": 2
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 3
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Korvold's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Cast Fog {G}": 4,
+     "Pass priority": 8
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 5
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 6
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Backlash {1}{B}{R}",
+    "of": 2,
+    "then": 7
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Backlash",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Ghalta, Primal Hunger 24/12 (Olivia Voldaren's, Battlefield)",
+    "of": 4,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Backlash {1}{B}{R}",
+    "of": 2,
+    "then": 9
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Backlash",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Ghalta, Primal Hunger 24/12 (Olivia Voldaren's, Battlefield)",
+    "of": 4,
+    "then": 10
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Korvold's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Cast Fog {G}": -1,
+     "Pass priority": -1
+    }
+   }
+  ],
+  "cards": [
+   "Backlash",
+   "Berserk",
+   "Fog"
+  ],
+  "library": "shown",
+  "runs": 9,
+  "opponents_questions": 2,
+  "whole": true
+ },
+ "source": {
+  "designed": "Their Strongest",
+  "by": "claude"
+ },
+ "position": {
+  "names": [
+   "Korvold",
+   "Olivia Voldaren"
+  ],
+  "round": 6,
+  "board": [
+   "activeplayer=p0",
+   "activephase=MAIN1",
+   "p0life=3",
+   "p0battlefield=Forest;Swamp;Mountain;Forest;Leatherback Baloth;Leatherback Baloth;Centaur Courser",
+   "p0hand=Berserk;Backlash",
+   "p0graveyard=",
+   "p0library=Forest;Swamp",
+   "p0exile=",
+   "p1life=24",
+   "p1battlefield=Ghalta, Primal Hunger;Horned Turtle;Forest",
+   "p1hand=Fog",
+   "p1graveyard=",
+   "p1library=Plains;Island;Swamp;Mountain;Forest;Plains;Island;Swamp;Mountain;Forest",
+   "p1exile=",
+   "p0command=Korvold, Fae-Cursed King|IsCommander",
+   "p1command=Olivia Voldaren|IsCommander"
+  ],
+  "copies": [],
+  "commander_damage": [],
+  "commander_casts": [
+   {
+    "owner": 0,
+    "commander": "Korvold, Fae-Cursed King",
+    "n": 4
+   },
+   {
+    "owner": 1,
+    "commander": "Olivia Voldaren",
+    "n": 4
+   }
+  ]
+ }
+}
