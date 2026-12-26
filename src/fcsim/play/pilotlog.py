@@ -190,8 +190,7 @@ def pilot_record(game_dir: str | Path) -> dict:
     """Per seat: the hand it kept, one row for each of its own turns, when it left, and totals over the turns.
     A turn's row is begun from the table as the turn began and closed from the table as the next turn began."""
     directory = Believed.open(game_dir)
-    config = directory.read("config.json")
-    names = config.get("seats") or [seat["name"] for seat in config["table"]["seats"]]
+    names = directory.names
     lookup = directory.card_lookup()
     printed = directory.read("cards.json") if (directory.path / "cards.json").is_file() else {}   # the cards as the game pinned them, text and all
     seats = [{"name": name, "kept": None, "turns": [], "left": None, "mana_costs": {}, "tempo": None} for name in names]

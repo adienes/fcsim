@@ -291,7 +291,7 @@ def test_a_finding_is_told_with_what_became_of_it(tmp_path):
                   {"kind": "misresolved", "seat": 2, "summary": "Cat drew a card too many."}, {"kind": "illegal", "seat": 0, "summary": "Ann's Treasure was not sacrificed."},
                   {"kind": "note", "seat": 0, "summary": "A note."}]},
               {"kind": "ruling", "turn": 1, "seat": 0, "finding": "Ann declared no blocks. Basis: 509.1.", "decision": "overrule", "explanation": "The blocks were declared."}]
-    (tmp_path / "config.json").write_text(json.dumps({"seats": ["Ann", "Bob", "Cat"]}), encoding="utf-8")
+    (tmp_path / "config.json").write_text(json.dumps({"table": {"seats": [{"name": name} for name in ("Ann", "Bob", "Cat")]}}), encoding="utf-8")
     (tmp_path / "events.jsonl").write_text("".join(json.dumps(row) + "\n" for row in events), encoding="utf-8")
     (tmp_path / "audits.jsonl").write_text("".join(json.dumps(row) + "\n" for row in audits), encoding="utf-8")
     blocks, drain, draw, treasure, note = findings(void.Believed.open(tmp_path))
@@ -318,7 +318,7 @@ def test_an_audit_of_play_a_rewind_took_back_has_no_findings(tmp_path):
               {"turn": 1, "events": [3, 6], "findings": [{"kind": "illegal", "seat": 0, "summary": "Of a stretch the rewind cut into."}]},
               {"turn": 1, "events": [4, 7], "findings": [{"kind": "illegal", "seat": 0, "summary": "Of play that was taken back."}]},
               {"turn": 1, "events": [8, 9], "findings": [{"kind": "illegal", "seat": 0, "summary": "Of the line played since."}]}]
-    (tmp_path / "config.json").write_text(json.dumps({"seats": ["Ann", "Bob"]}), encoding="utf-8")
+    (tmp_path / "config.json").write_text(json.dumps({"table": {"seats": [{"name": name} for name in ("Ann", "Bob")]}}), encoding="utf-8")
     (tmp_path / "events.jsonl").write_text("".join(json.dumps(row) + "\n" for row in events), encoding="utf-8")
     (tmp_path / "audits.jsonl").write_text("".join(json.dumps(row) + "\n" for row in audits), encoding="utf-8")
     (tmp_path / "void.json").write_text(json.dumps({"from": 5, "turn": 1, "because": "a wrong ruling", "by": "andy", "at": "2026-11-10 12:00"}), encoding="utf-8")

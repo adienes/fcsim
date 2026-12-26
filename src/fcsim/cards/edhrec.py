@@ -8,23 +8,15 @@ from __future__ import annotations
 
 import json
 import random
-import re
-import unicodedata
 import urllib.error
 import urllib.request
 from pathlib import Path
 
-from ..files import read_json, write_json
-from .database import CardsError, default_data_dir
+from ..files import read_json, slug, write_json
+from .database import HEADERS, CardsError, default_data_dir
 
 AVERAGE_DECK_URL = "https://json.edhrec.com/pages/average-decks/{slug}.json"
 POPULAR_URL = "https://json.edhrec.com/pages/commanders/{window}.json"  # week, month or year (the past two years)
-_HEADERS = {"User-Agent": "fcsim/0.1 (Commander playtesting)", "Accept": "application/json"}
-
-
-def slug(commander: str) -> str:
-    text = unicodedata.normalize("NFKD", commander).encode("ascii", "ignore").decode().lower()
-    return re.sub(r"[^a-z0-9]+", "-", text.replace("'", "")).strip("-")
 
 
 def deck_text(page: dict) -> str:
@@ -42,7 +34,7 @@ def _page(url: str, cached: Path, refresh: bool, missing: str) -> dict:
     if cached.is_file() and not refresh:
         return read_json(cached)
     try:
-        with urllib.request.urlopen(urllib.request.Request(url, headers=_HEADERS), timeout=30) as response:
+        with urllib.request.urlopen(urllib.request.Request(url, headers=HEADERS), timeout=30) as response:
             page = json.load(response)
     except urllib.error.HTTPError as error:
         raise CardsError(f"{missing} (HTTP {error.code}).") from error

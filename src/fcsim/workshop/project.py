@@ -31,7 +31,7 @@ from datetime import date
 from pathlib import Path
 
 from ..cards import CardDatabase, read_decklist, resolve, validate_deck
-from ..files import write_whole
+from ..files import slug, write_whole
 from .lessons import merge_lessons, read_lessons
 from .naming import cards_meant, meant, sentences_naming, vocabulary, without_sentences
 from .tags import normalize_tags, read_deck_tags, write_deck_tags
@@ -96,14 +96,14 @@ class DeckProject(Guidance):
         deck = resolve(read_decklist(decklist), database, online=True)
         if deck.unknown or not deck.commanders:
             raise ValueError(f"{decklist} has unrecognized cards or no commander; run `fcsim deck check` on it first.")
-        slug = re.sub(r"[^a-z0-9]+", "-", (name or deck.commanders[0].name.split(",")[0]).lower()).strip("-")
-        path = Path(root) / slug
+        deck_id = slug(name or deck.commanders[0].name.split(",")[0])
+        path = Path(root) / deck_id
         if (path / "current.txt").exists():
             raise ValueError(f"{path} already exists.")
         (path / "reviews").mkdir(parents=True, exist_ok=True)
         write_whole(path / "current.txt", read_decklist(decklist).to_mtgo())
         toml_text = (
-            f'schema = 1\nid = "{slug}"\nname = "{name or deck.commanders[0].name}"\n'
+            f'schema = 1\nid = "{deck_id}"\nname = "{name or deck.commanders[0].name}"\n'
             f'commanders = {json.dumps([c.name for c in deck.commanders])}\n'
         )
         if tags is not None:

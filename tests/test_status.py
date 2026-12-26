@@ -42,7 +42,7 @@ def game(tmp_path) -> Path:
                      plan={"steps": 3, "made": 2, "stopped": "after step 2 (`pass_priority`) the table stopped waiting for you", "not_made": ["write_notes"]}),
                _call("cast", within="plan"), _call("pass_priority", within="plan", arguments={"until": "end"})]}]
     bob = [{**wake, "seat": BOB, "turn": 2, "events": [10, 12], "tool_calls": 3, "calls": [_call("get_view"), _call("cast"), _call("pass_priority")]}]
-    (tmp_path / "config.json").write_text(json.dumps({"seats": ["Ann", "Bob"]}), encoding="utf-8")
+    (tmp_path / "config.json").write_text(json.dumps({"table": {"seats": [{"name": name} for name in ("Ann", "Bob")]}}), encoding="utf-8")
     (tmp_path / "events.jsonl").write_text("".join(json.dumps(event) + "\n" for event in events), encoding="utf-8")
     for seat, rows in ((ANN, ann), (BOB, bob)):
         (tmp_path / f"transcript-seat-{seat}.jsonl").write_text("".join(json.dumps(row) + "\n" for row in rows), encoding="utf-8")

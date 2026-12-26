@@ -18,8 +18,7 @@ from .void import Believed, said
 def card_record(game_dir: str | Path) -> dict:
     """Per seat, one row per physical card that left the library or the command zone."""
     directory = Believed.open(game_dir)
-    config = directory.read("config.json")
-    names = config.get("seats") or [seat["name"] for seat in config["table"]["seats"]]
+    names = directory.names
     cards: dict[int, dict] = {}   # by uid, which a card keeps as it changes zones
     where: dict[int, str] = {}
     opened = [False]

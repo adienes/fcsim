@@ -26,9 +26,8 @@ def measure(game_dir: str | Path) -> dict:
     there to be played. It is None for a turn in which no such moment came, for the turn the game ended or stopped in
     and for one its player left the game in, none of which ran its course."""
     directory = Believed.open(game_dir)
-    config = directory.read("config.json")
     lookup = directory.card_lookup()
-    names = config.get("seats") or [seat["name"] for seat in config["table"]["seats"]]
+    names = directory.names
     count = len(names)
     turns: dict[int, dict] = {}       # table turn -> what its active player did with it
     life_at_start: dict[int, list[int]] = {}

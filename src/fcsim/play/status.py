@@ -243,7 +243,7 @@ def status(game_dir: str | Path) -> dict:
     whatever became of the game, and `run` says how far that run went."""
     directory = Believed.open(game_dir)
     config, events, whole = directory.read("config.json"), directory.events(), directory.whole()
-    names = config.get("seats") or [seat["name"] for seat in config["table"]["seats"]]
+    names = directory.names
     stands = _standings(directory, names)
     transcripts = [directory.lines(f"transcript-seat-{index}.jsonl") for index in range(len(names))]
     rows = [row for transcript in transcripts for row in transcript]

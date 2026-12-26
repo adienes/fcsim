@@ -188,7 +188,7 @@ def _journal_goes_on(directory: Believed) -> dict | None:
     if directory.cut is None:
         return None
     state = directory.read("state.json") if (directory.path / "state.json").is_file() else {}
-    names = [seat["name"] for seat in directory.read("config.json")["table"]["seats"]]
+    names = directory.names
     return {"events": len(directory.whole()) - directory.cut, "winner": names[state["winner"]] if state.get("winner") is not None else None}
 
 
@@ -196,7 +196,7 @@ def recap(game_dir: str | Path) -> dict:
     """The facts of one game (see the module): JSON-compatible, and what `render` prints."""
     directory = Believed.open(game_dir)
     config = directory.read("config.json")
-    names = config.get("seats") or [seat["name"] for seat in config["table"]["seats"]]
+    names = directory.names
     hurts: list[dict] = []          # each time a player lost life, took poison or commander damage, or drew from an empty library
     gone: dict[str, dict] = {}      # permanents that left the battlefield, by what they left to
     casts: dict[tuple, list] = {}   # (table turn, seat) -> the spells it cast

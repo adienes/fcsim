@@ -10,10 +10,9 @@ import re
 from collections import Counter
 
 from ..cards.brackets import classify_bracket, is_game_changer
-from ..cards.model import COLORS, Card, color_pips
+from ..cards.model import BASIC_LAND_TYPES, COLORS, Card, color_pips
 from ..cards.validate import Deck
 
-_BASIC_TYPES = {"Plains": "W", "Island": "U", "Swamp": "B", "Mountain": "R", "Forest": "G"}
 _TYPE_ORDER = ("Land", "Creature", "Planeswalker", "Battle", "Artifact", "Enchantment", "Instant", "Sorcery")
 _NUMBER = r"(?:a|an|one|two|three|four|five|six|seven|x|\d+)"
 
@@ -66,7 +65,7 @@ def produced_colors(card: Card, identity: frozenset[str]) -> frozenset[str]:
     produced = set((card.tap_source or {}).get("colors", ()))
     produced |= {color for ability in card.mana_abilities if ability["steady"] and ability["net"] == 0 for color in ability["colors"]}
     if not produced and (face := card.land_face) and "search your library" in face.oracle_text.lower():
-        named = {color for basic, color in _BASIC_TYPES.items() if basic in face.oracle_text}
+        named = {color for basic, color in BASIC_LAND_TYPES.items() if basic in face.oracle_text}
         produced = named or set(COLORS)
     return frozenset(produced & (identity | {"C"}))
 

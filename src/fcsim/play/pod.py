@@ -98,7 +98,7 @@ def play_pod(deck_paths: list[str | Path], roles: Roles, database: CardDatabase,
                              + (f" ({rewind_to} is not)" if rewind_to is not None else "") + ".")
         echo(f"{resume} is marked void from event {since} {marked}; it is taken up again from just after event {rewind_to}, before the mark.")
     if earlier:
-        deck_paths = [earlier.path / "decks" / f"seat-{index}.txt" for index in range(len(earlier.read("config.json")["seats"]))]
+        deck_paths = [earlier.path / "decks" / f"seat-{index}.txt" for index in range(len(earlier.names))]
         primers = [(p.read_text(encoding="utf-8") if (p := earlier.path / "decks" / f"seat-{index}.primer.md").is_file() else "")
                    for index in range(len(deck_paths))]  # a game keeps the guidance it began with, whatever the project has learned since
         projects = [None] * len(deck_paths)
@@ -121,7 +121,7 @@ def play_pod(deck_paths: list[str | Path], roles: Roles, database: CardDatabase,
         table = Table.replay(config["table"], events, card_lookup=earlier.card_lookup(table_lookup(database)))
         earlier.write("config.json", {**config, "resumed": [*config.get("resumed", []), {
             "at_event": len(events), "roles": roles.record(), **({"rewind_to": rewind_to} if rewind_to is not None else {}), **({"void": void} if void is not None else {})}]})
-        return Pod(earlier, table, config["seats"], decks, roles, database, cycles, rules, echo,
+        return Pod(earlier, table, earlier.names, decks, roles, database, cycles, rules, echo,
                    earlier=earlier.read("report.json") if (earlier.path / "report.json").is_file() else {"wakes": []},
                    audit_every=audit_every, refresh_before_blocks=refresh_before_blocks,
                    hook_library=hook_library, primers=primers, rewind_to=rewind_to, rewind_because=rewind_because,

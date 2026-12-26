@@ -7,6 +7,7 @@ import re
 from datetime import datetime
 from pathlib import Path
 
+from .. import files
 from ..cards import CardDatabase
 from ..cards.model import Card
 from ..files import add_line, read_json, read_lines, write_json, write_whole
@@ -14,8 +15,9 @@ from ..rules import RulesError, RulesReference
 from ..table import Table
 
 
-def slug(text: str) -> str:
-    return re.sub(r"[^a-z0-9]+", "-", text.lower()).strip("-")[:40]
+def slug(label: str) -> str:
+    """What was played, as a directory of games is named by it: no more of a long label than tells it from the others."""
+    return files.slug(label)[:40]
 
 
 def _plain_pass(event: dict) -> bool:
@@ -63,6 +65,11 @@ class GameDirectory:
         if not (directory.path / "events.jsonl").is_file() or not (directory.path / "config.json").is_file():
             raise ValueError(f"{path} is not a game directory: it has no events.jsonl and config.json.")
         return directory
+
+    @property
+    def names(self) -> list[str]:
+        """The players' names, by seat."""
+        return [seat["name"] for seat in self.read("config.json")["table"]["seats"]]
 
     def read(self, name: str):
         return read_json(self.path / name)

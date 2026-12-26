@@ -11,12 +11,10 @@ from dataclasses import dataclass
 
 from .database import CardDatabase
 from .decklist import Decklist, Entry
-from .model import Card
+from .model import NUMBER_WORDS, Card
 
 _ANY_NUMBER = re.compile(r"A deck can have any number of cards named")
 _UP_TO = re.compile(r"A deck can have up to (\w+) cards named")
-_NUMBER_WORDS = {"one": 1, "two": 2, "three": 3, "four": 4, "five": 5, "six": 6, "seven": 7,
-                 "eight": 8, "nine": 9, "ten": 10}
 
 
 @dataclass(frozen=True)
@@ -127,7 +125,7 @@ def _copy_limit(card: Card) -> int | None:
     if card.is_basic or _ANY_NUMBER.search(card.text):
         return None
     if match := _UP_TO.search(card.text):
-        return _NUMBER_WORDS.get(match[1].lower(), 1)
+        return NUMBER_WORDS.get(match[1].lower(), 1)
     return 1
 
 

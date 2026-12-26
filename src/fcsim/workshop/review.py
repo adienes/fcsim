@@ -146,8 +146,7 @@ def game_facts(game_dir: Path, seat: int) -> list[str]:
     the sections a claim is checked against. Each is computed no further than the game is believed, and the first
     line says where that is."""
     directory = Believed.open(game_dir)
-    config = directory.read("config.json")
-    names = config.get("seats") or [s["name"] for s in config["table"]["seats"]]
+    names = directory.names
     return [f"GAME {directory.path.name}: this deck sat at seat {seat} as {names[seat]}; the pod was {', '.join(names)}."
             + "".join(f"\n{line} It has no winner: conclude nothing from how its journal went on." for line in said(directory.void)),
             "MEASURED FROM THE LOG\n" + render_rubric(scored := measure(directory.path)),

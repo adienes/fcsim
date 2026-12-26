@@ -18,6 +18,7 @@ from ..cards.database import default_data_dir
 from ..cards.edhrec import average_deck, random_commanders
 from ..files import read_json, write_whole
 from ..play import goldfish, play_pod
+from ..rules import rules_reference
 from ..workshop.project import DeckProject, deck_argument
 from . import shared
 
@@ -101,7 +102,7 @@ def _goldfish(args: argparse.Namespace) -> int:
     budget = shared.budget_of(args)
     report = goldfish(args.deck, shared.runner_of(args, budget, timeout=1800),
                       shared.runner_of(args, budget, backend=args.audit_backend or args.backend, model=args.audit_model, effort=args.audit_effort), CardDatabase(),
-                      turns=args.turns, seed=args.seed, out_root=args.out, rules=shared.rules_reference(),
+                      turns=args.turns, seed=args.seed, out_root=args.out, rules=rules_reference(),
                       hook_library=default_data_dir() / "hooks.json", background_audits=not args.no_background_audits,
                       opponents=args.opponents, primer=args.primer)
     return _played(report)
@@ -136,7 +137,7 @@ def _pod(args: argparse.Namespace) -> int:
         raise ValueError("A pod is two to four decks.")
     if args.max_calls is None:  # a limit that did not grow with the rounds stopped a ten-round game in its seventh
         args.max_calls = CALLS_A_ROUND * args.cycles
-    budget, rules = shared.budget_of(args), shared.rules_reference()
+    budget, rules = shared.budget_of(args), rules_reference()
     resume, cycles, rewind_to = args.resume, args.cycles, args.rewind_to if args.resume else None
     cap = rounds_begun(resume) - 1 + cycles if resume else cycles   # the round the game is to end with, however often it is taken up again
     while True:

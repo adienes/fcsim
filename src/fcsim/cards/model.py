@@ -10,8 +10,8 @@ from .brackets import is_game_changer
 COLORS = "WUBRG"
 _SYMBOL = re.compile(r"\{([^}]+)\}")
 _CARD_TYPES = frozenset("Artifact Battle Creature Enchantment Instant Kindred Land Planeswalker Sorcery".split())
-_BASIC_LAND_TYPES = {"Plains": "W", "Island": "U", "Swamp": "B", "Mountain": "R", "Forest": "G"}
-_NUMBER_WORDS = {"one": 1, "two": 2, "three": 3, "four": 4, "five": 5, "six": 6, "seven": 7, "eight": 8, "nine": 9, "ten": 10, "eleven": 11, "twelve": 12,
+BASIC_LAND_TYPES = {"Plains": "W", "Island": "U", "Swamp": "B", "Mountain": "R", "Forest": "G"}
+NUMBER_WORDS = {"one": 1, "two": 2, "three": 3, "four": 4, "five": 5, "six": 6, "seven": 7, "eight": 8, "nine": 9, "ten": 10, "eleven": 11, "twelve": 12,
                  "thirteen": 13, "fifteen": 15, "twenty": 20, "thirty": 30, "forty": 40, "fifty": 50}
 # An activated ability, "cost: effect", after an ability word if there is one ("Metalcraft — {T}: Add ...").
 _ACTIVATED = re.compile(r"^(?:[^—:{]{1,40} — )?(?P<cost>[^:]+): (?P<effect>.+)$")
@@ -60,7 +60,7 @@ _TYPE_WORDS = frozenset(word.lower() for word in _CARD_TYPES) | {"legendary", "s
 # What a spell costs beside its mana, and the ways of paying it that begin a new alternative after an "or".
 _ADDITIONAL = re.compile(r"As an additional cost to cast this spell, ([^.]*)\.")
 _COST_VERB = re.compile(r"(?:sacrifice|discard|pay|exile|reveal|tap|return|put|behold|blight|collect|choose|waterbend)\b")
-_HOW_MANY = {"a": 1, "an": 1, "x": 0, "all": 0, "any number of": 0, **_NUMBER_WORDS}  # X, "all" and "any number" can be none at all
+_HOW_MANY = {"a": 1, "an": 1, "x": 0, "all": 0, "any number of": 0, **NUMBER_WORDS}  # X, "all" and "any number" can be none at all
 _COUNT = r"(?P<n>any number of|\w+)"
 # The three kinds of card whose text box is striated (rules 711, 716 and 721): everything printed from one level's marker to the next
 # is part of that level's static ability, and the card has it only at that level. Each marker is a whole line of the text
@@ -721,8 +721,8 @@ def mana_abilities(oracle_text: str, type_line: str = "", produced_mana: tuple[s
         # by itself leaves owed (`price`): counters taken off it, something else given up.
         owed = [part for part in parts if part not in sacrificed and not _LIFE_PAID.fullmatch(part) and not in_mana(part)]
         clause = match["effect"][adds.start():].split(". ")[0]
-        varies = bool(_VARIES.search(clause)) or (adds["count"] or "one").lower() not in _NUMBER_WORDS
-        amount = 1 if varies else len(_SYMBOL.findall(adds["symbols"])) if adds["symbols"] else _NUMBER_WORDS[adds["count"].lower()]
+        varies = bool(_VARIES.search(clause)) or (adds["count"] or "one").lower() not in NUMBER_WORDS
+        amount = 1 if varies else len(_SYMBOL.findall(adds["symbols"])) if adds["symbols"] else NUMBER_WORDS[adds["count"].lower()]
         colors = {s for s in _SYMBOL.findall(clause) if s in COLORS + "C"}
         if re.search(r"\b(?:color|type)", clause):
             colors |= set(produced_mana) or (set(COLORS) if re.search(r"\bany (?:one )?color|\bcombination of colors", clause) else set())
@@ -747,7 +747,7 @@ def mana_abilities(oracle_text: str, type_line: str = "", produced_mana: tuple[s
                       "per": _kinds(each["what"], False) if each and not each["narrowed"].strip() else None,
                       "colors": sorted(colors), "damage": sum(hurts), "riders": [sentence for sentence in rest if sentence not in later], "later": later})
     for word in type_line.split("—")[-1].split() if "Land" in type_line.split("—")[0] else ():
-        color = _BASIC_LAND_TYPES.get(word)
+        color = BASIC_LAND_TYPES.get(word)
         if color and color not in stated:
             found.append(tapped_for([color]))
     return found

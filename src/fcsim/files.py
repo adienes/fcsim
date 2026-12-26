@@ -1,13 +1,21 @@
-"""JSON on disk as a run leaves it: files written whole, and JSON lines added one at a time, readable after a kill."""
+"""What a run leaves on disk: files written whole, JSON lines added one at a time and readable after a kill, and names for them."""
 
 from __future__ import annotations
 
 import json
 import os
+import re
 import sys
 import threading
+import unicodedata
 from pathlib import Path
 from typing import Any
+
+
+def slug(text: str) -> str:
+    """A name as part of a path, and as EDHREC writes one in an address: "Lim-Dûl's Vault" is "lim-duls-vault"."""
+    plain = unicodedata.normalize("NFKD", text).encode("ascii", "ignore").decode().lower()
+    return re.sub(r"[^a-z0-9]+", "-", plain.replace("'", "")).strip("-")
 
 
 def read_json(path: str | Path) -> Any:

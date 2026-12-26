@@ -260,3 +260,12 @@ class RulesReference:
         manifest = {"schema_version": 1, "default_version": self.snapshot["version"], "snapshots": [self.snapshot]}
         write_json(target / "manifest.json", manifest)
         return {"snapshot": self._metadata(), "directory": str(target.resolve())}
+
+
+def rules_reference() -> RulesReference | None:
+    """The pinned rules, for the players and the judge to look things up in, or None where they cannot be read: a game is
+    then played without them, and a ruling made on the card text alone, which says so."""
+    try:
+        return RulesReference()
+    except RulesError:
+        return None
