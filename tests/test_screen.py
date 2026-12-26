@@ -11,6 +11,7 @@ from pathlib import Path
 import pytest
 
 from fcsim.forge.tuning.config import TuningConfig
+from fcsim.forge.tuning.rules import DeckRules
 from fcsim.forge.tuning.screen import Slot, assignment, check_slots, deck_with, first_seen, pair_opponents, parse_slots, read_screen, render_screen, run_screen, slot_effects
 
 BASE = [f"Card {i}" for i in range(99)]
@@ -35,7 +36,7 @@ def test_slots_are_read_one_a_line_and_a_package_is_one_slot():
 ])
 def test_slots_that_cannot_be_flipped_independently_are_refused(slots, fault):
     with pytest.raises(ValueError, match=fault):
-        check_slots(slots, BASE, locked=frozenset({"Card 9"}), card_db=None)
+        check_slots(slots, BASE, DeckRules(commanders=(), locked={"Card 9"}))
 
 
 def test_a_pair_flips_every_slot_and_a_new_card_takes_the_old_ones_line_and_place():

@@ -17,7 +17,7 @@ from collections.abc import Callable, Mapping, Sequence
 from pathlib import Path
 
 from ..analysis.records import game_records
-from ..analysis.significance import binomial_p, one_sample_t, p_text, wilson_ci
+from ..analysis.significance import binomial_p, one_sample_t, p_text, standard_error, wilson_ci
 from ..batch.seating import seat_order
 from .config import TuningConfig
 from .games import GameRun, Planned, read_run
@@ -107,7 +107,7 @@ def pilots_summary(config: Mapping, rows: Sequence[dict], *, planned: int | None
         "wins": wins, "expected_wins": decided / SEATS, "win_ci": [low, high], "win_p": binomial_p(wins, decided, 1 / SEATS),
         "strength": [_strength(x) for x in (wins / decided, low, high)] if decided else None,
         "borda": mean, "borda_p": borda_p,
-        "borda_se": math.sqrt(sum((b - mean) ** 2 for b in borda) / (len(borda) - 1) / len(borda)) if len(borda) > 1 else None,
+        "borda_se": standard_error(borda),
         "by_pilot": {"tested": _tally(tested), "others": _tally(others)},
         "deck_in_every_pod": {"name": next((s["deck"] for s in (*tested, *others) if s["in_every_pod"]), None),
                               "tested": _tally([s for s in tested if s["in_every_pod"]]),

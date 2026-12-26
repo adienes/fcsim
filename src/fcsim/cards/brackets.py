@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import re
 from collections.abc import Iterable
+from functools import lru_cache
 
 BRACKET_RULES_DATE = "2026-12-14"
 
@@ -119,6 +120,7 @@ for _category, _cards in GAME_CHANGERS_BY_CATEGORY.items():
         _CANONICAL_BY_NORM[_norm] = _card
 
 
+@lru_cache(maxsize=None)
 def _lookup_norm(name: str) -> str | None:
     """Resolve a card name (or front face of a split/DFC separated by ` // `) to its normalized GC key."""
     if not name:
@@ -231,6 +233,14 @@ def classify_bracket(
         "reasons": reasons,
         "unchecked": ["two-card combos"] if has_two_card_combo is None else [],
     }
+
+
+def over_limit(card_names: Iterable[str], target_bracket: int) -> list[str]:
+    """The Game Changers of which `target_bracket` allows fewer than there are: some of these must go."""
+    limits = _BRACKET_LIMITS[target_bracket]
+    game_changers, permanent_fast_mana, _ = _collect_game_changers(card_names)
+    return [name for kind, most in ((permanent_fast_mana, limits["max_pfm"]), (game_changers, limits["max_gc"]))
+            if most is not None and len(kind) > most for name in kind]
 
 
 def fits_bracket(

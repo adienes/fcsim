@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import math
+from collections.abc import Sequence
 
 
 def _normal_cdf(x: float) -> float:
@@ -76,6 +77,30 @@ def t_p(t_stat: float, df: float) -> float:
     return max(0.0, min(1.0, _regularized_beta(x, 0.5 * df, 0.5)))
 
 
+def mean_and_var(values: Sequence[float]) -> tuple[float, float]:
+    """The mean and the sample variance of two values or more."""
+    n = len(values)
+    mean = sum(values) / n
+    return mean, sum((x - mean) ** 2 for x in values) / (n - 1)
+
+
+def standard_error(values: Sequence[float]) -> float | None:
+    """Of their mean; None for fewer than two values."""
+    return math.sqrt(mean_and_var(values)[1] / len(values)) if len(values) > 1 else None
+
+
+def t_interval(values: Sequence[float]) -> tuple[float, float] | None:
+    """Student's 95% interval for the mean the values were drawn from; None for fewer than two."""
+    if (error := standard_error(values)) is None:
+        return None
+    low, high = 0.0, 1_000.0  # the critical value, by bisection on its p-value
+    for _ in range(100):
+        middle = (low + high) / 2.0
+        low, high = (middle, high) if t_p(middle, len(values) - 1) > 0.05 else (low, middle)
+    mean = sum(values) / len(values)
+    return mean - high * error, mean + high * error
+
+
 def wilson_ci(wins: int, total: int, z: float = 1.96) -> tuple[float, float]:
     """Wilson score 95% confidence interval for a win proportion."""
     if total <= 0:
@@ -97,8 +122,7 @@ def one_sample_t(
     n = len(values)
     if n < 2:
         return None, None
-    mean_v = sum(values) / n
-    s2 = sum((x - mean_v) ** 2 for x in values) / (n - 1)
+    mean_v, s2 = mean_and_var(values)
     if s2 > 1e-12:
         t_val = (mean_v - mu0) / math.sqrt(s2 / n)
         return round(t_val, 4), round(t_p(t_val, float(n - 1)), 6)
@@ -120,10 +144,7 @@ def welch_t(
     n1, n2 = len(xs), len(ys)
     if n1 < 2 or n2 < 2:
         return None, None
-    m1 = sum(xs) / n1
-    m2 = sum(ys) / n2
-    v1 = sum((x - m1) ** 2 for x in xs) / (n1 - 1)
-    v2 = sum((y - m2) ** 2 for y in ys) / (n2 - 1)
+    (m1, v1), (m2, v2) = mean_and_var(xs), mean_and_var(ys)
     se2 = v1 / n1 + v2 / n2
     if se2 > 1e-12:
         t_val = (m1 - m2) / math.sqrt(se2)
@@ -169,12 +190,6 @@ def within_game_z(terms: list[tuple[float, float]]) -> tuple[float | None, float
     return round(z, 4), round(normal_p(z), 6)
 
 
-def mean_and_var(values: list[float]) -> tuple[float, float]:
-    n = len(values)
-    mean = sum(values) / n
-    return mean, sum((x - mean) ** 2 for x in values) / (n - 1)
-
-
 def binomial_p(wins: int, n: int, share: float) -> float | None:
     """Two-sided exact p: how often chance alone gives a count of wins no likelier than this one."""
     if not n:
@@ -182,12 +197,3 @@ def binomial_p(wins: int, n: int, share: float) -> float | None:
     chances = [math.exp(math.lgamma(n + 1) - math.lgamma(k + 1) - math.lgamma(n - k + 1) + k * math.log(share)
                         + (n - k) * math.log(1 - share)) for k in range(n + 1)]
     return min(1.0, sum(c for c in chances if c <= chances[wins] * (1 + 1e-9)))
-
-
-def _t_critical_95(df: int) -> float:
-    """Student's t two-sided 95% critical value, by bisection on its p-value."""
-    lo, hi = 0.0, 1_000.0
-    for _ in range(100):
-        mid = (lo + hi) / 2.0
-        lo, hi = (mid, hi) if t_p(mid, df) > 0.05 else (lo, mid)
-    return hi

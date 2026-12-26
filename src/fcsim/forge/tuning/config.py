@@ -8,8 +8,8 @@ from dataclasses import dataclass
 from pathlib import Path
 from typing import Any
 
+from ...cards import BRACKET_NAMES
 from ..batch.settings import PlaySettings
-from .rules import _BRACKET_LIMITS
 
 
 @dataclass(kw_only=True)
@@ -32,7 +32,7 @@ class TuningConfig(PlaySettings):
         self.base_deck, self.out_dir = Path(self.base_deck), Path(self.out_dir)
         self.opponents = [Path(p) for p in self.opponents]
         self.locked_cards = frozenset(self.locked_cards)
-        if self.target_bracket is not None and self.target_bracket not in _BRACKET_LIMITS:
+        if self.target_bracket is not None and self.target_bracket not in BRACKET_NAMES:
             raise ValueError(f"target_bracket must be 1..5 or None (got {self.target_bracket!r}).")
         if self.land_bounds is not None:
             low, high = self.land_bounds = (int(self.land_bounds[0]), int(self.land_bounds[1]))

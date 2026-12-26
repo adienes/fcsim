@@ -107,7 +107,7 @@ def _goldfish(args: argparse.Namespace) -> int:
     return _played(report)
 
 
-def _random_opponents(args: argparse.Namespace) -> list[str]:
+def random_opponents(args: argparse.Namespace) -> list[str]:
     """Opponents drawn from EDHREC's most built commanders, other than the ones already at the table: each a deck project
     like any other, so that what its games teach has somewhere to be kept. Drawn again, an opponent plays the list it
     has, and with --primers the primer."""
@@ -133,7 +133,7 @@ def _pod(args: argparse.Namespace) -> int:
         with open(f"{args.resume}/config.json", encoding="utf-8") as config:
             args.decks = json.load(config)["seats"]  # one runner per seat; the decks are the game's own copies
     elif args.random_opponents:
-        args.decks += _random_opponents(args)
+        args.decks += random_opponents(args)
     if not args.resume and not 2 <= len(args.decks) <= 4:
         raise ValueError("A pod is two to four decks.")
     if args.max_calls is None:  # a limit that did not grow with the rounds stopped a ten-round game in its seventh

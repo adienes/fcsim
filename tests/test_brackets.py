@@ -362,18 +362,19 @@ def test_static_roles_and_analyze_include_bracket_classification():
 
 def test_declared_combos_decide_the_two_card_combo_rule(tmp_path):
     """Combos are the deck's to declare: undeclared stays unchecked, a whole two-card combo needs Bracket 4."""
-    from fcsim.forge.tuning.rules import classify_deck_bracket
+    from fcsim.forge.tuning.rules import DeckRules
     from fcsim.workshop.tags import read_deck_combos
 
     (tmp_path / "deck.toml").write_text('schema = 1\ncombos = [["Surge to Victory", "Savage Beating"], '
                                         '["Alania, Divergent Storm", "Narset\'s Reversal", "Temporal Manipulation"]]\n')
     combos = read_deck_combos(tmp_path / "current.txt")
     assert combos is not None and len(combos) == 2
-    both = classify_deck_bracket(["Surge to Victory", "Savage Beating", "Island"], combos=combos)
+    rules = DeckRules(commanders=(), combos=combos)
+    both = rules.bracket(["Surge to Victory", "Savage Beating", "Island"])
     assert both["min_bracket"] == 4 and both["unchecked"] == []
-    one = classify_deck_bracket(["Surge to Victory", "Island"], combos=combos)  # a piece alone is no combo
+    one = rules.bracket(["Surge to Victory", "Island"])  # a piece alone is no combo
     assert one["min_bracket"] == 1 and one["unchecked"] == []
-    three = classify_deck_bracket(["Alania, Divergent Storm", "Narset's Reversal", "Temporal Manipulation"], combos=combos)
+    three = rules.bracket(["Alania, Divergent Storm", "Narset's Reversal", "Temporal Manipulation"])
     assert three["min_bracket"] == 1  # the rule is about two-card combos
     assert read_deck_combos(tmp_path / "missing" / "current.txt") is None
-    assert classify_deck_bracket(["Island"])["unchecked"] == ["two-card combos"]
+    assert DeckRules(commanders=()).bracket(["Island"])["unchecked"] == ["two-card combos"]

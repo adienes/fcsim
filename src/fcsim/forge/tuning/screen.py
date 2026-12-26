@@ -26,7 +26,8 @@ from ..analysis.records import game_records
 from ..analysis.significance import holm, p_text, t_p
 from .config import TuningConfig
 from .games import GameRun, Planned, read_run
-from .rules import combo_locks, format_decklist_mtgo, is_basic_land, is_land_name, load_base_deck, validate_candidate, validate_pool_cards
+from .lists import format_decklist_mtgo, load_base_deck
+from .rules import CardFacts, DeckRules, combo_locks, playable
 
 ARMS = ("a", "b")  # a pair's two games: an assignment, and its complement
 
@@ -66,17 +67,14 @@ def parse_slots(text: str) -> list[Slot]:
     return slots
 
 
-def check_slots(slots: Sequence[Slot], base_main: Sequence[str], *, locked: frozenset[str], card_db: CardDatabase | None) -> list[Slot]:
+def check_slots(slots: Sequence[Slot], base_main: Sequence[str], rules: DeckRules) -> list[Slot]:
     """The slots with their cards' full names. Raises, naming every fault, when the slots cannot be flipped independently."""
     def full(name: str) -> str:
-        card = card_db.find(name) if card_db is not None else None
+        card = rules.facts[name].card
         return card.name if card is not None else name
 
     slots = [Slot(tuple(map(full, s.old)), tuple(map(full, s.new))) for s in slots]
-    count = {}
-    for name in base_main:
-        count[normalize_name(name)] = count.get(normalize_name(name), 0) + 1
-    locks = {normalize_name(name) for name in locked}
+    count = Counter(map(normalize_name, base_main))
     faults, used = [], set()
     for slot in slots:
         for name in (*slot.old, *slot.new):
@@ -84,12 +82,12 @@ def check_slots(slots: Sequence[Slot], base_main: Sequence[str], *, locked: froz
             if norm in used:
                 faults.append(f"{name} is in two slots")
             used.add(norm)
-            if is_basic_land(name, card_db=card_db):
+            if rules.facts[name].is_basic:
                 faults.append(f"{name}: a basic land has several copies, so which one was seen is not recorded")
         for name in slot.old:
-            if count.get(normalize_name(name), 0) != 1:
+            if count[normalize_name(name)] != 1:
                 faults.append(f"{name} is not in the base deck once")
-            if normalize_name(name) in locks:
+            if normalize_name(name) in rules.locked_norms:
                 faults.append(f"{name} is locked, or a piece of a declared combo")
         faults += [f"{name} is already in the base deck" for name in slot.new if normalize_name(name) in count]
     if faults:
@@ -228,17 +226,17 @@ def run_screen(config: TuningConfig, slots: Sequence[Slot], games: int, *, dry_r
         card_db = CardDatabase()
     commanders, base_main, _ = load_base_deck(config.base_deck, card_db)
     combos = read_deck_combos(config.base_deck)
-    locked = config.locked_cards | combo_locks(combos, base_main)
-    slots = check_slots(slots, base_main, locked=locked, card_db=card_db)
-    land = [any(is_land_name(card, card_db=card_db) for card in (*slot.old, *slot.new)) for slot in slots]
+    rules = DeckRules(commanders=commanders, facts=CardFacts(card_db), target_bracket=config.target_bracket, land_bounds=config.land_bounds,
+                      locked=config.locked_cards | combo_locks(combos, base_main), combos=combos)
+    slots = check_slots(slots, base_main, rules)
+    land = [rules.lands((*slot.old, *slot.new)) > 0 for slot in slots]
     run = GameRun(config, {"commanders": commanders, "base_main": base_main, "slots": [[list(s.old), list(s.new)] for s in slots]},
                   same=_SAME, folder="pairs")
 
     # Every list the coin flips make must be legal and within the constraints, before anything is spent
     if card_db is not None:
-        new_cards = [card for slot in slots for card in slot.new]
-        _, rejected = validate_pool_cards(new_cards, commanders, card_db=card_db, forge_root=config.forge_root,
-                                          check_forge=player is None and config.check_forge_pool)
+        _, rejected = playable([card for slot in slots for card in slot.new], rules, forge_root=config.forge_root,
+                               check_forge=player is None and config.check_forge_pool)
         if rejected:
             raise ValueError("These new cards cannot be played:\n" + "".join(f"  - {r}\n" for r in rejected))
     faults: Counter[str] = Counter()
@@ -248,9 +246,7 @@ def run_screen(config: TuningConfig, slots: Sequence[Slot], games: int, *, dry_r
         opponents = pair_opponents(config.opponents, config.seed, pair)
         for arm, new in zip(ARMS, (flips, [1 - f for f in flips]), strict=True):
             main, takes = deck_with(base_main, slots, new)
-            _, issues = validate_candidate(commanders, main, target_bracket=config.target_bracket, locked_cards=locked,
-                                           land_bounds=config.land_bounds, card_db=card_db, combos=combos)
-            faults.update(issues)
+            faults.update(rules.problems(main))
             planned.append(Planned(f"{pair:03d}{arm}", {"pair": pair, "arm": arm}, config.seed + pair, opponents,
                                    listed=format_decklist_mtgo(commanders, main), takes=takes, told={"new": new}))
     if faults:

@@ -11,10 +11,14 @@ import pytest
 
 from fcsim.cards import read_decklist
 from fcsim.forge.analysis.records import game_records
-from fcsim.forge.tuning.breeding import compute_cut_weights, crossover_decks, mutate_deck
+from fcsim.cards.validate import copy_limit
+from fcsim.forge.tuning.breeding import crossover_decks, cut_weights, mutate_deck
 from fcsim.forge.tuning.config import EvolutionConfig
-from fcsim.forge.tuning.evolve import compute_fitness, paired_difference, render_evolution_report, run_evolution, select_pod_opponents
-from fcsim.forge.tuning.rules import copy_limit, format_decklist_mtgo, grants_protection, load_pool_file, reactive_cards, validate_candidate
+from fcsim.forge.tuning.confirm import compute_fitness, paired_difference
+from fcsim.forge.tuning.evolve import run_evolution, select_pod_opponents
+from fcsim.forge.tuning.evolved import render_evolution_report
+from fcsim.forge.tuning.lists import format_decklist_mtgo, load_pool_file
+from fcsim.forge.tuning.rules import CardFacts, DeckRules, grants_protection
 
 
 def _make_synthetic_deck(
@@ -39,101 +43,43 @@ def _write_deck_file(path: Path, commanders: list[str], main_cards: list[str]) -
 
 
 # ---------------------------------------------------------------------------
-# 1. validate_candidate
+# 1. The rules a list is held to
 # ---------------------------------------------------------------------------
 
 
-def test_validate_candidate_valid_100_card_bracket3():
-    cmd, main = _make_synthetic_deck(
-        n_lands=36,
-        n_nonlands=63,
-        extra_cards=["Rhystic Study", "Cyclonic Rift", "Fierce Guardianship"],
-    )
-    ok, issues = validate_candidate(
-        cmd,
-        main,
-        target_bracket=3,
-        locked_cards={"Rhystic Study"},
-        land_bounds=(34, 40),
-    )
-    assert ok, issues
-    assert issues == []
+def test_a_list_within_every_rule_has_no_problems():
+    cmd, main = _make_synthetic_deck(extra_cards=["Rhystic Study", "Cyclonic Rift", "Fierce Guardianship"])
+    assert DeckRules(commanders=cmd, locked={"Rhystic Study"}, land_bounds=(34, 40)).problems(main) == []
 
 
-def test_validate_candidate_rejects_wrong_size():
-    cmd, main = _make_synthetic_deck(n_lands=36, n_nonlands=62)  # 99 total
-    ok, issues = validate_candidate(cmd, main, target_bracket=3)
-    assert not ok
-    assert any("99" in msg and "100" in msg for msg in issues)
-
-    cmd2, main2 = _make_synthetic_deck(n_lands=36, n_nonlands=64)  # 101 total
-    ok2, issues2 = validate_candidate(cmd2, main2, target_bracket=3)
-    assert not ok2
-    assert any("101" in msg for msg in issues2)
+@pytest.mark.parametrize("n_nonlands, size", [(62, 99), (64, 101)])
+def test_a_list_of_another_size_is_refused(n_nonlands, size):
+    cmd, main = _make_synthetic_deck(n_nonlands=n_nonlands)
+    assert DeckRules(commanders=cmd).problems(main) == [f"Deck has {size} cards including commanders; expected exactly 100."]
 
 
-def test_validate_candidate_enforces_singleton_but_allows_basics():
-    cmd, main = _make_synthetic_deck(n_lands=36, n_nonlands=63)
-    # Basic lands (36 Islands) are allowed
-    ok, issues = validate_candidate(cmd, main, target_bracket=3)
-    assert ok, issues
-
-    # Duplicate non-basic fails
-    dup_main = list(main)
-    dup_main[-1] = dup_main[-2]
-    ok_dup, issues_dup = validate_candidate(cmd, dup_main, target_bracket=3)
-    assert not ok_dup
-    assert any("Singleton" in msg for msg in issues_dup)
-
-    # Duplicate with commander fails
-    cmd_dup_main = list(main)
-    cmd_dup_main[-1] = cmd[0]
-    ok_cdup, issues_cdup = validate_candidate(cmd, cmd_dup_main, target_bracket=3)
-    assert not ok_cdup
-    assert any("Singleton" in msg for msg in issues_cdup)
+def test_one_copy_of_each_card_but_basic_lands():
+    cmd, main = _make_synthetic_deck()  # 36 Islands
+    rules = DeckRules(commanders=cmd)
+    assert rules.problems(main) == []
+    assert rules.problems([*main[:-1], main[-2]]) == [f"Singleton violation: 2 copies of {main[-2]}."]
+    assert rules.problems([*main[:-1], cmd[0]]) == [f"Singleton violation: 2 copies of {cmd[0]}."]
 
 
-def test_validate_candidate_enforces_locked_cards_and_land_bounds():
+def test_locked_cards_and_land_bounds():
     cmd, main = _make_synthetic_deck(n_lands=33, n_nonlands=66)
-    ok, issues = validate_candidate(
-        cmd,
-        main,
-        target_bracket=3,
-        locked_cards={"Key Engine"},
-        land_bounds=(34, 40),
-    )
-    assert not ok
-    assert any("Locked card missing" in msg for msg in issues)
-    assert any("Land count 33" in msg for msg in issues)
+    assert DeckRules(commanders=cmd, locked={"Key Engine"}, land_bounds=(34, 40)).problems(main) == [
+        "Locked card missing: Key Engine.", "Land count 33 outside allowed bounds [34, 40]."]
 
 
-def test_validate_candidate_enforces_dec_2026_bracket_rules():
-    # Bracket 3 allows <=3 GCs and 0 Permanent Fast Mana
-    cmd, main_pfm = _make_synthetic_deck(extra_cards=["Ancient Tomb"])
-    ok_b3, issues_b3 = validate_candidate(cmd, main_pfm, target_bracket=3)
-    assert not ok_b3
-    assert any("Permanent Fast Mana" in msg for msg in issues_b3)
-
-    # Same 1 PFM fits Bracket 4 (<=6 GCs, <=3 PFM)
-    ok_b4, issues_b4 = validate_candidate(cmd, main_pfm, target_bracket=4)
-    assert ok_b4, issues_b4
-
-    # 4 non-PFM Game Changers fails Bracket 3, passes Bracket 4
-    cmd, main_4gc = _make_synthetic_deck(
-        extra_cards=["Rhystic Study", "Cyclonic Rift", "Fierce Guardianship", "Force of Will"]
-    )
-    ok_4gc_b3, issues_4gc_b3 = validate_candidate(cmd, main_4gc, target_bracket=3)
-    assert not ok_4gc_b3
-    assert any("Game Changer" in msg for msg in issues_4gc_b3)
-
-    ok_4gc_b4, issues_4gc_b4 = validate_candidate(cmd, main_4gc, target_bracket=4)
-    assert ok_4gc_b4, issues_4gc_b4
-
-    # Bracket 2 allows 0 Game Changers
-    cmd, main_1gc = _make_synthetic_deck(extra_cards=["Rhystic Study"])
-    ok_b2, issues_b2 = validate_candidate(cmd, main_1gc, target_bracket=2)
-    assert not ok_b2
-    assert any("Game Changer" in msg for msg in issues_b2)
+@pytest.mark.parametrize("cards, bracket, problem", [
+    (["Ancient Tomb"], 3, "Permanent Fast Mana"), (["Ancient Tomb"], 4, None),  # bracket 3 has three Game Changers and no fast mana
+    (["Rhystic Study", "Cyclonic Rift", "Fierce Guardianship", "Force of Will"], 3, "Game Changer"),
+    (["Rhystic Study", "Cyclonic Rift", "Fierce Guardianship", "Force of Will"], 4, None), (["Rhystic Study"], 2, "Game Changer")])
+def test_the_brackets_of_december_2026(cards, bracket, problem):
+    cmd, main = _make_synthetic_deck(extra_cards=cards)
+    found = DeckRules(commanders=cmd, target_bracket=bracket).problems(main)
+    assert any(problem in line for line in found) if problem else not found, found
 
 
 def test_copy_limit_reads_any_number_and_up_to_a_number():
@@ -145,14 +91,15 @@ def test_copy_limit_reads_any_number_and_up_to_a_number():
     assert copy_limit("Draw a card.") == 1
 
 
-def test_validate_candidate_holds_copies_to_the_card_text(database):
+def test_copies_are_held_to_the_card_text(database):
     cmd = ["Talrand, Sky Summoner"]
     fillers = [f"Filler Spell {i:02d}" for i in range(63)]
     lands = ["Island"] * 36
 
+    rules = DeckRules(commanders=cmd, facts=CardFacts(database), target_bracket=None)
+
     def copies_issues(main: list[str]) -> list[str]:
-        _, issues = validate_candidate(cmd, main, target_bracket=None, card_db=database)
-        return [issue for issue in issues if "Singleton" in issue]  # the off-colour cards are another matter
+        return [issue for issue in rules.problems(main) if "Singleton" in issue]  # the off-colour cards are another matter
 
     assert copies_issues(lands + ["Relentless Rats"] * 12 + fillers[:51]) == []
     assert copies_issues(lands + ["Seven Dwarves"] * 7 + fillers[:56]) == []
@@ -163,22 +110,21 @@ def test_validate_candidate_holds_copies_to_the_card_text(database):
 def test_mutation_and_crossover_hold_a_short_deck_to_100_cards():
     """The deck's own size used to be the expected size, so a 99-card list passed every check."""
     cmd, short_main = _make_synthetic_deck(n_lands=36, n_nonlands=62)
-    mutant, swaps = mutate_deck(short_main, ["Ponder", "Preordain"], rng=random.Random(3), n_swaps=1,
-                                target_bracket=None, commanders=cmd)
+    rules = DeckRules(commanders=cmd, target_bracket=None)
+    mutant, swaps = mutate_deck(short_main, ["Ponder", "Preordain"], rules, rng=random.Random(3))
     assert swaps == [] and mutant == short_main  # no swap can fix the size, so none is taken as valid
-    child, meta = crossover_decks(short_main, short_main, short_main, rng=random.Random(3), target_bracket=None,
-                                  commanders=cmd)
+    _, meta = crossover_decks(short_main, short_main, short_main, rules, rng=random.Random(3))
     assert meta["valid"] is False
 
 
 def test_run_evolution_refuses_an_invalid_base_before_playing(tmp_path: Path):
-    cmd, base_main, _, opponents, pool, role_map, locked, card_scores = _setup_evolution_fixture(tmp_path)
+    cmd, base_main, _, opponents, pool, facts, locked, card_scores = _setup_evolution_fixture(tmp_path)
     short = _write_deck_file(tmp_path / "short.txt", cmd, base_main[:-1])
     calls: list[dict] = []
     config = EvolutionConfig(base_deck=short, pool_cards=pool, opponents=opponents, out_dir=tmp_path / "out",
                              generations=1, population_size=3, stage_games=(2,), locked_cards=locked, pilot="random")
     with pytest.raises(ValueError, match=r"fails validation(.|\n)*99 cards"):
-        run_evolution(config, evaluator=_make_deterministic_evaluator(card_scores, calls), role_map=role_map,
+        run_evolution(config, evaluator=_make_deterministic_evaluator(card_scores, calls), facts=facts,
                       echo=lambda _: None)
     assert calls == [] and not (tmp_path / "out" / "evolve_state.json").exists()
 
@@ -186,22 +132,23 @@ def test_run_evolution_refuses_an_invalid_base_before_playing(tmp_path: Path):
     allowed = EvolutionConfig(base_deck=short, pool_cards=pool, opponents=opponents, out_dir=tmp_path / "out",
                               generations=1, population_size=3, stage_games=(2,), locked_cards=locked, pilot="random",
                               allow_invalid_base=True)
-    state = run_evolution(allowed, evaluator=_make_deterministic_evaluator(card_scores, calls), role_map=role_map,
+    state = run_evolution(allowed, evaluator=_make_deterministic_evaluator(card_scores, calls), facts=facts,
                           echo=lambda _: None)
     assert state["completed_generations"] == 1 and state["base_validation"]["valid"] is False
 
 
-def test_validate_candidate_checks_declared_two_card_combos():
+def test_a_declared_two_card_combo_needs_bracket_4():
     cmd, main = _make_synthetic_deck(extra_cards=["Piece A", "Piece B"])
-    combos = [["Piece A", "Piece B"], ["Piece A", "Piece C", "Piece D"]]
-    ok, issues = validate_candidate(cmd, main, target_bracket=3, combos=combos)
-    assert not ok and any("2-card combo" in issue for issue in issues)
-    assert validate_candidate(cmd, main, target_bracket=4, combos=combos)[0]
-    assert validate_candidate(cmd, main, target_bracket=3, combos=[["Piece A", "Piece C"]])[0]  # not all in the deck
+
+    def problems(bracket: int, combo: list[str]) -> list[str]:
+        return DeckRules(commanders=cmd, target_bracket=bracket, combos=[combo]).problems(main)
+
+    assert any("2-card combo" in issue for issue in problems(3, ["Piece A", "Piece B"]))
+    assert not problems(4, ["Piece A", "Piece B"]) and not problems(3, ["Piece A", "Piece C"])  # not all of it is in the deck
 
 
 def test_run_evolution_locks_combo_pieces_and_checks_combos_on_every_candidate(tmp_path: Path):
-    cmd, base_main, _, opponents, pool, role_map, locked, card_scores = _setup_evolution_fixture(tmp_path)
+    cmd, base_main, _, opponents, pool, facts, locked, card_scores = _setup_evolution_fixture(tmp_path)
     project = tmp_path / "base"
     project.mkdir()
     base_path = _write_deck_file(project / "list.txt", cmd, base_main)
@@ -213,7 +160,7 @@ def test_run_evolution_locks_combo_pieces_and_checks_combos_on_every_candidate(t
     config = EvolutionConfig(base_deck=base_path, pool_cards=pool, opponents=opponents, out_dir=tmp_path / "out",
                              generations=3, population_size=6, stage_games=(4, 8), target_bracket=3,
                              locked_cards=locked, land_bounds=(34, 40), seed=5, pilot="random")
-    state = run_evolution(config, evaluator=_make_deterministic_evaluator(card_scores, []), role_map=role_map,
+    state = run_evolution(config, evaluator=_make_deterministic_evaluator(card_scores, []), facts=facts,
                           echo=lambda _: None)
     assert state["combos"][0] == ["Weak Card 00", "Weak Card 01", "Weak Card 02"]
     for g in range(3):
@@ -227,16 +174,13 @@ def test_run_evolution_locks_combo_pieces_and_checks_combos_on_every_candidate(t
 # ---------------------------------------------------------------------------
 
 
-def test_compute_cut_weights_uniform_fallback_and_locked_protection():
+def test_without_an_attribution_every_card_but_the_locked_is_as_likely_cut():
     cards = ["Card A", "Card B", "Locked Core", "Island"]
-    weights = compute_cut_weights(cards, None, locked_cards={"Locked Core"}, land_cards={"Island"})
-    assert weights == [1.0, 1.0, 0.0, 1.0]
-
-    weights_empty = compute_cut_weights(cards, {}, locked_cards={"Locked Core"}, land_cards={"Island"})
-    assert weights_empty == [1.0, 1.0, 0.0, 1.0]
+    rules = DeckRules(commanders=(), locked={"Locked Core"})
+    assert cut_weights(cards, None, rules) == cut_weights(cards, {}, rules) == [1.0, 1.0, 0.0, 1.0]
 
 
-def test_compute_cut_weights_attribution_guided():
+def test_cuts_follow_what_the_cards_did():
     cards = ["Weak Card", "Dead Card", "Neutral Card", "Strong Card", "Locked Bad"]
     se = {"stratified_wr_se": 0.05}
     attribution = {
@@ -246,12 +190,7 @@ def test_compute_cut_weights_attribution_guided():
         "Strong Card": {"seen": 6, "played": 6, "stratified_wr_delta": 0.25, "avg_dead_turns": 0.2, **se},
         "Locked Bad": {"seen": 6, "played": 0, "stratified_wr_delta": -0.40, "avg_dead_turns": 5.0, **se},
     }
-    w_weak, w_dead, w_neutral, w_strong, w_locked = compute_cut_weights(
-        cards,
-        attribution,
-        locked_cards={"Locked Bad"},
-        land_cards=set(),
-    )
+    w_weak, w_dead, w_neutral, w_strong, w_locked = cut_weights(cards, attribution, DeckRules(commanders=(), locked={"Locked Bad"}))
     assert w_locked == 0.0
     assert w_weak > w_neutral > w_strong > 0.0
     assert w_dead > w_neutral
@@ -259,28 +198,29 @@ def test_compute_cut_weights_attribution_guided():
 
 def test_cut_weights_shrink_each_delta_by_its_standard_error():
     """A card seen in three games, with a wide error, does not outweigh one measured over forty."""
+    any_rules = DeckRules(commanders=())
     steady = [0.02, -0.01, 0.03, 0.0, 0.01, -0.02]
     attribution = {
         "Three Games": {"seen": 3, "played": 2, "stratified_wr_delta": -0.6, "stratified_wr_se": 0.45},
         "Forty Games": {"seen": 40, "played": 30, "stratified_wr_delta": -0.15, "stratified_wr_se": 0.04},
         **{f"Steady {i}": {"seen": 40, "played": 30, "stratified_wr_delta": d, "stratified_wr_se": 0.04} for i, d in enumerate(steady)},
     }
-    w_three, w_forty, *w_steady = compute_cut_weights(list(attribution), attribution)
+    w_three, w_forty, *w_steady = cut_weights(list(attribution), attribution, any_rules)
     assert w_forty > w_three > max(w_steady)
 
     # Deltas that spread no wider than their errors are noise: every card keeps an even chance
     noise = {f"Card {i}": {"seen": 4, "played": 2, "stratified_wr_delta": d, "stratified_wr_se": 0.4} for i, d in enumerate([-0.3, 0.2, 0.1, -0.1])}
-    assert compute_cut_weights(list(noise), noise) == [1.0] * 4
+    assert cut_weights(list(noise), noise, any_rules) == [1.0] * 4
     # A delta without its error is not evidence
-    assert compute_cut_weights(["Bare"], {"Bare": {"seen": 9, "played": 5, "stratified_wr_delta": -0.5}}) == [1.0]
+    assert cut_weights(["Bare"], {"Bare": {"seen": 9, "played": 5, "stratified_wr_delta": -0.5}}, any_rules) == [1.0]
 
 
 def test_reactive_cards_are_not_cut_for_waiting_in_hand(database):
-    names = ["Counterspell", "Swords to Plowshares", "Opt", "Sol Ring"]
-    reactive = reactive_cards(names, card_db=database)
-    assert reactive == {"Counterspell", "Swords to Plowshares"}
+    names = ["Counterspell", "Swords to Plowshares", "Opt"]
+    rules = DeckRules(commanders=(), facts=CardFacts(database))
+    assert [rules.facts[name].waits for name in names] == [True, True, False]
     held = {"seen": 6, "played": 0, "stratified_wr_delta": 0.0, "stratified_wr_se": 0.05, "avg_dead_turns": 4.5}
-    w_counter, w_swords, w_opt = compute_cut_weights(names[:3], dict.fromkeys(names[:3], held), reactive=reactive)
+    w_counter, w_swords, w_opt = cut_weights(names, dict.fromkeys(names, held), rules)
     assert w_counter == w_swords == 1.0 and w_opt > 3.0
 
 
@@ -346,39 +286,17 @@ def test_mutate_deck_preserves_roles_and_respects_bracket_and_locks():
     role_map["Pool Synergy B"] = {"role": "synergy", "is_land": False, "mana_value": 3}
 
     locked = frozenset({"Rhystic Study", "Cyclonic Rift", "Fierce Guardianship"})
+    facts = CardFacts(known=role_map)
+    rules = DeckRules(commanders=cmd, facts=facts, locked=locked, land_bounds=(34, 40))
+    # Everything locked but Arcane Signet and Counterspell
+    strict = DeckRules(commanders=cmd, facts=facts, locked={c for c in base_main if c not in {"Arcane Signet", "Counterspell"}}, land_bounds=(34, 40))
     rng = random.Random(123)
-
-    # Lock everything except Arcane Signet and Counterspell to test role preservation directly
-    strict_locked = frozenset(c for c in base_main if c not in {"Arcane Signet", "Counterspell"})
     same_role_hits = 0
     for _ in range(30):
-        mutated, swaps = mutate_deck(
-            base_main,
-            pool,
-            rng=rng,
-            n_swaps=1,
-            locked_cards=strict_locked,
-            role_map=role_map,
-            preserve_roles=True,
-            target_bracket=3,
-            land_bounds=(34, 40),
-            commanders=cmd,
-        )
-        ok, issues = validate_candidate(
-            cmd,
-            mutated,
-            target_bracket=3,
-            locked_cards=locked,
-            land_bounds=(34, 40),
-            role_map=role_map,
-        )
-        assert ok, issues
-        assert len(swaps) == 1
-        cut_c, add_c = swaps[0]
-        # Never picks illegal PFM or 4th GC
-        assert add_c not in {"Force of Will", "Ancient Tomb", "Mana Vault", "Chrome Mox"}
-        if role_map[cut_c]["role"] == role_map[add_c]["role"]:
-            same_role_hits += 1
+        mutated, ((cut, added),) = mutate_deck(base_main, pool, strict, rng=rng)
+        assert not rules.problems(mutated)
+        assert added not in {"Force of Will", "Ancient Tomb", "Mana Vault", "Chrome Mox"}  # a fourth Game Changer, or fast mana
+        same_role_hits += role_map[cut]["role"] == role_map[added]["role"]
 
     # Role preservation should match ramp->ramp and interaction->interaction every time
     assert same_role_hits == 30
@@ -394,22 +312,10 @@ def test_mutate_deck_repairs_invalid_bracket3_parent():
         "Mystic Sanctuary": {"role": "land", "is_land": True, "mana_value": 0},
         "Negate": {"role": "interaction", "is_land": False, "mana_value": 2},
     }
-    rng = random.Random(7)
-    repaired, swaps = mutate_deck(
-        bad_main,
-        pool,
-        rng=rng,
-        n_swaps=1,
-        role_map=role_map,
-        preserve_roles=True,
-        target_bracket=3,
-        land_bounds=(34, 40),
-        commanders=cmd,
-    )
-    assert len(swaps) == 1
-    assert swaps[0][0] == "Ancient Tomb"
-    ok, issues = validate_candidate(cmd, repaired, target_bracket=3, land_bounds=(34, 40), role_map=role_map)
-    assert ok, issues
+    rules = DeckRules(commanders=cmd, facts=CardFacts(known=role_map), land_bounds=(34, 40))
+    repaired, swaps = mutate_deck(bad_main, pool, rules, rng=random.Random(7))
+    assert len(swaps) == 1 and swaps[0][0] == "Ancient Tomb"
+    assert not rules.problems(repaired)
 
 
 # ---------------------------------------------------------------------------
@@ -430,15 +336,7 @@ def test_crossover_decks_combines_non_overlapping_winning_packages():
     idx_1 = parent_b.index("Filler Spell 01")
     parent_b[idx_1] = "Preordain"
 
-    child, meta = crossover_decks(
-        parent_a,
-        parent_b,
-        base_main,
-        rng=random.Random(1),
-        target_bracket=3,
-        land_bounds=(34, 40),
-        commanders=cmd,
-    )
+    child, meta = crossover_decks(parent_a, parent_b, base_main, DeckRules(commanders=cmd, land_bounds=(34, 40)), rng=random.Random(1))
     assert len(child) == len(base_main)
     assert "Ponder" in child
     assert "Preordain" in child
@@ -462,18 +360,9 @@ def test_crossover_decks_enforces_bracket3_limit_when_combining_gcs():
     parent_b[parent_b.index("Filler Spell 02")] = "Fierce Guardianship"
     parent_b[parent_b.index("Filler Spell 03")] = "Force of Will"
 
-    child, meta = crossover_decks(
-        parent_a,
-        parent_b,
-        base_main,
-        rng=random.Random(9),
-        target_bracket=3,
-        land_bounds=(34, 40),
-        commanders=cmd,
-    )
+    child, meta = crossover_decks(parent_a, parent_b, base_main, DeckRules(commanders=cmd, land_bounds=(34, 40)), rng=random.Random(9))
     assert len(child) == len(base_main)
-    ok, issues = validate_candidate(cmd, child, target_bracket=3, land_bounds=(34, 40))
-    assert ok, issues
+    assert not DeckRules(commanders=cmd, land_bounds=(34, 40)).problems(child)
     assert meta["valid"] is True
     assert len(meta["dropped"]) == 1  # Exactly the 4th GC swap was dropped
 
@@ -549,7 +438,7 @@ def _setup_evolution_fixture(tmp_path: Path):
     for c in pfm_traps:
         card_scores[c] = 0.50  # Tempting score, but MUST be blocked by Bracket 3 constraint!
 
-    return cmd, base_main, base_path, opponents, pool, role_map, frozenset(core_cards), card_scores
+    return cmd, base_main, base_path, opponents, pool, CardFacts(known=role_map), frozenset(core_cards), card_scores
 
 
 def _make_deterministic_evaluator(card_scores: dict[str, float], call_log: list[dict]):
@@ -585,10 +474,8 @@ def _make_deterministic_evaluator(card_scores: dict[str, float], call_log: list[
                 }
 
         return {
-            "games": games,
-            "wins": wins,
-            "win_rate": round(wins / games, 4) if games else 0.0,
-            "avg_borda": round(avg_borda, 4),
+            "per_game": [{"game": f"game-{i + 1:03d}", "won": i < wins, "borda": round(avg_borda, 4), "own_fallbacks": 0, "other_fallbacks": 0}
+                         for i in range(games)],
             "attribution": attribution,
             "estimated_cost_usd": 0.01 * games,
             "llm_calls": 5 * games,
@@ -598,7 +485,7 @@ def _make_deterministic_evaluator(card_scores: dict[str, float], call_log: list[
 
 
 def test_run_evolution_improves_fitness_prunes_with_successive_halving_and_writes_artifacts(tmp_path: Path):
-    cmd, base_main, base_path, opponents, pool, role_map, locked, card_scores = _setup_evolution_fixture(tmp_path)
+    cmd, base_main, base_path, opponents, pool, facts, locked, card_scores = _setup_evolution_fixture(tmp_path)
     out_dir = tmp_path / "evolve_run"
     config = EvolutionConfig(
         base_deck=base_path,
@@ -622,7 +509,7 @@ def test_run_evolution_improves_fitness_prunes_with_successive_halving_and_write
 
     call_log: list[dict] = []
     evaluator = _make_deterministic_evaluator(card_scores, call_log)
-    state = run_evolution(config, evaluator=evaluator, role_map=role_map, echo=lambda _: None)
+    state = run_evolution(config, evaluator=evaluator, facts=facts, echo=lambda _: None)
 
     assert state["completed_generations"] == 4
     history = state["generations_history"]
@@ -663,15 +550,7 @@ def test_run_evolution_improves_fitness_prunes_with_successive_halving_and_write
                 assert cand["stage_reached"] == 1
                 assert cand["games"] == 4
             # Every single candidate must satisfy Bracket 3 + 100 cards + locked + land bounds
-            ok, issues = validate_candidate(
-                cand["commanders"],
-                cand["main"],
-                target_bracket=3,
-                locked_cards=locked,
-                land_bounds=(34, 40),
-                role_map=role_map,
-            )
-            assert ok, f"Invalid candidate {cand['id']}: {issues}"
+            assert not DeckRules(commanders=cand["commanders"], facts=facts, locked=locked, land_bounds=(34, 40)).problems(cand["main"]), cand["id"]
             assert "Ancient Tomb" not in cand["main"]
             assert "Chrome Mox" not in cand["main"]
 
@@ -688,8 +567,7 @@ def test_run_evolution_improves_fitness_prunes_with_successive_halving_and_write
     last = json.loads((out_dir / "gen-003" / "summary.json").read_text(encoding="utf-8"))
     assert best["id"] == last["best_id"] and best["generation"] == 3 and best["stage_reached"] == 2
 
-    # This evaluator gives no per-game records, so the confirmation cannot pair games and says so
-    assert "no standard error" in state["confirmation"]["summary"]["verdict"]
+    assert "beat the base deck" in state["confirmation"]["summary"]["verdict"]
 
     report = render_evolution_report(state)
     assert "FORGE EVOLUTION REPORT" in report
@@ -699,7 +577,7 @@ def test_run_evolution_improves_fitness_prunes_with_successive_halving_and_write
 
 
 def test_run_evolution_resume_across_generations_and_mid_generation(tmp_path: Path):
-    cmd, base_main, base_path, opponents, pool, role_map, locked, card_scores = _setup_evolution_fixture(tmp_path)
+    cmd, base_main, base_path, opponents, pool, facts, locked, card_scores = _setup_evolution_fixture(tmp_path)
     out_dir = tmp_path / "evolve_resume"
 
     # Phase 1: Interrupt mid-Generation 0 after 3 Stage-1 evaluations
@@ -729,7 +607,7 @@ def test_run_evolution_resume_across_generations_and_mid_generation(tmp_path: Pa
     )
 
     with pytest.raises(RuntimeError, match="Simulated interruption"):
-        run_evolution(cfg_2gen, evaluator=flaky_eval, role_map=role_map, echo=lambda _: None)
+        run_evolution(cfg_2gen, evaluator=flaky_eval, facts=facts, echo=lambda _: None)
 
     assert len(call_log_1) == 3
     assert (out_dir / "evolve_state.json").is_file()
@@ -737,7 +615,7 @@ def test_run_evolution_resume_across_generations_and_mid_generation(tmp_path: Pa
     # Phase 2: Resume to finish Generation 0 and Generation 1 (should NOT re-run the 3 cached Gen 0 evals!)
     call_log_2: list[dict] = []
     eval_2 = _make_deterministic_evaluator(card_scores, call_log_2)
-    state_2 = run_evolution(cfg_2gen, evaluator=eval_2, role_map=role_map, echo=lambda _: None)
+    state_2 = run_evolution(cfg_2gen, evaluator=eval_2, facts=facts, echo=lambda _: None)
 
     assert state_2["completed_generations"] == 2
     # Gen 0 needed 4 (Stage 1) + 2 (Stage 2) = 6 total; 3 were cached -> 3 remaining in Gen 0 + 6 in Gen 1 = 9 calls
@@ -762,7 +640,7 @@ def test_run_evolution_resume_across_generations_and_mid_generation(tmp_path: Pa
     )
     call_log_3: list[dict] = []
     eval_3 = _make_deterministic_evaluator(card_scores, call_log_3)
-    state_4 = run_evolution(cfg_4gen, evaluator=eval_3, role_map=role_map, echo=lambda _: None)
+    state_4 = run_evolution(cfg_4gen, evaluator=eval_3, facts=facts, echo=lambda _: None)
 
     assert state_4["completed_generations"] == 4
     assert len(call_log_3) == 12
@@ -782,22 +660,12 @@ def test_mutate_deck_attribution_cuts_weak_cards_more_often_than_strong_cards():
         "Star Engine": {"seen": 10, "played": 10, "stratified_wr_delta": 0.35, "stratified_wr_se": 0.05, "avg_dead_turns": 0.1},
     }
     pool = ["Replacement A", "Replacement B"]
+    rules = DeckRules(commanders=cmd, locked=locked, land_bounds=(34, 40))
     rng = random.Random(2026)
     weak_cuts = 0
     strong_cuts = 0
     for _ in range(100):
-        _, swaps = mutate_deck(
-            base_main,
-            pool,
-            rng=rng,
-            n_swaps=1,
-            attribution=attribution,
-            locked_cards=locked,
-            preserve_roles=False,
-            target_bracket=3,
-            land_bounds=(34, 40),
-            commanders=cmd,
-        )
+        _, swaps = mutate_deck(base_main, pool, rules, rng=rng, attribution=attribution, preserve_roles=False)
         assert len(swaps) == 1
         if swaps[0][0] == "Weak Dud":
             weak_cuts += 1
@@ -807,7 +675,7 @@ def test_mutate_deck_attribution_cuts_weak_cards_more_often_than_strong_cards():
 
 
 def test_run_evolution_single_stage_schedule_and_config_validation(tmp_path: Path):
-    cmd, base_main, base_path, opponents, pool, role_map, locked, card_scores = _setup_evolution_fixture(tmp_path)
+    cmd, base_main, base_path, opponents, pool, facts, locked, card_scores = _setup_evolution_fixture(tmp_path)
     out_dir = tmp_path / "single_stage"
     cfg = EvolutionConfig(
         base_deck=base_path,
@@ -826,7 +694,7 @@ def test_run_evolution_single_stage_schedule_and_config_validation(tmp_path: Pat
         confirm_games=0,
     )
     call_log: list[dict] = []
-    state = run_evolution(cfg, evaluator=_make_deterministic_evaluator(card_scores, call_log), role_map=role_map, echo=lambda _: None)
+    state = run_evolution(cfg, evaluator=_make_deterministic_evaluator(card_scores, call_log), facts=facts, echo=lambda _: None)
     assert state["completed_generations"] == 2
     assert len(call_log) == 8  # 2 gens x 4 cands x 1 stage
     assert state["total_games"] == 32
@@ -846,7 +714,7 @@ def test_run_evolution_single_stage_schedule_and_config_validation(tmp_path: Pat
 def test_evolve_command_runs_without_max_cost(tmp_path: Path, monkeypatch: pytest.MonkeyPatch, capsys):
     """--max-cost is SUPPRESSed when not given; the command takes the shared default instead of crashing on it."""
     from fcsim import cli
-    from fcsim.cli import forge as forge_cli
+    from fcsim.cli.forge import tuning as forge_cli
     from fcsim.cli import shared
 
     cmd, base_main, base_path, opponents, pool, _, _, _ = _setup_evolution_fixture(tmp_path)
@@ -878,26 +746,26 @@ def _small_config(tmp_path: Path, base_path: Path, opponents, pool, locked, **gi
 
 
 def test_a_halted_batch_is_not_kept_and_stops_the_run(tmp_path: Path):
-    cmd, base_main, base_path, opponents, pool, role_map, locked, card_scores = _setup_evolution_fixture(tmp_path)
+    cmd, base_main, base_path, opponents, pool, facts, locked, card_scores = _setup_evolution_fixture(tmp_path)
     calls: list[dict] = []
     honest = _make_deterministic_evaluator(card_scores, calls)
 
     def limited(**kwargs):
         if len(calls) == 2:  # the third batch: one game played, then the subscription limit
             calls.append({"id": kwargs["candidate"]["id"], "seed": kwargs["seed"], "halted": True})
-            return {"games": 1, "wins": 1, "win_rate": 1.0, "avg_borda": 1.0, "estimated_cost_usd": 0.5, "llm_calls": 7,
+            return {"per_game": [], "estimated_cost_usd": 0.5, "llm_calls": 7,
                     "halted": ["game 2: subscription limit reached, resets in about 1h00m"]}
         return honest(**kwargs)
 
     config = _small_config(tmp_path, base_path, opponents, pool, locked)
-    state = run_evolution(config, evaluator=limited, role_map=role_map, echo=lambda _: None)
+    state = run_evolution(config, evaluator=limited, facts=facts, echo=lambda _: None)
     assert state["halted"] and state["completed_generations"] == 0 and len(calls) == 3
     assert sorted(state["partial_generation"]["stage_results"]) == ["0:gen-000-cand-00", "0:gen-000-cand-01"]
     assert state["total_cost_usd"] == pytest.approx(0.04 + 0.04 + 0.5)  # what the halted batch spent is spent
     assert state["total_llm_calls"] == 20 + 20 + 7 and state["total_games"] == 8
 
     resumed_calls: list[dict] = []
-    state = run_evolution(config, evaluator=_make_deterministic_evaluator(card_scores, resumed_calls), role_map=role_map,
+    state = run_evolution(config, evaluator=_make_deterministic_evaluator(card_scores, resumed_calls), facts=facts,
                           echo=lambda _: None)
     assert "halted" not in state and state["completed_generations"] == 2
     halted = calls[2]
@@ -907,35 +775,35 @@ def test_a_halted_batch_is_not_kept_and_stops_the_run(tmp_path: Path):
 
 
 def test_the_budget_counts_across_resumes(tmp_path: Path):
-    cmd, base_main, base_path, opponents, pool, role_map, locked, card_scores = _setup_evolution_fixture(tmp_path)
+    cmd, base_main, base_path, opponents, pool, facts, locked, card_scores = _setup_evolution_fixture(tmp_path)
     calls: list[dict] = []
     tight = _small_config(tmp_path, base_path, opponents, pool, locked, max_cost_usd=0.10)  # $0.04 a 4-game batch
-    state = run_evolution(tight, evaluator=_make_deterministic_evaluator(card_scores, calls), role_map=role_map,
+    state = run_evolution(tight, evaluator=_make_deterministic_evaluator(card_scores, calls), facts=facts,
                           echo=lambda _: None)
     assert len(calls) == 3 and state["total_cost_usd"] == pytest.approx(0.12)
     assert "raise --max-cost" in state["halted"][0]
 
     again: list[dict] = []
-    state = run_evolution(tight, evaluator=_make_deterministic_evaluator(card_scores, again), role_map=role_map,
+    state = run_evolution(tight, evaluator=_make_deterministic_evaluator(card_scores, again), facts=facts,
                           echo=lambda _: None)
     assert again == [] and state["halted"]  # a resume does not start the budget afresh
 
     roomy = _small_config(tmp_path, base_path, opponents, pool, locked, max_cost_usd=5.0)
-    state = run_evolution(roomy, evaluator=_make_deterministic_evaluator(card_scores, again), role_map=role_map,
+    state = run_evolution(roomy, evaluator=_make_deterministic_evaluator(card_scores, again), facts=facts,
                           echo=lambda _: None)
     assert "halted" not in state and state["completed_generations"] == 2
 
 
 def test_resume_refuses_settings_that_break_shared_seeds_or_constraints(tmp_path: Path):
-    cmd, base_main, base_path, opponents, pool, role_map, locked, card_scores = _setup_evolution_fixture(tmp_path)
+    cmd, base_main, base_path, opponents, pool, facts, locked, card_scores = _setup_evolution_fixture(tmp_path)
     config = _small_config(tmp_path, base_path, opponents, pool, locked, generations=1)
-    run_evolution(config, evaluator=_make_deterministic_evaluator(card_scores, []), role_map=role_map, echo=lambda _: None)
+    run_evolution(config, evaluator=_make_deterministic_evaluator(card_scores, []), facts=facts, echo=lambda _: None)
 
     changed = _small_config(tmp_path, base_path, opponents, pool, frozenset(list(locked)[:5]), generations=2, seed=12,
                             stage_games=(4, 8), target_bracket=4)
     calls: list[dict] = []
     with pytest.raises(ValueError, match="Cannot resume") as refused:
-        run_evolution(changed, evaluator=_make_deterministic_evaluator(card_scores, calls), role_map=role_map,
+        run_evolution(changed, evaluator=_make_deterministic_evaluator(card_scores, calls), facts=facts,
                       echo=lambda _: None)
     message = str(refused.value)
     assert all(f"  - {key}:" in message for key in ("seed", "stage_games", "locked_cards", "target_bracket"))
@@ -943,7 +811,7 @@ def test_resume_refuses_settings_that_break_shared_seeds_or_constraints(tmp_path
 
     # More generations and another budget are a resume's to change
     extended = _small_config(tmp_path, base_path, opponents, pool, locked, generations=2, max_cost_usd=3.0, workers=2)
-    state = run_evolution(extended, evaluator=_make_deterministic_evaluator(card_scores, calls), role_map=role_map,
+    state = run_evolution(extended, evaluator=_make_deterministic_evaluator(card_scores, calls), facts=facts,
                           echo=lambda _: None)
     assert state["completed_generations"] == 2
 
@@ -988,12 +856,12 @@ def test_game_records_read_wins_borda_and_fallbacks():
 
 
 def test_games_where_the_tested_deck_fell_back_are_left_out_of_fitness(tmp_path: Path):
-    cmd, base_main, base_path, opponents, pool, role_map, locked, card_scores = _setup_evolution_fixture(tmp_path)
+    cmd, base_main, base_path, opponents, pool, facts, locked, card_scores = _setup_evolution_fixture(tmp_path)
     falls_back = lambda candidate, game: "Weak Card 00" in candidate["main"] and game % 2 == 0  # noqa: E731
     calls: list[dict] = []
     config = _small_config(tmp_path, base_path, opponents, pool, locked, generations=1, stage_games=(4,))
     state = run_evolution(config, evaluator=_make_per_game_evaluator(card_scores, calls, own_fallback=falls_back),
-                          role_map=role_map, echo=lambda _: None)
+                          facts=facts, echo=lambda _: None)
     summary = json.loads((tmp_path / "run" / "gen-000" / "summary.json").read_text(encoding="utf-8"))
     for cand in summary["candidates"]:
         fell_back = "Weak Card 00" in cand["main"]
@@ -1019,11 +887,11 @@ def test_games_where_the_tested_deck_fell_back_are_left_out_of_fitness(tmp_path:
 def test_with_all_decks_equal_the_confirmation_finds_no_difference(tmp_path: Path):
     """Every deck wins a quarter of its games (fitness 0.40). The best of a generation's finalists scores above that on
     the games it was chosen on; against the base on fresh shared games it is not told apart from it."""
-    cmd, base_main, base_path, opponents, pool, role_map, locked, _ = _setup_evolution_fixture(tmp_path)
+    cmd, base_main, base_path, opponents, pool, facts, locked, _ = _setup_evolution_fixture(tmp_path)
     calls: list[dict] = []
     config = _small_config(tmp_path, base_path, opponents, pool, locked, generations=3, population_size=6,
                            stage_games=(4, 8), confirm_games=40)
-    state = run_evolution(config, evaluator=_make_per_game_evaluator({}, calls, deck_noise=True), role_map=role_map,
+    state = run_evolution(config, evaluator=_make_per_game_evaluator({}, calls, deck_noise=True), facts=facts,
                           echo=lambda _: None)
     best, summary = state["best_candidate"], state["confirmation"]["summary"]
     assert best["generation"] == 2 and best["origin"] != "base"
@@ -1045,16 +913,16 @@ def test_with_all_decks_equal_the_confirmation_finds_no_difference(tmp_path: Pat
 
     # Done is done: a resume plays nothing more
     again: list[dict] = []
-    run_evolution(config, evaluator=_make_per_game_evaluator({}, again, deck_noise=True), role_map=role_map, echo=lambda _: None)
+    run_evolution(config, evaluator=_make_per_game_evaluator({}, again, deck_noise=True), facts=facts, echo=lambda _: None)
     assert again == []
 
 
 def test_a_real_improvement_is_confirmed(tmp_path: Path):
-    cmd, base_main, base_path, opponents, pool, role_map, locked, _ = _setup_evolution_fixture(tmp_path)
+    cmd, base_main, base_path, opponents, pool, facts, locked, _ = _setup_evolution_fixture(tmp_path)
     scores = {f"Weak Card {i:02d}": -0.01 for i in range(15)} | {f"Super Upgrade {i:02d}": 0.06 for i in range(8)}
     config = _small_config(tmp_path, base_path, opponents[:3], pool, locked, generations=3, population_size=6,
                            stage_games=(4, 8), swaps_per_mutation=(2, 3), confirm_games=40)
-    state = run_evolution(config, evaluator=_make_per_game_evaluator(scores, []), role_map=role_map, echo=lambda _: None)
+    state = run_evolution(config, evaluator=_make_per_game_evaluator(scores, []), facts=facts, echo=lambda _: None)
     summary = state["confirmation"]["summary"]
     assert summary["distinguishable"] and summary["mean_diff"] > 0 and summary["ci95"][0] > 0
     assert summary["verdict"].startswith("The best deck beat the base")
@@ -1072,10 +940,10 @@ def test_paired_difference_leaves_out_pairs_with_fallbacks():
 
 
 def test_a_stage_split_into_pods_plays_every_candidate_on_the_same_pods_and_seeds(tmp_path: Path):
-    cmd, base_main, base_path, opponents, pool, role_map, locked, card_scores = _setup_evolution_fixture(tmp_path)
+    cmd, base_main, base_path, opponents, pool, facts, locked, card_scores = _setup_evolution_fixture(tmp_path)
     calls: list[dict] = []
     config = _small_config(tmp_path, base_path, opponents, pool, locked, generations=1, stage_games=(4, 6), pod_games=2)
-    state = run_evolution(config, evaluator=_make_deterministic_evaluator(card_scores, calls), role_map=role_map,
+    state = run_evolution(config, evaluator=_make_deterministic_evaluator(card_scores, calls), facts=facts,
                           echo=lambda _: None)
     stage0 = [c for c in calls if c["stage"] == 0]
     blocks = {(c["seed"], tuple(c["opponents"])) for c in stage0}
@@ -1092,13 +960,13 @@ def test_a_stage_split_into_pods_plays_every_candidate_on_the_same_pods_and_seed
 
 
 def test_candidates_played_at_once_give_the_run_played_one_at_a_time(tmp_path: Path):
-    cmd, base_main, base_path, opponents, pool, role_map, locked, card_scores = _setup_evolution_fixture(tmp_path)
+    cmd, base_main, base_path, opponents, pool, facts, locked, card_scores = _setup_evolution_fixture(tmp_path)
 
     def run(workers: int, where: str) -> tuple[dict, list[dict]]:
         calls: list[dict] = []
         config = _small_config(tmp_path, base_path, opponents, pool, locked, out_dir=tmp_path / where, workers=workers,
                                pod_games=2, stage_games=(4, 6))
-        return run_evolution(config, evaluator=_make_deterministic_evaluator(card_scores, calls), role_map=role_map,
+        return run_evolution(config, evaluator=_make_deterministic_evaluator(card_scores, calls), facts=facts,
                              echo=lambda _: None), calls
 
     alone, alone_calls = run(1, "alone")
@@ -1110,23 +978,23 @@ def test_candidates_played_at_once_give_the_run_played_one_at_a_time(tmp_path: P
 
 
 def test_a_halt_while_batches_play_at_once_keeps_what_finished_and_resumes(tmp_path: Path):
-    cmd, base_main, base_path, opponents, pool, role_map, locked, card_scores = _setup_evolution_fixture(tmp_path)
+    cmd, base_main, base_path, opponents, pool, facts, locked, card_scores = _setup_evolution_fixture(tmp_path)
     calls: list[dict] = []
     honest = _make_deterministic_evaluator(card_scores, calls)
 
     def limited(**kwargs):
         if kwargs["candidate"]["id"].endswith("cand-02") and kwargs["stage"] == 0:
-            return {"games": 1, "wins": 0, "win_rate": 0.0, "avg_borda": 0.0, "estimated_cost_usd": 0.1, "llm_calls": 3,
+            return {"per_game": [], "estimated_cost_usd": 0.1, "llm_calls": 3,
                     "halted": ["subscription limit reached, resets in about 1h00m"]}
         return honest(**kwargs)
 
     config = _small_config(tmp_path, base_path, opponents, pool, locked, workers=8, pod_games=2, generations=1)
-    state = run_evolution(config, evaluator=limited, role_map=role_map, echo=lambda _: None)
+    state = run_evolution(config, evaluator=limited, facts=facts, echo=lambda _: None)
     assert state["halted"] and state["completed_generations"] == 0
     kept = state["partial_generation"]["stage_results"]
     assert kept and not any(k.endswith("cand-02") for k in kept)
     resumed: list[dict] = []
-    state = run_evolution(config, evaluator=_make_deterministic_evaluator(card_scores, resumed), role_map=role_map,
+    state = run_evolution(config, evaluator=_make_deterministic_evaluator(card_scores, resumed), facts=facts,
                           echo=lambda _: None)
     assert "halted" not in state and state["completed_generations"] == 1
     finished = {(c["stage"], c["seed"], c["id"]) for c in calls}
@@ -1136,12 +1004,12 @@ def test_a_halt_while_batches_play_at_once_keeps_what_finished_and_resumes(tmp_p
 
 
 def test_a_resume_must_keep_the_pod_split(tmp_path: Path):
-    cmd, base_main, base_path, opponents, pool, role_map, locked, card_scores = _setup_evolution_fixture(tmp_path)
+    cmd, base_main, base_path, opponents, pool, facts, locked, card_scores = _setup_evolution_fixture(tmp_path)
     run_evolution(_small_config(tmp_path, base_path, opponents, pool, locked, generations=1, pod_games=2),
-                  evaluator=_make_deterministic_evaluator(card_scores, []), role_map=role_map, echo=lambda _: None)
+                  evaluator=_make_deterministic_evaluator(card_scores, []), facts=facts, echo=lambda _: None)
     with pytest.raises(ValueError, match="Cannot resume") as refused:
         run_evolution(_small_config(tmp_path, base_path, opponents, pool, locked, generations=2, pod_games=3),
-                      evaluator=_make_deterministic_evaluator(card_scores, []), role_map=role_map, echo=lambda _: None)
+                      evaluator=_make_deterministic_evaluator(card_scores, []), facts=facts, echo=lambda _: None)
     assert "  - pod_games:" in str(refused.value)
 
 
@@ -1158,11 +1026,11 @@ def test_a_child_budget_counts_its_own_spend_and_the_runs_limit_stops_it():
 
 
 def test_with_pods_split_the_confirmation_plays_pods_of_that_size_at_once(tmp_path: Path):
-    cmd, base_main, base_path, opponents, pool, role_map, locked, card_scores = _setup_evolution_fixture(tmp_path)
+    cmd, base_main, base_path, opponents, pool, facts, locked, card_scores = _setup_evolution_fixture(tmp_path)
     calls: list[dict] = []
     config = _small_config(tmp_path, base_path, opponents, pool, locked, generations=1, swaps_per_mutation=(2, 3),
                            confirm_games=12, pod_games=4, workers=8)
-    state = run_evolution(config, evaluator=_make_deterministic_evaluator(card_scores, calls), role_map=role_map,
+    state = run_evolution(config, evaluator=_make_deterministic_evaluator(card_scores, calls), facts=facts,
                           echo=lambda _: None)
     confirm = [c for c in calls if c["generation"] == -1]
     assert len(confirm) == 6 and {c["games"] for c in confirm} == {4}  # three pods of four, each deck on each
@@ -1171,7 +1039,7 @@ def test_with_pods_split_the_confirmation_plays_pods_of_that_size_at_once(tmp_pa
 
 
 def test_the_confirmation_can_measure_the_best_against_an_earlier_list(tmp_path: Path):
-    cmd, base_main, base_path, opponents, pool, role_map, locked, card_scores = _setup_evolution_fixture(tmp_path)
+    cmd, base_main, base_path, opponents, pool, facts, locked, card_scores = _setup_evolution_fixture(tmp_path)
     earlier_main = list(base_main)
     swap_out = next(c for c in earlier_main if c not in locked and "Land" not in c and c != "Island")
     earlier_main[earlier_main.index(swap_out)] = pool[0]
@@ -1187,7 +1055,7 @@ def test_the_confirmation_can_measure_the_best_against_an_earlier_list(tmp_path:
 
     config = _small_config(tmp_path, base_path, opponents, pool, locked, generations=1, confirm_games=8,
                            swaps_per_mutation=(2, 3), confirm_against=earlier)
-    state = run_evolution(config, evaluator=evaluator, role_map=role_map, echo=lambda _: None)
+    state = run_evolution(config, evaluator=evaluator, facts=facts, echo=lambda _: None)
     summary = state["confirmation"]["summary"]
     assert sorted(earlier_main) in seen and sorted(base_main) not in seen  # the earlier list played, not the base
     assert summary["against"] == str(earlier) and "earlier.txt" in summary["verdict"]

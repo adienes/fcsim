@@ -121,13 +121,13 @@ def _pairing_problem(first: Card, second: Card) -> str | None:
     return f"{first.name} and {second.name} have no ability that lets them be commanders together."
 
 
-def _copy_limit(card: Card) -> int | None:
-    """How many copies the card allows; None means any number."""
-    if card.is_basic or _ANY_NUMBER.search(card.text):
+def copy_limit(text: str) -> int | None:
+    """How many cards of one name a deck may have by the card's own text: None for any number, 1 where it says nothing (the
+    singleton rule) or names a number not understood here."""
+    if _ANY_NUMBER.search(text):
         return None
-    if match := _UP_TO.search(card.text):
-        return _NUMBER_WORDS.get(match[1].lower(), 1)
-    return 1
+    match = _UP_TO.search(text)
+    return _NUMBER_WORDS.get(match[1].lower(), 1) if match else 1
 
 
 def validate_deck(deck: Deck, database: CardDatabase | None = None) -> list[Issue]:
@@ -161,7 +161,7 @@ def validate_deck(deck: Deck, database: CardDatabase | None = None) -> list[Issu
 
     commander_ids = {card.oracle_id for card in deck.commanders}
     for card, count in deck.cards:
-        limit = _copy_limit(card)
+        limit = None if card.is_basic else copy_limit(card.text)
         in_zone = card.oracle_id in commander_ids
         if limit is not None and count + in_zone > limit:
             error("singleton", f"{count + in_zone} copies of {card.name}; the limit is {limit}.")
