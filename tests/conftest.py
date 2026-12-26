@@ -7,11 +7,15 @@ linter about it at every use.
 from __future__ import annotations
 
 import json
+import os
 from pathlib import Path
 
 import pytest
 
 from fcsim.cards import CardDatabase
+
+# A test's Forge lives a minute or less: the quick compiler alone does the same work for three quarters of the processor time
+os.environ.setdefault("JAVA_TOOL_OPTIONS", "-XX:TieredStopAtLevel=1")
 
 
 @pytest.fixture(scope="module")

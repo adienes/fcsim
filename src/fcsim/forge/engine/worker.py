@@ -77,8 +77,10 @@ class ForgeWorker:
         cmd = [
             java,
             f"-Xmx{self.heap_mb}m",
-            # Left alone, a JVM compiles and collects beside the game on as many cores as it finds: two games took six (2026-12-25)
-            "-XX:ActiveProcessorCount=1", "-XX:+UseSerialGC", "-XX:+DisableExplicitGC",
+            # Left alone, a JVM compiles and collects beside the game on as many cores as it finds: two games took six (2026-12-25).
+            # With -Xbatch the game waits while a method is compiled, so that a worker is one core and no more, also in its first
+            # minute; what it does costs as much as before
+            "-Xbatch", "-XX:ActiveProcessorCount=1", "-XX:+UseSerialGC", "-XX:+DisableExplicitGC",
             # A method of more than 8,000 bytes is otherwise never compiled. Forge's test of a card's property has 14,000, and was a
             # sixth of all the time (2026-12-25)
             "-XX:-DontCompileHugeMethods",
