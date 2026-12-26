@@ -409,24 +409,16 @@ class Table(Answers, Host, Journal):
         return triggers.of_item(game.resolution["item"]) if game.resolution and seat is not None else None
 
     def _state_warnings(self) -> list[str]:
-        """Player-level conditions the rules would act on. The table only points them out."""
+        """The players who meet a losing condition: those the table is about to remove, and those it does not (an effect in
+        play speaks of losing the game, or the game's rules version left it to the players), which it only points out."""
         warnings = []
-        losing = dict(self.pending_losses()) if rules.table_applies_losses(self.game) else {}
+        lost = dict(self.pending_losses()) if rules.table_applies_losses(self.game) else {}
         for seat in self.game.seats:
-            if seat.status != "alive":
-                continue
-            if seat.index in losing:
-                warnings.append(f"{seat.name} has lost the game ({losing[seat.index]}). The table removes them as soon as the turn so far "
+            if seat.index in lost:
+                warnings.append(f"{seat.name} has lost the game ({lost[seat.index]}). The table removes them as soon as the turn so far "
                                 "has been checked, and gives them no priority meanwhile: play as if they had gone.")
-                continue
-            if seat.life <= 0:
-                warnings.append(f"{seat.name} is at {seat.life} life and still in the game.")
-            if seat.counters.get("poison", 0) >= 10:
-                warnings.append(f"{seat.name} has {seat.counters['poison']} poison counters.")
-            if seat.drew_from_empty:
-                warnings.append(f"{seat.name} tried to draw from an empty library.")
-            warnings += [f"{seat.name} has taken {n} commander damage from {source}."
-                         for source, n in seat.commander_damage.items() if n >= 21]
+            elif seat.status == "alive" and (conditions := state_based.losing(seat)):
+                warnings.append(f"{seat.name} meets a losing condition ({'; '.join(why for why, _ in conditions)}) and is still in the game.")
         return warnings
 
     # ---- handlers: each takes the working copy, the seat and resolved arguments --------------

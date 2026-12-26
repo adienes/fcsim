@@ -13,7 +13,7 @@ import re
 from collections.abc import Callable
 from dataclasses import dataclass, field, replace
 
-from . import ledger, mana, mutations, requests, rules, triggers
+from . import ledger, mana, mutations, requests, rules, state_based, triggers
 from .model import HIDDEN_ZONES, Dice, Game, Obj, TableError
 from .told import known
 
@@ -699,8 +699,7 @@ def _commander_damage(s: Step) -> None:
 def _eliminate(s: Step) -> None:
     seat = s.seat()
     loser = s.game.seats[seat]
-    if not s.by_table and s.game.gated and rules.losers_not_removed_by_players(s.game) and (
-            loser.life <= 0 or loser.counters.get("poison", 0) >= 10 or loser.drew_from_empty or any(n >= 21 for n in loser.commander_damage.values())):
+    if not s.by_table and s.game.gated and rules.losers_not_removed_by_players(s.game) and state_based.losing(loser):
         # Nothing brings a player back, so the driver has the turn so far audited before it removes one. In a whole game
         # it never got the chance: each player at 0 life was removed by hand, in the same wake as the damage.
         raise TableError("table_does_it", f"{loser.name} has lost by a state-based action, which the table sees for itself: it removes them "
