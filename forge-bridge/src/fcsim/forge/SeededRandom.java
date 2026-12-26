@@ -2,12 +2,8 @@ package fcsim.forge;
 
 import java.util.Random;
 
-/**
- * Deterministic, thread-safe xoshiro256** PRNG extending {@link Random} with exact {@link #copy()}
- * and {@link #restoreFrom(CloneableRandom)} state snapshotting (including cached Gaussian state).
- * Used for per-seat CRN streams and exact RNG state cloning at Branch-at-Draw counterfactual forks.
- */
-final class CloneableRandom extends Random {
+/** The random numbers of a game (xoshiro256**), and the seeds derived for each of its streams. */
+final class SeededRandom extends Random {
     private static final long serialVersionUID = 1L;
 
     private long s0;
@@ -17,19 +13,9 @@ final class CloneableRandom extends Random {
     private boolean haveGaussian = false;
     private double nextGaussianVal = 0.0;
 
-    CloneableRandom(long seed) {
+    SeededRandom(long seed) {
         super(0L);
         initFromSeed(seed);
-    }
-
-    private CloneableRandom(long s0, long s1, long s2, long s3, boolean haveGaussian, double nextGaussianVal) {
-        super(0L);
-        this.s0 = s0;
-        this.s1 = s1;
-        this.s2 = s2;
-        this.s3 = s3;
-        this.haveGaussian = haveGaussian;
-        this.nextGaussianVal = nextGaussianVal;
     }
 
     private void initFromSeed(long seed) {
@@ -48,21 +34,6 @@ final class CloneableRandom extends Random {
     @Override
     public synchronized void setSeed(long seed) {
         initFromSeed(seed);
-    }
-
-    /** Exact atomic state snapshot: the clone produces the identical future sequence including nextGaussian(). */
-    synchronized CloneableRandom copy() {
-        return new CloneableRandom(s0, s1, s2, s3, haveGaussian, nextGaussianVal);
-    }
-
-    /** Atomically restore this RNG's internal state from a prior snapshot (used to keep fork capture RNG-neutral). */
-    synchronized void restoreFrom(CloneableRandom snapshot) {
-        this.s0 = snapshot.s0;
-        this.s1 = snapshot.s1;
-        this.s2 = snapshot.s2;
-        this.s3 = snapshot.s3;
-        this.haveGaussian = snapshot.haveGaussian;
-        this.nextGaussianVal = snapshot.nextGaussianVal;
     }
 
     private synchronized long nextWord() {

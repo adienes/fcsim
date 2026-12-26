@@ -1,4 +1,4 @@
-"""CLI commands for the MTG Forge + LLM simulator: `fcsim forge setup|check|pod|report|evolve|screen|pilots|puzzles|counterfact`."""
+"""CLI commands for the MTG Forge + LLM simulator: `fcsim forge setup|check|pod|report|evolve|screen|pilots|puzzles`."""
 
 from __future__ import annotations
 
@@ -21,7 +21,6 @@ from ..forge.puzzles.runs import read_journal
 from ..forge.puzzles.show import render_attempts, render_library, render_puzzle
 from ..forge.tuning.calibrate import read_pilots, render_pilots, run_pilots
 from ..forge.tuning.config import EvolutionConfig
-from ..forge.tuning.counterfactual import load_counterfactuals, parse_swap_spec, render_counterfactual_report, run_counterfactual_batch, summarize_counterfactuals
 from ..forge.tuning.evolve import render_evolution_report, run_evolution
 from ..forge.tuning.rules import classify_deck_bracket, load_pool_file
 from ..forge.tuning.screen import parse_slots, read_screen, render_screen, run_screen
@@ -348,36 +347,6 @@ def parsers(commands) -> None:
     for step in (listed, shown, again, tried, gath):
         step.add_argument("--library", default="puzzles", help="The library's directory (default puzzles)")
 
-    cf = sub.add_parser(
-        "counterfact",
-        help="Multi-slot amortized Branch-at-Draw ('Ghost-Card Counterfactuals') via GameCopier for fast 1-card swap testing (Forge's AI in every seat, never an LLM)",
-    )
-    cf.add_argument("decks", nargs="*", help="Two to four decklists or deck projects (first deck is the target deck by default)")
-    cf.add_argument("--summarize", nargs="+", metavar="PATH", help="Summarize existing counterfactuals.jsonl file(s) or batch directories instead of running new games")
-    cf.add_argument("--random-opponents", type=int, default=0, metavar="N", help="Add N random EDHREC opponents")
-    cf.add_argument("--swap", action="append", default=[], metavar="OUT->IN", help="Candidate 1-card swap 'Out Card -> In Card' (repeatable)")
-    cf.add_argument("--target", type=int, default=0, help="0-based index of the deck being tuned (default 0)")
-    cf.add_argument("--games", type=int, default=20, help="Number of base games to run (default 20)")
-    cf.add_argument("--workers", type=int, default=1, help="Parallel persistent Forge JVM workers (default 1)")
-    cf.add_argument("--ai-sim", action="store_true", help="Enable Forge hybrid lookahead simulation on AI seats")
-    cf.add_argument("--max-rounds", type=int, default=15, help="Round cap before declaring a draw (default 15)")
-    cf.add_argument("--timeout", type=int, default=600, help="Base game timeout in seconds (default 600)")
-    cf.add_argument("--branch-timeout", type=int, default=300, help="Per-branch timeout in seconds (default 300)")
-    cf.add_argument("--untouched-rate", type=float, default=0.2, metavar="Q",
-                    help="Share of games in which a swap the base game never touched is also played from the start, since "
-                         "Forge's AI plans from the whole list (default 0.2; 0 assumes those games unchanged, a bias)")
-    cf.add_argument("--watchdog", type=float, default=None, metavar="SEC", help="Hard wall-clock watchdog timeout in seconds")
-    cf.add_argument("--seed", type=int, help="Base RNG seed")
-    cf.add_argument("--keep-seating", action="store_true", help="Keep seat order fixed instead of shuffling")
-    cf.add_argument("--latin-square", action="store_true", help="Run games in balanced Latin-Square seat rotation blocks")
-    cf.add_argument("--allow-illegal", action="store_true", help="Allow lists with Commander legality errors")
-    cf.add_argument("--alpha", type=float, default=0.05, help="mSPRT always-valid significance level (default 0.05)")
-    cf.add_argument("--tau", type=float, default=0.15, help="mSPRT mixing prior scale (default 0.15)")
-    cf.add_argument("--heap-mb", type=int, default=2048, help="JVM heap size per Forge worker in MB (default 2048)")
-    cf.add_argument("--forge-dir", help="Path to local MTG Forge fork checkout")
-    cf.add_argument("--out", default="games", help="Output root directory (default: games)")
-    cf.add_argument("--json", action="store_true", help="Print full JSON")
-
 
 def _project_name(given: str) -> str:
     p = Path(given)
@@ -604,50 +573,6 @@ def _run_forge(args: argparse.Namespace) -> int:
 
     if action == "puzzles":
         return _puzzles(args)
-
-    if action == "counterfact":
-        if args.summarize:
-            recs = load_counterfactuals(args.summarize)
-            summary = summarize_counterfactuals(recs, alpha=args.alpha, tau=args.tau)
-            shared.show(args, summary, render_counterfactual_report)
-            return 0
-        if args.latin_square and args.keep_seating:
-            raise ValueError("Cannot combine --latin-square and --keep-seating.")
-        if not args.swap:
-            raise ValueError("Provide at least one --swap 'Out Card -> In Card' (or --summarize DIR).")
-        decks = list(args.decks)
-        if args.random_opponents:
-            decks += play_cli._random_opponents(args)
-        if not 2 <= len(decks) <= 4:
-            raise ValueError("A Forge pod needs 2 to 4 decks.")
-        swaps = [parse_swap_spec(raw) for raw in args.swap]
-        summary = run_counterfactual_batch(
-            decks,
-            swaps,
-            CardDatabase(),
-            games=args.games,
-            workers=args.workers,
-            seed=args.seed,
-            target_index=args.target,
-            max_rounds=args.max_rounds,
-            timeout_seconds=args.timeout,
-            branch_timeout_seconds=args.branch_timeout,
-            untouched_rate=args.untouched_rate,
-            watchdog_seconds=args.watchdog,
-            latin_square=args.latin_square,
-            shuffle_seats=not args.keep_seating,
-            allow_illegal=args.allow_illegal,
-            ai_simulation=args.ai_sim,
-            forge_root=args.forge_dir,
-            heap_mb=args.heap_mb,
-            out_root=args.out,
-            alpha=args.alpha,
-            tau=args.tau,
-        )
-        print()
-        shared.show(args, summary, render_counterfactual_report)
-        print(f"\nSaved to {summary['directory']}")
-        return 0
 
     raise ValueError(f"Unknown forge action: {action}")
 

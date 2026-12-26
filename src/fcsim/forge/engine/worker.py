@@ -278,51 +278,6 @@ class ForgeWorker:
                 },
             }
 
-    def run_counterfactual(
-        self,
-        *,
-        game_id: str,
-        seed: int,
-        seats: list[dict],
-        swaps: list[dict],
-        target_seat: int = 0,
-        max_rounds: int = 15,
-        timeout_seconds: int = 600,
-        branch_timeout_seconds: int = 300,
-        watchdog_seconds: float | None = None,
-        ai_simulation: bool = False,
-    ) -> dict:
-        """Run a multi-slot amortized Branch-at-Draw counterfactual game + triggered suffixes in this JVM."""
-        self.start()
-        effective_watchdog = (
-            watchdog_seconds
-            if watchdog_seconds is not None
-            else (
-                float(timeout_seconds + max(1, len(swaps)) * branch_timeout_seconds + 60)
-                if timeout_seconds > 0
-                else None
-            )
-        )
-        self._send(
-            {
-                "cmd": "run_counterfactual",
-                "game_id": game_id,
-                "seed": seed,
-                "target_seat": target_seat,
-                "max_rounds": max_rounds,
-                "timeout_seconds": timeout_seconds,
-                "branch_timeout_seconds": branch_timeout_seconds,
-                "ai_simulation": ai_simulation,
-                "seats": seats,
-                "swaps": swaps,
-            }
-        )
-        try:
-            return self._converse("counterfactual_result", game_id, None, watchdog_seconds=effective_watchdog)
-        except ForgeTimeoutError:
-            self.kill()
-            raise
-
     def probe(self, cmd: dict, on_decision: Callable[[dict], dict], *, watchdog_seconds: float | None = 180.0) -> dict:
         """Ask one of the bridge's questions in a game set up by hand (see BridgeProbe.java): the frames the pilot sees go
         to `on_decision`, and the bridge's result comes back."""

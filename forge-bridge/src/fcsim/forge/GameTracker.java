@@ -120,47 +120,6 @@ public final class GameTracker {
         this.crnShuffler = shuffler;
     }
 
-    /**
-     * Create a tracker for a forked counterfactual game, inheriting the round/turn counters,
-     * elimination history, and opening-hand telemetry accumulated before the fork.
-     */
-    public static GameTracker forkedFrom(Game copiedGame, int maxRounds, GameTracker prior) {
-        GameTracker t = new GameTracker(copiedGame, maxRounds);
-        if (prior == null) {
-            return t;
-        }
-        t.currentRound = prior.currentRound;
-        t.totalTurns = prior.totalTurns;
-        t.elimBatchSeq = prior.elimBatchSeq;
-        t.openingHandsRecorded = prior.openingHandsRecorded;
-        for (Map.Entry<String, SeatStats> e : prior.bySeat.entrySet()) {
-            SeatStats src = e.getValue();
-            SeatStats dst = t.statsOf(e.getKey());
-            dst.turns = src.turns;
-            dst.normalTurns = src.normalTurns;
-            dst.spellsCast = src.spellsCast;
-            dst.commanderCasts = src.commanderCasts;
-            dst.landsPlayed = src.landsPlayed;
-            dst.damageTaken = src.damageTaken;
-            dst.lifeGained = src.lifeGained;
-            dst.eliminatedRound = src.eliminatedRound;
-            dst.eliminatedTurn = src.eliminatedTurn;
-            dst.eliminatedOrder = src.eliminatedOrder;
-            dst.openingHand.addAll(src.openingHand);
-            dst.cardsSeen.addAll(src.cardsSeen);
-            dst.cardsPlayed.addAll(src.cardsPlayed);
-            dst.cardFirstSeenRound.putAll(src.cardFirstSeenRound);
-            dst.cardTouched.putAll(src.cardTouched);
-            dst.librarySearched = src.librarySearched;
-            dst.librarySearchedLand = src.librarySearchedLand;
-            dst.castCounts.putAll(src.castCounts);
-            for (JsonObject row : src.turnsLog) {
-                dst.turnsLog.add(row.deepCopy());
-            }
-        }
-        return t;
-    }
-
     private SeatStats statsOf(String name) {
         return bySeat.computeIfAbsent(name, SeatStats::new);
     }

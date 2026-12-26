@@ -6,6 +6,6 @@ Forge plays by the rules and asks; a pilot answers. Each package needs only thos
 - `seat`: the engine's questions, what a model reads of them, and who answers for a seat.
 - `batch`: a pod's games, several at once, their records and who sat where.
 - `analysis`: strengths, matchups, cards and pilots, from the records of any number of games.
-- `tuning`: lists and pilots compared on games played for it: evolution, slot screens, counterfactuals.
+- `tuning`: lists and pilots compared on games played for it: evolution, slot screens, pilots.
 - `puzzles`: endgames with a win to find, proved against every defence, and models judged on them.
 """

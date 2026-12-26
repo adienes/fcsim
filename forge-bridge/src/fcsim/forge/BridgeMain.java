@@ -70,7 +70,6 @@ public final class BridgeMain {
                     }
                     case "check_cards" -> handleCheckCards(cmd);
                     case "run_game" -> handleRunGame(cmd);
-                    case "run_counterfactual" -> protocol.send(CounterfactualRunner.run(cmd, protocol));
                     case "run_puzzle" -> protocol.send(BridgePuzzle.run(cmd, protocol));
                     case "probe" -> protocol.send(BridgeProbe.run(cmd, protocol));
                     case "quit" -> {
@@ -233,7 +232,7 @@ public final class BridgeMain {
         boolean includeLog = !cmd.has("include_log") || cmd.get("include_log").getAsBoolean();
         boolean useSimAi = cmd.has("ai_simulation") && cmd.get("ai_simulation").getAsBoolean();
 
-        MyRandom.setRandom(new CloneableRandom(seed));
+        MyRandom.setRandom(new SeededRandom(seed));
 
         JsonArray seatsJson = cmd.getAsJsonArray("seats");
         List<RegisteredPlayer> players = new ArrayList<>();

@@ -361,7 +361,7 @@ final class BridgePuzzle {
         JsonObject saved = cmd.getAsJsonObject("state");
         long seed = cmd.has("seed") ? cmd.get("seed").getAsLong() : 1;
         int solverSeat = cmd.get("solver").getAsInt();
-        MyRandom.setRandom(new CloneableRandom(seed));
+        MyRandom.setRandom(new SeededRandom(seed));
 
         List<RegisteredPlayer> players = new ArrayList<>();
         List<LlmLobbyPlayer> lobbies = new ArrayList<>();
