@@ -354,6 +354,13 @@ def _after_this_phase(game: Game) -> int:
     return at
 
 
+def nobody_attacks(game: Game) -> None:
+    """No creature attacks in this combat: its blocks and its damage are skipped (rule 508.8), and no later combat's. With an
+    additional combat waiting, attacking with nothing in the first took the damage out of the second, and its attackers dealt none."""
+    end = _after_this_phase(game) if rules.each_combat_its_own(game) else len(game.turn.remaining)
+    game.turn.remaining[:end] = [step for step in game.turn.remaining[:end] if step not in ("declare_blockers", "combat_damage")]
+
+
 def insert_step(game: Game, step: str) -> None:
     """An additional step: straight after this one if it belongs to the phase the turn is in ("an additional upkeep
     step after this step", a second end step before cleanup), and otherwise after this phase ("after this phase, you

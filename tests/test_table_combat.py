@@ -5,6 +5,8 @@ from __future__ import annotations
 
 from fcsim.cards.model import combat_facts
 from fcsim.table import ScriptedRunner, Table, mechanics
+from fcsim.table.model import MECHANICS
+from journals import card, dealt_in_order, in_play, main_phase, play_until
 from test_table import combat_table, pass_until, seats, started, to_damage
 from test_table_payment import facts
 
@@ -448,6 +450,32 @@ def test_an_additional_combat_made_during_combat_comes_after_that_combat_not_in_
     pass_until(old, before, "declare_attackers")
     before.step(0, "act", {"because": "as it was", "mutations": [{"op": "extra_combat"}]})
     assert old.game.turn.remaining[:2] == ["begin_combat", "declare_attackers"]
+
+
+def test_a_combat_nothing_attacks_in_leaves_the_next_one_its_blocks_and_its_damage():
+    """Ann makes a second combat in her main phase (Aggravated Assault), attacks with nothing in the first and with a Bear
+    in the second. Both combats had lost their blocks and damage, and the Bear dealt none."""
+    cards = {"Forest": card("Forest", "Basic Land — Forest", produced="G"), "Bear": card("Bear", "Creature — Bear", "{1}{G}", power="2")}
+
+    def attacked_in_the_second(mechanics: int) -> Table:
+        table = dealt_in_order([{"name": name, "library": ["Bear"] + ["Forest"] * 30} for name in ("Ann", "Bob")], cards, mechanics=mechanics)
+        runner = ScriptedRunner(table)
+        for seat in (0, 1):
+            runner.step(seat, "keep")
+        main_phase(table, runner, 1)
+        runner.step(0, "act", {"because": "set up", "mutations": [{"op": "move", "obj": "@Bear", "to": "battlefield"}]})
+        main_phase(table, runner, 3)
+        runner.step(0, "act", {"because": "Aggravated Assault", "mutations": [{"op": "extra_combat"}]})
+        attacking = lambda holder, kind: kind == "declare_attackers"
+        play_until(table, runner, attacking)
+        runner.step(0, "declare_attackers", {"attacks": []})
+        play_until(table, runner, attacking)
+        runner.step(0, "declare_attackers", {"attacks": [{"attacker": in_play(table, 0, "Bear"), "target": {"seat": 1}}]})
+        play_until(table, runner, lambda holder, kind: table.game.turn.number == 4)
+        assert Table.replay(table.config, table.events, card_lookup=table.card_lookup).game.to_dict() == table.game.to_dict()
+        return table
+    assert attacked_in_the_second(MECHANICS).game.seats[1].life == 38
+    assert attacked_in_the_second(28).game.seats[1].life == 40          # a journal from before replays as it was played
 
 
 def test_a_permanent_has_what_its_level_gives_only_with_the_counters_for_it():

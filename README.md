@@ -118,7 +118,7 @@ library goes there, and the owner is asked at once whether it goes to the comman
 (rule 903.9b).
 
 Every accepted call is journalled with its random outcomes, so the journal replays to the same
-game under the rules version it was played with (16 now; what the table does by itself changes
+game under the rules version it was played with (what the table does by itself changes
 only with a new one), and `rewind` takes a game back to an earlier event. An event also holds
 what the table saw happen in it and what each thing was the doing of: the spell or ability that
 was resolving, a cost and what it was paid for, combat, a state-based action by its rule, a

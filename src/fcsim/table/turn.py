@@ -200,7 +200,7 @@ def _perform(game: Game, step: str) -> bool:
         # Rule 800.4j: the turn of a player who has left runs to its end without an active player.
         # They draw, attack and discard nothing; priority goes to the next player in turn order.
         if step == "declare_attackers":
-            turn.remaining[:] = [s for s in turn.remaining if s not in ("declare_blockers", "combat_damage")]
+            mutations.nobody_attacks(game)
         if step == "cleanup":
             return _cleanup(game)
         if step in _PRIORITY_STEPS:
@@ -229,7 +229,7 @@ def _perform(game: Game, step: str) -> bool:
             mutations.draw(game, active, count)
     elif step == "declare_attackers":
         if _yielding(game, active):   # passing through combat means attacking with nothing
-            turn.remaining[:] = [s for s in turn.remaining if s not in ("declare_blockers", "combat_damage")]
+            mutations.nobody_attacks(game)
         else:
             game.control = Control.turn_action([active], "declare_attackers")
             return True
@@ -527,7 +527,7 @@ def turn_action_done(game: Game) -> None:
             advance(game)
     else:
         if action == "declare_attackers" and not turn.attackers:
-            turn.remaining[:] = [s for s in turn.remaining if s not in ("declare_blockers", "combat_damage")]
+            mutations.nobody_attacks(game)
         grant_priority(game, turn.active)
 
 
