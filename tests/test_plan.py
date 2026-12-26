@@ -194,7 +194,7 @@ def test_status_counts_a_plan_as_one_round_trip_and_its_steps_as_the_calls_made_
     from fcsim.play.status import render, status
     game = tmp_path / "game"
     game.mkdir()
-    (game / "config.json").write_text(json.dumps({"seats": ["Ann", "Bob"]}), encoding="utf-8")
+    (game / "config.json").write_text(json.dumps({"table": {"seats": [{"name": name} for name in ("Ann", "Bob")]}}), encoding="utf-8")
     (game / "events.jsonl").write_text(json.dumps({"n": 0, "tool": "setup", "turn": 3, "step": "main1"}) + "\n", encoding="utf-8")
     wake = {"turn": 3, "kind": "priority", "summary": "", "tool_errors": [], "forced": None, "seconds": 10.0}
     planned = {**wake, "seat": 0, "tool_calls": 2, "calls_made": 4, "calls": [

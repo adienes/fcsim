@@ -11,15 +11,14 @@ from __future__ import annotations
 from pathlib import Path
 
 from ..table import Table
-from .status import round_of
+from .status import round_of, rounds_played
 from .void import Believed, said
 
 
 def card_record(game_dir: str | Path) -> dict:
     """Per seat, one row per physical card that left the library or the command zone."""
     directory = Believed.open(game_dir)
-    config = directory.read("config.json")
-    names = config.get("seats") or [seat["name"] for seat in config["table"]["seats"]]
+    names = directory.names
     cards: dict[int, dict] = {}   # by uid, which a card keeps as it changes zones
     where: dict[int, str] = {}
     opened = [False]
@@ -56,23 +55,17 @@ def card_record(game_dir: str | Path) -> dict:
 
     table = directory.replay(look)
     look(table)
-    # As the rubric counts: a capped game stops as a seat begins the round past the cap, and that turn, with nothing played in it,
-    # is no round taken.
-    game = table.game
-    unplayed = game.control.kind != "over" and not any(e["turn"] == game.turn.number and e["seat"] == game.turn.active
-                                                       and e["tool"] not in ("pass_priority", "set_response_policy", "write_notes")
-                                                       for e in Table.standing(directory.events())[-400:])
-    last_round = max((s.turns_taken - (1 if unplayed and s.index == game.turn.active else 0) for s in game.seats), default=0)
+    rounds = rounds_played(table)
     seats = [{"name": name, "cards": []} for name in names]
     for row in cards.values():
         if row["_since"] is not None:  # still in hand when the game stopped
-            row["rounds_in_hand"] += (table.game.seats[row["seat"]].turns_taken or last_round) - row["_since"]
+            row["rounds_in_hand"] += (table.game.seats[row["seat"]].turns_taken or rounds) - row["_since"]
         if row["seen_round"] is None and not row["commander"]:
             continue
         seats[row["seat"]]["cards"].append({k: v for k, v in row.items() if not k.startswith("_") and k != "seat"})
     for seat in seats:
         seat["cards"].sort(key=lambda r: (r["seen_round"] is None, r["seen_round"] or 0, r["name"]))
-    return {"directory": str(directory.path), "void": directory.void, "rounds": last_round, "seats": seats}
+    return {"directory": str(directory.path), "void": directory.void, "rounds": rounds, "seats": seats}
 
 
 def render(record: dict, seat: int) -> str:

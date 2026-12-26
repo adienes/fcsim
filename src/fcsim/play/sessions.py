@@ -9,10 +9,9 @@ from __future__ import annotations
 
 import contextlib
 import secrets
-import time
 
 from ..agents import RunnerError
-from ..agents.runner import Reply, transient
+from ..agents.runner import Reply, retrying, transient
 from ..mcp import McpServer
 from ..table import STEPS, Table
 from ..tools import STEP_TOOLS, SeatTools
@@ -272,25 +271,23 @@ class Sessions:
         prompt = f"{at.when()} {extra or WHY.get(kind, 'The table is waiting for you.')}{arithmetic(table, seat)}\n\n{at.news(seat)}\n\n{at.briefing(seat)}"
         at.echo(f"turn {game.turn.number} {game.turn.step}: {at.names[seat]} ({kind}) ...")
         started = len(table.events)
-        failed = None
-        for pause in (30, 90, 180, None):
-            try:
-                reply = at.roles.wake(seat, kind).ask(at.systems[seat], prompt, tools=self.server.connection(
-                    token, tuple(t["name"] for t in self.current["tools"].definitions)))
-                break
-            except RunnerError as error:
-                if not transient(str(error)) or pause is None:
-                    raise
-                if any(not c["error"] and c["tool"] not in ("get_view", "get_log", "lookup_card", "lookup_rule", "plan")
-                       for c in self.current["tools"].calls):
-                    # It acted before the session failed. Asked again with the same prompt it would act from a board that has
-                    # moved; so the wake ends as it stands, and the table, still waiting for this seat, wakes it with a fresh briefing.
-                    failed = str(error)
-                    reply = Reply(data=None, text=f"(The session failed after {len(self.current['tools'].calls)} tool call(s): {failed[:160]})")
-                    at.echo(f"         {at.names[seat]}'s session failed on the API's side after acting; it will be woken again")
-                    break
-                at.echo(f"         {at.names[seat]}'s session failed on the API's side before acting ({str(error)[:100]}); again in {pause} s")
-                time.sleep(pause)
+        tools, failed = self.current["tools"], None
+        connection = self.server.connection(token, tuple(t["name"] for t in tools.definitions))
+
+        def acted() -> bool:
+            return any(not c["error"] and c["tool"] not in ("get_view", "get_log", "lookup_card", "lookup_rule", "plan") for c in tools.calls)
+
+        try:
+            reply = retrying(lambda: at.roles.wake(seat, kind).ask(at.systems[seat], prompt, tools=connection), unless=acted,
+                             tell=lambda line: at.echo(f"         {at.names[seat]} had not acted when {line}"))
+        except RunnerError as error:
+            if not (transient(str(error)) and acted()):
+                raise
+            # It acted before the session failed. Asked again with the same prompt it would act from a board that has moved;
+            # so the wake ends as it stands, and the table, still waiting for this seat, wakes it with a fresh briefing.
+            failed = str(error)
+            reply = Reply(data=None, text=f"(The session failed after {len(tools.calls)} tool call(s): {failed[:160]})")
+            at.echo(f"         {at.names[seat]}'s session failed on the API's side after acting; it will be woken again")
         table.close_wake(handle)
         forced = None
         if failed is None and not self.current["ended"] and at.holds_pen(seat):

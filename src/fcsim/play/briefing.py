@@ -28,11 +28,11 @@ _BENDS_COMBAT = re.compile(r"can't attack|can't block|can block|can't be blocked
 def _standings(table: Table, seat: int) -> list[str]:
     """A line for each player still in: life, hand, creatures and their power, and commander damage taken, with what is
     left of the 21 once a commander is past halfway."""
-    game, lookup, lines = table.game, table.card_lookup, []
+    game, lines = table.game, []
     for other in game.seats:
         if other.status != "alive":
             continue
-        known = [mechanics.stats(game, obj, lookup) for obj in mechanics.creatures(game, other.index)]
+        known = [mechanics.stats(game, obj) for obj in mechanics.creatures(game, other.index)]
         power, flying = sum(k["power"] for k in known if k), sum(k["power"] for k in known if k and "flying" in k["keywords"])
         unsure = sum(1 for k in known if k is None)
         taken = [f"{n} commander damage from {source}" + (f" ({21 - n} more is lethal)" if n >= 11 else "") for source, n in other.commander_damage.items()]
@@ -44,11 +44,11 @@ def _standings(table: Table, seat: int) -> list[str]:
 
 def _land_for_turn(table: Table, seat: int) -> list[str]:
     """On a seat's own turn: whether it has played a land, and the lands it holds. Pilots ended turns holding one."""
-    game, lookup = table.game, table.card_lookup or (lambda _: None)
+    game = table.game
     if game.turn.active != seat:
         return []
     held = [f"{game.objects[i].name} [{table.handles[seat].of('c', i)}]" for i in game.seats[seat].hand
-            if "Land" in (lookup(game.objects[i].name) or {}).get("types", [])]
+            if "Land" in game.card(game.objects[i].name).get("types", [])]
     played = game.turn.land_plays
     return [f"LAND FOR THE TURN: you have played {played} this turn" + (", and still hold " + ", ".join(held) if held else "") + "." if played else
             "LAND FOR THE TURN: not played yet. You hold " + (", ".join(held) if held else "no land") + "."]
@@ -79,7 +79,7 @@ def _payable(table: Table, seat: int) -> list[str]:
     tapped the same lands, and a pilot that cast two cards by them was refused the second. A set is given its payments
     (`Table.payments_together`) only where the table's own choice for one of its cards, in some order of casting them,
     would take what another needs (`Table.payments_in_turn`)."""
-    game, lookup = table.game, table.card_lookup
+    game = table.game
     offers = [f"- {offer['name']}" + (f" (cast with half={offer['half']})" if "half" in offer else "") + _beside_mana(offer) for offer in table.affordable(seat)]
     for obj_id, count in table.delve_options(seat).items():
         name = game.objects[obj_id].name
@@ -87,7 +87,7 @@ def _payable(table: Table, seat: int) -> list[str]:
     lines = ["", "WHAT YOUR UNTAPPED MANA CAN PAY FOR, by the table's count (before cost reducers; a spell with X is counted at X = 1; a card whose "
                  "additional cost you have no way of paying is left out). Pay with \"payment\": \"auto\" and the table taps for you. One at a time:",
              *(offers or ["- nothing"])]
-    if not lookup:
+    if not game.lookup:
         return lines
     ready, me = table.mana_ready(seat), game.seats[seat]
     total = sum(s["amount"] for s in ready)
@@ -98,7 +98,7 @@ def _payable(table: Table, seat: int) -> list[str]:
     tax = {game.objects[i].name: 2 * me.commander_casts.get(game.objects[i].name, 0) for i in me.command}
 
     def takes(name: str) -> int:
-        cost = mana.cost_of(lookup(name), tax.get(name, 0)) or (0, [])
+        cost = mana.cost_of(game.card(name), tax.get(name, 0)) or (0, [])
         return cost[0] + len(cost[1])
 
     def together(chosen: tuple[str, ...]) -> str:
@@ -120,16 +120,16 @@ def _lethal(table: Table, seat: int, database: CardDatabase | None = None) -> li
     """The opponents this seat's attack kills whatever they block with, by the table's numbers. Said only where the sum is
     certain: every creature that can attack is counted at its power, every untapped creature of the defender's is taken to
     block and stop the largest attacker it could, and nothing is said at all while an effect in play could bend combat."""
-    game, lookup = table.game, table.card_lookup
+    game = table.game
     if any(_BENDS_COMBAT.search(str(e.get("text", ""))) for e in game.ledger if e.get("kind") in ("static", "hold", "replacement")):
         return []
-    mine = [(obj, k) for obj in mechanics.creatures(game, seat) if (k := mechanics.stats(game, obj, lookup)) and not obj.annotations
-            and mechanics.attack_problem(game, obj, lookup) is None and not mechanics.facts(game, obj, lookup)["as_counters"]]  # infect takes no life
+    mine = [(obj, k) for obj in mechanics.creatures(game, seat) if (k := mechanics.stats(game, obj)) and not obj.annotations
+            and mechanics.attack_problem(game, obj) is None and not mechanics.facts(game, obj)["as_counters"]]  # infect takes no life
     lines = []
     for other in game.seats:
         if other.index == seat or other.status != "alive" or not mine:
             continue
-        blockers = [(obj, mechanics.stats(game, obj, lookup)) for obj in game.objects.values()
+        blockers = [(obj, mechanics.stats(game, obj)) for obj in game.objects.values()
                     if obj.zone == "battlefield" and obj.controller == other.index and not obj.tapped and not obj.phased_out
                     and ("creature" in obj.type_line.lower() or obj.annotations or obj.face_down)]
         if any(database is not None and obj.token is None and (card := database.find(obj.name)) is not None
@@ -168,10 +168,10 @@ def _before_attacking(table: Table, names: list[str], seat: int, database: CardD
     others could swing back with, whom its attack kills, and which of its attacks nothing could block. The table can
     count this much from printed values, counters and the auditor's numbers, and a pilot left to count it did not: one
     attacked with everything two turns running and went from 40 life to out in two rounds."""
-    game, lookup = table.game, table.card_lookup
+    game = table.game
     if game.turn.active != seat or game.turn.step not in ("main1", "begin_combat", "declare_attackers") or game.turn.attackers:
         return []
-    mine = [(obj, mechanics.stats(game, obj, lookup)) for obj in mechanics.creatures(game, seat)]
+    mine = [(obj, mechanics.stats(game, obj)) for obj in mechanics.creatures(game, seat)]
     stays = [obj.name for obj, k in mine if k and "vigilance" in k["keywords"]]
     air = [obj.name for obj, k in mine if k and k["keywords"] & {"flying", "reach"}]
     return ["", "BEFORE YOU ATTACK (the table's count; what cards do to combat is not counted). Each opponent untaps before it can attack you, "
@@ -288,7 +288,7 @@ def news(table: Table, seat: int, since: int) -> str:
     return "Since your last wake:\n" + "\n".join(lines) if lines else "Nothing has happened since your last wake."
 
 
-def deck_reference(deck, database: CardDatabase | None = None) -> str:
+def deck_reference(deck) -> str:
     """A list as a prompt gives it: count, name, cost, type line and text, a card a line."""
     lines = []
     for card, count in [(c, 1) for c in deck.commanders] + list(deck.cards):

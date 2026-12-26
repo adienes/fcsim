@@ -322,7 +322,7 @@ def test_mana_is_counted_as_the_abilities_make_it():
     table, runner = position(["Grizzly Bears", "Snap"], ["Simic Growth Chamber", "Izzet Signet", "Mountain"])
     chamber = table.game.objects[table.handles[0].resolve("c", runner.handle(0, "@Simic Growth Chamber"))]
     cost = mana.parse_cost
-    assert not mana.settle(table.game, cost("{G}{U}"), [chamber], [], table.card_lookup).short and mana.settle(table.game, cost("{G}{G}"), [chamber], [], table.card_lookup).short
+    assert not mana.settle(table.game, cost("{G}{U}"), [chamber], []).short and mana.settle(table.game, cost("{G}{G}"), [chamber], []).short
     assert [a["name"] for a in table.affordable(0)] == ["Grizzly Bears", "Snap"]
     runner.step(0, "cast", {"card": "@Snap", "payment": {"tap": ["@Izzet Signet"]}}, error="cannot_pay")          # nothing pays the Signet's own {1}
     runner.step(0, "cast", {"card": "@Snap", "payment": {"tap": ["@Izzet Signet", "@Mountain"]}})                # the Mountain does: {U}{R} for {1}{U}
@@ -338,7 +338,7 @@ def test_a_token_makes_the_mana_its_definition_or_the_card_it_copies_says():
         {"op": "create_token", "token": {"name": "Powerstone", "types": "Artifact — Powerstone"}}, {"op": "create_token", "copy_of": "@Mana Confluence"},
         {"op": "create_token", "token": {"name": "Treasure", "types": "Artifact", "text": "A keepsake with no ability."}}]})
     made = [(o.name, source and (sorted(source["colors"]), source["amount"])) for o in table.game.objects.values() if o.token is not None
-            for source in [mana.source(table.game, o, table.card_lookup)]]
+            for source in [mana.source(table.game, o)]]
     assert made == [("Treasure", (list("BGRUW"), 1)), ("Loot", (list("BGRUW"), 1)), ("Eldrazi Spawn", (["C"], 1)), ("Powerstone", (["C"], 1)),
                     ("Mana Confluence", (list("BGRUW"), 1)), ("Treasure", None)]                       # text of its own is taken at its word
     assert sum(1 for s in table.mana_ready(0) if s.get("costs")) == 5 and [s["amount"] for s in table.mana_ready(0)] == [1, 1, 1, 1, 0, 1]   # the Powerstone's is for artifacts
@@ -425,9 +425,9 @@ def test_a_creature_is_summoning_sick_until_its_controllers_own_next_turn_begins
     cast(table, runner, "@Llanowar Elves", {"tap": ["@Forest"]})
     elves = lambda: next(o for o in table.game.objects.values() if o.name == "Llanowar Elves")
     ready = lambda: sum(source["amount"] for source in table.mana_ready(0))
-    assert mechanics.summoning_sick(table.game, elves(), table.card_lookup) and ready() == 2                 # its own turn: the two Islands
+    assert mechanics.summoning_sick(table.game, elves()) and ready() == 2                 # its own turn: the two Islands
     pass_until(table, runner, "end"), pass_until(table, runner, "main1")
-    assert table.game.turn.active == 1 and mechanics.summoning_sick(table.game, elves(), table.card_lookup) and ready() == 2    # Bob's turn: still not the Elves
+    assert table.game.turn.active == 1 and mechanics.summoning_sick(table.game, elves()) and ready() == 2    # Bob's turn: still not the Elves
     runner.step(1, "pass_priority"), runner.step(2, "pass_priority")
     assert table.expected() == [(0, "priority")]
     tapping = {"tap": [runner.handle(0, "@Llanowar Elves")]}
@@ -439,8 +439,8 @@ def test_a_creature_is_summoning_sick_until_its_controllers_own_next_turn_begins
         runner.step(holder, "finish_resolution" if kind == "resolution" else "pass_priority")
     while table.game.turn.active != 0 or table.game.turn.number == 1:                                         # round to Ann's next turn
         pass_until(table, runner, "end"), pass_until(table, runner, "main1")
-    assert not mechanics.summoning_sick(table.game, elves(), table.card_lookup) and ready() == 4
-    assert mechanics.attack_problem(table.game, elves(), table.card_lookup) is None
+    assert not mechanics.summoning_sick(table.game, elves()) and ready() == 4
+    assert mechanics.attack_problem(table.game, elves()) is None
 
 
 def test_a_card_with_no_mana_cost_is_not_payable_and_a_spell_with_x_is_offered_only_where_one_can_be_paid_for_x():

@@ -1,13 +1,21 @@
-"""JSON on disk as a run leaves it: files written whole, and JSON lines added one at a time, readable after a kill."""
+"""What a run leaves on disk: files written whole, JSON lines added one at a time and readable after a kill, and names for them."""
 
 from __future__ import annotations
 
 import json
 import os
+import re
 import sys
 import threading
+import unicodedata
 from pathlib import Path
 from typing import Any
+
+
+def slug(text: str) -> str:
+    """A name as part of a path, and as EDHREC writes one in an address: "Lim-Dûl's Vault" is "lim-duls-vault"."""
+    plain = unicodedata.normalize("NFKD", text).encode("ascii", "ignore").decode().lower()
+    return re.sub(r"[^a-z0-9]+", "-", plain.replace("'", "")).strip("-")
 
 
 def read_json(path: str | Path) -> Any:
@@ -15,9 +23,11 @@ def read_json(path: str | Path) -> Any:
 
 
 def write_whole(path: Path, text: str) -> None:
-    """The file as it was or as it is to be, for whoever reads it meanwhile and whenever this is stopped."""
+    """The file as it was or as it is to be, for whoever reads it meanwhile and whenever this is stopped. What is half
+    written is this thread's of this process: the main thread has the same number in every process, and two games that
+    write the hook library at once would have written one file between them."""
     path.parent.mkdir(parents=True, exist_ok=True)
-    partial = path.with_name(f".{path.name}.{threading.get_ident()}.partial")
+    partial = path.with_name(f".{path.name}.{os.getpid()}-{threading.get_ident()}.partial")
     partial.write_text(text, encoding="utf-8")
     os.replace(partial, path)
 

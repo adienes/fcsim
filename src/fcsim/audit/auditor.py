@@ -17,7 +17,7 @@ from .tabletext import card_reference, describe, names
 _USES = ("cast", "play_land", "activate", "add_trigger", "skip_trigger", "pass_priority", "dispute", "contest")
 
 
-def reference(table: Table, view: dict, database: CardDatabase, since_event: int, until_event: int | None = None,
+def reference(table: Table, view: dict, database: CardDatabase, since_event: int,
               before_names: list[str] = (), also: str = "") -> str:
     """The cards a reader of this stretch of play needs, and no more. With rulings: every card the record shows being used
     (cast, played, activated, triggered, or named in `also`), what is on the stack, and each permanent that arrived this
@@ -25,7 +25,7 @@ def reference(table: Table, view: dict, database: CardDatabase, since_event: int
     sacrificed). A card in a graveyard or in exile that nothing in the record names is left out: six rulings for each of
     177 such cards were half of a 27,000-token prompt."""
     gone = table.undone(table.events)
-    events = [e for e in table.events[since_event:until_event] if e["n"] not in gone]
+    events = [e for e in table.events[since_event:] if e["n"] not in gone]
     used = also + "\n".join(line for e in events if e["tool"] in _USES for line in e["public"])
     moved = "\n".join(line for e in events for line in e["public"])
     known = list(dict.fromkeys(name for name in [*before_names, *names(view)] if name))
@@ -36,8 +36,8 @@ def reference(table: Table, view: dict, database: CardDatabase, since_event: int
     return (card_reference([name for name in involved if name], database) or "(none)") + (f"\n\nOTHER CARDS (text only)\n{plain}" if plain else "")
 
 
-def materials(table: Table, before: str, since_event: int, database: CardDatabase, before_names: list[str],
-              until_event: int | None = None, *, incomplete: dict[str, str] | None = None) -> str:
+def materials(table: Table, before: str, since_event: int, database: CardDatabase, before_names: list[str], *,
+              incomplete: dict[str, str] | None = None) -> str:
     """The prompt for one audit: the table before, what was done, the table after, the cards."""
     after_view = table.view(None)
     rulings = [f"- (turn {r['turn']}) {r['text']}" for r in table.game.rulings]
@@ -51,9 +51,9 @@ def materials(table: Table, before: str, since_event: int, database: CardDatabas
         *(["RULINGS ALREADY MADE IN THIS GAME\n" + "\n".join(rulings)] if rulings else []),
         *(["EARLIER THIS TURN (audited already; not yours to judge)\n" + "\n".join(earlier)] if earlier else []),
         "THE TABLE BEFORE\n" + before,
-        "WHAT WAS DONE\n" + "\n".join(record(table, since_event, until_event)),
+        "WHAT WAS DONE\n" + "\n".join(record(table, since_event)),
         "THE TABLE NOW\n" + describe(after_view, database, incomplete),
-        "CARDS\n" + reference(table, after_view, database, since_event, until_event, before_names, also="\n".join(earlier) + "\n"),
+        "CARDS\n" + reference(table, after_view, database, since_event, before_names, also="\n".join(earlier) + "\n"),
         "Audit the record. Judge only the events listed under WHAT WAS DONE."])
 
 
@@ -92,19 +92,16 @@ class Auditor:
         view = table.view(None)
         return describe(view, self.database), names(view), len(table.events)
 
-    def audit(self, table: Table, snapshot: tuple[str, list[str], int], until_event: int | None = None, *, note: str = "",
-              incomplete: dict[str, str] | None = None) -> tuple[dict, Reply]:
-        """`note` says what the driver is about to do once the audit is over, so that it is not reported as left undone.
-        `incomplete` is `describe`'s: the permanents whose hooks are to be written again, by handle."""
-        return self.ask(self.prompt(table, snapshot, until_event, note=note, incomplete=incomplete))
+    def audit(self, table: Table, snapshot: tuple[str, list[str], int], *, incomplete: dict[str, str] | None = None) -> tuple[dict, Reply]:
+        """An audit asked and waited for (see `prompt`)."""
+        return self.ask(self.prompt(table, snapshot, incomplete=incomplete))
 
-    def prompt(self, table: Table, snapshot: tuple[str, list[str], int], until_event: int | None = None, *, note: str = "",
-               incomplete: dict[str, str] | None = None) -> str:
+    def prompt(self, table: Table, snapshot: tuple[str, list[str], int], *, note: str = "", incomplete: dict[str, str] | None = None) -> str:
         """Everything the audit reads, as the table stands now. Built on the caller's thread: the card database is not for
         several threads at once, and the table goes on changing while a deferred audit is asked."""
         before, names, since = snapshot
         return ((f"ABOUT THIS GAME\n{self.context}\n\n" if self.context else "") + (f"WHY YOU ARE ASKED NOW\n{note}\n\n" if note else "")
-                + materials(table, before, since, self.database, names, until_event, incomplete=incomplete))
+                + materials(table, before, since, self.database, names, incomplete=incomplete))
 
     def ask(self, prompt: str) -> tuple[dict, Reply]:
         """The audit's model call, on any thread."""

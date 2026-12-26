@@ -8,6 +8,8 @@ import tomllib
 from collections.abc import Iterable, Mapping, Sequence
 from pathlib import Path
 
+from ..files import write_whole
+
 _TAGS_LINE = re.compile(r"(?m)^tags\s*=\s*\[[^\]]*\][ \t]*(?:\r?\n)?")
 
 
@@ -51,8 +53,7 @@ def write_deck_tags(project: str | Path, tags: Iterable[str]) -> list[str]:
     else:
         text += ("" if not text or text.endswith("\n") else "\n") + line
     tomllib.loads(text)  # refuses to write what could not be read back
-    path.parent.mkdir(parents=True, exist_ok=True)
-    path.write_text(text, encoding="utf-8")
+    write_whole(path, text)
     return normalized
 
 

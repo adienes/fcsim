@@ -111,7 +111,7 @@ def _below_its_level(game: Game, hook: dict) -> bool:
     (`told.unreached`): the ability does not exist yet, and nothing is offered. The hook library holds hooks written
     before a level's abilities were read as the level's, with no condition in them at all."""
     source = game.objects.get(hook.get("source")) if rules.levels_hold_triggers(game) else None
-    gap = told.unreached(source, getattr(game, "_lookup", None), str(hook.get("text", ""))) if source is not None else None
+    gap = told.unreached(game, source, str(hook.get("text", ""))) if source is not None else None
     return gap is not None and gap["sure"]
 
 
@@ -123,7 +123,7 @@ def has_suspend(game: Game, obj: Obj) -> bool:
     """Whether the card data says this card has suspend, the one part of rule 702.62b a table cannot count: a card is
     suspended if it is in exile, has suspend and has a time counter on it. A card an effect gave suspend to ("it gains
     suspend") is not known to have it."""
-    return bool(told.keywords(told.known(obj, getattr(game, "_lookup", None)), ("suspend",)))
+    return bool(told.keywords(told.known(game, obj), ("suspend",)))
 
 
 def _tick_suspended(game: Game) -> None:

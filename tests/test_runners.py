@@ -124,7 +124,7 @@ def test_codex_timeout_and_invalid_structured_output(monkeypatch):
     runner = CodexRunner(timeout=1)
     with pytest.raises(RunnerError, match="timeout"):
         runner.ask("system", "wake")
-    assert runner.budget.calls == runner.budget.unpriced_calls == 1
+    assert runner.budget.calls == runner.budget.lost_replies == 1
     codex_stub(monkeypatch, answer="not json")
     with pytest.raises(RunnerError, match="JSON object"):
         runner.ask("system", "wake", schema=VERDICT_SCHEMA)

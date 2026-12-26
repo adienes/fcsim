@@ -18,12 +18,13 @@ from contextlib import closing
 from datetime import UTC, datetime
 from pathlib import Path
 
+from ..files import read_json, write_json
 from .model import Card
 
 BULK_DATA_URL = "https://api.scryfall.com/bulk-data/oracle-cards"
 RULINGS_URL = "https://api.scryfall.com/bulk-data/rulings"
 NAMED_URL = "https://api.scryfall.com/cards/named?fuzzy="
-_HEADERS = {"User-Agent": "fcsim/0.1 (Commander playtesting)", "Accept": "application/json"}
+HEADERS = {"User-Agent": "fcsim/0.1 (Commander playtesting)", "Accept": "application/json"}
 # Objects that share names with real cards but can never be in a deck.
 _SKIPPED_LAYOUTS = frozenset("token double_faced_token emblem art_series planar scheme vanguard".split())
 _SCHEMA = """
@@ -138,11 +139,11 @@ class CardDatabase:
         to a real card's is left alone: that is a typo to report, not an alias to guess."""
         path = self.path.with_name("aliases.json")
         with self._lock:  # one reader-writer of the file at a time
-            known = json.loads(path.read_text(encoding="utf-8")) if path.is_file() else {}
+            known = read_json(path) if path.is_file() else {}
             norm = normalize_name(name)
             if norm not in known and online and not self.suggest(name):
                 try:
-                    request = urllib.request.Request(NAMED_URL + urllib.parse.quote(name), headers=_HEADERS)
+                    request = urllib.request.Request(NAMED_URL + urllib.parse.quote(name), headers=HEADERS)
                     with urllib.request.urlopen(request, timeout=20) as response:
                         known[norm] = json.load(response).get("name")
                 except urllib.error.HTTPError as error:
@@ -151,7 +152,7 @@ class CardDatabase:
                     known[norm] = None  # Scryfall does not know it either; do not ask again
                 except (OSError, ValueError):
                     return None
-                path.write_text(json.dumps(known, indent=1, ensure_ascii=False, sort_keys=True), encoding="utf-8")
+                write_json(path, dict(sorted(known.items())))
             return self.find(known[norm]) if known.get(norm) else None
 
     def rulings(self, card: Card) -> list[dict]:
@@ -214,12 +215,12 @@ class CardDatabase:
         directory.mkdir(parents=True, exist_ok=True)
 
         def download(listing_url: str, stem: str) -> tuple[Path, dict]:
-            with urllib.request.urlopen(urllib.request.Request(listing_url, headers=_HEADERS), timeout=30) as r:
+            with urllib.request.urlopen(urllib.request.Request(listing_url, headers=HEADERS), timeout=30) as r:
                 bulk = json.load(r)
             url = bulk.get("jsonl_download_uri") or bulk["download_uri"]
             target = directory / (f"{stem}.jsonl.gz" if url.endswith(".gz") else f"{stem}.json")
             partial = target.with_suffix(target.suffix + ".partial")
-            with urllib.request.urlopen(urllib.request.Request(url, headers=_HEADERS), timeout=120) as r, \
+            with urllib.request.urlopen(urllib.request.Request(url, headers=HEADERS), timeout=120) as r, \
                     partial.open("wb") as out:
                 while chunk := r.read(1 << 20):
                     out.write(chunk)

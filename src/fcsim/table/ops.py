@@ -13,7 +13,7 @@ import re
 from collections.abc import Callable
 from dataclasses import dataclass, field, replace
 
-from . import ledger, mana, mutations, rules, triggers, turn
+from . import ledger, mana, mutations, requests, rules, state_based, triggers
 from .model import HIDDEN_ZONES, Dice, Game, Obj, TableError
 from .told import known
 
@@ -396,7 +396,7 @@ def _move(s: Step) -> None:
               f"{whereabouts(game, moved) if moved else 'nowhere (a token ceases to exist)'}{s.because}.")
         if replaced:
             s.say(f"{name} is a commander: its owner puts it into the command zone instead of {op.get('to')} (rule 903.9b).")
-        if asked and moved is not None and turn.ask_home(game, actor, moved):
+        if asked and moved is not None and requests.ask_home(game, actor, moved):
             s.say(f"{name} is {_who(game, moved.owner)}'s commander: {_who(game, moved.owner)} may put it into the command zone instead (rule 903.9b), and is asked.")
         if moved is not None and not seen and before != name:
             s.told.secretly((knew | moved.known_by) - {None}, f"That card is {name}.")
@@ -454,9 +454,8 @@ def _create_token(s: Step) -> None:
         source = mutations.get(game, op["copy_of"])
         definition = {"name": source.name, "copy": True, **definition}
         if rules.tapped_entry(game):
-            lookup = getattr(game, "_lookup", None)
-            source_tapped = bool(known(source, lookup).get("enters_tapped"))
-            printed = (lookup(definition["name"]) if lookup else None) or {}
+            source_tapped = bool(known(game, source).get("enters_tapped"))
+            printed = game.card(definition["name"])
             if source_tapped != bool(printed.get("enters_tapped")):
                 definition["enters_tapped"] = source_tapped
     if not definition.get("name"):
@@ -699,8 +698,7 @@ def _commander_damage(s: Step) -> None:
 def _eliminate(s: Step) -> None:
     seat = s.seat()
     loser = s.game.seats[seat]
-    if not s.by_table and s.game.gated and rules.losers_not_removed_by_players(s.game) and (
-            loser.life <= 0 or loser.counters.get("poison", 0) >= 10 or loser.drew_from_empty or any(n >= 21 for n in loser.commander_damage.values())):
+    if not s.by_table and s.game.gated and rules.losers_not_removed_by_players(s.game) and state_based.losing(loser):
         # Nothing brings a player back, so the driver has the turn so far audited before it removes one. In a whole game
         # it never got the chance: each player at 0 life was removed by hand, in the same wake as the damage.
         raise TableError("table_does_it", f"{loser.name} has lost by a state-based action, which the table sees for itself: it removes them "
@@ -778,7 +776,7 @@ def _counter(s: Step) -> None:
     moved = mutations.move(game, card, "command" if home else to, position=op.get("position", "top"))
     s.say(f"{s.me} counters {name} ({_who(game, item.controller)}){s.because}: it goes to {owner}'s {moved.zone}"
           + (" zone, as a commander may instead of " + to if home else "") + ".")
-    if asked and turn.ask_home(game, s.actor, moved):
+    if asked and requests.ask_home(game, s.actor, moved):
         s.say(f"{name} is {owner}'s commander: {owner} may put it into the command zone instead (rule 903.9b), and is asked.")
 
 
@@ -805,5 +803,5 @@ def _copy(s: Step) -> None:
 @mutation("request_choice", "seats!", "prompt!", "options=list", "mana_cost",
           doc="pause for each seat to act, e.g. search its library and shuffle with its answer. With mana_cost (e.g. {2}{U}), pay spends that mana. Must be last.")
 def _request_choice(s: Step) -> None:
-    request = turn.request_choice(s.game, s.actor, [seat_number(s.game, v) for v in s.op.get("seats", [])], str(s.op.get("prompt", "")), s.op.get("options"), mana_cost=s.op.get("mana_cost"))
+    request = requests.ask(s.game, s.actor, [seat_number(s.game, v) for v in s.op.get("seats", [])], str(s.op.get("prompt", "")), s.op.get("options"), mana_cost=s.op.get("mana_cost"))
     s.say(f"{s.me} asks {', '.join(_who(s.game, v) for v in request['waiting'])}: {request['prompt']}")

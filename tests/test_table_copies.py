@@ -41,7 +41,7 @@ def test_a_permanent_that_enters_as_a_copy_is_what_it_copies_until_it_leaves(dat
     dwarves = next(c["handle"] for c in table.view(0)["battlefield"] if c.get("name") == "Seven Dwarves")
     resolve_by_hand(table, runner, "Spark Double", card_to="battlefield", enters={"copy_of": dwarves, "counters": {"+1/+1": 1}})
     double = on_battlefield(table, "Spark Double")
-    facts = told.known(double, table.card_lookup)
+    facts = told.known(table.game, double)
     assert double is not None and (facts["power"], facts["toughness"]) == ("2", "2") and double.type_line == "Creature — Dwarf"
     assert any("A copy of Seven Dwarves" in a["text"] for a in double.annotations)
     table.patch([{"op": "move", "obj": double.id, "to": "hand"}], "bounced")

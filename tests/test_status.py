@@ -42,7 +42,7 @@ def game(tmp_path) -> Path:
                      plan={"steps": 3, "made": 2, "stopped": "after step 2 (`pass_priority`) the table stopped waiting for you", "not_made": ["write_notes"]}),
                _call("cast", within="plan"), _call("pass_priority", within="plan", arguments={"until": "end"})]}]
     bob = [{**wake, "seat": BOB, "turn": 2, "events": [10, 12], "tool_calls": 3, "calls": [_call("get_view"), _call("cast"), _call("pass_priority")]}]
-    (tmp_path / "config.json").write_text(json.dumps({"seats": ["Ann", "Bob"]}), encoding="utf-8")
+    (tmp_path / "config.json").write_text(json.dumps({"table": {"seats": [{"name": name} for name in ("Ann", "Bob")]}}), encoding="utf-8")
     (tmp_path / "events.jsonl").write_text("".join(json.dumps(event) + "\n" for event in events), encoding="utf-8")
     for seat, rows in ((ANN, ann), (BOB, bob)):
         (tmp_path / f"transcript-seat-{seat}.jsonl").write_text("".join(json.dumps(row) + "\n" for row in rows), encoding="utf-8")
@@ -184,10 +184,9 @@ def test_a_question_is_read_by_the_kind_and_the_event_its_record_gives_and_what_
 
 def test_a_modal_card_with_a_land_on_its_back_is_a_land_in_hand():
     """Game 7618: Gandalf held Sea Gate Restoration // Sea Gate, Reborn and no other land, and was reported as having none to play."""
-    from types import SimpleNamespace
-
     from fcsim.cards.model import Card
     from fcsim.play.status import lands_in_hand
+    from fcsim.table.model import Game, Obj, Seat
 
     face = {"power": None, "toughness": None, "loyalty": None}
     sea_gate = Card.from_dict({
@@ -199,6 +198,7 @@ def test_a_modal_card_with_a_land_on_its_back_is_a_land_in_hand():
                   {**face, "name": "Sea Gate, Reborn", "mana_cost": "", "type_line": "Land",
                    "oracle_text": "As this land enters, you may pay 3 life. If you don't, it enters tapped.\n{T}: Add {U}."}]})
     cards = {sea_gate.name: sea_gate.table_facts()}
-    objects = {1: SimpleNamespace(name=sea_gate.name, type_line="Sorcery"), 2: SimpleNamespace(name="Swords to Plowshares", type_line="Instant")}
-    game = SimpleNamespace(objects=objects, seats=[SimpleNamespace(hand=[1, 2])])
-    assert lands_in_hand(game, 0, cards.get) == [sea_gate.name]
+    hand = [Obj(id=n, uid=n, owner=0, controller=0, zone="hand", name=name, type_line=kind) for n, (name, kind) in
+            enumerate(((sea_gate.name, "Sorcery"), ("Swords to Plowshares", "Instant")), start=1)]
+    game = Game(seats=[Seat(0, "Gandalf", hand=[1, 2])], objects={obj.id: obj for obj in hand}, lookup=cards.get)
+    assert lands_in_hand(game, 0) == [sea_gate.name]

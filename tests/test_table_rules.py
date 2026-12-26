@@ -66,6 +66,21 @@ def test_a_journal_is_read_one_standing_event_at_a_time_with_the_table_before_an
     assert not rebuilt._replaying and all(life != 29 for _, life in befores)
 
 
+def test_a_journal_with_rewinds_in_it_is_played_through_once(monkeypatch):
+    """The journal was played again from its start for every rewind, and for every rewind within that."""
+    table, runner = at_main()
+    marks = []
+    for change in range(1, 7):
+        runner.step(0, "act", {"because": "a change", "mutations": [{"op": "life", "seat": 1, "delta": -change}]})
+        marks.append(len(table.events) - 1)
+        if change % 2 == 0:
+            table.rewind(marks[0] if change == 6 else marks[-2], "again")        # the last goes back past the two before it
+    committed, commit = [], Table._commit
+    monkeypatch.setattr(Table, "_commit", lambda self, seat, tool, *more: committed.append(tool) or commit(self, seat, tool, *more))
+    assert Table.replay(table.config, table.events).game.to_dict() == table.game.to_dict()
+    assert committed == [event["tool"] for event in table.events] and table.game.seats[1].life == 39
+
+
 def test_the_pen_and_what_waits_on_it_are_built_by_constructors_and_stay_plain_dicts_on_disk():
     import pytest
 

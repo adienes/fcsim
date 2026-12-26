@@ -26,11 +26,13 @@ from datetime import date
 from pathlib import Path
 
 from ..cards import CardDatabase, read_decklist, resolve
+from ..files import write_whole
 from ..play.briefing import deck_reference
 from ..play.pilotlog import pilot_record
+from ..rules import rules_reference
 from .lessons import UPHELD, mark_guide, mentions, not_taught, standing_told, states_a_rule, taught
 from .project import PRIMER_WORDS, DeckProject, GenericGuide
-from .rulings import rule_on, rules_reference
+from .rulings import rule_on
 from .review import CHECK_SYSTEM, game_facts, game_material, list_numbers, played_in
 
 KINDS = ["opening_hand", "sequencing", "commander_timing", "mana", "combat", "threat_assessment", "interaction", "politics", "how_a_card_works"]
@@ -228,7 +230,7 @@ def learn(project_path: str | Path, game_dirs: list[str | Path], runner, databas
     games = played_in(project.list_path, game_dirs, {card.name for card in deck.commanders}, echo=echo)
     materials = "\n\n".join([
         f"THE DECK: {' + '.join(card.name for card in deck.commanders)}",
-        "THE LIST IN NUMBERS\n" + list_numbers(deck), "THE LIST (count, name, cost, type, text)\n" + deck_reference(deck, database),
+        "THE LIST IN NUMBERS\n" + list_numbers(deck), "THE LIST (count, name, cost, type, text)\n" + deck_reference(deck),
         *(["THE PRIMER ITS PILOTS WERE GIVEN\n" + project.primer()] if project.primer() else []),
         *(["THE GENERAL GUIDE AS IT STANDS\n" + generic.primer()] if generic.primer() else []),
         *(["GENERAL LESSONS ALREADY RECORDED\n" + _recorded(generic.lessons(), decks=True)] if generic.lessons() else []),
@@ -244,7 +246,7 @@ def learn(project_path: str | Path, game_dirs: list[str | Path], runner, databas
     found = [computed_notes(lesson, piloted) for lesson in lessons]
     facts = "\n\n".join([
         f"THE DECK: {' + '.join(card.name for card in deck.commanders)}",
-        "THE LIST IN NUMBERS\n" + list_numbers(deck), "THE LIST (count, name, cost, type, text)\n" + deck_reference(deck, database),
+        "THE LIST IN NUMBERS\n" + list_numbers(deck), "THE LIST (count, name, cost, type, text)\n" + deck_reference(deck),
         *("=" * 60 + "\n" + "\n\n".join(game_facts(path, seat)) for path, seat in games),
         *(["WHAT CODE FOUND\n" + "\n".join(f"- lesson {index + 1}: {note}" for index, notes in enumerate(found) for note in notes)] if any(found) else [])])
     checked = runner.ask(CHECK_SYSTEM + LESSON_CHECK, f"{facts}\n\n{'=' * 60}\nTHE REVIEW TO CHECK (a list of piloting lessons; check each one's claim and "
@@ -292,7 +294,7 @@ def learn(project_path: str | Path, game_dirs: list[str | Path], runner, databas
         echo(f"on record with no ruling, and kept out of the primer until `fcsim deck rule` has one upheld: {', '.join(unverified)}")
     held_back = [k for k in standing if not taught(k)]
     primer = runner.ask(PRIMER_SYSTEM.format(words=PRIMER_WORDS), "\n\n".join([
-        f"THE DECK: {' + '.join(card.name for card in deck.commanders)}", "THE LIST (count, name, cost, type, text)\n" + deck_reference(deck, database),
+        f"THE DECK: {' + '.join(card.name for card in deck.commanders)}", "THE LIST (count, name, cost, type, text)\n" + deck_reference(deck),
         "THE PRIMER AS IT STANDS\n" + (project.primer() or "(none yet)"),
         "LESSONS RECORDED\n" + "\n".join(f"- [{k['status']}, {len(k['games'])} game(s), {k['kind']}] {k['claim']} "
                                          f"(cards: {', '.join(k['cards']) or '-'})" for k in standing if taught(k)),
@@ -308,13 +310,12 @@ def learn(project_path: str | Path, game_dirs: list[str | Path], runner, databas
         primer = runner.ask(PRIMER_SYSTEM.format(words=PRIMER_WORDS), f"THE PRIMER YOU WROTE\n{primer}\n\nIt is {len(primer.split())} words against a "
                             f"guide of {PRIMER_WORDS}. Keep opening hands and every lesson that is not marked as seen once, in full, and every line that "
                             "earns its place; shorten or drop what was seen once, and say nothing twice. Write the primer.").text.strip() or primer
-    (project.path / "primer.md").write_text(primer + "\n", encoding="utf-8")
+    write_whole(project.path / "primer.md", primer + "\n")
     strangers = project.primer_problems(database)  # a card the primer names and the list does not run: flagged, for its owner to put right
     if strangers:
         echo(f"the primer names card(s) that are not in the list: {', '.join(strangers)}")
     note = project.path / "reviews" / f"{date.today()}-lessons-{len(list((project.path / 'reviews').glob('*-lessons-*'))) + 1}.md"
-    note.parent.mkdir(exist_ok=True)
-    note.write_text("\n".join([f"# Lessons from {', '.join(path.name for path, _ in games)}", "",
+    write_whole(note, "\n".join([f"# Lessons from {', '.join(path.name for path, _ in games)}", "",
                                *(f"- **{k['kind']}**{' (general: to the guide every pilot reads)' if k.get('general') else ''} {k['claim']} "
                                  f"_Evidence: {k['evidence']}_" for k in kept), "",
                                "## How it was piloted, game by game", "",
@@ -332,8 +333,7 @@ def learn(project_path: str | Path, game_dirs: list[str | Path], runner, databas
                                *(["", "## What code found against the computed record", "",
                                   *(f"- lesson {index + 1}: {note}" for index, notes in enumerate(found) for note in notes)] if any(found) else []),
                                *(["", "## Contradicted as often as borne out, and no longer taught", "", *(f"- {i}" for i in contested)] if contested else []),
-                               *(["", "## Cards the primer names that are not in the list", "", *(f"- {name}" for name in strangers)] if strangers else [])]) + "\n",
-                    encoding="utf-8")
+                               *(["", "## Cards the primer names that are not in the list", "", *(f"- {name}" for name in strangers)] if strangers else [])]) + "\n")
     project.log(f"studied {len(games)} game(s): {counts['added']} new lesson(s), {counts['validated']} validated, {len(wrong)} dropped by the fact "
                 f"check" + (f", {len(ruled_out)} not upheld by a ruling on the card's text" if ruled_out else "")
                 + f"; primer rewritten ({len(primer.split())} words)" + (f"; {', '.join(contested)} contested" if contested else "")
@@ -364,6 +364,6 @@ def rewrite_generic(generic: GenericGuide, runner, *, echo=print, why: str = "")
         return generic.primer()
     guide = mark_guide(guide, lessons)
     generic.path.mkdir(parents=True, exist_ok=True)
-    (generic.path / "primer.md").write_text(guide + "\n", encoding="utf-8")
+    write_whole(generic.path / "primer.md", guide + "\n")
     generic.log(f"guide rewritten {why} ({len(guide.split())} words; {sum(k['status'] == 'validated' for k in lessons)} validated lesson(s) of {len(lessons)}).")
     return guide

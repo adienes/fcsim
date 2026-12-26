@@ -22,6 +22,7 @@ import re
 
 from .database import CardDatabase, CardsError
 from .model import Card
+from .validate import Deck, can_be_commander
 
 _NAMED = {"colorless": "", "c": "", "white": "w", "blue": "u", "black": "b", "red": "r", "green": "g",
           "azorius": "wu", "dimir": "ub", "rakdos": "br", "gruul": "rg", "selesnya": "gw", "orzhov": "wb", "izzet": "ur", "golgari": "bg",
@@ -85,8 +86,7 @@ def _term(text: str):
         wanted = _colors(value) or frozenset("C")
         test = lambda card: wanted <= frozenset(card.produced_mana)  # noqa: E731
     elif key == "is":
-        kinds = {"commander": lambda c: "Legendary" in c.front.type_line and ("Creature" in c.front.type_line or "can be your commander" in c.text),
-                 "land": lambda c: c.is_land, "permanent": lambda c: c.is_permanent, "gamechanger": lambda c: c.game_changer,
+        kinds = {"commander": can_be_commander, "land": lambda c: c.is_land, "permanent": lambda c: c.is_permanent, "gamechanger": lambda c: c.game_changer,
                  "spell": lambda c: not c.is_land}
         if value.lower() not in kinds:
             raise CardsError(f"`is:` knows {', '.join(kinds)}.")
@@ -132,10 +132,15 @@ def matching(query: str, database: CardDatabase) -> list[Card]:
     return found
 
 
-def search(query: str, database: CardDatabase | None = None, *, limit: int = 25) -> dict:
-    """The first cards matching a Scryfall-style query, with what is worth showing of each."""
+def search(query: str, database: CardDatabase | None = None, *, limit: int = 25, deck: Deck | None = None) -> dict:
+    """The first cards matching a Scryfall-style query, with what is worth showing of each. With `deck`, only what it could
+    add: cards within its colour identity that it does not run. That is no term of the query, where an `or` would bind it
+    to the last alternative alone."""
     database = database or CardDatabase()
     found = matching(query, database)
+    if deck is not None:
+        running = {card.oracle_id for card in [*deck.commanders, *(card for card, _ in deck.cards)]}
+        found = [card for card in found if card.oracle_id not in running and deck.identity.issuperset(card.color_identity)]
     return {"query": query, "total": len(found), "card_data": database.info().get("scryfall_updated_at", ""),
             "cards": [{"name": c.name, "mana_cost": c.mana_cost, "mana_value": c.mana_value, "type_line": " // ".join(f.type_line for f in c.faces),
                        "text": c.text, "color_identity": "".join(c.color_identity), "edhrec_rank": c.edhrec_rank, "price_usd": c.price_usd,

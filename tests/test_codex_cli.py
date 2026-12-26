@@ -61,7 +61,7 @@ def test_codex_can_call_only_its_granted_mcp_tools_and_return_json():
                 self.wfile.write(("data: " + json.dumps(event) + "\n\n").encode())
 
     model = ThreadingHTTPServer(("127.0.0.1", 0), ModelHandler)
-    threading.Thread(target=model.serve_forever, daemon=True).start()
+    threading.Thread(target=lambda: model.serve_forever(poll_interval=0.02), daemon=True).start()
 
     class LocalCodex(CodexRunner):
         def _command(self, *args):

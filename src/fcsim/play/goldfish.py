@@ -18,6 +18,7 @@ from ..audit import SERIOUS
 from ..cards import CardDatabase, read_decklist, resolve, validate_deck
 from ..rules import RulesReference
 from ..table import Table
+from ..workshop.project import deck_argument
 from .gamedir import GameDirectory, table_lookup
 from .pod import Pod
 
@@ -57,7 +58,6 @@ def goldfish(deck_path: str | Path, runner: Runner, auditor_runner: Runner, data
     `auditor_runner` audits; give both the same Budget to cap the whole run. `deck_path` is a list or a deck project;
     with `primer` the pilot is given the project's primer, as `pod --primers` gives it. Returns the report; everything
     is also written to a directory."""
-    from ..workshop.project import deck_argument  # the workshop reads games, so it is imported here and not at the top
     if not 1 <= opponents <= 3:
         raise ValueError("A goldfish has one to three opponents.")
     list_path, project = deck_argument(deck_path)

@@ -242,3 +242,6 @@ def test_the_turn_a_capped_game_stopped_at_is_no_turn_of_its_players(tmp_path):
     assert scored["rounds"] == 3 and [turn["turn"] for turn in scored["turns"]] == [1, 2, 3, 4, 5, 6]
     assert [(seat["turns"], seat["turns_from_third"], seat["idle_turns"]) for seat in scored["seats"]] == [(3, 1, 1), (3, 1, 1)]   # Ann's fourth turn is none
     assert [len(seat["turns"]) for seat in pilot_record(tmp_path / "capped")["seats"]] == [3, 3]
+    runner.step(ANN, "say", {"text": "Good game."})                                       # a word is nothing played: every reader counts the same rounds
+    spoken = write_game(tmp_path, "spoken", table, CARDS)
+    assert measure(spoken)["rounds"] == card_record(spoken)["rounds"] == 3

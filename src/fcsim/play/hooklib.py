@@ -16,10 +16,10 @@ from __future__ import annotations
 import difflib
 import json
 import re
-import secrets
 from pathlib import Path
 
 from ..cards import CardDatabase
+from ..files import read_json, write_whole
 from ..table import ledger, mechanics, scripts, triggers
 
 
@@ -29,7 +29,7 @@ class HookLibrary:
 
     def __init__(self, path: str | Path | None, database: CardDatabase) -> None:
         self.path, self.database = (Path(path) if path else None), database
-        saved = json.loads(self.path.read_text(encoding="utf-8")) if self.path and self.path.is_file() else {}
+        saved = read_json(self.path) if self.path and self.path.is_file() else {}
         self.known = self._reusable(saved)
 
     def _reusable(self, entries: dict[str, list[dict]]) -> dict[str, list[dict]]:
@@ -68,11 +68,8 @@ class HookLibrary:
         self.known.update(self._reusable(hooks))
         if not self.path or not hooks:
             return
-        on_disk = json.loads(self.path.read_text(encoding="utf-8")) if self.path.is_file() else {}
-        self.path.parent.mkdir(parents=True, exist_ok=True)
-        scratch = self.path.with_suffix(f".{secrets.token_hex(4)}.tmp")
-        scratch.write_text(json.dumps(self._reusable({**on_disk, **hooks}), indent=1, ensure_ascii=False, sort_keys=True), encoding="utf-8")
-        scratch.replace(self.path)
+        on_disk = read_json(self.path) if self.path.is_file() else {}
+        write_whole(self.path, json.dumps(self._reusable({**on_disk, **hooks}), indent=1, ensure_ascii=False, sort_keys=True))
 
     def of(self, obj) -> list[dict] | None:
         """The library's hooks for this permanent, as kept (relative to its controller), or None if it has none. A token

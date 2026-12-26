@@ -45,12 +45,13 @@ look like a deck are part of what a game puts to it: asked whether to keep two l
 
 from __future__ import annotations
 
-import re
 from dataclasses import dataclass
 from pathlib import Path
 
 from ..audit.suite import load_scenarios as read_suite
 from ..cards import CardDatabase, Deck, parse_decklist, resolve, validate_deck
+from ..cards.model import BASIC_LAND_TYPES
+from ..files import slug
 from ..play.gamedir import table_lookup
 from ..table import STEPS, ScriptedRunner, Table, mutations
 from ..table.model import Control, Obj
@@ -60,7 +61,7 @@ SUITE_DIR = Path(__file__).with_name("suite")
 DECKS_DIR = SUITE_DIR / "decks"
 DECISIONS = ("opening", "main", "respond", "blocks")
 ZONES = ("battlefield", "hand", "graveyard", "exile")
-_BASICS = {"W": "Plains", "U": "Island", "B": "Swamp", "R": "Mountain", "G": "Forest"}
+_BASICS = {color: name for name, color in BASIC_LAND_TYPES.items()}
 _KEYS = {"id", "tier", "about", "from", "decision", "seats", "pilot", "active", "round", "step", "turns", "life", "commander_casts", "land_plays",
          "commanders_in_play", "ledger", "hooks", *ZONES, "library", "script", "blocks", "expect", "lines", "as_plan", "seed"}
 # What a seat does when all it does is let the game go by.
@@ -88,10 +89,6 @@ def _specs(scenario: dict, name: str, zones=(*ZONES, "library")) -> list[dict]:
     return [{"card": spec} if isinstance(spec, str) else spec for zone in zones for spec in scenario.get(zone, {}).get(name, [])]
 
 
-def _slug(name: str) -> str:
-    return re.sub(r"[^a-z0-9]+", "-", name.lower()).strip("-")
-
-
 def deck_for(scenario: dict, seat: int, database: CardDatabase) -> Deck:
     """The seat's list: its commander's list from `suite/decks/`, in which the cards the scenario names for the seat take
     the place of its last spells, and of basic lands where the scenario wants more of one than the list has. A
@@ -103,7 +100,7 @@ def deck_for(scenario: dict, seat: int, database: CardDatabase) -> Deck:
         for spec in _specs(scenario, holder["name"], (*ZONES, "library") if holder is told else ZONES):
             if spec.get("card") and spec["card"] != commander.name and spec.get("owner", holder["name"]) == told["name"]:
                 counts[spec["card"]] = counts.get(spec["card"], 0) + spec.get("count", 1)
-    path = DECKS_DIR / f"{_slug(commander.name)}.txt"
+    path = DECKS_DIR / f"{slug(commander.name)}.txt"
     base = [(entry.name, entry.count) for entry in parse_decklist(path.read_text(encoding="utf-8")).main] if path.is_file() else []
     basics = [name for name, _ in base if name in _BASICS.values()] or [_BASICS[c] for c in "WUBRG" if c in commander.color_identity] or ["Wastes"]
     spells = [name for name, _ in base if name not in basics and name not in counts]

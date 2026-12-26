@@ -126,7 +126,7 @@ def test_counters_put_on_after_the_auditors_stamp_move_its_numbers():
     assert table.view(1)["battlefield"][0]["computed"] == {"power": "5", "toughness": "5", "as_of": "turn 1, main1",
                                                            "because": "as printed; +3/+3 from counters since"}
     def power() -> int:
-        return mechanics.stats(table.game, next(o for o in table.game.objects.values() if o.name == "Bear"), None)["power"]
+        return mechanics.stats(table.game, next(o for o in table.game.objects.values() if o.name == "Bear"))["power"]
     assert power() == 5 and replays(table)
     table.apply_computed([{"handle": handle_of(table, "Bear"), "power": "6", "toughness": "6", "because": "an anthem, counters and all"}])
     assert power() == 6                                                       # a new stamp has counted them

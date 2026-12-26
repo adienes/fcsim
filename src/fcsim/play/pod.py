@@ -23,6 +23,7 @@ from ..cards import CardDatabase, read_decklist, resolve, validate_deck
 from ..rules import RulesReference
 from ..table import Table
 from ..table.model import MECHANICS
+from ..workshop.project import deck_argument
 from . import rubric
 from . import void as marks
 from .auditflow import AuditFlow
@@ -32,6 +33,7 @@ from .report import render
 from .scheduler import Scheduler
 from .sessions import Sessions
 from .sitting import Sitting
+from .status import rounds_played
 
 
 def _names(decks: list) -> list[str]:
@@ -79,8 +81,6 @@ def play_pod(deck_paths: list[str | Path], roles: Roles, database: CardDatabase,
     A list with a legality error (104 cards, a card outside the commander's colours) is refused unless `allow_illegal`;
     a resumed game is never refused. config.json keeps the backend, model and effort of every role, with what
     `roles.notes` says of how each was chosen."""
-    from ..workshop.project import deck_argument  # the workshop reads games, so it is imported here and not at the top
-
     earlier = GameDirectory.open(resume) if resume else None
     # The mark in force on the game, as every reader of it sees it (`play.void`): one whose event a rewind has since taken back is in force
     # no longer, since what was played from there on is not what was marked.
@@ -98,7 +98,7 @@ def play_pod(deck_paths: list[str | Path], roles: Roles, database: CardDatabase,
                              + (f" ({rewind_to} is not)" if rewind_to is not None else "") + ".")
         echo(f"{resume} is marked void from event {since} {marked}; it is taken up again from just after event {rewind_to}, before the mark.")
     if earlier:
-        deck_paths = [earlier.path / "decks" / f"seat-{index}.txt" for index in range(len(earlier.read("config.json")["seats"]))]
+        deck_paths = [earlier.path / "decks" / f"seat-{index}.txt" for index in range(len(earlier.names))]
         primers = [(p.read_text(encoding="utf-8") if (p := earlier.path / "decks" / f"seat-{index}.primer.md").is_file() else "")
                    for index in range(len(deck_paths))]  # a game keeps the guidance it began with, whatever the project has learned since
         projects = [None] * len(deck_paths)
@@ -121,7 +121,7 @@ def play_pod(deck_paths: list[str | Path], roles: Roles, database: CardDatabase,
         table = Table.replay(config["table"], events, card_lookup=earlier.card_lookup(table_lookup(database)))
         earlier.write("config.json", {**config, "resumed": [*config.get("resumed", []), {
             "at_event": len(events), "roles": roles.record(), **({"rewind_to": rewind_to} if rewind_to is not None else {}), **({"void": void} if void is not None else {})}]})
-        return Pod(earlier, table, config["seats"], decks, roles, database, cycles, rules, echo,
+        return Pod(earlier, table, earlier.names, decks, roles, database, cycles, rules, echo,
                    earlier=earlier.read("report.json") if (earlier.path / "report.json").is_file() else {"wakes": []},
                    audit_every=audit_every, refresh_before_blocks=refresh_before_blocks,
                    hook_library=hook_library, primers=primers, rewind_to=rewind_to, rewind_because=rewind_because,
@@ -175,7 +175,7 @@ class Pod:
     def __init__(self, directory: GameDirectory, table: Table, names: list[str], decks: list, roles: Roles,
                  database: CardDatabase, cycles: int, rules: RulesReference | None, echo, *, earlier: dict | None = None,
                  audit_every: str = "turn", refresh_before_blocks: bool = True,
-                 hook_library: str | Path | None = None, ask_about_triggers: bool = True, primers: list[str] | None = None,
+                 hook_library: str | Path | None = None, primers: list[str] | None = None,
                  rewind_to: int | None = None, rewind_because: str = "", generic: str = "", background_audits: bool = True,
                  passive: frozenset[int] = frozenset(), context: str | None = None, told: str = "") -> None:
         """`passive` are seats nobody plays: the driver keeps their hands, passes for them and declares nothing, and no
@@ -190,8 +190,7 @@ class Pod:
         if earlier is not None and table.game.mechanics < MECHANICS:
             table.upgrade()  # from here on the game is played under the table's current rules; the journal says so
         self.audits = AuditFlow(self.sitting, self.questions, hook_library=hook_library, background_audits=background_audits)
-        self.scheduler = Scheduler(self.sitting, self.questions, self.audits, cycles, refresh_before_blocks=refresh_before_blocks,
-                                   ask_about_triggers=ask_about_triggers)
+        self.scheduler = Scheduler(self.sitting, self.questions, self.audits, cycles, refresh_before_blocks=refresh_before_blocks)
         self.sessions = Sessions(self.sitting, self.scheduler, self.questions)
         self.questions.sessions = self.audits.corrections.sessions = self.sessions  # the two that may have to open a session for what they asked
 
@@ -257,8 +256,7 @@ class Pod:
                                 "commander_damage": s.commander_damage, "commander_casts": s.commander_casts} for s in game.seats]
         report["winner"] = self.sitting.names[game.winner] if game.winner is not None else None
         report["turns_played"] = game.turn.number
-        capped = game.control.kind != "over" and game.seats[game.turn.active].turns_taken > self.scheduler.last_round  # begun, and stopped there
-        report["rounds"] = max(s.turns_taken - (1 if capped and s.index == game.turn.active else 0) for s in game.seats)
+        report["rounds"] = rounds_played(table)
         # On the clock, as against the models' own seconds: what a batch of games actually waits for. A resumed game adds its runs.
         report["wall_seconds"] = round((self.sitting.earlier or {}).get("wall_seconds", 0) + time.monotonic() - started)
         report["usage"] = self.sitting.roles.auditor.budget.to_dict()

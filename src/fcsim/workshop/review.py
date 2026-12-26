@@ -13,6 +13,7 @@ from pathlib import Path
 
 from ..cards import CardDatabase, read_decklist, resolve
 from ..cards.decklist import Decklist, Entry
+from ..files import write_whole
 from ..play.cardlog import card_record
 from ..play.pilotlog import pilot_record, render_pilot
 from ..play.cardlog import render as render_cards
@@ -110,7 +111,7 @@ SCHEMA = {
 }
 
 
-def seat_of(directory: GameDirectory, names: list[str], deck_path: Path, commanders: set[str]) -> int | None:
+def seat_of(directory: GameDirectory, deck_path: Path, commanders: set[str]) -> int | None:
     """Which seat in this game played the deck: by its path, else by its commander."""
     config = directory.read("config.json")
     for index, path in enumerate(config.get("decks", [])):
@@ -131,7 +132,7 @@ def played_in(deck_path: Path, game_dirs: list[str | Path], commanders: set[str]
         if directory.void is not None and directory.void["from"] is None:
             echo(f"left out, void: {directory.path.name}: {directory.void['because']}")
             continue
-        seat = seat_of(directory, [], deck_path, commanders)
+        seat = seat_of(directory, deck_path, commanders)
         if seat is None:
             raise ValueError(f"{deck_path.parent.name if deck_path.name == 'current.txt' else deck_path.name} did not play in {game_dir}: no seat has its list or its commander.")
         games.append((directory.path, seat))
@@ -145,8 +146,7 @@ def game_facts(game_dir: Path, seat: int) -> list[str]:
     the sections a claim is checked against. Each is computed no further than the game is believed, and the first
     line says where that is."""
     directory = Believed.open(game_dir)
-    config = directory.read("config.json")
-    names = config.get("seats") or [s["name"] for s in config["table"]["seats"]]
+    names = directory.names
     return [f"GAME {directory.path.name}: this deck sat at seat {seat} as {names[seat]}; the pod was {', '.join(names)}."
             + "".join(f"\n{line} It has no winner: conclude nothing from how its journal went on." for line in said(directory.void)),
             "MEASURED FROM THE LOG\n" + render_rubric(scored := measure(directory.path)),
@@ -254,7 +254,7 @@ def review(deck_path: str | Path, game_dirs: list[str | Path], runner, database:
     materials = "\n\n".join([
         f"THE DECK: {' + '.join(card.name for card in deck.commanders)} ({deck_path.name})\n{shape}",
         "THE LIST IN NUMBERS\n" + list_numbers(deck),
-        "THE LIST (count, name, cost, type, text)\n" + deck_reference(deck, database),
+        "THE LIST (count, name, cost, type, text)\n" + deck_reference(deck),
         *("=" * 60 + "\n" + game_material(path, seat) for path, seat in games)])
     reply = runner.ask(SYSTEM.format(swaps=swaps), f"{materials}\n\nReview the deck. At most {swaps} swaps.", schema=SCHEMA)
     result, seconds, corrected = reply.data, reply.seconds, []
@@ -287,7 +287,7 @@ def review(deck_path: str | Path, game_dirs: list[str | Path], runner, database:
               "with these corrected:", "", *(f"- Draft: {p['claim']} Record: {p['record']}" for p in corrected)] if corrected else \
         ["", "## Fact check", "", "A second pass checked this review against the log and the list and found nothing to correct."] if check else []
     path = Path(out) if out else deck_path.with_suffix(".review.md")
-    path.write_text("\n".join(lines) + "\n", encoding="utf-8")
+    write_whole(path, "\n".join(lines) + "\n")
     return {"review": str(path), "swaps": good, "refused": refused, "causes": result["causes"], "lessons": result.get("lessons", []),
             "corrected": corrected, "seconds": round(seconds, 1)}
 

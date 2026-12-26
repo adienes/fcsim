@@ -69,7 +69,7 @@ class Observer:
 
     def _power(self, obj_id) -> int:
         game = self.table.game
-        known = mechanics.stats(game, game.objects[obj_id], self.table.card_lookup) if obj_id in game.objects else None
+        known = mechanics.stats(game, game.objects[obj_id]) if obj_id in game.objects else None
         return known["power"] if known else 0
 
     def see(self, event: dict) -> None:
@@ -100,7 +100,7 @@ class Observer:
         game = self.table.game
         if self.unspent is None and game.seats[self.pilot].status == "alive":
             self.unspent = sum(made["amount"] for obj in (game.objects[i] for i in game.battlefield)
-                               if obj.controller == self.pilot and not obj.tapped and (made := mana.source(game, obj, self.table.card_lookup)))
+                               if obj.controller == self.pilot and not obj.tapped and (made := mana.source(game, obj)))
 
     def outcome(self, *, tool_calls: int = 0, errors: int = 0) -> dict:
         game = self.table.game

@@ -245,6 +245,7 @@ def test_cards_are_searched_in_scryfalls_syntax_over_the_local_data(database, ca
     assert names('o:"draw a card" mv<=1') == ["Opt"] and set(names("t:instant -o:counter id<=u mv<=2")) == {"Opt", "Cyclonic Rift"}
     assert set(names("kw:partner")) >= {"Thrasios, Triton Hero", "Tymna the Weaver"} and names("id=gu is:commander") == ["Thrasios, Triton Hero"]
     assert names("o:/search your library for (a|up to two) basic/") == ["Cultivate", "Evolving Wilds"] or "Cultivate" in names("o:/search your library for/")
+    assert "Shorikai, Genesis Engine" in names("is:commander t:vehicle") and "Raised by Giants" not in names("is:commander")   # who may lead a deck, as `deck check` has it
     assert "Black Lotus" not in names("lotus") and names("lotus include:illegal") == ["Black Lotus"] and names("banned:commander include:illegal") == ["Black Lotus"]
     assert names("t:land produces:u -t:basic order:name")[0] == "Command Tower"
     assert names("wrath or armageddon order:name") == ["Armageddon", "Wrath of God"]
@@ -269,6 +270,10 @@ def test_a_search_for_a_deck_stays_in_its_colours_and_leaves_out_what_it_runs(da
     assert main(["cards", "search", "t:instant", "--deck", str(deck), "--names"]) == 0
     listed = capsys.readouterr().out.split()
     assert "Counterspell" in listed and "Opt" not in listed and "Swords" not in listed      # blue only, and not what it already has
+    assert main(["cards", "search", "t:instant or t:sorcery", "--deck", str(deck), "--limit", "1", "--json"]) == 0
+    found = json.loads(capsys.readouterr().out)
+    blue = {card.name for card in database.all_cards() if card.legality == "legal" and {"Instant", "Sorcery"} & set(card.types) and set(card.color_identity) <= {"U"}}
+    assert found["total"] == len(blue - {"Opt"}) and len(found["cards"]) == 1               # on both sides of an `or`, and counted without what it runs
 
 
 def test_a_second_search_does_not_parse_every_card_again(database, monkeypatch):

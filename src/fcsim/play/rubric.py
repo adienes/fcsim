@@ -13,11 +13,10 @@ from pathlib import Path
 from statistics import median
 
 from ..table import Table
-from .status import LAND_DROP_ROUNDS, Leavers, lands_in_hand, round_of
+from .status import LAND_DROP_ROUNDS, PLAYS, Leavers, lands_in_hand, round_of, rounds_played, unplayed
 from .void import Believed, said
 
 _STARTING_LIFE = 40  # Commander
-_PLAYS = ("cast", "activate", "add_trigger", "resolve", "act", "play_land", "declare_attackers", "declare_blockers", "combat_damage")
 
 
 def measure(game_dir: str | Path) -> dict:
@@ -27,9 +26,7 @@ def measure(game_dir: str | Path) -> dict:
     there to be played. It is None for a turn in which no such moment came, for the turn the game ended or stopped in
     and for one its player left the game in, none of which ran its course."""
     directory = Believed.open(game_dir)
-    config = directory.read("config.json")
-    lookup = directory.card_lookup()
-    names = config.get("seats") or [seat["name"] for seat in config["table"]["seats"]]
+    names = directory.names
     count = len(names)
     turns: dict[int, dict] = {}       # table turn -> what its active player did with it
     life_at_start: dict[int, list[int]] = {}
@@ -51,11 +48,11 @@ def measure(game_dir: str | Path) -> dict:
                                          "lands_at_start": sum(1 for i in game.battlefield if game.objects[i].controller == active
                                                                and "Land" in game.objects[i].type_line.split("—")[0])})
         if table.land_play_open(active):   # the last such moment that it held a land is what stands
-            turn["lands_held"] = lands_in_hand(game, active, lookup) or turn["lands_held"] or []
+            turn["lands_held"] = lands_in_hand(game, active) or turn["lands_held"] or []
         seat, tool, args = event["seat"], event["tool"], event["args"]
         if seat is None:
             return
-        if seat == active and tool in _PLAYS:
+        if seat == active and tool in PLAYS:
             turn["actions"] += 1
 
         def owner(target: dict) -> int | None:
@@ -104,15 +101,12 @@ def measure(game_dir: str | Path) -> dict:
     leavers.close(table)                                      # and whoever the table says has lost as the journal ends
     over = game.control.kind == "over"
     out = {seat: {**gone, "life_at_start_of_turn": life_at_start.get(gone["turn"], [None] * count)[seat]} for seat, gone in leavers.out.items()}
-    # A capped game stops as soon as a seat begins the round past the cap: that turn, with nothing played in it, is no round taken,
-    # and no turn of its player's either. It was counted as one, and as a turn on which the seat did nothing.
-    unplayed = not over and game.turn.number in turns and not turns[game.turn.number]["actions"] and not turns[game.turn.number]["land"]
-    if unplayed:
-        del turns[game.turn.number]
+    if unplayed(table):   # it was counted as a turn of its player's, on which the seat did nothing
+        turns.pop(game.turn.number, None)
     for number, turn in turns.items():   # the turns that never ran their course
         if number == game.turn.number or out.get(turn["seat"], {}).get("turn") == number:
             turn["lands_held"] = None
-    rounds = max((s.turns_taken - (1 if unplayed and s.index == game.turn.active else 0) for s in game.seats), default=0)
+    rounds = rounds_played(table)
     for index, row in enumerate(seats):
         own = [t for t in turns.values() if t["seat"] == index]
         settled = [t for t in own if t["round"] >= 3]  # a land and a pass is a normal first or second turn

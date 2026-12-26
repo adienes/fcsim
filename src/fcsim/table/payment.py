@@ -35,7 +35,6 @@ from dataclasses import dataclass, field
 from ..cards.model import cost_facts
 from . import ledger, mana, mechanics, mutations, ops, rules, told, triggers
 from .model import Game, Obj, TableError, refuse
-from .told import Lookup
 
 
 _SYMBOLS = re.compile(r"(?:\{[^}]+\})+")
@@ -64,10 +63,10 @@ def _squeezed(text: str) -> str:
     return re.sub(r"[\s.]+", "", text).casefold()
 
 
-def _mana_ability(game: Game, source: Obj, text: str, lookup: Lookup | None) -> dict | None:
+def _mana_ability(game: Game, source: Obj, text: str) -> dict | None:
     """The mana ability of `source` that the text of an activation names, where the table can tell: the one printed
     that way, or the only one with that cost, or the only one it has."""
-    found = mana.ways(game, source, lookup)
+    found = mana.ways(game, source)
     for same in ([way for way in found if _squeezed(way["text"]) == _squeezed(text)], [way for way in found if _squeezed(way["cost"]) == _squeezed(text.partition(":")[0])], found):
         if len(same) == 1:
             return same[0]
@@ -96,7 +95,7 @@ def _named(abilities: list[dict], text: str) -> list[dict]:
     return []
 
 
-def activated(game: Game, seat: int, source: Obj, text: str, lookup: Lookup | None, *, makes_mana: bool, replaying: bool = False) -> dict | None:
+def activated(game: Game, seat: int, source: Obj, text: str, *, makes_mana: bool, replaying: bool = False) -> dict | None:
     """The ability of `source` that the text of an activation names and whose own cost the table pays, as the card data
     has it ("text", "cost", "price", and for a mana ability all `cards.model.mana_abilities` says): an ability of a card
     of the seat's own, printed on it or had by a token, at the level the table counts it to be at. Where the text fits
@@ -107,18 +106,18 @@ def activated(game: Game, seat: int, source: Obj, text: str, lookup: Lookup | No
     if not rules.sources_pay(game) or source.controller != seat or source.zone in ("stack", "library"):
         return None
     if not rules.activations_pay(game):
-        return _mana_ability(game, source, text, lookup) if makes_mana and source.zone == "battlefield" else None
-    known = told.known(source, lookup)
-    ways, others = mana.ways(game, source, lookup), known.get("abilities") or []
+        return _mana_ability(game, source, text) if makes_mana and source.zone == "battlefield" else None
+    known = told.known(game, source)
+    ways, others = mana.ways(game, source), known.get("abilities") or []
     found = _named([*ways, *others] if makes_mana else [*others, *ways], text)
     if not found:
-        card = (lookup(source.name) if lookup and source.token is None and not source.face_down else None) or {}
+        card = game.card(source.name) if source.token is None and not source.face_down else {}
         for level in card.get("levels") or ():  # it has none of them now, or the text would have named one it has
             if level["counter"] is not None and _named([*level["mana"], *level.get("abilities", [])], text) and source.zone == "battlefield":
                 wanted = f"{level['min']} or more" if level["max"] is None else f"{level['min']} to {level['max']}"
                 refuse(replaying, "not_at_level", f"{source.name} has that ability only with {wanted} {level['counter']} counters on it, and it has "
                                                   f"{source.counters.get(level['counter'], 0)}. If the count is wrong, correct it first. Nothing was done.")
-        return _mana_ability(game, source, text, lookup) if makes_mana and source.zone == "battlefield" else None
+        return _mana_ability(game, source, text) if makes_mana and source.zone == "battlefield" else None
     # Several printed with the one cost the text states: that cost is certain and is paid, and nothing else about the ability is.
     return found[0] if len(found) == 1 else {"text": found[0]["text"], "cost": found[0]["cost"], "price": found[0]["price"], "among": [a["text"] for a in found]}
 
@@ -166,11 +165,11 @@ def _mana(colors) -> str:
     return "".join(f"{{{color}}}" for color in colors)
 
 
-def _shortfall(game: Game, name: str, shown: str, tapped: list[Obj], floating: list[str], lookup: Lookup | None) -> TableError:
+def _shortfall(game: Game, name: str, shown: str, tapped: list[Obj], floating: list[str]) -> TableError:
     # In the third pod {2}{G}{G} was paid with Swamp, Swamp, Rogue's Passage and a Forest, and the auditor found it a turn later.
     def gives(obj: Obj) -> str:
-        most = max((mana.made(game, obj, way) for way in mana.ways(game, obj, lookup)), key=len)
-        colors = sorted({color for way in mana.ways(game, obj, lookup) for color in way["colors"]}, key=(mana.COLORS + "C").index)
+        most = max((mana.made(game, obj, way) for way in mana.ways(game, obj)), key=len)
+        colors = sorted({color for way in mana.ways(game, obj) for color in way["colors"]}, key=(mana.COLORS + "C").index)
         return "/".join(colors) + (f" x{len(most)}" if len(most) > 1 else "")
     had = ", ".join([*map(gives, tapped), *floating]) or "nothing"
     return TableError("cannot_pay", f"{name}: {shown} cannot be paid with what you tapped ({had}). Tap sources that can make it; or if something else pays "
@@ -196,36 +195,36 @@ def after_delve(game: Game, seat: int, spell: Obj, card: dict | None, cost: mana
     return cost[0] - len(chosen), cost[1]
 
 
-def choice(game: Game, seat: int, cost: mana.Cost, card: dict | None, lookup: Lookup | None, others: list[mana.Cost | None], *, source: Obj | None = None,
+def choice(game: Game, seat: int, cost: mana.Cost, card: dict | None, others: list[mana.Cost | None], *, source: Obj | None = None,
            spent: frozenset[int] | set[int] = frozenset()) -> list[mana.Use] | None:
     """The payment the table makes by itself for "auto", or None where the seat's untapped mana and pool cannot pay: see
     `mana.plan` for what it spends first. `others` are the costs of the cards its player holds beside this one, whose
     colors it leaves where it can; `source` is the permanent whose ability is being paid for, never tapped for its own
     cost; `spent` are the uses (`mana.Use.slot`) an earlier choice has taken, for whoever asks about several in a row."""
-    available = [use for use in mana.uses(game, seat, lookup, paying=[card]) if (source is None or use.id != source.id) and use.slot not in spent]
+    available = [use for use in mana.uses(game, seat, paying=[card]) if (source is None or use.id != source.id) and use.slot not in spent]
     found = mana.plan([cost], available, need=mana.need_of(others))
     return found[0] if found is not None else None
 
 
-def _chosen(game: Game, seat: int, name: str, cost: mana.Cost | None, shown: str, card: dict | None, lookup: Lookup | None, others: list[mana.Cost | None],
+def _chosen(game: Game, seat: int, name: str, cost: mana.Cost | None, shown: str, card: dict | None, others: list[mana.Cost | None],
             source: Obj | None) -> list[mana.Use]:
     """`choice`, for a call: refused in words where the table cannot make one."""
     if cost is None:
         raise TableError("cannot_pay", f"The table does not know what {name} costs in mana, so it cannot choose the payment: give `tap` and `pool` yourself.")
-    found = choice(game, seat, cost, card, lookup, others, source=source)
+    found = choice(game, seat, cost, card, others, source=source)
     if found is None:
         raise TableError("cannot_pay", f"{name}: your untapped mana and your pool cannot pay {shown}, as far as the table can tell. If something else pays or "
                                        "changes the cost, give the payment yourself, with a `note` saying what.")
     return found
 
 
-def pay_choice(game: Game, seat: int, args: dict, shown: str, lookup: Lookup | None, *, replaying: bool) -> list[str]:
+def pay_choice(game: Game, seat: int, args: dict, shown: str, *, replaying: bool) -> list[str]:
     """Settle an answer from the payer's own sources. Record both the charges and the unspent mana for replay."""
     cost, planned = mana.parse_cost(shown), None
     if not replaying:
         if "payment" in args:
             raise TableError("bad_answer", "To choose which permanents may pay, name them in mana_sources.")
-        available = mana.uses(game, seat, lookup)
+        available = mana.uses(game, seat)
         # A binding answer needs a source the table can actually activate. The ordinary estimate also includes
         # conditional sources and treats an unread variable output as one mana.
         available = [u for u in available if u.way is None or
@@ -242,7 +241,7 @@ def pay_choice(game: Game, seat: int, args: dict, shown: str, lookup: Lookup | N
             raise TableError("cannot_pay", "Those mana abilities cost more life than you have. Choose other sources or decline.")
         args["payment"] = "auto"
     cause = triggers.of_item(game.resolution["item"]) if game.resolution else None
-    made = pay(game, seat, args, name="the payment", cost=cost, shown=shown, lookup=lookup, replaying=replaying, planned=planned, paid_for=cause)
+    made = pay(game, seat, args, name="the payment", cost=cost, shown=shown, replaying=replaying, planned=planned, paid_for=cause)
     if made.owed and not replaying:
         raise TableError("cannot_pay", "The table cannot settle that mana source fully. Choose other sources or decline. " + " ".join(made.owed))
     lines = [f"{game.seats[seat].name} pays {shown}" + (f" by {made.words}" if made.words else "") + ".", *made.told]
@@ -259,7 +258,7 @@ def pay_choice(game: Game, seat: int, args: dict, shown: str, lookup: Lookup | N
 
 
 def pay(game: Game, seat: int, args: dict, *, name: str, cost: mana.Cost | None, shown: str = "", card: dict | None = None, spell: Obj | None = None,
-        lookup: Lookup | None, replaying: bool = False, others: list[mana.Cost | None] | tuple = (), source: Obj | None = None, ability: dict | None = None,
+        replaying: bool = False, others: list[mana.Cost | None] | tuple = (), source: Obj | None = None, ability: dict | None = None,
         at_once: bool = False, paid_for: dict | None, planned: list[mana.Use] | None = None) -> Paid:
     """Make the payment of a cast or an activation, `args["payment"]`, for `cost` (None where the table does not know
     it; `shown` is how the cost is written, for a refusal). `card` is what the table was told of a card being cast,
@@ -283,7 +282,7 @@ def pay(game: Game, seat: int, args: dict, *, name: str, cost: mana.Cost | None,
     if payment.get("auto") and not replaying:
         if payment.get("tap") or payment.get("pool"):
             raise TableError("bad_arguments", "A payment is \"auto\", for the table to choose what is tapped, or it names `tap` and `pool` itself: not both. Nothing was done.")
-        chosen = planned if planned is not None else _chosen(game, seat, name, cost, shown, card, lookup, list(others), source)
+        chosen = planned if planned is not None else _chosen(game, seat, name, cost, shown, card, list(others), source)
         used = {use.slot: use.way for use in chosen if use.way is not None}
         pool = "".join(use.floating for use in chosen if use.floating)
         payment |= {"tap": list(used), **({"pool": pool} if pool else {})}
@@ -294,7 +293,7 @@ def pay(game: Game, seat: int, args: dict, *, name: str, cost: mana.Cost | None,
         # What a payment taps that the cost itself asks for, as players have always written it: the permanent whose ability
         # it is ("{3}, {T}": three lands and this) and what the cost has its player tap besides ("Tap three untapped
         # Zombies you control"). Those are tapped as the cost says, by the table, and make no mana toward it.
-        for_it, untapped = _tapped_as_asked(game, name, source, ability, tapped if used is None else [], lookup, refuse=not payment.get("note"))  # "auto" chose mana alone
+        for_it, untapped = _tapped_as_asked(game, name, source, ability, tapped if used is None else [], refuse=not payment.get("note"))  # "auto" chose mana alone
         tapped = [obj for obj in tapped if obj not in for_it and not (obj is source and ability["price"]["taps"])]
         if cost is not None and (cost[0] or cost[1]) and not (tapped or payment.get("pool") or payment.get("note")):
             # No activation in 25 recorded games paid mana with nothing and said nothing; one tapped the permanent itself toward its own cost.
@@ -305,10 +304,10 @@ def pay(game: Game, seat: int, args: dict, *, name: str, cost: mana.Cost | None,
     for index, obj in enumerate(tapped):
         if obj.tapped or obj in tapped[:index]:
             raise TableError("already_tapped", f"{obj.name} is already tapped.")
-        ways = mana.ways(game, obj, lookup)  # a creature with no mana ability is tapped for something else the payment's player knows of: rule 302.6 is about its own {T}
-        if not ways and rules.modal_lands(game) and not replaying and not payment.get("note") and "front_mana" in told.known(obj, lookup):
+        ways = mana.ways(game, obj)  # a creature with no mana ability is tapped for something else the payment's player knows of: rule 302.6 is about its own {T}
+        if not ways and rules.modal_lands(game) and not replaying and not payment.get("note") and "front_mana" in told.known(game, obj):
             raise TableError("cannot_pay", f"{obj.name} is on its spell face and has no printed mana ability. If another effect lets it pay, name that effect in payment.note.")
-        if not replaying and not payment.get("note") and ways and all(way["taps"] for way in ways) and mechanics.summoning_sick(game, obj, lookup):
+        if not replaying and not payment.get("note") and ways and all(way["taps"] for way in ways) and mechanics.summoning_sick(game, obj):
             raise TableError("summoning_sick", f"{obj.name} has not been under your control since your most recent turn began, and the table knows of no haste: "
                                                "it cannot be tapped for mana (rule 302.6). If an effect lets it, say which in the payment's `note`.")
     floating = mana.parse_mana(payment["pool"]) if payment.get("pool") else []
@@ -324,16 +323,16 @@ def pay(game: Game, seat: int, args: dict, *, name: str, cost: mana.Cost | None,
         claimed_delve = (rules.delve_pays(game) and "Delve" in (card or {}).get("keywords", []) and not payment.get("delve")
                          and re.search(r"\bdelv(?:e[ds]?|ing)\b", str(payment.get("note", "")), re.I))
         check_cost = cost if tapped or floating or payment.get("delve") or claimed_delve else None
-        settled = mana.Settled(used=used) if used is not None else mana.settle(game, check_cost, tapped, floating, lookup)
+        settled = mana.Settled(used=used) if used is not None else mana.settle(game, check_cost, tapped, floating)
         if settled.short and claimed_delve and not replaying:
             raise TableError("cannot_pay", "Choose the graveyard cards in payment.delve so the table exiles them as you cast. Name any other cost change in payment.note.")
         if settled.short and not payment.get("note") and not replaying:
-            raise _shortfall(game, name, shown, tapped, floating, lookup)
+            raise _shortfall(game, name, shown, tapped, floating)
         if settled.short:
             # A note says something else pays or changes the cost, and the sums are the auditor's. Where what was tapped makes
             # the cost as printed all the same, the note changed nothing the table counts, and the abilities used are settled
             # as for any payment; where it does not, the table cannot tell what each permanent was tapped for.
-            settled = mana.settle(game, None, tapped, floating, lookup)
+            settled = mana.settle(game, None, tapped, floating)
         charges, later = [], []
         if carries_out:
             lenient = bool(payment.get("note")) or replaying
@@ -342,9 +341,9 @@ def pay(game: Game, seat: int, args: dict, *, name: str, cost: mana.Cost | None,
             if as_way and not priced and ability["taps"] and source.tapped and not replaying:
                 raise TableError("already_tapped", f"{source.name} is already tapped, and this ability taps it.")
             ways, used_up = settled.used | ({source.id: ability} if as_way else {}), [*tapped, *([source] if as_way else [])]
-            its_own, owed_by_it = _priced(game, seat, source, ability, x=args.get("x"), lenient=lenient, replaying=replaying, lookup=lookup) if priced else \
+            its_own, owed_by_it = _priced(game, seat, source, ability, x=args.get("x"), lenient=lenient, replaying=replaying) if priced else \
                 ([{"obj": source.id, "tap": True}] if as_way and ability["taps"] else [], [])
-            charges, result.owed = _charges(game, seat, used_up, ways, settled.unsure, lookup, priced=ability if priced else None)
+            charges, result.owed = _charges(game, seat, used_up, ways, settled.unsure, priced=ability if priced else None)
             beside, unpaid = _given_as_asked(game, name, source, ability, given, thrown, refuse=not lenient) if priced else \
                 _given_for(game, seat, name, (card or {}).get("additional_cost"), given, thrown, x=int(args.get("x") or 0), refuse=not lenient)
             charges = [*its_own, *({"obj": obj.id, "tap": True, "cost": True} for obj in for_it), *charges, *beside]
@@ -422,7 +421,7 @@ def _given_as_asked(game: Game, name: str, source: Obj, ability: dict, given: li
     return charges, owed
 
 
-def _tapped_as_asked(game: Game, name: str, source: Obj, ability: dict, tapped: list[Obj], lookup: Lookup | None, *, refuse: bool) -> tuple[list[Obj], list[str]]:
+def _tapped_as_asked(game: Game, name: str, source: Obj, ability: dict, tapped: list[Obj], *, refuse: bool) -> tuple[list[Obj], list[str]]:
     """Which of the permanents a payment taps are tapped because the ability's cost asks its player to tap them ("Tap
     another untapped creature you control", `gives` in its price), with a sentence for each such part the payment taps
     nothing for. Of those that fit, the ones that make no mana are taken first: a mana source named in a payment is
@@ -432,7 +431,7 @@ def _tapped_as_asked(game: Game, name: str, source: Obj, ability: dict, tapped: 
     for part in (part for part in ability["price"]["gives"] if "tap" in part):
         could = [obj for obj in tapped if obj not in chosen and not obj.tapped and _of_kind(obj, part)
                  and not (obj is source and (part.get("other") or ability["price"]["taps"]))]  # the permanent itself is not tapped twice over, for {T} and for this
-        fit = sorted(could, key=lambda obj: bool(mana.ways(game, obj, lookup)))[:part["tap"]]
+        fit = sorted(could, key=lambda obj: bool(mana.ways(game, obj)))[:part["tap"]]
         if len(fit) == part["tap"]:
             chosen += fit
         elif fit and refuse:
@@ -472,7 +471,7 @@ def _given_for(game: Game, seat: int, name: str, cost: dict | None, given: list[
                             "payment (`sacrifice`, `discard`), or carry the cost out yourself."]
 
 
-def _priced(game: Game, seat: int, source: Obj, ability: dict, *, x, lenient: bool, replaying: bool, lookup: Lookup | None) -> tuple[list[dict], list[str]]:
+def _priced(game: Game, seat: int, source: Obj, ability: dict, *, x, lenient: bool, replaying: bool) -> tuple[list[dict], list[str]]:
     """An activated ability's own cost beside its mana (its `price`: `cards.model.cost_facts`), as the charges the table
     makes on the permanent or card it is an ability of, each marked "cost", and the sentences for what it leaves to
     the player: a part of the cost nobody reads, and what an effect the table cannot apply speaks of.
@@ -500,7 +499,7 @@ def _priced(game: Game, seat: int, source: Obj, ability: dict, *, x, lenient: bo
             continue
         if source.tapped == state:
             cannot("already_tapped" if state else "not_tapped", f"{name} is {wrong}")
-        if not lenient and mechanics.summoning_sick(game, source, lookup):
+        if not lenient and mechanics.summoning_sick(game, source):
             cannot("summoning_sick", f"{name} has not been under your control since your most recent turn began, and the table knows of no haste: no ability of it "
                                      f"with {symbol} in its cost can be activated (rule 302.6). If an effect lets it, say which in the payment's `note`.")
         charges.append({"obj": source.id, "tap" if state else "untap": True, "cost": True})
@@ -548,7 +547,7 @@ def _priced(game: Game, seat: int, source: Obj, ability: dict, *, x, lenient: bo
     return charges, [f"{name}'s ability costs \"{ability['cost']}\", and the table has not paid this part of it, which is yours to pay: {'; '.join(owed)}."] if owed else []
 
 
-def _charges(game: Game, seat: int, used_up: list[Obj], used: dict[int, dict], unsure: dict[int, list[dict]], lookup: Lookup | None, *,
+def _charges(game: Game, seat: int, used_up: list[Obj], used: dict[int, dict], unsure: dict[int, list[dict]], *,
              priced: dict | None = None) -> tuple[list[dict], list[str]]:
     """What the abilities a payment used cost beside the tap, as the charges the table makes ({"obj", and one of
     "life", "damage" with the life it "loses", "sacrifice"}) and the sentences for what it leaves to the player.
@@ -563,7 +562,7 @@ def _charges(game: Game, seat: int, used_up: list[Obj], used: dict[int, dict], u
                         "What the one you used costs beside the tap is yours to pay.")
         if way is None:
             continue
-        several = len(mana.ways(game, obj, lookup)) > 1
+        several = len(mana.ways(game, obj)) > 1
         if way is priced:
             way = {**way, "life": 0, "sacrifice": False, "owed": []}
         if way["life"]:

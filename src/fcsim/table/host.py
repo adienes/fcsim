@@ -216,14 +216,19 @@ class Host:
                     f" [the table applies it: {json.dumps(entry['adjust'])} on {json.dumps(entry['on'])}]" if ledger.expressed(entry) else ""))
         return told
 
+    def duplicate(self) -> Table:
+        """This table as it stands, apart from it: nothing done to the one is seen by the other."""
+        twin = copy.copy(self)
+        twin.game, twin.dice, twin.handles = self.game.copy(), copy.deepcopy(self.dice), copy.deepcopy(self.handles)
+        twin.events, twin.notes, twin._wakes, twin.on_event = list(self.events), dict(self.notes), {}, None
+        return twin
+
     def dry_run(self, seat: int, batches: list[list[dict]], *, because: str = "tried, not made") -> tuple[Table, list[str | None]]:
         """Try lists of mutations without making them. Each is applied in turn to a copy of this table, as `seat`
         would apply it with `act` while correcting the table, in `seat`'s own handles. Returns the copy as it then
         stands and, for each list, why the table refused it, or None if it took it; a refused list changes nothing,
         and the next is tried on what stands. Nothing of this table is changed, journalled or told to anyone."""
-        tried = copy.copy(self)
-        tried.game, tried.dice, tried.handles = self.game.copy(), copy.deepcopy(self.dice), copy.deepcopy(self.handles)
-        tried.events, tried.notes, tried._wakes, tried.on_event = list(self.events), dict(self.notes), {}, None
+        tried = self.duplicate()
         tried.game.control = Control.correction(seat, because, resume("advance"))  # the pen, for as long as the copy lasts
         refused = []
         for batch in batches:

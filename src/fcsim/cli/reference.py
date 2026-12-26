@@ -85,14 +85,9 @@ def _cards_parser(commands) -> None:
 
 def _cards(args: argparse.Namespace) -> int:
     if args.action == "search":
-        database, query, running = CardDatabase(), args.query, set()
-        if args.deck:
-            deck = resolve(read_decklist(deck_argument(args.deck)[0]), database)
-            running = {card.name for card, _ in deck.cards} | {card.name for card in deck.commanders}
-            query = f"{query} id<={''.join(sorted(deck.identity)).lower() or 'c'}"
-        result = search_cards(query, database, limit=args.limit + len(running))
-        result["cards"] = [card for card in result["cards"] if card["name"] not in running][:args.limit]
-        result["total"] -= sum(1 for card in running if card in {c["name"] for c in result["cards"]})
+        database = CardDatabase()
+        deck = resolve(read_decklist(deck_argument(args.deck)[0]), database) if args.deck else None
+        result = search_cards(args.query, database, limit=args.limit, deck=deck)
         shared.show(args, result, lambda found: "\n".join(card["name"] for card in found["cards"]) if args.names else render_search(found))
         return 0
     match args.action:

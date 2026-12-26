@@ -65,7 +65,7 @@ def renew(game: Game, obj: Obj) -> Obj:
 def _enters_tapped(game: Game, obj: Obj, enters: dict) -> bool:
     if "tapped" in enters:
         return bool(enters["tapped"])
-    if rules.tapped_entry(game) and told.known(obj, getattr(game, "_lookup", None)).get("enters_tapped"):
+    if rules.tapped_entry(game) and told.known(game, obj).get("enters_tapped"):
         game.announcements.append(f"{obj.name} enters tapped.")
         return True
     return False
@@ -101,10 +101,10 @@ def move(game: Game, obj: Obj, to: str, *, position: str | int = "top", controll
 
     obj.zone = to
     if obj.copying is not None:  # a copy effect ends as its permanent leaves: Spark Double is a 0/0 Illusion again
-        obj.type_line = ((getattr(game, "_lookup", None) or (lambda name: None))(obj.name) or {}).get("type_line", obj.type_line)
+        obj.type_line = game.card(obj.name).get("type_line", obj.type_line)
         obj.copying = None
-    if obj.token is None and (lookup := getattr(game, "_lookup", None)) and (rules.modal_lands(game) or rules.adventures(game)):
-        card = lookup(obj.name) or {}
+    if obj.token is None and (rules.modal_lands(game) or rules.adventures(game)):
+        card = game.card(obj.name)
         if card.get("halves") and rules.split_spells(game):
             obj.type_line = (spell_half or card)["type_line"]
         elif land := card.get("land_back"):
@@ -162,7 +162,7 @@ def _printed_loyalty(game: Game, obj: Obj) -> None:
     gives as a number. Whoever moves it there may say otherwise (`enters`: {"counters": {"loyalty": n}}), and where an
     effect the table cannot apply speaks of counters, the counters are its controller's to put on. Four of the nine
     planeswalkers in 25 recorded games had no loyalty counter until their first ability had been activated."""
-    printed = str(told.known(obj, getattr(game, "_lookup", None)).get("loyalty") or "")
+    printed = str(told.known(game, obj).get("loyalty") or "")
     if not printed.isdigit() or obj.face_down:
         return
     changed = ledger.adjusted(game, ledger.would(game, "counters", seat=obj.controller, obj=obj, amount=int(printed), kind="loyalty", delta=int(printed)))
@@ -352,6 +352,13 @@ def _after_this_phase(game: Game) -> int:
     while at < len(game.turn.remaining) and game.turn.remaining[at] in phase and (at == 0 or game.turn.remaining[at] != phase[0]):
         at += 1  # the rest of this phase comes first; a second combat already waiting is another phase, and begins with its first step
     return at
+
+
+def nobody_attacks(game: Game) -> None:
+    """No creature attacks in this combat: its blocks and its damage are skipped (rule 508.8), and no later combat's. With an
+    additional combat waiting, attacking with nothing in the first took the damage out of the second, and its attackers dealt none."""
+    end = _after_this_phase(game) if rules.each_combat_its_own(game) else len(game.turn.remaining)
+    game.turn.remaining[:end] = [step for step in game.turn.remaining[:end] if step not in ("declare_blockers", "combat_damage")]
 
 
 def insert_step(game: Game, step: str) -> None:

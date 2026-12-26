@@ -278,7 +278,7 @@ def test_a_trigger_reported_missing_that_had_resolved_earlier_in_the_turn_is_rul
     assert table.events[applied[0]["event"]]["args"]["of"] == named == said["of"]
     read = tmp_path / decision / "read"      # the game's directory, as a game the command line played leaves it
     read.mkdir(parents=True)
-    (read / "config.json").write_text(json.dumps({"seats": NAMES}), encoding="utf-8")
+    (read / "config.json").write_text(json.dumps({"table": {"seats": [{"name": name} for name in NAMES]}}), encoding="utf-8")
     (read / "events.jsonl").write_text("".join(json.dumps(event) + "\n" for event in table.events), encoding="utf-8")
     (read / "audits.jsonl").write_text((pod.sitting.directory.path / "audits.jsonl").read_text(encoding="utf-8"), encoding="utf-8")
     missed = findings(void.Believed.open(read))[0]

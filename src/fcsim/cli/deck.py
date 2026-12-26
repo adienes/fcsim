@@ -7,12 +7,14 @@ from __future__ import annotations
 import argparse
 import json
 import os
+from pathlib import Path
 
 from ..agents.runner import AUDIT_EFFORT
 from ..audit import Auditor
 from ..cards import CardDatabase, read_decklist, resolve
 from ..cards.database import default_data_dir
 from ..cards.edhrec import average_deck, random_commanders
+from ..files import read_json, write_whole
 from ..play.hooklib import HookLibrary, describe_cards
 from ..workshop import learn as learning
 from ..workshop.check import check_deck
@@ -149,7 +151,7 @@ def _deck_apply(args: argparse.Namespace) -> int:
         print("No swaps to make: tick the ones you want in the review, or pass --all.")
         return 1
     target = args.path if args.in_place else args.out
-    shared.written(target, decklist.to_mtgo())
+    write_whole(Path(target), decklist.to_mtgo())
     print(f"Wrote {target}; check it with `fcsim deck check {target}`.")
     return 0
 
@@ -200,10 +202,9 @@ def _deck_learn(args: argparse.Namespace) -> int:
     # at. Every project that sat in these games learns from the ones it sat in.
     played: dict[str, list[str]] = {}
     for game_dir in args.game_dirs:
-        with open(os.path.join(game_dir, "config.json"), encoding="utf-8") as config:
-            for project in json.load(config).get("projects") or []:
-                if project and os.path.isfile(os.path.join(args.root, project["deck_id"], "deck.toml")):
-                    played.setdefault(os.path.join(args.root, project["deck_id"]), []).append(game_dir)
+        for project in read_json(Path(game_dir) / "config.json").get("projects") or []:
+            if project and os.path.isfile(os.path.join(args.root, project["deck_id"], "deck.toml")):
+                played.setdefault(os.path.join(args.root, project["deck_id"]), []).append(game_dir)
     if not played:
         raise ValueError(f"No deck project under {args.root} played in these games.")
     changed = False
@@ -237,8 +238,7 @@ def _deck_random(args: argparse.Namespace) -> int:
     database, written = CardDatabase(), []
     for pick in random_commanders(args.count, seed=args.seed, exclude=tuple(args.exclude), window=args.window):
         target = os.path.join(args.out, f"{pick['slug']}.txt")
-        os.makedirs(args.out, exist_ok=True)
-        shared.written(target, average_deck(pick["name"], page_slug=pick["slug"]))
+        write_whole(Path(target), average_deck(pick["name"], page_slug=pick["slug"]))
         checked = check_deck(target, database, trials=0, online=True)
         written.append(target)
         print(f"{pick['name']} ({pick['decks']:,} decks on EDHREC) -> {target}: " + ("legal" if checked["legal"] else
@@ -250,7 +250,7 @@ def _deck_random(args: argparse.Namespace) -> int:
 def _deck_average(args: argparse.Namespace) -> int:
     text = average_deck(args.commander)
     if args.out:
-        shared.written(args.out, text)
+        write_whole(Path(args.out), text)
         print(f"Wrote {args.out}: {sum(int(line.split()[0]) for line in text.splitlines() if line)} cards")
     else:
         print(text, end="")

@@ -11,12 +11,10 @@ from dataclasses import dataclass
 
 from .database import CardDatabase
 from .decklist import Decklist, Entry
-from .model import Card
+from .model import NUMBER_WORDS, Card
 
 _ANY_NUMBER = re.compile(r"A deck can have any number of cards named")
 _UP_TO = re.compile(r"A deck can have up to (\w+) cards named")
-_NUMBER_WORDS = {"one": 1, "two": 2, "three": 3, "four": 4, "five": 5, "six": 6, "seven": 7,
-                 "eight": 8, "nine": 9, "ten": 10}
 
 
 @dataclass(frozen=True)
@@ -75,7 +73,8 @@ def resolve(decklist: Decklist, database: CardDatabase, *, online: bool = False)
                 unknown=tuple(unknown), aliases=tuple(aliases))
 
 
-def _can_be_commander(card: Card, *, paired: bool) -> bool:
+def can_be_commander(card: Card, *, paired: bool = False) -> bool:
+    """Whether the rules let this card lead a deck, alone or, `paired`, beside a second commander (rule 903.3)."""
     front = card.front
     supertypes_and_types = front.type_line.split("—")[0].split()
     if "can be your commander" in card.text:
@@ -127,7 +126,7 @@ def copy_limit(text: str) -> int | None:
     if _ANY_NUMBER.search(text):
         return None
     match = _UP_TO.search(text)
-    return _NUMBER_WORDS.get(match[1].lower(), 1) if match else 1
+    return NUMBER_WORDS.get(match[1].lower(), 1) if match else 1
 
 
 def validate_deck(deck: Deck, database: CardDatabase | None = None) -> list[Issue]:
@@ -149,7 +148,7 @@ def validate_deck(deck: Deck, database: CardDatabase | None = None) -> list[Issu
         error("too_many_commanders", f"{len(deck.commanders)} commanders: "
               + ", ".join(card.name for card in deck.commanders) + ".")
     for card in deck.commanders:
-        if not _can_be_commander(card, paired=len(deck.commanders) == 2):
+        if not can_be_commander(card, paired=len(deck.commanders) == 2):
             error("not_a_commander", f"{card.name} ({card.front.type_line}) cannot be a commander.")
     if len(deck.commanders) == 2 and (problem := _pairing_problem(*deck.commanders)):
         error("commander_pairing", problem)

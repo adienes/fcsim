@@ -17,10 +17,12 @@ import subprocess
 import tempfile
 import threading
 import time
+from dataclasses import replace
 from typing import Any
 
 from ..mcp.connection import McpConnection
-from .runner import _PAUSES, _QUIET, DEFAULT_MODEL, Budget, Halt, Reply, RunnerError, not_reached, transient
+from .agy import model_arguments
+from .runner import DEFAULT_MODEL, QUIET, Budget, Reply, RunnerError, UnusableReply, retrying
 
 _FENCE_RE = re.compile(r"```(?:json)?\s*(.*?)\s*```", re.S | re.I)
 
@@ -33,34 +35,16 @@ SESSION_TURNS = 20
 
 
 def extract_json_object(text: str) -> dict | None:
-    """Extract a JSON object from raw text, stripping markdown code fences if present."""
+    """The JSON object in a reply: the whole of it, what a markdown fence holds, or from the first brace to the last."""
     raw = (text or "").strip()
-    if not raw:
-        return None
-    for candidate in (raw,):
+    fenced = _FENCE_RE.search(raw)
+    for candidate in (raw, fenced[1] if fenced else "", raw[raw.find("{"):raw.rfind("}") + 1]):
         try:
-            obj = json.loads(candidate)
-            if isinstance(obj, dict):
-                return obj
+            found = json.loads(candidate)
         except ValueError:
-            pass
-    m = _FENCE_RE.search(raw)
-    if m:
-        try:
-            obj = json.loads(m.group(1).strip())
-            if isinstance(obj, dict):
-                return obj
-        except ValueError:
-            pass
-    start = raw.find("{")
-    end = raw.rfind("}")
-    if start != -1 and end > start:
-        try:
-            obj = json.loads(raw[start : end + 1])
-            if isinstance(obj, dict):
-                return obj
-        except ValueError:
-            pass
+            continue
+        if isinstance(found, dict):
+            return found
     return None
 
 
@@ -247,7 +231,7 @@ class PersistentStreamRunner:
         self._system = system
         env = dict(os.environ)
         if self.backend == "claude":
-            env.update(_QUIET)
+            env.update(QUIET)
             cmd = [
                 self.executable,
                 "-p",
@@ -278,15 +262,8 @@ class PersistentStreamRunner:
                 "--output-format",
                 "stream-json",
                 "--disable-slash-commands",
+                *model_arguments(self.model, self.effort),
             ]
-            if self.model:
-                cmd += ["--model", self.model]
-            model_low = (self.model or "").strip().lower()
-            encodes_effort = "helium" in model_low or any(
-                model_low.endswith(s) for s in ("(low)", "(medium)", "(high)", "(xhigh)", "(max)", "(none)")
-            )
-            if self.effort and not encodes_effort:
-                cmd += ["--effort", self.effort]
 
         self._proc = subprocess.Popen(
             cmd,
@@ -300,11 +277,20 @@ class PersistentStreamRunner:
 
         if self.backend == "agy":
             # Consume the startup init frame so turn 1 timing measures only the turn.
-            init_line = self._readline_locked(deadline=time.monotonic() + min(60, self.timeout))
-            if init_line is None:
-                err = self._read_stderr_snippet_locked()
+            wait = min(60, self.timeout)
+            try:
+                init_line = self._readline_locked(deadline=time.monotonic() + wait)
+            except TimeoutError as exc:
                 self._close_locked()
-                raise RunnerError(f"agy stream session closed during startup: {err}")
+                raise RunnerError(f"agy did not answer within {wait} seconds of starting.") from exc
+            if init_line is None:
+                raise RunnerError(f"agy stream session closed during startup: {self._end_locked()}")
+
+    def _end_locked(self) -> str:
+        """Close a session that has ended by itself, and return what it said of it on stderr."""
+        said = self._read_stderr_snippet_locked()
+        self._close_locked()
+        return said
 
     def _read_stderr_snippet_locked(self) -> str:
         proc = self._proc
@@ -364,89 +350,69 @@ class PersistentStreamRunner:
                 return None
             self._buf.extend(chunk)
 
-    def _send_turn_locked(self, content: str) -> tuple[str, float | None, dict[str, int], float]:
+    def _turn_locked(self, content: str) -> Reply:
+        """One turn of the session. It is counted in the budget as it comes: one that reports an error was billed too, and so
+        was one whose repair then fails."""
         assert self._proc is not None and self._proc.stdin is not None
-        if self.backend == "claude":
-            envelope = {"type": "user", "message": {"role": "user", "content": content}}
-        else:
-            envelope = {"event": "user", "message": {"role": "user", "content": content}}
-
+        envelope = {"type" if self.backend == "claude" else "event": "user", "message": {"role": "user", "content": content}}
         started = time.monotonic()
-        deadline = started + self.timeout
         try:
             self._proc.stdin.write((json.dumps(envelope, ensure_ascii=False) + "\n").encode("utf-8"))
             self._proc.stdin.flush()
         except OSError as exc:
-            err = self._read_stderr_snippet_locked()
+            self.budget.unanswered(time.monotonic() - started)
+            raise RunnerError(f"{self.backend} stream write failed: {exc} {self._end_locked()}") from exc
+        try:
+            event = self._result_locked(started + self.timeout)
+        except TimeoutError as exc:
             self._close_locked()
-            raise RunnerError(f"{self.backend} stream write failed: {exc} {err}") from exc
+            self.budget.unanswered(time.monotonic() - started, lost=True)
+            raise RunnerError(f"{self.backend} did not answer within {self.timeout} seconds.") from exc
+        if event is None:
+            self.budget.unanswered(time.monotonic() - started)
+            raise RunnerError(f"{self.backend} stream session exited unexpectedly: {self._end_locked()}")
+        self._turns_in_session += 1
+        reply, problem = self._claude_reply(event) if self.backend == "claude" else self._agy_reply(event.get("result") or {})
+        reply.seconds = time.monotonic() - started
+        self.budget.record(reply)
+        if problem:
+            self._close_locked()
+            raise RunnerError(problem)
+        return reply
 
-        result_event: dict | None = None
-        while True:
+    def _result_locked(self, deadline: float) -> dict | None:
+        """The event that ends the turn, or None if the session ended first."""
+        while (line := self._readline_locked(deadline=deadline)) is not None:
             try:
-                line = self._readline_locked(deadline=deadline)
-            except TimeoutError as exc:
-                self._close_locked()
-                raise RunnerError(f"{self.backend} did not answer within {self.timeout} seconds.") from exc
-            if line is None:
-                err = self._read_stderr_snippet_locked()
-                self._close_locked()
-                raise RunnerError(f"{self.backend} stream session exited unexpectedly: {err}")
-            stripped = line.strip()
-            if not stripped or not stripped.startswith("{"):
-                continue
-            try:
-                ev = json.loads(stripped)
+                event = json.loads(line)
             except ValueError:
                 continue
-            if self.backend == "claude" and ev.get("type") == "result":
-                result_event = ev
-                break
-            if self.backend == "agy" and ev.get("event") == "result":
-                result_event = ev
-                break
+            if isinstance(event, dict) and event.get("type" if self.backend == "claude" else "event") == "result":
+                return event
+        return None
 
-        dt = time.monotonic() - started
-        self._turns_in_session += 1
+    def _claude_reply(self, event: dict) -> tuple[Reply, str | None]:
+        """The reply in a result event, and what went wrong if it reports an error. The cost it gives is the session's so far."""
+        cost, usage = None, event.get("usage") or {}
+        if event.get("total_cost_usd") is not None:
+            total = float(event["total_cost_usd"])
+            cost, self._last_total_cost = max(0.0, total - self._last_total_cost), total
+        reply = Reply(data=None, text=str(event.get("result") or ""), cost_usd=cost, model=self.model, tokens={
+            k: int(usage.get(k) or 0) for k in ("input_tokens", "output_tokens", "cache_read_input_tokens", "cache_creation_input_tokens") if k in usage})
+        failed = event.get("is_error") or event.get("subtype") not in (None, "success")
+        return reply, f"claude stream error: {str(event.get('result') or event.get('error') or event)[:400]}" if failed else None
 
-        if self.backend == "claude":
-            assert result_event is not None
-            if result_event.get("is_error") or result_event.get("subtype") not in (None, "success"):
-                msg = str(result_event.get("result") or result_event.get("error") or result_event)
-                self._close_locked()
-                raise RunnerError(f"claude stream error: {msg[:400]}")
-            text = str(result_event.get("result") or "")
-            total_cost = result_event.get("total_cost_usd")
-            cost_delta: float | None = None
-            if total_cost is not None:
-                cur_cost = float(total_cost)
-                cost_delta = max(0.0, cur_cost - self._last_total_cost)
-                self._last_total_cost = cur_cost
-            usage = result_event.get("usage") or {}
-            tokens = {
-                k: int(usage.get(k) or 0)
-                for k in ("input_tokens", "output_tokens", "cache_read_input_tokens", "cache_creation_input_tokens")
-                if k in usage
-            }
-            return text, cost_delta, tokens, dt
-
-        # agy result envelope
-        assert result_event is not None
-        res = result_event.get("result") or {}
-        status = str(res.get("status") or "")
-        if status and status.upper() != "SUCCESS":
-            msg = str(res.get("error") or res)
-            self._close_locked()
-            raise RunnerError(f"agy stream error ({status}): {msg[:400]}")
-        text = str(res.get("response") or "")
-        usage = res.get("usage") or {}
-        tokens: dict[str, int] = {}
+    def _agy_reply(self, result: dict) -> tuple[Reply, str | None]:
+        """The same of `agy`, which gives no cost, and the session's tokens so far."""
+        usage, tokens = result.get("usage") or {}, {}
         for k in ("input_tokens", "output_tokens", "thinking_tokens", "cache_read_tokens"):
             if k in usage:
-                cur = int(usage.get(k) or 0)
-                tokens[k] = max(0, cur - self._last_tokens.get(k, 0))
-                self._last_tokens[k] = cur
-        return text, None, tokens, dt
+                total = int(usage.get(k) or 0)
+                tokens[k], self._last_tokens[k] = max(0, total - self._last_tokens.get(k, 0)), total
+        status = str(result.get("status") or "")
+        failed = status and status.upper() != "SUCCESS"
+        return (Reply(data=None, text=str(result.get("response") or ""), model=self.model or "agy-default", tokens=tokens),
+                f"agy stream error ({status}): {str(result.get('error') or result)[:400]}" if failed else None)
 
     def ask(
         self,
@@ -458,17 +424,7 @@ class PersistentStreamRunner:
     ) -> Reply:
         if tools is not None:
             raise RunnerError("PersistentStreamRunner does not support live MCP tool sessions; use it with `fcsim forge`.")
-        for pause in (*_PAUSES, None):
-            try:
-                return self._ask_once(system, prompt, schema=schema)
-            except RunnerError as error:
-                away = not_reached(str(error))
-                if pause is None and away:
-                    raise Halt(str(error)) from error
-                if pause is None or not (away or transient(str(error))):
-                    raise
-                time.sleep(pause if away else min(pause, 30))
-        raise AssertionError("unreachable")  # pragma: no cover
+        return retrying(lambda: self._ask_once(system, prompt, schema=schema))
 
     def _ask_once(self, system: str, prompt: str, *, schema: dict | None = None) -> Reply:
         with self._lock:
@@ -482,37 +438,27 @@ class PersistentStreamRunner:
             if self.backend == "agy" and self._turns_in_session == 0 and system.strip():
                 body = f"{system.strip()}\n\n---\n\n{body}"
 
-            text, cost_delta, tokens, dt = self._send_turn_locked(body)
-            data = extract_json_object(text) if schema is not None else None
-            err = validate_against_schema(data, schema)
+            reply = self._turn_locked(body)
+            if schema is None:
+                return reply
+            reply.data = extract_json_object(reply.text)
+            err = validate_against_schema(reply.data, schema)
+            if err is None:
+                return reply
+            # One fast in-session repair turn before failing
+            self.budget.begin()
+            repaired = self._turn_locked(f"Your previous reply did not satisfy the JSON schema ({err}). "
+                                         "Reply ONLY with one valid raw JSON object matching the schema.")
+            both = _together(reply, repaired)
+            both.data = extract_json_object(both.text)
+            if (err := validate_against_schema(both.data, schema)) is not None:
+                self._close_locked()
+                raise UnusableReply(f"{self.backend} stream returned invalid JSON ({err}): {both.text[:240]}", both)
+            return both
 
-            if schema is not None and err is not None:
-                # One fast in-session repair turn before failing
-                repair = (
-                    f"Your previous reply did not satisfy the JSON schema ({err}). "
-                    "Reply ONLY with one valid raw JSON object matching the schema."
-                )
-                r_text, r_cost, r_tokens, r_dt = self._send_turn_locked(repair)
-                dt += r_dt
-                if cost_delta is not None or r_cost is not None:
-                    cost_delta = (cost_delta or 0.0) + (r_cost or 0.0)
-                for k, v in r_tokens.items():
-                    tokens[k] = tokens.get(k, 0) + v
-                text = r_text
-                data = extract_json_object(text)
-                err = validate_against_schema(data, schema)
-                if err is not None:
-                    self._close_locked()
-                    self.budget.seconds += dt
-                    raise RunnerError(f"{self.backend} stream returned invalid JSON ({err}): {text[:240]}")
 
-            reply = Reply(
-                data=data,
-                text=text,
-                cost_usd=cost_delta,
-                seconds=dt,
-                model=self.model or f"{self.backend}-default",
-                tokens=tokens,
-            )
-            self.budget.record(reply)
-            return reply
+def _together(first: Reply, second: Reply) -> Reply:
+    """The second of two turns, with what both of them took."""
+    costs = [reply.cost_usd for reply in (first, second) if reply.cost_usd is not None]
+    return replace(second, cost_usd=sum(costs) if costs else None, seconds=first.seconds + second.seconds,
+                   tokens={k: first.tokens.get(k, 0) + second.tokens.get(k, 0) for k in {**first.tokens, **second.tokens}})

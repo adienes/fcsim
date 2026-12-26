@@ -4,7 +4,9 @@ table says it cannot check. The cards are read from their oracle text by the car
 from __future__ import annotations
 
 from fcsim.cards.model import combat_facts
-from fcsim.table import ScriptedRunner, Table
+from fcsim.table import ScriptedRunner, Table, mechanics
+from fcsim.table.model import MECHANICS
+from journals import card, dealt_in_order, in_play, main_phase, play_until
 from test_table import combat_table, pass_until, seats, started, to_damage
 from test_table_payment import facts
 
@@ -190,10 +192,10 @@ def test_a_token_that_is_a_copy_is_the_card_it_copies():
     runner.step(0, "act", {"because": "copies", "mutations": [{"op": "create_token", "copy_of": "@Plague Stinger"},
                                                              {"op": "create_token", "copy_of": "@Hill Giant", "token": {"power": "5", "toughness": "5"}}]})
     stinger, giant = (next(o for o in table.game.objects.values() if o.token is not None and o.name == name) for name in ("Plague Stinger", "Hill Giant"))
-    assert mechanics.stats(table.game, stinger, table.card_lookup) | {"power": 1, "toughness": 1, "keywords": {"flying"}} == mechanics.stats(table.game, stinger, table.card_lookup)
-    assert mechanics.facts(table.game, stinger, table.card_lookup)["as_counters"] == "Plague Stinger"
-    assert mechanics.stats(table.game, giant, table.card_lookup)["power"] == 5                      # what its definition changes, changed
-    assert mana.source(table.game, giant, table.card_lookup) is None
+    assert mechanics.stats(table.game, stinger) | {"power": 1, "toughness": 1, "keywords": {"flying"}} == mechanics.stats(table.game, stinger)
+    assert mechanics.facts(table.game, stinger)["as_counters"] == "Plague Stinger"
+    assert mechanics.stats(table.game, giant)["power"] == 5                      # what its definition changes, changed
+    assert mana.source(table.game, giant) is None
 
 
 def test_the_card_data_reads_what_a_permanent_says_of_combat():
@@ -450,6 +452,32 @@ def test_an_additional_combat_made_during_combat_comes_after_that_combat_not_in_
     assert old.game.turn.remaining[:2] == ["begin_combat", "declare_attackers"]
 
 
+def test_a_combat_nothing_attacks_in_leaves_the_next_one_its_blocks_and_its_damage():
+    """Ann makes a second combat in her main phase (Aggravated Assault), attacks with nothing in the first and with a Bear
+    in the second. Both combats had lost their blocks and damage, and the Bear dealt none."""
+    cards = {"Forest": card("Forest", "Basic Land — Forest", produced="G"), "Bear": card("Bear", "Creature — Bear", "{1}{G}", power="2")}
+
+    def attacked_in_the_second(mechanics: int) -> Table:
+        table = dealt_in_order([{"name": name, "library": ["Bear"] + ["Forest"] * 30} for name in ("Ann", "Bob")], cards, mechanics=mechanics)
+        runner = ScriptedRunner(table)
+        for seat in (0, 1):
+            runner.step(seat, "keep")
+        main_phase(table, runner, 1)
+        runner.step(0, "act", {"because": "set up", "mutations": [{"op": "move", "obj": "@Bear", "to": "battlefield"}]})
+        main_phase(table, runner, 3)
+        runner.step(0, "act", {"because": "Aggravated Assault", "mutations": [{"op": "extra_combat"}]})
+        attacking = lambda holder, kind: kind == "declare_attackers"
+        play_until(table, runner, attacking)
+        runner.step(0, "declare_attackers", {"attacks": []})
+        play_until(table, runner, attacking)
+        runner.step(0, "declare_attackers", {"attacks": [{"attacker": in_play(table, 0, "Bear"), "target": {"seat": 1}}]})
+        play_until(table, runner, lambda holder, kind: table.game.turn.number == 4)
+        assert Table.replay(table.config, table.events, card_lookup=table.card_lookup).game.to_dict() == table.game.to_dict()
+        return table
+    assert attacked_in_the_second(MECHANICS).game.seats[1].life == 38
+    assert attacked_in_the_second(28).game.seats[1].life == 40          # a journal from before replays as it was played
+
+
 def test_a_permanent_has_what_its_level_gives_only_with_the_counters_for_it():
     """What a leveler or a station card has at a level reaches the table by level (`Card.table_facts`), and the table counts
     the counters: the keywords Scryfall lists for a leveler were its keywords at no level at all."""
@@ -462,13 +490,13 @@ def test_a_permanent_has_what_its_level_gives_only_with_the_counters_for_it():
     student, joraga, patrol, hearthhull, bears = (next(o.id for o in table.game.objects.values() if o.name == name and o.zone == "battlefield")
                                                   for name in ("Student of Warfare", "Joraga Treespeaker", "Hada Spy Patrol", "Hearthhull, the Worldseed", "Grizzly Bears"))
     at = lambda obj_id: table.game.objects[obj_id]
-    known = lambda obj_id: mechanics.stats(table.game, at(obj_id), table.card_lookup)
-    assert (known(student)["power"], known(student)["keywords"]) == (1, set()) and mana.ways(table.game, at(joraga), table.card_lookup) == []
-    assert mechanics.block_problem(table.game, at(bears), at(patrol), table.card_lookup) is None and known(hearthhull)["keywords"] == set()
+    known = lambda obj_id: mechanics.stats(table.game, at(obj_id))
+    assert (known(student)["power"], known(student)["keywords"]) == (1, set()) and mana.ways(table.game, at(joraga)) == []
+    assert mechanics.block_problem(table.game, at(bears), at(patrol)) is None and known(hearthhull)["keywords"] == set()
     table.patch([{"op": "counters", "obj": obj, "kind": kind, "set": n} for obj, kind, n in ((student, "level", 2), (joraga, "level", 1), (patrol, "level", 1), (hearthhull, "charge", 7))], "set up")
     assert (known(student)["power"], known(student)["toughness"], known(student)["keywords"]) == (3, 3, {"first strike"})
-    assert [way["text"] for way in mana.ways(table.game, at(joraga), table.card_lookup)] == ["{T}: Add {G}{G}."] and sum(s["amount"] for s in table.mana_ready(0)) == 2
-    assert mechanics.block_problem(table.game, at(bears), at(patrol), table.card_lookup) == "Hada Spy Patrol can't be blocked."
+    assert [way["text"] for way in mana.ways(table.game, at(joraga))] == ["{T}: Add {G}{G}."] and sum(s["amount"] for s in table.mana_ready(0)) == 2
+    assert mechanics.block_problem(table.game, at(bears), at(patrol)) == "Hada Spy Patrol can't be blocked."
     assert known(hearthhull)["keywords"] == set()                                      # 7 charge counters: not the 8 its flying waits for
     table.patch([{"op": "counters", "obj": student, "kind": "level", "set": 7}, {"op": "counters", "obj": hearthhull, "kind": "charge", "set": 8}], "set up")
     assert (known(student)["power"], known(student)["keywords"]) == (4, {"double strike"}) and known(hearthhull)["keywords"] == {"flying", "vigilance", "haste"}
@@ -479,8 +507,10 @@ def test_the_table_says_who_could_attack_and_which_attacks_nothing_untapped_coul
     table, runner = battle(["Grizzly Bears", "Slither Blade", "Plague Stinger"], ["Hill Giant", "Bloodghast"])
     by_name = {o.name: o.id for o in table.game.objects.values() if o.zone == "battlefield"}
     assert [(a["name"], a["power"]) for a in table.attackers(0)] == [("Grizzly Bears", 2), ("Slither Blade", 1), ("Plague Stinger", 1)]
-    assert table.could_block(by_name["Hill Giant"], by_name["Grizzly Bears"]) and not table.could_block(by_name["Hill Giant"], by_name["Slither Blade"])   # it can't be blocked
-    assert not table.could_block(by_name["Hill Giant"], by_name["Plague Stinger"]) and not table.could_block(by_name["Bloodghast"], by_name["Grizzly Bears"])   # a flier; it can't block
+    card = lambda name: table.game.objects[by_name[name]]
+    could_block = lambda blocker, attacker: mechanics.block_problem(table.game, card(blocker), card(attacker)) is None
+    assert could_block("Hill Giant", "Grizzly Bears") and not could_block("Hill Giant", "Slither Blade")      # it can't be blocked
+    assert not could_block("Hill Giant", "Plague Stinger") and not could_block("Bloodghast", "Grizzly Bears")   # a flier; it can't block
     open_at = lambda: {attack["name"]: attack["at"] for attack in table.open_attacks(0)}
     assert open_at() == {"Grizzly Bears": [2], "Slither Blade": [1, 2], "Plague Stinger": [1, 2]}       # Cat has no creature; Bob's Giant stops only the Bears
     table.patch([{"op": "tap", "obj": by_name["Hill Giant"]}, {"op": "tap", "obj": by_name["Slither Blade"]}], "set up")

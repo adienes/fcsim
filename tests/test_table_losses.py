@@ -70,6 +70,6 @@ def test_a_held_loss_is_not_applied_and_text_about_losing_leaves_it_to_the_judge
         runner.step(0, "act", {"because": "an effect", "mutations": [{"op": "life", "seat": 1, "set": 0}]})
         runner.step(0, "pass_priority")
         assert table.pending_losses() == [] and table.expected() == [(1, "priority")]
-        assert table.view(0)["warnings"] == ["Bob is at 0 life and still in the game."]
+        assert table.view(0)["warnings"] == ["Bob meets a losing condition (0 life, rule 704.5a) and is still in the game."]
         table.patch([{"op": "eliminate", "seat": 1, "reason": "the Angel has left"}], "a judge's remedy")
         assert table.game.seats[1].status == "eliminated"

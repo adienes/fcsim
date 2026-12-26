@@ -21,10 +21,9 @@ _DEFAULTS = {"priority": "pass_priority", "mulligan": "keep", "declare_attackers
 
 
 class Scheduler:
-    def __init__(self, sitting: Sitting, questions: Questions, audits: AuditFlow, cycles: int, *, refresh_before_blocks: bool = True,
-                 ask_about_triggers: bool = True) -> None:
+    def __init__(self, sitting: Sitting, questions: Questions, audits: AuditFlow, cycles: int, *, refresh_before_blocks: bool = True) -> None:
         self.sitting, self.questions, self.audits = sitting, questions, audits
-        self.refresh_before_blocks, self.ask_about_triggers = refresh_before_blocks, ask_about_triggers
+        self.refresh_before_blocks = refresh_before_blocks
         # A game's length is counted in rounds, each living player's own turns, so that eliminations do
         # not shorten it. On a resume the turn in progress (or just begun) is the first of the new rounds.
         game = sitting.table.game
@@ -185,7 +184,7 @@ class Scheduler:
             if kind == "declare_blockers" and _cannot_block(self.sitting.table, seat):
                 self.sitting.table.act(seat, _DEFAULTS[kind])
                 continue
-            if kind == "triggers" and seat != me and self.ask_about_triggers and self.questions.waiting_triggers(seat):
+            if kind == "triggers" and seat != me and self.questions.waiting_triggers(seat):
                 continue
             if kind == "request" and self.questions.request(seat):
                 continue  # answered, and its own part of the effect carried out, with one question: the next seat asked, or the asker, is next

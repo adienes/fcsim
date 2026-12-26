@@ -3,20 +3,21 @@
 from __future__ import annotations
 
 import itertools
-import json
-import os
 import re
 from datetime import datetime
 from pathlib import Path
 
+from .. import files
 from ..cards import CardDatabase
 from ..cards.model import Card
+from ..files import add_line, read_json, read_lines, write_json, write_whole
 from ..rules import RulesError, RulesReference
 from ..table import Table
 
 
-def slug(text: str) -> str:
-    return re.sub(r"[^a-z0-9]+", "-", text.lower()).strip("-")[:40]
+def slug(label: str) -> str:
+    """What was played, as a directory of games is named by it: no more of a long label than tells it from the others."""
+    return files.slug(label)[:40]
 
 
 def _plain_pass(event: dict) -> bool:
@@ -42,7 +43,7 @@ def table_lookup(database: CardDatabase):
 
 class GameDirectory:
     """The event journal is appended at every commit, so an interrupted game loses nothing the
-    table accepted. Snapshots and reports are written to a temporary file and moved into place."""
+    table accepted. Snapshots and reports are replaced whole (`files`)."""
 
     def __init__(self, root: str | Path, label: str, seed: int):
         """A new directory, named by the second it is made in, what is played and the seed. A second game of the same
@@ -65,26 +66,35 @@ class GameDirectory:
             raise ValueError(f"{path} is not a game directory: it has no events.jsonl and config.json.")
         return directory
 
+    @property
+    def names(self) -> list[str]:
+        """The players' names, by seat."""
+        return [seat["name"] for seat in self.read("config.json")["table"]["seats"]]
+
     def read(self, name: str):
-        return json.loads((self.path / name).read_text(encoding="utf-8"))
+        return read_json(self.path / name)
 
     def lines(self, name: str) -> list[dict]:
         """The records of one of the game's .jsonl files, in order; none if the game has no such file yet."""
-        path = self.path / name
-        return [json.loads(line) for line in path.read_text(encoding="utf-8").splitlines() if line] if path.is_file() else []
+        return read_lines(self.path / name)
 
     def events(self) -> list[dict]:
-        return self.lines("events.jsonl")
+        """The journal, with every event in its place, or an error. An event is numbered by its place, so the numbers show
+        whether one is missing. One that a kill cut short is not: it was the last thing written, the game is taken up from
+        the event before it, and the next event has its number. Any other that is missing was part of the game, and what
+        is replayed without it is another game, which may well go on for a while before anything stops fitting."""
+        events = self.lines("events.jsonl")
+        for place, event in enumerate(events):
+            if event["n"] != place:
+                raise ValueError(f"{self.path / 'events.jsonl'} is damaged: event {event['n']} stands where event {place} should. "
+                                 "A game cannot be read, replayed or resumed past an event its journal has lost.")
+        return events
 
     def write(self, name: str, content: str | dict | list) -> None:
-        text = content if isinstance(content, str) else json.dumps(content, indent=1, ensure_ascii=False)
-        partial = self.path / f".{name.replace('/', '_')}.partial"
-        partial.write_text(text, encoding="utf-8")
-        os.replace(partial, self.path / name)
+        (write_whole if isinstance(content, str) else write_json)(self.path / name, content)
 
     def append(self, name: str, record: dict) -> None:
-        with (self.path / name).open("a", encoding="utf-8") as out:
-            out.write(json.dumps(record, ensure_ascii=False) + "\n")
+        add_line(self.path / name, record)
 
     def journal(self, event: dict) -> None:
         """One committed event: the authoritative record, and the readable log beside it. The record

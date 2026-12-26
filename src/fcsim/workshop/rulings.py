@@ -29,7 +29,7 @@ from datetime import date
 from ..audit.judge import Judge
 from ..audit.tabletext import card_reference
 from ..cards import CardDatabase
-from ..rules import RulesError, RulesReference
+from ..rules import RulesError, RulesReference, rules_reference
 from .lessons import UPHELD, not_taught, rests_on_a_finding, standing_told, states_a_rule
 from .naming import cards_meant
 
@@ -65,14 +65,6 @@ SCHEMA = {"type": "object", "additionalProperties": False, "required": ["rulings
     "type": "object", "additionalProperties": False, "required": ["lesson", "decision", "explanation", "rules"],
     "properties": {"lesson": {"type": "integer"}, "decision": {"type": "string", "enum": list(DECISIONS)}, "explanation": {"type": "string"},
                    "rules": {"type": "array", "items": {"type": "string"}}}}}}}
-
-
-def rules_reference() -> RulesReference | None:
-    """The pinned rules, or None where they cannot be read: a ruling is then made on the card text alone, and says so."""
-    try:
-        return RulesReference()
-    except RulesError:
-        return None
 
 
 def cards_of(lesson: dict, database: CardDatabase) -> list[str]:

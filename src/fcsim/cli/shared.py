@@ -15,7 +15,6 @@ from ..agents import BACKENDS, Budget, Role, Roles, make_runner
 from ..agents.api import DEFAULT_ANTHROPIC_MODEL, DEFAULT_GEMINI_MODEL
 from ..agents.runner import DEFAULT_MODEL
 from ..agents.roles import STANDS_IN
-from ..rules import RulesError, RulesReference
 
 GUIDE = os.path.join("decks", "_generic", "primer.md")  # how to play Commander well, whatever the deck, as `deck learn` writes it from finished games
 
@@ -154,22 +153,9 @@ def runner_of(args: argparse.Namespace, budget: Budget | None = None, **given):
     return make_runner(**{"backend": args.backend, "model": args.model, "effort": args.effort, "budget": budget or budget_of(args), **given})
 
 
-def rules_reference() -> RulesReference | None:
-    """The pinned rules, for the players and the judge to look things up in; a game is played without them if they cannot be read."""
-    try:
-        return RulesReference()
-    except RulesError:
-        return None
-
-
 def show(args: argparse.Namespace, result, render) -> None:
     """A command's result: whole, as JSON, with --json; else as `render` tells it."""
     print(json.dumps(result, indent=2, ensure_ascii=False) if args.json else render(result))
-
-
-def written(path: str, text: str) -> None:
-    with open(path, "w", encoding="utf-8") as out:
-        out.write(text)
 
 
 def printed(path: str) -> None:

@@ -107,7 +107,7 @@ def summarize(game_dir: str | Path, runner, database: CardDatabase, *, style: st
         raise ValueError(f"The style is one of: {', '.join(STYLES)}.")
     directory = Believed.open(game_dir)
     config = directory.read("config.json")
-    names = config.get("seats") or [seat["name"] for seat in config["table"]["seats"]]
+    names = directory.names
     table = Table.replay(config["table"], directory.events(), card_lookup=directory.card_lookup() or table_lookup(database))  # replaying numbers the rounds
     events = [e for e in Table.standing(table.events) if e.get("round")]  # a line a rewind took back is no part of the story
     rows = [row for index in range(len(names)) for row in directory.lines(f"transcript-seat-{index}.jsonl") if directory.before_the_cut(row)]

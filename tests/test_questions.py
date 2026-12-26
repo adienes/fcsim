@@ -100,7 +100,7 @@ def test_an_ability_is_an_option_only_where_its_card_is_and_when_it_can_be_activ
     pod = pod_by_hand(database, tmp_path)
     table, me = pod.sitting.table, pod.sitting.table.game.turn.active
     seat, told = (me + 1) % 3, table.card_lookup
-    table.card_lookup = table.game._lookup = lambda name: made_up.get(name) or told(name)
+    table.card_lookup = lambda name: made_up.get(name) or told(name)
 
     def could():
         return options(table, database, seat)

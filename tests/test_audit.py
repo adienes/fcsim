@@ -98,7 +98,7 @@ def test_a_suite_run_reports_rates_and_stops_at_the_budget(database):
     stopped = run_suite(Auditor(FakeRunner([OK, OK, OK], Budget(max_calls=2)), database), chosen)
     assert "skipped" in stopped["results"][-1] and stopped["summary"]["scenarios"] == 2
     with pytest.raises(BudgetExceeded):
-        Budget(max_cost_usd=1.0, cost_usd=1.0).check()
+        Budget(max_cost_usd=1.0, cost_usd=1.0).begin()
 
 
 def test_the_audit_command_lists_shows_and_runs(database, tmp_path, capsys, monkeypatch):
