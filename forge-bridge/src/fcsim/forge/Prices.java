@@ -18,6 +18,21 @@ final class Prices {
         return price;
     }
 
+    /**
+     * What Forge makes a cast cost and which part of it can't be paid, for the record of a dropped cast. A dropped cast
+     * of Surge to Victory's free Time Warp copies took a game replay to explain (God-Pharaoh's Statue's {2}).
+     */
+    static String unpayable(SpellAbility sa, Player payer) {
+        try {
+            boolean mana = ComputerUtilMana.canPayManaCost(sa, payer, 0, false);
+            boolean other = CostPayment.canPayAdditionalCosts(sa.getPayCosts(), sa, false, payer);
+            return " (costs " + symbols(due(sa, payer)) + (mana ? "" : "; the mana can't be paid")
+                    + (other ? "" : "; a cost other than mana can't be paid") + (mana && other ? "; Forge's AI check refused it" : "") + ")";
+        } catch (Exception e) {
+            return " (" + e + ")";
+        }
+    }
+
     static String symbols(ManaCostBeingPaid due) {
         return due.isPaid() ? "{0}" : due.toString();
     }

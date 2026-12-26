@@ -1,6 +1,5 @@
 package fcsim.forge;
 
-import forge.game.keyword.Keyword;
 import forge.game.mana.ManaConversionMatrix;
 import com.google.common.collect.ListMultimap;
 import com.google.gson.JsonObject;
@@ -9,7 +8,6 @@ import forge.StaticData;
 import forge.ai.ComputerUtil;
 import forge.ai.ComputerUtilAbility;
 import forge.ai.ComputerUtilCost;
-import forge.ai.ComputerUtilMana;
 import forge.ai.PlayerControllerAi;
 import forge.card.ColorSet;
 import forge.card.ICardFace;
@@ -38,16 +36,12 @@ import forge.game.cost.CostDecisionMakerBase;
 import forge.game.cost.CostEnlist;
 import forge.game.cost.CostPart;
 import forge.game.cost.CostPartMana;
-import forge.game.cost.CostPayLife;
 import forge.game.cost.CostPayment;
-import forge.game.cost.CostSacrifice;
-import forge.game.cost.CostTap;
 import forge.game.keyword.KeywordInterface;
 import forge.game.phase.PhaseType;
 import forge.game.player.DelayedReveal;
 import forge.game.player.Player;
 import forge.game.player.PlayerActionConfirmMode;
-import forge.game.player.PlayerCollection;
 import forge.game.player.PlayerController;
 import forge.game.replacement.ReplacementEffect;
 import forge.game.spellability.AbilitySub;
@@ -65,8 +59,6 @@ import forge.util.collect.FCollectionView;
 import org.apache.commons.lang3.tuple.ImmutablePair;
 import org.apache.commons.lang3.tuple.Pair;
 
-import forge.game.staticability.StaticAbilityMode;
-
 import static fcsim.forge.Labels.amountIn;
 import static fcsim.forge.Labels.inWords;
 import static fcsim.forge.Labels.or;
@@ -79,10 +71,8 @@ import static fcsim.forge.StateSerializer.clip;
 import java.util.ArrayList;
 import java.util.Collection;
 import java.util.Collections;
-import java.util.Comparator;
 import java.util.HashMap;
 import java.util.HashSet;
-import java.util.LinkedHashMap;
 import java.util.LinkedHashSet;
 import java.util.List;
 import java.util.Map;
@@ -90,7 +80,6 @@ import java.util.Set;
 import java.util.TreeMap;
 import java.util.TreeSet;
 import java.util.function.Predicate;
-import java.util.function.Supplier;
 import java.util.regex.Pattern;
 import java.util.stream.Collectors;
 
@@ -106,6 +95,11 @@ public final class LlmPlayerController extends PlayerControllerAi {
     /** Asks the seat's pilot about this player's decisions. */
     final Questions ask;
     private final Game game;
+    private final Payable payable;
+    private final XCosts xs;
+    private final Aiming aiming;
+    private final Casting casting;
+    private final ManaChoices mana;
     private final Combats combats;
     private final CardMoves moves;
     private final Triggers triggers;
@@ -118,6 +112,11 @@ public final class LlmPlayerController extends PlayerControllerAi {
         super(ask.game, player, lobby);
         this.ask = ask;
         this.game = ask.game;
+        this.payable = new Payable(ask);
+        this.xs = new XCosts(player, payable);
+        this.aiming = new Aiming(ask, payable, this);
+        this.casting = new Casting(ask, xs, aiming, this);
+        this.mana = new ManaChoices(ask, payable);
         this.combats = new Combats(ask);
         this.moves = new CardMoves(ask, this::reveal);
         this.triggers = new Triggers(ask);
@@ -367,113 +366,6 @@ public final class LlmPlayerController extends PlayerControllerAi {
 
     // ---- Priority / Playing Spells, Lands, and Abilities ----------------------------
 
-    /**
-     * Whether a target can only be a spell or ability on the stack: counterspells, Redirect. "Target spell or permanent"
-     * (Venser, Shaper Savant; Sink into Stupor; Jeskai Revelation) can also be a permanent, so it takes the general path,
-     * whose candidates include the cards on the stack. Until 2026-12-13 those three were offered only while an
-     * opponent's spell was on the stack, and Gandalf's free Sink into Stupor was dropped without a word.
-     */
-    private static boolean onlyStackTargets(TargetRestrictions tgt) {
-        return tgt != null && tgt.getZone() != null && !tgt.getZone().isEmpty()
-                && tgt.getZone().stream().allMatch(z -> z == ZoneType.Stack);
-    }
-
-    private List<SpellAbilityStackInstance> getLegalStackTargets(SpellAbility sa) {
-        List<SpellAbilityStackInstance> out = new ArrayList<>();
-        if (sa == null || game.getStack().isEmpty()) {
-            return out;
-        }
-        for (SpellAbilityStackInstance si : game.getStack()) {
-            SpellAbility targetSa = si.getSpellAbility();
-            if (targetSa != null && sa.canTarget(targetSa)) {
-                out.add(si);
-            }
-        }
-        return out;
-    }
-
-    /** The mana ability of an untapped permanent that floats safely: only a {T} cost, no damage to you; the biggest one. */
-    private SpellAbility floatableManaAbility(Card c, Set<Integer> excludeCardIds) {
-        if (c.isTapped() || (excludeCardIds != null && excludeCardIds.contains(c.getId()))) {
-            return null;
-        }
-        if (c.isCreature() && c.isSick() && !c.hasKeyword("Haste")) {
-            return null;
-        }
-        List<SpellAbility> manaAbilities = ComputerUtilMana.getAIPlayableMana(c);
-        if (manaAbilities == null || manaAbilities.isEmpty()) {
-            return null;
-        }
-        SpellAbility best = null;
-        int bestScore = -1;
-        for (SpellAbility ma : manaAbilities) {
-            if (ma == null || !ma.isManaAbility()) continue;
-            try {
-                ma.setActivatingPlayer(player);
-                if (!ma.canPlay() || ma.isForbidden(player)) continue;
-                if (ma.getPayCosts() == null || !ma.getPayCosts().hasOnlySpecificCostType(CostTap.class)) {
-                    continue;
-                }
-                if (ComputerUtilMana.estimateTapDamage(player, ma) > 0) {
-                    continue;
-                }
-                String prod = ma.getManaPart() != null ? ma.getManaPart().getOrigProduced() : "";
-                int amount = 1;
-                if (ma.getManaPart() != null && ma.getParam("Amount") != null) {
-                    try {
-                        amount = Integer.parseInt(ma.getParam("Amount"));
-                    } catch (NumberFormatException ignored) {
-                        amount = Math.max(1, prod.split(" ").length);
-                    }
-                } else if (prod != null && !prod.isEmpty()) {
-                    // e.g. "C C C" -> 3, "U" -> 1
-                    String trimmed = prod.trim();
-                    if (trimmed.contains(" ")) {
-                        amount = trimmed.split("\\s+").length;
-                    }
-                }
-                boolean hasColor = prod != null && (prod.contains("U") || prod.contains("B") || prod.contains("W") || prod.contains("R") || prod.contains("G") || prod.contains("Any"));
-                int score = amount * 10 + (hasColor ? 2 : 0);
-                if (score > bestScore) {
-                    bestScore = score;
-                    best = ma;
-                }
-            } catch (Exception e) {
-                ask.seat.fellBack("bridge: the mana of " + c.getName() + ": " + e);
-            }
-        }
-        return best;
-    }
-
-    private boolean hasFloatableMana() {
-        for (Card c : player.getCardsIn(ZoneType.Battlefield)) {
-            if (floatableManaAbility(c, null) != null) {
-                return true;
-            }
-        }
-        return false;
-    }
-
-    private int floatSafeManaSources(Set<Integer> excludeCardIds) {
-        int before = player.getManaPool().totalMana();
-        List<Card> perms = new ArrayList<>();
-        for (Card c : player.getCardsIn(ZoneType.Battlefield)) {
-            perms.add(c);
-        }
-        for (Card c : perms) {
-            SpellAbility best = floatableManaAbility(c, excludeCardIds);
-            if (best != null) {
-                try {
-                    best.setActivatingPlayer(player);
-                    ComputerUtil.playNoStack(player, best, game, false);
-                } catch (Exception e) {
-                    ask.seat.fellBack("bridge: tapping " + c.getName() + ": " + e);
-                }
-            }
-        }
-        return Math.max(0, player.getManaPool().totalMana() - before);
-    }
-
     private List<SpellAbility> collectPlayableOptions() {
         return collectPlayableOptions(false);
     }
@@ -605,46 +497,27 @@ public final class LlmPlayerController extends PlayerControllerAi {
                 if (!sa.canPlay() || sa.isForbidden(player)) {
                     continue;
                 }
-                if (!payableInSomeWay(sa) || lacksModeOrX(sa) || lacksLaterTarget(sa)) {
+                if (!payable.inSomeWay(sa) || lacksModeOrX(sa) || lacksLaterTarget(sa)) {
                     continue;
                 }
-                // If spell requires targets, verify at least one legal target exists (handles both stack & non-stack targets)
-                if (sa.usesTargeting()) {
-                    TargetRestrictions tgt = sa.getTargetRestrictions();
-                    if (tgt != null && tgt.getMinTargets(sa.getHostCard(), sa) > 0) {
-                        int minT = tgt.getMinTargets(sa.getHostCard(), sa);
-                        boolean stackTarget = onlyStackTargets(tgt);
-                        if (stackTarget) {
-                            if (targetsWithSomeX(sa, minT, () -> getLegalStackTargets(sa)).size() < minT) {
-                                continue;
-                            }
-                        } else {
-                            List<GameEntity> cands = targetsWithSomeX(sa, minT, () -> tgt.getAllCandidates(sa, false));
-                            if (cands == null || cands.size() < minT) {
-                                continue;
-                            }
-                            // Skip no-op Equip onto the only creature already equipped by this Equipment
-                            Card host = sa.getHostCard();
-                            if (host != null && host.isEquipment() && sa.getApi() == ApiType.Attach
-                                    && host.isEquipping() && cands.size() == 1 && cands.get(0).equals(host.getEquipping())) {
-                                continue;
-                            }
-                            // Skip no-op activated Untap (e.g. Voltaic Key) when no legal target is tapped; what else it costs may
-                            // be the point of it (Quirion Ranger's Forest)
-                            if (!ignoreFailedPhase && !ask.puzzle.everyMana && !sa.isSpell() && sa.getApi() == ApiType.Untap
-                                    && sa.getSubAbility() == null && !ManaAbilities.givesUpMore(sa)) {
-                                boolean anyTapped = false;
-                                for (GameEntity cand : cands) {
-                                    if (cand instanceof Card cc && cc.isTapped()) {
-                                        anyTapped = true;
-                                        break;
-                                    }
-                                }
-                                if (!anyTapped) {
-                                    continue;
-                                }
-                            }
-                        }
+                int needed = Targets.needed(sa);
+                if (needed > 0) {
+                    List<GameObject> cands = xs.targets(sa, needed);
+                    if (cands.size() < needed) {
+                        continue;
+                    }
+                    // Skip no-op Equip onto the only creature already equipped by this Equipment
+                    Card host = sa.getHostCard();
+                    if (host != null && host.isEquipment() && sa.getApi() == ApiType.Attach
+                            && host.isEquipping() && cands.size() == 1 && cands.get(0).equals(host.getEquipping())) {
+                        continue;
+                    }
+                    // Skip no-op activated Untap (e.g. Voltaic Key) when no legal target is tapped; what else it costs may
+                    // be the point of it (Quirion Ranger's Forest)
+                    if (!ignoreFailedPhase && !ask.puzzle.everyMana && !sa.isSpell() && sa.getApi() == ApiType.Untap
+                            && sa.getSubAbility() == null && !ManaAbilities.givesUpMore(sa)
+                            && cands.stream().noneMatch(o -> o instanceof Card c && c.isTapped())) {
+                        continue;
                     }
                 }
                 // Skip no-op instant/sorcery discount activations (e.g. Kaza) when no instant/sorcery is available to cast
@@ -778,57 +651,6 @@ public final class LlmPlayerController extends PlayerControllerAi {
         return out;
     }
 
-    /**
-     * A spell cast by an effect, with the optional costs the pilot pays: it is asked when there are any. Until
-     * 2026-12-16 a spell cast this way never paid them.
-     */
-    private SpellAbility withOptionalCosts(SpellAbility sa) {
-        List<OptionalCostValue> costs = GameActionUtil.getOptionalCostValues(sa);
-        if (costs.isEmpty() || ask.inLoop("optional costs")) {
-            return sa;
-        }
-        Frame f = new Frame();
-        for (OptionalCostValue v : costs) {
-            f.option("Pay " + v.toString());
-        }
-        List<Integer> picked = ask.choose("choose_modes", f.ask(sourceName(sa), "Choose the optional costs to pay, if any",
-                spellText(sa), 0, costs.size()));
-        if (picked == null || picked.isEmpty()) {
-            return sa;
-        }
-        List<OptionalCostValue> pick = new ArrayList<>();
-        for (int i : picked) {
-            pick.add(costs.get(i));
-        }
-        SpellAbility v = GameActionUtil.addOptionalCosts(sa, pick);
-        v.setActivatingPlayer(player);
-        return v;
-    }
-
-    /**
-     * How many times to pay a cost a keyword may repeat (multikicker, replicate, escalate...), asked as the spell is cast.
-     */
-    @Override
-    public int chooseNumberForKeywordCost(SpellAbility sa, Cost cost, KeywordInterface keyword, String prompt, int max) {
-        if (ask.off() || max <= 0 || ask.inLoop("how often to pay a keyword's cost")) {
-            return super.chooseNumberForKeywordCost(sa, cost, keyword, prompt, max);
-        }
-        String what = keyword != null ? keyword.getOriginal().split(":")[0] : "the cost";
-        // Forge passes no real limit (Integer.MAX_VALUE). Until 2026-12-25 the limit was all the mana there is, the spell's own
-        // cost not counted, and a squad too large took the cast back
-        Cost total = sa.getPayCosts().copy();
-        int most = 0;
-        while (most < Math.min(max, 99) && ComputerUtilCost.canPayCost(total.add(cost), sa, player, false)) {
-            most++;
-        }
-        if (most == 0) {
-            return 0; // nothing to choose: not once
-        }
-        Integer n = ask.numberIn(sourceName(sa), "How many times to pay " + what + " (" + cost.toSimpleString() + " each)",
-                prompt != null ? clip(prompt, 260) : spellText(sa), 0, most);
-        return n != null ? n : super.chooseNumberForKeywordCost(sa, cost, keyword, prompt, max);
-    }
-
     private boolean stackThreatensMe() {
         for (SpellAbilityStackInstance si : game.getStack()) {
             if (threatensMe(si)) return true;
@@ -893,7 +715,7 @@ public final class LlmPlayerController extends PlayerControllerAi {
             if (sa.getHostCard() != null && sa.getHostCard().isInZone(ZoneType.Stack)) {
                 return true;
             }
-            for (SpellAbility cur = unwrap(sa); cur != null; cur = cur.getSubAbility()) {
+            for (SpellAbility cur = Targets.unwrap(sa); cur != null; cur = cur.getSubAbility()) {
                 ApiType api = cur.getApi();
                 if (api == ApiType.CopySpellAbility || api == ApiType.ChangeTargets) {
                     return true;
@@ -901,7 +723,7 @@ public final class LlmPlayerController extends PlayerControllerAi {
                 if (cur.usesTargeting()) {
                     TargetRestrictions tgt = cur.getTargetRestrictions();
                     if (tgt != null && tgt.getZone() != null && tgt.getZone().contains(ZoneType.Stack)
-                            && !getLegalStackTargets(cur).isEmpty()) {
+                            && !Targets.onStack(cur).isEmpty()) {
                         return true;
                     }
                 }
@@ -925,7 +747,7 @@ public final class LlmPlayerController extends PlayerControllerAi {
         }
         if (phase == PhaseType.MAIN1 || phase == PhaseType.MAIN2) {
             for (SpellAbilityStackInstance si : game.getStack()) {
-                for (SpellAbility cur = unwrap(si.getSpellAbility()); cur != null; cur = cur.getSubAbility()) {
+                for (SpellAbility cur = Targets.unwrap(si.getSpellAbility()); cur != null; cur = cur.getSubAbility()) {
                     if (cur.getApi() == ApiType.WinsGame || cur.getApi() == ApiType.LosesGame) {
                         return false;
                     }
@@ -939,7 +761,7 @@ public final class LlmPlayerController extends PlayerControllerAi {
     /** True if any playable option manipulates the top of the library before drawing (e.g. Mystical/Vampiric Tutor, Top, Brainstorm, Scry). */
     private static boolean hasPreDrawLibraryPlay(List<SpellAbility> options) {
         for (SpellAbility sa : options) {
-            for (SpellAbility cur = unwrap(sa); cur != null; cur = cur.getSubAbility()) {
+            for (SpellAbility cur = Targets.unwrap(sa); cur != null; cur = cur.getSubAbility()) {
                 ApiType api = cur.getApi();
                 if (api == ApiType.Scry || api == ApiType.Surveil || api == ApiType.RearrangeTopOfLibrary || api == ApiType.Dig) {
                     return true;
@@ -993,10 +815,10 @@ public final class LlmPlayerController extends PlayerControllerAi {
             if (cur.usesTargeting() && cur.getTargets().isEmpty()) {
                 cur.setActivatingPlayer(player);
                 TargetRestrictions tgt = cur.getTargetRestrictions();
-                boolean stackTarget = onlyStackTargets(tgt);
+                boolean stackTarget = Targets.onlyOnStack(tgt);
                 if (isFirst && step != null) {
                     if (stackTarget && step.cachedStackId != null) {
-                        for (SpellAbilityStackInstance si : getLegalStackTargets(cur)) {
+                        for (SpellAbilityStackInstance si : Targets.onStack(cur)) {
                             if (si.getId() == step.cachedStackId) {
                                 cur.resetTargets();
                                 cur.getTargets().add(si.getSpellAbility());
@@ -1097,7 +919,7 @@ public final class LlmPlayerController extends PlayerControllerAi {
         }
         // Top of a loop iteration: float safe painless {T} mana sources
         if (activeLoop.stepIdx == 0 && activeLoop.floatMana) {
-            floatSafeManaSources(activeLoop.excludeFromFloat);
+            mana.floatAll(activeLoop.excludeFromFloat);
         }
         LoopStep step = activeLoop.steps.get(activeLoop.stepIdx);
         List<SpellAbility> opts = collectPlayableOptions(true);
@@ -1297,7 +1119,7 @@ public final class LlmPlayerController extends PlayerControllerAi {
                     actionOption(f, actions, "pass_until_my_turn", "Pass until your next turn (you are asked again if a new "
                             + "spell or ability targets you or your permanents, or a third spell is cast this turn)");
                 }
-                if (floatAttempts == 0 && hasFloatableMana()) {
+                if (floatAttempts == 0 && mana.canFloat()) {
                     actionOption(f, actions, "float_mana", "Tap your untapped mana sources whose only cost is {T} and that "
                             + "deal you no damage, keep the mana in your pool, and choose again");
                 }
@@ -1326,7 +1148,7 @@ public final class LlmPlayerController extends PlayerControllerAi {
                         }
                     }
                     chosen.setXManaCostPaid(null);
-                    announceIfNeeded(chosen);
+                    casting.announce(chosen);
                     actionsTakenThisTurn++;
                     passUntilMyTurn = false;
                     passUntilNextMain = false;
@@ -1365,7 +1187,7 @@ public final class LlmPlayerController extends PlayerControllerAi {
                     passUntilMyTurn = false;
                     passUntilNextMain = false;
                     passUntilTargetMain = null;
-                    int added = floatSafeManaSources(Collections.emptySet());
+                    int added = mana.floatAll(Collections.emptySet());
                     if (added == 0) {
                         passedStateKeys.add(lastStateKey);
                         return null;
@@ -1416,240 +1238,6 @@ public final class LlmPlayerController extends PlayerControllerAi {
     }
 
     /**
-     * Casts or activates the play the pilot chose, in the rules' order: Forge chooses the modes as it casts (the pilot
-     * answers), then the pilot chooses each part's targets, then the costs are paid (CR 601.2b-h). Until 2026-12-16 the
-     * targets were chosen before the cast, and the modes of a modal spell, made afresh as it was cast, had none: Flame of
-     * Anor and Mystic Confluence failed to target after the pilot had chosen their modes and paid for them.
-     */
-    @Override
-    public boolean playChosenSpellAbility(SpellAbility sa) {
-        if (ask.off() || sa == null || sa.isLandAbility()) {
-            return super.playChosenSpellAbility(sa);
-        }
-        ask.underway.casting = sa.getHostCard();
-        ask.underway.givenUp = null;
-        try {
-            if (!playWithRollback(sa, this::aimChain)) {
-                ask.puzzle.undone = true;
-            }
-        } finally {
-            ask.underway.casting = null;
-            ask.underway.givenUp = null;
-        }
-        return true;
-    }
-
-    /** What is spliced onto a spell: Forge's AI added all that it liked of what could be paid for, unasked, until 2026-12-24. */
-    @Override
-    public List<Card> chooseCardsForSplice(SpellAbility sa, List<Card> cards) {
-        if (ask.off() || ask.underway.casting == null || ask.inLoop("what to splice")) {
-            return super.chooseCardsForSplice(sa, cards);
-        }
-        List<Card> payable = new ArrayList<>();
-        for (Card c : cards) {
-            SpellAbility with = sa.copy();
-            forge.game.ability.AbilityUtils.addSpliceEffect(with, c);
-            with.setActivatingPlayer(player);
-            if (ComputerUtilCost.canPayCost(with, player, false)) {
-                payable.add(c);
-            }
-        }
-        if (payable.isEmpty()) {
-            return List.of();
-        }
-        List<Card> chosen = ask.cards(sa.getHostCard().getName(), "Splice: reveal any number of these cards, pay their splice costs too and "
-                + "add their effects to the spell; they stay in your hand", null, payable, 0, payable.size(), false);
-        return chosen == null ? List.of() : chosen;
-    }
-
-    /** Delve: which cards of the graveyard pay for generic mana, and how many (the rest is paid with mana). */
-    @Override
-    public CardCollectionView chooseCardsToDelve(int genericAmount, CardCollection grave) {
-        // of a copy: Forge's AI takes what it would exile out of the list, and until 2026-12-23 the pilot was offered the rest
-        CardCollectionView ai = super.chooseCardsToDelve(genericAmount, grave == null ? null : new CardCollection(grave));
-        if (ask.off() || ask.underway.casting == null || grave == null || grave.isEmpty() || genericAmount <= 0
-                || ask.inLoop("the cards to delve")) {
-            return ai;
-        }
-        int most = Math.min(grave.size(), genericAmount);
-        try {
-            List<Card> chosen = ask.cards(ask.underway.casting.getName(), "Delve: exile up to " + most + " card(s) from your graveyard, each "
-                    + "paying {1}", "The generic mana you do not delve is paid with mana; Forge's AI would exile " + ai.size() + ".",
-                    grave, 0, most, false);
-            if (chosen != null) {
-                return new CardCollection(chosen);
-            }
-        } catch (Exception e) {
-            ask.seat.failed("chooseCardsToDelve", e);
-        }
-        return ai;
-    }
-
-    /**
-     * Convoke, improvise, waterbend: which creatures or artifacts are tapped to pay, and how many. Forge's AI chose them until
-     * 2026-12-24, after the lands, and kept its likely blockers out, so that a spell they could pay for was not offered.
-     */
-    @Override
-    public Map<Card, ManaCostShard> chooseCardsForConvokeOrImprovise(SpellAbility sa, ManaCost cost, CardCollectionView untapped, boolean artifacts,
-                                                                     boolean creatures, Integer most) {
-        if (ask.off() || ask.underway.casting != null && ask.inLoop("what to tap for the cost")) {
-            return super.chooseCardsForConvokeOrImprovise(sa, cost, untapped, artifacts, creatures, most);
-        }
-        boolean colors = creatures && !artifacts;
-        int limit = most != null ? most : Integer.MAX_VALUE;
-        if (ask.underway.casting == null) { // could it be paid for? With everything that does not make mana anyway
-            return tapped(cost, CardLists.filter(untapped, c -> c.getManaAbilities().stream().noneMatch(SpellAbility::canPlay)), colors, limit);
-        }
-        int max = Math.min(limit, tapped(cost, untapped, colors, limit).size());
-        if (max == 0) {
-            return new HashMap<>();
-        }
-        try {
-            String how = colors ? "Convoke: tap up to " + max + " of your creatures, each paying {1} or one mana of its color"
-                    : (creatures ? "Tap up to " + max + " of your artifacts and creatures" : "Improvise: tap up to " + max + " of your artifacts") + ", each paying {1}";
-            List<Card> chosen = ask.cards(ask.underway.casting.getName(), how, "The cost is " + cost + ". What you do not pay this way is paid with mana, of which you "
-                    + "can make about " + ComputerUtilMana.getAvailableManaEstimate(player, true) + "; if that is too little, the spell is not cast.",
-                    untapped, 0, max, false);
-            if (chosen != null) {
-                return tapped(cost, chosen, colors, limit);
-            }
-        } catch (Exception e) {
-            ask.seat.failed("chooseCardsForConvokeOrImprovise", e);
-        }
-        return super.chooseCardsForConvokeOrImprovise(sa, cost, untapped, artifacts, creatures, most);
-    }
-
-    /** What each of these pays: colored mana first, as many of them as can, and {1} with the others. */
-    private static Map<Card, ManaCostShard> tapped(ManaCost cost, Iterable<Card> cards, boolean colors, int most) {
-        List<ManaCostShard> colored = new ArrayList<>();
-        if (colors) {
-            for (ManaCostShard shard : cost) {
-                if (!shard.isSnow() && !shard.isColorless() && shard.getColorMask() != 0) {
-                    colored.add(shard);
-                }
-            }
-        }
-        Card[] payer = new Card[colored.size()];
-        List<Card> others = new ArrayList<>();
-        int paying = 0;
-        for (Card c : cards) {
-            if (paying < most && pays(c, colored, payer, new HashSet<>())) {
-                paying++;
-            } else {
-                others.add(c);
-            }
-        }
-        Map<Card, ManaCostShard> pays = new LinkedHashMap<>();
-        for (int i = 0; i < payer.length; i++) {
-            if (payer[i] != null) {
-                pays.put(payer[i], colored.get(i));
-            }
-        }
-        others.stream().limit(Math.max(0, Math.min(cost.getGenericCost(), most - paying))).forEach(c -> pays.put(c, ManaCostShard.GENERIC));
-        return pays;
-    }
-
-    /** Finds a colored mana for a card to pay, moving those that pay already to others they can pay. */
-    private static boolean pays(Card c, List<ManaCostShard> colored, Card[] payer, Set<Integer> tried) {
-        for (int i = 0; i < payer.length; i++) {
-            if ((c.getColor().getColor() & colored.get(i).getColorMask()) != 0 && tried.add(i)
-                    && (payer[i] == null || pays(payer[i], colored, payer, tried))) {
-                payer[i] = c;
-                return true;
-            }
-        }
-        return false;
-    }
-
-    /** Whether some part of the ability (or of the ability a trigger wraps) has targets. */
-    private static boolean chainTargets(SpellAbility sa) {
-        for (SpellAbility cur = unwrap(sa); cur != null; cur = cur.getSubAbility()) {
-            if (cur.usesTargeting()) {
-                return true;
-            }
-        }
-        return false;
-    }
-
-    private static SpellAbility unwrap(SpellAbility sa) {
-        return sa instanceof WrappedAbility wa && wa.getWrappedAbility() != null ? wa.getWrappedAbility() : sa;
-    }
-
-    /**
-     * The targets of each part of an ability that has none yet: the root, each mode (a part of its own once chosen) and
-     * each sub-ability. A part that another player aims ("TargetingPlayer") is that player's to aim. False when a part
-     * cannot have the targets it needs.
-     */
-    private boolean aimChain(SpellAbility root) {
-        for (SpellAbility cur = unwrap(root); cur != null; cur = cur.getSubAbility()) {
-            if (!cur.usesTargeting() || !cur.getTargets().isEmpty()) {
-                continue;
-            }
-            cur.setActivatingPlayer(player);
-            if (cur.hasParam("TargetingPlayer")) {
-                PlayerCollection choosers = AbilityUtils.getDefinedPlayers(cur.getHostCard(), cur.getParam("TargetingPlayer"), cur);
-                Player chooser = choosers.size() == 1 ? choosers.get(0)
-                        : chooseSingleEntityForEffect(choosers, null, cur, "Choose the player who chooses the targets", false, null, null);
-                if (chooser == null) {
-                    return false;
-                }
-                cur.setTargetingPlayer(chooser);
-                if (!chooser.getController().chooseTargetsFor(cur)) {
-                    return false;
-                }
-            } else if (!chooseTargetsFor(cur)) {
-                return false;
-            }
-        }
-        return true;
-    }
-
-    /**
-     * A triggered ability of this seat, as it goes on the stack (or resolves, a static trigger): the pilot chooses its
-     * modes and the targets of each part. Until 2026-12-16 Forge's AI aimed them all (Venser's bounce, Waterdeep
-     * Prodigy's card, the targets of doubled triggers), a modal trigger lost the targets of the modes the pilot chose,
-     * and the AI could veto an optional static trigger before the pilot was asked about it. An ability with nothing to
-     * aim is readied by Forge, which does no more than that when the ability must go on the stack.
-     */
-    @Override
-    protected boolean prepareSingleSa(Card host, SpellAbility sa, boolean isMandatory) {
-        if (ask.off()) {
-            return super.prepareSingleSa(host, sa, isMandatory);
-        }
-        if (sa.getApi() != ApiType.Charm && !chainTargets(sa)) {
-            return super.prepareSingleSa(host, sa, true);
-        }
-        if (ask.inLoop("the modes and targets of a trigger")) {
-            return super.prepareSingleSa(host, sa, isMandatory);
-        }
-        try {
-            if (sa.getApi() == ApiType.Charm && !CharmEffect.makeChoices(sa)) {
-                return false;
-            }
-            return aimChain(sa);
-        } catch (RuntimeException e) {
-            ask.seat.failed("prepareSingleSa", e);
-            return super.prepareSingleSa(host, sa, isMandatory);
-        }
-    }
-
-    /** An ability resolved without the stack (a replacement effect's, an opening hand's): the pilot aims it. */
-    @Override
-    public void playSpellAbilityNoStack(SpellAbility effectSA, boolean canSetupTargets) {
-        if (ask.off() || !canSetupTargets || !chainTargets(effectSA) || ask.inLoop("the targets of an ability without the stack")) {
-            super.playSpellAbilityNoStack(effectSA, canSetupTargets);
-            return;
-        }
-        for (SpellAbility cur = unwrap(effectSA); cur != null; cur = cur.getSubAbility()) {
-            if (cur.usesTargeting()) {
-                cur.resetTargets(); // the ability is the card's own, and may keep the targets of its last use
-            }
-        }
-        aimChain(effectSA);
-        ComputerUtil.playNoStack(player, effectSA, game, true);
-    }
-
-    /**
      * A loop is two more questions: the steps, in order, from the plays on offer (a play may come more than once), then
      * how many times. Safe {T} mana is floated before each pass through the steps. Null when no loop was started.
      */
@@ -1691,6 +1279,132 @@ public final class LlmPlayerController extends PlayerControllerAi {
         activeLoop = new ActiveLoop(steps, excludeFloat, true, repeat, game.getPhaseHandler().getTurn(),
                 game.getPhaseHandler().getPhase(), game.getStack().size(), baseIds);
         return stepActiveLoop();
+    }
+
+    // ---- Casting a spell or activating an ability ---------------------------------------------------------------------
+
+    @Override
+    public boolean playChosenSpellAbility(SpellAbility sa) {
+        if (ask.off() || sa == null || sa.isLandAbility()) {
+            return super.playChosenSpellAbility(sa);
+        }
+        casting.play(sa);
+        return true;
+    }
+
+    @Override
+    public boolean playSaFromPlayEffect(SpellAbility sa) {
+        SpellAbility way = ask.off() || sa == null ? null : ask.guarded("playSaFromPlayEffect", () -> casting.withOptionalCosts(sa));
+        Boolean cast = way == null ? null : ask.guarded("playSaFromPlayEffect", () -> casting.playFromEffect(way));
+        return cast != null ? cast : super.playSaFromPlayEffect(way != null ? way : sa);
+    }
+
+    @Override
+    public int chooseNumberForKeywordCost(SpellAbility sa, Cost cost, KeywordInterface keyword, String prompt, int max) {
+        Integer times = casting.timesToPay(sa, cost, keyword, prompt, max);
+        return times != null ? times : super.chooseNumberForKeywordCost(sa, cost, keyword, prompt, max);
+    }
+
+    @Override
+    public List<Card> chooseCardsForSplice(SpellAbility sa, List<Card> cards) {
+        List<Card> spliced = casting.splice(sa, cards);
+        return spliced != null ? spliced : super.chooseCardsForSplice(sa, cards);
+    }
+
+    @Override
+    public CardCollectionView chooseCardsToDelve(int genericAmount, CardCollection grave) {
+        // of a copy: Forge's AI takes what it would exile out of the list, and until 2026-12-23 the pilot was offered the rest
+        return casting.delve(genericAmount, grave, super.chooseCardsToDelve(genericAmount, grave == null ? null : new CardCollection(grave)));
+    }
+
+    @Override
+    public Map<Card, ManaCostShard> chooseCardsForConvokeOrImprovise(SpellAbility sa, ManaCost cost, CardCollectionView untapped, boolean artifacts,
+                                                                     boolean creatures, Integer most) {
+        Map<Card, ManaCostShard> tapped = casting.tapFor(cost, untapped, artifacts, creatures, most);
+        return tapped != null ? tapped : super.chooseCardsForConvokeOrImprovise(sa, cost, untapped, artifacts, creatures, most);
+    }
+
+    @Override
+    public Mana chooseManaFromPool(List<Mana> choices) {
+        return mana.fromPool(choices);
+    }
+
+    @Override
+    public boolean payManaCost(ManaCost toPay, CostPartMana costPartMana, SpellAbility sa, String prompt, ManaConversionMatrix matrix, boolean effect) {
+        return mana.pay(toPay, sa, effect);
+    }
+
+    @Override
+    public List<ManaCostShard> chooseShardsToPayWithLife(SpellAbility sa, ManaCostBeingPaid cost, List<List<ManaCostShard>> ways) {
+        List<ManaCostShard> paid = mana.paidWithLife(sa, cost, ways);
+        return paid != null ? paid : super.chooseShardsToPayWithLife(sa, cost, ways);
+    }
+
+    // ---- Modes and targets -------------------------------------------------------------------------------------------
+
+    @Override
+    public List<AbilitySub> chooseModeForAbility(SpellAbility sa, List<AbilitySub> possible, int min, int num, boolean allowRepeat) {
+        Payable.Modes offered = aiming.offered(sa, possible, min, num);
+        List<AbilitySub> chosen = aiming.modes(sa, offered, min, allowRepeat);
+        return chosen != null ? chosen : super.chooseModeForAbility(sa, offered.modes(), min, offered.most(), allowRepeat);
+    }
+
+    @Override
+    public boolean chooseTargetsFor(SpellAbility sa) {
+        Boolean aimed = aiming.aim(sa);
+        return aimed != null ? aimed : super.chooseTargetsFor(sa);
+    }
+
+    @Override
+    public TargetChoices chooseNewTargetsFor(SpellAbility ability, Predicate<GameObject> filter, boolean optional) {
+        TargetChoices anew = aiming.aimAnew(ability, filter, optional);
+        return anew != null ? anew : super.chooseNewTargetsFor(ability, filter, optional);
+    }
+
+    @Override
+    protected void chooseNewTargetsForCopy(SpellAbility copy) {
+        if (!aiming.aimCopy(copy)) {
+            super.chooseNewTargetsForCopy(copy);
+        }
+    }
+
+    /**
+     * A triggered ability of this seat, as it goes on the stack (or resolves, a static trigger): the pilot chooses its
+     * modes and the targets of each part. Until 2026-12-16 Forge's AI aimed them all (Venser's bounce, Waterdeep
+     * Prodigy's card, the targets of doubled triggers), a modal trigger lost the targets of the modes the pilot chose,
+     * and the AI could veto an optional static trigger before the pilot was asked about it. An ability with nothing to
+     * aim is readied by Forge, which does no more than that when the ability must go on the stack.
+     */
+    @Override
+    protected boolean prepareSingleSa(Card host, SpellAbility sa, boolean isMandatory) {
+        if (!ask.off() && sa.getApi() != ApiType.Charm && !Targets.hasAny(sa)) {
+            return super.prepareSingleSa(host, sa, true);
+        }
+        Boolean ready = ask.asked("prepareSingleSa", "the modes and targets of a trigger", () -> aiming.ready(sa));
+        return ready != null ? ready : super.prepareSingleSa(host, sa, isMandatory);
+    }
+
+    /** An ability resolved without the stack (a replacement effect's, an opening hand's): the pilot aims it. */
+    @Override
+    public void playSpellAbilityNoStack(SpellAbility effectSA, boolean canSetupTargets) {
+        if (ask.off() || !canSetupTargets || !Targets.hasAny(effectSA) || ask.inLoop("the targets of an ability without the stack")) {
+            super.playSpellAbilityNoStack(effectSA, canSetupTargets);
+            return;
+        }
+        Aiming.reset(effectSA);
+        aiming.aimAll(effectSA);
+        ComputerUtil.playNoStack(player, effectSA, game, true);
+    }
+
+    @Override
+    public void orderAndPlaySimultaneousSa(List<SpellAbility> activePlayerSAs) {
+        List<SpellAbility> before = ask.underway.waiting;
+        ask.underway.waiting = List.copyOf(activePlayerSAs);
+        try {
+            super.orderAndPlaySimultaneousSa(activePlayerSAs);
+        } finally {
+            ask.underway.waiting = before;
+        }
     }
 
     // ---- Combat ------------------------------------------------------------------------------------------------------
@@ -1810,236 +1524,11 @@ public final class LlmPlayerController extends PlayerControllerAi {
 
     // ---- Targeting, Modes, Tutors, and Optional Triggers ----------------------------
 
-    @Override
-    public boolean playSaFromPlayEffect(SpellAbility sa) {
-        if (ask.off() || sa == null) {
-            return super.playSaFromPlayEffect(sa);
-        }
-        try {
-            sa.setActivatingPlayer(player);
-            // Note: do NOT call sa.canPlay() here — during PlayEffect resolution nobody has priority,
-            // so Forge already validated legality before calling playSaFromPlayEffect.
-            sa = withOptionalCosts(sa);
-            for (SpellAbility cur = sa; cur != null; cur = cur.getSubAbility()) {
-                cur.setActivatingPlayer(player);
-                if (cur.usesTargeting()) {
-                    cur.resetTargets(); // the card's own spell may keep the targets Forge's AI gave it while looking at it
-                }
-            }
-            // Modal (Charm) spells (e.g. Savage Beating, Will of the Jeskai, Flame of Anor) MUST choose modes
-            // before ComputerUtil.playStack(), otherwise they resolve with zero chosen modes as a no-op!
-            for (SpellAbility cur = sa; cur != null; cur = cur.getSubAbility()) {
-                if (cur.getApi() == ApiType.Charm) {
-                    if (!CharmEffect.makeChoices(cur)) {
-                        ask.seat.dropped("no modes chosen: " + sa.getHostCard().getName());
-                        return false;
-                    }
-                }
-            }
-            announceIfNeeded(sa);
-            if (!aimChain(sa)) {
-                ask.seat.dropped("no legal targets: " + sa.getHostCard().getName());
-                return false;
-            }
-            boolean canPay = ComputerUtilCost.canPayCost(sa, player, false);
-            if (!canPay) {
-                ask.seat.dropped("cost unpayable: " + sa.getHostCard().getName() + unpayable(sa));
-                return false;
-            }
-            boolean ok;
-            ask.underway.casting = sa.getHostCard();
-            try {
-                ok = ComputerUtil.playStack(sa, player, game);
-            } finally {
-                ask.underway.casting = null;
-            }
-            if (!ok) {
-                System.err.println("[fcsim-bridge] playSaFromPlayEffect: playStack=false for " + sa.getHostCard() + " targets=" + sa.getTargets() + " restrictions=" + sa.checkRestrictions(player));
-            }
-            return ok;
-        } catch (Exception e) {
-            ask.seat.failed("playSaFromPlayEffect", e);
-            return super.playSaFromPlayEffect(sa);
-        }
-    }
-
-    /**
-     * What Forge makes a cast cost and which part of it can't be paid, for the record of a dropped cast. A dropped cast
-     * of Surge to Victory's free Time Warp copies took a game ask.puzzle.replay to explain (God-Pharaoh's Statue's {2}).
-     */
-    private String unpayable(SpellAbility sa) {
-        try {
-            boolean mana = ComputerUtilMana.canPayManaCost(sa, player, 0, false);
-            boolean other = CostPayment.canPayAdditionalCosts(sa.getPayCosts(), sa, false, player);
-            return " (costs " + Prices.symbols(Prices.due(sa, player)) + (mana ? "" : "; the mana can't be paid")
-                    + (other ? "" : "; a cost other than mana can't be paid") + (mana && other ? "; Forge's AI check refused it" : "") + ")";
-        } catch (Exception e) {
-            return " (" + e + ")";
-        }
-    }
-
-    /**
-     * The legal targets of a part of an ability, passing the filter: the spells and abilities on the stack for a part that
-     * can target only those (counterspells), else the players and cards Forge lists (which include spells on the stack
-     * for "target spell or permanent").
-     */
-    private List<GameObject> targetCandidates(SpellAbility sa, Predicate<GameObject> filter) {
-        TargetRestrictions tgt = sa.getTargetRestrictions();
-        List<GameObject> out = new ArrayList<>();
-        if (tgt == null) {
-            return out;
-        }
-        if (onlyStackTargets(tgt)) {
-            for (SpellAbilityStackInstance si : getLegalStackTargets(sa)) {
-                if (filter == null || filter.test(si.getSpellAbility())) {
-                    out.add(si.getSpellAbility());
-                }
-            }
-        } else {
-            for (GameEntity ge : tgt.getAllCandidates(sa, false)) {
-                if (filter == null || filter.test(ge)) {
-                    out.add(ge);
-                }
-            }
-        }
-        return out;
-    }
-
-    /**
-     * The pilot's targets, min to max of the candidates (interchangeable cards grouped), those in `current` marked; in
-     * the order chosen. Null when there is no answer (counted).
-     */
-    private List<GameObject> pickTargets(SpellAbility sa, String title, List<GameObject> cands, int min, int max,
-                                         Collection<GameObject> current) {
-        List<List<GameObject>> groups = Alike.groups(cands, player);
-        Frame f = new Frame();
-        for (List<GameObject> g : groups) {
-            ask.labels.targetOption(f, g.get(0));
-            if (current != null && g.stream().anyMatch(current::contains)) {
-                f.option(f.size() - 1).addProperty("current_target", true);
-            }
-        }
-        f.tellApart(Alike.firsts(groups));
-        List<Integer> picked = ask.choose("choose_targets", f.ask(sourceName(sa), title != null ? title : "Choose targets", spellText(sa), min, max)
-                .withCopies(groups));
-        return picked == null ? null : Alike.expand(picked, groups);
-    }
-
-    /**
-     * The targets of one part of an ability. The pilot chooses them unless the legal ones are no more than the part
-     * needs; and for an amount divided among them (Ral's -2, Fiery Confluence's damage), how much each one gets.
-     * Until 2026-12-16 divided amounts were left to Forge's AI, targets and all.
-     */
-    @Override
-    public boolean chooseTargetsFor(SpellAbility sa) {
-        if (ask.off() || sa == null || !sa.usesTargeting() || sa.getTargetRestrictions() == null) {
-            return super.chooseTargetsFor(sa);
-        }
-        try {
-            TargetRestrictions tgt = sa.getTargetRestrictions();
-            int min = tgt.getMinTargets(sa.getHostCard(), sa);
-            int max = tgt.getMaxTargets(sa.getHostCard(), sa);
-            sa.clearTargets(); // and, for a divided amount, works it out
-            if (sa.isDividedAsYouChoose() && sa.getDividedValue() != null) {
-                max = Math.min(max, Math.max(1, sa.getDividedValue())); // at least one to each target
-            }
-            List<GameObject> cands = targetCandidates(sa, null);
-            if (sa.getHostCard().equals(ask.underway.casting) && max == 1 && !chainTargets(sa.getSubAbility()) && !sa.isTrigger() && pricedByTarget(sa.getRootAbility())) {
-                cands = payableTargets(sa, cands);
-            }
-            if (cands.size() < min) {
-                return false;
-            }
-            List<GameObject> picked = cands.size() <= min ? cands : pickTargets(sa, null, cands, min, max, null);
-            if (picked == null) {
-                return super.chooseTargetsFor(sa);
-            }
-            for (GameObject o : picked) {
-                // each was legal alone; a rule across targets (different controllers, names) is checked as they are added
-                if (!sa.canTarget(o)) {
-                    sa.clearTargets();
-                    ask.seat.fellBack("bridge: choose_targets: a target broke a rule across the targets of " + sourceName(sa));
-                    return super.chooseTargetsFor(sa);
-                }
-                sa.getTargets().add(o);
-            }
-            if (sa.isDividedAsYouChoose() && !picked.isEmpty() && !divideAmong(sa, picked, sa.getDividedValue())) {
-                sa.clearTargets();
-                return super.chooseTargetsFor(sa);
-            }
-            return true;
-        } catch (Exception e) {
-            ask.seat.failed("chooseTargetsFor", e);
-        }
-        return super.chooseTargetsFor(sa);
-    }
-
-    /**
-     * An amount divided among the chosen targets, at least one each (CR 601.2d): the pilot says what each target but the
-     * last gets, and the last gets the rest. False when there is no answer (counted).
-     */
-    private boolean divideAmong(SpellAbility sa, List<GameObject> targets, Integer total) {
-        if (total == null) {
-            return false;
-        }
-        int left = total;
-        for (int i = 0; i < targets.size(); i++) {
-            GameObject t = targets.get(i);
-            int after = targets.size() - 1 - i;
-            int amount = left - after;
-            if (after > 0 && amount > 1) {
-                String what = t instanceof GameEntity ge ? ask.labels.entity(ge) : String.valueOf(t);
-                Integer v = ask.numberIn(sourceName(sa), "Divide " + total + ": how much goes to " + what
-                        + " (" + left + " left for it and the " + after + " target(s) after it)", spellText(sa), 1, amount);
-                if (v == null) {
-                    return false;
-                }
-                amount = v;
-            }
-            sa.addDividedAllocation(t, amount);
-            left -= amount;
-        }
-        return true;
-    }
-
-    /** Modes to choose from, and how many at most. */
-    private record Modes(List<AbilitySub> modes, int most) { }
-
-    /** Of modes that cost more mana (spree, tiered, escalate), those that can be paid for in some allowed choice. Until
-     *  2026-12-25 all of them were offered, and a choice that was too dear took the whole cast back. */
-    private Modes payableModes(SpellAbility sa, List<AbilitySub> possible, int min, int num) {
-        boolean priced = sa.getHostCard().hasKeyword(Keyword.ESCALATE) || possible.stream().anyMatch(m -> m.hasParam("ModeCost"));
-        if (!priced || sa.isCopied() || possible.size() > 6) {
-            return new Modes(possible, num);
-        }
-        Set<AbilitySub> some = new HashSet<>();
-        int most = 0;
-        for (int set = 1; set < 1 << possible.size(); set++) {
-            if (Integer.bitCount(set) < min || Integer.bitCount(set) > num) {
-                continue;
-            }
-            List<AbilitySub> chosen = new ArrayList<>();
-            for (int i = 0; i < possible.size(); i++) {
-                if ((set >> i & 1) == 1) {
-                    chosen.add(possible.get(i));
-                }
-            }
-            SpellAbility tried = sa.copy(player);
-            tried.setSubAbility(null);
-            CharmEffect.chainAbilities(tried, new ArrayList<>(chosen));
-            if (ComputerUtilCost.canPayCost(tried, player, false)) {
-                some.addAll(chosen);
-                most = Math.max(most, chosen.size());
-            }
-        }
-        return new Modes(possible.stream().filter(some::contains).toList(), most);
-    }
-
     /** Whether the play cannot be made because there is no mode with a target that can be paid for, or no X: Red Elemental
      *  Blast was offered with nothing blue in sight, and Gogo's {X}{X} (X can't be 0) with one land, until 2026-12-25. */
     private boolean lacksModeOrX(SpellAbility sa) {
-        if (choosesX(sa)) {
-            return valuesOfX(sa).isEmpty();
+        if (XCosts.isChosen(sa)) {
+            return xs.values(sa).isEmpty();
         }
         if (sa.getApi() != ApiType.Charm || sa.hasParam("CanRepeatModes") || sa.hasParam("Optional")) {
             return false;
@@ -2048,88 +1537,7 @@ public final class LlmPlayerController extends PlayerControllerAi {
         int most = AbilityUtils.calculateAmount(sa.getHostCard(), num, sa);
         int least = AbilityUtils.calculateAmount(sa.getHostCard(), sa.getParamOrDefault("MinCharmNum", num), sa);
         List<AbilitySub> possible = CharmEffect.makePossibleOptions(sa);
-        return least > 0 && (possible.size() < least || payableModes(sa, possible, least, most).modes().isEmpty());
-    }
-
-    /** Whether a play can be paid for, with some target where they set its price. */
-    private boolean payableInSomeWay(SpellAbility sa) {
-        if (sa.isEmerge() || sa.isOffering()) {
-            Set<String> tried = new HashSet<>();
-            try {
-                return player.getCardsIn(ZoneType.Battlefield).stream().filter(c -> tried.add(Alike.key(c))).anyMatch(c -> {
-                    ask.underway.givenUp = c;
-                    return ComputerUtilCost.canPayCost(sa, player, false);
-                });
-            } finally {
-                ask.underway.givenUp = null;
-            }
-        }
-        if (!pricedByTarget(sa)) {
-            return ComputerUtilCost.canPayCost(sa, player, false) || paysAsItIsCast(sa);
-        }
-        List<SpellAbility> ways = new ArrayList<>();
-        if (sa.getApi() == ApiType.Charm) {
-            for (AbilitySub mode : CharmEffect.makePossibleOptions(sa)) {
-                SpellAbility tried = sa.copy(player);
-                tried.setSubAbility(null);
-                CharmEffect.chainAbilities(tried, new ArrayList<>(List.of(mode)));
-                ways.add(tried);
-            }
-        } else {
-            ways.add(sa);
-        }
-        for (SpellAbility way : ways) {
-            boolean aims = false;
-            for (SpellAbility part = way; part != null; part = part.getSubAbility()) {
-                part.setActivatingPlayer(player);
-                if (part.usesTargeting()) {
-                    aims |= part.getTargetRestrictions().getMinTargets(part.getHostCard(), part) > 0;
-                    if (!payableTargets(part, targetCandidates(part, null)).isEmpty()) {
-                        return true;
-                    }
-                }
-            }
-            if (!aims && (ComputerUtilCost.canPayCost(way, player, false) || paysAsItIsCast(way))) {
-                return true;
-            }
-        }
-        return false;
-    }
-
-    /** Whether what a play costs depends on its targets: Belt of Giant Strength equips a creature of power 10 for nothing, and to
-     *  aim at Charix costs {2} more. Until 2026-12-25 the first was offered only to one who could pay the full price, and the
-     *  second to one who could not, whose play was then taken back. */
-    private boolean pricedByTarget(SpellAbility sa) {
-        if (sa.getApi() != ApiType.Charm && !chainTargets(sa)) {
-            return false;
-        }
-        if (sa.hasParam("ReduceCost") && sa.getSVar(sa.getParam("ReduceCost")).contains("Targeted")) {
-            return true;
-        }
-        CardCollection pricing = new CardCollection(game.getCardsIn(List.of(ZoneType.Battlefield, ZoneType.Stack, ZoneType.Command)));
-        pricing.add(sa.getHostCard());
-        return pricing.stream().anyMatch(c -> c.getStaticAbilities().stream().anyMatch(st ->
-                (st.checkMode(StaticAbilityMode.ReduceCost) || st.checkMode(StaticAbilityMode.RaiseCost))
-                        && (st.hasParam("ValidTarget") || st.hasParam("UnlessValidTarget") || st.getSVar(st.getParamOrDefault("Amount", "")).contains("Targeted"))));
-    }
-
-    /** Those of the targets with one of which the play can be paid for. */
-    private List<GameObject> payableTargets(SpellAbility part, List<GameObject> targets) {
-        TargetChoices before = part.getTargets();
-        List<GameObject> payable = new ArrayList<>();
-        try {
-            for (GameObject target : targets) {
-                part.setTargets(new TargetChoices());
-                part.getTargets().add(target);
-                SpellAbility play = part.getRootAbility();
-                if (ComputerUtilCost.canPayCost(play, player, false) || paysAsItIsCast(play)) {
-                    payable.add(target);
-                }
-            }
-        } finally {
-            part.setTargets(before);
-        }
-        return payable;
+        return least > 0 && (possible.size() < least || payable.modes(sa, possible, least, most).modes().isEmpty());
     }
 
     /** Of a later target's description: it says something of the earlier ones, of X, or of what is known only as it resolves. */
@@ -2146,240 +1554,14 @@ public final class LlmPlayerController extends PlayerControllerAi {
                 continue;
             }
             part.setActivatingPlayer(player);
-            if (onlyStackTargets(tgt) ? getLegalStackTargets(part).isEmpty() : tgt.getAllCandidates(part, false).isEmpty()) {
+            if (Targets.of(part).isEmpty()) {
                 return true;
             }
         }
         return false;
     }
 
-    @Override
-    public List<AbilitySub> chooseModeForAbility(SpellAbility sa, List<AbilitySub> possible, int min, int num, boolean allowRepeat) {
-        if (!ask.off() && possible != null) {
-            Modes payable = payableModes(sa, possible, min, num);
-            if (!payable.modes().isEmpty()) {
-                possible = payable.modes();
-                num = payable.most();
-            }
-        }
-        if (ask.forced(possible, min) && !allowRepeat) {
-            return new ArrayList<>(possible); // "choose both" went to Forge's AI, which chose none, until 2026-12-25: Go Nuts! with teamwork did nothing
-        }
-        if (ask.off() || possible == null || possible.isEmpty()) {
-            return super.chooseModeForAbility(sa, possible, min, num, allowRepeat);
-        }
-        try {
-            Frame f = new Frame();
-            for (AbilitySub mode : possible) {
-                f.option(clip(mode.getDescription(), 240));
-            }
-            f.ask(sourceName(sa), "Choose modes", null, min, num);
-            f.facts.addProperty("repeats", allowRepeat);
-            List<Integer> picked = ask.choose("choose_modes", f);
-            if (picked != null) {
-                List<AbilitySub> chosen = new ArrayList<>();
-                for (int idx : picked) {
-                    chosen.add(possible.get(idx));
-                }
-                return chosen;
-            }
-        } catch (Exception e) {
-            ask.seat.failed("chooseModeForAbility", e);
-        }
-        return super.chooseModeForAbility(sa, possible, min, num, allowRepeat);
-    }
-
-    /** Whether some spell of the card has the targets it needs right now (a spell without targets always does). */
-    private boolean hasCastableSpell(Card card) {
-        for (SpellAbility sp : card.getSpells()) {
-            sp.setActivatingPlayer(player);
-            if (!sp.usesTargeting()) return true;
-            TargetRestrictions tgt = sp.getTargetRestrictions();
-            if (tgt == null) return true;
-            int min = tgt.getMinTargets(card, sp);
-            if (min == 0) return true;
-            int found = onlyStackTargets(tgt) ? getLegalStackTargets(sp).size() : tgt.getAllCandidates(sp, false).size();
-            if (found >= min) return true;
-        }
-        return false;
-    }
-
-    @Override
-    public void orderAndPlaySimultaneousSa(List<SpellAbility> activePlayerSAs) {
-        List<SpellAbility> before = ask.underway.waiting;
-        ask.underway.waiting = List.copyOf(activePlayerSAs);
-        try {
-            super.orderAndPlaySimultaneousSa(activePlayerSAs);
-        } finally {
-            ask.underway.waiting = before;
-        }
-    }
-
     // ---- X-Cost Selection, Library Tutors, Discards, Sacrifices, Types --------------
-
-    /**
-     * What a play announces as it is cast (CR 601.2b): the variables its script names ("Announce"), then X. Forge's AI
-     * leaves its own numbers on a play while it looks at it, and the pilot's play carried them for every variable but X.
-     */
-    private void announceIfNeeded(SpellAbility sa) {
-        if (ask.off() || sa == null || sa.isCopied()) {
-            return;
-        }
-        String announce = sa.getParam("Announce");
-        if (announce != null) {
-            try {
-                for (String aVar : announce.split(",")) {
-                    String var = aVar.trim();
-                    if (var.isEmpty() || "X".equalsIgnoreCase(var)) {
-                        continue; // X: as for any X, from the mana there is
-                    }
-                    org.apache.commons.lang3.Range<Integer> range = AbilityUtils.getAnnouncementBounds(sa, var);
-                    int min = range.getMinimum();
-                    int max = range.getMaximum() == Integer.MAX_VALUE ? min + 20 : range.getMaximum();
-                    Integer v = max <= min ? Integer.valueOf(min) : ask.numberIn(sourceName(sa), "Choose " + var, spellText(sa), min, max);
-                    if (v != null) {
-                        sa.setSVar(var, v.toString());
-                        sa.getHostCard().setSVar(var, v.toString());
-                    }
-                }
-            } catch (RuntimeException e) {
-                ask.seat.failed("announce", e);
-            }
-        }
-        chooseXValueIfNeeded(sa);
-    }
-
-    /** Whether X in the cost is the player's to choose, as in Forge's PlaySpellAbility: of an artifact under Bludgeon Brawl the
-     *  equip cost {X} is its mana value (we asked until 2026-12-25). */
-    private static boolean choosesX(SpellAbility sa) {
-        String x = sa.getParamOrDefault("XAlternative", sa.getSVar("X"));
-        return ComputerUtilCost.paysWithManaValueX(sa) || sa.getPayCosts().hasXInAnyCostPart() && (x.isEmpty() || "Count$xPaid".equals(x));
-    }
-
-    /** Every X that the play can be paid with and has targets for, in ascending order. */
-    private List<Integer> valuesOfX(SpellAbility sa) {
-        Card host = sa.getHostCard();
-        List<Integer> values = new ArrayList<>();
-        CostPartMana cpm = sa.getPayCosts().getCostMana();
-        if (ComputerUtilCost.paysWithManaValueX(sa)) {
-            values = ComputerUtilCost.payableX(sa, player); // Nahiri's Sacrifice was cast for 0 and undone again until 2026-12-25
-        } else if (cpm != null && cpm.getAmountOfX() > 0) {
-            // the largest X there is mana for: for {X}{X} Forge has counted two mana a step already. It was divided by the
-            // number of X's once more until 2026-12-23, and Crackle with Power was cast for 0 with seven lands, unasked
-            int byMana = ComputerUtilMana.determineLeftoverMana(sa, player, false) + (dependsOnTheBoard(sa) ? manaFromSacrifices() : 0) / cpm.getAmountOfX();
-            int helpers = 0;
-            // Add non-mana untapped artifacts/creatures for Improvise/Convoke (e.g. Whir of Invention)
-            if (host != null && host.hasKeyword("Improvise")) {
-                for (Card c : player.getCardsIn(ZoneType.Battlefield)) {
-                    if (!c.isTapped() && c.isArtifact() && !c.isLand() && ComputerUtilMana.getAIPlayableMana(c).isEmpty()) {
-                        helpers++;
-                    }
-                }
-            }
-            if (host != null && host.hasKeyword("Convoke")) {
-                for (Card c : player.getCardsIn(ZoneType.Battlefield)) {
-                    if (!c.isTapped() && c.isCreature() && ComputerUtilMana.getAIPlayableMana(c).isEmpty()) {
-                        helpers++;
-                    }
-                }
-            }
-            Integer byCards = sa.getPayCosts().getMaxForNonManaX(sa, player, false); // Necron Overlord: {X}, {T}, tap X artifacts
-            int most = byMana + helpers / cpm.getAmountOfX();
-            for (int x = Math.max(0, cpm.getXMin()); x <= (byCards == null ? most : Math.min(most, byCards)); x++) {
-                values.add(x);
-            }
-        } else {
-            Integer most = sa.getPayCosts().getMaxForNonManaX(sa, player, false);
-            if (most != null && sa.getPayCosts().hasSpecificCostType(CostPayLife.class)) {
-                most = Math.min(most, Math.max(0, player.getLife() - 1));
-            }
-            List<Integer> payable = ComputerUtilCost.payableX(sa, player); // Torgaar: too few sacrificed, and it costs too much
-            int least = cpm == null ? 0 : Math.max(0, cpm.getXMin()); // craft with four or more
-            for (int x = payable.isEmpty() ? least : Math.max(least, payable.get(0)); most != null && x <= most; x++) {
-                values.add(x);
-            }
-        }
-        values.removeIf(x -> !hasTargetsWith(sa, x));
-        return values;
-    }
-
-    private boolean hasTargetsWith(SpellAbility sa, int x) {
-        TargetRestrictions tgt = sa.usesTargeting() ? sa.getTargetRestrictions() : null;
-        if (tgt == null) {
-            return true;
-        }
-        sa.setXManaCostPaid(x);
-        try {
-            int needed = tgt.getMinTargets(sa.getHostCard(), sa);
-            return needed <= 0 || needed <= (onlyStackTargets(tgt) ? getLegalStackTargets(sa).size() : tgt.getAllCandidates(sa, false).size());
-        } finally {
-            sa.setXManaCostPaid(null);
-        }
-    }
-
-    /** The targets there are, where they depend on X with the first X that has enough: Postmortem Lunge was offered only with a
-     *  creature of mana value 0 in the graveyard, until 2026-12-25. */
-    private <T> List<T> targetsWithSomeX(SpellAbility sa, int needed, Supplier<List<T>> targets) {
-        List<T> found = targets.get();
-        if (found != null && found.size() >= needed || sa.getPayCosts() == null || !choosesX(sa) || sa.getXManaCostPaid() != null) {
-            return found;
-        }
-        List<Integer> values = valuesOfX(sa);
-        if (values.isEmpty()) {
-            return found;
-        }
-        sa.setXManaCostPaid(values.get(0));
-        try {
-            return targets.get();
-        } finally {
-            sa.setXManaCostPaid(null);
-        }
-    }
-
-    private void chooseXValueIfNeeded(SpellAbility sa) {
-        if (ask.off() || sa == null || sa.getPayCosts() == null) {
-            return;
-        }
-        if (!choosesX(sa) || sa.getXManaCostPaid() != null) {
-            return;
-        }
-        try {
-            sa.setActivatingPlayer(player);
-            List<Integer> values = valuesOfX(sa);
-            if (values.isEmpty()) {
-                return;
-            }
-            int most = values.get(values.size() - 1);
-            Integer val = values.size() == 1 || ask.inLoop("X") ? null : ask.numberOf(sourceName(sa), "Choose X", spellText(sa), values);
-            sa.setXManaCostPaid(val != null ? val : most);
-        } catch (Exception e) {
-            ask.seat.failed("chooseXValueIfNeeded", e);
-        }
-    }
-
-    /**
-     * What an emerge spell or an offering takes. Forge asks each time it works out what such a spell costs, so until
-     * 2026-12-25 a pilot with one in hand was asked for a sacrifice at every turn, and several times as it was cast.
-     */
-    private Card sacrificeToCast(SpellAbility sa, CardCollectionView valid) {
-        if (ask.underway.givenUp != null && valid.contains(ask.underway.givenUp)) {
-            return ask.underway.givenUp;
-        }
-        Card dearest = valid.stream().max(Comparator.comparingInt(Card::getCMC)).get();
-        if (ask.underway.casting == null) {
-            return dearest;
-        }
-        List<Card> payable = new ArrayList<>();
-        for (Card c : valid) {
-            ask.underway.givenUp = c;
-            if (ComputerUtilCost.canPayCost(sa, player, false)) {
-                payable.add(c);
-            }
-        }
-        List<Card> chosen = payable.size() < 2 ? payable
-                : ask.cards(sa, "Sacrifice this to cast the spell, which then costs less by what it cost", payable, 1, 1);
-        return ask.underway.givenUp = chosen == null || chosen.isEmpty() ? dearest : chosen.get(0);
-    }
 
     /** During a loot loop (e.g. Vohar + Sands of Time), never discard finishers or free protection! */
     private static CardCollection loopDiscards(CardCollection cards, int n) {
@@ -2417,272 +1599,6 @@ public final class LlmPlayerController extends PlayerControllerAi {
     }
 
     // ---- Additional PlayerControllerAi Overrides (Numbers, Payments, Costs, Retargets, Piles, Votes, Colors) ----
-
-    /** What the pilot said goes ({@link #staysOf}); else the first by colour and source: Forge's AI takes the first in the pool,
-     *  and trying whether a spell can be paid for changes that order (2026-12-24). */
-    @Override
-    public Mana chooseManaFromPool(List<Mana> choices) {
-        List<Mana> goes = new ArrayList<>(choices);
-        if (stays != null) {
-            goes.removeIf(m -> player.getManaPool().getAmountOfColor(m.getColor()) <= stays.getOrDefault(m.getColor(), 0));
-        }
-        return Collections.min(goes.isEmpty() ? choices : goes, Comparator.comparingInt(Mana::getColor).thenComparing(m -> m.getSourceCard().getName()));
-    }
-
-    /** Nothing is paid once the game is over: a sacrifice does nothing then, and Forge's AI went on sacrificing the same
-     *  creature for mana for ever, the game having been ended at the question whether to pay for Mana Leak (2026-12-24). */
-    @Override
-    public boolean payManaCost(ManaCost toPay, CostPartMana costPartMana, SpellAbility sa, String prompt, ManaConversionMatrix matrix, boolean effect) {
-        if (game.isGameOver()) {
-            return false;
-        }
-        // worked out once: that taps what convokes, and done for the question and again for the payment it tapped more (2026-12-25)
-        ManaCostBeingPaid due = ComputerUtilMana.calculateManaCost(new Cost(toPay, effect), sa, player, false, 0, effect);
-        Map<Byte, Integer> before = stays;
-        while (ask.puzzle.everyMana && !ask.off() && !ComputerUtilMana.canPayManaCost(new ManaCostBeingPaid(due), sa, player, effect)) {
-            SpellAbility more = chooseManaToSacrificeFor(sa, due);
-            if (more == null || !ComputerUtil.playNoStack(player, more, game, false)) {
-                return false;
-            }
-        }
-        stays = staysOf(toPay, due, sa, effect);
-        try {
-            return ComputerUtilMana.payManaCost(due, sa, player, effect);
-        } finally {
-            stays = before;
-        }
-    }
-
-    /** The mana abilities that sacrifice something else, which Forge's payer leaves alone, each kind once. */
-    private List<SpellAbility> sacrificesForMana() {
-        List<SpellAbility> ways = new ArrayList<>();
-        Set<String> alike = new HashSet<>();
-        for (Card c : player.getCardsIn(ZoneType.Battlefield)) {
-            for (SpellAbility ma : c.getManaAbilities()) {
-                ma.setActivatingPlayer(player);
-                CostSacrifice part = ma.getPayCosts().getCostPartByType(CostSacrifice.class);
-                if (part != null && !part.payCostFromSource() && ma.canPlay() && !ma.isForbidden(player)
-                        && ComputerUtilCost.canPayCost(ma, player, false) && alike.add(Alike.key(c) + ma.getDescription())) {
-                    ways.add(ma);
-                }
-            }
-        }
-        return ways;
-    }
-
-    /** At most this much more mana can be made while a cost is paid: each permanent is given up once, for the most it brings. */
-    private int manaFromSacrifices() {
-        Map<Card, Integer> worth = new HashMap<>();
-        for (SpellAbility ma : ask.puzzle.everyMana ? sacrificesForMana() : List.<SpellAbility>of()) {
-            String type = ma.getPayCosts().getCostPartByType(CostSacrifice.class).getType();
-            for (Card c : CardLists.getValidCards(player.getCardsIn(ZoneType.Battlefield), type.split(";"), player, ma.getHostCard(), ma)) {
-                worth.merge(c, ma.totalAmountOfManaGenerated(null, true), Math::max);
-            }
-        }
-        return worth.values().stream().mapToInt(Integer::intValue).sum();
-    }
-
-    /** Whether giving up permanents for mana first may leave a spell uncastable or dearer: a legendary sorcery needs a legendary
-     *  creature as it is cast, and affinity counts what is there then. Any other is cast just as well with the mana floating. */
-    private boolean dependsOnTheBoard(SpellAbility sa) {
-        if (!ask.puzzle.everyMana || !sa.isSpell()) {
-            return false;
-        }
-        Card host = sa.getHostCard();
-        return (host.isInstant() || host.isSorcery()) && host.getType().isLegendary()
-                || Prices.due(sa, player).getConvertedManaCost() < sa.getPayCosts().getTotalMana().getCMC();
-    }
-
-    /** Whether a spell the mana at hand does not pay for can be paid for with what is sacrificed for mana as it is cast (CR
-     *  601.2g): Squee for the last of Jaya's Immolating Inferno, or an artifact, to Krark-Clan Ironworks, that affinity has
-     *  counted. Until 2026-12-25 one could only sacrifice before (PS_DOM6). */
-    private boolean paysAsItIsCast(SpellAbility sa) {
-        int more = dependsOnTheBoard(sa) ? manaFromSacrifices() : 0;
-        if (more == 0) {
-            return false;
-        }
-        ManaCostBeingPaid rest = Prices.due(sa, player);
-        for (ManaCostShard shard : new ArrayList<>(rest.getUnpaidShards())) {
-            if (more-- > 0 && shard != ManaCostShard.X) {
-                rest.decreaseShard(shard, 1);
-            }
-        }
-        return ComputerUtilMana.canPayManaCost(rest, sa, player, false) && forge.game.cost.CostPayment.canPayAdditionalCosts(sa.getPayCosts().copyWithNoMana(), sa, false);
-    }
-
-    /** What is sacrificed for mana next, in the middle of paying; null where nothing can be. */
-    private SpellAbility chooseManaToSacrificeFor(SpellAbility sa, ManaCostBeingPaid due) {
-        List<SpellAbility> ways = sacrificesForMana();
-        if (ways.size() < 2) {
-            return ways.isEmpty() ? null : ways.get(0);
-        }
-        Frame f = new Frame();
-        for (SpellAbility ma : ways) {
-            f.option(sourceName(ma) + ": " + clip(ma.getDescription(), 160));
-        }
-        List<Integer> picked = ask.choose("choose_modes", f.ask(sourceName(sa), "Choose a mana ability to go on paying " + due + " with", spellText(sa), 1, 1));
-        return picked == null ? null : ways.get(picked.get(0));
-    }
-
-    /** Phyrexian mana, or {B} with K'rrik: which of it is paid with life. Forge's payer took mana wherever there was some. */
-    @Override
-    public List<ManaCostShard> chooseShardsToPayWithLife(SpellAbility sa, ManaCostBeingPaid cost, List<List<ManaCostShard>> ways) {
-        if (ask.off() || sa.isManaAbility() || ask.inLoop("life for mana")) {
-            return super.chooseShardsToPayWithLife(sa, cost, ways);
-        }
-        Frame f = new Frame();
-        for (List<ManaCostShard> way : ways) {
-            ManaCostBeingPaid rest = new ManaCostBeingPaid(cost);
-            way.forEach(shard -> rest.decreaseShard(shard, 1));
-            String mana = rest.isPaid() ? "" : rest.toString().replace("/P}", "}");
-            f.option("Pay " + (way.isEmpty() ? mana : (mana.isEmpty() ? "" : mana + " and ") + 2 * way.size() + " life"));
-        }
-        List<Integer> picked = ask.choose("choose_modes", f.ask(sourceName(sa), "What to pay for " + cost, spellText(sa), 1, 1));
-        return picked == null ? super.chooseShardsToPayWithLife(sa, cost, ways) : ways.get(picked.get(0));
-    }
-
-    /** What the pilot keeps, by colour, of more floating mana than the cost being paid needs; null where it was not asked. */
-    private Map<Byte, Integer> stays;
-
-    /**
-     * Asks what of the floating mana is to stay, where there is more than the cost takes and it can be paid in different
-     * colours. Until 2026-12-24 a rule of thumb always decided, and with blue, green and red floating a generic mana took the
-     * red one that Grapeshot was to be cast with.
-     */
-    private Map<Byte, Integer> staysOf(ManaCost toPay, ManaCostBeingPaid due, SpellAbility sa, boolean effect) {
-        forge.game.mana.ManaPool pool = player.getManaPool();
-        if (ask.off() || pool.totalMana() < 2) {
-            return null;
-        }
-        Map<Byte, Integer> floats = new java.util.TreeMap<>();
-        pool.forEach(m -> floats.merge(m.getColor(), 1, Integer::sum));
-        if (floats.size() < 2) {
-            return null;
-        }
-        List<ManaCostShard> shards = new ArrayList<>();
-        due.getUnpaidShards().forEach(s -> {
-            if (s != ManaCostShard.X) {
-                shards.add(s);
-            }
-        });
-        if (shards.size() >= pool.totalMana()) {
-            return null; // all of it goes
-        }
-        // what the pool's colours could be spent as in the last payment decided until 2026-12-25 whether there was a question
-        ComputerUtilMana.applyManaConversions(sa, player, effect);
-        Set<Map<Byte, Integer>> left = new java.util.LinkedHashSet<>(List.of(floats));
-        for (ManaCostShard shard : shards) {
-            Set<Map<Byte, Integer>> then = new java.util.LinkedHashSet<>();
-            for (Map<Byte, Integer> of : left) {
-                for (Byte color : of.keySet()) {
-                    if (pool.canPayForShardWithColor(shard, color)) {
-                        Map<Byte, Integer> less = new java.util.TreeMap<>(of);
-                        less.computeIfPresent(color, (c, n) -> n > 1 ? n - 1 : null);
-                        then.add(less);
-                    }
-                }
-            }
-            left = then;
-        }
-        if (left.size() < 2) {
-            return null;
-        }
-        List<Map<Byte, Integer>> ways = new ArrayList<>(left);
-        Frame f = new Frame();
-        for (Map<Byte, Integer> way : ways) {
-            Map<Byte, Integer> goes = new java.util.TreeMap<>(floats);
-            way.forEach((c, n) -> goes.computeIfPresent(c, (k, all) -> all > n ? all - n : null));
-            f.option("Pay with " + symbols(goes) + ", keep " + symbols(way));
-        }
-        List<Integer> picked = ask.choose("choose_modes", f.ask(sourceName(sa), "Which of your floating mana pays " + toPay, null, 1, 1));
-        return picked == null ? null : ways.get(picked.get(0));
-    }
-
-    private static String symbols(Map<Byte, Integer> mana) {
-        StringBuilder out = new StringBuilder();
-        mana.forEach((color, n) -> out.append(("{" + forge.card.MagicColor.toShortString(color) + "}").repeat(n)));
-        return out.toString();
-    }
-
-    /**
-     * New targets for one part of a spell or ability, as many as it had (Deflecting Swat, Misdirection, a copy that may
-     * choose new targets): the pilot chooses, its current targets marked; an amount divided among them stays divided as
-     * it was, in the order the targets are chosen. The targets are set on the part, as Forge expects (it reads them
-     * there); until 2026-12-16 they were only returned, so a redirect the pilot chose did not happen.
-     */
-    @Override
-    public TargetChoices chooseNewTargetsFor(SpellAbility ability, Predicate<GameObject> filter, boolean optional) {
-        SpellAbility sa = unwrap(ability);
-        if (ask.off() || sa == null || !sa.usesTargeting() || sa.getTargetRestrictions() == null
-                || ask.inLoop("new targets")) {
-            return super.chooseNewTargetsFor(ability, filter, optional);
-        }
-        TargetChoices old = sa.getTargets();
-        int n = old.size();
-        if (n == 0) {
-            return null;
-        }
-        List<Integer> divided = sa.isDividedAsYouChoose() ? new ArrayList<>(old.getDividedValues()) : null;
-        try {
-            sa.resetTargets();
-            List<GameObject> cands = targetCandidates(sa, filter);
-            List<GameObject> current = new ArrayList<>(old);
-            if (cands.size() < n || (cands.size() == n && cands.containsAll(current))) {
-                sa.setTargets(old);
-                return null; // no other choice
-            }
-            String title = (optional ? "Choose the targets (you may keep the current ones)" : "Choose new targets")
-                    + (divided != null ? "; the amounts stay " + divided + ", in the order you choose them" : "");
-            List<GameObject> picked = pickTargets(sa, title, cands, n, n, current);
-            if (picked != null && picked.size() == n) {
-                TargetChoices tc = new TargetChoices();
-                for (int i = 0; i < n; i++) {
-                    GameObject o = picked.get(i);
-                    if (!sa.canTarget(o)) {
-                        sa.setTargets(old);
-                        ask.seat.fellBack("bridge: new targets: a target broke a rule across the targets of " + sourceName(sa));
-                        return super.chooseNewTargetsFor(ability, filter, optional);
-                    }
-                    sa.getTargets().add(o);
-                }
-                if (divided != null && divided.size() == n) {
-                    for (int i = 0; i < n; i++) {
-                        sa.addDividedAllocation(picked.get(i), divided.get(i));
-                    }
-                }
-                return sa.getTargets();
-            }
-        } catch (Exception e) {
-            ask.seat.failed("chooseNewTargetsFor", e);
-        }
-        sa.setTargets(old);
-        return super.chooseNewTargetsFor(ability, filter, optional);
-    }
-
-    /**
-     * A copy of a spell that "may choose new targets" (the copies of Narset's Reversal, Alania, Twincast): the pilot
-     * chooses the targets of each part of it, a mode of a modal spell and a sub-ability as well, the current ones marked.
-     * Until 2026-12-16 Forge's AI chose them, so a pilot could never aim a copy at another of its own spells, as Alania's
-     * copy of Narset's Reversal aimed at the original Reversal, the loop that returns Reversal and an extra-turn spell to
-     * hand each turn; and later, only the first part of a copy was the pilot's. A copy whose targets another player
-     * chooses stays with the AI.
-     */
-    @Override
-    protected void chooseNewTargetsForCopy(SpellAbility copy) {
-        boolean targetingPlayer = false;
-        for (SpellAbility s = copy; s != null; s = s.getSubAbility()) {
-            targetingPlayer |= s.hasParam("TargetingPlayer");
-        }
-        if (ask.off() || copy == null || targetingPlayer || !chainTargets(copy) || ask.inLoop("a copy's targets")) {
-            super.chooseNewTargetsForCopy(copy);
-            return;
-        }
-        for (SpellAbility s = copy; s != null; s = s.getSubAbility()) {
-            if (s.usesTargeting()) {
-                chooseNewTargetsFor(s, null, true);
-            }
-        }
-    }
 
     // ---- Cards and players for an effect -----------------------------------------------------------------------------
 
@@ -2742,7 +1658,7 @@ public final class LlmPlayerController extends PlayerControllerAi {
         List<T> list = new ArrayList<>(optionList);
         if (play != null) {
             // A "you may cast" effect offers only cards it can cast now: one without a legal target is left out.
-            list.removeIf(item -> item instanceof Card c && !hasCastableSpell(c));
+            list.removeIf(item -> item instanceof Card c && !Targets.canCast(c, player));
             if (list.isEmpty()) {
                 if (isOptional) {
                     return list;
@@ -2810,7 +1726,7 @@ public final class LlmPlayerController extends PlayerControllerAi {
     public CardCollectionView choosePermanentsToSacrifice(SpellAbility sa, int min, int max,
                                                           CardCollectionView valid, String message) {
         if (!ask.off() && sa != null && sa.isSpell() && (sa.isEmerge() || sa.isOffering()) && valid != null && !valid.isEmpty()) {
-            return new CardCollection(sacrificeToCast(sa, valid));
+            return new CardCollection(casting.giveUp(sa, valid));
         }
         CardCollectionView chosen = permanents("choosePermanentsToSacrifice", "Sacrifice", sa, min, max, valid, message);
         return chosen != null ? chosen : super.choosePermanentsToSacrifice(sa, min, max, valid, message);
@@ -3187,7 +2103,7 @@ public final class LlmPlayerController extends PlayerControllerAi {
         // too: until 2026-12-16 only those whose text had words like "pay" or "sacrifice", or whose card was on a list,
         // were put to it.
         SpellAbility play = cardToShow != null ? PlayLabels.playEffect(sa) : null;
-        if (play != null && !hasCastableSpell(cardToShow)) {
+        if (play != null && !Targets.canCast(cardToShow, player)) {
             return false;
         }
         Boolean yes = ask.asked("confirmAction", "a yes-or-no question", () -> {
