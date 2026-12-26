@@ -50,6 +50,7 @@ final class Loops {
         final int cardId;
         final String cardName;
         final boolean isSpell;
+        final String play;
         final String text;
         final boolean tapsItself;
 
@@ -57,16 +58,17 @@ final class Loops {
             cardId = sa.getHostCard().getId();
             cardName = sa.getHostCard().getName();
             isSpell = sa.isSpell();
+            play = Plays.ofItsCard(sa);
             text = Plays.describe(sa);
             tapsItself = sa.getPayCosts() != null && sa.getPayCosts().hasTapCost();
         }
 
         boolean isLike(Step other) {
-            return cardName.equals(other.cardName) && isSpell == other.isSpell && text.equals(other.text);
+            return cardName.equals(other.cardName) && play.equals(other.play);
         }
 
         boolean is(SpellAbility sa) {
-            return sa.getHostCard() != null && sa.isSpell() == isSpell && Plays.describe(sa).equals(text);
+            return sa.getHostCard() != null && Plays.ofItsCard(sa).equals(play);
         }
     }
 
@@ -158,6 +160,16 @@ final class Loops {
      *   - null if the loop finished or aborted (caller should fall through to normal LLM prompt).
      */
     List<SpellAbility> step() {
+        try {
+            return next();
+        } catch (RuntimeException e) {
+            ask.seat.failed("loop", e);
+            end("something went wrong with its next step");
+            return null;
+        }
+    }
+
+    private List<SpellAbility> next() {
         String broken = broken();
         if (broken != null) {
             end(broken);

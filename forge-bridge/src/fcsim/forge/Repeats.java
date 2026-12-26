@@ -7,6 +7,7 @@ import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.Objects;
 
 /**
  * What the pilot answered while its loop ran: the same question at the same place of a later pass is answered the same, and put
@@ -18,8 +19,8 @@ final class Repeats {
     /** Of an option the pilot chose, what to know it by in a later pass: its group's (of a combat, or mana sources) and its own. */
     record Sign(Mark group, Mark option) {}
 
-    /** `means`: what choosing it comes to, where the label alone does not say it; null: the label does. */
-    record Mark(String means, Integer id, String label) {
+    /** `means`: what choosing it comes to, where the label alone does not say it; null: the label does. `whose`: of a card, its controller. */
+    record Mark(String means, Integer id, String label, Integer whose) {
         /** The same with its numbers left out: a creature that grows with each pass is the same creature. */
         String rough() {
             return Repeats.rough(label);
@@ -114,6 +115,12 @@ final class Repeats {
         if (it.means != null) {
             return only(among, m -> it.means.equals(m.means), false);
         }
+        // never another player's card for one's own: only an opponent's Sol Ring may be left to choose
+        among = among.stream().map(m -> m != null && Objects.equals(it.whose, m.whose) ? m : null).toList();
+        return findCard(it, among);
+    }
+
+    private static Integer findCard(Mark it, List<Mark> among) {
         Integer found = only(among, m -> it.id != null && it.id.equals(m.id) && it.rough().equals(m.rough()), false);
         found = found != null ? found : only(among, m -> it.label.equals(m.label), false);
         found = found != null ? found : only(among, m -> it.rough().equals(m.rough()), true);

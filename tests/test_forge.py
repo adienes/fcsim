@@ -2219,3 +2219,45 @@ def test_bridge_the_pilot_chooses_among_its_coins_and_what_it_reveals(forge_work
     frames, _ = _turn(forge_worker, {"battlefield": ["Swamp"], "hand": ["Blackmail", "Shock", "Opt", "Ponder", "Duress"]}, ["Cast Blackmail"],
                       {"choose_targets": "Probe", "to reveal": ("Opt", "Ponder", "Duress"), "to discard": "Duress"})
     assert not any("Shock" in o["label"] for o in _said(frames, "to discard")[0]["options"])
+
+
+def test_bridge_no_sacrifice_and_no_life_goes_unasked_to_keep_something_else_untapped(forge_worker):
+    """What a way of paying costs counts beside what it leaves to play (found in a review, 2026-12-25)."""
+    frames, res = _turn(forge_worker, {"battlefield": ["Strip Mine", "Swamp", "Lotus Petal"], "their_battlefield": ["Forest"], "hand": ["Walking Corpse"]},
+                        ["Cast Walking Corpse"], {"choose_payment": "sacrifices Lotus Petal"})
+    (paid,) = _said(frames, "choose_payment")
+    usual, other = (o["label"] for o in paid["options"])
+    assert "Petal" not in usual and "(sacrifices Lotus Petal)" in other and "Strip Mine" in other.split(": you could")[1]
+    assert "Lotus Petal" in res["zones"]["graveyard"] and "Strip Mine" in res["zones"]["battlefield"]
+    # Dismember {1}{B/P}{B/P}: a counterspell can be kept up for two life more. Said once, and not asked again as life
+    frames, res = _turn(forge_worker, {"battlefield": ["Island", "Island", "Swamp"], "their_battlefield": ["Serra Angel"], "hand": ["Dismember", "Counterspell"]},
+                        ["Cast Dismember"], {"choose_payment": "costs you 4 life", "choose_targets": "Serra Angel"})
+    (paid,) = _said(frames, "choose_payment")
+    assert "(costs you 2 life)" in paid["options"][0]["label"] and "Counterspell" in paid["options"][1]["label"]
+    assert res["zones"]["life"] == 16 and res["zones"]["battlefield"].count("Island") == 2 and not _said(frames, "What to pay for")
+
+
+def test_bridge_floating_mana_that_cannot_pay_is_not_counted_as_spent(forge_worker):
+    # {R} floats for the Bolt whatever pays {U}{U}: the black source is kept without a question whether to keep the red one
+    frames, res = _turn(forge_worker, {"battlefield": ["Mountain", "Island", "Volcanic Island", "Underground Sea"], "hand": ["Lightning Bolt", "Fatal Push", "Coral Merfolk"],
+                                       "their_battlefield": ["Llanowar Elves"]},
+                        ["Tap mana sources", "Cast Coral Merfolk", "Cast Lightning Bolt"], {"choose_mana": ("Tap", "Leave", "Leave", "Leave"), "choose_targets": "Opponent"})
+    assert not _said(frames, "choose_payment") and "Underground Sea" in res["zones"]["battlefield"] and res["their_zones"]["life"] == 17
+
+
+def test_bridge_what_mana_may_be_spent_on_is_said(forge_worker):
+    frames, _ = _turn(forge_worker, {"battlefield": ["Eldrazi Temple"], "hand": ["Sol Ring"]}, ["Tap mana sources"], {"choose_mana": "Leave"})
+    labels = [o["label"] for o in _said(frames, "choose_mana")[0]["options"]]
+    assert labels == ["Tap for {C}{C} (spend this mana only to cast colorless Eldrazi spells or activate abilities of colorless Eldrazi)", "Tap for {C}", "Leave it untapped"]
+
+
+def test_bridge_a_loops_step_keeps_the_optional_cost_it_was_chosen_with(forge_worker):
+    frames, res = _turn(forge_worker, {"battlefield": ["Island"] * 12, "their_battlefield": ["Forest"] * 3, "hand": ["Capsize"]},
+                        ["Repeat a sequence", "with Buyback", 2], {"choose_targets": "Forest", "choose_mana": "Leave"})
+    assert res["zones"]["hand"] == ["Capsize"] and res["their_zones"]["battlefield"].count("Forest") == 1, _said(frames, "choose_action")[-1]["description"]
+
+
+def test_bridge_dice_that_cannot_be_paid_for_are_not_asked_about_for_ever(forge_worker):
+    frames, res = _turn(forge_worker, {"battlefield": ["Monitor Monitor", "Island", "Island", "Island", "Island"], "hand": ["Contact Other Plane"], "library": ["Island"] * 20},
+                        ["Cast Contact Other Plane"], {"rolling again": ("",)})
+    assert len(_said(frames, "rolling again")) == 1 and "could not pay" in _said(frames, "choose_action")[-1]["description"]

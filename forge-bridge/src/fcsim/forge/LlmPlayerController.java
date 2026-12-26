@@ -801,8 +801,14 @@ public final class LlmPlayerController extends PlayerControllerAi {
     /** The cost of a change to a roll that the pilot has just chosen. */
     @Override
     public boolean payCostDuringRoll(Cost cost, SpellAbility sa) {
-        Boolean paid = ask.asked("payCostDuringRoll", () -> ComputerUtilCost.canPayCost(cost, sa, player, true)
-                && new CostPayment(cost, sa).payCost(getCostDecisionMaker(player, sa, true, "Pay for the roll")));
+        Boolean paid = ask.asked("payCostDuringRoll", () -> {
+            boolean pays = ComputerUtilCost.canPayCost(cost, sa, player, true)
+                    && new CostPayment(cost, sa).payCost(getCostDecisionMaker(player, sa, true, "Pay for the roll"));
+            if (!pays) {
+                ask.underway.tell("You could not pay " + inWords(cost, sa) + " to change the roll of your dice, which stays as it was.");
+            }
+            return pays;
+        });
         return paid != null ? paid : super.payCostDuringRoll(cost, sa);
     }
 

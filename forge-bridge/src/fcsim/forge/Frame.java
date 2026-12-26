@@ -3,6 +3,7 @@ package fcsim.forge;
 import com.google.gson.JsonArray;
 import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;
+import forge.game.card.Card;
 
 import java.util.HashMap;
 import java.util.HashSet;
@@ -33,6 +34,7 @@ final class Frame {
     private final JsonArray options = new JsonArray();
     /** Of an option whose label does not say it, what choosing it comes to ({@link Repeats}). */
     private final Map<Integer, String> meanings = new HashMap<>();
+    private final Map<Integer, Integer> whose = new HashMap<>();
     private String source;
     private String title;
     private String description;
@@ -77,6 +79,12 @@ final class Frame {
         return this;
     }
 
+    /** Of the last option, a card: whose it is, which its label need not say. */
+    Frame of(Card c) {
+        whose.put(options.size() - 1, c.getController() == null ? null : c.getController().getId());
+        return this;
+    }
+
     boolean hasGroups() {
         return facts.has("groups");
     }
@@ -89,13 +97,13 @@ final class Frame {
     /** What an option is known by when the question comes again. */
     Repeats.Sign sign(int index) {
         JsonObject o = option(index);
-        Repeats.Mark group = hasGroups() ? mark(facts.getAsJsonArray("groups").get(o.get("group").getAsInt()).getAsJsonObject(), null) : null;
-        return new Repeats.Sign(group, mark(o, meanings.getOrDefault(index, o.has("value") ? o.get("value").getAsString() : null)));
+        Repeats.Mark group = hasGroups() ? mark(facts.getAsJsonArray("groups").get(o.get("group").getAsInt()).getAsJsonObject(), null, null) : null;
+        return new Repeats.Sign(group, mark(o, meanings.getOrDefault(index, o.has("value") ? o.get("value").getAsString() : null), whose.get(index)));
     }
 
-    private static Repeats.Mark mark(JsonObject o, String means) {
+    private static Repeats.Mark mark(JsonObject o, String means, Integer whose) {
         String id = o.has("id") ? "id" : "card_id";
-        return new Repeats.Mark(means, o.has(id) ? o.get(id).getAsInt() : null, o.get("label").getAsString());
+        return new Repeats.Mark(means, o.has(id) ? o.get(id).getAsInt() : null, o.get("label").getAsString(), whose);
     }
 
     /** Tells the options for these items apart where their labels are the same. */

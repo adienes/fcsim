@@ -118,6 +118,36 @@ final class Questions {
     }
 
     private JsonObject send(String kind, JsonObject question) {
+        List<Card> held = underway.held; // shown untapped, as they are
+        held.forEach(c -> c.setTapped(false));
+        JsonObject req;
+        try {
+            req = request(kind, question);
+        } finally {
+            held.forEach(c -> c.setTapped(true));
+        }
+        seat.asked();
+        JsonObject answer = seat.protocol.request(req);
+        if (answer != null && answer.has("end_game")) { // the caller has what it came for: the game is over, as a draw
+            game.setGameOver(GameEndReason.Draw);
+            return null;
+        }
+        if (answer == null) {
+            seat.fellBack("bridge: no reply from the pilot");
+            return null;
+        }
+        if (answer.has("fallback_ai") && answer.get("fallback_ai").getAsBoolean()) {
+            seat.fellBack(null);
+            return null;
+        }
+        if (puzzle.replay != null) {
+            puzzle.replay.answered(answer.toString());
+        }
+        return answer;
+    }
+
+    /** The question with the game as the pilot sees it. */
+    private JsonObject request(String kind, JsonObject question) {
         JsonObject req = new JsonObject();
         req.addProperty("seat", seat.index);
         req.addProperty("seat_name", seat.name);
@@ -146,24 +176,7 @@ final class Questions {
             seat.logShown = state.get("log_size").getAsInt();
         }
         question.entrySet().forEach(e -> req.add(e.getKey(), e.getValue()));
-        seat.asked();
-        JsonObject answer = seat.protocol.request(req);
-        if (answer != null && answer.has("end_game")) { // the caller has what it came for: the game is over, as a draw
-            game.setGameOver(GameEndReason.Draw);
-            return null;
-        }
-        if (answer == null) {
-            seat.fellBack("bridge: no reply from the pilot");
-            return null;
-        }
-        if (answer.has("fallback_ai") && answer.get("fallback_ai").getAsBoolean()) {
-            seat.fellBack(null);
-            return null;
-        }
-        if (puzzle.replay != null) {
-            puzzle.replay.answered(answer.toString());
-        }
-        return answer;
+        return req;
     }
 
     private JsonObject board() {

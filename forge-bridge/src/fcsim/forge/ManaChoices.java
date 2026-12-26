@@ -35,6 +35,8 @@ final class ManaChoices {
 
     /** What the pilot keeps, by colour, of more floating mana than the cost being paid needs; null where it was not asked. */
     private Map<Byte, Integer> stays;
+    /** How much life the pilot has said to pay in place of mana, as it chose what to tap for the cost being paid; or null. */
+    private Integer withLife;
 
     ManaChoices(Questions ask, Payable payable, Sparing sparing) {
         this.ask = ask;
@@ -55,6 +57,7 @@ final class ManaChoices {
         // worked out once: that taps what convokes, and done for the question and again for the payment it tapped more (2026-12-25)
         ManaCostBeingPaid due = ComputerUtilMana.calculateManaCost(new Cost(toPay, effect), sa, player, false, 0, effect);
         Map<Byte, Integer> before = stays;
+        Integer lifeBefore = withLife;
         while (ask.puzzle.everyMana && !ask.off() && !ComputerUtilMana.canPayManaCost(new ManaCostBeingPaid(due), sa, player, effect)) {
             SpellAbility more = sacrificeFor(sa, due);
             if (more == null || !ComputerUtil.playNoStack(player, more, ask.game, false)) {
@@ -63,9 +66,12 @@ final class ManaChoices {
         }
         stays = ask.asked("what floating mana pays", () -> whatStays(toPay, due, sa, effect));
         try {
-            return sparing.without(sparing.kept(due, sa, effect), () -> ComputerUtilMana.payManaCost(due, sa, player, effect));
+            Sparing.Chosen way = sparing.kept(due, sa, effect, goes(due, sa, effect));
+            withLife = way.lifeInPlaceOfMana();
+            return sparing.without(way.kept(), () -> ComputerUtilMana.payManaCost(due, sa, player, effect));
         } finally {
             stays = before;
+            withLife = lifeBefore;
         }
     }
 
@@ -80,7 +86,8 @@ final class ManaChoices {
     /** Phyrexian mana, or {B} with K'rrik: which of it is paid with life. Forge's payer took mana wherever there was some.
      *  Null: Forge's AI says. */
     List<ManaCostShard> paidWithLife(SpellAbility sa, ManaCostBeingPaid cost, List<List<ManaCostShard>> ways) {
-        return ask.one("choose_modes", sourceName(sa), "What to pay for " + cost, spellText(sa), ways, way -> {
+        List<List<ManaCostShard>> asSaid = withLife == null ? List.of() : ways.stream().filter(way -> 2 * way.size() == withLife).toList();
+        return asSaid.size() == 1 ? asSaid.get(0) : ask.one("choose_modes", sourceName(sa), "What to pay for " + cost, spellText(sa), ways, way -> {
             ManaCostBeingPaid rest = new ManaCostBeingPaid(cost);
             way.forEach(shard -> rest.decreaseShard(shard, 1));
             String mana = rest.isPaid() ? "" : rest.toString().replace("/P}", "}");
@@ -97,7 +104,35 @@ final class ManaChoices {
         if (stays != null) {
             goes.removeIf(m -> player.getManaPool().getAmountOfColor(m.getColor()) <= stays.getOrDefault(m.getColor(), 0));
         }
-        return Collections.min(goes.isEmpty() ? choices : goes, Comparator.comparingInt(Mana::getColor).thenComparing(m -> m.getSourceCard().getName()));
+        return Collections.min(goes.isEmpty() ? choices : goes, FIRST);
+    }
+
+    private static final Comparator<Mana> FIRST = Comparator.comparingInt(Mana::getColor).thenComparing(m -> m.getSourceCard().getName());
+
+    /** The floating mana that goes to this cost: for each mana of it, one that can pay it and is not to stay. */
+    private List<Mana> goes(ManaCostBeingPaid due, SpellAbility sa, boolean effect) {
+        List<Mana> goes = new ArrayList<>();
+        ManaPool pool = player.getManaPool();
+        if (pool.totalMana() == 0) {
+            return goes;
+        }
+        ComputerUtilMana.applyManaConversions(sa, player, effect);
+        List<Mana> left = new ArrayList<>();
+        Map<Byte, Integer> keep = new TreeMap<>(stays == null ? Map.of() : stays);
+        pool.forEach(m -> {
+            if (keep.merge(m.getColor(), -1, Integer::sum) < 0 && (m.getManaAbility() == null || m.getManaAbility().meetsManaRestrictions(sa))) {
+                left.add(m);
+            }
+        });
+        List<ManaCostShard> shards = new ArrayList<>(due.getUnpaidShards());
+        shards.sort(Comparator.comparing(shard -> shard == ManaCostShard.GENERIC)); // what takes a color first
+        for (ManaCostShard shard : shards) {
+            left.stream().filter(m -> shard != ManaCostShard.X && pool.canPayForShardWithColor(shard, m.getColor())).min(FIRST).ifPresent(m -> {
+                left.remove(m);
+                goes.add(m);
+            });
+        }
+        return goes;
     }
 
     /**

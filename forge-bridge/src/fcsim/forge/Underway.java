@@ -26,6 +26,9 @@ final class Underway {
     /** In a cast with emerge or an offering, or in working out whether it could be paid for: what is sacrificed for it. */
     Card givenUp;
 
+    /** What is not to be tapped for the cost being paid, and is tapped meanwhile so that Forge's payer leaves it alone. */
+    List<Card> held = List.of();
+
     /** The triggers on their way to the stack, while they are ordered and given targets. */
     List<SpellAbility> waiting = List.of();
 

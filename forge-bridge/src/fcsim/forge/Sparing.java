@@ -5,6 +5,12 @@ import forge.ai.ComputerUtilMana;
 import forge.game.card.Card;
 import forge.game.card.CardCollection;
 import forge.game.card.CardCollectionView;
+import forge.game.cost.CostPart;
+import forge.game.cost.CostPartMana;
+import forge.game.cost.CostPayLife;
+import forge.game.cost.CostSacrifice;
+import forge.game.cost.CostTap;
+import forge.game.cost.CostTapType;
 import forge.game.mana.Mana;
 import forge.game.mana.ManaCostBeingPaid;
 import forge.game.mana.ManaPool;
@@ -28,8 +34,9 @@ import java.util.stream.Collectors;
  * rules of thumb about the colors in hand; until 2026-12-25 that was the last word, and pilots found they had paid for a creature
  * with the one blue source they meant to hold a counterspell with (61 of them said so, in 52 of 1,772 seats' games).
  *
- * What the payer would tap is compared with what else would pay, by the plays that stay possible one by one. Where one way leaves
- * all that any other does, it is taken without a question; where each leaves something the others do not, the pilot chooses.
+ * What the payer would tap is compared with what else would pay, by the plays that stay possible one by one and by what it takes
+ * beside the tapping (life, a Treasure). Where one way leaves all that any other does and takes no more, it is taken without a
+ * question; else the pilot chooses.
  */
 final class Sparing {
     private static final int MOST_PLAYS = 30;
@@ -47,43 +54,72 @@ final class Sparing {
         this.payable = payable;
     }
 
+    /** What paying takes beside tapping: life, of which so much in place of mana, and what is given up, each as often as it is. */
+    private record Toll(int life, int inPlaceOfMana, Map<String, Integer> gives) {
+        boolean noMoreThan(Toll other) {
+            return life <= other.life && gives.entrySet().stream().allMatch(e -> e.getValue() <= other.gives.getOrDefault(e.getKey(), 0));
+        }
+
+        String said() {
+            List<String> all = new ArrayList<>();
+            gives.forEach((what, n) -> all.add(what + (n > 1 ? " x" + n : "")));
+            if (life > 0) {
+                all.add("costs you " + life + " life");
+            }
+            return all.isEmpty() ? "" : " (" + String.join(", ", all) + ")";
+        }
+    }
+
     /** `kept`: what the payer may not tap; `tapped`: what it taps then; `leaves`: the plays that are still possible after it. */
-    private record Way(Set<Card> kept, Set<Card> tapped, Set<SpellAbility> leaves) {}
+    private record Way(Set<Card> kept, Set<Card> tapped, Toll toll, Set<SpellAbility> leaves) {
+        /** Whether nobody would rather have the other one. */
+        boolean isAsGoodAs(Way other) {
+            return leaves.containsAll(other.leaves) && toll.noMoreThan(other.toll);
+        }
+    }
+
+    /** What to keep from Forge's payer, and how much life the pilot said to pay in place of mana; null: it was not asked. */
+    record Chosen(Collection<Card> kept, Integer lifeInPlaceOfMana) {
+        static final Chosen NOTHING = new Chosen(List.of(), null);
+    }
 
     /** Pays with this of the player's permanents kept from Forge's payer: it does not tap what is tapped. */
     <T> T without(Collection<Card> kept, Supplier<T> pays) {
         List<Card> held = kept.stream().filter(c -> c.isInPlay() && !c.isTapped()).toList();
         held.forEach(c -> c.setTapped(true));
+        List<Card> before = ask.underway.held;
+        ask.underway.held = held;
         try {
             return pays.get();
         } finally {
+            ask.underway.held = before;
             held.forEach(c -> c.setTapped(false));
         }
     }
 
-    /** The permanents not to tap for this cost. */
-    Collection<Card> kept(ManaCostBeingPaid due, SpellAbility sa, boolean effect) {
+    /** How to pay this cost; `spent`: the floating mana that goes to it. */
+    Chosen kept(ManaCostBeingPaid due, SpellAbility sa, boolean effect, List<Mana> spent) {
         if (ask.off() || ask.puzzle.everyMana || sa.isManaAbility() || sa.isOffering() || sa.isEmerge() || due.isPaid()) {
-            return List.of();
+            return Chosen.NOTHING;
         }
         Card casting = ask.underway.casting;
         ask.underway.casting = null; // whether other plays could be paid for is no question to the pilot
         List<Way> ways;
         try {
-            ways = ask.guarded("what a cost leaves", () -> new Payment(due, sa, effect).ways());
+            ways = ask.guarded("what a cost leaves", () -> new Payment(due, sa, effect, spent).ways());
         } finally {
             ask.underway.casting = casting;
         }
         if (ways == null || ways.isEmpty()) {
-            return List.of();
+            return Chosen.NOTHING;
         }
         if (ways.size() > 1) {
             Way chosen = choose(ways, due, sa);
-            return chosen == null ? List.of() : chosen.kept;
+            return chosen == null ? Chosen.NOTHING : new Chosen(chosen.kept, chosen.toll.inPlaceOfMana);
         }
         ask.seat.did(ways.get(0).kept.isEmpty() ? "paid: as Forge's payer does, and no other way leaves something else to play"
                 : "paid: with other permanents than Forge's payer would tap, which leaves more to play");
-        return ways.get(0).kept;
+        return new Chosen(ways.get(0).kept, null);
     }
 
     private Way choose(List<Way> ways, ManaCostBeingPaid due, SpellAbility sa) {
@@ -92,11 +128,11 @@ final class Sparing {
         Frame f = new Frame();
         for (Way way : ways) {
             String leaves = way.leaves.stream().filter(p -> !inAll.contains(p)).map(this::says).distinct().collect(Collectors.joining("; "));
-            f.option("Tap " + names(way.tapped) + ": you could still " + leaves);
-            f.meaning(leaves);
+            f.option("Tap " + names(way.tapped) + way.toll.said() + (leaves.isEmpty() ? "" : ": you could still " + leaves));
+            f.meaning(leaves + way.toll.said());
         }
         return ask.guarded("choose_payment", () -> ask.pickOne("choose_payment", f.ask(Labels.sourceName(sa), "What to tap for " + Prices.symbols(due),
-                "Each way leaves you able to play something the others don't (what all of them leave is not listed).", 1, 1), ways));
+                "The ways differ in what you could still play after it, or in what they cost you (what all of them leave you is not listed).", 1, 1), ways));
     }
 
     private String says(SpellAbility play) {
@@ -116,17 +152,19 @@ final class Sparing {
         private final ManaCostBeingPaid due;
         private final SpellAbility sa;
         private final boolean effect;
+        private final List<Mana> spent;
         private final CardCollection sources = new CardCollection();
         private List<SpellAbility> others;
 
-        Payment(ManaCostBeingPaid due, SpellAbility sa, boolean effect) {
+        Payment(ManaCostBeingPaid due, SpellAbility sa, boolean effect, List<Mana> spent) {
+            this.spent = spent;
             this.due = due;
             this.sa = sa;
             this.effect = effect;
             player.getCardsIn(ZoneType.Battlefield).stream().filter(c -> !c.isTapped() && !c.getManaAbilities().isEmpty()).forEach(sources::add);
         }
 
-        /** The ways to pay of which none leaves all that another does; the payer's own first, if it is one of them. */
+        /** The ways to pay of which none is as good as another; the payer's own first, if it is one of them. */
         List<Way> ways() {
             Way usual = keeping(Set.of());
             if (usual == null || usual.tapped.isEmpty() || usual.tapped.containsAll(sources)) {
@@ -155,12 +193,12 @@ final class Sparing {
             return ways.size() > MOST_WAYS ? ways.subList(0, MOST_WAYS) : ways;
         }
 
-        /** Whether it leaves something that none of the others does; those that leave less than it are dropped. */
+        /** Whether none of the others is as good; those than which it is no worse are dropped. */
         private boolean add(List<Way> ways, Way way) {
-            if (way == null || ways.stream().anyMatch(other -> other.leaves.containsAll(way.leaves))) {
+            if (way == null || ways.stream().anyMatch(other -> other.isAsGoodAs(way))) {
                 return false;
             }
-            ways.removeIf(other -> way.leaves.containsAll(other.leaves));
+            ways.removeIf(way::isAsGoodAs);
             ways.add(way);
             return true;
         }
@@ -171,29 +209,49 @@ final class Sparing {
         }
 
         private Way keeping(Set<Card> kept) {
-            Set<Card> tapped = tappedFor(due, sa, effect, kept);
-            return tapped == null ? null : new Way(kept, tapped, Set.of());
+            return without(kept, () -> {
+                List<SpellAbility> used = ComputerUtilMana.getManaAbilitiesToPayCost(new ManaCostBeingPaid(due), sa, player, effect);
+                if (used == null) {
+                    return null;
+                }
+                // Urza taps other permanents for mana, and which is not known before it is paid: nothing can be said of what that leaves
+                if (used.stream().anyMatch(ma -> ma.getPayCosts() != null && ma.getPayCosts().hasSpecificCostType(CostTapType.class))) {
+                    return null;
+                }
+                Set<Card> tapped = new LinkedHashSet<>();
+                used.forEach(ma -> tapped.add(ma.getHostCard()));
+                return new Way(kept, tapped, toll(used, 2 * ComputerUtilMana.getLeastPaidWithLife(new ManaCostBeingPaid(due), sa, player, effect).size()), Set.of());
+            });
+        }
+
+        private Toll toll(List<SpellAbility> used, int inPlaceOfMana) {
+            int life = inPlaceOfMana;
+            Map<String, Integer> gives = new LinkedHashMap<>();
+            for (SpellAbility ma : used) {
+                String name = ma.getHostCard().getName();
+                life += ManaAbilities.damage(ma, player);
+                for (CostPart part : ma.getPayCosts() == null ? List.<CostPart>of() : ma.getPayCosts().getCostParts()) {
+                    if (part instanceof CostPayLife) {
+                        life += part.getAbilityAmount(ma);
+                    } else if (!(part instanceof CostTap || part instanceof CostPartMana)) {
+                        gives.merge(part instanceof CostSacrifice && part.payCostFromSource() ? "sacrifices " + name : name + ": " + part, 1, Integer::sum);
+                    }
+                }
+            }
+            return new Toll(life, inPlaceOfMana, gives);
         }
 
         private Way leaving(Way way) {
             if (way == null) {
                 return null;
             }
-            List<Mana> spent = floatingSpent();
             ManaPool pool = player.getManaPool();
             spent.forEach(pool::removeManaNoEvent);
             try {
-                return new Way(way.kept, way.tapped, without(way.tapped, () -> others.stream().filter(payable::now).collect(Collectors.toCollection(LinkedHashSet::new))));
+                return new Way(way.kept, way.tapped, way.toll, without(way.tapped, () -> others.stream().filter(payable::now).collect(Collectors.toCollection(LinkedHashSet::new))));
             } finally {
                 spent.forEach(pool::addManaNoEvent);
             }
-        }
-
-        /** Of the floating mana, about what goes to this cost: all of it, or as much as the cost takes. */
-        private List<Mana> floatingSpent() {
-            List<Mana> floats = new ArrayList<>();
-            player.getManaPool().forEach(floats::add);
-            return floats.subList(0, Math.min(floats.size(), due.getConvertedManaCost()));
         }
 
         /** What to keep so that another play stays possible: what it would be paid with, with or without regard to this cost. */

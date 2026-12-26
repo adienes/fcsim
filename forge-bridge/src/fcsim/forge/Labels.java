@@ -91,6 +91,7 @@ final class Labels {
     JsonObject cardOption(Frame f, Card c, boolean withText) {
         String cost = c.getManaCost() != null && !c.getManaCost().isNoCost() ? " " + c.getManaCost() : "";
         JsonObject o = f.option(card(c) + cost + " — " + c.getType());
+        f.of(c);
         o.addProperty("id", c.getId());
         o.addProperty("mana_value", c.getCMC());
         if (withText) {

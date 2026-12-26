@@ -22,6 +22,8 @@ import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
+import java.util.regex.Matcher;
+import java.util.regex.Pattern;
 
 /**
  * Mana made ahead of what it is for, from the sources the pilot says: one question, with what each source can make or to leave it.
@@ -153,8 +155,8 @@ final class ManaMaking {
 
     private List<Way> waysOf(SpellAbility ma) {
         int damage = ManaAbilities.damage(ma, player);
-        String hurts = damage <= 0 ? "" : " (" + damage + " damage to you)";
         AbilityManaPart part = ma.getManaPart();
+        String hurts = onlyFor(ma, part) + (damage <= 0 ? "" : " (" + damage + " damage to you)");
         int amount = ma.amountOfManaGenerated(false);
         if (amount <= 0 || damage >= player.getLife()) {
             return List.of();
@@ -171,6 +173,17 @@ final class ManaMaking {
         }
         return colors.stream().filter(m -> !m.isBlank()).map(m -> new Way(ma, m, times(m, amount) + hurts, amount)).toList();
     }
+
+    /** What its mana may be spent on, as the card has it, or nothing. */
+    private static String onlyFor(SpellAbility ma, AbilityManaPart part) {
+        if (part.getManaRestrictions() == null || part.getManaRestrictions().isEmpty()) {
+            return "";
+        }
+        Matcher said = ONLY.matcher(String.valueOf(ma.getDescription()));
+        return " (" + (said.find() ? StateSerializer.clip(said.group().substring(0, 1).toLowerCase() + said.group().substring(1), 160) : "to be spent on some things only") + ")";
+    }
+
+    private static final Pattern ONLY = Pattern.compile("Spend this mana only [^.\\n]*");
 
     private static String times(String mana, int amount) {
         return amount > 5 ? amount + " x {" + mana + "}" : ("{" + mana + "}").repeat(amount);

@@ -102,7 +102,7 @@ final class Plays {
         String itself = key(paid);
         all.removeIf(sa -> sa.isManaAbility() || sa.isLandAbility() || sa.getPayCosts() == null || sa.getHostCard().equals(casting)
                 || !sa.getPayCosts().hasManaCost() && !sa.getPayCosts().hasTapCost()
-                || key(sa).equals(itself) || !seen.add(Alike.key(sa.getHostCard()) + key(sa).replaceFirst("^\\d+", "")));
+                || key(sa).equals(itself) || !seen.add(Alike.key(sa.getHostCard()) + ofItsCard(sa)));
         return all;
     }
 
@@ -115,6 +115,11 @@ final class Plays {
     }
 
     private static String key(SpellAbility sa) {
+        return (sa.getHostCard() != null ? String.valueOf(sa.getHostCard().getId()) : "none") + "::" + ofItsCard(sa);
+    }
+
+    /** Which play of its card it is: also with which optional and alternative costs, of which its description says nothing. */
+    static String ofItsCard(SpellAbility sa) {
         StringBuilder costs = new StringBuilder();
         for (OptionalCost oc : sa.getOptionalCosts()) {
             costs.append('+').append(oc.name());
@@ -122,8 +127,7 @@ final class Plays {
         if (sa.getAlternativeCost() != null) {
             costs.append("+alt:").append(sa.getAlternativeCost().name());
         }
-        return (sa.getHostCard() != null ? String.valueOf(sa.getHostCard().getId()) : "none") + "::"
-                + (sa.isLandAbility() ? "LAND" : sa.isSpell() ? "SPELL" : "ACT") + "::" + describe(sa) + costs;
+        return (sa.isLandAbility() ? "LAND" : sa.isSpell() ? "SPELL" : "ACT") + "::" + describe(sa) + costs;
     }
 
     static String describe(SpellAbility sa) {
