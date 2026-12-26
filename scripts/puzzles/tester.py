@@ -59,11 +59,12 @@ def longest(book: list[dict]) -> str:
     return " > ".join(said)[:900]
 
 
-def steps(book, looked, most=14):
+def steps(book, looked, unsure, most=14):
     """The strategy against the defence that asks most of it: each decision with how many of its answers keep the win."""
     lines = []
     for at, (of, lose, trap) in sorted(looked.items())[:most]:
-        lines.append(f"  - {book[at]['ask'][3] or '?'}: \"{book[at]['say'][:110]}\"; of {of} answers {lose} lose" + (f", {trap} of them would win if the opponent did nothing" if trap else ""))
+        lines.append(f"  - {book[at]['ask'][3] or '?'}: \"{book[at]['say'][:110]}\"; of {of} answers {lose} lose" + (f", {trap} of them would win if the opponent did nothing" if trap else "")
+                     + (f"; {unsure[at]} not decided" if unsure.get(at) else ""))
     return longest(book), lines
 
 
@@ -200,12 +201,14 @@ def main() -> None:
                 return print("WON", took, "but too big to look into:", exc)
             sure = check_book(w, design["position"], 0, m.book)
             told = m.told()
-            longest, lines = steps(m.book, m.looked)
+            longest, lines = steps(m.book, m.looked, m.unsure)
             if not sure[0]:
                 return print("WON", took, "but the strategy did not hold when played out:", sure[1][:300])
             print(f"WON {took}. Difficulty {told['score']:.0f}: {told['decisions']} decisions, {told['losing']} of which can lose the game, "
                   f"{told['trapped']} have natural answers that only a good defence beats; "
                   f"{told['plays']} plays; {told['first'][0]} of {told['first'][1]} first moves keep the win; the next play depends on the opponent in {told['forks']} places.")
+            if told["unsure"]:
+                print(f"{told['unsure']} answers were not decided and count as if they kept the win, so it is at least this hard.")
             print("One way it goes:", longest)
             print("Decisions looked into:", *lines, sep="\n")
             row |= {"book": m.book, "measure": told,

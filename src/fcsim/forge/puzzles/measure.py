@@ -69,9 +69,10 @@ class Measure:
     on_theme: bool
     book: list[dict]
     looked: dict[int, tuple[int, int, int]]
+    unsure: dict[int, int]  # by page, how many answers it could not tell of: a crowded board scores low since most are, not since it is easy
 
     def told(self) -> dict:
-        found = {**self.way, "first": list(self.first), "pages": len(self.book)}
+        found = {**self.way, "first": list(self.first), "pages": len(self.book), "unsure": sum(self.unsure.values())}
         return {"score": score_of(found), **found}
 
     @property
@@ -92,6 +93,7 @@ def measure(search: Search, key: Collection[str] | None, most: int = 40, looked:
     book, places = tree.strategy()
     mine = [k for k in tree.pages() if tree.nodes[k].mine]
     seen: dict[int, tuple[int, int, int]] = {}
+    unsure: dict[int, int] = {}
     for n, at in enumerate([k for k in mine if len(tree.nodes[k].replies) > 1][:most]):
         node = tree.nodes[at]
         try:
@@ -108,6 +110,7 @@ def measure(search: Search, key: Collection[str] | None, most: int = 40, looked:
             except (OutOfBudget, TooWide):
                 pass
         seen[places[at]] = (len(values), len(losing), traps)
+        unsure[places[at]] = sum(v is None for v in values)
     root = tree.nodes[tree.root]
     first = [tree.known(root, i) is not False for i in range(len(root.then))] if root.mine else []
-    return Measure(hardest_way(book, seen), (sum(first), len(first)), key is None or on_theme(search, key), book, seen)
+    return Measure(hardest_way(book, seen), (sum(first), len(first)), key is None or on_theme(search, key), book, seen, unsure)

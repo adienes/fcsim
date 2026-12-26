@@ -950,6 +950,17 @@ def test_designs_are_proved_and_measured_from_their_files(tmp_path):
     assert "measure" not in none and "no such card: Shockingly" in made_up["result"]
 
 
+def test_what_could_not_be_decided_is_told_apart_from_what_wins(worker, tmp_path):
+    """"0 of 8 lose" was said of a board where one answer won: the other seven had only not been settled in time (2026-12-26)."""
+    from fcsim.forge.puzzles.measure import measure
+    from fcsim.forge.puzzles.search import Search
+
+    search = Search(worker, position_of(tmp_path, {"battlefield": ["Mountain"], "hand": ["Shock"]}, {"life": 2, "hand": []}), 0, max_seconds=30)
+    assert search.solve()
+    assert measure(search, None, games=0).told()["unsure"] == 1  # to pass, which wins too: Shock can wait for the second main phase
+    assert measure(search, None).told()["unsure"] == 0
+
+
 def test_blockers_that_are_alike_are_counted_once_and_no_block_is_left_out():
     """Three alike and two alike, with seven things each may do, were 16,807 ways to block and given up as too many (Pauper Puzzles 11, 2026-12-25)."""
     import random
