@@ -35,34 +35,16 @@ SESSION_TURNS = 20
 
 
 def extract_json_object(text: str) -> dict | None:
-    """Extract a JSON object from raw text, stripping markdown code fences if present."""
+    """The JSON object in a reply: the whole of it, what a markdown fence holds, or from the first brace to the last."""
     raw = (text or "").strip()
-    if not raw:
-        return None
-    for candidate in (raw,):
+    fenced = _FENCE_RE.search(raw)
+    for candidate in (raw, fenced[1] if fenced else "", raw[raw.find("{"):raw.rfind("}") + 1]):
         try:
-            obj = json.loads(candidate)
-            if isinstance(obj, dict):
-                return obj
+            found = json.loads(candidate)
         except ValueError:
-            pass
-    m = _FENCE_RE.search(raw)
-    if m:
-        try:
-            obj = json.loads(m.group(1).strip())
-            if isinstance(obj, dict):
-                return obj
-        except ValueError:
-            pass
-    start = raw.find("{")
-    end = raw.rfind("}")
-    if start != -1 and end > start:
-        try:
-            obj = json.loads(raw[start : end + 1])
-            if isinstance(obj, dict):
-                return obj
-        except ValueError:
-            pass
+            continue
+        if isinstance(found, dict):
+            return found
     return None
 
 
