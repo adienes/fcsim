@@ -1,0 +1,400 @@
+{
+ "id": "let-the-dog-off-the-leash-277f9",
+ "scored": "won if the game is won before an opponent takes a turn, or by its draw from an empty library",
+ "to_move": "Lazav",
+ "commander": [
+  "Lazav, Dimir Mastermind"
+ ],
+ "theme": "Let the Dog Off the Leash",
+ "shown": {
+  "hands": true,
+  "library": true
+ },
+ "view": {
+  "turn": 1,
+  "round": 6,
+  "phase": "MAIN1",
+  "active_player": "Lazav",
+  "priority_player": "Lazav",
+  "viewer": "Lazav",
+  "is_your_turn": true,
+  "players": [
+   {
+    "name": "Lazav",
+    "life": 20,
+    "alive": true,
+    "hand_count": 1,
+    "library_count": 2,
+    "lands_played_this_turn": 0,
+    "max_land_plays": 1,
+    "command_zone": [
+     {
+      "id": 11,
+      "name": "Lazav, Dimir Mastermind",
+      "mana_cost": "{U}{U}{B}{B}",
+      "mana_value": 4,
+      "types": "Legendary Creature - Shapeshifter",
+      "is_commander": true,
+      "times_cast": 4,
+      "text": "Hexproof\\nWhenever a creature card is put into an opponent's graveyard from anywhere, you may have Lazav, Dimir Mastermind become a copy of that card, except its name is Lazav, Dimir Mastermind, it's legendary in addition to its other types, and it has hexproof and this ability."
+     }
+    ],
+    "battlefield": [
+     {
+      "id": 4,
+      "name": "Mortis Dogs",
+      "types": "Creature - Phyrexian Dog",
+      "text": "Whenever Mortis Dogs attacks, it gets +2/+0 until end of turn.\\nWhen Mortis Dogs dies, target player loses life equal to its power.",
+      "power": 2,
+      "toughness": 2
+     },
+     {
+      "id": 5,
+      "name": "Belle of the Brawl",
+      "types": "Creature - Human Knight",
+      "text": "Menace (This creature can't be blocked except by two or more creatures.)\\nWhenever Belle of the Brawl attacks, other Knights you control get +1/+0 until end of turn.",
+      "power": 3,
+      "toughness": 2,
+      "keywords": [
+       "Menace"
+      ]
+     },
+     {
+      "id": 6,
+      "name": "Blighted Shaman",
+      "types": "Creature - Human Cleric Shaman",
+      "text": "{T}, Sacrifice a Swamp: Target creature gets +1/+1 until end of turn.\\n{T}, Sacrifice a creature: Target creature gets +2/+2 until end of turn.",
+      "power": 1,
+      "toughness": 1
+     },
+     {
+      "id": 7,
+      "name": "Swamp",
+      "types": "Basic Land - Swamp",
+      "text": "({T}: Add {B}.)"
+     },
+     {
+      "id": 8,
+      "name": "Swamp",
+      "types": "Basic Land - Swamp",
+      "text": "({T}: Add {B}.)"
+     },
+     {
+      "id": 9,
+      "name": "Swamp",
+      "types": "Basic Land - Swamp",
+      "text": "({T}: Add {B}.)"
+     },
+     {
+      "id": 10,
+      "name": "Swamp",
+      "types": "Basic Land - Swamp",
+      "text": "({T}: Add {B}.)"
+     }
+    ],
+    "lands_total": 4,
+    "lands_untapped": 4,
+    "mana_available": 4,
+    "mana_sources": [
+     "Swamp: {T}: Add {B}.",
+     "Swamp: {T}: Add {B}.",
+     "Swamp: {T}: Add {B}.",
+     "Swamp: {T}: Add {B}."
+    ],
+    "graveyard": [],
+    "graveyard_count": 0,
+    "known_library": [
+     {
+      "name": "Swamp",
+      "from_top": 1
+     },
+     {
+      "name": "Swamp",
+      "from_bottom": 1
+     }
+    ]
+   },
+   {
+    "name": "Tymna the Weaver",
+    "life": 13,
+    "alive": true,
+    "hand_count": 0,
+    "library_count": 2,
+    "lands_played_this_turn": 0,
+    "max_land_plays": 1,
+    "command_zone": [
+     {
+      "id": 20,
+      "name": "Tymna the Weaver",
+      "mana_cost": "{1}{W}{B}",
+      "mana_value": 3,
+      "types": "Legendary Creature - Human Cleric",
+      "is_commander": true,
+      "times_cast": 4,
+      "text": "Lifelink\\nAt the beginning of each of your postcombat main phases, you may pay X life, where X is the number of opponents that were dealt combat damage this turn. If you do, draw X cards.\\nPartner (You can have two commanders if both have partner.)"
+     }
+    ],
+    "battlefield": [
+     {
+      "id": 16,
+      "name": "Sanctuary Wall",
+      "types": "Artifact Creature - Wall",
+      "text": "Defender\\n{2}{W}, {T}: Tap target creature. You may put a stun counter on it. If you do, put a stun counter on Sanctuary Wall. (If a permanent with a stun counter would become untapped, remove one from it instead.)",
+      "power": 0,
+      "toughness": 4,
+      "keywords": [
+       "Defender"
+      ]
+     },
+     {
+      "id": 17,
+      "name": "Plains",
+      "types": "Basic Land - Plains",
+      "text": "({T}: Add {W}.)",
+      "tapped": true
+     },
+     {
+      "id": 18,
+      "name": "Plains",
+      "types": "Basic Land - Plains",
+      "text": "({T}: Add {W}.)",
+      "tapped": true
+     },
+     {
+      "id": 19,
+      "name": "Plains",
+      "types": "Basic Land - Plains",
+      "text": "({T}: Add {W}.)",
+      "tapped": true
+     }
+    ],
+    "lands_total": 3,
+    "lands_untapped": 0,
+    "mana_available": 0,
+    "graveyard": [],
+    "graveyard_count": 0
+   }
+  ],
+  "hand": [
+   {
+    "id": 1,
+    "name": "Nocturnal Raid",
+    "mana_cost": "{2}{B}{B}",
+    "mana_value": 4,
+    "types": "Instant",
+    "oracle_text": "Black creatures get +2/+0 until end of turn."
+   }
+  ],
+  "stack": [],
+  "recent_log": [],
+  "log_size": 3
+ },
+ "kind": {
+  "opponents": 1,
+  "their_life": {
+   "Tymna the Weaver": 13
+  },
+  "won_by": [
+   "combat damage"
+  ],
+  "plays": 3,
+  "questions": 6,
+  "extra_turns": 0,
+  "shuffles": 0,
+  "attack_wins": "no",
+  "forge_ai_wins_unopposed": true,
+  "random_wins_unopposed": "1/20"
+ },
+ "measure": {
+  "score": 38.6,
+  "bits": 13.3,
+  "decisions": 10,
+  "losing": 9,
+  "trapped": 5,
+  "plays": 2,
+  "forks": 0,
+  "first": [
+   3,
+   4
+  ],
+  "pages": 11,
+  "unsure": 1
+ },
+ "proof": {
+  "book": [
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Nocturnal Raid {2}{B}{B}",
+    "of": 4,
+    "then": 1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 2
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority (go on to the next step)",
+    "of": 3,
+    "then": 3
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Belle of the Brawl 5/2 [Menace]: Attack Tymna the Weaver, 13 life, 1 untapped creature(s) / Blighted Shaman 3/1: Don't attack / Mortis Dogs 4/2: Attack Tymna the Weaver, 13 life, 1 untapped creature(s)",
+    "of": 8,
+    "then": 4
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "",
+     "Order your simultaneous triggers: list all of them, the first to resolve first",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Mortis Dogs (trigger) / Belle of the Brawl (trigger)",
+    "of": 2,
+    "then": 5
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 6
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Activate Blighted Shaman: {T}, Sacrifice a creature: Target creature gets +2/+2 until end of turn.",
+    "of": 3,
+    "then": 7
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Blighted Shaman",
+     "Choose targets",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Belle of the Brawl 5/2 (yours, Battlefield)",
+    "of": 4,
+    "then": 8
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "Blighted Shaman",
+     "Sacrifice 1 to pay: Sacrifice a creature",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Mortis Dogs {3}{B} — Creature - Phyrexian Dog",
+    "of": 3,
+    "then": 9
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Mortis Dogs",
+     "Choose targets",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Tymna the Weaver, 13 life",
+    "of": 2,
+    "then": 10
+   },
+   {
+    "ask": [
+     "declare_blockers",
+     "",
+     "Declare blockers: one choice for each creature that can block",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Sanctuary Wall 0/4 [Defender]: Block Lazav's Belle of the Brawl 7/4 [Menace] (attacking you)": -1,
+     "Sanctuary Wall 0/4 [Defender]: Don't block": -1
+    }
+   }
+  ],
+  "cards": [
+   "Blighted Shaman",
+   "Nocturnal Raid"
+  ],
+  "library": "shown",
+  "runs": 6,
+  "opponents_questions": 1,
+  "whole": true
+ },
+ "source": {
+  "designed": "Let the Dog Off the Leash",
+  "by": "0005-claude-sonnet-5-6-low"
+ },
+ "position": {
+  "names": [
+   "Lazav",
+   "Tymna the Weaver"
+  ],
+  "round": 6,
+  "board": [
+   "activeplayer=p0",
+   "activephase=MAIN1",
+   "p0life=20",
+   "p0battlefield=Mortis Dogs;Belle of the Brawl;Blighted Shaman;Swamp;Swamp;Swamp;Swamp",
+   "p0hand=Nocturnal Raid",
+   "p0graveyard=",
+   "p0library=Swamp;Swamp",
+   "p0exile=",
+   "p1life=13",
+   "p1battlefield=Sanctuary Wall;Plains|Tapped;Plains|Tapped;Plains|Tapped",
+   "p1hand=",
+   "p1graveyard=",
+   "p1library=Plains;Plains",
+   "p1exile=",
+   "p0command=Lazav, Dimir Mastermind|IsCommander",
+   "p1command=Tymna the Weaver|IsCommander"
+  ],
+  "copies": [],
+  "commander_damage": [],
+  "commander_casts": [
+   {
+    "owner": 0,
+    "commander": "Lazav, Dimir Mastermind",
+    "n": 4
+   },
+   {
+    "owner": 1,
+    "commander": "Tymna the Weaver",
+    "n": 4
+   }
+  ]
+ }
+}

@@ -1,0 +1,466 @@
+{
+ "id": "two-visions-96625",
+ "scored": "won if the game is won before an opponent takes a turn, or by its draw from an empty library",
+ "to_move": "Brago",
+ "commander": [
+  "Brago, King Eternal"
+ ],
+ "theme": "Two Visions",
+ "shown": {
+  "hands": true,
+  "library": true
+ },
+ "view": {
+  "turn": 1,
+  "round": 6,
+  "phase": "MAIN1",
+  "active_player": "Brago",
+  "priority_player": "Brago",
+  "viewer": "Brago",
+  "is_your_turn": true,
+  "players": [
+   {
+    "name": "Brago",
+    "life": 20,
+    "alive": true,
+    "hand_count": 0,
+    "library_count": 2,
+    "lands_played_this_turn": 0,
+    "max_land_plays": 1,
+    "command_zone": [
+     {
+      "id": 9,
+      "name": "Brago, King Eternal",
+      "mana_cost": "{2}{W}{U}",
+      "mana_value": 4,
+      "types": "Legendary Creature - Spirit Noble",
+      "is_commander": true,
+      "times_cast": 4,
+      "text": "Flying\\nWhenever Brago, King Eternal deals combat damage to a player, exile any number of target nonland permanents you control, then return those cards to the battlefield under their owner's control."
+     }
+    ],
+    "battlefield": [
+     {
+      "id": 3,
+      "name": "Akroma, Vision of Ixidor",
+      "types": "Legendary Creature - Angel",
+      "text": "Flying, first strike, vigilance, trample\\nAt the beginning of each combat, until end of turn, each other creature you control gets +1/+1 if it has flying, +1/+1 if it has first strike, and so on for double strike, deathtouch, haste, hexproof, indestructible, lifelink, menace, protection, reach, trample, vigilance, and partner.\\nPartner",
+      "power": 6,
+      "toughness": 6,
+      "keywords": [
+       "Flying",
+       "First Strike",
+       "Vigilance",
+       "Trample",
+       "Partner"
+      ]
+     },
+     {
+      "id": 4,
+      "name": "Impossible Man",
+      "types": "Legendary Creature - Alien Shapeshifter",
+      "text": "Flying\\n{2}{U}: Impossible Man becomes a copy of another target permanent until end of turn, except his name is Impossible Man.",
+      "power": 1,
+      "toughness": 4,
+      "keywords": [
+       "Flying"
+      ]
+     },
+     {
+      "id": 5,
+      "name": "Maned Serval",
+      "types": "Creature - Cat",
+      "text": "Vigilance",
+      "power": 1,
+      "toughness": 4,
+      "keywords": [
+       "Vigilance"
+      ]
+     },
+     {
+      "id": 6,
+      "name": "Island",
+      "types": "Basic Land - Island",
+      "text": "({T}: Add {U}.)"
+     },
+     {
+      "id": 7,
+      "name": "Island",
+      "types": "Basic Land - Island",
+      "text": "({T}: Add {U}.)"
+     },
+     {
+      "id": 8,
+      "name": "Island",
+      "types": "Basic Land - Island",
+      "text": "({T}: Add {U}.)"
+     }
+    ],
+    "lands_total": 3,
+    "lands_untapped": 3,
+    "mana_available": 3,
+    "mana_sources": [
+     "Island: {T}: Add {U}.",
+     "Island: {T}: Add {U}.",
+     "Island: {T}: Add {U}."
+    ],
+    "graveyard": [],
+    "graveyard_count": 0,
+    "known_library": [
+     {
+      "name": "Island",
+      "from_top": 1
+     },
+     {
+      "name": "Island",
+      "from_bottom": 1
+     }
+    ]
+   },
+   {
+    "name": "Lathril",
+    "life": 10,
+    "alive": true,
+    "hand_count": 0,
+    "library_count": 3,
+    "lands_played_this_turn": 0,
+    "max_land_plays": 1,
+    "command_zone": [
+     {
+      "id": 16,
+      "name": "Lathril, Blade of the Elves",
+      "mana_cost": "{2}{B}{G}",
+      "mana_value": 4,
+      "types": "Legendary Creature - Elf Noble",
+      "is_commander": true,
+      "times_cast": 4,
+      "text": "Menace\\nWhenever Lathril, Blade of the Elves deals combat damage to a player, create that many 1/1 green Elf Warrior creature tokens.\\n{T}, Tap ten untapped Elves you control: Each opponent loses 10 life and you gain 10 life."
+     }
+    ],
+    "battlefield": [
+     {
+      "id": 15,
+      "name": "Suntail Hawk",
+      "types": "Creature - Bird",
+      "text": "Flying",
+      "power": 1,
+      "toughness": 1,
+      "keywords": [
+       "Flying"
+      ]
+     }
+    ],
+    "lands_total": 0,
+    "lands_untapped": 0,
+    "mana_available": 0,
+    "graveyard": [],
+    "graveyard_count": 0
+   },
+   {
+    "name": "Sisay",
+    "life": 9,
+    "alive": true,
+    "hand_count": 0,
+    "library_count": 3,
+    "lands_played_this_turn": 0,
+    "max_land_plays": 1,
+    "command_zone": [
+     {
+      "id": 23,
+      "name": "Sisay, Weatherlight Captain",
+      "mana_cost": "{2}{W}",
+      "mana_value": 3,
+      "types": "Legendary Creature - Human Soldier",
+      "is_commander": true,
+      "times_cast": 4,
+      "text": "Sisay, Weatherlight Captain gets +1/+1 for each color among other legendary permanents you control.\\n{W}{U}{B}{R}{G}: Search your library for a legendary permanent card with mana value less than Sisay's power, put that card onto the battlefield, then shuffle."
+     }
+    ],
+    "battlefield": [
+     {
+      "id": 22,
+      "name": "Wind Drake",
+      "types": "Creature - Drake",
+      "text": "Flying",
+      "power": 2,
+      "toughness": 2,
+      "keywords": [
+       "Flying"
+      ]
+     }
+    ],
+    "lands_total": 0,
+    "lands_untapped": 0,
+    "mana_available": 0,
+    "graveyard": [],
+    "graveyard_count": 0
+   },
+   {
+    "name": "Tymna the Weaver",
+    "life": 3,
+    "alive": true,
+    "hand_count": 0,
+    "library_count": 3,
+    "lands_played_this_turn": 0,
+    "max_land_plays": 1,
+    "command_zone": [
+     {
+      "id": 30,
+      "name": "Tymna the Weaver",
+      "mana_cost": "{1}{W}{B}",
+      "mana_value": 3,
+      "types": "Legendary Creature - Human Cleric",
+      "is_commander": true,
+      "times_cast": 4,
+      "text": "Lifelink\\nAt the beginning of each of your postcombat main phases, you may pay X life, where X is the number of opponents that were dealt combat damage this turn. If you do, draw X cards.\\nPartner (You can have two commanders if both have partner.)"
+     }
+    ],
+    "battlefield": [
+     {
+      "id": 29,
+      "name": "Kraken Hatchling",
+      "types": "Creature - Kraken",
+      "tapped": true,
+      "power": 0,
+      "toughness": 4
+     }
+    ],
+    "lands_total": 0,
+    "lands_untapped": 0,
+    "mana_available": 0,
+    "graveyard": [],
+    "graveyard_count": 0
+   }
+  ],
+  "hand": [],
+  "stack": [],
+  "recent_log": [],
+  "log_size": 3
+ },
+ "kind": {
+  "opponents": 3,
+  "their_life": {
+   "Lathril": 10,
+   "Sisay": 9,
+   "Tymna the Weaver": 3
+  },
+  "won_by": [
+   "combat damage"
+  ],
+  "plays": 2,
+  "questions": 2,
+  "extra_turns": 0,
+  "shuffles": 0,
+  "attack_wins": "no",
+  "forge_ai_wins_unopposed": false,
+  "random_wins_unopposed": "0/20"
+ },
+ "measure": {
+  "score": 19.1,
+  "bits": 14.3,
+  "decisions": 5,
+  "losing": 4,
+  "trapped": 0,
+  "plays": 1,
+  "forks": 3,
+  "first": [
+   2,
+   2
+  ],
+  "pages": 10,
+  "unsure": 1
+ },
+ "proof": {
+  "book": [
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Activate Impossible Man: {2}{U}: CARDNAME becomes a copy of another target permanent until end of turn, except his name is Impossible Man.",
+    "of": 2,
+    "then": 1
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Impossible Man",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Akroma, Vision of Ixidor 6/6 (yours, Battlefield)",
+    "of": 6,
+    "then": 2
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Akroma, Vision of Ixidor 11/11 [First Strike, Flying, Partner, Trample, Vigilance]: Attack Sisay, 9 life, 1 untapped creature(s) / Impossible Man 11/11 [First Strike, Flying, Partner, Trample, Vigilance]: Attack Lathril, 10 life, 1 untapped creature(s) / Maned Serval 3/6 [Vigilance]: Attack Tymna the Weaver, 3 life, 0 untapped creature(s)",
+    "of": 60,
+    "then": 3
+   },
+   {
+    "ask": [
+     "declare_blockers",
+     "",
+     "Declare blockers: one choice for each creature that can block",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Suntail Hawk 1/1 [Flying]: Block Brago's Impossible Man 11/11 [First Strike, Flying, Partner, Trample, Vigilance] (attacking you)": 4,
+     "Suntail Hawk 1/1 [Flying]: Don't block": 8
+    }
+   },
+   {
+    "ask": [
+     "declare_blockers",
+     "",
+     "Declare blockers: one choice for each creature that can block",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Wind Drake 2/2 [Flying]: Block Brago's Akroma, Vision of Ixidor 11/11 [First Strike, Flying, Partner, Trample, Vigilance] (attacking you)": 5,
+     "Wind Drake 2/2 [Flying]: Don't block": 7
+    }
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Akroma, Vision of Ixidor",
+     "Combat damage: 11 to divide. How much tramples over to Sisay, 9 life?",
+     "COMBAT_FIRST_STRIKE_DAMAGE"
+    ],
+    "say": "9",
+    "of": 10,
+    "then": 6
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Impossible Man",
+     "Combat damage: 11 to divide. How much tramples over to Lathril, 10 life?",
+     "COMBAT_FIRST_STRIKE_DAMAGE"
+    ],
+    "say": "10",
+    "of": 11,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Impossible Man",
+     "Combat damage: 11 to divide. How much tramples over to Lathril, 10 life?",
+     "COMBAT_FIRST_STRIKE_DAMAGE"
+    ],
+    "say": "10",
+    "of": 11,
+    "then": -1
+   },
+   {
+    "ask": [
+     "declare_blockers",
+     "",
+     "Declare blockers: one choice for each creature that can block",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Wind Drake 2/2 [Flying]: Block Brago's Akroma, Vision of Ixidor 11/11 [First Strike, Flying, Partner, Trample, Vigilance] (attacking you)": 9,
+     "Wind Drake 2/2 [Flying]: Don't block": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Akroma, Vision of Ixidor",
+     "Combat damage: 11 to divide. How much tramples over to Sisay, 9 life?",
+     "COMBAT_FIRST_STRIKE_DAMAGE"
+    ],
+    "say": "9",
+    "of": 10,
+    "then": -1
+   }
+  ],
+  "cards": [
+   "Impossible Man"
+  ],
+  "library": "shown",
+  "runs": 12,
+  "opponents_questions": 3,
+  "whole": true
+ },
+ "source": {
+  "designed": "Two Visions",
+  "by": "0007-claude-sonnet-5-6-medium"
+ },
+ "position": {
+  "names": [
+   "Brago",
+   "Lathril",
+   "Sisay",
+   "Tymna the Weaver"
+  ],
+  "round": 6,
+  "board": [
+   "activeplayer=p0",
+   "activephase=MAIN1",
+   "p0life=20",
+   "p0battlefield=Akroma, Vision of Ixidor;Impossible Man;Maned Serval;Island;Island;Island",
+   "p0hand=",
+   "p0graveyard=",
+   "p0library=Island;Island",
+   "p0exile=",
+   "p1life=10",
+   "p1battlefield=Suntail Hawk",
+   "p1hand=",
+   "p1graveyard=",
+   "p1library=Plains;Plains;Plains",
+   "p1exile=",
+   "p2life=9",
+   "p2battlefield=Wind Drake",
+   "p2hand=",
+   "p2graveyard=",
+   "p2library=Island;Island;Island",
+   "p2exile=",
+   "p3life=3",
+   "p3battlefield=Kraken Hatchling|Tapped",
+   "p3hand=",
+   "p3graveyard=",
+   "p3library=Forest;Forest;Forest",
+   "p3exile=",
+   "p0command=Brago, King Eternal|IsCommander",
+   "p1command=Lathril, Blade of the Elves|IsCommander",
+   "p2command=Sisay, Weatherlight Captain|IsCommander",
+   "p3command=Tymna the Weaver|IsCommander"
+  ],
+  "copies": [],
+  "commander_damage": [],
+  "commander_casts": [
+   {
+    "owner": 0,
+    "commander": "Brago, King Eternal",
+    "n": 4
+   },
+   {
+    "owner": 1,
+    "commander": "Lathril, Blade of the Elves",
+    "n": 4
+   },
+   {
+    "owner": 2,
+    "commander": "Sisay, Weatherlight Captain",
+    "n": 4
+   },
+   {
+    "owner": 3,
+    "commander": "Tymna the Weaver",
+    "n": 4
+   }
+  ]
+ }
+}

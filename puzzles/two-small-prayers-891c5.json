@@ -1,0 +1,559 @@
+{
+ "id": "two-small-prayers-891c5",
+ "scored": "won if the game is won before an opponent takes a turn, or by its draw from an empty library",
+ "to_move": "Alela",
+ "commander": [
+  "Alela, Artful Provocateur"
+ ],
+ "theme": "Two Small Prayers",
+ "shown": {
+  "hands": true,
+  "library": true
+ },
+ "view": {
+  "turn": 1,
+  "round": 6,
+  "phase": "MAIN1",
+  "active_player": "Alela",
+  "priority_player": "Alela",
+  "viewer": "Alela",
+  "is_your_turn": true,
+  "players": [
+   {
+    "name": "Alela",
+    "life": 20,
+    "alive": true,
+    "hand_count": 3,
+    "library_count": 3,
+    "lands_played_this_turn": 0,
+    "max_land_plays": 1,
+    "command_zone": [
+     {
+      "id": 18,
+      "name": "Alela, Artful Provocateur",
+      "mana_cost": "{1}{W}{U}{B}",
+      "mana_value": 4,
+      "types": "Legendary Creature - Faerie Warlock",
+      "is_commander": true,
+      "times_cast": 4,
+      "text": "Flying, deathtouch, lifelink\\nOther creatures you control with flying get +1/+0.\\nWhenever you cast an artifact or enchantment spell, create a 1/1 blue Faerie creature token with flying."
+     }
+    ],
+    "battlefield": [
+     {
+      "id": 7,
+      "name": "Phenax, God of Deception",
+      "types": "Legendary Enchantment",
+      "text": "Indestructible\\nAs long as your devotion to blue and black is less than seven, Phenax isn't a creature.\\nCreatures you control have \"{T}: Target player mills X cards, where X is this creature's toughness.\"",
+      "keywords": [
+       "Indestructible"
+      ]
+     },
+     {
+      "id": 8,
+      "name": "Duskmantle Guildmage",
+      "types": "Creature - Human Wizard",
+      "text": "{1}{U}{B}: Whenever a card is put into an opponent's graveyard from anywhere this turn, that player loses 1 life.\\n{2}{U}{B}: Target player mills two cards.",
+      "tapped": true,
+      "power": 2,
+      "toughness": 2
+     },
+     {
+      "id": 9,
+      "name": "Horned Turtle",
+      "types": "Creature - Turtle",
+      "power": 1,
+      "toughness": 4
+     },
+     {
+      "id": 10,
+      "name": "Angelic Wall",
+      "types": "Creature - Wall",
+      "text": "Defender (This creature can't attack.)\\nFlying",
+      "power": 0,
+      "toughness": 4,
+      "keywords": [
+       "Flying",
+       "Defender"
+      ]
+     },
+     {
+      "id": 11,
+      "name": "Island",
+      "types": "Basic Land - Island",
+      "text": "({T}: Add {U}.)"
+     },
+     {
+      "id": 12,
+      "name": "Swamp",
+      "types": "Basic Land - Swamp",
+      "text": "({T}: Add {B}.)"
+     },
+     {
+      "id": 13,
+      "name": "Swamp",
+      "types": "Basic Land - Swamp",
+      "text": "({T}: Add {B}.)"
+     },
+     {
+      "id": 14,
+      "name": "Swamp",
+      "types": "Basic Land - Swamp",
+      "text": "({T}: Add {B}.)"
+     },
+     {
+      "id": 15,
+      "name": "Swamp",
+      "types": "Basic Land - Swamp",
+      "text": "({T}: Add {B}.)"
+     },
+     {
+      "id": 16,
+      "name": "Plains",
+      "types": "Basic Land - Plains",
+      "text": "({T}: Add {W}.)"
+     },
+     {
+      "id": 17,
+      "name": "Plains",
+      "types": "Basic Land - Plains",
+      "text": "({T}: Add {W}.)"
+     }
+    ],
+    "lands_total": 7,
+    "lands_untapped": 7,
+    "mana_available": 7,
+    "mana_sources": [
+     "Island: {T}: Add {U}.",
+     "Swamp: {T}: Add {B}.",
+     "Swamp: {T}: Add {B}.",
+     "Swamp: {T}: Add {B}.",
+     "Swamp: {T}: Add {B}.",
+     "Plains: {T}: Add {W}.",
+     "Plains: {T}: Add {W}."
+    ],
+    "graveyard": [],
+    "graveyard_count": 0,
+    "known_library": [
+     {
+      "name": "Swamp",
+      "from_top": 1
+     },
+     {
+      "name": "Plains",
+      "from_bottom": 1
+     },
+     {
+      "name": "Island",
+      "from_top": 2
+     }
+    ]
+   },
+   {
+    "name": "Urza",
+    "life": 15,
+    "alive": true,
+    "hand_count": 0,
+    "library_count": 20,
+    "lands_played_this_turn": 0,
+    "max_land_plays": 1,
+    "command_zone": [
+     {
+      "id": 44,
+      "name": "Urza, Lord High Artificer",
+      "mana_cost": "{2}{U}{U}",
+      "mana_value": 4,
+      "types": "Legendary Creature - Human Artificer",
+      "is_commander": true,
+      "times_cast": 4,
+      "text": "When Urza, Lord High Artificer enters, create a 0/0 colorless Construct artifact creature token with \"This token gets +1/+1 for each artifact you control.\"\\nTap an untapped artifact you control: Add {U}.\\n{5}: Shuffle your library, then exile the top card. Until end of turn, you may play that card without paying its mana cost."
+     }
+    ],
+    "battlefield": [
+     {
+      "id": 41,
+      "name": "Forest",
+      "types": "Basic Land - Forest",
+      "text": "({T}: Add {G}.)"
+     },
+     {
+      "id": 42,
+      "name": "Forest",
+      "types": "Basic Land - Forest",
+      "text": "({T}: Add {G}.)"
+     },
+     {
+      "id": 43,
+      "name": "Forest",
+      "types": "Basic Land - Forest",
+      "text": "({T}: Add {G}.)"
+     }
+    ],
+    "lands_total": 3,
+    "lands_untapped": 3,
+    "mana_available": 3,
+    "graveyard": [],
+    "graveyard_count": 0
+   }
+  ],
+  "hand": [
+   {
+    "id": 1,
+    "name": "Phyrexian Reclamation",
+    "mana_cost": "{B}",
+    "mana_value": 1,
+    "types": "Enchantment",
+    "oracle_text": "{1}{B}, Pay 2 life: Return target creature card from your graveyard to your hand."
+   },
+   {
+    "id": 2,
+    "name": "Binding Agony",
+    "mana_cost": "{1}{B}",
+    "mana_value": 2,
+    "types": "Enchantment - Aura",
+    "oracle_text": "Enchant creature\\nWhenever enchanted creature is dealt damage, Binding Agony deals that much damage to that creature's controller."
+   },
+   {
+    "id": 3,
+    "name": "Break of Day",
+    "mana_cost": "{1}{W}",
+    "mana_value": 2,
+    "types": "Instant",
+    "oracle_text": "Creatures you control get +1/+1 until end of turn.\\nFateful hour — If you have 5 or less life, those creatures gain indestructible until end of turn. (Damage and effects that say \"destroy\" don't destroy them.)"
+   }
+  ],
+  "stack": [],
+  "recent_log": [],
+  "log_size": 3
+ },
+ "kind": {
+  "opponents": 1,
+  "their_life": {
+   "Urza": 15
+  },
+  "won_by": [
+   "life loss"
+  ],
+  "plays": 6,
+  "questions": 18,
+  "extra_turns": 0,
+  "shuffles": 0,
+  "attack_wins": "no",
+  "forge_ai_wins_unopposed": false,
+  "random_wins_unopposed": "0/20"
+ },
+ "measure": {
+  "score": 19.3,
+  "bits": 14.6,
+  "decisions": 22,
+  "losing": 15,
+  "trapped": 0,
+  "plays": 6,
+  "forks": 0,
+  "first": [
+   8,
+   8
+  ],
+  "pages": 22,
+  "unsure": 12
+ },
+ "proof": {
+  "book": [
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Phyrexian Reclamation {B}",
+    "of": 8,
+    "then": 1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Activate Phenax, God of Deception (Horned Turtle): {T}: Target player mills X cards, where X is CARDNAME's toughness.",
+    "of": 6,
+    "then": 2
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Horned Turtle",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Urza, 15 life",
+    "of": 2,
+    "then": 3
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Activate Phenax, God of Deception (Angelic Wall): {T}: Target player mills X cards, where X is CARDNAME's toughness.",
+    "of": 5,
+    "then": 4
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Angelic Wall",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Urza, 15 life",
+    "of": 2,
+    "then": 5
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Activate Duskmantle Guildmage: {1}{U}{B}: Whenever a card is put into an opponent's graveyard from anywhere this turn, that player loses 1 life.",
+    "of": 4,
+    "then": 6
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 7
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 8
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 9
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 10
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 11
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 12
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 13
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 14
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 15
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 16
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 17
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 18
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Binding Agony {1}{B}",
+    "of": 3,
+    "then": 19
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Binding Agony",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Angelic Wall 0/4 (yours, Battlefield)",
+    "of": 3,
+    "then": 20
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Activate Phenax, God of Deception: {T}: Target player mills X cards, where X is CARDNAME's toughness.",
+    "of": 2,
+    "then": 21
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Phenax, God of Deception",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Urza, 7 life",
+    "of": 2,
+    "then": -1
+   }
+  ],
+  "cards": [
+   "Binding Agony",
+   "Duskmantle Guildmage",
+   "Phenax, God of Deception",
+   "Phyrexian Reclamation"
+  ],
+  "library": "shown",
+  "runs": 3,
+  "opponents_questions": 0,
+  "whole": true
+ },
+ "source": {
+  "designed": "Two Small Prayers",
+  "by": "0004-claude-fable-5-2-high"
+ },
+ "position": {
+  "names": [
+   "Alela",
+   "Urza"
+  ],
+  "round": 6,
+  "board": [
+   "activeplayer=p0",
+   "activephase=MAIN1",
+   "p0life=20",
+   "p0battlefield=Phenax, God of Deception;Duskmantle Guildmage|Tapped;Horned Turtle;Angelic Wall;Island;Swamp;Swamp;Swamp;Swamp;Plains;Plains",
+   "p0hand=Phyrexian Reclamation;Binding Agony;Break of Day",
+   "p0graveyard=",
+   "p0library=Swamp;Island;Plains",
+   "p0exile=",
+   "p1life=15",
+   "p1battlefield=Forest;Forest;Forest",
+   "p1hand=",
+   "p1graveyard=",
+   "p1library=Forest;Forest;Forest;Forest;Forest;Forest;Forest;Forest;Forest;Forest;Forest;Forest;Forest;Forest;Forest;Forest;Forest;Forest;Forest;Forest",
+   "p1exile=",
+   "p0command=Alela, Artful Provocateur|IsCommander",
+   "p1command=Urza, Lord High Artificer|IsCommander"
+  ],
+  "copies": [],
+  "commander_damage": [],
+  "commander_casts": [
+   {
+    "owner": 0,
+    "commander": "Alela, Artful Provocateur",
+    "n": 4
+   },
+   {
+    "owner": 1,
+    "commander": "Urza, Lord High Artificer",
+    "n": 4
+   }
+  ]
+ }
+}

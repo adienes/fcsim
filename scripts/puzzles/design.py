@@ -34,9 +34,10 @@ from fcsim.forge.puzzles.play import read_puzzle
 from fcsim.forge.puzzles.prove import prove_designed
 from fcsim.forge.puzzles.themes import playable
 
-MAKERS = {"claude": {"claude-haiku-5-5": ("medium", "max"), "claude-sonnet-5-6": ("low", "medium", "high"), "claude-opus-5-6": ("low", "medium", "high", "max"),
+# none at "max": Opus and Haiku thought for half an hour each and were cut off, billed and unanswered (2026-12-26)
+MAKERS = {"claude": {"claude-haiku-5-5": ("medium", "high"), "claude-sonnet-5-6": ("low", "medium", "high"), "claude-opus-5-6": ("low", "medium", "high"),
                      "claude-fable-5-2": ("medium", "high")},
-          "codex": {"gpt-6-luna": ("medium", "high", "max"), "gpt-6.2-astra": ("medium", "high")},
+          "codex": {"gpt-6-luna": ("medium", "high"), "gpt-6.2-astra": ("medium", "high")},
           "agy": {"gemini-4-neon": ("medium", "high"), "gemini-helium": ("medium", "high")}}
 EACH = 3  # designs a request asks for
 PROVING = threading.Lock()  # models are asked at the same time, Forge works for one after the other
@@ -154,18 +155,17 @@ def prove(by: str, seconds: float, workers: int) -> dict[str, dict]:
 def run(requests: Requests, budgets: dict[str, Budget], request: dict, args: argparse.Namespace) -> None:
     """One request and what goes back for another try: what is proved is kept as it is, and only the others are asked for again."""
     named = {"model": f"{request['model']}-{request['effort']}"} if request["backend"] == "agy" else {"model": request["model"], "effort": request["effort"]}
-    runner = make_runner(request["backend"], **named, budget=budgets[request["backend"]], timeout=1800)
+    budget = budgets[request["backend"]].child()  # what this request took, also in calls that failed
+    runner = make_runner(request["backend"], **named, budget=budget, timeout=1800)
     first = text = requests.text(request)
-    cost, won, failed, over = 0.0, [], [], None
+    won, failed, over = [], [], None
     for n in range(args.fixes + 1):
         try:
             reply = runner.ask(SYSTEM, text, schema=FORM)
         except RunnerError as exc:
             print(f"{request['by']}: {type(exc).__name__} {str(exc)[:200]}", flush=True)
-            cost += getattr(getattr(exc, "reply", None), "cost_usd", 0) or 0
             over = exc if isinstance(exc, Halt) else None
             break
-        cost += reply.cost_usd or 0
         taken = {d["name"] for d in won}
         # the prover plays its line first and says where it fails; at the last try a board that another line wins is won all the same
         failed = [d | {"loose": n == args.fixes, "name": f"{d['name']} again" if d["name"] in taken else d["name"]} for d in reply.data["designs"]]
@@ -185,22 +185,23 @@ def run(requests: Requests, budgets: dict[str, Budget], request: dict, args: arg
     with PROVING:
         designs = [*won, *failed]
         # the cards of a request that nobody answered go back to be dealt
-        add_line(DATA / "designs/asked.jsonl", request | {"cost_usd": round(cost, 4), "designs": [d["name"] for d in designs], "won": [d["name"] for d in won]} | ({} if designs else {"cards": []}))
+        add_line(DATA / "designs/asked.jsonl", request | {"cost_usd": round(budget.cost_usd, 4), "lost": budget.lost_replies, "designs": [d["name"] for d in designs], "won": [d["name"] for d in won]} | ({} if designs else {"cards": []}))
     if over:
         raise over
 
 
 def outcome() -> None:
     """What the requests brought, by each thing that was varied."""
-    made, by = read("designs/asked.jsonl"), defaultdict(lambda: [0, 0, 0.0])
+    made, by = read("designs/asked.jsonl"), defaultdict(lambda: [0, 0, 0.0, 0])
     for r in made:
         for what in (r["model"], f"effort {r['effort']}", f"{r['context']['deal']} cards", f"{r['context']['keys']} of them needed", *(k for k in ("won_by", "mechanics", "opponents", "example") if k in r["context"])):
             row = by[what]
             row[0] += len(r["designs"])
             row[1] += len(r["won"])
             row[2] += r["cost_usd"]
-    for what, (designs, won, cost) in sorted(by.items()):
-        print(f"{what:28} {won:3} of {designs:3} proved  ${cost:.2f}")
+            row[3] += r.get("lost", 0)
+    for what, (designs, won, cost, lost) in sorted(by.items()):
+        print(f"{what:28} {won:3} of {designs:3} proved  ${cost:.2f}" + (f", and {lost} calls that were cut off, at an unknown price" if lost else ""))
 
 
 if __name__ == "__main__":

@@ -1,0 +1,630 @@
+{
+ "id": "fuel-for-the-horde-7da26",
+ "scored": "won if the game is won before an opponent takes a turn, or by its draw from an empty library",
+ "to_move": "Rakdos",
+ "commander": [
+  "Rakdos, Lord of Riots"
+ ],
+ "theme": "Fuel for the Horde",
+ "shown": {
+  "hands": true,
+  "library": true
+ },
+ "view": {
+  "turn": 1,
+  "round": 6,
+  "phase": "MAIN1",
+  "active_player": "Rakdos",
+  "priority_player": "Rakdos",
+  "viewer": "Rakdos",
+  "is_your_turn": true,
+  "players": [
+   {
+    "name": "Rakdos",
+    "life": 5,
+    "alive": true,
+    "hand_count": 2,
+    "library_count": 4,
+    "lands_played_this_turn": 0,
+    "max_land_plays": 1,
+    "command_zone": [
+     {
+      "id": 15,
+      "name": "Rakdos, Lord of Riots",
+      "mana_cost": "{B}{B}{R}{R}",
+      "mana_value": 4,
+      "types": "Legendary Creature - Demon",
+      "is_commander": true,
+      "times_cast": 4,
+      "text": "You can't cast this spell unless an opponent lost life this turn.\\nFlying, trample\\nCreature spells you cast cost {1} less to cast for each 1 life your opponents have lost this turn."
+     }
+    ],
+    "battlefield": [
+     {
+      "id": 7,
+      "name": "Night Dealings",
+      "types": "Enchantment",
+      "text": "Whenever a source you control deals damage to another player, put that many theft counters on Night Dealings.\\n{2}{B}{B}, Remove X theft counters from Night Dealings: Search your library for a nonland card with mana value X, reveal it, put it into your hand, then shuffle."
+     },
+     {
+      "id": 8,
+      "name": "Volley Veteran",
+      "types": "Creature - Goblin Warrior",
+      "text": "When Volley Veteran enters, it deals damage to target creature an opponent controls equal to the number of Goblins you control.",
+      "power": 4,
+      "toughness": 2
+     },
+     {
+      "id": 9,
+      "name": "Volley Veteran",
+      "types": "Creature - Goblin Warrior",
+      "text": "When Volley Veteran enters, it deals damage to target creature an opponent controls equal to the number of Goblins you control.",
+      "power": 4,
+      "toughness": 2
+     },
+     {
+      "id": 10,
+      "name": "Goblin Roughrider",
+      "types": "Creature - Goblin Knight",
+      "power": 3,
+      "toughness": 2
+     },
+     {
+      "id": 11,
+      "name": "Swamp",
+      "types": "Basic Land - Swamp",
+      "text": "({T}: Add {B}.)"
+     },
+     {
+      "id": 12,
+      "name": "Swamp",
+      "types": "Basic Land - Swamp",
+      "text": "({T}: Add {B}.)"
+     },
+     {
+      "id": 13,
+      "name": "Mountain",
+      "types": "Basic Land - Mountain",
+      "text": "({T}: Add {R}.)"
+     },
+     {
+      "id": 14,
+      "name": "Mountain",
+      "types": "Basic Land - Mountain",
+      "text": "({T}: Add {R}.)"
+     }
+    ],
+    "lands_total": 4,
+    "lands_untapped": 4,
+    "mana_available": 4,
+    "mana_sources": [
+     "Swamp: {T}: Add {B}.",
+     "Swamp: {T}: Add {B}.",
+     "Mountain: {T}: Add {R}.",
+     "Mountain: {T}: Add {R}."
+    ],
+    "graveyard": [],
+    "graveyard_count": 0,
+    "known_library": [
+     {
+      "name": "Searing Flesh",
+      "from_top": 1
+     },
+     {
+      "name": "Swamp",
+      "from_bottom": 1
+     },
+     {
+      "name": "Fireblast",
+      "from_top": 2
+     },
+     {
+      "name": "Fury of the Horde",
+      "from_bottom": 2
+     }
+    ]
+   },
+   {
+    "name": "Tymna the Weaver",
+    "life": 12,
+    "alive": true,
+    "hand_count": 0,
+    "library_count": 1,
+    "lands_played_this_turn": 0,
+    "max_land_plays": 1,
+    "command_zone": [
+     {
+      "id": 22,
+      "name": "Tymna the Weaver",
+      "mana_cost": "{1}{W}{B}",
+      "mana_value": 3,
+      "types": "Legendary Creature - Human Cleric",
+      "is_commander": true,
+      "times_cast": 4,
+      "text": "Lifelink\\nAt the beginning of each of your postcombat main phases, you may pay X life, where X is the number of opponents that were dealt combat damage this turn. If you do, draw X cards.\\nPartner (You can have two commanders if both have partner.)"
+     }
+    ],
+    "battlefield": [
+     {
+      "id": 19,
+      "name": "Steel Wall",
+      "types": "Artifact Creature - Wall",
+      "text": "Defender (This creature can't attack.)",
+      "power": 0,
+      "toughness": 4,
+      "keywords": [
+       "Defender"
+      ]
+     },
+     {
+      "id": 20,
+      "name": "Plains",
+      "types": "Basic Land - Plains",
+      "text": "({T}: Add {W}.)"
+     },
+     {
+      "id": 21,
+      "name": "Plains",
+      "types": "Basic Land - Plains",
+      "text": "({T}: Add {W}.)"
+     }
+    ],
+    "lands_total": 2,
+    "lands_untapped": 2,
+    "mana_available": 2,
+    "graveyard": [],
+    "graveyard_count": 0
+   }
+  ],
+  "hand": [
+   {
+    "id": 1,
+    "name": "Volley Veteran",
+    "mana_cost": "{3}{R}",
+    "mana_value": 4,
+    "types": "Creature - Goblin Warrior",
+    "oracle_text": "When Volley Veteran enters, it deals damage to target creature an opponent controls equal to the number of Goblins you control.",
+    "power": 4,
+    "toughness": 2
+   },
+   {
+    "id": 2,
+    "name": "Take for a Ride",
+    "mana_cost": "{2}{R}",
+    "mana_value": 3,
+    "types": "Sorcery",
+    "oracle_text": "Take for a Ride has flash as long as you've committed a crime this turn. (Targeting opponents, anything they control, and/or cards in their graveyards is a crime.)\\nGain control of target creature until end of turn. Untap that creature. It gains haste until end of turn."
+   }
+  ],
+  "stack": [],
+  "recent_log": [],
+  "log_size": 3,
+  "known_texts": {
+   "Searing Flesh": "{6}{R} [Sorcery] Searing Flesh deals 7 damage to target opponent or planeswalker.",
+   "Fireblast": "{4}{R}{R} [Instant] You may sacrifice two Mountains rather than pay this spell's mana cost.\\nFireblast deals 4 damage to any target.",
+   "Fury of the Horde": "{5}{R}{R} [Sorcery] You may exile two red cards from your hand rather than pay this spell's mana cost.\\nUntap all creatures that attacked this turn. After this main phase, there is an additional combat phase followed by an additional main phase."
+  }
+ },
+ "kind": {
+  "opponents": 1,
+  "their_life": {
+   "Tymna the Weaver": 12
+  },
+  "won_by": [
+   "combat damage"
+  ],
+  "plays": 4,
+  "questions": 9,
+  "extra_turns": 0,
+  "shuffles": 1,
+  "attack_wins": "no",
+  "forge_ai_wins_unopposed": false,
+  "random_wins_unopposed": "0/20"
+ },
+ "measure": {
+  "score": 24.0,
+  "bits": 17.2,
+  "decisions": 11,
+  "losing": 11,
+  "trapped": 1,
+  "plays": 2,
+  "forks": 0,
+  "first": [
+   1,
+   4
+  ],
+  "pages": 30,
+  "unsure": 0
+ },
+ "proof": {
+  "book": [
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority (go on to the next step)",
+    "of": 4,
+    "then": 1
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Goblin Roughrider 3/2: Attack Tymna the Weaver, 12 life, 1 untapped creature(s) / Volley Veteran 4/2: Attack Tymna the Weaver, 12 life, 1 untapped creature(s) / Volley Veteran 4/2: Attack Tymna the Weaver, 12 life, 1 untapped creature(s)",
+    "of": 6,
+    "then": 2
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 3
+   },
+   {
+    "ask": [
+     "declare_blockers",
+     "",
+     "Declare blockers: one choice for each creature that can block",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Steel Wall 0/4 [Defender]: Block Rakdos's Volley Veteran 4/2 #1 (attacking you)": 4,
+     "Steel Wall 0/4 [Defender]: Block Rakdos's Goblin Roughrider 3/2 (attacking you)": 12,
+     "Steel Wall 0/4 [Defender]: Don't block": 21
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 5
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 6
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 7
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Activate Night Dealings: {2}{B}{B}, Remove any number of theft counters from CARDNAME: Search your library for a nonland card with mana value X, reveal it, put it into your hand, then shuffle.",
+    "of": 4,
+    "then": 8
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Night Dealings",
+     "Choose X",
+     "MAIN2"
+    ],
+    "say": "7",
+    "of": 8,
+    "then": 9
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "Night Dealings",
+     "Select a card from your library",
+     "MAIN2"
+    ],
+    "say": "Fury of the Horde {5}{R}{R} — Sorcery",
+    "of": 3,
+    "then": 10
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Cast Fury of the Horde with AltCost {0}, Exile two Card.Red+Other cards from your hand",
+    "of": 2,
+    "then": 11
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Goblin Roughrider 3/2: Attack Tymna the Weaver, 5 life, 0 untapped creature(s) / Volley Veteran 4/2 #2: Attack Tymna the Weaver, 5 life, 0 untapped creature(s) / Volley Veteran 4/2: Attack Tymna the Weaver, 5 life, 0 untapped creature(s)",
+    "of": 8,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 13
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 14
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 15
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Activate Night Dealings: {2}{B}{B}, Remove any number of theft counters from CARDNAME: Search your library for a nonland card with mana value X, reveal it, put it into your hand, then shuffle.",
+    "of": 4,
+    "then": 16
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Night Dealings",
+     "Choose X",
+     "MAIN2"
+    ],
+    "say": "7",
+    "of": 9,
+    "then": 17
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "Night Dealings",
+     "Select a card from your library",
+     "MAIN2"
+    ],
+    "say": "Fury of the Horde {5}{R}{R} — Sorcery",
+    "of": 3,
+    "then": 18
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Cast Fury of the Horde with AltCost {0}, Exile two Card.Red+Other cards from your hand",
+    "of": 2,
+    "then": 19
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Goblin Roughrider 3/2: Attack Tymna the Weaver, 4 life, 1 untapped creature(s) / Volley Veteran 4/2: Attack Tymna the Weaver, 4 life, 1 untapped creature(s) / Volley Veteran 4/2: Attack Tymna the Weaver, 4 life, 1 untapped creature(s)",
+    "of": 6,
+    "then": 20
+   },
+   {
+    "ask": [
+     "declare_blockers",
+     "",
+     "Declare blockers: one choice for each creature that can block",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Steel Wall 0/4 [Defender]: Block Rakdos's Volley Veteran 4/2 #1 (attacking you)": -1,
+     "Steel Wall 0/4 [Defender]: Block Rakdos's Goblin Roughrider 3/2 (attacking you)": -1,
+     "Steel Wall 0/4 [Defender]: Don't block": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 22
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 23
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 24
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "Activate Night Dealings: {2}{B}{B}, Remove any number of theft counters from CARDNAME: Search your library for a nonland card with mana value X, reveal it, put it into your hand, then shuffle.",
+    "of": 2,
+    "then": 25
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Night Dealings",
+     "Choose X",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "7",
+    "of": 8,
+    "then": 26
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "Night Dealings",
+     "Select a card from your library",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "Fury of the Horde {5}{R}{R} — Sorcery",
+    "of": 3,
+    "then": 27
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN2"
+    ],
+    "say": "Cast Fury of the Horde with AltCost {0}, Exile two Card.Red+Other cards from your hand",
+    "of": 2,
+    "then": 28
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Goblin Roughrider 3/2: Attack Tymna the Weaver, 1 life, 1 untapped creature(s) / Volley Veteran 4/2: Attack Tymna the Weaver, 1 life, 1 untapped creature(s) / Volley Veteran 4/2: Attack Tymna the Weaver, 1 life, 1 untapped creature(s)",
+    "of": 6,
+    "then": 29
+   },
+   {
+    "ask": [
+     "declare_blockers",
+     "",
+     "Declare blockers: one choice for each creature that can block",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Steel Wall 0/4 [Defender]: Block Rakdos's Volley Veteran 4/2 #1 (attacking you)": -1,
+     "Steel Wall 0/4 [Defender]: Block Rakdos's Goblin Roughrider 3/2 (attacking you)": -1,
+     "Steel Wall 0/4 [Defender]: Don't block": -1
+    }
+   }
+  ],
+  "cards": [
+   "Fury of the Horde",
+   "Night Dealings"
+  ],
+  "library": "shown",
+  "runs": 21,
+  "opponents_questions": 3,
+  "whole": true
+ },
+ "source": {
+  "designed": "Fuel for the Horde",
+  "by": "0002-claude-opus-5-6-high"
+ },
+ "position": {
+  "names": [
+   "Rakdos",
+   "Tymna the Weaver"
+  ],
+  "round": 6,
+  "board": [
+   "activeplayer=p0",
+   "activephase=MAIN1",
+   "p0life=5",
+   "p0battlefield=Night Dealings;Volley Veteran;Volley Veteran;Goblin Roughrider;Swamp;Swamp;Mountain;Mountain",
+   "p0hand=Volley Veteran;Take for a Ride",
+   "p0graveyard=",
+   "p0library=Searing Flesh;Fireblast;Fury of the Horde;Swamp",
+   "p0exile=",
+   "p1life=12",
+   "p1battlefield=Steel Wall;Plains;Plains",
+   "p1hand=",
+   "p1graveyard=",
+   "p1library=Plains",
+   "p1exile=",
+   "p0command=Rakdos, Lord of Riots|IsCommander",
+   "p1command=Tymna the Weaver|IsCommander"
+  ],
+  "copies": [],
+  "commander_damage": [],
+  "commander_casts": [
+   {
+    "owner": 0,
+    "commander": "Rakdos, Lord of Riots",
+    "n": 4
+   },
+   {
+    "owner": 1,
+    "commander": "Tymna the Weaver",
+    "n": 4
+   }
+  ]
+ }
+}

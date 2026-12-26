@@ -1,0 +1,352 @@
+{
+ "id": "honorary-sliver-92097",
+ "scored": "won if the game is won before an opponent takes a turn, or by its draw from an empty library",
+ "to_move": "Mizzix of the Izmagnus",
+ "commander": [
+  "Mizzix of the Izmagnus"
+ ],
+ "theme": "Honorary Sliver",
+ "shown": {
+  "hands": true,
+  "library": true
+ },
+ "view": {
+  "turn": 1,
+  "round": 6,
+  "phase": "MAIN1",
+  "active_player": "Mizzix of the Izmagnus",
+  "priority_player": "Mizzix of the Izmagnus",
+  "viewer": "Mizzix of the Izmagnus",
+  "is_your_turn": true,
+  "players": [
+   {
+    "name": "Mizzix of the Izmagnus",
+    "life": 20,
+    "alive": true,
+    "hand_count": 2,
+    "library_count": 2,
+    "lands_played_this_turn": 0,
+    "max_land_plays": 1,
+    "command_zone": [
+     {
+      "id": 14,
+      "name": "Mizzix of the Izmagnus",
+      "mana_cost": "{2}{U}{R}",
+      "mana_value": 4,
+      "types": "Legendary Creature - Goblin Wizard",
+      "is_commander": true,
+      "times_cast": 4,
+      "text": "Whenever you cast an instant or sorcery spell with mana value greater than the number of experience counters you have, you get an experience counter.\\nInstant and sorcery spells you cast cost {1} less to cast for each experience counter you have."
+     }
+    ],
+    "battlefield": [
+     {
+      "id": 5,
+      "name": "Spiteful Sliver",
+      "types": "Creature - Sliver",
+      "text": "Sliver creatures you control have \"Whenever this creature is dealt damage, it deals that much damage to target player or planeswalker.\"",
+      "power": 2,
+      "toughness": 2
+     },
+     {
+      "id": 6,
+      "name": "Mistform Warchief",
+      "types": "Creature - Illusion",
+      "text": "Creature spells you cast that share a creature type with Mistform Warchief cost {1} less to cast.\\n{T}: Mistform Warchief becomes the creature type of your choice until end of turn.",
+      "power": 1,
+      "toughness": 3
+     },
+     {
+      "id": 7,
+      "name": "Mountain",
+      "types": "Basic Land - Mountain",
+      "text": "({T}: Add {R}.)"
+     },
+     {
+      "id": 8,
+      "name": "Mountain",
+      "types": "Basic Land - Mountain",
+      "text": "({T}: Add {R}.)"
+     },
+     {
+      "id": 9,
+      "name": "Mountain",
+      "types": "Basic Land - Mountain",
+      "text": "({T}: Add {R}.)"
+     },
+     {
+      "id": 10,
+      "name": "Mountain",
+      "types": "Basic Land - Mountain",
+      "text": "({T}: Add {R}.)"
+     },
+     {
+      "id": 11,
+      "name": "Mountain",
+      "types": "Basic Land - Mountain",
+      "text": "({T}: Add {R}.)"
+     },
+     {
+      "id": 12,
+      "name": "Mountain",
+      "types": "Basic Land - Mountain",
+      "text": "({T}: Add {R}.)"
+     },
+     {
+      "id": 13,
+      "name": "Mountain",
+      "types": "Basic Land - Mountain",
+      "text": "({T}: Add {R}.)"
+     }
+    ],
+    "lands_total": 7,
+    "lands_untapped": 7,
+    "mana_available": 7,
+    "mana_sources": [
+     "Mountain: {T}: Add {R}.",
+     "Mountain: {T}: Add {R}.",
+     "Mountain: {T}: Add {R}.",
+     "Mountain: {T}: Add {R}.",
+     "Mountain: {T}: Add {R}.",
+     "Mountain: {T}: Add {R}.",
+     "Mountain: {T}: Add {R}."
+    ],
+    "graveyard": [],
+    "graveyard_count": 0,
+    "known_library": [
+     {
+      "name": "Mountain",
+      "from_top": 1
+     },
+     {
+      "name": "Mountain",
+      "from_bottom": 1
+     }
+    ]
+   },
+   {
+    "name": "Krenko",
+    "life": 9,
+    "alive": true,
+    "hand_count": 0,
+    "library_count": 2,
+    "lands_played_this_turn": 0,
+    "max_land_plays": 1,
+    "command_zone": [
+     {
+      "id": 22,
+      "name": "Krenko, Mob Boss",
+      "mana_cost": "{2}{R}{R}",
+      "mana_value": 4,
+      "types": "Legendary Creature - Goblin Warrior",
+      "is_commander": true,
+      "times_cast": 4,
+      "text": "{T}: Create X 1/1 red Goblin creature tokens, where X is the number of Goblins you control."
+     }
+    ],
+    "battlefield": [
+     {
+      "id": 19,
+      "name": "Dukhara Peafowl",
+      "types": "Artifact Creature - Bird",
+      "text": "{U}: Dukhara Peafowl gains flying until end of turn.",
+      "power": 2,
+      "toughness": 4
+     },
+     {
+      "id": 20,
+      "name": "Island",
+      "types": "Basic Land - Island",
+      "text": "({T}: Add {U}.)",
+      "tapped": true
+     },
+     {
+      "id": 21,
+      "name": "Island",
+      "types": "Basic Land - Island",
+      "text": "({T}: Add {U}.)",
+      "tapped": true
+     }
+    ],
+    "lands_total": 2,
+    "lands_untapped": 0,
+    "mana_available": 0,
+    "graveyard": [],
+    "graveyard_count": 0
+   }
+  ],
+  "hand": [
+   {
+    "id": 1,
+    "name": "Starstorm",
+    "mana_cost": "{X}{R}{R}",
+    "mana_value": 2,
+    "types": "Instant",
+    "oracle_text": "Starstorm deals X damage to each creature.\\nCycling {3} ({3}, Discard this card: Draw a card.)"
+   },
+   {
+    "id": 2,
+    "name": "Heat Ray",
+    "mana_cost": "{X}{R}",
+    "mana_value": 1,
+    "types": "Instant",
+    "oracle_text": "Heat Ray deals X damage to target creature."
+   }
+  ],
+  "stack": [],
+  "recent_log": [],
+  "log_size": 3
+ },
+ "kind": {
+  "opponents": 1,
+  "their_life": {
+   "Krenko": 9
+  },
+  "won_by": [
+   "damage from spells and abilities"
+  ],
+  "plays": 2,
+  "questions": 2,
+  "extra_turns": 0,
+  "shuffles": 0,
+  "attack_wins": "no",
+  "forge_ai_wins_unopposed": false,
+  "random_wins_unopposed": "0/20"
+ },
+ "measure": {
+  "score": 10.2,
+  "bits": 5.3,
+  "decisions": 6,
+  "losing": 5,
+  "trapped": 0,
+  "plays": 2,
+  "forks": 0,
+  "first": [
+   5,
+   5
+  ],
+  "pages": 6,
+  "unsure": 7
+ },
+ "proof": {
+  "book": [
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Starstorm {X}{R}{R}",
+    "of": 5,
+    "then": 1
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Starstorm",
+     "Choose X",
+     "MAIN1"
+    ],
+    "say": "5",
+    "of": 6,
+    "then": 2
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Activate Mistform Warchief: {T}: CARDNAME becomes the creature type of your choice until end of turn.",
+    "of": 2,
+    "then": 3
+   },
+   {
+    "ask": [
+     "choose_entity",
+     "Mistform Warchief",
+     "Choose a Creature",
+     "MAIN1"
+    ],
+    "say": "Sliver",
+    "of": 4,
+    "then": 4
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Spiteful Sliver",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Krenko, 9 life",
+    "of": 2,
+    "then": 5
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Mistform Warchief",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Krenko, 9 life",
+    "of": 2,
+    "then": -1
+   }
+  ],
+  "cards": [
+   "Mistform Warchief",
+   "Starstorm"
+  ],
+  "library": "shown",
+  "runs": 3,
+  "opponents_questions": 0,
+  "whole": true
+ },
+ "source": {
+  "designed": "Honorary Sliver",
+  "by": "0005-claude-sonnet-5-6-low"
+ },
+ "position": {
+  "names": [
+   "Mizzix of the Izmagnus",
+   "Krenko"
+  ],
+  "round": 6,
+  "board": [
+   "activeplayer=p0",
+   "activephase=MAIN1",
+   "p0life=20",
+   "p0battlefield=Spiteful Sliver;Mistform Warchief;Mountain;Mountain;Mountain;Mountain;Mountain;Mountain;Mountain",
+   "p0hand=Starstorm;Heat Ray",
+   "p0graveyard=",
+   "p0library=Mountain;Mountain",
+   "p0exile=",
+   "p1life=9",
+   "p1battlefield=Dukhara Peafowl;Island|Tapped;Island|Tapped",
+   "p1hand=",
+   "p1graveyard=",
+   "p1library=Island;Island",
+   "p1exile=",
+   "p0command=Mizzix of the Izmagnus|IsCommander",
+   "p1command=Krenko, Mob Boss|IsCommander"
+  ],
+  "copies": [],
+  "commander_damage": [],
+  "commander_casts": [
+   {
+    "owner": 0,
+    "commander": "Mizzix of the Izmagnus",
+    "n": 4
+   },
+   {
+    "owner": 1,
+    "commander": "Krenko, Mob Boss",
+    "n": 4
+   }
+  ]
+ }
+}

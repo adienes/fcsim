@@ -1,0 +1,511 @@
+{
+ "id": "ground-the-flyer-6b3a0",
+ "scored": "won if the game is won before an opponent takes a turn, or by its draw from an empty library",
+ "to_move": "Muldrotha",
+ "commander": [
+  "Muldrotha, the Gravetide"
+ ],
+ "theme": "Ground the Flyer",
+ "shown": {
+  "hands": true,
+  "library": true
+ },
+ "view": {
+  "turn": 1,
+  "round": 6,
+  "phase": "MAIN1",
+  "active_player": "Muldrotha",
+  "priority_player": "Muldrotha",
+  "viewer": "Muldrotha",
+  "is_your_turn": true,
+  "players": [
+   {
+    "name": "Muldrotha",
+    "life": 20,
+    "alive": true,
+    "hand_count": 1,
+    "library_count": 2,
+    "lands_played_this_turn": 0,
+    "max_land_plays": 1,
+    "command_zone": [
+     {
+      "id": 12,
+      "name": "Muldrotha, the Gravetide",
+      "mana_cost": "{3}{B}{G}{U}",
+      "mana_value": 6,
+      "types": "Legendary Creature - Elemental Avatar",
+      "is_commander": true,
+      "times_cast": 4,
+      "text": "During each of your turns, you may play a land and cast a permanent spell of each permanent type from your graveyard. (If a card has multiple permanent types, choose one as you play it.)"
+     }
+    ],
+    "battlefield": [
+     {
+      "id": 4,
+      "name": "Mordor Trebuchet",
+      "types": "Artifact Creature - Wall",
+      "text": "Defender\\nWhenever you attack with one or more Goblins and/or Orcs, create a 2/1 colorless Construct artifact creature token with flying named Ballistic Boulder that's tapped and attacking. Sacrifice that token at end of combat.",
+      "power": 1,
+      "toughness": 4,
+      "keywords": [
+       "Defender"
+      ]
+     },
+     {
+      "id": 5,
+      "name": "Impossible Man",
+      "types": "Legendary Creature - Alien Shapeshifter",
+      "text": "Flying\\n{2}{U}: Impossible Man becomes a copy of another target permanent until end of turn, except his name is Impossible Man.",
+      "power": 1,
+      "toughness": 4,
+      "keywords": [
+       "Flying"
+      ]
+     },
+     {
+      "id": 6,
+      "name": "Moonglove Changeling",
+      "types": "Creature - Shapeshifter (All)",
+      "text": "Changeling (This card is every creature type.)\\n{B}: Moonglove Changeling gains deathtouch until end of turn. (Any amount of damage it deals to a creature is enough to destroy that creature.)",
+      "power": 2,
+      "toughness": 2,
+      "keywords": [
+       "Changeling"
+      ]
+     },
+     {
+      "id": 7,
+      "name": "Island",
+      "types": "Basic Land - Island",
+      "text": "({T}: Add {U}.)"
+     },
+     {
+      "id": 8,
+      "name": "Island",
+      "types": "Basic Land - Island",
+      "text": "({T}: Add {U}.)"
+     },
+     {
+      "id": 9,
+      "name": "Island",
+      "types": "Basic Land - Island",
+      "text": "({T}: Add {U}.)"
+     },
+     {
+      "id": 10,
+      "name": "Forest",
+      "types": "Basic Land - Forest",
+      "text": "({T}: Add {G}.)"
+     },
+     {
+      "id": 11,
+      "name": "Forest",
+      "types": "Basic Land - Forest",
+      "text": "({T}: Add {G}.)"
+     }
+    ],
+    "lands_total": 5,
+    "lands_untapped": 5,
+    "mana_available": 5,
+    "mana_sources": [
+     "Island: {T}: Add {U}.",
+     "Island: {T}: Add {U}.",
+     "Island: {T}: Add {U}.",
+     "Forest: {T}: Add {G}.",
+     "Forest: {T}: Add {G}."
+    ],
+    "graveyard": [],
+    "graveyard_count": 0,
+    "known_library": [
+     {
+      "name": "Island",
+      "from_top": 1
+     },
+     {
+      "name": "Forest",
+      "from_bottom": 1
+     }
+    ]
+   },
+   {
+    "name": "Zur the Enchanter",
+    "life": 4,
+    "alive": true,
+    "hand_count": 0,
+    "library_count": 3,
+    "lands_played_this_turn": 0,
+    "max_land_plays": 1,
+    "command_zone": [
+     {
+      "id": 19,
+      "name": "Zur the Enchanter",
+      "mana_cost": "{1}{W}{U}{B}",
+      "mana_value": 4,
+      "types": "Legendary Creature - Human Wizard",
+      "is_commander": true,
+      "times_cast": 4,
+      "text": "Flying\\nWhenever Zur the Enchanter attacks, you may search your library for an enchantment card with mana value 3 or less, put it onto the battlefield, then shuffle."
+     }
+    ],
+    "battlefield": [
+     {
+      "id": 18,
+      "name": "Elvish Visionary",
+      "types": "Creature - Elf Shaman",
+      "text": "When Elvish Visionary enters, draw a card.",
+      "power": 1,
+      "toughness": 1
+     }
+    ],
+    "lands_total": 0,
+    "lands_untapped": 0,
+    "mana_available": 0,
+    "graveyard": [],
+    "graveyard_count": 0
+   },
+   {
+    "name": "Prosper",
+    "life": 2,
+    "alive": true,
+    "hand_count": 0,
+    "library_count": 3,
+    "lands_played_this_turn": 0,
+    "max_land_plays": 1,
+    "command_zone": [
+     {
+      "id": 26,
+      "name": "Prosper, Tome-Bound",
+      "mana_cost": "{2}{B}{R}",
+      "mana_value": 4,
+      "types": "Legendary Creature - Tiefling Warlock",
+      "is_commander": true,
+      "times_cast": 4,
+      "text": "Deathtouch\\nMystic Arcanum — At the beginning of your end step, exile the top card of your library. Until the end of your next turn, you may play that card.\\nPact Boon — Whenever you play a card from exile, create a Treasure token."
+     }
+    ],
+    "battlefield": [
+     {
+      "id": 25,
+      "name": "Elvish Visionary",
+      "types": "Creature - Elf Shaman",
+      "text": "When Elvish Visionary enters, draw a card.",
+      "power": 1,
+      "toughness": 1
+     }
+    ],
+    "lands_total": 0,
+    "lands_untapped": 0,
+    "mana_available": 0,
+    "graveyard": [],
+    "graveyard_count": 0
+   },
+   {
+    "name": "Chulane",
+    "life": 2,
+    "alive": true,
+    "hand_count": 0,
+    "library_count": 3,
+    "lands_played_this_turn": 0,
+    "max_land_plays": 1,
+    "command_zone": [
+     {
+      "id": 33,
+      "name": "Chulane, Teller of Tales",
+      "mana_cost": "{2}{G}{W}{U}",
+      "mana_value": 5,
+      "types": "Legendary Creature - Human Druid",
+      "is_commander": true,
+      "times_cast": 4,
+      "text": "Vigilance\\nWhenever you cast a creature spell, draw a card, then you may put a land card from your hand onto the battlefield.\\n{3}, {T}: Return target creature you control to its owner's hand."
+     }
+    ],
+    "battlefield": [
+     {
+      "id": 32,
+      "name": "Elvish Visionary",
+      "types": "Creature - Elf Shaman",
+      "text": "When Elvish Visionary enters, draw a card.",
+      "power": 1,
+      "toughness": 1
+     }
+    ],
+    "lands_total": 0,
+    "lands_untapped": 0,
+    "mana_available": 0,
+    "graveyard": [],
+    "graveyard_count": 0
+   }
+  ],
+  "hand": [
+   {
+    "id": 1,
+    "name": "Strength in Numbers",
+    "mana_cost": "{1}{G}",
+    "mana_value": 2,
+    "types": "Instant",
+    "oracle_text": "Until end of turn, target creature gains trample and gets +X/+X, where X is the number of attacking creatures."
+   }
+  ],
+  "stack": [],
+  "recent_log": [],
+  "log_size": 3
+ },
+ "kind": {
+  "opponents": 3,
+  "their_life": {
+   "Zur the Enchanter": 4,
+   "Prosper": 2,
+   "Chulane": 2
+  },
+  "won_by": [
+   "combat damage"
+  ],
+  "plays": 3,
+  "questions": 7,
+  "extra_turns": 0,
+  "shuffles": 0,
+  "attack_wins": "no",
+  "forge_ai_wins_unopposed": false,
+  "random_wins_unopposed": "0/20"
+ },
+ "measure": {
+  "score": 19.6,
+  "bits": 9.3,
+  "decisions": 12,
+  "losing": 6,
+  "trapped": 1,
+  "plays": 2,
+  "forks": 1,
+  "first": [
+   3,
+   3
+  ],
+  "pages": 13,
+  "unsure": 13
+ },
+ "proof": {
+  "book": [
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Activate Impossible Man: {2}{U}: CARDNAME becomes a copy of another target permanent until end of turn, except his name is Impossible Man.",
+    "of": 3,
+    "then": 1
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Impossible Man",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Mordor Trebuchet 1/4 (yours, Battlefield)",
+    "of": 7,
+    "then": 2
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 3
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority (go on to the next step)",
+    "of": 2,
+    "then": 4
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Moonglove Changeling 2/2 [Changeling]: Attack Zur the Enchanter, 4 life, 1 untapped creature(s)",
+    "of": 4,
+    "then": 5
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 6
+   },
+   {
+    "ask": [
+     "choose_entity",
+     "Impossible Man",
+     "Choose which defender to attack with Ballistic Boulder",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Chulane, 2 life",
+    "of": 3,
+    "then": 7
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 8
+   },
+   {
+    "ask": [
+     "choose_entity",
+     "Mordor Trebuchet",
+     "Choose which defender to attack with Ballistic Boulder",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Prosper, 2 life",
+    "of": 3,
+    "then": 9
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Cast Strength in Numbers {1}{G}",
+    "of": 2,
+    "then": 10
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Strength in Numbers",
+     "Choose targets",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Moonglove Changeling 2/2 (yours, Battlefield)",
+    "of": 8,
+    "then": 11
+   },
+   {
+    "ask": [
+     "declare_blockers",
+     "",
+     "Declare blockers: one choice for each creature that can block",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Elvish Visionary 1/1: Block Muldrotha's Moonglove Changeling 5/5 [Changeling, Trample] (attacking you)": 12,
+     "Elvish Visionary 1/1: Don't block": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_number",
+     "Moonglove Changeling",
+     "Combat damage: 5 to divide. How much tramples over to Zur the Enchanter, 4 life?",
+     "COMBAT_DAMAGE"
+    ],
+    "say": "4",
+    "of": 5,
+    "then": -1
+   }
+  ],
+  "cards": [
+   "Impossible Man",
+   "Strength in Numbers"
+  ],
+  "library": "shown",
+  "runs": 6,
+  "opponents_questions": 1,
+  "whole": true
+ },
+ "source": {
+  "designed": "Ground the Flyer",
+  "by": "0007-claude-sonnet-5-6-medium"
+ },
+ "position": {
+  "names": [
+   "Muldrotha",
+   "Zur the Enchanter",
+   "Prosper",
+   "Chulane"
+  ],
+  "round": 6,
+  "board": [
+   "activeplayer=p0",
+   "activephase=MAIN1",
+   "p0life=20",
+   "p0battlefield=Mordor Trebuchet;Impossible Man;Moonglove Changeling;Island;Island;Island;Forest;Forest",
+   "p0hand=Strength in Numbers",
+   "p0graveyard=",
+   "p0library=Island;Forest",
+   "p0exile=",
+   "p1life=4",
+   "p1battlefield=Elvish Visionary",
+   "p1hand=",
+   "p1graveyard=",
+   "p1library=Plains;Plains;Plains",
+   "p1exile=",
+   "p2life=2",
+   "p2battlefield=Elvish Visionary",
+   "p2hand=",
+   "p2graveyard=",
+   "p2library=Island;Island;Island",
+   "p2exile=",
+   "p3life=2",
+   "p3battlefield=Elvish Visionary",
+   "p3hand=",
+   "p3graveyard=",
+   "p3library=Forest;Forest;Forest",
+   "p3exile=",
+   "p0command=Muldrotha, the Gravetide|IsCommander",
+   "p1command=Zur the Enchanter|IsCommander",
+   "p2command=Prosper, Tome-Bound|IsCommander",
+   "p3command=Chulane, Teller of Tales|IsCommander"
+  ],
+  "copies": [],
+  "commander_damage": [],
+  "commander_casts": [
+   {
+    "owner": 0,
+    "commander": "Muldrotha, the Gravetide",
+    "n": 4
+   },
+   {
+    "owner": 1,
+    "commander": "Zur the Enchanter",
+    "n": 4
+   },
+   {
+    "owner": 2,
+    "commander": "Prosper, Tome-Bound",
+    "n": 4
+   },
+   {
+    "owner": 3,
+    "commander": "Chulane, Teller of Tales",
+    "n": 4
+   }
+  ]
+ }
+}

@@ -51,7 +51,7 @@ def test_a_design_that_fails_goes_back_with_the_provers_word(design, monkeypatch
     good, healthy = SHOCK | {"name": "Fine", "them": [SHOCK["them"][0] | {"life": 1}]}, SHOCK | {"them": [SHOCK["them"][0] | {"life": 3}]}
     mended = SHOCK | {"them": [SHOCK["them"][0] | {"life": 2}]}
     fake = FakeRunner([{"designs": [good, healthy]}, {"designs": [mended]}])
-    monkeypatch.setattr(design, "make_runner", lambda *_, **__: fake)
+    monkeypatch.setattr(design, "make_runner", lambda *_, budget, **__: setattr(fake, "budget", budget) or fake)
     monkeypatch.setattr(design, "LEAST", 0)  # these two are as easy as can be
     requests = design.Requests()
     requests.pool = {"a": {"idea": "x", "design": SHOCK, "book": []}}
@@ -66,7 +66,7 @@ def test_a_design_that_fails_goes_back_with_the_provers_word(design, monkeypatch
 def test_the_cards_of_a_request_nobody_answered_are_dealt_again(design, monkeypatch):
     from fcsim.agents import RunnerError
     fake = FakeRunner([RunnerError("no answer")])
-    monkeypatch.setattr(design, "make_runner", lambda *_, **__: fake)
+    monkeypatch.setattr(design, "make_runner", lambda *_, budget, **__: setattr(fake, "budget", budget) or fake)
     requests = design.Requests()
     requests.pool = {"a": {"idea": "x", "design": SHOCK, "book": []}}
     left = list(requests.left)
@@ -82,3 +82,18 @@ def test_the_spread_takes_what_is_new_and_no_card_too_often(design):
 
     pool = {"mine": board(0, "Opt"), "same": board(30, "Shock", "Opt"), "wide": board(12, "Fling", "Negate", "Shock"), "more": board(20, "Shock", "Berserk"), "easy": board(3, "Dispel")}
     assert spread(pool, ["mine"], {"Shock"}) == ["mine", "wide", "more"], "Shock is played twice then"
+
+
+def test_a_board_that_was_tested_again_is_still_its_designers(design, monkeypatch):
+    """A second look at a board of Sonnet's was kept as mine, went into the suite as that, and took a card's place from another (2026-12-26)."""
+    import candidates
+    import play
+
+    def row(by: str, *cards: str) -> dict:
+        book = [{"ask": ["choose_action", "", "", "MAIN1"], "say": f"Cast {card} {{R}}", "of": 2, "then": n + 1} for n, card in enumerate(cards)]
+        return {"by": by, "name": cards[0], "book": book, "measure": {"score": 20}, "position": {"board": [*cards]}}
+
+    monkeypatch.setattr(play, "rows", lambda: {"sonnet/Shock": row("sonnet", "Shock", "Opt"), "claude/Shock": row("claude", "Shock", "Opt"), "opus/Fling": row("opus", "Fling", "Opt")})
+    monkeypatch.setattr(candidates, "read", lambda _: [])
+    (design.DATA / "ours.json").write_text("{}")
+    assert {c["key"] for c in candidates.generated([])} == {"sonnet/Shock", "opus/Fling"}

@@ -1,0 +1,938 @@
+{
+ "id": "ballast-a4abb",
+ "scored": "won if the game is won before an opponent takes a turn, or by its draw from an empty library",
+ "to_move": "Breya",
+ "commander": [
+  "Breya, Etherium Shaper"
+ ],
+ "theme": "Ballast",
+ "shown": {
+  "hands": true,
+  "library": true
+ },
+ "view": {
+  "turn": 1,
+  "round": 6,
+  "phase": "MAIN1",
+  "active_player": "Breya",
+  "priority_player": "Breya",
+  "viewer": "Breya",
+  "is_your_turn": true,
+  "players": [
+   {
+    "name": "Breya",
+    "life": 20,
+    "alive": true,
+    "hand_count": 4,
+    "library_count": 3,
+    "lands_played_this_turn": 0,
+    "max_land_plays": 1,
+    "command_zone": [
+     {
+      "id": 12,
+      "name": "Breya, Etherium Shaper",
+      "mana_cost": "{W}{U}{B}{R}",
+      "mana_value": 4,
+      "types": "Legendary Artifact Creature - Human",
+      "is_commander": true,
+      "times_cast": 4,
+      "text": "When Breya, Etherium Shaper enters, create two 1/1 blue Thopter artifact creature tokens with flying.\\n{2}, Sacrifice two artifacts: Choose one —\\n• Breya deals 3 damage to target player or planeswalker.\\n• Target creature gets -4/-4 until end of turn.\\n• You gain 5 life."
+     }
+    ],
+    "battlefield": [
+     {
+      "id": 8,
+      "name": "Tor Wauki the Younger",
+      "types": "Legendary Creature - Human Archer",
+      "text": "Reach, lifelink\\nIf another source you control would deal noncombat damage to a permanent or player, it deals that much damage plus 1 to that permanent or player instead.\\nWhenever you cast an instant or sorcery spell, Tor Wauki the Younger deals 2 damage to any target.",
+      "tapped": true,
+      "power": 3,
+      "toughness": 3,
+      "keywords": [
+       "Reach",
+       "Lifelink"
+      ]
+     },
+     {
+      "id": 9,
+      "name": "Glint-Horn Buccaneer",
+      "types": "Creature - Minotaur Pirate",
+      "text": "Haste\\nWhenever you discard a card, Glint-Horn Buccaneer deals 1 damage to each opponent.\\n{1}{R}, Discard a card: Draw a card. Activate only if Glint-Horn Buccaneer is attacking.",
+      "tapped": true,
+      "power": 2,
+      "toughness": 4,
+      "keywords": [
+       "Haste"
+      ]
+     },
+     {
+      "id": 10,
+      "name": "Izzet Boilerworks",
+      "types": "Land",
+      "text": "Izzet Boilerworks enters tapped.\\nWhen Izzet Boilerworks enters, return a land you control to its owner's hand.\\n{T}: Add {U}{R}."
+     },
+     {
+      "id": 11,
+      "name": "Plains",
+      "types": "Basic Land - Plains",
+      "text": "({T}: Add {W}.)"
+     }
+    ],
+    "lands_total": 2,
+    "lands_untapped": 2,
+    "mana_available": 3,
+    "mana_sources": [
+     "Izzet Boilerworks: {T}: Add {U}{R}.",
+     "Plains: {T}: Add {W}."
+    ],
+    "graveyard": [],
+    "graveyard_count": 0,
+    "known_library": [
+     {
+      "name": "Plains",
+      "from_top": 1
+     },
+     {
+      "name": "Plains",
+      "from_bottom": 1
+     },
+     {
+      "name": "Plains",
+      "from_top": 2
+     }
+    ]
+   },
+   {
+    "name": "Tymna the Weaver",
+    "life": 6,
+    "alive": true,
+    "hand_count": 1,
+    "library_count": 3,
+    "lands_played_this_turn": 0,
+    "max_land_plays": 1,
+    "command_zone": [
+     {
+      "id": 21,
+      "name": "Tymna the Weaver",
+      "mana_cost": "{1}{W}{B}",
+      "mana_value": 3,
+      "types": "Legendary Creature - Human Cleric",
+      "is_commander": true,
+      "times_cast": 4,
+      "text": "Lifelink\\nAt the beginning of each of your postcombat main phases, you may pay X life, where X is the number of opponents that were dealt combat damage this turn. If you do, draw X cards.\\nPartner (You can have two commanders if both have partner.)"
+     }
+    ],
+    "battlefield": [
+     {
+      "id": 19,
+      "name": "Skyraker Giant",
+      "types": "Creature - Giant",
+      "text": "Reach",
+      "power": 4,
+      "toughness": 3,
+      "keywords": [
+       "Reach"
+      ]
+     },
+     {
+      "id": 20,
+      "name": "Island",
+      "types": "Basic Land - Island",
+      "text": "({T}: Add {U}.)"
+     }
+    ],
+    "lands_total": 1,
+    "lands_untapped": 1,
+    "mana_available": 1,
+    "graveyard": [],
+    "graveyard_count": 0,
+    "known_hand": [
+     "Pongify"
+    ]
+   },
+   {
+    "name": "Zur the Enchanter",
+    "life": 4,
+    "alive": true,
+    "hand_count": 0,
+    "library_count": 3,
+    "lands_played_this_turn": 0,
+    "max_land_plays": 1,
+    "command_zone": [
+     {
+      "id": 28,
+      "name": "Zur the Enchanter",
+      "mana_cost": "{1}{W}{U}{B}",
+      "mana_value": 4,
+      "types": "Legendary Creature - Human Wizard",
+      "is_commander": true,
+      "times_cast": 4,
+      "text": "Flying\\nWhenever Zur the Enchanter attacks, you may search your library for an enchantment card with mana value 3 or less, put it onto the battlefield, then shuffle."
+     }
+    ],
+    "battlefield": [
+     {
+      "id": 27,
+      "name": "Forest",
+      "types": "Basic Land - Forest",
+      "text": "({T}: Add {G}.)",
+      "tapped": true
+     }
+    ],
+    "lands_total": 1,
+    "lands_untapped": 0,
+    "mana_available": 0,
+    "graveyard": [],
+    "graveyard_count": 0
+   },
+   {
+    "name": "Prosper",
+    "life": 4,
+    "alive": true,
+    "hand_count": 0,
+    "library_count": 3,
+    "lands_played_this_turn": 0,
+    "max_land_plays": 1,
+    "command_zone": [
+     {
+      "id": 35,
+      "name": "Prosper, Tome-Bound",
+      "mana_cost": "{2}{B}{R}",
+      "mana_value": 4,
+      "types": "Legendary Creature - Tiefling Warlock",
+      "is_commander": true,
+      "times_cast": 4,
+      "text": "Deathtouch\\nMystic Arcanum — At the beginning of your end step, exile the top card of your library. Until the end of your next turn, you may play that card.\\nPact Boon — Whenever you play a card from exile, create a Treasure token."
+     }
+    ],
+    "battlefield": [
+     {
+      "id": 34,
+      "name": "Mountain",
+      "types": "Basic Land - Mountain",
+      "text": "({T}: Add {R}.)",
+      "tapped": true
+     }
+    ],
+    "lands_total": 1,
+    "lands_untapped": 0,
+    "mana_available": 0,
+    "graveyard": [],
+    "graveyard_count": 0
+   }
+  ],
+  "hand": [
+   {
+    "id": 1,
+    "name": "Ghostly Wings",
+    "mana_cost": "{1}{U}",
+    "mana_value": 2,
+    "types": "Enchantment - Aura",
+    "oracle_text": "Enchant creature\\nEnchanted creature gets +1/+1 and has flying.\\nDiscard a card: Return enchanted creature to its owner's hand."
+   },
+   {
+    "id": 2,
+    "name": "Surge of Salvation",
+    "mana_cost": "{W}",
+    "mana_value": 1,
+    "types": "Instant",
+    "oracle_text": "You and permanents you control gain hexproof until end of turn. Prevent all damage that black and/or red sources would deal to creatures you control this turn."
+   },
+   {
+    "id": 3,
+    "name": "Zodiac Dragon",
+    "mana_cost": "{7}{R}{R}",
+    "mana_value": 9,
+    "types": "Creature - Dragon",
+    "oracle_text": "When Zodiac Dragon is put into your graveyard from the battlefield, you may return it to your hand.",
+    "power": 8,
+    "toughness": 8
+   },
+   {
+    "id": 4,
+    "name": "Zodiac Dragon",
+    "mana_cost": "{7}{R}{R}",
+    "mana_value": 9,
+    "types": "Creature - Dragon",
+    "oracle_text": "When Zodiac Dragon is put into your graveyard from the battlefield, you may return it to your hand.",
+    "power": 8,
+    "toughness": 8
+   }
+  ],
+  "stack": [],
+  "recent_log": [],
+  "log_size": 4,
+  "known_texts": {
+   "Pongify": "{U} [Instant] Destroy target creature. It can't be regenerated. Its controller creates a 3/3 green Ape creature token."
+  }
+ },
+ "kind": {
+  "opponents": 3,
+  "their_life": {
+   "Tymna the Weaver": 6,
+   "Zur the Enchanter": 4,
+   "Prosper": 4
+  },
+  "won_by": [
+   "damage from spells and abilities"
+  ],
+  "plays": 6,
+  "questions": 7,
+  "extra_turns": 0,
+  "shuffles": 0,
+  "attack_wins": "no",
+  "forge_ai_wins_unopposed": false,
+  "random_wins_unopposed": "1/20"
+ },
+ "measure": {
+  "score": 35.4,
+  "bits": 10.7,
+  "decisions": 13,
+  "losing": 10,
+  "trapped": 4,
+  "plays": 6,
+  "forks": 1,
+  "first": [
+   5,
+   5
+  ],
+  "pages": 49,
+  "unsure": 6
+ },
+ "proof": {
+  "book": [
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Activate Izzet Boilerworks: {T}: Add {U}{R}.",
+    "of": 5,
+    "then": 1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Ghostly Wings {1}{U}",
+    "of": 4,
+    "then": 2
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Ghostly Wings",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Glint-Horn Buccaneer 2/4 (yours, Battlefield)",
+    "of": 3,
+    "then": 3
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 4
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Breya's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Cast Pongify {U}": 5,
+     "Pass priority": 19
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Pongify",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "if": {
+     "Skyraker Giant 4/3 (yours, Battlefield)": 6,
+     "Tor Wauki the Younger 3/3 (Breya's, Battlefield)": 11,
+     "Glint-Horn Buccaneer 2/4 (Breya's, Battlefield)": 16
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Activate Plains: {T}: Add {W}.",
+    "of": 3,
+    "then": 7
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Surge of Salvation {W}",
+    "of": 2,
+    "then": 8
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Tor Wauki the Younger",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Tymna the Weaver, 6 life",
+    "of": 7,
+    "then": 9
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Activate Ghostly Wings: Discard a card: Return enchanted creature to its owner's hand.",
+    "of": 2,
+    "then": 10
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Activate Ghostly Wings: Discard a card: Return enchanted creature to its owner's hand.",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Activate Plains: {T}: Add {W}.",
+    "of": 3,
+    "then": 12
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Surge of Salvation {W}",
+    "of": 2,
+    "then": 13
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Tor Wauki the Younger",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Tymna the Weaver, 6 life",
+    "of": 7,
+    "then": 14
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Activate Ghostly Wings: Discard a card: Return enchanted creature to its owner's hand.",
+    "of": 2,
+    "then": 15
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Activate Ghostly Wings: Discard a card: Return enchanted creature to its owner's hand.",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Activate Plains: {T}: Add {W}.",
+    "of": 3,
+    "then": 17
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Surge of Salvation {W}",
+    "of": 2,
+    "then": 18
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Tor Wauki the Younger",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Tymna the Weaver, 6 life",
+    "of": 7,
+    "then": 14
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Activate Plains: {T}: Add {W}.",
+    "of": 4,
+    "then": 20
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Activate Ghostly Wings: Discard a card: Return enchanted creature to its owner's hand.",
+    "of": 3,
+    "then": 21
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "Ghostly Wings",
+     "Discard 1 to pay: Discard a card",
+     "MAIN1"
+    ],
+    "say": "Zodiac Dragon {7}{R}{R} — Creature - Dragon (2 copies)",
+    "of": 2,
+    "then": 22
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 23
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Breya's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Cast Pongify {U}": 24,
+     "Pass priority": 34
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Pongify",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "if": {
+     "Skyraker Giant 4/3 (yours, Battlefield)": 25,
+     "Tor Wauki the Younger 3/3 (Breya's, Battlefield)": 28,
+     "Glint-Horn Buccaneer 3/5 (Breya's, Battlefield)": 31
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Surge of Salvation {W}",
+    "of": 3,
+    "then": 26
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Tor Wauki the Younger",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Tymna the Weaver, 6 life",
+    "of": 7,
+    "then": 27
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Activate Ghostly Wings: Discard a card: Return enchanted creature to its owner's hand.",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Surge of Salvation {W}",
+    "of": 3,
+    "then": 29
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Tor Wauki the Younger",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Tymna the Weaver, 6 life",
+    "of": 7,
+    "then": 30
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Activate Ghostly Wings: Discard a card: Return enchanted creature to its owner's hand.",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Surge of Salvation {W}",
+    "of": 3,
+    "then": 32
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Tor Wauki the Younger",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Tymna the Weaver, 6 life",
+    "of": 7,
+    "then": 33
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Activate Ghostly Wings: Discard a card: Return enchanted creature to its owner's hand.",
+    "of": 2,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Activate Ghostly Wings: Discard a card: Return enchanted creature to its owner's hand.",
+    "of": 3,
+    "then": 35
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "Ghostly Wings",
+     "Discard 1 to pay: Discard a card",
+     "MAIN1"
+    ],
+    "say": "Zodiac Dragon {7}{R}{R} — Creature - Dragon",
+    "of": 2,
+    "then": 36
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 37
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Breya's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Cast Pongify {U}": 38,
+     "Pass priority": 45
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Pongify",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "if": {
+     "Skyraker Giant 4/3 (yours, Battlefield)": 39,
+     "Tor Wauki the Younger 3/3 (Breya's, Battlefield)": 41,
+     "Glint-Horn Buccaneer 3/5 (Breya's, Battlefield)": 43
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Surge of Salvation {W}",
+    "of": 3,
+    "then": 40
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Tor Wauki the Younger",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Tymna the Weaver, 4 life",
+    "of": 7,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Surge of Salvation {W}",
+    "of": 3,
+    "then": 42
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Tor Wauki the Younger",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Tymna the Weaver, 4 life",
+    "of": 7,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Surge of Salvation {W}",
+    "of": 3,
+    "then": 44
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Tor Wauki the Younger",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Tymna the Weaver, 4 life",
+    "of": 7,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Surge of Salvation {W}",
+    "of": 3,
+    "then": 46
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Tor Wauki the Younger",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Tymna the Weaver, 2 life",
+    "of": 5,
+    "then": 47
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Breya's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Cast Pongify {U}": 48,
+     "Pass priority": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Pongify",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "if": {
+     "Skyraker Giant 4/3 (yours, Battlefield)": -1,
+     "Tor Wauki the Younger 3/3 (Breya's, Battlefield)": -1,
+     "Glint-Horn Buccaneer 3/5 (Breya's, Battlefield)": -1
+    }
+   }
+  ],
+  "cards": [
+   "Ghostly Wings",
+   "Izzet Boilerworks",
+   "Plains",
+   "Pongify",
+   "Surge of Salvation"
+  ],
+  "library": "shown",
+  "runs": 39,
+  "opponents_questions": 8,
+  "whole": true
+ },
+ "source": {
+  "designed": "Ballast",
+  "by": "0008-claude-opus-5-6-medium"
+ },
+ "position": {
+  "names": [
+   "Breya",
+   "Tymna the Weaver",
+   "Zur the Enchanter",
+   "Prosper"
+  ],
+  "round": 6,
+  "board": [
+   "activeplayer=p0",
+   "activephase=MAIN1",
+   "p0life=20",
+   "p0battlefield=Tor Wauki the Younger|Tapped;Glint-Horn Buccaneer|Tapped;Izzet Boilerworks;Plains",
+   "p0hand=Ghostly Wings;Surge of Salvation;Zodiac Dragon;Zodiac Dragon",
+   "p0graveyard=",
+   "p0library=Plains;Plains;Plains",
+   "p0exile=",
+   "p1life=6",
+   "p1battlefield=Skyraker Giant;Island",
+   "p1hand=Pongify",
+   "p1graveyard=",
+   "p1library=Island;Island;Island",
+   "p1exile=",
+   "p2life=4",
+   "p2battlefield=Forest|Tapped",
+   "p2hand=",
+   "p2graveyard=",
+   "p2library=Forest;Forest;Forest",
+   "p2exile=",
+   "p3life=4",
+   "p3battlefield=Mountain|Tapped",
+   "p3hand=",
+   "p3graveyard=",
+   "p3library=Mountain;Mountain;Mountain",
+   "p3exile=",
+   "p0command=Breya, Etherium Shaper|IsCommander",
+   "p1command=Tymna the Weaver|IsCommander",
+   "p2command=Zur the Enchanter|IsCommander",
+   "p3command=Prosper, Tome-Bound|IsCommander"
+  ],
+  "copies": [],
+  "commander_damage": [],
+  "commander_casts": [
+   {
+    "owner": 0,
+    "commander": "Breya, Etherium Shaper",
+    "n": 4
+   },
+   {
+    "owner": 1,
+    "commander": "Tymna the Weaver",
+    "n": 4
+   },
+   {
+    "owner": 2,
+    "commander": "Zur the Enchanter",
+    "n": 4
+   },
+   {
+    "owner": 3,
+    "commander": "Prosper, Tome-Bound",
+    "n": 4
+   }
+  ],
+  "tap_by_hand": true
+ }
+}

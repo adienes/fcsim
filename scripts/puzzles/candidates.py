@@ -6,7 +6,7 @@ import re
 from collections import Counter
 from functools import cache
 
-from common import DATA, FORGE
+from common import DATA, FORGE, ROOT
 from common import rows as read
 
 from fcsim.forge.puzzles.library import played_cards
@@ -74,12 +74,17 @@ def generated(people: list[dict]) -> list[dict]:
     from play import rows
 
     pool, titles = rows(), json.loads((DATA / "ours.json").read_text())
-    designed = {k: r for k, r in pool.items() if k in titles or r["by"] not in ("pub", "column", "game", "composed")}
+    designed: dict[str, dict] = {}
+    whose: dict[str, str] = {}  # by position: tested again by somebody else, a board is still its designer's, who comes first
+    for k, r in pool.items():
+        if k in titles or r["by"] not in ("pub", "column", "game", "composed") and whose.setdefault(json.dumps(r["position"]["board"]), k) == k:
+            designed[k] = r
     known = set().union(*(played_cards(c["book"]) for c in people))
+    there = [json.loads(path.read_text())["position"] for path in (ROOT / "puzzles").glob("*.json")]  # what is in stays in
     return [candidate(key, titles.get(key, pool[key]["name"]), pool[key],
                       {"played": pool[key]["source"]["batch"].split("/")[-1], "turn": pool[key]["source"]["turn"]} if pool[key]["by"] == "game"
                       else {"designed": titles.get(key, pool[key]["name"]), "by": pool[key]["by"]})
-            for key in spread(designed, list(titles), known)]
+            for key in spread(designed, [*titles, *(k for k, r in designed.items() if k not in titles and candidate(k, "", r, {})["position"] in there)], known)]
 
 
 if __name__ == "__main__":

@@ -61,7 +61,7 @@ def filled(brief: str, **what: str) -> str:
 
 LINE = """"play" is the line against an opponent who does nothing. Each item is a part of the text of the answer to choose; "opponent" or "me" is a player as a
 target; "Pass" lets the stack resolve or goes on to the next step; "A + B" where several things are chosen at once ("only A + B attack": these and no
-others). What no item fits is passed, or answered with the first option there is. Before an item, "then " waits until the stack is empty, "in answer "
+others; "A attacks opponent 1 + B attacks opponent 2" where there are several to attack; "A blocks B"). What no item fits is passed, or answered with the first option there is. Before an item, "then " waits until the stack is empty, "in answer "
 until something is on it, "after blocks " and "after combat " until then, "in their turn " until the opponent's turn, and "to theirs " until the
 opponent has done what "they" says. In "answers", "they" says what the opponent does, in the same way. If lands are to be tapped before their mana is
 needed, or it matters which land pays for what, add "tap_by_hand": true and items like "Activate Swamp". Where floating mana of several colours could

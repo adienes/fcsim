@@ -1,0 +1,423 @@
+{
+ "id": "speed-for-the-already-fast-bd496",
+ "scored": "won if the game is won before an opponent takes a turn, or by its draw from an empty library",
+ "to_move": "Korvold",
+ "commander": [
+  "Korvold, Fae-Cursed King"
+ ],
+ "theme": "Speed for the Already Fast",
+ "shown": {
+  "hands": true,
+  "library": true
+ },
+ "view": {
+  "turn": 1,
+  "round": 6,
+  "phase": "MAIN1",
+  "active_player": "Korvold",
+  "priority_player": "Korvold",
+  "viewer": "Korvold",
+  "is_your_turn": true,
+  "players": [
+   {
+    "name": "Korvold",
+    "life": 2,
+    "alive": true,
+    "hand_count": 2,
+    "library_count": 3,
+    "lands_played_this_turn": 0,
+    "max_land_plays": 1,
+    "command_zone": [
+     {
+      "id": 16,
+      "name": "Korvold, Fae-Cursed King",
+      "mana_cost": "{2}{B}{R}{G}",
+      "mana_value": 5,
+      "types": "Legendary Creature - Dragon Noble",
+      "is_commander": true,
+      "times_cast": 4,
+      "text": "Flying\\nWhenever Korvold, Fae-Cursed King enters or attacks, sacrifice another permanent.\\nWhenever you sacrifice a permanent, put a +1/+1 counter on Korvold and draw a card."
+     }
+    ],
+    "battlefield": [
+     {
+      "id": 8,
+      "name": "Liliana, the Last Hope",
+      "types": "Legendary Planeswalker - Liliana",
+      "text": "[+1]: Up to one target creature gets -2/-1 until your next turn.\\n[-2]: Mill two cards, then you may return a creature card from your graveyard to your hand.\\n[-7]: You get an emblem with \"At the beginning of your end step, create X 2/2 black Zombie creature tokens, where X is two plus the number of Zombies you control.\"",
+      "counters": {
+       "Loyalty": 3
+      }
+     },
+     {
+      "id": 9,
+      "name": "Relentless Rohirrim",
+      "types": "Creature - Human Knight",
+      "text": "When Relentless Rohirrim enters, the Ring tempts you.",
+      "power": 4,
+      "toughness": 3
+     },
+     {
+      "id": 10,
+      "name": "Swamp",
+      "types": "Basic Land - Swamp",
+      "text": "({T}: Add {B}.)"
+     },
+     {
+      "id": 11,
+      "name": "Forest",
+      "types": "Basic Land - Forest",
+      "text": "({T}: Add {G}.)"
+     },
+     {
+      "id": 12,
+      "name": "Mountain",
+      "types": "Basic Land - Mountain",
+      "text": "({T}: Add {R}.)"
+     },
+     {
+      "id": 13,
+      "name": "Mountain",
+      "types": "Basic Land - Mountain",
+      "text": "({T}: Add {R}.)"
+     },
+     {
+      "id": 14,
+      "name": "Mountain",
+      "types": "Basic Land - Mountain",
+      "text": "({T}: Add {R}.)"
+     },
+     {
+      "id": 15,
+      "name": "Mountain",
+      "types": "Basic Land - Mountain",
+      "text": "({T}: Add {R}.)"
+     }
+    ],
+    "lands_total": 6,
+    "lands_untapped": 6,
+    "mana_available": 6,
+    "mana_sources": [
+     "Swamp: {T}: Add {B}.",
+     "Forest: {T}: Add {G}.",
+     "Mountain: {T}: Add {R}.",
+     "Mountain: {T}: Add {R}.",
+     "Mountain: {T}: Add {R}.",
+     "Mountain: {T}: Add {R}."
+    ],
+    "graveyard": [
+     "Fell",
+     "Rhuk, Hexgold Nabber"
+    ],
+    "graveyard_details": [
+     {
+      "name": "Fell",
+      "types": "Sorcery",
+      "mana_value": 2
+     },
+     {
+      "name": "Rhuk, Hexgold Nabber",
+      "types": "Legendary Creature - Goblin Rebel",
+      "mana_value": 3
+     }
+    ],
+    "graveyard_count": 2,
+    "known_library": [
+     {
+      "name": "Grafted Skullcap",
+      "from_top": 1
+     },
+     {
+      "name": "Swamp",
+      "from_bottom": 1
+     },
+     {
+      "name": "Swamp",
+      "from_top": 2
+     }
+    ]
+   },
+   {
+    "name": "Chulane",
+    "life": 6,
+    "alive": true,
+    "hand_count": 0,
+    "library_count": 2,
+    "lands_played_this_turn": 0,
+    "max_land_plays": 1,
+    "command_zone": [
+     {
+      "id": 25,
+      "name": "Chulane, Teller of Tales",
+      "mana_cost": "{2}{G}{W}{U}",
+      "mana_value": 5,
+      "types": "Legendary Creature - Human Druid",
+      "is_commander": true,
+      "times_cast": 4,
+      "text": "Vigilance\\nWhenever you cast a creature spell, draw a card, then you may put a land card from your hand onto the battlefield.\\n{3}, {T}: Return target creature you control to its owner's hand."
+     }
+    ],
+    "battlefield": [
+     {
+      "id": 21,
+      "name": "Windborn Muse",
+      "types": "Creature - Spirit",
+      "text": "Flying\\nCreatures can't attack you unless their controller pays {2} for each creature they control that's attacking you.",
+      "power": 2,
+      "toughness": 3,
+      "keywords": [
+       "Flying"
+      ]
+     },
+     {
+      "id": 22,
+      "name": "Plains",
+      "types": "Basic Land - Plains",
+      "text": "({T}: Add {W}.)"
+     },
+     {
+      "id": 23,
+      "name": "Plains",
+      "types": "Basic Land - Plains",
+      "text": "({T}: Add {W}.)"
+     },
+     {
+      "id": 24,
+      "name": "Plains",
+      "types": "Basic Land - Plains",
+      "text": "({T}: Add {W}.)"
+     }
+    ],
+    "lands_total": 3,
+    "lands_untapped": 3,
+    "mana_available": 3,
+    "graveyard": [],
+    "graveyard_count": 0
+   }
+  ],
+  "hand": [
+   {
+    "id": 1,
+    "name": "Drag to the Roots",
+    "mana_cost": "{2}{B}{G}",
+    "mana_value": 4,
+    "types": "Instant",
+    "oracle_text": "Delirium — This spell costs {2} less to cast if there are four or more card types among cards in your graveyard.\\nDestroy target nonland permanent."
+   },
+   {
+    "id": 2,
+    "name": "Unnatural Speed",
+    "mana_cost": "{R}",
+    "mana_value": 1,
+    "types": "Instant - Arcane",
+    "oracle_text": "Target creature gains haste until end of turn."
+   }
+  ],
+  "stack": [],
+  "recent_log": [],
+  "log_size": 4,
+  "known_texts": {
+   "Grafted Skullcap": "{4} [Artifact] At the beginning of your draw step, draw an additional card.\\nAt the beginning of your end step, discard your hand.",
+   "Fell": "{1}{B} [Sorcery] Destroy target creature.",
+   "Rhuk, Hexgold Nabber": "{2}{R} [Legendary Creature - Goblin Rebel 2/2] Trample, haste\\nWhenever an equipped creature you control other than Rhuk, Hexgold Nabber attacks or dies, you may attach all Equipment attached to that creature to Rhuk."
+  }
+ },
+ "kind": {
+  "opponents": 1,
+  "their_life": {
+   "Chulane": 6
+  },
+  "won_by": [
+   "combat damage"
+  ],
+  "plays": 5,
+  "questions": 7,
+  "extra_turns": 0,
+  "shuffles": 0,
+  "attack_wins": "no",
+  "forge_ai_wins_unopposed": false,
+  "random_wins_unopposed": "0/20"
+ },
+ "measure": {
+  "score": 12.5,
+  "bits": 7.0,
+  "decisions": 10,
+  "losing": 6,
+  "trapped": 0,
+  "plays": 4,
+  "forks": 0,
+  "first": [
+   5,
+   5
+  ],
+  "pages": 10,
+  "unsure": 5
+ },
+ "proof": {
+  "book": [
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Activate Liliana, the Last Hope: -2: Mill two cards, then you may return a creature card from your graveyard to your hand.",
+    "of": 5,
+    "then": 1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 3,
+    "then": 2
+   },
+   {
+    "ask": [
+     "choose_cards",
+     "Liliana, the Last Hope",
+     "Select a card from your graveyard",
+     "MAIN1"
+    ],
+    "say": "Rhuk, Hexgold Nabber {2}{R} — Legendary Creature - Goblin Rebel",
+    "of": 2,
+    "then": 3
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Rhuk, Hexgold Nabber {2}{R}",
+    "of": 4,
+    "then": 4
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 2,
+    "then": 5
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Unnatural Speed {R}",
+    "of": 2,
+    "then": 6
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Unnatural Speed",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Windborn Muse 2/3 (Chulane's, Battlefield)",
+    "of": 3,
+    "then": 7
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Drag to the Roots {2}{B}{G}",
+    "of": 2,
+    "then": 8
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Drag to the Roots",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Windborn Muse 2/3 (Chulane's, Battlefield)",
+    "of": 4,
+    "then": 9
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Relentless Rohirrim 4/3: Attack Chulane, 6 life, 0 untapped creature(s) / Rhuk, Hexgold Nabber 2/2 [Haste, Trample]: Attack Chulane, 6 life, 0 untapped creature(s)",
+    "of": 4,
+    "then": -1
+   }
+  ],
+  "cards": [
+   "Drag to the Roots",
+   "Liliana, the Last Hope",
+   "Rhuk, Hexgold Nabber",
+   "Unnatural Speed"
+  ],
+  "library": "shown",
+  "runs": 3,
+  "opponents_questions": 0,
+  "whole": true
+ },
+ "source": {
+  "designed": "Speed for the Already Fast",
+  "by": "0003-claude-sonnet-5-6-high"
+ },
+ "position": {
+  "names": [
+   "Korvold",
+   "Chulane"
+  ],
+  "round": 6,
+  "board": [
+   "activeplayer=p0",
+   "activephase=MAIN1",
+   "p0life=2",
+   "p0battlefield=Liliana, the Last Hope|Counters:LOYALTY=3;Relentless Rohirrim;Swamp;Forest;Mountain;Mountain;Mountain;Mountain",
+   "p0hand=Drag to the Roots;Unnatural Speed",
+   "p0graveyard=Fell;Rhuk, Hexgold Nabber",
+   "p0library=Grafted Skullcap;Swamp;Swamp",
+   "p0exile=",
+   "p1life=6",
+   "p1battlefield=Windborn Muse;Plains;Plains;Plains",
+   "p1hand=",
+   "p1graveyard=",
+   "p1library=Plains;Plains",
+   "p1exile=",
+   "p0command=Korvold, Fae-Cursed King|IsCommander",
+   "p1command=Chulane, Teller of Tales|IsCommander"
+  ],
+  "copies": [],
+  "commander_damage": [],
+  "commander_casts": [
+   {
+    "owner": 0,
+    "commander": "Korvold, Fae-Cursed King",
+    "n": 4
+   },
+   {
+    "owner": 1,
+    "commander": "Chulane, Teller of Tales",
+    "n": 4
+   }
+  ]
+ }
+}

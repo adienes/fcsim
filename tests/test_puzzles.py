@@ -838,6 +838,19 @@ def test_a_strategy_may_name_any_order_of_its_own_triggers():
         assert Follower(book).solver(frame) == {"choices": order}
 
 
+def test_a_line_may_say_who_attacks_or_blocks_whom():
+    """Models write "Bear Cub attacks opponent 2", which was taken for a label and never found: three designs in a row (2026-12-26)."""
+    from fcsim.forge.puzzles.script import Script
+
+    names = ["Me", "Zur", "Sisay"]
+    words = ["Bear Cub 2/2: Don't attack / Fox 1/1: Don't attack", "Bear Cub 2/2: Attack Zur, 7 life / Fox 1/1: Attack Sisay, 3 life", "Bear Cub 2/2: Attack Sisay, 3 life / Fox 1/1: Attack Zur, 7 life"]
+    frame = {"decision": "declare_attackers", "groups": [{}, {}], "options": []}
+    for line, at in (("Bear Cub attacks opponent 1 + Fox attacks opponent 2", 1), ("Bear Cub attacks Sisay", 2), ("Fox attacks opponent 1", 2), ("Fox attacks", 1)):
+        assert Script([line], names).says(frame, words, True) == at, line
+    words = ["Bear Cub 2/2: Don't block", "Bear Cub 2/2: Block Fox (attacking you)", "Bear Cub 2/2: Block Elf (attacking you)"]
+    assert Script(["Bear Cub blocks Elf"], names).says(frame | {"decision": "declare_blockers", "groups": [{}]}, words, True) == 2
+
+
 def test_a_line_puts_its_triggers_in_the_order_it_names():
     """"Runed Servitor + Deathrender" took the first order there was, so the card was drawn too late (Perplexing Chimera 42, 2026-12-25)."""
     from fcsim.forge.puzzles.script import Script

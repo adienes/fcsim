@@ -1,0 +1,710 @@
+{
+ "id": "the-dragon-goes-under-5c307",
+ "scored": "won if the game is won before an opponent takes a turn, or by its draw from an empty library",
+ "to_move": "Kenrith",
+ "commander": [
+  "Kenrith, the Returned King"
+ ],
+ "theme": "The Dragon Goes Under",
+ "shown": {
+  "hands": true,
+  "library": true
+ },
+ "view": {
+  "turn": 1,
+  "round": 6,
+  "phase": "MAIN1",
+  "active_player": "Kenrith",
+  "priority_player": "Kenrith",
+  "viewer": "Kenrith",
+  "is_your_turn": true,
+  "players": [
+   {
+    "name": "Kenrith",
+    "life": 20,
+    "alive": true,
+    "hand_count": 3,
+    "library_count": 5,
+    "lands_played_this_turn": 0,
+    "max_land_plays": 1,
+    "command_zone": [
+     {
+      "id": 16,
+      "name": "Kenrith, the Returned King",
+      "mana_cost": "{4}{W}",
+      "mana_value": 5,
+      "types": "Legendary Creature - Human Noble",
+      "is_commander": true,
+      "times_cast": 4,
+      "text": "{R}: All creatures gain trample and haste until end of turn.\\n{1}{G}: Put a +1/+1 counter on target creature.\\n{2}{W}: Target player gains 5 life.\\n{3}{U}: Target player draws a card.\\n{4}{B}: Put target creature card from a graveyard onto the battlefield under its owner's control."
+     }
+    ],
+    "battlefield": [
+     {
+      "id": 9,
+      "name": "Yuriko, the Tiger's Shadow",
+      "types": "Legendary Creature - Human Ninja",
+      "text": "Commander ninjutsu {U}{B} ({U}{B}, Return an unblocked attacker you control to hand: Put this card onto the battlefield from your hand or the command zone tapped and attacking.)\\nWhenever a Ninja you control deals combat damage to a player, reveal the top card of your library and put that card into your hand. Each opponent loses life equal to that card's mana value.",
+      "power": 1,
+      "toughness": 3,
+      "keywords": [
+       "Ninjutsu {U}{B}"
+      ]
+     },
+     {
+      "id": 10,
+      "name": "Changeling Outcast",
+      "types": "Creature - Shapeshifter (All)",
+      "text": "Changeling (This card is every creature type.)\\nChangeling Outcast can't block and can't be blocked.",
+      "power": 1,
+      "toughness": 1,
+      "keywords": [
+       "Changeling"
+      ]
+     },
+     {
+      "id": 11,
+      "name": "Zodiac Dragon",
+      "types": "Creature - Dragon",
+      "text": "When Zodiac Dragon is put into your graveyard from the battlefield, you may return it to your hand.",
+      "power": 8,
+      "toughness": 8
+     },
+     {
+      "id": 12,
+      "name": "Forest",
+      "types": "Basic Land - Forest",
+      "text": "({T}: Add {G}.)"
+     },
+     {
+      "id": 13,
+      "name": "Island",
+      "types": "Basic Land - Island",
+      "text": "({T}: Add {U}.)"
+     },
+     {
+      "id": 14,
+      "name": "Island",
+      "types": "Basic Land - Island",
+      "text": "({T}: Add {U}.)"
+     },
+     {
+      "id": 15,
+      "name": "Plains",
+      "types": "Basic Land - Plains",
+      "text": "({T}: Add {W}.)"
+     }
+    ],
+    "lands_total": 4,
+    "lands_untapped": 4,
+    "mana_available": 4,
+    "mana_sources": [
+     "Forest: {T}: Add {G}.",
+     "Island: {T}: Add {U}.",
+     "Island: {T}: Add {U}.",
+     "Plains: {T}: Add {W}."
+    ],
+    "graveyard": [],
+    "graveyard_count": 0,
+    "known_library": [
+     {
+      "name": "Dark Bargain",
+      "from_top": 1
+     },
+     {
+      "name": "Forest",
+      "from_bottom": 1
+     },
+     {
+      "name": "Forest",
+      "from_top": 2
+     },
+     {
+      "name": "Forest",
+      "from_bottom": 2
+     },
+     {
+      "name": "Forest",
+      "from_top": 3
+     }
+    ]
+   },
+   {
+    "name": "Lathril",
+    "life": 15,
+    "alive": true,
+    "hand_count": 0,
+    "library_count": 3,
+    "lands_played_this_turn": 0,
+    "max_land_plays": 1,
+    "command_zone": [
+     {
+      "id": 24,
+      "name": "Lathril, Blade of the Elves",
+      "mana_cost": "{2}{B}{G}",
+      "mana_value": 4,
+      "types": "Legendary Creature - Elf Noble",
+      "is_commander": true,
+      "times_cast": 4,
+      "text": "Menace\\nWhenever Lathril, Blade of the Elves deals combat damage to a player, create that many 1/1 green Elf Warrior creature tokens.\\n{T}, Tap ten untapped Elves you control: Each opponent loses 10 life and you gain 10 life."
+     }
+    ],
+    "battlefield": [
+     {
+      "id": 22,
+      "name": "Jukai Trainee",
+      "types": "Creature - Human Samurai",
+      "text": "Whenever Jukai Trainee blocks or becomes blocked, it gets +1/+1 until end of turn.",
+      "power": 2,
+      "toughness": 2
+     },
+     {
+      "id": 23,
+      "name": "Forest",
+      "types": "Basic Land - Forest",
+      "text": "({T}: Add {G}.)",
+      "tapped": true
+     }
+    ],
+    "lands_total": 1,
+    "lands_untapped": 0,
+    "mana_available": 0,
+    "graveyard": [],
+    "graveyard_count": 0
+   },
+   {
+    "name": "Sisay",
+    "life": 12,
+    "alive": true,
+    "hand_count": 1,
+    "library_count": 3,
+    "lands_played_this_turn": 0,
+    "max_land_plays": 1,
+    "command_zone": [
+     {
+      "id": 33,
+      "name": "Sisay, Weatherlight Captain",
+      "mana_cost": "{2}{W}",
+      "mana_value": 3,
+      "types": "Legendary Creature - Human Soldier",
+      "is_commander": true,
+      "times_cast": 4,
+      "text": "Sisay, Weatherlight Captain gets +1/+1 for each color among other legendary permanents you control.\\n{W}{U}{B}{R}{G}: Search your library for a legendary permanent card with mana value less than Sisay's power, put that card onto the battlefield, then shuffle."
+     }
+    ],
+    "battlefield": [
+     {
+      "id": 31,
+      "name": "Skyraker Giant",
+      "types": "Creature - Giant",
+      "text": "Reach",
+      "power": 4,
+      "toughness": 3,
+      "keywords": [
+       "Reach"
+      ]
+     },
+     {
+      "id": 32,
+      "name": "Swamp",
+      "types": "Basic Land - Swamp",
+      "text": "({T}: Add {B}.)"
+     }
+    ],
+    "lands_total": 1,
+    "lands_untapped": 1,
+    "mana_available": 1,
+    "graveyard": [],
+    "graveyard_count": 0,
+    "known_hand": [
+     "Misinformation"
+    ]
+   },
+   {
+    "name": "Tymna the Weaver",
+    "life": 12,
+    "alive": true,
+    "hand_count": 0,
+    "library_count": 3,
+    "lands_played_this_turn": 0,
+    "max_land_plays": 1,
+    "command_zone": [
+     {
+      "id": 41,
+      "name": "Tymna the Weaver",
+      "mana_cost": "{1}{W}{B}",
+      "mana_value": 3,
+      "types": "Legendary Creature - Human Cleric",
+      "is_commander": true,
+      "times_cast": 4,
+      "text": "Lifelink\\nAt the beginning of each of your postcombat main phases, you may pay X life, where X is the number of opponents that were dealt combat damage this turn. If you do, draw X cards.\\nPartner (You can have two commanders if both have partner.)"
+     }
+    ],
+    "battlefield": [
+     {
+      "id": 39,
+      "name": "Skyraker Giant",
+      "types": "Creature - Giant",
+      "text": "Reach",
+      "power": 4,
+      "toughness": 3,
+      "keywords": [
+       "Reach"
+      ]
+     },
+     {
+      "id": 40,
+      "name": "Mountain",
+      "types": "Basic Land - Mountain",
+      "text": "({T}: Add {R}.)",
+      "tapped": true
+     }
+    ],
+    "lands_total": 1,
+    "lands_untapped": 0,
+    "mana_available": 0,
+    "graveyard": [],
+    "graveyard_count": 0
+   }
+  ],
+  "hand": [
+   {
+    "id": 1,
+    "name": "Temporal Spring",
+    "mana_cost": "{1}{G}{U}",
+    "mana_value": 3,
+    "types": "Sorcery",
+    "oracle_text": "Put target permanent on top of its owner's library."
+   },
+   {
+    "id": 2,
+    "name": "Gryff's Boon",
+    "mana_cost": "{W}",
+    "mana_value": 1,
+    "types": "Enchantment - Aura",
+    "oracle_text": "Enchant creature\\nEnchanted creature gets +1/+0 and has flying.\\n{3}{W}: Return Gryff's Boon from your graveyard to the battlefield attached to target creature. Activate only as a sorcery."
+   },
+   {
+    "id": 3,
+    "name": "Jump",
+    "mana_cost": "{U}",
+    "mana_value": 1,
+    "types": "Instant",
+    "oracle_text": "Target creature gains flying until end of turn."
+   }
+  ],
+  "stack": [],
+  "recent_log": [],
+  "log_size": 3,
+  "known_texts": {
+   "Dark Bargain": "{3}{B} [Instant] Look at the top three cards of your library. Put two of them into your hand and the other into your graveyard. Dark Bargain deals 2 damage to you.",
+   "Misinformation": "{B} [Instant] Put up to three target cards from an opponent's graveyard on top of their library in any order."
+  }
+ },
+ "kind": {
+  "opponents": 3,
+  "their_life": {
+   "Lathril": 15,
+   "Sisay": 12,
+   "Tymna the Weaver": 12
+  },
+  "won_by": [
+   "life loss",
+   "combat damage"
+  ],
+  "plays": 3,
+  "questions": 3,
+  "extra_turns": 0,
+  "shuffles": 0,
+  "attack_wins": "no",
+  "forge_ai_wins_unopposed": false,
+  "random_wins_unopposed": "1/20"
+ },
+ "measure": {
+  "score": 13.2,
+  "bits": 6.4,
+  "decisions": 5,
+  "losing": 4,
+  "trapped": 1,
+  "plays": 2,
+  "forks": 0,
+  "first": [
+   4,
+   4
+  ],
+  "pages": 25,
+  "unsure": 14
+ },
+ "proof": {
+  "book": [
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Temporal Spring {1}{G}{U}",
+    "of": 4,
+    "then": 1
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Temporal Spring",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Zodiac Dragon 8/8 (yours, Battlefield)",
+    "of": 12,
+    "then": 2
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Kenrith's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Cast Misinformation {B}": 3,
+     "Pass priority": 6
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Gryff's Boon {W}",
+    "of": 2,
+    "then": 4
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Gryff's Boon",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Yuriko, the Tiger's Shadow 1/3 (yours, Battlefield)",
+    "of": 5,
+    "then": 5
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Changeling Outcast 1/1 [Changeling]: Attack Lathril, 15 life, 1 untapped creature(s) / Yuriko, the Tiger's Shadow 2/3 [Flying, Ninjutsu {U}{B}]: Attack Lathril, 15 life, 1 untapped creature(s)",
+    "of": 16,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Gryff's Boon {W}",
+    "of": 2,
+    "then": 7
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Gryff's Boon",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Yuriko, the Tiger's Shadow 1/3 (yours, Battlefield)",
+    "of": 5,
+    "then": 8
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Kenrith's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Cast Misinformation {B}": 9,
+     "Pass priority": 12
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Misinformation",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "if": {
+     "Temporal Spring (Kenrith's, Graveyard)": 10,
+     "": 11
+    }
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Changeling Outcast 1/1 [Changeling]: Attack Lathril, 15 life, 1 untapped creature(s) / Yuriko, the Tiger's Shadow 2/3 [Flying, Ninjutsu {U}{B}]: Attack Lathril, 15 life, 1 untapped creature(s)",
+    "of": 16,
+    "then": -1
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Changeling Outcast 1/1 [Changeling]: Attack Lathril, 15 life, 1 untapped creature(s) / Yuriko, the Tiger's Shadow 2/3 [Flying, Ninjutsu {U}{B}]: Attack Lathril, 15 life, 1 untapped creature(s)",
+    "of": 16,
+    "then": -1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Kenrith's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Cast Misinformation {B}": 13,
+     "Pass priority": 14
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Misinformation",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "if": {
+     "Temporal Spring (Kenrith's, Graveyard)": 10,
+     "": 11
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Kenrith's turn: choose a play or pass",
+     "COMBAT_BEGIN"
+    ],
+    "if": {
+     "Cast Misinformation {B}": 15,
+     "Pass priority": 16
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Misinformation",
+     "Choose targets",
+     "COMBAT_BEGIN"
+    ],
+    "if": {
+     "Temporal Spring (Kenrith's, Graveyard)": 10,
+     "": 11
+    }
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Changeling Outcast 1/1 [Changeling]: Attack Lathril, 15 life, 1 untapped creature(s) / Yuriko, the Tiger's Shadow 2/3 [Flying, Ninjutsu {U}{B}]: Attack Lathril, 15 life, 1 untapped creature(s)",
+    "of": 16,
+    "then": 17
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Kenrith's turn: choose a play or pass",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "if": {
+     "Cast Misinformation {B}": 18,
+     "Pass priority": 19
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Misinformation",
+     "Choose targets",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "if": {
+     "Temporal Spring (Kenrith's, Graveyard)": -1,
+     "": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Kenrith's turn: choose a play or pass",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Cast Misinformation {B}": 20,
+     "Pass priority": 21
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Misinformation",
+     "Choose targets",
+     "COMBAT_DECLARE_BLOCKERS"
+    ],
+    "if": {
+     "Temporal Spring (Kenrith's, Graveyard)": -1,
+     "": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Kenrith's turn: choose a play or pass",
+     "COMBAT_DAMAGE"
+    ],
+    "if": {
+     "Cast Misinformation {B}": 22,
+     "Pass priority": 23
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Misinformation",
+     "Choose targets",
+     "COMBAT_DAMAGE"
+    ],
+    "if": {
+     "Temporal Spring (Kenrith's, Graveyard)": -1,
+     "": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Kenrith's turn: choose a play or pass",
+     "COMBAT_DAMAGE"
+    ],
+    "if": {
+     "Cast Misinformation {B}": 24,
+     "Pass priority": -1
+    }
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Misinformation",
+     "Choose targets",
+     "COMBAT_DAMAGE"
+    ],
+    "if": {
+     "Temporal Spring (Kenrith's, Graveyard)": -1,
+     "": -1
+    }
+   }
+  ],
+  "cards": [
+   "Gryff's Boon",
+   "Misinformation",
+   "Temporal Spring"
+  ],
+  "library": "shown",
+  "runs": 48,
+  "opponents_questions": 15,
+  "whole": true
+ },
+ "source": {
+  "designed": "The Dragon Goes Under",
+  "by": "0008-claude-opus-5-6-medium"
+ },
+ "position": {
+  "names": [
+   "Kenrith",
+   "Lathril",
+   "Sisay",
+   "Tymna the Weaver"
+  ],
+  "round": 6,
+  "board": [
+   "activeplayer=p0",
+   "activephase=MAIN1",
+   "p0life=20",
+   "p0battlefield=Yuriko, the Tiger's Shadow;Changeling Outcast;Zodiac Dragon;Forest;Island;Island;Plains",
+   "p0hand=Temporal Spring;Gryff's Boon;Jump",
+   "p0graveyard=",
+   "p0library=Dark Bargain;Forest;Forest;Forest;Forest",
+   "p0exile=",
+   "p1life=15",
+   "p1battlefield=Jukai Trainee;Forest|Tapped",
+   "p1hand=",
+   "p1graveyard=",
+   "p1library=Forest;Forest;Forest",
+   "p1exile=",
+   "p2life=12",
+   "p2battlefield=Skyraker Giant;Swamp",
+   "p2hand=Misinformation",
+   "p2graveyard=",
+   "p2library=Swamp;Swamp;Swamp",
+   "p2exile=",
+   "p3life=12",
+   "p3battlefield=Skyraker Giant;Mountain|Tapped",
+   "p3hand=",
+   "p3graveyard=",
+   "p3library=Mountain;Mountain;Mountain",
+   "p3exile=",
+   "p0command=Kenrith, the Returned King|IsCommander",
+   "p1command=Lathril, Blade of the Elves|IsCommander",
+   "p2command=Sisay, Weatherlight Captain|IsCommander",
+   "p3command=Tymna the Weaver|IsCommander"
+  ],
+  "copies": [],
+  "commander_damage": [],
+  "commander_casts": [
+   {
+    "owner": 0,
+    "commander": "Kenrith, the Returned King",
+    "n": 4
+   },
+   {
+    "owner": 1,
+    "commander": "Lathril, Blade of the Elves",
+    "n": 4
+   },
+   {
+    "owner": 2,
+    "commander": "Sisay, Weatherlight Captain",
+    "n": 4
+   },
+   {
+    "owner": 3,
+    "commander": "Tymna the Weaver",
+    "n": 4
+   }
+  ]
+ }
+}

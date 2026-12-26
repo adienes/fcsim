@@ -62,10 +62,15 @@ class Script:
                    for part, times in Counter(self.todo[0][1]).items())
 
     def has(self, word: str, part: str) -> bool:
-        """"untapped Angel Token" is one of several that is not "[tapped]"."""
+        """"untapped Angel Token" is one of several that is not "[tapped]"; "Bear Cub attacks opponent 2" and "Bear Cub blocks
+        Memnite" are what they say, as whoever writes a line puts it (2026-12-26)."""
         if part.startswith("untapped "):
             return "[tapped]" not in word and self.has(word, part.removeprefix("untapped "))
-        return part in (word.lower() if "[" in part else self.plain(word))
+        if part in (word.lower() if "[" in part else self.plain(word)):
+            return True
+        does = re.fullmatch(r"(.+?) (attack|block)s?(?: (.+))?", part)
+        whom = "" if not does or does[3] in (None, "opponent") else f" {does[3]}"
+        return bool(does) and any(who.startswith(does[1]) and what.startswith(does[2] + whom) for who, _, what in (one.partition(": ") for one in self.plain(word).split(" / ")))
 
     def in_order(self, word: str) -> bool:
         at = [(word.lower() if "[" in part else self.plain(word)).find(part) for part in self.todo[0][1]]

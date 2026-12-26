@@ -1,0 +1,426 @@
+{
+ "id": "starve-the-sun-god-64867",
+ "scored": "won if the game is won before an opponent takes a turn, or by its draw from an empty library",
+ "to_move": "Teysa Karlov",
+ "commander": [
+  "Teysa Karlov"
+ ],
+ "theme": "Starve the Sun God",
+ "shown": {
+  "hands": true,
+  "library": true
+ },
+ "view": {
+  "turn": 1,
+  "round": 6,
+  "phase": "MAIN1",
+  "active_player": "Teysa Karlov",
+  "priority_player": "Teysa Karlov",
+  "viewer": "Teysa Karlov",
+  "is_your_turn": true,
+  "players": [
+   {
+    "name": "Teysa Karlov",
+    "life": 20,
+    "alive": true,
+    "hand_count": 3,
+    "library_count": 3,
+    "lands_played_this_turn": 0,
+    "max_land_plays": 1,
+    "command_zone": [
+     {
+      "id": 16,
+      "name": "Teysa Karlov",
+      "mana_cost": "{2}{W}{B}",
+      "mana_value": 4,
+      "types": "Legendary Creature - Human Advisor",
+      "is_commander": true,
+      "times_cast": 4,
+      "text": "If a creature dying causes a triggered ability of a permanent you control to trigger, that ability triggers an additional time.\\nCreature tokens you control have vigilance and lifelink."
+     }
+    ],
+    "battlefield": [
+     {
+      "id": 7,
+      "name": "Markov Crusader",
+      "types": "Creature - Vampire Knight",
+      "text": "Lifelink\\nMarkov Crusader has haste as long as you control another Vampire.",
+      "power": 4,
+      "toughness": 3,
+      "keywords": [
+       "Lifelink"
+      ]
+     },
+     {
+      "id": 8,
+      "name": "Necropanther",
+      "types": "Creature - Cat Nightmare",
+      "text": "Mutate {2}{W/B}{W/B} (If you cast this spell for its mutate cost, put it over or under target non-Human creature you own. They mutate into the creature on top plus all abilities from under it.)\\nWhenever this creature mutates, return target creature card with mana value 3 or less from your graveyard to the battlefield.",
+      "power": 3,
+      "toughness": 3,
+      "keywords": [
+       "Mutate {2}{W/B}{W/B}"
+      ]
+     },
+     {
+      "id": 9,
+      "name": "Trustworthy Scout",
+      "types": "Creature - Human Scout",
+      "text": "{1}{W}, Exile Trustworthy Scout from your graveyard: Search your library for a card named Trustworthy Scout, reveal it, put it into your hand, then shuffle.",
+      "power": 2,
+      "toughness": 2
+     },
+     {
+      "id": 10,
+      "name": "Plains",
+      "types": "Basic Land - Plains",
+      "text": "({T}: Add {W}.)"
+     },
+     {
+      "id": 11,
+      "name": "Plains",
+      "types": "Basic Land - Plains",
+      "text": "({T}: Add {W}.)"
+     },
+     {
+      "id": 12,
+      "name": "Swamp",
+      "types": "Basic Land - Swamp",
+      "text": "({T}: Add {B}.)"
+     },
+     {
+      "id": 13,
+      "name": "Swamp",
+      "types": "Basic Land - Swamp",
+      "text": "({T}: Add {B}.)"
+     },
+     {
+      "id": 14,
+      "name": "Swamp",
+      "types": "Basic Land - Swamp",
+      "text": "({T}: Add {B}.)"
+     },
+     {
+      "id": 15,
+      "name": "Swamp",
+      "types": "Basic Land - Swamp",
+      "text": "({T}: Add {B}.)"
+     }
+    ],
+    "lands_total": 6,
+    "lands_untapped": 6,
+    "mana_available": 6,
+    "mana_sources": [
+     "Plains: {T}: Add {W}.",
+     "Plains: {T}: Add {W}.",
+     "Swamp: {T}: Add {B}.",
+     "Swamp: {T}: Add {B}.",
+     "Swamp: {T}: Add {B}.",
+     "Swamp: {T}: Add {B}."
+    ],
+    "graveyard": [],
+    "graveyard_count": 0,
+    "known_library": [
+     {
+      "name": "Swamp",
+      "from_top": 1
+     },
+     {
+      "name": "Swamp",
+      "from_bottom": 1
+     },
+     {
+      "name": "Plains",
+      "from_top": 2
+     }
+    ]
+   },
+   {
+    "name": "Sisay",
+    "life": 9,
+    "alive": true,
+    "hand_count": 0,
+    "library_count": 5,
+    "lands_played_this_turn": 0,
+    "max_land_plays": 1,
+    "command_zone": [
+     {
+      "id": 31,
+      "name": "Sisay, Weatherlight Captain",
+      "mana_cost": "{2}{W}",
+      "mana_value": 3,
+      "types": "Legendary Creature - Human Soldier",
+      "is_commander": true,
+      "times_cast": 4,
+      "text": "Sisay, Weatherlight Captain gets +1/+1 for each color among other legendary permanents you control.\\n{W}{U}{B}{R}{G}: Search your library for a legendary permanent card with mana value less than Sisay's power, put that card onto the battlefield, then shuffle."
+     }
+    ],
+    "battlefield": [
+     {
+      "id": 24,
+      "name": "Heliod, God of the Sun",
+      "types": "Legendary Enchantment Creature - God",
+      "text": "Indestructible\\nAs long as your devotion to white is less than five, Heliod isn't a creature. (Each {W} in the mana costs of permanents you control counts toward your devotion to white.)\\nOther creatures you control have vigilance.\\n{2}{W}{W}: Create a 2/1 white Cleric enchantment creature token.",
+      "power": 5,
+      "toughness": 6,
+      "keywords": [
+       "Indestructible"
+      ]
+     },
+     {
+      "id": 25,
+      "name": "Nyx-Fleece Ram",
+      "types": "Enchantment Creature - Sheep",
+      "text": "At the beginning of your upkeep, you gain 1 life.",
+      "power": 0,
+      "toughness": 5,
+      "keywords": [
+       "Vigilance"
+      ]
+     },
+     {
+      "id": 26,
+      "name": "Nyx-Fleece Ram",
+      "types": "Enchantment Creature - Sheep",
+      "text": "At the beginning of your upkeep, you gain 1 life.",
+      "power": 0,
+      "toughness": 5,
+      "keywords": [
+       "Vigilance"
+      ]
+     },
+     {
+      "id": 27,
+      "name": "Order of the Sacred Torch",
+      "types": "Creature - Human Knight",
+      "text": "{T}, Pay 1 life: Counter target black spell.",
+      "power": 2,
+      "toughness": 2,
+      "keywords": [
+       "Vigilance"
+      ]
+     },
+     {
+      "id": 28,
+      "name": "Plains",
+      "types": "Basic Land - Plains",
+      "text": "({T}: Add {W}.)"
+     },
+     {
+      "id": 29,
+      "name": "Plains",
+      "types": "Basic Land - Plains",
+      "text": "({T}: Add {W}.)"
+     },
+     {
+      "id": 30,
+      "name": "Plains",
+      "types": "Basic Land - Plains",
+      "text": "({T}: Add {W}.)"
+     }
+    ],
+    "lands_total": 3,
+    "lands_untapped": 3,
+    "mana_available": 3,
+    "graveyard": [],
+    "graveyard_count": 0
+   }
+  ],
+  "hand": [
+   {
+    "id": 1,
+    "name": "Echoing Calm",
+    "mana_cost": "{1}{W}",
+    "mana_value": 2,
+    "types": "Instant",
+    "oracle_text": "Destroy target enchantment and all other enchantments with the same name as that enchantment."
+   },
+   {
+    "id": 2,
+    "name": "Fatal Fumes",
+    "mana_cost": "{3}{B}",
+    "mana_value": 4,
+    "types": "Instant",
+    "oracle_text": "Target creature gets -4/-2 until end of turn."
+   },
+   {
+    "id": 3,
+    "name": "War Priest of Thune",
+    "mana_cost": "{1}{W}",
+    "mana_value": 2,
+    "types": "Creature - Human Cleric",
+    "oracle_text": "When War Priest of Thune enters, you may destroy target enchantment.",
+    "power": 2,
+    "toughness": 2
+   }
+  ],
+  "stack": [],
+  "recent_log": [],
+  "log_size": 3
+ },
+ "kind": {
+  "opponents": 1,
+  "their_life": {
+   "Sisay": 9
+  },
+  "won_by": [
+   "combat damage"
+  ],
+  "plays": 3,
+  "questions": 3,
+  "extra_turns": 0,
+  "shuffles": 0,
+  "attack_wins": "unopposed",
+  "forge_ai_wins_unopposed": true,
+  "random_wins_unopposed": "1/20"
+ },
+ "measure": {
+  "score": 11.9,
+  "bits": 5.8,
+  "decisions": 5,
+  "losing": 2,
+  "trapped": 1,
+  "plays": 2,
+  "forks": 1,
+  "first": [
+   4,
+   4
+  ],
+  "pages": 7,
+  "unsure": 2
+ },
+ "proof": {
+  "book": [
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Echoing Calm {1}{W}",
+    "of": 4,
+    "then": 1
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Echoing Calm",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Nyx-Fleece Ram 0/5 (Sisay's, Battlefield) (2 copies)",
+    "of": 2,
+    "then": 2
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Fatal Fumes {3}{B}",
+    "of": 2,
+    "then": 3
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Fatal Fumes",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Order of the Sacred Torch 2/2 (Sisay's, Battlefield)",
+    "of": 7,
+    "then": 4
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on Teysa Karlov's turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "if": {
+     "Activate Order of the Sacred Torch: {T}, Pay 1 life: Counter target black spell.": 5,
+     "Pass priority": 6
+    }
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Markov Crusader 4/3 [Lifelink]: Attack Sisay, 8 life, 0 untapped creature(s) / Necropanther 3/3 [Mutate {2}{W/B}{W/B}]: Attack Sisay, 8 life, 0 untapped creature(s) / Trustworthy Scout 2/2: Attack Sisay, 8 life, 0 untapped creature(s)",
+    "of": 8,
+    "then": -1
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Markov Crusader 4/3 [Lifelink]: Attack Sisay, 9 life, 0 untapped creature(s) / Necropanther 3/3 [Mutate {2}{W/B}{W/B}]: Attack Sisay, 9 life, 0 untapped creature(s) / Trustworthy Scout 2/2: Attack Sisay, 9 life, 0 untapped creature(s)",
+    "of": 8,
+    "then": -1
+   }
+  ],
+  "cards": [
+   "Echoing Calm",
+   "Fatal Fumes",
+   "Order of the Sacred Torch"
+  ],
+  "library": "shown",
+  "runs": 6,
+  "opponents_questions": 1,
+  "whole": true
+ },
+ "source": {
+  "designed": "Starve the Sun God",
+  "by": "0004-claude-fable-5-2-high"
+ },
+ "position": {
+  "names": [
+   "Teysa Karlov",
+   "Sisay"
+  ],
+  "round": 6,
+  "board": [
+   "activeplayer=p0",
+   "activephase=MAIN1",
+   "p0life=20",
+   "p0battlefield=Markov Crusader;Necropanther;Trustworthy Scout;Plains;Plains;Swamp;Swamp;Swamp;Swamp",
+   "p0hand=Echoing Calm;Fatal Fumes;War Priest of Thune",
+   "p0graveyard=",
+   "p0library=Swamp;Plains;Swamp",
+   "p0exile=",
+   "p1life=9",
+   "p1battlefield=Heliod, God of the Sun;Nyx-Fleece Ram;Nyx-Fleece Ram;Order of the Sacred Torch;Plains;Plains;Plains",
+   "p1hand=",
+   "p1graveyard=",
+   "p1library=Plains;Plains;Plains;Plains;Plains",
+   "p1exile=",
+   "p0command=Teysa Karlov|IsCommander",
+   "p1command=Sisay, Weatherlight Captain|IsCommander"
+  ],
+  "copies": [],
+  "commander_damage": [],
+  "commander_casts": [
+   {
+    "owner": 0,
+    "commander": "Teysa Karlov",
+    "n": 4
+   },
+   {
+    "owner": 1,
+    "commander": "Sisay, Weatherlight Captain",
+    "n": 4
+   }
+  ]
+ }
+}

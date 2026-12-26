@@ -1,0 +1,373 @@
+{
+ "id": "the-song-of-the-spent-stones-46529",
+ "scored": "won if the game is won before an opponent takes a turn, or by its draw from an empty library",
+ "to_move": "Saskia the Unyielding",
+ "commander": [
+  "Saskia the Unyielding"
+ ],
+ "theme": "The Song of the Spent Stones",
+ "shown": {
+  "hands": true,
+  "library": true
+ },
+ "view": {
+  "turn": 1,
+  "round": 6,
+  "phase": "MAIN1",
+  "active_player": "Saskia the Unyielding",
+  "priority_player": "Saskia the Unyielding",
+  "viewer": "Saskia the Unyielding",
+  "is_your_turn": true,
+  "players": [
+   {
+    "name": "Saskia the Unyielding",
+    "life": 7,
+    "alive": true,
+    "hand_count": 3,
+    "library_count": 5,
+    "lands_played_this_turn": 0,
+    "max_land_plays": 1,
+    "command_zone": [
+     {
+      "id": 18,
+      "name": "Saskia the Unyielding",
+      "mana_cost": "{B}{R}{G}{W}",
+      "mana_value": 4,
+      "types": "Legendary Creature - Human Soldier",
+      "is_commander": true,
+      "times_cast": 4,
+      "text": "Vigilance, haste\\nAs Saskia the Unyielding enters, choose a player.\\nWhenever a creature you control deals combat damage to a player, it deals that much damage to the chosen player."
+     }
+    ],
+    "battlefield": [
+     {
+      "id": 9,
+      "name": "Phyrexian Juggernaut",
+      "types": "Artifact Creature - Phyrexian Juggernaut",
+      "text": "Infect (This creature deals damage to creatures in the form of -1/-1 counters and to players in the form of poison counters.)\\nPhyrexian Juggernaut attacks each combat if able.",
+      "power": 5,
+      "toughness": 5,
+      "keywords": [
+       "Infect"
+      ]
+     },
+     {
+      "id": 10,
+      "name": "Team Avatar",
+      "types": "Enchantment",
+      "text": "Whenever a creature you control attacks alone, it gets +X/+X until end of turn, where X is the number of creatures you control.\\n{2}{W}, Discard this card: It deals damage equal to the number of creatures you control to target creature."
+     },
+     {
+      "id": 11,
+      "name": "Moss Diamond",
+      "types": "Artifact",
+      "text": "Moss Diamond enters tapped.\\n{T}: Add {G}."
+     },
+     {
+      "id": 12,
+      "name": "Fire Diamond",
+      "types": "Artifact",
+      "text": "Fire Diamond enters tapped.\\n{T}: Add {R}."
+     },
+     {
+      "id": 13,
+      "name": "Marble Diamond",
+      "types": "Artifact",
+      "text": "Marble Diamond enters tapped.\\n{T}: Add {W}."
+     },
+     {
+      "id": 14,
+      "name": "Charcoal Diamond",
+      "types": "Artifact",
+      "text": "Charcoal Diamond enters tapped.\\n{T}: Add {B}."
+     },
+     {
+      "id": 15,
+      "name": "Forest",
+      "types": "Basic Land - Forest",
+      "text": "({T}: Add {G}.)"
+     },
+     {
+      "id": 16,
+      "name": "Mountain",
+      "types": "Basic Land - Mountain",
+      "text": "({T}: Add {R}.)"
+     },
+     {
+      "id": 17,
+      "name": "Plains",
+      "types": "Basic Land - Plains",
+      "text": "({T}: Add {W}.)"
+     }
+    ],
+    "lands_total": 3,
+    "lands_untapped": 3,
+    "mana_available": 7,
+    "mana_sources": [
+     "Moss Diamond: {T}: Add {G}.",
+     "Fire Diamond: {T}: Add {R}.",
+     "Marble Diamond: {T}: Add {W}.",
+     "Charcoal Diamond: {T}: Add {B}.",
+     "Forest: {T}: Add {G}.",
+     "Mountain: {T}: Add {R}.",
+     "Plains: {T}: Add {W}."
+    ],
+    "graveyard": [],
+    "graveyard_count": 0,
+    "known_library": [
+     {
+      "name": "Plains",
+      "from_top": 1
+     },
+     {
+      "name": "Forest",
+      "from_bottom": 1
+     },
+     {
+      "name": "Island",
+      "from_top": 2
+     },
+     {
+      "name": "Mountain",
+      "from_bottom": 2
+     },
+     {
+      "name": "Swamp",
+      "from_top": 3
+     }
+    ]
+   },
+   {
+    "name": "Tymna the Weaver",
+    "life": 20,
+    "alive": true,
+    "hand_count": 0,
+    "library_count": 1,
+    "lands_played_this_turn": 0,
+    "max_land_plays": 1,
+    "command_zone": [
+     {
+      "id": 25,
+      "name": "Tymna the Weaver",
+      "mana_cost": "{1}{W}{B}",
+      "mana_value": 3,
+      "types": "Legendary Creature - Human Cleric",
+      "is_commander": true,
+      "times_cast": 4,
+      "text": "Lifelink\\nAt the beginning of each of your postcombat main phases, you may pay X life, where X is the number of opponents that were dealt combat damage this turn. If you do, draw X cards.\\nPartner (You can have two commanders if both have partner.)"
+     }
+    ],
+    "battlefield": [
+     {
+      "id": 22,
+      "name": "Ensnaring Bridge",
+      "types": "Artifact",
+      "text": "Creatures with power greater than the number of cards in your hand can't attack."
+     },
+     {
+      "id": 23,
+      "name": "Island",
+      "types": "Basic Land - Island",
+      "text": "({T}: Add {U}.)"
+     },
+     {
+      "id": 24,
+      "name": "Island",
+      "types": "Basic Land - Island",
+      "text": "({T}: Add {U}.)"
+     }
+    ],
+    "lands_total": 2,
+    "lands_untapped": 2,
+    "mana_available": 2,
+    "graveyard": [],
+    "graveyard_count": 0
+   }
+  ],
+  "hand": [
+   {
+    "id": 1,
+    "name": "Titania's Song",
+    "mana_cost": "{3}{G}",
+    "mana_value": 4,
+    "types": "Enchantment",
+    "oracle_text": "Each noncreature artifact loses all abilities and becomes an artifact creature with power and toughness each equal to its mana value. If Titania's Song leaves the battlefield, this effect continues until end of turn."
+   },
+   {
+    "id": 2,
+    "name": "Team Avatar",
+    "mana_cost": "{2}{W}",
+    "mana_value": 3,
+    "types": "Enchantment",
+    "oracle_text": "Whenever a creature you control attacks alone, it gets +X/+X until end of turn, where X is the number of creatures you control.\\n{2}{W}, Discard this card: It deals damage equal to the number of creatures you control to target creature."
+   },
+   {
+    "id": 3,
+    "name": "Oxidda Scrapmelter",
+    "mana_cost": "{3}{R}",
+    "mana_value": 4,
+    "types": "Creature - Beast",
+    "oracle_text": "When Oxidda Scrapmelter enters, destroy target artifact.",
+    "power": 3,
+    "toughness": 3
+   }
+  ],
+  "stack": [],
+  "recent_log": [],
+  "log_size": 7
+ },
+ "kind": {
+  "opponents": 1,
+  "their_life": {
+   "Tymna the Weaver": 20
+  },
+  "won_by": [
+   "poison"
+  ],
+  "plays": 4,
+  "questions": 5,
+  "extra_turns": 0,
+  "shuffles": 0,
+  "attack_wins": "no",
+  "forge_ai_wins_unopposed": false,
+  "random_wins_unopposed": "4/20"
+ },
+ "measure": {
+  "score": 19.2,
+  "bits": 3.7,
+  "decisions": 5,
+  "losing": 5,
+  "trapped": 4,
+  "plays": 3,
+  "forks": 0,
+  "first": [
+   10,
+   12
+  ],
+  "pages": 6,
+  "unsure": 4
+ },
+ "proof": {
+  "book": [
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Activate Charcoal Diamond: {T}: Add {B}.",
+    "of": 12,
+    "then": 1
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Cast Titania's Song {3}{G}",
+    "of": 11,
+    "then": 2
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "You have priority on your turn: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Pass priority",
+    "of": 5,
+    "then": 3
+   },
+   {
+    "ask": [
+     "choose_action",
+     "",
+     "Your main phase, the stack is empty: choose a play or pass",
+     "MAIN1"
+    ],
+    "say": "Activate Team Avatar: {2}{W}, Discard CARDNAME: It deals damage equal to the number of creatures you control to target creature.",
+    "of": 6,
+    "then": 4
+   },
+   {
+    "ask": [
+     "choose_targets",
+     "Team Avatar",
+     "Choose targets",
+     "MAIN1"
+    ],
+    "say": "Ensnaring Bridge 3/3 (Tymna the Weaver's, Battlefield)",
+    "of": 6,
+    "then": 5
+   },
+   {
+    "ask": [
+     "declare_attackers",
+     "",
+     "Declare attackers: one choice for each creature that can attack",
+     "COMBAT_DECLARE_ATTACKERS"
+    ],
+    "say": "Phyrexian Juggernaut 5/5 [Infect]: Attack Tymna the Weaver, 20 life, 0 untapped creature(s)",
+    "of": 1,
+    "then": -1
+   }
+  ],
+  "cards": [
+   "Charcoal Diamond",
+   "Team Avatar",
+   "Titania's Song"
+  ],
+  "library": "shown",
+  "runs": 3,
+  "opponents_questions": 0,
+  "whole": true
+ },
+ "source": {
+  "designed": "The Song of the Spent Stones",
+  "by": "0002-claude-opus-5-6-high"
+ },
+ "position": {
+  "names": [
+   "Saskia the Unyielding",
+   "Tymna the Weaver"
+  ],
+  "round": 6,
+  "board": [
+   "activeplayer=p0",
+   "activephase=MAIN1",
+   "p0life=7",
+   "p0battlefield=Phyrexian Juggernaut;Team Avatar;Moss Diamond;Fire Diamond;Marble Diamond;Charcoal Diamond;Forest;Mountain;Plains",
+   "p0hand=Titania's Song;Team Avatar;Oxidda Scrapmelter",
+   "p0graveyard=",
+   "p0library=Plains;Island;Swamp;Mountain;Forest",
+   "p0exile=",
+   "p1life=20",
+   "p1battlefield=Ensnaring Bridge;Island;Island",
+   "p1hand=",
+   "p1graveyard=",
+   "p1library=Island",
+   "p1exile=",
+   "p0command=Saskia the Unyielding|IsCommander",
+   "p1command=Tymna the Weaver|IsCommander"
+  ],
+  "copies": [],
+  "commander_damage": [],
+  "commander_casts": [
+   {
+    "owner": 0,
+    "commander": "Saskia the Unyielding",
+    "n": 4
+   },
+   {
+    "owner": 1,
+    "commander": "Tymna the Weaver",
+    "n": 4
+   }
+  ],
+  "tap_by_hand": true
+ }
+}
