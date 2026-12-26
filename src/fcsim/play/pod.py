@@ -23,6 +23,7 @@ from ..cards import CardDatabase, read_decklist, resolve, validate_deck
 from ..rules import RulesReference
 from ..table import Table
 from ..table.model import MECHANICS
+from ..workshop.project import deck_argument
 from . import rubric
 from . import void as marks
 from .auditflow import AuditFlow
@@ -80,8 +81,6 @@ def play_pod(deck_paths: list[str | Path], roles: Roles, database: CardDatabase,
     A list with a legality error (104 cards, a card outside the commander's colours) is refused unless `allow_illegal`;
     a resumed game is never refused. config.json keeps the backend, model and effort of every role, with what
     `roles.notes` says of how each was chosen."""
-    from ..workshop.project import deck_argument  # the workshop reads games, so it is imported here and not at the top
-
     earlier = GameDirectory.open(resume) if resume else None
     # The mark in force on the game, as every reader of it sees it (`play.void`): one whose event a rewind has since taken back is in force
     # no longer, since what was played from there on is not what was marked.

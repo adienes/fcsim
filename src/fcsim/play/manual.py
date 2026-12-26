@@ -10,6 +10,7 @@ from __future__ import annotations
 import re
 
 from ..cards import CardDatabase
+from ..workshop.naming import cards_meant, vocabulary
 from .briefing import deck_reference
 
 
@@ -117,7 +118,6 @@ def system_prompt(seat: int, names: list[str], decks: list, primers: list[str], 
     that the model's cache holds it: how the table works, the guides, what the others said of their decks, its list."""
     primer = primers[seat]
     if primer:
-        from ..workshop.project import cards_meant, vocabulary  # the workshop reads games, so it is imported here and not at the top
         held = {name for card in [*decks[seat].commanders, *(c for c, _ in decks[seat].cards)] for name in (card.name, *(f.name for f in card.faces))}
         # As the workshop reads a primer: a one-word name is a card only where it can hardly be a word, the general guide's words being words.
         gone = [name for name in cards_meant(primer, database, common=vocabulary(generic)) if name not in held]

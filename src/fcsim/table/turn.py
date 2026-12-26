@@ -8,10 +8,8 @@ right moments.
 
 from __future__ import annotations
 
-import re
-
-from . import ledger, mana, mutations, offers, rules, state_based, triggers
-from .model import STEPS, Control, Dice, Game, Obj, Request, Resolution, Resume, StackItem, TableError, resume
+from . import ledger, mana, mutations, offers, ops, requests, rules, scripts, state_based, triggers
+from .model import STEPS, Control, Dice, Game, Request, Resolution, Resume, StackItem, TableError, resume
 from .told import CARD_TYPES
 
 _PRIORITY_STEPS = frozenset(STEPS) - {"untap", "cleanup"}
@@ -377,7 +375,7 @@ def _begin_resolution(game: Game) -> None:
         if payer in game.alive():
             prompt = (f"{item.source_name}: pay {tax['cost']}? If unpaid, its controller resolves “{tax['effect']}”" if "effect" in tax
                       else f"Pay {tax['cost']} to prevent the draw from {item.source_name}?")
-            request = request_choice(game, item.controller, [payer], prompt, None, mana_cost=tax["cost"])
+            request = requests.ask(game, item.controller, [payer], prompt, None, mana_cost=tax["cost"])
             request["then"] = "unless_paid"
         else:
             _resolve_unpaid(game, item)
@@ -398,7 +396,6 @@ def _begin_resolution(game: Game) -> None:
             f"it is now level {item.level} (rule 716.2a)." if source is not None and source.zone == "battlefield" else "it is no longer on the battlefield, and nothing happens."))
         return grant_priority(game, game.turn.active)
     if item.script and rules.modifiers_apply(game):
-        from . import scripts
         why = ledger.unsure(game, scripts.concrete(game, item.script, item.controller, item.bound), item.controller)
         if why:
             # The Water Crystal ("if an opponent would mill one or more cards, they mill that many cards plus four instead")
@@ -407,7 +404,6 @@ def _begin_resolution(game: Game) -> None:
                                       "which it cannot apply. It is theirs to resolve by hand.")
             item.script = None
     if item.script:
-        from . import ops, scripts  # ops imports this module
         told, written = ops.Told(), len(game.ledger)
         with triggers.doing(game, triggers.of_item(item, script=True)):
             scripts.run(game, item.script, item.controller, item.bound, lambda op: ops.apply_op(game, None, item.controller, op, told, own=True))
@@ -450,48 +446,12 @@ def finish_resolution(game: Game, card_to: str | None = None, enters: dict | Non
     grant_priority(game, game.turn.active)
 
 
-def request_choice(game: Game, requester: int, seats: list[int], prompt: str, options: list | None, *, mana_cost: str | None = None) -> Request:
-    order = [s for s in game.turn_order_from(game.turn.active) if s in seats]
-    if not order:
-        raise TableError("bad_request", "Name at least one living seat to ask.")
-    if mana_cost is not None:
-        if not rules.payment_choices(game) or not isinstance(mana_cost, str) or not re.fullmatch(mana.FIXED_COST, mana_cost):
-            raise TableError("bad_request", "A payment question needs a fixed mana cost such as {2}{U} and rules version 19 or later.")
-        if options is not None and not (rules.trigger_payments(game) and options in (["pay", "decline"], ["decline", "pay"])):
-            raise TableError("bad_request", "A payment question supplies its own options, decline and pay.")
-        options = ["decline", "pay"]
-    request = game.ask(requester, order, prompt, options)
-    if mana_cost is not None:
-        request["mana_cost"] = mana_cost
-    if game.resolution:
-        game.resolution["status"] = "suspended"
-    game.control = Control.request(order[0], request["id"])
-    return request
-
-
-HOME = "command zone"  # the answer that takes a commander there (`ask_home`)
-
-
-def ask_home(game: Game, requester: int, commander: Obj) -> bool:
-    """Rule 903.9b: "If a commander would be put into its owner's hand or library from anywhere, its owner may put it
-    into the command zone instead." Another player's effect has put this commander into its owner's hand or library:
-    its owner is asked, as an effect asks a player anything, and the table carries the answer out (`answer`). False
-    where there is nobody to ask."""
-    if game.seats[commander.owner].status != "alive":
-        return False
-    where = commander.zone
-    request = request_choice(game, requester, [commander.owner], f"{game.seats[requester].name} puts your commander {commander.name} into your {where}. You may put it into the "
-                             f"command zone instead (rule 903.9b). Answer \"{HOME}\", or \"{where}\" to leave it there.", [HOME, where])
-    request["commander"] = commander.uid
-    return True
-
-
 def answer(game: Game, seat: int, request: Request, value) -> None:
     if request["options"] and value not in request["options"]:
         raise TableError("bad_answer", f"Answer with one of: {request['options']}.")
     request["answers"][str(seat)] = value
     commander = next((o for o in game.objects.values() if o.uid == request.get("commander") and o.owner == seat and o.zone in ("hand", "library")), None)
-    if commander is not None and value == HOME:
+    if commander is not None and value == requests.HOME:
         came_from = commander.zone
         with triggers.doing(game, {"kind": "replacement", "rule": "903.9b"}):
             mutations.move(game, commander, "command")
@@ -535,14 +495,12 @@ def _answered(game: Game, request: dict) -> None:
 
 def _resolve_unpaid(game: Game, item: StackItem, *, chosen: bool = False) -> None:
     """Continue the same resolution after the payer declines or leaves. The controller still owns any optional draw."""
-    from . import ops
-
     tax = item.bound["unless_paid"]
     if "effect" in tax and "operation" not in tax:
         game.announcements.append(f"{item.source_name} was unpaid. Resolve the remaining effect: {tax['effect']}")
         return
     if tax.get("optional") and not chosen:
-        request = request_choice(game, item.controller, [item.controller], f"{item.source_name} was unpaid. Draw {tax['draw']} card(s)?", ["decline", "draw"])
+        request = requests.ask(game, item.controller, [item.controller], f"{item.source_name} was unpaid. Draw {tax['draw']} card(s)?", ["decline", "draw"])
         request["then"] = "optional_draw"
         return
     op = tax.get("operation") or {"op": "draw", "seat": item.controller, "count": tax["draw"]}

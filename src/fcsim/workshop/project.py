@@ -34,6 +34,7 @@ from ..cards import CardDatabase, read_decklist, resolve, validate_deck
 from ..files import write_whole
 from .lessons import merge_lessons, read_lessons
 from .naming import cards_meant, meant, sentences_naming, vocabulary, without_sentences
+from .tags import normalize_tags, read_deck_tags, write_deck_tags
 
 PRIMER_WORDS = 600  # a guide, not a cutoff: about 800 tokens, read at the start of every wake's session; a line that earns its place stays
 
@@ -106,8 +107,6 @@ class DeckProject(Guidance):
             f'commanders = {json.dumps([c.name for c in deck.commanders])}\n'
         )
         if tags is not None:
-            from .tags import normalize_tags
-
             toml_text += f"tags = {json.dumps(normalize_tags(tags))}\n"
         write_whole(path / "deck.toml", toml_text)
         write_whole(path / "primer.md", "")
@@ -126,14 +125,10 @@ class DeckProject(Guidance):
 
     def tags(self) -> list[str]:
         """Normalized multi-label archetype tags from `deck.toml` (empty list if untagged)."""
-        from .tags import read_deck_tags
-
         return read_deck_tags(self.path)
 
     def set_tags(self, tags: Iterable[str]) -> list[str]:
         """Write normalized archetype tags to `deck.toml` while preserving other fields."""
-        from .tags import write_deck_tags
-
         return write_deck_tags(self.path, tags)
 
     def primer_problems(self, database: CardDatabase, text: str | None = None) -> list[str]:

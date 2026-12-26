@@ -13,7 +13,7 @@ import re
 from collections.abc import Callable
 from dataclasses import dataclass, field, replace
 
-from . import ledger, mana, mutations, rules, triggers, turn
+from . import ledger, mana, mutations, requests, rules, triggers
 from .model import HIDDEN_ZONES, Dice, Game, Obj, TableError
 from .told import known
 
@@ -396,7 +396,7 @@ def _move(s: Step) -> None:
               f"{whereabouts(game, moved) if moved else 'nowhere (a token ceases to exist)'}{s.because}.")
         if replaced:
             s.say(f"{name} is a commander: its owner puts it into the command zone instead of {op.get('to')} (rule 903.9b).")
-        if asked and moved is not None and turn.ask_home(game, actor, moved):
+        if asked and moved is not None and requests.ask_home(game, actor, moved):
             s.say(f"{name} is {_who(game, moved.owner)}'s commander: {_who(game, moved.owner)} may put it into the command zone instead (rule 903.9b), and is asked.")
         if moved is not None and not seen and before != name:
             s.told.secretly((knew | moved.known_by) - {None}, f"That card is {name}.")
@@ -778,7 +778,7 @@ def _counter(s: Step) -> None:
     moved = mutations.move(game, card, "command" if home else to, position=op.get("position", "top"))
     s.say(f"{s.me} counters {name} ({_who(game, item.controller)}){s.because}: it goes to {owner}'s {moved.zone}"
           + (" zone, as a commander may instead of " + to if home else "") + ".")
-    if asked and turn.ask_home(game, s.actor, moved):
+    if asked and requests.ask_home(game, s.actor, moved):
         s.say(f"{name} is {owner}'s commander: {owner} may put it into the command zone instead (rule 903.9b), and is asked.")
 
 
@@ -805,5 +805,5 @@ def _copy(s: Step) -> None:
 @mutation("request_choice", "seats!", "prompt!", "options=list", "mana_cost",
           doc="pause for each seat to act, e.g. search its library and shuffle with its answer. With mana_cost (e.g. {2}{U}), pay spends that mana. Must be last.")
 def _request_choice(s: Step) -> None:
-    request = turn.request_choice(s.game, s.actor, [seat_number(s.game, v) for v in s.op.get("seats", [])], str(s.op.get("prompt", "")), s.op.get("options"), mana_cost=s.op.get("mana_cost"))
+    request = requests.ask(s.game, s.actor, [seat_number(s.game, v) for v in s.op.get("seats", [])], str(s.op.get("prompt", "")), s.op.get("options"), mana_cost=s.op.get("mana_cost"))
     s.say(f"{s.me} asks {', '.join(_who(s.game, v) for v in request['waiting'])}: {request['prompt']}")
