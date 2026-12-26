@@ -9,6 +9,7 @@ import time
 from collections.abc import Callable, Iterable, Mapping
 from pathlib import Path
 
+from ...files import read_lines
 from ..engine.install import pinned_build
 from ..engine.worker import ForgeWorker
 from .answers import TooWide
@@ -16,7 +17,7 @@ from .book import adapted, along, check_book, played_out
 from .measure import _PLAYED, measure
 from .play import how_won, naive_wins
 from .position import commander_of
-from .runs import end_if_it_grows, in_parallel, read_journal, say
+from .runs import end_if_it_grows, in_parallel, say
 from .search import OutOfBudget, Search
 
 ALIKE = 0.6  # two puzzles with more than this of their played cards in common are one puzzle twice
@@ -57,7 +58,7 @@ def gather(candidates: Iterable[Mapping], out: Path, *, workers: int = 3, echo: 
 
     rows = {f"{row['key']} {hashlib.sha1(json.dumps([row['position'], row['book']]).encode()).hexdigest()[:6]} on {build}": row for row in candidates}
     in_parallel(list(rows.items()), out / "admitted.jsonl", look, workers=workers, echo=echo)
-    held = {row["key"]: row["puzzle"] for row in read_journal(out / "admitted.jsonl") if "puzzle" in row}
+    held = {row["key"]: row["puzzle"] for row in read_lines(out / "admitted.jsonl") if "puzzle" in row}
     puzzles = [held[key] for key in rows if key in held]
     chosen = [p for p in puzzles if "published" in p["source"]]
     for puzzle in puzzles:

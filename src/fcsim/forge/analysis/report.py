@@ -8,8 +8,9 @@ from collections.abc import Mapping
 from pathlib import Path
 
 from ...workshop.tags import build_tag_registry, lookup_deck_tags, normalize_tags
-from ..batch.records import borda_scores, deck_labels, errored, extract_finish_order, finish_ranks, load_games, relabeled, seat_list, seat_pilot
 from .attribution import stratified_card_attribution
+from .directory import load_games
+from .records import borda_scores, deck_labels, errored, extract_finish_order, finish_ranks, relabeled, seat_list, seat_pilot
 from .significance import holm, one_sample_t, p_text, welch_t, wilson_ci, within_game_z
 from .strength import fit_plackett_luce, pl_difference
 

@@ -19,8 +19,9 @@ from fcsim.forge.analysis.against import render_against
 from fcsim.forge.analysis.attribution import stratified_card_attribution
 from fcsim.forge.analysis.report import aggregate_forge, render_report
 from fcsim.forge.analysis.strength import fit_plackett_luce, pl_difference
-from fcsim.forge.batch.records import borda_scores, extract_finish_order, finish_ranks, load_games
-from fcsim.forge.batch.seating import latin_square_schedule
+from fcsim.forge.analysis.directory import load_games
+from fcsim.forge.analysis.records import borda_scores, extract_finish_order, finish_ranks
+from fcsim.forge.batch.seating import deal
 from fcsim.forge.engine.install import ForgeError, forge_dir
 from fcsim.forge.engine.worker import ForgeTimeoutError, ForgeWorker
 
@@ -322,10 +323,10 @@ def test_plackett_luce_ses_are_calibrated_and_a_difference_uses_the_covariance()
 # ---------------------------------------------------------------------------
 
 
-def test_latin_square_schedule():
-    sched = latin_square_schedule(4, [100, 101])
-    assert len(sched) == 8
-    block0 = [s["seat_order"] for s in sched[:4]]
+def test_a_latin_square_seats_every_deck_everywhere():
+    dealt = deal(8, 100, 4, latin=True)
+    assert [(game.number, game.seed) for game in dealt] == [(1, 100), (2, 100), (3, 100), (4, 100), (5, 101), (6, 101), (7, 101), (8, 101)]
+    block0 = [game.order for game in dealt[:4]]
     # Every deck plays every seat 0..3 exactly once
     for seat_pos in range(4):
         assert sorted(row[seat_pos] for row in block0) == [0, 1, 2, 3]

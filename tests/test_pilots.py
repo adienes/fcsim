@@ -13,14 +13,14 @@ from fcsim.agents import Budget
 from fcsim.forge.analysis.significance import binomial_p
 from fcsim.forge.batch.seating import seat_order
 from fcsim.forge.tuning.calibrate import SEATS, drawn_decks, pilots_summary, read_pilots, render_pilots, run_pilots
-from fcsim.forge.tuning.config import EvolutionConfig, pilot_runners
+from fcsim.forge.tuning.config import TuningConfig
 
 NAMES = ["Boss", "Foe 1", "Foe 2", "Foe 3"]
 
 
-def _config(tmp_path: Path, **kw) -> EvolutionConfig:
+def _config(tmp_path: Path, **kw) -> TuningConfig:
     settings = dict(model="strong", effort="high", opponent_model="weak", workers=3, seed=5000)
-    return EvolutionConfig(base_deck=tmp_path / "boss.txt", pool_cards=[], opponents=[tmp_path / f"o{i}.txt" for i in range(7)],
+    return TuningConfig(base_deck=tmp_path / "boss.txt", opponents=[tmp_path / f"o{i}.txt" for i in range(7)],
                            out_dir=tmp_path / "out", **{**settings, **kw})
 
 
@@ -37,7 +37,7 @@ def _game(seed: int, own: int, winner: str | None) -> dict:
 def _player(calls: list, *, strength: float = 1.0, stop_after: int | None = None, break_on: tuple = ()):
     lock = threading.Lock()
 
-    def play(*, decks, own, seed, out_dir: Path, echo) -> dict:
+    def play(*, decks, own, takes, seed, out_dir: Path, echo) -> dict:
         with lock:
             calls.append((out_dir.name, seed, own, tuple(decks)))
             halted = stop_after is not None and len(calls) > stop_after
@@ -65,8 +65,8 @@ def test_the_pilot_sits_at_every_place_as_often_and_gets_the_common_deck_one_gam
 
 
 def test_the_model_under_test_plays_the_drawn_deck_and_the_other_model_the_rest(tmp_path: Path):
-    make = pilot_runners(_config(tmp_path, backend="claude", model="claude-sonnet-5-6", opponent_model="claude-haiku-5-5"), Budget(), own=2)
-    assert [make(i, "x").model for i in range(4)] == ["claude-haiku-5-5"] * 2 + ["claude-sonnet-5-6", "claude-haiku-5-5"]
+    make = _config(tmp_path, backend="claude", model="claude-sonnet-5-6", opponent_model="claude-haiku-5-5").runners(Budget(), own=2)
+    assert [make(i).model for i in range(4)] == ["claude-haiku-5-5"] * 2 + ["claude-sonnet-5-6", "claude-haiku-5-5"]
 
 
 @pytest.mark.parametrize(("strength", "low", "high"), [(1.0, 0.8, 1.25), (3.0, 2.4, 3.8)])

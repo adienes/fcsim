@@ -3,20 +3,19 @@
 from __future__ import annotations
 
 import itertools
-import json
 import math
 import os
 import subprocess
 import threading
 import time
 from collections.abc import Callable
-from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
-from queue import Queue
 from typing import TypeVar
 
 from ...agents import Halt
+from ...files import add_line, read_lines
 from ..engine.install import ForgeError
+from ..engine.pool import WorkerPool, each
 from ..engine.worker import ForgeWorker
 
 T = TypeVar("T")
@@ -24,61 +23,43 @@ WARMING_UP = 75.0  # seconds in which a new JVM compiles its code beside the gam
 
 
 def in_parallel(jobs: list[tuple[str, T]], journal: Path, work: Callable[[ForgeWorker, T], dict], *, workers: int,
-                 echo: Callable[[str], None], hours: float | None = None) -> None:
+                echo: Callable[[str], None], hours: float | None = None) -> None:
     """Does `work` on every job, some at once, and writes what it returns to `journal`, a line a job, under the job's key. A
     key with a line there is not done again, so a stopped run goes on. After `hours` no job is begun. A worker is one JVM on
     one core, and they start one after another: three warming up at once took five and a half cores (2026-12-23)."""
     end = time.monotonic() + hours * 3600 if hours is not None else math.inf
-    journal.parent.mkdir(parents=True, exist_ok=True)
-    done = {row["key"] for row in read_journal(journal)}
+    done = {row["key"] for row in read_lines(journal)}
     jobs = [(key, job) for key, job in jobs if key not in done]
-    pool: Queue[ForgeWorker] = Queue()
-    starts = [threading.Timer(n * WARMING_UP, pool.put, (ForgeWorker(one_core=True),)) for n in range(workers)]
-    for start in starts:
-        start.daemon = True
-        start.start()
-    lock = threading.Lock()
+    saying, stop = threading.Lock(), threading.Event()
     count = itertools.count(1)
     halted: list[str] = []
 
     def one(item: tuple[str, T]) -> None:
-        if halted or time.monotonic() > end:
-            return
         key, job = item
-        row: dict = {"key": key}
-        worker = pool.get()
-        started = time.monotonic()
-        try:
-            row |= work(worker, job)
-        except Halt as exc:  # a budget or a subscription limit: this job is left for the next run
-            halted.append(str(exc))
-            return
-        except Exception as exc:  # noqa: BLE001 - one job's failure is written down, and the others go on
-            row["result"] = f"{type(exc).__name__}: {str(exc)[:200]}"
-            if isinstance(exc, ForgeError):
-                worker.kill()  # the next job boots a fresh one
-        finally:
-            pool.put(worker)
+        with pool.worker() as worker:
+            if stop.is_set() or time.monotonic() > end:
+                return
+            row: dict = {"key": key}
+            started = time.monotonic()
+            try:
+                row |= work(worker, job)
+            except Halt as exc:  # a budget or a subscription limit: this job is left for the next run
+                halted.append(str(exc))
+                stop.set()
+                return
+            except Exception as exc:  # noqa: BLE001 - one job's failure is written down, and the others go on
+                row["result"] = f"{type(exc).__name__}: {str(exc)[:200]}"
+                if isinstance(exc, ForgeError):
+                    worker.kill()  # the next job boots a fresh one
         row["seconds"] = round(time.monotonic() - started, 1)
-        with lock:
-            with journal.open("a", encoding="utf-8") as fh:
-                fh.write(json.dumps(row, ensure_ascii=False) + "\n")
+        with saying:
+            add_line(journal, row)
             echo(f"[{next(count)}/{len(jobs)}] {row['result'][:300]} ({row['seconds']:.0f}s)")
 
-    try:
-        with ThreadPoolExecutor(workers) as threads:
-            list(threads.map(one, jobs))
-    finally:
-        for start in starts:
-            start.cancel()
-        while not pool.empty():
-            pool.get().close()
+    with WorkerPool(workers, apart=WARMING_UP) as pool:
+        each(jobs, one, at_once=workers, stop=stop)
     if halted:
         echo(f"Stopped early: {halted[0]} The same command goes on from here.")
-
-
-def read_journal(journal: Path) -> list[dict]:
-    return [json.loads(line) for line in journal.read_text(encoding="utf-8").splitlines()] if journal.exists() else []
 
 
 def say(text: str) -> None:

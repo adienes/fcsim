@@ -10,7 +10,7 @@ from pathlib import Path
 import pytest
 
 from fcsim.cards import read_decklist
-from fcsim.forge.batch.records import game_records
+from fcsim.forge.analysis.records import game_records
 from fcsim.forge.tuning.breeding import compute_cut_weights, crossover_decks, mutate_deck
 from fcsim.forge.tuning.config import EvolutionConfig
 from fcsim.forge.tuning.evolve import compute_fitness, paired_difference, render_evolution_report, run_evolution, select_pod_opponents

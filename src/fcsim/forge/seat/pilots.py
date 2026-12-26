@@ -5,15 +5,15 @@
 
 from __future__ import annotations
 
-import json
 import random
 import time
 from collections import Counter, deque
-from collections.abc import Callable
+from collections.abc import Callable, Collection
 from dataclasses import dataclass, field
 from pathlib import Path
 
 from ...agents import Halt, LimitReached, Reply, Runner, RunnerError, UnusableReply, seconds_until_reset
+from ...files import add_line, read_lines
 from .frames import DECISIONS, PLAN_MAX_CHARS, answer_schema, check_answer, choice_bounds, chosen_labels, is_number_frame
 from .prompt import card_texts, format_decision_prompt
 
@@ -51,6 +51,9 @@ class Pilot:
     def _decide(self, frame: dict) -> dict:
         raise NotImplementedError
 
+    def close(self) -> None:
+        """The game is over: what the pilot held for it (a model's conversation) ends."""
+
     def _record(self, frame: dict, data: dict, seconds: float, cost_usd: float | None) -> dict:
         st = frame.get("state") or {}
         record = {
@@ -77,8 +80,7 @@ class Pilot:
         self.seconds += seconds
         self.history.append(record)
         if self.decisions_log is not None:
-            with self.decisions_log.open("a", encoding="utf-8") as fh:
-                fh.write(json.dumps(record, ensure_ascii=False) + "\n")
+            add_line(self.decisions_log, record)
         if self.echo:
             shown = "; ".join(record["labels"])[:120]
             self.echo(f"  R{record['round']} T{record['turn']} {record['phase']} [{self.name}] {record['decision']} -> "
@@ -102,8 +104,7 @@ class Pilot:
             "fallback": reason,
         }
         if self.decisions_log is not None:
-            with self.decisions_log.open("a", encoding="utf-8") as fh:
-                fh.write(json.dumps(record, ensure_ascii=False) + "\n")
+            add_line(self.decisions_log, record)
         if self.echo:
             self.echo(f"  R{record['round']} T{record['turn']} {record['phase']} [{self.name}] {record['decision']} -> Forge AI ({reason[:120]})")
         return {"fallback_ai": True, "reason": reason[:300]}
@@ -112,6 +113,22 @@ class Pilot:
         out = self.notify or self.echo
         if out:
             out(line)
+
+
+def telemetry(pilots: Collection[Pilot]) -> dict:
+    """What a game's pilots were asked and what it cost, in all and by seat. A cost is None, not a low figure, where any
+    call had no price."""
+
+    def of(pilot: Pilot) -> dict:
+        runner = getattr(pilot, "runner", None)
+        return {"model": getattr(runner, "model", None), "effort": getattr(runner, "effort", None), "calls": pilot.calls,
+                "seconds": round(pilot.seconds, 2), "estimated_cost_usd": None if pilot.unpriced_calls else round(pilot.cost_usd, 4),
+                "unpriced_calls": pilot.unpriced_calls, "fallbacks": pilot.fallbacks,
+                "fallback_reasons": dict(pilot.fallback_reasons.most_common())}
+
+    return {"calls": sum(p.calls for p in pilots), "seconds": round(sum(p.seconds for p in pilots), 2),
+            "estimated_cost_usd": None if any(p.unpriced_calls for p in pilots) else round(sum(p.cost_usd for p in pilots), 4),
+            "fallbacks": sum(p.fallbacks for p in pilots), "by_seat": {p.name: of(p) for p in pilots}}
 
 
 class RecordMismatch(Halt):
@@ -131,13 +148,9 @@ def _option_keys(question: dict) -> list[tuple[int, str, int]]:
 
 
 def recorded_answers(decisions: Path) -> dict[str, deque[dict]]:
-    """Each seat's answers in a game's decisions log, in order; a last line cut short by a kill is dropped."""
+    """Each seat's answers in a game's decisions log, in order."""
     answers: dict[str, deque[dict]] = {}
-    for line in decisions.read_text(encoding="utf-8").splitlines():
-        try:
-            record = json.loads(line)
-        except json.JSONDecodeError:
-            break
+    for record in read_lines(decisions):
         answers.setdefault(record["seat_name"], deque()).append(record)
     return answers
 
@@ -163,7 +176,12 @@ class SeatAgent(Pilot):
     # runner is asked anything. The game is dealt from its seed, so it comes to where it stopped, and goes on from there.
     recorded: deque[dict] = field(default_factory=deque)
 
-    def _keep_plan(self, said: object, round_: int) -> None:
+    def close(self) -> None:
+        close = getattr(self.runner, "close", None)
+        if callable(close):
+            close()
+
+    def keep_plan(self, said: object, round_: int) -> None:
         if isinstance(said, str) and said.strip():
             self.plan = {"text": said.strip()[:PLAN_MAX_CHARS], "round": round_}
 
@@ -181,7 +199,7 @@ class SeatAgent(Pilot):
         self.calls += 1
         self.cost_usd += past["cost_usd"] or 0.0
         self.unpriced_calls += past["cost_usd"] is None
-        self._keep_plan(past.get("plan"), past["round"])
+        self.keep_plan(past.get("plan"), past["round"])
         data = {k: past[k] for k in ("number", "choices", "name", "why", "plan") if k in past}
         if now != then:
             data["choices"] = [now.index(then[i]) for i in data["choices"]]
@@ -220,7 +238,7 @@ class SeatAgent(Pilot):
             cost += reply.estimated_cost_usd or 0.0
             err = err or check_answer(frame, reply.data)
             if err is None:
-                self._keep_plan(reply.data.get("plan"), (frame.get("state") or {}).get("round", 0))
+                self.keep_plan(reply.data.get("plan"), (frame.get("state") or {}).get("round", 0))
                 return self._record(frame, reply.data, spent, round(cost, 6))
             prompt = f"{prompt}\n\nYour answer {reply.text[:300]} broke a rule: {err}. Answer again."
         return self._fallback(frame, f"answer broke the frame's rules twice: {err}")

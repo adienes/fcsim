@@ -73,7 +73,7 @@ def face(key: str, r: dict, model: str = MODEL) -> tuple[str, dict | None]:
     pid = "p" + hashlib.sha1(json.dumps(r["position"]).encode()).hexdigest()[:6]
     if not (F / "library" / f"{pid}.json").exists():
         commander = commander_of(r["position"])
-        with slot(3), ForgeWorker(one_core=True) as w:
+        with slot(3), ForgeWorker() as w:
             proof, why = proved_again(w, r)
             if not proof:
                 note({"key": key, "id": pid, "admitted": why})

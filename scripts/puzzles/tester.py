@@ -96,7 +96,7 @@ def plans(design: dict, times: int = 3) -> None:
     position = design["position"]
     commander = next(line for line in position["board"] if line.startswith("p0command=")).split("=")[1].split("|")[0]
     asked: list[dict] = []
-    with ForgeWorker(one_core=True) as w:
+    with ForgeWorker() as w:
         w.run_puzzle({"state": position, "solver": 0, "seed": 1, "tap_by_hand": True, "show_hands": True, "show_library": True}, lambda f: asked.append(f) or {"end_game": True})
 
     def ask(_: int) -> tuple[str, str]:
@@ -159,7 +159,7 @@ def main() -> None:
         return print("NO SUCH CARD, or not legal in Commander, or not in the rules engine:", ", ".join(wrong))
     if how in ("solver", "plan"):
         return (faced if how == "solver" else plans)(design)
-    with slot(3 if how == "play" or seconds <= 60 else 2), ForgeWorker(one_core=True) as w:
+    with slot(3 if how == "play" or seconds <= 60 else 2), ForgeWorker() as w:
         began = time.time()
         if how == "play":
             for line in (None, *(design.get("answers") or [])):

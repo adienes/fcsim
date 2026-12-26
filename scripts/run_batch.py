@@ -33,7 +33,7 @@ DECK = str(OUT / a.deck)
 
 # every game of the batch plays on the build of the bridge there is now
 if not os.environ.get("FCSIM_BRIDGE"):
-    os.environ["FCSIM_BRIDGE"] = subprocess.run(["uv", "--directory", REPO, "run", "python", "-c", "from fcsim.forge.runtime import pinned_build; print(pinned_build())"],
+    os.environ["FCSIM_BRIDGE"] = subprocess.run(["uv", "--directory", REPO, "run", "python", "-c", "from fcsim.forge.engine.install import pinned_build; print(pinned_build())"],
                                                 capture_output=True, text=True, check=True).stdout.strip()
 
 def done(log):

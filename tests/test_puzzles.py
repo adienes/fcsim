@@ -10,10 +10,10 @@ from pathlib import Path
 import pytest
 
 from fcsim.agents import Reply
+from fcsim.files import read_lines
 from fcsim.forge.puzzles.judge import attempt
 from fcsim.forge.puzzles.play import check_puzzle, first_answer, play, read_puzzle
 from fcsim.forge.puzzles.position import BOARD
-from fcsim.forge.puzzles.runs import read_journal
 from fcsim.forge.puzzles.show import render_book
 
 PUZZLES = sorted((Path(__file__).parent.parent / "puzzles").glob("*.json"))
@@ -23,7 +23,7 @@ PUZZLES = sorted((Path(__file__).parent.parent / "puzzles").glob("*.json"))
 def helper(worker):
     """A second game of Forge, for the opponents to think in."""
     from fcsim.forge.engine.worker import ForgeWorker
-    with ForgeWorker(one_core=True) as forge:
+    with ForgeWorker() as forge:
         yield forge
 
 
@@ -36,7 +36,7 @@ def worker():
         find_java_bin("javac")
     except ForgeError as exc:
         pytest.skip(f"no Forge checkout to play in: {exc}")
-    with ForgeWorker(one_core=True) as forge:
+    with ForgeWorker() as forge:
         yield forge
 
 
@@ -136,7 +136,7 @@ def test_the_suite_keeps_what_people_published_and_no_generated_puzzle_twice(wor
     rows = [candidate("Bolt again", {"designed": "Bolt again"}, "Lightning Bolt", "Llanowar Elves"), candidate("Spike", {"designed": "Spike"}, "Lava Spike"), bolt,
             bolt | {"key": "Broken", "position": bolt["position"] | {"board": [line.replace("p1life=3", "p1life=30") for line in bolt["position"]["board"]]}}]
     chosen = gather(rows, tmp_path / "out", workers=1, echo=lambda _: None)
-    assert [p["source"].get("published") or p["source"]["designed"] for p in chosen] == ["Bolt", "Spike"], [r["result"] for r in read_journal(tmp_path / "out/admitted.jsonl")]
+    assert [p["source"].get("published") or p["source"]["designed"] for p in chosen] == ["Bolt", "Spike"], [r["result"] for r in read_lines(tmp_path / "out/admitted.jsonl")]
     write_suite(chosen, tmp_path / "library")
     assert sorted(read_puzzle(f)["id"] for f in (tmp_path / "library").glob("*.json")) == sorted(p["id"] for p in chosen)
     puzzle = chosen[0]
@@ -899,6 +899,21 @@ def test_a_design_says_what_wins_against_each_defence(worker, tmp_path):
     assert search and search.runs < 40, why
 
 
+def test_designs_are_proved_and_measured_from_their_files(tmp_path):
+    """Every won design ended in an error for a while: the measure was called with the arguments of an earlier version (2026-12-25)."""
+    from fcsim.forge.puzzles.prove import prove_designed
+
+    side = {"life": 1, "battlefield": [], "hand": []}
+    designs = [{"name": "bolt", "idea": "", "me": side | {"battlefield": ["Mountain"], "hand": ["Shock"]}, "them": side},
+               {"name": "none", "idea": "", "me": side | {"hand": ["Shock"]}, "them": side},
+               {"name": "made up", "idea": "", "me": side | {"hand": ["Shockingly"]}, "them": side}]
+    (tmp_path / "me.json").write_text(json.dumps(designs), encoding="utf-8")
+    prove_designed([tmp_path / "me.json"], tmp_path / "out.jsonl", max_seconds=20, workers=1)
+    bolt, none, made_up = read_lines(tmp_path / "out.jsonl")
+    assert bolt["measure"]["plays"] == 1 and "bolt" in bolt["result"] and "won; " in bolt["result"], bolt["result"]
+    assert "measure" not in none and "no such card: Shockingly" in made_up["result"]
+
+
 def test_blockers_that_are_alike_are_counted_once_and_no_block_is_left_out():
     """Three alike and two alike, with seven things each may do, were 16,807 ways to block and given up as too many (Pauper Puzzles 11, 2026-12-25)."""
     import random
@@ -1048,7 +1063,10 @@ def test_the_opponents_search_follows_the_game_it_is_told_of(worker, monkeypatch
         def __init__(self, passes):
             self.passes, self.history = passes, []
 
-        def _keep_plan(self, *_):
+        def keep_plan(self, *_):
+            pass
+
+        def close(self):
             pass
 
         def decide(self, frame):
@@ -1060,7 +1078,7 @@ def test_the_opponents_search_follows_the_game_it_is_told_of(worker, monkeypatch
     puzzle = {"id": "ring", "to_move": design["position"]["names"][0], "position": design["position"], "shown": {"hands": True, "library": True}}
     for passes in (False, True):
         monkeypatch.setattr("fcsim.forge.puzzles.judge.pilot_of", lambda *_, passes=passes: Pilot(passes))
-        with ForgeWorker(one_core=True) as helper:
+        with ForgeWorker() as helper:
             row = attempt(Told(), helper, puzzle, lambda: None)
         assert row["solved"] is not passes, row["why"]
 

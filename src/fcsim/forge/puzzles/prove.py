@@ -16,6 +16,7 @@ from functools import partial
 from pathlib import Path
 
 from ...cards import CardDatabase
+from ...files import read_lines
 from ..engine.install import forge_dir
 from ..engine.worker import ForgeWorker
 from . import themes
@@ -24,7 +25,7 @@ from .book import check_book, scouted
 from .compose import BASICS, Draft, compose, shortest
 from .measure import measure
 from .position import ZONES, hinted, read_designs, read_published, unknown_cards
-from .runs import end_if_it_grows, in_parallel, read_journal, say
+from .runs import end_if_it_grows, in_parallel, say
 from .script import Line, Rehearsal, rehearsed
 from .search import OutOfBudget, Search
 
@@ -119,7 +120,7 @@ def verdicts(journal: Path) -> dict[str, dict]:
     """The row that counts for each design: the last that settled it, or the last there is. Tried again with less time, a design
     that had been won read "not settled" (2026-12-23)."""
     found: dict[str, dict] = {}
-    for row in read_journal(journal):
+    for row in read_lines(journal):
         key = re.sub(r", \d+s$", "", row["key"])  # tried again, it has the time it was given after it
         if key not in found or _settled(row) or not _settled(found[key]):
             found[key] = row
@@ -154,7 +155,7 @@ def prove_designed(files: list[Path], journal: Path, *, max_seconds: float = 60.
         if search is None:
             return row | {"result": f"{design['name']}: {why}"}
         try:
-            search = shortest(worker, design["position"], "win", max_seconds, search.book())
+            search = shortest(worker, design["position"], max_seconds, search.book())
             search.deadline = time.monotonic() + max_seconds
             found = measure(search, None)
         except (TooWide, OutOfBudget) as exc:

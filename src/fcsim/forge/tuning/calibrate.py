@@ -11,20 +11,17 @@ too often; who takes the first turn is Forge's own draw.
 from __future__ import annotations
 
 import itertools
-import json
 import math
 import random
 from collections.abc import Callable, Mapping, Sequence
-from datetime import datetime
 from pathlib import Path
 
-from ...cards import CardDatabase
+from ..analysis.records import game_records
 from ..analysis.significance import binomial_p, one_sample_t, p_text, wilson_ci
-from ..batch.records import errored, game_records
 from ..batch.seating import seat_order
-from .config import EvolutionConfig, resume_mismatches, write_json
+from .config import TuningConfig
+from .games import GameRun, Planned, read_run
 from .screen import pair_opponents
-from .single import game_echo, play_one, play_out, read_rows, spent_budget
 
 SEATS = 4
 
@@ -43,80 +40,41 @@ def drawn_decks(seed: int, block: int) -> list[int]:
     return random.Random(f"pilots-{seed}-{block}").choice([draw for draw in draws if abs(draw.count(0) - 1) == nearest])
 
 
-def _game_row(result: Mapping, own: int) -> dict:
-    """What the comparison needs of one game: every seat's outcome, and which was played by the pilot under test."""
-    game = next(iter(result["games"]), None)
-    if game is None or game.get("stopped"):
-        return {"kind": "stopped"}
-    if errored(game):
-        return {"kind": "error", "error": str(game.get("error") or game.get("win_condition"))[:300]}
+def _outcome(planned: Planned, game: dict, names: list[str]) -> dict:
+    """What the comparison needs of a finished game: every seat's outcome, and which was played by the pilot under test."""
     models = (game.get("llm") or {}).get("by_seat") or {}
     seats = []
     for place, seat in enumerate(game["stats"]["seats"]):
         (record,) = game_records([game], seat["name"])
         used = models.get(seat["name"]) or {}
-        seats.append({"deck": seat["name"], "place": place, "tested": seat["name"] == result["names"][own],
-                      "in_every_pod": seat["name"] == result["names"][0], "won": record["won"], "borda": record["borda"],
+        seats.append({"deck": seat["name"], "place": place, "tested": seat["name"] == names[planned.own],
+                      "in_every_pod": seat["name"] == names[0], "won": record["won"], "borda": record["borda"],
                       "fallbacks": record["own_fallbacks"], "model": used.get("model"), "calls": used.get("calls"),
                       "cost_usd": used.get("estimated_cost_usd")})
-    return {"kind": "played", "rounds": game["stats"].get("rounds"), "win_condition": game.get("win_condition"), "seats": seats}
+    return {"rounds": game["stats"].get("rounds"), "win_condition": game.get("win_condition"), "seats": seats}
 
 
-def run_pilots(config: EvolutionConfig, games: int, *, player: Callable[..., dict] | None = None,
-               card_db: CardDatabase | None = None, echo: Callable[[str], None] = lambda line: print(line, flush=True)) -> dict:
+def run_pilots(config: TuningConfig, games: int, *, player: Callable[..., dict] | None = None,
+               echo: Callable[[str], None] = lambda line: print(line, flush=True)) -> dict:
     """Play `games` games (rounded up to whole blocks of four), `config.model` in one seat and `config.opponent_model` in
     the others; `config.base_deck` is in every pod. The same command again goes on from the games in `out_dir`."""
     if len(config.opponents) < SEATS - 1:
         raise ValueError(f"At least {SEATS - 1} opponent decks are needed (got {len(config.opponents)}).")
-    out_dir = config.out_dir
-    design_path, rows_path = out_dir / "design.json", out_dir / "games.jsonl"
-    snapshot = config.to_snapshot()
-    if design_path.is_file():
-        if differ := resume_mismatches(json.loads(design_path.read_text(encoding="utf-8"))["config"], snapshot, keys=_SAME):
-            raise ValueError(f"Cannot go on with the run in {out_dir}: its games were played with other settings:\n"
-                             + "".join(f"  - {d}\n" for d in differ) + "Pass the run's own settings, or choose another --out.")
-    else:
-        out_dir.mkdir(parents=True, exist_ok=True)
-        write_json(design_path, {"schema": 1, "created_at": datetime.now().isoformat(timespec="seconds"), "config": snapshot})
-
-    blocks = max(1, math.ceil(games / SEATS))
-    jobs = [(SEATS * block + i, own) for block in range(blocks) for i, own in enumerate(drawn_decks(config.seed, block))]
-    rows = read_rows(rows_path)
-    done = {r["game"] for r in rows if r["kind"] != "stopped"}
-    todo = [job for job in jobs if job[0] not in done]
-    if player is None:
-        card_db = card_db or CardDatabase()
-        budget = spent_budget(config, rows)
-
-        def player(**game) -> dict:
-            return play_one(config, card_db, budget, **game)
-
-    def play(job: tuple[int, int]) -> tuple[dict, list[str] | None]:
-        number, own = job
-        where = out_dir / "games" / f"{number:03d}"
-        where.mkdir(parents=True, exist_ok=True)
-        seed = config.seed + number
-        result = player(decks=[config.base_deck, *pair_opponents(config.opponents, config.seed, number)], own=own, seed=seed,
-                        out_dir=where, echo=game_echo(echo, f"{number:03d}"))
-        return {"game": number, "seed": seed, **_game_row(result, own), "cost_usd": result["cost_usd"],
-                "llm_calls": result["llm_calls"], "batch_dir": result["batch_dir"]}, result["halted"]
-
-    echo(f"{len(todo)} game(s) to play, {len(done)} already played")
-    halted = play_out(todo, play, rows, rows_path, workers=config.workers)
-    summary = pilots_summary(snapshot, rows, planned=len(jobs))
-    if halted:
-        summary["halted"] = halted
-        echo(f"Stopped early; run the same command again to go on: {'; '.join(halted)}")
-    write_json(out_dir / "summary.json", summary)
-    (out_dir / "report.md").write_text(render_pilots(summary) + "\n", encoding="utf-8")
-    return summary
+    run = GameRun(config, {}, same=_SAME)
+    planned = []
+    for block in range(max(1, math.ceil(games / SEATS))):
+        for number, own in enumerate(drawn_decks(config.seed, block), start=SEATS * block):
+            planned.append(Planned(f"{number:03d}", {"game": number}, config.seed + number, pair_opponents(config.opponents, config.seed, number),
+                                   deck=config.base_deck, own=own))
+    halted = run.play(planned, _outcome, echo=echo, player=player)
+    summary = pilots_summary(run.design["config"], run.rows, planned=len(planned))
+    return run.conclude(summary, render_pilots(summary), halted, echo)
 
 
 def read_pilots(out_dir: str | Path) -> dict:
     """The summary of the games a run has played so far, finished or not."""
-    out_dir = Path(out_dir)
-    config = json.loads((out_dir / "design.json").read_text(encoding="utf-8"))["config"]
-    return pilots_summary(config, read_rows(out_dir / "games.jsonl"))
+    design, rows = read_run(out_dir)
+    return pilots_summary(design["config"], rows)
 
 
 def _strength(share: float) -> float | None:

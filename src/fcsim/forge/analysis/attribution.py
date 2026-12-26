@@ -5,7 +5,7 @@ from __future__ import annotations
 import math
 from collections import Counter
 
-from ..batch.records import borda_scores, extract_finish_order
+from .records import borda_scores, extract_finish_order
 
 
 def _mh_cluster_se(

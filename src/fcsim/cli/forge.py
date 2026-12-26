@@ -8,19 +8,20 @@ from pathlib import Path
 from ..agents import BACKENDS, make_runner
 from ..agents.stream import SESSION_TURNS
 from ..cards import CardDatabase, read_decklist
+from ..files import read_lines
 from ..forge.analysis.against import render_against
 from ..forge.analysis.report import aggregate_forge, render_report
-from ..forge.batch.pod import play_forge_batch
+from ..forge.batch.pod import play_batch
+from ..forge.batch.settings import PlaySettings
 from ..forge.engine.install import ensure_bridge_compiled, find_java_bin, forge_dir, forge_jar, forge_workdir
 from ..forge.engine.worker import ForgeWorker
 from ..forge.puzzles.judge import play_set
 from ..forge.puzzles.library import gather, write_suite
 from ..forge.puzzles.play import check_puzzle, read_puzzle
 from ..forge.puzzles.prove import compose_many, prove_designed, prove_published, sharpen
-from ..forge.puzzles.runs import read_journal
 from ..forge.puzzles.show import render_attempts, render_library, render_puzzle
 from ..forge.tuning.calibrate import read_pilots, render_pilots, run_pilots
-from ..forge.tuning.config import EvolutionConfig
+from ..forge.tuning.config import EvolutionConfig, TuningConfig
 from ..forge.tuning.evolve import render_evolution_report, run_evolution
 from ..forge.tuning.rules import classify_deck_bracket, load_pool_file
 from ..forge.tuning.screen import parse_slots, read_screen, render_screen, run_screen
@@ -68,7 +69,7 @@ def _puzzles(args: argparse.Namespace) -> int:
         sharpen(Path(args.designed), Path(args.journal), minutes=args.minutes, times=args.times, workers=args.workers, hours=args.hours, only=args.names)
         return 0
     if args.puzzles_action == "gather":
-        chosen = gather(read_journal(Path(args.candidates)), Path(args.out), workers=args.workers)
+        chosen = gather(read_lines(Path(args.candidates)), Path(args.out), workers=args.workers)
         print(f"{len(chosen)} puzzles")
         if not args.dry_run:
             write_suite(chosen, library)
@@ -81,7 +82,7 @@ def _puzzles(args: argparse.Namespace) -> int:
         print(render_library(found))
         return 0
     if args.puzzles_action == "play":
-        rows = read_journal(Path(args.out) / "attempts.jsonl")
+        rows = read_lines(Path(args.out) / "attempts.jsonl")
         if not args.report:
             budget = shared.budget_of(args)
             wanted = [p for p in found if not args.ids or p["id"] in args.ids]
@@ -93,7 +94,7 @@ def _puzzles(args: argparse.Namespace) -> int:
         print(render_attempts(rows, found))
         return 0
     broken = 0
-    with ForgeWorker(one_core=True) as worker:
+    with ForgeWorker() as worker:
         for puzzle in found:
             if args.ids and puzzle["id"] not in args.ids:
                 continue
@@ -104,7 +105,7 @@ def _puzzles(args: argparse.Namespace) -> int:
 
 
 def _play_settings(args: argparse.Namespace) -> dict:
-    """`_play_options` and the model options, as `EvolutionConfig` takes them."""
+    """`_play_options` and the model options, as `PlaySettings` takes them."""
     budget = shared.budget_of(args)  # --max-cost is SUPPRESSed when not given: the shared default decides
     return {
         "pilot": args.pilot, "llm_seats": args.llm, "workers": args.workers, "max_rounds": args.max_rounds,
@@ -405,61 +406,13 @@ def _run_forge(args: argparse.Namespace) -> int:
             return 0 if all_ok else 1
 
     if action == "pod":
-        if args.latin_square and args.keep_seating:
-            raise ValueError("Cannot combine --latin-square and --keep-seating.")
         decks = list(args.decks)
         if args.random_opponents:
             decks += play_cli._random_opponents(args)
-        if not 2 <= len(decks) <= 4:
-            raise ValueError("A Forge pod needs 2 to 4 decks.")
-
-        budget = shared.budget_of(args)
-
-        def runner_factory(orig_index: int, seat_name: str):
-            is_opp = orig_index > 0
-            backend = (args.opponent_backend if is_opp and args.opponent_backend else args.backend)
-            model = (
-                args.opponent_model
-                if is_opp and args.opponent_model
-                else (args.model if backend == args.backend else None)
-            )
-            effort = (args.opponent_effort if is_opp and args.opponent_effort else args.effort)
-            return make_runner(
-                backend,
-                model=model,
-                effort=effort,
-                budget=budget,
-                timeout=max(120, args.timeout),
-                persistent=args.stream_json,
-                max_turns=args.session_turns,
-            )
-
-        deck_primers: bool | frozenset[str] = args.primers or frozenset(_project_name(p) for p in args.primer)
-        summary = play_forge_batch(
-            decks,
-            CardDatabase(),
-            games=args.games,
-            workers=args.workers,
-            seed=args.seed,
-            llm_seats=args.llm,
-            runner_factory=runner_factory,
-            budget=budget,
-            max_rounds=args.max_rounds,
-            timeout_seconds=args.timeout,
-            watchdog_seconds=args.watchdog,
-            shuffle_seats=not args.keep_seating,
-            latin_square=args.latin_square,
-            deck_primers=deck_primers,
-            allow_illegal=args.allow_illegal,
-            ai_simulation=args.ai_sim,
-            save_logs=args.save_logs,
-            compact_jsonl=args.compact_jsonl,
-            forge_root=args.forge_dir,
-            heap_mb=args.heap_mb,
-            out_root=args.out,
-            wait_for_limit=args.wait_for_limit,
-            pilot=args.pilot,
-        )
+        primers: bool | frozenset[str] = args.primers or frozenset(_project_name(p) for p in args.primer)
+        settings = PlaySettings(**_play_settings(args) | {"primers": primers}, shuffle_seats=not args.keep_seating, latin_square=args.latin_square,
+                                allow_illegal=args.allow_illegal, ai_simulation=args.ai_sim, compact_jsonl=args.compact_jsonl, save_logs=args.save_logs)
+        summary = play_batch(decks, CardDatabase(), settings, games=args.games, seed=args.seed, out_root=args.out)
         print()
         shared.show(args, summary, render_report)
         print(f"\nSaved to {summary['directory']}")
@@ -544,8 +497,8 @@ def _run_forge(args: argparse.Namespace) -> int:
         if args.primers:
             raise ValueError("--primers is not supported here: a slot's list has no primer, and its opponents would have theirs.")
         target_bracket, land_bounds, locked = _constraints(args)
-        cfg = EvolutionConfig(
-            base_deck=Path(args.base_deck), pool_cards=[], opponents=[Path(p) for p in args.opponents], out_dir=Path(args.out),
+        cfg = TuningConfig(
+            base_deck=Path(args.base_deck), opponents=[Path(p) for p in args.opponents], out_dir=Path(args.out),
             target_bracket=target_bracket, locked_cards=frozenset(locked), land_bounds=land_bounds, seed=args.seed,
             **_play_settings(args),
         )
@@ -566,7 +519,7 @@ def _run_forge(args: argparse.Namespace) -> int:
             raise ValueError("Say who plays the other seats: --opponent-model (or --opponent-backend, --opponent-effort).")
         if args.primers:
             raise ValueError("--primers is not supported here.")
-        cfg = EvolutionConfig(base_deck=Path(args.deck), pool_cards=[], opponents=[Path(p) for p in args.opponents],
+        cfg = TuningConfig(base_deck=Path(args.deck), opponents=[Path(p) for p in args.opponents],
                               out_dir=Path(args.out), seed=args.seed, **_play_settings(args))
         shared.show(args, run_pilots(cfg, args.games), render_pilots)
         return 0

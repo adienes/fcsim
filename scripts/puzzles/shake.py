@@ -128,7 +128,7 @@ def compare(job: tuple) -> dict:
         return told[0] if told else None
 
     gone, wrong, new, games = [], [], [], 0
-    with slot(), ForgeWorker(one_core=True, bridge=old) as before, ForgeWorker(one_core=True) as now:
+    with slot(), ForgeWorker(bridge=old) as before, ForgeWorker() as now:
         end = time.monotonic() + seconds
         for name, position in deals(boards, only, part, parts, random.Random(f"{seed} {part}")):
             if time.monotonic() > end:
@@ -151,7 +151,7 @@ def shake(job: tuple) -> dict:
     rng = random.Random(f"{seed} {part}")
     told: dict[str, list] = defaultdict(list)
     games = 0
-    with slot(), ForgeWorker(one_core=True) as worker:
+    with slot(), ForgeWorker() as worker:
         end = time.monotonic() + seconds
         for name, position in deals(boards, only, part, parts, rng):
             if time.monotonic() > end:

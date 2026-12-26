@@ -10,7 +10,7 @@ from pathlib import Path
 
 import pytest
 
-from fcsim.forge.tuning.config import EvolutionConfig
+from fcsim.forge.tuning.config import TuningConfig
 from fcsim.forge.tuning.screen import Slot, assignment, check_slots, deck_with, first_seen, pair_opponents, parse_slots, read_screen, render_screen, run_screen, slot_effects
 
 BASE = [f"Card {i}" for i in range(99)]
@@ -135,19 +135,19 @@ def test_the_best_guess_is_drawn_toward_zero_and_too_few_games_say_nothing():
     assert slot_effects(rows, 1)[0]["unseen"] is None and slot_effects(rows, 1)[0]["borda"] is not None
 
 
-def _config(tmp_path: Path, **kw) -> EvolutionConfig:
+def _config(tmp_path: Path, **kw) -> TuningConfig:
     deck = tmp_path / "base.txt"
     deck.write_text("Commander\n1 Boss\n\nDeck\n" + "".join(f"1 {c}\n" for c in BASE), encoding="utf-8")
-    return EvolutionConfig(base_deck=deck, pool_cards=[], opponents=[tmp_path / f"o{i}.txt" for i in range(6)], out_dir=tmp_path / "out",
+    return TuningConfig(base_deck=deck, opponents=[tmp_path / f"o{i}.txt" for i in range(6)], out_dir=tmp_path / "out",
                            target_bracket=None, land_bounds=None, workers=3, **kw)
 
 
 def _player(calls: list, *, cost: float = 1.0, stop_after: int | None = None, break_on: tuple = ()):
     lock = threading.Lock()
 
-    def play(*, deck: Path, takes, opponents, seed, out_dir: Path, echo) -> dict:
+    def play(*, decks, own, takes, seed, out_dir: Path, echo) -> dict:
         with lock:
-            calls.append((out_dir.name, seed, tuple(opponents), dict(takes), deck.read_text(encoding="utf-8")))
+            calls.append((out_dir.name, seed, tuple(decks[1:]), dict(takes), decks[0].read_text(encoding="utf-8")))
             n = len(calls)
         halted = stop_after is not None and n > stop_after
         seat = {"name": "Boss", "ai_fallbacks": 0, "card_touched": {"New 1": 2, "Card 1": 2}}

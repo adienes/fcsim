@@ -5,6 +5,7 @@ from __future__ import annotations
 import json
 import os
 import sys
+from contextlib import contextmanager
 from pathlib import Path
 
 import pytest
@@ -14,7 +15,9 @@ from fcsim.cli import parser
 from fcsim.forge.analysis.against import render_against
 from fcsim.forge.analysis.report import aggregate_forge, render_report
 from fcsim.forge.analysis.significance import wilson_ci
-from fcsim.forge.batch.pod import resolve_llm_seats
+from fcsim.forge.batch.decks import PodDeck, piloted_seats
+from fcsim.forge.batch.pod import play_batch
+from fcsim.forge.batch.settings import PlaySettings
 from fcsim.forge.seat.frames import DECISIONS, answer_schema, check_answer
 from fcsim.forge.seat.pilots import RandomPilot, RecordMismatch, SeatAgent, recorded_answers
 from fcsim.forge.seat.prompt import build_system_prompt, clean_text, format_decision_prompt, format_state
@@ -37,18 +40,18 @@ class ScriptedRunner:
         return Reply(data=nxt, text=json.dumps(nxt), cost_usd=0.01, seconds=0.25, model="scripted")
 
 
-def test_resolve_llm_seats():
+def test_piloted_seats():
     names = ["Gandalf", "Anhelo", "Rakdos", "Zurzoth"]
-    assert resolve_llm_seats("none", names) == set()
-    assert resolve_llm_seats("ai", names) == set()
-    assert resolve_llm_seats("all", names) == {0, 1, 2, 3}
-    assert resolve_llm_seats("0", names) == {0}
-    assert resolve_llm_seats("0,2", names) == {0, 2}
-    assert resolve_llm_seats("gandalf,zurz", names) == {0, 3}
+    assert piloted_seats("none", names) == set()
+    assert piloted_seats("ai", names) == set()
+    assert piloted_seats("all", names) == {0, 1, 2, 3}
+    assert piloted_seats("0", names) == {0}
+    assert piloted_seats("0,2", names) == {0, 2}
+    assert piloted_seats("gandalf,zurz", names) == {0, 3}
     with pytest.raises(ValueError):
-        resolve_llm_seats("9", names)
+        piloted_seats("9", names)
     with pytest.raises(ValueError):
-        resolve_llm_seats("nonexistent", names)
+        piloted_seats("nonexistent", names)
 
 
 _STATE = {
@@ -232,36 +235,37 @@ def test_the_state_says_which_hidden_cards_the_seat_knows():
     assert "  In their hand, cards you know: Aurelia, the Law Above" in text
 
 
+class _OnePool:
+    """A pool whose one worker asks the pilot of the first seat `asks` times and then ends the game."""
+
+    size = 1
+
+    def __init__(self, asks: int) -> None:
+        self.asks = asks
+
+    @contextmanager
+    def worker(self):
+        yield self
+
+    def run_game(self, *, game_id, seed, seats, on_decision, **_):
+        for _ in range(self.asks):
+            on_decision({**_MULLIGAN, "seat": 0})
+        return {"kind": "game_result", "game_id": game_id, "seed": seed, "winner": seats[0]["name"], "is_draw": False,
+                "stats": {"rounds": 1, "seats": []}}
+
+
+def _play_batch(tmp_path: Path, monkeypatch: pytest.MonkeyPatch, *, asks: int, games: int, budget: Budget, runner, echo) -> dict:
+    monkeypatch.setattr("fcsim.forge.batch.pod.load_pod_decks", lambda paths, *_, **__: [PodDeck(f"Deck{p}", p, [], []) for p in paths])
+    return play_batch(["0", "1"], None, PlaySettings(workers=1, shuffle_seats=False), games=games, seed=1, budget=budget, out_root=tmp_path,
+                      pool=_OnePool(asks), runners=lambda i: runner, echo=echo)
+
+
 def test_a_halted_pilot_stops_the_batch_and_its_game_is_not_a_result(tmp_path: Path, monkeypatch: pytest.MonkeyPatch):
-    """`play_forge_batch` with a stand-in Forge worker that asks seat 0 for decisions: once the budget is spent, the game is
-    recorded as stopped, the games not begun are not played, and nothing is counted as won."""
-    import fcsim.forge.batch.pod as pod_module
-
-    class FakeWorker:
-        def __init__(self, *args, **kwargs):
-            pass
-
-        def start(self):
-            pass
-
-        def close(self):
-            pass
-
-        def run_game(self, *, game_id, seed, seats, on_decision, **_):
-            for _ in range(3):
-                on_decision({**_MULLIGAN, "seat": 0})
-            return {"kind": "game_result", "game_id": game_id, "seed": seed, "winner": seats[0]["name"], "is_draw": False,
-                    "stats": {"rounds": 1, "seats": []}}
-
-    monkeypatch.setattr(pod_module, "ForgeWorker", FakeWorker)
-    monkeypatch.setattr(pod_module, "load_seat_specs", lambda paths, *a, **k: [
-        {"name": f"Deck{i}", "path": str(i), "original_index": i, "commanders": [], "main": [], "decklist_text": "", "primer": "",
-         "tags": []}
-        for i in range(len(paths))])
+    """Once the budget is spent, the game is recorded as stopped, the games not begun are not played, and nothing is
+    counted as won."""
     budget = Budget(max_calls=4, max_cost_usd=None)
-    summary = pod_module.play_forge_batch(
-        ["a", "b"], None, games=3, workers=1, seed=1, llm_seats="0", budget=budget, shuffle_seats=False, out_root=tmp_path,
-        runner_factory=lambda i, name: FakeRunner([{"choices": [0], "why": "Keep."}] * 9, budget=budget), echo=lambda line: None)
+    summary = _play_batch(tmp_path, monkeypatch, asks=3, games=3, budget=budget, echo=lambda line: None,
+                    runner=FakeRunner([{"choices": [0], "why": "Keep."}] * 9, budget=budget))
     assert summary["games"] == 1 and summary["stopped"] == 1  # game 1 played (3 calls); game 2 halted at its 2nd call
     assert summary["halted"] and "limit of 4 model calls" in summary["halted"][0]
     stopped = [json.loads(p.read_text()) for p in tmp_path.rglob("result.json") if "stopped" in p.read_text()]
@@ -270,39 +274,15 @@ def test_a_halted_pilot_stops_the_batch_and_its_game_is_not_a_result(tmp_path: P
 
 
 def test_a_game_with_unpriced_calls_records_its_cost_as_unknown_not_zero(tmp_path: Path, monkeypatch: pytest.MonkeyPatch):
-    import fcsim.forge.batch.pod as pod_module
-
-    class FakeWorker:
-        def __init__(self, *args, **kwargs):
-            pass
-
-        def start(self):
-            pass
-
-        def close(self):
-            pass
-
-        def run_game(self, *, game_id, seed, seats, on_decision, **_):
-            on_decision({**_MULLIGAN, "seat": 0})
-            return {"kind": "game_result", "game_id": game_id, "seed": seed, "winner": seats[0]["name"], "is_draw": False,
-                    "stats": {"rounds": 1, "seats": []}}
-
     class Unpriced(FakeRunner):
         def ask(self, *args, **kwargs):
             reply = super().ask(*args, **kwargs)
             reply.cost_usd = None
             return reply
 
-    monkeypatch.setattr(pod_module, "ForgeWorker", FakeWorker)
-    monkeypatch.setattr(pod_module, "load_seat_specs", lambda paths, *a, **k: [
-        {"name": f"Deck{i}", "path": str(i), "original_index": i, "commanders": [], "main": [], "decklist_text": "", "primer": "",
-         "tags": []}
-        for i in range(len(paths))])
     lines: list[str] = []
-    pod_module.play_forge_batch(
-        ["a", "b"], None, games=1, workers=1, seed=1, llm_seats="0", budget=Budget(max_calls=10, max_cost_usd=None),
-        shuffle_seats=False, out_root=tmp_path, runner_factory=lambda i, name: Unpriced([{"choices": [0], "why": "Keep."}]),
-        echo=lines.append)
+    _play_batch(tmp_path, monkeypatch, asks=1, games=1, budget=Budget(max_calls=10, max_cost_usd=None), echo=lines.append,
+          runner=Unpriced([{"choices": [0], "why": "Keep."}]))
     (result,) = [json.loads(p.read_text()) for p in tmp_path.rglob("result.json")]
     assert result["llm"]["estimated_cost_usd"] is None and result["llm"]["by_seat"]["Deck0"]["unpriced_calls"] == 1
     assert any("LLM 1 calls (cost unknown)" in line for line in lines)

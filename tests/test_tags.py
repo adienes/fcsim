@@ -8,6 +8,7 @@ import random
 import subprocess
 import tomllib
 from collections import Counter
+from contextlib import contextmanager
 from pathlib import Path
 
 import pytest
@@ -434,9 +435,10 @@ def test_historical_logs_without_embedded_tags_use_registry(tmp_path: Path):
 
 
 def test_pod_attaches_tags_to_batch_json_result_json_and_compact_jsonl(tmp_path: Path, monkeypatch: pytest.MonkeyPatch):
-    """Verify play_forge_batch propagates deck.toml tags into batch.json, result.json, and results-000.jsonl."""
+    """Verify play_batch propagates deck.toml tags into batch.json, result.json, and results-000.jsonl."""
     from fcsim.cards import CardDatabase
-    from fcsim.forge.batch.pod import play_forge_batch
+    from fcsim.forge.batch.pod import play_batch
+    from fcsim.forge.batch.settings import PlaySettings
 
     def project(slug: str, commander: str, tags: list[str]) -> Path:
         folder = tmp_path / "decks" / slug
@@ -487,54 +489,22 @@ def test_pod_attaches_tags_to_batch_json_result_json_and_compact_jsonl(tmp_path:
                 },
             }
 
-    monkeypatch.setattr("fcsim.forge.batch.pod._boot_worker", lambda forge_root, heap_mb: FakeWorker())
+    class OnePool:
+        size = 1
 
-    db = CardDatabase()
-    # 1) Legacy result.json mode
-    out_legacy = tmp_path / "legacy_out"
-    summary_legacy = play_forge_batch(
-        [gandalf_dir, shorikai_dir],
-        db,
-        games=1,
-        workers=1,
-        seed=42,
-        llm_seats="none",
-        shuffle_seats=False,
-        allow_illegal=True,
-        out_root=out_legacy,
-        echo=lambda _: None,
-    )
-    batch_dir = Path(summary_legacy["directory"])
-    meta = json.loads((batch_dir / "batch.json").read_text(encoding="utf-8"))
-    assert meta["seats"][0]["tags"] == ["combo", "extra-turns", "spellslinger"]
-    assert meta["seats"][1]["tags"] == ["artifacts", "combo", "control"]
+        @contextmanager
+        def worker(self):
+            yield FakeWorker()
 
-    res_json = json.loads((batch_dir / "games" / "game-001" / "result.json").read_text(encoding="utf-8"))
-    seat_tags_map = {s["name"]: s["tags"] for s in res_json["stats"]["seats"]}
-    assert seat_tags_map["Gandalf"] == ["combo", "extra-turns", "spellslinger"]
-    assert seat_tags_map["Shorikai"] == ["artifacts", "combo", "control"]
-
-    # 2) Compact JSONL mode
-    out_jsonl = tmp_path / "jsonl_out"
-    summary_jsonl = play_forge_batch(
-        [gandalf_dir, shorikai_dir],
-        db,
-        games=1,
-        workers=1,
-        seed=43,
-        llm_seats="none",
-        shuffle_seats=False,
-        compact_jsonl=True,
-        allow_illegal=True,
-        out_root=out_jsonl,
-        echo=lambda _: None,
-    )
-    jbatch_dir = Path(summary_jsonl["directory"])
-    line = json.loads((jbatch_dir / "results-000.jsonl").read_text(encoding="utf-8").splitlines()[0])
-    jseat_tags_map = {s["name"]: s["tags"] for s in line["stats"]["seats"]}
-    assert jseat_tags_map["Gandalf"] == ["combo", "extra-turns", "spellslinger"]
-    assert jseat_tags_map["Shorikai"] == ["artifacts", "combo", "control"]
-
+    tags = {"Gandalf": ["combo", "extra-turns", "spellslinger"], "Shorikai": ["artifacts", "combo", "control"]}
+    for compact in (False, True):
+        settings = PlaySettings(llm_seats="none", shuffle_seats=False, allow_illegal=True, compact_jsonl=compact)
+        summary = play_batch([gandalf_dir, shorikai_dir], CardDatabase(), settings, seed=42 + compact, out_root=tmp_path / "out",
+                             pool=OnePool(), echo=lambda _: None)
+        batch = Path(summary["directory"])
+        assert {s["name"]: s["tags"] for s in json.loads((batch / "batch.json").read_text(encoding="utf-8"))["seats"]} == tags
+        kept = batch / ("results-000.jsonl" if compact else "games/game-001/result.json")
+        assert {s["name"]: s["tags"] for s in json.loads(kept.read_text(encoding="utf-8"))["stats"]["seats"]} == tags
 
 
 def test_the_project_module_imports_on_its_own():

@@ -11,12 +11,13 @@ import time
 from collections.abc import Callable, Mapping
 
 from ...agents import Runner
+from ...files import read_lines
 from ..engine.worker import ForgeWorker
 from ..seat.pilots import SeatAgent
 from .answers import Sorted, TooWide, said
 from .play import pilot_of
 from .position import board_of
-from .runs import in_parallel, read_journal
+from .runs import in_parallel
 from .search import Node, OutOfBudget, Search
 
 FORKS = 4  # other defences a win is tried against, the hardest first
@@ -105,7 +106,7 @@ def attempt(worker: ForgeWorker, helper: ForgeWorker, puzzle: Mapping, new_runne
                         past = {**pilot.history[-1], "reply": {k: reply[k] for k in ("choices", "number", "name") if k in reply}}
                     given[tuple(words)] = past
                 else:
-                    pilot._keep_plan(past.get("plan"), past.get("round", 0))
+                    pilot.keep_plan(past.get("plan"), past.get("round", 0))
                 told.append(past)
                 if past.get("decision") in ("choose_action", "declare_attackers"):
                     last_play[0] = (" / ".join(past.get("labels", []))[:160], len(theirs))
@@ -141,9 +142,7 @@ def attempt(worker: ForgeWorker, helper: ForgeWorker, puzzle: Mapping, new_runne
                                         "tap_by_hand": True, "show_hands": puzzle["shown"]["hands"], "show_library": puzzle["shown"]["library"]}, answer,
                                        watchdog_seconds=None)
         finally:
-            close = getattr(pilot.runner, "close", None)
-            if callable(close):
-                close()
+            pilot.close()
         row["moves"] += pilot.calls
         row["fallbacks"] += pilot.fallbacks
         row["cost_usd"] = round(row["cost_usd"] + pilot.cost_usd, 6)
@@ -163,10 +162,10 @@ def play_set(puzzles: list[dict], out, new_runner: Callable[[], Runner], *, repe
     """A model's attempts at each puzzle, written to `out`/attempts.jsonl; the same call again goes on with those missing."""
 
     def work(worker: ForgeWorker, puzzle: dict) -> dict:
-        with ForgeWorker(one_core=True) as helper:
+        with ForgeWorker() as helper:
             row = attempt(worker, helper, puzzle, new_runner)
         said = {True: "SOLVED", False: "missed", None: "not judged"}[row["solved"]]
         return row | {"result": f"{puzzle['id']}: {said}, {row['why'][:200]} ({row['moves']} moves, ${row['cost_usd']:.2f})"}
 
     in_parallel([(f"{p['id']}#{n}", p) for n in range(1, repeat + 1) for p in puzzles], out / "attempts.jsonl", work, workers=workers, echo=echo)
-    return read_journal(out / "attempts.jsonl")
+    return read_lines(out / "attempts.jsonl")

@@ -13,21 +13,20 @@ they are the check instead: a difference there is a fault of the method, or a pi
 
 from __future__ import annotations
 
-import json
 import math
 import random
+from collections import Counter
 from collections.abc import Callable, Mapping, Sequence
 from dataclasses import dataclass
-from datetime import datetime
 from pathlib import Path
 
 from ...cards import CardDatabase, normalize_name
 from ...workshop.tags import read_deck_combos
+from ..analysis.records import game_records
 from ..analysis.significance import holm, p_text, t_p
-from ..batch.records import errored, game_records
-from .config import EvolutionConfig, resume_mismatches, write_json
+from .config import TuningConfig
+from .games import GameRun, Planned, read_run
 from .rules import combo_locks, format_decklist_mtgo, is_basic_land, is_land_name, load_base_deck, validate_candidate, validate_pool_cards
-from .single import game_echo, play_one, play_out, read_rows, spent_budget
 
 ARMS = ("a", "b")  # a pair's two games: an assignment, and its complement
 
@@ -202,24 +201,22 @@ _SAME = ("base_deck", "opponents", "target_bracket", "locked_cards", "land_bound
          "primers", "session_turns", "backend", "model", "effort", "opponent_backend", "opponent_model", "opponent_effort")
 
 
-def _game_row(result: dict, slots: Sequence[Slot], new: Sequence[int], land: Sequence[bool]) -> dict:
-    """What the effects need of one game: `kind` is "played", "error" (the engine broke off) or "stopped" (a limit)."""
-    game = next(iter(result["games"]), None)
-    if game is None or game.get("stopped"):
-        return {"kind": "stopped"}
-    if errored(game):
-        return {"kind": "error", "error": str(game.get("error") or game.get("win_condition"))[:300]}
-    name = result["names"][0]
-    (record,) = game_records([game], name)
-    seat = next(s for s in game["stats"]["seats"] if s["name"] == name)
-    return {"kind": "played", "won": record["won"], "borda": record["borda"], "own_fallbacks": record["own_fallbacks"],
-            "other_fallbacks": record["other_fallbacks"], "rounds": game["stats"].get("rounds"),
-            "opponents": [s["name"] for s in game["stats"]["seats"] if s is not seat],
-            "seen": [first_seen(seat, slot.new if on else slot.old, land=is_land)
-                     for slot, on, is_land in zip(slots, new, land, strict=True)]}
+def _outcome(slots: Sequence[Slot], land: Sequence[bool]) -> Callable[[Planned, dict, list[str]], dict]:
+    """What the effects need of a finished game."""
+
+    def outcome(planned: Planned, game: dict, names: list[str]) -> dict:
+        (record,) = game_records([game], names[0])
+        seat = next(s for s in game["stats"]["seats"] if s["name"] == names[0])
+        return {"won": record["won"], "borda": record["borda"], "own_fallbacks": record["own_fallbacks"],
+                "other_fallbacks": record["other_fallbacks"], "rounds": game["stats"].get("rounds"),
+                "opponents": [s["name"] for s in game["stats"]["seats"] if s is not seat],
+                "seen": [first_seen(seat, slot.new if on else slot.old, land=is_land)
+                         for slot, on, is_land in zip(slots, planned.told["new"], land, strict=True)]}
+
+    return outcome
 
 
-def run_screen(config: EvolutionConfig, slots: Sequence[Slot], games: int, *, dry_run: bool = False,
+def run_screen(config: TuningConfig, slots: Sequence[Slot], games: int, *, dry_run: bool = False,
                player: Callable[..., dict] | None = None, card_db: CardDatabase | None = None,
                echo: Callable[[str], None] = lambda line: print(line, flush=True)) -> dict:
     """Play `games` games (rounded up to whole pairs) and measure each slot; `config` gives the deck, the opponents, the
@@ -227,8 +224,6 @@ def run_screen(config: EvolutionConfig, slots: Sequence[Slot], games: int, *, dr
     `out_dir`; a larger `games` adds pairs. With `dry_run`, every list is checked and the design saved, and nothing played."""
     if len(config.opponents) < 3:
         raise ValueError(f"A screen needs at least 3 opponent decks (got {len(config.opponents)}).")
-    pairs = max(1, math.ceil(games / 2))
-    out_dir = config.out_dir
     if card_db is None and player is None:
         card_db = CardDatabase()
     commanders, base_main, _ = load_base_deck(config.base_deck, card_db)
@@ -236,17 +231,8 @@ def run_screen(config: EvolutionConfig, slots: Sequence[Slot], games: int, *, dr
     locked = config.locked_cards | combo_locks(combos, base_main)
     slots = check_slots(slots, base_main, locked=locked, card_db=card_db)
     land = [any(is_land_name(card, card_db=card_db) for card in (*slot.old, *slot.new)) for slot in slots]
-
-    design_path, rows_path = out_dir / "design.json", out_dir / "games.jsonl"
-    design = {"schema": 1, "created_at": datetime.now().isoformat(timespec="seconds"), "config": config.to_snapshot(),
-              "commanders": commanders, "base_main": base_main, "slots": [[list(s.old), list(s.new)] for s in slots]}
-    if design_path.is_file():
-        saved = json.loads(design_path.read_text(encoding="utf-8"))
-        differ = resume_mismatches(saved["config"], design["config"], keys=_SAME)
-        differ += [f"{key} changed" for key in ("commanders", "base_main", "slots") if saved[key] != design[key]]
-        if differ:
-            raise ValueError(f"Cannot go on with the screen in {out_dir}: its games were played with other settings:\n"
-                             + "".join(f"  - {d}\n" for d in differ) + "Pass the run's own settings, or choose another --out.")
+    run = GameRun(config, {"commanders": commanders, "base_main": base_main, "slots": [[list(s.old), list(s.new)] for s in slots]},
+                  same=_SAME, folder="pairs")
 
     # Every list the coin flips make must be legal and within the constraints, before anything is spent
     if card_db is not None:
@@ -255,64 +241,33 @@ def run_screen(config: EvolutionConfig, slots: Sequence[Slot], games: int, *, dr
                                           check_forge=player is None and config.check_forge_pool)
         if rejected:
             raise ValueError("These new cards cannot be played:\n" + "".join(f"  - {r}\n" for r in rejected))
-    faults: dict[str, int] = {}
-    jobs = []
-    for pair in range(pairs):
+    faults: Counter[str] = Counter()
+    planned = []
+    for pair in range(max(1, math.ceil(games / 2))):
         flips = assignment(config.seed, pair, len(slots))
+        opponents = pair_opponents(config.opponents, config.seed, pair)
         for arm, new in zip(ARMS, (flips, [1 - f for f in flips]), strict=True):
             main, takes = deck_with(base_main, slots, new)
             _, issues = validate_candidate(commanders, main, target_bracket=config.target_bracket, locked_cards=locked,
                                            land_bounds=config.land_bounds, card_db=card_db, combos=combos)
-            for issue in issues:
-                faults[issue] = faults.get(issue, 0) + 1
-            jobs.append((pair, arm, new, main, takes))
+            faults.update(issues)
+            planned.append(Planned(f"{pair:03d}{arm}", {"pair": pair, "arm": arm}, config.seed + pair, opponents,
+                                   listed=format_decklist_mtgo(commanders, main), takes=takes, told={"new": new}))
     if faults:
-        raise ValueError(f"Some of the {len(jobs)} lists these slots make break the deck's constraints, so nothing was played:\n"
-                         + "".join(f"  - {issue} ({n} lists)\n" for issue, n in sorted(faults.items(), key=lambda kv: -kv[1])[:12]))
-    out_dir.mkdir(parents=True, exist_ok=True)
-    if not design_path.is_file():
-        write_json(design_path, design)
-
-    rows = read_rows(rows_path)
-    done = {(r["pair"], r["arm"]) for r in rows if r["kind"] != "stopped"}
-    todo = [job for job in jobs if job[:2] not in done]
-    if dry_run or not todo:
-        return screen_summary(slots, rows, planned=len(jobs))
-    if player is None:
-        assert card_db is not None
-        budget = spent_budget(config, rows)
-
-        def player(*, deck: Path, opponents: list[Path], **game) -> dict:
-            return play_one(config, card_db, budget, [deck, *opponents], **game)
-
-    echo(f"Screening {len(slots)} slot(s): {len(todo)} game(s) to play, {len(done)} already played")
-
-    def play(job: tuple) -> tuple[dict, list[str] | None]:
-        pair, arm, new, main, takes = job
-        where = out_dir / "pairs" / f"{pair:03d}{arm}"
-        where.mkdir(parents=True, exist_ok=True)
-        deck = where / "deck.txt"
-        deck.write_text(format_decklist_mtgo(commanders, main), encoding="utf-8")
-        result = player(deck=deck, takes=takes, opponents=pair_opponents(config.opponents, config.seed, pair),
-                        seed=config.seed + pair, out_dir=where, echo=game_echo(echo, f"{pair:03d}{arm}"))
-        return {"pair": pair, "arm": arm, "new": list(new), "seed": config.seed + pair, **_game_row(result, slots, new, land),
-                "cost_usd": result["cost_usd"], "llm_calls": result["llm_calls"], "batch_dir": result["batch_dir"]}, result["halted"]
-
-    halted = play_out(todo, play, rows, rows_path, workers=config.workers)
-    summary = screen_summary(slots, rows, planned=len(jobs))
-    if halted:
-        summary["halted"] = halted
-        echo(f"Stopped early; run the same command again to go on: {'; '.join(halted)}")
-    write_json(out_dir / "summary.json", summary)
-    (out_dir / "report.md").write_text(render_screen(summary) + "\n", encoding="utf-8")
-    return summary
+        raise ValueError(f"Some of the {len(planned)} lists these slots make break the deck's constraints, so nothing was played:\n"
+                         + "".join(f"  - {issue} ({n} lists)\n" for issue, n in faults.most_common(12)))
+    if dry_run:
+        run.keep_design()
+        return screen_summary(slots, run.rows, planned=len(planned))
+    halted = run.play(planned, _outcome(slots, land), echo=echo, card_db=card_db, player=player)
+    summary = screen_summary(slots, run.rows, planned=len(planned))
+    return run.conclude(summary, render_screen(summary), halted, echo)
 
 
 def read_screen(out_dir: str | Path) -> dict:
     """The summary of the games a screen has played so far, finished or not."""
-    out_dir = Path(out_dir)
-    design = json.loads((out_dir / "design.json").read_text(encoding="utf-8"))
-    return screen_summary([Slot(tuple(old), tuple(new)) for old, new in design["slots"]], read_rows(out_dir / "games.jsonl"))
+    design, rows = read_run(out_dir)
+    return screen_summary([Slot(tuple(old), tuple(new)) for old, new in design["slots"]], rows)
 
 
 def screen_summary(slots: Sequence[Slot], rows: Sequence[dict], *, planned: int | None = None) -> dict:

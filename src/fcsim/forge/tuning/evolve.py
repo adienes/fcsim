@@ -12,7 +12,6 @@
 
 from __future__ import annotations
 
-import json
 import math
 import os
 import random
@@ -20,7 +19,6 @@ import shutil
 import threading
 import time
 from collections.abc import Callable, Sequence
-from concurrent.futures import ThreadPoolExecutor
 from dataclasses import replace
 from datetime import datetime
 from pathlib import Path
@@ -28,14 +26,17 @@ from typing import Any
 
 from ...agents import Budget
 from ...cards import CardDatabase
+from ...files import read_json, write_json
 from ...workshop.project import DeckProject, deck_argument
 from ...workshop.tags import read_deck_combos
 from ..analysis.attribution import stratified_card_attribution
+from ..analysis.directory import load_games
+from ..analysis.records import game_records
 from ..analysis.significance import _t_critical_95
-from ..batch.pod import play_forge_batch
-from ..batch.records import game_records, load_games
+from ..batch.pod import play_batch
+from ..engine.pool import WorkerPool, each
 from .breeding import _build_initial_population, _candidate_rank_key, select_next_generation
-from .config import EvolutionConfig, pilot_runners, resume_mismatches, write_json
+from .config import EvolutionConfig, resume_mismatches
 from .rules import build_role_map, classify_deck_bracket, combo_locks, deck_diff_vs_base, deck_signature, format_decklist_mtgo, load_base_deck, validate_candidate, validate_pool_cards
 
 
@@ -83,7 +84,7 @@ def _prepare_candidate_deck_arg(
     *,
     use_primers: bool,
 ) -> Path:
-    """Return the path to pass to `play_forge_batch`, inheriting `primer.md` when `base_project` has one."""
+    """Return the path to pass to `play_batch`, inheriting `primer.md` when `base_project` has one."""
     if not use_primers or base_project is None or not base_project.primer():
         return cand_txt_path
     proj_dir = cand_txt_path.with_suffix("")
@@ -103,94 +104,28 @@ def _prepare_candidate_deck_arg(
     return proj_dir
 
 
-def _build_default_evaluator(
-    config: EvolutionConfig,
-    card_db: CardDatabase,
-    base_project: DeckProject | None,
-    budget: Budget | None,
-    echo: Callable[[str], None],
-) -> Callable[..., dict]:
-    """Create the default MTG Forge evaluator backed by `play_forge_batch`."""
+def forge_evaluator(config: EvolutionConfig, card_db: CardDatabase, base_project: DeckProject | None, budget: Budget,
+                    pool: WorkerPool, echo: Callable[[str], None]) -> Callable[..., dict]:
+    """Measures a candidate by playing it on Forge."""
 
-    def _evaluate(
-        *,
-        candidate: dict,
-        opponents: list[Path],
-        games: int,
-        seed: int,
-        generation: int,
-        stage: int,
-    ) -> dict:
-        cand_path = Path(candidate["deck_path"])
-        deck_arg = _prepare_candidate_deck_arg(
-            candidate,
-            cand_path,
-            base_project,
-            use_primers=config.primers,
-        )
-        eval_out = (Path(candidate["eval_dir"]) if candidate.get("eval_dir")
-                    else config.out_dir / f"gen-{generation:03d}" / "evals" / f"stage-{stage}" / candidate["id"])
-        eval_out.mkdir(parents=True, exist_ok=True)
-
-        needs_runner = config.pilot == "llm" and config.llm_seats.strip().lower() not in ("", "none", "ai", "off")
+    def evaluate(*, candidate: dict, opponents: list[Path], games: int, seed: int, generation: int, stage: int) -> dict:
+        deck = _prepare_candidate_deck_arg(candidate, Path(candidate["deck_path"]), base_project, use_primers=bool(config.primers))
+        out = (Path(candidate["eval_dir"]) if candidate.get("eval_dir")
+               else config.out_dir / f"gen-{generation:03d}" / "evals" / f"stage-{stage}" / candidate["id"])
         # What this batch spent, counted by its own share of the run's budget (batches may be played at once): the summary
         # leaves out the games a limit stopped, which cost too
-        batch_budget = budget.child() if budget is not None else None
-        summary = play_forge_batch(
-            [deck_arg, *opponents],
-            card_db,
-            games=games,
-            workers=config.workers,
-            seed=seed,
-            llm_seats=config.llm_seats,
-            runner_factory=pilot_runners(config, batch_budget) if needs_runner else None,
-            budget=batch_budget,
-            max_rounds=config.max_rounds,
-            timeout_seconds=config.timeout,
-            watchdog_seconds=config.watchdog,
-            latin_square=config.latin_square,
-            deck_primers=config.primers,
-            compact_jsonl=config.compact_jsonl,
-            ai_simulation=config.ai_simulation,
-            forge_root=config.forge_root,
-            heap_mb=config.heap_mb,
-            out_root=eval_out,
-            wait_for_limit=config.wait_for_limit,
-            pilot=config.pilot,
-            echo=echo,
-        )
-
-        # Identify seat 0 reliably from batch.json (even if an opponent shares commander prefix)
-        seat0_name: str | None = None
-        batch_dir = Path(summary["directory"])
-        batch_meta_file = batch_dir / "batch.json"
-        if batch_meta_file.is_file():
-            meta = json.loads(batch_meta_file.read_text(encoding="utf-8"))
-            seats = meta.get("seats") or []
-            if seats:
-                seat0_name = seats[0].get("name")
-        if not seat0_name or seat0_name not in summary.get("decks", {}):
-            decks = summary.get("decks") or {}
-            seat0_name = next(iter(decks), "")
-
+        spent = budget.child()
+        summary = play_batch([deck, *opponents], card_db, config, games=games, seed=seed, out_root=out, pool=pool, budget=spent, echo=echo)
         # Fitness and card attribution from the games the deck's own pilot played throughout: where it fell back to
         # Forge's AI, part of the game measured Forge's play of the deck, not the pilot's
-        played = load_games([batch_dir])
-        per_game = game_records(played, seat0_name)
+        name = summary["names"][0]
+        played = load_games([summary["directory"]])
+        per_game = game_records(played, name)
         piloted = {record["game"] for record in per_game if not record["own_fallbacks"]}
-        attribution = stratified_card_attribution([g for g in played if str(g.get("game_id")) in piloted], seat0_name)
+        return {"per_game": per_game, "attribution": stratified_card_attribution([g for g in played if g["game_id"] in piloted], name),
+                "estimated_cost_usd": spent.cost_usd, "llm_calls": spent.calls, "batch_dir": summary["directory"], "halted": summary.get("halted")}
 
-        return {
-            "per_game": per_game,
-            "attribution": attribution,
-            "estimated_cost_usd": batch_budget.cost_usd if batch_budget is not None
-            else float(summary.get("estimated_cost_usd") or 0.0),
-            "llm_calls": batch_budget.calls if batch_budget is not None else int(summary.get("llm_calls") or 0),
-            "batch_dir": str(batch_dir),
-            "halted": summary.get("halted"),
-        }
-
-    return _evaluate
+    return evaluate
 
 
 def _normalize_eval_result(raw: dict, requested_games: int) -> dict:
@@ -410,6 +345,7 @@ def run_evolution(
     if len(config.opponents) < 3:
         raise ValueError(f"Evolution gauntlet requires at least 3 opponent decks (got {len(config.opponents)}).")
 
+    pool = config.pool()
     owns_db = False
     if evaluator is None and card_db is None:
         card_db = CardDatabase()
@@ -418,7 +354,7 @@ def run_evolution(
     try:
         resuming = state_path.is_file()
         if resuming:
-            state = json.loads(state_path.read_text(encoding="utf-8"))
+            state = read_json(state_path)
             if mismatches := resume_mismatches(state.get("config") or {}, config.to_snapshot()):
                 raise ValueError(
                     f"Cannot resume the evolution in {out_dir}: these settings differ from the run's, and its candidates "
@@ -500,9 +436,8 @@ def run_evolution(
         if eval_fn is None:
             assert card_db is not None
             # The limits are the run's, resumes included: the budget starts from what the checkpoint has spent
-            budget = Budget(max_calls=config.max_calls, max_cost_usd=config.max_cost_usd,
-                            calls=int(state.get("total_llm_calls", 0)), cost_usd=float(state.get("total_cost_usd", 0.0)))
-            eval_fn = _build_default_evaluator(config, card_db, base_project, budget, echo)
+            budget = config.budget(calls=int(state.get("total_llm_calls", 0)), cost_usd=float(state.get("total_cost_usd", 0.0)))
+            eval_fn = forge_evaluator(config, card_db, base_project, budget, pool, echo)
 
         def over_budget() -> str | None:
             calls, cost = int(state.get("total_llm_calls", 0)), float(state.get("total_cost_usd", 0.0))
@@ -645,17 +580,8 @@ def run_evolution(
                                     opponents=block_pod, games=block_games, seed=block_seed, generation=gen, stage=stage_idx)
 
                 jobs = [(cid, block) for cid in active_ids for block in blocks]
-                at_once = max(1, config.workers // config.pod_games) if config.pod_games > 0 else 1
-                outcomes: list[dict | None] = []
-                if at_once > 1 and len(jobs) > 1:
-                    with ThreadPoolExecutor(max_workers=min(at_once, len(jobs))) as pool:
-                        outcomes = list(pool.map(play, jobs))
-                else:
-                    for job in jobs:
-                        outcomes.append(play(job))
-                        if outcomes[-1] is None:
-                            break
-                if len(outcomes) < len(jobs) or any(norm_res is None for norm_res in outcomes):
+                outcomes = each(jobs, play, at_once=config.batches_at_once, stop=stopped)
+                if any(norm_res is None for norm_res in outcomes):
                     return state
 
                 for (cid, block), norm_res in zip(jobs, outcomes):
@@ -851,17 +777,7 @@ def run_evolution(
                                     opponents=pod, games=n_games, seed=seed, generation=-1, stage=block)
 
                 jobs = [(block, pod, label) for block, pod in enumerate(_confirmation_pods(config)) for label in decks]
-                at_once = max(1, config.workers // config.pod_games) if config.pod_games > 0 else 1
-                if at_once > 1 and len(jobs) > 1:
-                    with ThreadPoolExecutor(max_workers=min(at_once, len(jobs))) as pool:
-                        outcomes = list(pool.map(confirm, jobs))
-                else:
-                    outcomes = []
-                    for job in jobs:
-                        outcomes.append(confirm(job))
-                        if outcomes[-1] is None:
-                            break
-                if len(outcomes) < len(jobs) or any(res is None for res in outcomes):
+                if any(res is None for res in each(jobs, confirm, at_once=config.batches_at_once, stop=stopped)):
                     return state
                 confirmation["summary"] = {**confirmation_summary(confirmation["results"], borda_weight=config.borda_weight,
                                                                   against=against_name),
@@ -874,6 +790,7 @@ def run_evolution(
             echo(f"[Confirmation] {confirmation['summary']['verdict']}")
         return state
     finally:
+        pool.close()
         if owns_db and card_db is not None:
             card_db.close()
 

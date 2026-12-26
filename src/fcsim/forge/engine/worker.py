@@ -52,8 +52,7 @@ class ForgeWorker:
     """
 
     def __init__(self, forge_root: str | Path | None = None, *, heap_mb: int = 2048, boot_timeout_seconds: float = 180.0,
-                 one_core: bool = False, bridge: str | Path | None = None):
-        self.one_core = one_core  # a JVM runs its collector and compiler beside the game, on as many cores as it finds
+                 bridge: str | Path | None = None):
         self.forge_root = forge_dir(forge_root)
         self.workdir = forge_workdir(self.forge_root)
         self.jar = forge_jar(self.forge_root)
@@ -78,7 +77,8 @@ class ForgeWorker:
         cmd = [
             java,
             f"-Xmx{self.heap_mb}m",
-            *(("-XX:ActiveProcessorCount=1", "-XX:+UseSerialGC", "-XX:+DisableExplicitGC") if self.one_core else ()),
+            # Left alone, a JVM compiles and collects beside the game on as many cores as it finds: two games took six (2026-12-25)
+            "-XX:ActiveProcessorCount=1", "-XX:+UseSerialGC", "-XX:+DisableExplicitGC",
             "-Dio.netty.tryReflectionSetAccessible=true",
             "-Dfile.encoding=UTF-8",
             "-cp",
