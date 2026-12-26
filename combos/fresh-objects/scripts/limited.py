@@ -14,8 +14,8 @@ Effects: untap, mana, copy, combat, turn, token, tokcopy, draw, blink, counter, 
 --counts prints a limit x effect table instead of the cards. Sorted by EDHREC rank.
 """
 import argparse, collections, os, re, sys
-sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from cards import load
+sys.path.insert(0, __file__.rsplit("/", 3)[0] + "/lib")
+from cards import load_as_printed as load
 
 EFFECTS = {
     "untap": r"\buntap\b",

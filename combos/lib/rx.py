@@ -10,9 +10,9 @@ Counts come from sb_allcards.py's output (missing = below that run's floor, prin
 import gzip, json, re, sys
 from pathlib import Path
 
-ROOT = Path(__file__).resolve().parents[3]
+ROOT = Path(__file__).resolve().parents[2]
 DATA = ROOT / "data/scryfall/oracle-cards.jsonl.gz"
-COUNTS = Path("/private/tmp/claude-501/s/956531501500/scratchpad/sb_allcards.jsonl")
+COUNTS = ROOT / "data/spellbook/sb_allcards.jsonl"
 
 
 def arg(name, default=None, cast=str):

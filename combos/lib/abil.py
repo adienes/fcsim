@@ -10,7 +10,7 @@ Sorted by EDHREC rank.
 """
 import argparse, os, re, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from cards import load
+from cards import load_as_printed as load
 
 ap = argparse.ArgumentParser()
 ap.add_argument("effect")

@@ -9,7 +9,7 @@ Writes one JSON object per feature ({id, name, uncountable, status}) to --out
 import json, sys, time, urllib.error, urllib.parse, urllib.request
 from pathlib import Path
 
-OUT = Path("/private/tmp/claude-501/s/956531501500/scratchpad/mir_sb_features.jsonl")
+OUT = Path("data/spellbook/mir_sb_features.jsonl")
 BASE = "https://backend.commanderspellbook.com/features/"
 
 

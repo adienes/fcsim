@@ -12,7 +12,7 @@ import json, re, sys
 from collections import defaultdict
 from pathlib import Path
 
-S = Path("/private/tmp/claude-501/s/956531501500/scratchpad")
+S = Path("data/spellbook")
 
 
 def arg(name, default=None, cast=str):

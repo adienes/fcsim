@@ -15,6 +15,7 @@ from collections import Counter, defaultdict
 import sys as _s
 from pathlib import Path as _P
 _s.path.insert(0, str(_P(__file__).parent))
+sys.path.insert(0, __file__.rsplit("/", 3)[0] + "/lib")
 from cards import load, abilities
 
 OPP = r"(?:an opponent|opponents?'s?|your opponents|each opponent|target opponent|opponent controls|an opponent controls|another player|a player|any player|each player|that player)"

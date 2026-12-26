@@ -5,8 +5,8 @@ classes named on the command line (sorted by EDHREC rank).
 usage: python3 -I scalers.py [class ...] [--new]   (--new: first printed on or after 2025-12-01)
 """
 import os, re, sys
-sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from cards import load
+sys.path.insert(0, __file__.rsplit("/", 3)[0] + "/lib")
+from cards import load_as_printed as load
 
 CLASSES = {
     "trigger_double": r"triggers? an additional time|trigger(s)? twice|that ability triggers an additional",

@@ -8,10 +8,10 @@ apart, via sb.get (cached, 60 s wait on HTTP 429).
 import json, sys
 from pathlib import Path
 
-sys.path.insert(0, str(Path(__file__).parent))
+sys.path.insert(0, __file__.rsplit("/", 3)[0] + "/lib")
 from sb import get  # noqa: E402
 
-OUT = Path("/private/tmp/claude-501/s/956531501500/scratchpad/mir_cardloops.jsonl")
+OUT = Path("data/spellbook/mir_cardloops.jsonl")
 
 
 def main():

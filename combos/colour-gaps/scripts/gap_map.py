@@ -223,7 +223,7 @@ def pivot(cache):
 
 if __name__ == "__main__":
     args = [a for a in sys.argv if not a.startswith("--")]
-    cache = args[2] if len(args) > 2 else "/private/tmp/claude-501/s/956531501500/scratchpad/gapcache"
+    cache = args[2] if len(args) > 2 else "data/spellbook/gapcache"
     if sys.argv[1] == "fetch":
         fetch(cache)
     elif sys.argv[1] == "summary":

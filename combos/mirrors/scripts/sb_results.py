@@ -13,10 +13,10 @@ cached in $SB_CACHE like sb.py.
 import json, sys
 from pathlib import Path
 
-sys.path.insert(0, str(Path(__file__).parent))
+sys.path.insert(0, __file__.rsplit("/", 3)[0] + "/lib")
 from sb import get  # noqa: E402
 
-OUT = Path("/private/tmp/claude-501/s/956531501500/scratchpad/mir_loops.jsonl")
+OUT = Path("data/spellbook/mir_loops.jsonl")
 
 
 def q_for(result, extra=""):

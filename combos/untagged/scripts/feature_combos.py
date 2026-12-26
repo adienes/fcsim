@@ -13,10 +13,10 @@ import json, sys
 from collections import defaultdict
 from pathlib import Path
 
-sys.path.insert(0, str(Path(__file__).resolve().parent))
+sys.path.insert(0, __file__.rsplit("/", 3)[0] + "/lib")
 import sb  # noqa: E402
 
-S = Path("/private/tmp/claude-501/s/956531501500/scratchpad")
+S = Path("data/spellbook")
 
 
 def arg(name, default, cast=str):

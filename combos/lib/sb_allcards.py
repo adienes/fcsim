@@ -3,13 +3,13 @@
 usage: python3 -I sb_allcards.py [--floor N] [--out PATH]
 
 Writes one JSON object per card ({name, variantCount, identity, gameChanger, features}) to
---out (default: scratchpad/sb_allcards.jsonl). Cards absent from the file have fewer than --floor
+--out (default: data/spellbook/sb_allcards.jsonl). Cards absent from the file have fewer than --floor
 combos. 100 cards a request, one request at a time, 3 s apart, 60 s wait on HTTP 429.
 """
 import json, sys, time, urllib.error, urllib.parse, urllib.request
 from pathlib import Path
 
-OUT = Path("/private/tmp/claude-501/s/956531501500/scratchpad/sb_allcards.jsonl")
+OUT = Path(__file__).resolve().parents[2] / "data/spellbook/sb_allcards.jsonl"
 BASE = "https://backend.commanderspellbook.com/cards/"
 
 
@@ -36,6 +36,7 @@ def main():
         floor = int(sys.argv[sys.argv.index("--floor") + 1])
     if "--out" in sys.argv:
         out = Path(sys.argv[sys.argv.index("--out") + 1])
+    out.parent.mkdir(parents=True, exist_ok=True)
     offset, n = 0, 0
     with out.open("w") as f:
         while True:

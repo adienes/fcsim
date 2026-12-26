@@ -7,7 +7,7 @@ usage: python3 -I cbscan.py [MAXN]
 """
 import sys
 sys.path.insert(0, __file__.rsplit('/', 1)[0])
-sys.path.insert(0, __file__.rsplit('/', 3)[0] + "/commanders/scripts")
+sys.path.insert(0, __file__.rsplit("/", 3)[0] + "/lib")
 import sb
 from pairs import load
 

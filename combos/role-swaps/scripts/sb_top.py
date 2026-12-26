@@ -9,7 +9,7 @@ Writes one JSON object per combo ({id, popularity, identity, cards, requires, pr
 import json, sys, time, urllib.error, urllib.parse, urllib.request
 from pathlib import Path
 
-OUT = Path("/private/tmp/claude-501/s/956531501500/scratchpad/sb_top.jsonl")
+OUT = Path("data/spellbook/sb_top.jsonl")
 BASE = "https://backend.commanderspellbook.com/variants/"
 
 

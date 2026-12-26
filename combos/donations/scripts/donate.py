@@ -27,10 +27,10 @@ import json, re, sys
 from collections import Counter, defaultdict
 from pathlib import Path
 
-sys.path.insert(0, str(Path(__file__).parent))
+sys.path.insert(0, __file__.rsplit("/", 3)[0] + "/lib")
 from cards import load, abilities  # noqa: E402
 
-SBALL = Path("/private/tmp/claude-501/s/956531501500/scratchpad/sb_allcards.jsonl")
+SBALL = Path("data/spellbook/sb_allcards.jsonl")
 
 
 def sbcounts():

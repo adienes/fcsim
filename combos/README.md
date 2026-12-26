@@ -1,7 +1,7 @@
 # Combo search: results
 
 Searches run with `prompts/combo-discovery.md`. Each folder holds one search's findings, its log of
-seeds tried (`seeds.md`) and its scripts. This page ranks the combos from all of them together. The
+seeds tried (`seeds.md`) and its scripts; what they share is in `lib/`. This page ranks the combos from all of them together. The
 card data is from 2026-11-19, and the Spellbook checks were run on 2026-12-05 and 2026-12-06.
 
 **How they are ranked.**

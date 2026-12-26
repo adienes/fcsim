@@ -6,7 +6,7 @@ merging with what OUT.json already holds.
 """
 import json, sys
 from pathlib import Path
-sys.path.insert(0, str(Path(__file__).parent))
+sys.path.insert(0, __file__.rsplit("/", 3)[0] + "/lib")
 from sb import get  # noqa: E402
 
 

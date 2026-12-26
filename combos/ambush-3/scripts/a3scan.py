@@ -24,7 +24,7 @@ colour identity, mana cost, price, side, flags (LIMIT, MAY, IF, PUN) and effect 
 """
 import re, sys
 from pathlib import Path
-sys.path.insert(0, str(Path(__file__).parent))
+sys.path.insert(0, __file__.rsplit("/", 3)[0] + "/lib")
 from ambush import cards, norm_text, load_counts  # noqa: E402
 
 TRIG = re.compile(r"(?:^|(?<=[.\n] )|\n)(?:[A-Z][\w' ]+ — )?((?:When|Whenever|At)\b[^,]*(?:, if [^,]*)?),\s*([^\n]*)")

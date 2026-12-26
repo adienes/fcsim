@@ -52,6 +52,12 @@ have each keyword, or which cards were first printed in the last year. For that 
 cards whose `reprint` is false and whose `released_at` is recent. The file keeps one printing of
 each card, so this only approximates the first printing.
 
+`combos/lib/` has what the earlier searches kept writing: `cards.py` (every legal card with its text
+joined, and its abilities apart), `rx.py` and `abil.py` (cards, or activated abilities, by regular
+expression, with how many known combos each is in), `sb.py` (Commander Spellbook, cached and at the
+pace it allows) and `sb_allcards.py` (that count for every card; run it once first). Import them or
+run them; add to them rather than copying one into a search's own folder.
+
 ## Working from a seed
 
 1. **Read it.** Run `uv run fcsim cards show "<name>"`. Never work from memory of what a card does:

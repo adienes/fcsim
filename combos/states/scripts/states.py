@@ -4,8 +4,8 @@ usage: python3 -I states.py            # counts per mechanic
        python3 -I states.py MECH ROLE  # list cards (ROLE: has, change, trigger, reset), MECH as in TAGS
 """
 import re, sys
-sys.path.insert(0, __import__("os").path.dirname(__file__))
-from cards import load
+sys.path.insert(0, __file__.rsplit("/", 3)[0] + "/lib")
+from cards import load_as_printed as load
 
 R = lambda p: re.compile(p, re.I | re.S)
 TAGS = {

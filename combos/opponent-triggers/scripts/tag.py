@@ -12,6 +12,7 @@ usage: python3 tag.py counts                 # table of actions: payoffs, forcer
 """
 import re, sys
 from collections import Counter, defaultdict
+sys.path.insert(0, __file__.rsplit("/", 3)[0] + "/lib")
 from cards import load, abilities
 
 OPP = r"(?:an opponent|opponents?'s?|your opponents|each opponent|target opponent|opponent controls|an opponent controls|another player|a player|any player|each player|that player)"

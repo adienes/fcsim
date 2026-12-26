@@ -14,14 +14,14 @@ Who acts: OPP when the trigger clause names an opponent ("an opponent casts", "a
 opponent controls", "attacks you", "you don't control", "each opponent's upkeep", "enchanted player"
 on a Curse); ANY when it says "a player", "each player" or an unqualified creature or spell (these
 fire on your own actions too, so a self version exists by construction). Spellbook counts come from
-the scratchpad's sb_allcards.jsonl (missing cards have 0).
+sb_allcards.py's output (missing cards have 0).
 """
 import collections, gzip, json, re, sys
 from pathlib import Path
 
-ROOT = Path(__file__).resolve().parents[3]
+ROOT = Path(__file__).resolve().parents[2]
 DATA = ROOT / "data/scryfall/oracle-cards.jsonl.gz"
-COUNTS = Path("/private/tmp/claude-501/s/956531501500/scratchpad/sb_allcards.jsonl")
+COUNTS = ROOT / "data/spellbook/sb_allcards.jsonl"
 
 ACTIONS = [
     ("attack", r"\battacks? you\b|attacks? (?:you or|a planeswalker you|one of your|your)|is attacked|\battacks?\b|attacking"),

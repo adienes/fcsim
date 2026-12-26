@@ -31,7 +31,7 @@ def get(url):
 
 def main():
     ident, feat = sys.argv[1].lower(), sys.argv[2]
-    cache = sys.argv[3] if len(sys.argv) > 3 else "/private/tmp/claude-501/s/956531501500/scratchpad/oneout"
+    cache = sys.argv[3] if len(sys.argv) > 3 else "data/spellbook/oneout"
     os.makedirs(cache, exist_ok=True)
     cards = {}
     with gzip.open(DATA, "rt") as f:

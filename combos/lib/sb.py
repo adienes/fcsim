@@ -5,14 +5,16 @@ usage:
       variants matching a query, e.g. 'card:"Kiora\\'s Follower"' or 'ci:gu result:"Infinite colored mana"'
   python3 -I sb.py c "Card Name" ["Card Name" ...]
       per-card variant count and Spellbook features, one request per card
+  python3 -I sb.py all '<variants query>' [-v]
+      every variant matching a query, 100 a request (paged by offset, ordered by id)
 
-Requests are spaced 2.5 s apart (a stamp file holds the last request time), wait 60 s on HTTP 429,
-and responses are cached under $SB_CACHE (default: the scratch dir given below) so a repeat costs nothing.
+Requests are spaced 3 s apart (a stamp file holds the last request time), wait 60 s on HTTP 429,
+and responses are cached under $SB_CACHE (default: data/spellbook/sbcache) so a repeat costs nothing.
 """
 import hashlib, json, os, sys, time, urllib.error, urllib.parse, urllib.request
 from pathlib import Path
 
-CACHE = Path(os.environ.get("SB_CACHE", "/private/tmp/claude-501/s/956531501500/scratchpad/sbcache"))
+CACHE = Path(os.environ.get("SB_CACHE") or Path(__file__).resolve().parents[2] / "data/spellbook/sbcache")
 CACHE.mkdir(parents=True, exist_ok=True)
 STAMP = CACHE / ".last"
 BASE = "https://backend.commanderspellbook.com/"
@@ -25,7 +27,7 @@ def get(path, params):
         return json.loads(key.read_text())
     for attempt in range(6):
         last = float(STAMP.read_text()) if STAMP.exists() else 0
-        wait = last + 2.5 - time.time()
+        wait = last + 3.0 - time.time()
         if wait > 0:
             time.sleep(wait)
         STAMP.write_text(str(time.time()))
@@ -62,6 +64,25 @@ def variants(q, limit=50, order=None, verbose=False):
             print("    steps:", (v.get("description") or "")[:900].replace("\n", " | "))
 
 
+def all_variants(q, verbose=False):
+    off, rows = 0, []
+    while True:
+        d = get("variants/", {"q": q, "limit": 100, "offset": off, "ordering": "id"})
+        rows += d["results"]
+        if not d.get("next") or not d["results"]:
+            break
+        off += 100
+    print(f"=== {q}: count={len(rows)}")
+    for v in rows:
+        cards = [u["card"]["name"] for u in v["uses"]]
+        reqs = [r["template"]["name"] for r in v.get("requires", [])]
+        prods = [p["feature"]["name"] for p in v["produces"]]
+        print(f"- {v['id']} [pop {v.get('popularity')}] [{v.get('identity')}]: {' + '.join(cards)}"
+              + (f" | REQ: {'; '.join(reqs)}" if reqs else "") + f" | -> {', '.join(prods[:5])}")
+        if verbose:
+            print("    steps:", (v.get("description") or "")[:700].replace("\n", " | "))
+
+
 def cards(names):
     for name in names:
         d = get("cards/", {"q": name})
@@ -91,6 +112,8 @@ def main():
         variants(q, limit, order, verbose)
     elif mode == "c":
         cards(args)
+    elif mode == "all":
+        all_variants(args[0], "-v" in args)
 
 
 if __name__ == "__main__":

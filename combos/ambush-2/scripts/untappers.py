@@ -14,7 +14,7 @@ absent from the scratchpad's sb_allcards.jsonl), colour identity, mana cost and 
 """
 import re, sys
 from pathlib import Path
-sys.path.insert(0, str(Path(__file__).parent))
+sys.path.insert(0, __file__.rsplit("/", 3)[0] + "/lib")
 from ambush import cards, norm_text, load_counts  # noqa: E402
 
 ACT = re.compile(r"^(?:[A-Z][\w' ]+ — )?([^:\n\"]{0,90}):\s*([^\n]*)$", re.M)

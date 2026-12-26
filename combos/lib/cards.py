@@ -1,7 +1,7 @@
 """Load Commander-legal cards from the local Scryfall data, with face texts joined."""
 import gzip, json, os, re
 
-DATA = os.path.join(os.path.dirname(__file__), "..", "..", "..", "data", "scryfall", "oracle-cards.jsonl.gz")
+DATA = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "data", "scryfall", "oracle-cards.jsonl.gz")
 
 
 def text(c):
@@ -10,7 +10,8 @@ def text(c):
     return "\n//\n".join(f.get("oracle_text", "") for f in c.get("card_faces", []))
 
 
-def load():
+def load_as_printed():
+    """Each card as Scryfall has it, with `_text`: its faces' text joined."""
     out = []
     with gzip.open(DATA, "rt") as f:
         for line in f:
@@ -19,13 +20,17 @@ def load():
                 continue
             if c.get("layout") in ("token", "art_series", "emblem", "double_faced_token"):
                 continue
-            t = text(c)
-            # replace the card's own name with CARDNAME so regexes don't trip on names
-            for nm in c["name"].split(" // "):
-                if nm:
-                    t = t.replace(nm, "CARDNAME")
-            c["_text"] = t
+            c["_text"] = text(c)
             out.append(c)
+    return out
+
+
+def load():
+    """The same with the card's own name in `_text` as CARDNAME, so that a pattern does not trip on names."""
+    out = load_as_printed()
+    for c in out:
+        for name in filter(None, c["name"].split(" // ")):
+            c["_text"] = c["_text"].replace(name, "CARDNAME")
     return out
 
 

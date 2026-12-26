@@ -3,7 +3,7 @@
 usage: python3 -I cached.py "Card" ["Card" ...]
 """
 import sys
-sys.path.insert(0, __file__.rsplit('/', 3)[0] + "/commanders/scripts")
+sys.path.insert(0, __file__.rsplit("/", 3)[0] + "/lib")
 import sb
 for name in sys.argv[1:]:
     d = sb.get("variants/", {"q": f'card:"{name}"', "limit": 100})

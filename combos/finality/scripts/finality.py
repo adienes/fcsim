@@ -27,7 +27,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[3]
 DATA = ROOT / "data/scryfall/oracle-cards.jsonl.gz"
-COUNTS = Path("/private/tmp/claude-501/s/956531501500/scratchpad/sb_allcards.jsonl")
+COUNTS = Path("data/spellbook/sb_allcards.jsonl")
 
 
 def text(c):

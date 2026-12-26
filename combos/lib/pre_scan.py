@@ -4,7 +4,7 @@ usage:
   python3 -I pre_scan.py count '<query>' ...         count of combos per query
   python3 -I pre_scan.py fetch [--max N] '<query>' ...
       every combo matching each query (up to N, default 600, most popular first), appended to
-      scratchpad/amb_pre.jsonl as {query, id, popularity, identity, cards, requires, produces,
+      data/spellbook/amb_pre.jsonl as {query, id, popularity, identity, cards, requires, produces,
       prereq, steps}. Already-fetched (query, id) pairs are skipped.
   python3 -I pre_scan.py show [--rx REGEX] [--min-pop N]
       the fetched rows whose prerequisites match REGEX (default: an opponent acting)
@@ -19,7 +19,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).parent))
 from sb import get  # noqa: E402
 
-OUT = Path("/private/tmp/claude-501/s/956531501500/scratchpad/amb_pre.jsonl")
+OUT = Path(__file__).resolve().parents[2] / "data/spellbook/amb_pre.jsonl"
 OPP_ACT = (r"opponent[^.|]{0,40}(casts?|attacks?|draws?|plays?|activates?|gains?|loses?|controls? a creature that"
            r"|sacrifices?|discards?|searches|taps?)|an opponent's turn|each opponent's|goad|attacks? you|"
            r"is attacked|defending player")

@@ -13,10 +13,11 @@ from collections import defaultdict
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).parent))
+sys.path.insert(0, __file__.rsplit("/", 3)[0] + "/lib")
 from cards import load, abilities  # noqa: E402
 from donate import self_watchers, sbn  # noqa: E402
 
-SCR = Path("/private/tmp/claude-501/s/956531501500/scratchpad")
+SCR = Path("data/spellbook")
 REACH = re.compile(r"target player|each player|any target|target creature|enchant player|target opponent|"
                    r"each opponent|an opponent|a player|that player|its controller|target permanent|"
                    r"each creature|all creatures|target artifact|target nonland", re.I)

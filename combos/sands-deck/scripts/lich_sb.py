@@ -14,7 +14,7 @@ and responses are cached under $SB_CACHE (default: the scratch dir given below) 
 import hashlib, json, os, sys, time, urllib.error, urllib.parse, urllib.request
 from pathlib import Path
 
-CACHE = Path(os.environ.get("SB_CACHE", "/private/tmp/claude-501/s/956531501500/scratchpad/sbcache"))
+CACHE = Path(os.environ.get("SB_CACHE", "data/spellbook/sbcache"))
 CACHE.mkdir(parents=True, exist_ok=True)
 STAMP = CACHE / ".last"
 FRESH = os.environ.get("SB_FRESH") == "1"  # re-fetch even if cached (the spacing stamp is still shared)

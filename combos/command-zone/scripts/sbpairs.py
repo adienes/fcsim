@@ -6,8 +6,8 @@ usage: python3 -I sbpairs.py [--limit 100]
 """
 import sys, json, time
 sys.path.insert(0, __file__.rsplit('/', 1)[0])
-sys.path.insert(0, __file__.rsplit('/', 3)[0] + "/commanders/scripts")
 from pairs import load, legal
+sys.path.insert(0, __file__.rsplit("/", 3)[0] + "/lib")
 import sb
 
 limit = 100
@@ -29,6 +29,6 @@ for i, c in enumerate(sorted(cards, key=lambda c: c["name"])):
                     hits[v["id"]] = (v.get("popularity"), names, [r["template"]["name"] for r in v.get("requires", [])],
                                      [p["feature"]["name"] for p in v["produces"]][:4])
     print(f"{i+1}/{len(cards)} {c['name']}: {len(res)}{'+' if d.get('next') else ''}", file=sys.stderr, flush=True)
-json.dump({"seen": seen, "hits": hits}, open("/private/tmp/claude-501/s/956531501500/scratchpad/sbpairs.json", "w"), indent=1)
+json.dump({"seen": seen, "hits": hits}, open("data/spellbook/sbpairs.json", "w"), indent=1)
 for k, (pop, names, req, prod) in sorted(hits.items(), key=lambda x: -(x[1][0] or 0)):
     print(f"{k} [pop {pop}] {' + '.join(names)} | REQ {'; '.join(req)} | -> {', '.join(prod)}")

@@ -8,10 +8,11 @@ from collections import defaultdict
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).parent))
+sys.path.insert(0, __file__.rsplit("/", 3)[0] + "/lib")
 from cards import load, abilities  # noqa: E402
 from mirror import sbcounts  # noqa: E402
 
-SRC = Path("/private/tmp/claude-501/s/956531501500/scratchpad/mir_cardloops.jsonl")
+SRC = Path("data/spellbook/mir_cardloops.jsonl")
 
 
 def main():
