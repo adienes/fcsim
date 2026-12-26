@@ -14,6 +14,8 @@ import java.util.UUID;
 final class Underway {
     /** The plays made since the game was last in another state, by their keys: they did not work, and are not offered again. */
     final Set<String> tried = new HashSet<>();
+    /** The cards of which a spell was cast or tried in this step, since the board was last another: none of theirs is offered again. */
+    final Set<Integer> spellsTried = new HashSet<>();
 
     /**
      * The card being cast by the pilot's play, while it is cast: a choice made while paying for it (delve) is asked only

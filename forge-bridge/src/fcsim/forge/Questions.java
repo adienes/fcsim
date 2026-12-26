@@ -34,7 +34,7 @@ final class Questions {
     /** The hidden cards this seat knows, shown with every question whatever the pilot's model keeps of its conversation. */
     final SeatMemory memory;
     final Labels labels;
-    final PlayLabels plays;
+    final PlayLabels playLabels;
     final Underway underway = new Underway();
     private final boolean forAnother;
     /** The card name that came with the last answer, for the option that says to write one. */
@@ -51,7 +51,7 @@ final class Questions {
         this.puzzle = puzzle;
         this.memory = memory;
         this.labels = new Labels(player);
-        this.plays = new PlayLabels(player);
+        this.playLabels = new PlayLabels(player);
         this.forAnother = forAnother;
     }
 

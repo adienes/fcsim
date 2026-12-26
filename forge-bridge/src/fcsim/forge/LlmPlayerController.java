@@ -2,11 +2,9 @@ package fcsim.forge;
 
 import forge.game.mana.ManaConversionMatrix;
 import com.google.common.collect.ListMultimap;
-import com.google.gson.JsonObject;
 import forge.LobbyPlayer;
 import forge.StaticData;
 import forge.ai.ComputerUtil;
-import forge.ai.ComputerUtilAbility;
 import forge.ai.ComputerUtilCost;
 import forge.ai.PlayerControllerAi;
 import forge.card.ColorSet;
@@ -15,12 +13,9 @@ import forge.card.MagicColor;
 import forge.card.mana.ManaCost;
 import forge.card.mana.ManaCostShard;
 import forge.game.Game;
-import forge.game.GameActionUtil;
 import forge.game.GameEntity;
 import forge.game.GameObject;
-import forge.game.ability.AbilityUtils;
 import forge.game.ability.ApiType;
-import forge.game.ability.effects.CharmEffect;
 import forge.game.card.Card;
 import forge.game.card.CardCollection;
 import forge.game.card.CardCollectionView;
@@ -38,19 +33,15 @@ import forge.game.cost.CostPart;
 import forge.game.cost.CostPartMana;
 import forge.game.cost.CostPayment;
 import forge.game.keyword.KeywordInterface;
-import forge.game.phase.PhaseType;
 import forge.game.player.DelayedReveal;
 import forge.game.player.Player;
 import forge.game.player.PlayerActionConfirmMode;
 import forge.game.player.PlayerController;
 import forge.game.replacement.ReplacementEffect;
 import forge.game.spellability.AbilitySub;
-import forge.game.spellability.OptionalCost;
-import forge.game.spellability.OptionalCostValue;
 import forge.game.spellability.SpellAbility;
 import forge.game.spellability.SpellAbilityStackInstance;
 import forge.game.spellability.TargetChoices;
-import forge.game.spellability.TargetRestrictions;
 import forge.game.trigger.WrappedAbility;
 import forge.game.zone.ZoneType;
 import forge.util.ITriggerEvent;
@@ -70,9 +61,7 @@ import static fcsim.forge.StateSerializer.clip;
 
 import java.util.ArrayList;
 import java.util.Collection;
-import java.util.Collections;
 import java.util.HashMap;
-import java.util.HashSet;
 import java.util.LinkedHashSet;
 import java.util.List;
 import java.util.Map;
@@ -80,7 +69,6 @@ import java.util.Set;
 import java.util.TreeMap;
 import java.util.TreeSet;
 import java.util.function.Predicate;
-import java.util.regex.Pattern;
 import java.util.stream.Collectors;
 
 /**
@@ -95,8 +83,8 @@ public final class LlmPlayerController extends PlayerControllerAi {
     /** Asks the seat's pilot about this player's decisions. */
     final Questions ask;
     private final Game game;
-    private final Payable payable;
-    private final XCosts xs;
+    private final Passing passing;
+    private final Priority priority;
     private final Aiming aiming;
     private final Casting casting;
     private final ManaChoices mana;
@@ -112,11 +100,14 @@ public final class LlmPlayerController extends PlayerControllerAi {
         super(ask.game, player, lobby);
         this.ask = ask;
         this.game = ask.game;
-        this.payable = new Payable(ask);
-        this.xs = new XCosts(player, payable);
+        Payable payable = new Payable(ask);
+        XCosts xs = new XCosts(player, payable);
         this.aiming = new Aiming(ask, payable, this);
         this.casting = new Casting(ask, xs, aiming, this);
         this.mana = new ManaChoices(ask, payable);
+        Plays plays = new Plays(ask, payable, xs);
+        this.passing = new Passing(ask);
+        this.priority = new Priority(ask, plays, passing, new Loops(ask, plays, passing, mana, this), mana, casting);
         this.combats = new Combats(ask);
         this.moves = new CardMoves(ask, this::reveal);
         this.triggers = new Triggers(ask);
@@ -128,82 +119,9 @@ public final class LlmPlayerController extends PlayerControllerAi {
         return new LlmPlayerController(controlled, getLobbyPlayer(), ask.about(controlled, own));
     }
 
-    private int stackUsedAtBegin = -1; // the turn in whose beginning of combat this seat saw something on the stack
-
-    // Anti-loop & smart auto-pass state
-    private String lastStateKey = "";
-    private final Set<String> failedCardIdsInPhase = new HashSet<>();
-    private String lastPhaseKey = "";
-    private final Set<String> passedStateKeys = new HashSet<>();
-    private final Set<String> passedTriggerKeys = new HashSet<>();
-    private boolean passUntilMyTurn = false;
-    private int passUntilTurnNumber = -1;
-    private int passUntilOppCastsSnapshot = 0;
-    private int passUntilTopStackId = -1;
-    private boolean passUntilNextMain = false;
-    private int passUntilNextMainTurn = -1;
-    private PhaseType passUntilTargetMain = null;
-    private int passUntilNextMainStackId = -1;
-    /** The stack this seat passed "until it has resolved": what was on it, and the kinds of abilities it has seen there. */
-    private final Set<Integer> passedStackIds = new HashSet<>();
-    private final Set<String> passedStackKinds = new HashSet<>();
-    private int actionsTakenThisTurn = 0;
-    private int actionsTurnNumber = -1;
-    /** After so many plays a turn goes on only as long as it gets somewhere: what positions it has come to since, and how often. */
-    private static final int LONG_TURN = 40;
-    private static final int MOST_RETURNS = 3;
-    private final Map<String, Integer> comeTo = new HashMap<>();
-    private static final int MAX_LOOP_ITERATIONS = 100;
-    private static final int MAX_LOOP_ACTIONS = 300;
-    private ActiveLoop activeLoop = null;
-
-    private static final class LoopStep {
-        final int cardId;
-        final String cardName;
-        final boolean isSpell;
-        final String desc;
-        final boolean needsTap;
-        Integer cachedStackId;
-        Integer cachedEntityId;
-
-        LoopStep(int cardId, String cardName, boolean isSpell, String desc, boolean needsTap) {
-            this.cardId = cardId;
-            this.cardName = cardName;
-            this.isSpell = isSpell;
-            this.desc = desc;
-            this.needsTap = needsTap;
-        }
-    }
-
-    private static final class ActiveLoop {
-        final List<LoopStep> steps;
-        final Set<Integer> excludeFromFloat;
-        final boolean floatMana;
-        final int turn;
-        final PhaseType phase;
-        final int baseStackSize;
-        final Set<Integer> baseStackIds;
-        int remainingIterations;
-        int stepIdx = 0;
-        int actionsRun = 0;
-        boolean hasDrawStep = false;
-
-        ActiveLoop(List<LoopStep> steps, Set<Integer> excludeFromFloat, boolean floatMana,
-                   int repeat, int turn, PhaseType phase, int baseStackSize, Set<Integer> baseStackIds) {
-            this.steps = steps;
-            this.excludeFromFloat = excludeFromFloat;
-            this.floatMana = floatMana;
-            this.remainingIterations = repeat;
-            this.turn = turn;
-            this.phase = phase;
-            this.baseStackSize = baseStackSize;
-            this.baseStackIds = baseStackIds;
-            for (LoopStep s : steps) {
-                if (s.desc != null && s.desc.toLowerCase().contains("draw")) {
-                    this.hasDrawStep = true;
-                }
-            }
-        }
+    /** In a puzzle that begins in the upkeep, that step is one to act in like any other. */
+    void askInUpkeep() {
+        passing.asksInUpkeep = true;
     }
 
     @Override
@@ -226,107 +144,6 @@ public final class LlmPlayerController extends PlayerControllerAi {
     public boolean weighsCosts() {
         return ask.off();
     }
-
-    private String currentStateKey() {
-        int turn = game.getPhaseHandler().getTurn();
-        String phase = game.getPhaseHandler().getPhase() != null ? game.getPhaseHandler().getPhase().name() : "";
-        int stackSize = game.getStack().size();
-        int topId = stackSize > 0 ? game.getStack().peek().getId() : 0;
-        int handSize = player.getCardsIn(ZoneType.Hand).size();
-        int bfSize = game.getCardsIn(ZoneType.Battlefield).size();
-        int landsPlayed = player.getLandsPlayedThisTurn();
-        int poolMana = player.getManaPool().totalMana();
-        // What has happened since: a seat that passed was not asked again after an opponent's Giant Growth had resolved, nor in
-        // a second combat, since hands and battlefield were as large as before (2026-12-23)
-        int happened = game.getStack().getSpellsCastThisTurn().size() + game.getStack().getAbilityActivatedThisTurn().size();
-        return turn + "|" + phase + "|" + stackSize + "|" + topId + "|" + handSize + "|" + bfSize + "|" + landsPlayed + "|" + poolMana
-                + "|" + happened + "|" + game.getPhaseHandler().getNumCombat();
-    }
-
-    /** What an ability on the stack is to a seat that passed: whose, from what card, and whether it targets this seat. */
-    private String stackKind(SpellAbilityStackInstance si) {
-        Player by = si.getActivatingPlayer();
-        SpellAbility sa = si.getSpellAbility();
-        String what = sa == null ? "" : sa.getTrigger() != null ? sa.getTrigger().toString() : String.valueOf(sa.getDescription());
-        return (by != null ? by.getName() : "") + "|" + (si.getSourceCard() != null ? si.getSourceCard().getName() : "") + "|"
-                + what + "|" + threatensMe(si);
-    }
-
-    private void passStack() {
-        for (SpellAbilityStackInstance si : game.getStack()) {
-            passedStackIds.add(si.getId());
-            passedStackKinds.add(stackKind(si));
-        }
-    }
-
-    private void forgetPassedStack() {
-        passedStackIds.clear();
-        passedStackKinds.clear();
-    }
-
-    /**
-     * Whether the seat's "pass until the stack has resolved" still holds: something it passed is on the stack, and all
-     * that came after is more of the same abilities (a trigger of a kind it has seen), not a new spell or a new kind.
-     * Until 2026-12-21 it held only while the stack stayed exactly as it was, so the pilot was asked again after each
-     * item resolved: 11% of all questions in 72 Haiku games, and 416 in one turn of a landfall deck's.
-     */
-    private boolean passingStack() {
-        if (passedStackIds.isEmpty()) {
-            return false;
-        }
-        boolean old = false;
-        for (SpellAbilityStackInstance si : game.getStack()) {
-            if (passedStackIds.contains(si.getId())) {
-                old = true;
-            } else if (si.isSpell() || !passedStackKinds.contains(stackKind(si))) {
-                forgetPassedStack();
-                return false;
-            }
-        }
-        if (!old) {
-            forgetPassedStack(); // it has resolved
-            return false;
-        }
-        passStack(); // what the passed items put on the stack is part of it
-        return true;
-    }
-
-    private void syncStateKey() {
-        String key = currentStateKey();
-        if (!key.equals(lastStateKey)) {
-            lastStateKey = key;
-            ask.underway.tried.clear();
-        }
-        String phaseKey = game.getPhaseHandler().getTurn() + "|"
-                + (game.getPhaseHandler().getPhase() != null ? game.getPhaseHandler().getPhase().name() : "") + "|"
-                + player.getLandsPlayedThisTurn() + "|" + game.getCardsIn(ZoneType.Battlefield).size() + "|"
-                + game.getStack().getSpellsCastThisTurn().size() + "|" + player.getCardsIn(ZoneType.Graveyard).size();
-        if (!phaseKey.equals(lastPhaseKey)) {
-            lastPhaseKey = phaseKey;
-            failedCardIdsInPhase.clear();
-        }
-        int turn = game.getPhaseHandler().getTurn();
-        if (turn != actionsTurnNumber) {
-            actionsTurnNumber = turn;
-            actionsTakenThisTurn = 0;
-            comeTo.clear();
-            passedStateKeys.clear();
-            passedTriggerKeys.clear();
-            forgetPassedStack();
-            passUntilNextMain = false;
-            passUntilTargetMain = null;
-        }
-        if (game.getPhaseHandler().isPlayerTurn(player) && turn != passUntilTurnNumber) {
-            passUntilMyTurn = false;
-        }
-        if (passUntilNextMain && (!game.getPhaseHandler().isPlayerTurn(player) || turn != passUntilNextMainTurn
-                || game.getPhaseHandler().getPhase() == passUntilTargetMain)) {
-            passUntilNextMain = false;
-            passUntilTargetMain = null;
-        }
-    }
-
-    private static final int MAX_LOOP_STEPS = 10;
 
     // ---- Mulligans and the opening hand ------------------------------------------------------------------------------
 
@@ -364,924 +181,13 @@ public final class LlmPlayerController extends PlayerControllerAi {
         return chosen != null ? chosen : super.chooseSaToActivateFromOpeningHand(usable);
     }
 
-    // ---- Priority / Playing Spells, Lands, and Abilities ----------------------------
-
-    private List<SpellAbility> collectPlayableOptions() {
-        return collectPlayableOptions(false);
-    }
-
-    private List<SpellAbility> collectPlayableOptions(boolean ignoreFailedPhase) {
-        List<PuzzleReplay.Play> known = ask.puzzle.replay == null ? null : ask.puzzle.replay.next();
-        List<SpellAbility> again = known == null ? null : playableAgain(known);
-        if (again != null) {
-            return again;
-        }
-        Map<SpellAbility, PuzzleReplay.Play> told = new java.util.IdentityHashMap<>();
-        List<SpellAbility> found = workOutPlayableOptions(ignoreFailedPhase, told);
-        if (ask.puzzle.replay != null && known == null) {
-            ask.puzzle.replay.found(found.stream().map(told::get).toList());
-        }
-        return found;
-    }
-
-    /** The cards this seat may find a play on: Forge's list, and what is on the stack (Lightning Storm is added to there). */
-    private CardCollection availableCards() {
-        CardCollection all = new CardCollection(ComputerUtilAbility.getAvailableCards(game, player));
-        for (Card c : game.getCardsIn(ZoneType.Stack)) {
-            if (!all.contains(c) && c.getSpellAbilities().anyMatch(sa -> sa.isActivatedAbility())) {
-                all.add(c);
-            }
-        }
-        return all;
-    }
-
-    /** The plays an earlier game with the same answers had here, or null if one of them is not to be found. */
-    private List<SpellAbility> playableAgain(List<PuzzleReplay.Play> known) {
-        List<SpellAbility> again = new ArrayList<>();
-        Map<Integer, Card> cards = new HashMap<>();
-        if (!known.isEmpty()) {
-            availableCards().forEach(c -> cards.put(c.getId(), c));
-        }
-        Map<String, List<SpellAbility>> by = new HashMap<>();
-        for (PuzzleReplay.Play play : known) {
-            Card c = cards.get(play.card());
-            if (c == null) {
-                return null;
-            }
-            List<SpellAbility> all = by.computeIfAbsent(play.kind() + ":" + c.getId(), k -> switch (play.kind()) {
-                case LAND -> c.getAllPossibleAbilities(player, true).stream().filter(SpellAbility::isLandAbility).toList();
-                case SPELL -> waysToPlay(ComputerUtilAbility.getSpellAbilities(new CardCollection(c), player));
-                case MANA -> new ArrayList<>(c.getManaAbilities());
-            });
-            int nth = 0;
-            SpellAbility it = null;
-            for (SpellAbility sa : all) {
-                if (sa != null && saKey(sa).equals(play.key()) && nth++ == play.nth()) {
-                    it = sa;
-                    break;
-                }
-            }
-            if (it == null) {
-                return null;
-            }
-            it.setActivatingPlayer(player);
-            again.add(it);
-        }
-        return again;
-    }
-
-    /** Each spell or ability with every way to pay for it. */
-    private List<SpellAbility> waysToPlay(List<SpellAbility> raw) {
-        List<SpellAbility> all = new ArrayList<>();
-        for (SpellAbility base : raw) {
-            base.setActivatingPlayer(player);
-            for (SpellAbility form : GameActionUtil.getAdditionalCostSpell(base)) {
-                List<SpellAbility> ways = new ArrayList<>();
-                ways.add(form);
-                ways.addAll(GameActionUtil.getAlternativeCosts(form, player, false));
-                for (SpellAbility way : ways) {
-                    way.setActivatingPlayer(player);
-                    all.addAll(castVariants(way));
-                }
-            }
-        }
-        return all;
-    }
-
-    /** `told`: for each of the results, how to find it again. */
-    private List<SpellAbility> workOutPlayableOptions(boolean ignoreFailedPhase, Map<SpellAbility, PuzzleReplay.Play> told) {
-        List<SpellAbility> results = new ArrayList<>();
-        Map<String, Integer> met = new HashMap<>();
-        Set<String> seen = new HashSet<>();
-
-        // 1. Playable lands (including MDFC land backs when legal)
-        CardCollection lands = ComputerUtilAbility.getAvailableLandsToPlay(game, player);
-        if (lands != null) {
-            for (Card land : lands) {
-                for (SpellAbility sa : land.getAllPossibleAbilities(player, true)) {
-                    if (sa.isLandAbility()) {
-                        sa.setActivatingPlayer(player);
-                        told.put(sa, new PuzzleReplay.Play(land.getId(), PuzzleReplay.Kind.LAND, saKey(sa), met.merge("land " + saKey(sa), 1, Integer::sum) - 1));
-                        if (sa.canPlay()) {
-                            String key = saKey(sa);
-                            if (!ask.underway.tried.contains(key) && seen.add(key)) {
-                                results.add(sa);
-                            }
-                        }
-                    }
-                }
-            }
-        }
-
-        // 2. Playable non-mana spells and activated abilities
-        CardCollection available = new CardCollection();
-        Map<String, Integer> alike = new HashMap<>();
-        for (Card c : availableCards()) {
-            // ten of a kind are enough to choose plays from: going through 1,800 tokens took minutes at each priority
-            if (!c.isInPlay() || !c.isToken() || alike.merge(Alike.key(c), 1, Integer::sum) <= 10) {
-                available.add(c);
-            }
-        }
-        List<SpellAbility> raw = ComputerUtilAbility.getSpellAbilities(available, player);
-        List<SpellAbility> all = waysToPlay(raw);
-        for (SpellAbility sa : all) {
-            if (sa != null && sa.getHostCard() != null) {
-                String key = saKey(sa);
-                told.put(sa, new PuzzleReplay.Play(sa.getHostCard().getId(), PuzzleReplay.Kind.SPELL, key, met.merge("spell " + key, 1, Integer::sum) - 1));
-            }
-            if (sa == null || sa.isManaAbility() || sa.isLandAbility()) {
-                continue;
-            }
-            try {
-                sa.setActivatingPlayer(player);
-                if (!sa.canPlay() || sa.isForbidden(player)) {
-                    continue;
-                }
-                if (!payable.inSomeWay(sa) || lacksModeOrX(sa) || lacksLaterTarget(sa)) {
-                    continue;
-                }
-                int needed = Targets.needed(sa);
-                if (needed > 0) {
-                    List<GameObject> cands = xs.targets(sa, needed);
-                    if (cands.size() < needed) {
-                        continue;
-                    }
-                    // Skip no-op Equip onto the only creature already equipped by this Equipment
-                    Card host = sa.getHostCard();
-                    if (host != null && host.isEquipment() && sa.getApi() == ApiType.Attach
-                            && host.isEquipping() && cands.size() == 1 && cands.get(0).equals(host.getEquipping())) {
-                        continue;
-                    }
-                    // Skip no-op activated Untap (e.g. Voltaic Key) when no legal target is tapped; what else it costs may
-                    // be the point of it (Quirion Ranger's Forest)
-                    if (!ignoreFailedPhase && !ask.puzzle.everyMana && !sa.isSpell() && sa.getApi() == ApiType.Untap
-                            && sa.getSubAbility() == null && !ManaAbilities.givesUpMore(sa)
-                            && cands.stream().noneMatch(o -> o instanceof Card c && c.isTapped())) {
-                        continue;
-                    }
-                }
-                // Skip no-op instant/sorcery discount activations (e.g. Kaza) when no instant/sorcery is available to cast
-                if (!ignoreFailedPhase && !sa.isSpell() && sa.getApi() == ApiType.Effect
-                        && sa.getDescription() != null
-                        && sa.getDescription().toLowerCase().contains("next instant or sorcery spell you cast this turn costs")
-                        && !hasCastableInstantOrSorcery()) {
-                    continue;
-                }
-                // Skip Crew on opponents' non-combat empty-stack phases (still offered during combat, end step, or non-empty stack)
-                if (!ignoreFailedPhase && sa.isCrew() && !game.getPhaseHandler().isPlayerTurn(player)
-                        && game.getStack().isEmpty()) {
-                    PhaseType curPhase = game.getPhaseHandler().getPhase();
-                    if (curPhase == PhaseType.UPKEEP || curPhase == PhaseType.DRAW
-                            || curPhase == PhaseType.MAIN1 || curPhase == PhaseType.MAIN2) {
-                        continue;
-                    }
-                }
-                String key = saKey(sa);
-                String cardKey = sa.getHostCard() != null ? (sa.getHostCard().getId() + ":" + sa.isSpell()) : key;
-                boolean blocked = !ignoreFailedPhase && (ask.underway.tried.contains(key) || failedCardIdsInPhase.contains(cardKey));
-                if (!blocked && seen.add(key)) {
-                    results.add(sa);
-                }
-            } catch (Exception e) {
-                ask.seat.fellBack("bridge: whether to offer " + sourceName(sa) + ": " + e);
-            }
-        }
-        // Mana abilities that cost more than a tap are plays too: what they give up is the point of them (Ashnod's Altar in a
-        // loop, a Food for Gilded Goose under Ygra), and Vivi Ornitier's {0} is mana Forge's payer does not find. Until
-        // 2026-12-23 they were only ever used by that payer, on creatures of its choosing. They wake the pilot by
-        // themselves only on its own turn, or in a puzzle, where every answer of an opponent is to be tried.
-        boolean mine = game.getPhaseHandler().isPlayerTurn(player);
-        if (!results.isEmpty() || mine || ask.puzzle.everyMana) {
-            boolean worthTapping = !results.isEmpty() || mayTapInAnswer();
-            Set<String> alikeMana = new HashSet<>();
-            for (Card c : player.getCardsIn(ZoneType.Battlefield)) {
-                for (SpellAbility ma : c.getManaAbilities()) {
-                    try {
-                        ma.setActivatingPlayer(player);
-                        told.put(ma, new PuzzleReplay.Play(c.getId(), PuzzleReplay.Kind.MANA, saKey(ma), met.merge("mana " + saKey(ma), 1, Integer::sum) - 1));
-                        boolean ownWay = ManaAbilities.givesUpMore(ma);
-                        boolean byHand = ask.puzzle.tapsByHand(ask.seat) && worthTapping;
-                        // one that sacrifices its source asks too where every mana ability is offered: Heart of Ramos may be
-                        // worth more in the graveyard (2026-12-24)
-                        // and a land that hurts or feeds someone when it is tapped: at exactly 10 life an opponent's Adarkar
-                        // Wastes is an answer to Hidetsugu's Second Rite (2026-12-24)
-                        boolean forItself = ask.puzzle.everyMana && ManaAbilities.doesMore(ma);
-                        if (!ownWay && !byHand && !forItself && !(ManaAbilities.sacrificesItself(ma) && (ask.puzzle.everyMana || !results.isEmpty())) || ask.underway.tried.contains(saKey(ma))
-                                || !ma.canPlay() || ma.isForbidden(player) || !ComputerUtilCost.canPayCost(ma, player, false)
-                                || !alikeMana.add(Alike.key(c) + ma.getDescription())) {
-                            continue;
-                        }
-                        results.add(ma);
-                    } catch (Exception e) {
-                        ask.seat.fellBack("bridge: whether to offer the mana of " + c.getName() + ": " + e);
-                    }
-                }
-            }
-        }
-        // Plays the pilot cannot tell apart are offered once: two "you may play" permissions on one card (Flameshape's)
-        // made two options "Cast Narset's Reversal (face down) {U}{U} from exile" (pod 1302, 2026-12-19 Haiku suite).
-        Set<String> shown = new HashSet<>();
-        results.removeIf(sa -> {
-            JsonObject o = ask.plays.option(new Frame(), sa);
-            return !shown.add(o.get("card_id").getAsInt() + "|" + o.get("label").getAsString());
-        });
-        return results;
-    }
-
-    // an EnumSet, which may be asked for null: a spell cast face down has no api, and Set.of() threw (2026-12-25)
-    private static final Set<ApiType> UNTAPS = java.util.EnumSet.of(ApiType.Untap, ApiType.UntapAll, ApiType.TapOrUntap, ApiType.TapOrUntapAll);
-
-    /** Whether to tap lands before something on the stack resolves may be worth it: it is not one's own, and may do anything to
-     *  them, or it untaps permanents, also between two such (Early Harvest and its copy). For the rest of one's own they could
-     *  be tapped before it was cast. */
-    private boolean mayTapInAnswer() {
-        for (SpellAbilityStackInstance si : game.getStack()) {
-            if (si.getActivatingPlayer() != player) {
-                return true;
-            }
-            for (SpellAbility part = si.getSpellAbility(); part != null; part = part.getSubAbility()) {
-                if (UNTAPS.contains(part.getApi())) {
-                    return true;
-                }
-            }
-        }
-        return false;
-    }
-
-    /** In a puzzle that begins in the upkeep, that step is one to act in like any other. */
-    private boolean asksInUpkeep = false;
-
-    void askInUpkeep() { asksInUpkeep = true; }
-
-    private static String saKey(SpellAbility sa) {
-        Card host = sa.getHostCard();
-        String hostId = host != null ? String.valueOf(host.getId()) : "none";
-        String desc = sa.getDescription() != null ? sa.getDescription() : sa.toString();
-        StringBuilder costs = new StringBuilder();
-        for (OptionalCost oc : sa.getOptionalCosts()) {
-            costs.append('+').append(oc.name());
-        }
-        if (sa.getAlternativeCost() != null) {
-            costs.append("+alt:").append(sa.getAlternativeCost().name());
-        }
-        return hostId + "::" + (sa.isLandAbility() ? "LAND" : sa.isSpell() ? "SPELL" : "ACT") + "::" + desc + costs;
-    }
-
-    /**
-     * A play and the same play with each choice of its optional costs (kicker, entwine, buyback, jump-start...), each its
-     * own option: whether to pay them is the pilot's choice, made with the plays in view. Until 2026-12-16 Forge's AI
-     * chose them for every play listed (Savage Beating was offered entwined or not as the AI liked).
-     */
-    private static List<SpellAbility> castVariants(SpellAbility sa) {
-        List<SpellAbility> out = new ArrayList<>();
-        out.add(sa);
-        List<OptionalCostValue> costs = GameActionUtil.getOptionalCostValues(sa);
-        int k = Math.min(costs.size(), 3); // more than three optional costs on one spell: the rest are not offered
-        for (int mask = 1; mask < (1 << k); mask++) {
-            List<OptionalCostValue> pick = new ArrayList<>();
-            for (int i = 0; i < k; i++) {
-                if ((mask & (1 << i)) != 0) {
-                    pick.add(costs.get(i));
-                }
-            }
-            SpellAbility v = GameActionUtil.addOptionalCosts(sa, pick);
-            v.setActivatingPlayer(sa.getActivatingPlayer());
-            out.add(v);
-        }
-        return out;
-    }
-
-    private boolean stackThreatensMe() {
-        for (SpellAbilityStackInstance si : game.getStack()) {
-            if (threatensMe(si)) return true;
-        }
-        return false;
-    }
-
-    /** Whether an opponent's spell or ability targets this seat or something it controls. */
-    private boolean threatensMe(SpellAbilityStackInstance si) {
-        if (si.getActivatingPlayer() == null || si.getActivatingPlayer().equals(player) || si.getTargetChoices() == null) {
-            return false;
-        }
-        for (Player tp : si.getTargetChoices().getTargetPlayers()) {
-            if (player.equals(tp)) return true;
-        }
-        for (Card tc : si.getTargetChoices().getTargetCards()) {
-            if (player.equals(tc.getController())) return true;
-        }
-        return false;
-    }
-
-    private boolean hasOpponentOnStack() {
-        for (SpellAbilityStackInstance si : game.getStack()) {
-            if (si.getActivatingPlayer() != null && !si.getActivatingPlayer().equals(player)) {
-                return true;
-            }
-        }
-        return false;
-    }
-
-    private static boolean isCombatPhase(PhaseType phase) {
-        return phase == PhaseType.COMBAT_BEGIN
-                || phase == PhaseType.COMBAT_DECLARE_ATTACKERS
-                || phase == PhaseType.COMBAT_DECLARE_BLOCKERS
-                || phase == PhaseType.COMBAT_FIRST_STRIKE_DAMAGE
-                || phase == PhaseType.COMBAT_DAMAGE
-                || phase == PhaseType.COMBAT_END;
-    }
-
-    private boolean hasCastableInstantOrSorcery() {
-        boolean myTurn = game.getPhaseHandler().isPlayerTurn(player);
-        for (ZoneType z : new ZoneType[]{ZoneType.Hand, ZoneType.Exile, ZoneType.Graveyard, ZoneType.Command}) {
-            for (Card c : player.getCardsIn(z)) {
-                if (!c.isInstant() && !c.isSorcery()) {
-                    continue;
-                }
-                if (z == ZoneType.Exile && c.isFaceDown() && c.mayPlay(player).isEmpty()) {
-                    continue;
-                }
-                if (myTurn || c.isInstant() || c.hasKeyword("Flash")) {
-                    return true;
-                }
-            }
-        }
-        return false;
-    }
-
-    /** True if any playable option can target, copy, or redirect something on the stack, or is an ability of a card there
-     *  (Lightning Storm: "activate only while this is on the stack"). */
-    private boolean hasStackInteraction(List<SpellAbility> options) {
-        for (SpellAbility sa : options) {
-            if (sa.getHostCard() != null && sa.getHostCard().isInZone(ZoneType.Stack)) {
-                return true;
-            }
-            for (SpellAbility cur = Targets.unwrap(sa); cur != null; cur = cur.getSubAbility()) {
-                ApiType api = cur.getApi();
-                if (api == ApiType.CopySpellAbility || api == ApiType.ChangeTargets) {
-                    return true;
-                }
-                if (cur.usesTargeting()) {
-                    TargetRestrictions tgt = cur.getTargetRestrictions();
-                    if (tgt != null && tgt.getZone() != null && tgt.getZone().contains(ZoneType.Stack)
-                            && !Targets.onStack(cur).isEmpty()) {
-                        return true;
-                    }
-                }
-            }
-        }
-        return false;
-    }
-
-    /**
-     * Auto-pass holding priority on your own stack when no opponent has anything on the stack and none of your
-     * options can target, copy, or redirect the stack. Keeps UPKEEP triggers (e.g. Sands of Time) and win-the-game
-     * triggers (e.g. Thassa's Oracle) interactive, and wakes immediately if any opponent responds.
-     */
-    private boolean shouldAutoPassOwnStack(PhaseType phase, List<SpellAbility> options) {
-        if (game.getStack().isEmpty() || hasOpponentOnStack() || hasStackInteraction(options)) {
-            return false;
-        }
-        SpellAbilityStackInstance topSi = game.getStack().peek();
-        if (topSi.isSpell()) {
-            return true;
-        }
-        if (phase == PhaseType.MAIN1 || phase == PhaseType.MAIN2) {
-            for (SpellAbilityStackInstance si : game.getStack()) {
-                for (SpellAbility cur = Targets.unwrap(si.getSpellAbility()); cur != null; cur = cur.getSubAbility()) {
-                    if (cur.getApi() == ApiType.WinsGame || cur.getApi() == ApiType.LosesGame) {
-                        return false;
-                    }
-                }
-            }
-            return true;
-        }
-        return false;
-    }
-
-    /** True if any playable option manipulates the top of the library before drawing (e.g. Mystical/Vampiric Tutor, Top, Brainstorm, Scry). */
-    private static boolean hasPreDrawLibraryPlay(List<SpellAbility> options) {
-        for (SpellAbility sa : options) {
-            for (SpellAbility cur = Targets.unwrap(sa); cur != null; cur = cur.getSubAbility()) {
-                ApiType api = cur.getApi();
-                if (api == ApiType.Scry || api == ApiType.Surveil || api == ApiType.RearrangeTopOfLibrary || api == ApiType.Dig) {
-                    return true;
-                }
-                if (api == ApiType.ChangeZone || api == ApiType.ChangeZoneAll) {
-                    String dest = cur.getParam("Destination");
-                    if ("Library".equalsIgnoreCase(dest)) {
-                        return true;
-                    }
-                }
-            }
-        }
-        return false;
-    }
-
-    private static boolean hasCrewPlay(List<SpellAbility> options) {
-        for (SpellAbility sa : options) {
-            if (sa.isCrew()) {
-                return true;
-            }
-        }
-        return false;
-    }
-
-    /** True if any playable option explicitly restricts casting/activation to specific phases (e.g. Savage Beating, Ninjutsu). */
-    private static boolean hasPhaseRestrictedPlay(List<SpellAbility> options) {
-        for (SpellAbility sa : options) {
-            if (sa.getRestrictions() != null && !sa.getRestrictions().getPhases().isEmpty()) {
-                return true;
-            }
-            if (sa.isSpell() && sa.getDescription() != null) {
-                String d = sa.getDescription().toLowerCase();
-                if (d.contains("only during combat") || d.contains("only during your draw step")) {
-                    return true;
-                }
-            }
-        }
-        return false;
-    }
-
-    private void endLoop() {
-        activeLoop = null;
-        ask.underway.looping = false;
-    }
-
-    private boolean populateStepTargets(SpellAbility chosen, LoopStep step) {
-        chosen.setActivatingPlayer(player);
-        SpellAbility cur = chosen;
-        boolean isFirst = true;
-        while (cur != null) {
-            if (cur.usesTargeting() && cur.getTargets().isEmpty()) {
-                cur.setActivatingPlayer(player);
-                TargetRestrictions tgt = cur.getTargetRestrictions();
-                boolean stackTarget = Targets.onlyOnStack(tgt);
-                if (isFirst && step != null) {
-                    if (stackTarget && step.cachedStackId != null) {
-                        for (SpellAbilityStackInstance si : Targets.onStack(cur)) {
-                            if (si.getId() == step.cachedStackId) {
-                                cur.resetTargets();
-                                cur.getTargets().add(si.getSpellAbility());
-                                break;
-                            }
-                        }
-                    } else if (!stackTarget && step.cachedEntityId != null && tgt != null) {
-                        for (GameEntity ge : tgt.getAllCandidates(cur, false)) {
-                            if (ge.getId() == step.cachedEntityId) {
-                                cur.resetTargets();
-                                cur.getTargets().add(ge);
-                                break;
-                            }
-                        }
-                    }
-                }
-                if (cur.getTargets().isEmpty()) {
-                    if (!chooseTargetsFor(cur)) {
-                        return false;
-                    }
-                    if (isFirst && step != null) {
-                        if (stackTarget && cur.getTargets().getFirstTargetedSpell() != null) {
-                            SpellAbility ts = cur.getTargets().getFirstTargetedSpell();
-                            for (SpellAbilityStackInstance si : game.getStack()) {
-                                if (si.getSpellAbility() == ts) {
-                                    step.cachedStackId = si.getId();
-                                    break;
-                                }
-                            }
-                        } else if (!stackTarget && cur.getTargets().getFirstTargetedCard() != null) {
-                            step.cachedEntityId = cur.getTargets().getFirstTargetedCard().getId();
-                        } else if (!stackTarget && cur.getTargets().getFirstTargetedPlayer() != null) {
-                            step.cachedEntityId = cur.getTargets().getFirstTargetedPlayer().getId();
-                        }
-                    }
-                }
-            }
-            isFirst = false;
-            cur = cur.getSubAbility();
-        }
-        return true;
-    }
-
-    private SpellAbility matchLoopStep(LoopStep step, List<SpellAbility> options) {
-        // Exact match by card ID + description first
-        for (SpellAbility sa : options) {
-            Card host = sa.getHostCard();
-            String desc = sa.getDescription() != null ? sa.getDescription() : sa.toString();
-            if (host != null && host.getId() == step.cardId && sa.isSpell() == step.isSpell && desc.equals(step.desc)) {
-                return sa;
-            }
-        }
-        // Fallback match by card name + description (e.g. Hullbreaker Horror zone-changing loops)
-        for (SpellAbility sa : options) {
-            Card host = sa.getHostCard();
-            String desc = sa.getDescription() != null ? sa.getDescription() : sa.toString();
-            if (host != null && host.getName().equals(step.cardName) && sa.isSpell() == step.isSpell && desc.equals(step.desc)) {
-                return sa;
-            }
-        }
-        return null;
-    }
-
-    /**
-     * Advance an active deterministic loop through Forge's real rules engine.
-     * Returns:
-     *   - a singleton list with the next SpellAbility to execute,
-     *   - Collections.emptyList() to auto-pass while our own loop items resolve on the stack,
-     *   - null if the loop finished or aborted (caller should fall through to normal LLM prompt).
-     */
-    private List<SpellAbility> stepActiveLoop() {
-        if (activeLoop == null) {
-            return null;
-        }
-        // Safety aborts: phase/turn change, iteration limit, self-deck protection, or opponent interaction!
-        if (activeLoop.remainingIterations <= 0
-                || activeLoop.actionsRun >= MAX_LOOP_ACTIONS
-                || game.getPhaseHandler().getTurn() != activeLoop.turn
-                || game.getPhaseHandler().getPhase() != activeLoop.phase) {
-            endLoop();
-            return null;
-        }
-        if (activeLoop.hasDrawStep && player.getCardsIn(ZoneType.Library).size() <= 3) {
-            endLoop();
-            return null;
-        }
-        for (SpellAbilityStackInstance si : game.getStack()) {
-            if (!activeLoop.baseStackIds.contains(si.getId()) && !player.equals(si.getActivatingPlayer())) {
-                // An opponent responded to our loop! Abort immediately and wake up LLM!
-                endLoop();
-                return null;
-            }
-        }
-        // Let our own loop step / trigger resolve on the stack before starting the next step
-        if (game.getStack().size() > activeLoop.baseStackSize) {
-            ask.seat.passedUnasked();
-            return Collections.emptyList();
-        }
-        // Top of a loop iteration: float safe painless {T} mana sources
-        if (activeLoop.stepIdx == 0 && activeLoop.floatMana) {
-            mana.floatAll(activeLoop.excludeFromFloat);
-        }
-        LoopStep step = activeLoop.steps.get(activeLoop.stepIdx);
-        List<SpellAbility> opts = collectPlayableOptions(true);
-        SpellAbility chosen = matchLoopStep(step, opts);
-        if (chosen == null) {
-            endLoop();
-            return null;
-        }
-        if (!populateStepTargets(chosen, step)) {
-            endLoop();
-            return null;
-        }
-        activeLoop.actionsRun++;
-        activeLoop.stepIdx++;
-        if (activeLoop.stepIdx >= activeLoop.steps.size()) {
-            activeLoop.stepIdx = 0;
-            activeLoop.remainingIterations--;
-        }
-        forgetPassedStack();
-        passedStateKeys.clear();
-        return Collections.singletonList(chosen);
-    }
+    // ---- Playing a land, casting a spell or activating an ability ----------------------------------------------------
 
     @Override
     public List<SpellAbility> chooseSpellAbilityToPlay() {
-        if (ask.off()) {
-            return super.chooseSpellAbilityToPlay();
-        }
-        // Forge's AI clears what it worked out about the board as it chooses a play, and never chooses one for a pilot's
-        // seat: in a game of pilots alone the cache was kept, stale, and with it every game a worker had played
-        forge.ai.AiCache.clear();
-        syncStateKey();
-
-        // Execute an active deterministic combo loop before normal priority guards
-        if (activeLoop != null) {
-            List<SpellAbility> loopAction = stepActiveLoop();
-            if (loopAction != null) {
-                return loopAction.isEmpty() ? null : loopAction;
-            }
-            // Loop just finished or aborted — refresh state key and wake up LLM cleanly!
-            syncStateKey();
-            passedStateKeys.remove(lastStateKey);
-            forgetPassedStack();
-        }
-
-        if (game.getPhaseHandler().getPhase() == PhaseType.COMBAT_BEGIN && !game.getStack().isEmpty()) {
-            stackUsedAtBegin = game.getPhaseHandler().getTurn();
-        }
-
-        // Going round in circles, as with free equipment. Until 2026-12-25 any turn ended at its 40th play, a storm of spells too
-        if (actionsTakenThisTurn >= LONG_TURN && comeTo.merge(PositionKey.of(game), 1, Integer::sum) > MOST_RETURNS) {
-            ask.seat.passedUnasked();
-            return null;
-        }
-
-        boolean isMyTurn = game.getPhaseHandler().isPlayerTurn(player);
-        PhaseType phase = game.getPhaseHandler().getPhase();
-        boolean isMyMain = isMyTurn && (phase == PhaseType.MAIN1 || phase == PhaseType.MAIN2) && game.getStack().isEmpty();
-
-        // Respect pass_until_my_turn latch (covers opponents' turns and own END_OF_TURN if set in MAIN2/END_OF_TURN)
-        // unless a NEW threat targets me or a NEW opponent spell is cast on a big opponent turn.
-        boolean wokeFromPassUntilMyTurn = false;
-        if (passUntilMyTurn && (!isMyTurn || phase == PhaseType.END_OF_TURN)) {
-            int oppCasts = game.getStack().getSpellsCastThisTurn().size();
-            boolean stackNonEmpty = !game.getStack().isEmpty();
-            SpellAbilityStackInstance topSi = stackNonEmpty ? game.getStack().peek() : null;
-            int topId = topSi != null ? topSi.getId() : -1;
-            boolean newThreat = stackNonEmpty && topId != passUntilTopStackId && stackThreatensMe();
-            boolean newBigSpell = stackNonEmpty && topId != passUntilTopStackId
-                    && topSi.isSpell() && !player.equals(topSi.getActivatingPlayer())
-                    && oppCasts >= Math.max(3, passUntilOppCastsSnapshot + 1);
-            if (!newThreat && !newBigSpell) {
-                ask.seat.passedUnasked();
-                return null;
-            }
-            // Keep latch armed across pass/pass_stack; advance snapshots so we only wake again on a NEW threat/spell.
-            passUntilTopStackId = topId;
-            passUntilOppCastsSnapshot = oppCasts;
-            wokeFromPassUntilMyTurn = true;
-        }
-
-        // Respect own-turn pass_to_next_main latch unless an opponent acts on the stack or blockers are declared
-        if (isMyTurn && passUntilNextMain && game.getPhaseHandler().getTurn() == passUntilNextMainTurn
-                && phase != passUntilTargetMain) {
-            int topId = game.getStack().isEmpty() ? -1 : game.getStack().peek().getId();
-            boolean oppActed = hasOpponentOnStack() && topId != passUntilNextMainStackId;
-            boolean blockersDeclared = false;
-            if (phase == PhaseType.COMBAT_DECLARE_BLOCKERS) {
-                Combat combat = game.getPhaseHandler().getCombat();
-                if (combat != null) {
-                    for (Card atk : combat.getAttackers()) {
-                        if (player.equals(atk.getController()) && !combat.getBlockers(atk).isEmpty()) {
-                            blockersDeclared = true;
-                            break;
-                        }
-                    }
-                }
-            }
-            if (!oppActed && !blockersDeclared) {
-                ask.seat.passedUnasked();
-                return null;
-            }
-            if (blockersDeclared) {
-                passUntilNextMain = false;
-                passUntilTargetMain = null;
-            } else {
-                passUntilNextMainStackId = topId;
-            }
-        }
-
-        // Respect stack-pass latch
-        if (passingStack()) {
-            ask.seat.passedUnasked();
-            return null;
-        }
-
-        // Collapse repeated passes on identical triggers in the same phase (e.g. 5x Dictate of Erebos triggers)
-        String topTriggerKey = null;
-        if (!game.getStack().isEmpty()) {
-            SpellAbilityStackInstance topSi = game.getStack().peek();
-            if (topSi.isTrigger() && topSi.getSourceCard() != null) {
-                topTriggerKey = game.getPhaseHandler().getTurn() + "|"
-                        + (phase != null ? phase.name() : "") + "|"
-                        + topSi.getSourceCard().getName() + "|"
-                        + clip(topSi.getStackDescription(), 80);
-                if (passedTriggerKeys.contains(topTriggerKey) && !ask.puzzle.everyMana) {
-                    ask.seat.passedUnasked();
-                    return null;
-                }
-            }
-        }
-
-        // Already passed in this exact state
-        if (passedStateKeys.contains(lastStateKey)) {
-            ask.seat.passedUnasked();
-            return null;
-        }
-
-        // A priority window is skipped only when there is nothing the seat could play in it. Until 2026-12-16 the pilot
-        // was asked only in its main phases, at declare attackers and in an opponent's end step, so it could not cast
-        // Savage Beating after blocks or flash in Venser on an opponent's main phase.
-        List<SpellAbility> options = collectPlayableOptions();
-        if (options.isEmpty()) {
-            ask.seat.passedUnasked();
-            return null;
-        }
-
-        // Auto-pass holding priority on our own stack when no opponent is on the stack and we have no stack-targeting play.
-        // In a puzzle to answer one's own spell may be what wins (Blasphemous Act, and in answer to it the end of one's own elf).
-        if (isMyTurn && !game.getStack().isEmpty() && !ask.puzzle.everyMana && shouldAutoPassOwnStack(phase, options)) {
-            ask.seat.passedUnasked();
-            return null;
-        }
-
-        // Auto-pass empty-stack own-turn transition steps (UPKEEP without top-of-library plays, DRAW before MAIN1,
-        // COMBAT_BEGIN without Crew, post-damage combat steps before MAIN2) unless a phase-restricted play is available
-        // (e.g. Savage Beating, Ninjutsu). Non-empty stacks (upkeep/combat triggers, opponent responses) always wake up.
-        if (isMyTurn && game.getStack().isEmpty() && !hasPhaseRestrictedPlay(options)) {
-            if (phase == PhaseType.DRAW
-                    || phase == PhaseType.COMBAT_FIRST_STRIKE_DAMAGE && !ask.puzzle.everyMana
-                    || phase == PhaseType.COMBAT_DAMAGE
-                    || phase == PhaseType.COMBAT_END) {
-                ask.seat.passedUnasked();
-                return null;
-            }
-            // with no card left to draw, this is the last the seat gets to do
-            if (phase == PhaseType.UPKEEP && !asksInUpkeep && !hasPreDrawLibraryPlay(options) && !player.getCardsIn(ZoneType.Library).isEmpty()) {
-                ask.seat.passedUnasked();
-                return null;
-            }
-            // where something was done in this step the seat may answer to what came of it: Peacekeeper was brought back here,
-            // and it was not asked again before attackers (2026-12-24)
-            if (phase == PhaseType.COMBAT_BEGIN && !hasCrewPlay(options) && stackUsedAtBegin != game.getPhaseHandler().getTurn()) {
-                ask.seat.passedUnasked();
-                return null;
-            }
-        }
-
-        try {
-            for (int floatAttempts = 0; floatAttempts < 2; floatAttempts++) {
-                Frame f = ask.plays.options(options);
-                int nPlays = options.size();
-                List<String> actions = new ArrayList<>();
-                actionOption(f, actions, "pass", isMyMain ? "Pass priority (go on to the next step)" : "Pass priority");
-                if (!game.getStack().isEmpty()) {
-                    actionOption(f, actions, "pass_stack", "Pass until the stack has resolved (you are asked again if a "
-                            + "new spell or another kind of ability goes on it)");
-                }
-                if (isMyTurn && (phase == PhaseType.UPKEEP || phase == PhaseType.DRAW)) {
-                    actionOption(f, actions, "pass_to_main1",
-                            "Pass until your first main phase (wakes up if an opponent acts)");
-                } else if (isMyTurn && (phase == PhaseType.MAIN1 || isCombatPhase(phase))) {
-                    actionOption(f, actions, "pass_to_main2",
-                            "Pass until your second main phase (wakes up if an opponent acts or blockers are declared)");
-                }
-                if (!isMyTurn || phase == PhaseType.MAIN2 || phase == PhaseType.END_OF_TURN) {
-                    actionOption(f, actions, "pass_until_my_turn", "Pass until your next turn (you are asked again if a new "
-                            + "spell or ability targets you or your permanents, or a third spell is cast this turn)");
-                }
-                if (floatAttempts == 0 && mana.canFloat()) {
-                    actionOption(f, actions, "float_mana", "Tap your untapped mana sources whose only cost is {T} and that "
-                            + "deal you no damage, keep the mana in your pool, and choose again");
-                }
-                actionOption(f, actions, "loop", "Repeat a sequence of the plays above (you choose the steps, then the "
-                        + "number of times; it stops if an opponent responds)");
-                String active = game.getPhaseHandler().getPlayerTurn() != null ? game.getPhaseHandler().getPlayerTurn().getName() : "";
-                String title = isMyMain ? "Your main phase, the stack is empty: choose a play or pass"
-                        : isMyTurn ? "You have priority on your turn: choose a play or pass"
-                        : "You have priority on " + active + "'s turn: choose a play or pass";
-                f.ask("", title, null, 1, 1);
-                f.facts.addProperty("is_my_main", isMyMain);
-                f.facts.addProperty("stack_size", game.getStack().size());
-
-                List<Integer> picked = ask.choose("choose_action", f);
-                if (picked == null) {
-                    return super.chooseSpellAbilityToPlay();
-                }
-                int k = picked.get(0);
-                if (k < nPlays) {
-                    SpellAbility chosen = options.get(k);
-                    // What Forge's AI left on the play while it looked at it (targets, X) is not the pilot's choice. The
-                    // targets are chosen as it is cast (playChosenSpellAbility), after its modes.
-                    for (SpellAbility cur = chosen; cur != null; cur = cur.getSubAbility()) {
-                        if (cur.usesTargeting()) {
-                            cur.resetTargets();
-                        }
-                    }
-                    chosen.setXManaCostPaid(null);
-                    casting.announce(chosen);
-                    actionsTakenThisTurn++;
-                    passUntilMyTurn = false;
-                    passUntilNextMain = false;
-                    passUntilTargetMain = null;
-                    forgetPassedStack();
-                    ask.underway.tried.add(saKey(chosen));
-                    if (chosen.isSpell() && chosen.getHostCard() != null) {
-                        failedCardIdsInPhase.add(chosen.getHostCard().getId() + ":true");
-                    }
-                    return Collections.singletonList(chosen);
-                }
-                String action = actions.get(k - nPlays);
-                if ("pass_to_main1".equals(action) || "pass_to_main2".equals(action)) {
-                    passUntilNextMain = true;
-                    passUntilNextMainTurn = game.getPhaseHandler().getTurn();
-                    passUntilTargetMain = "pass_to_main1".equals(action) ? PhaseType.MAIN1 : PhaseType.MAIN2;
-                    passUntilNextMainStackId = game.getStack().isEmpty() ? -1 : game.getStack().peek().getId();
-                    passedStateKeys.add(lastStateKey);
-                    return null;
-                }
-                if ("pass_until_my_turn".equals(action)) {
-                    passUntilMyTurn = true;
-                    passUntilTurnNumber = game.getPhaseHandler().getTurn();
-                    passUntilOppCastsSnapshot = game.getStack().getSpellsCastThisTurn().size();
-                    passUntilTopStackId = game.getStack().isEmpty() ? -1 : game.getStack().peek().getId();
-                    passedStateKeys.add(lastStateKey);
-                    return null;
-                }
-                if ("pass_stack".equals(action)) {
-                    forgetPassedStack();
-                    passStack();
-                    passedStateKeys.add(lastStateKey);
-                    return null;
-                }
-                if ("float_mana".equals(action)) {
-                    passUntilMyTurn = false;
-                    passUntilNextMain = false;
-                    passUntilTargetMain = null;
-                    int added = mana.floatAll(Collections.emptySet());
-                    if (added == 0) {
-                        passedStateKeys.add(lastStateKey);
-                        return null;
-                    }
-                    // Stay in the SAME phase (do NOT return null, which passes priority and empties the pool!)
-                    syncStateKey();
-                    forgetPassedStack();
-                    ask.underway.tried.clear();
-                    options = collectPlayableOptions();
-                    if (options.isEmpty()) {
-                        return null;
-                    }
-                    continue;
-                }
-                if ("loop".equals(action)) {
-                    passUntilMyTurn = false;
-                    passUntilNextMain = false;
-                    passUntilTargetMain = null;
-                    List<SpellAbility> first = startLoop(options);
-                    if (first != null) {
-                        return first.isEmpty() ? null : first;
-                    }
-                    passedStateKeys.add(lastStateKey);
-                    return null;
-                }
-                // pass
-                passedStateKeys.add(lastStateKey);
-                if (topTriggerKey != null) {
-                    passedTriggerKeys.add(topTriggerKey);
-                }
-                if (wokeFromPassUntilMyTurn) {
-                    // Stay latched on pass_until_my_turn after declining to respond to a wakeup
-                    passUntilTopStackId = game.getStack().isEmpty() ? -1 : game.getStack().peek().getId();
-                    passUntilOppCastsSnapshot = game.getStack().getSpellsCastThisTurn().size();
-                }
-                return null;
-            }
-            return null;
-        } catch (Exception e) {
-            ask.seat.failed("chooseSpellAbilityToPlay", e);
-            return super.chooseSpellAbilityToPlay();
-        }
+        List<SpellAbility> chosen = ask.off() ? null : priority.choose();
+        return chosen == null ? super.chooseSpellAbilityToPlay() : chosen.isEmpty() ? null : chosen;
     }
-
-    private static void actionOption(Frame f, List<String> actions, String action, String label) {
-        f.option(label).addProperty("action", action);
-        actions.add(action);
-    }
-
-    /**
-     * A loop is two more questions: the steps, in order, from the plays on offer (a play may come more than once), then
-     * how many times. Safe {T} mana is floated before each pass through the steps. Null when no loop was started.
-     */
-    private List<SpellAbility> startLoop(List<SpellAbility> options) {
-        Frame f = ask.plays.options(options);
-        f.ask("", "The steps of one pass through the loop, in order", null, 1, MAX_LOOP_STEPS);
-        f.facts.addProperty("ordered", true);
-        f.facts.addProperty("repeats", true);
-        List<Integer> picked = ask.choose("choose_loop", f);
-        if (picked == null) {
-            return null;
-        }
-        Integer repeat = ask.numberIn("", "How many times to run the loop", null, 1, MAX_LOOP_ITERATIONS);
-        if (repeat == null) {
-            return null;
-        }
-        List<LoopStep> steps = new ArrayList<>();
-        Set<Integer> excludeFloat = new HashSet<>();
-        for (int idx : picked) {
-            SpellAbility sa = options.get(idx);
-            Card host = sa.getHostCard();
-            if (host != null) {
-                String desc = sa.getDescription() != null ? sa.getDescription() : sa.toString();
-                boolean needsTap = sa.getPayCosts() != null && sa.getPayCosts().hasTapCost();
-                steps.add(new LoopStep(host.getId(), host.getName(), sa.isSpell(), desc, needsTap));
-                if (needsTap) {
-                    excludeFloat.add(host.getId());
-                }
-            }
-        }
-        if (steps.isEmpty()) {
-            return null;
-        }
-        Set<Integer> baseIds = new HashSet<>();
-        for (SpellAbilityStackInstance si : game.getStack()) {
-            baseIds.add(si.getId());
-        }
-        ask.underway.looping = true;
-        activeLoop = new ActiveLoop(steps, excludeFloat, true, repeat, game.getPhaseHandler().getTurn(),
-                game.getPhaseHandler().getPhase(), game.getStack().size(), baseIds);
-        return stepActiveLoop();
-    }
-
-    // ---- Casting a spell or activating an ability ---------------------------------------------------------------------
 
     @Override
     public boolean playChosenSpellAbility(SpellAbility sa) {
@@ -1522,84 +428,6 @@ public final class LlmPlayerController extends PlayerControllerAi {
         return ask.off() || !player.equals(p) ? super.getCostDecisionMaker(p, sa, effect, prompt) : new LlmCostDecision(p, sa, effect, ask);
     }
 
-    // ---- Targeting, Modes, Tutors, and Optional Triggers ----------------------------
-
-    /** Whether the play cannot be made because there is no mode with a target that can be paid for, or no X: Red Elemental
-     *  Blast was offered with nothing blue in sight, and Gogo's {X}{X} (X can't be 0) with one land, until 2026-12-25. */
-    private boolean lacksModeOrX(SpellAbility sa) {
-        if (XCosts.isChosen(sa)) {
-            return xs.values(sa).isEmpty();
-        }
-        if (sa.getApi() != ApiType.Charm || sa.hasParam("CanRepeatModes") || sa.hasParam("Optional")) {
-            return false;
-        }
-        String num = sa.getParamOrDefault("CharmNum", "1");
-        int most = AbilityUtils.calculateAmount(sa.getHostCard(), num, sa);
-        int least = AbilityUtils.calculateAmount(sa.getHostCard(), sa.getParamOrDefault("MinCharmNum", num), sa);
-        List<AbilitySub> possible = CharmEffect.makePossibleOptions(sa);
-        return least > 0 && (possible.size() < least || payable.modes(sa, possible, least, most).modes().isEmpty());
-    }
-
-    /** Of a later target's description: it says something of the earlier ones, of X, or of what is known only as it resolves. */
-    private static final Pattern SEEN_LATER = Pattern.compile("Target|Remembered|Chosen|Imprinted|Triggered|Defined|(EQ|LE|GE|LT|GT|NE)\\D");
-
-    /** Whether a later part of the play needs a target and there is none: Judge Unworthy scries first and then damages an
-     *  attacking or blocking creature. It was offered in the main phase until 2026-12-25. */
-    private boolean lacksLaterTarget(SpellAbility sa) {
-        for (SpellAbility part = sa.getSubAbility(); part != null; part = part.getSubAbility()) {
-            TargetRestrictions tgt = part.usesTargeting() ? part.getTargetRestrictions() : null;
-            if (tgt == null || part.hasParam("TargetingPlayer") || !part.getParamOrDefault("TargetMin", "1").matches("[1-9]\\d*")
-                    || part.getMapParams().entrySet().stream().anyMatch(p -> p.getKey().startsWith("Targets"))
-                    || SEEN_LATER.matcher(String.join(",", tgt.getValidTgts())).find()) {
-                continue;
-            }
-            part.setActivatingPlayer(player);
-            if (Targets.of(part).isEmpty()) {
-                return true;
-            }
-        }
-        return false;
-    }
-
-    // ---- X-Cost Selection, Library Tutors, Discards, Sacrifices, Types --------------
-
-    /** During a loot loop (e.g. Vohar + Sands of Time), never discard finishers or free protection! */
-    private static CardCollection loopDiscards(CardCollection cards, int n) {
-        List<Card> ranked = new ArrayList<>(cards);
-        ranked.sort((a, b) -> Integer.compare(loopDiscardScore(b), loopDiscardScore(a)));
-        return new CardCollection(ranked.subList(0, Math.min(n, ranked.size())));
-    }
-
-    private static int loopDiscardScore(Card c) {
-        String name = c.getName();
-        // Highest score = discard first; negative score = protect at all costs
-        if ("Blue Sun's Zenith".equals(name) || "Walking Ballista".equals(name)
-                || "Urza, Lord High Artificer".equals(name) || "Tezzeret's Simulacrum".equals(name)
-                || "Thassa's Oracle".equals(name)) {
-            return -100;
-        }
-        if ("Force of Will".equals(name) || "Fierce Guardianship".equals(name)
-                || "Pact of Negation".equals(name) || "Swan Song".equals(name)
-                || "Flusterstorm".equals(name) || "Force of Negation".equals(name)) {
-            return -50;
-        }
-        if ("Sands of Time".equals(name) || "Abstruse Archaic".equals(name)
-                || "Strionic Resonator".equals(name) || "Lithoform Engine".equals(name)
-                || "Gogo, Master of Mimicry".equals(name)) {
-            return -40;
-        }
-        if (c.isLand()) {
-            return 80;
-        }
-        // Discarding extra instants/sorceries also drains 1 life each via Vohar!
-        if (c.isInstant() || c.isSorcery()) {
-            return 60;
-        }
-        return 40;
-    }
-
-    // ---- Additional PlayerControllerAi Overrides (Numbers, Payments, Costs, Retargets, Piles, Votes, Colors) ----
-
     // ---- Cards and players for an effect -----------------------------------------------------------------------------
 
     @Override
@@ -1675,7 +503,7 @@ public final class LlmPlayerController extends PlayerControllerAi {
         Frame f = new Frame();
         for (T item : list) {
             if (play != null && item instanceof Card c) {
-                ask.plays.offer(f, c, play, params);
+                ask.playLabels.offer(f, c, play, params);
             } else {
                 ask.labels.entityOption(f, item);
             }
@@ -1762,7 +590,7 @@ public final class LlmPlayerController extends PlayerControllerAi {
                                                    int min, int max, DelayedReveal delayedReveal) {
         boolean any = validCards != null && !validCards.isEmpty();
         if (ask.underway.looping && player.equals(p) && any && min > 0) {
-            return loopDiscards(validCards, min);
+            return Loops.discards(validCards, min);
         }
         // the pilot's own discards, and an opponent's that it chooses (Thoughtseize, Duress): until 2026-12-16 Forge's AI
         // chose from an opponent's hand
@@ -1801,7 +629,7 @@ public final class LlmPlayerController extends PlayerControllerAi {
     @Override
     public SpellAbility getAbilityToPlay(Card hostCard, List<SpellAbility> abilities, ITriggerEvent triggerEvent) {
         SpellAbility way = abilities == null || abilities.size() < 2 ? null : ask.asked("getAbilityToPlay", "which way to play a card", () ->
-                ask.pickOne("choose_entity", ask.plays.options(abilities).ask(hostCard != null ? hostCard.getName() : "",
+                ask.pickOne("choose_entity", ask.playLabels.options(abilities).ask(hostCard != null ? hostCard.getName() : "",
                         "Choose how to play this card", null, 1, 1), abilities));
         return way != null ? way : super.getAbilityToPlay(hostCard, abilities, triggerEvent);
     }
@@ -2109,7 +937,7 @@ public final class LlmPlayerController extends PlayerControllerAi {
         Boolean yes = ask.asked("confirmAction", "a yes-or-no question", () -> {
             if (play != null) {
                 Frame f = new Frame();
-                ask.plays.offer(f, cardToShow, play, params);
+                ask.playLabels.offer(f, cardToShow, play, params);
                 f.option("Decline: cast nothing").addProperty("decline", true);
                 return ask.pickOne("confirm", f.ask(sourceName(sa), "Cast the card this effect offers, or decline", null, 1, 1), List.of(true, false));
             }
