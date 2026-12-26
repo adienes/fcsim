@@ -34,7 +34,7 @@ final class Triggers {
             return null;
         }
         List<List<SpellAbility>> kinds = new ArrayList<>(kinds(triggers));
-        List<SpellAbility> resolve = kinds.size() < 2 ? null : ask.asked("orderSimultaneousSa", "the order of simultaneous triggers", () ->
+        List<SpellAbility> resolve = kinds.size() < 2 ? null : ask.asked("orderSimultaneousSa", () ->
                 triggers.size() > MOST_LISTED ? kindByKind(kinds) : oneByOne(kinds, triggers.size()));
         if (resolve != null) {
             Collections.reverse(resolve);

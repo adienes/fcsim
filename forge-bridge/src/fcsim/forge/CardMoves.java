@@ -48,7 +48,7 @@ final class CardMoves {
     /** The card the pilot moves, in a list, empty for none. */
     List<Card> pickOne(ZoneType destination, SpellAbility sa, CardCollection from, DelayedReveal seen, String prompt, boolean optional) {
         declined = false;
-        if (ask.off() || from == null || from.isEmpty() || from.size() == 1 && !optional || ask.inLoop("a card to move")) {
+        if (ask.off() || from == null || from.isEmpty() || from.size() == 1 && !optional) {
             return null;
         }
         show(seen);
@@ -100,7 +100,7 @@ final class CardMoves {
 
     /** Min to max cards the pilot moves together. */
     List<Card> pick(ZoneType destination, SpellAbility sa, CardCollection from, int min, int max, DelayedReveal seen, String prompt) {
-        if (ask.off() || from == null || from.isEmpty() || ask.inLoop("cards to move")) {
+        if (ask.off() || from == null || from.isEmpty()) {
             return null;
         }
         show(seen);
@@ -137,7 +137,7 @@ final class CardMoves {
             return null;
         }
         List<Card> top = noted.size() == cards.size() && new HashSet<>(noted).equals(new HashSet<>(cards)) ? noted
-                : ask.asked("orderMoveToZoneList", "the order of cards put into a library", () ->
+                : ask.asked("orderMoveToZoneList", () ->
                 ask.cards(sourceName(source), "Put these cards on " + (onTop ? "top" : "the bottom") + " of the library in the order "
                         + "you choose: list all of them, the top" + (onTop ? "" : "most") + " card first", null, cards, cards.size(), cards.size(), true));
         if (top == null) {
@@ -171,7 +171,7 @@ final class CardMoves {
 
     /** The cards of the top of the library the pilot keeps there, in order from the top, and the rest. */
     private ImmutablePair<CardCollection, CardCollection> keepOnTop(CardCollection top, String verb, String elsewhere) {
-        return top == null || top.isEmpty() ? null : ask.asked(verb, verb.toLowerCase(), () -> {
+        return top == null || top.isEmpty() ? null : ask.asked(verb, () -> {
             List<Card> keep;
             if (top.size() == 1) {
                 Boolean stays = staysOnTop(verb + " 1: ", top.get(0), elsewhere);
@@ -191,7 +191,7 @@ final class CardMoves {
 
     /** Clash: the revealed card stays on top, or goes to the bottom. */
     Boolean clash(Card c) {
-        return ask.off() || c == null || ask.inLoop("a clash") ? null : staysOnTop("Clash: ", c, "on the bottom of your library");
+        return ask.off() || c == null ? null : staysOnTop("Clash: ", c, "on the bottom of your library");
     }
 
     private Boolean staysOnTop(String why, Card c, String elsewhere) {

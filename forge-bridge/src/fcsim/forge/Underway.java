@@ -29,8 +29,24 @@ final class Underway {
     /** The triggers on their way to the stack, while they are ordered and given targets. */
     List<SpellAbility> waiting = List.of();
 
-    /** Whether a loop the pilot started runs. */
-    boolean looping = false;
+    /** While a loop the pilot started runs, what it answered in it so far; else null. */
+    Repeats repeats;
+
+    /** The pilot's last play could not be made and was taken back. */
+    boolean undone = false;
+
+    /** What came of the pilot's last play that it would not know of otherwise, told with the next question at priority; or null. */
+    String news;
+
+    void tell(String what) {
+        news = news == null ? what : news + " " + what;
+    }
+
+    String takeNews() {
+        String told = news;
+        news = null;
+        return told;
+    }
 
     String key() {
         // by name: a card's id tells which way the position was come to

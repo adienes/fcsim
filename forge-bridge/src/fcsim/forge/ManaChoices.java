@@ -5,15 +5,12 @@ import forge.ai.ComputerUtilMana;
 import forge.card.MagicColor;
 import forge.card.mana.ManaCost;
 import forge.card.mana.ManaCostShard;
-import forge.game.card.Card;
 import forge.game.cost.Cost;
-import forge.game.cost.CostTap;
 import forge.game.mana.Mana;
 import forge.game.mana.ManaCostBeingPaid;
 import forge.game.mana.ManaPool;
 import forge.game.player.Player;
 import forge.game.spellability.SpellAbility;
-import forge.game.zone.ZoneType;
 
 import java.util.ArrayList;
 import java.util.Collections;
@@ -23,25 +20,27 @@ import java.util.List;
 import java.util.Map;
 import java.util.Set;
 import java.util.TreeMap;
-import java.util.regex.Pattern;
 
 import static fcsim.forge.Labels.sourceName;
 import static fcsim.forge.Labels.spellText;
 import static fcsim.forge.StateSerializer.clip;
 
-/** The mana a player makes and pays with, where that is the pilot's to say: Forge's payer finds the lands to tap. */
+/** The mana a player pays with, where that is the pilot's to say: Forge's payer finds the lands to tap, but for those that are
+ *  kept for something else ({@link Sparing}). */
 final class ManaChoices {
     private final Questions ask;
     private final Player player;
     private final Payable payable;
+    private final Sparing sparing;
 
     /** What the pilot keeps, by colour, of more floating mana than the cost being paid needs; null where it was not asked. */
     private Map<Byte, Integer> stays;
 
-    ManaChoices(Questions ask, Payable payable) {
+    ManaChoices(Questions ask, Payable payable, Sparing sparing) {
         this.ask = ask;
         this.player = ask.player;
         this.payable = payable;
+        this.sparing = sparing;
     }
 
     // ---- Paying ------------------------------------------------------------------------------------------------------
@@ -64,7 +63,7 @@ final class ManaChoices {
         }
         stays = whatStays(toPay, due, sa, effect);
         try {
-            return ComputerUtilMana.payManaCost(due, sa, player, effect);
+            return sparing.without(sparing.kept(due, sa, effect), () -> ComputerUtilMana.payManaCost(due, sa, player, effect));
         } finally {
             stays = before;
         }
@@ -81,7 +80,7 @@ final class ManaChoices {
     /** Phyrexian mana, or {B} with K'rrik: which of it is paid with life. Forge's payer took mana wherever there was some.
      *  Null: Forge's AI says. */
     List<ManaCostShard> paidWithLife(SpellAbility sa, ManaCostBeingPaid cost, List<List<ManaCostShard>> ways) {
-        return ask.off() || sa.isManaAbility() || ask.inLoop("life for mana") ? null
+        return ask.off() || sa.isManaAbility() ? null
                 : ask.one("choose_modes", sourceName(sa), "What to pay for " + cost, spellText(sa), ways, way -> {
             ManaCostBeingPaid rest = new ManaCostBeingPaid(cost);
             way.forEach(shard -> rest.decreaseShard(shard, 1));
@@ -123,11 +122,17 @@ final class ManaChoices {
         // what the pool's colours could be spent as in the last payment decided until 2026-12-25 whether there was a question
         ComputerUtilMana.applyManaConversions(sa, player, effect);
         List<Map<Byte, Integer>> ways = new ArrayList<>(waysToPay(shards, floats, pool));
-        return ways.size() < 2 ? null : ask.one("choose_modes", sourceName(sa), "Which of your floating mana pays " + toPay, null, ways, way -> {
+        if (ways.size() < 2) {
+            return null;
+        }
+        Frame f = new Frame();
+        for (Map<Byte, Integer> way : ways) {
             Map<Byte, Integer> goes = new TreeMap<>(floats);
             way.forEach((color, n) -> goes.computeIfPresent(color, (k, all) -> all > n ? all - n : null));
-            return "Pay with " + symbols(goes) + ", keep " + symbols(way);
-        });
+            f.option("Pay with " + symbols(goes) + ", keep " + symbols(way));
+            f.meaning(symbols(goes)); // however much more floats in a later pass of a loop
+        }
+        return ask.pickOne("choose_modes", f.ask(sourceName(sa), "Which of your floating mana pays " + toPay, null, 1, 1), ways);
     }
 
     /** Each different rest of the floating mana, by colour, once all the shards are paid with it. */
@@ -153,70 +158,5 @@ final class ManaChoices {
         StringBuilder out = new StringBuilder();
         mana.forEach((color, n) -> out.append(("{" + MagicColor.toShortString(color) + "}").repeat(n)));
         return out.toString();
-    }
-
-    // ---- Mana made ahead of what it is for ---------------------------------------------------------------------------
-
-    private static final Pattern COLORED = Pattern.compile("[WUBRG]|Any");
-
-    boolean canFloat() {
-        return player.getCardsIn(ZoneType.Battlefield).anyMatch(c -> floatable(c) != null);
-    }
-
-    /** Taps every permanent that makes mana safely, but for these cards, and says how much more is in the pool. */
-    int floatAll(Set<Integer> but) {
-        int before = player.getManaPool().totalMana();
-        for (Card c : new ArrayList<>(player.getCardsIn(ZoneType.Battlefield))) {
-            SpellAbility best = but.contains(c.getId()) ? null : floatable(c);
-            if (best != null) {
-                try {
-                    ComputerUtil.playNoStack(player, best, ask.game, false);
-                } catch (Exception e) {
-                    ask.seat.fellBack("bridge: tapping " + c.getName() + ": " + e);
-                }
-            }
-        }
-        return Math.max(0, player.getManaPool().totalMana() - before);
-    }
-
-    /** The mana ability of an untapped permanent that floats safely: only a {T} cost, no damage to you; the biggest one. */
-    private SpellAbility floatable(Card c) {
-        if (c.isTapped() || c.isCreature() && c.isSick() && !c.hasKeyword("Haste")) {
-            return null;
-        }
-        SpellAbility best = null;
-        int most = -1;
-        for (SpellAbility ma : ComputerUtilMana.getAIPlayableMana(c)) {
-            try {
-                ma.setActivatingPlayer(player);
-                int worth = isSafe(ma) ? worth(ma) : -1;
-                if (worth > most) {
-                    most = worth;
-                    best = ma;
-                }
-            } catch (Exception e) {
-                ask.seat.fellBack("bridge: the mana of " + c.getName() + ": " + e);
-            }
-        }
-        return best;
-    }
-
-    private boolean isSafe(SpellAbility ma) {
-        return ma.isManaAbility() && ma.canPlay() && !ma.isForbidden(player) && ma.getPayCosts() != null
-                && ma.getPayCosts().hasOnlySpecificCostType(CostTap.class) && ComputerUtilMana.estimateTapDamage(player, ma) <= 0;
-    }
-
-    /** The amount first ("C C C" is 3), and a color before none. */
-    private static int worth(SpellAbility ma) {
-        String made = ma.getManaPart() != null ? ma.getManaPart().getOrigProduced() : "";
-        int amount = made.trim().split("\\s+").length;
-        if (ma.getManaPart() != null && ma.getParam("Amount") != null) {
-            try {
-                amount = Integer.parseInt(ma.getParam("Amount"));
-            } catch (NumberFormatException ignored) {
-                // an amount worked out as it is made: as many as are listed
-            }
-        }
-        return amount * 10 + (COLORED.matcher(made).find() ? 2 : 0);
     }
 }

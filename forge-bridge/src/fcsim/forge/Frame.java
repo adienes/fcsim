@@ -29,6 +29,8 @@ final class Frame {
     /** What there is to say of the whole question: its groups, whether it is ordered... */
     final JsonObject facts = new JsonObject();
     private final JsonArray options = new JsonArray();
+    /** Of an option whose label does not say it, what choosing it comes to ({@link Repeats}). */
+    private final Map<Integer, String> meanings = new HashMap<>();
     private String source;
     private String title;
     private String description;
@@ -59,6 +61,39 @@ final class Frame {
         this.min = min;
         this.max = max;
         return this;
+    }
+
+    /** Says one thing more about the question. */
+    Frame also(String said) {
+        description = description == null || description.isEmpty() ? said : description + " " + said;
+        return this;
+    }
+
+    /** What choosing the last option comes to, by which a loop knows it again. */
+    Frame meaning(String means) {
+        meanings.put(options.size() - 1, means);
+        return this;
+    }
+
+    boolean hasGroups() {
+        return facts.has("groups");
+    }
+
+    /** The question, by which a loop knows it again. */
+    String question() {
+        return source + "|" + title;
+    }
+
+    /** What an option is known by when the question comes again. */
+    Repeats.Sign sign(int index) {
+        JsonObject o = option(index);
+        Repeats.Mark group = hasGroups() ? mark(facts.getAsJsonArray("groups").get(o.get("group").getAsInt()).getAsJsonObject(), null) : null;
+        return new Repeats.Sign(group, mark(o, meanings.getOrDefault(index, o.has("value") ? o.get("value").getAsString() : null)));
+    }
+
+    private static Repeats.Mark mark(JsonObject o, String means) {
+        String id = o.has("id") ? "id" : "card_id";
+        return new Repeats.Mark(means, o.has(id) ? o.get(id).getAsInt() : null, o.get("label").getAsString());
     }
 
     /** Tells the options for these items apart where their labels are the same. */

@@ -33,6 +33,11 @@ final class ManaAbilities {
         return false;
     }
 
+    /** Whether it taps other permanents, and which is a choice: Urza's artifacts, Baylen's tokens. */
+    static boolean tapsOthers(SpellAbility ma) {
+        return ma.getPayCosts() != null && ma.getPayCosts().getCostParts().stream().anyMatch(p -> p instanceof CostTapType);
+    }
+
     /** Whether tapping it for its mana does something else besides. */
     static boolean doesMore(SpellAbility ma) {
         Cost cost = ma.getPayCosts();

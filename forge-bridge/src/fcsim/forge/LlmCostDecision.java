@@ -74,7 +74,7 @@ final class LlmCostDecision extends AiCostDecision {
             int needed = part.getAbilityAmount(ability);
             ai = needed > 0 && pool.size() >= needed ? PaymentDecision.card(new CardCollection(pool.subList(0, needed))) : null;
         }
-        if (ai == null || ai.cards.isEmpty() || part.payCostFromSource() || ask.inLoop("the cards a cost is paid with")) {
+        if (ai == null || ai.cards.isEmpty() || part.payCostFromSource()) {
             return ai;
         }
         int n = ai.cards.size();
@@ -163,7 +163,7 @@ final class LlmCostDecision extends AiCostDecision {
         ToIntFunction<Card> power = c -> CardLists.getTotalPower(List.of(c), ability);
         int total = can.stream().mapToInt(power).sum(), smallest = can.stream().mapToInt(power).min().orElse(0);
         boolean allNeeded = total - smallest < least && can.stream().allMatch(c -> power.applyAsInt(c) > 0);
-        if (ai == null || ai.cards.isEmpty() || can.size() < 2 || allNeeded || ask.inLoop("the crew")) {
+        if (ai == null || ai.cards.isEmpty() || can.size() < 2 || allNeeded) {
             return ai;
         }
         List<Card> chosen = ask.worth(sourceName(ability), "Tap creatures to pay: " + spellText(ability).split(" \\(")[0], can, least, "power", power);
@@ -242,7 +242,7 @@ final class LlmCostDecision extends AiCostDecision {
                 CardPredicates.canBeSacrificedBy(ability, isEffect()));
         CardCollection dead = exilableDead();
         boolean eats = !food.isEmpty();
-        if (eats && dead.size() >= 3 && !ask.inLoop("how to forage")) {
+        if (eats && dead.size() >= 3) {
             eats = !Boolean.FALSE.equals(ask.one("choose_entity", sourceName(ability), "Forage", null, List.of(true, false),
                     eat -> eat ? "Sacrifice a Food" : "Exile three cards from your graveyard"));
         }
@@ -258,7 +258,7 @@ final class LlmCostDecision extends AiCostDecision {
     public PaymentDecision visit(CostCollectEvidence part) {
         PaymentDecision ai = super.visit(part);
         CardCollection dead = exilableDead();
-        if (ai == null || dead.size() == ai.cards.size() || ask.inLoop("the evidence collected")) {
+        if (ai == null || dead.size() == ai.cards.size()) {
             return ai;
         }
         List<Card> chosen = ask.worth(sourceName(ability), "Exile cards from your graveyard to pay: " + part, dead,
@@ -275,7 +275,7 @@ final class LlmCostDecision extends AiCostDecision {
         // all of them from one card, as Forge has it
         int n = ai.counterTable.values().stream().mapToInt(Collection::size).sum();
         List<Card> have = CardLists.filter(fitting(player.getCardsIn(part.zone), part.getType()), c -> c.getCounters(part.counter) >= n);
-        if (n == 0 || have.size() < 2 || ask.inLoop("the counters a cost is paid with")) {
+        if (n == 0 || have.size() < 2) {
             return ai;
         }
         List<Card> chosen = ask.cards(ability, "Choose where to remove " + n + " " + part.counter.getName() + " counter(s) to pay", have, 1, 1);
@@ -304,9 +304,6 @@ final class LlmCostDecision extends AiCostDecision {
         }
         List<Counters> picked = null;
         if (all.size() > 1 && have > n) {
-            if (ask.inLoop("the counters a cost is paid with") && ai != null) {
-                return ai;
-            }
             picked = pickCounters(all, n, "Remove " + n + " counter(s) to pay: " + part);
             if (picked == null && ai != null) {
                 return ai;

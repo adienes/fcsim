@@ -3,7 +3,6 @@ package fcsim.forge;
 import forge.game.Game;
 import forge.game.GameEntity;
 import forge.game.card.Card;
-import forge.game.card.CardCollection;
 import forge.game.phase.PhaseType;
 import forge.game.player.Player;
 import forge.game.player.PlayerController;
@@ -13,28 +12,28 @@ import forge.game.spellability.TargetChoices;
 import forge.game.zone.ZoneType;
 
 import java.util.ArrayList;
-import java.util.Comparator;
 import java.util.HashSet;
 import java.util.List;
 import java.util.Set;
 import java.util.function.Predicate;
 
-/** A sequence of plays the pilot has repeated, carried out play by play through Forge's rules without another question. */
+/** A sequence of plays the pilot has repeated, carried out play by play through Forge's rules. What it is asked on the way in the
+ *  first pass is answered the same in the others ({@link Repeats}). */
 final class Loops {
     private static final int MAX_STEPS = 10;
-    private static final int MAX_ITERATIONS = 100;
-    private static final int MAX_ACTIONS = 300;
+    private static final int MAX_ITERATIONS = 300;
+    private static final int MAX_ACTIONS = 1500;
 
     private final Questions ask;
     private final Game game;
     private final Player player;
     private final Plays plays;
     private final Passing passing;
-    private final ManaChoices mana;
+    private final ManaMaking mana;
     private final PlayerController forge;
     private Loop loop = null;
 
-    Loops(Questions ask, Plays plays, Passing passing, ManaChoices mana, PlayerController forge) {
+    Loops(Questions ask, Plays plays, Passing passing, ManaMaking mana, PlayerController forge) {
         this.ask = ask;
         this.game = ask.game;
         this.player = ask.player;
@@ -70,9 +69,12 @@ final class Loops {
         /** What its steps tap, which is not tapped for mana. */
         final Set<Integer> tapped;
         final Set<Integer> stackBefore = new HashSet<>();
+        /** Opponents' triggers with which the pilot said to go on. */
+        final Set<Integer> triggersSeen = new HashSet<>();
         final boolean draws;
         final int turn;
         final PhaseType phase;
+        final int times;
         int passesLeft;
         int at = 0;
         int actions = 0;
@@ -80,6 +82,7 @@ final class Loops {
         Loop(List<Step> steps, Set<Integer> tapped, int times, Game game) {
             this.steps = steps;
             this.tapped = tapped;
+            this.times = times;
             this.passesLeft = times;
             this.draws = steps.stream().anyMatch(s -> s.text.toLowerCase().contains("draw"));
             this.turn = game.getPhaseHandler().getTurn();
@@ -92,14 +95,19 @@ final class Loops {
         return loop != null;
     }
 
-    private void end() {
+    /** The loop is over, and the pilot is told why with the next question. */
+    private void end(String why) {
+        int done = loop.times - loop.passesLeft;
+        ask.underway.tell("Your loop " + (loop.actions == 0 ? "did not start" : "is over after " + done + " of " + loop.times + " passes"
+                + (loop.at == 0 ? "" : " and " + loop.at + " of the " + loop.steps.size() + " steps of the next")) + ": " + why + ".");
         loop = null;
-        ask.underway.looping = false;
+        ask.underway.repeats = null;
     }
 
     /**
      * A loop is two more questions: the steps, in order, from the plays on offer (a play may come more than once), then
-     * how many times. Safe {T} mana is floated before each pass through the steps. Null when no loop was started.
+     * how many times. Mana is made before each pass through the steps, from the sources the pilot says in the first. Null when
+     * no loop was started.
      */
     List<SpellAbility> start(List<SpellAbility> options) {
         Frame f = ask.playLabels.options(options).ask("", "The steps of one pass through the loop, in order", null, 1, MAX_STEPS);
@@ -121,7 +129,8 @@ final class Loops {
             }
         }
         loop = new Loop(chosen.stream().map(Step::new).toList(), tapped, times, game);
-        ask.underway.looping = true;
+        ask.underway.repeats = new Repeats();
+        ask.underway.undone = false;
         return step();
     }
 
@@ -133,22 +142,34 @@ final class Loops {
      *   - null if the loop finished or aborted (caller should fall through to normal LLM prompt).
      */
     List<SpellAbility> step() {
-        if (!goesOn()) {
-            end();
+        String broken = broken();
+        if (broken != null) {
+            end(broken);
             return null;
         }
         // Let our own loop step / trigger resolve on the stack before starting the next step
         if (game.getStack().size() > loop.stackBefore.size()) {
-            ask.seat.passedUnasked();
+            ask.seat.passedUnasked("in a loop: its plays and triggers resolve");
             return List.of();
         }
-        if (loop.at == 0) {
-            mana.floatAll(loop.tapped);
+        String done = done();
+        if (done != null) {
+            end(done);
+            return null;
         }
+        if (loop.at == 0) {
+            ask.underway.repeats.at("mana");
+            mana.make(loop.tapped, "What to tap for mana before each pass of your loop");
+        }
+        ask.underway.repeats.at(String.valueOf(loop.at));
         Step step = loop.steps.get(loop.at);
         SpellAbility play = find(step, plays.now(true));
-        if (play == null || !aim(play, step)) {
-            end();
+        if (play == null) {
+            end((step.isSpell ? step.cardName + " can't be cast" : "the ability of " + step.cardName + " can't be activated") + " now");
+            return null;
+        }
+        if (!aim(play, step)) {
+            end("there is no target for " + step.cardName);
             return null;
         }
         loop.actions++;
@@ -161,18 +182,45 @@ final class Loops {
         return List.of(play);
     }
 
-    /** Safety aborts: phase/turn change, iteration limit, self-deck protection, or opponent interaction! */
-    private boolean goesOn() {
-        if (loop.passesLeft <= 0 || loop.actions >= MAX_ACTIONS || game.getPhaseHandler().getTurn() != loop.turn
-                || game.getPhaseHandler().getPhase() != loop.phase || loop.draws && player.getCardsIn(ZoneType.Library).size() <= 3) {
-            return false;
+    /** Something came between, as the loop was under way: what, or null. */
+    private String broken() {
+        if (ask.underway.undone) {
+            return "its last play could not be made";
+        }
+        if (game.getPhaseHandler().getTurn() != loop.turn || game.getPhaseHandler().getPhase() != loop.phase) {
+            return "the game has gone on to another step";
         }
         for (SpellAbilityStackInstance si : game.getStack()) {
-            if (!loop.stackBefore.contains(si.getId()) && !player.equals(si.getActivatingPlayer())) {
-                return false;
+            if (!loop.stackBefore.contains(si.getId()) && !player.equals(si.getActivatingPlayer()) && !(si.isTrigger() && goesOnAfter(si))) {
+                return "an opponent's " + sourceOf(si) + " is on the stack";
             }
         }
-        return true;
+        return null;
+    }
+
+    /** Why there is no next step once the last has resolved, or null. */
+    private String done() {
+        return loop.passesLeft <= 0 ? "all of them are done"
+                : loop.actions >= MAX_ACTIONS ? "that is " + loop.actions + " plays, as many as one loop may have"
+                : loop.draws && player.getCardsIn(ZoneType.Library).size() <= 3 ? "there are 3 cards or fewer in your library" : null;
+    }
+
+    /** An opponent's permanent that triggers with every pass is no answer to the loop: the pilot says, once for each. Until
+     *  2026-12-25 the first of them ended it. */
+    private boolean goesOnAfter(SpellAbilityStackInstance si) {
+        if (loop.triggersSeen.contains(si.getId())) {
+            return true;
+        }
+        Boolean on = ask.asked("loop", () -> ask.yesNo(sourceOf(si), "An opponent's triggered ability is on the stack: go on with your loop?",
+                StateSerializer.clip(si.getStackDescription(), 260), "Go on: let it resolve", "Stop the loop here"));
+        if (Boolean.TRUE.equals(on)) {
+            loop.triggersSeen.add(si.getId());
+        }
+        return Boolean.TRUE.equals(on);
+    }
+
+    private static String sourceOf(SpellAbilityStackInstance si) {
+        return si.getSourceCard() != null ? si.getSourceCard().getName() : "ability";
     }
 
     private static SpellAbility find(Step step, List<SpellAbility> options) {
@@ -231,30 +279,5 @@ final class Loops {
         } else if (chosen.getFirstTargetedPlayer() != null) {
             step.target = chosen.getFirstTargetedPlayer().getId();
         }
-    }
-
-    // ---- Discards ----------------------------------------------------------------------------------------------------
-
-    /** Cards a loot loop (e.g. Vohar + Sands of Time) discards last: finishers, then free protection, then what loops. */
-    private static final List<Set<String>> KEPT = List.of(
-            Set.of("Blue Sun's Zenith", "Walking Ballista", "Urza, Lord High Artificer", "Tezzeret's Simulacrum", "Thassa's Oracle"),
-            Set.of("Force of Will", "Fierce Guardianship", "Pact of Negation", "Swan Song", "Flusterstorm", "Force of Negation"),
-            Set.of("Sands of Time", "Abstruse Archaic", "Strionic Resonator", "Lithoform Engine", "Gogo, Master of Mimicry"));
-
-    /** So many of the cards for a discard inside a loop. */
-    static CardCollection discards(CardCollection cards, int n) {
-        List<Card> ranked = new ArrayList<>(cards);
-        ranked.sort(Comparator.comparingInt(Loops::worthDiscarding).reversed());
-        return new CardCollection(ranked.subList(0, Math.min(n, ranked.size())));
-    }
-
-    private static int worthDiscarding(Card c) {
-        for (int i = 0; i < KEPT.size(); i++) {
-            if (KEPT.get(i).contains(c.getName())) {
-                return i;
-            }
-        }
-        // Discarding extra instants/sorceries also drains 1 life each via Vohar!
-        return KEPT.size() + (c.isLand() ? 2 : c.isInstant() || c.isSorcery() ? 1 : 0);
     }
 }

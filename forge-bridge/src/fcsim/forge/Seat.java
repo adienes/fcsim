@@ -17,6 +17,9 @@ final class Seat {
     private int calls = 0;
     private int fallbacks = 0;
     private int autoPasses = 0;
+    /** What was decided for the pilot without asking it, by reason: until 2026-12-25 only the number of passes was kept, and nobody
+     *  could see which of them had been a decision. */
+    private final Map<String, Integer> unasked = new LinkedHashMap<>();
     // Why the bridge fell back on its own: an answer it could not carry out. A fallback the pilot asks for is written down,
     // with its reason, on the Python side. These were once only printed to stderr, which nobody kept.
     private final Map<String, Integer> fallbackReasons = new LinkedHashMap<>();
@@ -33,8 +36,14 @@ final class Seat {
         calls++;
     }
 
-    void passedUnasked() {
+    void passedUnasked(String why) {
         autoPasses++;
+        did(why);
+    }
+
+    /** Something was decided without a question. */
+    void did(String what) {
+        count(unasked, what);
     }
 
     /** Forge's AI answers this one; `why` is null when the pilot asked for it. */
@@ -75,6 +84,7 @@ final class Seat {
         result.add("fallback_reasons", json(fallbackReasons));
         result.add("dropped_casts", json(droppedCasts));
         result.addProperty("auto_passes", autoPasses);
+        result.add("unasked", json(unasked));
     }
 
     private static JsonObject json(Map<String, Integer> counts) {

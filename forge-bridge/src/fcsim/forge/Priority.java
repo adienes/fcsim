@@ -19,10 +19,13 @@ final class Priority {
     private final Plays plays;
     private final Passing passing;
     private final Loops loops;
-    private final ManaChoices mana;
+    private final ManaMaking mana;
     private final Casting casting;
+    /** Where the game was as a loop did not start, and mana was not made: neither is offered there again. */
+    private String noLoopAt = null;
+    private String noManaAt = null;
 
-    Priority(Questions ask, Plays plays, Passing passing, Loops loops, ManaChoices mana, Casting casting) {
+    Priority(Questions ask, Plays plays, Passing passing, Loops loops, ManaMaking mana, Casting casting) {
         this.ask = ask;
         this.game = ask.game;
         this.plays = plays;
@@ -38,10 +41,12 @@ final class Priority {
         PASS_STACK("Pass until the stack has resolved (you are asked again if a new spell or another kind of ability goes on it)"),
         PASS_TO_MAIN1("Pass until your first main phase (wakes up if an opponent acts)"),
         PASS_TO_MAIN2("Pass until your second main phase (wakes up if an opponent acts or blockers are declared)"),
+        HOLD("Hold priority this turn: be asked before each of your own spells and abilities resolves and in every step, also those passed over otherwise"),
         PASS_UNTIL_MY_TURN("Pass until your next turn (you are asked again if a new spell or ability targets you or your permanents, or a "
                 + "third spell is cast this turn)"),
-        FLOAT_MANA("Tap your untapped mana sources whose only cost is {T} and that deal you no damage, keep the mana in your pool, and choose again"),
-        LOOP("Repeat a sequence of the plays above (you choose the steps, then the number of times; it stops if an opponent responds)");
+        FLOAT_MANA("Tap mana sources of your choice, keep the mana in your pool, and choose again (what you play is paid for without this)"),
+        LOOP("Repeat a sequence of the plays above (you choose the steps, then the number of times; mana is made before each pass, what you choose in "
+                + "the first pass is done again in the others, and it stops if an opponent responds)");
 
         final String label;
 
@@ -63,27 +68,28 @@ final class Priority {
             }
             passing.wake(); // the loop is over, and the pilot is asked how to go on
         }
-        List<SpellAbility> options = passing.passes() ? List.of() : plays.now(false);
-        if (options.isEmpty() || passing.passes(options)) {
-            ask.seat.passedUnasked();
+        String unasked = passing.whyUnasked();
+        List<SpellAbility> options = unasked != null ? List.of() : plays.now(false);
+        unasked = unasked != null ? unasked : passing.whyUnasked(options);
+        if (unasked != null) {
+            ask.seat.passedUnasked(unasked);
             return PASS;
         }
-        PhaseHandler now = game.getPhaseHandler();
-        boolean inMain = now.isPlayerTurn(ask.player) && now.getPhase().isMain() && game.getStack().isEmpty();
-        return ask.guarded("chooseSpellAbilityToPlay", () -> choose(options, inMain, true));
+        return ask.guarded("chooseSpellAbilityToPlay", () -> choose(options));
     }
 
-    /** `inMain`: in its own main phase, with nothing on the stack. */
-    private List<SpellAbility> choose(List<SpellAbility> options, boolean inMain, boolean mayFloat) {
+    private List<SpellAbility> choose(List<SpellAbility> options) {
+        PhaseHandler now = game.getPhaseHandler();
+        boolean inMain = now.isPlayerTurn(ask.player) && now.getPhase().isMain() && game.getStack().isEmpty();
+        plays.offered(options);
         Frame f = ask.playLabels.options(options);
-        List<Action> actions = actions(mayFloat);
+        List<Action> actions = actions();
         for (Action action : actions) {
             f.option(action == Action.PASS && inMain ? "Pass priority (go on to the next step)" : action.label)
                     .addProperty("action", action.name().toLowerCase());
         }
-        PhaseHandler now = game.getPhaseHandler();
         f.ask("", inMain ? "Your main phase, the stack is empty: choose a play or pass"
-                : "You have priority on " + (now.isPlayerTurn(ask.player) ? "your" : now.getPlayerTurn().getName() + "'s") + " turn: choose a play or pass", null, 1, 1);
+                : "You have priority on " + (now.isPlayerTurn(ask.player) ? "your" : now.getPlayerTurn().getName() + "'s") + " turn: choose a play or pass", ask.underway.takeNews(), 1, 1);
         f.facts.addProperty("is_my_main", inMain);
         f.facts.addProperty("stack_size", game.getStack().size());
         List<Integer> picked = ask.choose("choose_action", f);
@@ -99,8 +105,16 @@ final class Priority {
             case PASS_TO_MAIN1 -> passing.passUntilMain(PhaseType.MAIN1);
             case PASS_TO_MAIN2 -> passing.passUntilMain(PhaseType.MAIN2);
             case PASS_UNTIL_MY_TURN -> passing.passUntilMyTurn();
+            case HOLD -> {
+                passing.hold();
+                return choose(options);
+            }
             case FLOAT_MANA -> {
-                return floatMana(inMain);
+                passing.act();
+                if (mana.make(Set.of(), "What to tap for mana now") == 0) {
+                    noManaAt = passing.here();
+                }
+                return chooseAgain();
             }
             case LOOP -> {
                 passing.act();
@@ -108,13 +122,16 @@ final class Priority {
                 if (first != null) {
                     return first;
                 }
-                passing.passHere();
+                // until 2026-12-25 a loop whose first step could not be made passed priority, and with it the main phase
+                passing.sync();
+                noLoopAt = passing.here();
+                return chooseAgain();
             }
         }
         return PASS;
     }
 
-    private List<Action> actions(boolean mayFloat) {
+    private List<Action> actions() {
         PhaseType phase = game.getPhaseHandler().getPhase();
         boolean mine = game.getPhaseHandler().isPlayerTurn(ask.player);
         List<Action> out = new ArrayList<>();
@@ -130,10 +147,15 @@ final class Priority {
         if (!mine || phase == PhaseType.MAIN2 || phase == PhaseType.END_OF_TURN) {
             out.add(Action.PASS_UNTIL_MY_TURN);
         }
-        if (mayFloat && mana.canFloat()) {
+        if (mine && !passing.holds() && !ask.puzzle.everyMana) {
+            out.add(Action.HOLD);
+        }
+        if (!passing.here().equals(noManaAt) && mana.canMake()) {
             out.add(Action.FLOAT_MANA);
         }
-        out.add(Action.LOOP);
+        if (!passing.here().equals(noLoopAt)) {
+            out.add(Action.LOOP);
+        }
         return out;
     }
 
@@ -148,17 +170,11 @@ final class Priority {
         return chosen;
     }
 
-    /** And asks again, in the SAME phase: to pass priority would empty the pool. */
-    private List<SpellAbility> floatMana(boolean inMain) {
-        passing.act();
-        if (mana.floatAll(Set.of()) == 0) {
-            passing.passHere();
-            return PASS;
-        }
+    /** In the SAME phase: to pass priority would empty the pool. */
+    private List<SpellAbility> chooseAgain() {
         passing.sync();
         passing.forgetStack();
         ask.underway.tried.clear();
-        List<SpellAbility> options = plays.now(false);
-        return options.isEmpty() ? PASS : choose(options, inMain, false);
+        return choose(plays.now(false));
     }
 }

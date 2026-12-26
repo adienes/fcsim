@@ -9,6 +9,8 @@ import forge.game.player.Player;
 import forge.game.spellability.SpellAbility;
 import forge.game.spellability.SpellAbilityStackInstance;
 import forge.game.spellability.TargetRestrictions;
+import forge.game.trigger.Trigger;
+import forge.game.trigger.TriggerType;
 import forge.game.zone.ZoneType;
 
 import java.util.HashMap;
@@ -17,8 +19,6 @@ import java.util.List;
 import java.util.Map;
 import java.util.Set;
 import java.util.function.Predicate;
-
-import static fcsim.forge.StateSerializer.clip;
 
 /** When a player passes priority without being asked: it said so beforehand, it has passed where nothing has changed since, or
  *  what it could do may as well be done later. */
@@ -43,9 +43,11 @@ final class Passing {
     private int stackUsedAtBegin = -1; // the turn in whose beginning of combat this seat saw something on the stack
 
     private final Set<String> passedStates = new HashSet<>();
-    private final Set<String> passedTriggers = new HashSet<>();
-    /** The trigger on top of the stack as the player is asked, or null. */
-    private String topTrigger = null;
+    /** The triggers like one it passed on that were on the stack with it. */
+    private final Set<Integer> passedTriggers = new HashSet<>();
+
+    /** The turn of its own in which the player holds priority: it is asked wherever it could do something. */
+    private int holdsIn = -1;
 
     private boolean untilMyTurn = false;
     private int untilMyTurnSince = -1;
@@ -145,16 +147,40 @@ final class Passing {
         passedStackKinds.clear();
     }
 
+    String here() {
+        return state;
+    }
+
     // ---- What the pilot answered -------------------------------------------------------------------------------------
 
     void pass() {
         passHere();
-        if (topTrigger != null) {
-            passedTriggers.add(topTrigger);
-        }
+        passTriggersAlike();
         if (woken) {
             noteSeen(); // Stay latched on pass_until_my_turn after declining to respond to a wakeup
         }
+    }
+
+    /** It has seen the triggers alike that wait below this one (five of Dictate of Erebos), and passes on them all; another that
+     *  comes later is asked about. Until 2026-12-25 it was not until the phase was over, whatever had changed. */
+    private void passTriggersAlike() {
+        SpellAbilityStackInstance top = game.getStack().isEmpty() ? null : game.getStack().peek();
+        if (top == null || !top.isTrigger()) {
+            return;
+        }
+        for (SpellAbilityStackInstance si : game.getStack()) {
+            if (si.isTrigger() && kind(si).equals(kind(top))) {
+                passedTriggers.add(si.getId());
+            }
+        }
+    }
+
+    void hold() {
+        holdsIn = turn;
+    }
+
+    boolean holds() {
+        return holdsIn == turn;
     }
 
     /** Until something has changed. */
@@ -208,14 +234,18 @@ final class Passing {
 
     // ---- Whether to ask ----------------------------------------------------------------------------------------------
 
-    /** Whether the player passes, whatever it could play. */
-    boolean passes() {
+    /** Why the player passes whatever it could play, or null if it does not. */
+    String whyUnasked() {
         woken = false;
-        topTrigger = null;
         if (phase() == PhaseType.COMBAT_BEGIN && !game.getStack().isEmpty()) {
             stackUsedAtBegin = turn;
         }
-        return goesInCircles() || waitsForMyTurn() || waitsForMain() || waitsForStack() || passedTrigger() || passedStates.contains(state);
+        return goesInCircles() ? "passed: the turn goes round in circles"
+                : waitsForMyTurn() ? "passed: until its next turn, as the pilot said"
+                : waitsForMain() ? "passed: until its main phase, as the pilot said"
+                : waitsForStack() ? "passed: until the stack has resolved, as the pilot said"
+                : passedTrigger() ? "passed: a trigger like the one the pilot passed on, on the stack with it"
+                : passedStates.contains(state) ? "passed: the pilot did here, and nothing has changed" : null;
     }
 
     /** Going round in circles, as with free equipment. Until 2026-12-25 any turn ended at its 40th play, a storm of spells too. */
@@ -281,14 +311,8 @@ final class Passing {
         return true;
     }
 
-    /** Collapse repeated passes on identical triggers in the same phase (e.g. 5x Dictate of Erebos triggers). */
     private boolean passedTrigger() {
-        SpellAbilityStackInstance top = game.getStack().isEmpty() ? null : game.getStack().peek();
-        if (top == null || !top.isTrigger() || top.getSourceCard() == null) {
-            return false;
-        }
-        topTrigger = turn + "|" + phase() + "|" + top.getSourceCard().getName() + "|" + clip(top.getStackDescription(), 80);
-        return passedTriggers.contains(topTrigger) && !ask.puzzle.everyMana;
+        return !game.getStack().isEmpty() && passedTriggers.contains(topId()) && !ask.puzzle.everyMana;
     }
 
     // ---- What is on the stack ----------------------------------------------------------------------------------------
@@ -338,15 +362,24 @@ final class Passing {
     // was asked only in its main phases, at declare attackers and in an opponent's end step, so it could not cast
     // Savage Beating after blocks or flash in Venser on an opponent's main phase.
 
-    /** Whether the player passes since nothing of what it could do is worth doing just now. */
-    boolean passes(List<SpellAbility> options) {
-        return options.isEmpty() || isMyTurn() && (game.getStack().isEmpty() ? isTransition(options) : letsResolve(options));
+    /** Why the player passes though it could do this, or null if it is asked. */
+    String whyUnasked(List<SpellAbility> options) {
+        if (options.isEmpty()) {
+            return "passed: nothing to play";
+        }
+        if (!isMyTurn() || holds()) {
+            return null;
+        }
+        if (game.getStack().isEmpty()) {
+            return isTransition(options) ? "passed: a step of its own turn in which nothing it could do is better done (" + phase() + ")" : null;
+        }
+        return letsResolve(options) ? "passed: its own spell or ability on the stack, with nothing to do to it" : null;
     }
 
     /**
      * Auto-pass holding priority on your own stack when no opponent has anything on the stack and none of your
-     * options can target, copy, or redirect the stack. Keeps UPKEEP triggers (e.g. Sands of Time) and win-the-game
-     * triggers (e.g. Thassa's Oracle) interactive, and wakes immediately if any opponent responds.
+     * options can target, copy, or redirect the stack, unless the pilot said it holds priority. Keeps UPKEEP triggers (e.g.
+     * Sands of Time) and win-the-game triggers (e.g. Thassa's Oracle) interactive, and wakes immediately if any opponent responds.
      * In a puzzle to answer one's own spell may be what wins (Blasphemous Act, and in answer to it the end of one's own elf).
      */
     private boolean letsResolve(List<SpellAbility> options) {
@@ -360,9 +393,13 @@ final class Passing {
     /**
      * Auto-pass empty-stack own-turn transition steps (UPKEEP without top-of-library plays, DRAW before MAIN1,
      * COMBAT_BEGIN without Crew, post-damage combat steps before MAIN2) unless a phase-restricted play is available
-     * (e.g. Savage Beating, Ninjutsu). Non-empty stacks (upkeep/combat triggers, opponent responses) always wake up.
+     * (e.g. Savage Beating, Ninjutsu), there is mana that would be lost (firebending's lasts until end of combat), or a play is for
+     * creatures in combat (Maze of Ith). Non-empty stacks (upkeep/combat triggers, opponent responses) always wake up.
      */
     private boolean isTransition(List<SpellAbility> options) {
+        if (!ask.puzzle.everyMana && (player.getManaPool().totalMana() > 0 || options.stream().anyMatch(sa -> anyPart(sa, Passing::aimsAtCombat)))) {
+            return false;
+        }
         return switch (phase()) {
             case DRAW, COMBAT_DAMAGE, COMBAT_END -> true;
             case COMBAT_FIRST_STRIKE_DAMAGE -> !ask.puzzle.everyMana;
@@ -386,12 +423,41 @@ final class Passing {
 
     /** True if any playable option can target, copy, or redirect something on the stack, or is an ability of a card there
      *  (Lightning Storm: "activate only while this is on the stack"). */
-    private static boolean hasStackInteraction(List<SpellAbility> options) {
-        return options.stream().anyMatch(sa -> sa.getHostCard() != null && sa.getHostCard().isInZone(ZoneType.Stack) || anyPart(sa, part -> {
-            TargetRestrictions tgt = part.usesTargeting() ? part.getTargetRestrictions() : null;
-            return part.getApi() == ApiType.CopySpellAbility || part.getApi() == ApiType.ChangeTargets
-                    || tgt != null && tgt.getZone() != null && tgt.getZone().contains(ZoneType.Stack) && !Targets.onStack(part).isEmpty();
-        }));
+    private boolean hasStackInteraction(List<SpellAbility> options) {
+        return options.stream().anyMatch(sa -> sa.getHostCard() != null && sa.getHostCard().isInZone(ZoneType.Stack)
+                || anyPart(sa, Passing::actsOnStack) || entersToActOnStack(sa));
+    }
+
+    private static boolean actsOnStack(SpellAbility part) {
+        TargetRestrictions tgt = part.usesTargeting() ? part.getTargetRestrictions() : null;
+        return part.getApi() == ApiType.CopySpellAbility || part.getApi() == ApiType.ChangeTargets
+                || tgt != null && tgt.getZone() != null && tgt.getZone().contains(ZoneType.Stack) && !Targets.onStack(part).isEmpty();
+    }
+
+    /** A creature that does it as it enters: Dualcaster Mage, Naru Meha. Until 2026-12-25 only the spell's own text was looked at,
+     *  and the spell they were to copy had resolved before the pilot was asked anything. */
+    private boolean entersToActOnStack(SpellAbility sa) {
+        if (ask.puzzle.everyMana || !sa.isSpell() || sa.getHostCard() == null || !sa.getHostCard().isPermanent()) {
+            return false;
+        }
+        for (Trigger t : sa.getHostCard().getTriggers()) {
+            if (t.getMode() == TriggerType.ChangesZone && "Battlefield".equals(t.getParam("Destination")) && t.getParamOrDefault("ValidCard", "").contains("Self")) {
+                SpellAbility does = t.ensureAbility();
+                if (does != null) {
+                    does.setActivatingPlayer(player);
+                    if (anyPart(does, Passing::actsOnStack)) {
+                        return true;
+                    }
+                }
+            }
+        }
+        return false;
+    }
+
+    /** Whether it is for attacking or blocking creatures, and there is one: after combat it is too late. */
+    private static boolean aimsAtCombat(SpellAbility part) {
+        TargetRestrictions tgt = part.usesTargeting() ? part.getTargetRestrictions() : null;
+        return tgt != null && String.join(",", tgt.getValidTgts()).matches("(?s).*(attacking|blocking).*") && !Targets.of(part).isEmpty();
     }
 
     /** Whether it manipulates the top of the library before drawing (e.g. Mystical/Vampiric Tutor, Top, Brainstorm, Scry). */

@@ -53,7 +53,7 @@ final class Aiming {
         if (ask.forced(possible, min) && !mayRepeat) {
             return new ArrayList<>(possible); // "choose both" went to Forge's AI, which chose none, until 2026-12-25: Go Nuts! with teamwork did nothing
         }
-        return possible == null || possible.isEmpty() ? null : ask.alwaysAsked("chooseModeForAbility", () -> {
+        return possible == null || possible.isEmpty() ? null : ask.asked("chooseModeForAbility", () -> {
             Frame f = new Frame().ask(sourceName(sa), "Choose modes", null, min, offered.most());
             possible.forEach(mode -> f.option(clip(mode.getDescription(), 240)));
             f.facts.addProperty("repeats", mayRepeat);
@@ -70,7 +70,7 @@ final class Aiming {
      * Forge's AI aims.
      */
     Boolean aim(SpellAbility part) {
-        return part == null || !part.usesTargeting() || part.getTargetRestrictions() == null ? null : ask.alwaysAsked("chooseTargetsFor", () -> {
+        return part == null || !part.usesTargeting() || part.getTargetRestrictions() == null ? null : ask.asked("chooseTargetsFor", () -> {
             TargetRestrictions tgt = part.getTargetRestrictions();
             int min = tgt.getMinTargets(part.getHostCard(), part);
             int max = tgt.getMaxTargets(part.getHostCard(), part);
@@ -218,7 +218,7 @@ final class Aiming {
      */
     TargetChoices aimAnew(SpellAbility ability, Predicate<GameObject> filter, boolean optional) {
         SpellAbility part = Targets.unwrap(ability);
-        if (ask.off() || part == null || !part.usesTargeting() || part.getTargetRestrictions() == null || ask.inLoop("new targets")
+        if (ask.off() || part == null || !part.usesTargeting() || part.getTargetRestrictions() == null
                 || part.getTargets().size() == 0) {
             return null;
         }
@@ -274,7 +274,7 @@ final class Aiming {
                 return false;
             }
         }
-        if (ask.off() || !Targets.hasAny(copy) || ask.inLoop("a copy's targets")) {
+        if (ask.off() || !Targets.hasAny(copy)) {
             return false;
         }
         for (SpellAbility part = copy; part != null; part = part.getSubAbility()) {

@@ -68,6 +68,44 @@ final class Plays {
         return look.found;
     }
 
+    /** What the pilot was offered last, in which turn, and where each card was. */
+    private List<SpellAbility> offered = List.of();
+    private final Map<SpellAbility, ZoneType> offeredFrom = new IdentityHashMap<>();
+    private int offeredIn = -1;
+
+    void offered(List<SpellAbility> options) {
+        offered = List.copyOf(options);
+        offeredFrom.clear();
+        options.stream().filter(sa -> sa.getHostCard() != null && sa.getHostCard().getZone() != null)
+                .forEach(sa -> offeredFrom.put(sa, sa.getHostCard().getZone().getZoneType()));
+        offeredIn = game.getPhaseHandler().getTurn();
+    }
+
+    /**
+     * What else could be played before the player untaps, as this is paid for: what the pilot was offered beside it this turn, and
+     * what can be played at any time, also a counterspell with nothing to counter yet. Those that take no mana and tap nothing are
+     * left out: they stay possible whatever is tapped.
+     */
+    List<SpellAbility> besides(SpellAbility paid) {
+        List<SpellAbility> all = new ArrayList<>();
+        PhaseType phase = game.getPhaseHandler().getPhase();
+        if (offeredIn == game.getPhaseHandler().getTurn() && !(game.getPhaseHandler().isPlayerTurn(player) && phase.isAfter(PhaseType.MAIN2))) {
+            offered.stream().filter(sa -> offeredFrom.containsKey(sa) && sa.getHostCard().isInZone(offeredFrom.get(sa))).forEach(all::add);
+        }
+        for (SpellAbility sa : waysToPlay(availableCards())) {
+            if (sa.canPlay() && !sa.isForbidden(player) && (sa.isSpell() || hasTargets(sa) && !doesNothing(sa))) {
+                all.add(sa);
+            }
+        }
+        Set<String> seen = new HashSet<>();
+        Card casting = paid.isSpell() ? paid.getHostCard() : null;
+        String itself = key(paid);
+        all.removeIf(sa -> sa.isManaAbility() || sa.isLandAbility() || sa.getPayCosts() == null || sa.getHostCard().equals(casting)
+                || !sa.getPayCosts().hasManaCost() && !sa.getPayCosts().hasTapCost()
+                || key(sa).equals(itself) || !seen.add(Alike.key(sa.getHostCard()) + key(sa).replaceFirst("^\\d+", "")));
+        return all;
+    }
+
     /** The pilot chose this: if it does not work, it is not offered again where nothing has changed. */
     void tried(SpellAbility sa) {
         underway.tried.add(key(sa));
@@ -276,7 +314,8 @@ final class Plays {
             // worth more in the graveyard (2026-12-24)
             // and a land that hurts or feeds someone when it is tapped: at exactly 10 life an opponent's Adarkar
             // Wastes is an answer to Hidetsugu's Second Rite (2026-12-24)
-            return ManaAbilities.givesUpMore(ma) || ask.puzzle.everyMana && ManaAbilities.doesMore(ma)
+            // and one that taps other permanents: the pilot says which, and need not wait for something to pay (2026-12-25)
+            return ManaAbilities.givesUpMore(ma) || !ask.puzzle.everyMana && ManaAbilities.tapsOthers(ma) || ask.puzzle.everyMana && ManaAbilities.doesMore(ma)
                     || (ask.puzzle.everyMana || !found.isEmpty()) && ManaAbilities.sacrificesItself(ma);
         }
 

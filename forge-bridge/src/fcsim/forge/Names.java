@@ -37,7 +37,7 @@ final class Names {
      * The puzzle solver may name what any card in the game is called, for either side.
      */
     String card(SpellAbility sa, Predicate<ICardFace> fits, String message) {
-        return ask.asked("chooseCardName", "a card name", () -> {
+        return ask.asked("chooseCardName", () -> {
             List<String> names = new ArrayList<>(known(fits));
             boolean mayWrite = !ask.puzzle.lean;
             Frame f = new Frame();
@@ -95,7 +95,7 @@ final class Names {
 
     /** One of these. */
     String card(SpellAbility sa, List<ICardFace> faces, String message) {
-        ICardFace chosen = faces == null || faces.size() < 2 ? null : ask.asked("chooseCardName", "a card name", () -> {
+        ICardFace chosen = faces == null || faces.size() < 2 ? null : ask.asked("chooseCardName", () -> {
             Frame f = new Frame();
             faces.forEach(face -> f.option(face.getName()).addProperty("text", clip(face.getOracleText(), 200)));
             return ask.pickOne("choose_entity", f.ask(sourceName(sa), title(message), spellText(sa), 1, 1), faces);

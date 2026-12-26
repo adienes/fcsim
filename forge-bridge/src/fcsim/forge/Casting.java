@@ -62,8 +62,11 @@ final class Casting {
         underway.casting = sa.getHostCard();
         underway.givenUp = null;
         try {
-            if (!forge.playWithRollback(sa, aiming::aimAll)) {
+            underway.undone = !forge.playWithRollback(sa, aiming::aimAll);
+            if (underway.undone) {
                 ask.puzzle.undone = true;
+                // it is not offered again where nothing has changed; until 2026-12-25 the pilot was not told why it was gone
+                underway.tell(sourceName(sa) + " could not be " + (sa.isSpell() ? "cast" : "activated") + ", and that was taken back.");
             }
         } finally {
             underway.casting = null;
@@ -80,7 +83,7 @@ final class Casting {
     SpellAbility withOptionalCosts(SpellAbility sa) {
         sa.setActivatingPlayer(player);
         List<OptionalCostValue> costs = GameActionUtil.getOptionalCostValues(sa);
-        if (costs.isEmpty() || ask.inLoop("optional costs")) {
+        if (costs.isEmpty()) {
             return sa;
         }
         List<OptionalCostValue> paid = ask.some("choose_modes", sourceName(sa), "Choose the optional costs to pay, if any", spellText(sa),
@@ -176,7 +179,7 @@ final class Casting {
         if (values.isEmpty()) {
             return;
         }
-        Integer x = values.size() == 1 || ask.inLoop("X") ? null : ask.numberOf(sourceName(sa), "Choose X", spellText(sa), values);
+        Integer x = values.size() == 1 ? null : ask.numberOf(sourceName(sa), "Choose X", spellText(sa), values);
         sa.setXManaCostPaid(x != null ? x : values.get(values.size() - 1));
     }
 
@@ -185,7 +188,7 @@ final class Casting {
      * Null: Forge's AI says.
      */
     Integer timesToPay(SpellAbility sa, Cost cost, KeywordInterface keyword, String prompt, int max) {
-        if (ask.off() || max <= 0 || ask.inLoop("how often to pay a keyword's cost")) {
+        if (ask.off() || max <= 0) {
             return null;
         }
         // Forge passes no real limit (Integer.MAX_VALUE). Until 2026-12-25 the limit was all the mana there is, the spell's own
@@ -205,7 +208,7 @@ final class Casting {
     /** What is spliced onto a spell: Forge's AI added all that it liked of what could be paid for, unasked, until 2026-12-24.
      *  Null: Forge's AI says. */
     List<Card> splice(SpellAbility sa, List<Card> cards) {
-        if (ask.off() || underway.casting == null || ask.inLoop("what to splice")) {
+        if (ask.off() || underway.casting == null) {
             return null;
         }
         List<Card> payable = new ArrayList<>();
@@ -229,7 +232,7 @@ final class Casting {
             return ai;
         }
         int most = Math.min(grave.size(), generic);
-        List<Card> chosen = ask.asked("chooseCardsToDelve", "the cards to delve", () ->
+        List<Card> chosen = ask.asked("chooseCardsToDelve", () ->
                 ask.cards(underway.casting.getName(), "Delve: exile up to " + most + " card(s) from your graveyard, each "
                         + "paying {1}", "The generic mana you do not delve is paid with mana; Forge's AI would exile " + ai.size() + ".",
                         grave, 0, most, false));
@@ -267,7 +270,7 @@ final class Casting {
      * Null: Forge's AI chooses.
      */
     Map<Card, ManaCostShard> tapFor(ManaCost cost, CardCollectionView untapped, boolean artifacts, boolean creatures, Integer most) {
-        if (ask.off() || underway.casting != null && ask.inLoop("what to tap for the cost")) {
+        if (ask.off()) {
             return null;
         }
         boolean colors = creatures && !artifacts;

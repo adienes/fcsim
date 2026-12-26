@@ -65,28 +65,7 @@ final class Questions {
         return puzzle.muted || game.isSimulationCopy() || game.isGameOver();
     }
 
-    /**
-     * While a loop the pilot started runs, Forge's AI makes the choices inside it, so that a loop of a hundred steps is
-     * not a hundred questions: the pilot chose the loop. Each such choice is counted with what it was.
-     */
-    boolean inLoop(String what) {
-        if (underway.looping) {
-            seat.fellBack("loop: Forge's AI chooses " + what + " inside the pilot's loop");
-        }
-        return underway.looping;
-    }
-
-    /** What the pilot is asked in `question`, which is also what Forge's AI chooses inside a loop. */
     <T> T asked(String what, Callable<T> question) {
-        return asked(what, what, question);
-    }
-
-    <T> T asked(String what, String inLoop, Callable<T> question) {
-        return off() || inLoop(inLoop) ? null : guarded(what, question);
-    }
-
-    /** What the pilot is asked inside its loops too. */
-    <T> T alwaysAsked(String what, Callable<T> question) {
         return off() ? null : guarded(what, question);
     }
 
@@ -105,13 +84,23 @@ final class Questions {
         return !off() && choices != null && !choices.isEmpty() && choices.size() <= min;
     }
 
+    private static final String IN_LOOP = "(This comes up inside your loop: what you answer is done again in each later pass, and you are asked again only where it can't be.)";
+    private static final String REPEATED = "in a loop: answered as the pilot did in an earlier pass";
+
     // ---- One question ------------------------------------------------------------------------------------------------
 
     List<Integer> choose(String kind, Frame f) {
         if (puzzle.opening != null && puzzle.opening.answers(this, kind)) {
             return puzzle.opening.choose(f, game);
         }
-        JsonObject answer = send(kind, f.json());
+        Repeats repeats = underway.repeats;
+        String key = repeats == null ? null : repeats.key(kind, f.question());
+        List<Integer> again = repeats == null ? null : repeats.again(key, f);
+        if (again != null) {
+            seat.did(REPEATED);
+            return again;
+        }
+        JsonObject answer = send(kind, (repeats == null ? f : f.also(IN_LOOP)).json());
         if (answer == null) {
             return null;
         }
@@ -122,6 +111,9 @@ final class Questions {
         }
         List<Integer> out = new ArrayList<>();
         answer.getAsJsonArray("choices").forEach(i -> out.add(i.getAsInt()));
+        if (repeats != null) {
+            repeats.note(key, f, out);
+        }
         written = answer.has("name") && answer.get("name").isJsonPrimitive() ? answer.get("name").getAsString().trim() : "";
         return out;
     }
@@ -323,7 +315,15 @@ final class Questions {
         if ((long) max - min + 1 <= Frame.MAX_LISTED_NUMBERS) {
             return listedNumber(source, title, description, IntStream.rangeClosed(min, max).boxed().toList());
         }
-        JsonObject answer = send("choose_number", Frame.number(source, title, description, min, max));
+        Repeats repeats = underway.repeats;
+        String key = repeats == null ? null : repeats.key("choose_number", source + "|" + title);
+        Integer again = repeats == null ? null : repeats.number(key, min, max);
+        if (again != null) {
+            seat.did(REPEATED);
+            return again;
+        }
+        String said = repeats == null ? description : (description == null ? "" : description + " ") + IN_LOOP;
+        JsonObject answer = send("choose_number", Frame.number(source, title, said, min, max));
         if (answer == null) {
             return null;
         }
@@ -336,6 +336,9 @@ final class Questions {
         if (v < min || v > max) {
             seat.fellBack("bridge: choose_number: " + v + " is outside " + min + " to " + max);
             return null;
+        }
+        if (repeats != null) {
+            repeats.note(key, v);
         }
         return v;
     }

@@ -109,7 +109,7 @@ final class Combats {
         List<Card> able = attacking.getCreaturesInPlay().stream()
                 .filter(c -> CombatUtil.canAttack(c) && defenders.anyMatch(d -> CombatUtil.canAttack(c, d))).toList();
         if (able.isEmpty()) {
-            ask.seat.passedUnasked();
+            ask.seat.passedUnasked("no attackers: none can attack");
             return true;
         }
         return Boolean.TRUE.equals(ask.guarded("declareAttackers", () -> declareAttack(able, defenders, combat)));
@@ -193,7 +193,7 @@ final class Combats {
         }
         List<Card> able = defender.getCreaturesInPlay().stream().filter(c -> CombatUtil.canBlockAtLeastOne(c, incoming)).toList();
         if (able.isEmpty()) {
-            ask.seat.passedUnasked();
+            ask.seat.passedUnasked("no blockers: none can block");
             return true;
         }
         return Boolean.TRUE.equals(ask.guarded("declareBlockers", () -> declareBlocks(defender, able, incoming, combat)));
@@ -299,7 +299,7 @@ final class Combats {
     Map<Card, Integer> divideDamage(Card attacker, CardCollectionView blockers, int damage, GameEntity defender) {
         boolean trample = defender != null && attacker.hasKeyword(Keyword.TRAMPLE);
         int recipients = (blockers != null ? blockers.size() : 0) + (trample ? 1 : 0);
-        return recipients < 2 || damage <= 0 ? null : ask.asked("assignCombatDamage", "combat damage assignment", () -> {
+        return recipients < 2 || damage <= 0 ? null : ask.asked("assignCombatDamage", () -> {
             List<Card> list = new ArrayList<>(blockers);
             // in one order, however the blocks were declared: a recorded line did not fit when it was another (PS_GRN4, 2026-12-25)
             list.sort(Comparator.comparing((Card b) -> ask.labels.entity(b)).thenComparing(Card::getId));
@@ -352,7 +352,7 @@ final class Combats {
     /** Whose damage a shield takes that is too small for all of it (Harm's Way under Cave-In): the pilot says for each but the
      *  last. Null: Forge's AI does. */
     Map<GameEntity, Integer> divideShield(Card source, Map<GameEntity, Integer> affected, int shield) {
-        if (ask.off() || ask.inLoop("division of a shield")) {
+        if (ask.off()) {
             return null;
         }
         List<GameEntity> list = new ArrayList<>(affected.keySet());

@@ -102,10 +102,11 @@ public final class LlmPlayerController extends PlayerControllerAi {
         XCosts xs = new XCosts(player, payable);
         this.aiming = new Aiming(ask, payable, this);
         this.casting = new Casting(ask, xs, aiming, this);
-        this.mana = new ManaChoices(ask, payable);
         Plays plays = new Plays(ask, payable, xs);
+        this.mana = new ManaChoices(ask, payable, new Sparing(ask, plays, payable));
+        ManaMaking making = new ManaMaking(ask);
         this.passing = new Passing(ask);
-        this.priority = new Priority(ask, plays, passing, new Loops(ask, plays, passing, mana, this), mana, casting);
+        this.priority = new Priority(ask, plays, passing, new Loops(ask, plays, passing, making, this), making, casting);
         this.combats = new Combats(ask);
         this.moves = new CardMoves(ask, this::reveal);
         this.triggers = new Triggers(ask);
@@ -115,7 +116,9 @@ public final class LlmPlayerController extends PlayerControllerAi {
     /** What makes another player's decisions for this seat: its questions are about that player, and go to this seat's pilot. */
     LlmPlayerController decidingFor(Player controlled) {
         Questions own = controlled.getController() instanceof LlmPlayerController llm ? llm.ask : null;
-        return new LlmPlayerController(controlled, getLobbyPlayer(), ask.about(controlled, own));
+        LlmPlayerController deciding = new LlmPlayerController(controlled, getLobbyPlayer(), ask.about(controlled, own));
+        deciding.passing.asksInUpkeep = passing.asksInUpkeep;
+        return deciding;
     }
 
     /** In a puzzle that begins in the upkeep, that step is one to act in like any other. */
@@ -148,7 +151,7 @@ public final class LlmPlayerController extends PlayerControllerAi {
 
     @Override
     public boolean mulliganKeepHand(Player firstPlayer, int cardsToReturn) {
-        Boolean keep = ask.alwaysAsked("mulligan", () -> {
+        Boolean keep = ask.asked("mulligan", () -> {
             Frame f = new Frame();
             f.option(cardsToReturn > 0
                     ? "Keep this hand, then put " + cardsToReturn + " of its cards on the bottom of your library"
@@ -162,7 +165,7 @@ public final class LlmPlayerController extends PlayerControllerAi {
 
     @Override
     public CardCollectionView tuckCardsViaMulligan(CardCollectionView hand, int cardsToReturn) {
-        List<Card> chosen = cardsToReturn <= 0 || hand.size() <= cardsToReturn ? null : ask.alwaysAsked("mulligan_bottom", () -> {
+        List<Card> chosen = cardsToReturn <= 0 || hand.size() <= cardsToReturn ? null : ask.asked("mulligan_bottom", () -> {
             Frame f = new Frame();
             hand.forEach(c -> ask.labels.cardOption(f, c, false));
             String title = "Put " + cardsToReturn + " card(s) from your hand on the bottom of your library";
@@ -174,7 +177,7 @@ public final class LlmPlayerController extends PlayerControllerAi {
     /** What to do with cards in the opening hand that may act before the game (Leyline, Chancellor, Gemstone Caverns). */
     @Override
     public List<SpellAbility> chooseSaToActivateFromOpeningHand(List<SpellAbility> usable) {
-        List<SpellAbility> chosen = usable == null || usable.isEmpty() ? null : ask.alwaysAsked("chooseSaToActivateFromOpeningHand", () ->
+        List<SpellAbility> chosen = usable == null || usable.isEmpty() ? null : ask.asked("chooseSaToActivateFromOpeningHand", () ->
                 ask.some("choose_cards", "", "Before the game: choose which of these to use", null, usable,
                         sa -> sourceName(sa) + ": " + clip(sa.getDescription(), 220), 0, usable.size()));
         return chosen != null ? chosen : super.chooseSaToActivateFromOpeningHand(usable);
@@ -290,14 +293,14 @@ public final class LlmPlayerController extends PlayerControllerAi {
         if (!ask.off() && sa.getApi() != ApiType.Charm && !Targets.hasAny(sa)) {
             return super.prepareSingleSa(host, sa, true);
         }
-        Boolean ready = ask.asked("prepareSingleSa", "the modes and targets of a trigger", () -> aiming.ready(sa));
+        Boolean ready = ask.asked("prepareSingleSa", () -> aiming.ready(sa));
         return ready != null ? ready : super.prepareSingleSa(host, sa, isMandatory);
     }
 
     /** An ability resolved without the stack (a replacement effect's, an opening hand's): the pilot aims it. */
     @Override
     public void playSpellAbilityNoStack(SpellAbility effectSA, boolean canSetupTargets) {
-        if (ask.off() || !canSetupTargets || !Targets.hasAny(effectSA) || ask.inLoop("the targets of an ability without the stack")) {
+        if (ask.off() || !canSetupTargets || !Targets.hasAny(effectSA)) {
             super.playSpellAbilityNoStack(effectSA, canSetupTargets);
             return;
         }
@@ -435,7 +438,7 @@ public final class LlmPlayerController extends PlayerControllerAi {
         if (!isOptional && ask.forced(sourceList, min)) {
             return new CardCollection(sourceList);
         }
-        List<Card> chosen = sourceList == null || sourceList.isEmpty() ? null : ask.asked("chooseCardsForEffect", "cards for an effect", () ->
+        List<Card> chosen = sourceList == null || sourceList.isEmpty() ? null : ask.asked("chooseCardsForEffect", () ->
                 ask.cards(sa, or(title, "Choose cards"), sourceList, isOptional ? 0 : min, max));
         return chosen != null ? new CardCollection(chosen) : super.chooseCardsForEffect(sourceList, sa, title, min, max, isOptional, params);
     }
@@ -520,7 +523,7 @@ public final class LlmPlayerController extends PlayerControllerAi {
                                                                   DelayedReveal delayedReveal, SpellAbility sa, String title,
                                                                   Player targetedPlayer, Map<String, Object> params) {
         boolean forced = ask.forced(optionList, min);
-        if (ask.off() || optionList == null || optionList.isEmpty() || !forced && ask.inLoop("players or cards for an effect")) {
+        if (ask.off() || optionList == null || optionList.isEmpty()) {
             return super.chooseEntitiesForEffect(optionList, min, max, delayedReveal, sa, title, targetedPlayer, params);
         }
         if (delayedReveal != null) {
@@ -588,12 +591,9 @@ public final class LlmPlayerController extends PlayerControllerAi {
     public CardCollection chooseCardsToDiscardFrom(Player p, SpellAbility sa, CardCollection validCards,
                                                    int min, int max, DelayedReveal delayedReveal) {
         boolean any = validCards != null && !validCards.isEmpty();
-        if (ask.underway.looping && player.equals(p) && any && min > 0) {
-            return Loops.discards(validCards, min);
-        }
         // the pilot's own discards, and an opponent's that it chooses (Thoughtseize, Duress): until 2026-12-16 Forge's AI
         // chose from an opponent's hand
-        List<Card> chosen = !any || validCards.size() <= min && min >= max ? null : ask.alwaysAsked("chooseCardsToDiscardFrom", () ->
+        List<Card> chosen = !any || validCards.size() <= min && min >= max ? null : ask.asked("chooseCardsToDiscardFrom", () ->
                 ask.cards(sa, "Choose " + min + (max > min ? " to " + max : "") + " card(s) to discard"
                         + (player.equals(p) ? "" : " from " + p.getName() + "'s hand"), validCards, min, max));
         return chosen != null && chosen.size() >= min ? new CardCollection(chosen)
@@ -627,7 +627,7 @@ public final class LlmPlayerController extends PlayerControllerAi {
      *  spell): until 2026-12-16 the first spell was taken. */
     @Override
     public SpellAbility getAbilityToPlay(Card hostCard, List<SpellAbility> abilities, ITriggerEvent triggerEvent) {
-        SpellAbility way = abilities == null || abilities.size() < 2 ? null : ask.asked("getAbilityToPlay", "which way to play a card", () ->
+        SpellAbility way = abilities == null || abilities.size() < 2 ? null : ask.asked("getAbilityToPlay", () ->
                 ask.pickOne("choose_entity", ask.playLabels.options(abilities).ask(hostCard != null ? hostCard.getName() : "",
                         "Choose how to play this card", null, 1, 1), abilities));
         return way != null ? way : super.getAbilityToPlay(hostCard, abilities, triggerEvent);
@@ -715,7 +715,7 @@ public final class LlmPlayerController extends PlayerControllerAi {
     /** Which kind of counter, when an effect lets this seat choose. */
     @Override
     public CounterType chooseCounterType(List<CounterType> options, SpellAbility sa, String prompt, Map<String, Object> params) {
-        CounterType chosen = options == null || options.size() < 2 ? null : ask.asked("chooseCounterType", "a kind of counter", () ->
+        CounterType chosen = options == null || options.size() < 2 ? null : ask.asked("chooseCounterType", () ->
                 ask.one("choose_entity", sourceName(sa), or(prompt, 200, "Choose a kind of counter"), spellText(sa), options, CounterType::getName));
         return chosen != null ? chosen : super.chooseCounterType(options, sa, prompt, params);
     }
@@ -733,7 +733,7 @@ public final class LlmPlayerController extends PlayerControllerAi {
 
     @Override
     public int chooseNumber(SpellAbility sa, String title, List<Integer> values, Player targetedPlayer) {
-        Integer n = values == null || values.size() <= 1 ? null : ask.asked("chooseNumber(list)", "chooseNumber", () ->
+        Integer n = values == null || values.size() <= 1 ? null : ask.asked("chooseNumber(list)", () ->
                 ask.listedNumber(sourceName(sa), or(title, "Choose a number"), spellText(sa), values));
         return n != null ? n : super.chooseNumber(sa, title, values, targetedPlayer);
     }
@@ -752,7 +752,7 @@ public final class LlmPlayerController extends PlayerControllerAi {
     /** A two-way choice an effect gives (odd or even, heads or tails, tap or untap...). */
     @Override
     public boolean chooseBinary(SpellAbility sa, String question, BinaryChoiceType kindOfChoice, Boolean defaultVal) {
-        if (ask.off() || kindOfChoice == null || ask.inLoop("a two-way choice")) {
+        if (ask.off() || kindOfChoice == null) {
             return super.chooseBinary(sa, question, kindOfChoice, defaultVal);
         }
         String[] labels = switch (kindOfChoice) {
@@ -857,7 +857,7 @@ public final class LlmPlayerController extends PlayerControllerAi {
         if (play != null && !Targets.canCast(cardToShow, player)) {
             return false;
         }
-        Boolean yes = ask.asked("confirmAction", "a yes-or-no question", () -> {
+        Boolean yes = ask.asked("confirmAction", () -> {
             if (play != null) {
                 Frame f = new Frame();
                 ask.playLabels.offer(f, cardToShow, play, params);
@@ -882,7 +882,7 @@ public final class LlmPlayerController extends PlayerControllerAi {
         if (!ask.off() && wrapper != null && (wrapper.isMandatory() || PlayLabels.playEffect(wrapper) != null)) {
             return true;
         }
-        Boolean yes = wrapper == null ? null : ask.asked("confirmTrigger", "whether to use an optional trigger", () ->
+        Boolean yes = wrapper == null ? null : ask.asked("confirmTrigger", () ->
                 ask.yesNo(sourceName(wrapper), "Use this optional triggered ability", shortText(wrapper, 260), "Yes: put it on the stack", "No: skip it"));
         return yes != null ? yes : super.confirmTrigger(wrapper);
     }
@@ -890,7 +890,7 @@ public final class LlmPlayerController extends PlayerControllerAi {
     /** Whether to apply an optional replacement ("you may"), asked as it would apply. */
     @Override
     public boolean confirmReplacementEffect(ReplacementEffect replacementEffect, SpellAbility effectSA, GameEntity affected, String question) {
-        if (ask.off() || ask.inLoop("an optional replacement")) {
+        if (ask.off()) {
             return super.confirmReplacementEffect(replacementEffect, effectSA, affected, question);
         }
         Card host = replacementEffect != null ? replacementEffect.getHostCard() : null;
@@ -903,7 +903,7 @@ public final class LlmPlayerController extends PlayerControllerAi {
     @Override
     public ReplacementEffect chooseSingleReplacementEffect(List<ReplacementEffect> possibleReplacers) {
         ReplacementEffect first = possibleReplacers == null || possibleReplacers.size() < 2 ? null
-                : ask.asked("chooseSingleReplacementEffect", "which replacement applies first", () ->
+                : ask.asked("chooseSingleReplacementEffect", () ->
                 ask.one("choose_entity", "", "Choose the replacement effect to apply first", null, possibleReplacers,
                         re -> (re.getHostCard() != null ? re.getHostCard().getName() + ": " : "") + clip(re.getDescription(), 220)));
         return first != null ? first : super.chooseSingleReplacementEffect(possibleReplacers);
@@ -912,7 +912,7 @@ public final class LlmPlayerController extends PlayerControllerAi {
     /** Whether to use an optional static ability ("you may have ... enter as a copy"), asked as it would apply. */
     @Override
     public boolean confirmStaticApplication(Card hostCard, PlayerActionConfirmMode mode, String message, String logic) {
-        if (ask.off() || ask.inLoop("an optional static ability")) {
+        if (ask.off()) {
             return super.confirmStaticApplication(hostCard, mode, message, logic);
         }
         Boolean yes = ask.yesNo(hostCard != null ? hostCard.getName() : "", "Yes or no", clip(message, 260), "Yes", "No");
