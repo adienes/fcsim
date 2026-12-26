@@ -15,7 +15,7 @@ from ...files import read_lines
 from ..engine.pool import WorkerPool
 from ..engine.worker import ForgeWorker
 from ..seat.pilots import BROKE_THE_RULES, SeatAgent
-from .answers import Sorted, TooWide, said
+from .answers import Sorted, said
 from .play import pilot_of
 from .position import board_of
 from .runs import in_parallel
@@ -30,7 +30,7 @@ class Defender:
 
     def __init__(self, worker: ForgeWorker, puzzle: Mapping, *, games: int = 400, seconds: float = 60.0) -> None:
         self.search = Search(worker, board_of(puzzle["position"]), puzzle["position"]["names"].index(puzzle["to_move"]),
-                             max_runs=10**9, max_seconds=math.inf, offer_mana=True)
+                             max_runs=10**9, max_seconds=math.inf, offer_mana=True, proof=False)
         self.games, self.seconds = games, seconds
 
     def ranked(self, way: tuple[dict, ...], frame: Mapping) -> list[tuple[str, bool | None]]:
@@ -51,7 +51,7 @@ class Defender:
                 values = [t if isinstance(t, bool) or t is None else nodes[t].value for t in node.then]
             else:
                 values = self.search.settle_all(key, max(40, self.games // max(1, len(node.replies))))
-        except (OutOfBudget, TooWide):
+        except OutOfBudget:
             return []
         finally:
             self.search.allow(math.inf)

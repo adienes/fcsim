@@ -977,6 +977,48 @@ def test_what_could_not_be_decided_is_told_apart_from_what_wins(worker, tmp_path
     assert measure(search, None).told()["unsure"] == 0
 
 
+def test_where_there_are_too_many_blocks_a_defender_tries_some():
+    """Three attempts of Haiku's were not judged: its attack could be blocked in more ways than a proof may leave out (2026-12-26)."""
+    import random
+
+    from fcsim.forge.puzzles.answers import TooWide, answers, said
+
+    def ask(r: random.Random) -> dict:
+        blockers, attackers = [f"Bear {n} 2/2" for n in range(8)], [f"Wolf {n} 3/3" for n in range(5)]
+        for some in (blockers, attackers):
+            r.shuffle(some)
+        return {"decision": "declare_blockers", "title": "", "groups": [{"group": n, "label": b} for n, b in enumerate(blockers)],
+                "options": [{"group": n, "label": does} for n in range(8) for does in ["Don't block", *(f"Block {a} (attacking you)" for a in attackers)]]}
+
+    first, second = (ask(random.Random(n)) for n in range(2))
+    with pytest.raises(TooWide):
+        answers(first, mine=False, most=120)
+    ways = answers(first, mine=False, most=120, proof=False)
+    words = [said(first, way) for way in ways]
+    assert words == [said(second, way) for way in answers(second, mine=False, most=120, proof=False)], "the same in whatever order they are listed"
+    assert len(words) == len(set(words)) <= 120 and all(o["group"] == n for way in ways for n, i in enumerate(way["choices"]) for o in [first["options"][i]])
+    blocked = [sum(word.count(f": Block Wolf {n}") > 0 for n in range(5)) for word in words]
+    assert blocked[0] == 5 and blocked[-1] == 0 and blocked.count(1) >= 30
+
+
+def test_an_attack_into_a_crowd_is_judged(worker, helper):
+    names = ("Grizzly Bears", "Silvercoat Lion", "Walking Corpse", "Horned Turtle", "Wind Drake", "Hill Giant", "Centaur Courser", "Llanowar Elves")
+    crowd = ";".join(names)
+    puzzle = {"id": "crowd", "to_move": "Me", "commander": ["Krenko, Mob Boss"], "shown": {"hands": True, "library": False},
+              "position": _position({"battlefield": crowd}, {"life": 1, "battlefield": crowd}) | {"round": 6}}
+
+    class Model:
+        model, effort = "fake", None
+
+        def ask(self, system: str, prompt: str, schema=None):
+            rows = re.findall(r"^\s*\[(\d+)\] (.*)$", prompt.split("OPTIONS:")[1], re.M)
+            attacks = [int(i) for i, label in rows if label.startswith("Attack")]
+            return Reply(text="", data={"choices": attacks or [next((int(i) for i, label in rows if "combat" in label), int(rows[0][0]))], "why": ""}, seconds=0.0, cost_usd=0.0)
+
+    row = attempt(worker, helper, puzzle, Model)
+    assert row["solved"] is False and any(did.count(": Block ") == 8 for did in row["games"][0]["opponents"]), row
+
+
 def test_blockers_that_are_alike_are_counted_once_and_no_block_is_left_out():
     """Three alike and two alike, with seven things each may do, were 16,807 ways to block and given up as too many (Pauper Puzzles 11, 2026-12-25)."""
     import random

@@ -39,15 +39,18 @@ class Search:
     spells, abilities and lands; attacks are free. `doings`: the most the opponents may do, each a play or a creature that blocks;
     what wins against one is not always won. `hints`: cards said to be part of a win, what names one being tried first. `lines`:
     ways to win, how to go on when the opponents interrupt one. A position whose win needs mana that floats says so itself;
-    `offer_mana` has Forge offer it whether or not the search would use it."""
+    `offer_mana` has Forge offer it whether or not the search would use it. Without `proof` it looks for a good defence, and of
+    more answers than can be tried it tries some."""
 
     def __init__(self, worker: ForgeWorker, position: Mapping, solver: int, *, max_runs: int = 40_000, max_seconds: float = 600.0,
                  seed: int = 1, offer_mana: bool = False, combats: int = MOST_COMBATS, replies: int = MOST_REPLIES, plays: int | None = None,
-                 doings: int | None = None, hints: frozenset[str] = frozenset(), lines: Sequence[Callable[[], Guide]] = ()) -> None:
+                 doings: int | None = None, hints: frozenset[str] = frozenset(), lines: Sequence[Callable[[], Guide]] = (),
+                 proof: bool = True) -> None:
         self.worker, self.position, self.solver, self.seed = worker, position, solver, seed
         self.by_hand = bool(position.get("tap_by_hand"))
         self.offer_mana = offer_mana or self.by_hand
         self.combats, self.replies, self.plays, self.doings, self.hints, self.lines = combats, replies, plays, doings, hints, lines
+        self.proof = proof
         self.max_runs, self.runs = max_runs, 0
         self.tree = Tree()
         self.strays: list[tuple[tuple[dict, ...], tuple[dict, ...]]] = []  # two ways to positions taken for one, after which the same answer led to two (`told_apart`)
@@ -63,7 +66,8 @@ class Search:
 
     def choices(self, frame: dict, mine: bool) -> list[dict]:
         """The answers to a question that are tried."""
-        ways = answers(frame, mine=mine, combats=self.combats, by_hand=self.by_hand and mine, most=self.replies if mine else max(self.replies, MOST_ANSWERED))
+        ways = answers(frame, mine=mine, combats=self.combats, by_hand=self.by_hand and mine, most=self.replies if mine else max(self.replies, MOST_ANSWERED),
+                       proof=self.proof)
         if mine and self.plays is not None and frame.get("ordered") and frame.get("min") == len(frame["options"]):
             # the order of my own triggers seldom matters, and each doubled all that came after it: at first only what a line says
             ways = [w for i, w in enumerate(ways) if i == 0 or (True, hash(said(frame, w))) in self.tree.luck]

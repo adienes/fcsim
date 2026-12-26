@@ -5,6 +5,7 @@ from __future__ import annotations
 import itertools
 import json
 import math
+import random
 import re
 from collections.abc import Iterator, Mapping
 
@@ -92,15 +93,53 @@ def as_done(did: list[tuple[str, str]]) -> str:
     return json.dumps(sorted((NUMBERED.sub("", what), sorted(who)) for what, who in on.items()))
 
 
-def answers(frame: Mapping, *, mine: bool, combats: int = MOST_COMBATS, by_hand: bool = False, most: int = MOST_REPLIES) -> list[dict]:
+def some_fights(frame: Mapping, per: list[list[int]], most: int) -> list[dict]:
+    """At most `most` ways to block, or to attack, where there are too many to try: a third with an attacker for each as far as
+    they go round, a third drawn at random, then one creature alone, and nobody. The same ones in whatever order the options
+    are listed. `per`: what each creature may do, to stay out of it being the last."""
+    options, rng = frame["options"], random.Random(0)
+    label = [frame["groups"][n]["label"] for n in range(len(per))]
+    does = [sorted(may[:-1], key=lambda i: options[i]["label"]) for may in per]
+    who = sorted(range(len(per)), key=lambda n: (label[n], [options[i]["label"] for i in does[n]]))
+    out = [may[-1] for may in per]
+    found: dict[str, dict] = {}
+
+    def add(did: Mapping[int, int]) -> None:
+        way = [did.get(n, out[n]) for n in range(len(per))]
+        found.setdefault(as_done([(label[n], options[i]["label"]) for n, i in enumerate(way)]), {"choices": way})
+
+    for _ in range(most):  # two that come out alike are one
+        if len(found) >= most // 3:
+            break
+        did: dict[int, int] = {}
+        for n in rng.sample(who, len(who)):
+            taken = {options[i]["label"] for i in did.values()}
+            if free := [i for i in does[n] if options[i]["label"] not in taken]:
+                did[n] = rng.choice(free)
+        add(did)
+    for _ in range(most):
+        if len(found) >= 2 * most // 3:
+            break
+        add({n: rng.choice([*does[n], out[n]]) for n in who})
+    alone = [(n, i) for n in who for i in does[n]]
+    for n, i in rng.sample(alone, min(len(alone), most - len(found) - 1)):
+        add({n: i})
+    add({})
+    return list(found.values())
+
+
+def answers(frame: Mapping, *, mine: bool, combats: int = MOST_COMBATS, by_hand: bool = False, most: int = MOST_REPLIES,
+            proof: bool = True) -> list[dict]:
     """The different answers to a question, those likeliest to matter first. For the player to move, too many are thinned out (a
-    win among them is still a win); for an opponent that would prove nothing, so it is `TooWide`. `by_hand`: also lands
-    tapped for their mana with nothing to pay yet, which are otherwise left to Forge's payer."""
+    win among them is still a win); for an opponent that would prove nothing, so it is `TooWide`, unless this is no `proof`: who
+    defends in play needs a good answer, not every one. `by_hand`: also lands tapped for their mana with nothing to pay yet,
+    which are otherwise left to Forge's payer."""
+    thin = mine or not proof
     if "number_min" in frame:
         lo, hi = frame["number_min"], frame["number_max"]  # up to 2**31: never written out
         if hi - lo < most:
             return [{"number": n} for n in range(hi, lo - 1, -1)]
-        if not mine:
+        if not thin:
             raise TooWide(frame.get("title", ""))
         return [{"number": n} for n in (*range(hi, hi - most // 2, -1), *range(lo, lo + most // 2))]
     options = frame["options"]
@@ -116,6 +155,8 @@ def answers(frame: Mapping, *, mine: bool, combats: int = MOST_COMBATS, by_hand:
         for n, (g, may) in enumerate(zip(frame["groups"], per, strict=True)):
             alike.setdefault((g["label"], *(options[i]["label"] for i in may)), []).append(n)
         if math.prod(math.comb(len(per[who[0]]) + len(who) - 1, len(who)) for who in alike.values()) > 12 * combats and not mine:
+            if thin:
+                return some_fights(frame, per, most)
             raise TooWide(frame["decision"])
         shares = itertools.product(*(itertools.combinations_with_replacement(range(len(per[who[0]])), len(who)) for who in alike.values()))
         distinct: dict[str, dict] = {}
@@ -124,6 +165,8 @@ def answers(frame: Mapping, *, mine: bool, combats: int = MOST_COMBATS, by_hand:
             way = [does[n] for n in range(len(per))]
             distinct.setdefault(as_done([(g["label"], options[i]["label"]) for g, i in zip(frame["groups"], way, strict=True)]), {"choices": way})
             if len(distinct) > combats:
+                if thin:
+                    return some_fights(frame, per, most)
                 raise TooWide(frame["decision"])
         return list(distinct.values())[: most if mine else None]
     if frame["decision"] == "choose_action":
@@ -135,17 +178,17 @@ def answers(frame: Mapping, *, mine: bool, combats: int = MOST_COMBATS, by_hand:
     room = [min(hi, o.get("copies", once)) if frame.get("repeats") else 1 for o in options]
     if frame.get("ordered"):  # until 2026-12-24 an opponent's four triggers, or two alike and a third, were put in one order only
         ways = list(itertools.islice((way for n in range(min(hi, sum(room)), lo - 1, -1) for way in orders(options, room, n)), 5_000))
-        if len(ways) > most and not mine:
+        if len(ways) > most and not thin:
             raise TooWide(frame.get("title", ""))
         few = 6 if lo == sum(room) and most <= MOST_REPLIES else most  # a search tries few orders of its own triggers; a line may name any
-        return [{"choices": way} for way in (spread(ways, few) if mine else ways)]
+        return [{"choices": way} for way in (spread(ways, few) if thin else ways)]
     ways = [way for n in range(min(hi, sum(room)), lo - 1, -1) for way in itertools.islice(picks(options, room, n), 20_000)]
     if "least" in frame:  # creatures to crew with: all of them, or none that is not needed
         worth = [sum(options[i]["worth"] for i in way) for way in ways]
         ways = [way for way, all_told in zip(ways, worth, strict=True) if all_told >= frame["least"]
                 and (way == ways[0] or all(all_told - options[i]["worth"] < frame["least"] for i in way))]
     if len(ways) > most:
-        if not mine:
+        if not thin:
             raise TooWide(frame.get("title", ""))
         # until 2026-12-24 these were the first ones, so of eight mana no more than six could be red, and no one discarded nothing
         ways = spread(ways, most)
