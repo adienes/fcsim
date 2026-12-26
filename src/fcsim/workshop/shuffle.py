@@ -7,6 +7,7 @@ results say how a deck's mana behaves under that policy, not how a thoughtful pi
 from __future__ import annotations
 
 import random
+from collections.abc import Iterable
 from dataclasses import dataclass
 from statistics import median
 
@@ -30,6 +31,8 @@ POLICY = (
     "color of a hybrid symbol). Sources are not matched to costs exactly, so multicolor costs read slightly easy.",
 )
 
+_Pips = tuple[tuple[frozenset[str], int], ...]  # (the colors that pay a symbol, how many such symbols)
+
 
 @dataclass(frozen=True)
 class SimCard:
@@ -37,7 +40,7 @@ class SimCard:
     name: str
     kind: str  # land, flex (modal land face), rock, dork, ramp_spell or other
     mana_value: int
-    pips: tuple[tuple[frozenset[str], int], ...]  # (the colors that pay a symbol, how many such symbols)
+    pips: _Pips
     colors: frozenset[str]
     amount: int
     tapped: bool
@@ -67,7 +70,7 @@ class SimCard:
                    tapped=always_enters_tapped(played.oracle_text, played.name) or kind in ("dork", "ramp_spell"))
 
 
-def _pips(card: Card) -> tuple[tuple[frozenset[str], int], ...]:
+def _pips(card: Card) -> _Pips:
     """The colored symbols of the front face's cost, grouped by which colors pay them: {G/W} is paid by either.
     A symbol with a way round its color ({2/W}, Phyrexian {W/P}) asks for none."""
     needs: dict[frozenset[str], int] = {}
@@ -105,10 +108,75 @@ def _bottom(hand: list[SimCard], count: int) -> list[SimCard]:
     return hand
 
 
-def _payable(cost: int, pips: tuple[tuple[frozenset[str], int], ...], ready: list[SimCard], spent: int) -> bool:
+def _payable(cost: int, pips: _Pips, ready: list[SimCard], spent: int) -> bool:
     if sum(card.amount for card in ready) - spent < cost:
         return False
     return all(sum(card.amount for card in ready if colors & card.colors) >= needed for colors, needed in pips)
+
+
+def _opening(library: list[SimCard], rng: random.Random) -> tuple[list[SimCard], int]:
+    """The hand a player keeps, and after how many mulligans; the first is free."""
+    mulligans = 0
+    while True:
+        rng.shuffle(library)
+        if _keeps(library[:7], mulligans):
+            return _bottom(library[:7], max(0, mulligans - 1)), mulligans
+        mulligans += 1
+
+
+def _colors(cards: Iterable[SimCard]) -> frozenset[str]:
+    return frozenset().union(*(card.colors for card in cards))
+
+
+class _Trial:
+    """One hand played out alone: a land each turn if there is one, then every piece of ramp the mana allows."""
+
+    def __init__(self, hand: list[SimCard], mulligans: int, commanders: list[tuple[str, int, _Pips]], wanted: frozenset[str]) -> None:
+        self.mulligans, self.commanders, self.wanted = mulligans, commanders, wanted
+        self.hand = hand
+        self.hand_lands = self.lands_seen = sum(card.kind == "land" for card in hand)
+        self.cards_seen = len(hand)
+        self.battlefield: list[SimCard] = []
+        self.arriving: list[SimCard] = []  # gives mana from next turn
+        self.lands: list[int] = []  # in play, turn by turn; so are the next three
+        self.dropped: list[bool] = []
+        self.mana: list[int] = []
+        self.all_colors: list[bool] = []
+        self.castable_on: list[int | None] = [None] * len(commanders)  # the first turn each commander could be cast
+
+    def turn(self, drawn: SimCard) -> None:
+        self.battlefield += self.arriving
+        self.arriving = []
+        self.hand.append(drawn)
+        self.cards_seen += 1
+        self.lands_seen += drawn.kind == "land"
+        self.dropped.append(self._plays_a_land())
+        self.lands.append(sum(self.dropped))
+        castable = [_payable(cost, pips, self.battlefield, 0) for _, cost, pips in self.commanders]
+        spent = 0
+        while (card := self._ramp(spent)) is not None:
+            spent += card.mana_value
+            self._enters(card)
+        self.mana.append(sum(card.amount for card in self.battlefield))
+        self.all_colors.append(self.wanted <= _colors(self.battlefield))
+        for index, (_, cost, pips) in enumerate(self.commanders):
+            if self.castable_on[index] is None and (castable[index] or _payable(cost, pips, self.battlefield, spent)):
+                self.castable_on[index] = len(self.lands)
+
+    def _enters(self, card: SimCard) -> None:
+        self.hand.remove(card)
+        (self.arriving if card.tapped else self.battlefield).append(card)
+
+    def _plays_a_land(self) -> bool:
+        options = [card for card in self.hand if card.kind == "land"] or [card for card in self.hand if card.kind == "flex"]
+        if options:
+            have = _colors(self.battlefield)
+            self._enters(max(options, key=lambda card: (len((card.colors & self.wanted) - have), not card.tapped, len(card.colors))))
+        return bool(options)
+
+    def _ramp(self, spent: int) -> SimCard | None:
+        ramp = sorted((card for card in self.hand if card.kind in ("rock", "dork", "ramp_spell")), key=lambda card: card.mana_value)
+        return next((card for card in ramp if _payable(card.mana_value, card.pips, self.battlefield, spent)), None)
 
 
 def simulate(deck: Deck, *, trials: int = 5000, turns: int = 10, seed: int | None = None) -> dict:
@@ -121,107 +189,36 @@ def simulate(deck: Deck, *, trials: int = 5000, turns: int = 10, seed: int | Non
     if len(library) < 7 + turns:
         raise ValueError(f"The library has only {len(library)} cards; too few to simulate {turns} turns.")
     commanders = [(card.name, int(card.mana_value), _pips(card)) for card in deck.commanders]
-    wanted = frozenset(identity)
-
-    kept_without_mulligan = 0
-    mulligan_counts = [0, 0, 0, 0]
-    hand_lands = [0] * 8
-    lands_in_play = [0] * turns
-    land_drop_made = [0] * turns
-    mana_available = [0] * turns
-    all_colors = [0] * turns
-    first_castable: list[list[int]] = [[] for _ in commanders]
-    stuck_on_two = flooded = 0
-
+    played = []
     for _ in range(trials):
-        mulligans = 0
-        while True:
-            rng.shuffle(library)
-            hand = library[:7]
-            if _keeps(hand, mulligans):
-                break
-            mulligans += 1
-        kept_without_mulligan += mulligans == 0
-        mulligan_counts[min(mulligans, 3)] += 1
-        hand = _bottom(hand, max(0, mulligans - 1))
-        hand_lands[sum(card.kind == "land" for card in hand)] += 1
+        hand, mulligans = _opening(library, rng)
+        trial = _Trial(hand, mulligans, commanders, frozenset(identity))
+        for drawn in library[7:7 + turns]:
+            trial.turn(drawn)
+        played.append(trial)
 
-        battlefield: list[SimCard] = []
-        arriving: list[SimCard] = []  # gives mana from next turn
-        lands_seen = sum(card.kind == "land" for card in hand)
-        lands_played = 0
-        cards_seen = len(hand)
-        castable_on = [0] * len(commanders)
-        for turn in range(turns):
-            battlefield += arriving
-            arriving = []
-            drawn = library[7 + turn]
-            hand.append(drawn)
-            cards_seen += 1
-            lands_seen += drawn.kind == "land"
+    def rate(those: Iterable[object]) -> float:
+        return round(sum(map(bool, those)) / trials, 4)
 
-            have = frozenset().union(*(card.colors for card in battlefield + arriving))
-            options = [card for card in hand if card.kind == "land"] or [c for c in hand if c.kind == "flex"]
-            if options:
-                land = max(options, key=lambda card: (len((card.colors & wanted) - have), not card.tapped,
-                                                      len(card.colors)))
-                hand.remove(land)
-                (arriving if land.tapped else battlefield).append(land)
-                lands_played += 1
-                land_drop_made[turn] += 1
+    def by_turn(turn: int) -> dict:
+        return {"turn": turn + 1, "average_lands": round(sum(t.lands[turn] for t in played) / trials, 2), "made_land_drop": rate(t.dropped[turn] for t in played),
+                "average_mana": round(sum(t.mana[turn] for t in played) / trials, 2), "all_colors": rate(t.all_colors[turn] for t in played)}
 
-            castable_now = [_payable(cost, pips, battlefield, 0) for _, cost, pips in commanders]
-            spent = 0
-            progress = True
-            while progress:
-                progress = False
-                for card in sorted((c for c in hand if c.kind in ("rock", "dork", "ramp_spell")),
-                                   key=lambda c: c.mana_value):
-                    if _payable(card.mana_value, card.pips, battlefield, spent):
-                        hand.remove(card)
-                        spent += card.mana_value
-                        (arriving if card.tapped else battlefield).append(card)
-                        progress = True
-                        break
+    def castable(index: int, name: str, cost: int) -> dict:
+        made = [t.castable_on[index] for t in played if t.castable_on[index] is not None]
+        return {"name": name, "mana_value": cost,
+                "castable_by_turn": {str(turn): rate(m <= turn for m in made) for turn in (cost, cost + 1, cost + 2) if 1 <= turn <= turns},
+                "median_first_castable_turn": median(made) if len(made) > trials / 2 else None}
 
-            total = sum(card.amount for card in battlefield)
-            lands_in_play[turn] += lands_played
-            mana_available[turn] += total
-            colors_now = frozenset().union(*(card.colors for card in battlefield))
-            all_colors[turn] += wanted <= colors_now
-            for index, (_, cost, pips) in enumerate(commanders):
-                if not castable_on[index] and (castable_now[index] or _payable(cost, pips, battlefield, spent)):
-                    castable_on[index] = turn + 1
-            if turn == 3:
-                stuck_on_two += lands_played <= 2
-        flooded += lands_seen / cards_seen >= 0.6
-        for index, turn_number in enumerate(castable_on):
-            first_castable[index].append(turn_number)
-
-    def rate(count: int) -> float:
-        return round(count / trials, 4)
-
-    report_commanders = []
-    for (name, cost, _), turns_castable in zip(commanders, first_castable, strict=True):
-        made = sorted(t for t in turns_castable if t)
-        targets = [t for t in (cost, cost + 1, cost + 2) if 1 <= t <= turns]
-        report_commanders.append({
-            "name": name, "mana_value": cost,
-            "castable_by_turn": {str(t): rate(sum(1 for m in made if m <= t)) for t in targets},
-            "median_first_castable_turn": median(made) if len(made) > trials / 2 else None,
-        })
     return {
         "policy": list(POLICY), "trials": trials, "turns": turns, "seed": seed,
         "opening_hand": {
-            "kept_first_seven": rate(kept_without_mulligan),
-            "mulligans": {label: rate(n) for label, n in zip(("0", "1", "2", "3+"), mulligan_counts, strict=True)},
-            "lands_in_kept_hand": {str(n): rate(count) for n, count in enumerate(hand_lands) if count},
+            "kept_first_seven": rate(t.mulligans == 0 for t in played),
+            "mulligans": {label: rate(min(t.mulligans, 3) == n for t in played) for n, label in enumerate(("0", "1", "2", "3+"))},
+            "lands_in_kept_hand": {str(n): rate(t.hand_lands == n for t in played) for n in sorted({t.hand_lands for t in played})},
         },
-        "by_turn": [{"turn": t + 1, "average_lands": round(lands_in_play[t] / trials, 2),
-                     "made_land_drop": rate(land_drop_made[t]),
-                     "average_mana": round(mana_available[t] / trials, 2),
-                     "all_colors": rate(all_colors[t])} for t in range(turns)],
-        "commanders": report_commanders,
-        "stuck_on_two_lands_turn_four": rate(stuck_on_two),
-        "flooded": {"rate": rate(flooded), "definition": f"lands are 60% or more of the cards seen by turn {turns}"},
+        "by_turn": [by_turn(turn) for turn in range(turns)],
+        "commanders": [castable(index, name, cost) for index, (name, cost, _) in enumerate(commanders)],
+        "stuck_on_two_lands_turn_four": rate(t.lands[3] <= 2 for t in played) if turns > 3 else 0.0,
+        "flooded": {"rate": rate(t.lands_seen / t.cards_seen >= 0.6 for t in played), "definition": f"lands are 60% or more of the cards seen by turn {turns}"},
     }
