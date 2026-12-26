@@ -11,7 +11,8 @@ from ...cards import CardDatabase
 from ..engine.install import forge_dir
 from .compose import COMMANDERS, FILLER, OPPONENTS, identities
 
-BOARD = ("names", "round", "board", "copies", "commander_damage", "commander_casts", "turns", "goal", "opening", "starting_life")  # what the bridge deals a position from
+BOARD = ("names", "round", "board", "copies", "commander_damage", "commander_casts", "turns", "goal", "opening", "starting_life",
+         "tap_by_hand")  # what the bridge deals a position from, and that its win needs lands tapped by hand
 
 
 def board_of(position: Mapping) -> dict:

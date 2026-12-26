@@ -11,7 +11,7 @@ import pytest
 
 from fcsim.agents import Reply
 from fcsim.files import read_lines
-from fcsim.forge.puzzles.judge import attempt
+from fcsim.forge.puzzles.judge import Defender, attempt
 from fcsim.forge.puzzles.play import check_puzzle, first_answer, play, read_puzzle
 from fcsim.forge.puzzles.position import BOARD
 from fcsim.forge.puzzles.show import render_book
@@ -2340,3 +2340,10 @@ def test_lands_are_tapped_between_two_triggers_that_untap_them(worker):
     # one mana stays when Ghostly Flicker is paid for, and Lava Axe takes four more
     position = _position({"battlefield": "Pestermite;Pestermite;Azorius Chancery;Mountain;Mountain", "hand": "Ghostly Flicker;Lava Axe"}, {"life": 5, "battlefield": "Wall of Air"}) | {"round": 6}
     assert Search(worker, position | {"tap_by_hand": True}, 0, max_seconds=30).solve()
+
+
+def test_a_puzzle_whose_lands_are_tapped_by_hand_is_checked_and_judged_with_its_lands_on_offer(worker):
+    """57 of the library's 215 say so. `puzzles check` left it out of what it passed on, and none of the 57 could be proved again (2026-12-25)."""
+    puzzle = json.loads(next(p for p in PUZZLES if p.stem == "gnarly-plays-c08ec").read_text(encoding="utf-8"))
+    assert puzzle["position"]["tap_by_hand"] and check_puzzle(worker, puzzle)[0]
+    assert Defender(worker, puzzle).search.by_hand
