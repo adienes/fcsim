@@ -139,7 +139,7 @@ final class Labels {
         return d.isEmpty() && sa.getHostCard() != null ? clip(sa.getHostCard().getOracleText(), 280) : d;
     }
 
-    /** The same in as many characters, for a line of its own. */
+    /** The same in at most so many characters, without a trigger's. */
     static String shortText(SpellAbility sa, int most) {
         if (sa == null) {
             return "";
@@ -155,6 +155,10 @@ final class Labels {
     /** What Forge says, or this where it says nothing. */
     static String or(String said, String otherwise) {
         return said != null && !said.isEmpty() ? said : otherwise;
+    }
+
+    static String or(String said, int most, String otherwise) {
+        return said != null && !said.isEmpty() ? clip(said, most) : otherwise;
     }
 
     /** Forge's cost text says what to do ("Pay 7 life", "Sacrifice a creature") unless it is only mana ("{2}"). */
