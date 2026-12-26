@@ -83,6 +83,11 @@ final class Questions {
         return !off() && choices != null && !choices.isEmpty() && choices.size() <= min;
     }
 
+    /** What is resolving, for a question Forge asks without saying for what; or null. */
+    SpellAbility resolving() {
+        return game.getStack().isResolving() && !game.getStack().isEmpty() ? game.getStack().peekAbility() : null;
+    }
+
     private static final String IN_LOOP = "(This comes up inside your loop: what you answer is done again in each later pass, and you are asked again only where it can't be.)";
     private static final String REPEATED = "in a loop: answered as the pilot did in an earlier pass";
 

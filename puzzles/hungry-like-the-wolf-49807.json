@@ -702,6 +702,17 @@
    },
    {
     "ask": [
+     "choose_cards",
+     "Scent of Ivy",
+     "Choose the cards to reveal from your hand",
+     "MAIN1"
+    ],
+    "say": "Burst of Strength {G} — Instant / Howling Wolf {2}{G}{G} — Creature - Wolf (3 copies) / Howling Wolf {2}{G}{G} — Creature - Wolf (3 copies) / Howling Wolf {2}{G}{G} — Creature - Wolf (3 copies) / Rancor {G} — Enchantment - Aura",
+    "of": 16,
+    "then": 28
+   },
+   {
+    "ask": [
      "choose_action",
      "",
      "Your main phase, the stack is empty: choose a play or pass",
@@ -709,7 +720,7 @@
     ],
     "say": "Cast Burst of Strength {G}",
     "of": 3,
-    "then": 28
+    "then": 29
    },
    {
     "ask": [
@@ -720,7 +731,7 @@
     ],
     "say": "Rot Wolf 10/10 (yours, Battlefield)",
     "of": 5,
-    "then": 29
+    "then": 30
    },
    {
     "ask": [
@@ -731,7 +742,7 @@
     ],
     "say": "Cast Rancor {G}",
     "of": 2,
-    "then": 30
+    "then": 31
    },
    {
     "ask": [
@@ -742,7 +753,7 @@
     ],
     "say": "Rot Wolf 11/11 (yours, Battlefield)",
     "of": 5,
-    "then": 31
+    "then": 32
    },
    {
     "ask": [
@@ -753,7 +764,7 @@
     ],
     "say": "Rot Wolf 13/11 [Infect, Trample]: Attack Urza, 114 life, 3 untapped creature(s)",
     "of": 3,
-    "then": 32
+    "then": 33
    },
    {
     "ask": [
@@ -763,9 +774,9 @@
      "COMBAT_DECLARE_BLOCKERS"
     ],
     "if": {
-     "Soldier Token 1/1: Block Xenagos's Rot Wolf 13/11 [Infect, Trample] (attacking you) / Soldier Token 1/1: Block Xenagos's Rot Wolf 13/11 [Infect, Trample] (attacking you) / Soldier Token 1/1: Block Xenagos's Rot Wolf 13/11 [Infect, Trample] (attacking you)": 33,
-     "Soldier Token 1/1: Block Xenagos's Rot Wolf 13/11 [Infect, Trample] (attacking you) / Soldier Token 1/1: Block Xenagos's Rot Wolf 13/11 [Infect, Trample] (attacking you) / Soldier Token 1/1: Don't block": 34,
-     "Soldier Token 1/1: Block Xenagos's Rot Wolf 13/11 [Infect, Trample] (attacking you) / Soldier Token 1/1: Don't block / Soldier Token 1/1: Don't block": 36,
+     "Soldier Token 1/1: Block Xenagos's Rot Wolf 13/11 [Infect, Trample] (attacking you) / Soldier Token 1/1: Block Xenagos's Rot Wolf 13/11 [Infect, Trample] (attacking you) / Soldier Token 1/1: Block Xenagos's Rot Wolf 13/11 [Infect, Trample] (attacking you)": 34,
+     "Soldier Token 1/1: Block Xenagos's Rot Wolf 13/11 [Infect, Trample] (attacking you) / Soldier Token 1/1: Block Xenagos's Rot Wolf 13/11 [Infect, Trample] (attacking you) / Soldier Token 1/1: Don't block": 35,
+     "Soldier Token 1/1: Block Xenagos's Rot Wolf 13/11 [Infect, Trample] (attacking you) / Soldier Token 1/1: Don't block / Soldier Token 1/1: Don't block": 37,
      "Soldier Token 1/1: Don't block / Soldier Token 1/1: Don't block / Soldier Token 1/1: Don't block": -1
     }
    },
@@ -789,7 +800,7 @@
     ],
     "say": "10",
     "of": 12,
-    "then": 35
+    "then": 36
    },
    {
     "ask": [

@@ -2219,6 +2219,8 @@ def test_bridge_the_pilot_chooses_among_its_coins_and_what_it_reveals(forge_work
     frames, _ = _turn(forge_worker, {"battlefield": ["Swamp"], "hand": ["Blackmail", "Shock", "Opt", "Ponder", "Duress"]}, ["Cast Blackmail"],
                       {"choose_targets": "Probe", "to reveal": ("Opt", "Ponder", "Duress"), "to discard": "Duress"})
     assert not any("Shock" in o["label"] for o in _said(frames, "to discard")[0]["options"])
+    (reveals,) = _said(frames, "to reveal")
+    assert reveals["source"] == "Blackmail" and "reveals three cards" in reveals["description"]  # Forge does not say what it asks for
 
 
 def test_bridge_no_sacrifice_and_no_life_goes_unasked_to_keep_something_else_untapped(forge_worker):
@@ -2259,5 +2261,6 @@ def test_bridge_a_loops_step_keeps_the_optional_cost_it_was_chosen_with(forge_wo
 
 def test_bridge_dice_that_cannot_be_paid_for_are_not_asked_about_for_ever(forge_worker):
     frames, res = _turn(forge_worker, {"battlefield": ["Monitor Monitor", "Island", "Island", "Island", "Island"], "hand": ["Contact Other Plane"], "library": ["Island"] * 20},
-                        ["Cast Contact Other Plane"], {"rolling again": ("",)})
+                        ["Cast Contact Other Plane"], {"rolling again": ("",), "Scry": "Island"})  # from 10 on it scries too
+    assert _said(frames, "rolling again")[0]["source"] == "Contact Other Plane"
     assert len(_said(frames, "rolling again")) == 1 and "could not pay" in _said(frames, "choose_action")[-1]["description"]

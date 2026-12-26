@@ -767,34 +767,36 @@ public final class LlmPlayerController extends PlayerControllerAi {
 
     @Override
     public Integer chooseRollToIgnore(List<Integer> rolls) {
-        Integer roll = rolls.size() < 2 ? null : ask.asked("chooseRollToIgnore", () -> ask.one("choose_entity", "", "Choose the roll to ignore", null, rolls, String::valueOf));
+        Integer roll = rolls.size() < 2 ? null : ask.asked("chooseRollToIgnore", () ->
+                ask.one("choose_entity", sourceName(ask.resolving()), "Choose the roll to ignore", null, rolls, String::valueOf));
         return roll != null ? roll : super.chooseRollToIgnore(rolls);
     }
 
     @Override
     public List<Integer> chooseDiceToReroll(List<Integer> rolls) {
         List<Integer> again = ask.asked("chooseDiceToReroll", () ->
-                ask.some("choose_cards", "", "Choose the dice to pay for rolling again, if any", null, rolls, String::valueOf, 0, rolls.size()));
+                ask.some("choose_cards", sourceName(ask.resolving()), "Choose the dice to pay for rolling again, if any", null, rolls, String::valueOf, 0, rolls.size()));
         return again != null ? again : super.chooseDiceToReroll(rolls);
     }
 
     @Override
     public Integer chooseRollToModify(List<Integer> rolls) {
-        List<Integer> roll = ask.asked("chooseRollToModify", () -> ask.oneOrNone("", "Choose a roll to pay for changing by 1, if any", rolls, String::valueOf));
+        List<Integer> roll = ask.asked("chooseRollToModify", () ->
+                ask.oneOrNone(sourceName(ask.resolving()), "Choose a roll to pay for changing by 1, if any", rolls, String::valueOf));
         return roll != null && !roll.isEmpty() ? roll.get(0) : null;
     }
 
     @Override
     public RollDiceEffect.DieRollResult chooseRollToSwap(List<RollDiceEffect.DieRollResult> rolls) {
         List<RollDiceEffect.DieRollResult> roll = ask.asked("chooseRollToSwap", () ->
-                ask.oneOrNone("", "Choose a roll to exchange with a creature's power or toughness, if any", rolls, r -> String.valueOf(r.getModifiedValue())));
+                ask.oneOrNone(sourceName(ask.resolving()), "Choose a roll to exchange with a creature's power or toughness, if any", rolls, r -> String.valueOf(r.getModifiedValue())));
         return roll != null && !roll.isEmpty() ? roll.get(0) : null;
     }
 
     @Override
     public String chooseRollSwapValue(List<String> choices, Integer roll, int power, int toughness) {
         String value = ask.asked("chooseRollSwapValue", () ->
-                ask.one("choose_entity", "", "Exchange the roll of " + roll + " with which value of the " + power + "/" + toughness, null, choices, String::valueOf));
+                ask.one("choose_entity", sourceName(ask.resolving()), "Exchange the roll of " + roll + " with which value of the " + power + "/" + toughness, null, choices, String::valueOf));
         return value != null ? value : super.chooseRollSwapValue(choices, roll, power, toughness);
     }
 
@@ -822,7 +824,7 @@ public final class LlmPlayerController extends PlayerControllerAi {
     @Override
     public CardCollectionView chooseCardsToRevealFromHand(int min, int max, CardCollectionView valid) {
         List<Card> chosen = valid.size() <= min || max <= 0 ? null : ask.asked("chooseCardsToRevealFromHand", () ->
-                ask.cards("", "Choose the cards to reveal from your hand", null, new CardCollection(valid), min, Math.min(max, valid.size()), false));
+                ask.cards(ask.resolving(), "Choose the cards to reveal from your hand", new CardCollection(valid), min, max));
         return chosen != null ? new CardCollection(chosen) : super.chooseCardsToRevealFromHand(min, max, valid);
     }
 
