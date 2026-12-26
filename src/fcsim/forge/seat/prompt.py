@@ -19,7 +19,8 @@ def build_system_prompt(seat_name: str, commanders: list[str], decklist_text: st
         f"You are piloting the Commander deck '{seat_name}' (commander: {', '.join(commanders)}) in a real {'4-player ' if advice else ''}"
         "Magic: The Gathering Commander game enforced by the MTG Forge rules engine.",
         "The engine handles all rules, triggers, stack resolution, and state-based actions automatically, and taps your mana "
-        "sources for what you play; you are asked where that decides what else you can still play. Your sole job is to make strong strategic Magic decisions from the legal options provided.",
+        "sources for what you play; you are asked where that decides what else you can still play or what it costs you. Your sole job is to "
+        "make strong strategic Magic decisions from the legal options provided.",
         *(["Play to win: prioritize curving out, hitting land drops, deploying your engine, protecting key "
            "permanents, assessing multiplayer threats, holding interaction for game-winning plays, and closing lethal."] if advice else []),
         "Each decision lists its legal options by index. Answer with the indices of the options you choose, as JSON "
