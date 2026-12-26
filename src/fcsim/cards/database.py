@@ -18,6 +18,7 @@ from contextlib import closing
 from datetime import UTC, datetime
 from pathlib import Path
 
+from ..files import read_json, write_json
 from .model import Card
 
 BULK_DATA_URL = "https://api.scryfall.com/bulk-data/oracle-cards"
@@ -138,7 +139,7 @@ class CardDatabase:
         to a real card's is left alone: that is a typo to report, not an alias to guess."""
         path = self.path.with_name("aliases.json")
         with self._lock:  # one reader-writer of the file at a time
-            known = json.loads(path.read_text(encoding="utf-8")) if path.is_file() else {}
+            known = read_json(path) if path.is_file() else {}
             norm = normalize_name(name)
             if norm not in known and online and not self.suggest(name):
                 try:
@@ -151,7 +152,7 @@ class CardDatabase:
                     known[norm] = None  # Scryfall does not know it either; do not ask again
                 except (OSError, ValueError):
                     return None
-                path.write_text(json.dumps(known, indent=1, ensure_ascii=False, sort_keys=True), encoding="utf-8")
+                write_json(path, dict(sorted(known.items())))
             return self.find(known[norm]) if known.get(norm) else None
 
     def rulings(self, card: Card) -> list[dict]:

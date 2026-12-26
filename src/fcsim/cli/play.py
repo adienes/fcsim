@@ -3,7 +3,6 @@
 from __future__ import annotations
 
 import argparse
-import json
 import os
 import re
 import secrets
@@ -17,6 +16,7 @@ from ..agents import seconds_until_reset
 from ..cards import CardDatabase, read_decklist
 from ..cards.database import default_data_dir
 from ..cards.edhrec import average_deck, random_commanders
+from ..files import read_json, write_whole
 from ..play import goldfish, play_pod
 from ..workshop.project import DeckProject, deck_argument
 from . import shared
@@ -114,11 +114,10 @@ def _random_opponents(args: argparse.Namespace) -> list[str]:
     mine = tuple(entry.name for path in args.decks for entry in read_decklist(deck_argument(path)[0]).commanders)
     drawn = []
     for pick in random_commanders(args.random_opponents, seed=args.seed, exclude=mine):
-        os.makedirs("decks", exist_ok=True)
         target, project = os.path.join("decks", f"{pick['slug']}.txt"), os.path.join("decks", pick["slug"])
         if not os.path.isfile(os.path.join(project, "current.txt")):
             if not os.path.isfile(target):
-                shared.written(target, average_deck(pick["name"], page_slug=pick["slug"]))
+                write_whole(Path(target), average_deck(pick["name"], page_slug=pick["slug"]))
             try:
                 DeckProject.init(target, CardDatabase(), root="decks", name=pick["slug"])
             except ValueError:
@@ -130,8 +129,7 @@ def _random_opponents(args: argparse.Namespace) -> list[str]:
 
 def _pod(args: argparse.Namespace) -> int:
     if args.resume:
-        with open(f"{args.resume}/config.json", encoding="utf-8") as config:
-            args.decks = json.load(config)["seats"]  # one runner per seat; the decks are the game's own copies
+        args.decks = read_json(Path(args.resume) / "config.json")["seats"]  # one runner per seat; the decks are the game's own copies
     elif args.random_opponents:
         args.decks += _random_opponents(args)
     if not args.resume and not 2 <= len(args.decks) <= 4:
@@ -163,8 +161,7 @@ def _pod(args: argparse.Namespace) -> int:
 
 def rounds_begun(game_dir: str) -> int:
     """Which of its own turns the active player of a stopped game is in: a resumed game counts its rounds from there."""
-    with open(os.path.join(game_dir, "state.json"), encoding="utf-8") as state:
-        game = json.load(state)
+    game = read_json(Path(game_dir) / "state.json")
     return max(int(game["seats"][game["turn"]["active"]]["turns_taken"]), 1)
 
 

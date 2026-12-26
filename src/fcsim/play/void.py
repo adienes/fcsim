@@ -36,10 +36,10 @@ the line that was taken back counted by nobody, as after any rewind.
 from __future__ import annotations
 
 import getpass
-import json
 from datetime import datetime
 from pathlib import Path
 
+from ..files import read_json
 from ..table import Table
 from .gamedir import GameDirectory
 
@@ -49,7 +49,7 @@ FILE = "void.json"
 def written(game_dir: str | Path) -> dict | None:
     """The mark as it lies in a game's directory, in force or not; None for a game that has none."""
     path = Path(game_dir) / FILE
-    return json.loads(path.read_text(encoding="utf-8")) if path.is_file() else None
+    return read_json(path) if path.is_file() else None
 
 
 def read(game_dir: str | Path) -> dict | None:

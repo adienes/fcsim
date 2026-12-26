@@ -13,6 +13,7 @@ from pathlib import Path
 
 from ..cards import CardDatabase, read_decklist, resolve
 from ..cards.decklist import Decklist, Entry
+from ..files import write_whole
 from ..play.cardlog import card_record
 from ..play.pilotlog import pilot_record, render_pilot
 from ..play.cardlog import render as render_cards
@@ -287,7 +288,7 @@ def review(deck_path: str | Path, game_dirs: list[str | Path], runner, database:
               "with these corrected:", "", *(f"- Draft: {p['claim']} Record: {p['record']}" for p in corrected)] if corrected else \
         ["", "## Fact check", "", "A second pass checked this review against the log and the list and found nothing to correct."] if check else []
     path = Path(out) if out else deck_path.with_suffix(".review.md")
-    path.write_text("\n".join(lines) + "\n", encoding="utf-8")
+    write_whole(path, "\n".join(lines) + "\n")
     return {"review": str(path), "swaps": good, "refused": refused, "causes": result["causes"], "lessons": result.get("lessons", []),
             "corrected": corrected, "seconds": round(seconds, 1)}
 

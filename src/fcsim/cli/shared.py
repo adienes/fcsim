@@ -167,11 +167,6 @@ def show(args: argparse.Namespace, result, render) -> None:
     print(json.dumps(result, indent=2, ensure_ascii=False) if args.json else render(result))
 
 
-def written(path: str, text: str) -> None:
-    with open(path, "w", encoding="utf-8") as out:
-        out.write(text)
-
-
 def printed(path: str) -> None:
     """Print a file a command has just written: its report, its review, its narrative."""
     with open(path, encoding="utf-8") as text:

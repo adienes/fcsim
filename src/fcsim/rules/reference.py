@@ -3,13 +3,14 @@
 from __future__ import annotations
 
 import hashlib
-import json
 import re
 import sqlite3
 from contextlib import closing
 from dataclasses import dataclass
 from datetime import date, datetime
 from pathlib import Path
+
+from ..files import read_json, write_json
 
 
 class RulesError(ValueError):
@@ -61,7 +62,7 @@ class RulesReference:
             directory = bundled if bundled.is_dir() else Path(__file__).resolve().parents[3] / "rules"
         self.directory = Path(directory).resolve()
         try:
-            manifest = json.loads((self.directory / "manifest.json").read_text(encoding="utf-8"))
+            manifest = read_json(self.directory / "manifest.json")
             if manifest["schema_version"] != 1:
                 raise RulesError("Unsupported rules manifest schema.")
             selected = version or manifest["default_version"]
@@ -257,5 +258,5 @@ class RulesReference:
             path.parent.mkdir(parents=True, exist_ok=True)
             path.write_bytes(raw)
         manifest = {"schema_version": 1, "default_version": self.snapshot["version"], "snapshots": [self.snapshot]}
-        (target / "manifest.json").write_text(json.dumps(manifest, indent=2) + "\n", encoding="utf-8")
+        write_json(target / "manifest.json", manifest)
         return {"snapshot": self._metadata(), "directory": str(target.resolve())}

@@ -14,6 +14,7 @@ import urllib.error
 import urllib.request
 from pathlib import Path
 
+from ..files import read_json, write_json
 from .database import CardsError, default_data_dir
 
 AVERAGE_DECK_URL = "https://json.edhrec.com/pages/average-decks/{slug}.json"
@@ -39,7 +40,7 @@ def deck_text(page: dict) -> str:
 
 def _page(url: str, cached: Path, refresh: bool, missing: str) -> dict:
     if cached.is_file() and not refresh:
-        return json.loads(cached.read_text(encoding="utf-8"))
+        return read_json(cached)
     try:
         with urllib.request.urlopen(urllib.request.Request(url, headers=_HEADERS), timeout=30) as response:
             page = json.load(response)
@@ -47,8 +48,7 @@ def _page(url: str, cached: Path, refresh: bool, missing: str) -> dict:
         raise CardsError(f"{missing} (HTTP {error.code}).") from error
     except (OSError, ValueError) as error:
         raise CardsError(f"Could not reach EDHREC: {error}") from error
-    cached.parent.mkdir(parents=True, exist_ok=True)
-    cached.write_text(json.dumps(page), encoding="utf-8")
+    write_json(cached, page, indent=None)
     return page
 
 

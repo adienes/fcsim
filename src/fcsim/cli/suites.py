@@ -4,12 +4,14 @@ from __future__ import annotations
 
 import argparse
 import json
+from pathlib import Path
 
 from .. import pilot
 from ..audit import Auditor, build, load_scenarios, materials, play, run_suite
 from ..audit import problems as audit_problems
 from ..audit import render as render_audits
 from ..cards import CardDatabase
+from ..files import write_json
 from . import shared
 
 
@@ -47,7 +49,7 @@ def _named(scenarios: list[dict], wanted: str, suite: str) -> dict:
 def _suite_report(args: argparse.Namespace, report: dict, render) -> None:
     """What a suite's run found: written whole to --out, and printed whole with --json or as its summary."""
     if args.out:
-        shared.written(args.out, json.dumps(report, indent=2, ensure_ascii=False))
+        write_json(Path(args.out), report)
     shared.show(args, report, lambda whole: render({"results": [], "summary": whole["summary"]}))
 
 

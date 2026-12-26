@@ -13,6 +13,7 @@ import re
 from pathlib import Path
 
 from ..agents import BudgetExceeded, RunnerError, cost_summary
+from ..files import read_json
 from ..table import STEPS, ScriptedRunner, Table, ledger, triggers
 from ..table.model import Control, Obj
 from . import fixes
@@ -27,7 +28,7 @@ def load_scenarios(directory: Path = SUITE_DIR) -> list[dict]:
     scenarios. The pilot suite is read by this too."""
     scenarios = []
     for path in sorted(directory.glob("*.json")):
-        for scenario in json.loads(path.read_text(encoding="utf-8")):
+        for scenario in read_json(path):
             scenarios.append({"tier": path.stem, **scenario})
     return scenarios
 

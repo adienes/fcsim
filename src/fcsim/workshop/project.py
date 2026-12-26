@@ -31,6 +31,7 @@ from datetime import date
 from pathlib import Path
 
 from ..cards import CardDatabase, read_decklist, resolve, validate_deck
+from ..files import write_whole
 from .lessons import merge_lessons, read_lessons
 from .naming import cards_meant, meant, sentences_naming, vocabulary, without_sentences
 
@@ -51,8 +52,7 @@ class Guidance:
         return read_lessons(self.path / "lessons.jsonl")
 
     def _keep(self, lessons: list[dict]) -> None:
-        self.path.mkdir(parents=True, exist_ok=True)
-        (self.path / "lessons.jsonl").write_text("".join(json.dumps(lesson, ensure_ascii=False) + "\n" for lesson in lessons), encoding="utf-8")
+        write_whole(self.path / "lessons.jsonl", "".join(json.dumps(lesson, ensure_ascii=False) + "\n" for lesson in lessons))
 
     def log(self, line: str) -> None:
         self.path.mkdir(parents=True, exist_ok=True)
@@ -100,7 +100,7 @@ class DeckProject(Guidance):
         if (path / "current.txt").exists():
             raise ValueError(f"{path} already exists.")
         (path / "reviews").mkdir(parents=True, exist_ok=True)
-        (path / "current.txt").write_text(read_decklist(decklist).to_mtgo(), encoding="utf-8")
+        write_whole(path / "current.txt", read_decklist(decklist).to_mtgo())
         toml_text = (
             f'schema = 1\nid = "{slug}"\nname = "{name or deck.commanders[0].name}"\n'
             f'commanders = {json.dumps([c.name for c in deck.commanders])}\n'
@@ -109,10 +109,10 @@ class DeckProject(Guidance):
             from .tags import normalize_tags
 
             toml_text += f"tags = {json.dumps(normalize_tags(tags))}\n"
-        (path / "deck.toml").write_text(toml_text, encoding="utf-8")
-        (path / "primer.md").write_text("", encoding="utf-8")
-        (path / "lessons.jsonl").write_text("", encoding="utf-8")
-        (path / "CHANGELOG.md").write_text(f"# {name or deck.commanders[0].name}\n\n- {date.today()}: project made from `{decklist}`.\n", encoding="utf-8")
+        write_whole(path / "deck.toml", toml_text)
+        write_whole(path / "primer.md", "")
+        write_whole(path / "lessons.jsonl", "")
+        write_whole(path / "CHANGELOG.md", f"# {name or deck.commanders[0].name}\n\n- {date.today()}: project made from `{decklist}`.\n")
         return cls(path)
 
     @property
@@ -165,7 +165,7 @@ class DeckProject(Guidance):
         before, after = ({card.name: count for card, count in deck.cards} for deck in (old, fresh))
         came = [(name, count - before.get(name, 0)) for name, count in after.items() if count > before.get(name, 0)]
         went = [(name, count - after.get(name, 0)) for name, count in before.items() if count > after.get(name, 0)]
-        (self.path / "current.txt").write_text(text, encoding="utf-8")
+        write_whole(self.path / "current.txt", text)
         listed = {name for card in [*fresh.commanders, *(c for c, _ in fresh.cards)] for name in (card.name, *(face.name for face in card.faces))}
         lessons, left = self.lessons(), {name for name, _ in went if name not in after}
         for lesson in lessons:
@@ -176,7 +176,7 @@ class DeckProject(Guidance):
         gone = [place for place in meant(primer, database, GenericGuide(self.path.parent).vocabulary()) if place[2] not in listed]
         naming = sentences_naming(primer, gone)
         if strip_primer and naming:
-            (self.path / "primer.md").write_text(without_sentences(primer, naming), encoding="utf-8")
+            write_whole(self.path / "primer.md", without_sentences(primer, naming))
 
         def told(cards: list[tuple[str, int]]) -> str:
             return ", ".join(f"{count} {name}" if count > 1 else name for name, count in sorted(cards)) or "nothing"

@@ -1,8 +1,11 @@
 """JSON on disk: what a kill leaves is read back, and nothing after it is lost."""
 
 import json
+import subprocess
+import sys
 from pathlib import Path
 
+from fcsim import files
 from fcsim.files import add_line, read_json, read_lines, write_json
 
 
@@ -30,3 +33,13 @@ def test_a_file_is_replaced_whole(tmp_path: Path):
     assert read_json(tmp_path / "state.json") == {"games": 2, "deck": "Nazgûl"}
     assert [p.name for p in tmp_path.iterdir()] == ["state.json"] and "Nazgûl" in (tmp_path / "state.json").read_text()
     assert json.loads((tmp_path / "state.json").read_text())["games"] == 2
+
+
+def test_two_processes_that_write_one_file_do_not_share_what_is_half_written(tmp_path: Path, monkeypatch):
+    """Games played side by side write one hook library, each from its main thread, which has the same number in all of them."""
+    mine, replace = [], files.os.replace
+    monkeypatch.setattr(files.os, "replace", lambda partial, path: (mine.append(partial.name), replace(partial, path)))
+    write_json(tmp_path / "hooks.json", {})
+    theirs = subprocess.run([sys.executable, "-c", "import os, pathlib, sys; from fcsim import files; os.replace = lambda partial, path: print(partial.name); "
+                             "files.write_json(pathlib.Path(sys.argv[1]), {})", str(tmp_path / "hooks.json")], capture_output=True, text=True, check=True).stdout.strip()
+    assert theirs and theirs != mine[0]

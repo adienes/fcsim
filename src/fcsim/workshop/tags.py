@@ -10,6 +10,8 @@ import json
 import re
 import tomllib
 
+from ..files import write_whole
+
 CANONICAL_TAGS: tuple[str, ...] = (
     "aggro",
     "aristocrats",
@@ -115,12 +117,11 @@ def write_deck_tags(project_dir: str | Path, tags: Iterable[str]) -> list[str]:
             sep = "" if (not original or original.endswith("\n")) else "\n"
             updated = original + sep + tag_line
     else:
-        toml_path.parent.mkdir(parents=True, exist_ok=True)
         updated = tag_line
 
     # Validate TOML before committing to disk
     tomllib.loads(updated)
-    toml_path.write_text(updated, encoding="utf-8")
+    write_whole(toml_path, updated)
     return normalized
 
 

@@ -22,11 +22,11 @@ Nothing here asks a model anything. What is automatic is only what the records t
 
 from __future__ import annotations
 
-import json
 import re
 from datetime import date
 from pathlib import Path
 
+from ..files import read_lines
 from .naming import TAG
 
 RULE_KINDS = frozenset({"how_a_card_works"})   # the kinds of lesson whose whole point is what a card or a rule does
@@ -129,7 +129,7 @@ def read_lessons(path: Path) -> list[dict]:
     Lessons written before evidence was matched to games were credited with every game of each batch they were
     studied in: thirteen games, for one with five pieces of evidence. Where the evidence names its games, those
     are the games; where it names none, there is at most one game to a piece of evidence."""
-    lessons = [json.loads(line) for line in path.read_text(encoding="utf-8").splitlines() if line.strip()] if path.is_file() else []
+    lessons = read_lines(path)
     for lesson in lessons:
         said = " ".join(lesson["evidence"])
         lesson["games"] = [g for g in lesson["games"] if mentions(said, g)] or lesson["games"][:len(lesson["evidence"])]
