@@ -18,6 +18,7 @@ from .sitting import Sitting
 _DEFAULTS = {"priority": "pass_priority", "mulligan": "keep", "declare_attackers": "declare_attackers",
              "declare_blockers": "declare_blockers", "combat_damage": "combat_damage", "discard": "finish_step",
              "held_step": "finish_step", "resolution": "finish_resolution", "correction": "finish_step"}
+AGAIN = "again"  # something was done, and the table is looked at anew
 
 
 class Scheduler:
@@ -92,131 +93,155 @@ class Scheduler:
         With `stays`, `me` is in the middle of a plan whose next step may be meant for its upkeep or draw step, and is
         not passed for there: one plan put its upkeep trigger on the stack, was passed through to its main phase as the
         trigger resolved, and made the step it had written for the upkeep there."""
-        table = self.sitting.table
         while True:
-            if self.audits.corrections.rewound:
-                self.forget()
-            self.audits.rehook()
-            game = table.game
-            if game.control.kind == "over" or game.seats[game.turn.active].turns_taken > self.last_round or self.played_out():
-                return "over"
-            losing = table.pending_losses()
-            if losing and game.control.kind not in ("audit", "correction", "dispute") and (me is None or self.decided()):
-                # A player has lost (rule 704.5). The table removes them itself, when a checkpoint is released, and gives
-                # them no priority meanwhile. Nothing brings a player back, so the checkpoint is called here and the turn so
-                # far is audited at it, and put right where it must be, before anybody goes. In the second batch Zaxara
-                # went from 9 life to 0 by combat damage the table's own bug dealt twice; the audit a turn later had the
-                # damage undone, and no tool could bring the player back.
-                # A wake that is open plays on meanwhile, as the table tells its players to ("play as if they had gone"),
-                # and the checkpoint is called when it ends; unless the loss decides the game, which then stops here.
-                if me is not None:
-                    return "wake"  # this wake ends first: the audit may have other seats woken
-                table.checkpoint()
-                continue
-            if table.awaiting_audit:
-                # By default a turn is audited whole, before the next one begins: that is when its hooks must exist. A
-                # checkpoint inside the turn is released at once, unless the audits have something to do at it.
-                if self.audits.keeps_checkpoint():
-                    return "audit"
-                self.audits.release()
-                continue
-            if game.control.kind == "dispute":
-                return "dispute"  # only after a resume: a ruling normally follows the contest at once
-            expected = self.sitting.table.expected()
-            if not expected:
-                return "stuck"
-            seat, kind = expected[0]
-            if seat in self.sitting.passive:
-                over = len(game.seats[seat].hand) - 7
-                if kind == "discard" and over > 0:  # CR 514.1: a goldfish discards to its maximum hand size like anyone
-                    self.sitting.table.act(seat, "act", {"because": "CR 514.1: the cleanup discard to seven cards, made by the driver for a seat nobody plays",
-                                                         "mutations": [{"op": "discard_random", "seat": seat, "count": over}]})
-                if default_action(self.sitting.table, seat) is None:
-                    return "stuck"
-                continue
-            quiet_step = seat == game.turn.active and game.turn.step in ("upkeep", "draw") and not (stays and seat == me)
-            if kind == "priority" and not game.stack and seat != game.turn.active:
-                # An empty stack on someone else's turn. Usually there is nothing to do and the driver
-                # passes; at the moments that matter the seats that could act are asked first, together.
-                key = (game.turn.number, game.turn.step)
-                if key not in self.windows:
-                    waiting = [s for s in game.turn_order_from(seat) if s not in game.turn.passed]
-                    situation = {s: _window(self.sitting.table, s) for s in waiting}
-                    asked = self.worth_asking([s for s in waiting if situation[s] and s != me and s not in self.sitting.passive])
-                    self.windows.clear()
-                    self.windows[key] = (self.questions.window(asked, next(situation[s] for s in asked)) if asked else set()) | ({me} if situation.get(me) else set())
-                if seat in self.windows[key]:
-                    if seat != me:
-                        return "wake"  # its wake takes it off the list: if it passes after all, the window is over for it
-                    self.windows[key].discard(seat)
-                    return "yours"
-            if kind == "priority" and not game.stack and seat != game.turn.active:
-                # A permanent of theirs has arrived on somebody else's turn (a flash creature, a token maker): the driver
-                # is about to pass for them, and its "when this enters" would wait for the audit. In the fifth pod
-                # Aang, Swift Savior came in during an attack and its controller never got to stack the trigger.
-                arrived = [o for o in (game.objects[i] for i in game.battlefield) if o.controller == seat and o.id not in self.greeted
-                           and o.entered_turn == game.turn.number and o.token is None
-                           and not any(e.get("source") == o.id for e in game.ledger) and not self.audits.owes_no_hooks(o)]
-                if arrived and me is not None and seat != me:
-                    # Another seat's wake ends here, and the main loop meets this again. Counting the permanent as seen to now
-                    # is how Orcish Bowmasters, flashed in during an attack, lost its enters trigger: the loop then passed for
-                    # its controller, who had been "greeted" while somebody else's wake was being wound up.
-                    return "wake"
-                self.greeted.update(o.id for o in game.objects.values() if o.controller == seat and o.zone == "battlefield")
-                if arrived:
-                    self.arrived[seat] = [o.name for o in arrived]
-                    return "wake" if seat != me else "yours"
-            if kind == "priority" and not game.stack and (quiet_step or seat != game.turn.active):
+            stop = self._stands(me) or self._asked(me, stays)
+            if stop != AGAIN:
+                return stop
+
+    def _stands(self, me: int | None) -> str | None:
+        """What the game itself is at, before any player is asked: over, a player lost, a checkpoint, a dispute."""
+        table = self.sitting.table
+        if self.audits.corrections.rewound:
+            self.forget()
+        self.audits.rehook()
+        game = table.game
+        if game.control.kind == "over" or game.seats[game.turn.active].turns_taken > self.last_round or self.played_out():
+            return "over"
+        if table.pending_losses() and game.control.kind not in ("audit", "correction", "dispute") and (me is None or self.decided()):
+            # A player has lost (rule 704.5). The table removes them itself, when a checkpoint is released, and gives
+            # them no priority meanwhile. Nothing brings a player back, so the checkpoint is called here and the turn so
+            # far is audited at it, and put right where it must be, before anybody goes. In the second batch Zaxara
+            # went from 9 life to 0 by combat damage the table's own bug dealt twice; the audit a turn later had the
+            # damage undone, and no tool could bring the player back.
+            # A wake that is open plays on meanwhile, as the table tells its players to ("play as if they had gone"),
+            # and the checkpoint is called when it ends; unless the loss decides the game, which then stops here.
+            if me is not None:
+                return "wake"  # this wake ends first: the audit may have other seats woken
+            table.checkpoint()
+            return AGAIN
+        if table.awaiting_audit:
+            # By default a turn is audited whole, before the next one begins: that is when its hooks must exist. A
+            # checkpoint inside the turn is released at once, unless the audits have something to do at it.
+            if self.audits.keeps_checkpoint():
+                return "audit"
+            self.audits.release()
+            return AGAIN
+        return "dispute" if game.control.kind == "dispute" else None  # only after a resume: a ruling normally follows the contest at once
+
+    def _asked(self, me: int | None, stays: bool) -> str:
+        """What the table waits for, of the first seat it waits for: done here where it needs no wake."""
+        table, game = self.sitting.table, self.sitting.table.game
+        expected = table.expected()
+        if not expected:
+            return "stuck"
+        seat, kind = expected[0]
+        if seat in self.sitting.passive:
+            return self._nobody_plays(seat, kind)
+        if kind == "priority" and not game.stack:
+            theirs = seat != game.turn.active
+            if theirs and (stop := self._moment(seat, me) or self._arrivals(seat, me)):
+                return stop
+            if theirs or (game.turn.step in ("upkeep", "draw") and not (stays and seat == me)):
                 # Nothing to respond to on someone else's turn; and nothing waiting in one's own
                 # upkeep or draw step, or the table would be asking for a trigger, not priority. That
                 # holds for the seat whose wake this is too: in the second real game the last player
                 # to keep was told it had priority, in its upkeep, and played a land there.
-                self.sitting.table.act(seat, "pass_priority")
-                continue
-            if kind == "combat_damage" and _plain_combat(self.sitting.table):
-                # Nothing has happened since the attack that could change how damage is dealt, and the sums
-                # are the table's: no session is opened for the attacker to say yes to them, and one that is
-                # open is not asked to.
-                if "error" not in self.sitting.table.act(seat, "combat_damage", {"as_proposed": True}):
-                    continue
-            if seat == me:
-                return "yours"
-            if kind == "declare_blockers" and _cannot_block(self.sitting.table, seat):
-                self.sitting.table.act(seat, _DEFAULTS[kind])
-                continue
-            if kind == "triggers" and seat != me and self.questions.waiting_triggers(seat):
-                continue
-            if kind == "request" and self.questions.request(seat):
-                continue  # answered, and its own part of the effect carried out, with one question: the next seat asked, or the asker, is next
-            if kind == "declare_blockers" and self.refresh_before_blocks and self.audits.numbers_stale():
+                table.act(seat, "pass_priority")
+                return AGAIN
+        # Where nothing has happened since the attack that could change how damage is dealt, the sums are the table's: no
+        # session is opened for the attacker to say yes to them, and one that is open is not asked to.
+        if kind == "combat_damage" and _plain_combat(table) and "error" not in table.act(seat, "combat_damage", {"as_proposed": True}):
+            return AGAIN
+        if seat == me:
+            return "yours"
+        if kind == "declare_blockers":
+            if _cannot_block(table, seat):
+                table.act(seat, _DEFAULTS[kind])
+                return AGAIN
+            if self.refresh_before_blocks and self.audits.numbers_stale():
                 if me is not None:
                     return "wake"  # the attacker's wake is over either way: somebody has to choose blocks
                 self.audits.refresh()
-                continue
-            if kind == "priority" and game.stack:
-                # A chance to respond. Ask everyone still to act at once, except those who have
-                # already said they will let the top item resolve, or have a standing "pass for me".
-                signature, top = tuple(item.id for item in game.stack), game.stack[-1].id
-                if self.decisions.get("stack") != signature:
-                    self.decisions.clear()
-                    self.decisions.update(stack=signature, respond=set())
-                waiting = [s for s in game.turn_order_from(seat) if s not in game.turn.passed and s != me]
-                # An attack is a moment a seat is asked at, and a trigger that goes on the stack as attackers are declared must
-                # not take the moment away: a seat is asked about the attack with the first thing on the stack in that step,
-                # whatever its policy says of triggers. One pilot planned to kill a creature "in response to the attack trigger",
-                # was passed for while it was on the stack, and was asked when it had resolved and brought another creature.
-                attack = {s: told for s in waiting if (game.turn.number, s) not in self.at_attack and (told := _window(self.sitting.table, s))} \
-                    if game.turn.step == "declare_attackers" else {}
-                asked = self.worth_asking([s for s in waiting if s not in self.decisions["respond"] and top not in self.questions.waived[s] and s not in self.sitting.passive
-                                           and (wants_asking(self.sitting.table, s) or s in attack or self.big_turn(s))])
-                self.at_attack |= {(game.turn.number, s) for s in asked if s in attack}
-                if asked:
-                    self.decisions["respond"] |= {s for s, responds in self.questions.triage(asked, attack).items() if responds}
-                if seat not in self.decisions["respond"]:
-                    self.sitting.table.act(seat, "pass_priority")
-                    self.sitting.seen[seat] = len(self.sitting.table.events)
-                    continue
+                return AGAIN
+        if kind == "triggers" and self.questions.waiting_triggers(seat):
+            return AGAIN
+        if kind == "request" and self.questions.request(seat):
+            return AGAIN  # answered, and its own part of the effect carried out, with one question: the next seat asked, or the asker, is next
+        if kind == "priority" and game.stack:
+            return self._response(seat, me)
+        return "wake"
+
+    def _nobody_plays(self, seat: int, kind: str) -> str:
+        """A goldfish does what the rules make it do."""
+        table = self.sitting.table
+        over = len(table.game.seats[seat].hand) - 7
+        if kind == "discard" and over > 0:  # CR 514.1: a goldfish discards to its maximum hand size like anyone
+            table.act(seat, "act", {"because": "CR 514.1: the cleanup discard to seven cards, made by the driver for a seat nobody plays",
+                                    "mutations": [{"op": "discard_random", "seat": seat, "count": over}]})
+        return "stuck" if default_action(table, seat) is None else AGAIN
+
+    def _moment(self, seat: int, me: int | None) -> str | None:
+        """An empty stack on someone else's turn. Usually there is nothing to do and the driver passes; at the moments that
+        matter the seats that could act are asked first, together."""
+        table, game = self.sitting.table, self.sitting.table.game
+        key = (game.turn.number, game.turn.step)
+        if key not in self.windows:
+            waiting = [s for s in game.turn_order_from(seat) if s not in game.turn.passed]
+            situation = {s: _window(table, s) for s in waiting}
+            asked = self.worth_asking([s for s in waiting if situation[s] and s != me and s not in self.sitting.passive])
+            self.windows.clear()
+            self.windows[key] = (self.questions.window(asked, next(situation[s] for s in asked)) if asked else set()) | ({me} if situation.get(me) else set())
+        if seat not in self.windows[key]:
+            return None
+        if seat != me:
+            return "wake"  # its wake takes it off the list: if it passes after all, the window is over for it
+        self.windows[key].discard(seat)
+        return "yours"
+
+    def _arrivals(self, seat: int, me: int | None) -> str | None:
+        """A permanent of theirs has arrived on somebody else's turn (a flash creature, a token maker): the driver
+        is about to pass for them, and its "when this enters" would wait for the audit. In the fifth pod
+        Aang, Swift Savior came in during an attack and its controller never got to stack the trigger."""
+        game = self.sitting.table.game
+        arrived = [o for o in (game.objects[i] for i in game.battlefield) if o.controller == seat and o.id not in self.greeted
+                   and o.entered_turn == game.turn.number and o.token is None
+                   and not any(e.get("source") == o.id for e in game.ledger) and not self.audits.owes_no_hooks(o)]
+        if arrived and me is not None and seat != me:
+            # Another seat's wake ends here, and the main loop meets this again. Counting the permanent as seen to now
+            # is how Orcish Bowmasters, flashed in during an attack, lost its enters trigger: the loop then passed for
+            # its controller, who had been "greeted" while somebody else's wake was being wound up.
             return "wake"
+        self.greeted.update(o.id for o in game.objects.values() if o.controller == seat and o.zone == "battlefield")
+        if not arrived:
+            return None
+        self.arrived[seat] = [o.name for o in arrived]
+        return "wake" if seat != me else "yours"
+
+    def _response(self, seat: int, me: int | None) -> str:
+        """A chance to respond. Asks everyone still to act at once, except those who have already said they will let the top
+        item resolve, or have a standing "pass for me"."""
+        table, game = self.sitting.table, self.sitting.table.game
+        signature, top = tuple(item.id for item in game.stack), game.stack[-1].id
+        if self.decisions.get("stack") != signature:
+            self.decisions.clear()
+            self.decisions.update(stack=signature, respond=set())
+        waiting = [s for s in game.turn_order_from(seat) if s not in game.turn.passed and s != me]
+        # An attack is a moment a seat is asked at, and a trigger that goes on the stack as attackers are declared must
+        # not take the moment away: a seat is asked about the attack with the first thing on the stack in that step,
+        # whatever its policy says of triggers. One pilot planned to kill a creature "in response to the attack trigger",
+        # was passed for while it was on the stack, and was asked when it had resolved and brought another creature.
+        attack = {s: told for s in waiting if (game.turn.number, s) not in self.at_attack and (told := _window(table, s))} \
+            if game.turn.step == "declare_attackers" else {}
+        asked = self.worth_asking([s for s in waiting if s not in self.decisions["respond"] and top not in self.questions.waived[s] and s not in self.sitting.passive
+                                   and (wants_asking(table, s) or s in attack or self.big_turn(s))])
+        self.at_attack |= {(game.turn.number, s) for s in asked if s in attack}
+        if asked:
+            self.decisions["respond"] |= {s for s, responds in self.questions.triage(asked, attack).items() if responds}
+        if seat in self.decisions["respond"]:
+            return "wake"
+        table.act(seat, "pass_priority")
+        self.sitting.seen[seat] = len(table.events)
+        return AGAIN
 
 
 def _plain_combat(table: Table) -> bool:
