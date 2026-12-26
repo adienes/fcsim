@@ -25,6 +25,96 @@ from .seating import Dealt, deal
 from .settings import PlaySettings
 
 
+class _Batch:
+    """The pod, who pilots it, and what its games share while they are played: the directory, the budget, a reason to stop."""
+
+    def __init__(self, decks: Sequence[str | Path], database: CardDatabase, settings: PlaySettings, *, games: int, seed: int, out_root: str | Path,
+                 budget: Budget, runners: Callable[[int], Runner], takes: Mapping[str, str] | None, answers: Mapping[str, deque],
+                 watch: Callable[[dict], None] | None, echo: Callable[[str], None]) -> None:
+        self.settings, self.games, self.seed, self.takes = settings, games, seed, takes
+        self.budget, self.runners, self.answers, self.watch, self.echo = budget, runners, answers, watch, echo
+        self.pod = load_pod_decks(decks, database, primers=settings.primers, allow_illegal=settings.allow_illegal)
+        self.names = [deck.name for deck in self.pod]
+        self.piloted = piloted_seats(settings.llm_seats, self.names)
+        self.keep_log = settings.save_logs if settings.save_logs is not None else bool(self.piloted) or (games <= 5 and not settings.compact_jsonl)
+        self.kept = BatchDirectory(out_root, self.names, seed, compact=settings.compact_jsonl)
+        self.printing, self.stop = threading.Lock(), threading.Event()
+        self.halted: list[str] = []
+
+    def facts(self) -> dict:
+        s = self.settings
+        return {
+            "engine": "forge", "created_at": datetime.now().isoformat(timespec="seconds"), "games_requested": self.games,
+            "workers": min(s.workers, self.games), "base_seed": self.seed, "max_rounds": s.max_rounds, "pilot": s.pilot,
+            "ai_simulation": s.ai_simulation, "shuffle_seats": s.shuffle_seats, "latin_square": s.latin_square,
+            "compact_jsonl": s.compact_jsonl, **({"takes": dict(self.takes)} if self.takes else {}),
+            "seats": [{"name": deck.name, "path": deck.path, "commanders": deck.commanders, "tags": list(deck.tags),
+                       "mode": "llm" if i in self.piloted else "ai", "has_primer": bool(deck.primer)} for i, deck in enumerate(self.pod)],
+        }
+
+    def say(self, line: str) -> None:
+        with self.printing:
+            self.echo(line)
+
+    def play(self, worker: ForgeWorker, game: Dealt) -> dict:
+        game_id, s = f"game-{game.number:03d}", self.settings
+        pilots = self._pilots(game, self.kept.decisions(game_id)) if self.piloted else {}
+
+        def decide(frame: dict) -> dict:
+            pilot = pilots.get(int(frame.get("seat", -1)))
+            if pilot is None:
+                return {"fallback_ai": True}
+            if self.watch is not None:
+                self.watch(frame)
+            return pilot.decide(frame)
+
+        try:
+            result = worker.run_game(
+                game_id=game_id, seed=game.seed, max_rounds=s.max_rounds, timeout_seconds=s.timeout,
+                seats=[self.pod[i].seat(piloted=i in self.piloted, takes=self.takes if i == 0 else None) for i in game.order],
+                watchdog_seconds=s.watchdog, include_log=self.keep_log, ai_simulation=s.ai_simulation, on_decision=decide if pilots else None)
+        except Halt as exc:
+            result = {"kind": "game_result", "game_id": game_id, "seed": game.seed} | self._halt(game, exc)
+        finally:
+            for pilot in pilots.values():
+                pilot.close()
+        tags = {deck.name: list(deck.tags) for deck in self.pod}
+        for seat in (result.get("stats") or {}).get("seats") or []:
+            seat["tags"] = tags.get(seat["name"], [])
+        if pilots:
+            result["llm"] = telemetry(pilots.values())
+        self.kept.save(result, result.pop("log", None) or [])
+        self.say(f"  [{game.number:>3}/{self.games}] seed={game.seed} -> {_outcome(result)}")
+        return result
+
+    def _pilots(self, game: Dealt, log: Path) -> dict[int, Pilot]:
+        """The pilots at the table, by their place at it."""
+        made: dict[int, Pilot] = {}
+        for place, i in enumerate(game.order):
+            if i not in self.piloted:
+                continue
+            deck = self.pod[i]
+            common = {"seat_index": place, "name": deck.name, "decisions_log": log, "echo": self.say if self.games == 1 else None, "notify": self.say}
+            if self.settings.pilot == "random":
+                made[place] = RandomPilot(**common, seed=f"pilot-{game.seed}-{place}")
+            else:
+                made[place] = SeatAgent(**common, runner=self.runners(i), wait_for_limit=self.settings.wait_for_limit,
+                                        system_prompt=build_system_prompt(deck.name, deck.commanders, deck.listed, deck.primer),
+                                        recorded=self.answers.get(deck.name) or deque())
+        return made
+
+    def _halt(self, game: Dealt, exc: Halt) -> dict:
+        """A pilot can go no further: no more games are begun. What the game it came in is recorded with."""
+        self.stop.set()
+        why = str(exc)
+        if isinstance(exc, LimitReached):
+            hours, minutes = divmod(exc.seconds // 60, 60)
+            self.halted.append(f"game {game.number}: subscription limit reached, resets in about {hours}h{minutes:02d}m: {why[:300].rstrip('.')}")
+            return {"stopped": f"subscription limit: {why[:500]}", "resets_in_seconds": exc.seconds}
+        self.halted.append(f"game {game.number}: {why[:300].rstrip('.')}")
+        return {"stopped": f"{type(exc).__name__}: {why[:500]}"}
+
+
 def play_batch(
     decks: Sequence[str | Path],
     database: CardDatabase,
@@ -58,107 +148,31 @@ def play_batch(
         raise ValueError("A Forge Commander pod takes 2 to 4 decks.")
     if recorded is not None and (games != 1 or seed is None or settings.pilot != "llm"):
         raise ValueError("A recorded game goes on as one game, on its own seed, with models for pilots.")
-    pod = load_pod_decks(decks, database, primers=settings.primers, allow_illegal=settings.allow_illegal)
-    names = [deck.name for deck in pod]
-    piloted = piloted_seats(settings.llm_seats, names)
-    budget = budget or settings.budget()
-    runners = runners or settings.runners(budget, own=own)
-    answers = recorded_answers(recorded) if recorded is not None else {}
     seed = seed if seed is not None else secrets.randbelow(2**31)
-    keep_log = settings.save_logs if settings.save_logs is not None else bool(piloted) or (games <= 5 and not settings.compact_jsonl)
-
-    kept = BatchDirectory(out_root, names, seed, compact=settings.compact_jsonl)
-    facts = {
-        "engine": "forge", "created_at": datetime.now().isoformat(timespec="seconds"), "games_requested": games,
-        "workers": min(settings.workers, games), "base_seed": seed, "max_rounds": settings.max_rounds, "pilot": settings.pilot,
-        "ai_simulation": settings.ai_simulation, "shuffle_seats": settings.shuffle_seats, "latin_square": settings.latin_square,
-        "compact_jsonl": settings.compact_jsonl, **({"takes": dict(takes)} if takes else {}),
-        "seats": [{"name": deck.name, "path": deck.path, "commanders": deck.commanders, "tags": list(deck.tags),
-                   "mode": "llm" if i in piloted else "ai", "has_primer": bool(deck.primer)} for i, deck in enumerate(pod)],
-    }
-    kept.describe(facts)
-    printing, stop = threading.Lock(), threading.Event()
-    halted: list[str] = []
-
-    def say(line: str) -> None:
-        with printing:
-            echo(line)
-
-    def pilots_of(game: Dealt, log: Path) -> dict[int, Pilot]:
-        """The pilots at the table, by their place at it."""
-        made: dict[int, Pilot] = {}
-        for place, i in enumerate(game.order):
-            if i not in piloted:
-                continue
-            common = {"seat_index": place, "name": names[i], "decisions_log": log, "echo": say if games == 1 else None, "notify": say}
-            if settings.pilot == "random":
-                made[place] = RandomPilot(**common, seed=f"pilot-{game.seed}-{place}")
-            else:
-                deck = pod[i]
-                made[place] = SeatAgent(**common, runner=runners(i), wait_for_limit=settings.wait_for_limit,
-                                        system_prompt=build_system_prompt(deck.name, deck.commanders, deck.listed, deck.primer),
-                                        recorded=answers.get(deck.name) or deque())
-        return made
-
-    def play(worker: ForgeWorker, game: Dealt) -> dict:
-        game_id = f"game-{game.number:03d}"
-        pilots = pilots_of(game, kept.decisions(game_id)) if piloted else {}
-
-        def decide(frame: dict) -> dict:
-            pilot = pilots.get(int(frame.get("seat", -1)))
-            if pilot is None:
-                return {"fallback_ai": True}
-            if watch is not None:
-                watch(frame)
-            return pilot.decide(frame)
-
-        try:
-            result = worker.run_game(
-                game_id=game_id, seed=game.seed, max_rounds=settings.max_rounds, timeout_seconds=settings.timeout,
-                seats=[pod[i].seat(piloted=i in piloted, takes=takes if i == 0 else None) for i in game.order],
-                watchdog_seconds=settings.watchdog, include_log=keep_log, ai_simulation=settings.ai_simulation,
-                on_decision=decide if pilots else None)
-        except Halt as exc:
-            stop.set()
-            why = str(exc)
-            result = {"kind": "game_result", "game_id": game_id, "seed": game.seed}
-            if isinstance(exc, LimitReached):
-                hours, minutes = divmod(exc.seconds // 60, 60)
-                halted.append(f"game {game.number}: subscription limit reached, resets in about {hours}h{minutes:02d}m: {why[:300].rstrip('.')}")
-                result |= {"stopped": f"subscription limit: {why[:500]}", "resets_in_seconds": exc.seconds}
-            else:
-                halted.append(f"game {game.number}: {why[:300].rstrip('.')}")
-                result |= {"stopped": f"{type(exc).__name__}: {why[:500]}"}
-        finally:
-            for pilot in pilots.values():
-                pilot.close()
-        tags = {deck.name: list(deck.tags) for deck in pod}
-        for seat in (result.get("stats") or {}).get("seats") or []:
-            seat["tags"] = tags.get(seat["name"], [])
-        if pilots:
-            result["llm"] = telemetry(pilots.values())
-        kept.save(result, result.pop("log", None) or [])
-        say(f"  [{game.number:>3}/{games}] seed={game.seed} -> {_outcome(result)}")
-        return result
+    budget = budget or settings.budget()
+    batch = _Batch(decks, database, settings, games=games, seed=seed, out_root=out_root, budget=budget, runners=runners or settings.runners(budget, own=own),
+                   takes=takes, answers=recorded_answers(recorded) if recorded is not None else {}, watch=watch, echo=echo)
+    facts = batch.facts()
+    batch.kept.describe(facts)
 
     def job(game: Dealt) -> dict:
         with pool.worker() as worker:
-            return play(worker, game) if not stop.is_set() else {}
+            return batch.play(worker, game) if not batch.stop.is_set() else {}
 
     started = time.monotonic()
     with settings.pool() if pool is None else nullcontext(pool) as pool:
-        say(f"{games} game(s), {min(games, pool.size)} at once: " + ", ".join(f"{name}({'LLM' if i in piloted else 'AI'})" for i, name in enumerate(names)))
-        dealt = deal(games, seed, len(pod), shuffle=settings.shuffle_seats, latin=settings.latin_square)
-        played = [game for game in each(dealt, job, at_once=pool.size, stop=stop) if game]
-    if halted:
-        say(f"Stopped early, {games - len(played)} game(s) not played: " + "; ".join(halted)
-            + (". Run again after the reset, or with --wait-for-limit to wait for it." if any("subscription limit" in h for h in halted) else "."))
+        batch.say(f"{games} game(s), {min(games, pool.size)} at once: " + ", ".join(f"{name}({'LLM' if i in batch.piloted else 'AI'})" for i, name in enumerate(batch.names)))
+        dealt = deal(games, seed, len(batch.pod), shuffle=settings.shuffle_seats, latin=settings.latin_square)
+        played = [game for game in each(dealt, job, at_once=pool.size, stop=batch.stop) if game]
+    if batch.halted:
+        batch.say(f"Stopped early, {games - len(played)} game(s) not played: " + "; ".join(batch.halted)
+                  + (". Run again after the reset, or with --wait-for-limit to wait for it." if any("subscription limit" in h for h in batch.halted) else "."))
 
-    summary = aggregate_forge([kept.path])
-    summary |= {"directory": str(kept.path), "names": names, "wall_seconds": round(time.monotonic() - started, 2),
-                **({"halted": halted} if halted else {}), "budget": budget.to_dict()}
-    kept.report(render_report(summary))
-    kept.describe(facts | {"wall_seconds": summary["wall_seconds"], "summary": {k: v for k, v in summary.items() if k != "cards"}})
+    summary = aggregate_forge([batch.kept.path])
+    summary |= {"directory": str(batch.kept.path), "names": batch.names, "wall_seconds": round(time.monotonic() - started, 2),
+                **({"halted": batch.halted} if batch.halted else {}), "budget": budget.to_dict()}
+    batch.kept.report(render_report(summary))
+    batch.kept.describe(facts | {"wall_seconds": summary["wall_seconds"], "summary": {k: v for k, v in summary.items() if k != "cards"}})
     return summary
 
 
