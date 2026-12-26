@@ -128,7 +128,8 @@ class Requests:
             context.append(f"There are {said['opponents']} opponents, and all of them have to lose: \"them\" has a side for each.")
         if "example" in said:
             row = self.pool[said["example"]]
-            context.append("One that was proved, for its form and depth and not for its cards or idea: " + json.dumps({k: row["design"][k] for k in ("name", "idea", "me", "them", "play") if k in row["design"]}, ensure_ascii=False))
+            shown = {k: row["design"][k] for k in ("name", "idea", "me", "them", "play") if k in row["design"]}
+            context.append("One that was proved, for its form and depth and not for its cards or idea: " + json.dumps(shown, ensure_ascii=False))
         parts = {"EACH": str(EACH), "KEYS": str(said["keys"]), "USUAL": ", ".join(self.usual), "DEAL": "\n".join("- " + told(self.cards.find(name)) for name in request["cards"]),
                  "CONTEXT": "".join(f"\n{line}" for line in context) + "\n", "LINE": LINE}
         text = BRIEF
@@ -185,7 +186,8 @@ def run(requests: Requests, budgets: dict[str, Budget], request: dict, args: arg
     with PROVING:
         designs = [*won, *failed]
         # the cards of a request that nobody answered go back to be dealt
-        add_line(DATA / "designs/asked.jsonl", request | {"cost_usd": round(budget.cost_usd, 4), "lost": budget.lost_replies, "designs": [d["name"] for d in designs], "won": [d["name"] for d in won]} | ({} if designs else {"cards": []}))
+        came = {"cost_usd": round(budget.cost_usd, 4), "lost": budget.lost_replies, "designs": [d["name"] for d in designs], "won": [d["name"] for d in won]}
+        add_line(DATA / "designs/asked.jsonl", request | came | ({} if designs else {"cards": []}))
     if over:
         raise over
 
@@ -194,7 +196,8 @@ def outcome() -> None:
     """What the requests brought, by each thing that was varied."""
     made, by = read("designs/asked.jsonl"), defaultdict(lambda: [0, 0, 0.0, 0])
     for r in made:
-        for what in (r["model"], f"effort {r['effort']}", f"{r['context']['deal']} cards", f"{r['context']['keys']} of them needed", *(k for k in ("won_by", "mechanics", "opponents", "example") if k in r["context"])):
+        for what in (r["model"], f"effort {r['effort']}", f"{r['context']['deal']} cards", f"{r['context']['keys']} of them needed",
+                     *(k for k in ("won_by", "mechanics", "opponents", "example") if k in r["context"])):
             row = by[what]
             row[0] += len(r["designs"])
             row[1] += len(r["won"])
@@ -232,7 +235,7 @@ if __name__ == "__main__":
         asked = [requests.next(n, turn[n % len(turn)]) for n in range(begin, begin + args.calls)]
         with ThreadPoolExecutor(args.at_once) as asking:
             jobs = [asking.submit(run, requests, budgets, request, args) for request in asked]
-        for request, job in zip(asked, jobs):
+        for request, job in zip(asked, jobs, strict=True):
             if (exc := job.exception()) and not isinstance(exc, Halt):
                 print(f"{request['by']}: {type(exc).__name__} {str(exc)[:300]}", flush=True)
         outcome()

@@ -1,6 +1,5 @@
 """scripts/puzzles/design.py: what a model is asked for, and what becomes of its answer. No model is asked."""
 import json
-import sys
 from argparse import Namespace
 from pathlib import Path
 
