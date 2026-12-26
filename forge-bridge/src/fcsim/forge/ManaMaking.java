@@ -93,7 +93,7 @@ final class ManaMaking {
             group.addProperty("id", source.cards.get(0).getId());
             if (n == 1) {
                 for (Way way : source.ways) {
-                    offer(f, groups.size(), "Tap for " + way.makes, way.makes, List.of(way), meant);
+                    offer(f, groups.size(), "Tap for " + way.makes, source.ways.size() == 1 ? "all" : way.makes, List.of(way), meant);
                 }
             } else {
                 List<Way> all = source.cards.stream().map(c -> ways(c).get(0)).toList();

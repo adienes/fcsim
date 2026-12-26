@@ -111,12 +111,14 @@ final class ManaChoices {
         if (ask.off() || pool.totalMana() < 2) {
             return null;
         }
+        // what Grand Architect made is for artifacts: until 2026-12-25 the question offered to pay for any spell with it
         Map<Byte, Integer> floats = new TreeMap<>();
-        pool.forEach(m -> floats.merge(m.getColor(), 1, Integer::sum));
+        Map<Byte, Integer> elsewhere = new TreeMap<>();
+        pool.forEach(m -> (m.getManaAbility() == null || m.getManaAbility().meetsManaRestrictions(sa) ? floats : elsewhere).merge(m.getColor(), 1, Integer::sum));
         List<ManaCostShard> shards = new ArrayList<>();
         due.getUnpaidShards().forEach(shards::add);
         shards.removeIf(shard -> shard == ManaCostShard.X);
-        if (floats.size() < 2 || shards.size() >= pool.totalMana()) {
+        if (floats.size() < 2 || shards.size() >= floats.values().stream().mapToInt(Integer::intValue).sum()) {
             return null; // all of it goes, or it is all of one colour
         }
         // what the pool's colours could be spent as in the last payment decided until 2026-12-25 whether there was a question
@@ -126,13 +128,16 @@ final class ManaChoices {
             return null;
         }
         Frame f = new Frame();
+        List<Map<Byte, Integer>> stay = new ArrayList<>();
         for (Map<Byte, Integer> way : ways) {
             Map<Byte, Integer> goes = new TreeMap<>(floats);
             way.forEach((color, n) -> goes.computeIfPresent(color, (k, all) -> all > n ? all - n : null));
             f.option("Pay with " + symbols(goes) + ", keep " + symbols(way));
             f.meaning(symbols(goes)); // however much more floats in a later pass of a loop
+            stay.add(new TreeMap<>(way));
+            elsewhere.forEach((color, n) -> stay.get(stay.size() - 1).merge(color, n, Integer::sum));
         }
-        return ask.pickOne("choose_modes", f.ask(sourceName(sa), "Which of your floating mana pays " + toPay, null, 1, 1), ways);
+        return ask.pickOne("choose_modes", f.ask(sourceName(sa), "Which of your floating mana pays " + toPay, null, 1, 1), stay);
     }
 
     /** Each different rest of the floating mana, by colour, once all the shards are paid with it. */

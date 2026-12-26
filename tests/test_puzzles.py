@@ -1951,7 +1951,9 @@ def test_the_pilot_says_which_floating_mana_pays(worker, tmp_path):
             if frame["decision"] == "choose_modes":
                 asked.append(labels)
                 return {"choices": [next(i for i, label in enumerate(labels) if label.endswith(f"keep {keep}"))]}
-            wanted = ("Tap your untapped mana", "Cast Elvish", "Cast Lightning Bolt", ", 3 life")
+            if frame["decision"] == "choose_mana":
+                return {"choices": [next(i for i, o in enumerate(frame["options"]) if o["group"] == g["group"]) for g in frame["groups"]]}
+            wanted = ("Tap mana sources", "Cast Elvish", "Cast Lightning Bolt", ", 3 life")
             return {"choices": [next((i for part in wanted for i, label in enumerate(labels) if part in label), next((i for i, o in enumerate(frame["options"]) if o.get("action") == "pass"), 0))]}
 
         return worker.run_puzzle({"state": position, "solver": 0, "seed": 1}, answer)["won"]

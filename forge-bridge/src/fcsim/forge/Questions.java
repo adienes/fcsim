@@ -98,6 +98,7 @@ final class Questions {
         List<Integer> again = repeats == null ? null : repeats.again(key, f);
         if (again != null) {
             seat.did(REPEATED);
+            written = repeats.written(key);
             return again;
         }
         JsonObject answer = send(kind, (repeats == null ? f : f.also(IN_LOOP)).json());
@@ -111,10 +112,10 @@ final class Questions {
         }
         List<Integer> out = new ArrayList<>();
         answer.getAsJsonArray("choices").forEach(i -> out.add(i.getAsInt()));
-        if (repeats != null) {
-            repeats.note(key, f, out);
-        }
         written = answer.has("name") && answer.get("name").isJsonPrimitive() ? answer.get("name").getAsString().trim() : "";
+        if (repeats != null) {
+            repeats.note(key, f, out, written);
+        }
         return out;
     }
 

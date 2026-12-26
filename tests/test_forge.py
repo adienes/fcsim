@@ -522,11 +522,12 @@ def test_dropped_casts_are_counted_apart_from_fallbacks(tmp_path: Path):
     d = tmp_path / "batch" / "games" / "game-001"
     d.mkdir(parents=True)
     seat = {"name": "Gandalf", "mode": "llm", "turns": 5, "cards_seen": [], "cards_played": [], "nonlands_in_hand_at_end": [],
-            "ai_fallbacks": 0, "fallback_reasons": {}, "dropped_casts": {"cost unpayable: Frantic Search": 3}}
+            "ai_fallbacks": 0, "fallback_reasons": {}, "dropped_casts": {"cost unpayable: Frantic Search": 3},
+            "unasked": {"passed: nothing to play": 41}}
     (d / "result.json").write_text(json.dumps(
         {"kind": "game_result", "winner": "Gandalf", "stats": {"rounds": 5, "seats": [seat]}}), encoding="utf-8")
     summary = aggregate_forge([tmp_path / "batch"])
-    assert summary["dropped_casts"] == {"Gandalf: cost unpayable: Frantic Search": 3}
+    assert summary["dropped_casts"] == {"Gandalf: cost unpayable: Frantic Search": 3} and summary["unasked"] == {"passed: nothing to play": 41}
     assert summary["fallback_reasons"] == {} and summary["ai_fallbacks"] == 0
     assert "Casts from effects the bridge did not make (3" in render_report(summary)
 
@@ -2099,3 +2100,122 @@ def test_the_second_game_of_a_rotated_mirror_match_is_played_again_as_it_was_dea
                             takes={"Raging Goblin": "Mountain"}, runners=lambda _: Forced([]), echo=lambda _: None)
         again = replay(played["directory"], game_id="game-002", out=tmp_path / "again", pool=pool, echo=lambda _: None)
     assert played["names"] == ["Krenko", "Krenko 1"] and render_replay(again).startswith("The same game"), again
+
+
+# What the bridge does by itself so as to ask less (2026-12-25): a loop, the lands that pay, a pass where nothing can matter. Each
+# is what the pilot would have done, or it is asked.
+
+def _turn(worker, cmd: dict, plays: list, answers: dict[str, object] | None = None) -> tuple[list[dict], dict]:
+    """The pilot's turn from its main phase to combat. `plays`: what it does at priority, how it sets up a loop, and any number, in
+    order, then it passes; `answers`: to any other question, by a part of its kind, source or title. An answer is part of an
+    option's label, a tuple of them, or a number."""
+    queue = list(plays)
+
+    def pick(frame: dict) -> dict:
+        asked = f"{frame['decision']}|{frame['source']}|{frame['title']}"
+        rule = next((a for part, a in (answers or {}).items() if part in asked), None)
+        want = rule if rule is not None else queue.pop(0) if queue else "Pass priority"
+        if "number_min" in frame:
+            return {"number": want, "why": "test"}
+        parts = want if isinstance(want, tuple) else (str(want),)
+        of = [[o for o in frame["options"] if o["group"] == g["group"]] for g in frame["groups"]] if frame.get("groups") else [frame["options"]] * len(parts)
+        return {"choices": [next(o["index"] for o in options if part in o["label"]) for part, options in zip(parts, of, strict=True)], "why": "test"}
+
+    frames, res = _probe(worker, {"probe": "turn", "until": "COMBAT_BEGIN", **cmd}, pick=pick)
+    assert res["ai_fallbacks"] == 0 and not queue, (res["fallback_reasons"], queue)
+    return frames, res
+
+
+def _said(frames: list[dict], part: str) -> list[dict]:
+    return [f for f in frames if part in f"{f['decision']}|{f['source']}|{f['title']}"]
+
+
+def test_bridge_a_loop_repeats_what_the_pilot_answered_in_its_first_pass(forge_worker):
+    """Until 2026-12-25 Forge's AI answered inside a loop, and loops lost games on its choices. Two creatures that return each other
+    could not be looped at all: only one can be cast at a time."""
+    frames, res = _turn(forge_worker, {"battlefield": ["Cloudstone Curio", "Impact Tremors", "Raging Goblin", *["Mountain"] * 12], "hand": ["Monastery Swiftspear"]},
+                        ["Cast Monastery", "Cast Raging", "Repeat a sequence", ("Cast Monastery", "Cast Raging"), 5],
+                        {"Order your": ("Cloudstone", "Impact"), "confirm|Cloudstone": "Yes", "choose_cards|Cloudstone": "{R}", "choose_mana": "Leave"})
+    assert res["their_zones"]["life"] == 20 - 2 * 6 and res["zones"]["hand"] == ["Monastery Swiftspear"]
+    (steps,) = _said(frames, "choose_loop")
+    assert "as you did this turn" in steps["options"][1]["label"]
+    in_loop = frames[frames.index(steps) + 2:]
+    assert len(_said(in_loop, "choose_cards|Cloudstone")) == 2  # one for each step, though there are five passes
+    assert all("inside your loop" in f["description"] for f in in_loop if f["decision"] != "choose_action")
+
+
+def test_bridge_an_opponents_trigger_ends_a_loop_only_if_the_pilot_says_so(forge_worker):
+    cmd = {"battlefield": ["Kiki-Jiki, Mirror Breaker", "Pestermite"], "their_battlefield": ["Soul Warden"]}
+    answers = {"choose_targets|Pestermite": "Kiki-Jiki", "choose_targets|Kiki": "Pestermite", "Use this": "Yes", "Tap or untap": "Untap"}
+    frames, res = _turn(forge_worker, cmd, ["Repeat a sequence", "Kiki-Jiki", 6], {**answers, "go on with your loop": "Go on"})
+    assert res["zones"]["battlefield"].count("Pestermite") == 7 and len(_said(frames, "go on with your loop")) == 1
+    assert frames[-1]["description"] == "Your loop is over after 6 of 6 passes: all of them are done."
+    frames, res = _turn(forge_worker, cmd, ["Repeat a sequence", "Kiki-Jiki", 6], {**answers, "go on with your loop": "Stop"})
+    assert res["zones"]["battlefield"].count("Pestermite") == 2 and "an opponent's Soul Warden is on the stack" in "".join(f.get("description") or "" for f in frames)
+
+
+def test_bridge_a_loop_that_cannot_start_leaves_the_pilot_its_main_phase(forge_worker):
+    """Until 2026-12-25 it passed priority, and with it the phase: Animar lost the turn it was to win in."""
+    frames, res = _turn(forge_worker, {"battlefield": ["Volcanic Island"], "hand": ["Shock", "Opt"], "library": ["Island"] * 3},
+                        ["Repeat a sequence", "Cast Shock", 2, "Cast Opt"], {"choose_mana": "Tap for {U}", "Scry": "Keep"})
+    assert _said(frames, "choose_action")[1]["description"] == "Your loop did not start: Shock can't be cast now."
+    assert "Opt" in res["zones"]["graveyard"]
+
+
+def test_bridge_mana_that_untaps_its_source_is_a_play_and_loops(forge_worker):
+    # Grand Architect taps Pili-Pala for {C}{C}, which untap it for one of any color
+    frames, res = _turn(forge_worker, {"battlefield": ["Grand Architect", "Pili-Pala", "Island"], "hand": ["Blue Sun's Zenith"], "library": ["Island"] * 30},
+                        ["becomes blue", "Tap an untapped", "Repeat a sequence", ("Activate Pili-Pala", "Tap an untapped"), 20, "Cast Blue Sun's Zenith"],
+                        {"to pay": "Pili-Pala", "Mana to Produce": "blue", "floating mana": "Pay with {C}{C}", "Choose X": 15, "choose_targets|Blue": "Probe"})
+    assert len(res["zones"]["hand"]) == 15 and len(_said(frames, "Mana to Produce")) == 1
+    assert not _said(frames, "Blue Sun's Zenith|Which of your floating mana")  # the Architect's {C}{C} is for artifacts, and not offered for it
+
+
+def test_bridge_the_pilot_says_what_to_tap_where_it_decides_what_else_can_be_played(forge_worker):
+    lands = {"battlefield": ["Island", "Mountain", "Forest"], "hand": ["Mind Stone", "Opt", "Shock", "Giant Growth"]}
+    frames, res = _turn(forge_worker, lands, ["Cast Mind Stone"], {"choose_payment": "still cast Shock"})
+    (paid,) = _said(frames, "choose_payment")
+    assert [o["label"].split(": ")[1] for o in paid["options"]] == ["you could still cast Opt {U}", "you could still cast Shock {R}", "you could still cast Giant Growth {G}"]
+    assert "Mountain" in res["zones"]["battlefield"] and res["zones"]["battlefield"].count("Island (tapped)") == 1
+    # one way leaves all that the others do: it is not asked about, and it is taken. {U}{U} and {U}{R} are both still there
+    frames, res = _turn(forge_worker, {"battlefield": ["Volcanic Island", "Island", "Mountain", "Island"], "hand": ["Goblin Piker", "Counterspell", "Izzet Charm"]},
+                        ["Cast Goblin Piker"])
+    assert not _said(frames, "choose_payment") and "Volcanic Island" in res["zones"]["battlefield"] and "Island" in res["zones"]["battlefield"]
+    assert any(why.startswith("paid: ") for why in res["unasked"])
+
+
+def test_bridge_the_pilot_says_which_sources_float_and_for_what(forge_worker):
+    """All were tapped until 2026-12-25, a dual land for its first color, and Gaea's Cradle for one {G}: its amount is a count."""
+    frames, res = _turn(forge_worker, {"battlefield": ["Gaea's Cradle", "Underground Sea", "Ancient Tomb", "Forest", "Forest", *["Grizzly Bears"] * 4], "hand": ["Opt"]},
+                        ["Tap mana sources", "Cast Opt"], {"choose_mana": ("Tap for {G}{G}{G}{G}", "Tap for {U}", "Leave it", "Tap 1 for {G}")})
+    (asked,) = _said(frames, "choose_mana")
+    groups = {g["label"].split(" —")[0].split(" [")[0]: [o["label"] for o in asked["options"] if o["group"] == g["group"]] for g in asked["groups"]}
+    assert "Tap for {C}{C} (2 damage to you)" in groups["Ancient Tomb"] and "Tap all 2 for {G} each" in groups["Forest x2"]
+    assert set(groups["Underground Sea"]) == {"Tap for {U}", "Tap for {B}", "Leave it untapped"}
+    assert "Opt" in res["zones"]["graveyard"] and res["zones"]["life"] == 20
+    assert {"Ancient Tomb", "Forest", "Forest (tapped)"} <= set(res["zones"]["battlefield"])
+
+
+def test_bridge_ones_own_spell_can_be_answered_where_that_does_something(forge_worker):
+    # Dualcaster Mage copies as it enters: the Bolt resolved before the pilot was asked, until 2026-12-25
+    _, res = _turn(forge_worker, {"battlefield": ["Mountain"] * 6, "hand": ["Lightning Bolt", "Dualcaster Mage"]},
+                   ["Cast Lightning Bolt", "Cast Dualcaster"], {"choose_targets": "Opponent"})
+    assert res["their_zones"]["life"] == 14
+    # nothing to do to it: not asked, unless the pilot has said that it holds priority
+    bolts = {"battlefield": ["Mountain"] * 3, "hand": ["Lightning Bolt", "Shock"]}
+    frames, _ = _turn(forge_worker, bolts, ["Cast Lightning Bolt"], {"choose_targets": "Opponent"})
+    assert all(f["state"]["stack"] == [] for f in _said(frames, "choose_action"))
+    frames, res = _turn(forge_worker, bolts, ["Hold priority", "Cast Lightning Bolt", "Cast Shock"], {"choose_targets": "Opponent"})
+    assert _said(frames, "choose_action")[3 - 1]["state"]["stack"][0]["source"] == "Lightning Bolt" and res["their_zones"]["life"] == 15
+
+
+def test_bridge_every_artifact_urza_can_tap_counts_towards_a_cost(forge_worker):
+    frames, res = _turn(forge_worker, {"battlefield": ["Urza, Lord High Artificer", "Ornithopter", "Memnite", "Shield Sphere", "Darksteel Relic"], "hand": ["Talrand, Sky Summoner"]},
+                        ["Cast Talrand"])
+    assert "Talrand, Sky Summoner" in res["zones"]["battlefield"] and "Tap an untapped artifact" in frames[0]["options"][1]["label"]
+
+
+def test_bridge_the_pilot_chooses_among_its_coins_and_what_it_reveals(forge_worker):
+    frames, _ = _turn(forge_worker, {"battlefield": ["Swamp"], "hand": ["Blackmail", "Shock", "Opt", "Ponder", "Duress"]}, ["Cast Blackmail"],
+                      {"choose_targets": "Probe", "to reveal": ("Opt", "Ponder", "Duress"), "to discard": "Duress"})
+    assert not any("Shock" in o["label"] for o in _said(frames, "to discard")[0]["options"])

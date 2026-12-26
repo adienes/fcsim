@@ -28,6 +28,7 @@ final class Repeats {
 
     private final Map<String, List<Sign>> choices = new HashMap<>();
     private final Map<String, Integer> numbers = new HashMap<>();
+    private final Map<String, String> names = new HashMap<>();
     /** At this place of the loop, how often each question has come up. */
     private final Map<String, Integer> times = new HashMap<>();
     private String place = "";
@@ -48,8 +49,14 @@ final class Repeats {
         return here + "|" + times.merge(here, 1, Integer::sum);
     }
 
-    void note(String key, Frame f, List<Integer> picked) {
+    /** `written`: the name the pilot wrote with it, or none. */
+    void note(String key, Frame f, List<Integer> picked, String written) {
         choices.put(key, picked.stream().map(f::sign).toList());
+        names.put(key, written);
+    }
+
+    String written(String key) {
+        return names.getOrDefault(key, "");
     }
 
     void note(String key, int number) {
