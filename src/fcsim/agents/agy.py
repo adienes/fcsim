@@ -9,7 +9,9 @@ import tempfile
 import time
 
 from ..mcp.connection import McpConnection
-from .runner import Budget, Reply, RunnerError, UnusableReply, retrying
+from .runner import EFFORTS, Budget, Reply, RunnerError, UnusableReply, checked_effort, retrying
+
+AGY_EFFORTS = ("none", *EFFORTS)
 
 
 def model_arguments(model: str, effort: str | None) -> list[str]:
@@ -34,10 +36,8 @@ class AgyRunner:
         timeout: int = 300,
         executable: str = "agy",
     ):
-        if effort not in (None, "none", "low", "medium", "high", "xhigh", "max"):
-            raise RunnerError(f"Unsupported agy effort: {effort!r}; use none, low, medium, high, xhigh or max.")
         self.model = model or ""
-        self.effort = effort
+        self.effort = checked_effort(self.backend, effort, AGY_EFFORTS)
         self.timeout = timeout
         self.executable = executable
         self.budget = budget or Budget(max_cost_usd=None)

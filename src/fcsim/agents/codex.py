@@ -11,7 +11,8 @@ import time
 from pathlib import Path
 
 from ..mcp.connection import McpConnection
-from .runner import Budget, Reply, RunnerError, UnusableReply
+from .runner import EFFORTS, Budget, Reply, RunnerError, UnusableReply, checked_effort, retrying
+from .schemas import strict_schema, strip_optional_nulls
 
 # Keep the coding assistant's capabilities out of the game. Read-only sandboxing
 # alone is insufficient: a shell could read opponents' hands from the game files.
@@ -24,39 +25,6 @@ DISABLED_FEATURES = (
 )
 
 
-def strict_schema(schema: dict) -> dict:
-    """Represent optional properties as required/nullable for strict structured output.
-
-    The original schema remains the public contract. strip_optional_nulls reverses
-    this representation before callers see the response.
-    """
-    result = dict(schema)
-    if "properties" in schema:
-        required = schema.get("required", [])
-        result["properties"] = {
-            key: strict_schema(value) if key in required else {"anyOf": [strict_schema(value), {"type": "null"}]}
-            for key, value in schema["properties"].items()
-        }
-        result["required"] = list(schema["properties"])
-        result["additionalProperties"] = False
-    if "items" in schema:
-        result["items"] = strict_schema(schema["items"])
-    for keyword in ("anyOf", "oneOf", "allOf"):
-        if keyword in schema:
-            result[keyword] = [strict_schema(value) for value in schema[keyword]]
-    return result
-
-
-def strip_optional_nulls(value, schema: dict):
-    if isinstance(value, dict) and "properties" in schema:
-        properties, required = schema["properties"], schema.get("required", [])
-        return {key: strip_optional_nulls(item, properties.get(key, {})) for key, item in value.items()
-                if not (key in properties and key not in required and item is None)}
-    if isinstance(value, list):
-        return [strip_optional_nulls(item, schema.get("items", {})) for item in value]
-    return value
-
-
 class CodexRunner:
     backend = "codex"
 
@@ -64,12 +32,10 @@ class CodexRunner:
                  timeout: int = 600, executable: str = "codex"):
         self.model = model or "codex-default"
         self._model = model
-        self.effort, self.timeout, self.executable = effort, timeout, executable
+        self.effort, self.timeout, self.executable = checked_effort(self.backend, effort, ("minimal", *EFFORTS[:-1])), timeout, executable
         self.budget = budget or Budget(max_cost_usd=None)
         if self.budget.max_cost_usd is not None:
             raise RunnerError("Codex reports tokens but no USD estimate; use --max-cost none and --max-calls to bound the run.")
-        if effort not in (None, "minimal", "low", "medium", "high", "xhigh"):
-            raise RunnerError(f"Unsupported Codex effort: {effort!r}; use minimal, low, medium, high or xhigh.")
         self._checked = False
 
     def _check_cli(self) -> None:
@@ -125,6 +91,10 @@ class CodexRunner:
 
     def ask(self, system: str, prompt: str, *, schema: dict | None = None,
             tools: McpConnection | None = None) -> Reply:
+        """One fresh session, asked again as `ClaudeCodeRunner.ask` is: never one with tools, which may have acted already."""
+        return retrying(lambda: self._ask(system, prompt, schema=schema, tools=tools), unless=lambda: tools is not None)
+
+    def _ask(self, system: str, prompt: str, *, schema: dict | None = None, tools: McpConnection | None = None) -> Reply:
         self._check_cli()
         with tempfile.TemporaryDirectory(prefix="fcsim-") as scratch:
             directory = Path(scratch)
@@ -134,9 +104,12 @@ class CodexRunner:
             try:
                 done = subprocess.run(command, input=prompt, capture_output=True, text=True, cwd=scratch,
                                       timeout=self.timeout, check=False)
-            except (subprocess.TimeoutExpired, OSError) as exc:
-                self.budget.unanswered(time.monotonic() - started, lost=isinstance(exc, subprocess.TimeoutExpired))
-                raise RunnerError(f"Codex failed to finish (timeout {self.timeout}s): {type(exc).__name__}") from exc
+            except subprocess.TimeoutExpired as exc:
+                self.budget.unanswered(time.monotonic() - started, lost=True)
+                raise RunnerError(f"Codex did not answer within {self.timeout} seconds.") from exc
+            except OSError as exc:
+                self.budget.unanswered(time.monotonic() - started)
+                raise RunnerError(f"Codex could not be started: {exc}") from exc
             answer_file = directory / "answer.txt"
             answer = answer_file.read_text(encoding="utf-8") if answer_file.exists() else ""
 

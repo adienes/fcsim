@@ -8,7 +8,7 @@ from pathlib import Path
 import pytest
 
 from fcsim.agents import BOOKKEEPING, Budget, BudgetExceeded, ClaudeCodeRunner, CodexRunner, Reply, Role, Roles, RunnerError, cost_summary, make_runner
-from fcsim.agents.codex import strict_schema, strip_optional_nulls
+from fcsim.agents.schemas import strict_schema, strip_optional_nulls
 from fcsim.audit import VERDICT_SCHEMA
 from fcsim.cli import main
 from fcsim.mcp import McpConnection
@@ -27,7 +27,7 @@ def test_factory_defaults_are_specific_to_backend():
         make_runner("unknown")
     with pytest.raises(RunnerError, match="no USD estimate"):
         make_runner("codex", budget=Budget())
-    with pytest.raises(RunnerError, match="Unsupported Codex effort"):
+    with pytest.raises(RunnerError, match="Unsupported codex effort"):
         make_runner("codex", effort="max")
 
 
@@ -119,15 +119,20 @@ def test_codex_failed_attempts_are_counted(monkeypatch, events, answer, returnco
 
 
 def test_codex_timeout_and_invalid_structured_output(monkeypatch):
+    slept = []
+    monkeypatch.setattr("time.sleep", slept.append)
     codex_stub(monkeypatch, failure=subprocess.TimeoutExpired("codex", 1))
     runner = CodexRunner(timeout=1)
-    with pytest.raises(RunnerError, match="timeout"):
+    with pytest.raises(RunnerError, match="did not answer within 1 seconds"):
+        runner.ask("system", "wake", tools=CONNECTION)  # it may have acted at the table before it hung
+    assert runner.budget.calls == runner.budget.lost_replies == 1 and not slept
+    with pytest.raises(RunnerError, match="did not answer within 1 seconds"):
         runner.ask("system", "wake")
-    assert runner.budget.calls == runner.budget.lost_replies == 1
+    assert runner.budget.calls == runner.budget.lost_replies == 5 and slept == [30, 90, 180]
     codex_stub(monkeypatch, answer="not json")
     with pytest.raises(RunnerError, match="JSON object"):
         runner.ask("system", "wake", schema=VERDICT_SCHEMA)
-    assert runner.budget.calls == 2
+    assert runner.budget.calls == 6
 
 
 def test_old_codex_fails_before_a_model_attempt(monkeypatch):
@@ -230,8 +235,8 @@ def test_an_error_on_the_apis_own_side_is_tried_again_and_the_rest_are_not(monke
     import json
     import subprocess
 
-    from fcsim.agents import runner
-    from fcsim.agents.runner import ClaudeCodeRunner, RunnerError, transient
+    from fcsim.agents import claude, runner
+    from fcsim.agents.runner import transient
 
     assert transient("Claude Code reported an error: API Error: 529 Overloaded. This is a server-side issue, usually temporary")
     assert transient("API Error: 500 Internal server error") and not transient("You've hit your session limit · resets 3:30pm") \
@@ -240,8 +245,8 @@ def test_an_error_on_the_apis_own_side_is_tried_again_and_the_rest_are_not(monke
                {"is_error": True, "result": "API Error: 529 Overloaded"},
                {"result": "fine", "structured_output": {"ok": True}, "total_cost_usd": 0.01, "usage": {}}]
     slept, told = [], []
-    monkeypatch.setattr(runner.shutil, "which", lambda name: "/usr/bin/claude")
-    monkeypatch.setattr(runner.subprocess, "run", lambda command, **_: subprocess.CompletedProcess(command, 0, stdout=json.dumps(answers.pop(0)), stderr=""))
+    monkeypatch.setattr(claude.shutil, "which", lambda name: "/usr/bin/claude")
+    monkeypatch.setattr(claude.subprocess, "run", lambda command, **_: subprocess.CompletedProcess(command, 0, stdout=json.dumps(answers.pop(0)), stderr=""))
     monkeypatch.setattr(runner.time, "sleep", slept.append)
     monkeypatch.setattr(ClaudeCodeRunner, "tell", staticmethod(told.append))
     reply = ClaudeCodeRunner().ask("system", "prompt", schema={"type": "object"})

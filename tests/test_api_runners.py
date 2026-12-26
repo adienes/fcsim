@@ -1,4 +1,4 @@
-"""Unit tests for direct HTTP prompt-cached API runners (`src/fcsim/agents/api.py`)."""
+"""Unit tests for direct HTTP prompt-cached API runners (`src/fcsim/agents/transport.py` and the three `*_api.py`)."""
 
 from __future__ import annotations
 
@@ -20,7 +20,7 @@ from fcsim.agents import (
     UnusableReply,
     make_runner,
 )
-from fcsim.agents.api import _strict_form, anthropic_cost_usd
+from fcsim.agents.anthropic_api import _strict_form, anthropic_cost_usd
 from fcsim.cli import parser
 from fcsim.forge.seat.frames import ANSWER_FORM, answer_schema
 from fcsim.forge.seat.pilots import SeatAgent
@@ -386,6 +386,22 @@ def test_openai_compat_local_zero_cost_schema_and_400_fallback():
             assert srv.requests[3]["body"]["response_format"] == {"type": "json_object"}
 
 
+def test_an_optional_field_is_sent_as_openais_strict_mode_takes_it_and_comes_back_as_it_was_asked():
+    """Strict mode refuses a schema with a field that is not `required`, and one with `uniqueItems`: with a 400, which stopped the run at
+    its first decision, as every Forge frame has an optional `plan` (found in a review, 2026-12-25)."""
+    frame = {"decision": "choose_action", "options": [{"index": 0, "label": "Pass"}], "min": 1, "max": 1}
+
+    def handle(idx: int, req: dict):
+        schema = req["body"]["response_format"]["json_schema"]["schema"]
+        if set(schema["required"]) != set(schema["properties"]) or "uniqueItems" in json.dumps(schema):
+            return 400, {}, {"error": {"message": "Invalid schema for response_format 'decision': 'required' is required to be supplied"}}
+        return 200, {}, {"model": "m", "choices": [{"message": {"content": json.dumps({"choices": [0], "why": "x", "plan": None})}}], "usage": {}}
+
+    with _MockServer(handle) as srv, OpenAiCompatRunner(model="m", api_key="", base_url=f"{srv.url}/v1", retry_delays=(0.0,)) as runner:
+        assert runner.ask("s", "q", schema=answer_schema(frame)).data == {"choices": [0], "why": "x"}
+        assert len(srv.requests) == 1
+
+
 def test_factory_and_cli_wire_api_backends(monkeypatch: pytest.MonkeyPatch):
     assert {"claude", "codex", "agy", "anthropic-api", "gemini-api", "openai-compat"} <= set(BACKENDS)
     monkeypatch.setenv("ANTHROPIC_API_KEY", "ant-k")
@@ -445,7 +461,7 @@ def test_an_error_that_will_never_clear_stops_the_game_instead_of_falling_back(s
 def test_transient_errors_back_off_like_the_cli_runner_and_honour_retry_after(monkeypatch: pytest.MonkeyPatch):
     """529 and 500 wait the CLI runner's 30 and 90 s (with jitter); a 429 waits what its `retry-after` says. The clock is
     injected: nothing sleeps."""
-    monkeypatch.setattr("fcsim.agents.api.random.random", lambda: 0.5)  # no jitter
+    monkeypatch.setattr("fcsim.agents.transport.random.random", lambda: 0.5)  # no jitter
     script = [
         (529, {}, {"type": "error", "error": {"type": "overloaded_error", "message": "Overloaded"}}),
         (500, {}, {"type": "error", "error": {"type": "api_error", "message": "Internal server error"}}),
@@ -492,7 +508,7 @@ def test_a_reply_lost_after_the_request_went_out_is_recorded_then_asked_again():
 
 
 def test_a_read_timeout_is_recorded_as_a_lost_reply_and_retried():
-    from fcsim.agents.api import _Unanswered
+    from fcsim.agents.transport import _Unanswered
 
     budget = Budget(max_calls=10, max_cost_usd=5.0)
     slept: list[float] = []
@@ -588,7 +604,7 @@ def test_a_general_schema_is_sent_in_its_strict_form_and_checked_in_full():
 
 
 def test_effort_is_checked_before_any_call():
-    with pytest.raises(RunnerError, match="Unsupported effort 'extreme'"):
+    with pytest.raises(RunnerError, match="Unsupported anthropic-api effort: 'extreme'"):
         AnthropicApiRunner(model="claude-haiku-5-5", effort="extreme", api_key="sk-ant-test", base_url="http://127.0.0.1:9")
     runner = AnthropicApiRunner(model="claude-haiku-5-5", effort="", api_key="sk-ant-test", base_url="http://127.0.0.1:9")
     assert runner.effort is None

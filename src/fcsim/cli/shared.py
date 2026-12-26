@@ -12,7 +12,8 @@ import subprocess
 import sys
 
 from ..agents import BACKENDS, Budget, Role, Roles, make_runner
-from ..agents.api import DEFAULT_ANTHROPIC_MODEL, DEFAULT_GEMINI_MODEL
+from ..agents.anthropic_api import DEFAULT_ANTHROPIC_MODEL
+from ..agents.gemini_api import DEFAULT_GEMINI_MODEL
 from ..agents.roles import STANDS_IN
 from ..agents.runner import DEFAULT_MODEL
 

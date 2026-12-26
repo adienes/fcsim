@@ -1,9 +1,12 @@
 """Backend selection lives here, not in the game or audit drivers."""
 
 from .agy import AgyRunner
-from .api import AnthropicApiRunner, GeminiApiRunner, OpenAiCompatRunner
+from .anthropic_api import AnthropicApiRunner
+from .claude import ClaudeCodeRunner
 from .codex import CodexRunner
-from .runner import DEFAULT_MODEL, ClaudeCodeRunner, Runner, RunnerError
+from .gemini_api import GeminiApiRunner
+from .openai_api import OpenAiCompatRunner
+from .runner import DEFAULT_MODEL, Runner, RunnerError
 from .stream import SESSION_TURNS, PersistentStreamRunner
 
 BACKENDS = ("claude", "codex", "agy", "anthropic-api", "gemini-api", "openai-compat")
