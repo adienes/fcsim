@@ -5,7 +5,6 @@ import com.google.gson.JsonArray;
 import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;
 import forge.StaticData;
-import forge.card.GamePieceType;
 import forge.deck.Deck;
 import forge.game.Game;
 import forge.game.GameEndReason;
@@ -28,7 +27,6 @@ import forge.game.player.Player;
 import forge.game.player.PlayerOutcome;
 import forge.game.player.RegisteredPlayer;
 import forge.game.spellability.SpellAbility;
-import forge.game.trigger.TriggerHandler;
 import forge.game.phase.PhaseType;
 import forge.game.zone.ZoneType;
 import forge.item.IPaperCard;
@@ -362,11 +360,14 @@ final class BridgePuzzle {
         long seed = cmd.has("seed") ? cmd.get("seed").getAsLong() : 1;
         int solverSeat = cmd.get("solver").getAsInt();
         MyRandom.setRandom(new SeededRandom(seed));
+        PositionKey.whole = cmd.has("whole_keys");
+        boolean lean = is(cmd, "lean");
+        PuzzleMode mode = PuzzleMode.of(solverSeat, lean, is(cmd, "with_board"), lean && !cmd.has("no_replay") ? PuzzleReplay.of(cmd.toString()) : null, is(cmd, "tap_by_hand"));
 
         List<RegisteredPlayer> players = new ArrayList<>();
         List<LlmLobbyPlayer> lobbies = new ArrayList<>();
         for (JsonElement name : saved.getAsJsonArray("names")) {
-            LlmLobbyPlayer lp = new LlmLobbyPlayer(name.getAsString(), Collections.emptySet(), protocol, players.size());
+            LlmLobbyPlayer lp = new LlmLobbyPlayer(name.getAsString(), Collections.emptySet(), protocol, players.size(), mode);
             RegisteredPlayer rp = new RegisteredPlayer(new Deck(name.getAsString()));
             rp.setStartingLife(saved.has("starting_life") ? saved.get("starting_life").getAsInt() : 40);
             rp.setStartingHand(0); // no cards to draw: the position brings them
@@ -386,49 +387,33 @@ final class BridgePuzzle {
         boolean survive = saved.has("goal") && "survive".equals(saved.get("goal").getAsString());
         Referee referee = new Referee(game, solver, survive, Loader.turns(saved), GameTracker.clockMs() + limitMs, () -> protocol.waitedMillis() - waitedAtStart);
         game.subscribeToEvents(referee);
-        lobbies.forEach(lp -> lp.getLastController().setMuted(true)); // what is asked while the cards are put back
-
-        PositionKey.whole = cmd.has("whole_keys");
-        PuzzleReplay earlier = cmd.has("lean") && cmd.get("lean").getAsBoolean() && !cmd.has("no_replay") ? PuzzleReplay.of(cmd.toString()) : null;
-
-        LlmPlayerController.undone = false;
-        LlmPlayerController.opener = null;
         JsonObject res = new JsonObject();
         res.addProperty("kind", "puzzle_result");
         String error = null;
         try {
             match.startGame(game, () -> {
                 new Loader(saved).deal(game);
-                LlmPlayerController pilot = lobbies.get(solverSeat).getLastController();
-                if (cmd.has("show_hands") && cmd.get("show_hands").getAsBoolean()) {
+                Questions pilot = lobbies.get(solverSeat).getLastController().ask;
+                if (is(cmd, "show_hands")) {
                     seats.stream().filter(p -> p != solver).forEach(p -> pilot.tell(p.getCardsIn(ZoneType.Hand)));
                 }
-                if (cmd.has("show_library") && cmd.get("show_library").getAsBoolean()) {
+                if (is(cmd, "show_library")) {
                     seats.stream().filter(p -> p == solver || Loader.turns(saved) > 1).forEach(p -> pilot.tell(p.getCardsIn(ZoneType.Library)));
                 }
-                lobbies.forEach(lp -> {
-                    lp.getLastController().setMuted(false);
-                    lp.getLastController().offerEveryMana();
-                    lp.getLastController().setLean(cmd.has("lean") && cmd.get("lean").getAsBoolean());
-                    lp.getLastController().setWithBoard(cmd.has("with_board") && cmd.get("with_board").getAsBoolean());
-                    lp.getLastController().replays(earlier);
-                });
-                if (cmd.has("tap_by_hand") && cmd.get("tap_by_hand").getAsBoolean()) {
-                    pilot.tapByHand();
-                }
+                mode.muted = false;
                 if (game.getPhaseHandler().getPhase() == PhaseType.UPKEEP) {
                     lobbies.forEach(lp -> lp.getLastController().askInUpkeep());
                 }
                 if (!cmd.has("lean")) {
                     JsonArray views = new JsonArray();
-                    lobbies.forEach(lp -> views.add(lp.getLastController().view()));
+                    lobbies.forEach(lp -> views.add(lp.getLastController().ask.view()));
                     res.add("views", views);
                 }
-                lobbies.forEach(lp -> lp.getLastController().skipLog());
+                lobbies.forEach(lp -> lp.getLastController().ask.skipLog());
                 if (saved.has("opening")) {
                     List<String> plays = new ArrayList<>();
                     saved.getAsJsonArray("opening").forEach(play -> plays.add(play.getAsString()));
-                    lobbies.get(seats.indexOf(game.getPhaseHandler().getPlayerTurn())).getLastController().opens(plays);
+                    mode.opening = new PuzzleMode.Opening(lobbies.get(seats.indexOf(game.getPhaseHandler().getPlayerTurn())).getLastController().ask, plays);
                 }
                 referee.turnOf = game.getPhaseHandler().getPlayerTurn();
                 referee.live = true;
@@ -439,10 +424,8 @@ final class BridgePuzzle {
         }
         GameTracker.forget(game);
         forge.ai.AiCache.clear();
-        for (LlmLobbyPlayer lp : lobbies) {
-            if (error == null && lp.getLastController().unopened() != null) {
-                error = "the opening was not played: " + lp.getLastController().unopened();
-            }
+        if (error == null && mode.opening != null && mode.opening.left() != null) {
+            error = "the opening was not played: " + mode.opening.left();
         }
         if (error != null) {
             res.addProperty("error", error);
@@ -474,7 +457,7 @@ final class BridgePuzzle {
         res.add("players", out);
         JsonObject fallbacks = new JsonObject();
         for (LlmLobbyPlayer lp : lobbies) {
-            lp.getLastController().getFallbackReasons().forEach((why, n) -> fallbacks.addProperty(lp.getName() + ": " + why, n));
+            lp.getLastController().ask.seat.fallbackReasons().forEach((why, n) -> fallbacks.addProperty(lp.getName() + ": " + why, n));
         }
         res.add("fallback_reasons", fallbacks);
         if (cmd.has("include_log") && cmd.get("include_log").getAsBoolean()) {
@@ -487,5 +470,9 @@ final class BridgePuzzle {
             res.add("log", log);
         }
         return res;
+    }
+
+    private static boolean is(JsonObject cmd, String flag) {
+        return cmd.has(flag) && cmd.get(flag).getAsBoolean();
     }
 }

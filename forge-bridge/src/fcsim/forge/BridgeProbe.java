@@ -383,7 +383,7 @@ final class BridgeProbe {
             }
             default -> throw new IllegalArgumentException("unknown probe " + probe);
         }
-        res.addProperty("ai_fallbacks", ctrl.getAiFallbacks());
+        res.addProperty("ai_fallbacks", ctrl.ask.seat.fallbacks());
         return res;
     }
 

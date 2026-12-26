@@ -17,15 +17,19 @@ import java.util.Set;
  * Forge's AI.
  */
 public final class LlmLobbyPlayer extends LobbyPlayerAi {
-    private final BridgeProtocol protocol;
-    private final int seatIndex;
+    private final Seat seat;
+    private final PuzzleMode puzzle;
     private Game realGame;
     private LlmPlayerController lastController;
 
-    public LlmLobbyPlayer(String name, Set<AIOption> options, BridgeProtocol protocol, int seatIndex) {
+    LlmLobbyPlayer(String name, Set<AIOption> options, BridgeProtocol protocol, int seatIndex) {
+        this(name, options, protocol, seatIndex, PuzzleMode.off());
+    }
+
+    LlmLobbyPlayer(String name, Set<AIOption> options, BridgeProtocol protocol, int seatIndex, PuzzleMode puzzle) {
         super(name, options);
-        this.protocol = protocol;
-        this.seatIndex = seatIndex;
+        this.seat = new Seat(protocol, seatIndex, name);
+        this.puzzle = puzzle;
     }
 
     @Override
@@ -36,7 +40,7 @@ public final class LlmLobbyPlayer extends LobbyPlayerAi {
             return p;
         }
         realGame = game;
-        LlmPlayerController ctrl = new LlmPlayerController(game, p, this, protocol, seatIndex);
+        LlmPlayerController ctrl = new LlmPlayerController(game, p, this, seat, puzzle);
         this.lastController = ctrl;
         p.setFirstController(ctrl);
         return p;
@@ -49,7 +53,7 @@ public final class LlmLobbyPlayer extends LobbyPlayerAi {
         return slave.getGame() == realGame ? lastController.decidingFor(slave) : super.createMindSlaveController(master, slave);
     }
 
-    public LlmPlayerController getLastController() {
+    LlmPlayerController getLastController() {
         return lastController;
     }
 }

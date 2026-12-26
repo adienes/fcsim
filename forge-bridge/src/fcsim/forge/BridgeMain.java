@@ -28,7 +28,6 @@ import java.util.ArrayList;
 import java.util.Collections;
 import java.util.EnumSet;
 import java.util.List;
-import java.util.Random;
 import java.util.Set;
 
 /**
@@ -353,16 +352,7 @@ public final class BridgeMain {
             so.addProperty("mode", seatModes.get(i));
             LlmLobbyPlayer lp = llmLobbies.get(i);
             if (lp != null && lp.getLastController() != null) {
-                LlmPlayerController c = lp.getLastController();
-                so.addProperty("llm_calls", c.getLlmCalls());
-                so.addProperty("ai_fallbacks", c.getAiFallbacks());
-                JsonObject reasons = new JsonObject();
-                c.getFallbackReasons().forEach(reasons::addProperty);
-                so.add("fallback_reasons", reasons);
-                JsonObject dropped = new JsonObject();
-                c.getDroppedCasts().forEach(dropped::addProperty);
-                so.add("dropped_casts", dropped);
-                so.addProperty("auto_passes", c.getAutoPasses());
+                lp.getLastController().ask.seat.addTo(so);
             }
         }
         res.add("stats", stats);
