@@ -9,7 +9,6 @@ from typing import TypedDict
 
 STEPS = ("untap", "upkeep", "draw", "main1", "begin_combat", "declare_attackers", "declare_blockers",
          "combat_damage", "end_combat", "main2", "end", "cleanup")
-COMBAT = STEPS[4:9]
 PUBLIC_ZONES = ("battlefield", "stack", "graveyard", "exile", "command")
 HIDDEN_ZONES = ("library", "hand")
 SEAT_ZONES = ("library", "hand", "graveyard", "exile", "command")

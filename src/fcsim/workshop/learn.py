@@ -229,7 +229,7 @@ def learn(project_path: str | Path, game_dirs: list[str | Path], runner, databas
     games = played_in(project.list_path, game_dirs, {card.name for card in deck.commanders}, echo=echo)
     materials = "\n\n".join([
         f"THE DECK: {' + '.join(card.name for card in deck.commanders)}",
-        "THE LIST IN NUMBERS\n" + list_numbers(deck), "THE LIST (count, name, cost, type, text)\n" + deck_reference(deck, database),
+        "THE LIST IN NUMBERS\n" + list_numbers(deck), "THE LIST (count, name, cost, type, text)\n" + deck_reference(deck),
         *(["THE PRIMER ITS PILOTS WERE GIVEN\n" + project.primer()] if project.primer() else []),
         *(["THE GENERAL GUIDE AS IT STANDS\n" + generic.primer()] if generic.primer() else []),
         *(["GENERAL LESSONS ALREADY RECORDED\n" + _recorded(generic.lessons(), decks=True)] if generic.lessons() else []),
@@ -245,7 +245,7 @@ def learn(project_path: str | Path, game_dirs: list[str | Path], runner, databas
     found = [computed_notes(lesson, piloted) for lesson in lessons]
     facts = "\n\n".join([
         f"THE DECK: {' + '.join(card.name for card in deck.commanders)}",
-        "THE LIST IN NUMBERS\n" + list_numbers(deck), "THE LIST (count, name, cost, type, text)\n" + deck_reference(deck, database),
+        "THE LIST IN NUMBERS\n" + list_numbers(deck), "THE LIST (count, name, cost, type, text)\n" + deck_reference(deck),
         *("=" * 60 + "\n" + "\n\n".join(game_facts(path, seat)) for path, seat in games),
         *(["WHAT CODE FOUND\n" + "\n".join(f"- lesson {index + 1}: {note}" for index, notes in enumerate(found) for note in notes)] if any(found) else [])])
     checked = runner.ask(CHECK_SYSTEM + LESSON_CHECK, f"{facts}\n\n{'=' * 60}\nTHE REVIEW TO CHECK (a list of piloting lessons; check each one's claim and "
@@ -293,7 +293,7 @@ def learn(project_path: str | Path, game_dirs: list[str | Path], runner, databas
         echo(f"on record with no ruling, and kept out of the primer until `fcsim deck rule` has one upheld: {', '.join(unverified)}")
     held_back = [k for k in standing if not taught(k)]
     primer = runner.ask(PRIMER_SYSTEM.format(words=PRIMER_WORDS), "\n\n".join([
-        f"THE DECK: {' + '.join(card.name for card in deck.commanders)}", "THE LIST (count, name, cost, type, text)\n" + deck_reference(deck, database),
+        f"THE DECK: {' + '.join(card.name for card in deck.commanders)}", "THE LIST (count, name, cost, type, text)\n" + deck_reference(deck),
         "THE PRIMER AS IT STANDS\n" + (project.primer() or "(none yet)"),
         "LESSONS RECORDED\n" + "\n".join(f"- [{k['status']}, {len(k['games'])} game(s), {k['kind']}] {k['claim']} "
                                          f"(cards: {', '.join(k['cards']) or '-'})" for k in standing if taught(k)),

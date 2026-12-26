@@ -288,7 +288,7 @@ def news(table: Table, seat: int, since: int) -> str:
     return "Since your last wake:\n" + "\n".join(lines) if lines else "Nothing has happened since your last wake."
 
 
-def deck_reference(deck, database: CardDatabase | None = None) -> str:
+def deck_reference(deck) -> str:
     """A list as a prompt gives it: count, name, cost, type line and text, a card a line."""
     lines = []
     for card, count in [(c, 1) for c in deck.commanders] + list(deck.cards):

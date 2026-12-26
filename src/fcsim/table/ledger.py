@@ -113,10 +113,6 @@ def hold(game: Game, step: str, seat: int) -> Entry | None:
     return next((e for e in game.ledger if e.get("kind") == "hold" and e.get("step") == step and e.get("seat") == seat), None)
 
 
-def of_kind(game: Game, kind: str) -> list[Entry]:
-    return [e for e in game.ledger if e.get("kind") == kind]
-
-
 def forget(game: Game, sources) -> None:
     """Drop everything written for these permanents."""
     game.ledger[:] = [e for e in game.ledger if e.get("source") not in sources]

@@ -111,7 +111,7 @@ SCHEMA = {
 }
 
 
-def seat_of(directory: GameDirectory, names: list[str], deck_path: Path, commanders: set[str]) -> int | None:
+def seat_of(directory: GameDirectory, deck_path: Path, commanders: set[str]) -> int | None:
     """Which seat in this game played the deck: by its path, else by its commander."""
     config = directory.read("config.json")
     for index, path in enumerate(config.get("decks", [])):
@@ -132,7 +132,7 @@ def played_in(deck_path: Path, game_dirs: list[str | Path], commanders: set[str]
         if directory.void is not None and directory.void["from"] is None:
             echo(f"left out, void: {directory.path.name}: {directory.void['because']}")
             continue
-        seat = seat_of(directory, [], deck_path, commanders)
+        seat = seat_of(directory, deck_path, commanders)
         if seat is None:
             raise ValueError(f"{deck_path.parent.name if deck_path.name == 'current.txt' else deck_path.name} did not play in {game_dir}: no seat has its list or its commander.")
         games.append((directory.path, seat))
@@ -255,7 +255,7 @@ def review(deck_path: str | Path, game_dirs: list[str | Path], runner, database:
     materials = "\n\n".join([
         f"THE DECK: {' + '.join(card.name for card in deck.commanders)} ({deck_path.name})\n{shape}",
         "THE LIST IN NUMBERS\n" + list_numbers(deck),
-        "THE LIST (count, name, cost, type, text)\n" + deck_reference(deck, database),
+        "THE LIST (count, name, cost, type, text)\n" + deck_reference(deck),
         *("=" * 60 + "\n" + game_material(path, seat) for path, seat in games)])
     reply = runner.ask(SYSTEM.format(swaps=swaps), f"{materials}\n\nReview the deck. At most {swaps} swaps.", schema=SCHEMA)
     result, seconds, corrected = reply.data, reply.seconds, []

@@ -229,11 +229,6 @@ class Answers:
         return [{"id": obj.id, "card": self.handles[seat].of("c", obj.id), "name": obj.name, "power": (mechanics.stats(game, obj, lookup) or {}).get("power")}
                 for obj in mechanics.creatures(game, seat) if mechanics.attack_problem(game, obj, lookup) is None]
 
-    def could_block(self, blocker: int, attacker: int) -> bool:
-        """Whether the table would let one permanent block another now, both by internal id (`mechanics.block_problem`):
-        what the numbers and keywords say, and what the card data says flatly of either ("can't block", "can't be blocked")."""
-        return mechanics.block_problem(self.game, self.game.objects[blocker], self.game.objects[attacker], self.card_lookup) is None
-
     def open_attacks(self, seat: int) -> list[dict]:
         """The attacks of `seat`'s that nothing untapped could block (`mechanics.open_attacks` says exactly what that
         means and what it leaves out), each as {"id", "card": its handle for `seat`, "name", "power", "at": the seats of

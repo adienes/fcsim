@@ -4,7 +4,7 @@ table says it cannot check. The cards are read from their oracle text by the car
 from __future__ import annotations
 
 from fcsim.cards.model import combat_facts
-from fcsim.table import ScriptedRunner, Table
+from fcsim.table import ScriptedRunner, Table, mechanics
 from test_table import combat_table, pass_until, seats, started, to_damage
 from test_table_payment import facts
 
@@ -479,8 +479,10 @@ def test_the_table_says_who_could_attack_and_which_attacks_nothing_untapped_coul
     table, runner = battle(["Grizzly Bears", "Slither Blade", "Plague Stinger"], ["Hill Giant", "Bloodghast"])
     by_name = {o.name: o.id for o in table.game.objects.values() if o.zone == "battlefield"}
     assert [(a["name"], a["power"]) for a in table.attackers(0)] == [("Grizzly Bears", 2), ("Slither Blade", 1), ("Plague Stinger", 1)]
-    assert table.could_block(by_name["Hill Giant"], by_name["Grizzly Bears"]) and not table.could_block(by_name["Hill Giant"], by_name["Slither Blade"])   # it can't be blocked
-    assert not table.could_block(by_name["Hill Giant"], by_name["Plague Stinger"]) and not table.could_block(by_name["Bloodghast"], by_name["Grizzly Bears"])   # a flier; it can't block
+    card = lambda name: table.game.objects[by_name[name]]
+    could_block = lambda blocker, attacker: mechanics.block_problem(table.game, card(blocker), card(attacker), table.card_lookup) is None
+    assert could_block("Hill Giant", "Grizzly Bears") and not could_block("Hill Giant", "Slither Blade")      # it can't be blocked
+    assert not could_block("Hill Giant", "Plague Stinger") and not could_block("Bloodghast", "Grizzly Bears")   # a flier; it can't block
     open_at = lambda: {attack["name"]: attack["at"] for attack in table.open_attacks(0)}
     assert open_at() == {"Grizzly Bears": [2], "Slither Blade": [1, 2], "Plague Stinger": [1, 2]}       # Cat has no creature; Bob's Giant stops only the Bears
     table.patch([{"op": "tap", "obj": by_name["Hill Giant"]}, {"op": "tap", "obj": by_name["Slither Blade"]}], "set up")

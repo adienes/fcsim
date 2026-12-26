@@ -176,7 +176,7 @@ class Pod:
     def __init__(self, directory: GameDirectory, table: Table, names: list[str], decks: list, roles: Roles,
                  database: CardDatabase, cycles: int, rules: RulesReference | None, echo, *, earlier: dict | None = None,
                  audit_every: str = "turn", refresh_before_blocks: bool = True,
-                 hook_library: str | Path | None = None, ask_about_triggers: bool = True, primers: list[str] | None = None,
+                 hook_library: str | Path | None = None, primers: list[str] | None = None,
                  rewind_to: int | None = None, rewind_because: str = "", generic: str = "", background_audits: bool = True,
                  passive: frozenset[int] = frozenset(), context: str | None = None, told: str = "") -> None:
         """`passive` are seats nobody plays: the driver keeps their hands, passes for them and declares nothing, and no
@@ -191,8 +191,7 @@ class Pod:
         if earlier is not None and table.game.mechanics < MECHANICS:
             table.upgrade()  # from here on the game is played under the table's current rules; the journal says so
         self.audits = AuditFlow(self.sitting, self.questions, hook_library=hook_library, background_audits=background_audits)
-        self.scheduler = Scheduler(self.sitting, self.questions, self.audits, cycles, refresh_before_blocks=refresh_before_blocks,
-                                   ask_about_triggers=ask_about_triggers)
+        self.scheduler = Scheduler(self.sitting, self.questions, self.audits, cycles, refresh_before_blocks=refresh_before_blocks)
         self.sessions = Sessions(self.sitting, self.scheduler, self.questions)
         self.questions.sessions = self.audits.corrections.sessions = self.sessions  # the two that may have to open a session for what they asked
 

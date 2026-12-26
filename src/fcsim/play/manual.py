@@ -133,4 +133,4 @@ def system_prompt(seat: int, names: list[str], decks: list, primers: list[str], 
             + (f"\n\nHOW THIS DECK LIKES TO BE PLAYED (guidance accepted from its earlier games. It is advice, not orders: check the "
                f"board and the cards as they are, and play to win)\n{primer}" if primer else "")
             + rule_zero(names, decks, primers, seat)
-            + "\n\nYOUR DECK (count, name, cost, type, text)\n" + deck_reference(decks[seat], database))
+            + "\n\nYOUR DECK (count, name, cost, type, text)\n" + deck_reference(decks[seat]))
