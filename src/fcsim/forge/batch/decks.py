@@ -55,7 +55,7 @@ def load_pod_decks(paths: Sequence[str | Path], database: CardDatabase, *, prime
             name=name if name not in [other.name for other in made] else f"{name} {place}", path=str(path),
             commanders=[card.name for card in deck.commanders], main=[{"name": card.name, "qty": n} for card, n in deck.cards],
             listed=listed.to_mtgo(), primer=project.primer() if shown else "",
-            tags=tuple(project.tags() if project is not None else read_deck_tags(path))))
+            tags=tuple(read_deck_tags(path))))
     return made
 
 

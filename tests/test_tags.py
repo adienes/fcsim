@@ -16,14 +16,15 @@ import pytest
 from fcsim.cards import read_decklist
 from fcsim.forge.analysis.aggregate import aggregate_forge
 from fcsim.forge.analysis.report import render_report
+from fcsim.workshop.archetypes import ARCHETYPES, infer_deck_tags
 from fcsim.workshop.project import DeckProject
-from fcsim.workshop.tags import CANONICAL_TAGS, build_tag_registry, infer_deck_tags, lookup_deck_tags, normalize_tags, read_deck_tags, write_deck_tags
+from fcsim.workshop.tags import build_tag_registry, lookup_deck_tags, normalize_tags, read_deck_tags, write_deck_tags
 
 
 def test_canonical_tags_and_normalize():
-    assert len(CANONICAL_TAGS) >= 25
-    assert list(CANONICAL_TAGS) == sorted(CANONICAL_TAGS)
-    for tag in CANONICAL_TAGS:
+    assert len(ARCHETYPES) >= 25
+    assert list(ARCHETYPES) == sorted(ARCHETYPES)
+    for tag in ARCHETYPES:
         assert tag == tag.lower()
         assert " " not in tag and "_" not in tag
 
@@ -66,10 +67,8 @@ def test_deck_toml_read_write_and_project_methods(tmp_path: Path):
     assert read_deck_tags(proj_dir / "deck.toml") == ["combo", "extra-turns", "spellslinger"]
 
     # Updating replaces existing tags cleanly without duplicating the key
-    proj = DeckProject(proj_dir)
-    assert proj.tags() == ["combo", "extra-turns", "spellslinger"]
-    assert proj.set_tags(["Control", "extra-turns"]) == ["control", "extra-turns"]
-    assert proj.tags() == ["control", "extra-turns"]
+    assert write_deck_tags(proj_dir, ["Control", "extra-turns"]) == ["control", "extra-turns"]
+    assert read_deck_tags(proj_dir) == ["control", "extra-turns"]
     assert (proj_dir / "deck.toml").read_text(encoding="utf-8").count("tags =") == 1
 
     # Also handles multi-line TOML arrays cleanly
@@ -83,25 +82,7 @@ def test_deck_toml_read_write_and_project_methods(tmp_path: Path):
     assert parsed2 == {"schema": 1, "id": "gandalf", "name": "Gandalf", "tags": ["combo", "spellslinger"]}
 
 
-def test_infer_deck_tags_commanders_and_signatures():
-    # Known commander profiles
-    assert infer_deck_tags(["Gandalf, Party Guest"], ["Time Warp", "Temporal Manipulation", "Ponder"]) == [
-        "combo",
-        "extra-turns",
-        "spellslinger",
-    ]
-    assert infer_deck_tags(["Shorikai, Genesis Engine"], ["Unwinding Clock", "Dramatic Reversal", "Counterspell"]) == [
-        "artifacts",
-        "combo",
-        "control",
-    ]
-    assert infer_deck_tags(["Ureni of the Unwritten"], ["Dragon Tempest", "Old Gnawbone", "Scourge of Valkas"]) == [
-        "battlecruiser",
-        "big-mana",
-        "tribal",
-    ]
-
-    # Unknown commander inferred purely from card signatures + primer
+def test_archetypes_are_read_off_the_cards_and_the_primer():
     stax_reanimator = infer_deck_tags(
         ["Custom Unknown Commander"],
         [
@@ -120,12 +101,12 @@ def test_infer_deck_tags_commanders_and_signatures():
     assert "stax" in stax_reanimator
     assert "reanimator" in stax_reanimator
     assert 2 <= len(stax_reanimator) <= 4
-    assert all(t in CANONICAL_TAGS for t in stax_reanimator)
+    assert all(t in ARCHETYPES for t in stax_reanimator)
 
-    # Unknown commander with sparse list still gets 2-4 canonical tags
+    # A list that shows nothing still gets two
     minimal = infer_deck_tags(["Mystery Legend"], ["Island", "Plains"])
     assert 2 <= len(minimal) <= 4
-    assert all(t in CANONICAL_TAGS for t in minimal)
+    assert all(t in ARCHETYPES for t in minimal)
 
 
 def test_build_tag_registry_and_short_name_lookup(tmp_path: Path):
@@ -211,7 +192,7 @@ def test_tracked_deck_tags_are_canonical():
     assert tomls
     for name in tomls:
         tags = read_deck_tags(root / name)
-        assert 2 <= len(tags) <= 4 and all(t in CANONICAL_TAGS for t in tags), f"{name} has {tags}"
+        assert 2 <= len(tags) <= 4 and all(t in ARCHETYPES for t in tags), f"{name} has {tags}"
 
 
 def _make_game(
