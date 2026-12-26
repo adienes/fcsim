@@ -245,6 +245,7 @@ def test_cards_are_searched_in_scryfalls_syntax_over_the_local_data(database, ca
     assert names('o:"draw a card" mv<=1') == ["Opt"] and set(names("t:instant -o:counter id<=u mv<=2")) == {"Opt", "Cyclonic Rift"}
     assert set(names("kw:partner")) >= {"Thrasios, Triton Hero", "Tymna the Weaver"} and names("id=gu is:commander") == ["Thrasios, Triton Hero"]
     assert names("o:/search your library for (a|up to two) basic/") == ["Cultivate", "Evolving Wilds"] or "Cultivate" in names("o:/search your library for/")
+    assert "Shorikai, Genesis Engine" in names("is:commander t:vehicle") and "Raised by Giants" not in names("is:commander")   # who may lead a deck, as `deck check` has it
     assert "Black Lotus" not in names("lotus") and names("lotus include:illegal") == ["Black Lotus"] and names("banned:commander include:illegal") == ["Black Lotus"]
     assert names("t:land produces:u -t:basic order:name")[0] == "Command Tower"
     assert names("wrath or armageddon order:name") == ["Armageddon", "Wrath of God"]

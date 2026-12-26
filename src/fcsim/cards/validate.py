@@ -75,7 +75,8 @@ def resolve(decklist: Decklist, database: CardDatabase, *, online: bool = False)
                 unknown=tuple(unknown), aliases=tuple(aliases))
 
 
-def _can_be_commander(card: Card, *, paired: bool) -> bool:
+def can_be_commander(card: Card, *, paired: bool = False) -> bool:
+    """Whether the rules let this card lead a deck, alone or, `paired`, beside a second commander (rule 903.3)."""
     front = card.front
     supertypes_and_types = front.type_line.split("—")[0].split()
     if "can be your commander" in card.text:
@@ -149,7 +150,7 @@ def validate_deck(deck: Deck, database: CardDatabase | None = None) -> list[Issu
         error("too_many_commanders", f"{len(deck.commanders)} commanders: "
               + ", ".join(card.name for card in deck.commanders) + ".")
     for card in deck.commanders:
-        if not _can_be_commander(card, paired=len(deck.commanders) == 2):
+        if not can_be_commander(card, paired=len(deck.commanders) == 2):
             error("not_a_commander", f"{card.name} ({card.front.type_line}) cannot be a commander.")
     if len(deck.commanders) == 2 and (problem := _pairing_problem(*deck.commanders)):
         error("commander_pairing", problem)

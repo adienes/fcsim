@@ -22,7 +22,7 @@ import re
 
 from .database import CardDatabase, CardsError
 from .model import Card
-from .validate import Deck
+from .validate import Deck, can_be_commander
 
 _NAMED = {"colorless": "", "c": "", "white": "w", "blue": "u", "black": "b", "red": "r", "green": "g",
           "azorius": "wu", "dimir": "ub", "rakdos": "br", "gruul": "rg", "selesnya": "gw", "orzhov": "wb", "izzet": "ur", "golgari": "bg",
@@ -86,8 +86,7 @@ def _term(text: str):
         wanted = _colors(value) or frozenset("C")
         test = lambda card: wanted <= frozenset(card.produced_mana)  # noqa: E731
     elif key == "is":
-        kinds = {"commander": lambda c: "Legendary" in c.front.type_line and ("Creature" in c.front.type_line or "can be your commander" in c.text),
-                 "land": lambda c: c.is_land, "permanent": lambda c: c.is_permanent, "gamechanger": lambda c: c.game_changer,
+        kinds = {"commander": can_be_commander, "land": lambda c: c.is_land, "permanent": lambda c: c.is_permanent, "gamechanger": lambda c: c.game_changer,
                  "spell": lambda c: not c.is_land}
         if value.lower() not in kinds:
             raise CardsError(f"`is:` knows {', '.join(kinds)}.")
