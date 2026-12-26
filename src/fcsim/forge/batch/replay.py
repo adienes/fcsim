@@ -16,6 +16,7 @@ from ...agents import Halt
 from ...cards import CardDatabase
 from ...files import read_json
 from ..analysis.directory import decisions_of, load_games
+from ..engine.pool import WorkerPool
 from .pod import play_batch
 from .seating import deal
 from .settings import PlaySettings
@@ -38,10 +39,10 @@ def the_game(path: str | Path, game_id: str | None = None) -> dict:
 
 
 def replay(path: str | Path, *, game_id: str | None = None, out: str | Path, watch: Callable[[int, dict], None] | None = None,
-           forge_root: Path | None = None, echo: Callable[[str], None] = lambda line: print(line, flush=True)) -> dict:
+           forge_root: Path | None = None, pool: WorkerPool | None = None, echo: Callable[[str], None] = lambda line: print(line, flush=True)) -> dict:
     """Plays the game again into a directory under `out`; returns that batch's summary, with the game as it was (`recorded`)
     and as it came out now (`replayed`). `watch` is shown each question with its number, which is that of its line in the
-    game's decisions log, from 0."""
+    game's decisions log, from 0. `pool`: the JVMs to play on, if not one of its own."""
     recorded = the_game(path, game_id)
     batch = read_json(Path(recorded["_batch"]["dir"]) / "batch.json")
     log = decisions_of(recorded)
@@ -55,7 +56,7 @@ def replay(path: str | Path, *, game_id: str | None = None, out: str | Path, wat
     settings = PlaySettings(pilot=batch["pilot"], llm_seats=",".join(map(str, piloted)) or "none", max_rounds=batch["max_rounds"], allow_illegal=True, save_logs=True,
                             ai_simulation=bool(batch.get("ai_simulation")), forge_root=forge_root, **{"shuffle_seats": batch.get("shuffle_seats", True), **how})
     asked = iter(range(10**9))
-    summary = play_batch(decks, CardDatabase(), settings, seed=recorded["seed"], out_root=out, takes=batch.get("takes"), echo=echo,
+    summary = play_batch(decks, CardDatabase(), settings, seed=recorded["seed"], out_root=out, takes=batch.get("takes"), pool=pool, echo=echo,
                          recorded=log if batch["pilot"] == "llm" and piloted else None, runners=lambda _: _RecordEnds(),
                          watch=(lambda frame: watch(next(asked), frame)) if watch else None)
     return summary | {"recorded": _ending(recorded), "replayed": _ending(the_game(summary["directory"]))}
