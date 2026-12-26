@@ -65,11 +65,17 @@ class Journal:
 
     @classmethod
     def _history(cls, table: Table, events: list[dict]) -> Iterator[tuple[bool, Moment]]:
-        """Every event after the setup with whether it stands, the caller applying each (`Moment.after`) before asking for the next."""
-        gone = cls.undone(events)
-        for event in events[1:]:
-            past = cls.replay(table.config, events[: event["args"]["to"] + 1], card_lookup=table.card_lookup) if event["tool"] == "rewind" else None
-            yield event["n"] not in gone, Moment(event, past or table, table, past)
+        """Every event after the setup with whether it stands, the caller applying each (`Moment.after`) before asking for the next.
+        A table is kept as the replay passes each event a later rewind goes back to. Playing the journal again from its start for
+        every rewind, and for every rewind within that, took a hundred thousand calls over a journal of 269 events."""
+        gone, returned_to = cls.undone(events), {event["args"]["to"] for event in events if event["tool"] == "rewind"}
+        kept: dict[int, Table] = {}   # the table as it stood after each event a rewind goes back to
+        for event in events:
+            if event["tool"] != "setup":
+                past = kept[event["args"]["to"]] if event["tool"] == "rewind" else None
+                yield event["n"] not in gone, Moment(event, past or table, table, past)
+            if event["n"] in returned_to:
+                kept[event["n"]] = table.duplicate()
         table._replaying = False
 
     def _replay_one(self, event: dict, past: Table | None) -> None:
