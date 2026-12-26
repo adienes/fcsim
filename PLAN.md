@@ -1,12 +1,8 @@
 # fcsim — playtest and tune Commander decks with LLM agents
 
-Status: design, 2026-09-20, revised after an outside review and to bring deck
-projects and piloting knowledge into the near-term work. Built so far:
-the rules reference (`fcsim rules`), M0 (`fcsim cards`, `fcsim deck check`), M1
-(the table, `fcsim.table`), M2 (the auditor and its scenario suite, `fcsim audit`;
-event-trigger matching is still to do) and the goldfish half of M3 (`fcsim
-goldfish`); see README.md. Deck projects, frozen guidance and the learning loop
-below are planned next in M3a/M3b; they are not implemented yet.
+Status: the design of the table (`fcsim pod`), written 2026-09-20 before it was
+built. Nearly all of it is (§16); for how things work now, and for the games
+played on Forge, see README.md.
 
 ## 1. Goal
 
@@ -1050,9 +1046,8 @@ why §12.3 puts the free and cheap evidence first: static analysis and shuffle
 simulation cost nothing, a solo goldfish is about a tenth of a pod game, and
 pod games are kept for what only they can show.
 
-Measure concise deck guidance early in M3b: fewer rediscovered lines and fewer
-corrections may save time, but the additional prompt tokens and postgame review
-also count. Further levers: watches narrowed by the agents, triage, a turn cap,
+Concise deck guidance was measured and bought nothing (FINDINGS.md, F49).
+Further levers: watches narrowed by the agents, triage, a turn cap,
 a cheaper model for triage and talk wakes only, a cheaper model for opponents
 than for the deck under test.
 
@@ -1085,22 +1080,11 @@ and `codex` CLIs; the HTTP MCP server and data clients use the standard library.
 Provider SDKs would be optional dependencies of future API adapters, not of the
 game table. Tests use `pytest` plus property tests.
 
-```
-src/fcsim/
-  cards/    scryfall.py  decklist.py  validate.py  edhrec.py  deckgen.py
-  decks/    model.py  project.py  snapshot.py  guidance.py
-  table/    model.py  events.py  mutations.py  visibility.py  turn.py  lints.py  replay.py
-  tools/    registry.py  player.py  judge.py  host.py
-  sched/    scheduler.py  wakes.py  watches.py  triage.py  audit.py
-  agents/   runner.py  codex.py  factory.py  api_runner.py (planned)  external.py (planned)  prompts/
-  mcp/      connection.py  http.py  host.py (planned: start, status, report)
-  report/   metrics.py  quality.py  render.py  aggregate.py  narrative.py
-  workshop/ static.py  shuffle.py  review.py  lessons.py  propose.py  apply.py  track_record.py
-  cli.py    fcsim deck init|check|gen · goldfish · play · resume · summarize · report · serve
-            fcsim review · propose · apply · tune · compare
-decks/<name>/ (§12.2; external directory paths also accepted)  rubric.md  data/ (cache, gitignored)
-games/  tests/  tests/rules/ (regression scenarios)
-```
+The packages are described in the README ("The pieces") and in their own
+docstrings: `cards`, `rules`, `table`, `tools`, `mcp`, `agents`, `audit`,
+`play`, `pilot`, `workshop`, `cli`, and `forge` with its `engine`, `seat`,
+`analysis`, `batch`, `tuning` and `puzzles` (§18). Each needs only what lies below it.
+
 
 The test that matters most is a non-interference property test. Take a random
 game state and a seat, build a second state that differs only in what is hidden
@@ -1120,22 +1104,11 @@ tests verify evidence deduplication, stale card dependencies, and that
 tentative or private game notes do not enter accepted guidance. Git-specific
 tests are optional integration coverage; ordinary directory play needs no Git.
 
-## 16. Milestones
+## 16. What is built
 
-| | Deliverable | Proves |
-| --- | --- | --- |
-| M0 | Scryfall cache, decklist parser, validator, static analysis with bracket signals, shuffle simulation: `fcsim deck check` | Your lists load cleanly, and you already get a free report on mana, curve and power signals |
-| M1 | Table: state, handles and visibility, mutations, RNG, event log and replay, turn skeleton and priority checkpoint, resolutions, call contract, lints; `ScriptedRunner`; the non-interference test | Hidden information holds and the protocol is sound; no model needed yet |
-| M2 | Auditor with hooks and ledger, run against a **small rules suite of ordinary interactions**; hard spending limits | The riskiest assumption, tested first and cheaply: catch rate, false alarms, hook accuracy, cost and time per audit |
-| M3 | Tool registry as an MCP server, configurable Claude Code/Codex runners, game directory, report. **An audited ten-turn solo goldfish of one supplied deck**, with measured usage and cost where available. A minimal MCP host interface: `start`, `status`, `report` | Tool ergonomics, portable prompts, usage per wake and per audit. The first useful artifact, independent of the chosen model backend |
-| M3a | **Next: first-class deck projects.** `DeckProject`/`ResolvedDeck`/`DeckSnapshot`, `deck init`, directory input for check/goldfish, brief and primer templates, frozen guidance and `get_deck_guide`, separate revision hashes, self-contained game capture; plain-list input still works | A pilot starts with the deck's intended gameplan; every game records exactly which list, goals and guidance it used, including uncommitted edits |
-| M3b | Postgame observations and reviewed lessons from goldfish logs/audits, guidance-only promotion, dependency checks; a measured runbook/no-runbook comparison on a fixed list | Piloting knowledge accumulates without live-game leakage or changing the experiment mid-run; its effect on cost, time and play quality is measured |
-| M4 | Scheduler, all wake kinds, default watches, combat, choices, corrections, disputes and judge, elimination, table talk. **One fixed pod of supplied lists**, audited; one run with `audit: off` for comparison | The core loop; whether agents play to win; how much the auditor is catching |
-| M5 | Metrics, table-quality rubric, rules health, post-mortems, `fcsim summarize` narrative, `--games N --parallel K`, aggregate report | Games you can read, compare, and know how far to trust |
-| M6 | EDHREC seeds, random commanders, LLM deckbuilder fallback, generated deck projects using M3a's format, fixed reference snapshots | Pods from partial input |
-| M7 | Full workshop: pod-aware `review`, track record, `propose`, `apply`, `tune`, list/guidance `compare`; first gauntlet decks, extending M3b's lesson loop | The point of the project: decks and piloting get better from their games, and the source of each improvement is traceable |
-| M8 | Narrowed watches, triage, model tiers; the wider rules suite | Affordable enough to tune routinely |
-| M9 | Full HTTP MCP server, external seats, human seat, simple board viewer | Play a seat yourself |
+Everything above up to the workshop (§12) exists; the README says how it works
+now, and where the two differ the README is right. Not built: seats played by a
+person or from outside, a board viewer (§7.4), and `ask_judge` as a player's tool.
 
 ## 17. Open questions
 
@@ -1149,7 +1122,7 @@ Each has a default I will proceed with unless you say otherwise.
    Claude defaults to `claude-opus-5`; Codex to its built-in default. Compare
    rules accuracy and piloting quality before changing the overall default.
 3. **Budget and volume.** How many games per tuning round, and what is a game
-   worth? This decides whether the cost work in M8 moves ahead of M5–M7.
+   worth?
 4. **The rubric.** §12.1 now has your priorities: fun and interactive, every
    player gets to shine, most games within 4–10 turns. The remaining measures
    are my guesses. Default: as written, revised after you have read a few
@@ -1162,7 +1135,7 @@ Each has a default I will proceed with unless you say otherwise.
    approve those too.
 7. **Table talk.** Public only by default.
 8. **A human seat.** If you want to pilot your own deck against three agents,
-   M9 moves up.
+   that moves up.
 9. **Language.** Python, because both agent SDKs and the MCP SDK are
    first-class there.
 10. **Forgotten optional triggers.** By default the auditor prompts for every
@@ -1170,15 +1143,18 @@ Each has a default I will proceed with unless you say otherwise.
     forgotten trigger says something about the pilot and nothing about the
     deck. If you would rather a missed "may" stayed missed, it is a flag.
 
-## 18. Alternative considered: an existing engine
+## 18. An existing engine
 
-Forge and XMage implement nearly every card, and Forge can run AI-against-AI
-Commander games headlessly. Wrapping one would make rules errors impossible,
-where the auditor (§8) only makes them rarer.
-I did not choose it because the point here is the play — politics, threat
-assessment, sequencing — and Forge's player interface is well over a hundred
-callbacks that an LLM adapter would need to answer, with no natural place for
-table talk. It is still worth knowing about for the one thing this design
-cannot afford: played-out games in the thousands, for instance a win rate with
-a real confidence interval. Shuffle simulation (§12.3) covers the statistics
-that need no play.
+Forge implements nearly every card. I first left it aside: the point was the
+play (politics, threat assessment, sequencing), its player interface is well
+over a hundred callbacks, and there is no natural place in it for table talk.
+It was only worth knowing about for the one thing the table cannot afford,
+games in number.
+
+That turned out to be the thing most wanted. Since December 2026 the project
+plays on Forge as well (`fcsim.forge`, `forge-bridge/`): the callbacks are
+answered by one bridge in Java that turns each into a question with its options
+listed, rules errors are Forge's to fix and are fixed in a fork of it, and decks,
+cards and pilots are compared there over hundreds of games. The table remains
+for what Forge has no place for: any card at all, talk between the players, and
+games told as stories. Commander politics on Forge is only what the attacks say.

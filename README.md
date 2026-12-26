@@ -1,10 +1,17 @@
 # fcsim
 
-Playtest and tune Commander decks with LLM agents. One agent per seat plays a real multiplayer game
-at a table that knows zones, turns and priority and no card's text; a rules auditor checks each
-turn; every game leaves a directory that can be read, replayed and resumed. A workshop then turns
-games into piloting lessons, a primer for each deck, and proposed swaps. `PLAN.md` is
-the design and `FINDINGS.md` what real games have shown about the harness.
+Playtest and tune Commander decks with LLM agents: a model decides in every seat of a real multiplayer
+game. There are two places to play:
+
+- **The table** (`fcsim pod`) knows zones, turns and priority and no card's text. The players carry out
+  what their cards say and a rules auditor checks each turn. Any card works and every game can be read
+  as a story; a game takes 30 to 60 minutes. A workshop turns games into piloting lessons, a primer
+  for each deck, and proposed swaps.
+- **Forge** (`fcsim forge`) is the open-source rules engine, which plays by the rules and asks the
+  model only what is a decision. Games are cheaper and played several at once, so this is where decks,
+  cards and pilots are compared with statistics, and where the endgame puzzles are proved.
+
+`PLAN.md` is the design of the table and `FINDINGS.md` what real games have shown about it.
 
 Python 3.12+, no runtime dependencies. Model calls go through your local Claude Code login (or
 Codex, `--backend codex`), one fresh headless session a call, with no tools but the game's own.
@@ -39,10 +46,15 @@ uv run fcsim forge check decks/gandalf inventory/anhelo.txt # verify every card 
 uv run fcsim forge pod decks/gandalf inventory/anhelo.txt inventory/rakdos.txt inventory/zurzoth.txt --games 20 --workers 4 --llm none   # fast pure-Forge-AI bulk sim
 uv run fcsim forge pod decks/gandalf inventory/anhelo.txt inventory/rakdos.txt inventory/zurzoth.txt --games 5 --workers 2 --llm gandalf # Forge rules engine + LLM pilot on your seat
 uv run fcsim forge report games/<forge_batch> --deck gandalf # win rates with 95% CIs, avg win round, and card win% delta when seen
+uv run fcsim forge replay games/<forge_batch> --questions 40 # a recorded game played again from its answers, at no cost, and a question as its pilot saw it
+uv run fcsim forge compare decks/gandalf/v22.txt decks/gandalf/v21.txt --opponents decks/urza decks/yuriko decks/kinnan --out games/v22-v21   # two lists of a deck on the same pods
+uv run fcsim forge screen decks/gandalf --slots slots.txt --opponents decks/urza decks/yuriko decks/kinnan --out games/screen   # which of many one-for-one swaps help
+uv run fcsim forge evolve decks/gandalf --pool pool.txt --opponents decks/urza decks/yuriko decks/kinnan --out games/evolution   # a deck improved over generations of lists
+uv run fcsim forge pilots decks/gandalf --model claude-sonnet-5-6 --opponent-model claude-haiku-5-5 --opponents decks/urza decks/yuriko decks/kinnan --out games/pilots   # how much the pilot matters
 uv run fcsim forge puzzles play --model claude-haiku-5-5 --out games/puzzles/haiku   # a model plays the endgame puzzles in puzzles/, shown each board and asked for its next move, against opponents that defend as well as a search can find
 uv run fcsim forge puzzles check                             # whether each puzzle's strategy still beats every block and play the opponents have, after a change to Forge or the bridge; no model
 uv run fcsim forge puzzles list                              # the library: opponents, plays, how each is won, whether attacking or random play finds it
-scripts/puzzles/tools/test position.json [seconds|play]      # proves a position against every defence, or plays its line out once; scripts/puzzles/ is how the library is made (common.py says what is where)
+scripts/puzzles/tools/test position.json [seconds|play]      # proves a position against every defence, or plays its line out once; scripts/puzzles/ is how the library was made (common.py says what is where)
 uv run --no-sync python scripts/puzzles/shake.py --against BUILD    # plays at random in Forge to find crashes and plays that are offered but don't work; with an older build, what a change stopped offering
 ```
 
@@ -123,6 +135,33 @@ only with a new one), and `rewind` takes a game back to an earlier event. An eve
 what the table saw happen in it and what each thing was the doing of: the spell or ability that
 was resolving, a cost and what it was paid for, combat, a state-based action by its rule, a
 correction and the finding it was made for.
+
+**Forge** (`fcsim.forge`, `forge-bridge/`). A game on MTG Forge, with a model at every seat, or
+Forge's own AI at some. A JVM plays one game after another and asks over a pipe; the bridge, in Java,
+turns each of Forge's callbacks into a question with its options listed, passes by itself where a
+player could do nothing, and hands Forge the answer. The packages, each of which needs only those before it:
+
+- `engine` finds Java and Forge, compiles the bridge when its source has changed (each build is kept
+  in a folder by its hash, so a running batch keeps the one it began with), and holds the pool of JVMs.
+- `seat` is what a model reads and what counts as an answer. `SeatAgent` asks any backend, keeps the
+  seat's plan from question to question, and asks once more when an answer breaks the question's rules;
+  what it cannot answer goes to Forge's AI and is counted with the reason.
+- `analysis` reads games back, whatever run played them: win rates and placements with intervals,
+  each deck's strength from who finished ahead of whom, and what a card did for its deck compared among
+  games in which it came as early.
+- `batch` plays a pod: several games at once, each written down as it ends. A game broken off by a
+  limit goes on from its last answer, and `forge replay` plays any recorded game again from its answers.
+- `tuning` plays games in order to compare. `compare` sets two lists on the same pods, `screen`
+  flips a coin for each contested slot in every game, `evolve` breeds lists and halves the field, and
+  `pilots` seats one model among others. Each is one run in one directory: a design settled before the
+  first game, a line a game, one budget, and the same command to go on.
+- `puzzles` keeps endgames with a win to find (`puzzles/`). Forge is the only judge: a search plays
+  the position out against every answer the opponents have, and what it proves is kept as a strategy
+  that can be checked again after any change. A model is shown the board and asked for its next
+  move, and never told that there is a win.
+
+What Forge itself gets wrong is fixed in the project's fork of it, not in the bridge. `FCSIM_FORGE_DIR`
+says where that checkout is.
 
 **Players' tools** (`fcsim.tools`, `fcsim.mcp`). A seat's agent gets the table through an MCP
 server, with a token that is its seat. One call does what a pilot would do next anyway: a cast
