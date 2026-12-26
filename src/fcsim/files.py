@@ -1,0 +1,54 @@
+"""JSON on disk as a run leaves it: files written whole, and JSON lines added one at a time, readable after a kill."""
+
+from __future__ import annotations
+
+import json
+import os
+import sys
+import threading
+from pathlib import Path
+from typing import Any
+
+
+def read_json(path: str | Path) -> Any:
+    return json.loads(Path(path).read_text(encoding="utf-8"))
+
+
+def write_whole(path: Path, text: str) -> None:
+    """The file as it was or as it is to be, for whoever reads it meanwhile and whenever this is stopped."""
+    path.parent.mkdir(parents=True, exist_ok=True)
+    partial = path.with_name(f".{path.name}.{threading.get_ident()}.partial")
+    partial.write_text(text, encoding="utf-8")
+    os.replace(partial, path)
+
+
+def write_json(path: Path, data: Any, *, indent: int | None = 2) -> None:
+    write_whole(path, json.dumps(data, indent=indent, ensure_ascii=False) + "\n")
+
+
+def add_line(path: Path, record: Any) -> None:
+    """One more JSON line. A line that a kill cut short is ended first, or this one would be lost with it."""
+    path.parent.mkdir(parents=True, exist_ok=True)
+    with path.open("ab+") as file:
+        cut = False
+        if file.seek(0, os.SEEK_END):
+            file.seek(-1, os.SEEK_END)
+            cut = file.read(1) != b"\n"
+        file.write((b"\n" if cut else b"") + json.dumps(record, ensure_ascii=False).encode() + b"\n")
+
+
+def read_lines(path: Path) -> list[Any]:
+    """The records of a file of JSON lines, none where there is no file. What a kill cut short is left out, and said.
+
+    A line ends at a newline and nowhere else: `str.splitlines` also breaks at U+2028 and others, which JSON leaves as
+    they are inside a string, and what a model says goes into these files."""
+    if not path.is_file():
+        return []
+    records = []
+    for number, line in enumerate(path.read_bytes().split(b"\n"), start=1):
+        if line.strip():
+            try:
+                records.append(json.loads(line))
+            except ValueError:
+                print(f"{path}: line {number} was cut short and is left out", file=sys.stderr)
+    return records
