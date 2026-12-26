@@ -17,7 +17,6 @@ import re
 from . import mana, mutations, rules, scripts, told, triggers
 from .model import NAMELESS, Game, Obj, StackItem, Waiting
 
-
 # Match the whole trigger. Additional conditions or instructions need the controller to resolve it.
 _CAST_DRAW = re.compile(r"Whenever (an opponent|a player) casts an? (?:(non)?(creature|artifact|enchantment|instant|sorcery) )?spell, "
                        rf"(you may )?draw (a card|two cards|three cards) unless that player pays ({mana.FIXED_COST})\.", re.I)

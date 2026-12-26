@@ -4,9 +4,8 @@ from __future__ import annotations
 
 import json
 
-from test_hooks import pod_by_hand
-
 from fcsim.audit.suite import place as _put
+from test_hooks import pod_by_hand
 
 
 def _place(table, seat: int, zone: str, spec) -> list:

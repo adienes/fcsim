@@ -8,12 +8,8 @@ from collections.abc import Callable, Iterator, Sequence
 from concurrent.futures import ThreadPoolExecutor
 from contextlib import contextmanager
 from pathlib import Path
-from typing import TypeVar
 
 from .worker import ForgeWorker
-
-Job = TypeVar("Job")
-Result = TypeVar("Result")
 
 
 class WorkerPool:
@@ -66,7 +62,7 @@ class WorkerPool:
         self.close()
 
 
-def each(jobs: Sequence[Job], work: Callable[[Job], Result], *, at_once: int, stop: threading.Event | None = None) -> list[Result | None]:
+def each[Job, Result](jobs: Sequence[Job], work: Callable[[Job], Result], *, at_once: int, stop: threading.Event | None = None) -> list[Result | None]:
     """`work` on every job, `at_once` of them together; the results in the jobs' order. Once `stop` is set no job is begun,
     and one not begun has None for a result. What a job raises stops the others too: those begun are finished, then it is
     raised."""

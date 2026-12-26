@@ -4,7 +4,7 @@ from __future__ import annotations
 
 import re
 from collections.abc import Iterable
-from functools import lru_cache
+from functools import cache
 
 BRACKET_RULES_DATE = "2026-12-14"
 
@@ -120,7 +120,7 @@ for _category, _cards in GAME_CHANGERS_BY_CATEGORY.items():
         _CANONICAL_BY_NORM[_norm] = _card
 
 
-@lru_cache(maxsize=None)
+@cache
 def _lookup_norm(name: str) -> str | None:
     """Resolve a card name (or front face of a split/DFC separated by ` // `) to its normalized GC key."""
     if not name:

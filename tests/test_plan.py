@@ -5,11 +5,10 @@ from __future__ import annotations
 import json
 import urllib.request
 
-from test_briefing import _place
-from test_hooks import anyone_could_act, pod_by_hand  # noqa: F401 - `anyone_could_act` is a fixture
-
 from fcsim.agents import Budget, Reply
 from fcsim.table import Table
+from test_briefing import _place
+from test_hooks import anyone_could_act, pod_by_hand  # noqa: F401 - `anyone_could_act` is a fixture
 
 
 class Scripted:

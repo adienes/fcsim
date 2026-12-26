@@ -5,15 +5,15 @@ from __future__ import annotations
 import json
 
 import pytest
-from test_briefing import _place
-from test_hooks import OK, pod_by_hand, wherever_bound
-from test_plan import Scripted
-from test_tools import seat_tools
 
 from fcsim.agents import FakeRunner
 from fcsim.audit import Auditor, build
 from fcsim.play.hooklib import HookLibrary, describe_cards
 from fcsim.tools import scripting
+from test_briefing import _place
+from test_hooks import OK, pod_by_hand, wherever_bound
+from test_plan import Scripted
+from test_tools import seat_tools
 
 COUNTER = [{"op": "counters", "on": "self", "kind": "+1/+1", "delta": 1}]
 MOTHMAN = "Whenever one or more nonland cards are milled, put a +1/+1 counter on each of up to X target creatures."

@@ -5,7 +5,7 @@ from pathlib import Path
 
 import pytest
 
-from fcsim.cards import (CardDatabase, CardsError, normalize_name, parse_decklist, resolve, validate_deck)
+from fcsim.cards import CardDatabase, CardsError, normalize_name, parse_decklist, resolve, validate_deck
 from fcsim.cli import main
 from fcsim.workshop.check import check_deck, render
 from fcsim.workshop.shuffle import SimCard, simulate
@@ -536,6 +536,7 @@ def test_what_a_card_has_only_at_a_level_is_told_to_the_table_by_level_and_not_a
 
 def test_legality_error_identifies_its_snapshot(database):
     from dataclasses import replace
+
     from fcsim.cards.validate import Deck
 
     newer = replace(database.get("Opt"), legality="not_legal")

@@ -2,10 +2,9 @@
 
 from __future__ import annotations
 
+from fcsim.play import memory
 from test_briefing import _place
 from test_hooks import pod_by_hand
-
-from fcsim.play import memory
 
 
 def a_turn_with_secrets(database, tmp_path):

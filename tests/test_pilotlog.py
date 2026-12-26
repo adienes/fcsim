@@ -7,7 +7,6 @@ import json
 from pathlib import Path
 
 import pytest
-from journals import dealt_in_order, main_phase, play_until, write_game
 
 from fcsim.cards.model import Card
 from fcsim.cli import main
@@ -21,6 +20,7 @@ from fcsim.play.rubric import render as render_rubric
 from fcsim.play.status import LAND_DROP_ROUNDS, status
 from fcsim.play.status import render as render_status
 from fcsim.table import ScriptedRunner, Table
+from journals import dealt_in_order, main_phase, play_until, write_game
 
 ANN, BOB, CAT = 0, 1, 2
 

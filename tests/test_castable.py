@@ -7,7 +7,6 @@ from __future__ import annotations
 from pathlib import Path
 
 import pytest
-from journals import card, dealt_in_order, in_play, main_phase, play_until, write_game
 
 from fcsim.cli import main
 from fcsim.play.aggregate import aggregate
@@ -15,6 +14,7 @@ from fcsim.play.aggregate import render as render_report
 from fcsim.play.gamedir import GameDirectory
 from fcsim.play.pilotlog import MEASURES, VERDICTS, pilot_record, render_pilot
 from fcsim.table import ScriptedRunner
+from journals import card, dealt_in_order, in_play, main_phase, play_until, write_game
 
 ANN, BOB, CAT = 0, 1, 2
 COLOSSUS = "Colossus of a Name Longer than Thirty-Six Letters"

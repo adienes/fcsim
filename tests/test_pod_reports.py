@@ -6,13 +6,13 @@ from __future__ import annotations
 
 import json
 from pathlib import Path
-import pytest
 
-from test_hooks import anyone_could_act, wherever_bound  # noqa: F401 - `anyone_could_act` is a fixture
-from test_pod import OK, ScriptedSeat, combat_game, decks  # noqa: F401 - `combat_game` is a fixture
+import pytest
 
 from fcsim.agents import Budget, FakeRunner, Reply, Roles
 from fcsim.play import play_pod
+from test_hooks import anyone_could_act, wherever_bound  # noqa: F401 - `anyone_could_act` is a fixture
+from test_pod import OK, ScriptedSeat, combat_game, decks  # noqa: F401 - `combat_game` is a fixture
 
 
 def test_status_reads_a_game_directory_while_it_is_being_written(database, tmp_path, anyone_could_act):  # noqa: F811

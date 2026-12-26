@@ -1,6 +1,10 @@
 """Keeps the owner's games from running into the five-hour limit on neon's account: while less than LOW per cent of it is left,
 the scripts here that use Gemini begin nothing new (they are paused; what they have begun goes on), and go on above HIGH."""
-import os, re, signal, subprocess, time
+import os
+import re
+import signal
+import subprocess
+import time
 
 LOW, HIGH = 45, 55
 paused = False
@@ -8,7 +12,7 @@ while True:
     running = subprocess.run(["ps", "-Awwo", "pid=,command="], capture_output=True, text=True).stdout.splitlines()
     # the program itself, and not a shell that only names it
     mine = [int(line.split()[0]) for line in running
-            if re.match(r"\s*\d+ (uv run( --\S+)* python|\S*[Pp]ython[0-9.]*) (-u )?\S*puzzles/(play|published|retold)\.py", line)]
+            if re.match(r"\s*\d+ (uv run( --\S+)* python|\S*[Pp]ython[0-9.]*) (-u )?\S*puzzles/(play|published)\.py", line)]
     if not mine:
         print("nothing left to guard", flush=True)
         break

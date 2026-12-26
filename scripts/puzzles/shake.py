@@ -196,7 +196,10 @@ def main() -> None:
             print(f"\n{title}", *(" | ".join(map(str, x))[:200] for x in found[:40]), sep="\n  ")
         return
     found = {kind: [x for part in parts for x in part.get(kind, [])] for kind in ("chose", "undone", "broke", "answered by Forge", "slow")}
-    short = lambda what: re.sub(r" \d+/\d+", "", what)[:80]
+
+    def short(what: str) -> str:
+        return re.sub(r" \d+/\d+", "", what)[:80]
+
     chosen, undone = Counter(short(w) for _, w, _ in found["chose"]), Counter(short(w) for _, w, _ in found["undone"])
     print(f"{sum(p['games'] for p in parts)} games, {len(found['chose'])} plays of {len(chosen)} kinds, {len(found['undone'])} taken back, {len(found['broke'])} games broke down")
     seen = set()

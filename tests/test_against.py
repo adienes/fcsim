@@ -7,13 +7,13 @@ import json
 from pathlib import Path
 
 import pytest
-from journals import card, dealt_in_order, main_phase, write_game
 
 from fcsim.cli import main
 from fcsim.play.aggregate import compare, render_against, runs
 from fcsim.play.status import played_by, status
 from fcsim.table import ScriptedRunner
 from fcsim.table.model import MECHANICS
+from journals import card, dealt_in_order, main_phase, write_game
 
 CARDS = {made.name: made for made in (card("Island", "Basic Land — Island"),)}
 ROLES = {"seats": [{"backend": "claude", "model": "opus", "effort": "medium"}] * 2, "triage": [{"backend": "claude", "model": "opus", "effort": "low"}] * 2,

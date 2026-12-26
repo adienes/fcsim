@@ -13,7 +13,6 @@ from ..cards import CardDatabase
 from ..workshop.naming import cards_meant, vocabulary
 from .briefing import deck_reference
 
-
 SYSTEM = """\
 You are a player in a game of Magic: The Gathering (Commander) at a virtual table, played through tools. \
 Play to win, as a strong and fair player would: develop your board, judge who is the real threat, hold \

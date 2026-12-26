@@ -18,12 +18,12 @@ from fcsim.play.manual import SYSTEM
 from fcsim.table import Table
 from fcsim.tools import SeatTools
 from fcsim.tools.player import PLAYER_TOOLS
-from test_table_activation import CLUE, FETCH, GUILD, MORE, PING, SEER, ZOMBIE, ZOMBIES, at, counters, graveyard
 from test_table import spell_in_hand
+from test_table_activation import CLUE, FETCH, GUILD, MORE, PING, SEER, ZOMBIE, ZOMBIES, at, counters, graveyard
 from test_table_commander import in_play as with_a_commander_in_play
 from test_table_commander import where
-from test_table_payment import in_play, position, tapped
 from test_table_fixes import handle_of, with_tokens
+from test_table_payment import in_play, position, tapped
 from test_table_suspend import everyone_passes, suspended, time, to_upkeep
 
 SAID = " ".join(SYSTEM.split())

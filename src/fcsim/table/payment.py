@@ -36,7 +36,6 @@ from ..cards.model import cost_facts
 from . import ledger, mana, mechanics, mutations, ops, rules, told, triggers
 from .model import Game, Obj, TableError, refuse
 
-
 _SYMBOLS = re.compile(r"(?:\{[^}]+\})+")
 # Newer rules also move the cards a player gives up. The table records its own charges separately in `paid`, `owed` and `later`.
 WRITTEN = ("tap", "pool", "note", "auto", "sacrifice", "discard", "delve")

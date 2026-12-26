@@ -29,7 +29,7 @@ def published() -> list[dict]:
     """The columns' puzzles as they were retold, and those that come with Forge."""
     tested = {r["key"]: r for r in read("tested.jsonl") if r.get("book")}
     told = json.loads((DATA / "columns/columns.json").read_text())
-    changed = json.loads((DATA / "columns/changed.json").read_text())  # what is otherwise than it was printed, by hand after same.py
+    changed = json.loads((DATA / "columns/changed.json").read_text())  # what is otherwise than it was printed, noted by hand
     out = {}
     for path in sorted((DATA / "columns").glob("*-[0-9][0-9].json")):
         said, about = json.loads(path.read_text()), told[path.stem]

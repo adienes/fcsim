@@ -63,13 +63,15 @@ def one(name: str) -> None:
     if out.exists() or name in proven() or not quota():
         return
     d = published_design(name)
-    board = "\n".join(line for line in d["position"]["board"] if "command=" not in line and not (line.startswith(("p0library", "p1library")) and "Opt" in line and len(set(line.split("=")[1].split(";"))) < 8))
+    filled_up = [line for line in d["position"]["board"] if line.startswith(("p0library", "p1library")) and "Opt" in line and len(set(line.split("=")[1].split(";"))) < 8]
+    board = "\n".join(line for line in d["position"]["board"] if "command=" not in line and line not in filled_up)
     began = time.time()
     told = ask(filled(BRIEF, TOLD=d["idea"] or "nothing", BOARD=board, SURE=SURE if name in COMPARED else "").replace("@NAME@", name), "pub", name, 100)
     if isinstance(told, str):
         return print(time.strftime("%H:%M"), f"{name}: {told}", flush=True)
     out.write_text(json.dumps(told, indent=1))
-    print(time.strftime("%H:%M"), f"{name}: {'PROVEN' if name in proven() else 'not proven'} in {(time.time() - began) / 60:.0f} minutes; {(told.get('problem') or told.get('solution') or '')[:220]}", flush=True)
+    print(time.strftime("%H:%M"), f"{name}: {'PROVEN' if name in proven() else 'not proven'} in {(time.time() - began) / 60:.0f} minutes; "
+          f"{(told.get('problem') or told.get('solution') or '')[:220]}", flush=True)
 
 
 def main() -> None:
@@ -89,7 +91,7 @@ def main() -> None:
         random.Random(5).shuffle(names)
         names.sort(key=rank.get)
     done = proven()
-    retold = {r.get("forge") for r in json.loads((DATA / "columns/columns.json").read_text()).values()}  # with their solutions, by retold.py
+    retold = {r.get("forge") for r in json.loads((DATA / "columns/columns.json").read_text()).values()}  # with their solutions
     names = [n for n in names if n not in done and n not in retold]
     print(len(names), "to solve", flush=True)
     with ThreadPoolExecutor(a.at_once) as pool:

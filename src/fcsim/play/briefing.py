@@ -20,7 +20,6 @@ from . import memory
 from .moments import set_off
 from .options import FROM_ELSEWHERE, FROM_ITS_ZONE
 
-
 # A continuous effect that can change who attacks, who blocks or what combat damage does: with one in play the table's sums are not certain.
 _BENDS_COMBAT = re.compile(r"can't attack|can't block|can block|can't be blocked|unless|prevent|protection|redirect|instead|can't lose|life total", re.I)
 

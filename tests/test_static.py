@@ -7,11 +7,11 @@ import json
 from pathlib import Path
 
 import pytest
-from journals import card
 
 from fcsim.cards import CardDatabase
 from fcsim.workshop.check import check_deck, render
 from fcsim.workshop.static import roles
+from journals import card
 
 FIXTURE = Path(__file__).parent / "data" / "cards.jsonl"
 

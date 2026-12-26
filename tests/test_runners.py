@@ -6,14 +6,13 @@ import tomllib
 from pathlib import Path
 
 import pytest
-from test_hooks import at_the_command_line
 
 from fcsim.agents import BOOKKEEPING, Budget, BudgetExceeded, ClaudeCodeRunner, CodexRunner, Reply, Role, Roles, RunnerError, cost_summary, make_runner
 from fcsim.agents.codex import strict_schema, strip_optional_nulls
 from fcsim.audit import VERDICT_SCHEMA
 from fcsim.cli import main
 from fcsim.mcp import McpConnection
-
+from test_hooks import at_the_command_line
 
 CONNECTION = McpConnection("fcsim", "http://127.0.0.1:12345/mcp", {"Authorization": "Bearer test"}, ("get_view", "keep"))
 HELP = "--ignore-user-config --ignore-rules --ephemeral --output-schema --output-last-message"

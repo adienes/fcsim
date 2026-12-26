@@ -17,7 +17,6 @@ import re
 
 from ..table import scripts
 
-
 # The operations a player's script may use, as a tool description and a question both give them: the operations and their
 # fields are the table's own to list (`scripts.signatures`), and what each may hold is checked by it (`scripts.problem`).
 VOCABULARY = (scripts.signatures() + ". A delay's `script`, never empty or left out, is what the table does at that step. `what` is "

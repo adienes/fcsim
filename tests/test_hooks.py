@@ -10,9 +10,8 @@ import pytest
 from fcsim.agents import Budget, FakeRunner, Reply, Roles
 from fcsim.cards import read_decklist, resolve
 from fcsim.cards.model import Card, Face
-from fcsim.play.gamedir import GameDirectory
-from fcsim.play.gamedir import table_lookup
-from fcsim.play.hooklib import HookLibrary, _hookless, _incomplete, library_key, names_a_player, needs_nothing_written, _tidy, describe_cards, replacement_effects, trigger_abilities
+from fcsim.play.gamedir import GameDirectory, table_lookup
+from fcsim.play.hooklib import HookLibrary, _hookless, _incomplete, _tidy, describe_cards, library_key, names_a_player, needs_nothing_written, replacement_effects, trigger_abilities
 from fcsim.play.pod import Pod
 from fcsim.table import Table
 

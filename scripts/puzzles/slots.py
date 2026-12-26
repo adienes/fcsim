@@ -2,7 +2,11 @@
 `slots.py` run by itself holds two of them while other programs keep the machine busy (2026-12-24: a screen of the owner's and
 a compiler beside it left a fifth of the machine). `slots.py COMMAND ...` runs that nicely in a slot; with LONG=1, in one of the
 two for what takes over a minute."""
-import fcntl, os, subprocess, sys, time
+import fcntl
+import os
+import subprocess
+import sys
+import time
 from contextlib import contextmanager
 
 from common import DATA

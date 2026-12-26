@@ -16,7 +16,16 @@ from ..audit import SERIOUS, Auditor
 from ..table import Table
 from .corrections import Corrections
 from .hooklib import (
-    HookLibrary, absolute, chooses_as_it_enters, hook_key, library_key, names_a_player, needs_nothing_written, own_trigger, printed, relative,
+    HookLibrary,
+    absolute,
+    chooses_as_it_enters,
+    hook_key,
+    library_key,
+    names_a_player,
+    needs_nothing_written,
+    own_trigger,
+    printed,
+    relative,
     script_trusted,
 )
 from .questions import Questions

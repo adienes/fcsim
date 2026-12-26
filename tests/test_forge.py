@@ -993,7 +993,7 @@ def test_bridge_gales_graveyard_card_is_the_pilots_when_gandalf_casts_the_spell(
     def pick(f):
         labels = [o["label"] for o in f["options"]]
         want = {"confirm": "Cast", "choose_targets": "Ponder" if f["source"] == "Gale, Waterdeep Prodigy" else "Grizzly Bears"}
-        return {"choices": [next((i for i, l in enumerate(labels) if want.get(f["decision"], "No") in l), 0)], "why": "probe"}
+        return {"choices": [next((i for i, label in enumerate(labels) if want.get(f["decision"], "No") in label), 0)], "why": "probe"}
 
     frames, res = _probe(forge_worker, {"probe": "combat_begin", "battlefield": ["Gandalf, Party Guest", "Gale, Waterdeep Prodigy"]
                                         + ["Island"] * 4, "hand": ["Swords to Plowshares"], "graveyard": ["Time Warp", "Ponder"],

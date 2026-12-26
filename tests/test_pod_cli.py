@@ -13,12 +13,11 @@ from pathlib import Path
 
 import pytest
 
-from test_hooks import anyone_could_act, at_the_command_line, wherever_bound  # noqa: F401 - `anyone_could_act` is a fixture
-from test_pod import OK, ScriptedSeat, combat_game, decks  # noqa: F401 - `combat_game` is a fixture
-
 from fcsim import cli
 from fcsim.cli import shared
 from fcsim.cli.play import rounds_begun
+from test_hooks import anyone_could_act, at_the_command_line, wherever_bound  # noqa: F401 - `anyone_could_act` is a fixture
+from test_pod import OK, ScriptedSeat, combat_game, decks  # noqa: F401 - `combat_game` is a fixture
 
 
 def test_several_games_of_one_pod_are_child_processes_with_their_own_seeds(combat_game, monkeypatch, capsys, tmp_path):  # noqa: F811

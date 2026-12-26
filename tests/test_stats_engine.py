@@ -16,12 +16,12 @@ import pytest
 
 from fcsim.cli import parser
 from fcsim.forge.analysis.against import render_against
-from fcsim.forge.analysis.attribution import stratified_card_attribution
 from fcsim.forge.analysis.aggregate import aggregate_forge
-from fcsim.forge.analysis.report import render_report
-from fcsim.forge.analysis.strength import fit_plackett_luce, pl_difference
+from fcsim.forge.analysis.attribution import stratified_card_attribution
 from fcsim.forge.analysis.directory import load_games
 from fcsim.forge.analysis.records import borda_scores, extract_finish_order, finish_ranks
+from fcsim.forge.analysis.report import render_report
+from fcsim.forge.analysis.strength import fit_plackett_luce, pl_difference
 from fcsim.forge.batch.seating import deal
 from fcsim.forge.engine.install import ForgeError, forge_dir
 from fcsim.forge.engine.worker import ForgeTimeoutError, ForgeWorker
@@ -599,7 +599,7 @@ def _forge_available() -> bool:
     try:
         forge_dir()
         return True
-    except Exception:
+    except ForgeError:
         return False
 
 

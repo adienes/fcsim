@@ -8,22 +8,21 @@ import json
 import os
 import random
 import subprocess
-import threading
 import time
 from concurrent.futures import ThreadPoolExecutor
+from pathlib import Path
 
 from common import DATA, build, quota
 from common import rows as read
 from slots import slot
 
+from fcsim.files import add_line, read_lines
 from fcsim.forge.engine.worker import ForgeWorker
 from fcsim.forge.puzzles.library import admit, proved_again
 from fcsim.forge.puzzles.position import commander_of
 
 F = DATA / "filter"
 MODEL, EASY = "gemini-4-neon-medium", "gemini-helium-medium"  # what Helium solves, Neon need not play
-
-lock = threading.Lock()
 
 
 def handed(r: dict) -> bool:
@@ -52,8 +51,7 @@ def rows() -> dict[str, dict]:
 
 
 def note(row: dict) -> None:
-    with lock, (F / "played.jsonl").open("a") as fh:
-        fh.write(json.dumps(row, ensure_ascii=False) + "\n")
+    add_line(F / "played.jsonl", row)
 
 
 def without_clock(position: dict) -> dict:
@@ -62,9 +60,12 @@ def without_clock(position: dict) -> dict:
     return {k: v for k, v in position.items() if k != "clock"}
 
 
+def out_of(pid: str, model: str) -> Path:
+    return F / ("out" if model == MODEL else "out-" + model) / pid
+
+
 def attempts(pid: str, model: str = MODEL) -> list[dict]:
-    path = F / ("out" if model == MODEL else "out-" + model) / pid / "attempts.jsonl"
-    return [json.loads(line) for line in path.read_text().splitlines()] if path.exists() else []
+    return read_lines(out_of(pid, model) / "attempts.jsonl")
 
 
 def face(key: str, r: dict, model: str = MODEL) -> tuple[str, dict | None]:
@@ -87,8 +88,9 @@ def face(key: str, r: dict, model: str = MODEL) -> tuple[str, dict | None]:
         (F / "library" / f"{pid}.json").write_text(json.dumps(puzzle, ensure_ascii=False, indent=1))
     env = os.environ | {"PATH": f"{F / 'bin'}:{os.environ['PATH']}", "TMPDIR": str(F / "tmp")}
     began, before = time.time(), len(attempts(pid, model))
-    done = subprocess.run(["nice", "-n", "10", "uv", "run", "--no-sync", "fcsim", "forge", "puzzles", "play", pid, "--library", str(F / "library"), "--backend", "agy", "--model", model, "--effort", "medium",
-                           "--out", str(F / ("out" if model == MODEL else "out-" + model) / pid), "--max-cost", "none", "--max-calls", "400", "--workers", "1", "--repeat", str(before + 1)], capture_output=True, text=True, env=env, timeout=5400)
+    done = subprocess.run(["nice", "-n", "10", "uv", "run", "--no-sync", "fcsim", "forge", "puzzles", "play", pid, "--library", str(F / "library"),
+                           "--backend", "agy", "--model", model, "--effort", "medium", "--out", str(out_of(pid, model)), "--max-cost", "none", "--max-calls", "400",
+                           "--workers", "1", "--repeat", str(before + 1)], capture_output=True, text=True, env=env, timeout=5400)
     said = next((line for line in done.stdout.splitlines() if line.startswith("[1/1]")), "")
     if not said:
         return "no result: " + (done.stdout + done.stderr)[-300:], None
@@ -121,7 +123,7 @@ def one(key: str, r: dict) -> None:
         try:
             said, attempt = face(key, r, model)
             print(time.strftime("%H:%M"), key, model.split("-")[-2] + ":", said[:200], flush=True)
-        except Exception as exc:
+        except Exception as exc:  # noqa: BLE001 - said, and the next puzzle is played
             print(time.strftime("%H:%M"), key, "broke off:", type(exc).__name__, str(exc)[:300], flush=True)
             return
         if attempt is None or ": missed" not in said:

@@ -22,7 +22,6 @@ from ..play.status import status
 from ..workshop.review import review as review_deck
 from . import shared
 
-
 # The commands that read one game's directory and print what they found, with no model: what computes it, what tells it, and
 # what --help says of it. Each takes the game directory and --json.
 _GAME_READERS = {

@@ -6,14 +6,14 @@ import json
 import re
 
 import pytest
-from test_briefing import _place
-from test_hooks import NAMES, pod_by_hand
-from test_plan import Scripted
 
 from fcsim.agents import FakeRunner, Nobody, Reply, Roles, RunnerError
 from fcsim.audit import SYSTEM_PROMPT, VERDICT_SCHEMA, build, fixes, load_scenarios, play, score
 from fcsim.play.pod import Pod
 from fcsim.table import Table
+from test_briefing import _place
+from test_hooks import NAMES, pod_by_hand
+from test_plan import Scripted
 
 
 def at_an_audit(database, tmp_path, findings: list[dict], runner, *, passive: bool = False):

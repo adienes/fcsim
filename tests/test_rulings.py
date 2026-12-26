@@ -8,7 +8,6 @@ import json
 from pathlib import Path
 
 import pytest
-from journals import dealt_in_order, main_phase, write_game
 
 from fcsim.agents import FakeRunner, Reply
 from fcsim.cards import CardDatabase
@@ -21,6 +20,7 @@ from fcsim.workshop.lessons import mark_guide, merge_lessons, not_taught, rests_
 from fcsim.workshop.project import DeckProject, GenericGuide, every_guidance, guidance
 from fcsim.workshop.review import game_material
 from fcsim.workshop.rulings import SYSTEM, cards_of, listed, question, render_listed, rule_on, rule_recorded
+from journals import dealt_in_order, main_phase, write_game
 
 HULL = "Seedship Test Hull"
 ROW = {"cmc": 2.0, "color_identity": ["G"], "keywords": ["Station", "Flying"], "layout": "normal", "legalities": {"commander": "legal"}, "mana_cost": "{1}{G}", "name": HULL,

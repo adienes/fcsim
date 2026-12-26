@@ -8,12 +8,12 @@ from __future__ import annotations
 from pathlib import Path
 
 import pytest
-from journals import card, dealt_in_order, in_play, main_phase, play_until, write_game
 
 from fcsim.play.aggregate import aggregate
 from fcsim.play.pilotlog import MEASURES, asks_for_a_target, pilot_record, render_pilot
 from fcsim.play.rubric import measure, render_turns
 from fcsim.table import ScriptedRunner, Table
+from journals import card, dealt_in_order, in_play, main_phase, play_until, write_game
 
 ANN, BOB = 0, 1
 CARDS = {made.name: made for made in (

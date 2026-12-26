@@ -11,7 +11,6 @@ import json
 
 from ..table import Table, ops
 
-
 WHY = {"mulligan": "Your opening hand has been dealt. Keep it or mulligan.",
         "priority": "You have priority.", "resolution": "Your spell or ability is resolving: carry out its effect.",
         "triggers": "One or more of your triggered abilities are waiting to go on the stack.",

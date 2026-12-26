@@ -5,7 +5,6 @@ from __future__ import annotations
 import json
 import re
 
-
 from fcsim.audit import build
 from fcsim.table import Table
 from fcsim.tools import SeatTools
@@ -142,9 +141,8 @@ def test_the_mutation_manual_a_player_reads_is_the_tables_own_with_advice_after_
 
 
 def test_a_card_looked_up_is_given_as_a_reader_is_given_it_with_each_levels_abilities_under_the_level(tmp_path):
-    from test_cards import STRIATED
-
     from fcsim.cards import CardDatabase
+    from test_cards import STRIATED
     card = {"oracle_id": "h", "name": "Hearthhull, the Worldseed", "oracle_text": STRIATED["Hearthhull, the Worldseed"]["text"], "type_line": "Legendary Artifact — Spacecraft",
             "mana_cost": "{1}{B}{R}{G}", "cmc": 4, "keywords": ["Station"], "legalities": {"commander": "legal"}}
     CardDatabase.build([card], tmp_path / "cards.sqlite", source="fixture", updated_at="")

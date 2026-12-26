@@ -15,7 +15,6 @@ import pytest
 from fcsim.agents import CodexRunner
 from fcsim.mcp import McpServer
 
-
 pytestmark = pytest.mark.skipif(os.environ.get("FCSIM_TEST_CODEX") != "1" or not shutil.which("codex"),
                                 reason="opt-in check needs a local Codex CLI")
 

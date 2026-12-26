@@ -11,12 +11,12 @@ import json
 from pathlib import Path
 
 import pytest
-from journals import card, dealt_in_order, in_play, main_phase, play_until, write_game
 
 from fcsim.cli import main
 from fcsim.play.recap import _before, _cause, _read, recap, render, told_cause
 from fcsim.table import ScriptedRunner, Table
 from fcsim.table.model import MECHANICS
+from journals import card, dealt_in_order, in_play, main_phase, play_until, write_game
 
 ANN, BOB, CAT = 0, 1, 2
 CARDS = {made.name: made for made in (card("Hill Giant", "Creature — Giant", "{R}", power="3"), card("Ann's Champion", "Legendary Creature — Human", "{R}", power="4"),

@@ -15,7 +15,6 @@ import pytest
 from fcsim.cli import main
 from fcsim.rules import RulesError, RulesReference
 
-
 ROOT = Path(__file__).resolve().parents[1]
 AS_OF = date(2026, 9, 20)
 

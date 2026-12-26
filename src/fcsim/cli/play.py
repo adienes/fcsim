@@ -22,7 +22,6 @@ from ..rules import rules_reference
 from ..workshop.project import DeckProject, deck_argument
 from . import shared
 
-
 CALLS_A_ROUND = 40   # model calls a pod may make for each round it is asked to play: four-seat games at high effort made 18 to 27 a round
 _NO_BACKGROUND = ("Wait for each turn's audit before the next turn begins. By default it is asked while the next turn is played, when nothing "
                   "that arrived needs describing first, and its verdict is applied where a player would next have priority")

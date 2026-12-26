@@ -147,7 +147,7 @@ def metrics(table: Table) -> dict:
 
 def _fish(metrics: dict) -> str:
     """Where the goldfish stand: one, or several by number."""
-    stands = list(zip(metrics["goldfish_life"], metrics["goldfish_library"]))
+    stands = list(zip(metrics["goldfish_life"], metrics["goldfish_library"], strict=True))
     if len(stands) == 1:
         return f"Goldfish at {stands[0][0]} life, {stands[0][1]} cards in library"
     return "; ".join(f"Goldfish {n} at {life} life, {cards} in library" for n, (life, cards) in enumerate(stands, 1))

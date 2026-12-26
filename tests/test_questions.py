@@ -4,11 +4,10 @@ from __future__ import annotations
 
 import re
 
+from fcsim.play.options import nothing_to_counter, options
 from test_briefing import _place
 from test_hooks import pod_by_hand
 from test_plan import Scripted, main_phase, play
-
-from fcsim.play.options import nothing_to_counter, options
 
 
 def test_what_a_seat_could_do_is_read_from_its_mana_its_cards_and_its_permanents(database, tmp_path):

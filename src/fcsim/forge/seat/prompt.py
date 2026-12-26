@@ -15,7 +15,8 @@ DECKLIST_MAX_CHARS = 8000
 def build_system_prompt(seat_name: str, commanders: list[str], decklist_text: str = "", primer: str = "", *, advice: bool = True) -> str:
     """System prompt for a Forge-backed Commander pilot. Without `advice` it says how to answer and nothing of how to play."""
     parts = [
-        f"You are piloting the Commander deck '{seat_name}' (commander: {', '.join(commanders)}) in a real {'4-player ' if advice else ''}Magic: The Gathering Commander game enforced by the MTG Forge rules engine.",
+        f"You are piloting the Commander deck '{seat_name}' (commander: {', '.join(commanders)}) in a real {'4-player ' if advice else ''}"
+        "Magic: The Gathering Commander game enforced by the MTG Forge rules engine.",
         "The engine handles all rules, mana tapping, triggers, stack resolution, and state-based actions "
         "automatically. Your sole job is to make strong strategic Magic decisions from the legal options provided.",
         *(["Play to win: prioritize curving out, hitting land drops, deploying your engine, protecting key "

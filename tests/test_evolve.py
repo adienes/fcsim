@@ -10,8 +10,8 @@ from pathlib import Path
 import pytest
 
 from fcsim.cards import read_decklist
-from fcsim.forge.analysis.records import game_records
 from fcsim.cards.validate import copy_limit
+from fcsim.forge.analysis.records import game_records
 from fcsim.forge.tuning.breeding import crossover_decks, cut_weights, mutate_deck
 from fcsim.forge.tuning.config import EvolutionConfig
 from fcsim.forge.tuning.confirm import compute_fitness, paired_difference
@@ -714,8 +714,8 @@ def test_run_evolution_single_stage_schedule_and_config_validation(tmp_path: Pat
 def test_evolve_command_runs_without_max_cost(tmp_path: Path, monkeypatch: pytest.MonkeyPatch, capsys):
     """--max-cost is SUPPRESSed when not given; the command takes the shared default instead of crashing on it."""
     from fcsim import cli
-    from fcsim.cli.forge import tuning as forge_cli
     from fcsim.cli import shared
+    from fcsim.cli.forge import tuning as forge_cli
 
     cmd, base_main, base_path, opponents, pool, _, _, _ = _setup_evolution_fixture(tmp_path)
     pool_file = tmp_path / "pool.txt"
@@ -1019,7 +1019,9 @@ def test_a_child_budget_counts_its_own_spend_and_the_runs_limit_stops_it():
     run = Budget(max_calls=3, max_cost_usd=None)
     a, b = run.child(), run.child()
     reply = Reply(data={}, text="", cost_usd=0.25, seconds=1.0, tokens={})
-    a.begin(); a.record(reply); b.begin(); b.record(reply); a.begin(); a.record(reply)
+    for child in (a, b, a):
+        child.begin()
+        child.record(reply)
     assert (a.calls, b.calls, run.calls) == (2, 1, 3) and (a.cost_usd, b.cost_usd, run.cost_usd) == (0.5, 0.25, 0.75)
     with pytest.raises(BudgetExceeded):
         b.begin()  # the run's limit, though this batch made one call

@@ -15,11 +15,10 @@ import pytest
 import fcsim.play.auditflow as auditing
 import fcsim.play.questions as asking
 import fcsim.play.scheduler as scheduling
-from test_hooks import anyone_could_act, wherever_bound  # noqa: F401 - `anyone_could_act` is a fixture
-
 from fcsim.agents import Budget, FakeRunner, Reply, Roles
 from fcsim.mcp import McpConnection
 from fcsim.play import play_pod
+from test_hooks import anyone_could_act, wherever_bound  # noqa: F401 - `anyone_could_act` is a fixture
 
 OK = {"verdict": "ok", "findings": [], "hooks": []}
 

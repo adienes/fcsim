@@ -32,8 +32,8 @@ from ..play.pilotlog import pilot_record
 from ..rules import rules_reference
 from .lessons import UPHELD, mark_guide, mentions, not_taught, standing_told, states_a_rule, taught
 from .project import PRIMER_WORDS, DeckProject, GenericGuide
-from .rulings import rule_on
 from .review import CHECK_SYSTEM, game_facts, game_material, list_numbers, played_in
+from .rulings import rule_on
 
 KINDS = ["opening_hand", "sequencing", "commander_timing", "mana", "combat", "threat_assessment", "interaction", "politics", "how_a_card_works"]
 

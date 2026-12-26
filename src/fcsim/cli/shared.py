@@ -13,8 +13,8 @@ import sys
 
 from ..agents import BACKENDS, Budget, Role, Roles, make_runner
 from ..agents.api import DEFAULT_ANTHROPIC_MODEL, DEFAULT_GEMINI_MODEL
-from ..agents.runner import DEFAULT_MODEL
 from ..agents.roles import STANDS_IN
+from ..agents.runner import DEFAULT_MODEL
 
 GUIDE = os.path.join("decks", "_generic", "primer.md")  # how to play Commander well, whatever the deck, as `deck learn` writes it from finished games
 

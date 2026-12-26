@@ -1,13 +1,19 @@
-"""What the scripts here share: where things are, the Gemini runs that solve and retell puzzles, and how a line is written for the prover.
+"""What the scripts here share: where things are, the Gemini runs that solve puzzles, and how a line is written for the prover.
 
 The data, solutions among it, stays in games/puzzles, which is not kept in git:
-  columns/        puzzles of old web columns with their printed solutions (columns.json), what came of each, and changed.json
+  columns/        puzzles of old web columns with their printed solutions (columns.json), what came of each, and changed.json: 91 of
+                  128 were won as Gemini retold them, each then held against the print (the scripts went when that was done)
   published/      what came of each puzzle that comes with Forge
   tested.jsonl    every position that was proved, with its strategy; candidates.py makes the suite's candidates of it
   build           names the build of the bridge that is used; written once a repair is tested
 """
-import json, os, re, subprocess
+import json
+import os
+import re
+import subprocess
 from pathlib import Path
+
+from fcsim.files import read_lines
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parent.parent
@@ -25,8 +31,7 @@ def build() -> str:
 
 
 def rows(name: str) -> list[dict]:
-    path = DATA / name
-    return [json.loads(line) for line in path.read_text().splitlines()] if path.exists() else []
+    return read_lines(DATA / name)
 
 
 def quota() -> bool:
@@ -54,12 +59,13 @@ def filled(brief: str, **what: str) -> str:
     return brief
 
 
-LINE = """"play" is the line against an opponent who does nothing. Each item is a part of the text of the answer to choose; "opponent" or "me" is a
-player as a target; "Pass" lets the stack resolve or goes on to the next step; "A + B" where several things are chosen at once ("only A + B attack": these and no others). What no item
-fits is passed, or answered with the first option there is. Before an item, "then " waits until the stack is empty, "in answer " until something is on it, "after blocks " and
-"after combat " until then, "in their turn " until the opponent's turn, and "to theirs " until the opponent has done what "they" says. In "answers", "they" says what the opponent does, in the same way. If lands are to
-be tapped before their mana is needed, or it matters which land pays for what, add "tap_by_hand": true and items like "Activate Swamp". Where floating mana of several
-colours could pay, you are asked: "keep {R}". Of targets or cards to choose, exactly those you name are chosen."""
+LINE = """"play" is the line against an opponent who does nothing. Each item is a part of the text of the answer to choose; "opponent" or "me" is a player as a
+target; "Pass" lets the stack resolve or goes on to the next step; "A + B" where several things are chosen at once ("only A + B attack": these and no
+others). What no item fits is passed, or answered with the first option there is. Before an item, "then " waits until the stack is empty, "in answer "
+until something is on it, "after blocks " and "after combat " until then, "in their turn " until the opponent's turn, and "to theirs " until the
+opponent has done what "they" says. In "answers", "they" says what the opponent does, in the same way. If lands are to be tapped before their mana is
+needed, or it matters which land pays for what, add "tap_by_hand": true and items like "Activate Swamp". Where floating mana of several colours could
+pay, you are asked: "keep {R}". Of targets or cards to choose, exactly those you name are chosen."""
 
 TOOLS = """TOOLS. Two commands; run no others, and read or write no files but the ones you make in the current directory.
   @CARD@ "Name One" "Name Two" ...     the exact text of cards. Look up EVERY card of the position first, never trust your memory

@@ -481,9 +481,8 @@ def test_a_combat_nothing_attacks_in_leaves_the_next_one_its_blocks_and_its_dama
 def test_a_permanent_has_what_its_level_gives_only_with_the_counters_for_it():
     """What a leveler or a station card has at a level reaches the table by level (`Card.table_facts`), and the table counts
     the counters: the keywords Scryfall lists for a leveler were its keywords at no level at all."""
-    from test_cards import striated
-
     from fcsim.table import mana, mechanics
+    from test_cards import striated
     cards = {**CARDS, **{name: striated(name).table_facts() for name in ("Student of Warfare", "Joraga Treespeaker", "Hada Spy Patrol", "Hearthhull, the Worldseed")}}
     table, runner = battle(["Student of Warfare", "Joraga Treespeaker", "Hada Spy Patrol", "Hearthhull, the Worldseed"], ["Grizzly Bears"])
     table.card_lookup = cards.get

@@ -3,10 +3,10 @@
 import json
 
 import pytest
-from journals import card, dealt_in_order, play_until, write_game
 
 from fcsim.play.gamedir import GameDirectory
 from fcsim.table import ScriptedRunner, Table
+from journals import card, dealt_in_order, play_until, write_game
 
 CARDS = {"Forest": card("Forest", "Basic Land — Forest", produced="G")}
 

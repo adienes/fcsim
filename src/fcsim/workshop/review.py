@@ -14,13 +14,13 @@ from pathlib import Path
 from ..cards import CardDatabase, read_decklist, resolve
 from ..cards.decklist import Decklist, Entry
 from ..files import write_whole
+from ..play.briefing import deck_reference
 from ..play.cardlog import card_record
-from ..play.pilotlog import pilot_record, render_pilot
 from ..play.cardlog import render as render_cards
 from ..play.findings import became, findings
 from ..play.gamedir import GameDirectory
-from ..play.briefing import deck_reference
 from ..play.narrative import accounts_in
+from ..play.pilotlog import pilot_record, render_pilot
 from ..play.rubric import measure, render_turns
 from ..play.rubric import render as render_rubric
 from ..play.void import Believed, said

@@ -13,10 +13,9 @@ from __future__ import annotations
 import json
 import re
 
+from fcsim.table import Table, ops
 from test_hooks import pod_by_hand
 from test_plan import Scripted
-
-from fcsim.table import Table, ops
 
 TORMENT = "Each opponent loses 3 life unless that player sacrifices a nonland permanent of their choice or discards a card."
 QUESTION = "A made-up Torment: sacrifice a nonland permanent, discard a card, or lose 3 life?"

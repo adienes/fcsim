@@ -4,13 +4,12 @@ from __future__ import annotations
 
 import re
 
-from test_briefing import _place
-from test_hooks import anyone_could_act, pod_by_hand  # noqa: F401 - `anyone_could_act` is a fixture
-from test_plan import Scripted, main_phase, play, the_turn
-
 from fcsim.play.manual import SYSTEM
 from fcsim.table import ledger
 from fcsim.tools.player import PLAYER_TOOLS
+from test_briefing import _place
+from test_hooks import anyone_could_act, pod_by_hand  # noqa: F401 - `anyone_could_act` is a fixture
+from test_plan import Scripted, main_phase, play, the_turn
 
 DRAIN = {"text": "Whenever you sneeze, each opponent loses 1 life.", "script": [{"op": "life", "who": "each_opponent", "delta": -1}]}
 
