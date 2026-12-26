@@ -9,7 +9,15 @@ import tempfile
 import time
 
 from ..mcp.connection import McpConnection
-from .runner import _PAUSES, Budget, Reply, RunnerError, transient
+from .runner import Budget, Reply, RunnerError, UnusableReply, retrying
+
+
+def model_arguments(model: str, effort: str | None) -> list[str]:
+    """The model and the effort, as `agy` takes them: no effort beside a name that says it, "Gemini 3.5 Flash (Low)", or
+    beside a Helium, whose name does too."""
+    named = model.strip().lower()
+    says_effort = "helium" in named or named.endswith(("(none)", "(low)", "(medium)", "(high)", "(xhigh)", "(max)"))
+    return [*(["--model", model] if model else []), *(["--effort", effort] if effort and not says_effort else [])]
 
 
 class AgyRunner:
@@ -44,14 +52,7 @@ class AgyRunner:
     ) -> Reply:
         if tools is not None:
             raise RunnerError("AgyRunner does not support live MCP tool sessions; use it with `fcsim forge` or tool-less calls.")
-        for pause in (*_PAUSES, None):
-            try:
-                return self._ask(system, prompt, schema=schema)
-            except RunnerError as error:
-                if pause is None or not transient(str(error)):
-                    raise
-                time.sleep(pause)
-        raise AssertionError("unreachable")  # pragma: no cover
+        return retrying(lambda: self._ask(system, prompt, schema=schema))
 
     def _ask(self, system: str, prompt: str, *, schema: dict | None = None) -> Reply:
         if shutil.which(self.executable) is None:
@@ -64,15 +65,8 @@ class AgyRunner:
                 "--output-format",
                 "json",
                 "--disable-slash-commands",
+                *model_arguments(self.model, self.effort),
             ]
-            if self.model:
-                command += ["--model", self.model]
-            model_low = self.model.strip().lower()
-            encodes_effort = "helium" in model_low or any(
-                model_low.endswith(s) for s in ("(low)", "(medium)", "(high)", "(xhigh)", "(max)", "(none)")
-            )
-            if self.effort and not encodes_effort:
-                command += ["--effort", self.effort]
             if schema is not None:
                 schema_file = f"{scratch}/schema.json"
                 with open(schema_file, "w", encoding="utf-8") as fh:
@@ -91,7 +85,7 @@ class AgyRunner:
                     check=False,
                 )
             except subprocess.TimeoutExpired as exc:
-                self.budget.seconds += time.monotonic() - started
+                self.budget.unanswered(time.monotonic() - started, lost=True)
                 raise RunnerError(f"agy did not answer within {self.timeout} seconds.") from exc
             seconds = time.monotonic() - started
 
@@ -101,33 +95,27 @@ class AgyRunner:
             json_line = next((ln for ln in reversed(stdout.splitlines()) if ln.strip().startswith("{")), stdout)
             result = json.loads(json_line)
         except ValueError as exc:
-            self.budget.seconds += seconds
+            self.budget.unanswered(seconds)
             raise RunnerError(f"agy did not return JSON (exit {done.returncode}): {(done.stderr or stdout)[:500]}") from exc
-
-        status = str(result.get("status") or "")
-        if done.returncode or (status and status.upper() != "SUCCESS"):
-            self.budget.seconds += seconds
-            raise RunnerError(f"agy failed ({status or done.returncode}): {(result.get('error') or done.stderr or stdout)[:500]}")
-
-        data = result.get("structured_output")
-        text = str(result.get("response") or "")
-        if schema is not None and data is None and text.strip():
-            try:
-                data = json.loads(text)
-            except ValueError:
-                data = None
-        if schema is not None and not isinstance(data, dict):
-            self.budget.seconds += seconds
-            raise RunnerError(f"agy did not return structured JSON output: {text[:300]}")
 
         usage = result.get("usage") or {}
         reply = Reply(
-            data=data,
-            text=text,
+            data=result.get("structured_output"),
+            text=str(result.get("response") or ""),
             cost_usd=None,  # agy does not report USD cost
             seconds=float(result.get("duration_seconds") or seconds),
             model=self.model or "agy-default",
             tokens={k: int(usage.get(k) or 0) for k in ("input_tokens", "output_tokens", "thinking_tokens", "cache_read_tokens") if k in usage},
         )
         self.budget.record(reply)
+        status = str(result.get("status") or "")
+        if done.returncode or (status and status.upper() != "SUCCESS"):
+            raise RunnerError(f"agy failed ({status or done.returncode}): {(result.get('error') or done.stderr or stdout)[:500]}")
+        if schema is not None and reply.data is None and reply.text.strip():
+            try:
+                reply.data = json.loads(reply.text)
+            except ValueError:
+                pass
+        if schema is not None and not isinstance(reply.data, dict):
+            raise UnusableReply(f"agy did not return structured JSON output: {reply.text[:300]}", reply)
         return reply

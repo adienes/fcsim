@@ -28,7 +28,7 @@ import warnings
 from typing import Any
 
 from ..mcp.connection import McpConnection
-from .runner import _PAUSES, Budget, Halt, Reply, RunnerError, UnusableReply
+from .runner import PAUSES, Budget, Halt, Reply, RunnerError, UnusableReply
 from .stream import compact_schema_instruction, extract_json_object, validate_against_schema
 
 # The cheapest current model: this backend is billed by the token, and the owner's own API batches run Haiku 5.5. Haiku 4.5,
@@ -40,11 +40,8 @@ DEFAULT_OPENAI_COMPAT_MODEL = "local"
 
 # The pauses the CLI runners take before trying a failed call again: an overloaded API or a rate limit seldom clears in
 # seconds, and four tries in fifteen seconds once handed a decision to Forge's AI. A `retry-after` header overrides them.
-_DEFAULT_RETRY_DELAYS: tuple[float, ...] = tuple(float(p) for p in _PAUSES)
+_DEFAULT_RETRY_DELAYS: tuple[float, ...] = tuple(float(p) for p in PAUSES)
 _MAX_RETRY_AFTER = 900.0  # seconds: past this a header is more likely a mistake than a plan
-
-# Protects shared Budget instances accessed concurrently across Forge worker threads.
-_BUDGET_LOCK = threading.Lock()
 
 # USD per million tokens as (base input, cache hit, output), from the docs' pricing page, "Model pricing". Cache hits are
 # listed rather than derived: they are 0.025x base input on Fable and Mythos 5.1-5.2, 0.05x on Opus and Sonnet 5.5-5.6, and
@@ -443,7 +440,7 @@ def _worth_retrying(status: int, headers: dict[str, str], code: str) -> bool:
 
 
 class _BaseApiRunner:
-    """Shared lifecycle, retry/backoff, and thread-safe budget accounting for stateless HTTP API runners."""
+    """Shared lifecycle, retry/backoff and budget accounting for stateless HTTP API runners."""
 
     backend: str = ""
     _expect_priced: bool = False
@@ -498,8 +495,7 @@ class _BaseApiRunner:
                 RuntimeWarning,
                 stacklevel=3,
             )
-        with _BUDGET_LOCK:
-            self.budget.record(reply)
+        self.budget.record(reply)
 
     def _post_with_retries(
         self,
@@ -516,8 +512,7 @@ class _BaseApiRunner:
             try:
                 status, resp_headers, raw = self._client.post_json(path, payload, headers)
             except _Unanswered as exc:
-                with _BUDGET_LOCK:
-                    self.budget.lost_replies += 1
+                self.budget.unanswered(lost=True)
                 problem = f"the request went out and its reply was lost: {exc}"
             except (OSError, http.client.HTTPException) as exc:
                 problem = f"could not reach the API ({type(exc).__name__}: {exc})"
@@ -559,24 +554,18 @@ class _BaseApiRunner:
     ) -> Reply:
         if tools is not None:
             raise RunnerError(f"{self.backend} runner does not support live MCP tool sessions; use it with `fcsim forge` or tool-less calls.")
-        with _BUDGET_LOCK:
-            self.budget.begin()
+        self.budget.begin()
         started = time.monotonic()
-        recorded = False
         try:
             reply, validation_err = self._ask_http(system, prompt, schema=schema)
-            reply.seconds = time.monotonic() - started
-            # Record billed tokens & cost even if the returned JSON failed schema validation.
-            self._record_usage(reply)
-            recorded = True
-            if validation_err is not None:
-                raise UnusableReply(validation_err, reply)
-            return reply
         except Exception:
-            if not recorded:
-                with _BUDGET_LOCK:
-                    self.budget.seconds += time.monotonic() - started
+            self.budget.unanswered(time.monotonic() - started)
             raise
+        reply.seconds = time.monotonic() - started
+        self._record_usage(reply)
+        if validation_err is not None:
+            raise UnusableReply(validation_err, reply)
+        return reply
 
     def _ask_http(self, system: str, prompt: str, *, schema: dict | None = None) -> tuple[Reply, str | None]:
         raise NotImplementedError

@@ -11,6 +11,7 @@ import subprocess
 import tempfile
 import threading
 import time
+from collections.abc import Callable
 from dataclasses import dataclass, field
 from typing import Protocol
 
@@ -39,7 +40,7 @@ def seconds_until_reset(message: str, now: datetime.datetime | None = None) -> i
 
 # Every call is a fresh process, and a bare call spent a median 1.3 s outside the API starting up and shutting down, with
 # update checks and telemetry among it; without them 0.65 s. About two hundred calls a game.
-_QUIET = {"CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC": "1", "DISABLE_AUTOUPDATER": "1", "DISABLE_TELEMETRY": "1", "DISABLE_ERROR_REPORTING": "1"}
+QUIET = {"CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC": "1", "DISABLE_AUTOUPDATER": "1", "DISABLE_TELEMETRY": "1", "DISABLE_ERROR_REPORTING": "1"}
 
 DEFAULT_MODEL = "claude-opus-5-5"
 AUDIT_EFFORT = "medium"  # never left to the CLI's default, which drifted: see `cli.shared.model_options`
@@ -49,7 +50,7 @@ _TRANSIENT = re.compile(r"\b(429|500|502|503|504|529)\b|overloaded|server-side i
 # what `agy` says while it cannot reach its server, as in the first seconds after the machine wakes: four decisions of a game
 # went to Forge's AI that way (2026-12-24). It says the same when it is not logged in, or of a model that does not exist
 _NOT_REACHED = re.compile(r"authentication required|invalid model selection", re.I)
-_PAUSES = (30, 90, 180)  # seconds before each of three more attempts at a call that failed on the server's side
+PAUSES = (30, 90, 180)  # seconds before each of three more attempts at a call that failed on the server's side
 
 
 def transient(message: str) -> bool:
@@ -97,9 +98,29 @@ class LimitReached(Halt):
         self.seconds = seconds
 
 
+def retrying(ask: Callable[[], Reply], *, unless: Callable[[], bool] = lambda: False, tell: Callable[[str], None] = lambda line: None) -> Reply:
+    """What `ask` returns, asked again up to three times, with a pause before each, while the API fails on its own side
+    (`transient`) or the CLI cannot start a session at all (`not_reached`). Everything else is raised at once, and so is
+    any failure once `unless` says that asking again would not be the same question. A CLI that still cannot start a session
+    after the last pause will answer nothing in this run: that is a `Halt`. `tell` hears of each pause."""
+    for pause in (*PAUSES, None):
+        try:
+            return ask()
+        except RunnerError as error:
+            away = not_reached(str(error))
+            if pause is None and away:
+                raise Halt(str(error)) from error
+            if pause is None or not (away or transient(str(error))) or unless():
+                raise
+            tell(f"the model's API failed on its own side ({str(error)[:120]}); trying again in {pause} s")
+            time.sleep(pause)
+    raise AssertionError("unreachable")  # pragma: no cover
+
+
 @dataclass
 class Budget:
-    """Attempt limit and optional reported-cost limit, shared by every role in a run.
+    """Attempt limit and optional reported-cost limit, shared by every role in a run, and by games played at once: whichever
+    thread makes a call, it is counted whole.
 
     Backends without dollar estimates must use max_cost_usd=None. Their usage is
     counted in calls and tokens; a missing cost is never reported as zero.
@@ -114,31 +135,53 @@ class Budget:
     # Requests that went out and whose reply never came (a reset or a timeout after sending): the server may have run them
     # and billed them, at a cost no one here knows, so they make the estimate unavailable rather than low.
     lost_replies: int = 0
-
-    def check(self) -> None:
-        if self.calls >= self.max_calls:
-            raise BudgetExceeded(f"The run's limit of {self.max_calls} model calls is used up.")
-        if self.max_cost_usd is not None and self.cost_usd >= self.max_cost_usd:
-            raise BudgetExceeded(f"The run's limit of ${self.max_cost_usd:.2f} (estimated) is used up.")
+    parent: Budget | None = None  # the budget this is a share of (`child`): whatever is counted here is counted there too
+    _lock: threading.Lock = field(default_factory=threading.Lock, init=False, repr=False, compare=False)
 
     def begin(self) -> None:
         """Count the attempt before it is launched, so a call that fails still uses up the limit."""
-        self.check()
-        self.calls += 1
+        if self.parent is not None:
+            self.parent.begin()  # its limits are this one's, and it has spent at least as much
+        with self._lock:
+            if self.calls >= self.max_calls:
+                raise BudgetExceeded(f"The run's limit of {self.max_calls} model calls is used up.")
+            if self.max_cost_usd is not None and self.cost_usd >= self.max_cost_usd:
+                raise BudgetExceeded(f"The run's limit of ${self.max_cost_usd:.2f} (estimated) is used up.")
+            self.calls += 1
 
     def record(self, reply: Reply) -> None:
-        if reply.cost_usd is None:
-            self.unpriced_calls += 1
-        else:
-            self.cost_usd += reply.cost_usd
-        self.seconds += reply.seconds
-        for key, value in reply.tokens.items():
-            self.tokens[key] = self.tokens.get(key, 0) + value
+        """Count what a reply took. A runner does so before it looks at what the reply says: an error, or an answer in the
+        wrong form, was billed like any other."""
+        if self.parent is not None:
+            self.parent.record(reply)
+        with self._lock:
+            if reply.cost_usd is None:
+                self.unpriced_calls += 1
+            else:
+                self.cost_usd += reply.cost_usd
+            self.seconds += reply.seconds
+            for key, value in reply.tokens.items():
+                self.tokens[key] = self.tokens.get(key, 0) + value
 
-    def child(self) -> "ChildBudget":
-        """A budget for one batch among several played at once: it counts that batch's own calls and cost, and counts
-        them in this one too, which keeps the limits."""
-        return ChildBudget(parent=self, max_calls=self.max_calls, max_cost_usd=self.max_cost_usd)
+    def unanswered(self, seconds: float = 0.0, *, lost: bool = False) -> None:
+        """Count the time of a call no reply came back from; `lost` if its request went out (`lost_replies`), and was not
+        merely refused or never sent."""
+        if self.parent is not None:
+            self.parent.unanswered(seconds, lost=lost)
+        with self._lock:
+            self.seconds += seconds
+            self.lost_replies += lost
+
+    def left_usd(self) -> float | None:
+        """What may still be spent, by all who share the limit; None without one."""
+        if self.parent is not None:
+            return self.parent.left_usd()
+        return None if self.max_cost_usd is None else self.max_cost_usd - self.cost_usd
+
+    def child(self) -> Budget:
+        """A budget for one batch among several played at once: it counts that batch's own calls and cost, which a difference
+        of the shared budget before and after would mix up, and counts them in this one too, which keeps the limits."""
+        return Budget(parent=self, max_calls=self.max_calls, max_cost_usd=self.max_cost_usd)
 
     def to_dict(self) -> dict:
         return {"calls": self.calls, "max_calls": self.max_calls,
@@ -147,35 +190,6 @@ class Budget:
                 "lost_replies": self.lost_replies,
                 "max_cost_usd": self.max_cost_usd, "seconds": round(self.seconds, 1), "tokens": self.tokens}
 
-
-
-_SHARED = threading.Lock()  # the budget batches played at once share
-
-
-@dataclass
-class ChildBudget(Budget):
-    """One batch's share of a run's budget (`Budget.child`). Batches played at once each see what they spent, which a
-    difference of the shared budget before and after would mix up; every call and cost is also counted in the parent,
-    whose limits stop every batch."""
-
-    parent: Budget | None = None
-
-    def check(self) -> None:
-        if self.parent is not None:
-            self.parent.check()
-        super().check()
-
-    def begin(self) -> None:
-        if self.parent is not None:
-            with _SHARED:
-                self.parent.begin()
-        self.calls += 1
-
-    def record(self, reply: "Reply") -> None:
-        if self.parent is not None:
-            with _SHARED:
-                self.parent.record(reply)
-        super().record(reply)
 
 @dataclass
 class Reply:
@@ -225,15 +239,7 @@ class ClaudeCodeRunner:
         the API's side, or hangs, is asked again, up to three more times with a pause between; everything else is raised at
         once. A session with tools is not: it may have acted at the table before it failed, and asked again with the same
         prompt it would act from a board that has moved. Its caller knows what it did, and decides."""
-        for pause in (*_PAUSES, None):
-            try:
-                return self._ask(system, prompt, schema=schema, tools=tools)
-            except RunnerError as error:
-                if pause is None or tools is not None or not transient(str(error)):
-                    raise
-                self.tell(f"the model's API failed on its own side ({str(error)[:120]}); trying again in {pause} s")
-                time.sleep(pause)
-        raise AssertionError("unreachable")  # pragma: no cover
+        return retrying(lambda: self._ask(system, prompt, schema=schema, tools=tools), unless=lambda: tools is not None, tell=self.tell)
 
     tell = staticmethod(lambda line: print(f"         {line}", flush=True))  # where a retry is announced; a test replaces it
 
@@ -245,8 +251,8 @@ class ClaudeCodeRunner:
             command = [self.executable, "--print", "--output-format", "json", "--model", self.model,
                        "--system-prompt", system, "--tools", "", "--strict-mcp-config",
                        "--setting-sources", "", "--no-session-persistence"]
-            if self.budget.max_cost_usd is not None:
-                command += ["--max-budget-usd", f"{max(self.budget.max_cost_usd - self.budget.cost_usd, 0.01):.2f}"]
+            if (left := self.budget.left_usd()) is not None:
+                command += ["--max-budget-usd", f"{max(left, 0.01):.2f}"]
             if self.effort:
                 command += ["--effort", self.effort]
             if schema is not None:
@@ -258,15 +264,15 @@ class ClaudeCodeRunner:
             started = time.monotonic()
             try:
                 done = subprocess.run(command, input=prompt, capture_output=True, text=True, cwd=scratch,
-                                      timeout=self.timeout, check=False, env={**os.environ, **_QUIET})
+                                      timeout=self.timeout, check=False, env={**os.environ, **QUIET})
             except subprocess.TimeoutExpired as exc:
-                self.budget.seconds += time.monotonic() - started  # its cost is unknown; its time and the attempt count
+                self.budget.unanswered(time.monotonic() - started, lost=True)
                 raise RunnerError(f"The model did not answer within {self.timeout} seconds.") from exc
             seconds = time.monotonic() - started
         try:
             result = json.loads(done.stdout)
         except ValueError as exc:
-            self.budget.seconds += seconds
+            self.budget.unanswered(seconds)
             raise RunnerError(f"Claude Code did not return JSON (exit {done.returncode}): "
                               f"{(done.stderr or done.stdout)[:500]}") from exc
         usage = result.get("usage") or {}
@@ -278,7 +284,7 @@ class ClaudeCodeRunner:
         if done.returncode or result.get("is_error"):
             raise RunnerError(f"Claude Code reported an error: {reply.text[:500]}")
         if schema is not None and not isinstance(reply.data, dict):
-            raise RunnerError(f"The model did not answer in the requested form: {reply.text[:500]}")
+            raise UnusableReply(f"The model did not answer in the requested form: {reply.text[:500]}", reply)
         return reply
 
 

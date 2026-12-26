@@ -15,7 +15,6 @@ import pytest
 import fcsim.play.auditflow as auditing
 import fcsim.play.questions as asking
 import fcsim.play.scheduler as scheduling
-import fcsim.play.sessions as waking
 from test_hooks import anyone_could_act, wherever_bound  # noqa: F401 - `anyone_could_act` is a fixture
 
 from fcsim.agents import Budget, FakeRunner, Reply, Roles
@@ -1101,7 +1100,7 @@ def test_before_attacking_a_pilot_is_told_what_the_others_could_swing_back_with(
 def test_a_pilots_session_that_fails_on_the_apis_side_is_tried_again_or_woken_again_but_never_repeated(database, tmp_path, monkeypatch):
     from fcsim.agents import RunnerError
     slept = []
-    monkeypatch.setattr(waking.time, "sleep", slept.append)
+    monkeypatch.setattr("time.sleep", slept.append)
 
     class Flaky(ScriptedSeat):
         def __init__(self, budget):

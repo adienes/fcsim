@@ -11,8 +11,7 @@ import time
 from pathlib import Path
 
 from ..mcp.connection import McpConnection
-from .runner import Budget, Reply, RunnerError
-
+from .runner import Budget, Reply, RunnerError, UnusableReply
 
 # Keep the coding assistant's capabilities out of the game. Read-only sandboxing
 # alone is insufficient: a shell could read opponents' hands from the game files.
@@ -136,7 +135,7 @@ class CodexRunner:
                 done = subprocess.run(command, input=prompt, capture_output=True, text=True, cwd=scratch,
                                       timeout=self.timeout, check=False)
             except (subprocess.TimeoutExpired, OSError) as exc:
-                self.budget.record(Reply(None, "", seconds=time.monotonic() - started, model=self.model))
+                self.budget.unanswered(time.monotonic() - started, lost=isinstance(exc, subprocess.TimeoutExpired))
                 raise RunnerError(f"Codex failed to finish (timeout {self.timeout}s): {type(exc).__name__}") from exc
             answer_file = directory / "answer.txt"
             answer = answer_file.read_text(encoding="utf-8") if answer_file.exists() else ""
@@ -177,9 +176,9 @@ class CodexRunner:
         if schema is not None:
             try:
                 data = json.loads(answer)
-            except ValueError as exc:
-                raise RunnerError("Codex did not answer with the requested JSON object.") from exc
+            except ValueError:
+                data = None
             if not isinstance(data, dict):
-                raise RunnerError("Codex did not answer with the requested JSON object.")
+                raise UnusableReply(f"Codex did not answer with the requested JSON object: {answer[:300]}", reply)
             reply.data = strip_optional_nulls(data, schema)
         return reply
