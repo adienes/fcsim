@@ -125,6 +125,8 @@ final class Aiming {
      */
     private List<GameObject> pick(SpellAbility part, String title, List<GameObject> legal, int min, int max, Collection<GameObject> current) {
         List<List<GameObject>> groups = Alike.groups(legal, ask.player);
+        // until 2026-12-19 a triggered ability's targets came with no text (Venser, Shaper Savant: 34 options, no word of what
+        // happens to the one chosen)
         Frame f = new Frame().ask(sourceName(part), title, spellText(part), min, max);
         for (List<GameObject> g : groups) {
             ask.labels.targetOption(f, g.get(0));

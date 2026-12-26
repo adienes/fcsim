@@ -25,7 +25,10 @@ final class Triggers {
         this.ask = ask;
     }
 
-    /** As they go on the stack, the last to resolve first; null where Forge's AI orders them. */
+    /**
+     * As they go on the stack, the last to resolve first: the pilot gives the order they resolve in. Until 2026-12-16 a list
+     * of card names (Sands of Time, Tangle Wire, Pacts) ordered them. Null: Forge's AI does.
+     */
     List<SpellAbility> order(List<SpellAbility> triggers) {
         if (ask.off() || triggers == null || triggers.size() < 2) {
             return null;

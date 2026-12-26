@@ -1,9 +1,7 @@
 package fcsim.forge;
 
-import forge.game.mana.ManaConversionMatrix;
 import com.google.common.collect.ListMultimap;
 import forge.LobbyPlayer;
-import forge.StaticData;
 import forge.ai.ComputerUtil;
 import forge.ai.ComputerUtilCost;
 import forge.ai.PlayerControllerAi;
@@ -22,9 +20,8 @@ import forge.game.card.CardCollectionView;
 import forge.game.card.CardLists;
 import forge.game.card.CardPredicates;
 import forge.game.card.CardState;
+import forge.game.card.CardView;
 import forge.game.card.CounterType;
-import forge.game.mana.Mana;
-import forge.game.mana.ManaCostBeingPaid;
 import forge.game.combat.Combat;
 import forge.game.cost.Cost;
 import forge.game.cost.CostDecisionMakerBase;
@@ -33,10 +30,13 @@ import forge.game.cost.CostPart;
 import forge.game.cost.CostPartMana;
 import forge.game.cost.CostPayment;
 import forge.game.keyword.KeywordInterface;
+import forge.game.mana.Mana;
+import forge.game.mana.ManaConversionMatrix;
+import forge.game.mana.ManaCostBeingPaid;
 import forge.game.player.DelayedReveal;
 import forge.game.player.Player;
 import forge.game.player.PlayerActionConfirmMode;
-import forge.game.player.PlayerController;
+import forge.game.player.PlayerView;
 import forge.game.replacement.ReplacementEffect;
 import forge.game.spellability.AbilitySub;
 import forge.game.spellability.SpellAbility;
@@ -50,6 +50,15 @@ import forge.util.collect.FCollectionView;
 import org.apache.commons.lang3.tuple.ImmutablePair;
 import org.apache.commons.lang3.tuple.Pair;
 
+import java.util.ArrayList;
+import java.util.Collection;
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
+import java.util.TreeMap;
+import java.util.function.Predicate;
+import java.util.stream.Collectors;
+
 import static fcsim.forge.Labels.amountIn;
 import static fcsim.forge.Labels.inWords;
 import static fcsim.forge.Labels.or;
@@ -59,30 +68,19 @@ import static fcsim.forge.Labels.sourceName;
 import static fcsim.forge.Labels.spellText;
 import static fcsim.forge.StateSerializer.clip;
 
-import java.util.ArrayList;
-import java.util.Collection;
-import java.util.HashMap;
-import java.util.LinkedHashSet;
-import java.util.List;
-import java.util.Map;
-import java.util.Set;
-import java.util.TreeMap;
-import java.util.TreeSet;
-import java.util.function.Predicate;
-import java.util.stream.Collectors;
-
 /**
- * Hybrid Forge + LLM PlayerController.
+ * A player of Forge whose decisions a model makes, the seat's pilot: each override here puts one of Forge's questions to it.
  *
- * Extends PlayerControllerAi so Forge's rules engine + heuristic AI handle System-1 mechanics
- * (mana tapping, mandatory triggers, rollback, simulation copies, exotic card fallbacks), while
- * delegating high-level System-2 decisions (mulligans, priority actions, combat, modes, targets,
- * tutors, key confirms) over JSON-RPC to Python fcsim agents.
+ * It extends Forge's AI, which does what is no decision (tapping lands for a cost, taking back a cast that failed, playing
+ * copies of the game) and which answers where the pilot gave none that can be carried out: what the classes this one hands
+ * on to say with null.
+ *
+ * A choice without an override here is the AI's, and nobody is told: until 2026-12-24 it exerted and enlisted, unlocked a
+ * Room's doors, went on through a dungeon and chose the colors, keywords and protections of effects.
  */
 public final class LlmPlayerController extends PlayerControllerAi {
     /** Asks the seat's pilot about this player's decisions. */
     final Questions ask;
-    private final Game game;
     private final Passing passing;
     private final Priority priority;
     private final Aiming aiming;
@@ -91,6 +89,7 @@ public final class LlmPlayerController extends PlayerControllerAi {
     private final Combats combats;
     private final CardMoves moves;
     private final Triggers triggers;
+    private final Names names;
 
     LlmPlayerController(Game game, Player player, LobbyPlayer lobby, Seat seat, PuzzleMode puzzle) {
         this(player, lobby, new Questions(game, player, seat, puzzle));
@@ -99,7 +98,6 @@ public final class LlmPlayerController extends PlayerControllerAi {
     private LlmPlayerController(Player player, LobbyPlayer lobby, Questions ask) {
         super(ask.game, player, lobby);
         this.ask = ask;
-        this.game = ask.game;
         Payable payable = new Payable(ask);
         XCosts xs = new XCosts(player, payable);
         this.aiming = new Aiming(ask, payable, this);
@@ -111,6 +109,7 @@ public final class LlmPlayerController extends PlayerControllerAi {
         this.combats = new Combats(ask);
         this.moves = new CardMoves(ask, this::reveal);
         this.triggers = new Triggers(ask);
+        this.names = new Names(ask);
     }
 
     /** What makes another player's decisions for this seat: its questions are about that player, and go to this seat's pilot. */
@@ -131,7 +130,7 @@ public final class LlmPlayerController extends PlayerControllerAi {
     }
 
     @Override
-    public void reveal(List<forge.game.card.CardView> cards, ZoneType zone, forge.game.player.PlayerView owner, String messagePrefix,
+    public void reveal(List<CardView> cards, ZoneType zone, PlayerView owner, String messagePrefix,
                        boolean addSuffix) {
         if (cards != null) {
             cards.forEach(cv -> ask.memory.saw(cv.getId()));
@@ -246,6 +245,11 @@ public final class LlmPlayerController extends PlayerControllerAi {
         return paid != null ? paid : super.chooseShardsToPayWithLife(sa, cost, ways);
     }
 
+    @Override
+    public CostDecisionMakerBase getCostDecisionMaker(Player p, SpellAbility sa, boolean effect, String prompt) {
+        return ask.off() || !player.equals(p) ? super.getCostDecisionMaker(p, sa, effect, prompt) : new LlmCostDecision(p, sa, effect, ask);
+    }
+
     // ---- Modes and targets -------------------------------------------------------------------------------------------
 
     @Override
@@ -299,7 +303,7 @@ public final class LlmPlayerController extends PlayerControllerAi {
         }
         Aiming.reset(effectSA);
         aiming.aimAll(effectSA);
-        ComputerUtil.playNoStack(player, effectSA, game, true);
+        ComputerUtil.playNoStack(player, effectSA, ask.game, true);
     }
 
     @Override
@@ -311,6 +315,12 @@ public final class LlmPlayerController extends PlayerControllerAi {
         } finally {
             ask.underway.waiting = before;
         }
+    }
+
+    @Override
+    public List<SpellAbility> orderSimultaneousSa(List<SpellAbility> activePlayerSAs) {
+        List<SpellAbility> ordered = triggers.order(activePlayerSAs);
+        return ordered != null ? ordered : super.orderSimultaneousSa(activePlayerSAs);
     }
 
     // ---- Combat ------------------------------------------------------------------------------------------------------
@@ -415,17 +425,6 @@ public final class LlmPlayerController extends PlayerControllerAi {
     public boolean willPutCardOnTop(Card c) {
         Boolean top = moves.clash(c);
         return top != null ? top : super.willPutCardOnTop(c);
-    }
-
-    @Override
-    public List<SpellAbility> orderSimultaneousSa(List<SpellAbility> activePlayerSAs) {
-        List<SpellAbility> ordered = triggers.order(activePlayerSAs);
-        return ordered != null ? ordered : super.orderSimultaneousSa(activePlayerSAs);
-    }
-
-    @Override
-    public CostDecisionMakerBase getCostDecisionMaker(Player p, SpellAbility sa, boolean effect, String prompt) {
-        return ask.off() || !player.equals(p) ? super.getCostDecisionMaker(p, sa, effect, prompt) : new LlmCostDecision(p, sa, effect, ask);
     }
 
     // ---- Cards and players for an effect -----------------------------------------------------------------------------
@@ -681,98 +680,22 @@ public final class LlmPlayerController extends PlayerControllerAi {
         return chosen != null ? chosen : super.chooseSingleCardState(sa, states, message, params);
     }
 
-    /**
-     * A card name to choose (Pithing Needle, Demonic Consultation, Meddling Mage, Cabal Therapy): the pilot picks among the
-     * names that fit of the cards it has seen, its own, those in public zones and hidden ones it was shown, or writes any
-     * other card's name. Until 2026-12-23 no card seen in a hand was offered, and "another name" was Forge's AI's to choose.
-     * The puzzle solver may name what any card in the game is called, for either side.
-     */
     @Override
     public String chooseCardName(SpellAbility sa, Predicate<ICardFace> cpp, String valid, String message) {
-        String name = ask.asked("chooseCardName", "a card name", () -> nameOfCard(sa, cpp != null ? cpp : face -> true, message));
+        String name = names.card(sa, cpp != null ? cpp : face -> true, message);
         return name != null ? name : super.chooseCardName(sa, cpp, valid, message);
-    }
-
-    private String nameOfCard(SpellAbility sa, Predicate<ICardFace> fits, String message) {
-        List<String> names = new ArrayList<>(knownNames(fits));
-        boolean lean = ask.puzzle.lean;
-        if (!names.isEmpty() || !lean) {
-            Frame f = new Frame();
-            names.forEach(f::option);
-            if (!lean) {
-                f.option("Another card, its name written in `name`").addProperty("write", true);
-            }
-            List<Integer> picked = ask.choose("choose_entity", f.ask(sourceName(sa), or(message, 200, "Name a card"), spellText(sa), 1, 1));
-            if (picked != null && picked.get(0) < names.size()) {
-                return names.get(picked.get(0));
-            }
-            if (picked != null) {
-                String written = ask.written();
-                ICardFace face = written.isEmpty() ? null : StaticData.instance().getCommonCards().getFaceByName(written.split(" // ")[0].trim());
-                if (face != null && fits.test(face)) {
-                    return face.getName();
-                }
-                ask.seat.fellBack("name: " + (face == null ? "no card is called " : "this may not be named: ") + written);
-                return null;
-            }
-        }
-        ask.seat.fellBack("name: Forge's AI names a card");
-        return null;
-    }
-
-    /** The names that fit of the cards this seat has seen, in alphabetical order. */
-    private Set<String> knownNames(Predicate<ICardFace> fits) {
-        Game game = ask.game;
-        ask.memory.attach(game);
-        ask.memory.observe(game);
-        Set<String> names = new TreeSet<>();
-        for (Card c : game.getCardsInGame()) {
-            ZoneType z = c.getZone() != null ? c.getZone().getZoneType() : null;
-            boolean known = ask.puzzle.lean || player.equals(c.getOwner()) || ask.memory.knows(c) || (z != null && !z.isHidden() && !(z == ZoneType.Exile && c.isFaceDown()));
-            if (!known || c.isToken() || c.getRules() == null) {
-                continue;
-            }
-            for (ICardFace face : c.getRules().getAllFaces()) {
-                if (face != null && fits.test(face)) {
-                    names.add(face.getName());
-                }
-            }
-        }
-        return names;
     }
 
     @Override
     public String chooseCardName(SpellAbility sa, List<ICardFace> faces, String message) {
-        ICardFace chosen = faces == null || faces.size() < 2 ? null : ask.asked("chooseCardName", "a card name", () -> {
-            Frame f = new Frame();
-            faces.forEach(face -> f.option(face.getName()).addProperty("text", clip(face.getOracleText(), 200)));
-            return ask.pickOne("choose_entity", f.ask(sourceName(sa), or(message, 200, "Name a card"), spellText(sa), 1, 1), faces);
-        });
-        return chosen != null ? chosen.getName() : super.chooseCardName(sa, faces, message);
+        String name = names.card(sa, faces, message);
+        return name != null ? name : super.chooseCardName(sa, faces, message);
     }
 
     @Override
     public String chooseSomeType(String kindOfType, SpellAbility sa, Collection<String> validTypes, boolean isOptional) {
-        List<String> chosen = validTypes == null || validTypes.size() <= 1 ? null : ask.asked("chooseSomeType", () -> {
-            List<String> types = validTypes.size() <= 25 ? new ArrayList<>(validTypes) : typesAtHand(validTypes);
-            String title = "Choose a " + (kindOfType != null ? kindOfType : "type");
-            return types.size() <= 1 ? null : isOptional ? ask.oneOrNone(sourceName(sa), title, types, t -> t)
-                    : ask.some("choose_entity", sourceName(sa), title, null, types, t -> t, 1, 1);
-        });
+        List<String> chosen = names.type(sa, kindOfType, validTypes, isOptional);
         return chosen == null ? super.chooseSomeType(kindOfType, sa, validTypes, isOptional) : chosen.isEmpty() ? null : chosen.get(0);
-    }
-
-    /** Of 250 and more creature types those of the cards on our battlefield, command zone, or hand. */
-    private List<String> typesAtHand(Collection<String> validTypes) {
-        Set<String> relevant = new LinkedHashSet<>();
-        for (Card c : player.getCardsIn(List.of(ZoneType.Battlefield, ZoneType.Command, ZoneType.Hand))) {
-            for (String sub : c.getType().getSubtypes()) {
-                if (validTypes.contains(sub)) {
-                    relevant.add(sub);
-                }
-            }
-        }
-        return new ArrayList<>(relevant);
     }
 
     @Override

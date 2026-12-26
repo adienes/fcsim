@@ -191,7 +191,7 @@ final class Plays {
         }
 
         /** Also the land on the back of a card, when it may be played. */
-        void forLands() {
+        private void forLands() {
             CardCollection lands = ComputerUtilAbility.getAvailableLandsToPlay(game, player); // null where it is no time to play one
             for (Card land : lands == null ? CardCollection.EMPTY : lands) {
                 for (SpellAbility sa : land.getAllPossibleAbilities(player, true)) {
@@ -207,7 +207,7 @@ final class Plays {
             }
         }
 
-        void forSpellsAndAbilities() {
+        private void forSpellsAndAbilities() {
             for (SpellAbility sa : waysToPlay(cards())) {
                 String key = key(sa);
                 if (sa.getHostCard() != null) {
@@ -246,7 +246,7 @@ final class Plays {
         // loop, a Food for Gilded Goose under Ygra), and Vivi Ornitier's {0} is mana Forge's payer does not find. Until
         // 2026-12-23 they were only ever used by that payer, on creatures of its choosing. They wake the pilot by
         // themselves only on its own turn, or in a puzzle, where every answer of an opponent is to be tried.
-        void forMana() {
+        private void forMana() {
             boolean others = !found.isEmpty();
             if (!others && !game.getPhaseHandler().isPlayerTurn(player) && !ask.puzzle.everyMana) {
                 return;
@@ -282,7 +282,7 @@ final class Plays {
 
         /** Plays the pilot cannot tell apart are offered once: two "you may play" permissions on one card (Flameshape's)
          *  made two options "Cast Narset's Reversal (face down) {U}{U} from exile" (pod 1302, 2026-12-19 Haiku suite). */
-        void dropLookAlikes() {
+        private void dropLookAlikes() {
             Set<String> shown = new HashSet<>();
             found.removeIf(sa -> {
                 JsonObject o = ask.playLabels.option(new Frame(), sa);
