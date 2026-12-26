@@ -5,6 +5,7 @@ from __future__ import annotations
 import re
 import sys
 from collections import Counter
+from collections.abc import Iterable, Iterator
 
 from .frames import choice_bounds, is_number_frame
 
@@ -172,138 +173,105 @@ def _fmt_known_library(known: list[dict]) -> str:
     return "; ".join(said)
 
 
+def _counted(names: Iterable[str]) -> str:
+    return ", ".join(name if n == 1 else f"{name} x{n}" for name, n in Counter(names).items())
+
+
+def _player(p: dict, you: bool) -> Iterator[str]:
+    """What a player has where everyone sees it, and what this seat knows besides."""
+    extra = []
+    if "starting_life" in p:
+        extra.append(f"starting life total was {p['starting_life']}")
+    if p.get("counters"):
+        extra.append("counters=" + ",".join(f"{k}:{v}" for k, v in p["counters"].items()))
+    if p.get("commander_damage_taken"):
+        extra.append("cmd_dmg=" + ",".join(f"{k}:{v}" for k, v in p["commander_damage_taken"].items()))
+    if p.get("mana_pool"):
+        extra.append(f"pool={p['mana_pool']}")
+    head = [f"- {p['name']}{' (YOU)' if you else ''} [{'ALIVE' if p.get('alive') else 'OUT'}]: {p['life']} life", f"{p['hand_count']} in hand"]
+    if "library_count" in p:
+        head.append(f"{p['library_count']} in library")
+    head.append(f"lands {p.get('lands_untapped', 0)}/{p.get('lands_total', 0)} untapped")
+    if "mana_available" in p and p.get("alive"):
+        head.append(f"can make {p['mana_available']} mana now")
+    if n := p.get("extra_turns"):
+        head.append(f"{n} extra turn{'s' if n > 1 else ''} to come")
+    if extra:
+        head.append("; ".join(extra))
+    yield " | ".join(head)
+    if not p.get("alive"):
+        return
+    if p.get("mana_sources"):
+        yield "  Mana sources you can use now: " + "; ".join(_alike(p["mana_sources"]))
+    if p.get("command_zone"):
+        yield "  Command zone: " + "; ".join(f"{c['name']} ({c.get('mana_cost', '')}, cast {c.get('times_cast', 0)}x)" for c in p["command_zone"])
+    if p.get("effects"):  # an emblem speaks to its owner
+        yield "  Effects: " + "; ".join(re.sub("^Emblem: ", f'Emblem owned by {p["name"]} ("you" is {p["name"]}): ', clean_text(e)) for e in p["effects"])
+    lands = [b for b in p.get("battlefield") or [] if "Land" in b.get("types", "")]
+    if others := [b for b in p.get("battlefield") or [] if "Land" not in b.get("types", "")]:
+        yield "  Board: " + "; ".join(_alike([_fmt_perm(b) for b in others]))
+    if lands:
+        ways = (("untapped", _counted(land["name"] for land in lands if not land.get("tapped"))), ("tapped", _counted(land["name"] for land in lands if land.get("tapped"))))
+        yield "  Lands: " + " | ".join(f"{how}: {names}" for how, names in ways if names)
+    if graveyard := p.get("graveyard_details"):
+        count = p.get("graveyard_count", len(graveyard))
+        yield f"  Graveyard ({count}{', the latest 16' if count > 16 else ''}): " + ", ".join(_fmt_gy_entry(g) for g in graveyard[-16:])
+    if p.get("exile"):  # sent all along, shown since 2026-12-19: suspended cards, what Surge to Victory exiled
+        yield f"  Exile ({len(p['exile'])}): " + ", ".join(p["exile"])
+    # What this seat has seen of the player's hidden cards (the bridge's SeatMemory), whatever its conversation keeps
+    if p.get("known_library"):
+        yield f"  {'Your' if you else 'Their'} library, cards you know: " + _fmt_known_library(p["known_library"])
+    if p.get("known_hand"):
+        yield "  In their hand, cards you know: " + ", ".join(p["known_hand"])
+
+
+def _card(c: dict) -> str:
+    """A card as one reads it; of a split, adventure or double-faced card, each face with its own cost and text."""
+    owner = f" (owned by {c['owner']})" if c.get("owner") else ""
+    if c.get("faces"):
+        return " // ".join(f"{f['name']} {f.get('mana_cost', '')} [{f.get('types', '')}] — {clean_text(f.get('oracle_text', ''), f['name'])}" for f in c["faces"]) + owner
+    size = f" {c['power']}/{c['toughness']}" if "power" in c else ""
+    text = f" — {clean_text(c['oracle_text'], c['name'])}" if c.get("oracle_text") else ""
+    return f"{c['name']} {c.get('mana_cost', '')} [{c.get('types', '')}{size}]{owner}{text}"
+
+
+def _on_the_stack(item: dict) -> str:
+    said = item.get("text") or item.get("description") or ""  # a spell: its card's text; an ability: what it does
+    targets = f" -> targets: {', '.join(item['targets'])}" if item.get("targets") else ""
+    return f"{item.get('controller')}'s {item.get('source')}: {clean_text(said, item.get('source') or '')}{targets}"
+
+
+def _attack(a: dict) -> str:
+    blocks = (f" blocked by {', '.join(a['blockers'])}" if a.get("blockers")
+              else " (blocked; its blockers have left combat)" if a.get("blocked") else " (unblocked)")
+    return f"  {a['controller']}'s {a['attacker']} ({a['power']}/{a['toughness']}) -> {a['defender']}{blocks}"
+
+
 def format_state(state: dict, card_text: dict[str, str] | None = None) -> str:
-    """Compact, human-readable board state optimized for minimal tokens and maximum clarity. `card_text`, what the cards
-    not yet described to this pilot do, follows the players."""
-    extra_turn = " (an extra turn)" if state.get("extra_turn") else ""
-    lines = [
-        f"ROUND {state.get('round', 0)} (table turn {state.get('turn', 0)}) | PHASE: {state.get('phase')} | ACTIVE: "
-        f"{state.get('active_player')}{extra_turn} | YOU: {state.get('viewer')}"
-    ]
-    lines.append("\nPLAYERS (from you on, in turn order):")
-    for p in state.get("players", []):
-        status = "ALIVE" if p.get("alive") else "OUT"
-        you = " (YOU)" if p["name"] == state.get("viewer") else ""
-        extra = []
-        if "starting_life" in p:
-            extra.append(f"starting life total was {p['starting_life']}")
-        if p.get("counters"):
-            extra.append("counters=" + ",".join(f"{k}:{v}" for k, v in p["counters"].items()))
-        if p.get("commander_damage_taken"):
-            extra.append("cmd_dmg=" + ",".join(f"{k}:{v}" for k, v in p["commander_damage_taken"].items()))
-        if p.get("mana_pool"):
-            extra.append(f"pool={p['mana_pool']}")
-        extra_str = f" | {'; '.join(extra)}" if extra else ""
-        lib = f" | {p['library_count']} in library" if "library_count" in p else ""
-        mana = f" | can make {p['mana_available']} mana now" if "mana_available" in p and p.get("alive") else ""
-        if p.get("extra_turns"):
-            n = p["extra_turns"]
-            mana += f" | {n} extra turn{'s' if n > 1 else ''} to come"
-        lines.append(
-            f"- {p['name']}{you} [{status}]: {p['life']} life | {p['hand_count']} in hand{lib} | "
-            f"lands {p.get('lands_untapped', 0)}/{p.get('lands_total', 0)} untapped{mana}{extra_str}"
-        )
-        if not p.get("alive"):
-            continue
-        if p.get("mana_sources"):
-            lines.append("  Mana sources you can use now: " + "; ".join(_alike(p["mana_sources"])))
-        cmds = p.get("command_zone") or []
-        if cmds:
-            lines.append(
-                "  Command zone: " + "; ".join(f"{c['name']} ({c.get('mana_cost', '')}, cast {c.get('times_cast', 0)}x)" for c in cmds)
-            )
-        if p.get("effects"):
-            # an emblem speaks to its owner
-            lines.append("  Effects: " + "; ".join(re.sub("^Emblem: ", f'Emblem owned by {p["name"]} ("you" is {p["name"]}): ', clean_text(e)) for e in p["effects"]))
-        bf = p.get("battlefield") or []
-        nonlands = [b for b in bf if "Land" not in b.get("types", "")]
-        lands = [b for b in bf if "Land" in b.get("types", "")]
-        if nonlands:
-            lines.append("  Board: " + "; ".join(_alike([_fmt_perm(b) for b in nonlands])))
-        if lands:
-            # Summarize lands compactly (untapped vs tapped counts by name)
-            untapped_names: dict[str, int] = {}
-            tapped_names: dict[str, int] = {}
-            for ld in lands:
-                bucket = tapped_names if ld.get("tapped") else untapped_names
-                bucket[ld["name"]] = bucket.get(ld["name"], 0) + 1
-            parts = []
-            if untapped_names:
-                parts.append("untapped: " + ", ".join(f"{k}" + (f" x{v}" if v > 1 else "") for k, v in untapped_names.items()))
-            if tapped_names:
-                parts.append("tapped: " + ", ".join(f"{k}" + (f" x{v}" if v > 1 else "") for k, v in tapped_names.items()))
-            lines.append("  Lands: " + " | ".join(parts))
-        gy_det = p.get("graveyard_details") or []
-        gy = p.get("graveyard") or []
-        if gy_det:
-            count = p.get("graveyard_count", len(gy_det))
-            latest = ", the latest 16" if count > 16 else ""
-            lines.append(f"  Graveyard ({count}{latest}): " + ", ".join(_fmt_gy_entry(g) for g in gy_det[-16:]))
-        elif gy:
-            lines.append(f"  Graveyard ({p.get('graveyard_count', len(gy))}): " + ", ".join(gy[-12:]))
-        if p.get("exile"):  # sent all along, shown since 2026-12-19: suspended cards, what Surge to Victory exiled
-            lines.append(f"  Exile ({len(p['exile'])}): " + ", ".join(p["exile"]))
-        # What this seat has seen of the player's hidden cards (the bridge's SeatMemory), whatever its conversation keeps
-        if p.get("known_library"):
-            whose = "Your" if you else "Their"
-            lines.append(f"  {whose} library, cards you know: " + _fmt_known_library(p["known_library"]))
-        if p.get("known_hand"):
-            lines.append("  In their hand, cards you know: " + ", ".join(p["known_hand"]))
+    """The game as its viewer sees it, in as few words as say it all. `card_text`, what the cards not yet described to
+    this pilot do, follows the players."""
+    lines = [f"ROUND {state.get('round', 0)} (table turn {state.get('turn', 0)}) | PHASE: {state.get('phase')} | ACTIVE: "
+             f"{state.get('active_player')}{' (an extra turn)' if state.get('extra_turn') else ''} | YOU: {state.get('viewer')}"]
 
+    def section(title: str, body: Iterable[str]) -> None:
+        lines.extend(["\n" + title, *body])
+
+    section("PLAYERS (from you on, in turn order):", (line for p in state.get("players", []) for line in _player(p, p["name"] == state.get("viewer"))))
     if card_text:
-        lines.append("\nCARD TEXT (what these cards on the table do; each is shown once in this conversation, so earlier "
-                     "messages have the rest):")
-        lines.extend(f"  {name}: {text}" for name, text in card_text.items())
-
+        section("CARD TEXT (what these cards on the table do; each is shown once in this conversation, so earlier messages have the rest):",
+                (f"  {name}: {text}" for name, text in card_text.items()))
     hand = state.get("hand") or []
-    lines.append(f"\nYOUR HAND ({len(hand)}):")
-    for i, c in enumerate(hand):
-        if c.get("faces"):  # a split, adventure or double-faced card: each face with its own cost and text
-            faces = " // ".join(f"{f['name']} {f.get('mana_cost', '')} [{f.get('types', '')}] — {clean_text(f.get('oracle_text', ''), f['name'])}"
-                                for f in c["faces"])
-            lines.append(f"  [{i}] {faces}")
-            continue
-        pt = f" {c['power']}/{c['toughness']}" if "power" in c else ""
-        text = f" — {clean_text(c['oracle_text'], c['name'])}" if c.get("oracle_text") else ""
-        lines.append(f"  [{i}] {c['name']} {c.get('mana_cost', '')} [{c.get('types', '')}{pt}]{text}")
-
-    playable_exile = state.get("playable_exile") or []
-    if playable_exile:
-        lines.append(f"\nPLAYABLE FROM EXILE ({len(playable_exile)}):")
-        for c in playable_exile:
-            pt = f" {c['power']}/{c['toughness']}" if "power" in c else ""
-            owner = f" (owned by {c['owner']})" if c.get("owner") else ""
-            text = f" — {clean_text(c['oracle_text'], c['name'])}" if c.get("oracle_text") else ""
-            lines.append(f"  - {c['name']} {c.get('mana_cost', '')} [{c.get('types', '')}{pt}]{owner}{text}")
-
-    stack = state.get("stack") or []
-    if stack:
-        lines.append("\nSTACK (top first):")
-        said_of = []
-        for item in stack:
-            tgts = item.get("targets") or []
-            tgt_str = f" -> targets: {', '.join(tgts)}" if tgts else ""
-            said = item.get("text") or item.get("description") or ""  # a spell: its card's text; an ability: what it does
-            said_of.append(f"{item.get('controller')}'s {item.get('source')}: {clean_text(said, item.get('source') or '')}{tgt_str}")
-        lines.extend(f"  {first}. {said}" if first == last else f"  {first}-{last}. ({last - first + 1} alike) {said}"
-                     for first, last, said in _runs(said_of))
-
-    combat = state.get("combat") or []
-    if combat:
-        lines.append("\nCOMBAT:")
-        fights = []
-        for atk in combat:
-            blks = (f" blocked by {', '.join(atk['blockers'])}" if atk.get("blockers")
-                    else " (blocked; its blockers have left combat)" if atk.get("blocked") else " (unblocked)")
-            fights.append(f"  {atk['controller']}'s {atk['attacker']} ({atk['power']}/{atk['toughness']}) -> {atk['defender']}{blks}")
-        lines.extend(_alike(fights))
-
-    log = state.get("recent_log") or []
-    if log:
-        lines.append("\nRECENT EVENTS:")
-        events = _runs([clean_text(entry) for entry in log])[-30:]  # since this seat's last question
-        lines.extend(f"  - {said}" + (f" (x{last - first + 1})" if last > first else "") for first, last, said in events)
-
+    section(f"YOUR HAND ({len(hand)}):", (f"  [{i}] {_card(c)}" for i, c in enumerate(hand)))
+    if exiled := state.get("playable_exile"):
+        section(f"PLAYABLE FROM EXILE ({len(exiled)}):", (f"  - {_card(c)}" for c in exiled))
+    if stack := state.get("stack"):
+        section("STACK (top first):", (f"  {first}. {said}" if first == last else f"  {first}-{last}. ({last - first + 1} alike) {said}"
+                                       for first, last, said in _runs([_on_the_stack(item) for item in stack])))
+    if combat := state.get("combat"):
+        section("COMBAT:", _alike([_attack(a) for a in combat]))
+    if log := state.get("recent_log"):  # since this seat's last question
+        section("RECENT EVENTS:", (f"  - {said}" + (f" (x{last - first + 1})" if last > first else "")
+                                   for first, last, said in _runs([clean_text(entry) for entry in log])[-30:]))
     return "\n".join(lines)
 
 
