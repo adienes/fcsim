@@ -55,6 +55,10 @@ class Search:
         """Gives the search this long from now."""
         self.deadline = time.monotonic() + seconds
 
+    def left(self) -> float:
+        """The seconds it may still take."""
+        return self.deadline - time.monotonic()
+
     def choices(self, frame: dict, mine: bool) -> list[dict]:
         """The answers to a question that are tried."""
         ways = answers(frame, mine=mine, combats=self.combats, by_hand=self.by_hand and mine, most=self.replies if mine else max(self.replies, MOST_ANSWERED))
@@ -81,8 +85,7 @@ class Search:
         game = _Game(self, way)
         self.tree.weigh_back(game.path[len(way):])
         if len(game.path) > len(way):
-            self.stopped = None; return game.path[len(way)][0]
-        self.stopped = game.settled
+            return game.path[len(way)][0]
         return game.settled or (self.tree.nodes[game.path[-1][0]].then[game.path[-1][1]] if game.path else None)
 
     def shown(self, way: tuple[dict, ...]) -> None:
@@ -327,5 +330,4 @@ class Unopposed(Search):
     def wins_after(self, way: tuple[dict, ...], games: int) -> bool:
         """Whether the player to move wins once these answers have been given, found in at most `games`."""
         after = self.follow(way)
-        if isinstance(after, str) and self.stopped: return False  # OLD
         return bool(self.settle(after, games)) if isinstance(after, str) else after is True

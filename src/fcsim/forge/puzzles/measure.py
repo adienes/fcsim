@@ -101,8 +101,7 @@ def measure(search: Search, key: Collection[str] | None, most: int = 40, looked:
         losing = [i for i, v in enumerate(values) if v is False]
         traps = 0
         if n < looked and losing:
-            free = Unopposed(search.worker, search.position, search.solver, max_runs=len(losing) * 25)
-            free.deadline = search.deadline
+            free = Unopposed(search.worker, search.position, search.solver, max_runs=len(losing) * 25, max_seconds=search.left())
             try:
                 for i in losing:
                     traps += free.wins_after((*node.way, node.replies[i]), 24)

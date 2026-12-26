@@ -1106,6 +1106,16 @@ def test_two_mutavaults_are_two_plays(worker, tmp_path):
     assert Search(worker, position, 0, max_seconds=60).solve()
 
 
+def test_a_win_against_nobody_is_a_win_however_often_it_is_looked_at(worker, tmp_path):
+    """A game that ran into a position known already was counted as no win, so of several answers that end up in one place
+    only the first was called a trap (2026-12-25)."""
+    from fcsim.forge.puzzles.search import Unopposed
+
+    position = position_of(tmp_path, {"battlefield": ["Mountain", "Mountain"], "hand": ["Shock"]}, {"life": 2})
+    search = Unopposed(worker, position, 0, max_runs=200)
+    assert [search.wins_after((), 24) for _ in range(3)] == [True] * 3
+
+
 def test_a_line_is_taken_up_again_where_the_opponent_breaks_into_it(worker, tmp_path):
     """They can Shock themselves or me at any of a dozen moments and it changes little, but the search began anew after each: 2,800
     games did not settle this. With the design's line gone on with it takes under two hundred positions (2026-12-24)."""
