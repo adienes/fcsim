@@ -100,7 +100,7 @@ class Sessions:
         judge first, with the seat's reason as its objection (`Corrections.declined`). Returns None where the decline is
         to be made as asked, and otherwise what the seat is told in its place: the judge upheld the finding, and the
         trigger still waits."""
-        table, corrections = self.sitting.table, self.scheduler.audits.corrections
+        table, corrections = self.sitting.table, self.questions.corrections
         pending = table.handles[me].resolve("t", arguments.get("pending"))
         if pending is None or corrections.declined(me, pending, str(arguments.get("because") or "declined")) in (None, "overrule"):
             return None
@@ -258,7 +258,7 @@ class Sessions:
         if kind == "request" and not extra:
             extra = moments.asked(table, at.names, seat)
         if kind == "triggers" and not extra:
-            corrections = self.scheduler.audits.corrections
+            corrections = self.questions.corrections
             found = [t["handle"] for t in table.view(seat)["waiting_triggers"] if t["seat"] == seat and corrections.found(table.handles[seat].resolve("t", t["handle"]))]
             # One the judge has already ruled on is the seat's to put on the stack, and it is told so.
             ruled = [handle for handle in found if table.handles[seat].resolve("t", handle) in corrections.final]

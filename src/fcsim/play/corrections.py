@@ -43,10 +43,9 @@ class Corrections:
     def __init__(self, sitting: Sitting, questions: Questions) -> None:
         self.sitting, self.questions = sitting, questions
         self.judge = Judge(sitting.roles.of("judge"), sitting.database, rules=sitting.rules, context=sitting.context)
-        self.sessions = None    # set by the driver: a correction that is contested, or has no exact fix, is made in a session
+        self.sessions = None    # set by `Pod`: a correction that is contested, or has no exact fix, is made in a session
         self.rewound = False    # a finding was undone by a rewind: whoever keeps a record of the abandoned line forgets it
         self.final: set[int] = set()  # the queued triggers the judge has ruled on: declined again, they are not ruled on again
-        questions.corrections = self  # a trigger a finding queued is asked about, and declined, by other rules than any other
 
     # ---- a verdict's findings, put into effect -----------------------------------------------------------------------
 

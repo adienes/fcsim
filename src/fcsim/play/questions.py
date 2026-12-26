@@ -71,8 +71,8 @@ class Questions:
         self.let_by: dict[tuple, set[int]] = {}  # an ability (`_same_ability`) -> the seats that let it resolve and did not ask to be asked again
         self.found: dict[int, tuple[int, Options]] = {}  # per seat, what it could do, with the table's revision it was worked out at
         self.intentions: dict[int, tuple[tuple, str]] = {}
-        self.sessions = None  # set by the driver: a seat whose opening hand the table refused is given a session
-        self.corrections = None  # set by `Corrections`: which waiting triggers a finding put there, and the judge for one that is declined
+        self.sessions = None  # set by `Pod`: a seat whose opening hand the table refused is given a session
+        self.corrections = None  # set by `Pod`: a trigger a finding queued is asked about, and declined, by other rules than any other
 
     def could(self, seat: int) -> Options:
         """What this seat could do now at instant speed, by the table and the card data (`options`), worked out once for

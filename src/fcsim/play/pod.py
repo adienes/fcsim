@@ -224,7 +224,9 @@ class Pod:
         self.audits = AuditFlow(self.sitting, self.questions, hook_library=hook_library, background_audits=background_audits)
         self.scheduler = Scheduler(self.sitting, self.questions, self.audits, cycles, refresh_before_blocks=refresh_before_blocks)
         self.sessions = Sessions(self.sitting, self.scheduler, self.questions)
-        self.questions.sessions = self.audits.corrections.sessions = self.sessions  # the two that may have to open a session for what they asked
+        # A session asks questions and makes corrections, and either may have to open a session for what it asked: so these three know each other
+        self.questions.sessions = self.audits.corrections.sessions = self.sessions
+        self.questions.corrections = self.audits.corrections
 
     def run(self) -> dict:
         """Play the game and write its report."""
