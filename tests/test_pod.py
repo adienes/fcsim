@@ -1048,7 +1048,7 @@ def test_every_pilot_reads_the_generic_guide_and_what_the_other_players_said_the
 
 
 def test_a_pod_tells_its_pilots_the_guide_and_the_primers_only_when_asked_and_says_what_it_told(database, tmp_path):
-    from fcsim.workshop.project import DeckProject
+    from fcsim.decks.project import DeckProject
 
     class Listens(ScriptedSeat):
         def ask(self, system, prompt, **more):

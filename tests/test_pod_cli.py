@@ -44,7 +44,7 @@ def test_several_games_of_one_pod_are_child_processes_with_their_own_seeds(comba
 
 
 def test_a_deck_project_can_be_given_to_the_pod_command_with_random_opponents(database, tmp_path, monkeypatch):
-    from fcsim.workshop.project import DeckProject
+    from fcsim.decks.project import DeckProject
 
     source = tmp_path / "talrand.txt"
     source.write_text("99 Island\n\n1 Talrand, Sky Summoner\n", encoding="utf-8")

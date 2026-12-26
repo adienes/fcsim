@@ -10,7 +10,7 @@ from __future__ import annotations
 import re
 
 from ..cards import CardDatabase
-from ..workshop.naming import cards_meant, vocabulary
+from ..decks.naming import cards_meant, vocabulary
 from .briefing import deck_reference
 
 SYSTEM = """\

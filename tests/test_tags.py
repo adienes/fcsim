@@ -14,11 +14,11 @@ from pathlib import Path
 import pytest
 
 from fcsim.cards import read_decklist
+from fcsim.decks.archetypes import ARCHETYPES, infer_deck_tags
+from fcsim.decks.project import DeckProject
+from fcsim.decks.tags import build_tag_registry, lookup_deck_tags, normalize_tags, read_deck_tags, write_deck_tags
 from fcsim.forge.analysis.aggregate import aggregate_forge
 from fcsim.forge.analysis.report import render_report
-from fcsim.workshop.archetypes import ARCHETYPES, infer_deck_tags
-from fcsim.workshop.project import DeckProject
-from fcsim.workshop.tags import build_tag_registry, lookup_deck_tags, normalize_tags, read_deck_tags, write_deck_tags
 
 
 def test_canonical_tags_and_normalize():
@@ -490,9 +490,9 @@ def test_pod_attaches_tags_to_batch_json_result_json_and_compact_jsonl(tmp_path:
 
 
 def test_the_project_module_imports_on_its_own():
-    # workshop.project -> forge.tags ran fcsim/forge/__init__, whose pod.py imports workshop.project: importing the project
-    # module (or workshop.learn) first failed with a circular import until 2026-12-19
+    # the project read the tags through forge, whose pods read the projects: importing either module first failed with a
+    # circular import until 2026-12-19
     import sys
 
-    for module in ("fcsim.workshop.project", "fcsim.workshop.learn"):
+    for module in ("fcsim.decks.project", "fcsim.workshop.learn"):
         subprocess.run([sys.executable, "-c", f"import {module}"], check=True)

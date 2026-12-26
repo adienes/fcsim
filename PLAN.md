@@ -1081,9 +1081,10 @@ Provider SDKs would be optional dependencies of future API adapters, not of the
 game table. Tests use `pytest` plus property tests.
 
 The packages are described in the README ("The pieces") and in their own
-docstrings: `cards`, `rules`, `table`, `tools`, `mcp`, `agents`, `audit`,
+docstrings: `cards`, `rules`, `table`, `tools`, `mcp`, `agents`, `audit`, `decks`,
 `play`, `pilot`, `workshop`, `cli`, and `forge` with its `engine`, `seat`,
-`analysis`, `batch`, `tuning` and `puzzles` (§18). Each needs only what lies below it.
+`analysis`, `batch`, `tuning` and `puzzles` (§18). Each needs only what lies below it,
+which `tests/test_layers.py` holds them to.
 
 
 The test that matters most is a non-interference property test. Take a random

@@ -191,8 +191,8 @@ def test_several_games_are_reported_side_by_side_with_their_sample_size(combat_g
 
 def test_a_deck_project_teaches_its_pilot_what_earlier_games_learned(combat_game, database, tmp_path):  # noqa: F811
     from fcsim.cli import main
+    from fcsim.decks.project import DeckProject, deck_argument
     from fcsim.workshop.learn import learn
-    from fcsim.workshop.project import DeckProject, deck_argument
 
     source = tmp_path / "talrand.txt"
     source.write_text("99 Island\n\n1 Talrand, Sky Summoner\n", encoding="utf-8")
@@ -311,8 +311,8 @@ def pir_and_thrasios_life(combat_game) -> int:  # noqa: F811
 
 
 def test_a_general_lesson_goes_to_the_guide_every_pilot_reads_and_another_deck_can_bear_it_out(combat_game, database, tmp_path):  # noqa: F811
+    from fcsim.decks.project import DeckProject, GenericGuide
     from fcsim.workshop.learn import learn
-    from fcsim.workshop.project import DeckProject, GenericGuide
 
     game = combat_game[0]["directory"]
     projects = []

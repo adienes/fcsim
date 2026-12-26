@@ -271,7 +271,8 @@ that made it with no judge asked; and only one that stands is counted. The journ
 ruling's record name the finding they are for (the audit by its turn and its stretch of events,
 the finding by its place in the verdict), which is how one is found.
 
-**Deck projects and the workshop** (`fcsim.workshop`). `deck check` is what a list says of itself
+**Deck projects and the workshop** (`fcsim.decks`, and `fcsim.workshop` for what is learned from
+games). `deck check` is what a list says of itself
 before a card is drawn: legality, curve, colours against the lands that make them, a shuffle
 simulation under a stated policy, and roles guessed from card text by pattern, never by name (a
 card exiled from the top of your library that you may play is card draw). A project

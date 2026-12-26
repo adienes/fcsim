@@ -23,9 +23,9 @@ from datetime import datetime
 from pathlib import Path
 
 from ...cards import CardDatabase
+from ...decks.project import deck_argument
+from ...decks.tags import read_deck_combos
 from ...files import read_json, write_json
-from ...workshop.project import deck_argument
-from ...workshop.tags import read_deck_combos
 from ..analysis.attribution import stratified_card_attribution
 from ..analysis.directory import load_games
 from ..analysis.records import game_records

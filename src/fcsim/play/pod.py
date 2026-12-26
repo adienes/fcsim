@@ -20,10 +20,10 @@ from pathlib import Path
 
 from ..agents import BudgetExceeded, Roles, RunnerError
 from ..cards import CardDatabase, read_decklist, resolve, validate_deck
+from ..decks.project import deck_argument
 from ..rules import RulesReference
 from ..table import Table
 from ..table.model import MECHANICS
-from ..workshop.project import deck_argument
 from . import rubric
 from . import void as marks
 from .auditflow import AuditFlow

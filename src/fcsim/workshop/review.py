@@ -13,6 +13,7 @@ from pathlib import Path
 
 from ..cards import CardDatabase, read_decklist, resolve
 from ..cards.decklist import Decklist, Entry
+from ..decks.static import analyze
 from ..files import write_whole
 from ..play.briefing import deck_reference
 from ..play.cardlog import card_record
@@ -25,7 +26,6 @@ from ..play.rubric import measure, render_turns
 from ..play.rubric import render as render_rubric
 from ..play.void import Believed, said
 from ..table import Table
-from .static import analyze
 
 SYSTEM = """\
 You review how one Commander deck fared in games played by AI agents, for the person tuning that \

@@ -8,7 +8,7 @@ from collections.abc import Iterable, Mapping, Sequence
 from dataclasses import dataclass
 from pathlib import Path
 
-from ...workshop.tags import build_tag_registry, lookup_deck_tags, normalize_tags
+from ...decks.tags import build_tag_registry, lookup_deck_tags, normalize_tags
 from .attribution import stratified_card_attribution
 from .directory import load_games
 from .records import borda_scores, deck_labels, errored, extract_finish_order, finish_ranks, relabeled, seat_list, seat_pilot, winner_of

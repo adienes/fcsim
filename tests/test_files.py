@@ -6,7 +6,7 @@ import sys
 from pathlib import Path
 
 from fcsim import files
-from fcsim.files import add_line, read_json, read_lines, write_json
+from fcsim.files import add_line, new_directory, read_json, read_lines, write_json
 
 
 def test_a_line_cut_short_by_a_kill_costs_only_itself(tmp_path: Path, capsys):
@@ -43,3 +43,8 @@ def test_two_processes_that_write_one_file_do_not_share_what_is_half_written(tmp
     theirs = subprocess.run([sys.executable, "-c", "import os, pathlib, sys; from fcsim import files; os.replace = lambda partial, path: print(partial.name); "
                              "files.write_json(pathlib.Path(sys.argv[1]), {})", str(tmp_path / "hooks.json")], capture_output=True, text=True, check=True).stdout.strip()
     assert theirs and theirs != mine[0]
+
+
+def test_two_runs_of_the_same_thing_in_the_same_second_have_a_directory_each(tmp_path):
+    made = [new_directory(tmp_path / "games", "Forge: Lim-Dûl & " + "Yuriko " * 10, 12345) for _ in range(3)]
+    assert len(set(made)) == 3 and all(path.is_dir() and path.name.endswith("_forge-lim-dul-yuriko-yuriko-yuriko-yurik_2345") for path in made)

@@ -19,7 +19,7 @@ from fcsim.cards import (
     is_game_changer,
     is_permanent_fast_mana,
 )
-from fcsim.workshop.static import analyze, roles
+from fcsim.decks.static import analyze, roles
 
 
 def _make_card(
@@ -362,8 +362,8 @@ def test_static_roles_and_analyze_include_bracket_classification():
 
 def test_declared_combos_decide_the_two_card_combo_rule(tmp_path):
     """Combos are the deck's to declare: undeclared stays unchecked, a whole two-card combo needs Bracket 4."""
+    from fcsim.decks.tags import read_deck_combos
     from fcsim.forge.tuning.rules import DeckRules
-    from fcsim.workshop.tags import read_deck_combos
 
     (tmp_path / "deck.toml").write_text('schema = 1\ncombos = [["Surge to Victory", "Savage Beating"], '
                                         '["Alania, Divergent Storm", "Narset\'s Reversal", "Temporal Manipulation"]]\n')

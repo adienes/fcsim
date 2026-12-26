@@ -29,9 +29,9 @@ from datetime import date
 from ..audit.judge import Judge
 from ..audit.tabletext import card_reference
 from ..cards import CardDatabase
+from ..decks.lessons import UPHELD, not_taught, rests_on_a_finding, standing_told, states_a_rule
+from ..decks.naming import cards_meant
 from ..rules import RulesError, RulesReference, rules_reference
-from .lessons import UPHELD, not_taught, rests_on_a_finding, standing_told, states_a_rule
-from .naming import cards_meant
 
 DECISIONS = (UPHELD, "overruled", "unsupported")
 _RULES_A_KEYWORD = 12      # how many rules of a section a keyword's glossary entry points to are quoted

@@ -14,14 +14,14 @@ from ..audit import Auditor
 from ..cards import CardDatabase, read_decklist, resolve
 from ..cards.database import default_data_dir
 from ..cards.edhrec import average_deck, random_commanders
+from ..decks.check import check_deck
+from ..decks.check import render as render_check
+from ..decks.project import DeckProject, GenericGuide, deck_argument, every_guidance, guidance
 from ..files import read_json, write_whole
 from ..play.hooklib import HookLibrary, describe_cards
 from ..workshop import learn as learning
-from ..workshop.check import check_deck
-from ..workshop.check import render as render_check
 from ..workshop.learn import KINDS as LESSON_KINDS
 from ..workshop.learn import learn as learn_lessons
-from ..workshop.project import DeckProject, GenericGuide, deck_argument, every_guidance, guidance
 from ..workshop.review import apply as apply_review
 from ..workshop.rulings import listed as lessons_listed
 from ..workshop.rulings import render_listed, rule_recorded

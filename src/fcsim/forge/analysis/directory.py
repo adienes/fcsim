@@ -8,18 +8,15 @@ kept in one of two shapes: a folder each under `games/`, to look into; or, for g
 from __future__ import annotations
 
 from collections.abc import Sequence
-from datetime import datetime
 from pathlib import Path
 
-from ...files import add_line, read_json, read_lines, write_json
-from ...play.gamedir import slug
+from ...files import add_line, new_directory, read_json, read_lines, write_json
 
 
 class BatchDirectory:
     def __init__(self, root: str | Path, names: Sequence[str], seed: int, *, compact: bool) -> None:
         self.compact = compact
-        self.path = Path(root) / f"{datetime.now():%Y-%m-%d_%H%M%S}_{slug('forge_' + '-'.join(names))}_{seed % 10000:04d}"
-        self.path.mkdir(parents=True, exist_ok=True)
+        self.path = new_directory(root, "forge_" + "-".join(names), seed)
 
     def decisions(self, game_id: str) -> Path:
         """Where the pilots of a game write what they answered."""

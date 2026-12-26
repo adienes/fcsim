@@ -26,12 +26,12 @@ from datetime import date
 from pathlib import Path
 
 from ..cards import CardDatabase, read_decklist, resolve
+from ..decks.lessons import UPHELD, mark_guide, mentions, not_taught, standing_told, states_a_rule, taught
+from ..decks.project import PRIMER_WORDS, DeckProject, GenericGuide
 from ..files import write_whole
 from ..play.briefing import deck_reference
 from ..play.pilotlog import pilot_record
 from ..rules import rules_reference
-from .lessons import UPHELD, mark_guide, mentions, not_taught, standing_told, states_a_rule, taught
-from .project import PRIMER_WORDS, DeckProject, GenericGuide
 from .review import CHECK_SYSTEM, game_facts, game_material, list_numbers, played_in
 from .rulings import rule_on
 

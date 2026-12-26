@@ -2,22 +2,14 @@
 
 from __future__ import annotations
 
-import itertools
 import re
-from datetime import datetime
 from pathlib import Path
 
-from .. import files
 from ..cards import CardDatabase
 from ..cards.model import Card
-from ..files import add_line, read_json, read_lines, write_json, write_whole
+from ..files import add_line, new_directory, read_json, read_lines, write_json, write_whole
 from ..rules import RulesError, RulesReference
 from ..table import Table
-
-
-def slug(label: str) -> str:
-    """What was played, as a directory of games is named by it: no more of a long label than tells it from the others."""
-    return files.slug(label)[:40]
 
 
 def _plain_pass(event: dict) -> bool:
@@ -46,16 +38,8 @@ class GameDirectory:
     table accepted. Snapshots and reports are replaced whole (`files`)."""
 
     def __init__(self, root: str | Path, label: str, seed: int):
-        """A new directory, named by the second it is made in, what is played and the seed. A second game of the same
-        name in the same second (a scripted one takes less) is numbered after the time; the seed stays last."""
-        when, rest = f"{datetime.now():%Y-%m-%d_%H%M%S}", f"{slug(label)}_{seed % 10000:04d}"
-        for number in itertools.count(1):
-            self.path = Path(root) / (f"{when}_{rest}" if number == 1 else f"{when}-{number}_{rest}")
-            try:
-                (self.path / "decks").mkdir(parents=True)
-                break
-            except FileExistsError:
-                continue
+        self.path = new_directory(root, label, seed)
+        (self.path / "decks").mkdir()
 
     @classmethod
     def open(cls, path: str | Path) -> GameDirectory:

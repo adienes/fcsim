@@ -16,10 +16,10 @@ from ..agents import seconds_until_reset
 from ..cards import CardDatabase, read_decklist
 from ..cards.database import default_data_dir
 from ..cards.edhrec import average_deck, random_commanders
+from ..decks.project import DeckProject, deck_argument
 from ..files import read_json, write_whole
 from ..play import goldfish, play_pod
 from ..rules import rules_reference
-from ..workshop.project import DeckProject, deck_argument
 from . import shared
 
 CALLS_A_ROUND = 40   # model calls a pod may make for each round it is asked to play: four-seat games at high effort made 18 to 27 a round

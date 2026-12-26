@@ -7,7 +7,7 @@ from collections.abc import Sequence
 from pathlib import Path
 
 from ...cards import CardDatabase, Decklist, Entry, normalize_name, parse_decklist, read_decklist, resolve
-from ...workshop.project import DeckProject, deck_argument
+from ...decks.project import DeckProject, deck_argument
 
 
 def load_base_deck(base_deck: Path, card_db: CardDatabase | None) -> tuple[list[str], list[str], DeckProject | None]:

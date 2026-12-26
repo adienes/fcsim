@@ -7,8 +7,8 @@ from dataclasses import dataclass
 from pathlib import Path
 
 from ...cards import CardDatabase, read_decklist, resolve, validate_deck
-from ...workshop.project import deck_argument
-from ...workshop.tags import read_deck_tags, short_name
+from ...decks.project import deck_argument
+from ...decks.tags import read_deck_tags, short_name
 
 
 @dataclass(frozen=True)

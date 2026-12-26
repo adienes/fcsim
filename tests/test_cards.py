@@ -7,9 +7,9 @@ import pytest
 
 from fcsim.cards import CardDatabase, CardsError, normalize_name, parse_decklist, resolve, validate_deck
 from fcsim.cli import main
-from fcsim.workshop.check import check_deck, render
-from fcsim.workshop.shuffle import SimCard, simulate
-from fcsim.workshop.static import analyze, produced_colors, roles
+from fcsim.decks.check import check_deck, render
+from fcsim.decks.shuffle import SimCard, simulate
+from fcsim.decks.static import analyze, produced_colors, roles
 
 FIXTURE = Path(__file__).parent / "data" / "cards.jsonl"
 TALRAND = """1 Sol Ring
@@ -199,7 +199,7 @@ def test_two_copies_of_the_commander_are_counted_and_refused(database):
 
 
 def test_mana_spent_on_ramp_is_not_spent_again_on_the_commander(database):
-    from fcsim.workshop import shuffle
+    from fcsim.decks import shuffle
     deck = resolve(parse_decklist("1 Sol Ring\n98 Island\n\n1 Talrand, Sky Summoner\n"), database)   # Talrand costs four
     cards = [shuffle.SimCard.of(card, deck.identity) for card in deck.library()]
     ring, island = next(c for c in cards if c.name == "Sol Ring"), next(c for c in cards if c.name == "Island")
@@ -377,7 +377,7 @@ def test_a_mana_abilitys_cost_is_parted_at_its_commas_and_not_inside_the_cards_o
 
 
 def test_the_shuffle_reads_mana_the_same_way_and_not_an_opponents(database):
-    from fcsim.workshop.static import is_mana_source, produced_colors
+    from fcsim.decks.static import is_mana_source, produced_colors
     wub = frozenset("WUB")
     expanse = _card("Skycloud Expanse", "{1}, {T}: Add {W}{U}.", type_line="Land", produced="WU")
     assert SimCard.of(expanse, wub).amount == 1 and SimCard.of(database.get("Sol Ring"), wub).amount == 2
@@ -389,7 +389,7 @@ def test_the_shuffle_reads_mana_the_same_way_and_not_an_opponents(database):
 
 
 def test_ramp_is_mana_for_the_caster_and_a_thriving_land_enters_tapped(database):
-    from fcsim.workshop import shuffle
+    from fcsim.decks import shuffle
     wub = frozenset("WUB")
     # Path to Exile and An Offer You Can't Refuse give their land and their Treasures to an opponent.
     path = _card("Path to Exile", "Exile target creature. Its controller may search their library for a basic land card, put that card onto the "

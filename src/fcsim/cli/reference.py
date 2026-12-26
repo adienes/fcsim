@@ -9,8 +9,8 @@ from datetime import date
 from ..cards import CardDatabase, read_decklist, resolve
 from ..cards.search import render as render_search
 from ..cards.search import search as search_cards
+from ..decks.project import deck_argument
 from ..rules import RulesReference
-from ..workshop.project import deck_argument
 from . import shared
 
 

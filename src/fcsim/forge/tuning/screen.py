@@ -21,7 +21,7 @@ from dataclasses import dataclass
 from pathlib import Path
 
 from ...cards import CardDatabase, normalize_name
-from ...workshop.tags import read_deck_combos
+from ...decks.tags import read_deck_combos
 from ..analysis.records import game_records
 from ..analysis.significance import holm, p_text, t_p
 from .config import TuningConfig

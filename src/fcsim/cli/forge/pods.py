@@ -7,6 +7,9 @@ import json
 from pathlib import Path
 
 from ...cards import CardDatabase, read_decklist
+from ...decks.archetypes import infer_deck_tags
+from ...decks.project import deck_argument
+from ...decks.tags import normalize_tags, read_deck_combos, read_deck_tags, write_deck_tags
 from ...forge.analysis.against import render_against
 from ...forge.analysis.aggregate import aggregate_forge
 from ...forge.analysis.report import render_report
@@ -16,9 +19,6 @@ from ...forge.batch.settings import PlaySettings
 from ...forge.engine.install import ensure_bridge_compiled, find_java_bin, forge_dir, forge_jar, forge_workdir
 from ...forge.engine.worker import ForgeWorker
 from ...forge.tuning.rules import CardFacts, DeckRules
-from ...workshop.archetypes import infer_deck_tags
-from ...workshop.project import deck_argument
-from ...workshop.tags import normalize_tags, read_deck_combos, read_deck_tags, write_deck_tags
 from .. import shared
 from ..play import random_opponents
 from .options import forge_option, play_options, play_settings

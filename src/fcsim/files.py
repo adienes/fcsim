@@ -2,12 +2,14 @@
 
 from __future__ import annotations
 
+import itertools
 import json
 import os
 import re
 import sys
 import threading
 import unicodedata
+from datetime import datetime
 from pathlib import Path
 from typing import Any
 
@@ -16,6 +18,21 @@ def slug(text: str) -> str:
     """A name as part of a path, and as EDHREC writes one in an address: "Lim-Dûl's Vault" is "lim-duls-vault"."""
     plain = unicodedata.normalize("NFKD", text).encode("ascii", "ignore").decode().lower()
     return re.sub(r"[^a-z0-9]+", "-", plain.replace("'", "")).strip("-")
+
+
+def new_directory(root: str | Path, label: str, seed: int) -> Path:
+    """A new directory for what is played, named by the second it is made in, the label (no more of a long one than tells it
+    from the others) and the seed. A second one of the same name in the same second (a scripted game takes less) is numbered
+    after the time; the seed stays last."""
+    when, rest = f"{datetime.now():%Y-%m-%d_%H%M%S}", f"{slug(label)[:40]}_{seed % 10000:04d}"
+    for number in itertools.count(1):
+        path = Path(root) / (f"{when}_{rest}" if number == 1 else f"{when}-{number}_{rest}")
+        try:
+            path.mkdir(parents=True)
+            return path
+        except FileExistsError:
+            continue
+    raise AssertionError("itertools.count ends nowhere")
 
 
 def read_json(path: str | Path) -> Any:

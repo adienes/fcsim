@@ -16,9 +16,9 @@ from pathlib import Path
 from ..agents import Nobody, Roles, Runner, cost_summary
 from ..audit import SERIOUS
 from ..cards import CardDatabase, read_decklist, resolve, validate_deck
+from ..decks.project import deck_argument
 from ..rules import RulesReference
 from ..table import Table
-from ..workshop.project import deck_argument
 from .gamedir import GameDirectory, table_lookup
 from .pod import Pod
 

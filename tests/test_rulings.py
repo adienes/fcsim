@@ -13,11 +13,11 @@ from fcsim.agents import FakeRunner, Reply
 from fcsim.cards import CardDatabase
 from fcsim.cards.model import Card
 from fcsim.cli import main
+from fcsim.decks.lessons import mark_guide, merge_lessons, not_taught, rests_on_a_finding, ruled, standing_told, states_a_rule, taught
+from fcsim.decks.project import DeckProject, GenericGuide, every_guidance, guidance
 from fcsim.rules import RulesReference
 from fcsim.table import ScriptedRunner
 from fcsim.workshop.learn import GENERIC_SYSTEM, LESSONS_SCHEMA, LESSONS_SYSTEM, PRIMER_SYSTEM, learn
-from fcsim.workshop.lessons import mark_guide, merge_lessons, not_taught, rests_on_a_finding, ruled, standing_told, states_a_rule, taught
-from fcsim.workshop.project import DeckProject, GenericGuide, every_guidance, guidance
 from fcsim.workshop.review import game_material
 from fcsim.workshop.rulings import SYSTEM, cards_of, listed, question, render_listed, rule_on, rule_recorded
 from journals import dealt_in_order, main_phase, write_game

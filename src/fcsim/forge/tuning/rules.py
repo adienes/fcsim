@@ -12,7 +12,7 @@ from pathlib import Path
 from ...cards import Card, CardDatabase, normalize_name
 from ...cards.brackets import classify_bracket, fits_bracket, over_limit
 from ...cards.validate import copy_limit
-from ...workshop.static import roles
+from ...decks.static import roles
 from ..engine.worker import ForgeWorker
 
 DECK_SIZE = 100  # a Commander deck: its commanders and its main deck together
