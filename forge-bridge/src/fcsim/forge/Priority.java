@@ -45,7 +45,7 @@ final class Priority {
         PASS_UNTIL_MY_TURN("Pass until your next turn (you are asked again if a new spell or ability targets you or your permanents, or a "
                 + "third spell is cast this turn)"),
         FLOAT_MANA("Tap mana sources of your choice, keep the mana in your pool, and choose again (what you play is paid for without this)"),
-        LOOP("Repeat a sequence of the plays above (you choose the steps, then the number of times; mana is made before each pass, what you choose in "
+        LOOP("Repeat a sequence of the plays above and of those you made this turn (you choose the steps, then the number of times; mana is made before each pass, what you choose in "
                 + "the first pass is done again in the others, and it stops if an opponent responds)");
 
         final String label;
@@ -89,7 +89,7 @@ final class Priority {
                     .addProperty("action", action.name().toLowerCase());
         }
         f.ask("", inMain ? "Your main phase, the stack is empty: choose a play or pass"
-                : "You have priority on " + (now.isPlayerTurn(ask.player) ? "your" : now.getPlayerTurn().getName() + "'s") + " turn: choose a play or pass", ask.underway.takeNews(), 1, 1);
+                : "You have priority on " + (now.isPlayerTurn(ask.player) ? "your" : now.getPlayerTurn().getName() + "'s") + " turn: choose a play or pass", ask.puzzle.everyMana ? null : ask.underway.takeNews(), 1, 1);
         f.facts.addProperty("is_my_main", inMain);
         f.facts.addProperty("stack_size", game.getStack().size());
         List<Integer> picked = ask.choose("choose_action", f);
@@ -160,11 +160,8 @@ final class Priority {
     }
 
     private SpellAbility play(SpellAbility chosen) {
-        // What Forge's AI left on the play while it looked at it (targets, X) is not the pilot's choice. The
-        // targets are chosen as it is cast (Casting.play), after its modes.
-        Aiming.reset(chosen);
-        chosen.setXManaCostPaid(null);
-        casting.announce(chosen);
+        loops.played(chosen);
+        casting.begin(chosen);
         passing.play();
         plays.tried(chosen);
         return chosen;

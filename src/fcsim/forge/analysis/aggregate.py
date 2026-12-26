@@ -101,6 +101,7 @@ def aggregate_forge(paths: Sequence[str | Path], *, tag_registry: Mapping[str, l
     rows: dict[str, list[_Seat]] = {}
     orders: list[list[list[str]]] = []
     fallback_reasons: Counter[str] = Counter()
+    unasked: Counter[str] = Counter()  # what the bridge decided for a pilot without a question
     dropped_casts: Counter[str] = Counter()  # casts from effects the bridge did not make: not fallbacks, no AI played
     for game, before in zip(games, given, strict=True):
         stats = game.get("stats") or {}
@@ -118,6 +119,7 @@ def aggregate_forge(paths: Sequence[str | Path], *, tag_registry: Mapping[str, l
             told.append({"deck": row, "name": name, "pilot": pilot_of[row], "tags": tags, "won": float(winner == row), "borda": borda.get(row, 0.5)})
             rows.setdefault(row, []).append(_Seat(seat, told[-1], ranks.get(row, (len(seats) + 1) / 2.0), rounds))
             fallback_reasons.update(seat.get("fallback_reasons") or {})  # the bridge's own: an answer it could not carry out
+            unasked.update(seat.get("unasked") or {})
             dropped_casts.update({f"{row}: {why}": n for why, n in (seat.get("dropped_casts") or {}).items()})
         per_game.append({"seed": game.get("seed"), "rounds": rounds, "decided": winner is not None, "seats": told})
 
@@ -146,6 +148,7 @@ def aggregate_forge(paths: Sequence[str | Path], *, tag_registry: Mapping[str, l
         **{key: sum(row[key] for row in decks.values()) for key in ("llm_calls", "ai_fallbacks", "auto_passes")},
         "fallback_reasons": dict(fallback_reasons.most_common()),
         "dropped_casts": dict(dropped_casts.most_common()),
+        "unasked": dict(unasked.most_common()),
         "estimated_cost_usd": round(sum(float(llm.get("estimated_cost_usd") or 0.0) for llm in asked), 4),
         # Games whose model calls had no price: left out of the total, and said so
         "unpriced_games": sum(bool(llm.get("calls")) and llm.get("estimated_cost_usd") is None for llm in asked),

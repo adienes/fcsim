@@ -14,6 +14,7 @@ import forge.game.Match;
 import forge.game.card.Card;
 import forge.game.card.CardCollection;
 import forge.game.combat.Combat;
+import forge.game.phase.PhaseHandler;
 import forge.game.phase.PhaseType;
 import forge.game.player.Player;
 import forge.game.player.RegisteredPlayer;
@@ -40,6 +41,8 @@ import java.util.Map;
  *     cards also go in "library" (top first), "graveyard", "their_battlefield" and "their_hand"; then the creatures in
  *     "combat_damage", if any, deal combat damage to the opponent. Result: what was played, the sources of what resolved
  *     in order, the pilot's seat as a game's record has it ("tracked"), and each player's zones (with "combat_damage": the extra turns owed to the pilot and the opponent's life).
+ *   - "turn": the pilot's turn goes on from "phase" as in a game, priority and all, until the phase "until" (default: the turn
+ *     is over). Result: the zones, and what was decided for the pilot without a question ("unasked");
  *   - "respond": the opponent's hand, lands, enters the battlefield on their turn, and the pilot takes priority before each
  *     trigger resolves; after the first, the opponent casts "their_spell", if one is named. Result: what resolved, in order;
  *   - "state": the state as the pilot is shown it;
@@ -285,6 +288,24 @@ final class BridgeProbe {
                 res.add("zones", zones(me));
                 res.add("their_zones", zones(them));
                 res.addProperty("stack_left", game.getStack().size());
+            }
+            case "turn" -> {
+                for (Card c : battlefield) {
+                    c.setSickness(false);
+                }
+                game.getTriggerHandler().resetActiveTriggers();
+                PhaseHandler phases = game.getPhaseHandler();
+                PhaseType until = cmd.has("until") ? PhaseType.valueOf(cmd.get("until").getAsString()) : null;
+                int turn = phases.getTurn();
+                phases.onStackResolved(); // the players have priority
+                for (int step = 0; step < 20000 && !game.isGameOver() && phases.getTurn() == turn && phases.isPlayerTurn(me) && phases.getPhase() != until; step++) {
+                    phases.mainLoopStep();
+                }
+                ctrl.ask.seat.addTo(res);
+                res.add("zones", zones(me));
+                res.add("their_zones", zones(them));
+                res.addProperty("mana_pool", me.getManaPool().totalMana());
+                res.addProperty("over", game.isGameOver());
             }
             case "number" -> res.addProperty("result", ctrl.chooseNumber(null, "Choose a number",
                     cmd.get("min").getAsInt(), cmd.get("max").getAsInt()));

@@ -135,6 +135,14 @@ final class Casting {
 
     // ---- Announced as it is cast -------------------------------------------------------------------------------------
 
+    /** Readies a play for the pilot's choices. What Forge's AI left on it while it looked at it (targets, X) is none of them; the
+     *  targets are chosen as it is cast ({@link #play}), after its modes. */
+    void begin(SpellAbility sa) {
+        Aiming.reset(sa);
+        sa.setXManaCostPaid(null);
+        announce(sa);
+    }
+
     /**
      * What a play announces as it is cast (CR 601.2b): the variables its script names ("Announce"), then X. Forge's AI
      * leaves its own numbers on a play while it looks at it, and the pilot's play carried them for every variable but X.

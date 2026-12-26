@@ -14,6 +14,7 @@ import forge.game.Game;
 import forge.game.GameEntity;
 import forge.game.GameObject;
 import forge.game.ability.ApiType;
+import forge.game.ability.effects.RollDiceEffect;
 import forge.game.card.Card;
 import forge.game.card.CardCollection;
 import forge.game.card.CardCollectionView;
@@ -90,6 +91,8 @@ public final class LlmPlayerController extends PlayerControllerAi {
     private final CardMoves moves;
     private final Triggers triggers;
     private final Names names;
+    /** What the pilot called for a coin the last time. */
+    private Boolean calledHeads = null;
 
     LlmPlayerController(Game game, Player player, LobbyPlayer lobby, Seat seat, PuzzleMode puzzle) {
         this(player, lobby, new Questions(game, player, seat, puzzle));
@@ -106,7 +109,7 @@ public final class LlmPlayerController extends PlayerControllerAi {
         this.mana = new ManaChoices(ask, payable, new Sparing(ask, plays, payable));
         ManaMaking making = new ManaMaking(ask);
         this.passing = new Passing(ask);
-        this.priority = new Priority(ask, plays, passing, new Loops(ask, plays, passing, making, this), making, casting);
+        this.priority = new Priority(ask, plays, passing, new Loops(ask, plays, passing, making, casting), making, casting);
         this.combats = new Combats(ask);
         this.moves = new CardMoves(ask, this::reveal);
         this.triggers = new Triggers(ask);
@@ -749,6 +752,81 @@ public final class LlmPlayerController extends PlayerControllerAi {
         return chosen == null ? super.vote(sa, prompt, options, votes, forPlayer, optional) : chosen.isEmpty() ? null : chosen.get(0);
     }
 
+    // ---- Coins, dice and bids: Forge's AI took one at random until 2026-12-25, and never paid for a die ---------------------
+
+    /** Of two coins that came up differently (Krark's Thumb), the one that counts. */
+    @Override
+    public boolean chooseFlipResult(SpellAbility sa, Player flipper, boolean call) {
+        Boolean heads = ask.asked("chooseFlipResult", () -> {
+            String[] comesTo = !call || calledHeads == null ? new String[]{"", ""}
+                    : calledHeads ? new String[]{" (you win the flip)", " (you lose the flip)"} : new String[]{" (you lose the flip)", " (you win the flip)"};
+            return ask.yesNo(sourceName(sa), "The coins came up differently: choose the one that counts", spellText(sa), "Heads" + comesTo[0], "Tails" + comesTo[1]);
+        });
+        return heads != null ? heads : super.chooseFlipResult(sa, flipper, call);
+    }
+
+    @Override
+    public Integer chooseRollToIgnore(List<Integer> rolls) {
+        Integer roll = rolls.size() < 2 ? null : ask.asked("chooseRollToIgnore", () -> ask.one("choose_entity", "", "Choose the roll to ignore", null, rolls, String::valueOf));
+        return roll != null ? roll : super.chooseRollToIgnore(rolls);
+    }
+
+    @Override
+    public List<Integer> chooseDiceToReroll(List<Integer> rolls) {
+        List<Integer> again = ask.asked("chooseDiceToReroll", () ->
+                ask.some("choose_cards", "", "Choose the dice to pay for rolling again, if any", null, rolls, String::valueOf, 0, rolls.size()));
+        return again != null ? again : super.chooseDiceToReroll(rolls);
+    }
+
+    @Override
+    public Integer chooseRollToModify(List<Integer> rolls) {
+        List<Integer> roll = ask.asked("chooseRollToModify", () -> ask.oneOrNone("", "Choose a roll to pay for changing by 1, if any", rolls, String::valueOf));
+        return roll != null && !roll.isEmpty() ? roll.get(0) : null;
+    }
+
+    @Override
+    public RollDiceEffect.DieRollResult chooseRollToSwap(List<RollDiceEffect.DieRollResult> rolls) {
+        List<RollDiceEffect.DieRollResult> roll = ask.asked("chooseRollToSwap", () ->
+                ask.oneOrNone("", "Choose a roll to exchange with a creature's power or toughness, if any", rolls, r -> String.valueOf(r.getModifiedValue())));
+        return roll != null && !roll.isEmpty() ? roll.get(0) : null;
+    }
+
+    @Override
+    public String chooseRollSwapValue(List<String> choices, Integer roll, int power, int toughness) {
+        String value = ask.asked("chooseRollSwapValue", () ->
+                ask.one("choose_entity", "", "Exchange the roll of " + roll + " with which value of the " + power + "/" + toughness, null, choices, String::valueOf));
+        return value != null ? value : super.chooseRollSwapValue(choices, roll, power, toughness);
+    }
+
+    /** The cost of a change to a roll that the pilot has just chosen. */
+    @Override
+    public boolean payCostDuringRoll(Cost cost, SpellAbility sa) {
+        Boolean paid = ask.asked("payCostDuringRoll", () -> ComputerUtilCost.canPayCost(cost, sa, player, true)
+                && new CostPayment(cost, sa).payCost(getCostDecisionMaker(player, sa, true, "Pay for the roll")));
+        return paid != null ? paid : super.payCostDuringRoll(cost, sa);
+    }
+
+    @Override
+    public boolean confirmBidAction(SpellAbility sa, PlayerActionConfirmMode mode, String question, int bid, Player winner) {
+        Boolean higher = ask.asked("confirmBidAction", () -> ask.yesNo(sourceName(sa), "Bid more than " + bid + "?",
+                "The highest bid so far is " + bid + ", by " + (player.equals(winner) ? "you" : winner.getName()) + ". " + spellText(sa), "Bid more", "Don't bid"));
+        return higher != null ? higher : super.confirmBidAction(sa, mode, question, bid, winner);
+    }
+
+    @Override
+    public CardCollectionView chooseCardsToRevealFromHand(int min, int max, CardCollectionView valid) {
+        List<Card> chosen = valid.size() <= min || max <= 0 ? null : ask.asked("chooseCardsToRevealFromHand", () ->
+                ask.cards("", "Choose the cards to reveal from your hand", null, new CardCollection(valid), min, Math.min(max, valid.size()), false));
+        return chosen != null ? new CardCollection(chosen) : super.chooseCardsToRevealFromHand(min, max, valid);
+    }
+
+    @Override
+    public String chooseSector(Card assignee, String ai, List<String> sectors) {
+        String sector = sectors.size() < 2 ? null : ask.asked("chooseSector", () ->
+                ask.one("choose_entity", assignee == null ? "" : assignee.getName(), "Choose a sector", null, sectors, String::valueOf));
+        return sector != null ? sector : super.chooseSector(assignee, ai, sectors);
+    }
+
     /** A two-way choice an effect gives (odd or even, heads or tails, tap or untap...). */
     @Override
     public boolean chooseBinary(SpellAbility sa, String question, BinaryChoiceType kindOfChoice, Boolean defaultVal) {
@@ -766,6 +844,7 @@ public final class LlmPlayerController extends PlayerControllerAi {
             case IncreaseOrDecrease -> new String[]{"Increase", "Decrease"};
         };
         Boolean first = ask.yesNo(sourceName(sa), question != null ? clip(question, 200) : "Choose one", spellText(sa), labels[0], labels[1]);
+        calledHeads = kindOfChoice == BinaryChoiceType.HeadsOrTails ? first : calledHeads;
         return first != null ? first : super.chooseBinary(sa, question, kindOfChoice, defaultVal);
     }
 

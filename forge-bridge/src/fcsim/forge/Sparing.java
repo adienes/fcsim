@@ -81,9 +81,8 @@ final class Sparing {
             Way chosen = choose(ways, due, sa);
             return chosen == null ? List.of() : chosen.kept;
         }
-        if (!ways.get(0).kept.isEmpty()) {
-            ask.seat.did("paid: with other permanents than Forge's payer would tap, which leaves more to play");
-        }
+        ask.seat.did(ways.get(0).kept.isEmpty() ? "paid: as Forge's payer does, and no other way leaves something else to play"
+                : "paid: with other permanents than Forge's payer would tap, which leaves more to play");
         return ways.get(0).kept;
     }
 

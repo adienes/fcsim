@@ -314,8 +314,8 @@ final class Plays {
             // worth more in the graveyard (2026-12-24)
             // and a land that hurts or feeds someone when it is tapped: at exactly 10 life an opponent's Adarkar
             // Wastes is an answer to Hidetsugu's Second Rite (2026-12-24)
-            // and one that taps other permanents: the pilot says which, and need not wait for something to pay (2026-12-25)
-            return ManaAbilities.givesUpMore(ma) || !ask.puzzle.everyMana && ManaAbilities.tapsOthers(ma) || ask.puzzle.everyMana && ManaAbilities.doesMore(ma)
+            // and one that can be used again and again, though there is nothing to pay for yet (2026-12-25)
+            return ManaAbilities.givesUpMore(ma) || !ask.puzzle.everyMana && ManaAbilities.isRepeatable(ma) || ask.puzzle.everyMana && ManaAbilities.doesMore(ma)
                     || (ask.puzzle.everyMana || !found.isEmpty()) && ManaAbilities.sacrificesItself(ma);
         }
 

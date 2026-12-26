@@ -1,19 +1,18 @@
 package fcsim.forge;
 
 import forge.game.Game;
-import forge.game.GameEntity;
 import forge.game.card.Card;
 import forge.game.phase.PhaseType;
 import forge.game.player.Player;
-import forge.game.player.PlayerController;
 import forge.game.spellability.SpellAbility;
 import forge.game.spellability.SpellAbilityStackInstance;
-import forge.game.spellability.TargetChoices;
 import forge.game.zone.ZoneType;
 
 import java.util.ArrayList;
 import java.util.HashSet;
+import java.util.LinkedHashMap;
 import java.util.List;
+import java.util.Map;
 import java.util.Set;
 import java.util.function.Predicate;
 
@@ -30,17 +29,20 @@ final class Loops {
     private final Plays plays;
     private final Passing passing;
     private final ManaMaking mana;
-    private final PlayerController forge;
+    private final Casting casting;
     private Loop loop = null;
+    /** What the pilot has played in this turn, by how it was offered. */
+    private final Map<String, Step> played = new LinkedHashMap<>();
+    private int turnPlayed = -1;
 
-    Loops(Questions ask, Plays plays, Passing passing, ManaMaking mana, PlayerController forge) {
+    Loops(Questions ask, Plays plays, Passing passing, ManaMaking mana, Casting casting) {
         this.ask = ask;
         this.game = ask.game;
         this.player = ask.player;
         this.plays = plays;
         this.passing = passing;
         this.mana = mana;
-        this.forge = forge;
+        this.casting = casting;
     }
 
     /** One play of the loop, found again each time among what can be played then. */
@@ -49,14 +51,18 @@ final class Loops {
         final String cardName;
         final boolean isSpell;
         final String text;
-        /** What its first part was aimed at the last time: the id of an object on the stack, or of a player or permanent. */
-        Integer target;
+        final boolean tapsItself;
 
         Step(SpellAbility sa) {
             cardId = sa.getHostCard().getId();
             cardName = sa.getHostCard().getName();
             isSpell = sa.isSpell();
             text = Plays.describe(sa);
+            tapsItself = sa.getPayCosts() != null && sa.getPayCosts().hasTapCost();
+        }
+
+        boolean isLike(Step other) {
+            return cardName.equals(other.cardName) && isSpell == other.isSpell && text.equals(other.text);
         }
 
         boolean is(SpellAbility sa) {
@@ -67,7 +73,7 @@ final class Loops {
     private static final class Loop {
         final List<Step> steps;
         /** What its steps tap, which is not tapped for mana. */
-        final Set<Integer> tapped;
+        final Set<Integer> tapped = new HashSet<>();
         final Set<Integer> stackBefore = new HashSet<>();
         /** Opponents' triggers with which the pilot said to go on. */
         final Set<Integer> triggersSeen = new HashSet<>();
@@ -79,9 +85,9 @@ final class Loops {
         int at = 0;
         int actions = 0;
 
-        Loop(List<Step> steps, Set<Integer> tapped, int times, Game game) {
+        Loop(List<Step> steps, int times, Game game) {
             this.steps = steps;
-            this.tapped = tapped;
+            steps.stream().filter(s -> s.tapsItself).forEach(s -> tapped.add(s.cardId));
             this.times = times;
             this.passesLeft = times;
             this.draws = steps.stream().anyMatch(s -> s.text.toLowerCase().contains("draw"));
@@ -104,31 +110,41 @@ final class Loops {
         ask.underway.repeats = null;
     }
 
+    /** The pilot plays this, and may make it a step of a loop later in the turn. */
+    void played(SpellAbility sa) {
+        if (turnPlayed != game.getPhaseHandler().getTurn()) {
+            turnPlayed = game.getPhaseHandler().getTurn();
+            played.clear();
+        }
+        played.putIfAbsent(ask.playLabels.option(new Frame(), sa).get("label").getAsString(), new Step(sa));
+    }
+
     /**
-     * A loop is two more questions: the steps, in order, from the plays on offer (a play may come more than once), then
-     * how many times. Mana is made before each pass through the steps, from the sources the pilot says in the first. Null when
-     * no loop was started.
+     * A loop is two more questions: the steps, in order, from the plays on offer and those made this turn (a play may come more
+     * than once), then how many times. Of two creatures that return each other to the hand only one can be cast at a time, and
+     * until 2026-12-25 that was no loop one could ask for. Mana is made before each pass through the steps, from the sources the
+     * pilot says in the first. Null when no loop was started.
      */
     List<SpellAbility> start(List<SpellAbility> options) {
-        Frame f = ask.playLabels.options(options).ask("", "The steps of one pass through the loop, in order", null, 1, MAX_STEPS);
+        Frame f = ask.playLabels.options(options);
+        List<Step> steps = new ArrayList<>(options.stream().map(Step::new).toList());
+        if (turnPlayed == game.getPhaseHandler().getTurn()) {
+            played.forEach((label, step) -> {
+                if (steps.stream().noneMatch(step::isLike)) {
+                    f.option(label + " (as you did this turn; it can't be done right now, but may be a later step)");
+                    steps.add(step);
+                }
+            });
+        }
+        f.ask("", "The steps of one pass through the loop, in order", null, 1, MAX_STEPS);
         f.facts.addProperty("ordered", true);
         f.facts.addProperty("repeats", true);
-        List<SpellAbility> chosen = ask.pick("choose_loop", f, options);
-        Integer times = chosen == null ? null : ask.numberIn("", "How many times to run the loop", null, 1, MAX_ITERATIONS);
+        List<Step> chosen = ask.pick("choose_loop", f, steps);
+        Integer times = chosen == null || chosen.isEmpty() ? null : ask.numberIn("", "How many times to run the loop", null, 1, MAX_ITERATIONS);
         if (times == null) {
             return null;
         }
-        chosen.removeIf(sa -> sa.getHostCard() == null);
-        if (chosen.isEmpty()) {
-            return null;
-        }
-        Set<Integer> tapped = new HashSet<>();
-        for (SpellAbility sa : chosen) {
-            if (sa.getPayCosts() != null && sa.getPayCosts().hasTapCost()) {
-                tapped.add(sa.getHostCard().getId());
-            }
-        }
-        loop = new Loop(chosen.stream().map(Step::new).toList(), tapped, times, game);
+        loop = new Loop(chosen, times, game);
         ask.underway.repeats = new Repeats();
         ask.underway.undone = false;
         return step();
@@ -168,10 +184,7 @@ final class Loops {
             end((step.isSpell ? step.cardName + " can't be cast" : "the ability of " + step.cardName + " can't be activated") + " now");
             return null;
         }
-        if (!aim(play, step)) {
-            end("there is no target for " + step.cardName);
-            return null;
-        }
+        casting.begin(play);
         loop.actions++;
         loop.at++;
         if (loop.at == loop.steps.size()) {
@@ -233,51 +246,5 @@ final class Loops {
             }
         }
         return null;
-    }
-
-    /** The targets of each part of the play: of the first those of the last time, if they are still legal. */
-    private boolean aim(SpellAbility play, Step step) {
-        play.setActivatingPlayer(player);
-        for (SpellAbility part = play; part != null; part = part.getSubAbility()) {
-            if (!part.usesTargeting() || !part.getTargets().isEmpty()) {
-                continue;
-            }
-            if (part == play && step.target != null) {
-                aimAgain(part, step.target);
-            }
-            if (part.getTargets().isEmpty()) {
-                if (!forge.chooseTargetsFor(part)) {
-                    return false;
-                }
-                if (part == play) {
-                    noteTarget(part, step);
-                }
-            }
-        }
-        return true;
-    }
-
-    private static void aimAgain(SpellAbility part, int target) {
-        if (Targets.onlyOnStack(part.getTargetRestrictions())) {
-            Targets.onStack(part).stream().filter(si -> si.getId() == target).findFirst().ifPresent(si -> part.getTargets().add(si.getSpellAbility()));
-        } else {
-            Targets.of(part).stream().filter(o -> o instanceof GameEntity ge && ge.getId() == target).findFirst().ifPresent(o -> part.getTargets().add(o));
-        }
-    }
-
-    private void noteTarget(SpellAbility part, Step step) {
-        TargetChoices chosen = part.getTargets();
-        if (Targets.onlyOnStack(part.getTargetRestrictions())) {
-            for (SpellAbilityStackInstance si : game.getStack()) {
-                if (si.getSpellAbility() == chosen.getFirstTargetedSpell()) {
-                    step.target = si.getId();
-                    return;
-                }
-            }
-        } else if (chosen.getFirstTargetedCard() != null) {
-            step.target = chosen.getFirstTargetedCard().getId();
-        } else if (chosen.getFirstTargetedPlayer() != null) {
-            step.target = chosen.getFirstTargetedPlayer().getId();
-        }
     }
 }

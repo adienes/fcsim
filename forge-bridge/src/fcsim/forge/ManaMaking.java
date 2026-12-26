@@ -152,7 +152,7 @@ final class ManaMaking {
     }
 
     private List<Way> waysOf(SpellAbility ma) {
-        int damage = ComputerUtilMana.estimateTapDamage(player, ma);
+        int damage = ManaAbilities.damage(ma, player);
         String hurts = damage <= 0 ? "" : " (" + damage + " damage to you)";
         AbilityManaPart part = ma.getManaPart();
         int amount = ma.amountOfManaGenerated(false);

@@ -49,9 +49,11 @@ def _head(summary: dict, left_out: list[str]) -> list[str]:
                      f"${summary['estimated_cost_usd']:.2f} est. (${summary['estimated_cost_usd'] / n:.2f}/game)"
                      + (f", not counting {summary['unpriced_games']} game(s) with unpriced calls" if summary["unpriced_games"] else ""))
     for counts, what in ((summary["fallback_reasons"], "Fallbacks to Forge AI, by reason (the 5 most common):"),
-                         (summary["dropped_casts"], f"Casts from effects the bridge did not make ({sum(summary['dropped_casts'].values())}; the 5 most common):")):
+                         (summary["dropped_casts"], f"Casts from effects the bridge did not make ({sum(summary['dropped_casts'].values())}; the 5 most common):"),
+                         (summary["unasked"], "Decided for the pilots without a question, by reason:")):
         if counts:
-            lines += [f"  {what}", *(f"    {count:>5}  {why[:150]}" for why, count in list(counts.items())[:5])]
+            shown = list(counts.items())[:None if counts is summary["unasked"] else 5]
+            lines += [f"  {what}", *(f"    {count:>5}  {why[:150]}" for why, count in shown)]
     return lines
 
 

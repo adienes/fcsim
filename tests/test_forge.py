@@ -774,6 +774,8 @@ def _every_kind() -> list[dict]:
         _frame("choose_cards", ["Ponder {U} — Sorcery", "Time Warp {3}{U}{U} — Sorcery"], 0, 1),
         _frame("choose_entity", ["White", "Blue", "Choose none"]),
         _frame("confirm", ["Yes", "No"], description="Shuffle your library?"),
+        {**_ATTACK, "decision": "choose_mana", "title": "What to tap for mana now"},
+        _frame("choose_payment", ["Tap Island: you could still cast Shock", "Tap Mountain: you could still cast Opt"]),
         _X,
     ]
     assert {f["decision"] for f in frames} == set(DECISIONS)

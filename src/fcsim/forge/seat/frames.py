@@ -2,8 +2,8 @@
 
 Every decision Forge sends is a list of legal options the engine enumerated, and every answer is the indices of the options
 chosen: `{"choices": [...], "why": ...}`. A frame is `{decision, source, title, description?, options: [{index, label,
-...facts}], min, max}` beside the state. Two shapes extend it: a combat frame lists `groups` (one per creature) and its
-options name their group, and the answer takes one option from each; a number from a range too wide to list (more than
+...facts}], min, max}` beside the state. Two shapes extend it: a frame of combat, or of the mana sources to tap, lists `groups`
+(one per creature or source) and its options name their group, and the answer takes one option from each; a number from a range too wide to list (more than
 `MAX_LISTED_NUMBERS` values, in the bridge) has `number_min`/`number_max` and no options, and the answer is `{"number": n}`.
 `repeats` lets an index come more than once (at most its `copies` times, when an option stands for that many interchangeable
 cards) and `ordered` says the order of the choices is the order they are carried out.
@@ -15,7 +15,7 @@ from collections import Counter
 
 DECISIONS = (
     "mulligan", "mulligan_bottom", "choose_action", "choose_loop", "declare_attackers", "declare_blockers",
-    "choose_targets", "choose_modes", "choose_cards", "choose_entity", "confirm", "choose_number",
+    "choose_targets", "choose_modes", "choose_cards", "choose_entity", "confirm", "choose_number", "choose_mana", "choose_payment",
 )
 _WHY = {"type": "string", "description": "One short sentence."}
 
@@ -25,7 +25,7 @@ def is_number_frame(frame: dict) -> bool:
 
 
 def choice_bounds(frame: dict) -> tuple[int, int]:
-    """How many choices the answer takes: one per group in combat, else the frame's min and max."""
+    """How many choices the answer takes: one per group where there are groups, else the frame's min and max."""
     if frame.get("groups"):
         n = len(frame["groups"])
         return n, n
