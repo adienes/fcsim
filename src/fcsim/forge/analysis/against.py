@@ -4,8 +4,8 @@ from __future__ import annotations
 
 import math
 
-from .report import _pilot_line
-from .significance import mean_and_var
+from .report import pilot_line
+from .significance import mean_and_var, standard_error
 
 
 def paired(a: dict, b: dict) -> dict[tuple[str, str], list[tuple[float, float, float, float]]]:
@@ -38,20 +38,15 @@ def render_against(a: dict, b: dict) -> str:
         f"Draws: A={a['draws']}  B={b['draws']} | Sec/game: A={a['avg_seconds_per_game']:.2f}s  B={b['avg_seconds_per_game']:.2f}s",
     ]
     for side, s in (("A", a), ("B", b)):
-        if s.get("errors"):
+        if s["errors"]:
             lines.append(f"  {side}: {s['errors']} errored or watchdog-killed game(s) left out")
-        if s.get("pilots"):
-            lines.append(f"  {side}:" + _pilot_line(s)[1:])
+        lines.append(f"  {side}: {pilot_line(s)}")
     lines += [
         "",
         "DECK                     pilot      A win% (W/N)        B win% (W/N)        delta  ±SE    A borda  B borda  A spells  B spells",
     ]
 
-    def key(name: str, d: dict) -> tuple[str, str]:
-        return name, str(d.get("pilot") or "/".join(d.get("modes") or {}))
-
-    rows_a = {key(n, d): d for n, d in a["decks"].items()}
-    rows_b = {key(n, d): d for n, d in b["decks"].items()}
+    rows_a, rows_b = ({(name, d["pilot"]): d for name, d in side["decks"].items()} for side in (a, b))
     for k in dict.fromkeys([*rows_a, *rows_b]):
         da, db = rows_a.get(k), rows_b.get(k)
         sa = f"{da['win_rate'] * 100:5.1f}% ({da['wins']}/{da['games']})" if da else "-"
@@ -62,8 +57,8 @@ def render_against(a: dict, b: dict) -> str:
             delta = f"{(pa - pb) * 100:+5.1f}% {se * 100:4.1f}"
         else:
             delta = "-"
-        ba = f"{da.get('avg_borda', 0.5) * 100:5.1f}%" if da else "     -"
-        bb = f"{db.get('avg_borda', 0.5) * 100:5.1f}%" if db else "     -"
+        ba = f"{da['avg_borda'] * 100:5.1f}%" if da else "     -"
+        bb = f"{db['avg_borda'] * 100:5.1f}%" if db else "     -"
         spa = f"{da['avg_spells']:>6.1f}" if da else "     -"
         spb = f"{db['avg_spells']:>6.1f}" if db else "     -"
         lines.append(f"  {k[0][:22]:<22} {k[1][:10]:<10} {sa:<19} {sb:<19} {delta:>11}   {ba}   {bb}  {spa}    {spb}")
@@ -80,12 +75,12 @@ def render_against(a: dict, b: dict) -> str:
         n = len(pairs)
         if n < 2:
             continue
-        dw, dw_var = mean_and_var([p[0] - p[1] for p in pairs])
-        dbo, dbo_var = mean_and_var([p[2] - p[3] for p in pairs])
+        wins, places = [p[0] - p[1] for p in pairs], [p[2] - p[3] for p in pairs]
+        better = sum(wins) / n * 100
         # the same games taken as two independent samples: the SE the pairing improves on
         unpaired = math.sqrt((mean_and_var([p[0] for p in pairs])[1] + mean_and_var([p[1] for p in pairs])[1]) / n)
         lines.append(
-            f"  {name[:22]:<22} {pilot[:10]:<10} {n:>5}  {dw * 100:+6.1f}% {math.sqrt(dw_var / n) * 100:4.1f}   "
-            f"{dbo * 100:+6.1f}% {math.sqrt(dbo_var / n) * 100:4.1f}   ({dw * 100:+.1f}% {unpaired * 100:.1f})"
+            f"  {name[:22]:<22} {pilot[:10]:<10} {n:>5}  {better:+6.1f}% {standard_error(wins) * 100:4.1f}   "
+            f"{sum(places) / n * 100:+6.1f}% {standard_error(places) * 100:4.1f}   ({better:+.1f}% {unpaired * 100:.1f})"
         )
     return "\n".join(lines)

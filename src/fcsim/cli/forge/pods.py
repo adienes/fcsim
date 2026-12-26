@@ -7,7 +7,8 @@ from pathlib import Path
 
 from ...cards import CardDatabase, read_decklist
 from ...forge.analysis.against import render_against
-from ...forge.analysis.report import aggregate_forge, render_report
+from ...forge.analysis.aggregate import aggregate_forge
+from ...forge.analysis.report import render_report
 from ...forge.batch.pod import play_batch
 from ...forge.batch.settings import PlaySettings
 from ...forge.engine.install import ensure_bridge_compiled, find_java_bin, forge_dir, forge_jar, forge_workdir

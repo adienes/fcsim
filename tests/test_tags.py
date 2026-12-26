@@ -14,7 +14,8 @@ from pathlib import Path
 import pytest
 
 from fcsim.cards import read_decklist
-from fcsim.forge.analysis.report import aggregate_forge, render_report
+from fcsim.forge.analysis.aggregate import aggregate_forge
+from fcsim.forge.analysis.report import render_report
 from fcsim.workshop.project import DeckProject
 from fcsim.workshop.tags import CANONICAL_TAGS, build_tag_registry, infer_deck_tags, lookup_deck_tags, normalize_tags, read_deck_tags, write_deck_tags
 
@@ -380,7 +381,7 @@ def test_tag_test_holds_its_level_with_draws_and_shared_games():
     """Under the null (winners at random among the seats, a quarter of games drawn at the round cap, two seats of a
     game sharing a tag) the tag test rejects about 5% of the time at the 5% level. A fixed 1/4 expected win rate took
     the draws for losses, and seat-level tests took two seats of one game as independent."""
-    from fcsim.forge.analysis.report import _tag_rows
+    from fcsim.forge.analysis.aggregate import _tag_rows
     from fcsim.forge.analysis.significance import holm
 
     assert holm([0.01, 0.04, 0.03, None]) == [0.03, 0.06, 0.06, None]
@@ -398,7 +399,7 @@ def test_tag_test_holds_its_level_with_draws_and_shared_games():
             per_game.append({"seed": g, "rounds": 8, "decided": decided, "seats": [
                 {"deck": n, "name": n, "pilot": "ai", "tags": tags[n], "won": 1.0 if decided and n == order[0] else 0.0,
                  "borda": borda[n]} for n in names]})
-        rows = _tag_rows(per_game, set(), {}, {})
+        rows = _tag_rows(per_game, set(), {})
         for metric in ("wr", "borda"):
             rejected[metric] += rows["x"][f"{metric}_pvalue"] < 0.05
     for metric, hits in rejected.items():

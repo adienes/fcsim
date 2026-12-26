@@ -12,6 +12,11 @@ def errored(game: dict) -> bool:
     return bool(game.get("error") or game.get("watchdog_killed") or game.get("win_condition") == "WatchdogTimeout")
 
 
+def winner_of(game: dict) -> str | None:
+    """The seat that won; None for a draw, and for a game that ended at a cap."""
+    return None if game.get("is_draw") else game.get("winner")
+
+
 def seat_pilot(seat: dict, batch: dict) -> str:
     """Who played the seat. A batch's ``pilot`` names who answered its "llm" seats (a model, or a random pilot)."""
     mode = str(seat.get("mode") or ((batch.get("seats") or {}).get(seat.get("name")) or {}).get("mode") or "ai")
@@ -89,9 +94,7 @@ def extract_finish_order(game: dict) -> list[list[str]]:
     if not seats:
         return []
 
-    winner = game.get("winner")
-    is_draw = bool(game.get("is_draw")) or winner is None
-
+    winner = winner_of(game)
     winners: list[str] = []
     other_survivors: list[str] = []
     elim_buckets: dict[tuple[int, int, int], list[str]] = {}
@@ -105,7 +108,7 @@ def extract_finish_order(game: dict) -> list[list[str]]:
         if alive is None:
             alive = elim_round == 0 and elim_order == 0
 
-        if not is_draw and winner == name:
+        if winner == name:
             winners.append(name)
         elif alive and elim_order == 0 and elim_round == 0:
             other_survivors.append(name)
@@ -157,10 +160,9 @@ def game_records(games: Sequence[dict], deck_name: str) -> list[dict]:
         own = next((seat for seat in seats if seat.get("name") == deck_name), None)
         if own is None:
             continue
-        winner = game.get("winner")
         records.append({
             "game": str(game.get("game_id") or len(records)),
-            "won": not (game.get("is_draw") or winner is None) and winner == deck_name,
+            "won": winner_of(game) == deck_name,
             "borda": borda_scores(extract_finish_order(game)).get(deck_name, 0.5),
             "own_fallbacks": int(own.get("ai_fallbacks") or 0),
             "other_fallbacks": sum(int(seat.get("ai_fallbacks") or 0) for seat in seats if seat is not own),

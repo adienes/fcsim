@@ -13,7 +13,8 @@ import pytest
 from fcsim.agents import Budget, BudgetExceeded, FakeRunner, LimitReached, Reply, RunnerError
 from fcsim.cli import parser
 from fcsim.forge.analysis.against import render_against
-from fcsim.forge.analysis.report import aggregate_forge, render_report
+from fcsim.forge.analysis.aggregate import aggregate_forge
+from fcsim.forge.analysis.report import render_report
 from fcsim.forge.analysis.significance import wilson_ci
 from fcsim.forge.batch.decks import PodDeck, piloted_seats
 from fcsim.forge.batch.pod import play_batch

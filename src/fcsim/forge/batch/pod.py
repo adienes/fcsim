@@ -13,8 +13,9 @@ from pathlib import Path
 
 from ...agents import Budget, Halt, LimitReached, Runner
 from ...cards import CardDatabase
+from ..analysis.aggregate import aggregate_forge
 from ..analysis.directory import BatchDirectory
-from ..analysis.report import aggregate_forge, render_report
+from ..analysis.report import render_report
 from ..engine.pool import WorkerPool, each
 from ..engine.worker import ForgeWorker
 from ..seat.pilots import Pilot, RandomPilot, SeatAgent, recorded_answers, telemetry
