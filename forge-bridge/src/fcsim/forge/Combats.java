@@ -352,9 +352,6 @@ final class Combats {
     /** Whose damage a shield takes that is too small for all of it (Harm's Way under Cave-In): the pilot says for each but the
      *  last. Null: Forge's AI does. */
     Map<GameEntity, Integer> divideShield(Card source, Map<GameEntity, Integer> affected, int shield) {
-        if (ask.off()) {
-            return null;
-        }
         List<GameEntity> list = new ArrayList<>(affected.keySet());
         list.sort(Comparator.comparing((GameEntity ge) -> ge instanceof Card).thenComparing(GameEntity::getId));
         Map<GameEntity, Integer> out = new LinkedHashMap<>();

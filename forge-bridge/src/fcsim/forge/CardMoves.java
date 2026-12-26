@@ -191,7 +191,7 @@ final class CardMoves {
 
     /** Clash: the revealed card stays on top, or goes to the bottom. */
     Boolean clash(Card c) {
-        return ask.off() || c == null ? null : staysOnTop("Clash: ", c, "on the bottom of your library");
+        return staysOnTop("Clash: ", c, "on the bottom of your library");
     }
 
     private Boolean staysOnTop(String why, Card c, String elsewhere) {

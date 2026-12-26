@@ -28,6 +28,8 @@ final class Frame {
 
     /** What there is to say of the whole question: its groups, whether it is ordered... */
     final JsonObject facts = new JsonObject();
+    /** The name the pilot wrote with its answer (`name`), or none. */
+    String written = "";
     private final JsonArray options = new JsonArray();
     /** Of an option whose label does not say it, what choosing it comes to ({@link Repeats}). */
     private final Map<Integer, String> meanings = new HashMap<>();

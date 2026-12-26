@@ -75,7 +75,7 @@ final class Priority {
             ask.seat.passedUnasked(unasked);
             return PASS;
         }
-        return ask.guarded("chooseSpellAbilityToPlay", () -> choose(options));
+        return choose(options);
     }
 
     private List<SpellAbility> choose(List<SpellAbility> options) {

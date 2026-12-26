@@ -38,7 +38,6 @@ final class Questions {
     final Underway underway = new Underway();
     private final boolean forAnother;
     /** The card name that came with the last answer, for the option that says to write one. */
-    private String written = "";
 
     Questions(Game game, Player player, Seat seat, PuzzleMode puzzle) {
         this(game, player, seat, puzzle, new SeatMemory(player), false);
@@ -98,7 +97,6 @@ final class Questions {
         List<Integer> again = repeats == null ? null : repeats.again(key, f);
         if (again != null) {
             seat.did(REPEATED);
-            written = repeats.written(key);
             return again;
         }
         JsonObject answer = send(kind, (repeats == null ? f : f.also(IN_LOOP)).json());
@@ -112,15 +110,11 @@ final class Questions {
         }
         List<Integer> out = new ArrayList<>();
         answer.getAsJsonArray("choices").forEach(i -> out.add(i.getAsInt()));
-        written = answer.has("name") && answer.get("name").isJsonPrimitive() ? answer.get("name").getAsString().trim() : "";
+        f.written = answer.has("name") && answer.get("name").isJsonPrimitive() ? answer.get("name").getAsString().trim() : "";
         if (repeats != null) {
-            repeats.note(key, f, out, written);
+            repeats.note(key, f, out);
         }
         return out;
-    }
-
-    String written() {
-        return written;
     }
 
     private JsonObject send(String kind, JsonObject question) {

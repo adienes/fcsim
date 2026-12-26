@@ -196,7 +196,7 @@ final class Casting {
      * Null: Forge's AI says.
      */
     Integer timesToPay(SpellAbility sa, Cost cost, KeywordInterface keyword, String prompt, int max) {
-        if (ask.off() || max <= 0) {
+        if (max <= 0) {
             return null;
         }
         // Forge passes no real limit (Integer.MAX_VALUE). Until 2026-12-25 the limit was all the mana there is, the spell's own
@@ -216,7 +216,7 @@ final class Casting {
     /** What is spliced onto a spell: Forge's AI added all that it liked of what could be paid for, unasked, until 2026-12-24.
      *  Null: Forge's AI says. */
     List<Card> splice(SpellAbility sa, List<Card> cards) {
-        if (ask.off() || underway.casting == null) {
+        if (underway.casting == null) {
             return null;
         }
         List<Card> payable = new ArrayList<>();
@@ -266,8 +266,8 @@ final class Casting {
                 payable.add(c);
             }
         }
-        List<Card> chosen = payable.size() < 2 ? payable
-                : ask.cards(sa, "Sacrifice this to cast the spell, which then costs less by what it cost", payable, 1, 1);
+        List<Card> chosen = payable.size() < 2 ? payable : ask.guarded("choosePermanentsToSacrifice", () ->
+                ask.cards(sa, "Sacrifice this to cast the spell, which then costs less by what it cost", payable, 1, 1));
         underway.givenUp = chosen == null || chosen.isEmpty() ? dearest : chosen.get(0);
         return underway.givenUp;
     }

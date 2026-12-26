@@ -50,7 +50,7 @@ final class Names {
                 ask.seat.fellBack("name: Forge's AI names a card");
                 return null;
             }
-            return picked.get(0) < names.size() ? names.get(picked.get(0)) : written(fits);
+            return picked.get(0) < names.size() ? names.get(picked.get(0)) : called(f.written, fits);
         });
     }
 
@@ -83,8 +83,7 @@ final class Names {
     }
 
     /** The name the pilot wrote, as the card has it. */
-    private String written(Predicate<ICardFace> fits) {
-        String written = ask.written();
+    private String called(String written, Predicate<ICardFace> fits) {
         ICardFace face = written.isEmpty() ? null : StaticData.instance().getCommonCards().getFaceByName(written.split(" // ")[0].trim());
         if (face != null && fits.test(face)) {
             return face.getName();

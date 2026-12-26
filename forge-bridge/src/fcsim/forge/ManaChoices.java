@@ -61,7 +61,7 @@ final class ManaChoices {
                 return false;
             }
         }
-        stays = whatStays(toPay, due, sa, effect);
+        stays = ask.asked("what floating mana pays", () -> whatStays(toPay, due, sa, effect));
         try {
             return sparing.without(sparing.kept(due, sa, effect), () -> ComputerUtilMana.payManaCost(due, sa, player, effect));
         } finally {
@@ -72,16 +72,15 @@ final class ManaChoices {
     /** What is sacrificed for mana next, in the middle of paying; null where nothing can be. */
     private SpellAbility sacrificeFor(SpellAbility sa, ManaCostBeingPaid due) {
         List<SpellAbility> ways = payable.sacrificesForMana();
-        return ways.isEmpty() ? null : ways.size() == 1 ? ways.get(0)
-                : ask.one("choose_modes", sourceName(sa), "Choose a mana ability to go on paying " + due + " with", spellText(sa), ways,
-                        ma -> sourceName(ma) + ": " + clip(ma.getDescription(), 160));
+        return ways.isEmpty() ? null : ways.size() == 1 ? ways.get(0) : ask.guarded("what to sacrifice for mana", () ->
+                ask.one("choose_modes", sourceName(sa), "Choose a mana ability to go on paying " + due + " with", spellText(sa), ways,
+                        ma -> sourceName(ma) + ": " + clip(ma.getDescription(), 160)));
     }
 
     /** Phyrexian mana, or {B} with K'rrik: which of it is paid with life. Forge's payer took mana wherever there was some.
      *  Null: Forge's AI says. */
     List<ManaCostShard> paidWithLife(SpellAbility sa, ManaCostBeingPaid cost, List<List<ManaCostShard>> ways) {
-        return ask.off() || sa.isManaAbility() ? null
-                : ask.one("choose_modes", sourceName(sa), "What to pay for " + cost, spellText(sa), ways, way -> {
+        return ask.one("choose_modes", sourceName(sa), "What to pay for " + cost, spellText(sa), ways, way -> {
             ManaCostBeingPaid rest = new ManaCostBeingPaid(cost);
             way.forEach(shard -> rest.decreaseShard(shard, 1));
             String mana = rest.isPaid() ? "" : rest.toString().replace("/P}", "}");
@@ -108,7 +107,7 @@ final class ManaChoices {
      */
     private Map<Byte, Integer> whatStays(ManaCost toPay, ManaCostBeingPaid due, SpellAbility sa, boolean effect) {
         ManaPool pool = player.getManaPool();
-        if (ask.off() || pool.totalMana() < 2) {
+        if (pool.totalMana() < 2) {
             return null;
         }
         // what Grand Architect made is for artifacts: until 2026-12-25 the question offered to pay for any spell with it

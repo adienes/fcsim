@@ -190,7 +190,7 @@ public final class LlmPlayerController extends PlayerControllerAi {
 
     @Override
     public List<SpellAbility> chooseSpellAbilityToPlay() {
-        List<SpellAbility> chosen = ask.off() ? null : priority.choose();
+        List<SpellAbility> chosen = ask.asked("chooseSpellAbilityToPlay", priority::choose);
         return chosen == null ? super.chooseSpellAbilityToPlay() : chosen.isEmpty() ? null : chosen;
     }
 
@@ -212,13 +212,13 @@ public final class LlmPlayerController extends PlayerControllerAi {
 
     @Override
     public int chooseNumberForKeywordCost(SpellAbility sa, Cost cost, KeywordInterface keyword, String prompt, int max) {
-        Integer times = casting.timesToPay(sa, cost, keyword, prompt, max);
+        Integer times = ask.asked("chooseNumberForKeywordCost", () -> casting.timesToPay(sa, cost, keyword, prompt, max));
         return times != null ? times : super.chooseNumberForKeywordCost(sa, cost, keyword, prompt, max);
     }
 
     @Override
     public List<Card> chooseCardsForSplice(SpellAbility sa, List<Card> cards) {
-        List<Card> spliced = casting.splice(sa, cards);
+        List<Card> spliced = ask.asked("chooseCardsForSplice", () -> casting.splice(sa, cards));
         return spliced != null ? spliced : super.chooseCardsForSplice(sa, cards);
     }
 
@@ -247,7 +247,7 @@ public final class LlmPlayerController extends PlayerControllerAi {
 
     @Override
     public List<ManaCostShard> chooseShardsToPayWithLife(SpellAbility sa, ManaCostBeingPaid cost, List<List<ManaCostShard>> ways) {
-        List<ManaCostShard> paid = mana.paidWithLife(sa, cost, ways);
+        List<ManaCostShard> paid = sa.isManaAbility() ? null : ask.asked("chooseShardsToPayWithLife", () -> mana.paidWithLife(sa, cost, ways));
         return paid != null ? paid : super.chooseShardsToPayWithLife(sa, cost, ways);
     }
 
@@ -354,7 +354,7 @@ public final class LlmPlayerController extends PlayerControllerAi {
 
     @Override
     public Map<GameEntity, Integer> divideShield(Card source, Map<GameEntity, Integer> affected, int shield) {
-        Map<GameEntity, Integer> divided = combats.divideShield(source, affected, shield);
+        Map<GameEntity, Integer> divided = ask.asked("divideShield", () -> combats.divideShield(source, affected, shield));
         return divided != null ? divided : super.divideShield(source, affected, shield);
     }
 
@@ -429,7 +429,7 @@ public final class LlmPlayerController extends PlayerControllerAi {
 
     @Override
     public boolean willPutCardOnTop(Card c) {
-        Boolean top = moves.clash(c);
+        Boolean top = c == null ? null : ask.asked("willPutCardOnTop", () -> moves.clash(c));
         return top != null ? top : super.willPutCardOnTop(c);
     }
 
@@ -830,8 +830,8 @@ public final class LlmPlayerController extends PlayerControllerAi {
     /** A two-way choice an effect gives (odd or even, heads or tails, tap or untap...). */
     @Override
     public boolean chooseBinary(SpellAbility sa, String question, BinaryChoiceType kindOfChoice, Boolean defaultVal) {
-        if (ask.off() || kindOfChoice == null) {
-            return super.chooseBinary(sa, question, kindOfChoice, defaultVal);
+        if (kindOfChoice == null) {
+            return super.chooseBinary(sa, question, null, defaultVal);
         }
         String[] labels = switch (kindOfChoice) {
             case HeadsOrTails -> new String[]{"Heads", "Tails"};
@@ -843,7 +843,8 @@ public final class LlmPlayerController extends PlayerControllerAi {
             case AddOrRemove -> new String[]{"Add", "Remove"};
             case IncreaseOrDecrease -> new String[]{"Increase", "Decrease"};
         };
-        Boolean first = ask.yesNo(sourceName(sa), question != null ? clip(question, 200) : "Choose one", spellText(sa), labels[0], labels[1]);
+        Boolean first = ask.asked("chooseBinary", () ->
+                ask.yesNo(sourceName(sa), question != null ? clip(question, 200) : "Choose one", spellText(sa), labels[0], labels[1]));
         calledHeads = kindOfChoice == BinaryChoiceType.HeadsOrTails ? first : calledHeads;
         return first != null ? first : super.chooseBinary(sa, question, kindOfChoice, defaultVal);
     }
@@ -969,12 +970,9 @@ public final class LlmPlayerController extends PlayerControllerAi {
     /** Whether to apply an optional replacement ("you may"), asked as it would apply. */
     @Override
     public boolean confirmReplacementEffect(ReplacementEffect replacementEffect, SpellAbility effectSA, GameEntity affected, String question) {
-        if (ask.off()) {
-            return super.confirmReplacementEffect(replacementEffect, effectSA, affected, question);
-        }
         Card host = replacementEffect != null ? replacementEffect.getHostCard() : null;
-        Boolean yes = ask.yesNo(host != null ? host.getName() : "", "Apply this replacement effect?",
-                clip(or(question, replacementEffect != null ? replacementEffect.getDescription() : ""), 260), "Yes", "No");
+        Boolean yes = ask.asked("confirmReplacementEffect", () -> ask.yesNo(host != null ? host.getName() : "", "Apply this replacement effect?",
+                clip(or(question, replacementEffect != null ? replacementEffect.getDescription() : ""), 260), "Yes", "No"));
         return yes != null ? yes : super.confirmReplacementEffect(replacementEffect, effectSA, affected, question);
     }
 
@@ -991,10 +989,8 @@ public final class LlmPlayerController extends PlayerControllerAi {
     /** Whether to use an optional static ability ("you may have ... enter as a copy"), asked as it would apply. */
     @Override
     public boolean confirmStaticApplication(Card hostCard, PlayerActionConfirmMode mode, String message, String logic) {
-        if (ask.off()) {
-            return super.confirmStaticApplication(hostCard, mode, message, logic);
-        }
-        Boolean yes = ask.yesNo(hostCard != null ? hostCard.getName() : "", "Yes or no", clip(message, 260), "Yes", "No");
+        Boolean yes = ask.asked("confirmStaticApplication", () ->
+                ask.yesNo(hostCard != null ? hostCard.getName() : "", "Yes or no", clip(message, 260), "Yes", "No"));
         return yes != null ? yes : super.confirmStaticApplication(hostCard, mode, message, logic);
     }
 

@@ -49,14 +49,9 @@ final class Repeats {
         return here + "|" + times.merge(here, 1, Integer::sum);
     }
 
-    /** `written`: the name the pilot wrote with it, or none. */
-    void note(String key, Frame f, List<Integer> picked, String written) {
+    void note(String key, Frame f, List<Integer> picked) {
         choices.put(key, picked.stream().map(f::sign).toList());
-        names.put(key, written);
-    }
-
-    String written(String key) {
-        return names.getOrDefault(key, "");
+        names.put(key, f.written);
     }
 
     void note(String key, int number) {
@@ -91,7 +86,11 @@ final class Repeats {
         JsonArray picked = new JsonArray();
         found.forEach(picked::add);
         answer.add("choices", picked);
-        return f.check(answer) == null ? found : null;
+        if (f.check(answer) != null) {
+            return null;
+        }
+        f.written = names.get(key);
+        return found;
     }
 
     /** For each group there is now, what was chosen for it; a group that is new has to be asked about. */

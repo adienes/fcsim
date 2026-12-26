@@ -20,6 +20,7 @@ import java.util.Comparator;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.concurrent.Callable;
 import java.util.function.ToIntFunction;
 import java.util.regex.Pattern;
 
@@ -45,6 +46,11 @@ final class LlmCostDecision extends AiCostDecision {
 
     private CardCollection fitting(CardCollectionView cards, String type) {
         return CardLists.getValidCards(cards, type.split(";"), player, source, ability);
+    }
+
+    /** The pilot's answer on a part of the cost, or null: then it is paid as Forge's AI has it. */
+    private <T> T asked(CostPart part, Callable<T> question) {
+        return ask.guarded("cost " + part.getClass().getSimpleName(), question);
     }
 
     /** The cards of the player's own zones that fit the cost's type. */
@@ -86,8 +92,7 @@ final class LlmCostDecision extends AiCostDecision {
             ask.seat.fellBack("cost: Forge's AI chooses the cards " + verb + " for " + part + " (" + type + ")");
             return ai;
         }
-        List<Card> chosen = ask.guarded("cost " + part.getClass().getSimpleName(), () ->
-                ask.cards(ability, verb + " " + n + " to pay: " + part, cards, n, n));
+        List<Card> chosen = asked(part, () -> ask.cards(ability, verb + " " + n + " to pay: " + part, cards, n, n));
         return chosen != null && chosen.size() == n ? PaymentDecision.card(chosen) : ai;
     }
 
@@ -113,7 +118,8 @@ final class LlmCostDecision extends AiCostDecision {
             return null;
         }
         List<Card> one = Alike.firsts(new ArrayList<>(named.values()));
-        List<Card> said = one.size() == 1 ? one : ask.cards(ability, "Discard " + n + " with the same name to pay: say which name", one, 1, 1);
+        List<Card> said = one.size() == 1 ? one : asked(part, () ->
+                ask.cards(ability, "Discard " + n + " with the same name to pay: say which name", one, 1, 1));
         Card name = (said == null || said.isEmpty() ? one : said).get(0);
         return PaymentDecision.card(new CardCollection(named.get(name.getName()).subList(0, n)));
     }
@@ -166,7 +172,8 @@ final class LlmCostDecision extends AiCostDecision {
         if (ai == null || ai.cards.isEmpty() || can.size() < 2 || allNeeded) {
             return ai;
         }
-        List<Card> chosen = ask.worth(sourceName(ability), "Tap creatures to pay: " + spellText(ability).split(" \\(")[0], can, least, "power", power);
+        List<Card> chosen = asked(part, () ->
+                ask.worth(sourceName(ability), "Tap creatures to pay: " + spellText(ability).split(" \\(")[0], can, least, "power", power));
         return chosen == null ? ai : PaymentDecision.card(chosen);
     }
 
@@ -243,8 +250,8 @@ final class LlmCostDecision extends AiCostDecision {
         CardCollection dead = exilableDead();
         boolean eats = !food.isEmpty();
         if (eats && dead.size() >= 3) {
-            eats = !Boolean.FALSE.equals(ask.one("choose_entity", sourceName(ability), "Forage", null, List.of(true, false),
-                    eat -> eat ? "Sacrifice a Food" : "Exile three cards from your graveyard"));
+            eats = !Boolean.FALSE.equals(asked(part, () -> ask.one("choose_entity", sourceName(ability), "Forage", null, List.of(true, false),
+                    eat -> eat ? "Sacrifice a Food" : "Exile three cards from your graveyard")));
         }
         return eats ? pilotPays(part, PaymentDecision.card(food.get(0)), food, "Sacrifice")
                 : dead.size() < 3 ? null : pilotPays(part, PaymentDecision.card(new CardCollection(dead.subList(0, 3))), dead, "Exile");
@@ -261,8 +268,8 @@ final class LlmCostDecision extends AiCostDecision {
         if (ai == null || dead.size() == ai.cards.size()) {
             return ai;
         }
-        List<Card> chosen = ask.worth(sourceName(ability), "Exile cards from your graveyard to pay: " + part, dead,
-                part.getAbilityAmount(ability), "mana value", Card::getCMC);
+        List<Card> chosen = asked(part, () -> ask.worth(sourceName(ability), "Exile cards from your graveyard to pay: " + part, dead,
+                part.getAbilityAmount(ability), "mana value", Card::getCMC));
         return chosen == null ? ai : PaymentDecision.card(chosen);
     }
 
@@ -278,7 +285,8 @@ final class LlmCostDecision extends AiCostDecision {
         if (n == 0 || have.size() < 2) {
             return ai;
         }
-        List<Card> chosen = ask.cards(ability, "Choose where to remove " + n + " " + part.counter.getName() + " counter(s) to pay", have, 1, 1);
+        List<Card> chosen = asked(part, () ->
+                ask.cards(ability, "Choose where to remove " + n + " " + part.counter.getName() + " counter(s) to pay", have, 1, 1));
         if (chosen == null || chosen.isEmpty()) {
             return ai;
         }
@@ -304,7 +312,7 @@ final class LlmCostDecision extends AiCostDecision {
         }
         List<Counters> picked = null;
         if (all.size() > 1 && have > n) {
-            picked = pickCounters(all, n, "Remove " + n + " counter(s) to pay: " + part);
+            picked = asked(part, () -> pickCounters(all, n, "Remove " + n + " counter(s) to pay: " + part));
             if (picked == null && ai != null) {
                 return ai;
             }
