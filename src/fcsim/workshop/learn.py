@@ -224,124 +224,191 @@ def learn(project_path: str | Path, game_dirs: list[str | Path], runner, databas
     where it was rewritten once a deck, five times in one run. `judge` is the runner that rules on the lessons that
     state how a card or a rule works (default: `runner`), and `rules` the rules reference it is quoted (default: the
     pinned one)."""
-    project = DeckProject(project_path)
-    generic = GenericGuide(project.path.parent)
-    deck = resolve(read_decklist(project.list_path), database, online=True)
-    games = played_in(project.list_path, game_dirs, {card.name for card in deck.commanders}, echo=echo)
-    materials = "\n\n".join([
-        f"THE DECK: {' + '.join(card.name for card in deck.commanders)}",
-        "THE LIST IN NUMBERS\n" + list_numbers(deck), "THE LIST (count, name, cost, type, text)\n" + deck_reference(deck),
-        *(["THE PRIMER ITS PILOTS WERE GIVEN\n" + project.primer()] if project.primer() else []),
-        *(["THE GENERAL GUIDE AS IT STANDS\n" + generic.primer()] if generic.primer() else []),
-        *(["GENERAL LESSONS ALREADY RECORDED\n" + _recorded(generic.lessons(), decks=True)] if generic.lessons() else []),
-        *(["LESSONS ALREADY RECORDED\n" + _recorded(project.lessons())] if project.lessons() else []),
-        *("=" * 60 + "\n" + game_material(path, seat) for path, seat in games)])
-    echo(f"studying {len(games)} game(s) of {project.path.name} ...")
-    reply = runner.ask(LESSONS_SYSTEM, f"{materials}\n\nWrite the lessons.", schema=LESSONS_SCHEMA)
-    lessons = list((reply.data or {}).get("lessons") or [])
-    piloting = [row for row in (reply.data or {}).get("piloting") or [] if isinstance(row, dict)]
-    echo(f"checking {len(lessons)} lesson(s) against the computed record ...")
-    numbered = [{"number": index + 1, **lesson} for index, lesson in enumerate(lessons)]
-    piloted = {path.name: pilot_record(path)["seats"][seat] for path, seat in games}
-    found = [computed_notes(lesson, piloted) for lesson in lessons]
-    facts = "\n\n".join([
-        f"THE DECK: {' + '.join(card.name for card in deck.commanders)}",
-        "THE LIST IN NUMBERS\n" + list_numbers(deck), "THE LIST (count, name, cost, type, text)\n" + deck_reference(deck),
-        *("=" * 60 + "\n" + "\n\n".join(game_facts(path, seat)) for path, seat in games),
-        *(["WHAT CODE FOUND\n" + "\n".join(f"- lesson {index + 1}: {note}" for index, notes in enumerate(found) for note in notes)] if any(found) else [])])
-    checked = runner.ask(CHECK_SYSTEM + LESSON_CHECK, f"{facts}\n\n{'=' * 60}\nTHE REVIEW TO CHECK (a list of piloting lessons; check each one's claim and "
-                                                      f"evidence)\n{json.dumps(numbered, indent=1, ensure_ascii=False)}", schema=LESSON_CHECK_SCHEMA)
-    problems = list((checked.data or {}).get("problems") or [])
-    wrong, kept = [], []
-    for index, lesson in enumerate(lessons):
-        if found[index]:
-            lesson = lessons[index] = {**lesson, "evidence": f"{lesson.get('evidence', '')} (The computed record: {'; '.join(found[index])}.)"}
-        mine = [p for p in problems if p.get("lesson") == index + 1 or (p.get("lesson") is None and (
-            p["claim"][:60].lower() in (lesson["claim"] + " " + lesson["evidence"]).lower() or lesson["claim"][:60].lower() in p["claim"].lower()))]
-        if any(not p.get("stands") or not str(p.get("corrected") or "").strip() for p in mine):
-            wrong.append(lesson)
-            continue
-        if mine:  # a count off by one, a wrong round: the lesson stands, said with the fact put right
-            # The claim is replaced only by a correction of the claim. A problem the check found in the evidence came back with
-            # the evidence corrected, and six lessons had their advice replaced by an account of a game that way.
-            of_claim = [p for p in mine if difflib.SequenceMatcher(None, str(p["corrected"]).lower(), lesson["claim"].lower()).ratio() >= 0.5]
-            lesson = {**lesson, "claim": str(of_claim[-1]["corrected"]).strip() if of_claim else lesson["claim"],
-                      "evidence": lesson["evidence"] + " (Put right by the fact check: " + "; ".join(p["record"] for p in mine) + ")"}
-        kept.append(lesson)
-    # What a lesson says of a card or a rule is no fact of a game, and the check above could not hold it to one: it is ruled
-    # on from the cards' text and the rules, and only a lesson the ruling upholds goes on.
-    if any(states_a_rule(lesson) for lesson in kept):
-        echo(f"asking for a ruling on {sum(1 for lesson in kept if states_a_rule(lesson))} lesson(s) that state how a card or a rule works ...")
-    rulings = rule_on(kept, judge or runner, database, rules=rules if rules is not None else rules_reference())
-    ruled_out = [(lesson, ruling) for lesson, ruling in zip(kept, rulings, strict=True) if states_a_rule(lesson) and (ruling or {}).get("decision") != UPHELD]
-    upheld = [(lesson, ruling) for lesson, ruling in zip(kept, rulings, strict=True) if states_a_rule(lesson) and (ruling or {}).get("decision") == UPHELD]
-    kept = [{**lesson, **({"ruling": ruling} if ruling else {})} for lesson, ruling in zip(kept, rulings, strict=True) if not states_a_rule(lesson) or (ruling or {}).get("decision") == UPHELD]
-    general = [lesson for lesson in kept if lesson.get("general")]
-    kept_here = [lesson for lesson in kept if not lesson.get("general")]
-    before = {k["id"]: k["status"] for k in [*project.lessons(), *generic.lessons()]}
-    counts = project.record(kept_here, games=[path.name for path, _ in games], database=database)
-    shared = generic.record(general, games=[path.name for path, _ in games], deck_id=project.deck_id) if general else {"added": 0, "validated": 0}
-    if (shared["added"] or shared["validated"]) and rewrite_guide:
-        rewrite_generic(generic, runner, echo=echo, why=f"from {project.deck_id}'s games {', '.join(path.name[-5:] for path, _ in games)}")
-    standing = project.lessons()
-    contested = [k["id"] for k in [*standing, *generic.lessons()] if k["status"] == "contested" and before.get(k["id"]) != "contested"]
-    if contested:
-        echo(f"contradicted as often as borne out, and no longer taught: {', '.join(contested)}")
-    echo(f"{counts['added']} new, {counts['validated']} borne out again, {len(wrong)} dropped by the fact check, {len(ruled_out)} not upheld by a ruling; "
-         f"{len(general)} general, for every deck ({shared['added']} new, {shared['validated']} borne out again); rewriting the primer ...")
-    unverified = [k["id"] for k in standing if (not_taught(k) or "").startswith("unverified")]
-    if unverified:
-        echo(f"on record with no ruling, and kept out of the primer until `fcsim deck rule` has one upheld: {', '.join(unverified)}")
-    held_back = [k for k in standing if not taught(k)]
-    primer = runner.ask(PRIMER_SYSTEM.format(words=PRIMER_WORDS), "\n\n".join([
-        f"THE DECK: {' + '.join(card.name for card in deck.commanders)}", "THE LIST (count, name, cost, type, text)\n" + deck_reference(deck),
-        "THE PRIMER AS IT STANDS\n" + (project.primer() or "(none yet)"),
-        "LESSONS RECORDED\n" + "\n".join(f"- [{k['status']}, {len(k['games'])} game(s), {k['kind']}] {k['claim']} "
-                                         f"(cards: {', '.join(k['cards']) or '-'})" for k in standing if taught(k)),
-        *(["NOT TO BE TAUGHT\n" + "\n".join(f"- [{not_taught(k)}] {k['claim']}" for k in held_back)
-           + "".join(f"\n- [{ruling['decision'] if ruling else 'no ruling could be had'}: {(ruling or {}).get('explanation', '')}] {lesson['claim']}" for lesson, ruling in ruled_out)]
-          if held_back or ruled_out else []),
-        "Write the primer."])).text.strip()
-    if len(primer.split()) > PRIMER_WORDS * 1.5:
-        # It is read at the start of every session of every game, so length is a cost; but the count is a guide, not a cutoff, and
-        # a primer a third over it that earns its lines is kept. Only one half again as long is asked for once more, with the
-        # count; what comes back is used whatever its length.
-        echo(f"the primer came back at {len(primer.split())} words against a guide of {PRIMER_WORDS}; asking once more ...")
-        primer = runner.ask(PRIMER_SYSTEM.format(words=PRIMER_WORDS), f"THE PRIMER YOU WROTE\n{primer}\n\nIt is {len(primer.split())} words against a "
-                            f"guide of {PRIMER_WORDS}. Keep opening hands and every lesson that is not marked as seen once, in full, and every line that "
-                            "earns its place; shorten or drop what was seen once, and say nothing twice. Write the primer.").text.strip() or primer
-    write_whole(project.path / "primer.md", primer + "\n")
-    strangers = project.primer_problems(database)  # a card the primer names and the list does not run: flagged, for its owner to put right
-    if strangers:
-        echo(f"the primer names card(s) that are not in the list: {', '.join(strangers)}")
-    note = project.path / "reviews" / f"{date.today()}-lessons-{len(list((project.path / 'reviews').glob('*-lessons-*'))) + 1}.md"
-    write_whole(note, "\n".join([f"# Lessons from {', '.join(path.name for path, _ in games)}", "",
-                               *(f"- **{k['kind']}**{' (general: to the guide every pilot reads)' if k.get('general') else ''} {k['claim']} "
-                                 f"_Evidence: {k['evidence']}_" for k in kept), "",
-                               "## How it was piloted, game by game", "",
-                               *([f"- `{row.get('game', '')}` **Keep:** {row.get('keep', '')} **Mana:** {row.get('mana', '')} **Attacks:** {row.get('attacks', '')}"
-                                  for row in piloting] or ["- not said"]), "",
-                               "## What the fact check found", "", *([f"- ({'put right' if p.get('stands') and p.get('corrected') else 'dropped'}) {p['claim']} Record: {p['record']}"
-                                                                       for p in problems] or ["- nothing"]),
-                               *(["", "## Rulings on the lessons that state how a card or a rule works", "",
-                                  "Asked of the judge with the cards' text and the rules, and nothing of the games. Only a lesson that was upheld is recorded.", "",
-                                  *(f"- (upheld{', rules ' + ', '.join(ruling['rules']) if ruling['rules'] else ''}) {lesson['claim']} Ruling: {ruling['explanation']}"
-                                    for lesson, ruling in upheld),
-                                  *(f"- (NOT RECORDED: {ruling['decision'] if ruling else 'no ruling could be had'}) {lesson['claim']} Ruling: {(ruling or {}).get('explanation', '')}"
-                                    for lesson, ruling in ruled_out)] if upheld or ruled_out else []),
-                               *(["", "## On record with no ruling, and not taught", "", *(f"- {i}" for i in unverified)] if unverified else []),
-                               *(["", "## What code found against the computed record", "",
-                                  *(f"- lesson {index + 1}: {note}" for index, notes in enumerate(found) for note in notes)] if any(found) else []),
-                               *(["", "## Contradicted as often as borne out, and no longer taught", "", *(f"- {i}" for i in contested)] if contested else []),
-                               *(["", "## Cards the primer names that are not in the list", "", *(f"- {name}" for name in strangers)] if strangers else [])]) + "\n")
-    project.log(f"studied {len(games)} game(s): {counts['added']} new lesson(s), {counts['validated']} validated, {len(wrong)} dropped by the fact "
-                f"check" + (f", {len(ruled_out)} not upheld by a ruling on the card's text" if ruled_out else "")
-                + f"; primer rewritten ({len(primer.split())} words)" + (f"; {', '.join(contested)} contested" if contested else "")
-                + (f"; {', '.join(unverified)} unverified and left out of the primer" if unverified else "")
-                + (f"; THE PRIMER NAMES CARDS NOT IN THE LIST: {', '.join(strangers)}" if strangers else "") + f". See `{note.relative_to(project.path)}`.")
-    return {"project": str(project.path), **counts, "general_added": shared["added"], "general_validated": shared["validated"],
-            "dropped": len(wrong), "not_upheld": len(ruled_out), "unverified": unverified, "primer_words": len(primer.split()), "note": str(note),
-            "contested": contested, "primer_cards_not_in_list": strangers}
+    study = _Study(project_path, game_dirs, runner, database, echo)
+    study.write_lessons()
+    study.check()
+    study.rule(judge or runner, rules)
+    study.record(rewrite_guide)
+    study.rewrite_primer()
+    note = study.write_note()
+    study.log(note)
+    return study.result(note)
+
+
+class _Study:
+    """The study of one deck's games: the lessons a model writes of them, checked, ruled on and recorded, and the primer made anew."""
+
+    def __init__(self, project_path: str | Path, game_dirs: list[str | Path], runner, database: CardDatabase, echo) -> None:
+        self.runner, self.database, self.echo = runner, database, echo
+        self.project = DeckProject(project_path)
+        self.generic = GenericGuide(self.project.path.parent)
+        self.deck = resolve(read_decklist(self.project.list_path), database, online=True)
+        self.games = played_in(self.project.list_path, game_dirs, {card.name for card in self.deck.commanders}, echo=echo)
+        self.title = f"THE DECK: {' + '.join(card.name for card in self.deck.commanders)}"
+        self.listed = "THE LIST (count, name, cost, type, text)\n" + deck_reference(self.deck)
+        self.piloting: list[dict] = []   # what the study said of each game's keep, mana and attacks
+        self.lessons: list[dict] = []    # as they were written; then those left
+        self.found: list[list[str]] = []   # what code found in each lesson as written
+        self.problems: list[dict] = []   # what the fact check found
+        self.dropped = 0                 # lessons that did not stand it
+        self.upheld: list[tuple[dict, dict]] = []   # lessons that state a rule, each with its ruling; so are the next, whose ruling may be None
+        self.ruled_out: list[tuple[dict, dict | None]] = []
+
+    def write_lessons(self) -> None:
+        project, generic = self.project, self.generic
+        materials = "\n\n".join([
+            self.title, "THE LIST IN NUMBERS\n" + list_numbers(self.deck), self.listed,
+            *(["THE PRIMER ITS PILOTS WERE GIVEN\n" + project.primer()] if project.primer() else []),
+            *(["THE GENERAL GUIDE AS IT STANDS\n" + generic.primer()] if generic.primer() else []),
+            *(["GENERAL LESSONS ALREADY RECORDED\n" + _recorded(generic.lessons(), decks=True)] if generic.lessons() else []),
+            *(["LESSONS ALREADY RECORDED\n" + _recorded(project.lessons())] if project.lessons() else []),
+            *("=" * 60 + "\n" + game_material(path, seat) for path, seat in self.games)])
+        self.echo(f"studying {len(self.games)} game(s) of {project.path.name} ...")
+        reply = self.runner.ask(LESSONS_SYSTEM, f"{materials}\n\nWrite the lessons.", schema=LESSONS_SCHEMA)
+        self.lessons = list((reply.data or {}).get("lessons") or [])
+        self.piloting = [row for row in (reply.data or {}).get("piloting") or [] if isinstance(row, dict)]
+
+    def check(self) -> None:
+        """Against the computed record, by code and then by the model: what does not stand is dropped, what stands is put right."""
+        self.echo(f"checking {len(self.lessons)} lesson(s) against the computed record ...")
+        piloted = {path.name: pilot_record(path)["seats"][seat] for path, seat in self.games}
+        self.found = [computed_notes(lesson, piloted) for lesson in self.lessons]
+        facts = "\n\n".join([
+            self.title, "THE LIST IN NUMBERS\n" + list_numbers(self.deck), self.listed,
+            *("=" * 60 + "\n" + "\n\n".join(game_facts(path, seat)) for path, seat in self.games),
+            *(["WHAT CODE FOUND\n" + "\n".join(self._found_by_code())] if any(self.found) else [])])
+        numbered = [{"number": number, **lesson} for number, lesson in enumerate(self.lessons, 1)]
+        checked = self.runner.ask(CHECK_SYSTEM + LESSON_CHECK, f"{facts}\n\n{'=' * 60}\nTHE REVIEW TO CHECK (a list of piloting lessons; check each one's claim and "
+                                                               f"evidence)\n{json.dumps(numbered, indent=1, ensure_ascii=False)}", schema=LESSON_CHECK_SCHEMA)
+        self.problems = list((checked.data or {}).get("problems") or [])
+        kept = [_put_right(lesson, number, notes, self.problems) for number, (lesson, notes) in enumerate(zip(self.lessons, self.found, strict=True), 1)]
+        self.lessons = [lesson for lesson in kept if lesson is not None]
+        self.dropped = len(kept) - len(self.lessons)
+
+    def _found_by_code(self) -> list[str]:
+        return [f"- lesson {number}: {note}" for number, notes in enumerate(self.found, 1) for note in notes]
+
+    def rule(self, judge, rules) -> None:
+        """What a lesson says of a card or a rule is no fact of a game, and the check could not hold it to one: it is ruled on
+        from the cards' text and the rules, and only a lesson the ruling upholds goes on."""
+        if stating := sum(1 for lesson in self.lessons if states_a_rule(lesson)):
+            self.echo(f"asking for a ruling on {stating} lesson(s) that state how a card or a rule works ...")
+        rulings = rule_on(self.lessons, judge, self.database, rules=rules if rules is not None else rules_reference())
+        kept = []
+        for lesson, ruling in zip(self.lessons, rulings, strict=True):
+            if states_a_rule(lesson):
+                stands = (ruling or {}).get("decision") == UPHELD
+                (self.upheld if stands else self.ruled_out).append((lesson, ruling))
+                if not stands:
+                    continue
+            kept.append({**lesson, **({"ruling": ruling} if ruling else {})})
+        self.lessons = kept
+
+    def record(self, rewrite_guide: bool) -> None:
+        """The lessons on record, those for every deck with the general guide; and how the record stands now."""
+        project, generic, games = self.project, self.generic, [path.name for path, _ in self.games]
+        general = [lesson for lesson in self.lessons if lesson.get("general")]
+        before = {k["id"]: k["status"] for k in [*project.lessons(), *generic.lessons()]}
+        self.counts = project.record([lesson for lesson in self.lessons if not lesson.get("general")], games=games, database=self.database)
+        self.shared = generic.record(general, games=games, deck_id=project.deck_id) if general else {"added": 0, "validated": 0}
+        if (self.shared["added"] or self.shared["validated"]) and rewrite_guide:
+            rewrite_generic(generic, self.runner, echo=self.echo, why=f"from {project.deck_id}'s games {', '.join(name[-5:] for name in games)}")
+        self.standing = project.lessons()
+        self.contested = [k["id"] for k in [*self.standing, *generic.lessons()] if k["status"] == "contested" and before.get(k["id"]) != "contested"]
+        self.unverified = [k["id"] for k in self.standing if (not_taught(k) or "").startswith("unverified")]
+        if self.contested:
+            self.echo(f"contradicted as often as borne out, and no longer taught: {', '.join(self.contested)}")
+        self.echo(f"{self.counts['added']} new, {self.counts['validated']} borne out again, {self.dropped} dropped by the fact check, {len(self.ruled_out)} not upheld by a ruling; "
+                  f"{len(general)} general, for every deck ({self.shared['added']} new, {self.shared['validated']} borne out again); rewriting the primer ...")
+        if self.unverified:
+            self.echo(f"on record with no ruling, and kept out of the primer until `fcsim deck rule` has one upheld: {', '.join(self.unverified)}")
+
+    def rewrite_primer(self) -> None:
+        held_back = [k for k in self.standing if not taught(k)]
+        primer = _within(self.runner, PRIMER_SYSTEM, PRIMER_WORDS, "\n\n".join([
+            self.title, self.listed, "THE PRIMER AS IT STANDS\n" + (self.project.primer() or "(none yet)"),
+            "LESSONS RECORDED\n" + "\n".join(f"- [{k['status']}, {len(k['games'])} game(s), {k['kind']}] {k['claim']} "
+                                             f"(cards: {', '.join(k['cards']) or '-'})" for k in self.standing if taught(k)),
+            *(["NOT TO BE TAUGHT\n" + "\n".join(f"- [{not_taught(k)}] {k['claim']}" for k in held_back)
+               + "".join(f"\n- [{ruling['decision'] if ruling else 'no ruling could be had'}: {(ruling or {}).get('explanation', '')}] {lesson['claim']}"
+                         for lesson, ruling in self.ruled_out)]
+              if held_back or self.ruled_out else []),
+            "Write the primer."]), "primer", "Keep opening hands and every lesson that is not marked as seen once, in full, and every line that "
+            "earns its place; shorten or drop what was seen once, and say nothing twice.", self.echo)
+        write_whole(self.project.path / "primer.md", primer + "\n")
+        self.primer_words = len(primer.split())
+        self.strangers = self.project.primer_problems(self.database)  # a card the primer names and the list does not run: flagged, for its owner to put right
+        if self.strangers:
+            self.echo(f"the primer names card(s) that are not in the list: {', '.join(self.strangers)}")
+
+    def write_note(self) -> Path:
+        """What the study came to, for the deck's owner."""
+        reviews = self.project.path / "reviews"
+        note = reviews / f"{date.today()}-lessons-{len(list(reviews.glob('*-lessons-*'))) + 1}.md"
+        sections = [
+            ("## How it was piloted, game by game", [f"- `{row.get('game', '')}` **Keep:** {row.get('keep', '')} **Mana:** {row.get('mana', '')} **Attacks:** {row.get('attacks', '')}"
+                                                     for row in self.piloting] or ["- not said"]),
+            ("## What the fact check found", [f"- ({'put right' if p.get('stands') and p.get('corrected') else 'dropped'}) {p['claim']} Record: {p['record']}" for p in self.problems]
+             or ["- nothing"]),
+            ("## Rulings on the lessons that state how a card or a rule works", [
+                "Asked of the judge with the cards' text and the rules, and nothing of the games. Only a lesson that was upheld is recorded.", "",
+                *(f"- (upheld{', rules ' + ', '.join(ruling['rules']) if ruling['rules'] else ''}) {lesson['claim']} Ruling: {ruling['explanation']}" for lesson, ruling in self.upheld),
+                *(f"- (NOT RECORDED: {ruling['decision'] if ruling else 'no ruling could be had'}) {lesson['claim']} Ruling: {(ruling or {}).get('explanation', '')}"
+                  for lesson, ruling in self.ruled_out)] if self.upheld or self.ruled_out else []),
+            ("## On record with no ruling, and not taught", [f"- {i}" for i in self.unverified]),
+            ("## What code found against the computed record", self._found_by_code()),
+            ("## Contradicted as often as borne out, and no longer taught", [f"- {i}" for i in self.contested]),
+            ("## Cards the primer names that are not in the list", [f"- {name}" for name in self.strangers])]
+        lines = [f"# Lessons from {', '.join(path.name for path, _ in self.games)}", "",
+                 *(f"- **{k['kind']}**{' (general: to the guide every pilot reads)' if k.get('general') else ''} {k['claim']} _Evidence: {k['evidence']}_" for k in self.lessons)]
+        for title, body in sections:
+            lines += ["", title, "", *body] if body else []
+        write_whole(note, "\n".join(lines) + "\n")
+        return note
+
+    def log(self, note: Path) -> None:
+        self.project.log("; ".join([
+            f"studied {len(self.games)} game(s): {self.counts['added']} new lesson(s), {self.counts['validated']} validated, {self.dropped} dropped by the fact check"
+            + (f", {len(self.ruled_out)} not upheld by a ruling on the card's text" if self.ruled_out else ""),
+            f"primer rewritten ({self.primer_words} words)",
+            *([f"{', '.join(self.contested)} contested"] if self.contested else []),
+            *([f"{', '.join(self.unverified)} unverified and left out of the primer"] if self.unverified else []),
+            *([f"THE PRIMER NAMES CARDS NOT IN THE LIST: {', '.join(self.strangers)}"] if self.strangers else [])]) + f". See `{note.relative_to(self.project.path)}`.")
+
+    def result(self, note: Path) -> dict:
+        return {"project": str(self.project.path), **self.counts, "general_added": self.shared["added"], "general_validated": self.shared["validated"],
+                "dropped": self.dropped, "not_upheld": len(self.ruled_out), "unverified": self.unverified, "primer_words": self.primer_words, "note": str(note),
+                "contested": self.contested, "primer_cards_not_in_list": self.strangers}
+
+
+def _put_right(lesson: dict, number: int, notes: list[str], problems: list[dict]) -> dict | None:
+    """The lesson with what the checks found said beside its evidence, or None if one of the problems undoes it."""
+    if notes:
+        lesson = {**lesson, "evidence": f"{lesson.get('evidence', '')} (The computed record: {'; '.join(notes)}.)"}
+    mine = [p for p in problems if p.get("lesson") == number or (p.get("lesson") is None and (
+        p["claim"][:60].lower() in (lesson["claim"] + " " + lesson["evidence"]).lower() or lesson["claim"][:60].lower() in p["claim"].lower()))]
+    if any(not p.get("stands") or not str(p.get("corrected") or "").strip() for p in mine):
+        return None
+    if not mine:
+        return lesson
+    # A count off by one, a wrong round: the lesson stands, said with the fact put right. The claim is replaced only by a
+    # correction of the claim. A problem the check found in the evidence came back with the evidence corrected, and six
+    # lessons had their advice replaced by an account of a game that way.
+    of_claim = [p for p in mine if difflib.SequenceMatcher(None, str(p["corrected"]).lower(), lesson["claim"].lower()).ratio() >= 0.5]
+    return {**lesson, "claim": str(of_claim[-1]["corrected"]).strip() if of_claim else lesson["claim"],
+            "evidence": lesson["evidence"] + " (Put right by the fact check: " + "; ".join(p["record"] for p in mine) + ")"}
+
+
+def _within(runner, system: str, words: int, prompt: str, what: str, cut: str, echo) -> str:
+    """A text of about so many words. It is read at the start of every session of every game, so length is a cost; but the
+    count is a guide, not a cutoff, and a text a third over it that earns its lines is kept. Only one half again as long is
+    asked for once more, with the count and what to `cut`; what comes back is used whatever its length."""
+    text = runner.ask(system.format(words=words), prompt).text.strip()
+    if len(text.split()) > words * 1.5:
+        echo(f"the {what} came back at {len(text.split())} words against a guide of {words}; asking once more ...")
+        text = runner.ask(system.format(words=words), f"THE {what.upper()} YOU WROTE\n{text}\n\nIt is {len(text.split())} words against a guide of {words}. "
+                                                      f"{cut} Write the {what}.").text.strip() or text
+    return text
 
 
 def rewrite_generic(generic: GenericGuide, runner, *, echo=print, why: str = "") -> str:
@@ -350,16 +417,12 @@ def rewrite_generic(generic: GenericGuide, runner, *, echo=print, why: str = "")
     rest on no lesson at all, and none that rests only on lessons no longer taught."""
     echo("rewriting the general guide every pilot reads ...")
     lessons = generic.lessons()
-    guide = runner.ask(GENERIC_SYSTEM.format(words=GENERIC_WORDS), "\n\n".join([
+    guide = _within(runner, GENERIC_SYSTEM, GENERIC_WORDS, "\n\n".join([
         "THE GUIDE AS IT STANDS\n" + (generic.primer() or "(none yet)"),
         "GENERAL LESSONS RECORDED\n" + ("\n".join(f"- {k['id']} [{standing_told(k)}, {len(k['games'])} game(s) of {len(k.get('decks', []))} deck(s), {k['kind']}] {k['claim']} "
                                                    f"(evidence: {' | '.join(k['evidence'])[:400]})" for k in lessons) or "(none)"),
-        "Write the guide."])).text.strip()
-    if len(guide.split()) > GENERIC_WORDS * 1.5:
-        echo(f"the guide came back at {len(guide.split())} words against a guide of {GENERIC_WORDS}; asking once more ...")
-        guide = runner.ask(GENERIC_SYSTEM.format(words=GENERIC_WORDS), f"THE GUIDE YOU WROTE\n{guide}\n\nIt is {len(guide.split())} words against a "
-                           f"guide of {GENERIC_WORDS}. Keep every validated lesson in full, and every line that earns its place; shorten or drop "
-                           "what rests on a tentative lesson or on none, say nothing twice, and keep each bullet's ids. Write the guide.").text.strip() or guide
+        "Write the guide."]), "guide", "Keep every validated lesson in full, and every line that earns its place; shorten or drop "
+        "what rests on a tentative lesson or on none, say nothing twice, and keep each bullet's ids.", echo)
     if not guide:
         return generic.primer()
     guide = mark_guide(guide, lessons)
