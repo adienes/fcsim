@@ -1,0 +1,72 @@
+"""scripts/puzzles/design.py: what a model is asked for, and what becomes of its answer. No model is asked."""
+import json
+import sys
+from argparse import Namespace
+from pathlib import Path
+
+import pytest
+
+from fcsim.agents import FakeRunner
+
+SCRIPTS = Path(__file__).parent.parent / "scripts/puzzles"
+SHOCK = {"name": "Shock", "idea": "", "me": {"life": 9, "battlefield": ["Mountain"], "hand": ["Shock"]}, "them": [{"life": 3, "battlefield": [], "hand": []}], "play": ["Cast Shock", "opponent"]}
+
+
+@pytest.fixture
+def design(tmp_path, monkeypatch):
+    """The script, with an empty folder for its data."""
+    from fcsim.forge.engine.install import ForgeError, forge_dir
+    try:
+        forge_dir()
+    except ForgeError as exc:
+        pytest.skip(str(exc))
+    monkeypatch.syspath_prepend(str(SCRIPTS))
+    monkeypatch.chdir(SCRIPTS.parent.parent)  # common.py goes there
+    import candidates
+    import common
+    import design
+    import play
+    for module in (common, candidates, design, play):
+        monkeypatch.setattr(module, "DATA", tmp_path)
+    (tmp_path / "designs").mkdir()
+    return design
+
+
+def test_no_card_is_dealt_twice_and_none_that_a_puzzle_plays(design, monkeypatch):
+    from fcsim.forge.puzzles.library import played_cards
+    requests = design.Requests()
+    requests.pool = {"a": {"idea": "x", "design": SHOCK, "book": []}}
+    first = requests.next(1, ("claude", "some-model", "low"))
+    text = requests.text(first)
+    assert all(f"- {name} " in text for name in first["cards"]) and "@" not in text
+    (design.DATA / "designs/asked.jsonl").write_text(json.dumps(first | {"designs": [], "won": [], "cost_usd": 0}) + "\n")
+    book = [{"ask": ["choose_action", "", "", "MAIN1"], "say": "Cast Shock {R}", "of": 2, "then": -1}]
+    assert played_cards(book) == {"Shock"}
+    monkeypatch.setattr(design, "rows", lambda: {"a": {"by": "claude", "name": "a", "book": book}})
+    again = design.Requests()
+    assert not {*first["cards"], "Shock"} & set(again.left) and len(again.left) >= len(requests.left) - len(first["cards"]) - 1
+
+
+def test_a_design_that_fails_goes_back_with_the_provers_word(design, monkeypatch):
+    healthy = SHOCK | {"them": [SHOCK["them"][0] | {"life": 3}]}
+    mended = SHOCK | {"them": [SHOCK["them"][0] | {"life": 2}]}
+    fake = FakeRunner([{"designs": [healthy]}, {"designs": [mended]}])
+    monkeypatch.setattr(design, "make_runner", lambda *_, **__: fake)
+    requests = design.Requests()
+    requests.pool = {"a": {"idea": "x", "design": SHOCK, "book": []}}
+    before = len(requests.left)
+    design.run(requests, {"claude": fake.budget}, ("claude", "some-model", "low"), Namespace(fixes=2, seconds=20, workers=1))
+    assert len(fake.asked) == 2, "what is proved is not sent back"
+    assert "does nothing" in fake.asked[1]["prompt"] and "does nothing" not in fake.asked[0]["prompt"].split("THE FORM")[0]
+    row = json.loads((design.DATA / "designs/asked.jsonl").read_text())
+    assert row["won"] == ["Shock"] and row["cost_usd"] == 0.02 and len(requests.left) == before - len(row["cards"])
+
+
+def test_the_spread_takes_what_is_new_and_no_card_too_often(design):
+    from candidates import spread
+
+    def board(score: int, *cards: str) -> dict:
+        return {"measure": {"score": score}, "book": [{"ask": ["choose_action", "", "", "MAIN1"], "say": f"Cast {card} {{R}}", "of": 2, "then": n + 1} for n, card in enumerate(cards)]}
+
+    pool = {"mine": board(0, "Opt"), "same": board(30, "Shock", "Opt"), "wide": board(12, "Fling", "Negate", "Shock"), "more": board(20, "Shock", "Berserk"), "easy": board(3, "Dispel")}
+    assert spread(pool, ["mine"], {"Shock"}) == ["mine", "wide", "more"], "Shock is played twice then"

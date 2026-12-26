@@ -41,11 +41,14 @@ def proved_again(worker: ForgeWorker, row: Mapping, seconds: float = 150) -> tup
     return ({"book": found.book, "measure": found.told(), "checked": checked}, "") if sure else (None, f"the strategy fails: {checked[0]}")
 
 
-def gather(candidates: Iterable[Mapping], out: Path, *, workers: int = 3, echo: Callable[[str], None] = say) -> list[dict]:
+def gather(candidates: Iterable[Mapping], out: Path, *, held: Iterable[dict] = (), workers: int = 3, echo: Callable[[str], None] = say) -> list[dict]:
     """The suite, out of {"key", "name", "position", "book", "source"}, with "other_draws" where there are any: each proved again
     on the build of today and with other shuffles (`out`/admitted.jsonl). Whatever people published stays. A generated one stays
-    if what it plays is not mostly what one already there plays, so they are to come in order, the best first."""
+    if what it plays is not mostly what one already there plays, so they are to come in order, the best first. `held`: puzzles that
+    stay as they are; no candidate of one of these positions is looked at."""
     end_if_it_grows()
+    chosen = list(held)
+    there = [p["position"] for p in chosen]
     build = pinned_build().name
 
     def look(worker: ForgeWorker, row: Mapping) -> dict:
@@ -55,11 +58,11 @@ def gather(candidates: Iterable[Mapping], out: Path, *, workers: int = 3, echo: 
             puzzle, why = admit(worker, {"theme": row["name"], "commander": commander_of(row["position"]), "position": row["position"], "source": row["source"], "other_draws": row.get("other_draws")} | proof)
         return {"result": f"{row['key']}: {why}"} | ({"puzzle": puzzle} if puzzle else {})
 
-    rows = {f"{row['key']} {hashlib.sha1(json.dumps([row['position'], row['book']]).encode()).hexdigest()[:6]} on {build}": row for row in candidates}
+    rows = {f"{row['key']} {hashlib.sha1(json.dumps([row['position'], row['book']]).encode()).hexdigest()[:6]} on {build}": row for row in candidates if row["position"] not in there}
     in_parallel(list(rows.items()), out / "admitted.jsonl", look, workers=workers, echo=echo)
-    held = {row["key"]: row["puzzle"] for row in read_lines(out / "admitted.jsonl") if "puzzle" in row}
-    puzzles = [held[key] for key in rows if key in held]
-    chosen = [p for p in puzzles if "published" in p["source"]]
+    admitted = {row["key"]: row["puzzle"] for row in read_lines(out / "admitted.jsonl") if "puzzle" in row}
+    puzzles = [admitted[key] for key in rows if key in admitted]
+    chosen += [p for p in puzzles if "published" in p["source"]]
     for puzzle in puzzles:
         if "published" not in puzzle["source"] and all(alike(puzzle, other) <= ALIKE for other in chosen):
             chosen.append(puzzle)

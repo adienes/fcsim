@@ -48,6 +48,7 @@ def parsers(actions) -> None:
     gathered = _step(steps, "gather", _gather, "Make the library out of candidates: each proved again on the build of today, and no generated one like another puzzle",
                      library=True)
     gathered.add_argument("candidates", help='A line each: {"key", "name", "position", "book", "source"}, a generated one before those it is to be kept over')
+    gathered.add_argument("--add", action="store_true", help="Keep the library's puzzles as they are and prove only the candidates it does not have")
     gathered.add_argument("--dry-run", action="store_true", help="Write no puzzles")
     gathered.add_argument("--out", default="games/puzzles/gathered", help="Directory for what was proved again")
 
@@ -102,7 +103,7 @@ def _sharpen(args: argparse.Namespace) -> None:
 
 
 def _gather(args: argparse.Namespace) -> None:
-    chosen = gather(read_lines(Path(args.candidates)), Path(args.out), workers=args.workers)
+    chosen = gather(read_lines(Path(args.candidates)), Path(args.out), held=_found(args) if args.add else (), workers=args.workers)
     print(f"{len(chosen)} puzzles")
     if not args.dry_run:
         write_suite(chosen, args.library)

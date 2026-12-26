@@ -55,6 +55,7 @@ uv run fcsim forge puzzles play --model claude-haiku-5-5 --out games/puzzles/hai
 uv run fcsim forge puzzles check                             # whether each puzzle's strategy still beats every block and play the opponents have, after a change to Forge or the bridge; no model
 uv run fcsim forge puzzles list                              # the library: opponents, plays, how each is won, whether attacking or random play finds it
 scripts/puzzles/tools/test position.json [seconds|play]      # proves a position against every defence, or plays its line out once; scripts/puzzles/ is how the library was made (common.py says what is where)
+uv run --no-sync python scripts/puzzles/design.py run --calls 12 --max-cost 5   # models of several makers and efforts think up puzzles around cards dealt to them, and Forge proves what they hand in; `show 3` prints a request and asks no model
 uv run --no-sync python scripts/puzzles/shake.py --against BUILD    # plays at random in Forge to find crashes and plays that are offered but don't work; with an older build, what a change stopped offering
 ```
 

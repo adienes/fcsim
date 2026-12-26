@@ -168,6 +168,9 @@ def test_the_suite_keeps_what_people_published_and_no_generated_puzzle_twice(wor
             bolt | {"key": "Broken", "position": bolt["position"] | {"board": [line.replace("p1life=3", "p1life=30") for line in bolt["position"]["board"]]}}]
     chosen = gather(rows, tmp_path / "out", workers=1, echo=lambda _: None)
     assert [p["source"].get("published") or p["source"]["designed"] for p in chosen] == ["Bolt", "Spike"], [r["result"] for r in read_lines(tmp_path / "out/admitted.jsonl")]
+    more = gather([*rows, candidate("Darts", {"designed": "Darts"}, "Lava Dart", "Shock")], tmp_path / "more", held=chosen, workers=1, echo=lambda _: None)
+    assert more[:2] == chosen and [p["source"]["designed"] for p in more[2:]] == ["Darts"], "what the library holds stays as it is"
+    assert not {"Bolt", "Spike"} & {r["key"].split()[0] for r in read_lines(tmp_path / "more/admitted.jsonl") if "again" not in r["key"]}
     write_suite(chosen, tmp_path / "library")
     assert sorted(read_puzzle(f)["id"] for f in (tmp_path / "library").glob("*.json")) == sorted(p["id"] for p in chosen)
     puzzle = chosen[0]

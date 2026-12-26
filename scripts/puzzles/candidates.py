@@ -1,14 +1,18 @@
 """Writes candidates.jsonl, what `fcsim forge puzzles gather` makes the suite of: every published puzzle that is proved, then our own, chosen
-for their ideas (ours.json). Each has the strategy that the latest gathering found for it: with its first one, a puzzle is searched
+for their ideas (ours.json) and for the cards they bring. Each has the strategy that the latest gathering found for it: with its first one, a puzzle is searched
 anew for every change in what Forge asks."""
 import json
 import re
+from collections import Counter
 from functools import cache
 
 from common import DATA, FORGE
 from common import rows as read
 
+from fcsim.forge.puzzles.library import played_cards
+
 COLUMNS = {"chimera": "Perplexing Chimera", "pauper": "Pauper Puzzles", "scg": "Star City Games"}
+BASICS = {"Plains", "Island", "Swamp", "Mountain", "Forest", "Wastes"}
 PUZZLES = FORGE / "forge-gui/res/puzzle"
 
 
@@ -46,19 +50,40 @@ def published() -> list[dict]:
     return list(out.values())
 
 
-def generated() -> list[dict]:
-    """Our own, as ours.json names them, by their key with their title: each is there for its idea. What models make of one is a
-    result and no reason to take it or leave it out, or the suite would measure what some model once got wrong (the owner, 2026-12-26)."""
+def spread(pool: dict[str, dict], first: list[str], known: set[str], *, most: int = 2, least: float = 10) -> list[str]:
+    """`first`, then of the other boards the one that plays the most cards nothing plays yet, again and again, while no card is
+    played in more than `most` of them: left to themselves designers take the same few (25 boards with Holy Day). None whose
+    measure is under `least`, which random play might win."""
+    plays = {k: played_cards(r["book"]) - BASICS for k, r in pool.items()}
+    chosen, used, known = list(first), Counter(card for k in first for card in plays[k]), known.union(*(plays[k] for k in first))
+    left = {k for k in pool if k not in first and (pool[k].get("measure") or {}).get("score", 0) >= least}
+    while left := {k for k in left if plays[k] and all(used[card] < most for card in plays[k])}:
+        best = max(left, key=lambda k: (len(plays[k] - known), pool[k]["measure"]["score"], k))
+        chosen.append(best)
+        left.remove(best)
+        used.update(plays[best])
+        known |= plays[best]
+    return chosen
+
+
+def generated(people: list[dict]) -> list[dict]:
+    """Our own: those that ours.json names for their ideas, with their titles, and the `spread` of what else was designed and
+    proved. What models make of one is a result and no reason to take it or leave it out, or the suite would measure what some
+    model once got wrong (the owner, 2026-12-26)."""
     from play import rows
 
-    pool = rows()
-    return [candidate(key, title, pool[key], {"played": pool[key]["source"]["batch"].split("/")[-1], "turn": pool[key]["source"]["turn"]} if pool[key]["by"] == "game"
-                      else {"designed": title, "by": pool[key]["by"]})
-            for key, title in json.loads((DATA / "ours.json").read_text()).items()]
+    pool, titles = rows(), json.loads((DATA / "ours.json").read_text())
+    designed = {k: r for k, r in pool.items() if k in titles or r["by"] not in ("pub", "column", "game", "composed")}
+    known = set().union(*(played_cards(c["book"]) for c in people))
+    return [candidate(key, titles.get(key, pool[key]["name"]), pool[key],
+                      {"played": pool[key]["source"]["batch"].split("/")[-1], "turn": pool[key]["source"]["turn"]} if pool[key]["by"] == "game"
+                      else {"designed": titles.get(key, pool[key]["name"]), "by": pool[key]["by"]})
+            for key in spread(designed, list(titles), known)]
 
 
 if __name__ == "__main__":
-    people, ours = published(), generated()
+    people = published()
+    ours = generated(people)
     (DATA / "candidates.jsonl").write_text("".join(json.dumps(c, ensure_ascii=False) + "\n" for c in (*people, *ours)))
     print(len(people), "published,", len(ours), "of our own")
     print(", ".join(c["source"]["published"] for c in people))
